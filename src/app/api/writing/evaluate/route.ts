@@ -17,7 +17,7 @@ import {
   writingEvaluateResponseSchema,
   type WritingEvaluateResponse,
 } from '@/lib/groq/schemas';
-import { checkRateLimit } from '@/lib/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import {
   createSupabaseServerClient,
   isSupabaseServerConfigured,
@@ -135,8 +135,8 @@ export async function POST(request: Request) {
     authenticatedUserId = user.id;
   }
 
-  // Per-user sliding window rate limit (20 evaluations / 15 min)
-  const limit = checkRateLimit(
+  // Per-user distributed rate limit (20 evaluations / 15 min)
+  const limit = await checkDistributedRateLimit(
     `writing-eval:${authenticatedUserId}`,
     MAX_EVALS_PER_WINDOW,
     RATE_LIMIT_WINDOW_MS

@@ -4,9 +4,16 @@ import {
   verifySchoolResponseSchema,
 } from '@/lib/groq/schemas';
 import {
+  checkDistributedRateLimit,
+  getClientIpFromRequest,
+} from '@/lib/rate-limit';
+import {
   createSupabaseServiceRoleClient,
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
+
+const MAX_SCHOOL_LOOKUPS_PER_WINDOW = 30;
+const SCHOOL_LOOKUP_WINDOW_MS = 15 * 60 * 1000;
 
 const LOCAL_PREVIEW_SCHOOLS: Record<
   string,
@@ -21,6 +28,25 @@ const LOCAL_PREVIEW_SCHOOLS: Record<
 };
 
 export async function POST(request: Request) {
+  const clientIp = getClientIpFromRequest(request);
+  const limit = await checkDistributedRateLimit(
+    `verify-school:${clientIp}`,
+    MAX_SCHOOL_LOOKUPS_PER_WINDOW,
+    SCHOOL_LOOKUP_WINDOW_MS
+  );
+  if (!limit.allowed) {
+    const minutes = Math.max(1, Math.ceil(limit.retryAfterSec / 60));
+    return NextResponse.json(
+      {
+        error: `Too many school code attempts from this lab computer. Please wait about ${minutes} minute${minutes > 1 ? 's' : ''} and try again.`,
+      },
+      {
+        status: 429,
+        headers: { 'Retry-After': String(limit.retryAfterSec) },
+      }
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();

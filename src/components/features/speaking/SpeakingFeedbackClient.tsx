@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Award, Mic, RefreshCw } from 'lucide-react';
 import { CoachingRetryCard } from '@/components/features/speaking/CoachingRetryCard';
+import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
 import type { PersistedCoachingCard } from '@/lib/groq/schemas';
 import { formatDurationMMSS, getRubricBand } from '@/lib/speaking/helpers';
 import type { SpeakingFeedbackSessionData } from '@/lib/speaking/loader';
@@ -311,7 +312,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                 onRecordingStateChange={(isRecording) => {
                   setActiveRecordingCardId(isRecording ? card.id : null);
                 }}
-                onMastered={({ cardId, newTotalXp }) => {
+                onMastered={({ cardId, xpAwarded, newTotalXp }) => {
                   setCards((prev) =>
                     prev.map((item) =>
                       item.id === cardId
@@ -325,6 +326,14 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                   );
                   if (typeof newTotalXp === 'number') {
                     setFluencyXp(newTotalXp);
+                  } else if (xpAwarded > 0) {
+                    setFluencyXp((prev) => prev + xpAwarded);
+                  }
+                  if (xpAwarded > 0 || typeof newTotalXp === 'number') {
+                    dispatchFluencyXpUpdate({
+                      delta: xpAwarded > 0 ? xpAwarded : undefined,
+                      newTotalXp,
+                    });
                   }
                 }}
               />

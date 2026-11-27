@@ -10,7 +10,7 @@ import {
   transcribeResponseSchema,
   whisperVerboseResponseSchema,
 } from '@/lib/groq/schemas';
-import { checkRateLimit } from '@/lib/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import { authenticateSpeakingApi } from '@/lib/speaking/api-auth';
 import {
   computeVerifiedSpeechSec,
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     return auth.response;
   }
 
-  const limit = checkRateLimit(
+  const limit = await checkDistributedRateLimit(
     `speaking-transcribe:${auth.userId}`,
     MAX_TRANSCRIBES_PER_HOUR,
     HOUR_MS

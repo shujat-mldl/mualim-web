@@ -15,7 +15,7 @@ import {
   speakingFeedbackResponseSchema,
   type SpeakingFeedbackResponse,
 } from '@/lib/groq/schemas';
-import { checkRateLimit } from '@/lib/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import {
   authenticateSpeakingApi,
   getDevPreviewSessionStore,
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     return auth.response;
   }
 
-  const limit = checkRateLimit(
+  const limit = await checkDistributedRateLimit(
     `speaking-feedback:${auth.userId}`,
     MAX_FEEDBACK_PER_HOUR,
     HOUR_MS

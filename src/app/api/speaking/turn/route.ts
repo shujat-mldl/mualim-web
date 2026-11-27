@@ -13,7 +13,7 @@ import {
   speakingTurnResponseSchema,
   type SpeakingTurnResponse,
 } from '@/lib/groq/schemas';
-import { checkRateLimit } from '@/lib/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import {
   authenticateSpeakingApi,
   awardSpeakingXp,
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     return auth.response;
   }
 
-  const limit = checkRateLimit(
+  const limit = await checkDistributedRateLimit(
     `speaking-turn:${auth.userId}`,
     MAX_TURNS_PER_HOUR,
     HOUR_MS

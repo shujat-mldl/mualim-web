@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
+import { dispatchLabSignOut } from '@/lib/events/student-events';
 import {
   createSupabaseBrowserClient,
   isSupabaseConfigured,
@@ -68,6 +69,9 @@ export function SharedLabGuard({
 
   const performFullSignOut = useCallback(
     async (isAutoTimeout: boolean) => {
+      // Deterministically stop active microphones, cached blobs, and TTS first
+      dispatchLabSignOut();
+
       setWarningOpen(false);
       onCloseInfo();
 
