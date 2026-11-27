@@ -18,5 +18,5 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm run test:domain
+      - run: npm run test:all
       - run: npm run build

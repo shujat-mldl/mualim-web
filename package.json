@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test:domain": "node --test tests/domain.test.ts"
+    "test:domain": "node --test tests/domain.test.ts",
+    "test:speaking": "node --test tests/speaking.test.ts",
+    "test:all": "npm run test:domain && npm run test:speaking"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
