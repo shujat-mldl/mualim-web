@@ -1,0 +1,439 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type ProficiencyStageDb =
+  | 'foundation'
+  | 'developing'
+  | 'intermediate'
+  | 'advanced';
+
+export type MicModeDb = 'click' | 'hold';
+
+export type LessonTypeDb = 'standard' | 'roleplay' | 'checkpoint';
+
+export type SpeakingSpeakerDb = 'ai' | 'student';
+
+export type WritingSourceTypeDb = 'lesson' | 'extra_hub';
+
+export interface Database {
+  public: {
+    Tables: {
+      schools: {
+        Row: {
+          id: string;
+          code: string;
+          name: string;
+          city: string;
+          shared_lab_timeout_sec: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          code: string;
+          name: string;
+          city: string;
+          shared_lab_timeout_sec?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          code?: string;
+          name?: string;
+          city?: string;
+          shared_lab_timeout_sec?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      profiles: {
+        Row: {
+          id: string;
+          school_id: string;
+          full_name: string;
+          cohort_label: string;
+          current_stage: ProficiencyStageDb;
+          fluency_xp: number;
+          streak_days: number;
+          daily_speaking_goal_min: number;
+          urdu_support: boolean;
+          mic_mode: MicModeDb;
+          space_shortcut: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          school_id: string;
+          full_name: string;
+          cohort_label?: string;
+          current_stage?: ProficiencyStageDb;
+          fluency_xp?: number;
+          streak_days?: number;
+          daily_speaking_goal_min?: number;
+          urdu_support?: boolean;
+          mic_mode?: MicModeDb;
+          space_shortcut?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          school_id?: string;
+          full_name?: string;
+          cohort_label?: string;
+          current_stage?: ProficiencyStageDb;
+          fluency_xp?: number;
+          streak_days?: number;
+          daily_speaking_goal_min?: number;
+          urdu_support?: boolean;
+          mic_mode?: MicModeDb;
+          space_shortcut?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'profiles_school_id_fkey';
+            columns: ['school_id'];
+            referencedRelation: 'schools';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      units: {
+        Row: {
+          id: string;
+          order_index: number;
+          stage: ProficiencyStageDb;
+          title: string;
+          focus_skills: string;
+          summary: string;
+          why_it_matters: string;
+          speaking_target_min: number;
+          objectives: Json;
+          vocab_json: Json;
+          requires_checkpoint: boolean;
+        };
+        Insert: {
+          id: string;
+          order_index: number;
+          stage: ProficiencyStageDb;
+          title: string;
+          focus_skills: string;
+          summary: string;
+          why_it_matters: string;
+          speaking_target_min?: number;
+          objectives?: Json;
+          vocab_json?: Json;
+          requires_checkpoint?: boolean;
+        };
+        Update: {
+          id?: string;
+          order_index?: number;
+          stage?: ProficiencyStageDb;
+          title?: string;
+          focus_skills?: string;
+          summary?: string;
+          why_it_matters?: string;
+          speaking_target_min?: number;
+          objectives?: Json;
+          vocab_json?: Json;
+          requires_checkpoint?: boolean;
+        };
+        Relationships: [];
+      };
+      lessons: {
+        Row: {
+          id: string;
+          unit_id: string;
+          order_index: number;
+          title: string;
+          lesson_type: LessonTypeDb;
+          total_min: number;
+          speaking_min: number;
+          content_json: Json;
+        };
+        Insert: {
+          id: string;
+          unit_id: string;
+          order_index: number;
+          title: string;
+          lesson_type?: LessonTypeDb;
+          total_min?: number;
+          speaking_min?: number;
+          content_json?: Json;
+        };
+        Update: {
+          id?: string;
+          unit_id?: string;
+          order_index?: number;
+          title?: string;
+          lesson_type?: LessonTypeDb;
+          total_min?: number;
+          speaking_min?: number;
+          content_json?: Json;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'lessons_unit_id_fkey';
+            columns: ['unit_id'];
+            referencedRelation: 'units';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      lesson_progress: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          completed_steps: number[];
+          warmup_done: boolean;
+          guided_speaking_done: boolean;
+          grammar_answers: Json;
+          grammar_checked: boolean;
+          grammar_score: number | null;
+          writing_draft: string;
+          writing_evaluated: boolean;
+          writing_feedback: string | null;
+          milestone_awarded: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          completed_steps?: number[];
+          warmup_done?: boolean;
+          guided_speaking_done?: boolean;
+          grammar_answers?: Json;
+          grammar_checked?: boolean;
+          grammar_score?: number | null;
+          writing_draft?: string;
+          writing_evaluated?: boolean;
+          writing_feedback?: string | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          completed_steps?: number[];
+          warmup_done?: boolean;
+          guided_speaking_done?: boolean;
+          grammar_answers?: Json;
+          grammar_checked?: boolean;
+          grammar_score?: number | null;
+          writing_draft?: string;
+          writing_evaluated?: boolean;
+          writing_feedback?: string | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'lesson_progress_lesson_id_fkey';
+            columns: ['lesson_id'];
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      speaking_sessions: {
+        Row: {
+          id: string;
+          user_id: string;
+          unit_id: string | null;
+          lesson_id: string | null;
+          topic_title: string;
+          active_speaking_sec: number;
+          overall_score: number | null;
+          dimensions_json: Json;
+          status: string;
+          started_at: string;
+          completed_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          unit_id?: string | null;
+          lesson_id?: string | null;
+          topic_title: string;
+          active_speaking_sec?: number;
+          overall_score?: number | null;
+          dimensions_json?: Json;
+          status?: string;
+          started_at?: string;
+          completed_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          unit_id?: string | null;
+          lesson_id?: string | null;
+          topic_title?: string;
+          active_speaking_sec?: number;
+          overall_score?: number | null;
+          dimensions_json?: Json;
+          status?: string;
+          started_at?: string;
+          completed_at?: string | null;
+        };
+        Relationships: [];
+      };
+      speaking_turns: {
+        Row: {
+          id: string;
+          session_id: string;
+          turn_index: number;
+          speaker: SpeakingSpeakerDb;
+          transcript: string;
+          duration_sec: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          session_id: string;
+          turn_index: number;
+          speaker: SpeakingSpeakerDb;
+          transcript: string;
+          duration_sec?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          session_id?: string;
+          turn_index?: number;
+          speaker?: SpeakingSpeakerDb;
+          transcript?: string;
+          duration_sec?: number;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'speaking_turns_session_id_fkey';
+            columns: ['session_id'];
+            referencedRelation: 'speaking_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      coaching_cards: {
+        Row: {
+          id: string;
+          session_id: string;
+          focus_area: string;
+          title: string;
+          original_text: string;
+          mistake_summary: string;
+          explanation: string;
+          improved_text: string;
+          retried: boolean;
+          retried_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          session_id: string;
+          focus_area: string;
+          title: string;
+          original_text: string;
+          mistake_summary: string;
+          explanation: string;
+          improved_text: string;
+          retried?: boolean;
+          retried_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          session_id?: string;
+          focus_area?: string;
+          title?: string;
+          original_text?: string;
+          mistake_summary?: string;
+          explanation?: string;
+          improved_text?: string;
+          retried?: boolean;
+          retried_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'coaching_cards_session_id_fkey';
+            columns: ['session_id'];
+            referencedRelation: 'speaking_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      vocab_progress: {
+        Row: {
+          user_id: string;
+          unit_id: string;
+          word: string;
+          practiced: boolean;
+          pronunciation_verified: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          unit_id: string;
+          word: string;
+          practiced?: boolean;
+          pronunciation_verified?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          unit_id?: string;
+          word?: string;
+          practiced?: boolean;
+          pronunciation_verified?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      writing_submissions: {
+        Row: {
+          id: string;
+          user_id: string;
+          unit_id: string;
+          lesson_id: string | null;
+          source_type: WritingSourceTypeDb;
+          draft_text: string;
+          word_count: number;
+          feedback_json: Json;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          unit_id: string;
+          lesson_id?: string | null;
+          source_type: WritingSourceTypeDb;
+          draft_text?: string;
+          word_count?: number;
+          feedback_json?: Json;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          unit_id?: string;
+          lesson_id?: string | null;
+          source_type?: WritingSourceTypeDb;
+          draft_text?: string;
+          word_count?: number;
+          feedback_json?: Json;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+    };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+    Enums: Record<string, never>;
+    CompositeTypes: Record<string, never>;
+  };
+}
