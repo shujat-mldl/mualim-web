@@ -78,6 +78,7 @@ export function WeeklySpeakingChart({
           const barY = yFor(point.minutes);
           const barH = Math.max(0, baseY - barY);
           const hitGoal = point.minutes >= goalMinutes;
+          const barLabel = `${point.day}: ${point.minutes} min active speaking${hitGoal ? ` (${goalMinutes}m goal met)` : ''}`;
 
           return (
             <g key={point.day}>
@@ -89,12 +90,8 @@ export function WeeklySpeakingChart({
                   height={barH.toFixed(1)}
                   rx="5"
                   fill={hitGoal ? '#0D5C56' : '#0F766E'}
-                >
-                  <title>
-                    {point.day}: {point.minutes} min active speaking
-                    {hitGoal ? ` (${goalMinutes}m goal met)` : ''}
-                  </title>
-                </rect>
+                  aria-label={barLabel}
+                />
               ) : null}
 
               <text
