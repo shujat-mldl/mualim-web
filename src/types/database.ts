@@ -435,6 +435,7 @@ export interface Database {
     Functions: {
       award_fluency_xp: {
         Args: {
+          p_user_id: string;
           p_amount: number;
           p_reason?: string;
         };

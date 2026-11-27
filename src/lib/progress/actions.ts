@@ -10,8 +10,10 @@ import {
   normalizeCompletedSteps,
 } from '@/lib/curriculum/progress-logic';
 import { getLessonById, getUnitById } from '@/lib/curriculum/queries';
+import { checkRateLimit } from '@/lib/rate-limit';
 import {
   createSupabaseServerClient,
+  createSupabaseServiceRoleClient,
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
 
@@ -112,6 +114,36 @@ async function getAuthenticatedClient() {
   }
 
   return { mode: 'supabase' as const, supabase, user };
+}
+
+/**
+ * Invokes the service-role-only atomic XP RPC strictly after server-side
+ * authentication and domain-rule verification have succeeded.
+ */
+async function awardServerFluencyXp(
+  userId: string,
+  amount: number,
+  reason: string
+): Promise<{ awarded: boolean; newTotalXp?: number }> {
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return { awarded: false };
+  }
+
+  const serviceClient = createSupabaseServiceRoleClient();
+  const { data, error } = await serviceClient.rpc('award_fluency_xp', {
+    p_user_id: userId,
+    p_amount: Math.min(100, Math.max(1, amount)),
+    p_reason: reason.slice(0, 120),
+  });
+
+  if (error) {
+    return { awarded: false };
+  }
+
+  return {
+    awarded: true,
+    newTotalXp: typeof data === 'number' ? data : undefined,
+  };
 }
 
 export async function recordLessonStepAction(
@@ -260,13 +292,16 @@ export async function recordLessonStepAction(
   }
 
   let newTotalXp: number | undefined;
+  let actualXpAwarded = 0;
   if (xpToAward > 0) {
-    const { data: xpData } = await supabase.rpc('award_fluency_xp', {
-      p_amount: Math.min(100, xpToAward),
-      p_reason: reasons.join(',').slice(0, 120),
-    });
-    if (typeof xpData === 'number') {
-      newTotalXp = xpData;
+    const xpResult = await awardServerFluencyXp(
+      user.id,
+      xpToAward,
+      reasons.join(',')
+    );
+    if (xpResult.awarded) {
+      actualXpAwarded = xpToAward;
+      newTotalXp = xpResult.newTotalXp;
     }
   }
 
@@ -282,7 +317,7 @@ export async function recordLessonStepAction(
     warmupDone: nextWarmupDone,
     guidedSpeakingDone: nextGuidedDone,
     milestoneAwarded: nextMilestoneAwarded,
-    xpAwarded: xpToAward,
+    xpAwarded: actualXpAwarded,
     newTotalXp,
   };
 }
@@ -474,12 +509,21 @@ export async function submitExtraGrammarAction(
   let xpAwarded = 0;
 
   if (auth.mode === 'supabase' && score === extra.grammarQs.length) {
-    const { error } = await auth.supabase.rpc('award_fluency_xp', {
-      p_amount: 15,
-      p_reason: `extra_grammar_drill:${unitId}`,
-    });
-    if (!error) {
-      xpAwarded = 15;
+    // Allow at most 1 extra-drill XP award per unit per hour to prevent farming
+    const drillCooldown = checkRateLimit(
+      `extra-grammar-xp:${auth.user.id}:${unitId}`,
+      1,
+      60 * 60 * 1000
+    );
+    if (drillCooldown.allowed) {
+      const xpResult = await awardServerFluencyXp(
+        auth.user.id,
+        15,
+        `extra_grammar_drill:${unitId}`
+      );
+      if (xpResult.awarded) {
+        xpAwarded = 15;
+      }
     }
   } else if (auth.mode === 'dev_preview' && score === extra.grammarQs.length) {
     xpAwarded = 15;
@@ -692,11 +736,12 @@ export async function toggleVocabProgressAction(
 
   let xpAwarded = 0;
   if (pronunciationVerified && !existing?.pronunciation_verified) {
-    const { error: xpError } = await supabase.rpc('award_fluency_xp', {
-      p_amount: 5,
-      p_reason: `vocab_say_aloud:${unitId}:${word}`.slice(0, 120),
-    });
-    if (!xpError) {
+    const xpResult = await awardServerFluencyXp(
+      user.id,
+      5,
+      `vocab_say_aloud:${unitId}:${word}`
+    );
+    if (xpResult.awarded) {
       xpAwarded = 5;
     }
   }

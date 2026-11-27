@@ -77,9 +77,15 @@ CREATE TRIGGER on_auth_user_created
   EXECUTE FUNCTION public.handle_new_user();
 
 -- ============================================================================
--- 2. Atomic Fluency XP RPC (Anti-Race / Anti-Tamper)
+-- 2. Atomic Fluency XP RPC (Server-Only / Anti-Race / Anti-Tamper)
+-- Direct client (anon/authenticated) EXECUTE is explicitly revoked so students
+-- cannot invoke this RPC from browser DevTools. Call strictly from verified
+-- Next.js Server Actions / Route Handlers using the server-only service_role.
 -- ============================================================================
+DROP FUNCTION IF EXISTS public.award_fluency_xp(integer, text);
+
 CREATE OR REPLACE FUNCTION public.award_fluency_xp(
+  p_user_id uuid,
   p_amount integer,
   p_reason text DEFAULT 'learning_activity'
 )
@@ -89,12 +95,10 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 DECLARE
-  v_user_id uuid;
   v_new_xp integer;
 BEGIN
-  v_user_id := auth.uid();
-  IF v_user_id IS NULL THEN
-    RAISE EXCEPTION 'Authentication required to award Fluency XP.';
+  IF p_user_id IS NULL THEN
+    RAISE EXCEPTION 'p_user_id is required to award Fluency XP.';
   END IF;
 
   IF p_amount IS NULL OR p_amount < 1 OR p_amount > 100 THEN
@@ -107,19 +111,45 @@ BEGIN
 
   UPDATE public.profiles
   SET fluency_xp = fluency_xp + p_amount
-  WHERE id = v_user_id
+  WHERE id = p_user_id
   RETURNING fluency_xp INTO v_new_xp;
 
   IF v_new_xp IS NULL THEN
-    RAISE EXCEPTION 'Student profile not found for current user.';
+    RAISE EXCEPTION 'Student profile not found for target user.';
   END IF;
 
   RETURN v_new_xp;
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.award_fluency_xp(integer, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.award_fluency_xp(integer, text) TO authenticated;
+REVOKE ALL ON FUNCTION public.award_fluency_xp(uuid, integer, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.award_fluency_xp(uuid, integer, text) TO service_role;
+
+-- Guard sensitive profile columns (fluency_xp, streak_days, school_id, current_stage)
+-- against direct authenticated-client PostgREST UPDATE tampering while permitting
+-- student UI preference updates (urdu_support, mic_mode, space_shortcut).
+CREATE OR REPLACE FUNCTION public.protect_profile_sensitive_columns()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF current_setting('request.jwt.claim.role', true) = 'authenticated' THEN
+    IF NEW.fluency_xp IS DISTINCT FROM OLD.fluency_xp
+       OR NEW.streak_days IS DISTINCT FROM OLD.streak_days
+       OR NEW.school_id IS DISTINCT FROM OLD.school_id
+       OR NEW.current_stage IS DISTINCT FROM OLD.current_stage THEN
+      RAISE EXCEPTION 'Protected profile fields can only be updated by the server.';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_profiles_protect_sensitive ON public.profiles;
+CREATE TRIGGER trg_profiles_protect_sensitive
+  BEFORE UPDATE ON public.profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION public.protect_profile_sensitive_columns();
 
 -- ============================================================================
 -- 3. High-Scale Indexes for Concurrent School Lab Workloads
