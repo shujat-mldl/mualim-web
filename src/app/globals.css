@@ -1384,6 +1384,33 @@ button {
   font-weight: 600;
 }
 
+/* Mic & Headset Check Live 16-Segment Input Meter */
+.mic-meter-track {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 4px;
+  height: 22px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.mic-meter-seg {
+  border-radius: 3px;
+  background: var(--border-subtle);
+  transition: background 0.1s ease;
+}
+
+.mic-meter-seg.lit {
+  background: var(--teal-600);
+}
+
+.mic-meter-seg.lit.high {
+  background: var(--amber-600);
+}
+
 .milestone-banner {
   background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 100%);
   border: 1px solid #A7F3D0;

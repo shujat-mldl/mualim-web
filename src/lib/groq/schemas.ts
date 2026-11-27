@@ -23,6 +23,41 @@ export const verifySchoolResponseSchema = z.object({
   sharedLabTimeoutSec: z.number().int().positive().optional(),
 });
 
+// ============================================================================
+// Speaking Studio & Feedback Schemas
+// ============================================================================
+
+export const speakingSessionCreateRequestSchema = z.object({
+  unitId: z.string().trim().min(1).max(32).nullable().optional(),
+  lessonId: z.string().trim().min(1).max(32).nullable().optional(),
+  topicTitle: z.string().trim().min(2).max(160),
+  taskPrompt: z.string().trim().max(400).optional(),
+  spaceShortcut: z.boolean().optional().default(false),
+});
+
+export const speakingSessionCreateResponseSchema = z.object({
+  sessionId: z.string().uuid(),
+  openingTurn: z.object({
+    speaker: z.literal('ai'),
+    turnIndex: z.number().int().min(0),
+    transcript: z.string().min(1),
+  }),
+  initialHints: z.array(z.string().min(1)).min(1).max(3),
+});
+
+export const whisperSegmentSchema = z.object({
+  start: z.number(),
+  end: z.number(),
+  text: z.string(),
+  no_speech_prob: z.number().optional(),
+});
+
+export const whisperVerboseResponseSchema = z.object({
+  text: z.string(),
+  duration: z.number().optional(),
+  segments: z.array(whisperSegmentSchema).optional(),
+});
+
 export const transcribeResponseSchema = z.object({
   transcript: z.string(),
   verifiedDurationSec: z.number().int().min(0),
@@ -49,6 +84,12 @@ export const speakingTurnResponseSchema = z.object({
   shouldWrapUp: z.boolean(),
 });
 
+export const speakingTurnApiResponseSchema = speakingTurnResponseSchema.extend({
+  activeSpeakingSec: z.number().int().min(0),
+  xpAwarded: z.number().int().min(0),
+  newTotalXp: z.number().int().min(0).optional(),
+});
+
 export const speakingFeedbackDimensionSchema = z.object({
   key: z.enum([
     'Grammar Accuracy',
@@ -70,6 +111,12 @@ export const speakingCoachingCardSchema = z.object({
   improvedText: z.string().min(1).max(400),
 });
 
+export const persistedCoachingCardSchema = speakingCoachingCardSchema.extend({
+  id: z.string().uuid(),
+  retried: z.boolean(),
+  retriedAt: z.string().nullable().optional(),
+});
+
 export const speakingFeedbackRequestSchema = z.object({
   sessionId: z.string().uuid(),
 });
@@ -79,6 +126,33 @@ export const speakingFeedbackResponseSchema = z.object({
   dimensions: z.array(speakingFeedbackDimensionSchema).length(6),
   coachingCards: z.array(speakingCoachingCardSchema).min(1).max(2),
 });
+
+export const speakingFeedbackApiResponseSchema = z.object({
+  sessionId: z.string().uuid(),
+  topicTitle: z.string().min(1),
+  activeSpeakingSec: z.number().int().min(0),
+  overallScore: z.number().int().min(0).max(100),
+  dimensions: z.array(speakingFeedbackDimensionSchema).length(6),
+  coachingCards: z.array(persistedCoachingCardSchema).min(1).max(2),
+});
+
+export const speakingRetryRequestSchema = z.object({
+  sessionId: z.string().uuid(),
+  cardId: z.string().uuid(),
+  retryTranscript: z.string().trim().max(1000).optional(),
+});
+
+export const speakingRetryResponseSchema = z.object({
+  cardId: z.string().uuid(),
+  retried: z.literal(true),
+  xpAwarded: z.number().int().min(0),
+  allRetriesMastered: z.boolean(),
+  newTotalXp: z.number().int().min(0).optional(),
+});
+
+// ============================================================================
+// Writing Evaluation Schemas
+// ============================================================================
 
 export const writingEvaluateRequestSchema = z.object({
   unitId: z.string().trim().min(1).max(32),
@@ -99,11 +173,30 @@ export const writingEvaluateResponseSchema = z.object({
 
 export type VerifySchoolRequest = z.infer<typeof verifySchoolRequestSchema>;
 export type VerifySchoolResponse = z.infer<typeof verifySchoolResponseSchema>;
+export type SpeakingSessionCreateRequest = z.infer<
+  typeof speakingSessionCreateRequestSchema
+>;
+export type SpeakingSessionCreateResponse = z.infer<
+  typeof speakingSessionCreateResponseSchema
+>;
+export type TranscribeResponse = z.infer<typeof transcribeResponseSchema>;
 export type SpeakingTurnRequest = z.infer<typeof speakingTurnRequestSchema>;
 export type SpeakingTurnResponse = z.infer<typeof speakingTurnResponseSchema>;
+export type SpeakingTurnApiResponse = z.infer<
+  typeof speakingTurnApiResponseSchema
+>;
+export type SpeakingFeedbackRequest = z.infer<
+  typeof speakingFeedbackRequestSchema
+>;
 export type SpeakingFeedbackResponse = z.infer<
   typeof speakingFeedbackResponseSchema
 >;
+export type SpeakingFeedbackApiResponse = z.infer<
+  typeof speakingFeedbackApiResponseSchema
+>;
+export type PersistedCoachingCard = z.infer<typeof persistedCoachingCardSchema>;
+export type SpeakingRetryRequest = z.infer<typeof speakingRetryRequestSchema>;
+export type SpeakingRetryResponse = z.infer<typeof speakingRetryResponseSchema>;
 export type WritingEvaluateRequest = z.infer<
   typeof writingEvaluateRequestSchema
 >;
