@@ -74,7 +74,7 @@ export const speakingTurnRequestSchema = z.object({
   stage: proficiencyStageSchema,
   recentTurns: z.array(speakingTurnHistoryItemSchema).max(12),
   studentTranscript: z.string().trim().min(1).max(2000),
-  durationSec: z.number().int().min(2).max(300),
+  durationSec: z.number().int().min(2).max(120),
 });
 
 export const speakingTurnResponseSchema = z.object({

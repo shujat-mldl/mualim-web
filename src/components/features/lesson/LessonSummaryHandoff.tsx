@@ -27,7 +27,7 @@ export function LessonSummaryHandoff({
     (idx) => !completedSteps.includes(idx)
   );
   const milestoneReached = isLessonMilestoneEligible(completedSteps);
-  const studioHref = `/speaking-studio?topic=${encodeURIComponent(lesson.title)}&lesson=${encodeURIComponent(lesson.id)}`;
+  const studioHref = `/speaking-studio?unit=${encodeURIComponent(unit.id)}&lesson=${encodeURIComponent(lesson.id)}&topic=${encodeURIComponent(lesson.title)}`;
 
   return (
     <>

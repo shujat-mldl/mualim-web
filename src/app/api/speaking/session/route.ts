@@ -71,6 +71,8 @@ export async function POST(request: Request) {
     const sessionId = crypto.randomUUID();
     getDevPreviewSessionStore().set(sessionId, {
       id: sessionId,
+      unitId: unitId ?? null,
+      lessonId: lessonId ?? null,
       topicTitle,
       activeSpeakingSec: 0,
       status: 'in_progress',

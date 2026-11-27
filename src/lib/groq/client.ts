@@ -80,3 +80,44 @@ export async function withGroqResilience<T>(
 
   throw lastError;
 }
+
+/**
+ * Logs a sanitized Groq failure summary server-side without ever exposing
+ * API keys, raw audio payloads, or stack traces.
+ */
+export function logSanitizedGroqError(route: string, error: unknown): void {
+  const status =
+    error &&
+    typeof error === 'object' &&
+    'status' in error &&
+    typeof error.status === 'number'
+      ? error.status
+      : undefined;
+
+  const name =
+    error &&
+    typeof error === 'object' &&
+    'name' in error &&
+    typeof error.name === 'string'
+      ? error.name
+      : 'UnknownError';
+
+  const rawMessage =
+    error instanceof Error
+      ? error.message
+      : typeof error === 'string'
+        ? error
+        : 'Unexpected Groq client error';
+
+  // Redact any token-like strings before logging
+  const message = rawMessage
+    .replace(/\b(gsk_[A-Za-z0-9_-]+|Bearer\s+[A-Za-z0-9._-]+)\b/gi, '[REDACTED]')
+    .slice(0, 240);
+
+  console.error('[groq-api-error]', {
+    route,
+    ...(status !== undefined ? { status } : {}),
+    name,
+    message,
+  });
+}

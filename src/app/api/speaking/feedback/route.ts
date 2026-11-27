@@ -4,6 +4,7 @@ import {
   getGroqClient,
   GROQ_MODELS,
   GROQ_TIMEOUTS_MS,
+  logSanitizedGroqError,
   withGroqResilience,
 } from '@/lib/groq/client';
 import { buildSpeakingFeedbackSystemPrompt } from '@/lib/groq/prompts';
@@ -339,7 +340,8 @@ export async function POST(request: Request) {
             session.topic_title,
             studentTurns.map((t) => t.transcript)
           );
-    } catch {
+    } catch (error) {
+      logSanitizedGroqError('/api/speaking/feedback', error);
       return NextResponse.json(
         {
           error:
@@ -350,8 +352,9 @@ export async function POST(request: Request) {
     }
   }
 
-  // Persist feedback scores and coaching cards
-  const { error: updateError } = await supabase
+  // Atomic transition guard: only the request transitioning status in_progress -> completed
+  // may insert coaching_cards, preventing duplicates under concurrent requests.
+  const { data: transitioned, error: updateError } = await supabase
     .from('speaking_sessions')
     .update({
       overall_score: feedbackResult.overallScore,
@@ -360,13 +363,78 @@ export async function POST(request: Request) {
       completed_at: new Date().toISOString(),
     })
     .eq('id', sessionId)
-    .eq('user_id', userId);
+    .eq('user_id', userId)
+    .eq('status', 'in_progress')
+    .select('id');
 
   if (updateError) {
+    console.error('[speaking-feedback-db-error]', {
+      route: '/api/speaking/feedback',
+      step: 'transition_session',
+      code: updateError.code,
+      message: updateError.message.slice(0, 200),
+    });
     return NextResponse.json(
       { error: 'Could not save feedback summary. Please retry.' },
       { status: 500 }
     );
+  }
+
+  // If another concurrent request won the transition, return its persisted feedback cleanly.
+  if (!transitioned || transitioned.length === 0) {
+    const [reloadedSessionRes, reloadedCardsRes] = await Promise.all([
+      supabase
+        .from('speaking_sessions')
+        .select(
+          'id, topic_title, active_speaking_sec, overall_score, dimensions_json'
+        )
+        .eq('id', sessionId)
+        .eq('user_id', userId)
+        .maybeSingle(),
+      supabase.from('coaching_cards').select('*').eq('session_id', sessionId),
+    ]);
+
+    const reloadedSession = reloadedSessionRes.data;
+    const reloadedCards = reloadedCardsRes.data ?? [];
+    const parsedDims = z
+      .array(speakingFeedbackDimensionSchema)
+      .length(6)
+      .safeParse(reloadedSession?.dimensions_json);
+
+    if (
+      reloadedSession &&
+      reloadedCards.length > 0 &&
+      parsedDims.success &&
+      typeof reloadedSession.overall_score === 'number'
+    ) {
+      const existingPayload = speakingFeedbackApiResponseSchema.parse({
+        sessionId: reloadedSession.id,
+        topicTitle: reloadedSession.topic_title,
+        activeSpeakingSec: reloadedSession.active_speaking_sec,
+        overallScore: reloadedSession.overall_score,
+        dimensions: parsedDims.data,
+        coachingCards: reloadedCards.slice(0, 2).map((c) => ({
+          id: c.id,
+          focusArea: c.focus_area,
+          title: c.title,
+          originalText: c.original_text,
+          mistakeSummary: c.mistake_summary,
+          explanation: c.explanation,
+          improvedText: c.improved_text,
+          retried: c.retried,
+          retriedAt: c.retried_at,
+        })),
+      });
+      return NextResponse.json(existingPayload, { status: 200 });
+    }
+
+    // Recovery path: session transitioned earlier but card insert failed previously
+    if (reloadedCards.length > 0) {
+      return NextResponse.json(
+        { error: 'Feedback is already being finalized. Please refresh.' },
+        { status: 409 }
+      );
+    }
   }
 
   const { data: insertedCards, error: cardsError } = await supabase
@@ -386,6 +454,15 @@ export async function POST(request: Request) {
     .select('*');
 
   if (cardsError || !insertedCards || insertedCards.length === 0) {
+    console.error('[speaking-feedback-db-error]', {
+      route: '/api/speaking/feedback',
+      step: 'insert_coaching_cards',
+      code: cardsError?.code ?? 'EMPTY_INSERT',
+      message: (cardsError?.message ?? 'No coaching cards returned').slice(
+        0,
+        200
+      ),
+    });
     return NextResponse.json(
       { error: 'Could not save coaching cards. Please retry.' },
       { status: 500 }

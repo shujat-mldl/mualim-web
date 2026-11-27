@@ -77,7 +77,7 @@ export function LessonWorkspaceClient({
     initialProgress.milestoneAwarded
   );
 
-  const studioHref = `/speaking-studio?topic=${encodeURIComponent(lesson.title)}&lesson=${encodeURIComponent(lesson.id)}`;
+  const studioHref = `/speaking-studio?unit=${encodeURIComponent(unit.id)}&lesson=${encodeURIComponent(lesson.id)}&topic=${encodeURIComponent(lesson.title)}`;
 
   const triggerStep5MilestoneIfReady = useCallback(
     async (candidateSteps: number[]) => {
