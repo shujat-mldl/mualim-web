@@ -48,12 +48,22 @@ export async function POST(request: Request) {
     !isSupabaseServerConfigured() ||
     !process.env.SUPABASE_SERVICE_ROLE_KEY
   ) {
+    if (process.env.NODE_ENV === 'production') {
+      return NextResponse.json(
+        {
+          error:
+            'School verification service is not configured. Please contact your administrator.',
+        },
+        { status: 503 }
+      );
+    }
+
     const previewSchool = LOCAL_PREVIEW_SCHOOLS[schoolCode];
     if (!previewSchool) {
       return NextResponse.json(
         {
           error:
-            'School code not recognized. Use LHR-094 for local preview or configure Supabase credentials.',
+            'School code not recognized. Use LHR-094 for local development preview or configure Supabase credentials.',
         },
         { status: 404 }
       );

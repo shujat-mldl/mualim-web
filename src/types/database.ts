@@ -432,7 +432,16 @@ export interface Database {
       };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      award_fluency_xp: {
+        Args: {
+          p_user_id: string;
+          p_amount: number;
+          p_reason?: string;
+        };
+        Returns: number;
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };

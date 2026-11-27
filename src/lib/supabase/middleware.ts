@@ -22,9 +22,29 @@ function isStudentRoute(pathname: string): boolean {
 export async function updateSession(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const { pathname } = request.nextUrl;
 
   if (!url || !anonKey) {
-    // Allow local UI review before Supabase credentials are configured.
+    // Fail closed in production so unauthenticated users can never reach protected routes.
+    if (process.env.NODE_ENV === 'production') {
+      if (isStudentRoute(pathname) || pathname.startsWith('/api/')) {
+        return NextResponse.json(
+          {
+            error:
+              'Authentication service is not configured. Please contact your school lab administrator.',
+          },
+          { status: 503 }
+        );
+      }
+      if (pathname === '/') {
+        const loginUrl = request.nextUrl.clone();
+        loginUrl.pathname = '/login';
+        return NextResponse.redirect(loginUrl);
+      }
+      return NextResponse.next({ request });
+    }
+
+    // Local development preview bypass ONLY when NODE_ENV !== 'production'.
     return NextResponse.next({ request });
   }
 
@@ -50,8 +70,6 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const { pathname } = request.nextUrl;
 
   if (!user && isStudentRoute(pathname)) {
     const loginUrl = request.nextUrl.clone();

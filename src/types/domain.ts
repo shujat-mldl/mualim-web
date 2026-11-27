@@ -6,6 +6,10 @@ export type ProficiencyStage =
 
 export type LessonStatus = 'completed' | 'active' | 'upcoming';
 
+export type UnitUnlockStatus = 'completed' | 'active' | 'unlocked' | 'locked';
+
+export type WordCountStatus = 'below' | 'in_range' | 'above';
+
 export interface SchoolSummary {
   id: string;
   code: string;
@@ -30,6 +34,109 @@ export interface StudentShellProfile {
   listeningTodayMin: number;
   activeUnitId: string;
   sharedLabTimeoutSec: number;
+  urduSupport: boolean;
+}
+
+export interface VocabItem {
+  word: string;
+  ipa: string;
+  urdu: string;
+  ex: string;
+}
+
+export interface LessonModelExample {
+  sentence: string;
+  tip: string;
+}
+
+export interface GrammarQuestion {
+  id: string;
+  prompt: string;
+  opts: string[];
+  ans: string;
+}
+
+export interface LessonContent {
+  whatToDo: string;
+  whyMatters: string;
+  urduIntro: string;
+  conceptTitle: string;
+  conceptLead: string;
+  urduConcept: string;
+  badExample: string;
+  goodExample: string;
+  examples: LessonModelExample[];
+  speakPrompt: string;
+  speakStarter: string;
+  grammarQs: GrammarQuestion[];
+  writingPrompt: string;
+  writingPlaceholder: string;
+  writingSample: string;
+  rubricKeywords: string[];
+}
+
+export interface CurriculumLesson {
+  id: string;
+  unitId: string;
+  orderIndex: number;
+  title: string;
+  lessonType: 'standard' | 'roleplay' | 'checkpoint';
+  totalMin: number;
+  speakingMin: number;
+  content: LessonContent;
+}
+
+export interface CurriculumUnit {
+  id: string;
+  orderIndex: number;
+  stage: ProficiencyStage;
+  title: string;
+  focusSkills: string;
+  summary: string;
+  whyItMatters: string;
+  speakingTargetMin: number;
+  objectives: string[];
+  vocab: VocabItem[];
+  requiresCheckpoint: boolean;
+  lessons: CurriculumLesson[];
+}
+
+export interface ExtraPracticeContent {
+  grammarLead: string;
+  grammarQs: GrammarQuestion[];
+  writingPrompt: string;
+  writingPlaceholder: string;
+  writingSample: string;
+  keywords: string[];
+}
+
+export interface LessonProgressRecord {
+  lessonId: string;
+  completedSteps: number[];
+  warmupDone: boolean;
+  guidedSpeakingDone: boolean;
+  grammarAnswers: Record<string, string>;
+  grammarChecked: boolean;
+  grammarScore: number | null;
+  writingDraft: string;
+  writingEvaluated: boolean;
+  writingFeedback: string | null;
+  milestoneAwarded: boolean;
+}
+
+export interface VocabProgressItem {
+  unitId: string;
+  word: string;
+  practiced: boolean;
+  pronunciationVerified: boolean;
+}
+
+export interface ExtraWritingRecord {
+  unitId: string;
+  draftText: string;
+  wordCount: number;
+  feedbackText: string | null;
+  evaluated: boolean;
 }
 
 export interface RecommendedLessonSummary {
@@ -86,6 +193,29 @@ export interface DashboardViewModel {
   warmUpTopics: string[];
   competencies: CompetencyMetric[];
   weeklySpeaking: WeeklySpeakingPoint[];
+}
+
+export interface ProgressUnitSummary {
+  id: string;
+  orderIndex: number;
+  stage: ProficiencyStage;
+  title: string;
+  progressPct: number;
+  status: UnitUnlockStatus;
+}
+
+export interface ProgressViewModel {
+  student: StudentShellProfile;
+  overallProgressPct: number;
+  weeklySpeakingTotalMin: number;
+  completedUnitsCount: number;
+  totalUnitsCount: number;
+  checkpoint1Passed: boolean;
+  practicedVocabCount: number;
+  totalUnlockedVocabCount: number;
+  competencies: CompetencyMetric[];
+  weeklySpeaking: WeeklySpeakingPoint[];
+  unitSummaries: ProgressUnitSummary[];
 }
 
 export function getSpeakingRatioPct(

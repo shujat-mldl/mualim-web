@@ -1,4 +1,9 @@
-import { MilestonePlaceholder } from '@/components/ui/MilestonePlaceholder';
+import { notFound } from 'next/navigation';
+import { UnitOverviewClient } from '@/components/features/learning-path/UnitOverviewClient';
+import { getUnitProgressPct } from '@/lib/curriculum/progress-logic';
+import { getUnitById } from '@/lib/curriculum/queries';
+import { loadStudentShellProfile } from '@/lib/dashboard/loader';
+import { getStudentLessonProgressMap } from '@/lib/progress/queries';
 
 export default async function UnitOverviewPage({
   params,
@@ -7,11 +12,24 @@ export default async function UnitOverviewPage({
 }) {
   const { unitId } = await params;
 
+  const [unit, progressByLessonId, student] = await Promise.all([
+    getUnitById(unitId),
+    getStudentLessonProgressMap(),
+    loadStudentShellProfile(),
+  ]);
+
+  if (!unit) {
+    notFound();
+  }
+
+  const unitProgressPct = getUnitProgressPct(unit, progressByLessonId);
+
   return (
-    <MilestonePlaceholder
-      title={`Current Unit (${unitId.toUpperCase()})`}
-      milestone="Next Milestone"
-      description="Unit overview with dynamic lesson statuses, Speaking Checkpoint banner, learning objectives, and key words preview will be implemented right after Milestone 1 review."
+    <UnitOverviewClient
+      unit={unit}
+      progressByLessonId={progressByLessonId}
+      unitProgressPct={unitProgressPct}
+      initialUrduSupport={student.urduSupport}
     />
   );
 }
