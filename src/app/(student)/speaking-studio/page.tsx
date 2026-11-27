@@ -1,11 +1,17 @@
-import { MilestonePlaceholder } from '@/components/ui/MilestonePlaceholder';
+import { SpeakingStudioClient } from '@/components/features/speaking/SpeakingStudioClient';
+import { loadSpeakingStudioContext } from '@/lib/speaking/loader';
 
-export default function SpeakingStudioPage() {
-  return (
-    <MilestonePlaceholder
-      title="AI Speaking Studio"
-      milestone="Next Milestone"
-      description="The 3-zone Groq-powered Speaking Studio (Whisper STT, Llama conversational coach, Mic & Audio check modal, Click/Hold-to-Speak modes, and live transcript) will be built in the next milestone. Notice the sidebar auto-collapsed to the 64px icon rail."
-    />
-  );
+export default async function SpeakingStudioPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    unit?: string | string[];
+    lesson?: string | string[];
+    topic?: string | string[];
+  }>;
+}) {
+  const params = await searchParams;
+  const context = await loadSpeakingStudioContext(params);
+
+  return <SpeakingStudioClient context={context} />;
 }

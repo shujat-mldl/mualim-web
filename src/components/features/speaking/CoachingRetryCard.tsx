@@ -1,0 +1,626 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Check,
+  Loader2,
+  Mic,
+  RefreshCw,
+  Square,
+  Volume2,
+  X,
+} from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
+import {
+  createAudioRecorder,
+  mapAudioError,
+  type AudioRecorderController,
+  type RecordedAudioResult,
+} from '@/lib/audio/recorder';
+import type { PersistedCoachingCard } from '@/lib/groq/schemas';
+import { speakEnglishText } from '@/lib/speech/tts';
+import type { MicModeDb } from '@/types/database';
+
+interface CoachingRetryCardProps {
+  sessionId: string;
+  card: PersistedCoachingCard;
+  micMode: MicModeDb;
+  isAnotherCardRecording: boolean;
+  onRecordingStateChange: (recording: boolean) => void;
+  onMastered: (result: {
+    cardId: string;
+    xpAwarded: number;
+    allRetriesMastered: boolean;
+    newTotalXp?: number;
+  }) => void;
+}
+
+type CardRetryState = 'idle' | 'recording' | 'processing' | 'upload_error';
+
+const EMPTY_BARS = new Array<number>(16).fill(0);
+
+export function CoachingRetryCard({
+  sessionId,
+  card,
+  micMode,
+  isAnotherCardRecording,
+  onRecordingStateChange,
+  onMastered,
+}: CoachingRetryCardProps) {
+  const { showToast } = useToast();
+  const [retryState, setRetryState] = useState<CardRetryState>('idle');
+  const [meterBars, setMeterBars] = useState<number[]>(EMPTY_BARS);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [hasRecoverableBlob, setHasRecoverableBlob] = useState(false);
+  const [lastRetryTranscript, setLastRetryTranscript] = useState<string | null>(
+    null
+  );
+
+  const recorderRef = useRef<AudioRecorderController | null>(null);
+  const holdStartMsRef = useRef<number>(0);
+
+  const getRecorder = useCallback((): AudioRecorderController => {
+    if (!recorderRef.current) {
+      recorderRef.current = createAudioRecorder();
+    }
+    return recorderRef.current;
+  }, []);
+
+  // Deterministic mic hardware cleanup on unmount
+  useEffect(() => {
+    return () => {
+      recorderRef.current?.cancel();
+      recorderRef.current?.clearLastBlob();
+    };
+  }, []);
+
+  function handleHearModel() {
+    const ok = speakEnglishText(card.improvedText, 0.92);
+    if (!ok) {
+      showToast(
+        'Audio playback is unavailable in this browser — read the recommended sentence aloud.',
+        'warn'
+      );
+    }
+  }
+
+  const uploadAndSubmitRetry = useCallback(
+    async (recording: RecordedAudioResult) => {
+      setRetryState('processing');
+      setErrorMsg(null);
+      setNotice(null);
+
+      try {
+        const extension = recording.mimeType.includes('mp4')
+          ? 'm4a'
+          : recording.mimeType.includes('ogg')
+            ? 'ogg'
+            : 'webm';
+        const file = new File([recording.blob], `retry-${card.id}.${extension}`, {
+          type: recording.mimeType || 'audio/webm',
+        });
+
+        const formData = new FormData();
+        formData.append('audio', file);
+        formData.append(
+          'clientDurationSec',
+          String(Math.max(1, recording.durationSec))
+        );
+
+        const transcribeRes = await fetch('/api/speaking/transcribe', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const transcribeData = (await transcribeRes.json()) as
+          | {
+              error?: string;
+              transcript?: string;
+              verifiedDurationSec?: number;
+            }
+          | undefined;
+
+        if (!transcribeRes.ok) {
+          setErrorMsg(
+            transcribeData?.error ??
+              'Upload failed on school Wi-Fi. Your retry audio is saved — click Retry Upload.'
+          );
+          setRetryState('upload_error');
+          return;
+        }
+
+        const transcript = (transcribeData?.transcript ?? '').trim();
+        const verifiedDurationSec = transcribeData?.verifiedDurationSec ?? 0;
+
+        if (!transcript || verifiedDurationSec <= 0) {
+          recorderRef.current?.clearLastBlob();
+          setHasRecoverableBlob(false);
+          setNotice(
+            "We didn't catch clear speech — check your headset mic and try saying the sentence aloud again."
+          );
+          setRetryState('idle');
+          return;
+        }
+
+        const retryRes = await fetch('/api/speaking/retry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionId,
+            cardId: card.id,
+            retryTranscript: transcript,
+          }),
+        });
+
+        const retryData = (await retryRes.json()) as
+          | {
+              error?: string;
+              cardId?: string;
+              retried?: boolean;
+              xpAwarded?: number;
+              allRetriesMastered?: boolean;
+              newTotalXp?: number;
+            }
+          | undefined;
+
+        if (!retryRes.ok || !retryData?.retried) {
+          setErrorMsg(
+            retryData?.error ??
+              'Could not save your retry right now. Click Retry Upload to try again.'
+          );
+          setRetryState('upload_error');
+          return;
+        }
+
+        recorderRef.current?.clearLastBlob();
+        setHasRecoverableBlob(false);
+        setLastRetryTranscript(transcript);
+        setRetryState('idle');
+
+        const xp = retryData.xpAwarded ?? 0;
+        onMastered({
+          cardId: card.id,
+          xpAwarded: xp,
+          allRetriesMastered: Boolean(retryData.allRetriesMastered),
+          newTotalXp: retryData.newTotalXp,
+        });
+
+        showToast(
+          xp > 0
+            ? `Great retry! Mastered (+${xp} Fluency XP)`
+            : 'Great retry practice!',
+          'success'
+        );
+      } catch {
+        setErrorMsg(
+          'School Wi-Fi dropped during upload. Your recording is still preserved — click Retry Upload.'
+        );
+        setRetryState('upload_error');
+      }
+    },
+    [card.id, onMastered, sessionId, showToast]
+  );
+
+  const handleStartRecording = useCallback(async () => {
+    if (isAnotherCardRecording || retryState === 'processing') return;
+
+    setErrorMsg(null);
+    setNotice(null);
+    setMeterBars(EMPTY_BARS);
+
+    try {
+      const recorder = getRecorder();
+      await recorder.start({
+        onLevels: (frame) => setMeterBars(frame.bars),
+      });
+      holdStartMsRef.current = Date.now();
+      setRetryState('recording');
+      onRecordingStateChange(true);
+    } catch (error) {
+      recorderRef.current?.cancel();
+      setMeterBars(EMPTY_BARS);
+      onRecordingStateChange(false);
+      setErrorMsg(mapAudioError(error));
+      setRetryState('upload_error');
+    }
+  }, [getRecorder, isAnotherCardRecording, onRecordingStateChange, retryState]);
+
+  const handleStopRecording = useCallback(
+    async (enforceHoldMinimum: boolean) => {
+      const recorder = recorderRef.current;
+      if (!recorder || !recorder.isRecording()) return;
+
+      const heldMs = holdStartMsRef.current
+        ? Date.now() - holdStartMsRef.current
+        : 0;
+      holdStartMsRef.current = 0;
+      setMeterBars(EMPTY_BARS);
+      onRecordingStateChange(false);
+
+      if (enforceHoldMinimum && heldMs < 2000) {
+        recorder.cancel();
+        setRetryState('idle');
+        showToast(
+          'Hold the button for at least 2 seconds while speaking the full sentence.',
+          'warn'
+        );
+        return;
+      }
+
+      try {
+        const result = await recorder.stop();
+        setHasRecoverableBlob(true);
+        await uploadAndSubmitRetry(result);
+      } catch (error) {
+        recorderRef.current?.cancel();
+        setErrorMsg(mapAudioError(error));
+        setRetryState('upload_error');
+      }
+    },
+    [onRecordingStateChange, showToast, uploadAndSubmitRetry]
+  );
+
+  function handleCancelRecording() {
+    recorderRef.current?.cancel();
+    setMeterBars(EMPTY_BARS);
+    onRecordingStateChange(false);
+    setRetryState('idle');
+  }
+
+  function handleRetryUpload() {
+    const lastBlob = recorderRef.current?.getLastBlob();
+    if (lastBlob) {
+      void uploadAndSubmitRetry(lastBlob);
+      return;
+    }
+    setErrorMsg(null);
+    setRetryState('idle');
+  }
+
+  const isRecording = retryState === 'recording';
+  const isProcessing = retryState === 'processing';
+  const disabled = isAnotherCardRecording || isProcessing;
+
+  return (
+    <article className={`coaching-card ${card.retried ? 'mastered' : ''}`}>
+      {/* Step 1: Focus Area & Title */}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          gap: '10px',
+          flexWrap: 'wrap',
+        }}
+      >
+        <div>
+          <span
+            className={`badge ${card.retried ? 'badge-emerald' : 'badge-amber'}`}
+          >
+            {card.focusArea}
+          </span>
+          <h3 style={{ fontSize: '15.5px', fontWeight: 700, marginTop: '6px' }}>
+            {card.title}
+          </h3>
+        </div>
+
+        {card.retried ? (
+          <span className="badge badge-emerald">
+            <Check size={13} aria-hidden="true" />
+            <span>Mastered</span>
+          </span>
+        ) : null}
+      </div>
+
+      {/* Steps 2 & 3: What You Said & Try Saying It Like This */}
+      <div className="coaching-steps-flow">
+        <div
+          className="coaching-step-box original full-span"
+          aria-label="What you said during your session"
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '8px',
+              marginBottom: '4px',
+            }}
+          >
+            <div className="coaching-step-label" style={{ margin: 0 }}>
+              1. What You Said
+            </div>
+            <span className="badge badge-amber" style={{ fontSize: '10.5px' }}>
+              Area to Polish
+            </span>
+          </div>
+          <div style={{ fontSize: '14px', color: 'var(--ink-900)' }}>
+            <span className="sr-only">Original spoken phrase: </span>
+            &ldquo;{card.originalText}&rdquo;
+          </div>
+          <div
+            style={{
+              fontSize: '12.5px',
+              color: 'var(--ink-700)',
+              marginTop: '6px',
+            }}
+          >
+            <strong>What to notice:</strong> {card.mistakeSummary}
+          </div>
+        </div>
+
+        <div
+          className="coaching-step-box improved full-span"
+          aria-label="Recommended improved phrasing"
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '8px',
+              marginBottom: '6px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <div className="coaching-step-label" style={{ margin: 0 }}>
+              2. Try Saying It Like This
+            </div>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{ padding: '3px 9px', fontSize: '11.5px' }}
+              onClick={handleHearModel}
+            >
+              <Volume2 size={13} aria-hidden="true" />
+              <span>Hear Model</span>
+            </button>
+          </div>
+          <div
+            style={{
+              fontSize: '14.5px',
+              fontWeight: 600,
+              color: 'var(--emerald-700)',
+            }}
+          >
+            <span className="sr-only">Recommended phrasing: </span>
+            &ldquo;{card.improvedText}&rdquo;
+          </div>
+          <div
+            style={{
+              fontSize: '12.5px',
+              color: 'var(--ink-700)',
+              marginTop: '6px',
+            }}
+          >
+            <strong>Why it helps:</strong> {card.explanation}
+          </div>
+        </div>
+      </div>
+
+      {/* Step 4: Active Recording Pulse + Live 16-Segment Cobalt Meter */}
+      {isRecording ? (
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '8px',
+            marginBottom: '10px',
+          }}
+        >
+          <div className="retry-pulse-bar" role="status" aria-live="polite">
+            <span
+              className="live-dot"
+              style={{ marginTop: 0 }}
+              aria-hidden="true"
+            />
+            <span>
+              Listening to your improved sentence…{' '}
+              {micMode === 'hold'
+                ? 'release when finished.'
+                : 'click Stop when finished.'}
+            </span>
+          </div>
+
+          <div
+            className="studio-meter-track"
+            role="meter"
+            aria-label="Retry microphone input level"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(
+              (meterBars.reduce((s, v) => s + v, 0) /
+                Math.max(1, meterBars.length)) *
+                100
+            )}
+          >
+            {meterBars.map((level, idx) => {
+              const lit = level > 0.08;
+              const scaleY = lit ? Math.max(0.25, Math.min(1, level)) : 0.22;
+              return (
+                <div
+                  key={idx}
+                  className={`studio-meter-seg ${lit ? 'recording-lit' : ''}`}
+                  style={{ transform: `scaleY(${scaleY.toFixed(2)})` }}
+                />
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      {notice ? (
+        <div
+          role="status"
+          style={{
+            padding: '8px 12px',
+            borderRadius: '9px',
+            background: 'var(--amber-50)',
+            border: '1px solid var(--amber-200)',
+            color: 'var(--amber-700)',
+            fontSize: '12.5px',
+            marginBottom: '10px',
+          }}
+        >
+          {notice}
+        </div>
+      ) : null}
+
+      {retryState === 'upload_error' && errorMsg ? (
+        <div
+          role="alert"
+          style={{
+            padding: '9px 12px',
+            borderRadius: '9px',
+            background: 'var(--crimson-50)',
+            border: '1px solid var(--crimson-200)',
+            color: 'var(--crimson-700)',
+            fontSize: '12.5px',
+            marginBottom: '10px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '10px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span>{errorMsg}</span>
+          {hasRecoverableBlob ? (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={handleRetryUpload}
+            >
+              <RefreshCw size={13} aria-hidden="true" />
+              <span>Retry Upload</span>
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
+      {lastRetryTranscript ? (
+        <div
+          style={{
+            padding: '8px 12px',
+            borderRadius: '9px',
+            background: 'var(--emerald-50)',
+            border: '1px solid var(--emerald-100)',
+            color: 'var(--emerald-700)',
+            fontSize: '12.5px',
+            marginBottom: '10px',
+          }}
+        >
+          <strong>Your retry:</strong> &ldquo;{lastRetryTranscript}&rdquo;
+        </div>
+      ) : null}
+
+      {/* Say It Aloud Retry Action Bar */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+          flexWrap: 'wrap',
+          paddingTop: '10px',
+          borderTop: '1px solid var(--border-subtle)',
+          marginTop: '6px',
+        }}
+      >
+        <div style={{ fontSize: '12.5px', color: 'var(--ink-500)' }}>
+          {card.retried
+            ? 'Mastered! You can practice saying it again anytime.'
+            : 'Speak the recommended phrasing aloud to earn +35 Fluency XP.'}
+        </div>
+
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {isRecording ? (
+            <>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={handleCancelRecording}
+              >
+                <X size={14} aria-hidden="true" />
+                <span>Cancel</span>
+              </button>
+              {micMode === 'click' ? (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{
+                    background: 'var(--cobalt-600)',
+                    color: '#FFFFFF',
+                  }}
+                  onClick={() => void handleStopRecording(false)}
+                >
+                  <Square size={14} aria-hidden="true" />
+                  <span>Stop &amp; Check</span>
+                </button>
+              ) : null}
+            </>
+          ) : micMode === 'hold' ? (
+            <button
+              type="button"
+              className={`btn btn-sm ${card.retried ? 'btn-secondary' : ''}`}
+              style={
+                card.retried
+                  ? undefined
+                  : { background: 'var(--emerald-600)', color: '#FFFFFF' }
+              }
+              disabled={disabled}
+              onPointerDown={(event) => {
+                if (disabled) return;
+                event.currentTarget.setPointerCapture(event.pointerId);
+                void handleStartRecording();
+              }}
+              onPointerUp={() => void handleStopRecording(true)}
+              onPointerCancel={() => void handleStopRecording(true)}
+            >
+              {isProcessing ? (
+                <>
+                  <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                  <span>Checking…</span>
+                </>
+              ) : (
+                <>
+                  <Mic size={14} aria-hidden="true" />
+                  <span>
+                    {card.retried ? 'Hold to Say Again' : 'Hold to Say Aloud'}
+                  </span>
+                </>
+              )}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={`btn btn-sm ${card.retried ? 'btn-secondary' : ''}`}
+              style={
+                card.retried
+                  ? undefined
+                  : { background: 'var(--emerald-600)', color: '#FFFFFF' }
+              }
+              disabled={disabled}
+              onClick={() => void handleStartRecording()}
+            >
+              {isProcessing ? (
+                <>
+                  <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                  <span>Checking…</span>
+                </>
+              ) : (
+                <>
+                  <Mic size={14} aria-hidden="true" />
+                  <span>
+                    {card.retried ? 'Say It Again' : 'Try Saying It Again'}
+                  </span>
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -15,8 +15,14 @@ import {
 } from '../src/lib/groq/schemas.ts';
 import {
   buildOpeningCoachMessage,
+  canTriggerSpacebarShortcut,
   computeVerifiedSpeechSec,
+  formatDurationMMSS,
+  getRubricBand,
   MAX_AUDIO_UPLOAD_BYTES,
+  MAX_SINGLE_TURN_SEC,
+  parseSpeakingQueryParams,
+  resolveRetryRecoveryStrategy,
   validateAudioUpload,
 } from '../src/lib/speaking/helpers.ts';
 
@@ -262,5 +268,148 @@ describe('Milestone 3A Speaking API Zod Schemas', () => {
       }).success,
       true
     );
+  });
+
+  it('enforces tightened per-turn durationSec <= 120 boundary', () => {
+    assert.equal(MAX_SINGLE_TURN_SEC, 120);
+
+    const base = {
+      sessionId: validSessionId,
+      topicTitle: 'Lahore Fort',
+      stage: 'intermediate' as const,
+      recentTurns: [],
+      studentTranscript: 'Last winter we visited Lahore Fort.',
+    };
+
+    assert.equal(
+      speakingTurnRequestSchema.safeParse({ ...base, durationSec: 2 }).success,
+      true
+    );
+    assert.equal(
+      speakingTurnRequestSchema.safeParse({ ...base, durationSec: 120 })
+        .success,
+      true
+    );
+    assert.equal(
+      speakingTurnRequestSchema.safeParse({ ...base, durationSec: 121 })
+        .success,
+      false
+    );
+    assert.equal(
+      speakingTurnRequestSchema.safeParse({ ...base, durationSec: 1 }).success,
+      false
+    );
+  });
+});
+
+describe('Milestone 3B Speaking Studio & Feedback UI Helpers', () => {
+  it('canTriggerSpacebarShortcut enforces opt-in, focus guards, modal lock, repeat suppression, and valid states', () => {
+    const allowedBase = {
+      spaceShortcutEnabled: true,
+      modalOpen: false,
+      activeTagName: 'BODY',
+      isContentEditable: false,
+      isRepeat: false,
+      studioState: 'idle' as const,
+    };
+
+    assert.equal(canTriggerSpacebarShortcut(allowedBase), true);
+    assert.equal(
+      canTriggerSpacebarShortcut({ ...allowedBase, studioState: 'recording' }),
+      true
+    );
+    assert.equal(
+      canTriggerSpacebarShortcut({ ...allowedBase, spaceShortcutEnabled: false }),
+      false
+    );
+    assert.equal(
+      canTriggerSpacebarShortcut({ ...allowedBase, modalOpen: true }),
+      false
+    );
+    assert.equal(
+      canTriggerSpacebarShortcut({ ...allowedBase, isRepeat: true }),
+      false
+    );
+    assert.equal(
+      canTriggerSpacebarShortcut({ ...allowedBase, activeTagName: 'INPUT' }),
+      false
+    );
+    assert.equal(
+      canTriggerSpacebarShortcut({ ...allowedBase, activeTagName: 'BUTTON' }),
+      false
+    );
+    assert.equal(
+      canTriggerSpacebarShortcut({ ...allowedBase, isContentEditable: true }),
+      false
+    );
+    assert.equal(
+      canTriggerSpacebarShortcut({
+        ...allowedBase,
+        studioState: 'transcribing',
+      }),
+      false
+    );
+    assert.equal(
+      canTriggerSpacebarShortcut({ ...allowedBase, studioState: 'thinking' }),
+      false
+    );
+  });
+
+  it('parseSpeakingQueryParams normalizes unit, lesson, and topic query params', () => {
+    assert.deepEqual(
+      parseSpeakingQueryParams({
+        unit: ' u4 ',
+        lesson: ['u4-l2', 'ignored'],
+        topic: 'Telling a Story About Lahore Fort',
+      }),
+      {
+        unitId: 'u4',
+        lessonId: 'u4-l2',
+        topic: 'Telling a Story About Lahore Fort',
+      }
+    );
+
+    assert.deepEqual(parseSpeakingQueryParams({ unit: '  ', topic: '' }), {
+      unitId: null,
+      lessonId: null,
+      topic: null,
+    });
+  });
+
+  it('resolveRetryRecoveryStrategy prioritizes preserved transcript over preserved blob', () => {
+    assert.equal(
+      resolveRetryRecoveryStrategy({
+        pendingTranscript: 'Yesterday I visited Lahore Fort.',
+        hasLastBlob: true,
+      }),
+      'retry_turn'
+    );
+    assert.equal(
+      resolveRetryRecoveryStrategy({
+        pendingTranscript: null,
+        hasLastBlob: true,
+      }),
+      'retry_upload'
+    );
+    assert.equal(
+      resolveRetryRecoveryStrategy({
+        pendingTranscript: '   ',
+        hasLastBlob: false,
+      }),
+      'none'
+    );
+  });
+
+  it('getRubricBand and formatDurationMMSS compute bands and timers accurately', () => {
+    assert.equal(getRubricBand(80).label, 'Strong');
+    assert.equal(getRubricBand(94).label, 'Strong');
+    assert.equal(getRubricBand(79).label, 'Developing');
+    assert.equal(getRubricBand(65).label, 'Developing');
+    assert.equal(getRubricBand(64).label, 'Focus Area');
+    assert.equal(getRubricBand(0).label, 'Focus Area');
+
+    assert.equal(formatDurationMMSS(0), '00:00');
+    assert.equal(formatDurationMMSS(65), '01:05');
+    assert.equal(formatDurationMMSS(-5), '00:00');
   });
 });

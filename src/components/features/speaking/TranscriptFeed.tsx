@@ -1,0 +1,177 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { Loader2, Sparkles, Volume2 } from 'lucide-react';
+import type { StudioMachineState } from '@/lib/speaking/helpers';
+
+export interface StudioTranscriptMessage {
+  id: string;
+  speaker: 'ai' | 'student';
+  transcript: string;
+  inlineTip?: string | null;
+  durationSec?: number;
+  xpAwarded?: number;
+}
+
+interface TranscriptFeedProps {
+  messages: StudioTranscriptMessage[];
+  studentFirstName: string;
+  studioState: StudioMachineState;
+  speechNotice: string | null;
+  onReplayCoach: (text: string) => void;
+}
+
+export function TranscriptFeed({
+  messages,
+  studentFirstName,
+  studioState,
+  speechNotice,
+  onReplayCoach,
+}: TranscriptFeedProps) {
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [messages.length, studioState, speechNotice]);
+
+  return (
+    <div
+      className="transcript-scroll-area"
+      role="log"
+      aria-live="polite"
+      aria-relevant="additions text"
+      aria-label="Speaking Conversation Transcript"
+    >
+      {studioState === 'initializing' && messages.length === 0 ? (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            color: 'var(--ink-500)',
+            fontSize: '13.5px',
+            padding: '12px',
+          }}
+        >
+          <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+          <span>Starting your speaking session with Mualim Coach…</span>
+        </div>
+      ) : null}
+
+      {messages.map((msg) => (
+        <div key={msg.id} className={`msg-bubble ${msg.speaker}`}>
+          <div className="msg-meta">
+            <span>
+              {msg.speaker === 'ai'
+                ? 'Mualim AI Coach'
+                : `${studentFirstName} (You)`}
+            </span>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              {msg.speaker === 'student' &&
+              typeof msg.durationSec === 'number' &&
+              msg.durationSec > 0 ? (
+                <span className="badge badge-neutral mono">
+                  {msg.durationSec}s
+                </span>
+              ) : null}
+
+              {msg.speaker === 'student' &&
+              typeof msg.xpAwarded === 'number' &&
+              msg.xpAwarded > 0 ? (
+                <span className="badge badge-emerald">
+                  <Sparkles size={11} aria-hidden="true" />
+                  <span>+{msg.xpAwarded} XP</span>
+                </span>
+              ) : null}
+
+              {msg.speaker === 'ai' ? (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  style={{ padding: '2px 7px', fontSize: '11.5px' }}
+                  aria-label="Listen to coach reply again"
+                  onClick={() => onReplayCoach(msg.transcript)}
+                >
+                  <Volume2 size={13} aria-hidden="true" />
+                  <span>Listen</span>
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          <div style={{ color: 'var(--ink-900)' }}>{msg.transcript}</div>
+
+          {msg.speaker === 'ai' && msg.inlineTip ? (
+            <div className="inline-tip-callout">
+              <strong>Coach Tip:</strong> {msg.inlineTip}
+            </div>
+          ) : null}
+        </div>
+      ))}
+
+      {speechNotice ? (
+        <div
+          role="status"
+          style={{
+            alignSelf: 'center',
+            maxWidth: '520px',
+            padding: '10px 14px',
+            borderRadius: '10px',
+            background: 'var(--amber-50)',
+            border: '1px solid var(--amber-200)',
+            color: 'var(--amber-700)',
+            fontSize: '13px',
+            fontWeight: 500,
+          }}
+        >
+          {speechNotice}
+        </div>
+      ) : null}
+
+      {studioState === 'transcribing' ? (
+        <div
+          style={{
+            alignSelf: 'flex-end',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '8px 12px',
+            borderRadius: '10px',
+            background: 'var(--surface-muted)',
+            border: '1px solid var(--border-subtle)',
+            color: 'var(--ink-500)',
+            fontSize: '12.5px',
+            fontWeight: 600,
+          }}
+        >
+          <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+          <span>Transcribing your speech…</span>
+        </div>
+      ) : null}
+
+      {studioState === 'thinking' ? (
+        <div
+          style={{
+            alignSelf: 'flex-start',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '8px 12px',
+            borderRadius: '10px',
+            background: 'var(--teal-50)',
+            border: '1px solid var(--teal-100)',
+            color: 'var(--teal-700)',
+            fontSize: '12.5px',
+            fontWeight: 600,
+          }}
+        >
+          <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+          <span>Mualim Coach is preparing a reply…</span>
+        </div>
+      ) : null}
+
+      <div ref={bottomRef} />
+    </div>
+  );
+}

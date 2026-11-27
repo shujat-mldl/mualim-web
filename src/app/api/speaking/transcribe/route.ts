@@ -3,6 +3,7 @@ import {
   getGroqClient,
   GROQ_MODELS,
   GROQ_TIMEOUTS_MS,
+  logSanitizedGroqError,
   withGroqResilience,
 } from '@/lib/groq/client';
 import {
@@ -74,7 +75,7 @@ export async function POST(request: Request) {
   if (typeof rawClientDuration === 'string' && rawClientDuration.trim()) {
     const parsedNum = Number(rawClientDuration);
     if (Number.isFinite(parsedNum) && parsedNum > 0) {
-      clientDurationSec = Math.min(300, Math.round(parsedNum));
+      clientDurationSec = Math.min(120, Math.round(parsedNum));
     }
   }
 
@@ -146,7 +147,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(payload, { status: 200 });
-  } catch {
+  } catch (error) {
+    logSanitizedGroqError('/api/speaking/transcribe', error);
     return NextResponse.json(
       {
         error:

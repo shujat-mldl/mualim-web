@@ -59,6 +59,16 @@ const updateUrduSupportSchema = z.object({
   enabled: z.boolean(),
 });
 
+const updateSpeakingPreferencesSchema = z
+  .object({
+    micMode: z.enum(['click', 'hold']).optional(),
+    spaceShortcut: z.boolean().optional(),
+  })
+  .refine(
+    (data) => data.micMode !== undefined || data.spaceShortcut !== undefined,
+    { message: 'Provide micMode or spaceShortcut to update.' }
+  );
+
 export interface RecordLessonStepResult {
   ok: boolean;
   error?: string;
@@ -774,4 +784,51 @@ export async function updateUrduSupportAction(
   }
 
   return { ok: true, enabled: parsed.data.enabled };
+}
+
+export async function updateSpeakingPreferencesAction(
+  input: z.input<typeof updateSpeakingPreferencesSchema>
+): Promise<{ ok: boolean; error?: string }> {
+  const parsed = updateSpeakingPreferencesSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ?? 'Invalid speaking preferences.',
+    };
+  }
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to save speaking preferences.',
+    };
+  }
+
+  if (auth.mode === 'dev_preview') {
+    return { ok: true };
+  }
+
+  const updates: { mic_mode?: 'click' | 'hold'; space_shortcut?: boolean } = {};
+  if (parsed.data.micMode !== undefined) {
+    updates.mic_mode = parsed.data.micMode;
+  }
+  if (parsed.data.spaceShortcut !== undefined) {
+    updates.space_shortcut = parsed.data.spaceShortcut;
+  }
+
+  const { error } = await auth.supabase
+    .from('profiles')
+    .update(updates)
+    .eq('id', auth.user.id);
+
+  if (error) {
+    return {
+      ok: false,
+      error: 'Could not save speaking preferences right now.',
+    };
+  }
+
+  return { ok: true };
 }

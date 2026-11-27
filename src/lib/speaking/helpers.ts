@@ -14,7 +14,7 @@ const ALLOWED_AUDIO_MIME_PREFIXES = [
 ] as const;
 
 const NOISE_PROBABILITY_THRESHOLD = 0.8;
-const MAX_SINGLE_TURN_SEC = 300;
+export const MAX_SINGLE_TURN_SEC = 120;
 
 export interface WhisperSegment {
   start: number;
@@ -202,4 +202,133 @@ export function buildOpeningCoachMessage(
       'Wrap up with a short, confident closing sentence.',
     ],
   };
+}
+
+// ============================================================================
+// Pure UI State-Machine & Formatting Helpers (Shared & Unit-Tested)
+// ============================================================================
+
+export type StudioMachineState =
+  | 'initializing'
+  | 'idle'
+  | 'recording'
+  | 'transcribing'
+  | 'thinking'
+  | 'upload_error'
+  | 'generating_feedback';
+
+export function formatDurationMMSS(totalSeconds: number): string {
+  const safe = Number.isFinite(totalSeconds)
+    ? Math.max(0, Math.floor(totalSeconds))
+    : 0;
+  const minutes = Math.floor(safe / 60);
+  const seconds = safe % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+export interface SpacebarShortcutCheckInput {
+  spaceShortcutEnabled: boolean;
+  modalOpen: boolean;
+  activeTagName: string;
+  isContentEditable: boolean;
+  isRepeat: boolean;
+  studioState: StudioMachineState;
+}
+
+const INTERACTIVE_TAG_NAMES = new Set([
+  'INPUT',
+  'TEXTAREA',
+  'SELECT',
+  'BUTTON',
+  'A',
+]);
+
+/**
+ * Determines whether a Spacebar keydown event may toggle/start microphone
+ * recording in Speaking Studio.
+ */
+export function canTriggerSpacebarShortcut(
+  input: SpacebarShortcutCheckInput
+): boolean {
+  if (!input.spaceShortcutEnabled) return false;
+  if (input.modalOpen) return false;
+  if (input.isRepeat) return false;
+  if (input.isContentEditable) return false;
+  if (INTERACTIVE_TAG_NAMES.has(input.activeTagName.toUpperCase())) {
+    return false;
+  }
+  return input.studioState === 'idle' || input.studioState === 'recording';
+}
+
+export interface ParsedSpeakingQueryParams {
+  unitId: string | null;
+  lessonId: string | null;
+  topic: string | null;
+}
+
+function firstParam(raw: string | string[] | undefined): string | null {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+}
+
+export function parseSpeakingQueryParams(searchParams: {
+  unit?: string | string[];
+  lesson?: string | string[];
+  topic?: string | string[];
+}): ParsedSpeakingQueryParams {
+  return {
+    unitId: firstParam(searchParams.unit)?.slice(0, 32) ?? null,
+    lessonId: firstParam(searchParams.lesson)?.slice(0, 32) ?? null,
+    topic: firstParam(searchParams.topic)?.slice(0, 160) ?? null,
+  };
+}
+
+export type RubricBandLabel = 'Strong' | 'Developing' | 'Focus Area';
+
+export interface RubricBandMeta {
+  label: RubricBandLabel;
+  badgeClass: 'badge-emerald' | 'badge-teal' | 'badge-amber';
+  barClass: 'emerald' | '' | 'amber';
+}
+
+export function getRubricBand(score: number): RubricBandMeta {
+  if (score >= 80) {
+    return {
+      label: 'Strong',
+      badgeClass: 'badge-emerald',
+      barClass: 'emerald',
+    };
+  }
+  if (score >= 65) {
+    return {
+      label: 'Developing',
+      badgeClass: 'badge-teal',
+      barClass: '',
+    };
+  }
+  return {
+    label: 'Focus Area',
+    badgeClass: 'badge-amber',
+    barClass: 'amber',
+  };
+}
+
+export type RetryRecoveryStrategy = 'retry_turn' | 'retry_upload' | 'none';
+
+/**
+ * Decides which resilient recovery action is available after a network/API
+ * error so students never lose their spoken audio or verified transcript.
+ */
+export function resolveRetryRecoveryStrategy(input: {
+  pendingTranscript: string | null;
+  hasLastBlob: boolean;
+}): RetryRecoveryStrategy {
+  if (input.pendingTranscript && input.pendingTranscript.trim().length > 0) {
+    return 'retry_turn';
+  }
+  if (input.hasLastBlob) {
+    return 'retry_upload';
+  }
+  return 'none';
 }

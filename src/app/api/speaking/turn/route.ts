@@ -3,6 +3,7 @@ import {
   getGroqClient,
   GROQ_MODELS,
   GROQ_TIMEOUTS_MS,
+  logSanitizedGroqError,
   withGroqResilience,
 } from '@/lib/groq/client';
 import { buildSpeakingCoachSystemPrompt } from '@/lib/groq/prompts';
@@ -160,6 +161,8 @@ export async function POST(request: Request) {
     if (!devSession) {
       devSession = {
         id: sessionId,
+        unitId: null,
+        lessonId: null,
         topicTitle,
         activeSpeakingSec: 0,
         status: 'in_progress',
@@ -248,7 +251,8 @@ export async function POST(request: Request) {
             studentTranscript,
             completedStudentTurns
           );
-    } catch {
+    } catch (error) {
+      logSanitizedGroqError('/api/speaking/turn', error);
       return NextResponse.json(
         {
           error:

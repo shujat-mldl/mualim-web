@@ -109,6 +109,8 @@ export async function awardSpeakingXp(
  */
 export interface DevPreviewSpeakingSession {
   id: string;
+  unitId: string | null;
+  lessonId: string | null;
   topicTitle: string;
   activeSpeakingSec: number;
   status: 'in_progress' | 'completed';
