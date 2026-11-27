@@ -1,11 +1,51 @@
-import { MilestonePlaceholder } from '@/components/ui/MilestonePlaceholder';
+import { LearningPathClient } from '@/components/features/learning-path/LearningPathClient';
+import {
+  deriveStudentStage,
+  deriveUnitStatuses,
+} from '@/lib/curriculum/progress-logic';
+import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
+import { getStudentLessonProgressMap } from '@/lib/progress/queries';
+import type { ProficiencyStage } from '@/types/domain';
 
-export default function LearningPathPage() {
+type StageFilter = 'All' | ProficiencyStage;
+
+function parseStageParam(raw: string | string[] | undefined): StageFilter {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  if (
+    value === 'Foundation' ||
+    value === 'Developing' ||
+    value === 'Intermediate' ||
+    value === 'Advanced'
+  ) {
+    return value;
+  }
+  return 'All';
+}
+
+export default async function LearningPathPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ stage?: string | string[] }>;
+}) {
+  const [params, units, progressByLessonId] = await Promise.all([
+    searchParams,
+    getAllUnitsWithLessons(),
+    getStudentLessonProgressMap(),
+  ]);
+
+  const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
+  const currentStage = deriveStudentStage(units, unitStatuses);
+  const activeUnit =
+    units.find((u) => unitStatuses[u.id] === 'active') ?? units[0];
+
   return (
-    <MilestonePlaceholder
-      title="Learning Path"
-      milestone="Next Milestone"
-      description="Continuous Foundation → Developing → Intermediate → Advanced proficiency roadmap with Visual Path and Structured Study views will be implemented right after Milestone 1 review."
+    <LearningPathClient
+      units={units}
+      progressByLessonId={progressByLessonId}
+      unitStatuses={unitStatuses}
+      currentStage={currentStage}
+      activeUnitId={activeUnit?.id ?? 'u4'}
+      initialStageFilter={parseStageParam(params.stage)}
     />
   );
 }

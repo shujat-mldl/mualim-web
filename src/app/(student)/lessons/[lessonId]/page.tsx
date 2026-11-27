@@ -1,4 +1,8 @@
-import { MilestonePlaceholder } from '@/components/ui/MilestonePlaceholder';
+import { notFound } from 'next/navigation';
+import { LessonWorkspaceClient } from '@/components/features/lesson/LessonWorkspaceClient';
+import { getLessonById } from '@/lib/curriculum/queries';
+import { loadStudentShellProfile } from '@/lib/dashboard/loader';
+import { getStudentLessonProgress } from '@/lib/progress/queries';
 
 export default async function LessonWorkspacePage({
   params,
@@ -7,11 +11,24 @@ export default async function LessonWorkspacePage({
 }) {
   const { lessonId } = await params;
 
+  const [bundle, progress, student] = await Promise.all([
+    getLessonById(lessonId),
+    getStudentLessonProgress(lessonId),
+    loadStudentShellProfile(),
+  ]);
+
+  if (!bundle) {
+    notFound();
+  }
+
   return (
-    <MilestonePlaceholder
-      title={`5-Step Lesson Workspace (${lessonId.toUpperCase()})`}
-      milestone="Next Milestone"
-      description="The 5-step lesson progression (Goal & 15s Warm-Up, Concept & Examples, Guided Speaking, Grammar & Writing, and Summary & Speaking Handoff) will be built in the next milestone. Notice the sidebar auto-collapsed to the 64px icon rail for immersive focus."
+    <LessonWorkspaceClient
+      unit={bundle.unit}
+      lesson={bundle.lesson}
+      initialProgress={progress}
+      initialUrduSupport={student.urduSupport}
+      initialFluencyXp={student.fluencyXp}
+      speakingTodayMin={student.speakingTodayMin}
     />
   );
 }

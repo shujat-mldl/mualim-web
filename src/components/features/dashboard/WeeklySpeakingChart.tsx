@@ -4,11 +4,13 @@ import type { WeeklySpeakingPoint } from '@/types/domain';
 interface WeeklySpeakingChartProps {
   data: WeeklySpeakingPoint[];
   goalMinutes?: number;
+  rightMeta?: string;
 }
 
 export function WeeklySpeakingChart({
   data,
   goalMinutes = 30,
+  rightMeta,
 }: WeeklySpeakingChartProps) {
   const maxVal = 45;
   const chartH = 148;
@@ -21,15 +23,21 @@ export function WeeklySpeakingChart({
 
   return (
     <section className="mualim-card col-6">
-      <div className="card-header" style={{ marginBottom: '8px' }}>
+      <div className="card-header" style={{ marginBottom: '8px', flexWrap: 'wrap' }}>
         <h3 className="card-title">Weekly Active Speaking</h3>
-        <Link
-          href="/progress"
-          className="btn btn-ghost btn-sm"
-          style={{ color: 'var(--teal-700)' }}
-        >
-          Full Breakdown →
-        </Link>
+        {rightMeta ? (
+          <span style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
+            {rightMeta}
+          </span>
+        ) : (
+          <Link
+            href="/progress"
+            className="btn btn-ghost btn-sm"
+            style={{ color: 'var(--teal-700)' }}
+          >
+            Full Breakdown →
+          </Link>
+        )}
       </div>
 
       <svg

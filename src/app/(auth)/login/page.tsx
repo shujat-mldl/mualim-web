@@ -106,8 +106,14 @@ export default function LoginPage() {
       }
 
       if (!isSupabaseConfigured()) {
+        if (process.env.NODE_ENV === 'production') {
+          setFormError(
+            'Authentication service is not configured. Please contact your school lab administrator.'
+          );
+          return;
+        }
         showToast(
-          `Signed in to ${activeSchool.name} (local preview mode)`,
+          `Signed in to ${activeSchool.name} (local development preview)`,
           'success'
         );
         router.push('/dashboard');
