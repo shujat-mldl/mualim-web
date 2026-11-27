@@ -17,6 +17,7 @@ import {
   type AudioRecorderController,
   type RecordedAudioResult,
 } from '@/lib/audio/recorder';
+import { subscribeLabSignOut } from '@/lib/events/student-events';
 import type { PersistedCoachingCard } from '@/lib/groq/schemas';
 import { speakEnglishText } from '@/lib/speech/tts';
 import type { MicModeDb } from '@/types/database';
@@ -67,13 +68,33 @@ export function CoachingRetryCard({
     return recorderRef.current;
   }, []);
 
-  // Deterministic mic hardware cleanup on unmount
+  // Deterministic mic hardware cleanup on unmount and immediate Shared Lab sign-out
   useEffect(() => {
-    return () => {
+    const releaseMedia = () => {
       recorderRef.current?.cancel();
       recorderRef.current?.clearLastBlob();
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // Ignore synthesis cancellation errors.
+        }
+      }
     };
-  }, []);
+
+    const unsubscribeSignOut = subscribeLabSignOut(() => {
+      releaseMedia();
+      setHasRecoverableBlob(false);
+      setMeterBars(EMPTY_BARS);
+      setRetryState('idle');
+      onRecordingStateChange(false);
+    });
+
+    return () => {
+      unsubscribeSignOut();
+      releaseMedia();
+    };
+  }, [onRecordingStateChange]);
 
   function handleHearModel() {
     const ok = speakEnglishText(card.improvedText, 0.92);

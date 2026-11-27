@@ -8,6 +8,7 @@ import {
 } from '@/components/layout/SharedLabGuard';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
+import { subscribeFluencyXpUpdate } from '@/lib/events/student-events';
 import type { StudentShellProfile } from '@/types/domain';
 
 interface AppShellProps {
@@ -35,6 +36,34 @@ export function AppShell({ student, children }: AppShellProps) {
   } | null>(null);
   const [labInfoOpen, setLabInfoOpen] = useState(false);
   const [signOutSignal, setSignOutSignal] = useState(0);
+  const [xpOverride, setXpOverride] = useState<{
+    baseXp: number;
+    value: number;
+  } | null>(null);
+
+  const displayedFluencyXp =
+    xpOverride && xpOverride.baseXp === student.fluencyXp
+      ? xpOverride.value
+      : student.fluencyXp;
+
+  // Live Topbar Fluency XP updates from Speaking Studio turns and Coaching Retries
+  useEffect(() => {
+    return subscribeFluencyXpUpdate((detail) => {
+      setXpOverride((prev) => {
+        const current =
+          prev && prev.baseXp === student.fluencyXp
+            ? prev.value
+            : student.fluencyXp;
+        const nextValue =
+          typeof detail.newTotalXp === 'number'
+            ? Math.max(0, detail.newTotalXp)
+            : typeof detail.delta === 'number'
+              ? Math.max(0, current + detail.delta)
+              : current;
+        return { baseXp: student.fluencyXp, value: nextValue };
+      });
+    });
+  }, [student.fluencyXp]);
 
   const sidebarCollapsed =
     collapseOverride?.pathname === pathname
@@ -102,6 +131,7 @@ export function AppShell({ student, children }: AppShellProps) {
           sidebarCollapsed={sidebarCollapsed}
           onToggleSidebar={handleToggleSidebar}
           student={student}
+          fluencyXp={displayedFluencyXp}
           sharedLabMode={sharedLabMode}
           onOpenLabInfo={() => setLabInfoOpen(true)}
           onSignOut={handleSignOut}

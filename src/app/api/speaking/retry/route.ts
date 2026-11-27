@@ -3,7 +3,7 @@ import {
   speakingRetryRequestSchema,
   speakingRetryResponseSchema,
 } from '@/lib/groq/schemas';
-import { checkRateLimit } from '@/lib/rate-limit';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import {
   authenticateSpeakingApi,
   awardSpeakingXp,
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     return auth.response;
   }
 
-  const limit = checkRateLimit(
+  const limit = await checkDistributedRateLimit(
     `speaking-retry:${auth.userId}`,
     MAX_RETRIES_PER_HOUR,
     HOUR_MS

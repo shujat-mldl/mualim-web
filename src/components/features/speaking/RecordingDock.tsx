@@ -17,6 +17,7 @@ import type { MicModeDb } from '@/types/database';
 
 interface RecordingDockProps {
   studioState: StudioMachineState;
+  sessionReady: boolean;
   micMode: MicModeDb;
   spaceShortcut: boolean;
   recordingElapsedSec: number;
@@ -38,6 +39,7 @@ const TOTAL_SEGMENTS = 16;
 
 export function RecordingDock({
   studioState,
+  sessionReady,
   micMode,
   spaceShortcut,
   recordingElapsedSec,
@@ -60,39 +62,46 @@ export function RecordingDock({
     studioState === 'transcribing' ||
     studioState === 'thinking' ||
     studioState === 'generating_feedback';
+  const isMicDisabled = isBusy || !sessionReady;
 
   const canViewFeedback =
-    studentTurnCount >= 1 && !isBusy && !isRecording;
+    sessionReady && studentTurnCount >= 1 && !isBusy && !isRecording;
 
   const micLabel = isRecording
     ? micMode === 'hold'
       ? 'Release to Finish'
       : 'Stop & Send Turn'
-    : studioState === 'transcribing'
-      ? 'Transcribing…'
-      : studioState === 'thinking'
-        ? 'Coach Thinking…'
-        : studioState === 'generating_feedback'
-          ? 'Building Feedback…'
-          : micMode === 'hold'
-            ? 'Hold to Speak'
-            : 'Click to Speak';
+    : studioState === 'initializing'
+      ? 'Starting…'
+      : studioState === 'transcribing'
+        ? 'Transcribing…'
+        : studioState === 'thinking'
+          ? 'Coach Thinking…'
+          : studioState === 'generating_feedback'
+            ? 'Building Feedback…'
+            : micMode === 'hold'
+              ? 'Hold to Speak'
+              : 'Click to Speak';
 
   const statusText = isRecording
     ? micMode === 'hold'
       ? 'Listening — release when you finish speaking'
       : 'Listening — speak clearly, then click Stop'
-    : studioState === 'transcribing'
-      ? 'Checking your audio with Groq Whisper…'
-      : studioState === 'thinking'
-        ? 'Mualim Coach is preparing your follow-up…'
-        : studioState === 'generating_feedback'
-          ? 'Evaluating your speaking session…'
-          : studioState === 'upload_error'
-            ? 'Connection paused — your turn is preserved below'
-            : spaceShortcut
-              ? `Ready — ${micMode === 'hold' ? 'hold the mic' : 'click the mic'} or press Space`
-              : `Ready — ${micMode === 'hold' ? 'press and hold the mic while speaking' : 'click the mic to begin speaking'}`;
+    : studioState === 'initializing'
+      ? 'Connecting to Mualim Coach…'
+      : studioState === 'transcribing'
+        ? 'Checking your audio with Groq Whisper…'
+        : studioState === 'thinking'
+          ? 'Mualim Coach is preparing your follow-up…'
+          : studioState === 'generating_feedback'
+            ? 'Evaluating your speaking session…'
+            : studioState === 'upload_error'
+              ? sessionReady
+                ? 'Connection paused — your turn is preserved below'
+                : 'Connection paused — retry starting your speaking session below'
+              : spaceShortcut
+                ? `Ready — ${micMode === 'hold' ? 'hold the mic' : 'click the mic'} or press Space`
+                : `Ready — ${micMode === 'hold' ? 'press and hold the mic while speaking' : 'click the mic to begin speaking'}`;
 
   return (
     <div className={`recording-dock ${isRecording ? 'is-recording' : ''}`}>
@@ -116,27 +125,40 @@ export function RecordingDock({
         >
           <span>{errorMessage}</span>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {recoveryStrategy !== 'none' ? (
+            {!sessionReady ? (
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
                 onClick={onRetryUploadOrTurn}
               >
                 <RefreshCw size={14} aria-hidden="true" />
-                <span>
-                  {recoveryStrategy === 'retry_turn'
-                    ? 'Retry Coach Reply'
-                    : 'Retry Upload'}
-                </span>
+                <span>Retry</span>
               </button>
-            ) : null}
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={onDismissErrorAndRecordAgain}
-            >
-              Record Again
-            </button>
+            ) : (
+              <>
+                {recoveryStrategy !== 'none' ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={onRetryUploadOrTurn}
+                  >
+                    <RefreshCw size={14} aria-hidden="true" />
+                    <span>
+                      {recoveryStrategy === 'retry_turn'
+                        ? 'Retry Coach Reply'
+                        : 'Retry Upload'}
+                    </span>
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={onDismissErrorAndRecordAgain}
+                >
+                  Record Again
+                </button>
+              </>
+            )}
           </div>
         </div>
       ) : null}
@@ -265,10 +287,10 @@ export function RecordingDock({
             <button
               type="button"
               className={`studio-mic-btn ${isRecording ? 'recording' : ''}`}
-              disabled={isBusy}
+              disabled={isMicDisabled}
               aria-label={micLabel}
               onPointerDown={(event) => {
-                if (isBusy) return;
+                if (isMicDisabled) return;
                 event.currentTarget.setPointerCapture(event.pointerId);
                 onHoldPointerDown();
               }}
@@ -285,7 +307,7 @@ export function RecordingDock({
             <button
               type="button"
               className={`studio-mic-btn ${isRecording ? 'recording' : ''}`}
-              disabled={isBusy}
+              disabled={isMicDisabled}
               aria-label={micLabel}
               onClick={onClickMic}
             >

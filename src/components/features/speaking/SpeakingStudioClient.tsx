@@ -16,6 +16,10 @@ import {
   type AudioRecorderController,
   type RecordedAudioResult,
 } from '@/lib/audio/recorder';
+import {
+  dispatchFluencyXpUpdate,
+  subscribeLabSignOut,
+} from '@/lib/events/student-events';
 import { updateSpeakingPreferencesAction } from '@/lib/progress/actions';
 import {
   canTriggerSpacebarShortcut,
@@ -48,6 +52,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     context.initialTopic
   );
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessionInitNonce, setSessionInitNonce] = useState<number>(0);
   const [studioState, setStudioState] =
     useState<StudioMachineState>('initializing');
 
@@ -102,9 +107,9 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     setRecordingElapsedSec(0);
   }, [stopRecTimer]);
 
-  // Guarantee hardware cleanup on unmount
+  // Guarantee hardware cleanup on unmount and immediate Shared Lab sign-out
   useEffect(() => {
-    return () => {
+    const releaseAllMedia = () => {
       stopRecTimer();
       recorderRef.current?.cancel();
       recorderRef.current?.clearLastBlob();
@@ -116,7 +121,26 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
         }
       }
     };
+
+    const unsubscribeSignOut = subscribeLabSignOut(() => {
+      releaseAllMedia();
+      setHasRecoverableBlob(false);
+      setMeterBars(EMPTY_BARS);
+      setRecordingElapsedSec(0);
+      setMicCheckOpen(false);
+    });
+
+    return () => {
+      unsubscribeSignOut();
+      releaseAllMedia();
+    };
   }, [stopRecTimer]);
+
+  const retryInitSession = useCallback(() => {
+    setErrorMessage(null);
+    setStudioState('initializing');
+    setSessionInitNonce((prev) => prev + 1);
+  }, []);
 
   // Create speaking session once per selected topic
   useEffect(() => {
@@ -192,9 +216,9 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
 
     void initSession();
     return () => controller.abort();
-    // Intentionally re-run ONLY when selectedTopic changes (not when spaceShortcut toggles mid-session)
+    // Intentionally re-run ONLY when selectedTopic or explicit retryInitSession nonce changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedTopic]);
+  }, [selectedTopic, sessionInitNonce]);
 
   const handleReplayCoach = useCallback(
     (text: string) => {
@@ -250,6 +274,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
               shouldWrapUp?: boolean;
               activeSpeakingSec?: number;
               xpAwarded?: number;
+              newTotalXp?: number;
             }
           | undefined;
 
@@ -301,6 +326,13 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
         recorderRef.current?.clearLastBlob();
         setHasRecoverableBlob(false);
         setStudioState('idle');
+
+        if (xp > 0 || typeof payload.newTotalXp === 'number') {
+          dispatchFluencyXpUpdate({
+            delta: xp > 0 ? xp : undefined,
+            newTotalXp: payload.newTotalXp,
+          });
+        }
 
         if (xp > 0) {
           showToast(`Nice turn! +${xp} Fluency XP`, 'success');
@@ -519,6 +551,11 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
   ]);
 
   const handleRetryUploadOrTurn = useCallback(() => {
+    if (!sessionId) {
+      retryInitSession();
+      return;
+    }
+
     if (pendingTurnRetry) {
       void submitStudentTurn(
         pendingTurnRetry.transcript,
@@ -535,15 +572,26 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
 
     setErrorMessage(null);
     setStudioState('idle');
-  }, [pendingTurnRetry, submitStudentTurn, transcribeAndSubmitAudio]);
+  }, [
+    pendingTurnRetry,
+    retryInitSession,
+    sessionId,
+    submitStudentTurn,
+    transcribeAndSubmitAudio,
+  ]);
 
   const handleDismissErrorAndRecordAgain = useCallback(() => {
+    if (!sessionId) {
+      retryInitSession();
+      return;
+    }
+
     setErrorMessage(null);
     setPendingTurnRetry(null);
     recorderRef.current?.clearLastBlob();
     setHasRecoverableBlob(false);
     setStudioState('idle');
-  }, []);
+  }, [retryInitSession, sessionId]);
 
   const handleOpenMicCheck = useCallback(() => {
     // Never hold two simultaneous getUserMedia streams
@@ -697,6 +745,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
 
           <RecordingDock
             studioState={studioState}
+            sessionReady={sessionId !== null}
             micMode={micMode}
             spaceShortcut={spaceShortcut}
             recordingElapsedSec={recordingElapsedSec}

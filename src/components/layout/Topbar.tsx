@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Lock, LogOut, PanelLeft } from 'lucide-react';
+import { Lock, LogOut, PanelLeft, Sparkles } from 'lucide-react';
 import { getSpeakingRatioPct, type StudentShellProfile } from '@/types/domain';
 
 export interface BreadcrumbItem {
@@ -14,6 +14,7 @@ interface TopbarProps {
   sidebarCollapsed: boolean;
   onToggleSidebar: () => void;
   student: StudentShellProfile;
+  fluencyXp: number;
   sharedLabMode: boolean;
   onOpenLabInfo: () => void;
   onSignOut: () => void;
@@ -85,6 +86,7 @@ export function Topbar({
   sidebarCollapsed,
   onToggleSidebar,
   student,
+  fluencyXp,
   sharedLabMode,
   onOpenLabInfo,
   onSignOut,
@@ -147,6 +149,15 @@ export function Topbar({
             {ratio}%
           </span>
         ) : null}
+
+        <span
+          className="xp-pill-top mono"
+          title="Total Fluency XP earned from speaking turns, lessons, and coaching retries"
+          aria-live="polite"
+        >
+          <Sparkles size={13} aria-hidden="true" />
+          <span>{fluencyXp.toLocaleString()} XP</span>
+        </span>
 
         {sharedLabMode ? (
           <button
