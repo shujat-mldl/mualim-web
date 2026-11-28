@@ -2,6 +2,10 @@ import { unstable_cache } from 'next/cache';
 import { z } from 'zod';
 import { FALLBACK_CURRICULUM_UNITS } from '@/lib/curriculum/fallback-data';
 import {
+  lessonContentSchema,
+  vocabItemSchema,
+} from '@/lib/curriculum/schemas';
+import {
   createSupabaseServerClient,
   createSupabaseServiceRoleClient,
   isSupabaseServerConfigured,
@@ -15,43 +19,7 @@ import {
   type VocabItem,
 } from '@/types/domain';
 
-const vocabItemSchema = z.object({
-  word: z.string(),
-  ipa: z.string(),
-  urdu: z.string(),
-  ex: z.string(),
-});
-
-const lessonContentSchema = z.object({
-  whatToDo: z.string(),
-  whyMatters: z.string(),
-  urduIntro: z.string(),
-  conceptTitle: z.string(),
-  conceptLead: z.string(),
-  urduConcept: z.string(),
-  badExample: z.string(),
-  goodExample: z.string(),
-  examples: z.array(
-    z.object({
-      sentence: z.string(),
-      tip: z.string(),
-    })
-  ),
-  speakPrompt: z.string(),
-  speakStarter: z.string(),
-  grammarQs: z.array(
-    z.object({
-      id: z.string(),
-      prompt: z.string(),
-      opts: z.array(z.string()),
-      ans: z.string(),
-    })
-  ),
-  writingPrompt: z.string(),
-  writingPlaceholder: z.string(),
-  writingSample: z.string(),
-  rubricKeywords: z.array(z.string()),
-});
+export { lessonContentSchema, vocabItemSchema };
 
 type UnitRow = Database['public']['Tables']['units']['Row'];
 type LessonRow = Database['public']['Tables']['lessons']['Row'];

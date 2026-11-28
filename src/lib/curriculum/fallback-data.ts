@@ -59,11 +59,44 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
             'Repeating back what someone said proves you listened and keeps group work calm and productive.',
           urduIntro:
             'اس سبق میں آپ سیکھیں گے کہ گروپ ورک کے دوران شائستہ انداز میں اپنی باری کیسے لیں اور ساتھی کی بات مختصراً کیسے دہرائیں۔',
+          scenario: {
+            setting: 'School Science Exhibition Planning — Computer Lab, Lahore',
+            role: 'Team Member planning a clean-energy exhibit with two classmates',
+            goal: 'Listen closely to a partner’s suggestion, paraphrase their key idea politely, and add one helpful improvement.',
+          },
+          spotTheSlip: {
+            prompt:
+              'Spot what sounds too blunt or unnatural during group work, then reveal the natural English version:',
+            slipSentence:
+              'No, your idea is wrong. We will do my idea and discuss about solar panels.',
+            correctedSentence:
+              'So you want to start with a model first — could we also discuss solar panels on a short poster?',
+            why: 'Acknowledge your partner’s idea before adding yours, and say "discuss solar panels" (never "discuss about").',
+          },
           conceptTitle: 'Paraphrase First, Then Add Your Idea',
           conceptLead:
             'Instead of interrupting with a brand-new point, acknowledge your partner’s idea in one short phrase first:',
           urduConcept:
             'براہِ راست بات کاٹنے کے بجائے پہلے ساتھی کا خیال مختصراً دہرائیں اور پھر اپنی رائے شامل کریں۔',
+          keyRules: [
+            {
+              title: 'Paraphrase Before You Add',
+              rule: 'Start with a short summary phrase so your partner knows you heard them clearly.',
+              example: 'So you suggest starting with the solar diagram first.',
+            },
+            {
+              title: 'Bridge With Polite Modals',
+              rule: 'Use "could we" or "may I" to add your suggestion without dismissing others.',
+              example:
+                'That sounds helpful — could we also include two real measurements?',
+            },
+            {
+              title: 'Ask to Clarify Calmly',
+              rule: 'Ask about the exact step that feels unclear instead of shutting the discussion down.',
+              example:
+                'Could you clarify how we will test the solar water heater?',
+            },
+          ],
           badExample:
             '"No, my idea is better. Let us make a poster instead."',
           goodExample:
@@ -85,10 +118,94 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
               tip: 'Asks for detail without sounding critical.',
             },
           ],
+          l1Traps: [
+            {
+              commonSlip: 'Let us discuss about the solar project together.',
+              naturalEnglish: 'Let us discuss the solar project together.',
+              urduHint:
+                'اردو میں ہم "کے بارے میں بات کرنا" کہتے ہیں، لیکن انگریزی میں discuss کے ساتھ about نہیں لگتا۔',
+              explanation:
+                'In English, "discuss" already means "talk about", so place the topic directly after the verb.',
+            },
+            {
+              commonSlip: 'Please repeat again what you just said.',
+              naturalEnglish: 'Could you repeat what you just said?',
+              urduHint:
+                'اردو کے "دوبارہ دہرائیں" کا لفظی ترجمہ repeat again بن جاتا ہے، حالانکہ repeat کا مطلب ہی دوبارہ کہنا ہے۔',
+              explanation:
+                '"Repeat" already includes the meaning of "again", so drop "again" and soften the request with "Could you...".',
+            },
+          ],
+          modelDialogue: [
+            {
+              speaker: 'Ayesha',
+              line: 'For our science exhibition booth, I think we should build a small model of a solar water heater.',
+              highlight: 'solar water heater',
+              urduGloss:
+                'سائنس نمائش کے لیے میرا خیال ہے کہ ہمیں سولر واٹر ہیٹر کا ایک چھوٹا ماڈل بنانا چاہیے۔',
+            },
+            {
+              speaker: 'Bilal',
+              line: 'So you suggest building a working model first — that sounds very practical for visitors.',
+              highlight: 'So you suggest',
+              urduGloss:
+                'یعنی آپ کا مشورہ ہے کہ پہلے کام کرنے والا ماڈل بنائیں — یہ دیکھنے والوں کے لیے بہت عملی ہوگا۔',
+            },
+            {
+              speaker: 'Ayesha',
+              line: 'Yes, and we can measure how quickly the water warms up in the school courtyard.',
+              highlight: 'measure how quickly',
+              urduGloss:
+                'جی ہاں، اور ہم اسکول کے صحن میں ناپ سکتے ہیں کہ پانی کتنی جلدی گرم ہوتا ہے۔',
+            },
+            {
+              speaker: 'Bilal',
+              line: 'Building on your idea, could we also contribute a clear poster showing the three main steps?',
+              highlight: 'Building on your idea',
+              urduGloss:
+                'آپ کے خیال کو آگے بڑھاتے ہوئے، کیا ہم تین اہم مراحل دکھانے والا ایک واضح پوسٹر بھی شامل کر سکتے ہیں؟',
+            },
+            {
+              speaker: 'Ayesha',
+              line: 'Great idea! Could you clarify who will bring the thermometer before we collaborate on the poster tomorrow?',
+              highlight: 'Could you clarify',
+              urduGloss:
+                'بہت عمدہ خیال ہے! کیا آپ واضح کر سکتے ہیں کہ کل پوسٹر پر مل کر کام کرنے سے پہلے تھرمامیٹر کون لائے گا؟',
+            },
+          ],
+          pronunciationFocus: [
+            {
+              word: 'collaborate',
+              stressGuide: 'col-LAB-o-rate',
+              ipa: '/kəˈlæb.ə.reɪt/',
+              tip: 'Lift your voice clearly on LAB and keep the final syllable light.',
+            },
+            {
+              word: 'contribute',
+              stressGuide: 'con-TRIB-ute',
+              ipa: '/kənˈtrɪb.juːt/',
+              tip: 'Stress the middle syllable TRIB rather than the opening syllable.',
+            },
+            {
+              word: 'clarify',
+              stressGuide: 'CLAR-i-fy',
+              ipa: '/ˈklær.ɪ.faɪ/',
+              tip: 'Place strong stress on CLAR and finish with a crisp "fy" sound.',
+            },
+          ],
+          shadowLines: [
+            'If I understood correctly, you want to divide the research into three clear parts.',
+            'Building on your idea, could we also add a simple diagram to clarify the steps?',
+          ],
           speakPrompt:
             'Imagine your partner suggested doing a presentation on clean energy. Paraphrase their idea and add one suggestion of your own.',
           speakStarter:
             '"So you think we should present on ______. That sounds great — could we also include ______?"',
+          speakingFrame: [
+            '1. Acknowledge & paraphrase: "So you suggest presenting on ______, starting with ______."',
+            '2. Add your suggestion: "Building on your idea, could we also contribute ______?"',
+            '3. Ask one clarifying question: "Could you clarify how our group will ______?"',
+          ],
           grammarQs: [
             {
               id: 'q1',
@@ -100,13 +217,19 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
                 'Stop talking now.',
               ],
               ans: 'Could you clarify that second step?',
+              category: 'structure',
+              explanation:
+                'Using "Could you clarify..." asks for detail politely while keeping group teamwork calm and respectful.',
             },
             {
               id: 'q2',
               prompt:
-                '2. Our lab team ______ well together to finish on time.',
+                '2. Yesterday our lab team ______ well together to finish on time.',
               opts: ['collaborated', 'collaborating', 'collaborate'],
               ans: 'collaborated',
+              category: 'tense',
+              explanation:
+                'Use the past simple verb "collaborated" because the teamwork finished in the past ("Yesterday").',
             },
             {
               id: 'q3',
@@ -118,6 +241,36 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
                 'I do not care, let us do a chart.',
               ],
               ans: 'Building on your idea, we could add a chart.',
+              category: 'connector',
+              explanation:
+                '"Building on your idea" connects your new suggestion smoothly to your partner’s point.',
+            },
+            {
+              id: 'q4',
+              prompt: '4. Which sentence avoids a common preposition slip?',
+              opts: [
+                'Let us discuss about our clean-energy poster.',
+                'Let us discuss our clean-energy poster.',
+                'Let us discussing about our clean-energy poster.',
+              ],
+              ans: 'Let us discuss our clean-energy poster.',
+              category: 'error_spot',
+              explanation:
+                'Never add "about" after "discuss" — the verb "discuss" already means "talk about".',
+            },
+            {
+              id: 'q5',
+              prompt:
+                '5. Which request sounds natural when you missed a teammate’s point?',
+              opts: [
+                'Please repeat again your second step.',
+                'Could you repeat your second step, please?',
+                'You repeat again the second step now.',
+              ],
+              ans: 'Could you repeat your second step, please?',
+              category: 'error_spot',
+              explanation:
+                '"Repeat" already means "say again", so drop "again" and use a polite modal ("Could you...").',
             },
           ],
           writingPrompt:
@@ -133,6 +286,11 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
             'team',
             'group',
             'partner',
+          ],
+          writingChecklist: [
+            'Open with a clear time and teamwork setting (who you worked with and on what project).',
+            'Use at least 2 Unit 1 words (collaborate, contribute, clarify) with consistent verb tenses.',
+            'Check that you wrote "discuss [topic]" (not "discuss about") and close with one takeaway.',
           ],
         },
       },

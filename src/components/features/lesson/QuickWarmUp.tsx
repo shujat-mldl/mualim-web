@@ -1,7 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Check, Mic } from 'lucide-react';
+import {
+  Check,
+  Eye,
+  EyeOff,
+  MapPin,
+  Mic,
+  Sparkles,
+  Target,
+  UserCheck,
+} from 'lucide-react';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import type { CurriculumLesson, CurriculumUnit } from '@/types/domain';
 
@@ -25,6 +34,7 @@ export function QuickWarmUp({
   const [recording, setRecording] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(WARMUP_SECONDS);
   const [saving, setSaving] = useState(false);
+  const [slipRevealed, setSlipRevealed] = useState(false);
 
   useEffect(() => {
     if (!recording) return;
@@ -97,7 +107,238 @@ export function QuickWarmUp({
 
       {urduSupport ? <UrduGloss text={lc.urduIntro} /> : null}
 
-      <div className="grid-12" style={{ marginTop: '18px' }}>
+      {/* Real-World Scenario Card (Milestone 6A optional) */}
+      {lc.scenario ? (
+        <div
+          className="mualim-card"
+          style={{
+            marginTop: '16px',
+            background: 'var(--surface-muted)',
+            padding: '15px 18px',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+              marginBottom: '10px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <strong
+              style={{
+                fontSize: '12.5px',
+                color: 'var(--teal-700)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.04em',
+              }}
+            >
+              Real-World Scenario
+            </strong>
+            <span className="badge badge-teal">Context</span>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '12px',
+            }}
+          >
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+              <MapPin
+                size={15}
+                style={{ color: 'var(--teal-700)', marginTop: '2px', flexShrink: 0 }}
+                aria-hidden="true"
+              />
+              <div>
+                <div
+                  style={{
+                    fontSize: '11.5px',
+                    fontWeight: 700,
+                    color: 'var(--ink-500)',
+                  }}
+                >
+                  Setting
+                </div>
+                <div style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
+                  {lc.scenario.setting}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+              <UserCheck
+                size={15}
+                style={{ color: 'var(--teal-700)', marginTop: '2px', flexShrink: 0 }}
+                aria-hidden="true"
+              />
+              <div>
+                <div
+                  style={{
+                    fontSize: '11.5px',
+                    fontWeight: 700,
+                    color: 'var(--ink-500)',
+                  }}
+                >
+                  Your Role
+                </div>
+                <div style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
+                  {lc.scenario.role}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+              <Target
+                size={15}
+                style={{ color: 'var(--teal-700)', marginTop: '2px', flexShrink: 0 }}
+                aria-hidden="true"
+              />
+              <div>
+                <div
+                  style={{
+                    fontSize: '11.5px',
+                    fontWeight: 700,
+                    color: 'var(--ink-500)',
+                  }}
+                >
+                  Goal
+                </div>
+                <div style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
+                  {lc.scenario.goal}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Interactive Spot the Slip Warm-Up Card (Milestone 6A optional) */}
+      {lc.spotTheSlip ? (
+        <div
+          className="mualim-card"
+          style={{
+            marginTop: '14px',
+            background: 'var(--amber-50)',
+            borderColor: 'var(--amber-200)',
+            padding: '15px 18px',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '10px',
+              flexWrap: 'wrap',
+              marginBottom: '8px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+              <Sparkles
+                size={15}
+                style={{ color: 'var(--amber-700)' }}
+                aria-hidden="true"
+              />
+              <strong style={{ fontSize: '13.5px', color: 'var(--amber-700)' }}>
+                Spot the Slip
+              </strong>
+            </div>
+
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              aria-expanded={slipRevealed}
+              onClick={() => setSlipRevealed((prev) => !prev)}
+            >
+              {slipRevealed ? (
+                <>
+                  <EyeOff size={14} aria-hidden="true" />
+                  <span>Hide Natural English</span>
+                </>
+              ) : (
+                <>
+                  <Eye size={14} aria-hidden="true" />
+                  <span>Reveal Natural English</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <p
+            style={{
+              fontSize: '13px',
+              color: 'var(--ink-700)',
+              marginBottom: '8px',
+            }}
+          >
+            {lc.spotTheSlip.prompt}
+          </p>
+
+          <div
+            style={{
+              padding: '10px 12px',
+              borderRadius: '9px',
+              background: '#FFFFFF',
+              border: '1px solid var(--amber-200)',
+              fontSize: '14px',
+              color: 'var(--ink-900)',
+              fontStyle: 'italic',
+            }}
+          >
+            &ldquo;{lc.spotTheSlip.slipSentence}&rdquo;
+          </div>
+
+          {slipRevealed ? (
+            <div
+              role="status"
+              style={{
+                marginTop: '10px',
+                padding: '11px 13px',
+                borderRadius: '9px',
+                background: 'var(--emerald-50)',
+                border: '1px solid var(--emerald-100)',
+              }}
+            >
+              <div
+                style={{
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  color: 'var(--emerald-700)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  marginBottom: '3px',
+                }}
+              >
+                Natural English
+              </div>
+              <div
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  color: 'var(--emerald-700)',
+                }}
+              >
+                &ldquo;{lc.spotTheSlip.correctedSentence}&rdquo;
+              </div>
+              <p
+                style={{
+                  fontSize: '12.5px',
+                  color: 'var(--ink-700)',
+                  marginTop: '5px',
+                }}
+              >
+                <strong>Why it works:</strong> {lc.spotTheSlip.why}
+              </p>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="grid-12" style={{ marginTop: '16px' }}>
         <div
           className="mualim-card col-7"
           style={{
