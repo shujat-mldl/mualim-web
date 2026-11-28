@@ -40,6 +40,14 @@ function parseLessonContent(json: Json, fallbackId: string): LessonContent {
     return parsed.data;
   }
 
+  console.warn(
+    '[curriculum] Lesson content_json failed schema validation; falling back to static content',
+    {
+      lessonId: fallbackId,
+      issueCount: parsed.error.issues.length,
+    }
+  );
+
   for (const unit of FALLBACK_CURRICULUM_UNITS) {
     const match = unit.lessons.find((l) => l.id === fallbackId);
     if (match) return match.content;
@@ -118,7 +126,7 @@ async function fetchCurriculumFromServiceRole(): Promise<CurriculumUnit[]> {
 
 const getCachedAllUnitsWithLessons = unstable_cache(
   async (): Promise<CurriculumUnit[]> => fetchCurriculumFromServiceRole(),
-  ['curriculum-all-units-v1'],
+  ['curriculum-all-units-v2'],
   {
     revalidate: 3600,
     tags: ['curriculum'],
@@ -130,7 +138,7 @@ const getCachedUnitById = unstable_cache(
     const units = await fetchCurriculumFromServiceRole();
     return units.find((u) => u.id === unitId) ?? null;
   },
-  ['curriculum-unit-by-id-v1'],
+  ['curriculum-unit-by-id-v2'],
   {
     revalidate: 3600,
     tags: ['curriculum'],
@@ -150,7 +158,7 @@ const getCachedLessonById = unstable_cache(
     }
     return null;
   },
-  ['curriculum-lesson-by-id-v1'],
+  ['curriculum-lesson-by-id-v2'],
   {
     revalidate: 3600,
     tags: ['curriculum'],
@@ -187,6 +195,9 @@ export async function getAllUnitsWithLessons(): Promise<CurriculumUnit[]> {
   }
 
   if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    if (process.env.NODE_ENV !== 'production') {
+      return fetchCurriculumFromServiceRole();
+    }
     return getCachedAllUnitsWithLessons();
   }
 
@@ -204,6 +215,10 @@ export async function getUnitById(
   }
 
   if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    if (process.env.NODE_ENV !== 'production') {
+      const units = await fetchCurriculumFromServiceRole();
+      return units.find((u) => u.id === unitId) ?? null;
+    }
     return getCachedUnitById(unitId);
   }
 
@@ -226,6 +241,14 @@ export async function getLessonById(
   }
 
   if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    if (process.env.NODE_ENV !== 'production') {
+      const units = await fetchCurriculumFromServiceRole();
+      for (const unit of units) {
+        const lesson = unit.lessons.find((l) => l.id === lessonId);
+        if (lesson) return { unit, lesson };
+      }
+      return null;
+    }
     return getCachedLessonById(lessonId);
   }
 

@@ -404,7 +404,8 @@ export function GuidedCountdown({
               <ol
                 style={{
                   margin: 0,
-                  paddingLeft: '18px',
+                  paddingLeft: '20px',
+                  listStyleType: 'decimal',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '6px',
