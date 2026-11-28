@@ -7,6 +7,7 @@ import {
   Mic,
   RefreshCw,
   Square,
+  Volume2,
   X,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
@@ -17,6 +18,7 @@ import {
   type RecordedAudioResult,
 } from '@/lib/audio/recorder';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
+import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type { LessonContent } from '@/types/domain';
 
 interface GuidedCountdownProps {
@@ -75,6 +77,7 @@ export function GuidedCountdown({
     stoppingRef.current = false;
     recorderRef.current?.cancel();
     recorderRef.current?.clearLastBlob();
+    stopSpeechPlayback();
   }, [clearCountdownTimer]);
 
   // Deterministic hardware cleanup on unmount and immediate Shared Lab sign-out
@@ -228,6 +231,7 @@ export function GuidedCountdown({
       return;
     }
 
+    stopSpeechPlayback();
     const recorder = getRecorder();
     recorder.clearLastBlob();
     setHasRecoverableBlob(false);
@@ -288,6 +292,17 @@ export function GuidedCountdown({
       : verifiedSummary.transcript
     : null;
 
+  function handleListenShadowLine(line: string) {
+    if (isRecording) return;
+    const spoken = speakEnglishText(line, 0.92);
+    if (!spoken) {
+      showToast(
+        'Audio playback is unavailable in this browser — read the echo line aloud slowly.',
+        'warn'
+      );
+    }
+  }
+
   return (
     <>
       <div className="instruction-strip">
@@ -306,6 +321,62 @@ export function GuidedCountdown({
       >
         Practice Saying It Aloud
       </h2>
+
+      {/* Optional Echo Model Lines Warm-Up (Milestone 6A) */}
+      {content.shadowLines && content.shadowLines.length > 0 ? (
+        <div
+          className="mualim-card"
+          style={{
+            marginBottom: '14px',
+            background: 'var(--surface-muted)',
+            padding: '14px 16px',
+          }}
+        >
+          <div
+            style={{
+              fontSize: '12.5px',
+              fontWeight: 700,
+              color: 'var(--teal-700)',
+              marginBottom: '8px',
+            }}
+          >
+            1. Echo Model Lines (Optional Warm-Up)
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {content.shadowLines.map((line, index) => (
+              <div
+                key={line}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '10px',
+                  flexWrap: 'wrap',
+                  padding: '9px 11px',
+                  borderRadius: '9px',
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border-subtle)',
+                }}
+              >
+                <span style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
+                  &ldquo;{line}&rdquo;
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  style={{ padding: '4px 10px' }}
+                  disabled={isRecording}
+                  aria-label={`Listen to echo model line ${index + 1}`}
+                  onClick={() => handleListenShadowLine(line)}
+                >
+                  <Volume2 size={14} aria-hidden="true" />
+                  <span>Listen</span>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div style={{ marginBottom: '16px' }}>
         <button
@@ -329,9 +400,29 @@ export function GuidedCountdown({
               padding: '14px',
             }}
           >
-            <div style={{ fontSize: '14px', color: 'var(--ink-900)' }}>
-              {content.speakStarter}
-            </div>
+            {content.speakingFrame && content.speakingFrame.length > 0 ? (
+              <ol
+                style={{
+                  margin: 0,
+                  paddingLeft: '18px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  fontSize: '13.5px',
+                  color: 'var(--ink-900)',
+                }}
+              >
+                {content.speakingFrame.map((frameLine, idx) => (
+                  <li key={`${idx}-${frameLine}`}>
+                    {frameLine.replace(/^\d+\.\s*/, '')}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <div style={{ fontSize: '14px', color: 'var(--ink-900)' }}>
+                {content.speakStarter}
+              </div>
+            )}
           </div>
         ) : null}
       </div>

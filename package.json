@@ -12,7 +12,8 @@
     "test:speaking": "node --test tests/speaking.test.ts",
     "test:hardening": "node --test tests/hardening.test.ts",
     "test:milestone5": "node --test tests/milestone5.test.ts",
-    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5"
+    "test:milestone6a": "node --test tests/milestone6a.test.ts",
+    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

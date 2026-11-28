@@ -12,7 +12,18 @@ import {
   saveWritingDraftAction,
   submitLessonGrammarAction,
 } from '@/lib/progress/actions';
-import type { CurriculumLesson, CurriculumUnit } from '@/types/domain';
+import type {
+  CurriculumLesson,
+  CurriculumUnit,
+  GrammarQuestionCategory,
+} from '@/types/domain';
+
+const GRAMMAR_CATEGORY_LABELS: Record<GrammarQuestionCategory, string> = {
+  error_spot: 'Spot the Error',
+  connector: 'Connector',
+  tense: 'Verb Tense',
+  structure: 'Sentence Structure',
+};
 
 interface WritingFeedbackData {
   encouragingFeedback: string;
@@ -107,6 +118,9 @@ export function GrammarWritingTabs({
       : null
   );
   const [evalError, setEvalError] = useState<string | null>(null);
+  const [checkedChecklist, setCheckedChecklist] = useState<
+    Record<number, boolean>
+  >({});
 
   const autosaveTimerRef = useRef<number | null>(null);
   const lc = lesson.content;
@@ -351,16 +365,32 @@ export function GrammarWritingTabs({
         <div>
           {lc.grammarQs.map((question) => {
             const chosen = answers[question.id];
+            const isCorrectChoice = chosen === question.ans;
             return (
-              <div key={question.id} style={{ marginBottom: '15px' }}>
+              <div key={question.id} style={{ marginBottom: '16px' }}>
                 <div
                   style={{
-                    fontWeight: 700,
-                    fontSize: '14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    flexWrap: 'wrap',
                     marginBottom: '8px',
                   }}
                 >
-                  {question.prompt}
+                  <div
+                    style={{
+                      fontWeight: 700,
+                      fontSize: '14px',
+                    }}
+                  >
+                    {question.prompt}
+                  </div>
+                  {question.category ? (
+                    <span className="badge badge-neutral">
+                      {GRAMMAR_CATEGORY_LABELS[question.category]}
+                    </span>
+                  ) : null}
                 </div>
                 {question.opts.map((option) => {
                   let optionClass = '';
@@ -382,6 +412,30 @@ export function GrammarWritingTabs({
                     </button>
                   );
                 })}
+
+                {grammarChecked && question.explanation ? (
+                  <div
+                    style={{
+                      marginTop: '6px',
+                      padding: '8px 12px',
+                      borderRadius: '8px',
+                      fontSize: '12.5px',
+                      background: isCorrectChoice
+                        ? 'var(--emerald-50)'
+                        : 'var(--amber-50)',
+                      border: `1px solid ${
+                        isCorrectChoice
+                          ? 'var(--emerald-100)'
+                          : 'var(--amber-200)'
+                      }`,
+                      color: isCorrectChoice
+                        ? 'var(--emerald-700)'
+                        : 'var(--amber-700)',
+                    }}
+                  >
+                    <strong>Why:</strong> {question.explanation}
+                  </div>
+                ) : null}
               </div>
             );
           })}
@@ -442,6 +496,100 @@ export function GrammarWritingTabs({
             </div>
             <div className="instruction-strip-text">{lc.writingPrompt}</div>
           </div>
+
+          {lc.writingChecklist && lc.writingChecklist.length > 0 ? (
+            <div
+              className="mualim-card"
+              style={{
+                marginBottom: '14px',
+                padding: '13px 16px',
+                background: 'var(--surface-muted)',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '8px',
+                  marginBottom: '8px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <strong style={{ fontSize: '12.5px', color: 'var(--teal-700)' }}>
+                  Before You Submit Checklist
+                </strong>
+                <span
+                  className={`badge ${
+                    lc.writingChecklist.every((_, idx) =>
+                      Boolean(checkedChecklist[idx])
+                    )
+                      ? 'badge-emerald'
+                      : 'badge-neutral'
+                  }`}
+                >
+                  {
+                    lc.writingChecklist.filter((_, idx) =>
+                      Boolean(checkedChecklist[idx])
+                    ).length
+                  }{' '}
+                  / {lc.writingChecklist.length} checked
+                </span>
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '7px',
+                }}
+              >
+                {lc.writingChecklist.map((item, idx) => (
+                  <label
+                    key={`${idx}-${item}`}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '9px',
+                      fontSize: '13px',
+                      color: 'var(--ink-700)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={Boolean(checkedChecklist[idx])}
+                      onChange={(event) =>
+                        setCheckedChecklist((prev) => ({
+                          ...prev,
+                          [idx]: event.target.checked,
+                        }))
+                      }
+                      style={{
+                        marginTop: '3px',
+                        accentColor: 'var(--teal-600)',
+                        width: '15px',
+                        height: '15px',
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span
+                      style={{
+                        textDecoration: checkedChecklist[idx]
+                          ? 'line-through'
+                          : 'none',
+                        color: checkedChecklist[idx]
+                          ? 'var(--ink-400)'
+                          : 'var(--ink-900)',
+                      }}
+                    >
+                      {item}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <textarea
             id="lessonWritingInput"

@@ -49,11 +49,59 @@ export interface LessonModelExample {
   tip: string;
 }
 
+export type GrammarQuestionCategory =
+  | 'error_spot'
+  | 'connector'
+  | 'tense'
+  | 'structure';
+
 export interface GrammarQuestion {
   id: string;
   prompt: string;
   opts: string[];
   ans: string;
+  explanation?: string;
+  category?: GrammarQuestionCategory;
+}
+
+export interface LessonScenario {
+  setting: string;
+  role: string;
+  goal: string;
+}
+
+export interface LessonSpotTheSlip {
+  prompt: string;
+  slipSentence: string;
+  correctedSentence: string;
+  why: string;
+}
+
+export interface LessonKeyRule {
+  title: string;
+  rule: string;
+  example: string;
+}
+
+export interface LessonL1Trap {
+  commonSlip: string;
+  naturalEnglish: string;
+  urduHint: string;
+  explanation: string;
+}
+
+export interface LessonDialogueTurn {
+  speaker: string;
+  line: string;
+  highlight?: string;
+  urduGloss?: string;
+}
+
+export interface LessonPronunciationItem {
+  word: string;
+  stressGuide: string;
+  ipa: string;
+  tip: string;
 }
 
 export interface LessonContent {
@@ -73,6 +121,16 @@ export interface LessonContent {
   writingPlaceholder: string;
   writingSample: string;
   rubricKeywords: string[];
+  // Milestone 6A optional rich lesson fields (100% backwards-compatible)
+  scenario?: LessonScenario;
+  spotTheSlip?: LessonSpotTheSlip;
+  keyRules?: LessonKeyRule[];
+  l1Traps?: LessonL1Trap[];
+  modelDialogue?: LessonDialogueTurn[];
+  pronunciationFocus?: LessonPronunciationItem[];
+  shadowLines?: string[];
+  speakingFrame?: string[];
+  writingChecklist?: string[];
 }
 
 export interface CurriculumLesson {
