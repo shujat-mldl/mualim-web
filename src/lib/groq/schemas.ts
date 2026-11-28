@@ -171,6 +171,52 @@ export const writingEvaluateResponseSchema = z.object({
   encouragingFeedback: z.string().min(1),
 });
 
+// ============================================================================
+// AI-Generated Fresh Practice Drill Schemas
+// ============================================================================
+
+const normalizedProficiencyStageSchema = z
+  .string()
+  .trim()
+  .transform((value) => value.toLowerCase())
+  .pipe(proficiencyStageSchema);
+
+export const practiceDrillRequestSchema = z.object({
+  unitId: z.string().trim().min(1).max(32),
+  unitTitle: z.string().trim().min(2).max(160),
+  stage: normalizedProficiencyStageSchema,
+  focusSkills: z.string().trim().min(2).max(200),
+  mode: z.enum(['grammar', 'writing']),
+});
+
+export const practiceGrammarDrillQuestionSchema = z
+  .object({
+    id: z.string().trim().min(1).max(32),
+    prompt: z.string().trim().min(5).max(320),
+    opts: z.array(z.string().trim().min(1).max(160)).length(4),
+    ans: z.string().trim().min(1).max(160),
+    explanation: z.string().trim().min(5).max(300),
+  })
+  .refine((question) => question.opts.includes(question.ans), {
+    message: 'Correct answer (ans) must match one of the options (opts).',
+    path: ['ans'],
+  })
+  .refine((question) => new Set(question.opts).size === question.opts.length, {
+    message: 'All 4 options in opts must be distinct.',
+    path: ['opts'],
+  });
+
+export const practiceGrammarDrillResponseSchema = z.object({
+  questions: z.array(practiceGrammarDrillQuestionSchema).length(3),
+});
+
+export const practiceWritingDrillResponseSchema = z.object({
+  prompt: z.string().trim().min(10).max(500),
+  placeholder: z.string().trim().min(5).max(320),
+  rubricKeywords: z.array(z.string().trim().min(2).max(40)).min(4).max(6),
+  sampleTip: z.string().trim().min(5).max(300),
+});
+
 export type VerifySchoolRequest = z.infer<typeof verifySchoolRequestSchema>;
 export type VerifySchoolResponse = z.infer<typeof verifySchoolResponseSchema>;
 export type SpeakingSessionCreateRequest = z.infer<
@@ -202,4 +248,14 @@ export type WritingEvaluateRequest = z.infer<
 >;
 export type WritingEvaluateResponse = z.infer<
   typeof writingEvaluateResponseSchema
+>;
+export type PracticeDrillRequest = z.infer<typeof practiceDrillRequestSchema>;
+export type PracticeGrammarDrillQuestion = z.infer<
+  typeof practiceGrammarDrillQuestionSchema
+>;
+export type PracticeGrammarDrillResponse = z.infer<
+  typeof practiceGrammarDrillResponseSchema
+>;
+export type PracticeWritingDrillResponse = z.infer<
+  typeof practiceWritingDrillResponseSchema
 >;

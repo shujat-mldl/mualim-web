@@ -332,3 +332,189 @@ export function resolveRetryRecoveryStrategy(input: {
   }
   return 'none';
 }
+
+// ============================================================================
+// Vocabulary Pronunciation Matching (Accent- & Whisper-Tolerant)
+// ============================================================================
+
+function normalizeSpokenText(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function levenshteinDistance(a: string, b: string): number {
+  if (a === b) return 0;
+  if (a.length === 0) return b.length;
+  if (b.length === 0) return a.length;
+
+  let prev = new Array<number>(b.length + 1);
+  let curr = new Array<number>(b.length + 1);
+
+  for (let j = 0; j <= b.length; j += 1) {
+    prev[j] = j;
+  }
+
+  for (let i = 1; i <= a.length; i += 1) {
+    curr[0] = i;
+    const aChar = a[i - 1];
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = aChar === b[j - 1] ? 0 : 1;
+      const deletion = (prev[j] ?? 0) + 1;
+      const insertion = (curr[j - 1] ?? 0) + 1;
+      const substitution = (prev[j - 1] ?? 0) + cost;
+      curr[j] = Math.min(deletion, insertion, substitution);
+    }
+    const swap = prev;
+    prev = curr;
+    curr = swap;
+  }
+
+  return prev[b.length] ?? Math.max(a.length, b.length);
+}
+
+function buildInflectionVariants(word: string): Set<string> {
+  const forms = new Set<string>([word]);
+  if (word.length < 4) {
+    return forms;
+  }
+
+  // Forward inflections (plurals, past tense, gerunds)
+  forms.add(`${word}s`);
+  forms.add(`${word}es`);
+  forms.add(`${word}ed`);
+  forms.add(`${word}ing`);
+
+  if (word.endsWith('e')) {
+    const baseWithoutE = word.slice(0, -1);
+    forms.add(`${word}d`);
+    if (baseWithoutE.length >= 3) {
+      forms.add(`${baseWithoutE}ing`);
+      forms.add(`${baseWithoutE}ed`);
+    }
+  }
+
+  if (word.endsWith('y') && word.length >= 4) {
+    const baseWithoutY = word.slice(0, -1);
+    forms.add(`${baseWithoutY}ies`);
+    forms.add(`${baseWithoutY}ied`);
+  }
+
+  // Stem normalization for already-inflected target words (e.g., "preserved")
+  if (word.endsWith('ies') && word.length >= 5) {
+    forms.add(`${word.slice(0, -3)}y`);
+  }
+  if (word.endsWith('ied') && word.length >= 5) {
+    forms.add(`${word.slice(0, -3)}y`);
+  }
+  if (word.endsWith('ing') && word.length >= 6) {
+    const stem = word.slice(0, -3);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+  }
+  if (word.endsWith('ed') && word.length >= 5) {
+    forms.add(word.slice(0, -2));
+    forms.add(word.slice(0, -1));
+  }
+  if (word.endsWith('es') && word.length >= 5) {
+    forms.add(word.slice(0, -2));
+    forms.add(word.slice(0, -1));
+  }
+  if (word.endsWith('s') && word.length >= 5) {
+    forms.add(word.slice(0, -1));
+  }
+
+  return forms;
+}
+
+function matchesWordByInflection(targetToken: string, spokenToken: string): boolean {
+  if (targetToken === spokenToken) return true;
+  if (targetToken.length < 4 || spokenToken.length < 4) return false;
+
+  const targetForms = buildInflectionVariants(targetToken);
+  if (targetForms.has(spokenToken)) return true;
+
+  const spokenForms = buildInflectionVariants(spokenToken);
+  for (const form of spokenForms) {
+    if (targetForms.has(form)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Verifies whether a student's Whisper transcript matches a target vocabulary
+ * word or short phrase with gentle inflection and accent/spelling tolerance.
+ * Strictly rejects empty or silence-only transcripts.
+ */
+export function matchSpokenVocabularyWord(
+  targetWord: string,
+  transcript: string
+): { matched: boolean; normalizedTranscript: string } {
+  const normalizedTranscript = normalizeSpokenText(transcript);
+  const normalizedTarget = normalizeSpokenText(targetWord);
+
+  if (!transcript.trim() || !normalizedTranscript || !normalizedTarget) {
+    return { matched: false, normalizedTranscript };
+  }
+
+  // 1. Exact whole-word or whole-phrase match
+  if (` ${normalizedTranscript} `.includes(` ${normalizedTarget} `)) {
+    return { matched: true, normalizedTranscript };
+  }
+
+  const targetTokens = normalizedTarget.split(' ').filter(Boolean);
+  const spokenTokens = normalizedTranscript.split(' ').filter(Boolean);
+
+  if (targetTokens.length === 1) {
+    const targetToken = targetTokens[0]!;
+
+    // 2. Minor inflection/stem match for words >= 4 chars
+    if (targetToken.length >= 4) {
+      for (const token of spokenTokens) {
+        if (matchesWordByInflection(targetToken, token)) {
+          return { matched: true, normalizedTranscript };
+        }
+      }
+    }
+
+    // 3. Gentle Levenshtein distance <= 1 for single words >= 5 chars
+    if (targetToken.length >= 5) {
+      for (const token of spokenTokens) {
+        if (
+          Math.abs(token.length - targetToken.length) <= 1 &&
+          levenshteinDistance(targetToken, token) <= 1
+        ) {
+          return { matched: true, normalizedTranscript };
+        }
+      }
+    }
+
+    return { matched: false, normalizedTranscript };
+  }
+
+  // Multi-word phrase: allow minor inflection match on words >= 4 chars in contiguous span
+  if (spokenTokens.length >= targetTokens.length) {
+    for (let start = 0; start <= spokenTokens.length - targetTokens.length; start += 1) {
+      let allMatched = true;
+      for (let offset = 0; offset < targetTokens.length; offset += 1) {
+        const expected = targetTokens[offset]!;
+        const actual = spokenTokens[start + offset]!;
+        if (!matchesWordByInflection(expected, actual)) {
+          allMatched = false;
+          break;
+        }
+      }
+      if (allMatched) {
+        return { matched: true, normalizedTranscript };
+      }
+    }
+  }
+
+  return { matched: false, normalizedTranscript };
+}

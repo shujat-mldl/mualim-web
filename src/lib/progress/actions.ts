@@ -89,6 +89,7 @@ export interface SubmitGrammarResult {
   step4Complete?: boolean;
   completedSteps?: number[];
   xpAwarded: number;
+  newTotalXp?: number;
 }
 
 export interface SaveWritingDraftResult {
@@ -104,6 +105,7 @@ export interface ToggleVocabResult {
   practiced: boolean;
   pronunciationVerified: boolean;
   xpAwarded: number;
+  newTotalXp?: number;
 }
 
 async function getAuthenticatedClient() {
@@ -517,6 +519,7 @@ export async function submitExtraGrammarAction(
 
   const auth = await getAuthenticatedClient();
   let xpAwarded = 0;
+  let newTotalXp: number | undefined;
 
   if (auth.mode === 'supabase' && score === extra.grammarQs.length) {
     // Allow at most 1 extra-drill XP award per unit per hour to prevent farming
@@ -533,6 +536,7 @@ export async function submitExtraGrammarAction(
       );
       if (xpResult.awarded) {
         xpAwarded = 15;
+        newTotalXp = xpResult.newTotalXp;
       }
     }
   } else if (auth.mode === 'dev_preview' && score === extra.grammarQs.length) {
@@ -545,6 +549,7 @@ export async function submitExtraGrammarAction(
     total: extra.grammarQs.length,
     correctByQuestionId,
     xpAwarded,
+    ...(newTotalXp !== undefined ? { newTotalXp } : {}),
   };
 }
 
@@ -745,6 +750,7 @@ export async function toggleVocabProgressAction(
   }
 
   let xpAwarded = 0;
+  let newTotalXp: number | undefined;
   if (pronunciationVerified && !existing?.pronunciation_verified) {
     const xpResult = await awardServerFluencyXp(
       user.id,
@@ -753,6 +759,7 @@ export async function toggleVocabProgressAction(
     );
     if (xpResult.awarded) {
       xpAwarded = 5;
+      newTotalXp = xpResult.newTotalXp;
     }
   }
 
@@ -764,6 +771,7 @@ export async function toggleVocabProgressAction(
     practiced,
     pronunciationVerified: nextPronunciationVerified,
     xpAwarded,
+    ...(newTotalXp !== undefined ? { newTotalXp } : {}),
   };
 }
 

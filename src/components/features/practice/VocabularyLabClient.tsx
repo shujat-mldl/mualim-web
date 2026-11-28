@@ -1,14 +1,40 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from 'react';
 import { useRouter } from 'next/navigation';
-import { Check, Mic, Volume2 } from 'lucide-react';
+import {
+  Check,
+  Loader2,
+  Mic,
+  RefreshCw,
+  Square,
+  Volume2,
+  X,
+} from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
+import {
+  createAudioRecorder,
+  mapAudioError,
+  type AudioRecorderController,
+  type RecordedAudioResult,
+} from '@/lib/audio/recorder';
+import {
+  dispatchFluencyXpUpdate,
+  subscribeLabSignOut,
+} from '@/lib/events/student-events';
 import {
   toggleVocabProgressAction,
   updateUrduSupportAction,
 } from '@/lib/progress/actions';
+import { matchSpokenVocabularyWord } from '@/lib/speaking/helpers';
 import { speakEnglishText } from '@/lib/speech/tts';
 import type {
   CurriculumUnit,
@@ -31,6 +57,15 @@ interface VocabularyLabClientProps {
   initialUrduSupport: boolean;
 }
 
+interface CardFeedbackNotice {
+  tone: 'success' | 'warn' | 'error';
+  message: string;
+}
+
+type CardMicPhase = 'idle' | 'recording' | 'processing';
+
+const EMPTY_BARS = new Array<number>(16).fill(0);
+
 function vocabKey(unitId: string, word: string): string {
   return `${unitId}::${word}`;
 }
@@ -47,7 +82,18 @@ export function VocabularyLabClient({
 
   const [filterUnitId, setFilterUnitId] = useState(initialFilterUnitId);
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
-  const [sayAloudWordKey, setSayAloudWordKey] = useState<string | null>(null);
+
+  // Single-card real microphone recording state
+  const [activeCardKey, setActiveCardKey] = useState<string | null>(null);
+  const [micPhase, setMicPhase] = useState<CardMicPhase>('idle');
+  const [meterBars, setMeterBars] = useState<number[]>(EMPTY_BARS);
+  const [retryableCardKey, setRetryableCardKey] = useState<string | null>(null);
+  const [cardNotices, setCardNotices] = useState<
+    Record<string, CardFeedbackNotice>
+  >({});
+
+  const recorderRef = useRef<AudioRecorderController | null>(null);
+  const stoppingRef = useRef(false);
 
   const [practicedMap, setPracticedMap] = useState<Record<string, boolean>>(
     () => {
@@ -72,6 +118,47 @@ export function VocabularyLabClient({
     }
     return map;
   });
+
+  const pronunciationMapRef = useRef<Record<string, boolean>>(pronunciationMap);
+  useEffect(() => {
+    pronunciationMapRef.current = pronunciationMap;
+  }, [pronunciationMap]);
+
+  const getRecorder = useCallback((): AudioRecorderController => {
+    if (!recorderRef.current) {
+      recorderRef.current = createAudioRecorder();
+    }
+    return recorderRef.current;
+  }, []);
+
+  const releaseAllMedia = useCallback(() => {
+    stoppingRef.current = false;
+    recorderRef.current?.cancel();
+    recorderRef.current?.clearLastBlob();
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore synthesis cancellation errors.
+      }
+    }
+  }, []);
+
+  // Deterministic hardware cleanup on unmount and Shared Lab sign-out
+  useEffect(() => {
+    const unsubscribeSignOut = subscribeLabSignOut(() => {
+      releaseAllMedia();
+      setMeterBars(EMPTY_BARS);
+      setActiveCardKey(null);
+      setRetryableCardKey(null);
+      setMicPhase('idle');
+    });
+
+    return () => {
+      unsubscribeSignOut();
+      releaseAllMedia();
+    };
+  }, [releaseAllMedia]);
 
   const allCards = useMemo<EnrichedVocabCard[]>(() => {
     const list: EnrichedVocabCard[] = [];
@@ -101,7 +188,20 @@ export function VocabularyLabClient({
     [allCards, practicedMap]
   );
 
+  function handleCancelRecording() {
+    stoppingRef.current = false;
+    recorderRef.current?.cancel();
+    recorderRef.current?.clearLastBlob();
+    setMeterBars(EMPTY_BARS);
+    setActiveCardKey(null);
+    setRetryableCardKey(null);
+    setMicPhase('idle');
+  }
+
   function handleFilterChange(nextUnit: string) {
+    if (micPhase === 'recording') {
+      handleCancelRecording();
+    }
     setFilterUnitId(nextUnit);
     const params = new URLSearchParams();
     if (nextUnit !== 'all') {
@@ -122,7 +222,7 @@ export function VocabularyLabClient({
     });
   }
 
-  function handleHearWord(card: EnrichedVocabCard) {
+  function handleListenWord(card: EnrichedVocabCard) {
     const spoken = speakEnglishText(card.word);
     if (!spoken) {
       showToast(
@@ -132,36 +232,227 @@ export function VocabularyLabClient({
     }
   }
 
-  async function handleSayAloud(card: EnrichedVocabCard) {
+  const transcribeAndVerifyCard = useCallback(
+    async (card: EnrichedVocabCard, recording: RecordedAudioResult) => {
+      const key = vocabKey(card.unitId, card.word);
+      setActiveCardKey(key);
+      setMicPhase('processing');
+
+      try {
+        const extension = recording.mimeType.includes('mp4')
+          ? 'm4a'
+          : recording.mimeType.includes('ogg')
+            ? 'ogg'
+            : 'webm';
+        const file = new File(
+          [recording.blob],
+          `vocab-${card.unitId}.${extension}`,
+          {
+            type: recording.mimeType || 'audio/webm',
+          }
+        );
+
+        const formData = new FormData();
+        formData.append('audio', file);
+        formData.append(
+          'clientDurationSec',
+          String(Math.max(1, recording.durationSec))
+        );
+
+        const transcribeRes = await fetch('/api/speaking/transcribe', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const transcribeData = (await transcribeRes.json()) as
+          | {
+              error?: string;
+              transcript?: string;
+              verifiedDurationSec?: number;
+            }
+          | undefined;
+
+        if (!transcribeRes.ok) {
+          setRetryableCardKey(key);
+          setCardNotices((prev) => ({
+            ...prev,
+            [key]: {
+              tone: 'error',
+              message:
+                transcribeData?.error ??
+                'Upload failed on school Wi-Fi. Your recording is preserved — click Retry Upload.',
+            },
+          }));
+          return;
+        }
+
+        const transcript = (transcribeData?.transcript ?? '').trim();
+        const verifiedDurationSec = transcribeData?.verifiedDurationSec ?? 0;
+
+        // Server responded cleanly; discard cached audio blob
+        recorderRef.current?.clearLastBlob();
+        setRetryableCardKey(null);
+
+        if (verifiedDurationSec <= 0 || !transcript) {
+          setCardNotices((prev) => ({
+            ...prev,
+            [key]: {
+              tone: 'warn',
+              message:
+                "We didn't catch clear speech — check your headset mic and say the word aloud again.",
+            },
+          }));
+          return;
+        }
+
+        const matchResult = matchSpokenVocabularyWord(card.word, transcript);
+        if (!matchResult.matched) {
+          setCardNotices((prev) => ({
+            ...prev,
+            [key]: {
+              tone: 'warn',
+              message: `We heard "${transcript}" — click Listen once and try saying "${card.word}" clearly.`,
+            },
+          }));
+          return;
+        }
+
+        const alreadyVerified = Boolean(pronunciationMapRef.current[key]);
+        const res = await toggleVocabProgressAction({
+          unitId: card.unitId,
+          word: card.word,
+          practiced: true,
+          pronunciationVerified: true,
+        });
+
+        if (!res.ok) {
+          const message = res.error ?? 'Could not save pronunciation check.';
+          setCardNotices((prev) => ({
+            ...prev,
+            [key]: { tone: 'error', message },
+          }));
+          showToast(message, 'warn');
+          return;
+        }
+
+        setPracticedMap((prev) => ({ ...prev, [key]: true }));
+        setPronunciationMap((prev) => ({ ...prev, [key]: true }));
+        setCardNotices((prev) => ({
+          ...prev,
+          [key]: {
+            tone: 'success',
+            message: `Heard: "${transcript}" — clear pronunciation verified!`,
+          },
+        }));
+
+        if (!alreadyVerified) {
+          dispatchFluencyXpUpdate({
+            delta: res.xpAwarded > 0 ? res.xpAwarded : 5,
+            ...(res.newTotalXp !== undefined
+              ? { newTotalXp: res.newTotalXp }
+              : {}),
+          });
+        }
+
+        showToast(
+          alreadyVerified
+            ? `✓ Verified "${card.word}" (Heard: "${transcript}")`
+            : `✓ Verified "${card.word}" — Heard: "${transcript}" (+5 Fluency XP)`,
+          'success'
+        );
+      } catch {
+        setRetryableCardKey(key);
+        setCardNotices((prev) => ({
+          ...prev,
+          [key]: {
+            tone: 'error',
+            message:
+              'School Wi-Fi dropped during upload. Your recording is preserved — click Retry Upload.',
+          },
+        }));
+      } finally {
+        setActiveCardKey(null);
+        setMicPhase('idle');
+      }
+    },
+    [showToast]
+  );
+
+  async function handleStartSayAloud(card: EnrichedVocabCard) {
+    if (micPhase !== 'idle') return;
+
     const key = vocabKey(card.unitId, card.word);
-    setSayAloudWordKey(key);
-
-    await new Promise((resolve) => window.setTimeout(resolve, 1100));
-
-    const alreadyVerified = Boolean(pronunciationMap[key]);
-    const res = await toggleVocabProgressAction({
-      unitId: card.unitId,
-      word: card.word,
-      practiced: true,
-      pronunciationVerified: true,
+    const recorder = getRecorder();
+    recorder.clearLastBlob();
+    setRetryableCardKey(null);
+    setMeterBars(EMPTY_BARS);
+    setCardNotices((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
     });
 
-    setSayAloudWordKey(null);
+    try {
+      await recorder.start({
+        onLevels: (frame) => setMeterBars(frame.bars),
+      });
+      setActiveCardKey(key);
+      setMicPhase('recording');
+    } catch (error) {
+      recorder.cancel();
+      setMeterBars(EMPTY_BARS);
+      setActiveCardKey(null);
+      setMicPhase('idle');
+      setCardNotices((prev) => ({
+        ...prev,
+        [key]: {
+          tone: 'error',
+          message: mapAudioError(error),
+        },
+      }));
+    }
+  }
 
-    if (!res.ok) {
-      showToast(res.error ?? 'Could not save pronunciation check.', 'warn');
+  async function handleStopAndCheck(card: EnrichedVocabCard) {
+    const recorder = recorderRef.current;
+    if (stoppingRef.current || !recorder || !recorder.isRecording()) return;
+
+    const key = vocabKey(card.unitId, card.word);
+    stoppingRef.current = true;
+    setMeterBars(EMPTY_BARS);
+    setMicPhase('processing');
+
+    try {
+      const recorded = await recorder.stop();
+      await transcribeAndVerifyCard(card, recorded);
+    } catch (error) {
+      recorder.cancel();
+      setActiveCardKey(null);
+      setMicPhase('idle');
+      setCardNotices((prev) => ({
+        ...prev,
+        [key]: {
+          tone: 'error',
+          message: mapAudioError(error),
+        },
+      }));
+    } finally {
+      stoppingRef.current = false;
+    }
+  }
+
+  function handleRetryUpload(card: EnrichedVocabCard) {
+    if (micPhase !== 'idle') return;
+    const key = vocabKey(card.unitId, card.word);
+    if (retryableCardKey !== key) return;
+
+    const lastBlob = recorderRef.current?.getLastBlob();
+    if (!lastBlob) {
+      setRetryableCardKey(null);
       return;
     }
 
-    setPracticedMap((prev) => ({ ...prev, [key]: true }));
-    setPronunciationMap((prev) => ({ ...prev, [key]: true }));
-
-    showToast(
-      alreadyVerified
-        ? `✓ Clear pronunciation on "${card.word}"`
-        : `✓ Clear pronunciation on "${card.word}" (+5 Fluency XP)`,
-      'success'
-    );
+    void transcribeAndVerifyCard(card, lastBlob);
   }
 
   async function handleTogglePracticed(card: EnrichedVocabCard) {
@@ -210,8 +501,8 @@ export function VocabularyLabClient({
               marginTop: '3px',
             }}
           >
-            Listen to pronunciation, say key words aloud, and mark words as
-            practiced across your unlocked units.
+            Listen to pronunciation, say key words aloud into your microphone,
+            and verify clear pronunciation across your unlocked units.
           </p>
         </div>
 
@@ -284,7 +575,16 @@ export function VocabularyLabClient({
         {visibleCards.map((card) => {
           const key = vocabKey(card.unitId, card.word);
           const isMastered = Boolean(practicedMap[key]);
-          const isListening = sayAloudWordKey === key;
+          const isVerified = Boolean(pronunciationMap[key]);
+          const isThisRecording =
+            activeCardKey === key && micPhase === 'recording';
+          const isThisProcessing =
+            activeCardKey === key && micPhase === 'processing';
+          const isLockedByAnother =
+            activeCardKey !== null && activeCardKey !== key;
+          const cardNotice = cardNotices[key] ?? null;
+          const canRetryUpload =
+            retryableCardKey === key && micPhase === 'idle';
 
           return (
             <article
@@ -301,31 +601,97 @@ export function VocabularyLabClient({
                     flexWrap: 'wrap',
                   }}
                 >
-                  <span className="badge badge-neutral">
-                    Unit {card.unitNumber} · {card.stage}
-                  </span>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <span className="badge badge-neutral">
+                      Unit {card.unitNumber} · {card.stage}
+                    </span>
+                    {isVerified ? (
+                      <span className="badge badge-emerald">
+                        <Check size={12} aria-hidden="true" />
+                        <span>Verified</span>
+                      </span>
+                    ) : null}
+                  </div>
 
-                  <div style={{ display: 'flex', gap: '4px' }}>
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     <button
                       type="button"
                       className="btn btn-ghost btn-sm"
                       style={{ padding: '4px 8px' }}
-                      aria-label={`Hear ${card.word}`}
-                      onClick={() => handleHearWord(card)}
+                      aria-label={`Listen to ${card.word}`}
+                      onClick={() => handleListenWord(card)}
                     >
                       <Volume2 size={15} aria-hidden="true" />
-                      <span>Hear</span>
+                      <span>Listen</span>
                     </button>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      style={{ padding: '4px 8px' }}
-                      disabled={Boolean(sayAloudWordKey)}
-                      onClick={() => void handleSayAloud(card)}
-                    >
-                      <Mic size={14} aria-hidden="true" />
-                      <span>{isListening ? 'Listening…' : 'Say Aloud'}</span>
-                    </button>
+
+                    {isThisRecording ? (
+                      <>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          style={{ padding: '4px 8px' }}
+                          onClick={handleCancelRecording}
+                        >
+                          <X size={14} aria-hidden="true" />
+                          <span>Cancel</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          style={{
+                            padding: '4px 10px',
+                            background: 'var(--cobalt-600)',
+                            color: '#FFFFFF',
+                          }}
+                          onClick={() => void handleStopAndCheck(card)}
+                        >
+                          <Square size={13} aria-hidden="true" />
+                          <span>Stop &amp; Check</span>
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${isVerified ? 'btn-secondary' : ''}`}
+                        style={{
+                          padding: '4px 10px',
+                          ...(!isVerified
+                            ? {
+                                background: 'var(--emerald-600)',
+                                color: '#FFFFFF',
+                              }
+                            : {}),
+                        }}
+                        disabled={isLockedByAnother || isThisProcessing}
+                        onClick={() => void handleStartSayAloud(card)}
+                      >
+                        {isThisProcessing ? (
+                          <>
+                            <Loader2
+                              size={14}
+                              className="animate-spin"
+                              aria-hidden="true"
+                            />
+                            <span>Checking…</span>
+                          </>
+                        ) : (
+                          <>
+                            <Mic size={14} aria-hidden="true" />
+                            <span>
+                              {isVerified ? 'Say Again' : 'Say Aloud'}
+                            </span>
+                          </>
+                        )}
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -352,19 +718,106 @@ export function VocabularyLabClient({
 
                 {urduSupport ? <UrduGloss text={card.urdu} /> : null}
 
-                {isListening ? (
+                {/* Active Cobalt Recording Banner + Compact Live AnalyserNode Meter */}
+                {isThisRecording ? (
                   <div
-                    className="retry-pulse-bar"
-                    role="status"
-                    aria-live="polite"
-                    style={{ marginTop: '8px' }}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '7px',
+                      marginTop: '10px',
+                    }}
                   >
-                    <span
-                      className="live-dot"
-                      style={{ marginTop: 0 }}
-                      aria-hidden="true"
-                    />
-                    <span>Say &ldquo;{card.word}&rdquo; clearly aloud…</span>
+                    <div
+                      className="retry-pulse-bar"
+                      role="status"
+                      aria-live="polite"
+                    >
+                      <span
+                        className="live-dot"
+                        style={{ marginTop: 0 }}
+                        aria-hidden="true"
+                      />
+                      <span>
+                        Recording — say &ldquo;{card.word}&rdquo; clearly, then
+                        click Stop &amp; Check.
+                      </span>
+                    </div>
+
+                    <div
+                      className="studio-meter-track"
+                      style={{ height: '18px' }}
+                      role="meter"
+                      aria-label={`Microphone input level for ${card.word}`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.round(
+                        (meterBars.reduce((sum, v) => sum + v, 0) /
+                          Math.max(1, meterBars.length)) *
+                          100
+                      )}
+                    >
+                      {meterBars.map((level, idx) => {
+                        const lit = level > 0.08;
+                        const scaleY = lit
+                          ? Math.max(0.25, Math.min(1, level))
+                          : 0.22;
+                        return (
+                          <div
+                            key={idx}
+                            className={`studio-meter-seg ${lit ? 'recording-lit' : ''}`}
+                            style={{ transform: `scaleY(${scaleY.toFixed(2)})` }}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* Inline Whisper Verification Feedback / Wi-Fi Retry Notice */}
+                {cardNotice && !isThisRecording ? (
+                  <div
+                    role={cardNotice.tone === 'error' ? 'alert' : 'status'}
+                    style={{
+                      marginTop: '10px',
+                      padding: '8px 11px',
+                      borderRadius: '9px',
+                      fontSize: '12.5px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '10px',
+                      flexWrap: 'wrap',
+                      ...(cardNotice.tone === 'success'
+                        ? {
+                            background: 'var(--emerald-50)',
+                            border: '1px solid var(--emerald-100)',
+                            color: 'var(--emerald-700)',
+                          }
+                        : cardNotice.tone === 'warn'
+                          ? {
+                              background: 'var(--amber-50)',
+                              border: '1px solid var(--amber-200)',
+                              color: 'var(--amber-700)',
+                            }
+                          : {
+                              background: 'var(--crimson-50)',
+                              border: '1px solid var(--crimson-200)',
+                              color: 'var(--crimson-700)',
+                            }),
+                    }}
+                  >
+                    <span>{cardNotice.message}</span>
+                    {canRetryUpload ? (
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => handleRetryUpload(card)}
+                      >
+                        <RefreshCw size={13} aria-hidden="true" />
+                        <span>Retry Upload</span>
+                      </button>
+                    ) : null}
                   </div>
                 ) : null}
 
