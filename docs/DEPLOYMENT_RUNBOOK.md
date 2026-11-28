@@ -11,10 +11,11 @@ This runbook guides engineers and school-network administrators through deployin
    - Record **Project URL**, **Anon Public Key**, and **Service Role Key** from **Project Settings → API**.
 
 2. **Apply SQL Migrations in Strict Order**
-   Run the three migrations from `supabase/migrations/` via the Supabase SQL Editor or Supabase CLI (`supabase db push`):
+   Run the four migrations from `supabase/migrations/` via the Supabase SQL Editor or Supabase CLI (`supabase db push`):
    1. `supabase/migrations/0001_initial_schema.sql` — creates `schools`, `profiles`, `units`, `lessons`, `lesson_progress`, `vocab_progress`, `writing_submissions`, `speaking_sessions`, `speaking_turns`, and `coaching_cards` (unified proficiency stages: `foundation`, `developing`, `intermediate`, `advanced`).
    2. `supabase/migrations/0002_rls_policies.sql` — enables Row Level Security (RLS) on every table and restricts read/write access strictly to each student's own rows (`auth.uid()`).
    3. `supabase/migrations/0003_triggers_rpcs_indexes.sql` — provisions `handle_new_user()`, server-only atomic `award_fluency_xp(p_user_id, p_amount, p_reason)`, `protect_profile_sensitive_columns()`, and high-scale composite indexes.
+   4. `supabase/migrations/0004_role_grants.sql` — grants least-privilege PostgreSQL schema, table, and sequence permissions to `anon`, `authenticated`, and `service_role` so fresh Supabase projects never hit `42501` permission errors.
 
 3. **Apply the Idempotent Curriculum & Partner School Seed**
    - Run `supabase/seed.sql` (safe to re-run repeatedly via `ON CONFLICT ... DO UPDATE`).
@@ -50,7 +51,7 @@ This runbook guides engineers and school-network administrators through deployin
 1. Sign in to the [Groq Console](https://console.groq.com/) and create a dedicated **Production** API key (`GROQ_API_KEY`).
 2. Confirm your organization has active access to both required models:
    - **STT:** `whisper-large-v3-turbo` (`/api/speaking/transcribe`)
-   - **LLM:** `llama-3.3-70b-versatile` (`/api/speaking/turn`, `/api/speaking/feedback`, `/api/writing/evaluate`)
+   - **LLM:** `openai/gpt-oss-120b` (`/api/speaking/turn`, `/api/speaking/feedback`, `/api/writing/evaluate`; optionally overridable via `GROQ_LLM_MODEL`)
 3. Configure **usage limits & billing alerts** sized for concurrent computer-lab periods (e.g., 30–40 students per lab running simultaneous 3–5 turn sessions).
 4. Remember: `GROQ_API_KEY` is strictly server-only and must **never** use a `NEXT_PUBLIC_` prefix.
 

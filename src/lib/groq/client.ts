@@ -4,7 +4,7 @@ let groqSingleton: Groq | null = null;
 
 export const GROQ_MODELS = {
   whisper: 'whisper-large-v3-turbo',
-  llm: 'llama-3.3-70b-versatile',
+  llm: process.env.GROQ_LLM_MODEL?.trim() || 'openai/gpt-oss-120b',
 } as const;
 
 export const GROQ_TIMEOUTS_MS = {
