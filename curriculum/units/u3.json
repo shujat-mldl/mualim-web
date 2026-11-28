@@ -1,0 +1,1111 @@
+{
+  "id": "u3",
+  "orderIndex": 3,
+  "stage": "developing",
+  "title": "Clear Explanations & Everyday Tenses",
+  "focusSkills": "Writing, Grammar & Speaking",
+  "summary": "Keep your present and past verbs accurate and connect ideas smoothly while speaking and writing.",
+  "whyItMatters": "Accurate tenses and linking words make your answers much easier for teachers and listeners to follow.",
+  "speakingTargetMin": 32,
+  "objectives": [
+    "Keep verbs consistent when talking about finished past events.",
+    "Connect short sentences naturally using because, although, and however."
+  ],
+  "vocab": [
+    {
+      "word": "sequence",
+      "ipa": "/ˈsiː.kwəns/",
+      "urdu": "ترتیب",
+      "ex": "Explain the experiment in the right sequence."
+    },
+    {
+      "word": "contrast",
+      "ipa": "/ˈkɒn.trɑːst/",
+      "urdu": "موازنہ / فرق",
+      "ex": "Use \"although\" to show a contrast between two ideas."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u3-l1",
+      "unitId": "u3",
+      "orderIndex": 1,
+      "title": "Present vs. Past Tense in Speech",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice matching present simple with daily routines and past simple with finished events, and link ideas smoothly using because, although, and however.",
+        "whyMatters": "Accurate tense use shows when something happens, and clear connectors help listeners follow your story without confusion.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ روزمرہ کی عادات کے لیے موجودہ زمانہ اور مکمل شدہ واقعات کے لیے ماضی کا استعمال کیسے کریں اور جملوں کو \"because\", \"although\", \"however\" سے کیسے جوڑیں۔",
+        "scenario": {
+          "setting": "Physics Lab, Lahore – comparing today’s lab habit with yesterday’s solar circuit test",
+          "role": "Student explaining the lab routine to a peer",
+          "goal": "Describe today’s routine in present simple, recount yesterday’s test in past simple, and connect the two with a smooth connector."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the tense mistake or awkward connector, then rewrite it naturally:",
+          "slipSentence": "Yesterday we go to the lab and we test the solar circuit, however we also practice the sequence daily.",
+          "correctedSentence": "Yesterday we went to the lab and tested the solar circuit; however, we practice the sequence daily.",
+          "why": "Use past simple \"went\" for yesterday, and keep present simple for daily practice. Add a semicolon before \"however\" for smoother flow."
+        },
+        "conceptTitle": "Present for Routines, Past for Finished Events",
+        "conceptLead": "Use present simple when you talk about what you do every day, and past simple for actions that are already completed.",
+        "urduConcept": "روزمرہ کی عادات کے لیے موجودہ زمانہ اور مکمل شدہ واقعات کے لیے ماضی کا استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Present Simple for Daily Habits",
+            "rule": "Use the base verb (or add -s/-es) when describing something you do regularly.",
+            "example": "Every morning I check the lab equipment before class."
+          },
+          {
+            "title": "Past Simple for Completed Actions",
+            "rule": "Add -ed to regular verbs or use the irregular past form for actions that happened and finished.",
+            "example": "Yesterday we tested the solar circuit and recorded the results."
+          },
+          {
+            "title": "Smooth Connectors",
+            "rule": "Use because, although, however to link ideas without breaking the flow.",
+            "example": "We succeeded because we followed the correct sequence, although the weather was cloudy."
+          }
+        ],
+        "badExample": "\"Yesterday we go to the lab and we test the solar circuit, however we also practiced the sequence daily.\"",
+        "goodExample": "\"Yesterday we went to the lab and tested the solar circuit; however, we practice the sequence daily.\"",
+        "examples": [
+          {
+            "sentence": "Every afternoon I practice the experiment steps before the class starts.",
+            "tip": "Present simple shows a routine."
+          },
+          {
+            "sentence": "Yesterday we completed the solar circuit test and noted the voltage readings.",
+            "tip": "Past simple marks a finished event."
+          },
+          {
+            "sentence": "We finished the test because we followed the correct sequence.",
+            "tip": "Connector \"because\" explains the reason."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I did not knew the result.",
+            "naturalEnglish": "I did not know the result.",
+            "urduHint": "اردو میں \"مجھے معلوم نہیں تھا\" کا ترجمہ \"did not know\" ہوتا ہے، \"knew\" نہیں۔",
+            "explanation": "After \"did not\" the base form of the verb is required; use \"know\" not \"knew\"."
+          },
+          {
+            "commonSlip": "Yesterday we go to the lab.",
+            "naturalEnglish": "Yesterday we went to the lab.",
+            "urduHint": "\"کل ہم گئے\" کے لیے \"went\" استعمال ہوتا ہے، \"go\" نہیں۔",
+            "explanation": "For a past time marker like \"yesterday\" the verb must be in past simple."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hina",
+            "line": "Every morning I check the voltage meter before the lab starts.",
+            "highlight": "Every morning I check",
+            "urduGloss": "ہر صبح میں لیب شروع ہونے سے پہلے وولٹیج میٹر چیک کرتی ہوں۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "So you practice the safety sequence daily — that sounds very responsible.",
+            "highlight": "So you practice the safety sequence daily",
+            "urduGloss": "تو آپ روزانہ سیفٹی سیکوئنس کی مشق کرتی ہیں — یہ بہت ذمہ دارانہ لگتا ہے۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Yesterday we went to the lab early and tested the solar circuit, because the sun was bright.",
+            "highlight": "Yesterday we went to the lab early and tested the solar circuit, because",
+            "urduGloss": "کل ہم لیب جلدی گئے اور سولر سرکٹ کی جانچ کی، کیونکہ سورج روشن تھا۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Although the weather was hot, we still recorded accurate data and noted the contrast between sunny and cloudy readings.",
+            "highlight": "Although the weather was hot",
+            "urduGloss": "اگرچہ موسم گرم تھا، ہم نے پھر بھی درست ڈیٹا ریکارڈ کیا اور دھوپ اور بادلوں کے درمیان موازنہ نوٹ کیا۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "However, we will practice the sequence again tomorrow to ensure consistency.",
+            "highlight": "However, we will practice the sequence again tomorrow",
+            "urduGloss": "تاہم، ہم کل دوبارہ سیکوئنس کی مشق کریں گے تاکہ مستقل مزاجی برقرار رہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sequence",
+            "stressGuide": "SE-quence",
+            "ipa": "/ˈsiː.kwəns/",
+            "tip": "Stress the first syllable SE and keep the second light."
+          },
+          {
+            "word": "practiced",
+            "stressGuide": "pract-ICED",
+            "ipa": "/ˈpræk.tɪst/",
+            "tip": "Stress the first syllable pract, the ending sounds like \"tist\"."
+          },
+          {
+            "word": "contrast",
+            "stressGuide": "CON-trast",
+            "ipa": "/ˈkɒn.trɑːst/",
+            "tip": "Strong stress on CON, clear \"trast\" at the end."
+          }
+        ],
+        "shadowLines": [
+          "Every morning I check the voltage meter before the lab starts.",
+          "Yesterday we went to the lab early and tested the solar circuit because the sun was bright."
+        ],
+        "speakPrompt": "Describe your daily lab routine and then tell what happened yesterday during the solar circuit test, linking the two with a connector.",
+        "speakStarter": "\"Every morning I ... . Yesterday we ... because ...\"",
+        "speakingFrame": [
+          "1. State your routine in present simple: \"Every morning I ...\"",
+          "2. Mention yesterday’s event in past simple and add a connector: \"Yesterday we ... because/although/however ...\"",
+          "3. End with a brief reflection or next step: \"Now we will ...\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses present simple for a daily habit?",
+            "opts": [
+              "I always check the equipment before class.",
+              "I always checked the equipment before class.",
+              "I always checking the equipment before class."
+            ],
+            "ans": "I always check the equipment before class.",
+            "category": "tense",
+            "explanation": "Present simple \"check\" describes a regular habit."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence that correctly links two ideas with \"because\".",
+            "opts": [
+              "We succeeded because we followed the correct sequence.",
+              "We succeeded because we following the correct sequence.",
+              "We succeeded because we followed correct sequence."
+            ],
+            "ans": "We succeeded because we followed the correct sequence.",
+            "category": "connector",
+            "explanation": "\"Because\" is followed by a complete clause with subject and verb."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which option uses \"although\" correctly to show contrast?",
+            "opts": [
+              "Although the lab was quiet, we heard the circuit humming.",
+              "Although the lab was quiet we heard the circuit humming.",
+              "Although the lab was quiet, we hearing the circuit humming."
+            ],
+            "ans": "Although the lab was quiet, we heard the circuit humming.",
+            "category": "connector",
+            "explanation": "\"Although\" introduces a subordinate clause, followed by a main clause with proper verb form."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common slip \"I did not knew the result\"?",
+            "opts": [
+              "I did not knew the result.",
+              "I did not know the result.",
+              "I did not knowing the result."
+            ],
+            "ans": "I did not know the result.",
+            "category": "error_spot",
+            "explanation": "After \"did not\" the base verb \"know\" is required."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence avoids the common slip \"Yesterday we go to the lab\"?",
+            "opts": [
+              "Yesterday we go to the lab.",
+              "Yesterday we went to the lab.",
+              "Yesterday we going to the lab."
+            ],
+            "ans": "Yesterday we went to the lab.",
+            "category": "error_spot",
+            "explanation": "Past time marker \"yesterday\" needs past simple \"went\"."
+          }
+        ],
+        "writingPrompt": "Write a 40–100 word paragraph describing your everyday lab routine and what you did yesterday during the solar circuit test, using at least one connector.",
+        "writingPlaceholder": "Example: Every morning I check the equipment, and yesterday we tested the solar circuit because the sun was bright...",
+        "writingSample": "Every morning I check the voltage meter and arrange the tools before class starts. Yesterday we went to the lab early, tested the solar circuit, and recorded the voltage because the sunlight was strong. Although the weather was hot, the readings were clear, and now we will practice the sequence again tomorrow to keep our results consistent.",
+        "rubricKeywords": [
+          "present",
+          "past",
+          "connect",
+          "sequence",
+          "contrast",
+          "practice"
+        ],
+        "writingChecklist": [
+          "Use present simple for your daily routine and past simple for yesterday’s actions.",
+          "Include at least one connector (because, although, however) to link the two ideas.",
+          "Check that verbs after \"did not\" are in base form and that past events use past tense."
+        ]
+      }
+    },
+    {
+      "id": "u3-l2",
+      "unitId": "u3",
+      "orderIndex": 2,
+      "title": "Linking Words for Reasons & Contrasts",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice linking ideas smoothly with because, although, and however while describing everyday events.",
+        "whyMatters": "Clear connections help listeners follow your story and show accurate use of cause-and-contrast language.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے وجہ اور تضاد کے جملے \"because\" اور \"although/however\" کے ساتھ جوڑیں۔",
+        "scenario": {
+          "setting": "Walking to the Library During Monsoon Showers — School Campus, Sialkot",
+          "role": "Student walking with classmates to the library during a rainy afternoon",
+          "goal": "Explain why you took an umbrella and why you still enjoyed the walk, using cause and contrast connectors correctly."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing and rewrite it naturally:",
+          "slipSentence": "Because of it was hot, we decided to walk in the rain, although it rained, but we still enjoyed it.",
+          "correctedSentence": "Because it was hot, we decided to walk in the rain, although it rained we still enjoyed it.",
+          "why": "Remove \"of\" after because and avoid using both although and but together; each connector stands alone."
+        },
+        "conceptTitle": "Linking with Because, Although & However",
+        "conceptLead": "Use \"because\" for reasons, and \"although\" or \"however\" for contrast, without extra words that repeat the meaning.",
+        "urduConcept": "وجہ کے لیے \"because\" اور تضاد کے لیے \"although\" یا \"however\" استعمال کریں، اور غیر ضروری الفاظ جیسے \"of\" یا \"but\" سے بچیں۔",
+        "keyRules": [
+          {
+            "title": "Because for Simple Reasons",
+            "rule": "Place the cause after because directly, no extra prepositions.",
+            "example": "Because it was raining, we took the covered walk."
+          },
+          {
+            "title": "Although for Single Contrast",
+            "rule": "Use although at the start of a clause; do not add \"but\" after it.",
+            "example": "Although it was cold, we still read inside the library."
+          },
+          {
+            "title": "However for Mid-Sentence Contrast",
+            "rule": "Insert however between two independent ideas, followed by a comma.",
+            "example": "It was windy, however we kept walking to the library."
+          }
+        ],
+        "badExample": "\"Because of it was hot, we walked, although it rained, but we were fine.\"",
+        "goodExample": "\"Because it was hot, we walked, although it rained we were fine.\"",
+        "examples": [
+          {
+            "sentence": "Because the library was open late, we could study after the rain stopped.",
+            "tip": "Start with because + full clause."
+          },
+          {
+            "sentence": "Although the sky was dark, the path to the library stayed dry.",
+            "tip": "Use although without adding but."
+          },
+          {
+            "sentence": "It started to thunder, however we continued our walk because we needed the books.",
+            "tip": "Place however between two complete thoughts."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Although it rained, but we walked",
+            "naturalEnglish": "Although it rained, we walked",
+            "urduHint": "اردو میں \"لیکن\" کو الگ سے نہیں لگاتے؛ \"although\" کے بعد براہِ راست جملہ آتا ہے۔",
+            "explanation": "\"Although\" already shows contrast, so do not add \"but\" after it."
+          },
+          {
+            "commonSlip": "Because of it was hot",
+            "naturalEnglish": "Because it was hot",
+            "urduHint": "\"Because of\" کے بعد اسم آتا ہے، لیکن جب وجہ ایک جملہ ہو تو صرف \"because\" استعمال کریں۔",
+            "explanation": "Use \"because\" followed directly by a clause, not \"because of\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hina",
+            "line": "It started to drizzle, but the library was still open, so we kept walking because it was hot and we didn’t want to get cold.",
+            "highlight": "because it was hot",
+            "urduGloss": "بارش شروع ہو گئی تھی، لیکن لائبریری کھلی ہوئی تھی، اس لیے ہم چلتے رہے کیونکہ یہ گرم تھا اور ہم سرد نہیں ہونا چاہتے تھے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Although it was raining, we enjoyed the fresh smell of wet books, however the wet path made us slower.",
+            "highlight": "Although it was raining",
+            "urduGloss": "اگرچہ بارش ہو رہی تھی، ہم گیلے کتابوں کی خوشبو سے لطف اندوز ہوئے، تاہم گیلے راستے نے ہمیں سست کر دیا۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Because we had our umbrellas, we didn’t get soaked, and we reached the reading room quickly.",
+            "highlight": "Because we had our umbrellas",
+            "urduGloss": "کیونکہ ہمارے پاس چھتریاں تھیں، ہم بھیگے نہیں اور ہم جلدی پڑھنے کے کمرے تک پہنچ گئے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "However the rain made the windows foggy, although the lights stayed bright inside.",
+            "highlight": "However the rain made the windows foggy",
+            "urduGloss": "تاہم بارش نے کھڑکیاں دھندلا دیں، اگرچہ اندر کی روشنی روشن رہی۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "So we decided to study there because the quiet was perfect for concentration.",
+            "highlight": "because the quiet was perfect",
+            "urduGloss": "لہٰذا ہم نے وہاں پڑھائی کرنے کا فیصلہ کیا کیونکہ خاموشی توجہ کے لیے بہترین تھی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "although",
+            "stressGuide": "al-THOUGH",
+            "ipa": "/ɔːlˈðoʊ/",
+            "tip": "Stress the second syllable, keep the initial a soft."
+          },
+          {
+            "word": "because",
+            "stressGuide": "be-CAUSE",
+            "ipa": "/bɪˈkɔːz/",
+            "tip": "Strong stress on CAUSE, the first syllable is light."
+          },
+          {
+            "word": "however",
+            "stressGuide": "how-EV-er",
+            "ipa": "/haʊˈɛvər/",
+            "tip": "Emphasize the middle syllable EV, keep the ending er light."
+          }
+        ],
+        "shadowLines": [
+          "Because it was hot, we chose the covered walkway to the library.",
+          "Although it rained, we still enjoyed reading inside the quiet room."
+        ],
+        "speakPrompt": "Describe your walk to the library in the rain, linking the reason you kept walking and a contrast you noticed.",
+        "speakStarter": "\"Because it was hot, we kept walking, although it rained we enjoyed the fresh smell of the books.\"",
+        "speakingFrame": [
+          "1. State the reason with \"because\": \"Because it was hot, we ...\"",
+          "2. Add a contrast using \"although\" or \"however\": \"Although it rained, we ...\" or \"... however, we ...\"",
+          "3. Finish with a brief reflection or outcome."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Choose the correct way to show cause:",
+            "opts": [
+              "Because of it was late, we left early.",
+              "Because it was late, we left early.",
+              "Because it was late we left early."
+            ],
+            "ans": "Because it was late, we left early.",
+            "category": "structure",
+            "explanation": "Use \"because\" directly followed by a clause; a comma after the clause is optional but common."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which sentence correctly uses a contrast connector?",
+            "opts": [
+              "Although it was noisy, but we studied.",
+              "Although it was noisy, we studied.",
+              "Although it was noisy we studied, however."
+            ],
+            "ans": "Although it was noisy, we studied.",
+            "category": "connector",
+            "explanation": "\"Although\" alone introduces the contrast; do not add \"but\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Pick the sentence that places \"however\" correctly between two ideas:",
+            "opts": [
+              "It was cold however we went outside.",
+              "It was cold, however we went outside.",
+              "It was cold; however, we went outside."
+            ],
+            "ans": "It was cold, however we went outside.",
+            "category": "connector",
+            "explanation": "Use a comma before however and a comma after when linking two independent clauses."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common preposition slip after \"because\"?",
+            "opts": [
+              "Because of it was hot, we opened the windows.",
+              "Because it was hot, we opened the windows.",
+              "Because it was hot of the room, we opened the windows."
+            ],
+            "ans": "Because it was hot, we opened the windows.",
+            "category": "error_spot",
+            "explanation": "Do not use \"of\" after because when the reason is a clause."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence corrects the \"although\" slip?",
+            "opts": [
+              "Although it rained, but we went out.",
+              "Although it rained, we went out.",
+              "Although it rained but we went out."
+            ],
+            "ans": "Although it rained, we went out.",
+            "category": "error_spot",
+            "explanation": "Remove \"but\" after although; the contrast is already expressed."
+          }
+        ],
+        "writingPrompt": "Write a 40–100 word paragraph about a recent walk to the library in rain, explaining why you kept walking and noting one contrast you observed.",
+        "writingPlaceholder": "Example: Yesterday we walked to the library because it was hot, although the sky was dark we enjoyed the fresh smell of wet books...",
+        "writingSample": "Yesterday we walked to the library because it was hot, although the rain fell heavily we kept moving, however the wet path made us slower. Inside, the quiet room was perfect for study, and we finished our homework before the storm passed.",
+        "rubricKeywords": [
+          "because",
+          "although",
+          "however",
+          "cause",
+          "contrast",
+          "link"
+        ],
+        "writingChecklist": [
+          "Use \"because\" followed directly by a reason clause.",
+          "Include at least one contrast sentence with \"although\" or \"however\" without extra \"but\".",
+          "Maintain consistent past tense throughout the paragraph."
+        ]
+      }
+    },
+    {
+      "id": "u3-l3",
+      "unitId": "u3",
+      "orderIndex": 3,
+      "title": "Role-Play: Explaining a Lab Experiment in Sequence",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice explaining a completed lab experiment step-by-step and compare two trial outcomes using clear sequencing and contrast language.",
+        "whyMatters": "Accurate past tense and logical connectors help listeners follow your explanation and understand why results differed.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ لیب کے تجربے کے مراحل کو واضح طور پر بیان کریں اور دو نتائج کا موازنہ کیسے کریں۔",
+        "scenario": {
+          "setting": "Chemistry Lab, Islamabad – helping an absent classmate catch up on the water-filtration experiment",
+          "role": "Lab partner explaining the completed experiment and the two trial results",
+          "goal": "Use past tense consistently to describe each step and connect ideas with because, although, however."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural or grammatically wrong sentence, then rewrite it correctly:",
+          "slipSentence": "Then I am adding sand and the water became clear.",
+          "correctedSentence": "Then I added sand, and the water became clear.",
+          "why": "Use simple past \"added\" for a finished action; avoid mixing present progressive with past narration."
+        },
+        "conceptTitle": "Sequencing Past Actions & Contrasting Results",
+        "conceptLead": "When you tell a story about a lab, keep every verb in the same past tense and link sentences with because, although, however.",
+        "urduConcept": "مکمل شدہ تجربے کے ہر قدم کو ماضی کے زمانے میں بیان کریں اور نتائج کو جوڑنے کے لیے because، although یا however استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Stay in Simple Past",
+            "rule": "Describe every completed step with the simple past form (measured, filtered, added).",
+            "example": "First we measured the water temperature."
+          },
+          {
+            "title": "Use Sequencing Connectors",
+            "rule": "Signal order with First, Then, After that, Finally.",
+            "example": "Then we filtered the water through sand."
+          },
+          {
+            "title": "Contrast with because/although/however",
+            "rule": "Explain why results differ using because, although, however.",
+            "example": "The first trial was clear because we used fine sand, although the second trial stayed cloudy."
+          }
+        ],
+        "badExample": "\"Then I am adding sand and the water became clear.\"",
+        "goodExample": "\"Then I added sand, and the water became clear.\"",
+        "examples": [
+          {
+            "sentence": "First we measured 500 ml of water and noted its temperature.",
+            "tip": "Start with a clear time marker and a past-tense verb."
+          },
+          {
+            "sentence": "Then we filtered the water through a layer of sand for five minutes.",
+            "tip": "Use \"then\" to show the next action in the sequence."
+          },
+          {
+            "sentence": "The second trial was cloudy, however the first trial was clear because we used finer sand.",
+            "tip": "Combine contrast words to explain differing outcomes."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Did you went to the lab?",
+            "naturalEnglish": "Did you go to the lab?",
+            "urduHint": "اردو میں \"کیا تم گئے\" کا ترجمہ \"Did you go\" ہوتا ہے، \"went\" استعمال نہیں کرتے۔",
+            "explanation": "After the auxiliary \"did\" the main verb stays in its base form."
+          },
+          {
+            "commonSlip": "Then I am adding sand",
+            "naturalEnglish": "Then I added sand",
+            "urduHint": "اردو میں \"پھر میں نے ریت ڈالی\" کا ترجمہ \"Then I added sand\" ہے، ماضی کے لیے \"am adding\" نہیں۔",
+            "explanation": "When narrating a finished action, use simple past \"added\" instead of present progressive."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hina",
+            "line": "First we measured 500 ml of river water and recorded its temperature.",
+            "highlight": "First we measured",
+            "urduGloss": "پہلے ہم نے ۵۰۰ ملی لیٹر ندی کا پانی ناپا اور اس کا درجہ حرارت ریکارڈ کیا۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Then we added a layer of coarse sand and filtered the water for ten minutes.",
+            "highlight": "Then we added",
+            "urduGloss": "پھر ہم نے موٹی ریت کی ایک تہہ ڈالی اور دس منٹ کے لیے پانی کو فلٹر کیا۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "The water turned clear, because the sand trapped most of the particles.",
+            "highlight": "because the sand",
+            "urduGloss": "پانی صاف ہو گیا، کیونکہ ریت نے زیادہ تر ذرات کو روک لیا۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "In the second trial the water stayed cloudy, although we used the same amount of sand.",
+            "highlight": "although we used",
+            "urduGloss": "دوسرے تجربے میں پانی دھندلا ہی رہا، اگرچہ ہم نے ریت کی وہی مقدار استعمال کی۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "However the first trial gave a clearer result, so we will repeat it tomorrow.",
+            "highlight": "However the first trial",
+            "urduGloss": "تاہم پہلا تجربہ واضح نتیجہ دیا، اس لیے ہم اسے کل دوبارہ کریں گے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sequence",
+            "stressGuide": "SE-quence",
+            "ipa": "/ˈsiː.kwəns/",
+            "tip": "Stress the first syllable SE, keep the second light."
+          },
+          {
+            "word": "measured",
+            "stressGuide": "MEAS-ured",
+            "ipa": "/ˈmeʒ.əd/",
+            "tip": "Strong stress on MEAS, the \"ured\" is soft."
+          },
+          {
+            "word": "filtered",
+            "stressGuide": "FIL-tered",
+            "ipa": "/ˈfɪl.tɚd/",
+            "tip": "Emphasize FIL, the ending \"tered\" is quick."
+          }
+        ],
+        "shadowLines": [
+          "First we measured the water temperature before any filtration.",
+          "Then we added sand, filtered the water, and observed the result."
+        ],
+        "speakPrompt": "Explain to a classmate who missed the lab how you performed the water-filtration experiment and compare the two trial outcomes.",
+        "speakStarter": "\"First we measured..., then we added sand..., because..., although..., however...\"",
+        "speakingFrame": [
+          "1. Set the scene with a past-tense opening: \"First we measured...\"",
+          "2. Sequence each step using then, after that, finally: \"Then we added...\"",
+          "3. Contrast the two trials with because, although, however to show why results differed."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses a sequencing connector?",
+            "opts": [
+              "First we measured the water, then we filtered it.",
+              "First we measure the water, then we filtered it.",
+              "First we measured the water, then we filter it."
+            ],
+            "ans": "First we measured the water, then we filtered it.",
+            "category": "structure",
+            "explanation": "Both verbs must be in simple past to keep the narration consistent."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the past-tense form that completes the sentence: \"After we ___ the sand, the water became clear.\"",
+            "opts": [
+              "add",
+              "added",
+              "adding"
+            ],
+            "ans": "added",
+            "category": "tense",
+            "explanation": "The story is in past tense, so the verb must be \"added\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector best shows contrast between two trial results?",
+            "opts": [
+              "because",
+              "although",
+              "and"
+            ],
+            "ans": "although",
+            "category": "connector",
+            "explanation": "\"Although\" introduces a contrast, fitting the comparison of trial outcomes."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common phrasing slip with \"did you\"?",
+            "opts": [
+              "Did you went to the lab?",
+              "Did you go to the lab?",
+              "Did you going to the lab?"
+            ],
+            "ans": "Did you go to the lab?",
+            "category": "error_spot",
+            "explanation": "After \"did\" the verb stays in base form; \"go\" is correct."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version correctly tells a past action without the present progressive slip?",
+            "opts": [
+              "Then I am adding sand.",
+              "Then I added sand.",
+              "Then I add sand."
+            ],
+            "ans": "Then I added sand.",
+            "category": "error_spot",
+            "explanation": "Narrating a finished step requires simple past \"added\"."
+          }
+        ],
+        "writingPrompt": "Write a 40-100 word paragraph explaining the water-filtration experiment you performed, listing each step in order and comparing the two trial results.",
+        "writingPlaceholder": "Example: First we measured the water temperature, then we added sand, filtered it, and observed the clarity. The first trial was clear because...",
+        "writingSample": "First we measured 500 ml of river water and noted its temperature. Then we added a layer of fine sand and filtered the water for ten minutes. The water turned clear, because the sand trapped most particles. In the second trial the water stayed cloudy, although we used the same amount of sand, however the first trial gave a clearer result, so we will repeat it tomorrow.",
+        "rubricKeywords": [
+          "sequenc",
+          "past",
+          "connect",
+          "contrast",
+          "measure",
+          "filter"
+        ],
+        "writingChecklist": [
+          "Use past-tense verbs for every step (measured, added, filtered).",
+          "Include at least two contrast connectors (because, although, however).",
+          "Present the steps in logical order with First, Then, Finally."
+        ]
+      }
+    },
+    {
+      "id": "u3-l4",
+      "unitId": "u3",
+      "orderIndex": 4,
+      "title": "Comparing Study Routines & Past Breakthroughs",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice linking ideas with because, although, and however while keeping verb tenses accurate when describing past study experiences.",
+        "whyMatters": "Accurate tense use shows you understand when actions happened, and smooth connectors make your explanations clear and persuasive.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے واقعات کے لیے درست زمانے استعمال کریں اور \"because\", \"although\", \"however\" جیسے الفاظ سے جملوں کو بامعنی طور پر جوڑیں۔",
+        "scenario": {
+          "setting": "Afternoon Peer Study Club Reflection — Community Library, Rawalpindi",
+          "role": "Member sharing how your daily study routine differs from a past exam challenge",
+          "goal": "Explain your regular study routine, contrast it with a specific past difficulty, and use correct past/present verbs and connectors."
+        },
+        "spotTheSlip": {
+          "prompt": "Identify the unnatural phrasing and replace it with a natural, grammatically correct version:",
+          "slipSentence": "I studied since two hours and then I finished the assignment, however I was tired.",
+          "correctedSentence": "I studied for two hours and then I finished the assignment, although I was tired.",
+          "why": "Use \"for\" with a duration and \"although\" to show contrast; \"however\" needs a full sentence before it."
+        },
+        "conceptTitle": "Linking Ideas with Accurate Tenses",
+        "conceptLead": "First state the fact, then add a reason or contrast using the right connector, and keep your verb tenses consistent.",
+        "urduConcept": "پہلے حقیقت بیان کریں، پھر \"because\", \"although\", یا \"however\" کے ساتھ وجہ یا تضاد شامل کریں اور زمانے درست رکھیں۔",
+        "keyRules": [
+          {
+            "title": "Use Correct Duration Preposition",
+            "rule": "When talking about a period of time, use \"for\" not \"since\" unless you mention a start point.",
+            "example": "I studied for two hours, not I studied since two hours."
+          },
+          {
+            "title": "Place Connectors at Sentence Boundaries",
+            "rule": "Start a new clause with because, although, or however to show reason or contrast clearly.",
+            "example": "I was tired, although I had studied for two hours."
+          },
+          {
+            "title": "Match Verb Tense to Time Reference",
+            "rule": "Use past simple for finished actions and present simple for regular habits.",
+            "example": "I study every evening, but last week I studied for three hours."
+          }
+        ],
+        "badExample": "\"I studied since two hours and I was tired, however I finished the work.\"",
+        "goodExample": "\"I studied for two hours, although I was tired, and I finished the work.\"",
+        "examples": [
+          {
+            "sentence": "I study at the library every evening because it is quiet.",
+            "tip": "Present simple for habit, because introduces reason."
+          },
+          {
+            "sentence": "Last month we finished the project early, however the exam was still challenging.",
+            "tip": "Past simple for completed action, however shows contrast."
+          },
+          {
+            "sentence": "Although I was nervous, I completed the math test on time.",
+            "tip": "Although introduces contrast before the main clause."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I studied since two hours",
+            "naturalEnglish": "I studied for two hours",
+            "urduHint": "اردو میں \"دو گھنٹے سے\" کا ترجمہ \"for\" کے ساتھ ہوتا ہے، \"since\" صرف شروع کا وقت بتاتا ہے۔",
+            "explanation": "Use \"for\" with a duration; \"since\" needs a specific start point like \"since 5 pm\"."
+          },
+          {
+            "commonSlip": "In last month we finished",
+            "naturalEnglish": "Last month we finished",
+            "urduHint": "اردو میں \"پچھلے مہینے\" کے ساتھ \"in\" نہیں لگتا، صرف مہینے کا نام کافی ہے۔",
+            "explanation": "When mentioning a past month, place the time phrase before the verb without \"in\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "I usually study at the library after school because the environment helps me focus.",
+            "highlight": "because the environment helps me focus",
+            "urduGloss": "میں عموماً اسکول کے بعد لائبریری میں پڑھتی ہوں کیونکہ ماحول مجھے توجہ مرکوز کرنے میں مدد دیتا ہے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "That sounds good, although I struggled last month when the internet was down.",
+            "highlight": "although I struggled last month",
+            "urduGloss": "یہ اچھا لگتا ہے، اگرچہ پچھلے مہینے مجھے مشکل ہوئی جب انٹرنیٹ بند تھا۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "I studied for two hours that day, however I still managed to finish my essay.",
+            "highlight": "studied for two hours",
+            "urduGloss": "میں نے اس دن دو گھنٹے پڑھائی کی، تاہم میں پھر بھی اپنا مضمون مکمل کر سکی۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Because I had prepared notes in advance, I could keep my routine despite the outage.",
+            "highlight": "Because I had prepared notes",
+            "urduGloss": "کیونکہ میں نے پہلے سے نوٹس تیار کر رکھے تھے، میں بندش کے باوجود اپنی روٹین جاری رکھ سکا۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "So our sequences differed, but both of us completed the tasks on time.",
+            "highlight": "both of us completed the tasks on time",
+            "urduGloss": "لہٰذا ہماری ترتیب مختلف تھی، لیکن ہم دونوں نے وقت پر کام مکمل کر لیا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "contrast",
+            "stressGuide": "con-TRAST",
+            "ipa": "/kənˈtræst/",
+            "tip": "Stress the second syllable; keep the initial \"con\" light."
+          },
+          {
+            "word": "routine",
+            "stressGuide": "rou-TINE",
+            "ipa": "/ruːˈtiːn/",
+            "tip": "Emphasize the second syllable; the \"r\" is soft."
+          },
+          {
+            "word": "sequence",
+            "stressGuide": "SE-quence",
+            "ipa": "/ˈsiː.kwəns/",
+            "tip": "Strong stress on the first syllable, clear \"kw\" sound."
+          }
+        ],
+        "shadowLines": [
+          "I study every evening because the library is quiet and helps me concentrate.",
+          "Although I was tired, I completed the assignment for two hours straight."
+        ],
+        "speakPrompt": "Reflect on your regular study routine and a past challenge you faced. Use because, although, or however to link your ideas.",
+        "speakStarter": "\"I usually study at ______ because ______, although ______, however ______.\"",
+        "speakingFrame": [
+          "1. State your regular habit and reason: \"I usually study at ______ because ______.\"",
+          "2. Add a past challenge with a contrast connector: \"although/however ______, I still ______.\"",
+          "3. Finish with a brief outcome or lesson learned: \"So I realized that ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses a contrast connector?",
+            "opts": [
+              "I was tired, however I kept studying.",
+              "I was tired however I kept studying.",
+              "I was tired, and however I kept studying."
+            ],
+            "ans": "I was tired, however I kept studying.",
+            "category": "connector",
+            "explanation": "\"however\" should be preceded by a comma and followed by a complete clause."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence with the correct past tense for a finished action.",
+            "opts": [
+              "Last week I study for three hours.",
+              "Last week I studied for three hours.",
+              "Last week I studying for three hours."
+            ],
+            "ans": "Last week I studied for three hours.",
+            "category": "tense",
+            "explanation": "Use past simple \"studied\" for an action completed last week."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which option correctly links a reason using \"because\"?",
+            "opts": [
+              "I read more because it helps me focus.",
+              "I read more because, it helps me focus.",
+              "I read more because it helps, me focus."
+            ],
+            "ans": "I read more because it helps me focus.",
+            "category": "connector",
+            "explanation": "\"because\" introduces a clause without extra punctuation."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common duration slip?",
+            "opts": [
+              "I studied since two hours before the test.",
+              "I studied for two hours before the test.",
+              "I studied two hours before the test."
+            ],
+            "ans": "I studied for two hours before the test.",
+            "category": "error_spot",
+            "explanation": "Use \"for\" with a duration; \"since\" is incorrect here."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly omits the unnecessary preposition with a month reference?",
+            "opts": [
+              "In last month we finished the project.",
+              "Last month we finished the project.",
+              "Last month we finished the project in."
+            ],
+            "ans": "Last month we finished the project.",
+            "category": "error_spot",
+            "explanation": "Do not use \"in\" before a month name when it functions as a time adverb."
+          }
+        ],
+        "writingPrompt": "Write a 40–100 word paragraph comparing your everyday study routine with a specific past challenge you faced, using because, although, or however to connect ideas.",
+        "writingPlaceholder": "Example: I study at the library every evening because it is quiet. Last month the power went out, although I had prepared notes, I still finished my revision.",
+        "writingSample": "I study at the community library every evening because the quiet space helps me concentrate. Last month the electricity cut off during my revision, although I had prepared notes, I managed to finish the chapter on time. However, I realized I need a backup plan for future outages.",
+        "rubricKeywords": [
+          "stud",
+          "routine",
+          "contrast",
+          "because",
+          "although",
+          "however"
+        ],
+        "writingChecklist": [
+          "Begin with a clear statement of your regular study habit and a because-clause.",
+          "Include a past challenge introduced with although or however and keep past tense verbs consistent.",
+          "End with a brief reflection or outcome, checking that \"for\" is used with durations and month names have no \"in\"."
+        ]
+      }
+    },
+    {
+      "id": "u3-l5",
+      "unitId": "u3",
+      "orderIndex": 5,
+      "title": "Unit 3 Speaking & Clear Explanations Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Practice delivering a short explanation that keeps past and present verbs accurate and links ideas with because, although, and however.",
+        "whyMatters": "Accurate tense use shows you understand when events happened, and smooth connectors keep listeners following your reasoning.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ دو منٹ کی پیشکش میں ماضی اور حال کے افعال درست استعمال کریں اور because، although، however جیسے الفاظ سے جملے کو بامقصد جوڑیں۔",
+        "scenario": {
+          "setting": "Term Reflection Showcase — Classroom Presentation Circle, Quetta",
+          "role": "Student presenting a reflection on the recent science lab activity to classmates",
+          "goal": "Explain what happened, why it was useful, and compare it with another activity, using correct tense and smooth contrast connectors."
+        },
+        "spotTheSlip": {
+          "prompt": "Identify the unnatural phrasing and replace it with a natural version:",
+          "slipSentence": "He don’t follow the sequence and we enjoyed very much yesterday.",
+          "correctedSentence": "He does not follow the sequence, and we enjoyed the lab activity very much yesterday.",
+          "why": "Use \"does not\" for third-person singular and add the missing object after \"enjoyed\" for clarity."
+        },
+        "conceptTitle": "Consistent Tenses & Smooth Connectors",
+        "conceptLead": "First keep your verbs in the right tense, then link your ideas with because, although, or however for clear explanations.",
+        "urduConcept": "ماضی اور حال کے افعال کو درست رکھیں اور ideas کو because، although، however سے جوڑیں تاکہ وضاحت واضح ہو۔",
+        "keyRules": [
+          {
+            "title": "Match Tense to Time Reference",
+            "rule": "Use present simple for habits or facts, past simple for finished actions, and keep the same tense throughout each time frame.",
+            "example": "I study chemistry every day. Yesterday I completed the experiment."
+          },
+          {
+            "title": "Use Sequence Markers Clearly",
+            "rule": "Introduce steps with words like first, next, then, finally to show order.",
+            "example": "First we set up the apparatus, then we measured the temperature, and finally we recorded the results."
+          },
+          {
+            "title": "Link Contrast Smoothly",
+            "rule": "Connect opposing ideas with although or however, placing the connector at the start or middle of the second clause.",
+            "example": "The experiment was easy, although the results were surprising."
+          }
+        ],
+        "badExample": "\"He don’t follow the sequence and we enjoyed very much yesterday.\"",
+        "goodExample": "\"He does not follow the sequence, and we enjoyed the lab activity very much yesterday.\"",
+        "examples": [
+          {
+            "sentence": "Because the solution turned blue, we knew the reaction was complete.",
+            "tip": "Use because to give a reason for the result."
+          },
+          {
+            "sentence": "Although the setup was simple, the data showed unexpected patterns.",
+            "tip": "Use although to contrast expectation with reality."
+          },
+          {
+            "sentence": "However, we needed more time to repeat the test accurately.",
+            "tip": "Use however to introduce a contrasting point after a statement."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "He don’t follow the sequence",
+            "naturalEnglish": "He does not follow the sequence",
+            "urduHint": "اردو میں \"does not\" کے ساتھ منفی بناتے ہیں، \"don’t\" صرف پہلے شخص یا جمع کے لیے استعمال ہوتا ہے۔",
+            "explanation": "Third-person singular needs \"does not\"; \"don’t\" is incorrect here."
+          },
+          {
+            "commonSlip": "We enjoyed very much yesterday",
+            "naturalEnglish": "We enjoyed the lab activity very much yesterday",
+            "urduHint": "اردو میں \"ہم نے بہت مزہ لیا\" کے بعد \"کیا\" شامل ہوتا ہے؛ انگریزی میں object ضروری ہے۔",
+            "explanation": "Add the activity (e.g., \"the lab activity\") after \"enjoyed\" for a complete sentence."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "I think the lab experiment was exciting because it showed a clear color change.",
+            "highlight": "because it showed",
+            "urduGloss": "مجھے لگتا ہے کہ لیب کا تجربہ دلچسپ تھا کیونکہ اس نے واضح رنگ کی تبدیلی دکھائی۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "Although the procedure was simple, the results were surprisingly complex.",
+            "highlight": "Although the procedure",
+            "urduGloss": "اگرچہ طریقہ کار سادہ تھا، لیکن نتائج حیرت انگیز طور پر پیچیدہ تھے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "We followed the steps: first we mixed the chemicals, then we heated them, and finally we recorded the data.",
+            "highlight": "first we mixed",
+            "urduGloss": "ہم نے اقدامات کی پیروی کی: پہلے ہم نے کیمیکلز ملائے، پھر ہم نے انہیں گرم کیا، اور آخر میں ہم نے ڈیٹا ریکارڈ کیا۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "However, we missed measuring the exact temperature, so the conclusion was less certain.",
+            "highlight": "However, we missed",
+            "urduGloss": "تاہم، ہم نے درست درجہ حرارت کی پیمائش نہیں کی، اس لیے نتیجہ کم واضح تھا۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "He does not follow the sequence, but we still enjoyed the lab activity very much yesterday.",
+            "highlight": "He does not follow the sequence",
+            "urduGloss": "وہ ترتیب کی پیروی نہیں کرتا، لیکن ہم نے کل لیب کی سرگرمی بہت مزے سے کی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sequence",
+            "stressGuide": "SE-quence",
+            "ipa": "/ˈsiː.kwəns/",
+            "tip": "Stress the first syllable and keep the second light."
+          },
+          {
+            "word": "contrast",
+            "stressGuide": "CON-trast",
+            "ipa": "/ˈkɒn.trɑːst/",
+            "tip": "Strong stress on CON, clear \"t\" at the end."
+          },
+          {
+            "word": "however",
+            "stressGuide": "how-EV-er",
+            "ipa": "/haʊˈev.ər/",
+            "tip": "Emphasize the middle syllable EV for natural flow."
+          }
+        ],
+        "shadowLines": [
+          "I completed the experiment because the hypothesis was clear.",
+          "Although the setup was easy, however we needed more time to verify the results."
+        ],
+        "speakPrompt": "Explain the lab activity you did last week, why it mattered, and compare it with another activity you enjoyed.",
+        "speakStarter": "\"Last week we ___ because ___, although ___, however ___\"",
+        "speakingFrame": [
+          "1. Set the scene with past tense: \"Last week we completed the lab activity...\"",
+          "2. Add reason and contrast using because, although, however: \"... because ___, although ___, however ___\"",
+          "3. Conclude with a short reflection on what you learned."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Choose the correct past-tense verb for the completed action: \"Yesterday we ______ the experiment successfully.\"",
+            "opts": [
+              "complete",
+              "completed",
+              "completing"
+            ],
+            "ans": "completed",
+            "category": "tense",
+            "explanation": "Past simple \"completed\" matches the time word \"Yesterday\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which connector best shows a reason?",
+            "opts": [
+              "although",
+              "because",
+              "however"
+            ],
+            "ans": "because",
+            "category": "connector",
+            "explanation": "\"Because\" introduces a cause or reason."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Select the sentence that keeps tense consistent within the same time frame:",
+            "opts": [
+              "I am reading the report, and I learned a lot.",
+              "I read the report, and I learned a lot.",
+              "I read the report, and I am learning a lot."
+            ],
+            "ans": "I read the report, and I learned a lot.",
+            "category": "structure",
+            "explanation": "Both clauses use past simple, keeping the past time frame consistent."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common phrasing slip with \"don’t\"?",
+            "opts": [
+              "He does not follow the sequence.",
+              "He don’t follow the sequence.",
+              "He don't follow the sequence."
+            ],
+            "ans": "He does not follow the sequence.",
+            "category": "error_spot",
+            "explanation": "Third-person singular requires \"does not\"; \"don’t\" is incorrect."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version correctly adds the missing object after \"enjoyed\"?",
+            "opts": [
+              "We enjoyed the lab activity very much yesterday.",
+              "We enjoyed very much yesterday.",
+              "We enjoyed very much the lab activity yesterday."
+            ],
+            "ans": "We enjoyed the lab activity very much yesterday.",
+            "category": "error_spot",
+            "explanation": "The object \"the lab activity\" is needed for a complete sentence."
+          }
+        ],
+        "writingPrompt": "Write a 40-100 word paragraph describing a recent lab activity, why it was important, and compare it with another activity you have done.",
+        "writingPlaceholder": "Example: Last week we conducted a chemistry experiment on acid-base reactions. It helped us understand pH, and compared to the earlier physics demo, it was more hands-on...",
+        "writingSample": "Last week our class conducted a chemistry experiment on acid-base reactions. It showed a clear color change, so we knew the reaction was complete. Compared to the previous physics demonstration, the lab was more interactive, and we enjoyed the lab activity very much yesterday.",
+        "rubricKeywords": [
+          "tense",
+          "sequence",
+          "contrast",
+          "because",
+          "although",
+          "however"
+        ],
+        "writingChecklist": [
+          "Maintain consistent past tense when describing what happened yesterday.",
+          "Use at least two sequence markers (first, then, finally) and one contrast connector (although or however).",
+          "Include the corrected L1 expressions \"does not follow the sequence\" and \"enjoyed the lab activity\" correctly."
+        ]
+      }
+    }
+  ]
+}

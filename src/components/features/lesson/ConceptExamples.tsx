@@ -66,6 +66,7 @@ export function ConceptExamples({
 }: ConceptExamplesProps) {
   const { showToast } = useToast();
   const [playingTurnIndex, setPlayingTurnIndex] = useState<number | null>(null);
+  const [showDialogueUrdu, setShowDialogueUrdu] = useState(true);
   const dialogueControllerRef = useRef<DialogueSequenceController | null>(null);
 
   const stopDialoguePlayback = useCallback(() => {
@@ -141,6 +142,9 @@ export function ConceptExamples({
   }
 
   const firstSpeaker = content.modelDialogue?.[0]?.speaker ?? '';
+  const hasDialogueUrdu = Boolean(
+    content.modelDialogue?.some((turn) => Boolean(turn.urduGloss?.trim()))
+  );
 
   return (
     <>
@@ -470,25 +474,47 @@ export function ConceptExamples({
               </div>
             </div>
 
-            <button
-              type="button"
-              className={`btn btn-sm ${
-                playingTurnIndex !== null ? 'btn-secondary' : 'btn-outline-teal'
-              }`}
-              onClick={handleTogglePlayDialogue}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                flexWrap: 'wrap',
+              }}
             >
-              {playingTurnIndex !== null ? (
-                <>
-                  <Square size={13} aria-hidden="true" />
-                  <span>Stop Dialogue</span>
-                </>
-              ) : (
-                <>
-                  <Play size={13} aria-hidden="true" />
-                  <span>Play Full Dialogue</span>
-                </>
-              )}
-            </button>
+              {urduSupport && hasDialogueUrdu ? (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  aria-pressed={showDialogueUrdu}
+                  onClick={() => setShowDialogueUrdu((prev) => !prev)}
+                >
+                  {showDialogueUrdu ? 'Hide Urdu' : 'Show Urdu'}
+                </button>
+              ) : null}
+
+              <button
+                type="button"
+                className={`btn btn-sm ${
+                  playingTurnIndex !== null
+                    ? 'btn-secondary'
+                    : 'btn-outline-teal'
+                }`}
+                onClick={handleTogglePlayDialogue}
+              >
+                {playingTurnIndex !== null ? (
+                  <>
+                    <Square size={13} aria-hidden="true" />
+                    <span>Stop Dialogue</span>
+                  </>
+                ) : (
+                  <>
+                    <Play size={13} aria-hidden="true" />
+                    <span>Play Full Dialogue</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
           <div
@@ -560,7 +586,7 @@ export function ConceptExamples({
                     {renderHighlightedLine(turn.line, turn.highlight)}
                   </div>
 
-                  {urduSupport && turn.urduGloss ? (
+                  {urduSupport && showDialogueUrdu && turn.urduGloss ? (
                     <UrduGloss text={turn.urduGloss} />
                   ) : null}
                 </div>

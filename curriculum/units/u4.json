@@ -1,0 +1,1136 @@
+{
+  "id": "u4",
+  "orderIndex": 4,
+  "stage": "intermediate",
+  "title": "Telling Stories About Heritage & Places",
+  "focusSkills": "Speaking, Storytelling & Descriptive Writing",
+  "summary": "Describe a visit to a memorable place like Lahore Fort using past-tense verbs, vivid details, and clear word stress.",
+  "whyItMatters": "Telling a clear story in order helps you speak naturally in presentations, class talks, and everyday life.",
+  "speakingTargetMin": 38,
+  "objectives": [
+    "Describe a visit you made to an interesting place using past-tense verbs.",
+    "Pronounce longer descriptive words clearly with natural stress.",
+    "Write a short, well-organized paragraph about a place you visited."
+  ],
+  "vocab": [
+    {
+      "word": "heritage",
+      "ipa": "/ˈher.ɪ.tɪdʒ/",
+      "urdu": "ورثہ",
+      "ex": "Lahore Fort is a proud symbol of Pakistan’s cultural heritage."
+    },
+    {
+      "word": "architectural",
+      "ipa": "/ˌɑː.kɪˈtek.tʃər.əl/",
+      "urdu": "تعمیراتی",
+      "ex": "The Mughal architectural details on the arches are remarkable."
+    },
+    {
+      "word": "preserved",
+      "ipa": "/prɪˈzɜːvd/",
+      "urdu": "محفوظ",
+      "ex": "The artwork on the Picture Wall is carefully preserved."
+    },
+    {
+      "word": "courtyard",
+      "ipa": "/ˈkɔːt.jɑːd/",
+      "urdu": "صحن",
+      "ex": "Our group gathered in the main courtyard before the guided tour."
+    },
+    {
+      "word": "inscription",
+      "ipa": "/ɪnˈskrɪp.ʃən/",
+      "urdu": "کتبہ",
+      "ex": "A carved inscription above the gate tells when it was built."
+    },
+    {
+      "word": "magnificent",
+      "ipa": "/mæɡˈnɪf.ɪ.sənt/",
+      "urdu": "شاندار",
+      "ex": "We saw a magnificent view of Badshahi Mosque from the terrace."
+    }
+  ],
+  "requiresCheckpoint": true,
+  "lessons": [
+    {
+      "id": "u4-l1",
+      "unitId": "u4",
+      "orderIndex": 1,
+      "title": "Key Words & Stress for Describing Places",
+      "lessonType": "standard",
+      "totalMin": 12,
+      "speakingMin": 7,
+      "content": {
+        "whatToDo": "Practice using vivid past-tense verbs and correctly stressed descriptive words when telling a story about a heritage site.",
+        "whyMatters": "Accurate stress and clear past-tense narration make your story sound natural and keep listeners interested in the place you visited.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تاریخی مقام کے بارے میں ماضی کے افعال اور درست سٹریس کے ساتھ کیسے کہانی بیان کریں۔",
+        "scenario": {
+          "setting": "Pre-Trip Cultural Heritage Briefing — School Auditorium, Lahore",
+          "role": "Student sharing a recent visit to Lahore Fort with classmates",
+          "goal": "Describe the visit using past-tense verbs, vivid details, and correctly stressed words like heritage, architectural, magnificent."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing, then see the natural English version:",
+          "slipSentence": "Lahore Fort is old building and it was very much magnificent.",
+          "correctedSentence": "Lahore Fort is an old building and it was truly magnificent.",
+          "why": "Add the article \"an\" before \"old building\" and replace \"very much magnificent\" with a natural collocation such as \"truly magnificent\"."
+        },
+        "conceptTitle": "Stress the Descriptive Words, Keep the Story in Past Tense",
+        "conceptLead": "When you describe a heritage place, place the stress on the key syllables of longer adjectives and use past-tense verbs to show you have already visited it.",
+        "urduConcept": "تاریخی مقام کی وضاحت کرتے وقت لمبے الفاظ پر صحیح سٹریس لگائیں اور ماضی کے افعال استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Use Past-Tense Verbs",
+            "rule": "Tell what you saw and felt using simple past forms (visited, saw, heard, felt).",
+            "example": "I explored the courtyard and admired the ancient inscription."
+          },
+          {
+            "title": "Stress Long Descriptive Words",
+            "rule": "Put the strongest stress on the highlighted syllable: HER-i-tage, ar-chi-TEC-tural, mag-NIF-i-cent.",
+            "example": "The HER-i-tage of the fort is evident in every stone."
+          },
+          {
+            "title": "Add Articles for Accuracy",
+            "rule": "Use \"a\" or \"an\" before singular countable nouns to sound natural.",
+            "example": "It is an old building with a magnificent façade."
+          }
+        ],
+        "badExample": "\"The fort is old building and very much magnificent.\"",
+        "goodExample": "\"The fort is an old building and truly magnificent.\"",
+        "examples": [
+          {
+            "sentence": "I walked through the spacious courtyard and felt the history around me.",
+            "tip": "Begin with a past-tense verb and a vivid setting."
+          },
+          {
+            "sentence": "The architectural details on the arches were incredibly intricate.",
+            "tip": "Stress the syllable \"TEC\" in architectural."
+          },
+          {
+            "sentence": "We read the ancient inscription that described the fort's founding.",
+            "tip": "Use past tense and specific nouns for authenticity."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "very much magnificent",
+            "naturalEnglish": "truly magnificent",
+            "urduHint": "اردو میں ہم \"بہت شاندار\" کہتے ہیں، لیکن انگریزی میں \"very much\" نہیں لگتا۔",
+            "explanation": "\"Magnificent\" already conveys strong praise; add an adverb like \"truly\" or \"very\" without \"much\"."
+          },
+          {
+            "commonSlip": "Lahore Fort is old building",
+            "naturalEnglish": "Lahore Fort is an old building",
+            "urduHint": "اردو میں ہم \"ایک پرانا عمارت\" کہتے ہیں، اس لیے \"an\" لازمی ہے۔",
+            "explanation": "Singular countable nouns need an article; \"old building\" requires \"an\" before it."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "When I visited Lahore Fort, I was amazed by the HER-i-tage displayed in every stone.",
+            "highlight": "HER-i-tage",
+            "urduGloss": "جب میں لاہور فورٹ گئی تو ہر پتھر میں موجود ورثہ دیکھ کر حیران ہوئی۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "So you felt the courtyard was mag-NIF-i-cent and the arches were ar-chi-TEC-tural marvels.",
+            "highlight": "mag-NIF-i-cent",
+            "urduGloss": "تو آپ نے صحن کو شاندار اور محرابوں کو تعمیراتی عجائبات سمجھا۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Exactly, and I noticed an old inscription that described the fort’s founding story.",
+            "highlight": "old inscription",
+            "urduGloss": "بالکل، اور میں نے ایک پرانی کتبہ دیکھی جو فورٹ کی بنیاد کی کہانی بتاتی تھی۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Did you also explore the museum hall where the preserved artifacts were displayed?",
+            "highlight": "preserved artifacts",
+            "urduGloss": "کیا آپ نے میوزیم ہال بھی دیکھا جہاں محفوظ نوادرات دکھائے گئے تھے؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Yes, I walked through the museum and felt the history come alive around me.",
+            "highlight": "walked through the museum",
+            "urduGloss": "ہاں، میں میوزیم سے گزر کر تاریخ کو زندہ محسوس کیا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "heritage",
+            "stressGuide": "HER-i-tage",
+            "ipa": "/ˈhɛr.ɪ.tɪdʒ/",
+            "tip": "Strong stress on the first syllable, keep the ending light."
+          },
+          {
+            "word": "architectural",
+            "stressGuide": "ar-chi-TEC-tural",
+            "ipa": "/ˌɑː.kɪˈtɛk.tʃər.əl/",
+            "tip": "Emphasize the \"TEC\" syllable, glide smoothly through the rest."
+          },
+          {
+            "word": "magnificent",
+            "stressGuide": "mag-NIF-i-cent",
+            "ipa": "/mæɡˈnɪf.ɪ.sənt/",
+            "tip": "Primary stress on \"NIF\", keep the final \"cent\" soft."
+          }
+        ],
+        "shadowLines": [
+          "I explored the magnificent courtyard and admired the ancient architectural arches.",
+          "We read the preserved inscription that told the fort’s founding story."
+        ],
+        "speakPrompt": "Describe your recent visit to a historic place, using past-tense verbs and stressing the key descriptive words.",
+        "speakStarter": "\"When I visited ______, I was struck by its HER-i-tage and mag-NIF-i-cent architecture.\"",
+        "speakingFrame": [
+          "1. Set the scene with past tense: \"When I visited ______, I ...\"",
+          "2. Highlight a descriptive word with correct stress: \"... its HER-i-tage and mag-NIF-i-cent ...\"",
+          "3. Add a personal reaction or detail: \"I felt ... and noticed ...\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence uses the correct past-tense verb for a completed visit?",
+            "opts": [
+              "I visit the fort yesterday.",
+              "I visited the fort yesterday.",
+              "I am visiting the fort yesterday."
+            ],
+            "ans": "I visited the fort yesterday.",
+            "category": "tense",
+            "explanation": "Use simple past \"visited\" for an action that happened and finished yesterday."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence with proper article use before a singular noun:",
+            "opts": [
+              "Lahore Fort is old building.",
+              "Lahore Fort is an old building.",
+              "Lahore Fort is the old building."
+            ],
+            "ans": "Lahore Fort is an old building.",
+            "category": "structure",
+            "explanation": "Singular countable nouns need an indefinite article \"an\" when no specific reference is given."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector smoothly adds a new detail about the place?",
+            "opts": [
+              "Also, the courtyard was beautiful.",
+              "But the courtyard was beautiful.",
+              "And the courtyard was beautiful."
+            ],
+            "ans": "Also, the courtyard was beautiful.",
+            "category": "connector",
+            "explanation": "\"Also\" adds an additional point without contrast, fitting a descriptive list."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common preposition slip?",
+            "opts": [
+              "The fort is very much magnificent.",
+              "The fort is truly magnificent.",
+              "The fort is magnificent about its history."
+            ],
+            "ans": "The fort is truly magnificent.",
+            "category": "error_spot",
+            "explanation": "Replace \"very much\" with a natural adverb like \"truly\"; do not add \"about\" after \"magnificent\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version correctly expresses the idea without the common phrasing slip \"Lahore Fort is old building\"?",
+            "opts": [
+              "Lahore Fort is old building.",
+              "Lahore Fort is an old building.",
+              "Lahore Fort is old building, it is famous."
+            ],
+            "ans": "Lahore Fort is an old building.",
+            "category": "error_spot",
+            "explanation": "Add the indefinite article \"an\" before \"old building\" for grammatical correctness."
+          }
+        ],
+        "writingPrompt": "Write a 40–100 word paragraph describing a memorable visit to a historic place, using past-tense verbs and at least two of the key stress words (heritage, architectural, magnificent).",
+        "writingPlaceholder": "Example: Last weekend I visited the Lahore Fort ...",
+        "writingSample": "Last weekend I visited the Lahore Fort and felt the HER-i-tage in every stone. The courtyard was mag-NIF-i-cent, and the ar-chi-TEC-tural arches glittered in the afternoon sun. I read an old inscription that told the story of the fort’s founding and left feeling deeply connected to our history.",
+        "rubricKeywords": [
+          "heritag",
+          "architectur",
+          "magnific",
+          "past",
+          "detail",
+          "story"
+        ],
+        "writingChecklist": [
+          "Begin with a clear time and place (when and where you visited).",
+          "Include at least two stress-target words (heritage, architectural, magnificent) with correct past-tense verbs.",
+          "Check that you used an article before \"old building\" and avoided \"very much\" after magnificent."
+        ]
+      }
+    },
+    {
+      "id": "u4-l2",
+      "unitId": "u4",
+      "orderIndex": 2,
+      "title": "Telling a Story About a Place You Visited",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Describe a memorable visit to a heritage site using past-tense verbs, vivid details, and correct articles.",
+        "whyMatters": "Accurate past-tense storytelling shows you can recount experiences clearly and keeps listeners engaged with a vivid picture of the place.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے ماضی کے افعال اور مناسب آرٹیکل استعمال کرتے ہوئے کسی تاریخی مقام کے بارے میں دلچسپ کہانی بیان کی جائے۔",
+        "scenario": {
+          "setting": "Classroom sharing session after a field trip to Lahore Fort and Badshahi Mosque",
+          "role": "Student recounting the visit to classmates",
+          "goal": "Use past-tense verbs consistently, add descriptive details, and avoid common article and verb-form slips."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing and replace it with a natural English version:",
+          "slipSentence": "We reached to the fort early and then we go inside the magnificent courtyard.",
+          "correctedSentence": "We reached the fort early and then we went inside the magnificent courtyard.",
+          "why": "Drop \"to\" after \"reached\" and keep the past tense \"went\" to match the earlier past narrative."
+        },
+        "conceptTitle": "Past-Tense Consistency & Correct Articles in Travel Stories",
+        "conceptLead": "When telling a story about a place you visited, keep all verbs in the same past tense and use \"the\" for specific landmarks and \"a\" for non-specific ones.",
+        "urduConcept": "ماضی کے افعال کو مسلسل رکھیں اور مخصوص مقامات کے لیے \"the\" اور غیر مخصوص چیزوں کے لیے \"a\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Stay in Past Tense",
+            "rule": "Once you start a story in past tense, keep every verb in past form.",
+            "example": "We entered the courtyard, saw the inscription, and admired the preserved walls."
+          },
+          {
+            "title": "Use Articles Accurately",
+            "rule": "Use \"the\" before a known landmark and \"a\" before a non-specific noun.",
+            "example": "The courtyard was quiet, but a visitor’s guide was helpful."
+          },
+          {
+            "title": "Add Vivid Details",
+            "rule": "Include sensory adjectives and precise nouns to paint a clear picture.",
+            "example": "The magnificent, sun-lit courtyard echoed with the sound of distant prayers."
+          }
+        ],
+        "badExample": "\"We reached to the fort early, then we go inside and see the magnificent courtyard.\"",
+        "goodExample": "\"We reached the fort early, then we went inside the magnificent courtyard and admired the preserved arches.\"",
+        "examples": [
+          {
+            "sentence": "We entered the courtyard and felt the cool marble under our feet.",
+            "tip": "Use past tense and sensory detail."
+          },
+          {
+            "sentence": "The inscription on the wall described the Mughal era vividly.",
+            "tip": "Add specific detail with \"the\" for known object."
+          },
+          {
+            "sentence": "A guide explained how the fort was preserved after many restorations.",
+            "tip": "Use \"a\" for a non-specific guide and keep past tense."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "We reached to the fort early",
+            "naturalEnglish": "We reached the fort early",
+            "urduHint": "اردو میں \"پہنچ گئے\" کے بعد \"to\" نہیں لگتا؛ \"reached\" کے بعد براہِ راست مقام آتا ہے۔",
+            "explanation": "In English \"reach\" takes the destination directly, so omit \"to\"."
+          },
+          {
+            "commonSlip": "Last winter we go and see Sheesh Mahal",
+            "naturalEnglish": "Last winter we went and saw Sheesh Mahal",
+            "urduHint": "اردو میں \"گئے اور دیکھے\" کے لیے \"go\" اور \"see\" کا ماضی \"went\" اور \"saw\" استعمال ہوتا ہے۔",
+            "explanation": "Both verbs must be in past tense to match the time reference \"last winter\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zainab",
+            "line": "Last month we visited Lahore Fort, and the first thing we saw was the massive courtyard.",
+            "highlight": "massive courtyard",
+            "urduGloss": "پچھلے مہینے ہم لاہور قلعے گئے، اور سب سے پہلے ہم نے وسیع صحن دیکھا۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "So you say we entered the magnificent courtyard and immediately felt the cool marble under our feet.",
+            "highlight": "So you say",
+            "urduGloss": "تو آپ کا مطلب ہے کہ ہم شاندار صحن میں داخل ہوئے اور فوراً ٹھنڈی ماربل کے فرش کو محسوس کیا۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Exactly, and then we walked to the preserved gate where an ancient inscription was displayed.",
+            "highlight": "preserved gate",
+            "urduGloss": "بالکل، پھر ہم محفوظ شدہ دروازے تک گئے جہاں ایک قدیم کتبہ دکھایا گیا۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Building on that, could you describe how the guide explained the heritage of the fort?",
+            "highlight": "Building on that",
+            "urduGloss": "اس پر مزید بات کرتے ہوئے، کیا آپ بتا سکتے ہیں کہ گائیڈ نے قلعے کی ورثہ کیسے بیان کی؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "He told us that the fort was built in the 16th century and has been carefully preserved ever since.",
+            "highlight": "has been carefully preserved",
+            "urduGloss": "انہوں نے ہمیں بتایا کہ قلعہ سولہویں صدی میں تعمیر ہوا اور اس کے بعد سے احتیاط سے محفوظ رکھا گیا ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "courtyard",
+            "stressGuide": "COURT-yard",
+            "ipa": "/ˈkɔːrt.jɑːd/",
+            "tip": "Stress the first syllable strongly, keep the second light."
+          },
+          {
+            "word": "magnificent",
+            "stressGuide": "mag-NIF-i-cent",
+            "ipa": "/mæɡˈnɪf.ɪ.sənt/",
+            "tip": "Emphasize the second syllable NIF, glide smoothly to the ending."
+          },
+          {
+            "word": "preserved",
+            "stressGuide": "pre-SERVED",
+            "ipa": "/prɪˈzɜːrvd/",
+            "tip": "Strong stress on SERV, keep the initial pre soft."
+          }
+        ],
+        "shadowLines": [
+          "We reached the fort early and then we went inside the magnificent courtyard, hearing echoes of history.",
+          "The guide explained the heritage of the fort, showing us a preserved gate and an ancient inscription."
+        ],
+        "speakPrompt": "Imagine a classmate asks you about your trip to Lahore Fort. Tell the story using past tense, include at least one vivid detail, and correct any article errors.",
+        "speakStarter": "\"We visited the fort last month; the courtyard was ___, and we ___ the ___ inscription.\"",
+        "speakingFrame": [
+          "1. Start with the time and place: \"Last month we visited Lahore Fort...\"",
+          "2. Add vivid details and correct articles: \"the magnificent courtyard, a preserved gate...\"",
+          "3. Finish with a personal reaction or takeaway: \"I felt proud of our heritage.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence keeps the past tense consistently?",
+            "opts": [
+              "We entered the courtyard and see the inscription.",
+              "We entered the courtyard and saw the inscription.",
+              "We enter the courtyard and saw the inscription."
+            ],
+            "ans": "We entered the courtyard and saw the inscription.",
+            "category": "tense",
+            "explanation": "Both verbs are in past tense, matching the story timeline."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence with the correct article before a specific landmark:",
+            "opts": [
+              "We admired a Lahore Fort during sunset.",
+              "We admired the Lahore Fort during sunset.",
+              "We admired Lahore Fort during sunset."
+            ],
+            "ans": "We admired the Lahore Fort during sunset.",
+            "category": "structure",
+            "explanation": "Use \"the\" before a specific, well-known landmark."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector smoothly adds a new detail to a story?",
+            "opts": [
+              "Also, we saw the gate.",
+              "But we saw the gate.",
+              "Building on that, we saw the gate."
+            ],
+            "ans": "Building on that, we saw the gate.",
+            "category": "connector",
+            "explanation": "\"Building on that\" links the new detail to the previous sentence naturally."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the article slip \"We reached to the fort early\"?",
+            "opts": [
+              "We reached the fort early.",
+              "We reached to the fort early.",
+              "We reached at the fort early."
+            ],
+            "ans": "We reached the fort early.",
+            "category": "error_spot",
+            "explanation": "Drop \"to\" after \"reached\"; the destination follows directly."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence corrects the verb-form slip \"Last winter we go and see Sheesh Mahal\"?",
+            "opts": [
+              "Last winter we go and see Sheesh Mahal.",
+              "Last winter we went and saw Sheesh Mahal.",
+              "Last winter we gone and seen Sheesh Mahal."
+            ],
+            "ans": "Last winter we went and saw Sheesh Mahal.",
+            "category": "error_spot",
+            "explanation": "Both verbs must be in past tense to match \"last winter\"."
+          }
+        ],
+        "writingPrompt": "Write a 45–90 word paragraph describing a visit you made to a heritage place, using past-tense verbs, at least two descriptive words from the vocabulary list, and correct articles.",
+        "writingPlaceholder": "Example: Last summer I visited the historic Lahore Fort. The magnificent courtyard was bustling with tourists, and a guide showed us a preserved inscription on the gate...",
+        "writingSample": "Last summer I visited the historic Lahore Fort. The magnificent courtyard was bustling with tourists, and a guide showed us a preserved inscription on the gate that narrated the fort’s Mughal origins. I admired the architectural arches and felt proud of our heritage as we walked through the ancient walls.",
+        "rubricKeywords": [
+          "heritag",
+          "architectur",
+          "preserv",
+          "courtyard",
+          "magnific",
+          "detail"
+        ],
+        "writingChecklist": [
+          "Use past-tense verbs consistently throughout the paragraph.",
+          "Include at least two vocabulary words (heritage, architectural, preserved, courtyard, inscription, magnificent) with correct articles.",
+          "Add a vivid sensory detail and end with a personal reflection on the place."
+        ]
+      }
+    },
+    {
+      "id": "u4-l3",
+      "unitId": "u4",
+      "orderIndex": 3,
+      "title": "Describing How Things Were Built (Active & Passive)",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Describe a historic site you visited, using past-tense verbs and passive voice, and practice clear pronunciation of longer descriptive words.",
+        "whyMatters": "Talking about heritage helps you share culture confidently and lets listeners picture the place vividly, while accurate stress makes you sound natural.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے فعل اور passive voice کے ساتھ کسی تاریخی مقام کی سیر کیسے بیان کی جائے اور اہم الفاظ کی صحیح ادائیگی کیسے کی جائے۔",
+        "scenario": {
+          "setting": "History Room, Rawalpindi – students are preparing museum plaques for Taxila and Rohtas Fort",
+          "role": "Student tasked with writing a short plaque description for a newly-preserved courtyard",
+          "goal": "Use past-tense and passive voice to describe how the courtyard was built and preserved, and practice stressing words like \"inscription\" and \"architectural\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Find the unnatural phrasing and replace it with the correct past-tense or passive form:",
+          "slipSentence": "The gate was build in 1673 and the walls preserved well.",
+          "correctedSentence": "The gate was built in 1673 and the walls were preserved well.",
+          "why": "\"Build\" needs the past-participle \"built\" and \"preserved\" requires the passive auxiliary \"were\" to match the subject."
+        },
+        "conceptTitle": "Past & Passive Voice for Heritage Descriptions",
+        "conceptLead": "Use \"was/were + past participle\" to show how a historic feature came into being or was kept safe over time.",
+        "urduConcept": "ماضی اور passive voice کے ذریعے بتائیں کہ تاریخی عمارتیں کیسے بنائی گئیں یا محفوظ کی گئیں۔",
+        "keyRules": [
+          {
+            "title": "Use \"was/were\" + past participle",
+            "rule": "Add the auxiliary \"was\" or \"were\" before the verb’s past participle to form the passive.",
+            "example": "The tower was erected in 1590."
+          },
+          {
+            "title": "Match singular/plural subjects",
+            "rule": "Singular nouns take \"was\", plural nouns take \"were\".",
+            "example": "The arches were carved by skilled artisans."
+          },
+          {
+            "title": "Keep the time reference clear",
+            "rule": "Place the year or period after the passive clause for smooth flow.",
+            "example": "The courtyard was restored in 2020."
+          }
+        ],
+        "badExample": "\"The fort constructed by artisans\"",
+        "goodExample": "\"The fort was constructed by artisans\"",
+        "examples": [
+          {
+            "sentence": "The marble inscription was discovered during the excavation.",
+            "tip": "Start with the object, then passive verb, then detail."
+          },
+          {
+            "sentence": "The ancient gateway was built in the 17th century and still stands today.",
+            "tip": "Combine past passive with a time phrase."
+          },
+          {
+            "sentence": "The decorative tiles were preserved after careful cleaning.",
+            "tip": "Use \"were preserved\" to show ongoing care."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "The gate was build in 1673",
+            "naturalEnglish": "The gate was built in 1673",
+            "urduHint": "اردو میں ہم \"دروازہ بنایا گیا\" کہتے ہیں، اس لیے \"build\" کا past participle \"built\" استعمال کریں۔",
+            "explanation": "\"Built\" is the correct past participle after \"was\" for passive voice."
+          },
+          {
+            "commonSlip": "The fort constructed by artisans",
+            "naturalEnglish": "The fort was constructed by artisans",
+            "urduHint": "اردو میں \"قِلّے کو ہنر مند کاریگروں نے بنایا\" کے لیے \"was constructed\" لگائیں۔",
+            "explanation": "Add the auxiliary \"was\" to create a proper passive construction."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "When I visited Rohtas Fort, I noticed the massive gate was built in 1673 and the stone walls were preserved beautifully.",
+            "highlight": "was built in 1673",
+            "urduGloss": "جب میں نے روہتاس قلعہ دیکھا، تو میں نے دیکھا کہ عظیم دروازہ ۱۶۷۳ میں بنایا گیا تھا اور پتھریلی دیواریں خوبصورتی سے محفوظ تھیں۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "So the gate was built centuries ago — could you tell me how the inscription was carved?",
+            "highlight": "was built centuries ago",
+            "urduGloss": "تو یہ دروازہ صدیوں پہلے بنایا گیا تھا — کیا آپ بتا سکتے ہیں کہ کتبہ کیسے کندہ کیا گیا؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "The inscription was carved by master calligraphers, and the courtyard was later restored in 2021.",
+            "highlight": "was carved by master calligraphers",
+            "urduGloss": "کتبہ ماسٹر خطاطوں نے کندہ کیا تھا، اور صحن کو ۲۰۲۱ میں دوبارہ محفوظ کیا گیا۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "That sounds magnificent — the architectural style was preserved perfectly, wasn’t it?",
+            "highlight": "was preserved perfectly",
+            "urduGloss": "یہ شاندار لگتا ہے — تعمیراتی انداز بالکل محفوظ تھا، ہے نا؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Exactly, and visitors today can still feel the historic atmosphere when they walk through the courtyard.",
+            "highlight": "can still feel the historic atmosphere",
+            "urduGloss": "بالکل، اور آج کے زائرین صحن سے گزر کر تاریخی ماحول کو ابھی بھی محسوس کر سکتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "inscription",
+            "stressGuide": "in-SCRIP-tion",
+            "ipa": "/ɪnˈskrɪp.ʃən/",
+            "tip": "Stress the second syllable \"SCRIP\" and keep the final \"tion\" light."
+          },
+          {
+            "word": "preserved",
+            "stressGuide": "pre-SER-ved",
+            "ipa": "/prɪˈzɜːrvd/",
+            "tip": "Strong stress on \"SER\" and a crisp \"ved\" ending."
+          },
+          {
+            "word": "architectural",
+            "stressGuide": "ar-chi-TEC-tu-ral",
+            "ipa": "/ˌɑː.kɪˈtek.tʃər.əl/",
+            "tip": "Emphasize the \"TEC\" syllable; the initial \"ar\" is softer."
+          }
+        ],
+        "shadowLines": [
+          "The ancient courtyard was restored after careful cleaning, and the inscription was highlighted for visitors.",
+          "The massive gate was built in the 17th century, and the decorative arches were preserved by the heritage team."
+        ],
+        "speakPrompt": "Describe the historic gate you saw at the fort, using past passive voice and at least one vivid detail.",
+        "speakStarter": "\"The gate was built in 1673, and its intricate carvings were preserved beautifully.\"",
+        "speakingFrame": [
+          "1. State the main fact with passive voice: \"The gate was built in 1673.\"",
+          "2. Add a vivid detail: \"Its intricate carvings were preserved beautifully.\"",
+          "3. Conclude with a personal reaction or observation: \"I felt awe walking through it.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses past passive to describe a structure?",
+            "opts": [
+              "The tower was built in 1590 and still stands.",
+              "The tower built in 1590 and still stands.",
+              "The tower was building in 1590 and still stands."
+            ],
+            "ans": "The tower was built in 1590 and still stands.",
+            "category": "structure",
+            "explanation": "Use \"was built\" for past passive; the other options misuse the verb form."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the correct plural passive form for the arches:",
+            "opts": [
+              "The arches were carved by artisans.",
+              "The arches was carved by artisans.",
+              "The arches are carved by artisans."
+            ],
+            "ans": "The arches were carved by artisans.",
+            "category": "tense",
+            "explanation": "Plural subject \"arches\" requires \"were\" with the past participle."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector smoothly adds a new detail about preservation?",
+            "opts": [
+              "Moreover, the walls were preserved.",
+              "But, the walls were preserved.",
+              "Because, the walls were preserved."
+            ],
+            "ans": "Moreover, the walls were preserved.",
+            "category": "connector",
+            "explanation": "\"Moreover\" links an additional supportive detail naturally."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common slip \"The gate was build in 1673\"?",
+            "opts": [
+              "The gate was built in 1673.",
+              "The gate was build in 1673.",
+              "The gate built in 1673."
+            ],
+            "ans": "The gate was built in 1673.",
+            "category": "error_spot",
+            "explanation": "\"Built\" is the correct past participle after \"was\"; the other options are incorrect."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version correctly forms the passive for \"The fort constructed by artisans\"?",
+            "opts": [
+              "The fort was constructed by artisans.",
+              "The fort constructed by artisans.",
+              "The fort was constructing by artisans."
+            ],
+            "ans": "The fort was constructed by artisans.",
+            "category": "error_spot",
+            "explanation": "Add the auxiliary \"was\" before the past participle \"constructed\" to make a proper passive sentence."
+          }
+        ],
+        "writingPrompt": "Write a 45–90 word paragraph describing a historic place you visited, using past-tense verbs and at least two passive-voice sentences.",
+        "writingPlaceholder": "Example: I visited the old library where the marble columns were built in the 1800s and the original books were preserved carefully...",
+        "writingSample": "I explored the ancient courtyard of Rohtas Fort last summer. The massive gate was built in 1673, and its intricate stone carvings were preserved by the heritage team. The inscription on the wall was carved by master calligraphers, and the surrounding arches were restored in 2020. Walking through, I felt the echo of centuries past.",
+        "rubricKeywords": [
+          "past",
+          "passiv",
+          "detail",
+          "heritag",
+          "describe",
+          "vivid"
+        ],
+        "writingChecklist": [
+          "Include at least two passive-voice sentences (was/were + past participle).",
+          "Use vivid descriptive details (e.g., \"intricate carvings\", \"echo of centuries\").",
+          "Maintain consistent past-tense verb forms throughout the paragraph."
+        ]
+      }
+    },
+    {
+      "id": "u4-l4",
+      "unitId": "u4",
+      "orderIndex": 4,
+      "title": "Guided Tour Role-Play with AI Visitor",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 11,
+      "content": {
+        "whatToDo": "Guide visitors through a historic site, using warm greetings, clear location cues, and past-tense storytelling.",
+        "whyMatters": "Using vivid past-tense descriptions helps listeners picture the place and makes your story memorable and engaging.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تاریخی مقام کا دورہ کیسے بیان کریں اور مہمانوں کو خوشگوار انداز میں کیسے رہنمائی کریں۔",
+        "scenario": {
+          "setting": "Alamgiri Gate, Lahore Fort Courtyard – school field trip",
+          "role": "Student tour guide welcoming a group of visitors from another school",
+          "goal": "Welcome the visitors, describe key features using past tense, and answer their questions with clear location cues."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing and replace it with natural English:",
+          "slipSentence": "We will enter into the courtyard and see the magnificent arches that comprises of marble arches.",
+          "correctedSentence": "We will enter the courtyard and see the magnificent arches that comprise marble arches.",
+          "why": "Remove \"into\" after \"enter\" and use \"comprise\" without \"of\" for correct collocation."
+        },
+        "conceptTitle": "Guided Tour Language – Warm Welcome, Past-Tense Details, Location Cues",
+        "conceptLead": "When you lead a tour, start with a friendly greeting, describe what you saw using past tense, and point out where things are with simple cues.",
+        "urduConcept": "تاریخی مقام کی سیر کے دوران خوشگوار استقبال، ماضی کا استعمال اور \"بائیں طرف...\" جیسے اشارے دیں۔",
+        "keyRules": [
+          {
+            "title": "Start Warmly",
+            "rule": "Begin with a greeting and a brief overview of the place.",
+            "example": "Good morning, everyone! Welcome to the historic Lahore Fort."
+          },
+          {
+            "title": "Use Past Tense for What You Saw",
+            "rule": "Describe sights you experienced using simple past verbs.",
+            "example": "The courtyard was filled with the scent of jasmine, and the walls shimmered in the afternoon light."
+          },
+          {
+            "title": "Give Clear Location Cues",
+            "rule": "Use phrases like \"on your left\" or \"above the archway\" to direct attention.",
+            "example": "On your left, you can see the marble inscription that dates back to the Mughal era."
+          }
+        ],
+        "badExample": "\"We are going to enter into the courtyard now and it comprises of many arches.\"",
+        "goodExample": "\"We will enter the courtyard now, and it comprises marble arches that shine in the sun.\"",
+        "examples": [
+          {
+            "sentence": "Yesterday we explored the courtyard and admired the preserved marble arches.",
+            "tip": "Simple past verb \"explored\" sets the story in the past."
+          },
+          {
+            "sentence": "On your right, there is an inscription that tells the story of the fort's heritage.",
+            "tip": "Location cue \"On your right\" helps listeners follow the tour."
+          },
+          {
+            "sentence": "The architectural details were magnificent, and the garden smelled of roses.",
+            "tip": "Use \"were\" for past description of multiple features."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "We will enter into the courtyard to see the heritage site.",
+            "naturalEnglish": "We will enter the courtyard to see the heritage site.",
+            "urduHint": "اردو میں \"میں داخل ہوں\" کا ترجمہ \"enter\" ہوتا ہے، \"into\" کی ضرورت نہیں۔",
+            "explanation": "\"Enter\" already includes the idea of moving inside, so omit \"into\"."
+          },
+          {
+            "commonSlip": "The wall comprises of many beautiful arches.",
+            "naturalEnglish": "The wall comprises many beautiful arches.",
+            "urduHint": "\"comprises\" کے بعد \"of\" نہیں آتا؛ \"consists of\" استعمال کریں۔",
+            "explanation": "Use \"comprises\" directly with the noun, or say \"consists of\" for the same meaning."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "Good morning, everyone! Welcome to the Lahore Fort. I’m your guide today.",
+            "highlight": "Good morning, everyone!",
+            "urduGloss": "صبح بخیر، سب کو! لاہور قلعے میں خوش آمدید۔ میں آج آپ کی رہنمائی کر رہی ہوں۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Thank you, Fatima. Could you tell us what we will see first?",
+            "highlight": "Could you tell us",
+            "urduGloss": "شکریہ، فاطمہ۔ کیا آپ ہمیں بتا سکتی ہیں کہ ہم پہلے کیا دیکھیں گے؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "We will enter the courtyard, and on your left you’ll notice a magnificent marble inscription from the Mughal era.",
+            "highlight": "on your left you’ll notice",
+            "urduGloss": "ہم صحن میں داخل ہوں گے، اور آپ کے بائیں طرف آپ ایک شاندار ماربل کتبہ دیکھیں گے جو مغل دور کا ہے۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "That sounds beautiful! Above the archway, is there any special feature?",
+            "highlight": "Above the archway",
+            "urduGloss": "یہ بہت خوبصورت لگتا ہے! آرچ کے اوپر کوئی خاص خصوصیت ہے؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Yes, above the archway there is a preserved garden that once housed rare jasmine plants.",
+            "highlight": "above the archway there is",
+            "urduGloss": "جی ہاں، آرچ کے اوپر ایک محفوظ شدہ باغ ہے جہاں پہلے نایاب چنبیلی کے پودے تھے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "courtyard",
+            "stressGuide": "COURT-yard",
+            "ipa": "/ˈkɔːt.jɑːd/",
+            "tip": "Stress the first syllable strongly, keep the second light."
+          },
+          {
+            "word": "inscription",
+            "stressGuide": "in-SCRIP-tion",
+            "ipa": "/ɪnˈskrɪp.ʃən/",
+            "tip": "Emphasize the middle syllable SCRIP, finish with a clear \"tion\"."
+          },
+          {
+            "word": "heritage",
+            "stressGuide": "HER-i-tage",
+            "ipa": "/ˈhɛr.ɪ.tɪdʒ/",
+            "tip": "Primary stress on HER, keep the ending soft."
+          }
+        ],
+        "shadowLines": [
+          "We entered the courtyard and admired the preserved marble arches that comprised the main entrance.",
+          "On your right, the inscription highlighted the fort's heritage and architectural brilliance."
+        ],
+        "speakPrompt": "Imagine you are guiding a small group of visitors at the Lahore Fort. Describe what you see, use past tense, and give two location cues.",
+        "speakStarter": "\"Welcome to Lahore Fort. We entered the courtyard, and on your left you can see...\"",
+        "speakingFrame": [
+          "1. Greet and set the scene: \"Good morning, everyone, welcome to...\"",
+          "2. Describe past experiences with vivid details and give location cues: \"We entered the courtyard, and on your right you’ll see...\"",
+          "3. Answer a visitor question calmly, using past tense: \"Yes, the garden was originally planted with...\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Choose the polite way to ask a visitor where they would like to start the tour:",
+            "opts": [
+              "Where do you want to start?",
+              "Could you tell me where you would like to start the tour?",
+              "Start now."
+            ],
+            "ans": "Could you tell me where you would like to start the tour?",
+            "category": "structure",
+            "explanation": "Using \"Could you tell me\" makes the request courteous and clear."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which verb correctly completes the sentence in past tense? \"Yesterday we ___ the courtyard and listened to the guide.\"",
+            "opts": [
+              "explored",
+              "exploring",
+              "explores"
+            ],
+            "ans": "explored",
+            "category": "tense",
+            "explanation": "\"Explored\" is the simple past form matching \"Yesterday\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Select the best connector to add extra information about the architecture:",
+            "opts": [
+              "and also",
+              "but",
+              "building on that"
+            ],
+            "ans": "and also",
+            "category": "connector",
+            "explanation": "\"and also\" smoothly adds another detail without contrast."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common preposition slip?",
+            "opts": [
+              "We will enter into the courtyard soon.",
+              "We will enter the courtyard soon.",
+              "We will entering into the courtyard soon."
+            ],
+            "ans": "We will enter the courtyard soon.",
+            "category": "error_spot",
+            "explanation": "\"Enter\" does not need \"into\"; the correct phrase is \"enter the courtyard\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version correctly uses the verb \"comprise\"?",
+            "opts": [
+              "The wall comprises of many arches.",
+              "The wall comprises many arches.",
+              "The wall comprises many arches of marble."
+            ],
+            "ans": "The wall comprises many arches.",
+            "category": "error_spot",
+            "explanation": "\"Comprise\" takes the noun directly; do not add \"of\" after it."
+          }
+        ],
+        "writingPrompt": "Write a 40–100 word paragraph describing a memorable visit to a historic place, using past-tense verbs, at least two location cues, and one heritage-related word.",
+        "writingPlaceholder": "Example: Last weekend I visited the Lahore Fort ...",
+        "writingSample": "Last weekend I visited the Lahore Fort with my class. We entered the courtyard, and on my right I saw a magnificent marble inscription that highlighted the fort’s heritage. The architectural details were preserved beautifully, and above the archway a small garden once held fragrant jasmine. I felt proud to walk through such a historic space.",
+        "rubricKeywords": [
+          "heritag",
+          "courtyard",
+          "inscript",
+          "architectur",
+          "preserv",
+          "magnific"
+        ],
+        "writingChecklist": [
+          "Begin with a clear time and place (when and where you visited).",
+          "Use past-tense verbs and include at least two location cues (e.g., \"on your left\", \"above the archway\").",
+          "Include one of the target vocabulary words correctly (heritage, courtyard, inscription, etc.) and avoid the L1 slips."
+        ]
+      }
+    },
+    {
+      "id": "u4-l5",
+      "unitId": "u4",
+      "orderIndex": 5,
+      "title": "Unit 4 Speaking Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Tell a vivid 2-minute story about a heritage site you visited, using past-tense verbs and descriptive adjectives, then answer a few quick questions.",
+        "whyMatters": "Sharing clear, past-tense stories helps listeners picture the place and improves your fluency and confidence when describing real experiences.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے افعال اور تفصیلی الفاظ استعمال کرتے ہوئے کسی تاریخی مقام کے بارے میں دلچسپ کہانی کیسے بیان کی جائے۔",
+        "scenario": {
+          "setting": "Cultural Heritage Mini-Documentary Showcase — Media Lab, Islamabad",
+          "role": "Student presenter describing a recent visit to Lahore Fort for the school documentary",
+          "goal": "Deliver a smooth, past-tense story that includes at least three heritage-related words and correct word stress, then answer follow-up questions."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing in the story excerpt and rewrite it naturally:",
+          "slipSentence": "I visited one of the oldest fort and saw the magnificent courtyard four hundred years back.",
+          "correctedSentence": "I visited one of the oldest forts and saw the magnificent courtyard four hundred years ago.",
+          "why": "Use the plural \"forts\" after \"one of the\" and replace \"four hundred years back\" with the idiomatic \"four hundred years ago\"."
+        },
+        "conceptTitle": "Past-Tense Storytelling with Heritage Details",
+        "conceptLead": "Combine past-tense verbs, vivid adjectives, and precise heritage vocabulary to paint a clear picture for your listener:",
+        "urduConcept": "ماضی کے افعال اور تاریخی الفاظ کے ساتھ ایک واضح اور دلچسپ تصویر بنائیں۔",
+        "keyRules": [
+          {
+            "title": "Use Simple Past for Actions",
+            "rule": "Describe what you did, saw, or felt with simple past verbs (visited, explored, admired).",
+            "example": "I explored the ancient gate and admired the intricate carvings."
+          },
+          {
+            "title": "Add Descriptive Details",
+            "rule": "Insert adjectives like \"magnificent\" or \"preserved\" to make the scene vivid.",
+            "example": "The preserved courtyard was surrounded by magnificent arches."
+          },
+          {
+            "title": "Mind Plural Forms & Time Phrases",
+            "rule": "After \"one of the\" use a plural noun, and use \"ago\" for past time references.",
+            "example": "One of the oldest forts, built centuries ago, still stands proudly."
+          }
+        ],
+        "badExample": "\"I go to the fort and it was very old, I liked it a lot.\"",
+        "goodExample": "\"I visited the fort yesterday, admired its magnificent arches, and felt the history come alive.\"",
+        "examples": [
+          {
+            "sentence": "I walked through the grand courtyard and felt the cool breeze of history.",
+            "tip": "Use past simple and sensory detail."
+          },
+          {
+            "sentence": "The architectural details were preserved perfectly, showcasing the skill of ancient craftsmen.",
+            "tip": "Include a heritage word and past-tense verb."
+          },
+          {
+            "sentence": "I heard the guide explain that the fort was one of the oldest in the region.",
+            "tip": "Combine past tense with a factual statement."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "one of the oldest fort",
+            "naturalEnglish": "one of the oldest forts",
+            "urduHint": "\"one of the\" کے بعد ہم ہمیشہ جمع اسم استعمال کرتے ہیں، جیسے \"forts\"۔",
+            "explanation": "In English, \"one of the\" is followed by a plural noun."
+          },
+          {
+            "commonSlip": "four hundred years back",
+            "naturalEnglish": "four hundred years ago",
+            "urduHint": "وقت کے لیے \"back\" کی بجائے \"ago\" استعمال ہوتا ہے۔",
+            "explanation": "\"Ago\" is the standard preposition for indicating how long ago something happened."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "I visited Lahore Fort last month and was amazed by the magnificent courtyard.",
+            "highlight": "magnificent courtyard",
+            "urduGloss": "میں نے پچھلے مہینے لاہور قلعہ دیکھا اور شاندار صحن سے حیران رہ گئی۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "So you explored one of the oldest forts — could you tell us what stood out the most?",
+            "highlight": "one of the oldest forts",
+            "urduGloss": "تو آپ نے سب سے پرانے قلعوں میں سے ایک کا دورہ کیا — کیا آپ بتا سکتے ہیں کہ سب سے زیادہ کیا نمایاں تھا؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "The architectural arches were so well preserved, and the inscription on the gate told stories from centuries ago.",
+            "highlight": "architectural arches",
+            "urduGloss": "تعمیراتی محراب بہت محفوظ تھے، اور دروازے پر کتبہ صدیوں پہلے کی کہانیاں سناتا تھا۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "That sounds incredible! How did you feel walking through the historic courtyard?",
+            "highlight": "historic courtyard",
+            "urduGloss": "یہ حیرت انگیز لگتا ہے! تاریخی صحن میں چلتے ہوئے آپ کیسا محسوس کر رہی تھیں؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "I felt a deep connection to our heritage, as if the past was whispering around me.",
+            "highlight": "deep connection to our heritage",
+            "urduGloss": "مجھے ہمارے ورثے سے گہرا ربط محسوس ہوا، جیسے ماضی میرے ارد گرد سرگوشی کر رہا ہو۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "heritage",
+            "stressGuide": "HER-i-tage",
+            "ipa": "/ˈhɛr.ɪ.tɪdʒ/",
+            "tip": "Stress the first syllable strongly."
+          },
+          {
+            "word": "architectural",
+            "stressGuide": "ar-chi-TEC-tu-ral",
+            "ipa": "/ˌɑː.kɪˈtɛk.tʃər.əl/",
+            "tip": "Give a clear rise on \"TEC\" and keep the ending light."
+          },
+          {
+            "word": "magnificent",
+            "stressGuide": "mag-NIF-i-cent",
+            "ipa": "/mæɡˈnɪf.ɪ.sənt/",
+            "tip": "Emphasize the second syllable \"NIF\"."
+          }
+        ],
+        "shadowLines": [
+          "I explored the magnificent courtyard and admired the preserved arches.",
+          "The guide explained that the fort was one of the oldest forts in the region, built centuries ago."
+        ],
+        "speakPrompt": "Describe a memorable visit to a heritage site, using past-tense verbs and at least two of the vocabulary words.",
+        "speakStarter": "\"When I visited ______, I was struck by ______, and I could see how ______...\"",
+        "speakingFrame": [
+          "1. Set the scene with time and place: \"Last summer I visited Lahore Fort...\"",
+          "2. Add vivid details using heritage vocabulary: \"The magnificent courtyard, the preserved arches...\"",
+          "3. Conclude with personal feeling or reflection: \"I felt proud of our heritage because...\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses simple past for a completed visit?",
+            "opts": [
+              "I have visited the fort yesterday.",
+              "I visited the fort yesterday.",
+              "I was visiting the fort yesterday."
+            ],
+            "ans": "I visited the fort yesterday.",
+            "category": "tense",
+            "explanation": "Simple past \"visited\" is used for a completed action at a specific past time."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence with correct adjective order for a heritage description:",
+            "opts": [
+              "I saw a magnificent preserved courtyard.",
+              "I saw a preserved magnificent courtyard.",
+              "I saw a courtyard magnificent preserved."
+            ],
+            "ans": "I saw a magnificent preserved courtyard.",
+            "category": "structure",
+            "explanation": "Descriptive adjectives follow the order: opinion (magnificent) before condition (preserved)."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector best adds a new detail about the fort?",
+            "opts": [
+              "Also, the arches were beautiful.",
+              "But the arches were beautiful.",
+              "So the arches were beautiful."
+            ],
+            "ans": "Also, the arches were beautiful.",
+            "category": "connector",
+            "explanation": "\"Also\" smoothly adds an additional point to the narrative."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common plural-noun slip?",
+            "opts": [
+              "I explored one of the oldest fort in the city.",
+              "I explored one of the oldest forts in the city.",
+              "I explored one of the oldest fort’s in the city."
+            ],
+            "ans": "I explored one of the oldest forts in the city.",
+            "category": "error_spot",
+            "explanation": "After \"one of the\" the noun must be plural, so \"forts\" is correct."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly uses the past-time phrase?",
+            "opts": [
+              "The inscription was carved four hundred years back.",
+              "The inscription was carved four hundred years ago.",
+              "The inscription was carved four hundred years agoed."
+            ],
+            "ans": "The inscription was carved four hundred years ago.",
+            "category": "error_spot",
+            "explanation": "\"Ago\" is the proper preposition for indicating how long ago something happened."
+          }
+        ],
+        "writingPrompt": "Write a 40-100 word paragraph describing a heritage place you visited, using past-tense verbs and at least three of the vocabulary words.",
+        "writingPlaceholder": "Example: Last weekend I visited the historic Lahore Fort, ...",
+        "writingSample": "Last weekend I visited the historic Lahore Fort and was amazed by its magnificent courtyard. The preserved architectural arches framed the ancient inscription on the gate, reminding me of our rich heritage. Walking through the stone pathways, I felt a deep pride in the stories that have survived for centuries.",
+        "rubricKeywords": [
+          "heritag",
+          "architectur",
+          "preserv",
+          "courtyard",
+          "magnific",
+          "story"
+        ],
+        "writingChecklist": [
+          "Include a clear past-tense opening (when and where you visited).",
+          "Use at least three target vocabulary words with correct spelling and stress cues.",
+          "Check that plural nouns and time phrases are accurate (\"forts\", \"ago\")."
+        ]
+      }
+    }
+  ]
+}

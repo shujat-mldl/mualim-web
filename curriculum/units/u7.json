@@ -1,0 +1,1106 @@
+{
+  "id": "u7",
+  "orderIndex": 7,
+  "stage": "advanced",
+  "title": "Analytical Reading & Concise Summaries",
+  "focusSkills": "Reading, Writing & Vocabulary",
+  "summary": "Read non-fiction articles critically, spot the author’s main argument, and summarize key points in your own words.",
+  "whyItMatters": "Strengthens deep reading comprehension and concise academic writing.",
+  "speakingTargetMin": 36,
+  "objectives": [
+    "Identify an author’s main claim and supporting evidence.",
+    "Paraphrase a passage accurately without copying sentences word-for-word."
+  ],
+  "vocab": [
+    {
+      "word": "evidence",
+      "ipa": "/ˈev.ɪ.dəns/",
+      "urdu": "ثبوت / شواہد",
+      "ex": "Support your opinion with concrete evidence from the article."
+    }
+  ],
+  "requiresCheckpoint": true,
+  "lessons": [
+    {
+      "id": "u7-l1",
+      "unitId": "u7",
+      "orderIndex": 1,
+      "title": "Spotting the Author’s Main Claim & Evidence",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Read a short non-fiction passage, identify the author’s main claim and the evidence that supports it, then practice summarising the idea in your own words.",
+        "whyMatters": "Spotting the central argument helps you understand the purpose of a text and lets you discuss ideas clearly and confidently.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر افسانوی مضمون میں مصنف کا بنیادی دعویٰ اور اس کے ثبوت کیسے پہچانے اور مختصر طور پر پیش کریں۔",
+        "scenario": {
+          "setting": "Senior Library, Lahore – students gathered around a table with a printed article on urban tree canopy",
+          "role": "Learner analysing the article with a classmate",
+          "goal": "Identify the author’s main claim, note two pieces of evidence, and paraphrase the argument without copying the original sentences."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing and replace it with a natural academic expression:",
+          "slipSentence": "The author tells that trees cool streets and strong evidences prove this.",
+          "correctedSentence": "The author argues that trees cool streets, and strong evidence supports this.",
+          "why": "Use academic verbs \"argues\" or \"states\" for claims and \"evidence\" (singular) with \"supports\" for proof."
+        },
+        "conceptTitle": "Identify Claim & Evidence, Then Paraphrase",
+        "conceptLead": "First locate the author’s central statement, then collect the facts that back it up, and finally restate the idea in your own words using academic verbs.",
+        "urduConcept": "مصنف کا بنیادی دعویٰ اور اس کے ثبوت تلاش کریں، پھر اپنی زبان میں مناسب اکیڈمک الفاظ کے ساتھ دوبارہ بیان کریں۔",
+        "keyRules": [
+          {
+            "title": "Find the Claim First",
+            "rule": "Look for sentences that express the author’s main point, often using verbs like \"argues\", \"states\" or \"claims\".",
+            "example": "The author argues that increasing tree cover reduces urban heat."
+          },
+          {
+            "title": "Gather Supporting Evidence",
+            "rule": "Identify facts, statistics or examples that the author uses to back the claim.",
+            "example": "The study cites a 15 % temperature drop in neighborhoods with dense canopy."
+          },
+          {
+            "title": "Paraphrase with Academic Verbs",
+            "rule": "Restate the claim and evidence using words such as \"demonstrates\", \"suggests\" or \"supports\" without copying the original phrasing.",
+            "example": "Research demonstrates that tree canopy lowers street temperatures, as shown by the temperature data."
+          }
+        ],
+        "badExample": "\"The writer says trees are good and there are many proofs.\"",
+        "goodExample": "\"The author argues that trees lower street temperatures, and strong evidence supports this claim.\"",
+        "examples": [
+          {
+            "sentence": "The author states that planting more trees can cut summer heat by up to 2 °C.",
+            "tip": "Use \"states\" to introduce the main claim."
+          },
+          {
+            "sentence": "Evidence from the 2022 city survey shows a clear temperature drop in tree-rich areas.",
+            "tip": "Present concrete data as supporting evidence."
+          },
+          {
+            "sentence": "In summary, the article demonstrates that urban tree canopy is a cost-effective cooling strategy.",
+            "tip": "Wrap up with a concise paraphrase using \"demonstrates\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "The author tells that trees cool streets",
+            "naturalEnglish": "The author argues that trees cool streets",
+            "urduHint": "اردو میں ہم \"کہتا ہے\" استعمال کرتے ہیں، لیکن انگریزی میں \"argues\" یا \"states\" زیادہ مناسب ہے۔",
+            "explanation": "\"Tell\" is informal; academic writing prefers verbs like \"argues\" or \"states\" to introduce a claim."
+          },
+          {
+            "commonSlip": "Strong evidences prove this",
+            "naturalEnglish": "Strong evidence supports this",
+            "urduHint": "اردو میں \"ثبوت\" جمع نہیں ہوتا؛ انگریزی میں \"evidence\" singular استعمال کریں اور \"supports\" کے ساتھ جوڑیں۔",
+            "explanation": "\"Evidence\" is uncountable, so use the singular form and pair it with \"supports\" rather than \"prove\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "I think the article’s main claim is that increasing urban tree canopy can noticeably cool city streets.",
+            "highlight": "main claim is that",
+            "urduGloss": "مجھے لگتا ہے کہ مضمون کا بنیادی دعویٰ یہ ہے کہ شہری درختوں کی کیناپی بڑھانے سے سڑکوں کو واضح طور پر ٹھنڈا کیا جا سکتا ہے۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Yes, and the author supports that claim with evidence from a recent temperature survey.",
+            "highlight": "supports that claim with evidence",
+            "urduGloss": "جی ہاں، اور مصنف اس دعویٰ کو حالیہ درجہ حرارت سروے کے ثبوتوں کے ساتھ ثابت کرتا ہے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "One piece of evidence shows a 15 % drop in heat in neighborhoods with dense canopy.",
+            "highlight": "15 % drop in heat",
+            "urduGloss": "ایک ثبوت یہ دکھاتا ہے کہ کیناپی والے علاقوں میں حرارت میں 15 % کمی آئی ہے۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Another example is the city’s report that tree-rich streets have lower energy consumption for cooling.",
+            "highlight": "lower energy consumption",
+            "urduGloss": "ایک اور مثال یہ ہے کہ شہر کی رپورٹ کے مطابق درختوں سے بھری سڑکوں پر ٹھنڈک کے لیے توانائی کا استعمال کم ہوتا ہے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "So, in my own words, the author argues that trees cool streets, and strong evidence supports this.",
+            "highlight": "author argues that trees cool streets",
+            "urduGloss": "لہٰذا، اپنی الفاظ میں، مصنف یہ دلیل دیتا ہے کہ درخت سڑکوں کو ٹھنڈا کرتے ہیں، اور مضبوط ثبوت اس کی حمایت کرتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "evidence",
+            "stressGuide": "EV-i-dence",
+            "ipa": "/ˈevɪdəns/",
+            "tip": "Stress the first syllable strongly, keep the ending light."
+          },
+          {
+            "word": "argument",
+            "stressGuide": "AR-gu-ment",
+            "ipa": "/ˈɑːrɡjumənt/",
+            "tip": "Place the main stress on the first syllable \"AR\"."
+          },
+          {
+            "word": "analyze",
+            "stressGuide": "AN-a-lyze",
+            "ipa": "/ˈænəlaɪz/",
+            "tip": "Stress the first syllable and pronounce the final \"z\" clearly."
+          }
+        ],
+        "shadowLines": [
+          "The author argues that trees lower street temperatures, and the evidence supports this claim.",
+          "In summary, the article demonstrates that urban canopy is an effective cooling strategy."
+        ],
+        "speakPrompt": "Your partner says the article shows that planting trees reduces city heat. Paraphrase their point and add one piece of evidence you noticed.",
+        "speakStarter": "\"So you believe that planting trees reduces heat — could we also note that the survey recorded a 15 % temperature drop?\"",
+        "speakingFrame": [
+          "1. Acknowledge the claim: \"So you believe that...\"",
+          "2. Add supporting evidence: \"could we also note that...\"",
+          "3. Ask a clarifying question: \"How does this evidence relate to our project?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses an academic verb to introduce a claim?",
+            "opts": [
+              "The writer says that trees are good.",
+              "The author argues that trees cool streets.",
+              "The article tells that trees help."
+            ],
+            "ans": "The author argues that trees cool streets.",
+            "category": "structure",
+            "explanation": "\"Argues\" is the appropriate academic verb for stating a main claim."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence with the correct singular form of the word for proof:",
+            "opts": [
+              "Strong evidences support the finding.",
+              "Strong evidence supports the finding.",
+              "Strong evidences supports the finding."
+            ],
+            "ans": "Strong evidence supports the finding.",
+            "category": "error_spot",
+            "explanation": "\"Evidence\" is uncountable, so it stays singular and pairs with \"supports\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector best links a claim with its supporting data?",
+            "opts": [
+              "Because",
+              "However",
+              "Furthermore",
+              "Thus"
+            ],
+            "ans": "Thus",
+            "category": "connector",
+            "explanation": "\"Thus\" signals a result or conclusion that follows from the preceding evidence."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common slip of using \"tells\" for an academic claim?",
+            "opts": [
+              "The author tells that trees cool streets.",
+              "The author states that trees cool streets.",
+              "The author mentions that trees cool streets."
+            ],
+            "ans": "The author states that trees cool streets.",
+            "category": "error_spot",
+            "explanation": "In academic writing, \"states\" or \"argues\" is preferred over \"tells\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which request sounds natural when you need the source of a statistic?",
+            "opts": [
+              "Give me the evidence now.",
+              "Could you share the evidence for that statistic?",
+              "Show me evidences."
+            ],
+            "ans": "Could you share the evidence for that statistic?",
+            "category": "structure",
+            "explanation": "Using a polite modal \"Could you\" and singular \"evidence\" makes the request natural."
+          }
+        ],
+        "writingPrompt": "Write a 45–90 word paragraph summarising the article’s main claim about urban trees and at least two pieces of evidence the author uses.",
+        "writingPlaceholder": "Example: The article argues that increasing tree canopy lowers street temperatures. It cites a 15 % temperature drop in tree-rich neighborhoods and notes reduced energy use for cooling in those areas...",
+        "writingSample": "The article argues that expanding the urban tree canopy can significantly cool city streets. Evidence includes a recent survey showing a 15 % temperature reduction in neighborhoods with dense canopy, and a municipal report that tree-lined streets consume less electricity for air-conditioning. Together, these points demonstrate that planting more trees is a cost-effective cooling strategy.",
+        "rubricKeywords": [
+          "claim",
+          "evidenc",
+          "paraphras",
+          "summari",
+          "support",
+          "urban"
+        ],
+        "writingChecklist": [
+          "State the author’s main claim using an academic verb (argues, states, demonstrates).",
+          "Include at least two specific pieces of evidence with accurate singular \"evidence\" usage.",
+          "Paraphrase in your own words without copying any original sentence; keep the paragraph within 45–90 words."
+        ]
+      }
+    },
+    {
+      "id": "u7-l2",
+      "unitId": "u7",
+      "orderIndex": 2,
+      "title": "Paraphrasing Accurately in Your Own Words",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice restating information from a reading passage using fresh wording while keeping the original meaning intact.",
+        "whyMatters": "Accurate paraphrasing shows you truly understand the text and avoids plagiarism, which is essential for academic honesty and clear communication.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر-فکشن مضامین سے اہم نکات کو اپنی زبان میں کیسے دوبارہ بیان کیا جائے بغیر جملے کاپی کیے۔",
+        "scenario": {
+          "setting": "Climate & Clean-Water Reading Seminar — Computer Lab, Islamabad",
+          "role": "Student summarising a research article on water scarcity with a partner",
+          "goal": "Listen to your partner’s summary, paraphrase the main claim and evidence accurately, and add one concise observation of your own."
+        },
+        "spotTheSlip": {
+          "prompt": "Identify the part of the sentence that sounds unnatural and replace it with a more accurate English version:",
+          "slipSentence": "The reason is because rainfall dropped dramatically last month.",
+          "correctedSentence": "The reason is that rainfall dropped dramatically last month.",
+          "why": "Use \"that\" after \"reason is\"; \"because\" is redundant and makes the clause wordy."
+        },
+        "conceptTitle": "Paraphrase Accurately, Not Literally",
+        "conceptLead": "Replace the original wording with synonyms and different structures while preserving the author’s meaning.",
+        "urduConcept": "جملے کے الفاظ بدل کر لیکن معنی برقرار رکھتے ہوئے اصل خیال کو دوبارہ بیان کریں۔",
+        "keyRules": [
+          {
+            "title": "Change Sentence Structure",
+            "rule": "Swap active for passive, combine clauses, or use different connectors to create a new shape.",
+            "example": "Original: \"The study shows a rise in temperature.\" Paraphrase: \"A rise in temperature is shown by the study.\""
+          },
+          {
+            "title": "Use Synonyms Wisely",
+            "rule": "Replace key nouns and verbs with appropriate synonyms, but keep technical terms unchanged.",
+            "example": "Original: \"Evidence suggests\" → Paraphrase: \"Findings indicate\""
+          },
+          {
+            "title": "Avoid Copy-Pasting Phrases",
+            "rule": "Do not copy five or more consecutive words from the source; re-express them in your own voice.",
+            "example": "Original: \"The reason is because\" → Paraphrase: \"The reason is that\""
+          }
+        ],
+        "badExample": "\"The article says that the reason is because the river is polluted.\"",
+        "goodExample": "\"The article explains that river pollution is the main cause.\"",
+        "examples": [
+          {
+            "sentence": "The research indicates that water usage increased by 20% last year.",
+            "tip": "Replace \"shows\" with \"indicates\" and restructure the clause."
+          },
+          {
+            "sentence": "According to the study, climate change has intensified drought conditions.",
+            "tip": "Use \"According to\" and a synonym for \"intensified\" such as \"worsened\"."
+          },
+          {
+            "sentence": "The authors present evidence that urban runoff contributes to contamination.",
+            "tip": "Swap \"present\" with \"provide\" and keep the technical term \"evidence\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "The reason is because rainfall dropped",
+            "naturalEnglish": "The reason is that rainfall dropped",
+            "urduHint": "اردو میں ہم \"کی وجہ سے\" کہتے ہیں، لیکن انگریزی میں \"reason is\" کے بعد \"that\" لگانا درست ہے۔",
+            "explanation": "\"Because\" is redundant after \"reason is\"; use \"that\" to introduce the clause."
+          },
+          {
+            "commonSlip": "Compared to last year than this year",
+            "naturalEnglish": "Compared to last year, this year...",
+            "urduHint": "\"Compared to\" کے بعد صرف ایک سال کا ذکر کریں اور \"than\" ہٹا دیں۔",
+            "explanation": "\"Compared to\" already makes a comparison; adding \"than\" creates a double comparative."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zainab",
+            "line": "Our article says the main claim is that clean-water projects reduce disease rates, right?",
+            "highlight": "main claim is that",
+            "urduGloss": "مضمون کے مطابق بنیادی دعویٰ یہ ہے کہ صاف پانی کے منصوبے بیماریوں کی شرح کم کرتے ہیں، ٹھیک ہے؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Yes, and the evidence shows a 30 % drop in infections after the new filtration system was installed.",
+            "highlight": "evidence shows a 30 % drop",
+            "urduGloss": "جی ہاں، اور شواہد ظاہر کرتے ہیں کہ نیا فلٹریشن سسٹم نصب ہونے کے بعد انفیکشن میں ۳۰ فیصد کمی آئی۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "So I could paraphrase it as: The study indicates that implementing filtration led to a significant reduction in disease.",
+            "highlight": "study indicates that",
+            "urduGloss": "لہٰذا میں اسے اس طرح دوبارہ بیان کر سکتی ہوں: تحقیق بتاتی ہے کہ فلٹریشن کے نفاذ سے بیماریوں میں نمایاں کمی آئی۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Exactly, and you might add that this outcome supports the need for more community-wide water projects.",
+            "highlight": "supports the need for",
+            "urduGloss": "بالکل، اور آپ یہ بھی شامل کر سکتے ہیں کہ یہ نتیجہ کمیونٹی-سطح کے پانی کے منصوبوں کی ضرورت کی حمایت کرتا ہے۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Great, could you check if my paraphrase avoids the common slip \"The reason is because\"?",
+            "highlight": "check if my paraphrase avoids",
+            "urduGloss": "شاندار، کیا آپ دیکھ سکتے ہیں کہ میرا دوبارہ بیان \"The reason is because\" کی غلطی سے پاک ہے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "paraphrase",
+            "stressGuide": "par-a-PHRASE",
+            "ipa": "/ˌpærəˈfreɪz/",
+            "tip": "Stress the second syllable; keep the initial \"par\" light."
+          },
+          {
+            "word": "evidence",
+            "stressGuide": "EV-i-dence",
+            "ipa": "/ˈevɪdəns/",
+            "tip": "Strong stress on the first syllable, clear \"v\" sound."
+          },
+          {
+            "word": "accurate",
+            "stressGuide": "AC-cu-rate",
+            "ipa": "/ˈækjʊrət/",
+            "tip": "Stress the first syllable and pronounce the \"c\" as a hard \"k\"."
+          }
+        ],
+        "shadowLines": [
+          "The study indicates that water scarcity has worsened due to reduced rainfall.",
+          "Evidence suggests that community gardens can improve local air quality."
+        ],
+        "speakPrompt": "Your partner just summarized a paragraph about rainwater harvesting. Paraphrase their main claim and one piece of evidence, then add a brief personal observation.",
+        "speakStarter": "\"So you’re saying that rainwater harvesting can lower water bills — the data shows a 15 % saving, right? I think...\"",
+        "speakingFrame": [
+          "1. Restate the partner’s claim using a synonym and different structure.",
+          "2. Re-express one supporting evidence with fresh wording.",
+          "3. Add a short personal comment or suggestion."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses a synonym for \"shows\" without changing meaning?",
+            "opts": [
+              "The chart shows a rise in temperature.",
+              "The chart indicates a rise in temperature.",
+              "The chart displays a rise in temperature."
+            ],
+            "ans": "The chart indicates a rise in temperature.",
+            "category": "connector",
+            "explanation": "\"Indicates\" is a suitable synonym for \"shows\" and keeps the meaning intact."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence that avoids copying a phrase of five or more words from the source:",
+            "opts": [
+              "The article states that water pollution is a serious issue.",
+              "The article states that water pollution is a serious issue, and it needs action.",
+              "The article states that water pollution is a serious issue, which requires immediate measures."
+            ],
+            "ans": "The article states that water pollution is a serious issue, which requires immediate measures.",
+            "category": "error_spot",
+            "explanation": "Re-phrasing with a relative clause changes the structure and avoids a long copied phrase."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which option correctly changes an active sentence to passive while keeping the meaning?",
+            "opts": [
+              "Researchers discovered new evidence.",
+              "New evidence was discovered by researchers.",
+              "Researchers have discovered new evidence."
+            ],
+            "ans": "New evidence was discovered by researchers.",
+            "category": "structure",
+            "explanation": "Passive form moves the object to the subject position and adds \"by\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common slip \"The reason is because\"?",
+            "opts": [
+              "The reason is because the river level fell.",
+              "The reason is that the river level fell.",
+              "The reason because the river level fell."
+            ],
+            "ans": "The reason is that the river level fell.",
+            "category": "error_spot",
+            "explanation": "Replace the redundant \"because\" with \"that\" after \"reason is\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version correctly fixes the comparative error \"Compared to last year than this year\"?",
+            "opts": [
+              "Compared to last year than this year, rainfall increased.",
+              "Compared to last year, this year rainfall increased.",
+              "Compared to last year, this year..."
+            ],
+            "ans": "Compared to last year, this year...",
+            "category": "error_spot",
+            "explanation": "Remove the extra \"than\"; \"Compared to\" already makes the comparison."
+          }
+        ],
+        "writingPrompt": "Write a concise 60-80 word paragraph summarising the main claim and two pieces of evidence from a non-fiction article on clean water, using your own wording.",
+        "writingPlaceholder": "Example: The article argues that installing filtration systems reduces disease. It cites a 30 % drop in infections and mentions improved community health as evidence...",
+        "writingSample": "The article argues that installing community filtration systems dramatically lowers disease rates. It cites a 30 % reduction in infections after the new plants were introduced and notes that residents reported better overall health, confirming the system’s effectiveness.",
+        "rubricKeywords": [
+          "paraphras",
+          "evidenc",
+          "accur",
+          "claim",
+          "summari",
+          "structure"
+        ],
+        "writingChecklist": [
+          "Use at least two synonyms for key verbs (e.g., \"indicates\", \"shows\").",
+          "Make sure no phrase of five or more words is copied directly from the source.",
+          "Include the main claim and exactly two pieces of evidence, and keep the paragraph within the word limit."
+        ]
+      }
+    },
+    {
+      "id": "u7-l3",
+      "unitId": "u7",
+      "orderIndex": 3,
+      "title": "Role-Play: Explaining an Article in a Reading Circle",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Summarize a short non-fiction article about solar micro-grids, cite specific evidence, and answer peers' follow-up questions in a reading circle.",
+        "whyMatters": "Clear, concise summaries show you understood the author’s claim and can share key facts with classmates, building confidence in academic discussions.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے ایک غیر-افسانوی مضمون کا خلاصہ مختصر اور مؤثر انداز میں پیش کریں اور شواہد کے ساتھ اپنی بات کو ثابت کریں۔",
+        "scenario": {
+          "setting": "Weekly Non-Fiction Reading Circle – Study Lounge, Karachi",
+          "role": "Student presenter explaining an article on solar micro-grids to classmates",
+          "goal": "Deliver a 60-second oral summary, mention at least two pieces of evidence, and answer one comprehension question correctly."
+        },
+        "spotTheSlip": {
+          "prompt": "Find the sentence that sounds unnatural for an academic summary, then rewrite it correctly:",
+          "slipSentence": "What the author means here is that solar micro-grids can help villages.",
+          "correctedSentence": "What does the author mean here? The article states that solar micro-grids can help villages.",
+          "why": "Use the question form \"What does the author mean here?\" and follow with a clear statement of the claim."
+        },
+        "conceptTitle": "Summarize, Cite Evidence, and Clarify",
+        "conceptLead": "First restate the main claim in your own words, then back it up with concrete evidence, and finally answer any follow-up question clearly.",
+        "urduConcept": "پہلے مصنف کا بنیادی خیال اپنے الفاظ میں بیان کریں، پھر واضح شواہد پیش کریں، اور آخر میں کسی بھی سوال کا واضح جواب دیں۔",
+        "keyRules": [
+          {
+            "title": "Restate the Main Claim",
+            "rule": "Begin with a short sentence that captures the author’s central argument without copying phrasing.",
+            "example": "The article argues that solar micro-grids can provide reliable electricity to remote villages."
+          },
+          {
+            "title": "Cite Specific Evidence",
+            "rule": "Introduce evidence with phrases like \"The data shows\" or \"According to the chart\" and mention numbers or examples.",
+            "example": "According to the chart, 78 % of households saw a 30 % reduction in power outages."
+          },
+          {
+            "title": "Answer Follow-up Clearly",
+            "rule": "Repeat the question in English form, then give a concise answer using evidence if possible.",
+            "example": "What does the author mean here? He means that reliable power improves school attendance."
+          }
+        ],
+        "badExample": "\"The writer says solar stuff is good and the chart shows it.\"",
+        "goodExample": "\"The author claims solar micro-grids improve electricity access. The chart shows 78 % of villages experienced fewer outages after installation.\"",
+        "examples": [
+          {
+            "sentence": "The study demonstrates that micro-grids reduce outage frequency by nearly one third.",
+            "tip": "Use \"demonstrates\" to present evidence authoritatively."
+          },
+          {
+            "sentence": "According to the survey, 85 % of residents feel safer at night with stable lighting.",
+            "tip": "Start with \"According to\" to cite data."
+          },
+          {
+            "sentence": "What does the author mean here? He means that reliable power supports local businesses.",
+            "tip": "Turn the slip into a proper question before answering."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "What the author means here?",
+            "naturalEnglish": "What does the author mean here?",
+            "urduHint": "اردو میں ہم \"کیا مصنف کا مطلب یہاں ہے؟\" کہتے ہیں، لیکن انگریزی میں \"does\" شامل کرنا ضروری ہے۔",
+            "explanation": "Add the auxiliary verb \"does\" to form a correct question."
+          },
+          {
+            "commonSlip": "Let me describe about the chart",
+            "naturalEnglish": "Let me describe the chart",
+            "urduHint": "اردو میں \"چارٹ کے بارے میں\" کہتے ہیں، لیکن انگریزی میں \"describe\" کے بعد \"about\" نہیں آتا۔",
+            "explanation": "Remove \"about\" because \"describe\" already implies talking about something."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "So the article’s main claim is that solar micro-grids can bring reliable electricity to remote villages.",
+            "highlight": "main claim is that solar micro-grids",
+            "urduGloss": "مضمون کا بنیادی دعویٰ یہ ہے کہ سولر مائیکرو-گرڈز دور دراز گاؤں میں قابلِ اعتماد بجلی لا سکتے ہیں۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Could you share one piece of evidence that supports this claim?",
+            "highlight": "Could you share one piece of evidence",
+            "urduGloss": "کیا آپ اس دعویٰ کی حمایت کرنے والا کوئی شواہد پیش کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "According to the chart, 78 % of households saw a 30 % drop in power outages after installation.",
+            "highlight": "According to the chart",
+            "urduGloss": "چارٹ کے مطابق، 78 % گھرانوں نے تنصیب کے بعد بجلی کی بندش میں 30 % کمی دیکھی۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "What does the author mean here when he mentions \"economic uplift\"?",
+            "highlight": "What does the author mean here",
+            "urduGloss": "مصنف جب \"معاشی بہتری\" کا ذکر کرتا ہے تو اس کا مطلب کیا ہے؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "He means that reliable electricity allows small businesses to operate longer hours, increasing income.",
+            "highlight": "He means that reliable electricity",
+            "urduGloss": "اس کا مطلب یہ ہے کہ قابلِ اعتماد بجلی سے چھوٹے کاروبار لمبے اوقات تک چل سکتے ہیں، جس سے آمدنی بڑھتی ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "evidence",
+            "stressGuide": "EV-i-dence",
+            "ipa": "/ˈev.ɪ.dəns/",
+            "tip": "Stress the first syllable strongly, keep the ending light."
+          },
+          {
+            "word": "summary",
+            "stressGuide": "SUM-ma-ry",
+            "ipa": "/ˈsʌm.ə.ri/",
+            "tip": "Place the main stress on \"SUM\" and glide smoothly into \"mary\"."
+          },
+          {
+            "word": "significant",
+            "stressGuide": "sig-NIF-i-cant",
+            "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
+            "tip": "Emphasize the middle \"NIF\" and keep the final \"cant\" soft."
+          }
+        ],
+        "shadowLines": [
+          "The article argues that solar micro-grids improve electricity access in remote areas.",
+          "According to the data, 78 % of households experienced fewer outages after installation."
+        ],
+        "speakPrompt": "Explain the main point of the solar micro-grid article to your reading-circle peers, cite two pieces of evidence, and answer a follow-up question.",
+        "speakStarter": "\"The article says ______. The chart shows ______, and the survey reports ______. In response to the question, ______.\"",
+        "speakingFrame": [
+          "1. State the main claim clearly: \"The article argues that ______.\"",
+          "2. Cite two pieces of evidence: \"According to the chart, ______, and the survey indicates ______.\"",
+          "3. Answer the peer’s question using evidence: \"What does the author mean here? He means that ______ because ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Choose the sentence that correctly introduces evidence:",
+            "opts": [
+              "The data shows that many villages have power.",
+              "The data show that many villages have power.",
+              "The data showing many villages have power."
+            ],
+            "ans": "The data show that many villages have power.",
+            "category": "error_spot",
+            "explanation": "When \"data\" is plural, use the plural verb \"show\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which connector best links a summary to supporting evidence?",
+            "opts": [
+              "however",
+              "therefore",
+              "but"
+            ],
+            "ans": "therefore",
+            "category": "connector",
+            "explanation": "\"Therefore\" signals a logical result, linking claim to evidence."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Fill in the correct past tense verb: Yesterday the team ______ the article’s main points to the class.",
+            "opts": [
+              "summarized",
+              "summarising",
+              "summarise"
+            ],
+            "ans": "summarized",
+            "category": "tense",
+            "explanation": "Past simple \"summarized\" matches the completed action yesterday."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common question-form slip?",
+            "opts": [
+              "What the author means here is clear.",
+              "What does the author mean here?",
+              "What the author does mean here?"
+            ],
+            "ans": "What does the author mean here?",
+            "category": "error_spot",
+            "explanation": "Add the auxiliary \"does\" to form a proper question."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence corrects the preposition error in this common phrasing slip?",
+            "opts": [
+              "Let me describe the chart in detail.",
+              "Let me describe about the chart in detail.",
+              "Let me describe about the chart."
+            ],
+            "ans": "Let me describe the chart in detail.",
+            "category": "error_spot",
+            "explanation": "Remove \"about\" after \"describe\"; the verb already implies the object."
+          }
+        ],
+        "writingPrompt": "Write a 45–90 word paragraph summarizing the article on solar micro-grids, include two pieces of evidence, and answer the question: \"What does the author mean by economic uplift?\"",
+        "writingPlaceholder": "Example: The article claims that solar micro-grids improve electricity access. The chart shows...",
+        "writingSample": "The article claims that solar micro-grids provide reliable electricity to remote villages. According to the chart, 78 % of households saw a 30 % drop in outages, and the survey reports that 85 % of residents feel safer at night. When the author mentions \"economic uplift,\" he means that stable power lets small businesses stay open longer, boosting family incomes.",
+        "rubricKeywords": [
+          "summari",
+          "evidenc",
+          "claim",
+          "microgrid",
+          "clarif",
+          "econom"
+        ],
+        "writingChecklist": [
+          "Begin with the author’s main claim in your own words.",
+          "Include at least two specific pieces of evidence (numbers or chart references).",
+          "Answer the \"economic uplift\" question using evidence and avoid L1 slips like missing \"does\" or extra \"about\"."
+        ]
+      }
+    },
+    {
+      "id": "u7-l4",
+      "unitId": "u7",
+      "orderIndex": 4,
+      "title": "Writing Concise Objective Summaries",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Write a concise, objective summary of a science article for the school newsletter, using neutral language and linking phrases.",
+        "whyMatters": "Clear, brief summaries help readers quickly grasp the main idea and evidence, essential for effective communication in school publications.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ سائنسی مضمون کو مختصر اور غیر جانبدار انداز میں کیسے خلاصہ کیا جائے۔",
+        "scenario": {
+          "setting": "Media Room, Hyderabad – preparing the school newsletter science digest",
+          "role": "Student writer tasked with summarizing a recent article on solar energy trends",
+          "goal": "Identify the main claim and evidence, then craft a 60-100 word neutral summary using linking phrases."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the wording that sounds awkward or ungrammatical, then rewrite it correctly:",
+          "slipSentence": "Despite of high costs, solar grew rapidly and recent researches prove that the market is expanding.",
+          "correctedSentence": "Despite high costs, solar grew rapidly and recent research shows that the market is expanding.",
+          "why": "Remove \"of\" after \"Despite\" and use singular \"research\" with \"shows\" for correct academic tone."
+        },
+        "conceptTitle": "Condensing Information into an Objective Summary",
+        "conceptLead": "Focus on the author’s claim, key evidence, and use neutral linking words without adding personal opinion.",
+        "urduConcept": "مصنف کے مرکزی دعوے اور شواہد کو نکال کر غیر جانبدار انداز میں مختصر جملوں میں پیش کریں۔",
+        "keyRules": [
+          {
+            "title": "Identify Claim and Evidence",
+            "rule": "First underline the main argument and list the supporting facts before you start writing.",
+            "example": "Claim: Solar adoption is increasing. Evidence: sales rose 20% despite high costs."
+          },
+          {
+            "title": "Use Neutral Linking Phrases",
+            "rule": "Connect ideas with phrases like \"as a result\", \"however\", \"furthermore\" to keep the tone objective.",
+            "example": "Solar adoption increased; however, costs remain high."
+          },
+          {
+            "title": "Avoid Repetition and Word-for-Word Copying",
+            "rule": "Paraphrase each point using your own words and keep the summary within 60-100 words.",
+            "example": "Instead of \"solar grew\", write \"solar expansion continued\"."
+          }
+        ],
+        "badExample": "\"The article says solar grew a lot even though it costs a lot, and recent researches prove that it will keep growing.\"",
+        "goodExample": "\"Despite high costs, solar expansion continued, and recent research shows the market is growing.\"",
+        "examples": [
+          {
+            "sentence": "The study reveals a 20% rise in solar installations despite high costs.",
+            "tip": "Start with the evidence and use \"despite\" correctly."
+          },
+          {
+            "sentence": "Furthermore, the author notes that government incentives are boosting adoption.",
+            "tip": "Use \"Furthermore\" to add supporting information objectively."
+          },
+          {
+            "sentence": "Consequently, the market is projected to double by 2030.",
+            "tip": "\"Consequently\" links the evidence to the future implication."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Despite of high costs, solar grew",
+            "naturalEnglish": "Despite high costs, solar grew",
+            "urduHint": "\"Despite\" کے بعد \"of\" نہیں آتا؛ صرف \"Despite high costs\" درست ہے۔",
+            "explanation": "\"Despite\" already means \"in spite of\", so the preposition \"of\" is unnecessary."
+          },
+          {
+            "commonSlip": "Recent researches prove that...",
+            "naturalEnglish": "Recent research shows that...",
+            "urduHint": "\"Research\" جمع نہیں ہوتا اور \"prove\" کی بجائے \"shows\" زیادہ مناسب ہے۔",
+            "explanation": "\"Research\" is uncountable here; use the singular form with \"shows\" for a neutral report."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "I think the article’s main claim is that solar energy adoption is accelerating despite high costs.",
+            "highlight": "main claim is that solar energy adoption is accelerating",
+            "urduGloss": "مجھے لگتا ہے کہ مضمون کا مرکزی دعویٰ یہ ہے کہ مہنگائی کے باوجود سولر انرجی کا اپنانا تیز ہو رہا ہے۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "So you’re saying the growth continues, and the author backs it with sales data as evidence.",
+            "highlight": "backs it with sales data as evidence",
+            "urduGloss": "تو آپ کہہ رہے ہیں کہ ترقی جاری ہے، اور مصنف اس کی حمایت سیلز ڈیٹا سے کرتا ہے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Exactly, and the piece also notes recent research shows the market will double by 2030.",
+            "highlight": "recent research shows the market will double",
+            "urduGloss": "بالکل، اور مضمون یہ بھی بتاتا ہے کہ حالیہ تحقیق سے مارکیٹ 2030 تک دوگنی ہو جائے گی۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Great, let’s link those points with \"however\" and \"consequently\" to keep the tone neutral.",
+            "highlight": "link those points with \"however\" and \"consequently\"",
+            "urduGloss": "زبردست، آئیں ان نکات کو \"however\" اور \"consequently\" سے جوڑیں تاکہ لہجہ غیر جانبدار رہے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Sure, I’ll draft a 80-word summary using those connectors and check the word count before submission.",
+            "highlight": "draft a 80-word summary using those connectors",
+            "urduGloss": "ٹھیک ہے، میں ان کنیکٹرز کو استعمال کرتے ہوئے 80 الفاظ کا خلاصہ تیار کروں گی اور جمع کرانے سے پہلے الفاظ کی گنتی چیک کروں گی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "objective",
+            "stressGuide": "ob-JEC-tive",
+            "ipa": "/əbˈdʒɛk.tɪv/",
+            "tip": "Stress the second syllable JEC; keep the final \"tive\" light."
+          },
+          {
+            "word": "concise",
+            "stressGuide": "con-CISE",
+            "ipa": "/kənˈsaɪs/",
+            "tip": "Strong stress on CISE; the opening \"con\" is short."
+          },
+          {
+            "word": "evidence",
+            "stressGuide": "EV-i-dence",
+            "ipa": "/ˈev.ɪ.dəns/",
+            "tip": "Primary stress on EV; clear \"dence\" at the end."
+          }
+        ],
+        "shadowLines": [
+          "Despite high costs, solar adoption increased, and recent research shows the market is expanding.",
+          "Consequently, the author highlights that government incentives are boosting renewable growth."
+        ],
+        "speakPrompt": "Your editor asks you to turn a 300-word article on water conservation into a 70-word objective summary for the newsletter.",
+        "speakStarter": "\"The article states that...\" Begin with the main claim, then add evidence using neutral connectors.",
+        "speakingFrame": [
+          "1. Identify the main claim and evidence: \"The article states that...\"",
+          "2. Connect ideas with linking phrases: \"However...\", \"Consequently...\"",
+          "3. Keep it neutral and within 60-100 words, then check the word count."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which phrase correctly introduces evidence in an objective summary?",
+            "opts": [
+              "The article says that",
+              "According to the study",
+              "I think the data shows"
+            ],
+            "ans": "According to the study",
+            "category": "connector",
+            "explanation": "\"According to the study\" is a neutral way to cite evidence without personal bias."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"The report ___ (show) a rise in solar installations last year.\"",
+            "opts": [
+              "showed",
+              "showing",
+              "shows"
+            ],
+            "ans": "showed",
+            "category": "tense",
+            "explanation": "Past simple \"showed\" matches the time reference \"last year\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which sentence uses a proper linking phrase for contrast?",
+            "opts": [
+              "The costs are high; however, adoption is increasing.",
+              "The costs are high, and adoption is increasing.",
+              "The costs are high; but adoption is increasing."
+            ],
+            "ans": "The costs are high; however, adoption is increasing.",
+            "category": "connector",
+            "explanation": "\"however\" correctly signals contrast in a formal summary."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which version avoids the preposition slip in the sentence?",
+            "opts": [
+              "Despite of high costs, solar grew rapidly.",
+              "Despite high costs, solar grew rapidly.",
+              "Despite high costs, solar grew rapidly, despite of."
+            ],
+            "ans": "Despite high costs, solar grew rapidly.",
+            "category": "error_spot",
+            "explanation": "Remove \"of\" after \"Despite\"; the correct phrase is \"Despite high costs\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly fixes the research noun error?",
+            "opts": [
+              "Recent researches prove that the market expands.",
+              "Recent research shows that the market expands.",
+              "Recent research prove that the market expands."
+            ],
+            "ans": "Recent research shows that the market expands.",
+            "category": "error_spot",
+            "explanation": "Use singular \"research\" with \"shows\" for a neutral academic tone."
+          }
+        ],
+        "writingPrompt": "Write a 60-100 word objective summary of a recent article on solar energy growth, mentioning the main claim and at least two pieces of evidence.",
+        "writingPlaceholder": "Example: The article claims that solar adoption is rising despite high costs. It cites a 20% sales increase and notes recent research shows the market will double by 2030...",
+        "writingSample": "The article claims solar adoption is rising despite high costs. It cites a 20% increase in sales and highlights that recent research shows the market will double by 2030, driven by new government incentives. Consequently, the author suggests continued investment in renewable infrastructure.",
+        "rubricKeywords": [
+          "objective",
+          "concise",
+          "evidence",
+          "summary",
+          "solar",
+          "research"
+        ],
+        "writingChecklist": [
+          "Include the main claim and at least two supporting pieces of evidence.",
+          "Use neutral linking phrases (e.g., however, consequently) and avoid personal opinions.",
+          "Keep the word count between 60 and 100 words and check for the two L1 trap corrections."
+        ]
+      }
+    },
+    {
+      "id": "u7-l5",
+      "unitId": "u7",
+      "orderIndex": 5,
+      "title": "Unit 7 Analytical Reading & Summary Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Practice synthesizing an author’s main claim and two pieces of evidence into a concise spoken and written summary.",
+        "whyMatters": "Summarizing shows you understood the reading, helps you recall key ideas, and lets you share them clearly with classmates.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر-فکشن مضمون سے مصنف کا بنیادی دعویٰ اور دو اہم شواہد کیسے نکال کر مختصر خلاصہ تیار کیا جائے۔",
+        "scenario": {
+          "setting": "Inter-School Academic Reading Colloquium — Main Auditorium, Quetta",
+          "role": "Participant presenting a summary of a research article on water conservation",
+          "goal": "Identify the author’s claim, pick two supporting pieces of evidence, paraphrase them accurately, and deliver a clear 45-second spoken summary."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the grammatical slip in each sentence and rewrite it correctly:",
+          "slipSentence": "One of the main reason is that water scarcity is rising.",
+          "correctedSentence": "One of the main reasons is that water scarcity is rising.",
+          "why": "Add the plural \"reasons\" because the phrase \"one of the\" requires a plural noun."
+        },
+        "conceptTitle": "Synthesize Claim + Evidence + Paraphrased Summary",
+        "conceptLead": "First state the author’s main claim, then present two pieces of evidence, and finally give a short paraphrased summary in your own words.",
+        "urduConcept": "مصنف کا بنیادی دعویٰ بتائیں، دو شواہد پیش کریں، اور پھر اپنی زبان میں مختصر خلاصہ پیش کریں۔",
+        "keyRules": [
+          {
+            "title": "State the Claim First",
+            "rule": "Begin your summary with a clear sentence that names the author’s main argument.",
+            "example": "The author argues that efficient irrigation can reduce water waste."
+          },
+          {
+            "title": "Introduce Evidence with Signal Phrases",
+            "rule": "Use phrases like \"For example\" or \"The study shows\" before each piece of evidence.",
+            "example": "For example, the research cites a 20 % drop in usage after drip systems were installed."
+          },
+          {
+            "title": "Paraphrase, Don’t Copy",
+            "rule": "Rewrite the evidence in your own words, keeping the meaning but changing the wording.",
+            "example": "This means that farms using drip irrigation saved a fifth of their water compared to traditional methods."
+          }
+        ],
+        "badExample": "\"The article says water is bad and it depends on rain.\"",
+        "goodExample": "\"The author claims that better irrigation saves water, and the study shows a 20 % reduction when drip systems are used.\"",
+        "examples": [
+          {
+            "sentence": "The author claims that urban green spaces lower city temperatures.",
+            "tip": "Start with \"The author claims\" to signal the main argument."
+          },
+          {
+            "sentence": "For instance, the data reveal that tree planting reduced heat by 2 °C in Karachi.",
+            "tip": "Use \"For instance\" to introduce supporting evidence."
+          },
+          {
+            "sentence": "In other words, planting more trees can make cities cooler during summer.",
+            "tip": "Paraphrase the evidence with fresh wording."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "One of the main reason is...",
+            "naturalEnglish": "One of the main reasons is...",
+            "urduHint": "\"One of the main\" کے بعد اسم جمع ہونا چاہیے؛ اس لیے \"reason\" کو \"reasons\" بنائیں۔",
+            "explanation": "The phrase \"one of the\" always takes a plural noun."
+          },
+          {
+            "commonSlip": "It is depending on local rainfall",
+            "naturalEnglish": "It depends on local rainfall",
+            "urduHint": "\"It is depending\" کی بجائے \"It depends\" استعمال کریں؛ یہ زیادہ مختصر اور درست ہے۔",
+            "explanation": "\"Depends\" already conveys the meaning; the progressive form is unnecessary."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zainab",
+            "line": "The article’s main claim is that improving irrigation efficiency can significantly cut water waste.",
+            "highlight": "main claim is that",
+            "urduGloss": "مضمون کا بنیادی دعویٰ یہ ہے کہ آبپاشی کی کارکردگی بہتر بنانے سے پانی کے ضیاع میں نمایاں کمی آ سکتی ہے۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "So you’re saying that better irrigation saves water — could you share two pieces of evidence?",
+            "highlight": "could you share two pieces of evidence",
+            "urduGloss": "تو آپ کا مطلب ہے کہ بہتر آبپاشی پانی بچاتی ہے — کیا آپ دو شواہد پیش کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "First, the study reports a 20 % reduction in water use after farms adopted drip systems.",
+            "highlight": "20 % reduction in water use",
+            "urduGloss": "پہلا شواہد یہ ہے کہ تحقیق نے ڈرپ سسٹم اپنانے کے بعد پانی کے استعمال میں 20 % کمی دکھائی۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "Second, regions that introduced rain-water harvesting saw a 15 % drop in overall consumption.",
+            "highlight": "15 % drop in overall consumption",
+            "urduGloss": "دوسرا شواہد یہ ہے کہ وہ علاقے جنہوں نے بارش کے پانی کو جمع کیا، مجموعی استعمال میں 15 % کمی دیکھنے کو ملی۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "In short, the author argues that smarter irrigation cuts waste, and the evidence shows both drip systems and rain-water harvesting achieve sizable savings.",
+            "highlight": "In short, the author argues",
+            "urduGloss": "مختصراً، مصنف کا دعویٰ ہے کہ ذہین آبپاشی ضیاع کو کم کرتی ہے، اور شواہد ظاہر کرتے ہیں کہ ڈرپ سسٹم اور بارش کے پانی کا استعمال نمایاں بچت لاتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "evidence",
+            "stressGuide": "EV-i-dence",
+            "ipa": "/ˈev.ɪ.dəns/",
+            "tip": "Stress the first syllable strongly; keep the final \"-ence\" light."
+          },
+          {
+            "word": "paraphrase",
+            "stressGuide": "PAR-a-phrase",
+            "ipa": "/ˈpær.ə.freɪz/",
+            "tip": "Emphasize the first syllable, glide smoothly into the \"-phrase\" part."
+          },
+          {
+            "word": "objective",
+            "stressGuide": "ob-JEC-tive",
+            "ipa": "/əbˈdʒek.tɪv/",
+            "tip": "Stress the second syllable \"JEC\" and keep the ending crisp."
+          }
+        ],
+        "shadowLines": [
+          "The author argues that smarter irrigation reduces water waste, and the study shows a 20 % drop in usage.",
+          "In short, better irrigation and rain-water harvesting together save a significant amount of water."
+        ],
+        "speakPrompt": "Summarize the article’s claim and two pieces of evidence in a concise spoken paragraph for your peers.",
+        "speakStarter": "\"The author claims that ______, and the evidence shows ______ and ______, so overall ______.\"",
+        "speakingFrame": [
+          "1. State the main claim clearly: \"The author claims that ______.\"",
+          "2. Present two evidence points using signal phrases: \"For example, ______; additionally, ______.\"",
+          "3. Conclude with a brief paraphrased summary: \"In short, ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses a signal phrase for evidence?",
+            "opts": [
+              "The study shows that water use fell.",
+              "For example, the study shows that water use fell.",
+              "It is showing that water use fell."
+            ],
+            "ans": "For example, the study shows that water use fell.",
+            "category": "connector",
+            "explanation": "\"For example\" signals that the following clause is supporting evidence."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the correct past-simple form to describe the study’s finding.",
+            "opts": [
+              "reduced",
+              "reducing",
+              "reduce"
+            ],
+            "ans": "reduced",
+            "category": "tense",
+            "explanation": "Past simple \"reduced\" matches the completed action described in the article."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which version avoids a redundancy when introducing the claim?",
+            "opts": [
+              "The author says that the claim is that...",
+              "The author claims that...",
+              "The author is claiming that..."
+            ],
+            "ans": "The author claims that...",
+            "category": "structure",
+            "explanation": "\"Claims that\" directly states the argument without extra words."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common noun-number slip?",
+            "opts": [
+              "One of the main reason is that water scarcity is rising.",
+              "One of the main reasons is that water scarcity is rising.",
+              "One of the main reason are that water scarcity is rising."
+            ],
+            "ans": "One of the main reasons is that water scarcity is rising.",
+            "category": "error_spot",
+            "explanation": "After \"one of the\" the noun must be plural; \"reasons\" is correct."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version sounds natural for expressing dependence on rainfall?",
+            "opts": [
+              "It is depending on local rainfall.",
+              "It depends on local rainfall.",
+              "It depend on local rainfall."
+            ],
+            "ans": "It depends on local rainfall.",
+            "category": "error_spot",
+            "explanation": "\"Depends\" is the correct simple present form; the progressive \"is depending\" is unnecessary."
+          }
+        ],
+        "writingPrompt": "Write a 45-70 word spoken-style paragraph summarizing the article’s main claim and two pieces of evidence, using your own words.",
+        "writingPlaceholder": "Example: The author argues that ... The study shows ... and ... In short, ...",
+        "writingSample": "The author argues that smarter irrigation can cut water waste, and the study shows a 20 % reduction after farms adopted drip systems; additionally, rain-water harvesting lowered overall consumption by 15 %. In short, both methods together provide a clear path to conserving water.",
+        "rubricKeywords": [
+          "claim",
+          "evid",
+          "paraphras",
+          "summari",
+          "concise",
+          "speak"
+        ],
+        "writingChecklist": [
+          "Include the author’s main claim at the start of your paragraph.",
+          "Present exactly two pieces of evidence, each introduced with a signal phrase.",
+          "Paraphrase the evidence using different wording and keep the total under 80 words."
+        ]
+      }
+    }
+  ]
+}
