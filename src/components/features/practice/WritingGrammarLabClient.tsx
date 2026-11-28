@@ -2,13 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { Loader2, RotateCcw, Sparkles } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { getExtraPracticeContentForUnit } from '@/lib/curriculum/fallback-data';
 import {
   countWords,
   getWordCountMeta,
 } from '@/lib/curriculum/progress-logic';
+import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
+import type {
+  PracticeGrammarDrillQuestion,
+  PracticeWritingDrillResponse,
+} from '@/lib/groq/schemas';
 import {
   saveWritingDraftAction,
   submitExtraGrammarAction,
@@ -49,6 +54,17 @@ export function WritingGrammarLabClient({
   );
   const [scoreByUnit, setScoreByUnit] = useState<Record<string, number>>({});
   const [checkingGrammar, setCheckingGrammar] = useState(false);
+
+  // Per-unit AI-generated fresh drill overrides (instant static drill remains default)
+  const [aiGrammarByUnit, setAiGrammarByUnit] = useState<
+    Record<string, PracticeGrammarDrillQuestion[]>
+  >({});
+  const [aiWritingByUnit, setAiWritingByUnit] = useState<
+    Record<string, PracticeWritingDrillResponse>
+  >({});
+  const [generatingMode, setGeneratingMode] = useState<
+    'grammar' | 'writing' | null
+  >(null);
 
   const [draftsByUnit, setDraftsByUnit] = useState<Record<string, string>>(
     () => {
@@ -102,6 +118,22 @@ export function WritingGrammarLabClient({
 
   const uid = selectedUnit.id;
   const extra = getExtraPracticeContentForUnit(selectedUnit);
+
+  const activeAiGrammar = aiGrammarByUnit[uid] ?? null;
+  const activeGrammarQuestions: Array<{
+    id: string;
+    prompt: string;
+    opts: string[];
+    ans: string;
+    explanation?: string;
+  }> = activeAiGrammar ?? extra.grammarQs;
+
+  const activeAiWriting = aiWritingByUnit[uid] ?? null;
+  const activeWritingPrompt = activeAiWriting?.prompt ?? extra.writingPrompt;
+  const activeWritingPlaceholder =
+    activeAiWriting?.placeholder ?? extra.writingPlaceholder;
+  const activeKeywords = activeAiWriting?.rubricKeywords ?? extra.keywords;
+
   const currentAnswers = answersByUnit[uid] ?? {};
   const isGrammarChecked = Boolean(checkedByUnit[uid]);
   const grammarScore = scoreByUnit[uid] ?? 0;
@@ -142,7 +174,159 @@ export function WritingGrammarLabClient({
     setCheckedByUnit((prev) => ({ ...prev, [uid]: false }));
   }
 
+  async function handleGenerateFreshDrill(mode: 'grammar' | 'writing') {
+    if (!selectedUnit || generatingMode !== null) return;
+    setGeneratingMode(mode);
+    setEvalError(null);
+
+    try {
+      const response = await fetch('/api/practice/generate-drill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          unitId: selectedUnit.id,
+          unitTitle: selectedUnit.title,
+          stage: selectedUnit.stage.toLowerCase(),
+          focusSkills: selectedUnit.focusSkills,
+          mode,
+        }),
+      });
+
+      const payload = (await response.json()) as
+        | {
+            error?: string;
+            questions?: PracticeGrammarDrillQuestion[];
+            prompt?: string;
+            placeholder?: string;
+            rubricKeywords?: string[];
+            sampleTip?: string;
+          }
+        | undefined;
+
+      if (!response.ok) {
+        showToast(
+          payload?.error ??
+            'Could not generate a fresh drill right now. Please try again.',
+          'warn'
+        );
+        return;
+      }
+
+      if (mode === 'grammar') {
+        if (!payload?.questions || payload.questions.length !== 3) {
+          showToast(
+            'Received an incomplete grammar drill. Please try generating again.',
+            'warn'
+          );
+          return;
+        }
+        setAiGrammarByUnit((prev) => ({
+          ...prev,
+          [uid]: payload.questions!,
+        }));
+        setAnswersByUnit((prev) => ({ ...prev, [uid]: {} }));
+        setCheckedByUnit((prev) => ({ ...prev, [uid]: false }));
+        setScoreByUnit((prev) => ({ ...prev, [uid]: 0 }));
+        showToast('Fresh 3-question grammar drill ready!', 'success');
+        return;
+      }
+
+      if (
+        !payload?.prompt ||
+        !payload.placeholder ||
+        !payload.rubricKeywords ||
+        !payload.sampleTip
+      ) {
+        showToast(
+          'Received an incomplete writing prompt. Please try generating again.',
+          'warn'
+        );
+        return;
+      }
+
+      setAiWritingByUnit((prev) => ({
+        ...prev,
+        [uid]: {
+          prompt: payload.prompt!,
+          placeholder: payload.placeholder!,
+          rubricKeywords: payload.rubricKeywords!,
+          sampleTip: payload.sampleTip!,
+        },
+      }));
+      setFeedbackByUnit((prev) => {
+        const next = { ...prev };
+        delete next[uid];
+        return next;
+      });
+      showToast('Fresh guided writing prompt ready!', 'success');
+    } catch {
+      showToast(
+        'School Wi-Fi dropped while generating a fresh drill. You can still use the unit drill or retry.',
+        'warn'
+      );
+    } finally {
+      setGeneratingMode(null);
+    }
+  }
+
+  function handleResetDefaultGrammar() {
+    setAiGrammarByUnit((prev) => {
+      const next = { ...prev };
+      delete next[uid];
+      return next;
+    });
+    setAnswersByUnit((prev) => ({ ...prev, [uid]: {} }));
+    setCheckedByUnit((prev) => ({ ...prev, [uid]: false }));
+    setScoreByUnit((prev) => ({ ...prev, [uid]: 0 }));
+  }
+
+  function handleResetDefaultWriting() {
+    setAiWritingByUnit((prev) => {
+      const next = { ...prev };
+      delete next[uid];
+      return next;
+    });
+    setFeedbackByUnit((prev) => {
+      const next = { ...prev };
+      delete next[uid];
+      return next;
+    });
+  }
+
   async function handleCheckExtraGrammar() {
+    // Dynamic AI-generated grammar drills are graded cleanly client-side with explanations
+    if (activeAiGrammar) {
+      const answeredCount = activeAiGrammar.filter((q) =>
+        Boolean(currentAnswers[q.id])
+      ).length;
+      if (answeredCount < activeAiGrammar.length) {
+        showToast(
+          `Please answer all ${activeAiGrammar.length} questions first (${answeredCount}/${activeAiGrammar.length} chosen).`,
+          'warn'
+        );
+        return;
+      }
+
+      let score = 0;
+      for (const question of activeAiGrammar) {
+        if (currentAnswers[question.id] === question.ans) {
+          score += 1;
+        }
+      }
+
+      setCheckedByUnit((prev) => ({ ...prev, [uid]: true }));
+      setScoreByUnit((prev) => ({ ...prev, [uid]: score }));
+
+      showToast(
+        score === activeAiGrammar.length
+          ? `${score}/${activeAiGrammar.length} correct on your fresh AI drill!`
+          : `Score: ${score}/${activeAiGrammar.length} — review the highlighted explanations`,
+        score === activeAiGrammar.length ? 'success' : 'warn'
+      );
+      return;
+    }
+
+    // Default unit drill uses authoritative server grading + Fluency XP award
     setCheckingGrammar(true);
     try {
       const res = await submitExtraGrammarAction({
@@ -157,6 +341,15 @@ export function WritingGrammarLabClient({
 
       setCheckedByUnit((prev) => ({ ...prev, [uid]: true }));
       setScoreByUnit((prev) => ({ ...prev, [uid]: res.score }));
+
+      if (res.xpAwarded > 0 || res.newTotalXp !== undefined) {
+        dispatchFluencyXpUpdate({
+          delta: res.xpAwarded,
+          ...(res.newTotalXp !== undefined
+            ? { newTotalXp: res.newTotalXp }
+            : {}),
+        });
+      }
 
       showToast(
         res.score === res.total
@@ -221,7 +414,9 @@ export function WritingGrammarLabClient({
     setEvalError(null);
     if (wordCount < 12) {
       showToast(
-        'Write at least 12 words (or click Try Sample Text) to check your writing',
+        activeAiWriting
+          ? 'Write at least 12 words before checking your writing'
+          : 'Write at least 12 words (or click Try Sample Text) to check your writing',
         'warn'
       );
       return;
@@ -236,9 +431,9 @@ export function WritingGrammarLabClient({
           unitId: uid,
           lessonId: null,
           sourceType: 'extra_hub',
-          promptText: extra.writingPrompt,
+          promptText: activeWritingPrompt,
           draftText: currentDraft,
-          targetKeywords: extra.keywords,
+          targetKeywords: activeKeywords,
         }),
       });
 
@@ -369,15 +564,78 @@ export function WritingGrammarLabClient({
         {activeTab === 'grammar' ? (
           <div>
             <div className="instruction-strip">
-              <div className="instruction-strip-title">
-                Extra Grammar Practice — Unit {selectedUnit.orderIndex}:{' '}
-                {selectedUnit.title}
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '10px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div className="instruction-strip-title">
+                    Extra Grammar Practice — Unit {selectedUnit.orderIndex}:{' '}
+                    {selectedUnit.title}
+                  </div>
+                  {activeAiGrammar ? (
+                    <span className="badge badge-teal">AI Fresh Drill</span>
+                  ) : null}
+                </div>
+
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  {activeAiGrammar ? (
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      disabled={generatingMode !== null}
+                      onClick={handleResetDefaultGrammar}
+                    >
+                      <RotateCcw size={13} aria-hidden="true" />
+                      <span>Unit Default</span>
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={generatingMode !== null}
+                    onClick={() => void handleGenerateFreshDrill('grammar')}
+                  >
+                    {generatingMode === 'grammar' ? (
+                      <>
+                        <Loader2
+                          size={14}
+                          className="animate-spin"
+                          aria-hidden="true"
+                        />
+                        <span>Generating…</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles size={14} aria-hidden="true" />
+                        <span>Generate Fresh Drill</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
-              <div className="instruction-strip-text">{extra.grammarLead}</div>
+              <div className="instruction-strip-text">
+                {activeAiGrammar
+                  ? `Fresh AI-generated drill targeting ${selectedUnit.focusSkills} (${selectedUnit.stage} Stage).`
+                  : extra.grammarLead}
+              </div>
             </div>
 
-            {extra.grammarQs.map((question) => {
+            {activeGrammarQuestions.map((question) => {
               const chosen = currentAnswers[question.id];
+              const isCorrectChoice = chosen === question.ans;
               return (
                 <div key={question.id} style={{ marginBottom: '16px' }}>
                   <div
@@ -411,6 +669,30 @@ export function WritingGrammarLabClient({
                       </button>
                     );
                   })}
+
+                  {isGrammarChecked && question.explanation ? (
+                    <div
+                      style={{
+                        marginTop: '6px',
+                        padding: '8px 12px',
+                        borderRadius: '8px',
+                        fontSize: '12.5px',
+                        background: isCorrectChoice
+                          ? 'var(--emerald-50)'
+                          : 'var(--amber-50)',
+                        border: `1px solid ${
+                          isCorrectChoice
+                            ? 'var(--emerald-100)'
+                            : 'var(--amber-200)'
+                        }`,
+                        color: isCorrectChoice
+                          ? 'var(--emerald-700)'
+                          : 'var(--amber-700)',
+                      }}
+                    >
+                      <strong>Explanation:</strong> {question.explanation}
+                    </div>
+                  ) : null}
                 </div>
               );
             })}
@@ -426,7 +708,7 @@ export function WritingGrammarLabClient({
               <button
                 type="button"
                 className="btn btn-primary"
-                disabled={checkingGrammar}
+                disabled={checkingGrammar || generatingMode !== null}
                 onClick={() => void handleCheckExtraGrammar()}
               >
                 {checkingGrammar ? (
@@ -442,12 +724,12 @@ export function WritingGrammarLabClient({
               {isGrammarChecked ? (
                 <span
                   className={`badge ${
-                    grammarScore === extra.grammarQs.length
+                    grammarScore === activeGrammarQuestions.length
                       ? 'badge-emerald'
                       : 'badge-amber'
                   }`}
                 >
-                  Score: {grammarScore} / {extra.grammarQs.length}
+                  Score: {grammarScore} / {activeGrammarQuestions.length}
                 </span>
               ) : null}
             </div>
@@ -455,13 +737,109 @@ export function WritingGrammarLabClient({
         ) : (
           <div>
             <div className="instruction-strip">
-              <div className="instruction-strip-title">
-                Extra Writing Practice — Unit {selectedUnit.orderIndex}:{' '}
-                {selectedUnit.title}
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '10px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div className="instruction-strip-title">
+                    Extra Writing Practice — Unit {selectedUnit.orderIndex}:{' '}
+                    {selectedUnit.title}
+                  </div>
+                  {activeAiWriting ? (
+                    <span className="badge badge-teal">AI Fresh Prompt</span>
+                  ) : null}
+                </div>
+
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  {activeAiWriting ? (
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      disabled={generatingMode !== null}
+                      onClick={handleResetDefaultWriting}
+                    >
+                      <RotateCcw size={13} aria-hidden="true" />
+                      <span>Unit Default</span>
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={generatingMode !== null}
+                    onClick={() => void handleGenerateFreshDrill('writing')}
+                  >
+                    {generatingMode === 'writing' ? (
+                      <>
+                        <Loader2
+                          size={14}
+                          className="animate-spin"
+                          aria-hidden="true"
+                        />
+                        <span>Generating…</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles size={14} aria-hidden="true" />
+                        <span>Generate Fresh Drill</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
               <div className="instruction-strip-text">
-                {extra.writingPrompt}
+                {activeWritingPrompt}
               </div>
+
+              {activeAiWriting ? (
+                <div
+                  style={{
+                    marginTop: '6px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '6px',
+                  }}
+                >
+                  <div style={{ fontSize: '12.5px', color: 'var(--ink-700)' }}>
+                    <strong>Coach Tip:</strong> {activeAiWriting.sampleTip}
+                  </div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: '11.5px',
+                        fontWeight: 600,
+                        color: 'var(--ink-500)',
+                      }}
+                    >
+                      Target words:
+                    </span>
+                    {activeKeywords.map((kw) => (
+                      <span key={kw} className="badge badge-neutral">
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             <textarea
@@ -469,7 +847,7 @@ export function WritingGrammarLabClient({
               className="form-textarea"
               rows={6}
               value={currentDraft}
-              placeholder={extra.writingPlaceholder}
+              placeholder={activeWritingPlaceholder}
               aria-label="Extra skill practice writing draft"
               onChange={(event) => handleDraftChange(event.target.value)}
             />
@@ -515,17 +893,19 @@ export function WritingGrammarLabClient({
                 >
                   {savingDraft ? 'Saving…' : 'Save Draft'}
                 </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => handleDraftChange(extra.writingSample)}
-                >
-                  Try Sample Text
-                </button>
+                {!activeAiWriting ? (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => handleDraftChange(extra.writingSample)}
+                  >
+                    Try Sample Text
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
-                  disabled={evaluating}
+                  disabled={evaluating || generatingMode !== null}
                   onClick={() => void handleEvaluateExtraWriting()}
                 >
                   {evaluating ? (
@@ -588,6 +968,23 @@ export function WritingGrammarLabClient({
                     <strong>Tense &amp; Grammar Note:</strong>{' '}
                     {currentFeedback.tenseConsistency}
                   </p>
+                ) : null}
+                {currentFeedback.vocabularyUsed &&
+                currentFeedback.vocabularyUsed.length > 0 ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      gap: '6px',
+                      flexWrap: 'wrap',
+                      marginTop: '8px',
+                    }}
+                  >
+                    {currentFeedback.vocabularyUsed.map((word) => (
+                      <span key={word} className="badge badge-teal">
+                        {word}
+                      </span>
+                    ))}
+                  </div>
                 ) : null}
               </div>
             ) : null}

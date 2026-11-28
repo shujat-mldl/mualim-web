@@ -1,8 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Check, Mic } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Check,
+  Loader2,
+  Mic,
+  RefreshCw,
+  Square,
+  X,
+} from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
+import {
+  createAudioRecorder,
+  mapAudioError,
+  type AudioRecorderController,
+  type RecordedAudioResult,
+} from '@/lib/audio/recorder';
+import { subscribeLabSignOut } from '@/lib/events/student-events';
 import type { LessonContent } from '@/types/domain';
 
 interface GuidedCountdownProps {
@@ -11,7 +25,16 @@ interface GuidedCountdownProps {
   onCompleteRehearsal: () => Promise<void>;
 }
 
+type RehearsalState = 'idle' | 'recording' | 'verifying' | 'upload_error';
+
+interface VerifiedRehearsalSummary {
+  transcript: string;
+  verifiedDurationSec: number;
+}
+
 const REHEARSAL_SECONDS = 30;
+const MIN_VERIFIED_REHEARSAL_SEC = 2;
+const EMPTY_BARS = new Array<number>(16).fill(0);
 
 export function GuidedCountdown({
   content,
@@ -20,49 +43,250 @@ export function GuidedCountdown({
 }: GuidedCountdownProps) {
   const { showToast } = useToast();
   const [showStarter, setShowStarter] = useState(false);
-  const [recording, setRecording] = useState(false);
+  const [rehearsalState, setRehearsalState] = useState<RehearsalState>('idle');
   const [secondsLeft, setSecondsLeft] = useState(REHEARSAL_SECONDS);
-  const [saving, setSaving] = useState(false);
+  const [meterBars, setMeterBars] = useState<number[]>(EMPTY_BARS);
+  const [silenceNotice, setSilenceNotice] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [hasRecoverableBlob, setHasRecoverableBlob] = useState(false);
+  const [verifiedSummary, setVerifiedSummary] =
+    useState<VerifiedRehearsalSummary | null>(null);
 
+  const recorderRef = useRef<AudioRecorderController | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const stoppingRef = useRef(false);
+
+  const getRecorder = useCallback((): AudioRecorderController => {
+    if (!recorderRef.current) {
+      recorderRef.current = createAudioRecorder();
+    }
+    return recorderRef.current;
+  }, []);
+
+  const clearCountdownTimer = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const releaseMediaAndTimer = useCallback(() => {
+    clearCountdownTimer();
+    stoppingRef.current = false;
+    recorderRef.current?.cancel();
+    recorderRef.current?.clearLastBlob();
+  }, [clearCountdownTimer]);
+
+  // Deterministic hardware cleanup on unmount and immediate Shared Lab sign-out
   useEffect(() => {
-    if (!recording) return;
+    const unsubscribeSignOut = subscribeLabSignOut(() => {
+      releaseMediaAndTimer();
+      setMeterBars(EMPTY_BARS);
+      setSecondsLeft(REHEARSAL_SECONDS);
+      setHasRecoverableBlob(false);
+      setRehearsalState('idle');
+    });
 
-    const timer = window.setInterval(() => {
+    return () => {
+      unsubscribeSignOut();
+      releaseMediaAndTimer();
+    };
+  }, [releaseMediaAndTimer]);
+
+  const uploadAndVerifyRehearsal = useCallback(
+    async (recording: RecordedAudioResult) => {
+      setRehearsalState('verifying');
+      setErrorMsg(null);
+      setSilenceNotice(null);
+
+      try {
+        const extension = recording.mimeType.includes('mp4')
+          ? 'm4a'
+          : recording.mimeType.includes('ogg')
+            ? 'ogg'
+            : 'webm';
+        const file = new File(
+          [recording.blob],
+          `guided-rehearsal.${extension}`,
+          {
+            type: recording.mimeType || 'audio/webm',
+          }
+        );
+
+        const formData = new FormData();
+        formData.append('audio', file);
+        formData.append(
+          'clientDurationSec',
+          String(Math.max(1, recording.durationSec))
+        );
+
+        const response = await fetch('/api/speaking/transcribe', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const payload = (await response.json()) as
+          | {
+              error?: string;
+              transcript?: string;
+              verifiedDurationSec?: number;
+            }
+          | undefined;
+
+        if (!response.ok) {
+          setHasRecoverableBlob(Boolean(recorderRef.current?.getLastBlob()));
+          setErrorMsg(
+            payload?.error ??
+              'Upload failed on school Wi-Fi. Your 30-second rehearsal is saved — click Retry Upload.'
+          );
+          setRehearsalState('upload_error');
+          return;
+        }
+
+        const transcript = (payload?.transcript ?? '').trim();
+        const verifiedDurationSec = payload?.verifiedDurationSec ?? 0;
+
+        // Transcription completed cleanly; discard retained audio blob
+        recorderRef.current?.clearLastBlob();
+        setHasRecoverableBlob(false);
+
+        if (
+          verifiedDurationSec < MIN_VERIFIED_REHEARSAL_SEC ||
+          !transcript
+        ) {
+          setSilenceNotice(
+            "We didn't hear enough clear speech yet — speak 2–3 sentences aloud using the starter above and try again."
+          );
+          setRehearsalState('idle');
+          return;
+        }
+
+        setVerifiedSummary({ transcript, verifiedDurationSec });
+        await onCompleteRehearsal();
+        setRehearsalState('idle');
+      } catch {
+        setHasRecoverableBlob(Boolean(recorderRef.current?.getLastBlob()));
+        setErrorMsg(
+          'School Wi-Fi dropped during upload. Your rehearsal recording is still saved — click Retry Upload.'
+        );
+        setRehearsalState('upload_error');
+      }
+    },
+    [onCompleteRehearsal]
+  );
+
+  const handleFinishRehearsal = useCallback(async () => {
+    const recorder = recorderRef.current;
+    if (stoppingRef.current || !recorder || !recorder.isRecording()) return;
+
+    stoppingRef.current = true;
+    clearCountdownTimer();
+    setMeterBars(EMPTY_BARS);
+    setRehearsalState('verifying');
+
+    try {
+      const recording = await recorder.stop();
+      setHasRecoverableBlob(true);
+      await uploadAndVerifyRehearsal(recording);
+    } catch (error) {
+      recorder.cancel();
+      setErrorMsg(mapAudioError(error));
+      setRehearsalState('upload_error');
+    } finally {
+      stoppingRef.current = false;
+    }
+  }, [clearCountdownTimer, uploadAndVerifyRehearsal]);
+
+  const finishRehearsalRef = useRef(handleFinishRehearsal);
+  useEffect(() => {
+    finishRehearsalRef.current = handleFinishRehearsal;
+  }, [handleFinishRehearsal]);
+
+  // 30-second rehearsal countdown timer while actively recording
+  useEffect(() => {
+    if (rehearsalState !== 'recording') {
+      clearCountdownTimer();
+      return;
+    }
+
+    timerRef.current = window.setInterval(() => {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
-          window.clearInterval(timer);
-          setRecording(false);
-          setSaving(true);
-          void onCompleteRehearsal().finally(() => setSaving(false));
+          clearCountdownTimer();
+          void finishRehearsalRef.current();
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
 
-    return () => window.clearInterval(timer);
-  }, [recording, onCompleteRehearsal]);
+    return clearCountdownTimer;
+  }, [rehearsalState, clearCountdownTimer]);
 
-  function handleStartRecording() {
+  async function handleStartRecording() {
+    if (rehearsalState === 'recording' || rehearsalState === 'verifying') {
+      return;
+    }
+
+    const recorder = getRecorder();
+    recorder.clearLastBlob();
+    setHasRecoverableBlob(false);
+    setErrorMsg(null);
+    setSilenceNotice(null);
+    setMeterBars(EMPTY_BARS);
     setSecondsLeft(REHEARSAL_SECONDS);
-    setRecording(true);
-  }
 
-  async function handleFinishRehearsal() {
-    setRecording(false);
-    setSaving(true);
     try {
-      await onCompleteRehearsal();
-    } finally {
-      setSaving(false);
+      await recorder.start({
+        onLevels: (frame) => setMeterBars(frame.bars),
+      });
+      setRehearsalState('recording');
+    } catch (error) {
+      recorder.cancel();
+      setMeterBars(EMPTY_BARS);
+      setErrorMsg(mapAudioError(error));
+      setRehearsalState('upload_error');
     }
   }
 
   function handleCancel() {
-    setRecording(false);
+    releaseMediaAndTimer();
+    setMeterBars(EMPTY_BARS);
     setSecondsLeft(REHEARSAL_SECONDS);
+    setHasRecoverableBlob(false);
+    setRehearsalState('idle');
     showToast('Rehearsal cancelled', 'warn');
   }
+
+  function handleRetryUpload() {
+    const lastBlob = recorderRef.current?.getLastBlob();
+    if (lastBlob) {
+      void uploadAndVerifyRehearsal(lastBlob);
+      return;
+    }
+    setHasRecoverableBlob(false);
+    setErrorMsg(null);
+    setRehearsalState('idle');
+  }
+
+  function handleRecordAgain() {
+    recorderRef.current?.clearLastBlob();
+    setHasRecoverableBlob(false);
+    setErrorMsg(null);
+    setSilenceNotice(null);
+    setRehearsalState('idle');
+    void handleStartRecording();
+  }
+
+  const isRecording = rehearsalState === 'recording';
+  const isVerifying = rehearsalState === 'verifying';
+  const isUploadError = rehearsalState === 'upload_error';
+
+  const transcriptPreview = verifiedSummary
+    ? verifiedSummary.transcript.length > 180
+      ? `${verifiedSummary.transcript.slice(0, 177).trimEnd()}…`
+      : verifiedSummary.transcript
+    : null;
 
   return (
     <>
@@ -112,43 +336,145 @@ export function GuidedCountdown({
         ) : null}
       </div>
 
-      {recording ? (
+      {/* Active Cobalt Recording Banner + Live 16-Segment AnalyserNode Meter */}
+      {isRecording ? (
         <div
           className="live-stt-bubble"
           role="status"
           aria-live="polite"
-          style={{ marginBottom: '16px' }}
+          style={{
+            marginBottom: '16px',
+            flexDirection: 'column',
+            gap: '10px',
+          }}
         >
-          <span className="live-dot" aria-hidden="true" />
-          <div style={{ flex: 1 }}>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '12px',
-              }}
-            >
-              <strong style={{ fontSize: '12.5px', color: 'var(--cobalt-700)' }}>
-                Recording Guided Rehearsal
-              </strong>
-              <span
-                className="mono"
-                style={{ fontWeight: 700, color: 'var(--cobalt-700)' }}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '10px',
+              width: '100%',
+            }}
+          >
+            <span className="live-dot" aria-hidden="true" />
+            <div style={{ flex: 1 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '12px',
+                  flexWrap: 'wrap',
+                }}
               >
-                00:{String(secondsLeft).padStart(2, '0')} remaining
-              </span>
+                <strong
+                  style={{ fontSize: '12.5px', color: 'var(--cobalt-700)' }}
+                >
+                  Recording Guided Rehearsal
+                </strong>
+                <span
+                  className="recording-status-pill mono"
+                  style={{ fontWeight: 700 }}
+                >
+                  00:{String(secondsLeft).padStart(2, '0')} remaining
+                </span>
+              </div>
+              <div
+                style={{
+                  fontSize: '13px',
+                  color: 'var(--ink-700)',
+                  marginTop: '3px',
+                }}
+              >
+                Speak 2–3 clear sentences at a steady pace. Click
+                &ldquo;Finish &amp; Verify Rehearsal&rdquo; when you are done.
+              </div>
             </div>
-            <div
-              style={{
-                fontSize: '13px',
-                color: 'var(--ink-700)',
-                marginTop: '3px',
-              }}
+          </div>
+
+          <div
+            className="studio-meter-track"
+            style={{ width: '100%' }}
+            role="meter"
+            aria-label="Guided rehearsal microphone input level"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(
+              (meterBars.reduce((sum, v) => sum + v, 0) /
+                Math.max(1, meterBars.length)) *
+                100
+            )}
+          >
+            {meterBars.map((level, idx) => {
+              const lit = level > 0.08;
+              const scaleY = lit ? Math.max(0.25, Math.min(1, level)) : 0.22;
+              return (
+                <div
+                  key={idx}
+                  className={`studio-meter-seg ${lit ? 'recording-lit' : ''}`}
+                  style={{ transform: `scaleY(${scaleY.toFixed(2)})` }}
+                />
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Friendly Inline Silence Notice */}
+      {silenceNotice && !isRecording ? (
+        <div
+          role="status"
+          className="mualim-card"
+          style={{
+            marginBottom: '16px',
+            background: 'var(--amber-50)',
+            borderColor: 'var(--amber-200)',
+            color: 'var(--amber-700)',
+            fontSize: '13.5px',
+          }}
+        >
+          {silenceNotice}
+        </div>
+      ) : null}
+
+      {/* Wi-Fi Drop / Mic Error Recovery Card */}
+      {isUploadError && errorMsg ? (
+        <div
+          role="alert"
+          className="mualim-card"
+          style={{
+            marginBottom: '16px',
+            background: 'var(--crimson-50)',
+            borderColor: 'var(--crimson-200)',
+            color: 'var(--crimson-700)',
+            fontSize: '13.5px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '12px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span>{errorMsg}</span>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {hasRecoverableBlob ? (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={handleRetryUpload}
+              >
+                <RefreshCw size={14} aria-hidden="true" />
+                <span>Retry Upload</span>
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={handleRecordAgain}
             >
-              Speak clearly at a steady pace. Click &ldquo;Finish Rehearsal&rdquo;
-              whenever you complete your sentences.
-            </div>
+              <Mic size={14} aria-hidden="true" />
+              <span>Record Again</span>
+            </button>
           </div>
         </div>
       ) : null}
@@ -162,45 +488,66 @@ export function GuidedCountdown({
           flexWrap: 'wrap',
         }}
       >
-        {recording ? (
+        {isRecording ? (
           <>
             <button
               type="button"
-              className="btn btn-primary btn-lg"
-              disabled={saving}
+              className="btn btn-lg"
+              style={{
+                background: 'var(--cobalt-600)',
+                color: '#FFFFFF',
+              }}
+              disabled={isVerifying}
               onClick={() => void handleFinishRehearsal()}
             >
-              <Check size={16} aria-hidden="true" />
-              <span>Finish Rehearsal</span>
+              <Square size={15} aria-hidden="true" />
+              <span>Finish &amp; Verify Rehearsal</span>
             </button>
             <button
               type="button"
               className="btn btn-secondary"
               onClick={handleCancel}
             >
-              Cancel
+              <X size={15} aria-hidden="true" />
+              <span>Cancel</span>
             </button>
           </>
         ) : (
           <button
             type="button"
-            className="btn btn-primary btn-lg"
-            disabled={saving}
-            onClick={handleStartRecording}
+            className={`btn btn-lg ${guidedSpeakingDone ? 'btn-secondary' : ''}`}
+            style={
+              guidedSpeakingDone
+                ? undefined
+                : { background: 'var(--emerald-600)', color: '#FFFFFF' }
+            }
+            disabled={isVerifying}
+            onClick={() => void handleStartRecording()}
           >
-            <Mic size={16} aria-hidden="true" />
-            <span>
-              {saving
-                ? 'Saving Rehearsal…'
-                : guidedSpeakingDone
-                  ? 'Record Again (Completed ✓)'
-                  : 'Start 30-Sec Guided Recording'}
-            </span>
+            {isVerifying ? (
+              <>
+                <Loader2
+                  size={16}
+                  className="animate-spin"
+                  aria-hidden="true"
+                />
+                <span>Verifying Your Speech…</span>
+              </>
+            ) : (
+              <>
+                <Mic size={16} aria-hidden="true" />
+                <span>
+                  {guidedSpeakingDone
+                    ? 'Record Again (Verified ✓)'
+                    : 'Start 30-Second Rehearsal'}
+                </span>
+              </>
+            )}
           </button>
         )}
       </div>
 
-      {guidedSpeakingDone && !recording ? (
+      {guidedSpeakingDone && !isRecording && !isVerifying ? (
         <div
           className="mualim-card"
           style={{
@@ -209,14 +556,50 @@ export function GuidedCountdown({
             borderColor: 'var(--emerald-100)',
           }}
         >
-          <strong style={{ color: 'var(--emerald-700)' }}>
-            ✓ Guided Rehearsal Saved (+20 Fluency XP)
-          </strong>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '8px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <strong
+              style={{
+                color: 'var(--emerald-700)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+            >
+              <Check size={15} aria-hidden="true" />
+              <span>
+                {verifiedSummary
+                  ? `${verifiedSummary.verifiedDurationSec}s of clear speech verified (+20 Fluency XP)`
+                  : 'Guided Rehearsal Verified (+20 Fluency XP)'}
+              </span>
+            </strong>
+          </div>
+
+          {transcriptPreview ? (
+            <p
+              style={{
+                fontSize: '13.5px',
+                color: 'var(--ink-900)',
+                marginTop: '6px',
+                fontStyle: 'italic',
+              }}
+            >
+              &ldquo;{transcriptPreview}&rdquo;
+            </p>
+          ) : null}
+
           <p
             style={{
               fontSize: '13.5px',
               color: 'var(--ink-700)',
-              marginTop: '4px',
+              marginTop: '5px',
             }}
           >
             Great pacing and clarity! Click Continue for your quick Grammar

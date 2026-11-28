@@ -331,7 +331,11 @@ export default function LoginPage() {
             <span className="badge badge-teal">Student Portal</span>
           </div>
 
-          <form onSubmit={handleSubmit} noValidate>
+          <form
+            onSubmit={handleSubmit}
+            autoComplete={sharedLabMode ? 'off' : 'on'}
+            noValidate
+          >
             <div className="form-group">
               <label className="form-label" htmlFor="schoolCodeInput">
                 School Code
@@ -413,7 +417,7 @@ export default function LoginPage() {
                 placeholder="student@school.edu.pk"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                autoComplete="username"
+                autoComplete={sharedLabMode ? 'off' : 'username'}
                 required
               />
             </div>
@@ -429,7 +433,7 @@ export default function LoginPage() {
                 placeholder="Enter your password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                autoComplete="current-password"
+                autoComplete={sharedLabMode ? 'off' : 'current-password'}
                 required
               />
             </div>

@@ -15,6 +15,7 @@ import {
   isStep4Complete,
   normalizeCompletedSteps,
 } from '@/lib/curriculum/progress-logic';
+import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
 import {
   recordLessonStepAction,
   updateUrduSupportAction,
@@ -97,10 +98,16 @@ export function LessonWorkspaceClient({
       setCompletedSteps(merged);
       setMilestoneAwarded(true);
 
+      const earnedXp = res.xpAwarded > 0 ? res.xpAwarded : 50;
       if (res.newTotalXp !== undefined) {
         setFluencyXp(res.newTotalXp);
+        dispatchFluencyXpUpdate({
+          newTotalXp: res.newTotalXp,
+          delta: earnedXp,
+        });
       } else {
-        setFluencyXp((prev) => prev + 50);
+        setFluencyXp((prev) => prev + earnedXp);
+        dispatchFluencyXpUpdate({ delta: earnedXp });
       }
       showToast('Lesson milestone reached! +50 Fluency XP', 'success');
     },
@@ -121,10 +128,16 @@ export function LessonWorkspaceClient({
     );
 
     if (firstTime) {
+      const earnedXp = res.xpAwarded > 0 ? res.xpAwarded : 10;
       if (res.newTotalXp !== undefined) {
         setFluencyXp(res.newTotalXp);
+        dispatchFluencyXpUpdate({
+          newTotalXp: res.newTotalXp,
+          delta: earnedXp,
+        });
       } else {
-        setFluencyXp((prev) => prev + 10);
+        setFluencyXp((prev) => prev + earnedXp);
+        dispatchFluencyXpUpdate({ delta: earnedXp });
       }
     }
     showToast('15-second warm-up saved (+10 Fluency XP)', 'success');
@@ -144,10 +157,16 @@ export function LessonWorkspaceClient({
     );
 
     if (firstTime) {
+      const earnedXp = res.xpAwarded > 0 ? res.xpAwarded : 20;
       if (res.newTotalXp !== undefined) {
         setFluencyXp(res.newTotalXp);
+        dispatchFluencyXpUpdate({
+          newTotalXp: res.newTotalXp,
+          delta: earnedXp,
+        });
       } else {
-        setFluencyXp((prev) => prev + 20);
+        setFluencyXp((prev) => prev + earnedXp);
+        dispatchFluencyXpUpdate({ delta: earnedXp });
       }
     }
     showToast('Guided speaking rehearsal saved (+20 Fluency XP)', 'success');
@@ -291,10 +310,17 @@ export function LessonWorkspaceClient({
               score,
               answers: nextAnswers,
               completedSteps: serverSteps,
+              xpAwarded,
+              newTotalXp,
             }) => {
               setGrammarAnswers(nextAnswers);
               setGrammarChecked(true);
               setGrammarScore(score);
+              if (newTotalXp !== undefined) {
+                setFluencyXp(newTotalXp);
+              } else if (xpAwarded && xpAwarded > 0) {
+                setFluencyXp((prev) => prev + xpAwarded);
+              }
               const nextSteps = new Set(
                 serverSteps && serverSteps.length > 0
                   ? serverSteps

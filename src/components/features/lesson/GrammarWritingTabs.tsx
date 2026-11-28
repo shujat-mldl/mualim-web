@@ -7,6 +7,7 @@ import {
   countWords,
   getWordCountMeta,
 } from '@/lib/curriculum/progress-logic';
+import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
 import {
   saveWritingDraftAction,
   submitLessonGrammarAction,
@@ -32,6 +33,8 @@ interface GrammarWritingTabsProps {
     score: number;
     answers: Record<string, string>;
     completedSteps?: number[];
+    xpAwarded?: number;
+    newTotalXp?: number;
   }) => void;
   onWritingCompleted: (payload: {
     draftText: string;
@@ -138,10 +141,20 @@ export function GrammarWritingTabs({
 
       setGrammarChecked(true);
       setGrammarScore(result.score);
+      if (result.xpAwarded > 0 || result.newTotalXp !== undefined) {
+        dispatchFluencyXpUpdate({
+          delta: result.xpAwarded,
+          ...(result.newTotalXp !== undefined
+            ? { newTotalXp: result.newTotalXp }
+            : {}),
+        });
+      }
       onGrammarCompleted({
         score: result.score,
         answers,
         completedSteps: result.completedSteps,
+        xpAwarded: result.xpAwarded,
+        newTotalXp: result.newTotalXp,
       });
 
       showToast(
