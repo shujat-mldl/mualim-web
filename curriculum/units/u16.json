@@ -1,0 +1,1166 @@
+{
+  "id": "u16",
+  "orderIndex": 14,
+  "stage": "intermediate",
+  "title": "Interview Skills, Career Goals & Self-Introduction",
+  "focusSkills": "Speaking, Professional Introductions & Reflection",
+  "summary": "Introduce yourself with poise, describe strengths using real school achievements, and answer scholarship or club interview questions clearly.",
+  "whyItMatters": "Confident self-introductions and structured answers open doors to scholarships, internships, leadership roles, and future careers.",
+  "speakingTargetMin": 40,
+  "objectives": [
+    "Deliver a concise 60-second self-introduction highlighting strengths, interests, and future learning goals.",
+    "Answer behavioural interview questions using the Situation -> Action -> Result framework.",
+    "Write a clear, polite personal statement paragraph explaining why you are a strong candidate."
+  ],
+  "vocab": [
+    {
+      "word": "aspiration",
+      "ipa": "/ˌæs.pɪˈreɪ.ʃən/",
+      "urdu": "آرزو / بلند مقصد",
+      "ex": "Her aspiration is to study renewable engineering and support rural electrification."
+    },
+    {
+      "word": "strength",
+      "ipa": "/streŋθ/",
+      "urdu": "خوبی / مضبوط پہلو",
+      "ex": "One of Bilal’s key strengths is explaining complex math steps patiently."
+    },
+    {
+      "word": "accomplishment",
+      "ipa": "/əˈkʌm.plɪʃ.mənt/",
+      "urdu": "کامیابی / کارنامہ",
+      "ex": "Organizing our school book drive was a proud accomplishment for the whole team."
+    },
+    {
+      "word": "motivation",
+      "ipa": "/ˌməʊ.tɪˈveɪ.ʃən/",
+      "urdu": "جذبہ / محرک",
+      "ex": "Solving local water challenges is his main motivation for joining the STEM society."
+    },
+    {
+      "word": "adaptable",
+      "ipa": "/əˈdæp.tə.bəl/",
+      "urdu": "حالات کے مطابق ڈھلنے والا",
+      "ex": "Being adaptable helped our group move the showcase indoors smoothly during rain."
+    },
+    {
+      "word": "qualification",
+      "ipa": "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/",
+      "urdu": "اہلیت",
+      "ex": "Review every qualification listed in the scholarship notice before preparing your folder."
+    },
+    {
+      "word": "articulate",
+      "ipa": "/ɑːˈtɪk.jʊ.lət/",
+      "urdu": "واضح اور خوش بیان",
+      "ex": "Practising aloud makes candidates far more articulate during panel interviews."
+    },
+    {
+      "word": "stand out",
+      "ipa": "/stænd aʊt/",
+      "urdu": "نمایاں نظر آنا",
+      "ex": "Sharing one specific project result helps your interview answer stand out."
+    },
+    {
+      "word": "take responsibility",
+      "ipa": "/teɪk rɪˌspɒn.səˈbɪl.ə.ti/",
+      "urdu": "ذمہ داری سنبھالنا",
+      "ex": "During the seminar, Sana volunteered to take responsibility for welcoming guests."
+    },
+    {
+      "word": "build experience",
+      "ipa": "/bɪld ɪkˈspɪə.ri.əns/",
+      "urdu": "تجربہ حاصل کرنا",
+      "ex": "Volunteering at the community library is a practical way to build experience."
+    },
+    {
+      "word": "shortlist",
+      "ipa": "/ˈʃɔːt.lɪst/",
+      "urdu": "منتخب امیدواروں کی فہرست",
+      "ex": "Six students from our campus made the shortlist for the summer coding camp."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u16-l1",
+      "unitId": "u16",
+      "orderIndex": 1,
+      "title": "Crafting a Confident 60-Second Self-Introduction",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Structure a crisp 60-second interview self-introduction covering who you are, one proven strength, and your future aspiration in poised, natural English.",
+        "whyMatters": "Your opening minute sets the tone of every scholarship, club, or summer-program interview — sounding clear and genuine helps you stand out immediately.",
+        "urduIntro": "اس سبق میں آپ ۶۰ سیکنڈ کا پُراعتماد اور مؤثر تعارف پیش کرنا سیکھیں گے اور \"My name is... and I am from...\" نیز \"I have a strong interest in...\" جیسے معیاری انگریزی جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Summer Robotics & Youth Coding Camp Selection Briefing — IT Lab, Karachi",
+          "role": "Student applicant introducing yourself to a selection mentor before shortlisting interviews",
+          "goal": "Deliver a 3-part 60-second introduction (Present Role -> Core Strength With Evidence -> Future Aspiration) with zero \"Myself\" or \"I am having\" slips."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the two classic interview-opening slips, then reveal the polished English self-introduction:",
+          "slipSentence": "Myself Usman, I belong to Karachi, and I am having strong interest in robotics.",
+          "correctedSentence": "My name is Usman, I am from Karachi, and I have a strong interest in robotics.",
+          "why": "Open with \"My name is...\" or \"I am...\" (never \"Myself Usman\"), say \"I am from Karachi\", and use simple present \"I have a strong interest\" (never \"I am having\")."
+        },
+        "conceptTitle": "The 60-Second Arc: Present -> Proven Strength -> Aspiration",
+        "conceptLead": "Avoid memorized scripts and awkward openers by structuring your self-introduction around three natural beats in clean present simple:",
+        "urduConcept": "انٹرویو تعارف کو تین فطری حصوں میں ترتیب دیں: اپنا نام اور تعلیمی پس منظر، ایک مضبوط خوبی بمع عملی ثبوت، اور مستقبل کا مقصد؛ اور Myself یا I am having سے گریز کریں۔",
+        "keyRules": [
+          {
+            "title": "Open With \"My Name Is\" or \"I Am\" (Never \"Myself\")",
+            "rule": "Start warmly with \"Good morning, my name is...\" and \"I am from [city]\" — drop \"Myself [Name]\" completely.",
+            "example": "Good morning! My name is Usman, and I am a secondary school student from Karachi."
+          },
+          {
+            "title": "Use \"Have\" + Article for Interests & Strengths",
+            "rule": "Say \"I have a strong interest in...\" or \"One of my key strengths is...\" — never \"I am having strong interest\".",
+            "example": "I have a strong interest in clean-energy coding, and one of my key strengths is staying calm during team projects."
+          },
+          {
+            "title": "Close With a Focused Aspiration",
+            "rule": "Link your past curiosity to why you want to build experience in this specific program.",
+            "example": "My aspiration is to design affordable water sensors, so joining this camp will help me build experience."
+          }
+        ],
+        "badExample": "\"Myself Usman. I belong to Karachi. I am having strong interest in computers and I want to join camp.\"",
+        "goodExample": "\"Good morning, my name is Usman, and I am from Karachi. I have a strong interest in robotics, and my aspiration is to build practical tools that help my community.\"",
+        "examples": [
+          {
+            "sentence": "My name is Sana, and I am from Karachi; one of my key strengths is explaining technical steps in articulate, plain English.",
+            "tip": "Poised opening pairing \"My name is\" with \"strength\" and \"articulate\"."
+          },
+          {
+            "sentence": "I have a strong interest in renewable energy, which is my main motivation for applying to this fellowship.",
+            "tip": "Clean \"I have a strong interest\" + Unit 14 vocabulary."
+          },
+          {
+            "sentence": "Sharing one concrete school project helps your 60-second introduction stand out to interviewers.",
+            "tip": "Uses \"stand out\" naturally to reinforce evidence over slogans."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Myself Usman, and I belong to Karachi.",
+            "naturalEnglish": "My name is Usman, and I am from Karachi.",
+            "urduHint": "انٹرویو میں اپنا تعارف \"Myself + نام\" سے شروع کرنا گرامر کے لحاظ سے غلط ہے؛ ہمیشہ My name is یا I am استعمال کریں، اور شہر کے لیے I am from زیادہ فطری ہے۔",
+            "explanation": "\"Myself\" is a reflexive pronoun and cannot replace \"I\" or \"My name is\" as the subject of an introduction."
+          },
+          {
+            "commonSlip": "I am having strong interest in science and coding.",
+            "naturalEnglish": "I have a strong interest in science and coding.",
+            "urduHint": "دلچسپی یا شوق بیان کرنے کے لیے I am having نہیں بلکہ سادہ حال I have لگائیں، اور singular اسم interest سے پہلے \"a\" شامل کریں (a strong interest)۔",
+            "explanation": "Use simple present \"I have\" (not \"I am having\") for interests, and include the article \"a\" before \"strong interest\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mentor Ayesha",
+            "line": "Welcome to our Karachi youth coding briefing, Usman! Could you practice your 60-second self-introduction for the panel?",
+            "highlight": "60-second self-introduction",
+            "urduGloss": "عثمان، کراچی یوتھ کوڈنگ بریفنگ میں خوش آمدید! کیا آپ پینل کے لیے اپنے ۶۰ سیکنڈ کے تعارف کی مشق کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Good morning! My name is Usman, and I am from Karachi. I have a strong interest in robotics and practical clean-tech design.",
+            "highlight": "My name is Usman, and I am from Karachi",
+            "urduGloss": "صبح بخیر! میرا نام عثمان ہے اور میں کراچی سے ہوں۔ مجھے روبوٹکس اور عملی کلین ٹیک ڈیزائن میں گہری دلچسپی ہے۔"
+          },
+          {
+            "speaker": "Mentor Ayesha",
+            "line": "Crisp and poised opening! Now connect that interest to one proven strength that helps you stand out.",
+            "highlight": "helps you stand out",
+            "urduGloss": "واضح اور باوقار آغاز! اب اس دلچسپی کو اپنی کسی ایسی ثابت شدہ خوبی سے جوڑیں جو آپ کو نمایاں کرے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "One of my key strengths is taking responsibility in group projects — last term I helped build our school's soil-moisture sensor.",
+            "highlight": "One of my key strengths",
+            "urduGloss": "میری اہم خوبیوں میں سے ایک گروپ پروجیکٹس میں ذمہ داری سنبھالنا ہے — پچھلے ٹرم میں نے اپنے اسکول کا مٹی کی نمی جانچنے والا سینسر بنانے میں مدد کی۔"
+          },
+          {
+            "speaker": "Mentor Ayesha",
+            "line": "Excellent! Close with your aspiration and motivation, and your articulate answer will easily catch the shortlist committee's eye.",
+            "highlight": "aspiration and motivation",
+            "urduGloss": "بہترین! اپنی آرزو اور جذبے پر اختتام کریں، اور آپ کا خوش بیان جواب آسانی سے انتخابی کمیٹی کی توجہ حاصل کر لے گا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "aspiration",
+            "stressGuide": "as-pi-RAY-shun",
+            "ipa": "/ˌæs.pɪˈreɪ.ʃən/",
+            "tip": "Place main stress on RAY right before \"shun\"."
+          },
+          {
+            "word": "articulate",
+            "stressGuide": "ar-TIK-yoo-lit",
+            "ipa": "/ɑːˈtɪk.jʊ.lət/",
+            "tip": "As an adjective describing a clear speaker, stress TIK and soften the ending to \"lit\"."
+          },
+          {
+            "word": "motivation",
+            "stressGuide": "moh-ti-VAY-shun",
+            "ipa": "/ˌməʊ.tɪˈveɪ.ʃən/",
+            "tip": "Lift stress onto VAY smoothly without rushing the first syllable."
+          }
+        ],
+        "shadowLines": [
+          "Good morning, my name is Usman, and I am from Karachi; I have a strong interest in renewable technology.",
+          "My aspiration is to build experience through this camp and contribute as an articulate, dependable teammate."
+        ],
+        "speakPrompt": "Deliver a poised 60-second self-introduction for a summer coding, science, or leadership camp. State who you are, prove one core strength with a real school example, and share your future aspiration.",
+        "speakStarter": "\"Good morning, my name is ______, and I am from ______. I have a strong interest in ______, and one of my key strengths is ______.\"",
+        "speakingFrame": [
+          "1. Clean greeting: \"Good morning! My name is ______, and I am a student from ______.\"",
+          "2. Interest & proven strength: \"I have a strong interest in ______. One of my key strengths is ______, which I showed when ______.\"",
+          "3. Aspiration & close: \"My aspiration is to ______, and this program is a strong motivation for me to build experience.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. One of Bilal's strongest ______ is staying calm when answering panel questions.",
+            "opts": [
+              "strengths",
+              "strength",
+              "strong"
+            ],
+            "ans": "strengths",
+            "category": "structure",
+            "explanation": "Always follow \"One of [possessive]\" with a plural noun (\"One of Bilal's strengths is...\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which word describes a speaker who expresses complex ideas clearly and smoothly?",
+            "opts": [
+              "articulate",
+              "misleading",
+              "unexpected"
+            ],
+            "ans": "articulate",
+            "category": "structure",
+            "explanation": "\"Articulate\" means able to express thoughts fluently, clearly, and effectively."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to link your school strength with your future aspiration:",
+            "opts": [
+              "Because I enjoy solving local water problems, my aspiration is to study environmental engineering.",
+              "Although I enjoy solving local water problems, my aspiration is to study environmental engineering.",
+              "Unless I enjoy solving local water problems, my aspiration is to study environmental engineering."
+            ],
+            "ans": "Because I enjoy solving local water problems, my aspiration is to study environmental engineering.",
+            "category": "connector",
+            "explanation": "\"Because\" shows the direct motivation connecting your present interest to your future goal."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which self-introduction opener sounds poised and grammatically accurate?",
+            "opts": [
+              "Myself Usman, and I belong to Karachi.",
+              "My name is Usman, and I am from Karachi.",
+              "Myself is Usman from Karachi."
+            ],
+            "ans": "My name is Usman, and I am from Karachi.",
+            "category": "error_spot",
+            "explanation": "Never begin with \"Myself [Name]\"; always use \"My name is...\" or \"I am...\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence expresses a genuine academic interest cleanly?",
+            "opts": [
+              "I am having strong interest in renewable science.",
+              "I have a strong interest in renewable science.",
+              "I having a strong interest in renewable science."
+            ],
+            "ans": "I have a strong interest in renewable science.",
+            "category": "error_spot",
+            "explanation": "Use present simple \"I have\" plus the article \"a\" before \"strong interest\"."
+          }
+        ],
+        "writingPrompt": "Write a crisp 60–105 word self-introduction script for a youth robotics, science, or leadership camp interview, highlighting your city, one proven strength, and your future aspiration.",
+        "writingPlaceholder": "Example: Good morning! My name is Usman, and I am from Karachi. I have a strong interest in clean-energy engineering...",
+        "writingSample": "Good morning! My name is Usman, and I am a secondary school student from Karachi. I have a strong interest in robotics and practical clean-energy tools. One of my key strengths is taking responsibility calmly during team projects; last term I helped wire and present our campus soil-moisture sensor. Practising aloud has also made me a more articulate communicator during Q&A sessions. My aspiration is to study engineering and solve local water challenges, which is my main motivation for applying to build experience at this summer camp.",
+        "rubricKeywords": [
+          "name",
+          "interest",
+          "strength",
+          "aspiration",
+          "motivation",
+          "articulate"
+        ],
+        "writingChecklist": [
+          "Open with \"My name is... and I am from...\" (never \"Myself...\").",
+          "Use \"I have a strong interest in...\" (never \"I am having...\").",
+          "Connect one specific school example to your future aspiration and motivation."
+        ]
+      }
+    },
+    {
+      "id": "u16-l2",
+      "unitId": "u16",
+      "orderIndex": 2,
+      "title": "Sharing Strengths & Achievements With Present Perfect",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Describe school leadership accomplishments accurately by pairing present perfect (\"I have led...\") for life experience with simple past (\"Last month we...\") for dated milestones.",
+        "whyMatters": "Mixing up present perfect and simple past is one of the fastest ways to sound unsure in interviews — separating them makes your achievements crisp and credible.",
+        "urduIntro": "اس سبق میں آپ حالِ مکمل (I have led...) اور ماضیِ سادہ (Last year I joined...) کا درست فرق سیکھیں گے تاکہ انٹرویو میں اپنی کامیابیاں اعتماد سے بیان کر سکیں، اور \"achieved milestones\" جیسی فطری انگریزی بولیں گے۔",
+        "scenario": {
+          "setting": "Student Council & Peer-Tutor Selection Prep — Seminar Room, Lahore",
+          "role": "Applicant preparing concrete achievement stories for a Student Council selection committee",
+          "goal": "State overall experience in present perfect, zoom into a dated example in simple past, and avoid \"have joined last year\" or \"did many achievements\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the tense clash with \"last year\" and the awkward verb before \"achievements\", then reveal the polished English sentence:",
+          "slipSentence": "I have joined the science society last year, and I did many achievements during school events.",
+          "correctedSentence": "I joined the science society last year, and I have achieved several proud milestones during school events.",
+          "why": "Use simple past (\"joined\") with finished past times like \"last year\" (or say \"have been in the club since last year\"), and use \"achieved / earned\" (never \"did achievements\")."
+        },
+        "conceptTitle": "Present Perfect Experience -> Simple Past Proof",
+        "conceptLead": "Use present perfect (\"I have organized...\") to summarize ongoing experience with no finished date, then switch cleanly to simple past (\"Last term...\") for exact details:",
+        "urduConcept": "مجموعی تجربے کے لیے حالِ مکمل (I have organized...) استعمال کریں، لیکن جیسے ہی کوئی ختم شدہ وقت (last year, last month) بتائیں فوراً ماضیِ سادہ (joined, built) لگائیں؛ اور \"did achievements\" کے بجائے \"achieved milestones\" کہیں۔",
+        "keyRules": [
+          {
+            "title": "Never Pair Present Perfect With a Finished Past Time",
+            "rule": "Use simple past with \"last year\", \"in 2024\", or \"yesterday\" (\"I joined last year\"); use present perfect with \"since\" or no exact date (\"I have been a member since last year\").",
+            "example": "I have volunteered as a peer tutor for two terms. I joined the program last September."
+          },
+          {
+            "title": "Say \"Achieved Milestones / Earned\" (Not \"Did Achievements\")",
+            "rule": "Pair accomplishments with strong action verbs: \"achieved several milestones\", \"completed a project\", \"earned recognition\", \"took responsibility for\".",
+            "example": "Over the past year, I have achieved several milestones and proved myself an adaptable teammate."
+          },
+          {
+            "title": "Meet Every Qualification With Real Evidence",
+            "rule": "Back each claim on your application folder with one specific number, role, or outcome so you stand out.",
+            "example": "To meet the teamwork qualification, I led a five-student group that collected 160 storybooks."
+          }
+        ],
+        "badExample": "\"I have joined debate club last year. I did many achievements and I am very adaptable.\"",
+        "goodExample": "\"I have been active in our debate society since last year. Last November, I took responsibility for coaching four junior speakers, which was a proud accomplishment.\"",
+        "examples": [
+          {
+            "sentence": "I have led two peer-tutoring circles this year; last month our group helped twelve classmates prepare for oral quizzes.",
+            "tip": "Moves smoothly from present perfect experience to simple past proof."
+          },
+          {
+            "sentence": "I joined the Lahore eco-club last October and have achieved several measurable milestones since then.",
+            "tip": "Matches \"joined\" with \"last October\" and \"have achieved\" with \"since then\"."
+          },
+          {
+            "sentence": "Every qualification on the council notice reflects skills I have built by taking responsibility early.",
+            "tip": "Weaves Unit 14 vocabulary naturally into an interview answer."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I have joined the school robotics club last year.",
+            "naturalEnglish": "I joined the school robotics club last year.",
+            "urduHint": "جب جملے میں ماضی کا مقررہ ختم شدہ وقت (last year, yesterday, in 2024) موجود ہو تو حالِ مکمل (have joined) نہیں بلکہ ماضیِ سادہ (joined) لگتا ہے۔",
+            "explanation": "Finished time markers like \"last year\" require simple past (\"joined\"); use present perfect only for open periods (\"I have been in the club since last year\")."
+          },
+          {
+            "commonSlip": "I did many achievements in my school science club.",
+            "naturalEnglish": "I achieved several milestones in my school science club.",
+            "urduHint": "انگریزی میں achievements کے ساتھ did نہیں لگتا؛ اس کے بجائے achieved milestones، accomplished goals یا earned awards استعمال کریں۔",
+            "explanation": "Never write \"did achievements\" — use crisp verbs such as \"achieved milestones\", \"completed projects\", or \"earned awards\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Bilal",
+            "line": "Sana, let us review our Student Council interview notes in the Lahore seminar room — how will you prove you meet every qualification?",
+            "highlight": "meet every qualification",
+            "urduGloss": "ثنا، آئیں لاہور کے سیمینار روم میں اسٹوڈنٹ کونسل انٹرویو کے نوٹس دہرا لیں — آپ کیسے ثابت کریں گی کہ آپ ہر اہلیت پر پورا اترتی ہیں؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "I plan to open with present perfect experience: I have coordinated two school reading drives and tutored younger learners.",
+            "highlight": "I have coordinated two school reading drives",
+            "urduGloss": "میرا منصوبہ حالِ مکمل میں تجربے سے آغاز کرنے کا ہے: میں نے اسکول کی دو ریڈنگ مہمات میں ہم آہنگی کی ہے اور چھوٹے طلبہ کو پڑھایا ہے۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Strong start! And when did you first join the library committee?",
+            "highlight": "when did you first join",
+            "urduGloss": "مضبوط آغاز! اور آپ پہلی بار لائبریری کمیٹی میں کب شامل ہوئیں؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "I joined the committee last year, and since then our team has achieved several proud milestones — including sorting 200 donated books!",
+            "highlight": "I joined the committee last year",
+            "urduGloss": "میں پچھلے سال کمیٹی میں شامل ہوئی، اور تب سے ہماری ٹیم نے کئی قابلِ فخر سنگِ میل حاصل کیے ہیں — جن میں ۲۰۰ عطیہ شدہ کتابوں کی ترتیب بھی شامل ہے!"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Switching cleanly from \"joined last year\" to that specific accomplishment shows you are genuinely adaptable and organized!",
+            "highlight": "genuinely adaptable",
+            "urduGloss": "پچھلے سال شامل ہونے سے اس خاص کامیابی کی طرف واضح منتقلی دکھاتی ہے کہ آپ واقعی حالات کے مطابق ڈھلنے والی اور منظم ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "accomplishment",
+            "stressGuide": "uh-KOM-plish-munt",
+            "ipa": "/əˈkʌm.plɪʃ.mənt/",
+            "tip": "Stress KOM clearly in the second syllable and keep the final \"munt\" soft."
+          },
+          {
+            "word": "adaptable",
+            "stressGuide": "uh-DAP-tuh-bul",
+            "ipa": "/əˈdæp.tə.bəl/",
+            "tip": "Lift your voice cleanly onto DAP and relax the ending."
+          },
+          {
+            "word": "qualification",
+            "stressGuide": "kwol-i-fi-KAY-shun",
+            "ipa": "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/",
+            "tip": "Place main stress on KAY right before \"shun\"."
+          }
+        ],
+        "shadowLines": [
+          "I joined the student science club last year, and I have achieved several proud milestones since then.",
+          "Being adaptable helped our team take responsibility and turn a sudden setback into a real accomplishment."
+        ],
+        "speakPrompt": "Prepare your Student Council interview answer explaining one school achievement you are proud of. State your overall experience in present perfect, then give dated proof in simple past.",
+        "speakStarter": "\"Over the past year, I have ______. Specifically, I joined ______ last ______, and our team achieved ______.\"",
+        "speakingFrame": [
+          "1. Present perfect overview: \"I have built experience in ______ and taken responsibility for ______.\"",
+          "2. Simple past milestone: \"Last ______, I joined / led ______ and achieved a proud accomplishment when ______.\"",
+          "3. Qualification link: \"This taught me to stay adaptable and prepares me to meet every qualification here.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Since last autumn, Mariam ______ three after-school reading circles for younger learners.",
+            "opts": [
+              "has led",
+              "led",
+              "is leading"
+            ],
+            "ans": "has led",
+            "category": "tense",
+            "explanation": "\"Since last autumn\" links the past to the present, so use present perfect \"has led\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which adjective describes a candidate who adjusts calmly when plans suddenly change?",
+            "opts": [
+              "adaptable",
+              "sensational",
+              "opposite"
+            ],
+            "ans": "adaptable",
+            "category": "structure",
+            "explanation": "\"Adaptable\" means flexible and steady under new or changing conditions."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best transition from a general experience summary to a dated example:",
+            "opts": [
+              "For instance, last November our team organized a 200-book library swap.",
+              "Although, last November our team organized a 200-book library swap.",
+              "Unless, last November our team organized a 200-book library swap."
+            ],
+            "ans": "For instance, last November our team organized a 200-book library swap.",
+            "category": "connector",
+            "explanation": "\"For instance\" introduces concrete past proof right after a broad present-perfect claim."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence pairs \"last year\" with the correct verb tense?",
+            "opts": [
+              "I have joined the debate society last year.",
+              "I joined the debate society last year.",
+              "I have been joining the debate society last year."
+            ],
+            "ans": "I joined the debate society last year.",
+            "category": "error_spot",
+            "explanation": "Use simple past (\"joined\") with finished past times such as \"last year\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence expresses school achievements in natural English?",
+            "opts": [
+              "I did many achievements in the Lahore robotics club.",
+              "I achieved several meaningful milestones in the Lahore robotics club.",
+              "I made doing many achievements in the Lahore robotics club."
+            ],
+            "ans": "I achieved several meaningful milestones in the Lahore robotics club.",
+            "category": "error_spot",
+            "explanation": "Pair achievements with \"achieved\", \"accomplished\", or \"earned\" — never \"did achievements\"."
+          }
+        ],
+        "writingPrompt": "Write a 65–110 word achievement summary for a Student Council or scholarship folder, opening with present-perfect experience, zooming into one dated past accomplishment, and linking it to your adaptability.",
+        "writingPlaceholder": "Example: Over the past two terms in Lahore, I have built practical leadership experience through our library committee. I joined the team last year...",
+        "writingSample": "Over the past two terms in Lahore, I have built meaningful leadership experience through our campus library committee. I joined the committee last September, and since then our group has achieved several proud milestones. For instance, last November I took responsibility for organizing a weekend book swap that collected 200 storybooks for younger readers. When sudden rain forced us indoors, staying adaptable helped our volunteers relocate every table within ten minutes. This accomplishment strengthened my teamwork skills and meets every qualification required for the Student Council shortlist.",
+        "rubricKeywords": [
+          "joined",
+          "achieved",
+          "accomplishment",
+          "adaptable",
+          "qualification",
+          "responsibility"
+        ],
+        "writingChecklist": [
+          "Use present perfect (\"I have built / led\") for open experience and simple past (\"I joined last September\") for dated events.",
+          "Avoid \"did many achievements\" — use \"achieved milestones\" or \"completed projects\".",
+          "Include one concrete number or result so your accomplishment stands out."
+        ]
+      }
+    },
+    {
+      "id": "u16-l3",
+      "unitId": "u16",
+      "orderIndex": 3,
+      "title": "Role-Play: Mock Scholarship & Leadership Interview",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Answer a classic panel interview challenge question calmly using Situation -> Action -> Result, then ask one thoughtful closing question without using \"doubt\" or \"very much confident\".",
+        "whyMatters": "Structured Situation-Action-Result answers keep you calm under panel pressure and show clear, authentic leadership without memorized buzzwords.",
+        "urduIntro": "اس رول پلے سبق میں آپ اسکالرشپ پینل کے سوال کا جواب Situation -> Action -> Result ترتیب سے دینا سیکھیں گے، اور \"I feel confident because...\" نیز \"May I ask one question...\" جیسے معیاری جملے بولیں گے۔",
+        "scenario": {
+          "setting": "Youth Science Fellowship Panel Interview — Conference Room, Islamabad",
+          "role": "Shortlisted student candidate answering a panel interviewer about overcoming a real project challenge",
+          "goal": "Deliver a calm Situation-Action-Result answer and ask one polite closing question while avoiding \"Actually I am very much confident\" and \"ask one doubt\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the overused filler + intensifier slip and the wrong word for an interview question, then reveal the poised version:",
+          "slipSentence": "Actually I am very much confident I can lead. Before finishing, I want to ask one doubt about the schedule.",
+          "correctedSentence": "I feel confident because I have practiced leading team deadlines. Before we wrap up, may I ask one question about the schedule?",
+          "why": "Replace \"Actually I am very much confident\" with evidence-based \"I feel confident because...\", and ask \"one question\" (never \"one doubt\") in English interviews."
+        },
+        "conceptTitle": "Situation -> Action -> Result + Thoughtful Closing Question",
+        "conceptLead": "Answer behavioural panel questions with a clear 3-beat story backed by evidence, and close by asking one courteous question about the program:",
+        "urduConcept": "پینل کے عملی سوال کا جواب تین مرحلوں میں دیں: صورتحال (Situation)، آپ کا اقدام (Action) اور نتیجہ (Result)؛ اور اختتام پر \"ask one doubt\" کے بجائے \"May I ask one question...?\" پوچھیں۔",
+        "keyRules": [
+          {
+            "title": "Follow Situation -> Action -> Result",
+            "rule": "Spend one sentence on the challenge (Situation), two sentences on what YOU did (Action), and one sentence on the outcome (Result).",
+            "example": "When our projector failed before a seminar, I sketched key charts on the board so our team delivered on time."
+          },
+          {
+            "title": "Show Confidence With Evidence (Drop \"Actually Very Much\")",
+            "rule": "Replace \"Actually I am very much confident\" with \"I feel confident because I have practiced...\" — calm proof beats empty boasting.",
+            "example": "I feel confident joining this fellowship because I have already coordinated two lab exhibitions."
+          },
+          {
+            "title": "Ask One \"Question\" (Not \"Doubt\") at the End",
+            "rule": "Use \"May I ask one question about...?\" to signal curiosity and preparation when the panel invites questions.",
+            "example": "Thank you — may I ask one question about how mentors guide weekly fellowship projects?"
+          }
+        ],
+        "badExample": "\"Actually I am very much confident I never fail. I want to ask one doubt about timings.\"",
+        "goodExample": "\"I feel confident handling setbacks because when our lab timer broke last term, I adapted our testing method and we finished accurately. May I ask one question about the weekly mentor schedule?\"",
+        "examples": [
+          {
+            "sentence": "I feel confident contributing to the Islamabad fellowship because I have led group experiments calmly.",
+            "tip": "Evidence-based confidence without \"Actually\" or \"very much\"."
+          },
+          {
+            "sentence": "Taking responsibility quickly turned an equipment delay into a clear, memorable result.",
+            "tip": "Highlights personal Action and measurable Result cleanly."
+          },
+          {
+            "sentence": "May I ask one question about how shortlisted fellows collaborate with partner labs?",
+            "tip": "Poised, thoughtful closing question using \"question\" instead of \"doubt\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Actually I am very much confident in my speaking skills.",
+            "naturalEnglish": "I feel confident in my speaking skills because I have practiced regularly.",
+            "urduHint": "انٹرویو میں بار بار \"Actually\" اور \"very much confident\" کہنے کے بجائے سادہ اور پُروقار \"I feel confident because...\" کے ساتھ مختصر ثبوت دیں۔",
+            "explanation": "Drop the filler \"Actually\" and \"very much\" before adjectives; pairing \"I feel confident\" with a brief \"because\" proof sounds far more mature."
+          },
+          {
+            "commonSlip": "Before leaving, I want to ask one doubt about the fellowship schedule.",
+            "naturalEnglish": "Before we finish, may I ask one question about the fellowship schedule?",
+            "urduHint": "انگریزی میں doubt کا مطلب شک یا بے یقینی ہے، سوال نہیں؛ پینل یا استاد سے پوچھتے وقت ہمیشہ \"ask a question\" یا \"clarify a detail\" استعمال کریں۔",
+            "explanation": "In standard English, \"doubt\" means disbelief or uncertainty, not a question — always ask \"a question\" in interviews and classrooms."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Dr. Tariq",
+            "line": "Congratulations on making our Islamabad Youth Science Fellowship shortlist, Hina! Tell us about a school challenge you overcame.",
+            "highlight": "making our Islamabad Youth Science Fellowship shortlist",
+            "urduGloss": "حنا، اسلام آباد یوتھ سائنس فیلوشپ کی منتخب فہرست میں شامل ہونے پر مبارکباد! ہمیں کسی ایسے اسکول چیلنج کے بارے میں بتائیں جس پر آپ نے قابو پایا۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Thank you, Sir! Last term, thirty minutes before our clean-energy exhibition, our laptop stopped connecting to the projector.",
+            "highlight": "thirty minutes before our clean-energy exhibition",
+            "urduGloss": "شکریہ سر! پچھلے ٹرم ہماری کلین انرجی نمائش سے تیس منٹ پہلے ہمارا لیپ ٹاپ پروجیکٹر سے جڑنا بند ہو گیا۔"
+          },
+          {
+            "speaker": "Dr. Tariq",
+            "line": "That sounds stressful — what exact action did you take under pressure?",
+            "highlight": "exact action did you take",
+            "urduGloss": "یہ تو دباؤ والی صورتحال لگتی ہے — دباؤ میں آپ نے کیا خاص اقدام اٹھایا؟"
+          },
+          {
+            "speaker": "Hina",
+            "line": "I stayed adaptable, took responsibility for redrawing our key data chart on poster board, and coached my partner to speak clearly without slides. As a result, we won second place!",
+            "highlight": "As a result, we won second place!",
+            "urduGloss": "میں نے حالات کے مطابق خود کو ڈھالا، پوسٹر بورڈ پر اہم چارٹ دوبارہ بنانے کی ذمہ داری سنبھالی اور ساتھی کو سلائیڈز کے بغیر واضح بولنے کی مشق کروائی۔ نتیجتاً ہم نے دوسری پوزیشن حاصل کی!"
+          },
+          {
+            "speaker": "Dr. Tariq",
+            "line": "Very articulate answer, Hina! Do you have any questions for our panel before we close?",
+            "highlight": "Very articulate answer",
+            "urduGloss": "بہت خوش بیان جواب حنا! اختتام سے پہلے کیا آپ ہمارے پینل سے کوئی سوال پوچھنا چاہتی ہیں؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "articulate",
+            "stressGuide": "ar-TIK-yoo-lit",
+            "ipa": "/ɑːˈtɪk.jʊ.lət/",
+            "tip": "Stress TIK crisply and keep the ending light."
+          },
+          {
+            "word": "shortlist",
+            "stressGuide": "SHORT-list",
+            "ipa": "/ˈʃɔːt.lɪst/",
+            "tip": "Put main stress on SHORT and pronounce the final /st/ clearly."
+          },
+          {
+            "word": "aspiration",
+            "stressGuide": "as-pi-RAY-shun",
+            "ipa": "/ˌæs.pɪˈreɪ.ʃən/",
+            "tip": "Lift stress onto RAY cleanly."
+          }
+        ],
+        "shadowLines": [
+          "I feel confident joining this fellowship because I stayed adaptable and took responsibility during our exhibition.",
+          "Thank you for your time — may I ask one question about the weekly mentorship schedule?"
+        ],
+        "speakPrompt": "Role-play answering an Islamabad scholarship panel question: \"Tell us about a challenge you overcame in a team.\" Use Situation -> Action -> Result, then ask one thoughtful closing question.",
+        "speakStarter": "\"Last term our team faced a challenge when ______. I took responsibility by ______, and as a result ______. Before we finish, may I ask one question about ______?\"",
+        "speakingFrame": [
+          "1. Situation: \"Last term, while preparing ______, our group encountered an unexpected challenge: ______.\"",
+          "2. Action & Result: \"I stayed adaptable and took responsibility by ______. As a result, we ______.\"",
+          "3. Thoughtful question: \"I feel confident because I learned ______. May I ask one question about ______?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Six dedicated students from our campus made the ______ for the national coding camp.",
+            "opts": [
+              "shortlist",
+              "noticeboard",
+              "headline"
+            ],
+            "ans": "shortlist",
+            "category": "structure",
+            "explanation": "A \"shortlist\" is the final list of selected candidates invited to interview."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. When the projector failed, Hina ______ responsibility and drew a clear backup chart.",
+            "opts": [
+              "took",
+              "did",
+              "made"
+            ],
+            "ans": "took",
+            "category": "tense",
+            "explanation": "Use the natural past collocation \"took responsibility\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the cleanest Result signpost to finish a Situation-Action-Result interview answer:",
+            "opts": [
+              "As a result, our team presented calmly and earned second place.",
+              "Although, our team presented calmly and earned second place.",
+              "Unless, our team presented calmly and earned second place."
+            ],
+            "ans": "As a result, our team presented calmly and earned second place.",
+            "category": "connector",
+            "explanation": "\"As a result\" highlights the measurable outcome of your personal action."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which interview reply expresses poised, evidence-based confidence?",
+            "opts": [
+              "Actually I am very much confident in everything.",
+              "I feel confident because I have practiced guiding team presentations.",
+              "Actually I very much confident for this."
+            ],
+            "ans": "I feel confident because I have practiced guiding team presentations.",
+            "category": "error_spot",
+            "explanation": "Avoid \"Actually I am very much confident\"; back \"I feel confident\" with brief, genuine proof."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing line asks the interview panel for details accurately?",
+            "opts": [
+              "I want to ask one doubt about the weekly mentor schedule.",
+              "May I ask one question about the weekly mentor schedule?",
+              "Clear my one doubt about the weekly mentor schedule."
+            ],
+            "ans": "May I ask one question about the weekly mentor schedule?",
+            "category": "error_spot",
+            "explanation": "Always say \"ask a question\" (never \"ask one doubt\") in standard English interviews."
+          }
+        ],
+        "writingPrompt": "Write a 65–110 word Situation-Action-Result interview script describing how you solved a real school challenge, plus one polite closing question you would ask an Islamabad scholarship panel.",
+        "writingPlaceholder": "Example: Last term, right before our science showcase, our group faced an unexpected setback when our slide projector stopped working...",
+        "writingSample": "Last term, thirty minutes before our clean-energy exhibition, our laptop stopped connecting to the auditorium projector. Rather than panicking, I stayed adaptable and took responsibility for sketching our key water-saving measurements on a crisp poster board. I also coached my teammate through two quick speaking rehearsals so our presentation stayed articulate without slides. As a result, our booth ran smoothly and earned second place from the judges. That experience is why I feel confident contributing to your shortlist cohort. Before we wrap up, may I ask one question about how weekly mentors guide student prototypes?",
+        "rubricKeywords": [
+          "responsibility",
+          "adaptable",
+          "articulate",
+          "confident",
+          "question",
+          "shortlist"
+        ],
+        "writingChecklist": [
+          "Include all three Situation -> Action -> Result steps clearly in past simple.",
+          "Express confidence with brief proof (avoid \"Actually I am very much confident\").",
+          "End with \"May I ask one question about...?\" (never \"one doubt\")."
+        ]
+      }
+    },
+    {
+      "id": "u16-l4",
+      "unitId": "u16",
+      "orderIndex": 4,
+      "title": "Writing a Focused Statement of Purpose Paragraph",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Draft a crisp 80–120 word Statement of Purpose paragraph for a summer internship or mentorship program using clean infinitive structures (\"eager to learn\", \"help me grow\").",
+        "whyMatters": "A clear, focused Statement of Purpose shows selectors your authentic motivation, proven initiative, and fit for the program without fluff.",
+        "urduIntro": "اس سبق میں آپ سمر انٹرن شپ یا مینٹورشپ پروگرام کے لیے ۸۰ تا ۱۲۰ الفاظ کا مؤثر Statement of Purpose لکھنا سیکھیں گے اور \"eager to learn\" نیز \"help me grow\" جیسی درست ساختیں استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Applying for an Inter-School Summer Internship & Mentorship Program — Faisalabad",
+          "role": "Student applicant writing a concise personal statement to join a summer mentorship cohort",
+          "goal": "Connect curiosity, one real school contribution, and program fit cleanly while avoiding \"eager for learning\" and \"help me in growing\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the two preposition + \"-ing\" slips, then reveal the crisp Statement of Purpose sentence:",
+          "slipSentence": "I am eager for learning practical design skills, and this mentorship will help me in growing.",
+          "correctedSentence": "I am eager to learn practical design skills, and this mentorship will help me grow.",
+          "why": "Follow \"eager\" with \"to + base verb\" (\"eager to learn\"), and follow \"help [person]\" directly with a base verb or \"to + verb\" (\"help me grow\" — never \"help me in growing\")."
+        },
+        "conceptTitle": "Focused Personal Statement + \"Eager To\" & \"Help Me Grow\"",
+        "conceptLead": "Structure a winning 80–120 word Statement of Purpose around Motivation -> Concrete School Contribution -> Why This Program Fits, using crisp infinitives:",
+        "urduConcept": "ذاتی بیان (Statement of Purpose) تین حصوں میں لکھیں: جذبہ و دلچسپی، ایک عملی اسکول کامیابی، اور اس پروگرام سے سیکھنے کا ہدف؛ اور eager کے بعد to + فعل نیز help me کے بعد براہِ راست پہلی شکل لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Follow \"Eager\" & \"Ready\" With \"To + Base Verb\"",
+            "rule": "Write \"eager to learn\", \"eager to contribute\", and \"ready to take responsibility\" — never \"eager for learning\".",
+            "example": "I am eager to learn how engineers test clean-water filters in Faisalabad."
+          },
+          {
+            "title": "Say \"Help Me Grow\" (Drop \"In Growing\")",
+            "rule": "Follow \"help + object\" directly with the base verb (\"help me grow\", \"help me build experience\") or \"to + verb\" — never \"help me in + -ing\".",
+            "example": "Working beside local mentors will help me grow as an articulate problem-solver."
+          },
+          {
+            "title": "Show Fit With Specific Details",
+            "rule": "Name what you bring (one school accomplishment) AND what you hope to learn so your paragraph stands out from generic essays.",
+            "example": "After co-leading our school reading club, I want to build experience in community outreach."
+          }
+        ],
+        "badExample": "\"I am eager for learning anything. I meet qualification. This program will help me in growing my future.\"",
+        "goodExample": "\"My motivation stems from helping younger classmates solve math puzzles. I am eager to learn structured research skills, and this Faisalabad mentorship will help me grow into an articulate mentor.\"",
+        "examples": [
+          {
+            "sentence": "I am eager to learn practical data skills and contribute actively to every weekly workshop.",
+            "tip": "Clean infinitive \"eager to learn\" paired with \"contribute\"."
+          },
+          {
+            "sentence": "This summer mentorship will help me grow, build experience, and sharpen my qualifications.",
+            "tip": "Accurate \"help me grow\" without \"in growing\"."
+          },
+          {
+            "sentence": "Connecting a real school accomplishment directly to the internship's mission helps your statement stand out.",
+            "tip": "Uses Unit 14 vocabulary cleanly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I am eager for learning new lab and presentation skills.",
+            "naturalEnglish": "I am eager to learn new lab and presentation skills.",
+            "urduHint": "انگریزی میں eager کے بعد for + ing نہیں بلکہ ہمیشہ to + فعل کی پہلی شکل آتی ہے: eager to learn، eager to contribute۔",
+            "explanation": "Pair \"eager\" directly with \"to + base verb\" (\"eager to learn\", \"eager to collaborate\")."
+          },
+          {
+            "commonSlip": "This mentorship opportunity will help me in growing professionally.",
+            "naturalEnglish": "This mentorship opportunity will help me grow professionally.",
+            "urduHint": "فعل help کے بعد in + ing نہیں لگایا جاتا؛ براہِ راست پہلی شکل (help me grow یا help me to grow) درست اور فطری ہے۔",
+            "explanation": "Follow \"help [person]\" directly with a bare infinitive (\"help me grow\") or \"to\" infinitive (\"help me to grow\"), never \"in + -ing\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mariam",
+            "line": "Could you look over my Statement of Purpose draft for the Faisalabad Summer Mentorship Program, Usman?",
+            "highlight": "Statement of Purpose draft",
+            "urduGloss": "عثمان، کیا آپ فیصل آباد سمر مینٹورشپ پروگرام کے لیے میرے Statement of Purpose کے مسودے پر نظر ڈال سکتے ہیں؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Gladly! Your opening about your motivation to design low-cost solar lamps is vivid and immediately stands out.",
+            "highlight": "immediately stands out",
+            "urduGloss": "خوشی سے! کم لاگت سولر لیمپ ڈیزائن کرنے کے جذبے پر آپ کا آغاز جاندار ہے اور فوراً نمایاں ہوتا ہے۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "Thanks! I also mentioned my school accomplishment of leading our campus science showcase to show I meet every qualification.",
+            "highlight": "meet every qualification",
+            "urduGloss": "شکریہ! میں نے اپنے اسکول کی سائنس نمائش کی قیادت کی کامیابی بھی ذکر کی ہے تاکہ ظاہر ہو کہ میں ہر اہلیت پر پورا اترتی ہوں۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Spot two tiny phrasing edits at the end: change \"eager for learning\" to \"eager to learn\", and write \"will help me grow\" instead of \"in growing\".",
+            "highlight": "eager to learn",
+            "urduGloss": "آخر میں دو چھوٹی سی اصلاحات کریں: \"eager for learning\" کو \"eager to learn\" کر دیں، اور \"in growing\" کے بجائے \"will help me grow\" لکھیں۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "What a difference! Now it reads cleanly: I am eager to learn from local engineers, and this mentorship will help me grow and build experience.",
+            "highlight": "will help me grow",
+            "urduGloss": "کتنا فرق پڑا! اب یہ صاف پڑھا جاتا ہے: میں مقامی انجینئرز سے سیکھنے کے لیے پُرجوش ہوں، اور یہ رہنمائی مجھے آگے بڑھنے اور تجربہ حاصل کرنے میں مدد دے گی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "motivation",
+            "stressGuide": "moh-ti-VAY-shun",
+            "ipa": "/ˌməʊ.tɪˈveɪ.ʃən/",
+            "tip": "Stress VAY clearly and keep the opening \"moh\" smooth."
+          },
+          {
+            "word": "accomplishment",
+            "stressGuide": "uh-KOM-plish-munt",
+            "ipa": "/əˈkʌm.plɪʃ.mənt/",
+            "tip": "Put main stress on KOM in the second syllable."
+          },
+          {
+            "word": "qualification",
+            "stressGuide": "kwol-i-fi-KAY-shun",
+            "ipa": "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/",
+            "tip": "Lift stress onto KAY cleanly before \"shun\"."
+          }
+        ],
+        "shadowLines": [
+          "I am eager to learn practical research methods and build experience beside local mentors.",
+          "This mentorship program will help me grow as a dependable contributor and sharpen my qualifications."
+        ],
+        "speakPrompt": "Present a spoken 90-second summary of your Statement of Purpose for a summer mentorship or internship in Faisalabad. Share your core motivation, one real school accomplishment, and what you are eager to learn.",
+        "speakStarter": "\"My main motivation for applying to this program is ______. Last year I achieved ______, and now I am eager to learn ______ so this opportunity will help me grow into ______.\"",
+        "speakingFrame": [
+          "1. Core motivation: \"My motivation for applying stems from my aspiration to ______.\"",
+          "2. Concrete proof: \"At school, my proudest accomplishment was ______, showing I meet every qualification.\"",
+          "3. Program fit: \"I am eager to learn ______, and working with your mentors will help me grow and build experience.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Volunteering at our neighbourhood library is a practical way to ______ experience before college.",
+            "opts": [
+              "build",
+              "do",
+              "prepone"
+            ],
+            "ans": "build",
+            "category": "structure",
+            "explanation": "Use the natural career collocation \"build experience\" (or \"gain experience\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last summer six shortlisted students ______ directly with engineers at the Faisalabad innovation hub.",
+            "opts": [
+              "worked",
+              "have worked",
+              "working"
+            ],
+            "ans": "worked",
+            "category": "tense",
+            "explanation": "\"Last summer\" marks a finished past period, requiring simple past \"worked\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best linking phrase to connect your school achievement to your future goal:",
+            "opts": [
+              "Building on this accomplishment, I am eager to learn how teams scale solar prototypes.",
+              "Although this accomplishment, I am eager to learn how teams scale solar prototypes.",
+              "Unless this accomplishment, I am eager to learn how teams scale solar prototypes."
+            ],
+            "ans": "Building on this accomplishment, I am eager to learn how teams scale solar prototypes.",
+            "category": "connector",
+            "explanation": "\"Building on this accomplishment\" links past evidence smoothly to future growth."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which personal-statement sentence uses \"eager\" cleanly?",
+            "opts": [
+              "I am eager for learning practical lab testing skills.",
+              "I am eager to learn practical lab testing skills.",
+              "I am eager of learning practical lab testing skills."
+            ],
+            "ans": "I am eager to learn practical lab testing skills.",
+            "category": "error_spot",
+            "explanation": "Always pair \"eager\" with \"to + base verb\" (\"eager to learn\")."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing sentence uses \"help me\" accurately?",
+            "opts": [
+              "This mentorship will help me in growing as a clear speaker.",
+              "This mentorship will help me grow as a clear speaker.",
+              "This mentorship will help me for growing as a clear speaker."
+            ],
+            "ans": "This mentorship will help me grow as a clear speaker.",
+            "category": "error_spot",
+            "explanation": "Follow \"help me\" directly with the base verb (\"grow\") or \"to grow\", never \"in growing\"."
+          }
+        ],
+        "writingPrompt": "Write a focused 80–120 word Statement of Purpose paragraph applying for a summer mentorship or internship in Faisalabad, connecting your motivation, one school accomplishment, and what you are eager to learn.",
+        "writingPlaceholder": "Example: My main motivation for applying to the Faisalabad Summer Mentorship Program is my aspiration to design clean-water solutions...",
+        "writingSample": "My main motivation for applying to the Faisalabad Summer Mentorship Program is my aspiration to design affordable clean-energy tools for local communities. At school, my proudest accomplishment was co-leading a four-student team that built a battery-powered study lamp for our science exhibition. Taking responsibility for wiring and Q&A rehearsals strengthened my technical qualifications and made me a more articulate speaker. Building on this experience, I am eager to learn structured prototyping and field-testing methods from practicing engineers. This mentorship opportunity will help me grow, build experience, and contribute thoughtfully to every team project.",
+        "rubricKeywords": [
+          "motivation",
+          "aspiration",
+          "accomplishment",
+          "eager",
+          "grow",
+          "qualification"
+        ],
+        "writingChecklist": [
+          "Use \"eager to learn\" (not \"eager for learning\") and \"help me grow\" (not \"in growing\").",
+          "Include all three Statement of Purpose parts: Motivation -> School Accomplishment -> Program Fit.",
+          "Stay crisp and genuine within 80–120 words with zero memorized clichés."
+        ]
+      }
+    },
+    {
+      "id": "u16-l5",
+      "unitId": "u16",
+      "orderIndex": 5,
+      "title": "Unit 14 Interview & Career Readiness Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Deliver a polished 2-minute Career Exploration mock interview combining a 60-second self-introduction, a Situation-Action-Result example, and a natural, poised closing thank-you.",
+        "whyMatters": "Speaking with genuine poise, accurate duration tenses (\"have worked for\"), and natural gratitude gives you a lifelong edge in scholarships and interviews.",
+        "urduIntro": "اس چیک پوائنٹ سبق میں آپ دو منٹ کا مکمل ماک انٹرویو دیں گے جس میں تعارف، عملی مثال اور \"I have worked in the lab for two terms\" نیز فطری تشکر جیسے معیاری انگریزی جملے شامل ہوں گے۔",
+        "scenario": {
+          "setting": "Career Exploration & Mock Interview Day — School Auditorium, Multan",
+          "role": "Student finalist completing a 2-minute mock scholarship interview with a visiting career mentor",
+          "goal": "Deliver a fluent self-introduction and Situation-Action-Result answer while avoiding \"am working since two terms\" and overly ornate \"golden chance\" clichés."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the tense + preposition duration error and the overly ornate closing cliché, then reveal the polished English version:",
+          "slipSentence": "I am working in the science lab since two terms. Thank you for giving me this golden chance!",
+          "correctedSentence": "I have worked in the science lab for two terms. Thank you for the opportunity to speak with you today!",
+          "why": "Pair a length of time (\"two terms\") with present perfect + \"for\" (\"have worked for two terms\"), and close warmly with \"Thank you for the opportunity\" instead of \"golden chance\"."
+        },
+        "conceptTitle": "Checkpoint Poise: \"Have Worked For\" & Natural Closing Thanks",
+        "conceptLead": "Before stepping into your Multan mock interview, lock in two final polish habits alongside your Unit 14 toolkit:",
+        "urduConcept": "ماک انٹرویو سے پہلے دو آخری نکات پکے کر لیں: ماضی سے جاری مدت (two terms, three years) کے لیے \"have worked for\" استعمال کریں، اور اختتام پر \"golden chance\" کے بجائے شائستہ \"Thank you for the opportunity\" کہیں۔",
+        "keyRules": [
+          {
+            "title": "Use Present Perfect + \"For\" With Durations",
+            "rule": "Say \"I have worked in the lab for two terms\" (duration) and \"since last September\" (starting point) — never \"am working since two terms\".",
+            "example": "I have volunteered with our peer-reading circle in Multan for three terms."
+          },
+          {
+            "title": "Close With Natural Gratitude (Skip \"Golden Chance\")",
+            "rule": "Replace over-ornate expressions like \"golden chance\" with crisp, genuine closing lines: \"Thank you for the opportunity to speak with you today.\"",
+            "example": "Thank you for your time and for the opportunity to share my goals today."
+          },
+          {
+            "title": "Unite Introduction + Proof + Question Seamlessly",
+            "rule": "Keep a calm, articulate pace from \"My name is...\" through your Situation-Action-Result proof to your closing question.",
+            "example": "I am adaptable, eager to learn, and grateful for the opportunity to build experience here."
+          }
+        ],
+        "badExample": "\"Myself Hamza. I am working in lab since two terms. I did many achievements. Thank you for this golden chance.\"",
+        "goodExample": "\"My name is Hamza, and I have worked in our science lab for two terms. Last month I led our water-filter prototype. Thank you for the opportunity to speak with you today.\"",
+        "examples": [
+          {
+            "sentence": "I have worked in our Multan computer lab for two terms, helping peers troubleshoot circuits.",
+            "tip": "Accurate present perfect + \"for\" with duration."
+          },
+          {
+            "sentence": "Being adaptable allowed me to turn a last-minute rehearsal snag into a proud accomplishment.",
+            "tip": "Poised Situation-Action-Result reflection."
+          },
+          {
+            "sentence": "Thank you for the opportunity to speak with your panel today — may I ask one question about the mentorship timeline?",
+            "tip": "Natural closing gratitude paired with a courteous closing question."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I am working in the school lab since two terms.",
+            "naturalEnglish": "I have worked in the school lab for two terms.",
+            "urduHint": "ماضی سے اب تک جاری کام کی مدت (two terms, three years) بیان کرنے کے لیے am working اور since دونوں غلط ہیں؛ درست شکل have worked ... for two terms ہے۔",
+            "explanation": "Use present perfect (\"have worked\" / \"have been working\") with \"for\" + duration (\"for two terms\") or \"since\" + start point (\"since January\")."
+          },
+          {
+            "commonSlip": "Thank you for giving me this golden chance today.",
+            "naturalEnglish": "Thank you for the opportunity to speak with you today.",
+            "urduHint": "انٹرویو کے اختتام پر \"golden chance\" زیادہ مبالغہ آمیز لگتا ہے؛ پیشہ ورانہ اور شائستہ انگریزی میں \"Thank you for the opportunity to speak with you today\" کہیں۔",
+            "explanation": "\"Thank you for the opportunity...\" sounds genuine, confident, and professionally natural in modern interviews."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Career Mentor Sana",
+            "line": "Welcome to our Multan Mock Interview Day, Bilal! Please start with a brief introduction and share your experience.",
+            "highlight": "Mock Interview Day",
+            "urduGloss": "بلال، ملتان کے ہمارے ماک انٹرویو ڈے میں خوش آمدید! براہِ کرم مختصر تعارف سے آغاز کریں اور اپنا تجربہ بیان کریں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Good morning! My name is Bilal, and I have worked as a student assistant in our school science lab for two terms.",
+            "highlight": "have worked as a student assistant in our school science lab for two terms",
+            "urduGloss": "صبح بخیر! میرا نام بلال ہے، اور میں دو ٹرمز سے اپنے اسکول کی سائنس لیب میں اسٹوڈنٹ اسسٹنٹ کے طور پر کام کر رہا ہوں۔"
+          },
+          {
+            "speaker": "Career Mentor Sana",
+            "line": "Impressive consistency! Can you give one brief example showing how you stay adaptable under pressure?",
+            "highlight": "stay adaptable under pressure",
+            "urduGloss": "شاندار تسلسل! کیا آپ ایک مختصر مثال دے سکتے ہیں کہ آپ دباؤ میں خود کو حالات کے مطابق کیسے ڈھالتے ہیں؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Yes — last month our group lost power during a demo, so I guided visitors through a battery-powered model instead. That accomplishment strengthened my aspiration to study renewable engineering.",
+            "highlight": "aspiration to study renewable engineering",
+            "urduGloss": "جی ہاں — پچھلے مہینے مظاہرے کے دوران بجلی چلی گئی، تو میں نے مہمانوں کو بیٹری سے چلنے والا ماڈل دکھایا۔ اس کامیابی نے قابلِ تجدید انجینئرنگ پڑھنے کی میری آرزو مضبوط کی۔"
+          },
+          {
+            "speaker": "Career Mentor Sana",
+            "line": "Poised, clear, and articulate! Thank you for joining us today — how would you close with a natural final line?",
+            "highlight": "Poised, clear, and articulate",
+            "urduGloss": "باوقار، واضح اور خوش بیان! آج ہمارے ساتھ شامل ہونے کا شکریہ — آپ فطری اختتامی جملہ کیسے کہیں گے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "aspiration",
+            "stressGuide": "as-pi-RAY-shun",
+            "ipa": "/ˌæs.pɪˈreɪ.ʃən/",
+            "tip": "Stress RAY smoothly and keep your tone calm and confident."
+          },
+          {
+            "word": "adaptable",
+            "stressGuide": "uh-DAP-tuh-bul",
+            "ipa": "/əˈdæp.tə.bəl/",
+            "tip": "Place main stress on DAP clearly."
+          },
+          {
+            "word": "articulate",
+            "stressGuide": "ar-TIK-yoo-lit",
+            "ipa": "/ɑːˈtɪk.jʊ.lət/",
+            "tip": "Stress TIK sharply and keep the final syllable relaxed."
+          }
+        ],
+        "shadowLines": [
+          "I have worked in our science lab for two terms, and I am eager to learn more through mentorship.",
+          "Thank you for the opportunity to speak with you today — may I ask one question about the next stage?"
+        ],
+        "speakPrompt": "Deliver a complete 2-minute mock scholarship interview answer: introduce yourself cleanly, state how long you have contributed to a school activity, share one Situation-Action-Result accomplishment, and close with natural gratitude.",
+        "speakStarter": "\"Good morning, my name is ______, and I am from ______. I have worked / volunteered in ______ for ______. Last ______, I showed I am adaptable when ______. Thank you for the opportunity to speak with you today.\"",
+        "speakingFrame": [
+          "1. Intro & duration: \"My name is ______, I have a strong interest in ______, and I have contributed to ______ for ______.\"",
+          "2. SAR achievement: \"Last ______, when ______ happened, I took responsibility by ______, and as a result ______.\"",
+          "3. Aspiration & natural close: \"My aspiration is to ______. Thank you for the opportunity to speak with you today — may I ask one question about ______?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence uses clean infinitive structure for a personal statement?",
+            "opts": [
+              "I am eager to learn new skills, and this fellowship will help me grow.",
+              "I am eager for learning new skills, and this fellowship will help me in growing.",
+              "I am eager to learn new skills, and this fellowship will help me in growing."
+            ],
+            "ans": "I am eager to learn new skills, and this fellowship will help me grow.",
+            "category": "structure",
+            "explanation": "Use \"eager to learn\" and \"help me grow\" without \"for\" or \"in\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last November Sana ______ responsibility for welcoming thirty parents to our science fair.",
+            "opts": [
+              "took",
+              "has taken",
+              "taking"
+            ],
+            "ans": "took",
+            "category": "tense",
+            "explanation": "Finished past marker \"Last November\" takes simple past \"took\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the cleanest opening to ask the interview panel about next steps:",
+            "opts": [
+              "Before we wrap up, may I ask one question about the mentorship schedule?",
+              "Before we wrap up, I want to ask one doubt about the mentorship schedule.",
+              "Before we wrap up, clarify my one doubt about the mentorship schedule."
+            ],
+            "ans": "Before we wrap up, may I ask one question about the mentorship schedule?",
+            "category": "connector",
+            "explanation": "Always say \"May I ask one question...?\" rather than \"ask one doubt\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence accurately describes an ongoing duration of two terms?",
+            "opts": [
+              "I am working in the computer lab since two terms.",
+              "I have worked in the computer lab for two terms.",
+              "I working in the computer lab for two terms."
+            ],
+            "ans": "I have worked in the computer lab for two terms.",
+            "category": "error_spot",
+            "explanation": "Use present perfect (\"have worked\") with \"for\" before a length of time (\"for two terms\")."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing line sounds genuinely poised and natural in a modern interview?",
+            "opts": [
+              "Thank you for giving me this golden chance today.",
+              "Thank you for the opportunity to speak with you today.",
+              "Actually I am very much thankful for this golden chance."
+            ],
+            "ans": "Thank you for the opportunity to speak with you today.",
+            "category": "error_spot",
+            "explanation": "\"Thank you for the opportunity to speak with you today\" is warm, modern, and confident without over-ornate phrasing."
+          }
+        ],
+        "writingPrompt": "Write a polished 75–120 word mock-interview summary combining your self-introduction, how long you have participated in a school role, one Situation-Action-Result accomplishment, and a poised closing thank-you.",
+        "writingPlaceholder": "Example: Good morning! My name is Bilal, and I am from Multan. I have worked as a student helper in our science lab for two terms...",
+        "writingSample": "Good morning! My name is Bilal, and I am from Multan. I have a strong interest in renewable energy, and I have worked as a student helper in our school science lab for two terms. One of my key strengths is staying adaptable under pressure. For instance, last month a sudden power cut stopped our projector right before an exhibition demo; I took responsibility for presenting our battery-powered prototype directly to visitors, and as a result our team made the shortlist for the regional showcase. I am eager to learn from your mentors so this fellowship can help me grow toward my engineering aspiration. Thank you for the opportunity to speak with you today.",
+        "rubricKeywords": [
+          "worked",
+          "adaptable",
+          "accomplishment",
+          "aspiration",
+          "eager",
+          "opportunity"
+        ],
+        "writingChecklist": [
+          "Verify \"My name is...\", \"I have a strong interest\", and \"I have worked ... for [duration]\".",
+          "Check \"eager to learn\", \"help me grow\", and natural closing \"Thank you for the opportunity\".",
+          "Include a concise Situation-Action-Result accomplishment that proves your strength."
+        ]
+      }
+    }
+  ]
+}
