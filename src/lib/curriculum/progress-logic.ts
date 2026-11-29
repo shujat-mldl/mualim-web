@@ -133,8 +133,11 @@ export function getWordCountMeta(wordCount: number): {
 }
 
 /**
- * Computes each unit's unlock status dynamically from per-lesson progress.
- * Advanced units remain locked until all Intermediate units reach 100%.
+ * Computes each unit's unlock status dynamically from per-lesson progress
+ * using strict sequential progression (Coursera/Udemy style):
+ * - A brand-new student starts with ONLY Unit 1 active/unlocked.
+ * - Each subsequent unit (Units 2–8) remains locked until all preceding units
+ *   reach 100% completion.
  */
 export function deriveUnitStatuses(
   units: readonly CurriculumUnit[],
@@ -143,39 +146,23 @@ export function deriveUnitStatuses(
   >
 ): Record<string, UnitUnlockStatus> {
   const sorted = [...units].sort((a, b) => a.orderIndex - b.orderIndex);
-  const progressByUnitId: Record<string, number> = {};
-
-  for (const unit of sorted) {
-    progressByUnitId[unit.id] = getUnitProgressPct(unit, progressByLessonId);
-  }
-
-  const intermediateUnits = sorted.filter((u) => u.stage === 'Intermediate');
-  const intermediateComplete =
-    intermediateUnits.length > 0 &&
-    intermediateUnits.every((u) => (progressByUnitId[u.id] ?? 0) >= 100);
-
   const statuses: Record<string, UnitUnlockStatus> = {};
   let activeAssigned = false;
 
   for (const unit of sorted) {
-    const pct = progressByUnitId[unit.id] ?? 0;
-
-    if (unit.stage === 'Advanced' && !intermediateComplete) {
-      statuses[unit.id] = 'locked';
-      continue;
-    }
-
-    if (unit.lessons.length > 0 && pct >= 100) {
-      statuses[unit.id] = 'completed';
-      continue;
-    }
+    const pct = getUnitProgressPct(unit, progressByLessonId);
 
     if (!activeAssigned) {
-      statuses[unit.id] = 'active';
-      activeAssigned = true;
-    } else {
-      statuses[unit.id] = 'unlocked';
+      if (unit.lessons.length > 0 && pct >= 100) {
+        statuses[unit.id] = 'completed';
+      } else {
+        statuses[unit.id] = 'active';
+        activeAssigned = true;
+      }
+      continue;
     }
+
+    statuses[unit.id] = 'locked';
   }
 
   return statuses;

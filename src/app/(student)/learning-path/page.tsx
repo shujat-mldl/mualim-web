@@ -44,7 +44,7 @@ export default async function LearningPathPage({
       progressByLessonId={progressByLessonId}
       unitStatuses={unitStatuses}
       currentStage={currentStage}
-      activeUnitId={activeUnit?.id ?? 'u4'}
+      activeUnitId={activeUnit?.id ?? 'u1'}
       initialStageFilter={parseStageParam(params.stage)}
     />
   );

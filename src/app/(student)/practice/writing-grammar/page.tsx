@@ -38,7 +38,7 @@ export default async function WritingGrammarPracticePage({
   return (
     <WritingGrammarLabClient
       unlockedUnits={unlockedUnits}
-      initialUnitId={defaultUnit?.id ?? 'u4'}
+      initialUnitId={defaultUnit?.id ?? 'u1'}
       initialTab={tabParam === 'writing' ? 'writing' : 'grammar'}
       initialExtraWritingByUnit={extraWritingByUnit}
     />

@@ -4,14 +4,14 @@ import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import { Lock } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
-import type { StageStepItem } from '@/types/domain';
+import type { ProficiencyStage, StageStepItem } from '@/types/domain';
 
 interface StageProgressBarProps {
   stages: StageStepItem[];
 }
 
 export function StageProgressBar({ stages }: StageProgressBarProps) {
-  const [lockedModalOpen, setLockedModalOpen] = useState(false);
+  const [lockedStage, setLockedStage] = useState<ProficiencyStage | null>(null);
 
   return (
     <>
@@ -28,7 +28,7 @@ export function StageProgressBar({ stages }: StageProgressBarProps) {
               <button
                 type="button"
                 className="path-strip-item locked"
-                onClick={() => setLockedModalOpen(true)}
+                onClick={() => setLockedStage(item.stage)}
               >
                 <Lock size={13} aria-hidden="true" />
                 <span>{item.label}</span>
@@ -57,15 +57,13 @@ export function StageProgressBar({ stages }: StageProgressBarProps) {
       </div>
 
       <Modal
-        open={lockedModalOpen}
-        title="How to Unlock Advanced Stage"
-        onClose={() => setLockedModalOpen(false)}
+        open={Boolean(lockedStage)}
+        title={lockedStage ? `How to Unlock ${lockedStage} Stage` : 'Stage Locked'}
+        onClose={() => setLockedStage(null)}
       >
         <p>
-          <strong>Advanced Stage</strong> unlocks automatically once you finish
-          the Intermediate units and pass{' '}
-          <strong>Milestone Checkpoint 2</strong> (a short spoken summary and
-          quick review).
+          <strong>{lockedStage} Stage</strong> unlocks automatically once you
+          complete the preceding units in order along your Learning Path.
         </p>
       </Modal>
     </>

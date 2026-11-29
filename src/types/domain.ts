@@ -247,6 +247,7 @@ export interface DashboardViewModel {
   stages: StageStepItem[];
   assignments: DashboardAssignment[];
   retriesSummary: string;
+  pendingRetriesCount: number;
   latestFeedbackSessionId: string;
   warmUpTopics: string[];
   competencies: CompetencyMetric[];

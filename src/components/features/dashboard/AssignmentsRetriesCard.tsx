@@ -4,21 +4,26 @@ import type { DashboardAssignment } from '@/types/domain';
 interface AssignmentsRetriesCardProps {
   assignments: DashboardAssignment[];
   retriesSummary: string;
+  pendingRetriesCount: number;
   latestFeedbackSessionId: string;
 }
 
 export function AssignmentsRetriesCard({
   assignments,
   retriesSummary,
+  pendingRetriesCount,
   latestFeedbackSessionId,
 }: AssignmentsRetriesCardProps) {
+  const hasPendingRetries = pendingRetriesCount > 0;
+  const hasCompletedFeedback = latestFeedbackSessionId !== 'latest';
+
   return (
     <section className="mualim-card card-equal col-6">
       <div>
         <div className="card-header">
           <h3 className="card-title">Assignments &amp; Retries</h3>
           <span className="badge badge-neutral">
-            {assignments.length} Due
+            {assignments.length} Up Next
           </span>
         </div>
 
@@ -52,15 +57,37 @@ export function AssignmentsRetriesCard({
         }}
       >
         <span style={{ fontSize: '12.5px', color: 'var(--ink-700)' }}>
-          <strong>Retries:</strong> {retriesSummary}
+          <strong>
+            {hasPendingRetries ? `Retries (${pendingRetriesCount}):` : 'Retries:'}
+          </strong>{' '}
+          {retriesSummary}
         </span>
-        <Link
-          href={`/feedback/${latestFeedbackSessionId}`}
-          className="btn btn-ghost btn-sm"
-          style={{ color: 'var(--teal-700)' }}
-        >
-          Practice Retries →
-        </Link>
+
+        {hasPendingRetries ? (
+          <Link
+            href={`/feedback/${latestFeedbackSessionId}`}
+            className="btn btn-ghost btn-sm"
+            style={{ color: 'var(--teal-700)' }}
+          >
+            Practice Retries →
+          </Link>
+        ) : hasCompletedFeedback ? (
+          <Link
+            href={`/feedback/${latestFeedbackSessionId}`}
+            className="btn btn-ghost btn-sm"
+            style={{ color: 'var(--teal-700)' }}
+          >
+            Review Feedback →
+          </Link>
+        ) : (
+          <Link
+            href="/speaking-studio"
+            className="btn btn-ghost btn-sm"
+            style={{ color: 'var(--teal-700)' }}
+          >
+            Start Speaking →
+          </Link>
+        )}
       </div>
     </section>
   );
