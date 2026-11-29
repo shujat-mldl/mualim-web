@@ -1,0 +1,1166 @@
+{
+  "id": "u10",
+  "orderIndex": 3,
+  "stage": "foundation",
+  "title": "Describing People, Family & Community Helpers",
+  "focusSkills": "Speaking, Descriptive Vocabulary & Listening",
+  "summary": "Introduce family members, teachers, and neighbourhood helpers with warm personality words and accurate details.",
+  "whyItMatters": "Knowing how to describe people respectfully helps you introduce friends, appreciate mentors, and speak warmly in any conversation.",
+  "speakingTargetMin": 34,
+  "objectives": [
+    "Describe a person’s appearance, daily role, and character traits using clear adjectives.",
+    "Explain how family members and community helpers support local neighbourhoods.",
+    "Deliver a confident 2-minute spoken tribute about someone you admire."
+  ],
+  "vocab": [
+    {
+      "word": "dependable",
+      "ipa": "/dɪˈpen.də.bəl/",
+      "urdu": "قابلِ بھروسا",
+      "ex": "Uncle Rashid, our school librarian, is dependable and always helps us find books."
+    },
+    {
+      "word": "generous",
+      "ipa": "/ˈdʒen.ər.əs/",
+      "urdu": "سخی / فیاض",
+      "ex": "Our neighbour is generous with her time and tutors younger children."
+    },
+    {
+      "word": "patient",
+      "ipa": "/ˈpeɪ.ʃənt/",
+      "urdu": "صابر / تحمل مزاج",
+      "ex": "A patient teacher explains a tricky grammar rule calmly until everyone understands."
+    },
+    {
+      "word": "cheerful",
+      "ipa": "/ˈtʃɪə.fəl/",
+      "urdu": "خوش مزاج",
+      "ex": "Her cheerful greeting makes every morning assembly brighter."
+    },
+    {
+      "word": "dedicated",
+      "ipa": "/ˈded.ɪ.keɪ.tɪd/",
+      "urdu": "لگن والا / وقف شدہ",
+      "ex": "Dedicated nurses at our local clinic care for dozens of families each day."
+    },
+    {
+      "word": "mentor",
+      "ipa": "/ˈmen.tɔːr/",
+      "urdu": "رہنما / سرپرست",
+      "ex": "My older sister acts as a mentor whenever I prepare for a class speech."
+    },
+    {
+      "word": "neighbourhood",
+      "ipa": "/ˈneɪ.bə.hʊd/",
+      "urdu": "محلہ / پڑوس",
+      "ex": "Volunteers across our neighbourhood planted neem trees along the main lane."
+    },
+    {
+      "word": "soft-spoken",
+      "ipa": "/ˌsɒftˈspəʊ.kən/",
+      "urdu": "نرم گو",
+      "ex": "Our science lab technician is soft-spoken yet firm about safety goggles."
+    },
+    {
+      "word": "look up to",
+      "ipa": "/lʊk ʌp tuː/",
+      "urdu": "قدر کرنا / مثالی ماننا",
+      "ex": "Many younger students look up to the school cricket captain for his fair play."
+    },
+    {
+      "word": "lend a hand",
+      "ipa": "/lend ə hænd/",
+      "urdu": "مدد کرنا",
+      "ex": "Classmates quickly lend a hand whenever someone carries heavy lab models."
+    },
+    {
+      "word": "hardworking",
+      "ipa": "/ˌhɑːdˈwɜː.kɪŋ/",
+      "urdu": "محنتی",
+      "ex": "Hardworking shopkeepers open early every morning to serve our street."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u10-l1",
+      "unitId": "u10",
+      "orderIndex": 1,
+      "title": "Introducing Family Members & Close Friends",
+      "lessonType": "standard",
+      "totalMin": 12,
+      "speakingMin": 7,
+      "content": {
+        "whatToDo": "Introduce a family member or close friend aloud by combining their relationship, daily role, and two warm personality adjectives.",
+        "whyMatters": "Clear, natural introductions help you talk proudly about the people in your life without awkward word-for-word translations.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنے گھر والوں اور قریبی دوستوں کا تعارف شائستہ الفاظ، درست رشتے کے ناموں اور مثبت صفات کے ساتھ کیسے کروائیں۔",
+        "scenario": {
+          "setting": "New-Term Partner Introductions — Classroom Circle, Islamabad",
+          "role": "Student introducing an inspiring family member to a small classroom group",
+          "goal": "Describe who the person is, what they do each day, and two personality traits that make them special."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the two common family-word slips, then reveal the natural English introduction:",
+          "slipSentence": "He is my cousin brother Hamza, and she is my real sister Sana who is cheerful.",
+          "correctedSentence": "He is my cousin Hamza, and she is my older sister Sana, who is always cheerful.",
+          "why": "In English, say \"cousin\" (without \"brother\" or \"sister\") and say \"my sister\" or \"my older sister\" (instead of \"real sister\")."
+        },
+        "conceptTitle": "Who They Are + What They Do + What They Are Like",
+        "conceptLead": "Give a lively introduction in three smooth steps using \"is\", \"has\", and \"works as a...\" alongside natural English family terms:",
+        "urduConcept": "کسی کا تعارف تین آسان حصوں میں کروائیں: ان سے رشتہ، ان کا روزمرہ کام، اور ان کی دو نمایاں خوبیاں؛ اور cousin کے ساتھ brother/sister نہ لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Use Natural Family Terms",
+            "rule": "Say \"cousin\" (not \"cousin brother / sister\") and \"sister / older sister / younger brother\" (not \"real sister\").",
+            "example": "My cousin Hamza lives in Islamabad, and my older sister studies architecture."
+          },
+          {
+            "title": "Pair \"Is\", \"Has\", and \"Works As\"",
+            "rule": "Use \"is\" + adjective (cheerful, patient), \"has\" + feature (a warm smile), and \"works as a\" + job (a school nurse).",
+            "example": "My aunt works as a librarian; she is patient and has a very cheerful smile."
+          },
+          {
+            "title": "Add One Small Everyday Detail",
+            "rule": "Follow an adjective with a quick action so listeners can picture the person clearly.",
+            "example": "She is generous and always shares her storybooks with younger children."
+          }
+        ],
+        "badExample": "\"He is my cousin brother. He is good boy. My real sister is nice.\"",
+        "goodExample": "\"My cousin Bilal is cheerful and dependable, and my older sister acts as my mentor whenever I prepare a speech.\"",
+        "examples": [
+          {
+            "sentence": "My older sister works as a software engineer and stays cheerful even during busy weeks.",
+            "tip": "Uses \"older sister\" + \"works as a\" + personality adjective."
+          },
+          {
+            "sentence": "My cousin Tariq is generous with his time and helps me practice English speaking.",
+            "tip": "Uses \"cousin\" naturally without adding \"brother\"."
+          },
+          {
+            "sentence": "My grandmother is soft-spoken and patient whenever she teaches us traditional recipes.",
+            "tip": "Combines two rich Unit 3 adjectives smoothly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "He is my cousin brother from Islamabad.",
+            "naturalEnglish": "He is my cousin from Islamabad.",
+            "urduHint": "اردو میں ہم چچا زاد بھائی یا خالہ زاد بہن کہتے ہیں، لیکن انگریزی میں صرف cousin کافی ہے — اس کے ساتھ brother یا sister نہیں لگایا جاتا۔",
+            "explanation": "In English, \"cousin\" already describes the relationship for both males and females, so never add \"brother\" or \"sister\"."
+          },
+          {
+            "commonSlip": "Ayesha is my real sister, and she studies at college.",
+            "naturalEnglish": "Ayesha is my older sister, and she studies at college.",
+            "urduHint": "اردو کے \"سگی بہن\" کا لفظی ترجمہ real sister بن جاتا ہے، حالانکہ فطری انگریزی میں صرف my sister یا my older/younger sister کہا جاتا ہے۔",
+            "explanation": "Simply say \"my sister\" (or specify \"older / younger sister\"); English does not normally use \"real sister\" in everyday introductions."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Amina",
+            "line": "Since we are new partners this term, tell me about someone in your family you really enjoy spending time with!",
+            "highlight": "enjoy spending time with",
+            "urduGloss": "چونکہ اس ٹرم میں ہم نئے ساتھی ہیں، مجھے اپنے گھر کے کسی ایسے فرد کے بارے میں بتائیں جن کے ساتھ وقت گزارنا آپ کو بہت اچھا لگتا ہے!"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "I spend a lot of time with my cousin Bilal. He is cheerful, hardworking, and plays badminton very well.",
+            "highlight": "my cousin Bilal",
+            "urduGloss": "میں اپنے کزن بلال کے ساتھ کافی وقت گزارتا ہوں۔ وہ خوش مزاج، محنتی ہے اور بیڈمنٹن بہت اچھا کھیلتا ہے۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "He sounds fun to be around! Do you have any brothers or sisters here in Islamabad?",
+            "highlight": "brothers or sisters",
+            "urduGloss": "ان کے ساتھ وقت گزارنا واقعی دلچسپ لگتا ہے! کیا اسلام آباد میں آپ کے بہن بھائی بھی ہیں؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Yes, my older sister Fatima works as a nurse at a nearby clinic. She is patient and generous with everyone.",
+            "highlight": "my older sister Fatima",
+            "urduGloss": "جی ہاں، میری بڑی بہن فاطمہ قریبی کلینک میں نرس کے طور پر کام کرتی ہیں۔ وہ سب کے ساتھ صابر اور فیاض ہیں۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "That is wonderful — she sounds like a great mentor for you and your whole neighbourhood!",
+            "highlight": "great mentor",
+            "urduGloss": "یہ بہت شاندار بات ہے — وہ آپ اور آپ کے پورے محلے کے لیے ایک بہترین رہنما لگتی ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "cheerful",
+            "stressGuide": "CHEER-ful",
+            "ipa": "/ˈtʃɪə.fəl/",
+            "tip": "Place clear stress on CHEER and keep the final \"ful\" light and smooth."
+          },
+          {
+            "word": "generous",
+            "stressGuide": "JEN-uh-rus",
+            "ipa": "/ˈdʒen.ər.əs/",
+            "tip": "Open with a soft \"j\" sound on JEN and glide lightly over the last two syllables."
+          },
+          {
+            "word": "patient",
+            "stressGuide": "PAY-shunt",
+            "ipa": "/ˈpeɪ.ʃənt/",
+            "tip": "Stress PAY clearly and pronounce \"tient\" softly like \"shunt\"."
+          }
+        ],
+        "shadowLines": [
+          "My cousin Bilal is cheerful and always ready to lend a hand with homework.",
+          "My older sister works as a teacher; she is patient, generous, and very dependable."
+        ],
+        "speakPrompt": "Introduce one family member or close friend to your classroom partner. Mention who they are, what they do each day, and two warm personality traits.",
+        "speakStarter": "\"I would like to introduce my ______, whose name is ______. They work as / study ______, and they are very ______ because ______.\"",
+        "speakingFrame": [
+          "1. Name & relationship: \"I would like to introduce my ______, ______.\"",
+          "2. Daily role: \"Every day, he/she works as a ______ (or studies ______) in ______.\"",
+          "3. Two traits & example: \"He/she is ______ and ______; for example, he/she always ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. My uncle ______ as a civil engineer in Islamabad.",
+            "opts": [
+              "work",
+              "works",
+              "working"
+            ],
+            "ans": "works",
+            "category": "tense",
+            "explanation": "Use present simple with \"-s\" (\"works\") for a singular third-person subject (\"My uncle\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence that pairs \"is\" and \"has\" accurately:",
+            "opts": [
+              "My grandmother is patient and has a warm smile.",
+              "My grandmother has patient and is a warm smile.",
+              "My grandmother is patient and is a warm smile."
+            ],
+            "ans": "My grandmother is patient and has a warm smile.",
+            "category": "structure",
+            "explanation": "Use \"is\" before adjectives (\"patient\") and \"has\" before features or possessions (\"a warm smile\")."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector links a personality trait to its supporting example?",
+            "opts": [
+              "My friend is generous because he shares his notes before quizzes.",
+              "My friend is generous although he shares his notes before quizzes.",
+              "My friend is generous unless he shares his notes before quizzes."
+            ],
+            "ans": "My friend is generous because he shares his notes before quizzes.",
+            "category": "connector",
+            "explanation": "\"Because\" connects the trait (generous) directly to the proof (sharing notes)."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which introduction uses the natural English word for a cousin?",
+            "opts": [
+              "He is my cousin brother Tariq.",
+              "He is my cousin Tariq.",
+              "He is my real cousin brother Tariq."
+            ],
+            "ans": "He is my cousin Tariq.",
+            "category": "error_spot",
+            "explanation": "In English, never add \"brother\" or \"sister\" after \"cousin\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence introduces a sister naturally?",
+            "opts": [
+              "Sana is my real sister, and she is very cheerful.",
+              "Sana is my older sister, and she is very cheerful.",
+              "Sana is real sister of me, and she is very cheerful."
+            ],
+            "ans": "Sana is my older sister, and she is very cheerful.",
+            "category": "error_spot",
+            "explanation": "Say \"my sister\" or \"my older/younger sister\" rather than \"real sister\"."
+          }
+        ],
+        "writingPrompt": "Write a warm 45–90 word introduction about one family member or close friend, describing their role and two personality traits with examples.",
+        "writingPlaceholder": "Example: I would like to introduce my older sister Mariam. She works as a teacher at a primary school in Islamabad...",
+        "writingSample": "I would like to introduce my older sister Mariam, who works as a primary school teacher in Islamabad. She has a cheerful smile and stays calm even after a busy day. Mariam is remarkably patient because she explains tough math problems step by step until I feel confident. She is also generous with her books and acts as my mentor before every presentation. Everyone in our home looks up to her.",
+        "rubricKeywords": [
+          "sister",
+          "cheerful",
+          "patient",
+          "generous",
+          "mentor",
+          "family"
+        ],
+        "writingChecklist": [
+          "Use natural family terms (\"cousin\", \"older sister\") without \"cousin brother\" or \"real sister\".",
+          "Pair \"is\" with adjectives and \"has\" with features accurately.",
+          "Support each personality word with one clear everyday example."
+        ]
+      }
+    },
+    {
+      "id": "u10-l2",
+      "unitId": "u10",
+      "orderIndex": 2,
+      "title": "Describing Personality & Habits Accurately",
+      "lessonType": "standard",
+      "totalMin": 13,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Describe teachers, lab staff, and mentors accurately by pairing rich character adjectives with concrete examples and clean verb forms.",
+        "whyMatters": "Backing every character trait with a real action makes your descriptions convincing, respectful, and natural.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اساتذہ اور اسکول کے عملے کی شخصیات اور اچھی عادات کو عملی مثالوں اور درست انگریزی جملوں کے ساتھ کیسے سراہا جائے۔",
+        "scenario": {
+          "setting": "Appreciating Teachers & Lab Staff on Teachers’ Day — Staff Courtyard, Peshawar",
+          "role": "Student preparing a short appreciation message for a dedicated teacher or lab technician",
+          "goal": "Highlight two strengths using Unit 3 words (dependable, dedicated, soft-spoken, mentor) while avoiding \"is having\" and redundant job phrasing."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the redundant job phrase and the unnatural verb form, then reveal the clean English sentence:",
+          "slipSentence": "My uncle is a teacher by profession, and he is having a very kind heart.",
+          "correctedSentence": "My uncle is a teacher, and he has a very kind heart.",
+          "why": "Simply say \"is a teacher\" (drop \"by profession\"), and use \"has\" — never \"is having\" — for personal qualities and possessions."
+        },
+        "conceptTitle": "Trait + Proof + Clean \"Has\" & Job Statements",
+        "conceptLead": "State someone’s job cleanly, use \"has\" (not \"is having\") for qualities, and prove every adjective with a short \"because\" or \"whenever\" clause:",
+        "urduConcept": "پیشہ بیان کرتے وقت \"by profession\" لگانے کی ضرورت نہیں، اور کسی کی خوبی یا ملکیت کے لیے \"is having\" نہیں بلکہ \"has\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Keep Job Statements Concise",
+            "rule": "Say \"She is a science teacher\" or \"He works as a lab technician\" — drop redundant fillers like \"by profession\".",
+            "example": "Sir Kamran is a dedicated biology teacher at our school in Peshawar."
+          },
+          {
+            "title": "Use \"Has\", Not \"Is Having\", for Traits",
+            "rule": "Use simple present \"has\" for character qualities, skills, and family ties (\"has patience\", \"has a kind heart\").",
+            "example": "Our librarian has a calm voice and always listens carefully to students."
+          },
+          {
+            "title": "Follow Every Adjective With Proof",
+            "rule": "Prove why someone is dependable, soft-spoken, or dedicated by sharing one habit they repeat.",
+            "example": "Uncle Rashid is dependable because he unlocks the reading room five minutes early every day."
+          }
+        ],
+        "badExample": "\"Sir Tariq is a teacher by profession. He is having good nature and is very nice.\"",
+        "goodExample": "\"Sir Tariq is a dedicated English teacher. He has a calm, encouraging nature and stays after class to mentor shy speakers.\"",
+        "examples": [
+          {
+            "sentence": "Miss Hina is a soft-spoken chemistry teacher who always checks our safety goggles.",
+            "tip": "States job concisely and proves \"soft-spoken\" with a real habit."
+          },
+          {
+            "sentence": "Our lab technician has deep patience whenever a circuit fails during an experiment.",
+            "tip": "Uses \"has\" accurately for a personal quality."
+          },
+          {
+            "sentence": "Students look up to our librarian because he is dependable and knows every shelf.",
+            "tip": "Uses \"look up to\" and \"dependable\" with concrete evidence."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "My uncle is a doctor by profession in Peshawar.",
+            "naturalEnglish": "My uncle is a doctor in Peshawar.",
+            "urduHint": "اردو کے \"پیشے کے لحاظ سے ڈاکٹر ہیں\" کا ترجمہ doctor by profession بن جاتا ہے، مگر انگریزی میں صرف is a doctor فطری اور کافی ہے۔",
+            "explanation": "\"Doctor\" already names a profession, so adding \"by profession\" is redundant in natural English."
+          },
+          {
+            "commonSlip": "Our homeroom teacher is having a kind heart.",
+            "naturalEnglish": "Our homeroom teacher has a kind heart.",
+            "urduHint": "خوبیوں، رشتوں یا ملکیت کے لیے انگریزی میں is having غلط ہے؛ ہمیشہ سادہ حال has یا have استعمال کریں۔",
+            "explanation": "When \"have\" describes possession or personal qualities, it is a state verb and takes simple present (\"has\"), not \"is having\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Saad",
+            "line": "Who are you writing your Teachers' Day appreciation card for, Zainab?",
+            "highlight": "Teachers' Day appreciation card",
+            "urduGloss": "زینب، آپ یومِ اساتذہ کا تعریفی کارڈ کس کے لیے لکھ رہی ہیں؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "I am writing mine for Sir Farooq. He is a dedicated lab instructor, and he has remarkable patience with beginners.",
+            "highlight": "he has remarkable patience",
+            "urduGloss": "میں اپنا کارڈ سر فاروق کے لیے لکھ رہی ہوں۔ وہ ایک لگن والے لیب انسٹرکٹر ہیں، اور نئے طلبہ کے ساتھ ان میں غیر معمولی صبر ہے۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "I agree! He is soft-spoken, yet he always explains microscope steps so clearly that nobody feels nervous.",
+            "highlight": "soft-spoken",
+            "urduGloss": "میں متفق ہوں! وہ نرم گو ہیں، پھر بھی مائیکروسکوپ کے مراحل اتنی وضاحت سے سمجھاتے ہیں کہ کوئی گھبراتا نہیں۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "What about you? Are you writing a note for Uncle Rashid in the library?",
+            "highlight": "Uncle Rashid in the library",
+            "urduGloss": "آپ کا کیا خیال ہے؟ کیا آپ لائبریری میں انکل راشد کے لیے پیغام لکھ رہے ہیں؟"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Yes! He is dependable and acts like a mentor whenever our class prepares for speeches in Peshawar.",
+            "highlight": "dependable and acts like a mentor",
+            "urduGloss": "جی ہاں! وہ قابلِ بھروسا ہیں اور جب بھی ہماری کلاس پشاور میں تقاریر کی تیاری کرتی ہے وہ ایک رہنما کی طرح مدد کرتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "dependable",
+            "stressGuide": "di-PEN-duh-bul",
+            "ipa": "/dɪˈpen.də.bəl/",
+            "tip": "Lift your voice onto PEN in the second syllable and relax the ending."
+          },
+          {
+            "word": "dedicated",
+            "stressGuide": "DED-i-kay-tid",
+            "ipa": "/ˈded.ɪ.keɪ.tɪd/",
+            "tip": "Place main stress on DED and pronounce all four syllables cleanly."
+          },
+          {
+            "word": "mentor",
+            "stressGuide": "MEN-tor",
+            "ipa": "/ˈmen.tɔːr/",
+            "tip": "Stress MEN clearly and finish with a rounded \"tor\" syllable."
+          }
+        ],
+        "shadowLines": [
+          "Sir Farooq is a dedicated teacher, and he has remarkable patience with every learner.",
+          "Our librarian is dependable and acts as a mentor whenever students prepare presentations."
+        ],
+        "speakPrompt": "Share a short Teachers' Day tribute describing a teacher or school staff member you admire. State their role cleanly and prove two personality traits with real examples.",
+        "speakStarter": "\"I deeply appreciate ______, who is a ______ at our school. They have ______, and they are especially ______ because ______.\"",
+        "speakingFrame": [
+          "1. Role concisely: \"Today I want to thank ______, who is a ______ at our school.\"",
+          "2. Two traits with \"has / is\": \"He/she has ______ and is truly ______.\"",
+          "3. Concrete proof: \"For example, whenever students ______, he/she always ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which word describes a teacher who can always be trusted to keep promises?",
+            "opts": [
+              "dependable",
+              "nervous",
+              "unexpected"
+            ],
+            "ans": "dependable",
+            "category": "structure",
+            "explanation": "\"Dependable\" means reliable and trustworthy in everyday duties."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Every morning Uncle Rashid ______ the library doors five minutes early.",
+            "opts": [
+              "unlock",
+              "unlocks",
+              "unlocking"
+            ],
+            "ans": "unlocks",
+            "category": "tense",
+            "explanation": "Use third-person present simple \"unlocks\" for a repeated daily habit."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to link a calm style with firm lab safety:",
+            "opts": [
+              "Our lab instructor is soft-spoken, yet he is firm about safety goggles.",
+              "Our lab instructor is soft-spoken, because he is firm about safety goggles.",
+              "Our lab instructor is soft-spoken, so he is firm about safety goggles."
+            ],
+            "ans": "Our lab instructor is soft-spoken, yet he is firm about safety goggles.",
+            "category": "connector",
+            "explanation": "\"Yet\" gracefully contrasts two complementary traits (gentle voice + strict safety standards)."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence states a person’s job naturally without extra filler?",
+            "opts": [
+              "My uncle is a doctor by profession.",
+              "My uncle is a doctor.",
+              "My uncle is doctor by his profession."
+            ],
+            "ans": "My uncle is a doctor.",
+            "category": "error_spot",
+            "explanation": "\"Doctor\" already names the job, so drop the redundant phrase \"by profession\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence describes a personal quality with the correct verb form?",
+            "opts": [
+              "Miss Sana is having a kind heart and great patience.",
+              "Miss Sana has a kind heart and great patience.",
+              "Miss Sana having a kind heart and great patience."
+            ],
+            "ans": "Miss Sana has a kind heart and great patience.",
+            "category": "error_spot",
+            "explanation": "Use simple present \"has\" (not \"is having\") for qualities and traits."
+          }
+        ],
+        "writingPrompt": "Write a 50–95 word Teachers' Day appreciation paragraph about a teacher, librarian, or mentor, highlighting two qualities with real classroom examples.",
+        "writingPlaceholder": "Example: Miss Hina is a dedicated English teacher at our school in Peshawar. She has a cheerful smile and deep patience...",
+        "writingSample": "Sir Kamran is a dedicated science teacher at our school in Peshawar. He has a calm voice and genuine patience whenever students struggle with new lab steps. Although he is soft-spoken, he keeps every experiment safe and organized. He is also dependable because he stays after assembly to mentor nervous speakers before class competitions. Our whole class appreciates how generously he lends a hand every week.",
+        "rubricKeywords": [
+          "dedicated",
+          "dependable",
+          "patient",
+          "mentor",
+          "soft-spoken",
+          "teacher"
+        ],
+        "writingChecklist": [
+          "State the person’s job concisely without writing \"by profession\".",
+          "Use \"has\" (never \"is having\") when describing qualities or strengths.",
+          "Include at least two Unit 3 adjectives backed by concrete everyday habits."
+        ]
+      }
+    },
+    {
+      "id": "u10-l3",
+      "unitId": "u10",
+      "orderIndex": 3,
+      "title": "Role-Play: Interviewing a Local Community Helper",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice welcoming a neighbourhood helper warmly, asking respectful interview questions, and thanking them for supporting the community.",
+        "whyMatters": "Conducting a courteous interview builds real-world listening skills and helps you ask natural English questions without hesitation.",
+        "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ اپنے محلے کے کسی خدمت گزار مہمان (جیسے نرس یا ریسکیو رضاکار) کا شائستہ استقبال کیسے کریں اور درست انگریزی سوالات کے ساتھ ان کا انٹرویو کیسے لیں۔",
+        "scenario": {
+          "setting": "School Newsletter Interview With a Community Clinic Nurse & Rescue Volunteer — Quetta",
+          "role": "Student reporter interviewing a dedicated local nurse for the school newsletter",
+          "goal": "Greet the guest respectfully, ask how long they have served the neighbourhood, learn what motivates them, and close with warm thanks."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the two classic interview-question slips, then reveal the polite, natural English questions:",
+          "slipSentence": "Welcome, Sister! What is your good name, and since how many years you work at this clinic?",
+          "correctedSentence": "Welcome to our school! May I ask your name, and how long have you worked at this clinic?",
+          "why": "Avoid \"What is your good name?\" (ask \"May I ask your name?\" or \"Could you introduce yourself?\"), and use \"How long have you worked...\" instead of \"Since how many years...\"."
+        },
+        "conceptTitle": "Polite Guest Greetings & \"How Long Have You...\"",
+        "conceptLead": "Greet a community guest warmly, ask natural interview questions about their years of service, and react to their answers before moving to the next question:",
+        "urduConcept": "مہمان سے شائستگی سے \"May I ask your name?\" اور \"How long have you worked here?\" پوچھیں، اور اگلے سوال سے پہلے ان کے جواب کو سراہیں۔",
+        "keyRules": [
+          {
+            "title": "Open With a Natural Name Request",
+            "rule": "Use \"Welcome! Could you please introduce yourself?\" or \"May I ask your name?\" instead of \"What is your good name?\".",
+            "example": "Welcome to our school newsletter desk! Could you please introduce yourself to our readers?"
+          },
+          {
+            "title": "Ask Duration With \"How Long Have You...\"",
+            "rule": "Pair \"How long have you\" + past participle (worked, served, volunteered) for ongoing service from the past until now.",
+            "example": "How long have you worked at the neighbourhood health clinic in Quetta?"
+          },
+          {
+            "title": "Acknowledge Before Asking Next",
+            "rule": "React warmly to the guest’s reply (\"That sounds truly inspiring!\") before asking your follow-up question.",
+            "example": "That is inspiring — what part of helping families brings you the greatest joy?"
+          }
+        ],
+        "badExample": "\"Tell your good name. Since how many years you work here? Tell one story.\"",
+        "goodExample": "\"Welcome! May I ask your name and role? How long have you served our neighbourhood, and what inspires you each morning?\"",
+        "examples": [
+          {
+            "sentence": "Welcome to our library corner — could you introduce yourself and share your role in the neighbourhood?",
+            "tip": "Warm, respectful opening for a student newsletter interview."
+          },
+          {
+            "sentence": "How long have you volunteered with the local rescue team in Quetta?",
+            "tip": "Accurate duration question using \"How long have you...\"."
+          },
+          {
+            "sentence": "Thank you for lending a hand to so many families; our readers truly look up to dedicated helpers like you.",
+            "tip": "Closes the interview gracefully using Unit 3 collocations."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Excuse me, what is your good name?",
+            "naturalEnglish": "Excuse me, may I ask your name?",
+            "urduHint": "اردو کے \"آپ کا اسمِ گرامی\" کا لفظی ترجمہ good name بن جاتا ہے، لیکن شائستہ انگریزی میں May I ask your name? یا Could you introduce yourself? کہا جاتا ہے۔",
+            "explanation": "\"Good name\" is a direct translation not used in standard English; \"May I ask your name?\" is naturally polite."
+          },
+          {
+            "commonSlip": "Since how many years you work at this clinic?",
+            "naturalEnglish": "How long have you worked at this clinic?",
+            "urduHint": "کسی کام کی مدت پوچھنے کے لیے Since how many years غلط ہے؛ درست سوال How long have you worked...? ہے۔",
+            "explanation": "Use \"How long have you + past participle\" to ask about the duration of a job or role that continues today."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "Good morning, and welcome to our school! Could you please introduce yourself for our newsletter readers?",
+            "highlight": "Could you please introduce yourself",
+            "urduGloss": "صبح بخیر، اور ہمارے اسکول میں خوش آمدید! کیا آپ براہِ کرم ہمارے نیوز لیٹر کے قارئین کے لیے اپنا تعارف کروا سکتی ہیں؟"
+          },
+          {
+            "speaker": "Nurse Rubina",
+            "line": "Thank you, Fatima! My name is Rubina, and I am a community nurse at the clinic near Satellite Town in Quetta.",
+            "highlight": "community nurse",
+            "urduGloss": "شکریہ فاطمہ! میرا نام روبینہ ہے، اور میں کوئٹہ کے سیٹلائٹ ٹاؤن کے قریب کلینک میں کمیونٹی نرس ہوں۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "It is an honour to meet you. How long have you worked in our neighbourhood?",
+            "highlight": "How long have you worked",
+            "urduGloss": "آپ سے مل کر اعزاز ہوا۔ آپ ہمارے محلے میں کتنے عرصے سے کام کر رہی ہیں؟"
+          },
+          {
+            "speaker": "Nurse Rubina",
+            "line": "I have worked here for nine years. Caring for children and elderly neighbours keeps me dedicated every day.",
+            "highlight": "worked here for nine years",
+            "urduGloss": "میں یہاں نو سال سے کام کر رہی ہوں۔ بچوں اور بزرگ پڑوسیوں کی دیکھ بھال مجھے ہر روز لگن سے کام کرنے کا حوصلہ دیتی ہے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Nine years is truly generous service! What advice would you give students who want to lend a hand locally?",
+            "highlight": "lend a hand",
+            "urduGloss": "نو سال واقعی بڑی فیاضی کی خدمت ہے! آپ ان طلبہ کو کیا مشورہ دیں گی جو مقامی طور پر مدد کرنا چاہتے ہیں؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "neighbourhood",
+            "stressGuide": "NAY-buh-hood",
+            "ipa": "/ˈneɪ.bə.hʊd/",
+            "tip": "Stress NAY clearly at the start; the \"gh\" is completely silent."
+          },
+          {
+            "word": "dedicated",
+            "stressGuide": "DED-i-kay-tid",
+            "ipa": "/ˈded.ɪ.keɪ.tɪd/",
+            "tip": "Emphasize DED strongly and keep the middle vowel crisp."
+          },
+          {
+            "word": "generous",
+            "stressGuide": "JEN-uh-rus",
+            "ipa": "/ˈdʒen.ər.əs/",
+            "tip": "Keep it to three smooth syllables (JEN-uh-rus) with stress on JEN."
+          }
+        ],
+        "shadowLines": [
+          "Welcome to our school — could you please introduce yourself and share your role?",
+          "How long have you worked in our neighbourhood, and what inspires you most each day?"
+        ],
+        "speakPrompt": "Role-play interviewing a local community helper (a clinic nurse, rescue volunteer, or postal worker) for your school newsletter. Ask three courteous questions and close with warm thanks.",
+        "speakStarter": "\"Welcome to our school! Could you please introduce yourself? How long have you worked in our neighbourhood, and what do you enjoy most about ______?\"",
+        "speakingFrame": [
+          "1. Greet & name politely: \"Welcome! May I ask your name and how you support our neighbourhood?\"",
+          "2. Ask duration & follow up: \"How long have you worked here? That is inspiring — what motivates you?\"",
+          "3. Thank warmly: \"Thank you for being so dedicated; our classmates truly look up to your service.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Nurse Rubina has served our neighbourhood clinic ______ nine years.",
+            "opts": [
+              "for",
+              "since",
+              "from"
+            ],
+            "ans": "for",
+            "category": "structure",
+            "explanation": "Use \"for\" with a length of time (\"for nine years\") and \"since\" with a starting point (\"since 2017\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last winter local rescue volunteers ______ blankets to twenty families.",
+            "opts": [
+              "deliver",
+              "delivered",
+              "delivering"
+            ],
+            "ans": "delivered",
+            "category": "tense",
+            "explanation": "\"Last winter\" marks a finished past event, so use past simple \"delivered\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the warmest transition before asking your next interview question:",
+            "opts": [
+              "That sounds truly inspiring — may I ask what advice you have for students?",
+              "Okay finish that — tell me your advice now.",
+              "Whatever, what advice do you have for students?"
+            ],
+            "ans": "That sounds truly inspiring — may I ask what advice you have for students?",
+            "category": "connector",
+            "explanation": "Reacting warmly before asking a polite follow-up keeps an interview respectful and natural."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which question politely asks a guest for their name?",
+            "opts": [
+              "What is your good name, sir?",
+              "May I ask your name, please?",
+              "Tell me your good name right now."
+            ],
+            "ans": "May I ask your name, please?",
+            "category": "error_spot",
+            "explanation": "Standard English uses \"May I ask your name?\" or \"Could you introduce yourself?\" instead of \"What is your good name?\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which question correctly asks how long someone has held their role?",
+            "opts": [
+              "Since how many years you work at this clinic?",
+              "How long have you worked at this clinic?",
+              "From how many years are you working here?"
+            ],
+            "ans": "How long have you worked at this clinic?",
+            "category": "error_spot",
+            "explanation": "Use \"How long have you worked...?\" to ask about ongoing service clearly."
+          }
+        ],
+        "writingPrompt": "Write a 55–100 word school-newsletter summary introducing a community helper you interviewed, sharing how long they have served and why your neighbourhood appreciates them.",
+        "writingPlaceholder": "Example: This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic in Quetta. She has worked...",
+        "writingSample": "This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic in Quetta. She has worked there for nine years and greets every family with a cheerful, calm voice. Even during freezing winter mornings, she arrives early to help children and elderly patients. When I asked how students can lend a hand, she encouraged us to keep our streets clean and check on elderly neighbours. Her generous spirit inspires our whole school.",
+        "rubricKeywords": [
+          "dedicated",
+          "neighbourhood",
+          "generous",
+          "cheerful",
+          "hand",
+          "worked"
+        ],
+        "writingChecklist": [
+          "State how long the helper has served using \"has worked / served for [years]\".",
+          "Avoid \"good name\" or \"by profession\" in your summary.",
+          "Include at least two Unit 3 vocabulary words (dedicated, generous, neighbourhood, lend a hand)."
+        ]
+      }
+    },
+    {
+      "id": "u10-l4",
+      "unitId": "u10",
+      "orderIndex": 4,
+      "title": "Writing & Sharing a Short Portrait of Someone You Admire",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Organize a heartfelt spoken and written portrait of someone you admire using clear paragraph structure, clean intensifiers, and accurate verb prepositions.",
+        "whyMatters": "Organizing descriptions into Who -> Two Traits With Examples -> Why I Look Up to Them turns scattered facts into a memorable profile.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی قابلِ احترام شخصیت کا مختصر مگر مؤثر تعارفی پیراگراف اور تقریر کیسے تیار کریں اور \"very much hardworking\" یا \"helps to\" جیسی عام غلطیوں سے کیسے بچیں۔",
+        "scenario": {
+          "setting": "Community Heroes Wall Exhibit — School Library, Hyderabad",
+          "role": "Student presenting a short profile card of a neighbourhood or family hero for the library wall",
+          "goal": "Speak and write a clear 3-part portrait highlighting two concrete actions and why you look up to this person."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the extra intensifier word and unnecessary preposition, then reveal the natural English sentence:",
+          "slipSentence": "My neighbour Uncle Saleem is very much hardworking, and he always helps to everyone on our lane.",
+          "correctedSentence": "My neighbour Uncle Saleem is very hardworking, and he always helps everyone on our lane.",
+          "why": "Use \"very\" (not \"very much\") before adjectives like \"hardworking\", and place the person directly after \"help\" (never \"helps to everyone\")."
+        },
+        "conceptTitle": "3-Part Portrait + Clean \"Very\" & \"Helps Everyone\"",
+        "conceptLead": "Structure every descriptive portrait cleanly (Introduction -> Two Traits With Examples -> Personal Reflection) while avoiding extra words before adjectives or after \"help\":",
+        "urduConcept": "شخصیت کا خاکہ تین حصوں میں لکھیں (تعارف، دو خوبیاں بمع مثالیں، اور آپ کا تاثر)؛ اور صفات سے پہلے صرف very لگائیں نیز help کے بعد to نہ لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Use \"Very\" (Not \"Very Much\") Before Adjectives",
+            "rule": "Put \"very\", \"truly\", or \"remarkably\" before adjectives like hardworking, cheerful, and dependable.",
+            "example": "Our school gardener is very hardworking and keeps the courtyard shady and green."
+          },
+          {
+            "title": "Drop \"To\" After \"Help\"",
+            "rule": "Write \"helps everyone\" or \"helps younger students study\" — never \"helps to everyone\".",
+            "example": "My aunt always helps neighbourhood children practice their English reading."
+          },
+          {
+            "title": "Close With \"Look Up To\"",
+            "rule": "End your portrait by explaining what you learned from the person and why you look up to them.",
+            "example": "I look up to her because she proves that small daily kindness transforms a neighbourhood."
+          }
+        ],
+        "badExample": "\"Uncle Saleem is very much hardworking. He helps to everyone. He is good man.\"",
+        "goodExample": "\"Uncle Saleem is a very hardworking bookbinder in Hyderabad. He helps everyone find affordable textbooks and mentors young apprentices patiently.\"",
+        "examples": [
+          {
+            "sentence": "Aunty Nasreen is very generous and helps everyone on our street whenever someone falls ill.",
+            "tip": "Uses \"very generous\" and \"helps everyone\" cleanly."
+          },
+          {
+            "sentence": "He is a hardworking electrician who stays cheerful even during hot summer afternoons.",
+            "tip": "Combines two rich Unit 3 adjectives smoothly."
+          },
+          {
+            "sentence": "Because she acts as a steady mentor, many students look up to her across our campus.",
+            "tip": "Links cause and admiration cleanly with \"Because\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "He is very much hardworking and dependable.",
+            "naturalEnglish": "He is very hardworking and dependable.",
+            "urduHint": "اردو کے \"بہت زیادہ محنتی\" کے اثر سے انگریزی صفات سے پہلے very much لگا دیا جاتا ہے، لیکن درست شکل صرف very hardworking یا extremely hardworking ہے۔",
+            "explanation": "Use \"very\" (not \"very much\") before ordinary adjectives such as \"hardworking\", \"patient\", or \"kind\"."
+          },
+          {
+            "commonSlip": "She always helps to everyone in our neighbourhood.",
+            "naturalEnglish": "She always helps everyone in our neighbourhood.",
+            "urduHint": "اردو میں \"سب کی مدد کرنا\" کے ترجمے میں بعض اوقات help کے ساتھ to لگ جاتا ہے، مگر انگریزی میں help کے فوراً بعد شخص کا نام یا ضمیر آتا ہے۔",
+            "explanation": "The verb \"help\" takes a direct object with no \"to\": \"helps everyone\", \"helps her classmates\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Bilal",
+            "line": "Your library wall portrait looks great, Sana! Who did you choose for our Community Heroes exhibit?",
+            "highlight": "Community Heroes exhibit",
+            "urduGloss": "ثنا، لائبریری کی دیوار کے لیے آپ کا تعارفی خاکہ بہت عمدہ لگ رہا ہے! آپ نے کمیونٹی ہیروز کی نمائش کے لیے کس کا انتخاب کیا؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "I chose Uncle Saleem, who repairs bicycles near our school gate in Hyderabad. He is very hardworking and cheerful.",
+            "highlight": "very hardworking",
+            "urduGloss": "میں نے انکل سلیم کا انتخاب کیا جو حیدرآباد میں ہمارے اسکول گیٹ کے قریب سائیکلیں مرمت کرتے ہیں۔ وہ بہت محنتی اور خوش مزاج ہیں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Oh, I know him! Last month he fixed my flat tire before morning assembly and refused to charge extra.",
+            "highlight": "fixed my flat tire",
+            "urduGloss": "اوہ، میں انہیں جانتا ہوں! پچھلے مہینے انہوں نے صبح کی اسمبلی سے پہلے میرا پنکچر ٹھیک کیا اور اضافی پیسے لینے سے انکار کر دیا۔"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Exactly — he always helps everyone on our lane, and he also mentors two young boys in his shop.",
+            "highlight": "helps everyone",
+            "urduGloss": "بالکل — وہ ہماری گلی میں ہمیشہ سب کی مدد کرتے ہیں، اور اپنی دکان میں دو نوجوان لڑکوں کی رہنمائی بھی کرتے ہیں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "That is why I look up to dependable people like him. Let us pin your portrait right near the library entrance!",
+            "highlight": "look up to",
+            "urduGloss": "اسی لیے میں ان جیسے قابلِ بھروسا لوگوں کی قدر کرتا ہوں۔ آئیں آپ کا خاکہ لائبریری کے داخلی راستے کے بالکل قریب لگاتے ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "hardworking",
+            "stressGuide": "hard-WUR-king",
+            "ipa": "/ˌhɑːdˈwɜː.kɪŋ/",
+            "tip": "Place main stress on WUR while keeping \"hard\" steady and clear."
+          },
+          {
+            "word": "mentor",
+            "stressGuide": "MEN-tor",
+            "ipa": "/ˈmen.tɔːr/",
+            "tip": "Stress the opening syllable MEN cleanly."
+          },
+          {
+            "word": "cheerful",
+            "stressGuide": "CHEER-ful",
+            "ipa": "/ˈtʃɪə.fəl/",
+            "tip": "Keep CHEER bright and steady and soften the final \"ful\"."
+          }
+        ],
+        "shadowLines": [
+          "Uncle Saleem is very hardworking, and he always helps everyone on our lane with a cheerful smile.",
+          "I look up to my mentor because she is dependable and generous with her time."
+        ],
+        "speakPrompt": "Present a short portrait of a family or neighbourhood hero for your school library exhibit. Cover who they are, two traits with real examples, and why you look up to them.",
+        "speakStarter": "\"The person I admire most is ______, who works as ______ in ______. They are very ______ because they always ______.\"",
+        "speakingFrame": [
+          "1. Who they are: \"I admire ______, who is a ______ in our neighbourhood / family.\"",
+          "2. Two traits + proof: \"He/she is very ______ and ______ — for instance, he/she helps everyone ______.\"",
+          "3. Personal takeaway: \"I look up to ______ because ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which closing sentence explains why you admire someone naturally?",
+            "opts": [
+              "I look up to her because she stays patient and generous every day.",
+              "I look up her because she stays patient and generous every day.",
+              "I look to up her because she stays patient and generous every day."
+            ],
+            "ans": "I look up to her because she stays patient and generous every day.",
+            "category": "structure",
+            "explanation": "The complete phrasal verb is \"look up to [someone]\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last month Uncle Saleem ______ three students' bicycles before morning assembly.",
+            "opts": [
+              "repair",
+              "repaired",
+              "repairing"
+            ],
+            "ans": "repaired",
+            "category": "tense",
+            "explanation": "Use past simple \"repaired\" for an action completed \"Last month\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to add a second positive quality:",
+            "opts": [
+              "She is dependable; moreover, she mentors younger learners after school.",
+              "She is dependable; however, she mentors younger learners after school.",
+              "She is dependable; unless she mentors younger learners after school."
+            ],
+            "ans": "She is dependable; moreover, she mentors younger learners after school.",
+            "category": "connector",
+            "explanation": "\"Moreover\" smoothly adds a second supporting strength to your portrait."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses the right intensifier before \"hardworking\"?",
+            "opts": [
+              "Our school gardener is very much hardworking.",
+              "Our school gardener is very hardworking.",
+              "Our school gardener is too much hardworking."
+            ],
+            "ans": "Our school gardener is very hardworking.",
+            "category": "error_spot",
+            "explanation": "Use \"very\" (not \"very much\" or \"too much\") directly before positive adjectives like \"hardworking\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence uses the verb \"help\" accurately?",
+            "opts": [
+              "She always helps to everyone on our lane.",
+              "She always helps everyone on our lane.",
+              "She always helping to everyone on our lane."
+            ],
+            "ans": "She always helps everyone on our lane.",
+            "category": "error_spot",
+            "explanation": "Place the object directly after \"helps\" without \"to\": \"helps everyone\"."
+          }
+        ],
+        "writingPrompt": "Write a structured 60–105 word portrait of someone you admire for a Community Heroes exhibit. Include who they are, two traits with real examples, and why you look up to them.",
+        "writingPlaceholder": "Example: One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school in Hyderabad. He is very hardworking...",
+        "writingSample": "One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school in Hyderabad. He is very hardworking and opens his tidy shop before seven every morning. Whenever a student arrives with a loose chain or flat tire, he always helps everyone quickly so nobody misses assembly. Moreover, he acts as a patient mentor to two young apprentices in our neighbourhood. I look up to Uncle Saleem because his dependable kindness brightens our entire street.",
+        "rubricKeywords": [
+          "hardworking",
+          "cheerful",
+          "mentor",
+          "neighbourhood",
+          "dependable",
+          "look"
+        ],
+        "writingChecklist": [
+          "Follow the 3-part structure: Who they are -> Two traits with proof -> Why I look up to them.",
+          "Check that you wrote \"very [adjective]\" (not \"very much\") and \"helps [person]\" (not \"helps to\").",
+          "Include at least three Unit 3 vocabulary words naturally."
+        ]
+      }
+    },
+    {
+      "id": "u10-l5",
+      "unitId": "u10",
+      "orderIndex": 5,
+      "title": "Unit 3 People & Community Helpers Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Deliver a heartfelt 2-minute spoken tribute celebrating a family member, teacher, or neighbourhood helper using all Unit 3 skills accurately.",
+        "whyMatters": "Speaking smoothly and respectfully about people you value shows real fluency in everyday introductions, interviews, and assemblies.",
+        "urduIntro": "اس چیک پوائنٹ سبق میں آپ کسی قابلِ قدر خاندانی فرد، استاد یا محلے کے خدمت گزار کے لیے دو منٹ کا خراجِ تحسین پیش کریں گے اور older than اور everyone respects جیسے درست قواعد استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Community Gratitude Assembly — School Auditorium, Sialkot",
+          "role": "Student speaker delivering a 2-minute gratitude speech about a person who inspires your community",
+          "goal": "Introduce the person clearly, give two concrete examples of their character, and avoid \"elder than\" and subject-verb slips with \"everyone\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the comparative word slip and singular-verb error before your checkpoint speech, then reveal the polished version:",
+          "slipSentence": "My sister is elder than me, and everyone in our school respect her dependable work.",
+          "correctedSentence": "My sister is older than me, and everyone in our school respects her dependable work.",
+          "why": "Use \"older than\" for comparisons (save \"elder\" for before a noun, like \"my elder sister\"), and pair \"everyone\" with a singular verb (\"respects\")."
+        },
+        "conceptTitle": "Checkpoint Polish: \"Older Than\" & Singular \"Everyone\"",
+        "conceptLead": "Before delivering your 2-minute tribute, verify two high-frequency grammar checkpoints alongside your rich Unit 3 vocabulary:",
+        "urduConcept": "دو منٹ کے خراجِ تحسین سے پہلے دو اہم نکات یاد رکھیں: موازنے کے لیے ہمیشہ older than استعمال کریں اور everyone کے ساتھ واحد فعل (respects, admires) لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Use \"Older Than\" in Comparisons",
+            "rule": "Always say \"older than me\" when comparing ages — never write \"elder than\".",
+            "example": "My mentor Tariq is three years older than me, yet he listens like an equal."
+          },
+          {
+            "title": "Treat \"Everyone\" as Singular",
+            "rule": "Follow \"everyone\", \"everybody\", and \"someone\" with a singular verb (\"respects\", \"admires\", \"knows\").",
+            "example": "Everyone in our neighbourhood respects Uncle Rashid for his dependable service."
+          },
+          {
+            "title": "Deliver With Warm Pace & Examples",
+            "rule": "Open with a warm greeting, prove two traits with concrete details, and close with gratitude.",
+            "example": "He is patient and generous; whenever a student struggles, he lends a hand calmly."
+          }
+        ],
+        "badExample": "\"She is elder than me and doctor by profession. Everyone respect her and she helps to all.\"",
+        "goodExample": "\"She is four years older than me and works as a clinic nurse. Everyone in our neighbourhood respects her because she is dedicated and helps everyone calmly.\"",
+        "examples": [
+          {
+            "sentence": "My older cousin is five years older than me and acts as a dependable mentor.",
+            "tip": "Uses \"older than\" accurately in a comparison."
+          },
+          {
+            "sentence": "Everyone at our campus respects Miss Hina because she is soft-spoken and fair.",
+            "tip": "Pairs \"Everyone\" cleanly with singular verb \"respects\"."
+          },
+          {
+            "sentence": "We look up to hardworking helpers across Sialkot who lend a hand every morning.",
+            "tip": "Combines Unit 3 vocabulary naturally for an assembly closing."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "My sister Ayesha is three years elder than me.",
+            "naturalEnglish": "My sister Ayesha is three years older than me.",
+            "urduHint": "عمر کا موازنہ کرتے وقت than کے ساتھ elder نہیں بلکہ ہمیشہ older than استعمال ہوتا ہے؛ elder صرف اسم سے پہلے (my elder sister) آتا ہے۔",
+            "explanation": "Never pair \"elder\" with \"than\". Always use \"older than\" when comparing two people’s ages."
+          },
+          {
+            "commonSlip": "Everyone in our school respect our librarian.",
+            "naturalEnglish": "Everyone in our school respects our librarian.",
+            "urduHint": "اگرچہ everyone کا مطلب \"ہر کوئی\" ہے، لیکن انگریزی گرامر میں یہ واحد (singular) شمار ہوتا ہے، اس لیے فعل کے ساتھ s لگتا ہے (respects)۔",
+            "explanation": "\"Everyone\" is grammatically singular, so present-simple verbs take \"-s\" (\"everyone respects\", \"everyone admires\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Teacher Tariq",
+            "line": "Thank you for joining our Community Gratitude Assembly, Hina. Who would you like to honour today?",
+            "highlight": "Community Gratitude Assembly",
+            "urduGloss": "حنا، ہماری کمیونٹی شکرگزاری اسمبلی میں شرکت کا شکریہ۔ آج آپ کس کو خراجِ تحسین پیش کرنا چاہیں گی؟"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library in Sialkot.",
+            "highlight": "four years older than me",
+            "urduGloss": "آج میں اپنی بہن نادیہ کو خراجِ تحسین پیش کرنا چاہتی ہوں، جو مجھ سے چار سال بڑی ہیں اور سیالکوٹ میں ہماری مقامی لائبریری میں رضاکارانہ خدمات دیتی ہیں۔"
+          },
+          {
+            "speaker": "Teacher Tariq",
+            "line": "That is lovely! What qualities make her such a dependable mentor for younger learners?",
+            "highlight": "dependable mentor",
+            "urduGloss": "یہ بہت خوبصورت بات ہے! کون سی خوبیاں انہیں چھوٹے طلبہ کے لیے اتنی قابلِ بھروسا رہنما بناتی ہیں؟"
+          },
+          {
+            "speaker": "Hina",
+            "line": "She is patient, soft-spoken, and very hardworking. Everyone in our neighbourhood respects her because she helps younger children read aloud.",
+            "highlight": "Everyone in our neighbourhood respects her",
+            "urduGloss": "وہ صابر، نرم گو اور بہت محنتی ہیں۔ ہمارے محلے میں ہر کوئی ان کا احترام کرتا ہے کیونکہ وہ چھوٹے بچوں کو بلند آواز میں پڑھنے میں مدد دیتی ہیں۔"
+          },
+          {
+            "speaker": "Teacher Tariq",
+            "line": "Well spoken, Hina — your tribute is warm, specific, and shows why we all look up to people who lend a hand.",
+            "highlight": "lend a hand",
+            "urduGloss": "بہت خوب حنا — آپ کا خراجِ تحسین پُرخلوص اور واضح ہے، اور دکھاتا ہے کہ ہم مدد کرنے والوں کی قدر کیوں کرتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "dependable",
+            "stressGuide": "di-PEN-duh-bul",
+            "ipa": "/dɪˈpen.də.bəl/",
+            "tip": "Stress PEN clearly so the word stands out naturally in your assembly talk."
+          },
+          {
+            "word": "neighbourhood",
+            "stressGuide": "NAY-buh-hood",
+            "ipa": "/ˈneɪ.bə.hʊd/",
+            "tip": "Keep NAY crisp and let the silent \"gh\" glide smoothly."
+          },
+          {
+            "word": "patient",
+            "stressGuide": "PAY-shunt",
+            "ipa": "/ˈpeɪ.ʃənt/",
+            "tip": "Hold a clear PAY sound and finish gently on \"shunt\"."
+          }
+        ],
+        "shadowLines": [
+          "My mentor is four years older than me, and everyone in our neighbourhood respects his dedicated work.",
+          "She is patient, dependable, and always ready to lend a hand to younger learners."
+        ],
+        "speakPrompt": "Deliver a 2-minute Community Gratitude Assembly tribute celebrating a family member, teacher, or local helper. Use natural family terms, two proven traits, and accurate \"older than\" / \"everyone\" grammar.",
+        "speakStarter": "\"Good morning everyone. Today I want to appreciate ______, who is ______ in our neighbourhood. Everyone respects them because ______.\"",
+        "speakingFrame": [
+          "1. Warm opening & role: \"Today I want to honour ______, who is a ______ and is ______ older than me (or has worked here for ______).\"",
+          "2. Two proven qualities: \"He/she has ______ and is truly ______; for example, he/she always helps ______.\"",
+          "3. Gratitude closing: \"Everyone in our school/neighbourhood respects ______, and I look up to them because ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence introduces a family member and job cleanly?",
+            "opts": [
+              "My cousin brother is a nurse by profession.",
+              "My cousin is a dedicated nurse at the local clinic.",
+              "My real cousin is having a nurse job."
+            ],
+            "ans": "My cousin is a dedicated nurse at the local clinic.",
+            "category": "structure",
+            "explanation": "Use \"cousin\" without \"brother\", state the job directly without \"by profession\", and avoid \"is having\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Our neighbourhood librarian ______ students find reading books for over ten years.",
+            "opts": [
+              "has helped",
+              "have helped",
+              "is helping to"
+            ],
+            "ans": "has helped",
+            "category": "tense",
+            "explanation": "Pair singular subject \"librarian\" with present perfect \"has helped\" for an ongoing action over ten years."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to link character and community admiration:",
+            "opts": [
+              "He is dependable and generous, so everyone in our lane admires him.",
+              "He is dependable and generous, although everyone in our lane admires him.",
+              "He is dependable and generous, unless everyone in our lane admires him."
+            ],
+            "ans": "He is dependable and generous, so everyone in our lane admires him.",
+            "category": "connector",
+            "explanation": "\"So\" connects his admirable traits to the natural result (everyone admiring him)."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence compares two people's ages accurately?",
+            "opts": [
+              "My sister Nadia is four years elder than me.",
+              "My sister Nadia is four years older than me.",
+              "My sister Nadia is four years more older than me."
+            ],
+            "ans": "My sister Nadia is four years older than me.",
+            "category": "error_spot",
+            "explanation": "Always use \"older than\" (never \"elder than\" or \"more older than\") when comparing ages."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence has accurate subject-verb agreement with \"everyone\"?",
+            "opts": [
+              "Everyone in our school respect our dependable librarian.",
+              "Everyone in our school respects our dependable librarian.",
+              "Everyone in our school are respecting our dependable librarian."
+            ],
+            "ans": "Everyone in our school respects our dependable librarian.",
+            "category": "error_spot",
+            "explanation": "\"Everyone\" always takes a singular verb (\"respects\", \"appreciates\", \"knows\")."
+          }
+        ],
+        "writingPrompt": "Write a 65–115 word Community Gratitude tribute honouring a family member, teacher, or neighbourhood helper who inspires you.",
+        "writingPlaceholder": "Example: Today I want to honour my older sister Nadia, who is four years older than me. Everyone in our neighbourhood respects her...",
+        "writingSample": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library in Sialkot. She is a very hardworking and patient mentor who has guided younger readers for three years. Although she is soft-spoken, her cheerful encouragement gives shy students real confidence. Every Saturday she helps everyone find books and practice speaking aloud. Everyone in our neighbourhood respects her dedicated service, and I truly look up to her generous example.",
+        "rubricKeywords": [
+          "dependable",
+          "patient",
+          "neighbourhood",
+          "mentor",
+          "hardworking",
+          "respects"
+        ],
+        "writingChecklist": [
+          "Check that any age comparison uses \"older than\" (not \"elder than\").",
+          "Verify singular verbs after \"everyone\" (everyone respects / admires) and no \"to\" after \"helps\".",
+          "Include at least three Unit 3 words (dependable, patient, mentor, neighbourhood, generous)."
+        ]
+      }
+    }
+  ]
+}
