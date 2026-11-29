@@ -592,16 +592,16 @@ export function GuidedCountdown({
         </div>
       ) : null}
 
-      {/* Friendly Inline Silence Notice */}
+      {/* Post-attempt No-Speech Notice (Crimson Red) */}
       {silenceNotice && !isRecording ? (
         <div
-          role="status"
+          role="alert"
           className="mualim-card"
           style={{
             marginBottom: '16px',
-            background: 'var(--amber-50)',
-            borderColor: 'var(--amber-200)',
-            color: 'var(--amber-700)',
+            background: 'var(--crimson-50)',
+            borderColor: 'var(--crimson-200)',
+            color: 'var(--crimson-700)',
             fontSize: '13.5px',
           }}
         >
@@ -760,23 +760,24 @@ export function GuidedCountdown({
       !isRecording &&
       !isVerifying ? (
         <div
-          role="status"
+          role="alert"
           className="mualim-card"
           style={{
             marginTop: '16px',
-            background: 'var(--amber-50)',
-            borderColor: 'var(--amber-200)',
+            background: 'var(--crimson-50)',
+            borderColor: 'var(--crimson-200)',
           }}
         >
           <div
             style={{
               fontSize: '12.5px',
               fontWeight: 700,
-              color: 'var(--amber-700)',
+              color: 'var(--crimson-700)',
               marginBottom: '4px',
             }}
           >
-            Your Rehearsal Transcript ({verifiedSummary.verifiedDurationSec}s ·{' '}
+            Not Mastered Yet — Your Rehearsal Transcript (
+            {verifiedSummary.verifiedDurationSec}s ·{' '}
             {verifiedSummary.evaluation.wordCount} words)
           </div>
           {transcriptPreview ? (
@@ -791,7 +792,7 @@ export function GuidedCountdown({
               &ldquo;{transcriptPreview}&rdquo;
             </p>
           ) : null}
-          <p style={{ fontSize: '12.5px', color: 'var(--ink-700)' }}>
+          <p style={{ fontSize: '12.5px', color: 'var(--crimson-700)' }}>
             Tap <strong>Start 30-Second Rehearsal</strong> above whenever you
             are ready for another try.
           </p>

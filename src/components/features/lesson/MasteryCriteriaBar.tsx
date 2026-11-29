@@ -93,19 +93,19 @@ export function MasteryCriteriaBar({
                 background: item.met
                   ? 'var(--emerald-50)'
                   : highlightUnmet
-                    ? 'var(--amber-50)'
+                    ? 'var(--crimson-50)'
                     : 'var(--surface)',
                 border: `1px solid ${
                   item.met
                     ? 'var(--emerald-200, var(--emerald-100))'
                     : highlightUnmet
-                      ? 'var(--amber-200)'
+                      ? 'var(--crimson-200)'
                       : 'var(--border-subtle)'
                 }`,
                 color: item.met
                   ? 'var(--emerald-700)'
                   : highlightUnmet
-                    ? 'var(--amber-700)'
+                    ? 'var(--crimson-700)'
                     : 'var(--ink-700)',
               }}
             >
@@ -133,15 +133,14 @@ export function MasteryCriteriaBar({
 
       {!passed && showHint && coachingHint ? (
         <div
-          role="status"
-          aria-live="polite"
+          role="alert"
           style={{
             marginTop: '10px',
             padding: '9px 12px',
             borderRadius: '9px',
-            background: 'var(--amber-50)',
-            border: '1px solid var(--amber-200)',
-            color: 'var(--amber-700)',
+            background: 'var(--crimson-50)',
+            border: '1px solid var(--crimson-200)',
+            color: 'var(--crimson-700)',
             fontSize: '12.5px',
             lineHeight: 1.45,
             display: 'flex',

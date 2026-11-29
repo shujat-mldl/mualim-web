@@ -375,7 +375,7 @@ export function QuickWarmUp({
         checks={effectiveEvaluation.checks}
         passed={warmupDone || effectiveEvaluation.passed}
         coachingHint={effectiveEvaluation.coachingHint}
-        showHint={hasAttempted}
+        showHint={hasAttempted && !warmupDone}
       />
 
       <h2
@@ -871,14 +871,25 @@ export function QuickWarmUp({
 
           {transcriptPreview && !isRecording && !isVerifying ? (
             <div
+              role={!warmupDone && !effectiveEvaluation.passed ? 'alert' : 'status'}
               style={{
                 marginTop: '12px',
                 padding: '9px 12px',
                 borderRadius: '9px',
-                background: '#FFFFFF',
-                border: '1px solid var(--border-subtle)',
+                background:
+                  !warmupDone && !effectiveEvaluation.passed
+                    ? 'var(--crimson-50)'
+                    : '#FFFFFF',
+                border: `1px solid ${
+                  !warmupDone && !effectiveEvaluation.passed
+                    ? 'var(--crimson-200)'
+                    : 'var(--border-subtle)'
+                }`,
                 fontSize: '12.5px',
-                color: 'var(--ink-700)',
+                color:
+                  !warmupDone && !effectiveEvaluation.passed
+                    ? 'var(--crimson-700)'
+                    : 'var(--ink-700)',
               }}
             >
               <strong>What we heard ({lastAttempt?.verifiedDurationSec}s):</strong>{' '}

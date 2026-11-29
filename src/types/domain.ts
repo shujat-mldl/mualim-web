@@ -195,6 +195,11 @@ export interface ExtraWritingRecord {
   wordCount: number;
   feedbackText: string | null;
   evaluated: boolean;
+  score?: number;
+  passed?: boolean;
+  tenseConsistency?: string;
+  vocabularyUsed?: string[];
+  revisionSteps?: string[];
 }
 
 export interface RecommendedLessonSummary {

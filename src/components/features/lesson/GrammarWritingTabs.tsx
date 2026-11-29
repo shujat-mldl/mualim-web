@@ -636,15 +636,15 @@ export function GrammarWritingTabs({
                       fontSize: '12.5px',
                       background: isCorrectChoice
                         ? 'var(--emerald-50)'
-                        : 'var(--amber-50)',
+                        : 'var(--crimson-50)',
                       border: `1px solid ${
                         isCorrectChoice
                           ? 'var(--emerald-100)'
-                          : 'var(--amber-200)'
+                          : 'var(--crimson-200)'
                       }`,
                       color: isCorrectChoice
                         ? 'var(--emerald-700)'
-                        : 'var(--amber-700)',
+                        : 'var(--crimson-700)',
                     }}
                   >
                     <strong>Why:</strong> {question.explanation}
@@ -653,6 +653,36 @@ export function GrammarWritingTabs({
               </div>
             );
           })}
+
+          {grammarSubmitted && !grammarPassed && grammarScore !== null ? (
+            <div
+              role="alert"
+              style={{
+                marginBottom: '12px',
+                padding: '10px 14px',
+                borderRadius: '10px',
+                background: 'var(--crimson-50)',
+                border: '1px solid var(--crimson-200)',
+                color: 'var(--crimson-700)',
+                fontSize: '13px',
+                fontWeight: 600,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '10px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <span>
+                Score {grammarMastery.scorePct}% — 80% needed to pass (
+                {grammarScore} / {lc.grammarQs.length} correct)
+              </span>
+              <span className="badge badge-crimson mono">
+                {missedQuestionIds.length}{' '}
+                {missedQuestionIds.length === 1 ? 'item' : 'items'} to fix
+              </span>
+            </div>
+          ) : null}
 
           <div
             style={{
@@ -706,12 +736,12 @@ export function GrammarWritingTabs({
             {grammarSubmitted && grammarScore !== null ? (
               <span
                 className={`badge ${
-                  grammarPassed ? 'badge-emerald' : 'badge-amber'
+                  grammarPassed ? 'badge-emerald' : 'badge-crimson'
                 }`}
               >
                 Score: {grammarScore} / {lc.grammarQs.length} (
                 {grammarMastery.scorePct}%){' '}
-                {grammarPassed ? '· Mastered' : '· Need ≥ 80%'}
+                {grammarPassed ? '· Mastered' : '· 80% needed to pass'}
               </span>
             ) : null}
           </div>
@@ -955,15 +985,16 @@ export function GrammarWritingTabs({
 
           {feedback ? (
             <div
+              role={feedback.passed ? 'status' : 'alert'}
               className="mualim-card"
               style={{
                 marginTop: '14px',
                 background: feedback.passed
                   ? 'var(--emerald-50)'
-                  : 'var(--amber-50)',
+                  : 'var(--crimson-50)',
                 borderColor: feedback.passed
                   ? 'var(--emerald-100)'
-                  : 'var(--amber-200)',
+                  : 'var(--crimson-200)',
               }}
             >
               <div
@@ -979,18 +1010,20 @@ export function GrammarWritingTabs({
                   style={{
                     color: feedback.passed
                       ? 'var(--emerald-700)'
-                      : 'var(--amber-700)',
+                      : 'var(--crimson-700)',
                   }}
                 >
                   {feedback.passed
                     ? '✓ Writing Check Passed'
-                    : 'Revision Needed to Pass'}
+                    : typeof feedback.score === 'number'
+                      ? `Needs Revision — ${feedback.score} / 100`
+                      : 'Needs Revision'}
                 </strong>
 
                 {typeof feedback.score === 'number' ? (
                   <span
                     className={`badge mono ${
-                      feedback.passed ? 'badge-emerald' : 'badge-amber'
+                      feedback.passed ? 'badge-emerald' : 'badge-crimson'
                     }`}
                   >
                     {feedback.score} / 100 —{' '}
@@ -1002,7 +1035,9 @@ export function GrammarWritingTabs({
               <p
                 style={{
                   fontSize: '13.5px',
-                  color: 'var(--ink-700)',
+                  color: feedback.passed
+                    ? 'var(--ink-700)'
+                    : 'var(--crimson-700)',
                   marginTop: '6px',
                 }}
               >
@@ -1018,14 +1053,14 @@ export function GrammarWritingTabs({
                     padding: '9px 12px',
                     borderRadius: '8px',
                     background: '#FFFFFF',
-                    border: '1px solid var(--amber-200)',
+                    border: '1px solid var(--crimson-200)',
                   }}
                 >
                   <div
                     style={{
                       fontSize: '12px',
                       fontWeight: 700,
-                      color: 'var(--amber-700)',
+                      color: 'var(--crimson-700)',
                       marginBottom: '4px',
                     }}
                   >

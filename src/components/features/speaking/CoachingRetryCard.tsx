@@ -607,13 +607,13 @@ export function CoachingRetryCard({
 
       {notice ? (
         <div
-          role="status"
+          role="alert"
           style={{
             padding: '8px 12px',
             borderRadius: '9px',
-            background: 'var(--amber-50)',
-            border: '1px solid var(--amber-200)',
-            color: 'var(--amber-700)',
+            background: 'var(--crimson-50)',
+            border: '1px solid var(--crimson-200)',
+            color: 'var(--crimson-700)',
             fontSize: '12.5px',
             marginBottom: '10px',
           }}

@@ -2,17 +2,31 @@
 
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
-import { Mic, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, Check, Lock, Mic, Play, Volume2 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import { evaluateUnitVocabMastery } from '@/lib/curriculum/mastery-rules';
 import { getLessonStatus } from '@/lib/curriculum/progress-logic';
 import { updateUrduSupportAction } from '@/lib/progress/actions';
 import { speakEnglishText } from '@/lib/speech/tts';
-import type { CurriculumUnit, LessonProgressRecord } from '@/types/domain';
+import type {
+  CurriculumUnit,
+  LessonProgressRecord,
+  ProficiencyStage,
+  UnitUnlockStatus,
+} from '@/types/domain';
+
+export interface UnitStripItem {
+  id: string;
+  orderIndex: number;
+  title: string;
+  stage: ProficiencyStage;
+  status: UnitUnlockStatus;
+}
 
 interface UnitOverviewClientProps {
   unit: CurriculumUnit;
+  allUnits: UnitStripItem[];
   progressByLessonId: Record<string, LessonProgressRecord>;
   unitProgressPct: number;
   unitVocabMasteredCount: number;
@@ -21,6 +35,7 @@ interface UnitOverviewClientProps {
 
 export function UnitOverviewClient({
   unit,
+  allUnits,
   progressByLessonId,
   unitProgressPct,
   unitVocabMasteredCount,
@@ -76,6 +91,139 @@ export function UnitOverviewClient({
 
   return (
     <>
+      {/* Learning Path Unit Strip (Units 1–8) for frictionless unit context & switching */}
+      <nav
+        aria-label="Learning Path Units"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          flexWrap: 'wrap',
+          padding: '10px 14px',
+          marginBottom: '16px',
+          borderRadius: '12px',
+          background: 'var(--surface)',
+          border: '1px solid var(--border-subtle)',
+          boxShadow: 'var(--shadow-xs)',
+        }}
+      >
+        <Link
+          href="/learning-path"
+          className="btn btn-ghost btn-sm"
+          style={{
+            color: 'var(--teal-700)',
+            padding: '4px 9px',
+            fontWeight: 700,
+            flexShrink: 0,
+          }}
+        >
+          <ArrowLeft size={14} aria-hidden="true" />
+          <span>All Units</span>
+        </Link>
+
+        <span
+          aria-hidden="true"
+          style={{
+            width: '1px',
+            height: '20px',
+            background: 'var(--border-subtle)',
+            flexShrink: 0,
+          }}
+        />
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            flexWrap: 'wrap',
+            flex: 1,
+          }}
+        >
+          {allUnits.map((item) => {
+            const isCurrent = item.id === unit.id;
+            const isCompleted = item.status === 'completed';
+            const isActivePathUnit = item.status === 'active';
+            const isLocked = item.status === 'locked';
+            const pillTitle = `Unit ${item.orderIndex}: ${item.title} (${item.stage})`;
+
+            if (isLocked && !isCurrent) {
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  title={`${pillTitle} — Locked`}
+                  onClick={() =>
+                    showToast(
+                      `Complete Unit ${Math.max(1, item.orderIndex - 1)} to unlock Unit ${item.orderIndex}: ${item.title}`,
+                      'warn'
+                    )
+                  }
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    background: 'var(--surface-muted)',
+                    border: '1px solid var(--border-subtle)',
+                    color: 'var(--ink-400)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Lock size={11} aria-hidden="true" />
+                  <span>Unit {item.orderIndex}</span>
+                </button>
+              );
+            }
+
+            return (
+              <Link
+                key={item.id}
+                href={`/units/${item.id}`}
+                title={pillTitle}
+                aria-current={isCurrent ? 'page' : undefined}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  fontSize: '12px',
+                  fontWeight: isCurrent || isActivePathUnit ? 700 : 600,
+                  textDecoration: 'none',
+                  transition: 'all 0.15s ease',
+                  background: isCurrent
+                    ? 'var(--teal-600)'
+                    : isCompleted
+                      ? 'var(--emerald-50)'
+                      : 'var(--teal-50)',
+                  border: `1px solid ${
+                    isCurrent
+                      ? 'var(--teal-600)'
+                      : isCompleted
+                        ? 'var(--emerald-100)'
+                        : 'var(--teal-100)'
+                  }`,
+                  color: isCurrent
+                    ? '#FFFFFF'
+                    : isCompleted
+                      ? 'var(--emerald-700)'
+                      : 'var(--teal-700)',
+                }}
+              >
+                {isCompleted ? (
+                  <Check size={12} aria-hidden="true" />
+                ) : null}
+                <span>Unit {item.orderIndex}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
       {/* Unit Hero Card */}
       <section
         className="mualim-card"

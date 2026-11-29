@@ -146,15 +146,15 @@ export function TranscriptFeed({
 
       {speechNotice ? (
         <div
-          role="status"
+          role="alert"
           style={{
             alignSelf: 'center',
             maxWidth: '520px',
             padding: '10px 14px',
             borderRadius: '10px',
-            background: 'var(--amber-50)',
-            border: '1px solid var(--amber-200)',
-            color: 'var(--amber-700)',
+            background: 'var(--crimson-50)',
+            border: '1px solid var(--crimson-200)',
+            color: 'var(--crimson-700)',
             fontSize: '13px',
             fontWeight: 500,
           }}

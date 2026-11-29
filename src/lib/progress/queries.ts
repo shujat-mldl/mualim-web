@@ -224,12 +224,52 @@ export async function getStudentExtraWritingMap(): Promise<
         ? feedbackObj.encouragingFeedback
         : null;
 
+    const score =
+      feedbackObj &&
+      'score' in feedbackObj &&
+      typeof feedbackObj.score === 'number'
+        ? feedbackObj.score
+        : undefined;
+    const passed =
+      feedbackObj &&
+      'passed' in feedbackObj &&
+      typeof feedbackObj.passed === 'boolean'
+        ? feedbackObj.passed
+        : undefined;
+    const tenseConsistency =
+      feedbackObj &&
+      'tenseConsistency' in feedbackObj &&
+      typeof feedbackObj.tenseConsistency === 'string'
+        ? feedbackObj.tenseConsistency
+        : undefined;
+    const vocabularyUsed =
+      feedbackObj &&
+      'vocabularyUsed' in feedbackObj &&
+      Array.isArray(feedbackObj.vocabularyUsed)
+        ? feedbackObj.vocabularyUsed.filter(
+            (v): v is string => typeof v === 'string'
+          )
+        : undefined;
+    const revisionSteps =
+      feedbackObj &&
+      'revisionSteps' in feedbackObj &&
+      Array.isArray(feedbackObj.revisionSteps)
+        ? feedbackObj.revisionSteps.filter(
+            (v): v is string => typeof v === 'string'
+          )
+        : undefined;
+
     map[row.unit_id] = {
       unitId: row.unit_id,
       draftText: row.draft_text,
       wordCount: row.word_count,
       feedbackText,
       evaluated: Boolean(feedbackText),
+      ...(score !== undefined ? { score } : {}),
+      ...(passed !== undefined ? { passed } : {}),
+      ...(tenseConsistency !== undefined ? { tenseConsistency } : {}),
+      ...(vocabularyUsed !== undefined ? { vocabularyUsed } : {}),
+      ...(revisionSteps !== undefined ? { revisionSteps } : {}),
     };
   }
 
