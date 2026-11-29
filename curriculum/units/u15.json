@@ -224,8 +224,8 @@
             "prompt": "1. You could try ______ key vocabulary aloud for ten minutes before dinner.",
             "opts": [
               "practicing",
-              "to practice",
-              "practice"
+              "practice",
+              "to practice"
             ],
             "ans": "practicing",
             "category": "structure",
@@ -235,9 +235,9 @@
             "id": "q2",
             "prompt": "2. Students ______ review difficult formulas two days early instead of cramming at midnight.",
             "opts": [
-              "ought to",
               "should to",
-              "could to"
+              "could to",
+              "ought to"
             ],
             "ans": "ought to",
             "category": "structure",
@@ -259,9 +259,9 @@
             "id": "q4",
             "prompt": "4. Which advice sentence uses \"should\" accurately?",
             "opts": [
-              "You should to practice aloud for fifteen minutes daily.",
+              "You should practicing aloud for fifteen minutes daily.",
               "You should practice aloud for fifteen minutes daily.",
-              "You should practicing aloud for fifteen minutes daily."
+              "You should to practice aloud for fifteen minutes daily."
             ],
             "ans": "You should practice aloud for fifteen minutes daily.",
             "category": "error_spot",
@@ -271,9 +271,9 @@
             "id": "q5",
             "prompt": "5. Which sentence treats the uncountable noun \"advice\" accurately?",
             "opts": [
+              "Let me give you many advices for your speaking quiz.",
               "Let me give you one advice for your speaking quiz.",
-              "Let me give you a piece of advice for your speaking quiz.",
-              "Let me give you many advices for your speaking quiz."
+              "Let me give you a piece of advice for your speaking quiz."
             ],
             "ans": "Let me give you a piece of advice for your speaking quiz.",
             "category": "error_spot",
@@ -439,9 +439,9 @@
             "id": "q1",
             "prompt": "1. If our volunteers ______ at eight o'clock, we will finish planting before noon.",
             "opts": [
+              "arrived",
               "arrive",
-              "will arrive",
-              "arrived"
+              "will arrive"
             ],
             "ans": "arrive",
             "category": "tense",
@@ -451,9 +451,9 @@
             "id": "q2",
             "prompt": "2. Which word describes a goal that is genuinely achievable with the time and tools you have?",
             "opts": [
-              "feasible",
+              "nervous",
               "sensational",
-              "nervous"
+              "feasible"
             ],
             "ans": "feasible",
             "category": "structure",
@@ -463,9 +463,9 @@
             "id": "q3",
             "prompt": "3. Choose the best conditional connector meaning \"if we do not\":",
             "opts": [
-              "Unless we label the watering schedule, some saplings will dry out.",
               "If we label the watering schedule, some saplings will dry out.",
-              "Because we label the watering schedule, some saplings will dry out."
+              "Because we label the watering schedule, some saplings will dry out.",
+              "Unless we label the watering schedule, some saplings will dry out."
             ],
             "ans": "Unless we label the watering schedule, some saplings will dry out.",
             "category": "connector",
@@ -475,9 +475,9 @@
             "id": "q4",
             "prompt": "4. Which first-conditional sentence has the right verb forms in both clauses?",
             "opts": [
-              "If it will rain tomorrow, we will shift the ceremony indoors.",
               "If it rains tomorrow, we will shift the ceremony indoors.",
-              "If it rains tomorrow, we shifting the ceremony indoors."
+              "If it rains tomorrow, we shifting the ceremony indoors.",
+              "If it will rain tomorrow, we will shift the ceremony indoors."
             ],
             "ans": "If it rains tomorrow, we will shift the ceremony indoors.",
             "category": "error_spot",
@@ -487,9 +487,9 @@
             "id": "q5",
             "prompt": "5. Which \"unless\" sentence avoids a double negative?",
             "opts": [
-              "Unless you don't confirm early, the nursery will delay delivery.",
+              "Unless you will not confirm early, the nursery will delay delivery.",
               "Unless you confirm early, the nursery will delay delivery.",
-              "Unless you will not confirm early, the nursery will delay delivery."
+              "Unless you don't confirm early, the nursery will delay delivery."
             ],
             "ans": "Unless you confirm early, the nursery will delay delivery.",
             "category": "error_spot",
@@ -656,8 +656,8 @@
             "prompt": "1. Which collaborative question politely tests a new schedule split?",
             "opts": [
               "What if we split the auditorium into two forty-five-minute slots?",
-              "We must take the whole auditorium and you leave.",
-              "What if we will split the auditorium yesterday?"
+              "What if we will split the auditorium yesterday?",
+              "We must take the whole auditorium and you leave."
             ],
             "ans": "What if we split the auditorium into two forty-five-minute slots?",
             "category": "structure",
@@ -667,9 +667,9 @@
             "id": "q2",
             "prompt": "2. Last Thursday both student clubs ______ out a fair solution within ten minutes.",
             "opts": [
-              "worked",
+              "working",
               "work",
-              "working"
+              "worked"
             ],
             "ans": "worked",
             "category": "tense",
@@ -679,9 +679,9 @@
             "id": "q3",
             "prompt": "3. Choose the best linking phrase to keep both teams focused on fairness:",
             "opts": [
-              "If we coordinate our setup together, neither club will run out of time.",
+              "Unless we don't coordinate our setup together, neither club will run out of time.",
               "If we will coordinate our setup together, neither club will run out of time.",
-              "Unless we don't coordinate our setup together, neither club will run out of time."
+              "If we coordinate our setup together, neither club will run out of time."
             ],
             "ans": "If we coordinate our setup together, neither club will run out of time.",
             "category": "connector",
@@ -691,8 +691,8 @@
             "id": "q4",
             "prompt": "4. Which sentence uses the right verb before \"compromise\"?",
             "opts": [
-              "Let us do a compromise on Thursday's hall booking.",
               "Let us reach a compromise on Thursday's hall booking.",
+              "Let us do a compromise on Thursday's hall booking.",
               "Let us take a compromise on Thursday's hall booking."
             ],
             "ans": "Let us reach a compromise on Thursday's hall booking.",
@@ -703,9 +703,9 @@
             "id": "q5",
             "prompt": "5. Which request uses standard English to shift a meeting to an earlier time?",
             "opts": [
-              "Can we prepone the club meeting to half past one?",
+              "Can we preponed the club meeting to half past one?",
               "Can we move the club meeting earlier to half past one?",
-              "Can we preponed the club meeting to half past one?"
+              "Can we prepone the club meeting to half past one?"
             ],
             "ans": "Can we move the club meeting earlier to half past one?",
             "category": "error_spot",
@@ -871,8 +871,8 @@
             "id": "q1",
             "prompt": "1. Setting a ______ goal of 150 books keeps volunteers motivated and organized.",
             "opts": [
-              "realistic",
               "misleading",
+              "realistic",
               "unexpected"
             ],
             "ans": "realistic",
@@ -883,9 +883,9 @@
             "id": "q2",
             "prompt": "2. If we ______ flyers on Monday morning, students will bring clean books all week.",
             "opts": [
-              "post",
               "will post",
-              "posting"
+              "posting",
+              "post"
             ],
             "ans": "post",
             "category": "tense",
@@ -895,8 +895,8 @@
             "id": "q3",
             "prompt": "3. Choose the best sequence trio to structure a 3-step action plan cleanly:",
             "opts": [
-              "First..., Second..., Finally...",
               "Although..., Because..., Unless...",
+              "First..., Second..., Finally...",
               "However..., Whereas..., Yet..."
             ],
             "ans": "First..., Second..., Finally...",
@@ -907,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which sentence uses \"discuss\" accurately?",
             "opts": [
-              "Today we will discuss about our book-drive budget.",
               "Today we will discuss our book-drive budget.",
-              "Today we will discussing about our book-drive budget."
+              "Today we will discussing about our book-drive budget.",
+              "Today we will discuss about our book-drive budget."
             ],
             "ans": "Today we will discuss our book-drive budget.",
             "category": "error_spot",
@@ -920,8 +920,8 @@
             "prompt": "5. Which sentence expresses a task requirement cleanly without doubling modals?",
             "opts": [
               "Everyone must have to bring two sturdy boxes.",
-              "Everyone needs to bring two sturdy boxes.",
-              "Everyone should must bring two sturdy boxes."
+              "Everyone should must bring two sturdy boxes.",
+              "Everyone needs to bring two sturdy boxes."
             ],
             "ans": "Everyone needs to bring two sturdy boxes.",
             "category": "error_spot",
@@ -1100,8 +1100,8 @@
             "prompt": "2. Both student societies ______ a fair compromise after talking through their priorities.",
             "opts": [
               "reached",
-              "did",
-              "preponed"
+              "preponed",
+              "did"
             ],
             "ans": "reached",
             "category": "tense",
@@ -1111,9 +1111,9 @@
             "id": "q3",
             "prompt": "3. Choose the clean \"unless\" reminder for an event organizer:",
             "opts": [
-              "Unless we confirm volunteers by Thursday, setup will run late.",
+              "Unless we will confirm volunteers by Thursday, setup will run late.",
               "Unless we don't confirm volunteers by Thursday, setup will run late.",
-              "Unless we will confirm volunteers by Thursday, setup will run late."
+              "Unless we confirm volunteers by Thursday, setup will run late."
             ],
             "ans": "Unless we confirm volunteers by Thursday, setup will run late.",
             "category": "connector",
@@ -1123,9 +1123,9 @@
             "id": "q4",
             "prompt": "4. Which first-conditional sentence puts \"will\" in the right clause?",
             "opts": [
-              "If we will divide tasks fairly, planning gets easier.",
+              "If we will divide tasks fairly, planning will gets easier.",
               "If we divide tasks fairly, planning will be much easier.",
-              "If we will divide tasks fairly, planning will gets easier."
+              "If we will divide tasks fairly, planning gets easier."
             ],
             "ans": "If we divide tasks fairly, planning will be much easier.",
             "category": "error_spot",
@@ -1135,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which sentence avoids the non-standard phrase \"solve out\"?",
             "opts": [
-              "Let us work together to solve out this obstacle.",
               "Let us work together to solve this obstacle.",
-              "Let us discuss about how to solve out this obstacle."
+              "Let us discuss about how to solve out this obstacle.",
+              "Let us work together to solve out this obstacle."
             ],
             "ans": "Let us work together to solve this obstacle.",
             "category": "error_spot",

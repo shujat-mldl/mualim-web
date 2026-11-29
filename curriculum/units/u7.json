@@ -1,6 +1,6 @@
 {
   "id": "u7",
-  "orderIndex": 7,
+  "orderIndex": 16,
   "stage": "advanced",
   "title": "Analytical Reading & Concise Summaries",
   "focusSkills": "Reading, Writing & Vocabulary",
@@ -17,6 +17,66 @@
       "ipa": "/ˈev.ɪ.dəns/",
       "urdu": "ثبوت / شواہد",
       "ex": "Support your opinion with concrete evidence from the article."
+    },
+    {
+      "word": "claim",
+      "ipa": "/kleɪm/",
+      "urdu": "مرکزی دعویٰ",
+      "ex": "Identify the author’s main claim before listing the statistics that support it."
+    },
+    {
+      "word": "paraphrase",
+      "ipa": "/ˈpær.ə.freɪz/",
+      "urdu": "اپنے الفاظ میں مفہوم بیان کرنا",
+      "ex": "Paraphrase the solar micro-grid passage accurately without copying full sentences."
+    },
+    {
+      "word": "concise",
+      "ipa": "/kənˈsaɪs/",
+      "urdu": "مختصر اور جامع",
+      "ex": "A concise newsletter digest captures key evidence in under ninety words."
+    },
+    {
+      "word": "objective",
+      "ipa": "/əbˈdʒek.tɪv/",
+      "urdu": "غیر جانبدار / معروضی",
+      "ex": "Maintain an objective reporting tone when summarizing non-fiction science articles."
+    },
+    {
+      "word": "analyze",
+      "ipa": "/ˈæn.ə.laɪz/",
+      "urdu": "تجزیہ کرنا",
+      "ex": "In our Lahore senior library, learners analyze articles on urban tree canopy."
+    },
+    {
+      "word": "argument",
+      "ipa": "/ˈɑː.ɡjʊ.mənt/",
+      "urdu": "استدلال / دلیل",
+      "ex": "Check whether each paragraph adds concrete data to strengthen the author’s argument."
+    },
+    {
+      "word": "accurate",
+      "ipa": "/ˈæk.jʊ.rət/",
+      "urdu": "درست / صحیح",
+      "ex": "Double-check percentages so your spoken summary stays completely accurate."
+    },
+    {
+      "word": "significant",
+      "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
+      "urdu": "نمایاں / اہم",
+      "ex": "Micro-grids led to a significant drop in evening outages across northern villages."
+    },
+    {
+      "word": "in your own words",
+      "ipa": "/ɪn jɔːr əʊn wɜːdz/",
+      "urdu": "اپنے الفاظ میں",
+      "ex": "Restating main points in your own words proves genuine reading comprehension."
+    },
+    {
+      "word": "point out",
+      "ipa": "/pɔɪnt aʊt/",
+      "urdu": "نشان دہی کرنا",
+      "ex": "The author points out that rainwater harvesting lowers summer irrigation costs."
     }
   ],
   "requiresCheckpoint": true,
@@ -162,9 +222,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses an academic verb to introduce a claim?",
             "opts": [
-              "The writer says that trees are good.",
+              "The article tells that trees help.",
               "The author argues that trees cool streets.",
-              "The article tells that trees help."
+              "The writer says that trees are good."
             ],
             "ans": "The author argues that trees cool streets.",
             "category": "structure",
@@ -174,9 +234,9 @@
             "id": "q2",
             "prompt": "2. Choose the sentence with the correct singular form of the word for proof:",
             "opts": [
+              "Strong evidences supports the finding.",
               "Strong evidences support the finding.",
-              "Strong evidence supports the finding.",
-              "Strong evidences supports the finding."
+              "Strong evidence supports the finding."
             ],
             "ans": "Strong evidence supports the finding.",
             "category": "error_spot",
@@ -186,10 +246,9 @@
             "id": "q3",
             "prompt": "3. Which connector best links a claim with its supporting data?",
             "opts": [
-              "Because",
+              "Thus",
               "However",
-              "Furthermore",
-              "Thus"
+              "Furthermore"
             ],
             "ans": "Thus",
             "category": "connector",
@@ -200,8 +259,8 @@
             "prompt": "4. Which sentence avoids the common slip of using \"tells\" for an academic claim?",
             "opts": [
               "The author tells that trees cool streets.",
-              "The author states that trees cool streets.",
-              "The author mentions that trees cool streets."
+              "The author mentions that trees cool streets.",
+              "The author states that trees cool streets."
             ],
             "ans": "The author states that trees cool streets.",
             "category": "error_spot",
@@ -222,7 +281,7 @@
         ],
         "writingPrompt": "Write a 45–90 word paragraph summarising the article’s main claim about urban trees and at least two pieces of evidence the author uses.",
         "writingPlaceholder": "Example: The article argues that increasing tree canopy lowers street temperatures. It cites a 15 % temperature drop in tree-rich neighborhoods and notes reduced energy use for cooling in those areas...",
-        "writingSample": "The article argues that expanding the urban tree canopy can significantly cool city streets. Evidence includes a recent survey showing a 15 % temperature reduction in neighborhoods with dense canopy, and a municipal report that tree-lined streets consume less electricity for air-conditioning. Together, these points demonstrate that planting more trees is a cost-effective cooling strategy.",
+        "writingSample": "To summarize the Lahore library article in my own words, the author’s main claim is that expanding the urban tree canopy significantly cools city streets. To support this argument, the writer presents two concrete pieces of evidence: a neighbourhood survey recording fifteen percent lower afternoon heat and a municipal report showing reduced classroom air-conditioning use. Paraphrasing both data points clearly demonstrates why urban forestry is a cost-effective cooling strategy.",
         "rubricKeywords": [
           "claim",
           "evidenc",
@@ -379,9 +438,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses a synonym for \"shows\" without changing meaning?",
             "opts": [
-              "The chart shows a rise in temperature.",
+              "The chart displays a rise in temperature.",
               "The chart indicates a rise in temperature.",
-              "The chart displays a rise in temperature."
+              "The chart shows a rise in temperature."
             ],
             "ans": "The chart indicates a rise in temperature.",
             "category": "connector",
@@ -391,9 +450,9 @@
             "id": "q2",
             "prompt": "2. Choose the sentence that avoids copying a phrase of five or more words from the source:",
             "opts": [
-              "The article states that water pollution is a serious issue.",
               "The article states that water pollution is a serious issue, and it needs action.",
-              "The article states that water pollution is a serious issue, which requires immediate measures."
+              "The article states that water pollution is a serious issue, which requires immediate measures.",
+              "The article states that water pollution is a serious issue."
             ],
             "ans": "The article states that water pollution is a serious issue, which requires immediate measures.",
             "category": "error_spot",
@@ -403,9 +462,9 @@
             "id": "q3",
             "prompt": "3. Which option correctly changes an active sentence to passive while keeping the meaning?",
             "opts": [
+              "Researchers have discovered new evidence.",
               "Researchers discovered new evidence.",
-              "New evidence was discovered by researchers.",
-              "Researchers have discovered new evidence."
+              "New evidence was discovered by researchers."
             ],
             "ans": "New evidence was discovered by researchers.",
             "category": "structure",
@@ -415,9 +474,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common slip \"The reason is because\"?",
             "opts": [
+              "The reason because the river level fell.",
               "The reason is because the river level fell.",
-              "The reason is that the river level fell.",
-              "The reason because the river level fell."
+              "The reason is that the river level fell."
             ],
             "ans": "The reason is that the river level fell.",
             "category": "error_spot",
@@ -427,9 +486,9 @@
             "id": "q5",
             "prompt": "5. Which version correctly fixes the comparative error \"Compared to last year than this year\"?",
             "opts": [
+              "Compared to last year, this year...",
               "Compared to last year than this year, rainfall increased.",
-              "Compared to last year, this year rainfall increased.",
-              "Compared to last year, this year..."
+              "Compared to last year, this year rainfall increased."
             ],
             "ans": "Compared to last year, this year...",
             "category": "error_spot",
@@ -438,7 +497,7 @@
         ],
         "writingPrompt": "Write a concise 60-80 word paragraph summarising the main claim and two pieces of evidence from a non-fiction article on clean water, using your own wording.",
         "writingPlaceholder": "Example: The article argues that installing filtration systems reduces disease. It cites a 30 % drop in infections and mentions improved community health as evidence...",
-        "writingSample": "The article argues that installing community filtration systems dramatically lowers disease rates. It cites a 30 % reduction in infections after the new plants were introduced and notes that residents reported better overall health, confirming the system’s effectiveness.",
+        "writingSample": "To summarize the clean-water article accurately, the author’s central claim is that community filtration plants substantially reduce waterborne illness. Rather than copying sentences word-for-word, I paraphrased two pieces of concrete evidence using fresh sentence structure: local clinics recorded a thirty percent drop in infections after installation, and surveyed families reported steadier school attendance. Restating verified statistics accurately proves genuine understanding of non-fiction reporting.",
         "rubricKeywords": [
           "paraphras",
           "evidenc",
@@ -595,9 +654,9 @@
             "id": "q1",
             "prompt": "1. Choose the sentence that correctly introduces evidence:",
             "opts": [
+              "The data showing many villages have power.",
               "The data shows that many villages have power.",
-              "The data show that many villages have power.",
-              "The data showing many villages have power."
+              "The data show that many villages have power."
             ],
             "ans": "The data show that many villages have power.",
             "category": "error_spot",
@@ -631,9 +690,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common question-form slip?",
             "opts": [
-              "What the author means here is clear.",
+              "What the author does mean here?",
               "What does the author mean here?",
-              "What the author does mean here?"
+              "What the author means here is clear."
             ],
             "ans": "What does the author mean here?",
             "category": "error_spot",
@@ -644,8 +703,8 @@
             "prompt": "5. Which sentence corrects the preposition error in this common phrasing slip?",
             "opts": [
               "Let me describe the chart in detail.",
-              "Let me describe about the chart in detail.",
-              "Let me describe about the chart."
+              "Let me describe about the chart.",
+              "Let me describe about the chart in detail."
             ],
             "ans": "Let me describe the chart in detail.",
             "category": "error_spot",
@@ -654,7 +713,7 @@
         ],
         "writingPrompt": "Write a 45–90 word paragraph summarizing the article on solar micro-grids, include two pieces of evidence, and answer the question: \"What does the author mean by economic uplift?\"",
         "writingPlaceholder": "Example: The article claims that solar micro-grids improve electricity access. The chart shows...",
-        "writingSample": "The article claims that solar micro-grids provide reliable electricity to remote villages. According to the chart, 78 % of households saw a 30 % drop in outages, and the survey reports that 85 % of residents feel safer at night. When the author mentions \"economic uplift,\" he means that stable power lets small businesses stay open longer, boosting family incomes.",
+        "writingSample": "In our Karachi reading circle, I summarized an article whose main claim is that solar microgrids deliver dependable electricity to northern villages in Gilgit. Two pieces of evidence back this argument: seventy-eight percent of connected households saw thirty percent fewer outages, and eighty-five percent of residents felt safer after dusk. When peers asked me to clarify \"economic uplift\", I explained that steady power keeps local workshops open longer and raises family income.",
         "rubricKeywords": [
           "summari",
           "evidenc",
@@ -811,9 +870,9 @@
             "id": "q1",
             "prompt": "1. Which phrase correctly introduces evidence in an objective summary?",
             "opts": [
+              "I think the data shows",
               "The article says that",
-              "According to the study",
-              "I think the data shows"
+              "According to the study"
             ],
             "ans": "According to the study",
             "category": "connector",
@@ -824,8 +883,8 @@
             "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"The report ___ (show) a rise in solar installations last year.\"",
             "opts": [
               "showed",
-              "showing",
-              "shows"
+              "shows",
+              "showing"
             ],
             "ans": "showed",
             "category": "tense",
@@ -835,9 +894,9 @@
             "id": "q3",
             "prompt": "3. Which sentence uses a proper linking phrase for contrast?",
             "opts": [
-              "The costs are high; however, adoption is increasing.",
+              "The costs are high; but adoption is increasing.",
               "The costs are high, and adoption is increasing.",
-              "The costs are high; but adoption is increasing."
+              "The costs are high; however, adoption is increasing."
             ],
             "ans": "The costs are high; however, adoption is increasing.",
             "category": "connector",
@@ -870,7 +929,7 @@
         ],
         "writingPrompt": "Write a 60-100 word objective summary of a recent article on solar energy growth, mentioning the main claim and at least two pieces of evidence.",
         "writingPlaceholder": "Example: The article claims that solar adoption is rising despite high costs. It cites a 20% sales increase and notes recent research shows the market will double by 2030...",
-        "writingSample": "The article claims solar adoption is rising despite high costs. It cites a 20% increase in sales and highlights that recent research shows the market will double by 2030, driven by new government incentives. Consequently, the author suggests continued investment in renewable infrastructure.",
+        "writingSample": "This concise, objective summary outlines a recent article on rapid solar energy growth across Pakistan. Despite high initial installation costs, the writer notes a twenty percent rise in household adoption and cites recent research predicting that renewable capacity will double by 2030. Supported by concrete utility evidence and policy incentives, the report concludes neutrally that long-term solar investment lowers energy strain without adding personal opinion.",
         "rubricKeywords": [
           "objective",
           "concise",
@@ -1027,8 +1086,8 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses a signal phrase for evidence?",
             "opts": [
-              "The study shows that water use fell.",
               "For example, the study shows that water use fell.",
+              "The study shows that water use fell.",
               "It is showing that water use fell."
             ],
             "ans": "For example, the study shows that water use fell.",
@@ -1039,8 +1098,8 @@
             "id": "q2",
             "prompt": "2. Choose the correct past-simple form to describe the study’s finding.",
             "opts": [
-              "reduced",
               "reducing",
+              "reduced",
               "reduce"
             ],
             "ans": "reduced",
@@ -1051,8 +1110,8 @@
             "id": "q3",
             "prompt": "3. Which version avoids a redundancy when introducing the claim?",
             "opts": [
-              "The author says that the claim is that...",
               "The author claims that...",
+              "The author says that the claim is that...",
               "The author is claiming that..."
             ],
             "ans": "The author claims that...",
@@ -1076,8 +1135,8 @@
             "prompt": "5. Which version sounds natural for expressing dependence on rainfall?",
             "opts": [
               "It is depending on local rainfall.",
-              "It depends on local rainfall.",
-              "It depend on local rainfall."
+              "It depend on local rainfall.",
+              "It depends on local rainfall."
             ],
             "ans": "It depends on local rainfall.",
             "category": "error_spot",
@@ -1086,7 +1145,7 @@
         ],
         "writingPrompt": "Write a 45-70 word spoken-style paragraph summarizing the article’s main claim and two pieces of evidence, using your own words.",
         "writingPlaceholder": "Example: The author argues that ... The study shows ... and ... In short, ...",
-        "writingSample": "The author argues that smarter irrigation can cut water waste, and the study shows a 20 % reduction after farms adopted drip systems; additionally, rain-water harvesting lowered overall consumption by 15 %. In short, both methods together provide a clear path to conserving water.",
+        "writingSample": "When speaking concisely to summarize the article at our Quetta reading colloquium, I highlighted the author’s central claim that smarter farm irrigation sharply reduces water waste. Paraphrasing the study cleanly in my own words, I cited two pieces of concrete evidence: drip irrigation cut field losses by twenty percent, and rainwater harvesting lowered seasonal consumption by fifteen percent. Together, these verified figures offer a practical conservation roadmap.",
         "rubricKeywords": [
           "claim",
           "evid",

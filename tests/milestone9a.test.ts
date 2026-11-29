@@ -166,14 +166,13 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     assert.equal(lessonIds.size, 100);
   });
 
-  it('gives every new unit (u9..u20) 10-12 rich vocab items and the 5-lesson arc', () => {
+  it('gives every unit (u1..u20) 10-12 rich vocab items and the 5-lesson arc on u9..u20', () => {
+    assert.equal(CURRICULUM_BLUEPRINT.length, 20);
     const newUnitIds = new Set(
       Array.from({ length: 12 }, (_, i) => `u${i + 9}`)
     );
-    const newUnits = CURRICULUM_BLUEPRINT.filter((u) => newUnitIds.has(u.id));
-    assert.equal(newUnits.length, 12);
 
-    for (const unit of newUnits) {
+    for (const unit of CURRICULUM_BLUEPRINT) {
       assert.ok(
         unit.vocab.length >= 10 && unit.vocab.length <= 12,
         `${unit.id} must define 10-12 vocab items (found ${unit.vocab.length})`
@@ -203,11 +202,13 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
         seenWords.add(normalizedWord);
       }
 
-      assert.deepEqual(
-        unit.lessons.map((l) => l.lessonType),
-        ['standard', 'standard', 'roleplay', 'standard', 'checkpoint'],
-        `${unit.id} must follow standard -> standard -> roleplay -> standard -> checkpoint`
-      );
+      if (newUnitIds.has(unit.id)) {
+        assert.deepEqual(
+          unit.lessons.map((l) => l.lessonType),
+          ['standard', 'standard', 'roleplay', 'standard', 'checkpoint'],
+          `${unit.id} must follow standard -> standard -> roleplay -> standard -> checkpoint`
+        );
+      }
     }
   });
 
@@ -391,6 +392,127 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     assert.ok(
       seedSql.includes('SET order_index = order_index + 1000'),
       'supabase/seed.sql must include two-phase order_index shift before unit upsert'
+    );
+  });
+
+  it('balances all 500 grammar MCQ answer positions, aligns disk orderIndex/vocab, and verifies all 100 writingSamples pass mastery gates', () => {
+    const answerIndexCounts = [0, 0, 0];
+    const seenDiskOrderIndices = new Set<number>();
+    let totalQuestions = 0;
+    let totalLessons = 0;
+
+    for (const bp of CURRICULUM_BLUEPRINT) {
+      const rawUnit: unknown = JSON.parse(
+        readFileSync(
+          new URL(`../curriculum/units/${bp.id}.json`, import.meta.url),
+          'utf8'
+        )
+      );
+      const unit = rawUnit as {
+        id: string;
+        orderIndex: number;
+        vocab: unknown[];
+        lessons: Array<{
+          id: string;
+          content: {
+            grammarQs: Array<{ id: string; opts: string[]; ans: string }>;
+            writingSample: string;
+            rubricKeywords: string[];
+          };
+        }>;
+      };
+
+      // 1. Disk orderIndex matches blueprint with zero duplicates across u1..u20
+      assert.equal(
+        unit.orderIndex,
+        bp.orderIndex,
+        `${bp.id}.json disk orderIndex (${unit.orderIndex}) must match blueprint (${bp.orderIndex})`
+      );
+      assert.equal(
+        seenDiskOrderIndices.has(unit.orderIndex),
+        false,
+        `Duplicate disk orderIndex ${unit.orderIndex}`
+      );
+      seenDiskOrderIndices.add(unit.orderIndex);
+
+      // 2. Every unit JSON has 10-12 vocab items matching blueprint
+      assert.ok(
+        unit.vocab.length >= 10 && unit.vocab.length <= 12,
+        `${bp.id}.json must contain 10-12 vocab items (found ${unit.vocab.length})`
+      );
+      assert.deepEqual(unit.vocab, bp.vocab);
+
+      for (const lesson of unit.lessons) {
+        totalLessons += 1;
+
+        // 3. Every grammar question has 3 unique options & balanced answer positions
+        for (const q of lesson.content.grammarQs) {
+          totalQuestions += 1;
+          assert.equal(
+            q.opts.length,
+            3,
+            `${lesson.id} ${q.id} must have exactly 3 options`
+          );
+          assert.equal(
+            new Set(q.opts).size,
+            3,
+            `${lesson.id} ${q.id} must have 3 unique options`
+          );
+          const ansIdx = q.opts.indexOf(q.ans);
+          assert.ok(
+            ansIdx >= 0 && ansIdx <= 2,
+            `${lesson.id} ${q.id} answer must match one of 3 options`
+          );
+          answerIndexCounts[ansIdx] = (answerIndexCounts[ansIdx] ?? 0) + 1;
+        }
+
+        // 4. Every lesson writingSample passes the Writing Mastery Gate
+        const trimmedSample = lesson.content.writingSample.trim();
+        const wordCount = trimmedSample.split(/\s+/).length;
+        assert.ok(
+          wordCount >= 40 && wordCount <= 120,
+          `${lesson.id} writingSample must be 40-120 words (found ${wordCount})`
+        );
+        assert.ok(
+          wordCount >= 45 && wordCount <= 110,
+          `${lesson.id} writingSample must be within polished 45-110 word target (found ${wordCount})`
+        );
+
+        const lowerSample = trimmedSample.toLowerCase();
+        const matchedKeywords = lesson.content.rubricKeywords.filter((kw) =>
+          lowerSample.includes(kw.toLowerCase())
+        );
+        assert.ok(
+          matchedKeywords.length >= 2,
+          `${lesson.id} writingSample must match >= 2 rubricKeywords (matched ${matchedKeywords.length})`
+        );
+        assert.ok(
+          matchedKeywords.length >= 3,
+          `${lesson.id} writingSample must match >= 3 rubricKeywords (matched ${matchedKeywords.length})`
+        );
+      }
+    }
+
+    assert.equal(totalLessons, 100);
+    assert.equal(totalQuestions, 500);
+
+    for (let idx = 0; idx < 3; idx += 1) {
+      const sharePct = ((answerIndexCounts[idx] ?? 0) / totalQuestions) * 100;
+      assert.ok(
+        sharePct <= 45,
+        `Option index ${idx} holds ${sharePct.toFixed(1)}% of answers (must be <= 45%)`
+      );
+      assert.ok(
+        sharePct >= 30 && sharePct <= 37,
+        `Option index ${idx} holds ${sharePct.toFixed(1)}% of answers (expected 30-37%)`
+      );
+    }
+
+    const optionCSharePct =
+      ((answerIndexCounts[2] ?? 0) / totalQuestions) * 100;
+    assert.ok(
+      optionCSharePct >= 25,
+      `Option C holds ${optionCSharePct.toFixed(1)}% of answers (must be >= 25%)`
     );
   });
 });

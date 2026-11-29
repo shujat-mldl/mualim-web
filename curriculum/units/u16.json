@@ -223,9 +223,9 @@
             "id": "q1",
             "prompt": "1. One of Bilal's strongest ______ is staying calm when answering panel questions.",
             "opts": [
+              "strong",
               "strengths",
-              "strength",
-              "strong"
+              "strength"
             ],
             "ans": "strengths",
             "category": "structure",
@@ -236,8 +236,8 @@
             "prompt": "2. Which word describes a speaker who expresses complex ideas clearly and smoothly?",
             "opts": [
               "articulate",
-              "misleading",
-              "unexpected"
+              "unexpected",
+              "misleading"
             ],
             "ans": "articulate",
             "category": "structure",
@@ -247,9 +247,9 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to link your school strength with your future aspiration:",
             "opts": [
-              "Because I enjoy solving local water problems, my aspiration is to study environmental engineering.",
+              "Unless I enjoy solving local water problems, my aspiration is to study environmental engineering.",
               "Although I enjoy solving local water problems, my aspiration is to study environmental engineering.",
-              "Unless I enjoy solving local water problems, my aspiration is to study environmental engineering."
+              "Because I enjoy solving local water problems, my aspiration is to study environmental engineering."
             ],
             "ans": "Because I enjoy solving local water problems, my aspiration is to study environmental engineering.",
             "category": "connector",
@@ -259,8 +259,8 @@
             "id": "q4",
             "prompt": "4. Which self-introduction opener sounds poised and grammatically accurate?",
             "opts": [
-              "Myself Usman, and I belong to Karachi.",
               "My name is Usman, and I am from Karachi.",
+              "Myself Usman, and I belong to Karachi.",
               "Myself is Usman from Karachi."
             ],
             "ans": "My name is Usman, and I am from Karachi.",
@@ -439,9 +439,9 @@
             "id": "q1",
             "prompt": "1. Since last autumn, Mariam ______ three after-school reading circles for younger learners.",
             "opts": [
-              "has led",
+              "is leading",
               "led",
-              "is leading"
+              "has led"
             ],
             "ans": "has led",
             "category": "tense",
@@ -451,9 +451,9 @@
             "id": "q2",
             "prompt": "2. Which adjective describes a candidate who adjusts calmly when plans suddenly change?",
             "opts": [
+              "opposite",
               "adaptable",
-              "sensational",
-              "opposite"
+              "sensational"
             ],
             "ans": "adaptable",
             "category": "structure",
@@ -463,9 +463,9 @@
             "id": "q3",
             "prompt": "3. Choose the best transition from a general experience summary to a dated example:",
             "opts": [
+              "Unless, last November our team organized a 200-book library swap.",
               "For instance, last November our team organized a 200-book library swap.",
-              "Although, last November our team organized a 200-book library swap.",
-              "Unless, last November our team organized a 200-book library swap."
+              "Although, last November our team organized a 200-book library swap."
             ],
             "ans": "For instance, last November our team organized a 200-book library swap.",
             "category": "connector",
@@ -475,9 +475,9 @@
             "id": "q4",
             "prompt": "4. Which sentence pairs \"last year\" with the correct verb tense?",
             "opts": [
+              "I have been joining the debate society last year.",
               "I have joined the debate society last year.",
-              "I joined the debate society last year.",
-              "I have been joining the debate society last year."
+              "I joined the debate society last year."
             ],
             "ans": "I joined the debate society last year.",
             "category": "error_spot",
@@ -487,8 +487,8 @@
             "id": "q5",
             "prompt": "5. Which sentence expresses school achievements in natural English?",
             "opts": [
-              "I did many achievements in the Lahore robotics club.",
               "I achieved several meaningful milestones in the Lahore robotics club.",
+              "I did many achievements in the Lahore robotics club.",
               "I made doing many achievements in the Lahore robotics club."
             ],
             "ans": "I achieved several meaningful milestones in the Lahore robotics club.",
@@ -668,8 +668,8 @@
             "prompt": "2. When the projector failed, Hina ______ responsibility and drew a clear backup chart.",
             "opts": [
               "took",
-              "did",
-              "made"
+              "made",
+              "did"
             ],
             "ans": "took",
             "category": "tense",
@@ -679,9 +679,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest Result signpost to finish a Situation-Action-Result interview answer:",
             "opts": [
+              "Unless, our team presented calmly and earned second place.",
               "As a result, our team presented calmly and earned second place.",
-              "Although, our team presented calmly and earned second place.",
-              "Unless, our team presented calmly and earned second place."
+              "Although, our team presented calmly and earned second place."
             ],
             "ans": "As a result, our team presented calmly and earned second place.",
             "category": "connector",
@@ -692,8 +692,8 @@
             "prompt": "4. Which interview reply expresses poised, evidence-based confidence?",
             "opts": [
               "Actually I am very much confident in everything.",
-              "I feel confident because I have practiced guiding team presentations.",
-              "Actually I very much confident for this."
+              "Actually I very much confident for this.",
+              "I feel confident because I have practiced guiding team presentations."
             ],
             "ans": "I feel confident because I have practiced guiding team presentations.",
             "category": "error_spot",
@@ -704,8 +704,8 @@
             "prompt": "5. Which closing line asks the interview panel for details accurately?",
             "opts": [
               "I want to ask one doubt about the weekly mentor schedule.",
-              "May I ask one question about the weekly mentor schedule?",
-              "Clear my one doubt about the weekly mentor schedule."
+              "Clear my one doubt about the weekly mentor schedule.",
+              "May I ask one question about the weekly mentor schedule?"
             ],
             "ans": "May I ask one question about the weekly mentor schedule?",
             "category": "error_spot",
@@ -883,8 +883,8 @@
             "id": "q2",
             "prompt": "2. Last summer six shortlisted students ______ directly with engineers at the Faisalabad innovation hub.",
             "opts": [
-              "worked",
               "have worked",
+              "worked",
               "working"
             ],
             "ans": "worked",
@@ -895,9 +895,9 @@
             "id": "q3",
             "prompt": "3. Choose the best linking phrase to connect your school achievement to your future goal:",
             "opts": [
-              "Building on this accomplishment, I am eager to learn how teams scale solar prototypes.",
               "Although this accomplishment, I am eager to learn how teams scale solar prototypes.",
-              "Unless this accomplishment, I am eager to learn how teams scale solar prototypes."
+              "Unless this accomplishment, I am eager to learn how teams scale solar prototypes.",
+              "Building on this accomplishment, I am eager to learn how teams scale solar prototypes."
             ],
             "ans": "Building on this accomplishment, I am eager to learn how teams scale solar prototypes.",
             "category": "connector",
@@ -907,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which personal-statement sentence uses \"eager\" cleanly?",
             "opts": [
+              "I am eager of learning practical lab testing skills.",
               "I am eager for learning practical lab testing skills.",
-              "I am eager to learn practical lab testing skills.",
-              "I am eager of learning practical lab testing skills."
+              "I am eager to learn practical lab testing skills."
             ],
             "ans": "I am eager to learn practical lab testing skills.",
             "category": "error_spot",
@@ -919,9 +919,9 @@
             "id": "q5",
             "prompt": "5. Which closing sentence uses \"help me\" accurately?",
             "opts": [
-              "This mentorship will help me in growing as a clear speaker.",
               "This mentorship will help me grow as a clear speaker.",
-              "This mentorship will help me for growing as a clear speaker."
+              "This mentorship will help me for growing as a clear speaker.",
+              "This mentorship will help me in growing as a clear speaker."
             ],
             "ans": "This mentorship will help me grow as a clear speaker.",
             "category": "error_spot",
@@ -1087,8 +1087,8 @@
             "id": "q1",
             "prompt": "1. Which sentence uses clean infinitive structure for a personal statement?",
             "opts": [
-              "I am eager to learn new skills, and this fellowship will help me grow.",
               "I am eager for learning new skills, and this fellowship will help me in growing.",
+              "I am eager to learn new skills, and this fellowship will help me grow.",
               "I am eager to learn new skills, and this fellowship will help me in growing."
             ],
             "ans": "I am eager to learn new skills, and this fellowship will help me grow.",
@@ -1099,9 +1099,9 @@
             "id": "q2",
             "prompt": "2. Last November Sana ______ responsibility for welcoming thirty parents to our science fair.",
             "opts": [
-              "took",
               "has taken",
-              "taking"
+              "taking",
+              "took"
             ],
             "ans": "took",
             "category": "tense",
@@ -1111,9 +1111,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest opening to ask the interview panel about next steps:",
             "opts": [
+              "Before we wrap up, clarify my one doubt about the mentorship schedule.",
               "Before we wrap up, may I ask one question about the mentorship schedule?",
-              "Before we wrap up, I want to ask one doubt about the mentorship schedule.",
-              "Before we wrap up, clarify my one doubt about the mentorship schedule."
+              "Before we wrap up, I want to ask one doubt about the mentorship schedule."
             ],
             "ans": "Before we wrap up, may I ask one question about the mentorship schedule?",
             "category": "connector",
@@ -1123,9 +1123,9 @@
             "id": "q4",
             "prompt": "4. Which sentence accurately describes an ongoing duration of two terms?",
             "opts": [
+              "I working in the computer lab for two terms.",
               "I am working in the computer lab since two terms.",
-              "I have worked in the computer lab for two terms.",
-              "I working in the computer lab for two terms."
+              "I have worked in the computer lab for two terms."
             ],
             "ans": "I have worked in the computer lab for two terms.",
             "category": "error_spot",
@@ -1135,8 +1135,8 @@
             "id": "q5",
             "prompt": "5. Which closing line sounds genuinely poised and natural in a modern interview?",
             "opts": [
-              "Thank you for giving me this golden chance today.",
               "Thank you for the opportunity to speak with you today.",
+              "Thank you for giving me this golden chance today.",
               "Actually I am very much thankful for this golden chance."
             ],
             "ans": "Thank you for the opportunity to speak with you today.",
@@ -1146,7 +1146,7 @@
         ],
         "writingPrompt": "Write a polished 75–120 word mock-interview summary combining your self-introduction, how long you have participated in a school role, one Situation-Action-Result accomplishment, and a poised closing thank-you.",
         "writingPlaceholder": "Example: Good morning! My name is Bilal, and I am from Multan. I have worked as a student helper in our science lab for two terms...",
-        "writingSample": "Good morning! My name is Bilal, and I am from Multan. I have a strong interest in renewable energy, and I have worked as a student helper in our school science lab for two terms. One of my key strengths is staying adaptable under pressure. For instance, last month a sudden power cut stopped our projector right before an exhibition demo; I took responsibility for presenting our battery-powered prototype directly to visitors, and as a result our team made the shortlist for the regional showcase. I am eager to learn from your mentors so this fellowship can help me grow toward my engineering aspiration. Thank you for the opportunity to speak with you today.",
+        "writingSample": "Good morning! My name is Bilal, and I am from Multan. I have worked as a student helper in our school science lab for two terms. One of my key strengths is staying adaptable under pressure. Last month, when a sudden power cut stopped our projector before a demo, I took responsibility for presenting our battery-powered prototype directly to visitors; that proud accomplishment helped our team make the regional shortlist. I am eager to learn from your mentors so this fellowship supports my engineering aspiration. Thank you for the opportunity to speak with you today.",
         "rubricKeywords": [
           "worked",
           "adaptable",

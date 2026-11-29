@@ -1,6 +1,6 @@
 {
   "id": "u4",
-  "orderIndex": 4,
+  "orderIndex": 11,
   "stage": "intermediate",
   "title": "Telling Stories About Heritage & Places",
   "focusSkills": "Speaking, Storytelling & Descriptive Writing",
@@ -48,6 +48,36 @@
       "ipa": "/mæɡˈnɪf.ɪ.sənt/",
       "urdu": "شاندار",
       "ex": "We saw a magnificent view of Badshahi Mosque from the terrace."
+    },
+    {
+      "word": "artisan",
+      "ipa": "/ˌɑː.tɪˈzæn/",
+      "urdu": "کاریگر / ہنرمند",
+      "ex": "Skilled Mughal artisans carved delicate geometric patterns into red sandstone."
+    },
+    {
+      "word": "monument",
+      "ipa": "/ˈmɒn.jʊ.mənt/",
+      "urdu": "تاریخی یادگار",
+      "ex": "Taxila and Rohtas Fort remain proud monuments that connect students with history."
+    },
+    {
+      "word": "restore",
+      "ipa": "/rɪˈstɔːr/",
+      "urdu": "بحال کرنا",
+      "ex": "Conservation experts worked carefully to restore the painted tiles on the Picture Wall."
+    },
+    {
+      "word": "guided tour",
+      "ipa": "/ˌɡaɪ.dɪd ˈtʊər/",
+      "urdu": "رہنمائی کے ساتھ سیر",
+      "ex": "During our guided tour of Lahore Fort, we gathered near Alamgiri Gate."
+    },
+    {
+      "word": "date back to",
+      "ipa": "/deɪt bæk tuː/",
+      "urdu": "قدیم دور سے تعلق رکھنا",
+      "ex": "The carved marble pavilion and archway date back to the seventeenth century."
     }
   ],
   "requiresCheckpoint": true,
@@ -205,9 +235,9 @@
             "id": "q2",
             "prompt": "2. Choose the sentence with proper article use before a singular noun:",
             "opts": [
-              "Lahore Fort is old building.",
               "Lahore Fort is an old building.",
-              "Lahore Fort is the old building."
+              "Lahore Fort is the old building.",
+              "Lahore Fort is old building."
             ],
             "ans": "Lahore Fort is an old building.",
             "category": "structure",
@@ -218,8 +248,8 @@
             "prompt": "3. Which connector smoothly adds a new detail about the place?",
             "opts": [
               "Also, the courtyard was beautiful.",
-              "But the courtyard was beautiful.",
-              "And the courtyard was beautiful."
+              "And the courtyard was beautiful.",
+              "But the courtyard was beautiful."
             ],
             "ans": "Also, the courtyard was beautiful.",
             "category": "connector",
@@ -229,9 +259,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common preposition slip?",
             "opts": [
+              "The fort is magnificent about its history.",
               "The fort is very much magnificent.",
-              "The fort is truly magnificent.",
-              "The fort is magnificent about its history."
+              "The fort is truly magnificent."
             ],
             "ans": "The fort is truly magnificent.",
             "category": "error_spot",
@@ -242,8 +272,8 @@
             "prompt": "5. Which version correctly expresses the idea without the common phrasing slip \"Lahore Fort is old building\"?",
             "opts": [
               "Lahore Fort is old building.",
-              "Lahore Fort is an old building.",
-              "Lahore Fort is old building, it is famous."
+              "Lahore Fort is old building, it is famous.",
+              "Lahore Fort is an old building."
             ],
             "ans": "Lahore Fort is an old building.",
             "category": "error_spot",
@@ -252,7 +282,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a memorable visit to a historic place, using past-tense verbs and at least two of the key stress words (heritage, architectural, magnificent).",
         "writingPlaceholder": "Example: Last weekend I visited the Lahore Fort ...",
-        "writingSample": "Last weekend I visited the Lahore Fort and felt the HER-i-tage in every stone. The courtyard was mag-NIF-i-cent, and the ar-chi-TEC-tural arches glittered in the afternoon sun. I read an old inscription that told the story of the fort’s founding and left feeling deeply connected to our history.",
+        "writingSample": "Last weekend our class visited Lahore Fort and admired Pakistan’s rich cultural heritage up close. The main courtyard looked truly magnificent, and the Mughal architectural arches glowed warmly in the afternoon sun. I studied a carved marble inscription that told a vivid story of past artisans and royal builders. Every architectural detail helped me feel deeply proud of our shared history.",
         "rubricKeywords": [
           "heritag",
           "architectur",
@@ -410,8 +440,8 @@
             "prompt": "1. Which sentence keeps the past tense consistently?",
             "opts": [
               "We entered the courtyard and see the inscription.",
-              "We entered the courtyard and saw the inscription.",
-              "We enter the courtyard and saw the inscription."
+              "We enter the courtyard and saw the inscription.",
+              "We entered the courtyard and saw the inscription."
             ],
             "ans": "We entered the courtyard and saw the inscription.",
             "category": "tense",
@@ -421,9 +451,9 @@
             "id": "q2",
             "prompt": "2. Choose the sentence with the correct article before a specific landmark:",
             "opts": [
-              "We admired a Lahore Fort during sunset.",
               "We admired the Lahore Fort during sunset.",
-              "We admired Lahore Fort during sunset."
+              "We admired Lahore Fort during sunset.",
+              "We admired a Lahore Fort during sunset."
             ],
             "ans": "We admired the Lahore Fort during sunset.",
             "category": "structure",
@@ -434,8 +464,8 @@
             "prompt": "3. Which connector smoothly adds a new detail to a story?",
             "opts": [
               "Also, we saw the gate.",
-              "But we saw the gate.",
-              "Building on that, we saw the gate."
+              "Building on that, we saw the gate.",
+              "But we saw the gate."
             ],
             "ans": "Building on that, we saw the gate.",
             "category": "connector",
@@ -446,8 +476,8 @@
             "prompt": "4. Which sentence avoids the article slip \"We reached to the fort early\"?",
             "opts": [
               "We reached the fort early.",
-              "We reached to the fort early.",
-              "We reached at the fort early."
+              "We reached at the fort early.",
+              "We reached to the fort early."
             ],
             "ans": "We reached the fort early.",
             "category": "error_spot",
@@ -457,9 +487,9 @@
             "id": "q5",
             "prompt": "5. Which sentence corrects the verb-form slip \"Last winter we go and see Sheesh Mahal\"?",
             "opts": [
-              "Last winter we go and see Sheesh Mahal.",
+              "Last winter we gone and seen Sheesh Mahal.",
               "Last winter we went and saw Sheesh Mahal.",
-              "Last winter we gone and seen Sheesh Mahal."
+              "Last winter we go and see Sheesh Mahal."
             ],
             "ans": "Last winter we went and saw Sheesh Mahal.",
             "category": "error_spot",
@@ -626,8 +656,8 @@
             "prompt": "1. Which sentence correctly uses past passive to describe a structure?",
             "opts": [
               "The tower was built in 1590 and still stands.",
-              "The tower built in 1590 and still stands.",
-              "The tower was building in 1590 and still stands."
+              "The tower was building in 1590 and still stands.",
+              "The tower built in 1590 and still stands."
             ],
             "ans": "The tower was built in 1590 and still stands.",
             "category": "structure",
@@ -637,8 +667,8 @@
             "id": "q2",
             "prompt": "2. Choose the correct plural passive form for the arches:",
             "opts": [
-              "The arches were carved by artisans.",
               "The arches was carved by artisans.",
+              "The arches were carved by artisans.",
               "The arches are carved by artisans."
             ],
             "ans": "The arches were carved by artisans.",
@@ -649,9 +679,9 @@
             "id": "q3",
             "prompt": "3. Which connector smoothly adds a new detail about preservation?",
             "opts": [
-              "Moreover, the walls were preserved.",
               "But, the walls were preserved.",
-              "Because, the walls were preserved."
+              "Because, the walls were preserved.",
+              "Moreover, the walls were preserved."
             ],
             "ans": "Moreover, the walls were preserved.",
             "category": "connector",
@@ -661,9 +691,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common slip \"The gate was build in 1673\"?",
             "opts": [
-              "The gate was built in 1673.",
+              "The gate built in 1673.",
               "The gate was build in 1673.",
-              "The gate built in 1673."
+              "The gate was built in 1673."
             ],
             "ans": "The gate was built in 1673.",
             "category": "error_spot",
@@ -673,8 +703,8 @@
             "id": "q5",
             "prompt": "5. Which version correctly forms the passive for \"The fort constructed by artisans\"?",
             "opts": [
-              "The fort was constructed by artisans.",
               "The fort constructed by artisans.",
+              "The fort was constructed by artisans.",
               "The fort was constructing by artisans."
             ],
             "ans": "The fort was constructed by artisans.",
@@ -684,7 +714,7 @@
         ],
         "writingPrompt": "Write a 45–90 word paragraph describing a historic place you visited, using past-tense verbs and at least two passive-voice sentences.",
         "writingPlaceholder": "Example: I visited the old library where the marble columns were built in the 1800s and the original books were preserved carefully...",
-        "writingSample": "I explored the ancient courtyard of Rohtas Fort last summer. The massive gate was built in 1673, and its intricate stone carvings were preserved by the heritage team. The inscription on the wall was carved by master calligraphers, and the surrounding arches were restored in 2020. Walking through, I felt the echo of centuries past.",
+        "writingSample": "Last summer I visited Rohtas Fort near Rawalpindi to describe its vivid architectural details in past tense and passive voice. The massive stone gate was built in the sixteenth century, and intricate inscriptions were carved by skilled artisans. Today, this proud heritage monument is carefully preserved so visiting students can admire how strong limestone walls were constructed without modern machinery.",
         "rubricKeywords": [
           "past",
           "passiv",
@@ -842,8 +872,8 @@
             "prompt": "1. Choose the polite way to ask a visitor where they would like to start the tour:",
             "opts": [
               "Where do you want to start?",
-              "Could you tell me where you would like to start the tour?",
-              "Start now."
+              "Start now.",
+              "Could you tell me where you would like to start the tour?"
             ],
             "ans": "Could you tell me where you would like to start the tour?",
             "category": "structure",
@@ -853,9 +883,9 @@
             "id": "q2",
             "prompt": "2. Which verb correctly completes the sentence in past tense? \"Yesterday we ___ the courtyard and listened to the guide.\"",
             "opts": [
-              "explored",
+              "explores",
               "exploring",
-              "explores"
+              "explored"
             ],
             "ans": "explored",
             "category": "tense",
@@ -877,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common preposition slip?",
             "opts": [
-              "We will enter into the courtyard soon.",
+              "We will entering into the courtyard soon.",
               "We will enter the courtyard soon.",
-              "We will entering into the courtyard soon."
+              "We will enter into the courtyard soon."
             ],
             "ans": "We will enter the courtyard soon.",
             "category": "error_spot",
@@ -889,9 +919,9 @@
             "id": "q5",
             "prompt": "5. Which version correctly uses the verb \"comprise\"?",
             "opts": [
-              "The wall comprises of many arches.",
               "The wall comprises many arches.",
-              "The wall comprises many arches of marble."
+              "The wall comprises many arches of marble.",
+              "The wall comprises of many arches."
             ],
             "ans": "The wall comprises many arches.",
             "category": "error_spot",
@@ -1057,9 +1087,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses simple past for a completed visit?",
             "opts": [
-              "I have visited the fort yesterday.",
+              "I was visiting the fort yesterday.",
               "I visited the fort yesterday.",
-              "I was visiting the fort yesterday."
+              "I have visited the fort yesterday."
             ],
             "ans": "I visited the fort yesterday.",
             "category": "tense",
@@ -1081,8 +1111,8 @@
             "id": "q3",
             "prompt": "3. Which connector best adds a new detail about the fort?",
             "opts": [
-              "Also, the arches were beautiful.",
               "But the arches were beautiful.",
+              "Also, the arches were beautiful.",
               "So the arches were beautiful."
             ],
             "ans": "Also, the arches were beautiful.",
@@ -1093,9 +1123,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common plural-noun slip?",
             "opts": [
+              "I explored one of the oldest fort’s in the city.",
               "I explored one of the oldest fort in the city.",
-              "I explored one of the oldest forts in the city.",
-              "I explored one of the oldest fort’s in the city."
+              "I explored one of the oldest forts in the city."
             ],
             "ans": "I explored one of the oldest forts in the city.",
             "category": "error_spot",
@@ -1105,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly uses the past-time phrase?",
             "opts": [
-              "The inscription was carved four hundred years back.",
               "The inscription was carved four hundred years ago.",
-              "The inscription was carved four hundred years agoed."
+              "The inscription was carved four hundred years agoed.",
+              "The inscription was carved four hundred years back."
             ],
             "ans": "The inscription was carved four hundred years ago.",
             "category": "error_spot",

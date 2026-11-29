@@ -223,9 +223,9 @@
             "id": "q1",
             "prompt": "1. ______ new students need to bring a notebook to the reading club?",
             "opts": [
-              "Do",
               "Does",
-              "Is"
+              "Is",
+              "Do"
             ],
             "ans": "Do",
             "category": "structure",
@@ -235,8 +235,8 @@
             "id": "q2",
             "prompt": "2. How ______ I register for the weekend robotics workshop?",
             "opts": [
-              "can",
               "am",
+              "can",
               "has"
             ],
             "ans": "can",
@@ -248,8 +248,8 @@
             "prompt": "3. Choose the best question joining two club details cleanly:",
             "opts": [
               "Where does the club meet, and when does it finish?",
-              "Where does the club meet, because when does it finish?",
-              "Where does the club meet, although when does it finish?"
+              "Where does the club meet, although when does it finish?",
+              "Where does the club meet, because when does it finish?"
             ],
             "ans": "Where does the club meet, and when does it finish?",
             "category": "connector",
@@ -271,8 +271,8 @@
             "id": "q5",
             "prompt": "5. Which question uses \"does\" accurately to ask about assembly time?",
             "opts": [
-              "When the assembly starts?",
               "When does the assembly start?",
+              "When the assembly starts?",
               "When does the assembly starts?"
             ],
             "ans": "When does the assembly start?",
@@ -439,9 +439,9 @@
             "id": "q1",
             "prompt": "1. The reading room is adjacent ______ the main staircase.",
             "opts": [
-              "to",
               "of",
-              "from"
+              "from",
+              "to"
             ],
             "ans": "to",
             "category": "structure",
@@ -452,8 +452,8 @@
             "prompt": "2. Which word means \"directly across from\" when describing campus rooms?",
             "opts": [
               "opposite",
-              "punctual",
-              "generous"
+              "generous",
+              "punctual"
             ],
             "ans": "opposite",
             "category": "structure",
@@ -667,9 +667,9 @@
             "id": "q2",
             "prompt": "2. Last week our class ______ twenty new science encyclopedias from the reading room.",
             "opts": [
+              "borrowing",
               "borrowed",
-              "borrow",
-              "borrowing"
+              "borrow"
             ],
             "ans": "borrowed",
             "category": "tense",
@@ -679,8 +679,8 @@
             "id": "q3",
             "prompt": "3. Choose the best linking phrase to confirm an instruction politely:",
             "opts": [
-              "Just to double-check, should I submit this form before two o'clock?",
               "However double-check, should I submit this form before two o'clock?",
+              "Just to double-check, should I submit this form before two o'clock?",
               "Because double-check, should I submit this form before two o'clock?"
             ],
             "ans": "Just to double-check, should I submit this form before two o'clock?",
@@ -692,8 +692,8 @@
             "prompt": "4. Which indirect question uses the right word order?",
             "opts": [
               "Could you tell me where is the library card form?",
-              "Could you tell me where the library card form is?",
-              "Could you tell me where does the library card form is?"
+              "Could you tell me where does the library card form is?",
+              "Could you tell me where the library card form is?"
             ],
             "ans": "Could you tell me where the library card form is?",
             "category": "error_spot",
@@ -703,9 +703,9 @@
             "id": "q5",
             "prompt": "5. Which question asks about library book limits accurately?",
             "opts": [
+              "How much books can I borrow?",
               "How much books can I issue?",
-              "How many books can I borrow?",
-              "How much books can I borrow?"
+              "How many books can I borrow?"
             ],
             "ans": "How many books can I borrow?",
             "category": "error_spot",
@@ -871,9 +871,9 @@
             "id": "q1",
             "prompt": "1. The tall neem tree near the gate serves as an easy ______ for new students.",
             "opts": [
-              "landmark",
               "routine",
-              "mentor"
+              "mentor",
+              "landmark"
             ],
             "ans": "landmark",
             "category": "structure",
@@ -883,9 +883,9 @@
             "id": "q2",
             "prompt": "2. Every Monday morning the office staff ______ fresh club flyers on the noticeboard.",
             "opts": [
-              "pin",
+              "pinning",
               "pinned",
-              "pinning"
+              "pin"
             ],
             "ans": "pin",
             "category": "tense",
@@ -895,9 +895,9 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to close a welcome guide with helpful reassurance:",
             "opts": [
+              "Finally, because you ever lose your way, simply ask any prefect in a blue badge.",
               "Finally, if you ever lose your way, simply ask any prefect in a blue badge.",
-              "Finally, although you ever lose your way, simply ask any prefect in a blue badge.",
-              "Finally, because you ever lose your way, simply ask any prefect in a blue badge."
+              "Finally, although you ever lose your way, simply ask any prefect in a blue badge."
             ],
             "ans": "Finally, if you ever lose your way, simply ask any prefect in a blue badge.",
             "category": "connector",
@@ -907,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which sentence uses the verb \"ask\" accurately?",
             "opts": [
-              "You can ask from the prefect for your room number.",
               "You can ask the prefect for your room number.",
-              "You can asking from the prefect for your room number."
+              "You can asking from the prefect for your room number.",
+              "You can ask from the prefect for your room number."
             ],
             "ans": "You can ask the prefect for your room number.",
             "category": "error_spot",
@@ -919,9 +919,9 @@
             "id": "q5",
             "prompt": "5. Which sentence uses the right preposition for a building floor?",
             "opts": [
-              "The computer lab is in the second floor.",
+              "The computer lab is at inside the second floor.",
               "The computer lab is on the second floor.",
-              "The computer lab is at inside the second floor."
+              "The computer lab is in the second floor."
             ],
             "ans": "The computer lab is on the second floor.",
             "category": "error_spot",
@@ -1100,8 +1100,8 @@
             "prompt": "2. When ______ our school library open each morning?",
             "opts": [
               "does",
-              "do",
-              "is"
+              "is",
+              "do"
             ],
             "ans": "does",
             "category": "tense",
@@ -1111,9 +1111,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest sentence linking a floor number and nearby room:",
             "opts": [
-              "The science lab is on the first floor, adjacent to the main staircase.",
               "The science lab is in the first floor, back side of the main staircase.",
-              "The science lab is at the first floor, adjacent of the main staircase."
+              "The science lab is at the first floor, adjacent of the main staircase.",
+              "The science lab is on the first floor, adjacent to the main staircase."
             ],
             "ans": "The science lab is on the first floor, adjacent to the main staircase.",
             "category": "structure",
@@ -1123,8 +1123,8 @@
             "id": "q4",
             "prompt": "4. Which direct question uses the right English word order?",
             "opts": [
-              "Why you are going to the computer lab?",
               "Why are you going to the computer lab?",
+              "Why you are going to the computer lab?",
               "Why do you are going to the computer lab?"
             ],
             "ans": "Why are you going to the computer lab?",
@@ -1135,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which walking direction uses accurate English phrasing?",
             "opts": [
-              "Walk till the end of the corridor and turn right side.",
+              "Walk until the end of the corridor and take right side.",
               "Walk to the end of the corridor and turn right.",
-              "Walk until the end of the corridor and take right side."
+              "Walk till the end of the corridor and turn right side."
             ],
             "ans": "Walk to the end of the corridor and turn right.",
             "category": "error_spot",

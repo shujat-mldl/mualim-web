@@ -229,9 +229,9 @@
             "id": "q1",
             "prompt": "1. Even opposing panellists found common ______ on investing in community reading spaces.",
             "opts": [
-              "ground",
               "headline",
-              "factor"
+              "factor",
+              "ground"
             ],
             "ans": "ground",
             "category": "structure",
@@ -241,8 +241,8 @@
             "id": "q2",
             "prompt": "2. After listening closely to four speakers, Ayesha ______ their main insights into one coherent proposal.",
             "opts": [
-              "synthesized",
               "synthesize",
+              "synthesized",
               "synthesizing"
             ],
             "ans": "synthesized",
@@ -253,8 +253,8 @@
             "id": "q3",
             "prompt": "3. Choose the strongest bridging phrase to connect two contrasting panellists calmly:",
             "opts": [
-              "Where our two views intersect is our shared commitment to practical student opportunities.",
               "Forget what the previous speaker said because only my view counts.",
+              "Where our two views intersect is our shared commitment to practical student opportunities.",
               "Because our two views intersect, so we disagree on everything."
             ],
             "ans": "Where our two views intersect is our shared commitment to practical student opportunities.",
@@ -265,9 +265,9 @@
             "id": "q4",
             "prompt": "4. Which roundtable turn builds on a previous speaker accurately?",
             "opts": [
-              "I want to add one more thing on what he told about coding.",
               "I would like to build on what he said about coding.",
-              "I would like to build on what he told about coding."
+              "I would like to build on what he told about coding.",
+              "I want to add one more thing on what he told about coding."
             ],
             "ans": "I would like to build on what he said about coding.",
             "category": "error_spot",
@@ -277,9 +277,9 @@
             "id": "q5",
             "prompt": "5. Which sentence expresses a shared objective in crisp English?",
             "opts": [
-              "Both sides are having same goal for students.",
               "Both perspectives share the same underlying goal for students.",
-              "Both perspectives sharing same goal for students."
+              "Both perspectives sharing same goal for students.",
+              "Both sides are having same goal for students."
             ],
             "ans": "Both perspectives share the same underlying goal for students.",
             "category": "error_spot",
@@ -445,8 +445,8 @@
             "id": "q1",
             "prompt": "1. Recognizing subtle ______ prevents policy speakers from falling into simplistic all-or-nothing answers.",
             "opts": [
-              "nuance",
               "corridor",
+              "nuance",
               "headline"
             ],
             "ans": "nuance",
@@ -457,9 +457,9 @@
             "id": "q2",
             "prompt": "2. While digital flashcards ______ quick vocabulary recall, deep reading builds sustained concentration over time.",
             "opts": [
-              "aid",
+              "aiding",
               "aids",
-              "aiding"
+              "aid"
             ],
             "ans": "aid",
             "category": "tense",
@@ -469,9 +469,9 @@
             "id": "q3",
             "prompt": "3. Choose the strongest time-horizon contrast for a nuanced forum speech:",
             "opts": [
+              "Because that holds true in the short term, so over time students need screen-free rest.",
               "While that holds true in the short term, over time students need screen-free rest and print books.",
-              "While that holds true in the short term, but over time students need screen-free rest.",
-              "Because that holds true in the short term, so over time students need screen-free rest."
+              "While that holds true in the short term, but over time students need screen-free rest."
             ],
             "ans": "While that holds true in the short term, over time students need screen-free rest and print books.",
             "category": "connector",
@@ -481,9 +481,9 @@
             "id": "q4",
             "prompt": "4. Which counter-response models diplomatic disagreement effectively?",
             "opts": [
+              "You are completely wrong because everybody knows better.",
               "This point is totally wrong and makes zero sense.",
-              "I see the concern, though the evidence points in a different direction.",
-              "You are completely wrong because everybody knows better."
+              "I see the concern, though the evidence points in a different direction."
             ],
             "ans": "I see the concern, though the evidence points in a different direction.",
             "category": "error_spot",
@@ -493,8 +493,8 @@
             "id": "q5",
             "prompt": "5. Which transition avoids redundant wording?",
             "opts": [
-              "In actual reality, schools benefit from both technology and outdoor play.",
               "In practice, schools benefit from both technology and outdoor play.",
+              "In actual reality, schools benefit from both technology and outdoor play.",
               "In actual real reality, schools benefit from both technology and outdoor play."
             ],
             "ans": "In practice, schools benefit from both technology and outdoor play.",
@@ -661,9 +661,9 @@
             "id": "q1",
             "prompt": "1. To ______ a lively student panel well, invite quieter voices and summarize transitions clearly.",
             "opts": [
-              "moderate",
+              "convert",
               "fluctuate",
-              "convert"
+              "moderate"
             ],
             "ans": "moderate",
             "category": "structure",
@@ -673,9 +673,9 @@
             "id": "q2",
             "prompt": "2. Months of daily speaking practice build real poise for ______ audience Q&A.",
             "opts": [
+              "sensational",
               "spontaneous",
-              "adjacent",
-              "sensational"
+              "adjacent"
             ],
             "ans": "spontaneous",
             "category": "structure",
@@ -685,9 +685,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest moderator transition linking one speaker’s point to the next panellist:",
             "opts": [
-              "Building on that perspective, let us hear how rural campuses approach the same challenge.",
               "Stop now, next person speak quickly about something else.",
-              "Although that perspective, let us hear how rural campuses approach it."
+              "Although that perspective, let us hear how rural campuses approach it.",
+              "Building on that perspective, let us hear how rural campuses approach the same challenge."
             ],
             "ans": "Building on that perspective, let us hear how rural campuses approach the same challenge.",
             "category": "connector",
@@ -697,9 +697,9 @@
             "id": "q4",
             "prompt": "4. Which moderator question avoids a doubled preposition?",
             "opts": [
-              "Please give your views regarding about water resilience.",
+              "Could you share your perspective regarding about water resilience?",
               "Could you share your perspective on water resilience?",
-              "Could you share your perspective regarding about water resilience?"
+              "Please give your views regarding about water resilience."
             ],
             "ans": "Could you share your perspective on water resilience?",
             "category": "error_spot",
@@ -709,9 +709,9 @@
             "id": "q5",
             "prompt": "5. Which time-keeping cue sounds diplomatic and authoritative on stage?",
             "opts": [
-              "We are running short of time, so finish fast!",
               "Mindful of our time, could you share one closing takeaway?",
-              "Hurry up and stop speaking fast because time finished!"
+              "Hurry up and stop speaking fast because time finished!",
+              "We are running short of time, so finish fast!"
             ],
             "ans": "Mindful of our time, could you share one closing takeaway?",
             "category": "error_spot",
@@ -877,8 +877,8 @@
             "id": "q1",
             "prompt": "1. A ______ closing communique ties diverse panel viewpoints into one clear, logical policy message.",
             "opts": [
-              "coherent",
               "misleading",
+              "coherent",
               "fluctuating"
             ],
             "ans": "coherent",
@@ -889,9 +889,9 @@
             "id": "q2",
             "prompt": "2. Not only ______ weekly speaking circles boost fluency, but they also strengthen teamwork across classes.",
             "opts": [
-              "do",
               "does",
-              "are"
+              "are",
+              "do"
             ],
             "ans": "do",
             "category": "tense",
@@ -901,9 +901,9 @@
             "id": "q3",
             "prompt": "3. Choose the strongest closing sentence summarizing a realistic summit policy takeaway:",
             "opts": [
-              "Our primary takeaway is that pairing modest solar upgrades with student stewardship delivers long-term resilience.",
+              "Because we talked all day, so we wrote a takeaway.",
               "In actual reality, everybody must have to fix everything right now.",
-              "Because we talked all day, so we wrote a takeaway."
+              "Our primary takeaway is that pairing modest solar upgrades with student stewardship delivers long-term resilience."
             ],
             "ans": "Our primary takeaway is that pairing modest solar upgrades with student stewardship delivers long-term resilience.",
             "category": "connector",
@@ -925,9 +925,9 @@
             "id": "q5",
             "prompt": "5. Which sentence uses the verb \"agree\" accurately?",
             "opts": [
-              "All panellists were agreed on this long-term takeaway.",
               "All panellists agreed on this long-term takeaway.",
-              "All panellists are agreed on this long-term takeaway yesterday."
+              "All panellists are agreed on this long-term takeaway yesterday.",
+              "All panellists were agreed on this long-term takeaway."
             ],
             "ans": "All panellists agreed on this long-term takeaway.",
             "category": "error_spot",
@@ -1093,9 +1093,9 @@
             "id": "q1",
             "prompt": "1. Which sentence uses \"Not only\" inversion and active \"agreed\" accurately?",
             "opts": [
+              "Not only does daily speaking builds fluency, but it also strengthens poise; all panellists were agreed.",
               "Not only does daily speaking build fluency, but it also strengthens poise; all panellists agreed.",
-              "Not only daily speaking builds fluency, but also strengthens poise; all panellists were agreed.",
-              "Not only does daily speaking builds fluency, but it also strengthens poise; all panellists were agreed."
+              "Not only daily speaking builds fluency, but also strengthens poise; all panellists were agreed."
             ],
             "ans": "Not only does daily speaking build fluency, but it also strengthens poise; all panellists agreed.",
             "category": "structure",
@@ -1106,8 +1106,8 @@
             "prompt": "2. Over the past twenty units, our cohort ______ from hesitant sentences to poised panel moderation.",
             "opts": [
               "has progressed",
-              "progressed since",
-              "is progressing since"
+              "is progressing since",
+              "progressed since"
             ],
             "ans": "has progressed",
             "category": "tense",
@@ -1117,9 +1117,9 @@
             "id": "q3",
             "prompt": "3. Choose the most graceful moderator line combining diplomatic phrasing and clear synthesis:",
             "opts": [
-              "Mindful of our time, let us synthesize our common ground into one coherent long-term takeaway.",
+              "In actual reality your point is totally wrong, so stop now.",
               "Finish fast regarding about time so we can leave.",
-              "In actual reality your point is totally wrong, so stop now."
+              "Mindful of our time, let us synthesize our common ground into one coherent long-term takeaway."
             ],
             "ans": "Mindful of our time, let us synthesize our common ground into one coherent long-term takeaway.",
             "category": "connector",
@@ -1129,9 +1129,9 @@
             "id": "q4",
             "prompt": "4. Which capstone sentence uses \"Despite\" accurately?",
             "opts": [
+              "Despite that we faced early speaking nerves, our cohort succeeded.",
               "Despite of facing early speaking nerves, our cohort succeeded.",
-              "Despite facing early speaking nerves, our cohort succeeded.",
-              "Despite that we faced early speaking nerves, our cohort succeeded."
+              "Despite facing early speaking nerves, our cohort succeeded."
             ],
             "ans": "Despite facing early speaking nerves, our cohort succeeded.",
             "category": "error_spot",
@@ -1152,7 +1152,7 @@
         ],
         "writingPrompt": "Write a crowning 90–120 word Mualim Capstone Fluency Showcase reflection synthesizing your growth from hesitant beginnings to independent fluency, using \"Despite + -ing\", clean inversion or diplomatic nuance, and \"I look forward to + -ing\".",
         "writingPlaceholder": "Example: Despite facing early hesitation when recording my very first speaking warm-up, steady daily practice across twenty units transformed my voice...",
-        "writingSample": "Despite facing real hesitation when I recorded my first speaking warm-up, steady daily practice across twenty units transformed how I communicate. Early on I worried about memorizing scripts; in practice, learning to listen with empathy, recognize nuance, and respond spontaneously unlocked genuine poise. Not only can I now interpret data objectively and pitch community ventures clearly, but I can also moderate multi-speaker panels and synthesize common ground toward coherent consensus. Every conversation — from classrooms in Lahore to summits in Karachi — has shown that diplomatic English turns good ideas into lasting impact. My final takeaway is simple: consistent courage builds fluency, and I look forward to using English confidently in every opportunity ahead.",
+        "writingSample": "Despite facing real hesitation during my very first speaking warm-up, steady daily practice across twenty units transformed how I communicate. Early on I worried about memorizing scripts; in practice, empathetic listening, recognizing nuance, and responding spontaneously unlocked genuine poise. Not only can I interpret data objectively and pitch community ventures clearly, but I can also moderate panels and synthesize common ground toward coherent consensus. Every conversation has shown that diplomatic English turns good ideas into lasting impact. My final takeaway is simple: consistent courage builds fluency, and I look forward to using English confidently ahead.",
         "rubricKeywords": [
           "despite",
           "synthesize",

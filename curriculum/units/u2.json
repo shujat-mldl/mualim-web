@@ -1,6 +1,6 @@
 {
   "id": "u2",
-  "orderIndex": 2,
+  "orderIndex": 6,
   "stage": "developing",
   "title": "Smart Digital Communication",
   "focusSkills": "Speaking, Reading & Critical Thinking",
@@ -29,6 +29,54 @@
       "ipa": "/ˈkred.ə.bəl/",
       "urdu": "قابلِ اعتماد",
       "ex": "Check whether the website is a credible educational source."
+    },
+    {
+      "word": "rumour",
+      "ipa": "/ˈruː.mər/",
+      "urdu": "افواہ",
+      "ex": "Never forward a holiday rumour in your study group without checking official school notices."
+    },
+    {
+      "word": "official",
+      "ipa": "/əˈfɪʃ.əl/",
+      "urdu": "سرکاری / باضابطہ",
+      "ex": "Always confirm exam changes on the school’s official portal before messaging classmates."
+    },
+    {
+      "word": "responsible",
+      "ipa": "/rɪˈspɒn.sə.bəl/",
+      "urdu": "ذمہ دار",
+      "ex": "Responsible digital citizens double-check links and avoid rude replies online."
+    },
+    {
+      "word": "trustworthy",
+      "ipa": "/ˈtrʌstˌwɜː.ði/",
+      "urdu": "قابلِ اعتبار",
+      "ex": "Educational portals and verified city bulletins are trustworthy sources of information."
+    },
+    {
+      "word": "disagree politely",
+      "ipa": "/ˌdɪs.əˈɡriː pəˈlaɪt.li/",
+      "urdu": "شائستگی سے اختلاف کرنا",
+      "ex": "In our Islamabad media club, students learn to disagree politely using clear reasons."
+    },
+    {
+      "word": "check the source",
+      "ipa": "/tʃek ðə sɔːs/",
+      "urdu": "ذریعے کی تصدیق کرنا",
+      "ex": "Before forwarding any monsoon alert, take thirty seconds to check the source."
+    },
+    {
+      "word": "in my view",
+      "ipa": "/ɪn maɪ vjuː/",
+      "urdu": "میری نظر میں",
+      "ex": "In my view, sharing verified facts keeps every class chat calm and helpful."
+    },
+    {
+      "word": "on the other hand",
+      "ipa": "/ɒn ði ˈʌð.ər hænd/",
+      "urdu": "دوسری جانب",
+      "ex": "Fast chats save time; on the other hand, rushing often spreads misleading alerts."
     }
   ],
   "requiresCheckpoint": false,
@@ -175,8 +223,8 @@
             "prompt": "1. Which phrase correctly starts a polite opinion?",
             "opts": [
               "According to me",
-              "In my view",
-              "My opinion is"
+              "My opinion is",
+              "In my view"
             ],
             "ans": "In my view",
             "category": "structure",
@@ -186,9 +234,9 @@
             "id": "q2",
             "prompt": "2. Choose the correct verb form for the singular noun \"news\":",
             "opts": [
-              "news are",
               "news is",
-              "news were"
+              "news were",
+              "news are"
             ],
             "ans": "news is",
             "category": "error_spot",
@@ -198,9 +246,9 @@
             "id": "q3",
             "prompt": "3. Which connector best links a second reason?",
             "opts": [
-              "Also",
+              "Moreover",
               "Second",
-              "Moreover"
+              "Also"
             ],
             "ans": "Second",
             "category": "connector",
@@ -210,9 +258,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common phrasing slip \"According to me\"?",
             "opts": [
-              "According to me, the claim is false.",
+              "My view says the claim is false.",
               "In my opinion, the claim is false.",
-              "My view says the claim is false."
+              "According to me, the claim is false."
             ],
             "ans": "In my opinion, the claim is false.",
             "category": "error_spot",
@@ -223,8 +271,8 @@
             "prompt": "5. Which version corrects the subject-verb error in \"This news are fake\"?",
             "opts": [
               "This news are fake",
-              "This news is fake",
-              "These news is fake"
+              "These news is fake",
+              "This news is fake"
             ],
             "ans": "This news is fake",
             "category": "error_spot",
@@ -390,9 +438,9 @@
             "id": "q1",
             "prompt": "1. Which phrase best acknowledges a partner’s idea before disagreeing?",
             "opts": [
-              "I disagree completely",
+              "Stop talking",
               "I see your point",
-              "Stop talking"
+              "I disagree completely"
             ],
             "ans": "I see your point",
             "category": "structure",
@@ -403,8 +451,8 @@
             "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"Yesterday we ______ the article’s source before the meeting.\"",
             "opts": [
               "verify",
-              "verified",
-              "verifying"
+              "verifying",
+              "verified"
             ],
             "ans": "verified",
             "category": "tense",
@@ -414,9 +462,9 @@
             "id": "q3",
             "prompt": "3. Which connector introduces a respectful counter-argument?",
             "opts": [
-              "but",
               "however",
-              "and"
+              "and",
+              "but"
             ],
             "ans": "however",
             "category": "connector",
@@ -426,9 +474,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common phrasing slip \"I am agree with you\"?",
             "opts": [
-              "I am agree with you",
               "I agree with you",
-              "I am agreeing with you"
+              "I am agreeing with you",
+              "I am agree with you"
             ],
             "ans": "I agree with you",
             "category": "error_spot",
@@ -439,8 +487,8 @@
             "prompt": "5. Which sentence correctly uses the uncountable noun for the common phrasing slip about \"many informations online\"?",
             "opts": [
               "many informations online",
-              "a lot of information online",
-              "many information online"
+              "many information online",
+              "a lot of information online"
             ],
             "ans": "a lot of information online",
             "category": "error_spot",
@@ -449,7 +497,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing a news article you discussed in the club, state your opinion, and give two simple reasons supporting it.",
         "writingPlaceholder": "Example: In our media club we read an article about climate change. I think the data is unreliable because...",
-        "writingSample": "In our Media Literacy Club we examined an online article about a new technology. I believe the piece is not credible because the author provides no verifiable sources and the statistics seem exaggerated. While the headline is catchy, I think we should verify the facts before sharing it with others.",
+        "writingSample": "In our Islamabad Media Literacy Club, we reviewed an online article claiming a new battery charges phones in two seconds. Although I agree the headline sounds exciting, I politely disagree that the post is credible because it cites zero independent sources. Good digital etiquette means offering a calm counter-reason and encouraging classmates to verify surprising claims before sharing them.",
         "rubricKeywords": [
           "agree",
           "disagree",
@@ -606,8 +654,8 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses a polite modal for a request?",
             "opts": [
-              "Send me the notice now.",
               "Could you forward the notice, please?",
+              "Send me the notice now.",
               "Send the notice!"
             ],
             "ans": "Could you forward the notice, please?",
@@ -618,8 +666,8 @@
             "id": "q2",
             "prompt": "2. Choose the past simple form to describe what you did earlier today.",
             "opts": [
-              "verify",
               "verified",
+              "verify",
               "verifying"
             ],
             "ans": "verified",
@@ -630,9 +678,9 @@
             "id": "q3",
             "prompt": "3. Which connector best links your opinion to supporting reasons?",
             "opts": [
-              "because",
               "but",
-              "however"
+              "however",
+              "because"
             ],
             "ans": "because",
             "category": "connector",
@@ -642,9 +690,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common \"return back\" slip?",
             "opts": [
+              "Please return the message after you read it.",
               "Please return back the message after you read it.",
-              "Please forward the message after you read it.",
-              "Please return the message after you read it."
+              "Please forward the message after you read it."
             ],
             "ans": "Please forward the message after you read it.",
             "category": "error_spot",
@@ -665,7 +713,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how you checked a forwarded alert about the exam, what you found, and your polite opinion with two reasons.",
         "writingPlaceholder": "Example: I saw a message about the exam being delayed. I opened the school website and the weather department’s page...",
-        "writingSample": "I saw a forwarded alert saying the morning exam would be moved because of the monsoon. I opened the school’s official portal and the national weather service; both confirmed the exam remains at 9 am and forecast only light drizzle. Therefore, I think we should keep the schedule because the school has already announced it and the weather is not severe. I asked my friends to forward the official notice so everyone stays informed.",
+        "writingSample": "Yesterday a forwarded rumour in our Lahore class chat claimed morning exams were cancelled due to monsoon rain. Before replying, I visited our school’s official portal to verify the real fact: classes remained on schedule with only light drizzle expected. In my polite opinion, checking official updates prevents panic and keeps classmates focused. I shared the verified link calmly so everyone stayed informed.",
         "rubricKeywords": [
           "verify",
           "official",
@@ -822,9 +870,9 @@
             "id": "q1",
             "prompt": "1. Choose the sentence that correctly uses a polite request for advice:",
             "opts": [
+              "Give me advice the article.",
               "Give me an advice on the article.",
-              "Could you give me advice on the article?",
-              "Give me advice the article."
+              "Could you give me advice on the article?"
             ],
             "ans": "Could you give me advice on the article?",
             "category": "structure",
@@ -834,8 +882,8 @@
             "id": "q2",
             "prompt": "2. Which verb form correctly completes the sentence about past teamwork?",
             "opts": [
-              "verified",
               "verifying",
+              "verified",
               "verify"
             ],
             "ans": "verified",
@@ -846,9 +894,9 @@
             "id": "q3",
             "prompt": "3. Select the best connector to add a second reason:",
             "opts": [
-              "Also,",
+              "Because,",
               "But,",
-              "Because,"
+              "Also,"
             ],
             "ans": "Also,",
             "category": "connector",
@@ -858,9 +906,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common \"advice\" slip?",
             "opts": [
-              "Give me an advice on how to check it.",
               "Give me advice on how to check it.",
-              "Give me an advise on how to check it."
+              "Give me an advise on how to check it.",
+              "Give me an advice on how to check it."
             ],
             "ans": "Give me advice on how to check it.",
             "category": "error_spot",
@@ -881,7 +929,7 @@
         ],
         "writingPrompt": "Write a 40-80 word advisory paragraph that states one digital etiquette rule, gives two reasons why it is important, and ends with a polite suggestion for classmates.",
         "writingPlaceholder": "Example: I think we should always verify news before sharing it. First, it stops false rumors. Second, it builds trust among readers. Could everyone check the source before posting?",
-        "writingSample": "I believe we should verify any news before posting it in our class chat. First, it prevents the spread of false rumors, and second, it makes our group discussions more trustworthy. Could everyone take a moment to check the source and link before sharing?",
+        "writingSample": "One essential rule of digital etiquette is to verify every forwarded alert before posting it in a school study group. First, checking whether a link comes from a credible source prevents false rumours from worrying classmates. Second, following this helpful advice keeps class chats calm and focused on homework. Could everyone pause for ten seconds and add a polite source check before sharing?",
         "rubricKeywords": [
           "verify",
           "advice",
@@ -1038,9 +1086,9 @@
             "id": "q1",
             "prompt": "1. Choose the sentence that correctly uses the vocabulary word \"credible\":",
             "opts": [
-              "The rumor was credible, so we shared it immediately.",
+              "Credible is a nice word for any story.",
               "The article is credible because it cites official sources.",
-              "Credible is a nice word for any story."
+              "The rumor was credible, so we shared it immediately."
             ],
             "ans": "The article is credible because it cites official sources.",
             "category": "structure",
@@ -1075,8 +1123,8 @@
             "prompt": "4. Which sentence avoids the redundant family term?",
             "opts": [
               "My cousin brother sent the link.",
-              "My cousin sent the link.",
-              "My cousin brother of mine sent the link."
+              "My cousin brother of mine sent the link.",
+              "My cousin sent the link."
             ],
             "ans": "My cousin sent the link.",
             "category": "error_spot",
@@ -1086,8 +1134,8 @@
             "id": "q5",
             "prompt": "5. Which wording correctly expresses the advice without redundancy?",
             "opts": [
-              "Do not forward without checking it first time.",
               "Check the source before forwarding.",
+              "Do not forward without checking it first time.",
               "Do not forward without checking it first time now."
             ],
             "ans": "Check the source before forwarding.",
@@ -1097,7 +1145,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph giving your opinion on why fact-checking online news is essential, include two reasons, and show a polite way to disagree with a classmate’s opposite view.",
         "writingPlaceholder": "Example: I think we must verify news before sharing because ... and ... . If someone says ... I would respond ...",
-        "writingSample": "I think we must verify news before sharing because it stops rumors and because it shows respect for our classmates. If a peer argues that speed is more important, I would say, \"I see your point, however checking the source first keeps our information trustworthy.\"",
+        "writingSample": "In my opinion, good digital etiquette requires students to verify online headlines before forwarding them. There are two clear reasons: first, checking credible educational portals stops misleading rumours quickly; second, it shows respect for classmates’ study time. If a peer argues that sharing fast matters more, I would reply in a polite tone: \"I hear your view; however, verifying the source protects everyone.\"",
         "rubricKeywords": [
           "verify",
           "etiquett",

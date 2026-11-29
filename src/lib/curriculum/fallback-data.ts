@@ -213,8 +213,8 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
                 '1. Which phrase politely asks a partner to explain a step again?',
               opts: [
                 'What are you saying?',
-                'Could you clarify that second step?',
                 'Stop talking now.',
+                'Could you clarify that second step?',
               ],
               ans: 'Could you clarify that second step?',
               category: 'structure',
@@ -225,7 +225,7 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
               id: 'q2',
               prompt:
                 '2. Yesterday our lab team ______ well together to finish on time.',
-              opts: ['collaborated', 'collaborating', 'collaborate'],
+              opts: ['collaborating', 'collaborate', 'collaborated'],
               ans: 'collaborated',
               category: 'tense',
               explanation:
@@ -263,9 +263,9 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
               prompt:
                 '5. Which request sounds natural when you missed a teammate’s point?',
               opts: [
-                'Please repeat again your second step.',
                 'Could you repeat your second step, please?',
                 'You repeat again the second step now.',
+                'Please repeat again your second step.',
               ],
               ans: 'Could you repeat your second step, please?',
               category: 'error_spot',
@@ -278,7 +278,7 @@ export const FALLBACK_CURRICULUM_UNITS: CurriculumUnit[] = [
           writingPlaceholder:
             'Example: Last week our group collaborated on a science poster. Ali gathered the facts, and I contributed the diagram...',
           writingSample:
-            'Last week our cohort collaborated on a clean-energy project. My partner explained the main diagram, and I contributed two real examples from Lahore. Whenever someone was unsure, we paused to clarify each step together.',
+            'Last week our school group collaborated on a clean-energy project for the Lahore science exhibition. My partner Ayesha explained the main solar diagram, and I contributed two real measurements from our courtyard test. Whenever a teammate looked unsure, we paused politely to clarify each step together. Listening closely helped our whole team stay calm, organized, and proud of our presentation.',
           rubricKeywords: [
             'collaborat',
             'contribut',

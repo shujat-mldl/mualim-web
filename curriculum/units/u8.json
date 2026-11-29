@@ -1,6 +1,6 @@
 {
   "id": "u8",
-  "orderIndex": 8,
+  "orderIndex": 17,
   "stage": "advanced",
   "title": "Wellbeing, Expressions & Class Debate",
   "focusSkills": "Speaking, Vocabulary & Critical Thinking",
@@ -11,7 +11,74 @@
     "Use everyday English expressions naturally in conversation.",
     "Respond politely to a counter-argument during a structured debate."
   ],
-  "vocab": [],
+  "vocab": [
+    {
+      "word": "wellbeing",
+      "ipa": "/ˌwelˈbiː.ɪŋ/",
+      "urdu": "فلاح و بہبود / تندرستی",
+      "ex": "Healthy sleep and screen limits protect student wellbeing during busy exam weeks."
+    },
+    {
+      "word": "empathetic",
+      "ipa": "/ˌem.pəˈθet.ɪk/",
+      "urdu": "ہمدردانہ",
+      "ex": "An empathetic classmate listens calmly before offering gentle advice."
+    },
+    {
+      "word": "perspective",
+      "ipa": "/pəˈspek.tɪv/",
+      "urdu": "نقطۂ نظر",
+      "ex": "Respecting your opponent’s perspective makes a parliamentary debate far stronger."
+    },
+    {
+      "word": "counterargument",
+      "ipa": "/ˈkaʊn.tərˌɑː.ɡjʊ.mənt/",
+      "urdu": "جوابی دلیل",
+      "ex": "Acknowledge a valid point briefly before delivering a focused counterargument."
+    },
+    {
+      "word": "overwhelmed",
+      "ipa": "/ˌəʊ.vəˈwelmd/",
+      "urdu": "دباؤ کا شکار",
+      "ex": "When a friend feels overwhelmed before speeches, break the task into small steps."
+    },
+    {
+      "word": "reassure",
+      "ipa": "/ˌriː.əˈʃʊər/",
+      "urdu": "تسلی دینا",
+      "ex": "Warm peer feedback helps reassure nervous speakers right before going on stage."
+    },
+    {
+      "word": "nevertheless",
+      "ipa": "/ˌnev.ə.ðəˈles/",
+      "urdu": "اس کے باوجود",
+      "ex": "Digital study apps save time; nevertheless, late-night screens can disrupt rest."
+    },
+    {
+      "word": "consequently",
+      "ipa": "/ˈkɒn.sɪ.kwənt.li/",
+      "urdu": "نتیجتاً",
+      "ex": "Many students cut evening screen time; consequently, their morning focus improved."
+    },
+    {
+      "word": "take a breather",
+      "ipa": "/teɪk ə ˈbriː.ðər/",
+      "urdu": "تھوڑا دم لینا / آرام کرنا",
+      "ex": "Let us take a breather in the shaded courtyard before starting our next revision block."
+    },
+    {
+      "word": "step by step",
+      "ipa": "/step baɪ step/",
+      "urdu": "قدم بہ قدم",
+      "ex": "Tackling tough exam topics step by step replaces stress with steady progress."
+    },
+    {
+      "word": "respectfully disagree",
+      "ipa": "/rɪˈspekt.fəl.i ˌdɪs.əˈɡriː/",
+      "urdu": "ادب سے اختلاف کرنا",
+      "ex": "Strong debaters respectfully disagree with an idea without ever attacking a person."
+    }
+  ],
   "requiresCheckpoint": true,
   "lessons": [
     {
@@ -155,8 +222,8 @@
             "id": "q1",
             "prompt": "1. Which sentence uses a natural calming expression?",
             "opts": [
-              "I need a break now.",
               "Take a breather — let’s stretch for a minute.",
+              "I need a break now.",
               "Stop talking."
             ],
             "ans": "Take a breather — let’s stretch for a minute.",
@@ -167,9 +234,9 @@
             "id": "q2",
             "prompt": "2. Choose the correct verb form to complete: \"We ___ hard for the upcoming exams.\"",
             "opts": [
+              "working",
               "work",
-              "worked",
-              "working"
+              "worked"
             ],
             "ans": "work",
             "category": "tense",
@@ -180,8 +247,8 @@
             "prompt": "3. Which connector best links agreement to a new suggestion?",
             "opts": [
               "However",
-              "Building on that",
-              "Because"
+              "Because",
+              "Building on that"
             ],
             "ans": "Building on that",
             "category": "connector",
@@ -192,8 +259,8 @@
             "prompt": "4. Which sentence avoids the common phrasing slip about stress?",
             "opts": [
               "I am having too much tension before the test.",
-              "I am feeling quite stressed before the test.",
-              "I am having tension a lot before the test."
+              "I am having tension a lot before the test.",
+              "I am feeling quite stressed before the test."
             ],
             "ans": "I am feeling quite stressed before the test.",
             "category": "error_spot",
@@ -203,8 +270,8 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly expresses the natural phrasing for working hard?",
             "opts": [
-              "We must do hard work for the project.",
               "We must work hard for the project.",
+              "We must do hard work for the project.",
               "We must do hard workly for the project."
             ],
             "ans": "We must work hard for the project.",
@@ -383,8 +450,8 @@
             "id": "q2",
             "prompt": "2. Choose the correct soft modal sentence for a suggestion:",
             "opts": [
-              "You must try breathing exercises now",
               "You might try breathing exercises now",
+              "You must try breathing exercises now",
               "You should must try breathing exercises now"
             ],
             "ans": "You might try breathing exercises now",
@@ -395,9 +462,9 @@
             "id": "q3",
             "prompt": "3. Which verb form completes the sentence about past preparation?",
             "opts": [
-              "collaborated",
+              "collaborate",
               "collaborating",
-              "collaborate"
+              "collaborated"
             ],
             "ans": "collaborated",
             "category": "tense",
@@ -407,8 +474,8 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common preposition slip in this everyday phrase?",
             "opts": [
-              "Try not to worry about the debate",
               "Try not to worry the debate",
+              "Try not to worry about the debate",
               "Try not to worry"
             ],
             "ans": "Try not to worry",
@@ -419,8 +486,8 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly uses the recommended phrasing to avoid a double-modal slip?",
             "opts": [
-              "You really ought to sleep early before the debate",
               "You should must sleep early before the debate",
+              "You really ought to sleep early before the debate",
               "You ought must sleep early before the debate"
             ],
             "ans": "You really ought to sleep early before the debate",
@@ -430,7 +497,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing how you helped a classmate feel calmer before a debate, using an empathetic validation and one gentle suggestion.",
         "writingPlaceholder": "Example: My friend was nervous about the debate, so I said ...",
-        "writingSample": "My teammate was worried she would forget her points during the debate. I told her, \"It makes sense that you feel anxious; you might try taking a few deep breaths now.\" Then I suggested she get a good night’s sleep, and she felt much more confident the next day.",
+        "writingSample": "Before our Islamabad oral presentation, my classmate felt anxious about forgetting her key points. Using empathetic language, I paused to validate her worry calmly: \"It makes complete sense to feel nervous before speaking to a large hall.\" Next, I softened my advice with a polite modal and suggested taking a short breather, reviewing three bullet cues, and sleeping early. By morning, she felt calm, reassured, and ready to present.",
         "rubricKeywords": [
           "empath",
           "validate",
@@ -587,9 +654,9 @@
             "id": "q1",
             "prompt": "1. Choose the most polite way to express disagreement in a debate:",
             "opts": [
+              "I don't like that at all",
               "I totally disagree with that",
-              "I respectfully disagree with that",
-              "I don't like that at all"
+              "I respectfully disagree with that"
             ],
             "ans": "I respectfully disagree with that",
             "category": "structure",
@@ -611,8 +678,8 @@
             "id": "q3",
             "prompt": "3. Fill in the blank: \"Even though it helps, ___ still distract students.\"",
             "opts": [
-              "it can",
               "it may",
+              "it can",
               "it will"
             ],
             "ans": "it can",
@@ -623,8 +690,8 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common preposition slip?",
             "opts": [
-              "I am totally disagree with that",
               "I respectfully disagree with that",
+              "I am totally disagree with that",
               "I disagree with that totally"
             ],
             "ans": "I respectfully disagree with that",
@@ -635,9 +702,9 @@
             "id": "q5",
             "prompt": "5. Choose the sentence that correctly fixes the slip \"Even though it helps, still it distracts\":",
             "opts": [
-              "Even though it helps, it can still distract students",
+              "Even though it helps, it still distracts",
               "Even though it helps, still it distracts students",
-              "Even though it helps, it still distracts"
+              "Even though it helps, it can still distract students"
             ],
             "ans": "Even though it helps, it can still distract students",
             "category": "error_spot",
@@ -803,9 +870,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses \"while\" to show contrast?",
             "opts": [
+              "Many students love phones while they love studying.",
               "Many students love phones, while they often stay up late.",
-              "Many students love phones, while they love studying.",
-              "Many students love phones while they love studying."
+              "Many students love phones, while they love studying."
             ],
             "ans": "Many students love phones, while they often stay up late.",
             "category": "structure",
@@ -816,8 +883,8 @@
             "prompt": "2. Choose the correct form for a concession after acknowledging a point:",
             "opts": [
               "Screens cause eye strain, nevertheless they are useful.",
-              "Screens cause eye strain, nevertheless is useful.",
-              "Screens cause eye strain, nevertheless, they are useful."
+              "Screens cause eye strain, nevertheless, they are useful.",
+              "Screens cause eye strain, nevertheless is useful."
             ],
             "ans": "Screens cause eye strain, nevertheless they are useful.",
             "category": "connector",
@@ -840,8 +907,8 @@
             "prompt": "4. Which sentence avoids the common phrasing slip about contrast phrasing?",
             "opts": [
               "On the other side, screens tire eyes.",
-              "On the other hand, screens tire our eyes.",
-              "On the other side screens tire eyes."
+              "On the other side screens tire eyes.",
+              "On the other hand, screens tire our eyes."
             ],
             "ans": "On the other hand, screens tire our eyes.",
             "category": "error_spot",
@@ -862,7 +929,7 @@
         ],
         "writingPrompt": "Write a 45–90 word paragraph weighing the benefits and drawbacks of daily screen-time for students, using while, nevertheless, and consequently.",
         "writingPlaceholder": "Example: While many students enjoy online games, nevertheless they can strain their eyes, consequently ...",
-        "writingSample": "While many students enjoy online games, nevertheless excessive screen-time can strain their eyes and disrupt sleep, consequently their overall wellbeing suffers. By setting a reasonable two-hour limit, schools can help students stay focused and maintain healthier habits.",
+        "writingSample": "While educational apps and online research tools help students review lessons efficiently, excessive evening screen time can strain eyes and disrupt healthy sleep. Nevertheless, banning devices completely ignores their real classroom value; consequently, families and schools need a thoughtful balance. Setting a reasonable two-hour evening limit and encouraging outdoor breaks protects student wellbeing, sharpens morning concentration, and supports healthier daily study habits across our campus.",
         "rubricKeywords": [
           "while",
           "nevertheless",
@@ -1043,9 +1110,9 @@
             "id": "q3",
             "prompt": "3. Which sentence uses a natural closing phrase?",
             "opts": [
+              "According to my opinion, we should start the program next year.",
               "Let us discuss wellbeing next year.",
-              "Let’s work together to create a supportive environment for every student.",
-              "According to my opinion, we should start the program next year."
+              "Let’s work together to create a supportive environment for every student."
             ],
             "ans": "Let’s work together to create a supportive environment for every student.",
             "category": "structure",
@@ -1056,8 +1123,8 @@
             "prompt": "4. Which sentence avoids a common phrasing slip?",
             "opts": [
               "According to my opinion, we should start the program next year.",
-              "In my opinion, we should start the program next year.",
-              "Let us discuss on wellbeing."
+              "Let us discuss on wellbeing.",
+              "In my opinion, we should start the program next year."
             ],
             "ans": "In my opinion, we should start the program next year.",
             "category": "error_spot",
@@ -1067,8 +1134,8 @@
             "id": "q5",
             "prompt": "5. Which sentence corrects a preposition error?",
             "opts": [
-              "Let us discuss on wellbeing.",
               "Let us discuss wellbeing.",
+              "Let us discuss on wellbeing.",
               "Let us discussing about wellbeing."
             ],
             "ans": "Let us discuss wellbeing.",

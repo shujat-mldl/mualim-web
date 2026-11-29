@@ -223,8 +223,8 @@
             "id": "q1",
             "prompt": "1. Cooling fans and lab desktops account ______ nearly sixty percent of our campus electricity load.",
             "opts": [
-              "for",
               "of",
+              "for",
               "to"
             ],
             "ans": "for",
@@ -236,8 +236,8 @@
             "prompt": "2. Monthly rainfall figures ______ sharply between dry winter weeks and monsoon peaks.",
             "opts": [
               "fluctuate",
-              "fluctuates",
-              "fluctuating"
+              "fluctuating",
+              "fluctuates"
             ],
             "ans": "fluctuate",
             "category": "tense",
@@ -248,8 +248,8 @@
             "prompt": "3. Choose the best opening phrase to summarize a chart before listing individual figures:",
             "opts": [
               "Overall, the chart illustrates a steady decline in daytime energy waste.",
-              "First of all, 22 then 19 then 18 then 14.",
-              "Unless the chart illustrates a steady decline in daytime energy waste."
+              "Unless the chart illustrates a steady decline in daytime energy waste.",
+              "First of all, 22 then 19 then 18 then 14."
             ],
             "ans": "Overall, the chart illustrates a steady decline in daytime energy waste.",
             "category": "connector",
@@ -260,8 +260,8 @@
             "prompt": "4. Which sentence uses the right tense to describe what a bar chart displays?",
             "opts": [
               "The bar graph is showing that library borrowing increased last term.",
-              "The bar graph shows that library borrowing increased last term.",
-              "The bar graph showing that library borrowing increased last term."
+              "The bar graph showing that library borrowing increased last term.",
+              "The bar graph shows that library borrowing increased last term."
             ],
             "ans": "The bar graph shows that library borrowing increased last term.",
             "category": "error_spot",
@@ -271,9 +271,9 @@
             "id": "q5",
             "prompt": "5. Which interpretation uses measured, scholarly academic phrasing?",
             "opts": [
+              "The data prove my guess 100 percent.",
               "The data are proving my guess completely.",
-              "The data suggests a clear pattern linking quiet rooms with longer reading sessions.",
-              "The data prove my guess 100 percent."
+              "The data suggests a clear pattern linking quiet rooms with longer reading sessions."
             ],
             "ans": "The data suggests a clear pattern linking quiet rooms with longer reading sessions.",
             "category": "error_spot",
@@ -439,9 +439,9 @@
             "id": "q1",
             "prompt": "1. Shaded footpaths are one key contributing ______ behind cooler afternoon neighbourhood temperatures.",
             "opts": [
-              "factor",
+              "stakeholder",
               "headline",
-              "stakeholder"
+              "factor"
             ],
             "ans": "factor",
             "category": "structure",
@@ -463,9 +463,9 @@
             "id": "q3",
             "prompt": "3. Choose the strongest academic transition linking a cause to its logical outcome:",
             "opts": [
-              "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees.",
               "Tree canopy expanded along the footpath; although, surface temperatures dropped by three degrees.",
-              "Tree canopy expanded along the footpath; unless, surface temperatures dropped by three degrees."
+              "Tree canopy expanded along the footpath; unless, surface temperatures dropped by three degrees.",
+              "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees."
             ],
             "ans": "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees.",
             "category": "connector",
@@ -487,8 +487,8 @@
             "id": "q5",
             "prompt": "5. Which sentence pairs \"result\" with the right preposition?",
             "opts": [
-              "Trapped courtyard heat results into higher afternoon electricity bills.",
               "Trapped courtyard heat results in higher afternoon electricity bills.",
+              "Trapped courtyard heat results into higher afternoon electricity bills.",
               "Trapped courtyard heat results to higher afternoon electricity bills."
             ],
             "ans": "Trapped courtyard heat results in higher afternoon electricity bills.",
@@ -668,8 +668,8 @@
             "prompt": "2. Last Friday our symposium panel ______ two helpful ways to expand our water-quality sample.",
             "opts": [
               "suggested",
-              "suggest",
-              "suggesting"
+              "suggesting",
+              "suggest"
             ],
             "ans": "suggested",
             "category": "tense",
@@ -679,9 +679,9 @@
             "id": "q3",
             "prompt": "3. Choose the most constructive seminar question probing an alternative explanation:",
             "opts": [
+              "Why did you didn't measure rainfall in your weak survey?",
               "Could seasonal rainfall also be a contributing factor behind that October drop?",
-              "Your graph is completely wrong because you forgot rainfall.",
-              "Why did you didn't measure rainfall in your weak survey?"
+              "Your graph is completely wrong because you forgot rainfall."
             ],
             "ans": "Could seasonal rainfall also be a contributing factor behind that October drop?",
             "category": "connector",
@@ -691,9 +691,9 @@
             "id": "q4",
             "prompt": "4. Which methodology critique uses accurate verb and article grammar?",
             "opts": [
-              "Your transit survey is having small sample.",
+              "Your transit survey having a small sample size.",
               "Your transit survey has a small sample size.",
-              "Your transit survey having a small sample size."
+              "Your transit survey is having small sample."
             ],
             "ans": "Your transit survey has a small sample size.",
             "category": "error_spot",
@@ -703,9 +703,9 @@
             "id": "q5",
             "prompt": "5. Which polite indirect seminar question uses correct statement word order?",
             "opts": [
+              "Could you clarify what does this figure represent?",
               "I want to ask what does this number mean?",
-              "Could you clarify what this figure represents?",
-              "Could you clarify what does this figure represent?"
+              "Could you clarify what this figure represents?"
             ],
             "ans": "Could you clarify what this figure represents?",
             "category": "error_spot",
@@ -883,8 +883,8 @@
             "id": "q2",
             "prompt": "2. When bus routes became more punctual last term, morning tardiness ______ by nearly half.",
             "opts": [
-              "dropped",
               "drops",
+              "dropped",
               "dropping"
             ],
             "ans": "dropped",
@@ -895,9 +895,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest connector introducing a second reinforcing analytical point:",
             "opts": [
-              "Moreover, noisy rides reduce quiet reading time before assembly.",
               "Unless, noisy rides reduce quiet reading time before assembly.",
-              "Because of, noisy rides reduce quiet reading time before assembly."
+              "Because of, noisy rides reduce quiet reading time before assembly.",
+              "Moreover, noisy rides reduce quiet reading time before assembly."
             ],
             "ans": "Moreover, noisy rides reduce quiet reading time before assembly.",
             "category": "connector",
@@ -907,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which sentence uses the verb \"affect\" accurately?",
             "opts": [
-              "Moreover, long morning commutes also affect on classroom focus.",
               "Moreover, long morning commutes also affect classroom focus.",
-              "Moreover, long morning commutes also affect to classroom focus."
+              "Moreover, long morning commutes also affect to classroom focus.",
+              "Moreover, long morning commutes also affect on classroom focus."
             ],
             "ans": "Moreover, long morning commutes also affect classroom focus.",
             "category": "error_spot",
@@ -1088,8 +1088,8 @@
             "prompt": "1. Which analytical pair uses \"affect\" and \"results\" with accurate prepositions?",
             "opts": [
               "High heat affects classroom focus and results in higher cooling costs.",
-              "High heat affects on classroom focus and results into higher cooling costs.",
-              "High heat affects classroom focus and results into higher cooling costs."
+              "High heat affects classroom focus and results into higher cooling costs.",
+              "High heat affects on classroom focus and results into higher cooling costs."
             ],
             "ans": "High heat affects classroom focus and results in higher cooling costs.",
             "category": "structure",
@@ -1099,9 +1099,9 @@
             "id": "q2",
             "prompt": "2. Could you clarify what this survey percentage ______ across winter versus summer months?",
             "opts": [
-              "represents",
+              "representing",
               "does represent",
-              "representing"
+              "represents"
             ],
             "ans": "represents",
             "category": "tense",
@@ -1111,9 +1111,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest academic sentence distinguishing correlation from absolute proof:",
             "opts": [
+              "Due to the sample is modest, so the data suggests a correlation.",
               "Although the sample is modest, the data suggests a significant correlation between shade and lower bills.",
-              "Although the sample is modest, but the data are proving my guess completely.",
-              "Due to the sample is modest, so the data suggests a correlation."
+              "Although the sample is modest, but the data are proving my guess completely."
             ],
             "ans": "Although the sample is modest, the data suggests a significant correlation between shade and lower bills.",
             "category": "connector",
@@ -1123,9 +1123,9 @@
             "id": "q4",
             "prompt": "4. Which trend statement uses the right preposition after \"increase\"?",
             "opts": [
+              "There has been a rapid increase about solar use across Karachi schools.",
               "There is a rapid increase of solar use across Karachi schools.",
-              "There has been a rapid increase in solar use across Karachi schools.",
-              "There has been a rapid increase about solar use across Karachi schools."
+              "There has been a rapid increase in solar use across Karachi schools."
             ],
             "ans": "There has been a rapid increase in solar use across Karachi schools.",
             "category": "error_spot",
@@ -1135,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which cause-effect sentence avoids doubling \"Because of\" with \"so\"?",
             "opts": [
-              "Because of limited shade, so coastal courtyards heat up rapidly.",
+              "Because of shade is limited, so coastal courtyards heat up rapidly.",
               "Because of limited shade, coastal courtyards heat up rapidly.",
-              "Because of shade is limited, so coastal courtyards heat up rapidly."
+              "Because of limited shade, so coastal courtyards heat up rapidly."
             ],
             "ans": "Because of limited shade, coastal courtyards heat up rapidly.",
             "category": "error_spot",
@@ -1146,7 +1146,7 @@
         ],
         "writingPrompt": "Write a polished 85–120 word Young Researchers analytical brief synthesizing a Karachi campus trend (solar adoption, shade, or energy savings), transparent methodology, clean cause-effect chains, and a hedged conclusion.",
         "writingPlaceholder": "Example: Overall, our Karachi campus energy chart shows that there has been a rapid increase in rooftop solar adoption since 2023...",
-        "writingSample": "Overall, our Karachi campus energy chart shows that there has been a rapid increase in rooftop solar adoption across twenty schools since 2023. While monthly output figures fluctuate slightly during monsoon cloud cover, average daytime utility costs declined sharply by twenty-eight percent. Our methodology compared three-term bills alongside courtyard shade measurements. Because of limited coastal tree cover, bare roofs absorb intense heat; consequently, cooling fans account for nearly sixty percent of power load and directly affect afternoon focus. Although our survey has a modest sample size and building design is another contributing factor, the correlation remains significant. In conclusion, the evidence suggests that pairing solar panels with native shade trees results in lasting savings.",
+        "writingSample": "Overall, our Karachi campus energy chart shows there has been a rapid increase in rooftop solar adoption across twenty schools since 2023. While monthly output figures fluctuate during monsoon clouds, daytime utility costs declined by twenty-eight percent. Our methodology compared three-term bills with courtyard shade readings. Because of limited coastal tree cover, bare roofs trap heat; consequently, cooling fans account for sixty percent of power load and directly affect afternoon focus. Although our sample size is modest, the correlation remains significant. In conclusion, the evidence suggests that pairing solar panels with native shade trees results in lasting savings.",
         "rubricKeywords": [
           "increase",
           "correlation",

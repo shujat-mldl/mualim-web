@@ -236,8 +236,8 @@
             "prompt": "2. Last autumn our team ______ a working solar-lamp prototype across twelve households.",
             "opts": [
               "piloted",
-              "pilot",
-              "piloting"
+              "piloting",
+              "pilot"
             ],
             "ans": "piloted",
             "category": "tense",
@@ -247,9 +247,9 @@
             "id": "q3",
             "prompt": "3. Choose the crispest connector to explain HOW your prototype solves a problem:",
             "opts": [
-              "Our venture reduces plastic waste by providing durable canvas book bags.",
+              "Our venture reduces plastic waste unless providing durable canvas book bags.",
               "Our venture reduces plastic waste although providing durable canvas book bags.",
-              "Our venture reduces plastic waste unless providing durable canvas book bags."
+              "Our venture reduces plastic waste by providing durable canvas book bags."
             ],
             "ans": "Our venture reduces plastic waste by providing durable canvas book bags.",
             "category": "connector",
@@ -259,9 +259,9 @@
             "id": "q4",
             "prompt": "4. Which value-proposition sentence sounds sharp and persuasive without weak fillers?",
             "opts": [
-              "Our project is basically for helping students with expensive textbooks.",
+              "Our project is basically for help students save book money.",
               "Our venture helps students cut textbook costs by sixty percent through peer exchanges.",
-              "Our project is basically for help students save book money."
+              "Our project is basically for helping students with expensive textbooks."
             ],
             "ans": "Our venture helps students cut textbook costs by sixty percent through peer exchanges.",
             "category": "error_spot",
@@ -271,9 +271,9 @@
             "id": "q5",
             "prompt": "5. Which sentence uses an accurate entrepreneurial verb?",
             "opts": [
+              "Next term we want to making a startup for solar repairs.",
               "Next term we want to do a startup for solar repairs.",
-              "Next term we want to launch a social venture for solar repairs.",
-              "Next term we want to making a startup for solar repairs."
+              "Next term we want to launch a social venture for solar repairs."
             ],
             "ans": "Next term we want to launch a social venture for solar repairs.",
             "category": "error_spot",
@@ -463,9 +463,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest sentence expressing measurable impact for community stakeholders:",
             "opts": [
-              "Consequently, our venture reduces single-use plastic waste across 120 local households.",
+              "Although, our venture reduces single-use plastic waste across 120 local households.",
               "Unless, our venture reduces single-use plastic waste across 120 local households.",
-              "Although, our venture reduces single-use plastic waste across 120 local households."
+              "Consequently, our venture reduces single-use plastic waste across 120 local households."
             ],
             "ans": "Consequently, our venture reduces single-use plastic waste across 120 local households.",
             "category": "connector",
@@ -475,9 +475,9 @@
             "id": "q4",
             "prompt": "4. Which second-conditional sentence uses the right verb forms in both clauses?",
             "opts": [
-              "If we would get seed funding, we will expand to five schools.",
+              "If we would receive seed funding, we would expand to five schools.",
               "If we received seed funding, we would expand to five schools.",
-              "If we would receive seed funding, we would expand to five schools."
+              "If we would get seed funding, we will expand to five schools."
             ],
             "ans": "If we received seed funding, we would expand to five schools.",
             "category": "error_spot",
@@ -487,9 +487,9 @@
             "id": "q5",
             "prompt": "5. Which sentence states loan repayment in crisp financial English?",
             "opts": [
+              "Our cooperative will repay back the seed grant in three months.",
               "Our cooperative will return back the seed grant in three months.",
-              "Our cooperative will repay the seed grant in three months.",
-              "Our cooperative will repay back the seed grant in three months."
+              "Our cooperative will repay the seed grant in three months."
             ],
             "ans": "Our cooperative will repay the seed grant in three months.",
             "category": "error_spot",
@@ -667,9 +667,9 @@
             "id": "q2",
             "prompt": "2. During last month's pilot, our student kiosk ______ twenty-eight broken study lamps.",
             "opts": [
+              "repairing",
               "repaired",
-              "repairs",
-              "repairing"
+              "repairs"
             ],
             "ans": "repaired",
             "category": "tense",
@@ -680,8 +680,8 @@
             "prompt": "3. Choose the most poised transition to acknowledge existing options before explaining your advantage:",
             "opts": [
               "While commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
-              "While commercial shops serve downtown homes, but our campus kiosk differs by training students directly.",
-              "Because commercial shops serve downtown homes, our campus kiosk differs by training students directly."
+              "Because commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
+              "While commercial shops serve downtown homes, but our campus kiosk differs by training students directly."
             ],
             "ans": "While commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
             "category": "connector",
@@ -691,9 +691,9 @@
             "id": "q4",
             "prompt": "4. Which Q&A reply addresses competition credibly?",
             "opts": [
-              "We are having zero competitors anywhere in the city.",
+              "We have zero competitors and nobody can copy us.",
               "Our approach differs from existing options because we operate inside schools at material cost.",
-              "We have zero competitors and nobody can copy us."
+              "We are having zero competitors anywhere in the city."
             ],
             "ans": "Our approach differs from existing options because we operate inside schools at material cost.",
             "category": "error_spot",
@@ -704,8 +704,8 @@
             "prompt": "5. Which forecast sounds grounded and trustworthy to a mentor jury?",
             "opts": [
               "This venture is 100 percent guaranteed success with zero risk.",
-              "Our three-week pilot results suggest strong potential for measurable community impact.",
-              "We guarantee 100 percent revenue immediately."
+              "We guarantee 100 percent revenue immediately.",
+              "Our three-week pilot results suggest strong potential for measurable community impact."
             ],
             "ans": "Our three-week pilot results suggest strong potential for measurable community impact.",
             "category": "error_spot",
@@ -871,9 +871,9 @@
             "id": "q1",
             "prompt": "1. The display table stood right ______ the main auditorium entrance during Demo Day.",
             "opts": [
-              "beside",
               "besides",
-              "consequently"
+              "consequently",
+              "beside"
             ],
             "ans": "beside",
             "category": "structure",
@@ -883,9 +883,9 @@
             "id": "q2",
             "prompt": "2. Each student founder ______ one clear section of the executive summary before submission.",
             "opts": [
+              "reviewing",
               "reviews",
-              "review",
-              "reviewing"
+              "review"
             ],
             "ans": "reviews",
             "category": "tense",
@@ -895,9 +895,9 @@
             "id": "q3",
             "prompt": "3. Choose the strongest closing call to action for an executive grant summary:",
             "opts": [
+              "We demand funding right away because we want to do a startup.",
               "We respectfully request a 15,000-rupee revolving grant to launch our Lahore pilot this October.",
-              "Please give us a lot of money soon whenever you can.",
-              "We demand funding right away because we want to do a startup."
+              "Please give us a lot of money soon whenever you can."
             ],
             "ans": "We respectfully request a 15,000-rupee revolving grant to launch our Lahore pilot this October.",
             "category": "connector",
@@ -907,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which sentence uses \"Besides\" accurately to introduce an additional benefit?",
             "opts": [
-              "Beside lowering family costs, our venture reduces campus paper waste.",
               "Besides lowering family costs, our venture reduces campus paper waste.",
-              "Besides of lowering family costs, our venture reduces campus paper waste."
+              "Besides of lowering family costs, our venture reduces campus paper waste.",
+              "Beside lowering family costs, our venture reduces campus paper waste."
             ],
             "ans": "Besides lowering family costs, our venture reduces campus paper waste.",
             "category": "error_spot",
@@ -919,9 +919,9 @@
             "id": "q5",
             "prompt": "5. Which sentence has accurate singular agreement after \"Every / Each\"?",
             "opts": [
+              "Every stakeholders benefits from our recycled-notebook venture.",
               "Each stakeholders benefit from our recycled-notebook venture.",
-              "Every stakeholder benefits from our recycled-notebook venture.",
-              "Every stakeholders benefits from our recycled-notebook venture."
+              "Every stakeholder benefits from our recycled-notebook venture."
             ],
             "ans": "Every stakeholder benefits from our recycled-notebook venture.",
             "category": "error_spot",
@@ -1099,9 +1099,9 @@
             "id": "q2",
             "prompt": "2. If we ______ a revolving alumni grant, we would train twenty student technicians and repay the fund in one term.",
             "opts": [
-              "received",
               "would receive",
-              "receiving"
+              "receiving",
+              "received"
             ],
             "ans": "received",
             "category": "tense",
@@ -1111,8 +1111,8 @@
             "id": "q3",
             "prompt": "3. Choose the most credible Q&A line for a Demo Day panel:",
             "opts": [
-              "Our pilot results suggest strong demand, and our model differs from commercial shops by training students.",
               "We are having zero competitors and 100 percent guaranteed success.",
+              "Our pilot results suggest strong demand, and our model differs from commercial shops by training students.",
               "Our project is basically for helping people and we want to do a startup."
             ],
             "ans": "Our pilot results suggest strong demand, and our model differs from commercial shops by training students.",
@@ -1124,8 +1124,8 @@
             "prompt": "4. Which scaling statement uses \"aim\" accurately?",
             "opts": [
               "We aim on scaling our solar-repair venture to six schools.",
-              "We aim to scale our solar-repair venture to six schools.",
-              "We aim for scale our solar-repair venture to six schools."
+              "We aim for scale our solar-repair venture to six schools.",
+              "We aim to scale our solar-repair venture to six schools."
             ],
             "ans": "We aim to scale our solar-repair venture to six schools.",
             "category": "error_spot",
@@ -1135,8 +1135,8 @@
             "id": "q5",
             "prompt": "5. Which sentence describes community impact using natural English collocations?",
             "opts": [
-              "Our cooperative gives a big impact to Sialkot families.",
               "Our cooperative has a meaningful impact on Sialkot families.",
+              "Our cooperative gives a big impact to Sialkot families.",
               "Our cooperative makes a big impact to Sialkot families."
             ],
             "ans": "Our cooperative has a meaningful impact on Sialkot families.",
@@ -1146,7 +1146,7 @@
         ],
         "writingPrompt": "Write a polished 85–120 word Demo Day closing pitch summarizing your community venture in Sialkot: problem hook, prototype viability, measurable impact (\"has a meaningful impact on\"), scaling goal (\"aim to scale\"), and exact call to action.",
         "writingPlaceholder": "Example: Every winter evening in Sialkot, sudden load-shedding disrupts study hours for hardworking students...",
-        "writingSample": "Every winter evening in Sialkot, load-shedding interrupts homework for hundreds of hardworking students. To bridge the gap, our resourceful team is launching BrightDesk, a campus solar-lamp repair and lending venture. Unlike commercial inverter shops, our approach differs by training student technicians to fix affordable study lamps at material cost. Our pilot results suggest strong potential: twenty-eight restored lamps already have a meaningful impact on local families. Besides generating modest revenue to break even within two months, every stakeholder benefits from cleaner, quieter study light. Next year we aim to scale across six campuses; if we received a 20,000-rupee revolving seed grant today, we would expand immediately and repay it within one term.",
+        "writingSample": "Every winter evening in Sialkot, load-shedding interrupts homework for hardworking students. To bridge the gap, our resourceful team is launching BrightDesk, a campus solar-lamp repair and lending venture. Unlike commercial shops, we train student technicians to fix study lamps at material cost. Our pilot results suggest strong potential: twenty-eight restored lamps already have a meaningful impact on local families. Besides generating modest revenue to break even in two months, every stakeholder benefits. Next year we aim to scale across six campuses; with a 20,000-rupee revolving seed grant, we would expand immediately and repay it within one term.",
         "rubricKeywords": [
           "venture",
           "aim",

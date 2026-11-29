@@ -223,8 +223,8 @@
             "id": "q1",
             "prompt": "1. Reading a speaker's quote ______ context prevents readers from forming a misleading impression.",
             "opts": [
-              "in",
               "at",
+              "in",
               "from"
             ],
             "ans": "in",
@@ -247,8 +247,8 @@
             "id": "q3",
             "prompt": "3. Choose the best connector contrasting a sensational viral caption with verified reporting:",
             "opts": [
-              "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
               "The viral caption claimed schools closed; because the official circular reports a thirty-minute fog delay.",
+              "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
               "The viral caption claimed schools closed; so the official circular reports a thirty-minute fog delay."
             ],
             "ans": "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
@@ -260,8 +260,8 @@
             "prompt": "4. Which sentence treats \"information\" with accurate grammar?",
             "opts": [
               "Many fake informations spread online during winter fog.",
-              "A lot of false information spreads online during winter fog.",
-              "A lot of false informations spread online during winter fog."
+              "A lot of false informations spread online during winter fog.",
+              "A lot of false information spreads online during winter fog."
             ],
             "ans": "A lot of false information spreads online during winter fog.",
             "category": "error_spot",
@@ -272,8 +272,8 @@
             "prompt": "5. Which sentence uses a neutral, accurate reporting verb for a news article?",
             "opts": [
               "The article is telling that textbook prices fell last month.",
-              "The article reports that textbook prices fell last month.",
-              "The article telling that textbook prices fell last month."
+              "The article telling that textbook prices fell last month.",
+              "The article reports that textbook prices fell last month."
             ],
             "ans": "The article reports that textbook prices fell last month.",
             "category": "error_spot",
@@ -439,8 +439,8 @@
             "id": "q1",
             "prompt": "1. Direct: \"Twelve new electric buses will start next month.\" -> Officials stated that twelve new electric buses ______ start the following month.",
             "opts": [
-              "would",
               "will",
+              "would",
               "are"
             ],
             "ans": "would",
@@ -451,9 +451,9 @@
             "id": "q2",
             "prompt": "2. Which person can provide direct firsthand observations of an event for a news article?",
             "opts": [
-              "eyewitness",
+              "qualification",
               "headline",
-              "qualification"
+              "eyewitness"
             ],
             "ans": "eyewitness",
             "category": "structure",
@@ -476,8 +476,8 @@
             "prompt": "4. Which reported-speech sentence uses \"told\" and \"said\" accurately?",
             "opts": [
               "The librarian said me that the notice was genuine.",
-              "The librarian told me that the notice was genuine.",
-              "The librarian told that the notice was genuine."
+              "The librarian told that the notice was genuine.",
+              "The librarian told me that the notice was genuine."
             ],
             "ans": "The librarian told me that the notice was genuine.",
             "category": "error_spot",
@@ -487,9 +487,9 @@
             "id": "q5",
             "prompt": "5. Which sentence uses the verb \"mention\" cleanly?",
             "opts": [
-              "The air-quality report mentions about three electric bus routes.",
+              "The air-quality report mentioning about three electric bus routes.",
               "The air-quality report mentions three electric bus routes.",
-              "The air-quality report mentioning about three electric bus routes."
+              "The air-quality report mentions about three electric bus routes."
             ],
             "ans": "The air-quality report mentions three electric bus routes.",
             "category": "error_spot",
@@ -655,9 +655,9 @@
             "id": "q1",
             "prompt": "1. Always ______ breaking claims across at least two reputable outlets before broadcasting.",
             "opts": [
-              "cross-check",
               "prepone",
-              "apologize"
+              "apologize",
+              "cross-check"
             ],
             "ans": "cross-check",
             "category": "structure",
@@ -691,9 +691,9 @@
             "id": "q4",
             "prompt": "4. Which past question uses \"did\" accurately?",
             "opts": [
-              "Why did you believed that viral health post?",
+              "Why did you believing that viral health post?",
               "Why did you believe that viral health post?",
-              "Why did you believing that viral health post?"
+              "Why did you believed that viral health post?"
             ],
             "ans": "Why did you believe that viral health post?",
             "category": "error_spot",
@@ -703,9 +703,9 @@
             "id": "q5",
             "prompt": "5. Which sentence uses \"internet\" accurately with a media-literacy mindset?",
             "opts": [
+              "It appears on internet, so verify about it.",
               "It is written on internet, so it must be true.",
-              "It appears on the internet, so we still need to verify it.",
-              "It appears on internet, so verify about it."
+              "It appears on the internet, so we still need to verify it."
             ],
             "ans": "It appears on the internet, so we still need to verify it.",
             "category": "error_spot",
@@ -871,8 +871,8 @@
             "id": "q1",
             "prompt": "1. The latest news from our Sialkot science project ______ encouraging for all three campuses.",
             "opts": [
-              "is",
               "are",
+              "is",
               "were being"
             ],
             "ans": "is",
@@ -884,8 +884,8 @@
             "prompt": "2. Which headline is genuinely objective and free of sensational exaggeration?",
             "opts": [
               "Three Sialkot Schools Launch Shared Solar Water Filter",
-              "SHOCKING MIRACLE MACHINE CHANGES WATER FOREVER!",
-              "You Won't Believe What Happened at This School!"
+              "You Won't Believe What Happened at This School!",
+              "SHOCKING MIRACLE MACHINE CHANGES WATER FOREVER!"
             ],
             "ans": "Three Sialkot Schools Launch Shared Solar Water Filter",
             "category": "structure",
@@ -920,8 +920,8 @@
             "prompt": "5. Which sentence handles \"news / report\" accurately?",
             "opts": [
               "A new news arrived at our school gazette today.",
-              "A new report arrived at our school gazette today.",
-              "Many new news arrived at our school gazette today."
+              "Many new news arrived at our school gazette today.",
+              "A new report arrived at our school gazette today."
             ],
             "ans": "A new report arrived at our school gazette today.",
             "category": "error_spot",
@@ -1087,8 +1087,8 @@
             "id": "q1",
             "prompt": "1. Which sentence uses accurate reported speech and clean attribution?",
             "opts": [
-              "An eyewitness said me that the report mentions about new buses.",
               "An eyewitness told me that the report mentions three new electric bus routes.",
+              "An eyewitness said me that the report mentions about new buses.",
               "According to the eyewitness, it says that new buses came."
             ],
             "ans": "An eyewitness told me that the report mentions three new electric bus routes.",
@@ -1099,9 +1099,9 @@
             "id": "q2",
             "prompt": "2. Why ______ so many readers forward that sensational headline without checking the date?",
             "opts": [
-              "did",
               "were",
-              "have"
+              "have",
+              "did"
             ],
             "ans": "did",
             "category": "tense",
@@ -1111,9 +1111,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest sentence handling uncountable \"information\" and \"the internet\":",
             "opts": [
+              "A new news spreads fast on internet unless readers fact-check sources.",
               "False information spreads fast on the internet unless readers fact-check sources.",
-              "Many fake informations spread fast on internet unless readers fact-check sources.",
-              "A new news spreads fast on internet unless readers fact-check sources."
+              "Many fake informations spread fast on internet unless readers fact-check sources."
             ],
             "ans": "False information spreads fast on the internet unless readers fact-check sources.",
             "category": "connector",
@@ -1123,8 +1123,8 @@
             "id": "q4",
             "prompt": "4. Which verification reminder uses \"verify\" accurately?",
             "opts": [
-              "Everyone should verify about the source before forwarding alerts.",
               "Everyone should verify the source before forwarding alerts.",
+              "Everyone should verify about the source before forwarding alerts.",
               "Everyone should verifying about the source before forwarding alerts."
             ],
             "ans": "Everyone should verify the source before forwarding alerts.",
@@ -1135,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which sentence critiques a cropped headline with accurate phrasing?",
             "opts": [
-              "That cropped headline is too much misleading for students.",
+              "That cropped headline is too much sensational for students.",
               "That cropped headline is very misleading for students.",
-              "That cropped headline is too much sensational for students."
+              "That cropped headline is too much misleading for students."
             ],
             "ans": "That cropped headline is very misleading for students.",
             "category": "error_spot",

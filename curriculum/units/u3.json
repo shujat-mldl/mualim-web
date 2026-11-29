@@ -1,6 +1,6 @@
 {
   "id": "u3",
-  "orderIndex": 3,
+  "orderIndex": 7,
   "stage": "developing",
   "title": "Clear Explanations & Everyday Tenses",
   "focusSkills": "Writing, Grammar & Speaking",
@@ -23,6 +23,60 @@
       "ipa": "/ˈkɒn.trɑːst/",
       "urdu": "موازنہ / فرق",
       "ex": "Use \"although\" to show a contrast between two ideas."
+    },
+    {
+      "word": "consistent",
+      "ipa": "/kənˈsɪs.tənt/",
+      "urdu": "مستقل / یکساں",
+      "ex": "Keep your past-tense verbs consistent when describing yesterday’s physics lab trial."
+    },
+    {
+      "word": "connector",
+      "ipa": "/kəˈnek.tər/",
+      "urdu": "جوڑنے والا لفظ",
+      "ex": "Choosing the right connector like \"because\" or \"although\" makes explanations flow smoothly."
+    },
+    {
+      "word": "routine",
+      "ipa": "/ruːˈtiːn/",
+      "urdu": "روزمرہ معمول",
+      "ex": "Compare your daily study routine in present simple with a finished past breakthrough."
+    },
+    {
+      "word": "measure",
+      "ipa": "/ˈmeʒ.ər/",
+      "urdu": "پیمائش کرنا",
+      "ex": "First we measured five hundred millilitres of river water for the filtration trial."
+    },
+    {
+      "word": "filter",
+      "ipa": "/ˈfɪl.tər/",
+      "urdu": "چھاننا",
+      "ex": "Next, our chemistry partners filtered the sample through clean sand and recorded results."
+    },
+    {
+      "word": "however",
+      "ipa": "/haʊˈev.ər/",
+      "urdu": "تاہم",
+      "ex": "The first trial looked clear; however, the second beaker remained slightly cloudy."
+    },
+    {
+      "word": "although",
+      "ipa": "/ɔːlˈðəʊ/",
+      "urdu": "اگرچہ",
+      "ex": "Although rain fell across Sialkot, our group walked calmly to the library."
+    },
+    {
+      "word": "in order",
+      "ipa": "/ɪn ˈɔː.dər/",
+      "urdu": "ترتیب سے",
+      "ex": "Explaining lab steps in order helps absent classmates catch up without confusion."
+    },
+    {
+      "word": "catch up",
+      "ipa": "/kætʃ ʌp/",
+      "urdu": "پچھلا کام پورا کرنا",
+      "ex": "Saad stayed after chemistry class to help his partner catch up on the notes."
     }
   ],
   "requiresCheckpoint": false,
@@ -168,9 +222,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses present simple for a daily habit?",
             "opts": [
+              "I always checking the equipment before class.",
               "I always check the equipment before class.",
-              "I always checked the equipment before class.",
-              "I always checking the equipment before class."
+              "I always checked the equipment before class."
             ],
             "ans": "I always check the equipment before class.",
             "category": "tense",
@@ -180,9 +234,9 @@
             "id": "q2",
             "prompt": "2. Choose the sentence that correctly links two ideas with \"because\".",
             "opts": [
-              "We succeeded because we followed the correct sequence.",
               "We succeeded because we following the correct sequence.",
-              "We succeeded because we followed correct sequence."
+              "We succeeded because we followed correct sequence.",
+              "We succeeded because we followed the correct sequence."
             ],
             "ans": "We succeeded because we followed the correct sequence.",
             "category": "connector",
@@ -192,9 +246,9 @@
             "id": "q3",
             "prompt": "3. Which option uses \"although\" correctly to show contrast?",
             "opts": [
+              "Although the lab was quiet, we hearing the circuit humming.",
               "Although the lab was quiet, we heard the circuit humming.",
-              "Although the lab was quiet we heard the circuit humming.",
-              "Although the lab was quiet, we hearing the circuit humming."
+              "Although the lab was quiet we heard the circuit humming."
             ],
             "ans": "Although the lab was quiet, we heard the circuit humming.",
             "category": "connector",
@@ -204,8 +258,8 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common slip \"I did not knew the result\"?",
             "opts": [
-              "I did not knew the result.",
               "I did not know the result.",
+              "I did not knew the result.",
               "I did not knowing the result."
             ],
             "ans": "I did not know the result.",
@@ -217,8 +271,8 @@
             "prompt": "5. Which sentence avoids the common slip \"Yesterday we go to the lab\"?",
             "opts": [
               "Yesterday we go to the lab.",
-              "Yesterday we went to the lab.",
-              "Yesterday we going to the lab."
+              "Yesterday we going to the lab.",
+              "Yesterday we went to the lab."
             ],
             "ans": "Yesterday we went to the lab.",
             "category": "error_spot",
@@ -227,7 +281,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing your everyday lab routine and what you did yesterday during the solar circuit test, using at least one connector.",
         "writingPlaceholder": "Example: Every morning I check the equipment, and yesterday we tested the solar circuit because the sun was bright...",
-        "writingSample": "Every morning I check the voltage meter and arrange the tools before class starts. Yesterday we went to the lab early, tested the solar circuit, and recorded the voltage because the sunlight was strong. Although the weather was hot, the readings were clear, and now we will practice the sequence again tomorrow to keep our results consistent.",
+        "writingSample": "In my everyday present routine, I check the physics bench and arrange our tools before class begins. In contrast, yesterday’s past solar-circuit trial was unusually lively because bright Lahore sunshine gave strong voltage readings. First we wired the panel, and next we recorded three clear numbers in sequence. Connecting present habits with past lab trials helps our group practice steady, accurate explanations.",
         "rubricKeywords": [
           "present",
           "past",
@@ -384,9 +438,9 @@
             "id": "q1",
             "prompt": "1. Choose the correct way to show cause:",
             "opts": [
+              "Because it was late we left early.",
               "Because of it was late, we left early.",
-              "Because it was late, we left early.",
-              "Because it was late we left early."
+              "Because it was late, we left early."
             ],
             "ans": "Because it was late, we left early.",
             "category": "structure",
@@ -396,9 +450,9 @@
             "id": "q2",
             "prompt": "2. Which sentence correctly uses a contrast connector?",
             "opts": [
-              "Although it was noisy, but we studied.",
               "Although it was noisy, we studied.",
-              "Although it was noisy we studied, however."
+              "Although it was noisy we studied, however.",
+              "Although it was noisy, but we studied."
             ],
             "ans": "Although it was noisy, we studied.",
             "category": "connector",
@@ -420,8 +474,8 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common preposition slip after \"because\"?",
             "opts": [
-              "Because of it was hot, we opened the windows.",
               "Because it was hot, we opened the windows.",
+              "Because of it was hot, we opened the windows.",
               "Because it was hot of the room, we opened the windows."
             ],
             "ans": "Because it was hot, we opened the windows.",
@@ -433,8 +487,8 @@
             "prompt": "5. Which sentence corrects the \"although\" slip?",
             "opts": [
               "Although it rained, but we went out.",
-              "Although it rained, we went out.",
-              "Although it rained but we went out."
+              "Although it rained but we went out.",
+              "Although it rained, we went out."
             ],
             "ans": "Although it rained, we went out.",
             "category": "error_spot",
@@ -443,7 +497,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph about a recent walk to the library in rain, explaining why you kept walking and noting one contrast you observed.",
         "writingPlaceholder": "Example: Yesterday we walked to the library because it was hot, although the sky was dark we enjoyed the fresh smell of wet books...",
-        "writingSample": "Yesterday we walked to the library because it was hot, although the rain fell heavily we kept moving, however the wet path made us slower. Inside, the quiet room was perfect for study, and we finished our homework before the storm passed.",
+        "writingSample": "Yesterday our study group walked to the Sialkot library because we needed quiet space for our quiz. Although dark monsoon clouds brought steady rain, we kept moving with our umbrellas; however, the slippery courtyard slowed our pace. Using clear linking words helps show both the cause of our trip and the contrast between the stormy walk and the calm reading room inside.",
         "rubricKeywords": [
           "because",
           "although",
@@ -600,9 +654,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses a sequencing connector?",
             "opts": [
-              "First we measured the water, then we filtered it.",
+              "First we measured the water, then we filter it.",
               "First we measure the water, then we filtered it.",
-              "First we measured the water, then we filter it."
+              "First we measured the water, then we filtered it."
             ],
             "ans": "First we measured the water, then we filtered it.",
             "category": "structure",
@@ -612,9 +666,9 @@
             "id": "q2",
             "prompt": "2. Choose the past-tense form that completes the sentence: \"After we ___ the sand, the water became clear.\"",
             "opts": [
+              "adding",
               "add",
-              "added",
-              "adding"
+              "added"
             ],
             "ans": "added",
             "category": "tense",
@@ -624,9 +678,9 @@
             "id": "q3",
             "prompt": "3. Which connector best shows contrast between two trial results?",
             "opts": [
-              "because",
+              "and",
               "although",
-              "and"
+              "because"
             ],
             "ans": "although",
             "category": "connector",
@@ -648,9 +702,9 @@
             "id": "q5",
             "prompt": "5. Which version correctly tells a past action without the present progressive slip?",
             "opts": [
-              "Then I am adding sand.",
               "Then I added sand.",
-              "Then I add sand."
+              "Then I add sand.",
+              "Then I am adding sand."
             ],
             "ans": "Then I added sand.",
             "category": "error_spot",
@@ -659,7 +713,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph explaining the water-filtration experiment you performed, listing each step in order and comparing the two trial results.",
         "writingPlaceholder": "Example: First we measured the water temperature, then we added sand, filtered it, and observed the clarity. The first trial was clear because...",
-        "writingSample": "First we measured 500 ml of river water and noted its temperature. Then we added a layer of fine sand and filtered the water for ten minutes. The water turned clear, because the sand trapped most particles. In the second trial the water stayed cloudy, although we used the same amount of sand, however the first trial gave a clearer result, so we will repeat it tomorrow.",
+        "writingSample": "Yesterday we performed our water-filtration lab in clear sequence using consistent past-tense verbs. First, we measured five hundred millilitres of cloudy water and recorded its clarity. Next, we layered clean sand and filtered the sample steadily for ten minutes. In contrast to our second trial, which stayed slightly murky, the first beaker turned clear because we rinsed the sand carefully and connected every step properly.",
         "rubricKeywords": [
           "sequenc",
           "past",
@@ -817,8 +871,8 @@
             "prompt": "1. Which sentence correctly uses a contrast connector?",
             "opts": [
               "I was tired, however I kept studying.",
-              "I was tired however I kept studying.",
-              "I was tired, and however I kept studying."
+              "I was tired, and however I kept studying.",
+              "I was tired however I kept studying."
             ],
             "ans": "I was tired, however I kept studying.",
             "category": "connector",
@@ -865,8 +919,8 @@
             "prompt": "5. Which sentence correctly omits the unnecessary preposition with a month reference?",
             "opts": [
               "In last month we finished the project.",
-              "Last month we finished the project.",
-              "Last month we finished the project in."
+              "Last month we finished the project in.",
+              "Last month we finished the project."
             ],
             "ans": "Last month we finished the project.",
             "category": "error_spot",
@@ -1032,9 +1086,9 @@
             "id": "q1",
             "prompt": "1. Choose the correct past-tense verb for the completed action: \"Yesterday we ______ the experiment successfully.\"",
             "opts": [
-              "complete",
               "completed",
-              "completing"
+              "completing",
+              "complete"
             ],
             "ans": "completed",
             "category": "tense",
@@ -1045,8 +1099,8 @@
             "prompt": "2. Which connector best shows a reason?",
             "opts": [
               "although",
-              "because",
-              "however"
+              "however",
+              "because"
             ],
             "ans": "because",
             "category": "connector",
@@ -1056,9 +1110,9 @@
             "id": "q3",
             "prompt": "3. Select the sentence that keeps tense consistent within the same time frame:",
             "opts": [
-              "I am reading the report, and I learned a lot.",
+              "I read the report, and I am learning a lot.",
               "I read the report, and I learned a lot.",
-              "I read the report, and I am learning a lot."
+              "I am reading the report, and I learned a lot."
             ],
             "ans": "I read the report, and I learned a lot.",
             "category": "structure",
@@ -1069,8 +1123,8 @@
             "prompt": "4. Which sentence avoids the common phrasing slip with \"don’t\"?",
             "opts": [
               "He does not follow the sequence.",
-              "He don’t follow the sequence.",
-              "He don't follow the sequence."
+              "He don't follow the sequence.",
+              "He don’t follow the sequence."
             ],
             "ans": "He does not follow the sequence.",
             "category": "error_spot",
@@ -1080,8 +1134,8 @@
             "id": "q5",
             "prompt": "5. Which version correctly adds the missing object after \"enjoyed\"?",
             "opts": [
-              "We enjoyed the lab activity very much yesterday.",
               "We enjoyed very much yesterday.",
+              "We enjoyed the lab activity very much yesterday.",
               "We enjoyed very much the lab activity yesterday."
             ],
             "ans": "We enjoyed the lab activity very much yesterday.",
@@ -1091,7 +1145,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing a recent lab activity, why it was important, and compare it with another activity you have done.",
         "writingPlaceholder": "Example: Last week we conducted a chemistry experiment on acid-base reactions. It helped us understand pH, and compared to the earlier physics demo, it was more hands-on...",
-        "writingSample": "Last week our class conducted a chemistry experiment on acid-base reactions. It showed a clear color change, so we knew the reaction was complete. Compared to the previous physics demonstration, the lab was more interactive, and we enjoyed the lab activity very much yesterday.",
+        "writingSample": "Last week our class in Quetta completed a chemistry trial on natural indicators, keeping every past-tense verb consistent in clear sequence. First we tested lemon juice, and next we added baking soda because we wanted to observe the colour shift. Although our earlier physics demonstration was lively, this lab offered an exciting contrast; however, careful measurement remained essential in both activities.",
         "rubricKeywords": [
           "tense",
           "sequence",
