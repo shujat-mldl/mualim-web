@@ -2,19 +2,24 @@
 
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Loader2, UserPlus } from 'lucide-react';
 import { SHARED_LAB_STORAGE_KEY } from '@/components/layout/SharedLabGuard';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useToast } from '@/components/ui/Toast';
+import { normalizeStudentLoginEmail } from '@/lib/auth/student-identifier';
 import {
   createSupabaseBrowserClient,
   isSupabaseConfigured,
 } from '@/lib/supabase/client';
 import type { SchoolSummary } from '@/types/domain';
 
+type AuthMode = 'signin' | 'signup';
+
 export default function LoginPage() {
   const router = useRouter();
   const { showToast } = useToast();
+
+  const [authMode, setAuthMode] = useState<AuthMode>('signin');
 
   const [schoolCode, setSchoolCode] = useState('');
   const [verifiedSchool, setVerifiedSchool] = useState<SchoolSummary | null>(
@@ -23,13 +28,39 @@ export default function LoginPage() {
   const [schoolError, setSchoolError] = useState<string | null>(null);
   const [verifyingSchool, setVerifyingSchool] = useState(false);
 
-  const [email, setEmail] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [cohortLabel, setCohortLabel] = useState('Cohort A');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [sharedLabMode, setSharedLabMode] = useState(true);
+
   const [formError, setFormError] = useState<string | null>(null);
+  const [showSignInShortcut, setShowSignInShortcut] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  async function verifySchoolCode(codeToCheck: string): Promise<SchoolSummary | null> {
+  function handleModeChange(nextMode: AuthMode) {
+    if (nextMode === authMode) return;
+    setAuthMode(nextMode);
+    setFormError(null);
+    setShowSignInShortcut(false);
+    setConfirmPassword('');
+  }
+
+  function persistSharedLabPreference() {
+    try {
+      window.sessionStorage.setItem(
+        SHARED_LAB_STORAGE_KEY,
+        sharedLabMode ? 'true' : 'false'
+      );
+    } catch {
+      // Ignore storage errors if blocked.
+    }
+  }
+
+  async function verifySchoolCode(
+    codeToCheck: string
+  ): Promise<SchoolSummary | null> {
     const trimmed = codeToCheck.trim().toUpperCase();
     if (!trimmed) {
       setVerifiedSchool(null);
@@ -67,43 +98,37 @@ export default function LoginPage() {
       return payload;
     } catch {
       setVerifiedSchool(null);
-      setSchoolError('Network issue while verifying school code. Please retry.');
+      setSchoolError(
+        'Network issue while verifying school code. Please retry.'
+      );
       return null;
     } finally {
       setVerifyingSchool(false);
     }
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setFormError(null);
-
-    const activeSchool =
-      verifiedSchool &&
-      verifiedSchool.code === schoolCode.trim().toUpperCase()
-        ? verifiedSchool
-        : await verifySchoolCode(schoolCode);
-
-    if (!activeSchool) {
+  async function handleSignIn(activeSchool: SchoolSummary) {
+    if (!identifier.trim() || !password) {
+      setFormError('Please enter your Student ID or school email and password.');
       return;
     }
 
-    if (!email.trim() || !password) {
-      setFormError('Please enter your school email and password.');
+    let loginEmail: string;
+    try {
+      loginEmail = normalizeStudentLoginEmail(identifier, activeSchool.code);
+    } catch (error) {
+      setFormError(
+        error instanceof Error
+          ? error.message
+          : 'Please enter a valid Student ID or school email.'
+      );
       return;
     }
 
     setSubmitting(true);
 
     try {
-      try {
-        window.sessionStorage.setItem(
-          SHARED_LAB_STORAGE_KEY,
-          sharedLabMode ? 'true' : 'false'
-        );
-      } catch {
-        // Ignore storage errors if blocked.
-      }
+      persistSharedLabPreference();
 
       if (!isSupabaseConfigured()) {
         if (process.env.NODE_ENV === 'production') {
@@ -123,13 +148,13 @@ export default function LoginPage() {
       const supabase = createSupabaseBrowserClient();
       const { data: authData, error: authError } =
         await supabase.auth.signInWithPassword({
-          email: email.trim(),
+          email: loginEmail,
           password,
         });
 
       if (authError || !authData.user) {
         setFormError(
-          authError?.message ?? 'Invalid student email or password.'
+          authError?.message ?? 'Invalid Student ID, email, or password.'
         );
         return;
       }
@@ -156,6 +181,148 @@ export default function LoginPage() {
       setFormError('Unable to sign in right now. Please try again.');
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleSignUp(activeSchool: SchoolSummary) {
+    const trimmedName = fullName.trim();
+    const effectiveCohort = cohortLabel.trim() || 'Cohort A';
+
+    if (trimmedName.length < 2 || trimmedName.length > 80) {
+      setFormError('Please enter your full name (2 to 80 characters).');
+      return;
+    }
+
+    if (effectiveCohort.length > 32) {
+      setFormError('Cohort or section must be 32 characters or fewer.');
+      return;
+    }
+
+    try {
+      normalizeStudentLoginEmail(identifier, activeSchool.code);
+    } catch (error) {
+      setFormError(
+        error instanceof Error
+          ? error.message
+          : 'Please enter a valid Student ID or school email.'
+      );
+      return;
+    }
+
+    if (password.length < 8) {
+      setFormError('Password must be at least 8 characters long.');
+      return;
+    }
+
+    if (password.length > 72) {
+      setFormError('Password must be 72 characters or fewer.');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setFormError('Passwords do not match. Please re-enter both fields.');
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      persistSharedLabPreference();
+
+      const registerResponse = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          schoolCode: activeSchool.code,
+          fullName: trimmedName,
+          cohortLabel: effectiveCohort,
+          identifier: identifier.trim(),
+          password,
+        }),
+      });
+
+      const payload = (await registerResponse.json()) as {
+        ok?: boolean;
+        email?: string;
+        mode?: string;
+        error?: string;
+      };
+
+      if (!registerResponse.ok || !payload.ok || !payload.email) {
+        if (registerResponse.status === 409) {
+          setShowSignInShortcut(true);
+        }
+        setFormError(
+          payload.error ??
+            'Unable to create your student account right now. Please try again.'
+        );
+        return;
+      }
+
+      if (!isSupabaseConfigured()) {
+        if (process.env.NODE_ENV === 'production') {
+          setFormError(
+            'Authentication service is not configured. Please contact your school lab administrator.'
+          );
+          return;
+        }
+        showToast(
+          `Account ready for ${activeSchool.name} (local development preview)`,
+          'success'
+        );
+        router.push('/dashboard');
+        return;
+      }
+
+      const supabase = createSupabaseBrowserClient();
+      const { data: authData, error: signInError } =
+        await supabase.auth.signInWithPassword({
+          email: payload.email,
+          password,
+        });
+
+      if (signInError || !authData.user) {
+        setShowSignInShortcut(true);
+        setFormError(
+          'Your account was created, but automatic sign-in failed. Switch to Sign In to log in.'
+        );
+        return;
+      }
+
+      showToast(
+        `Welcome to ${activeSchool.name}, ${trimmedName}!`,
+        'success'
+      );
+      router.push('/dashboard');
+      router.refresh();
+    } catch {
+      setFormError(
+        'Network issue while creating your account. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormError(null);
+    setShowSignInShortcut(false);
+
+    const activeSchool =
+      verifiedSchool &&
+      verifiedSchool.code === schoolCode.trim().toUpperCase()
+        ? verifiedSchool
+        : await verifySchoolCode(schoolCode);
+
+    if (!activeSchool) {
+      return;
+    }
+
+    if (authMode === 'signin') {
+      await handleSignIn(activeSchool);
+    } else {
+      await handleSignUp(activeSchool);
     }
   }
 
@@ -306,6 +473,47 @@ export default function LoginPage() {
       <section className="login-form-side">
         <div className="login-card">
           <div
+            className="segmented"
+            role="tablist"
+            aria-label="Student account access mode"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              width: '100%',
+              marginBottom: '20px',
+            }}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={authMode === 'signin'}
+              className={`segmented-btn${authMode === 'signin' ? ' active' : ''}`}
+              style={{
+                padding: '8px 12px',
+                fontSize: '13px',
+                color: authMode === 'signin' ? 'var(--teal-700)' : undefined,
+              }}
+              onClick={() => handleModeChange('signin')}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={authMode === 'signup'}
+              className={`segmented-btn${authMode === 'signup' ? ' active' : ''}`}
+              style={{
+                padding: '8px 12px',
+                fontSize: '13px',
+                color: authMode === 'signup' ? 'var(--teal-700)' : undefined,
+              }}
+              onClick={() => handleModeChange('signup')}
+            >
+              Create Account
+            </button>
+          </div>
+
+          <div
             style={{
               display: 'flex',
               justifyContent: 'space-between',
@@ -316,7 +524,9 @@ export default function LoginPage() {
           >
             <div>
               <h2 style={{ fontSize: '22px', fontWeight: 800 }}>
-                Sign in to Mualim
+                {authMode === 'signin'
+                  ? 'Sign in to Mualim'
+                  : 'Create Student Account'}
               </h2>
               <p
                 style={{
@@ -325,7 +535,9 @@ export default function LoginPage() {
                   marginTop: '3px',
                 }}
               >
-                Enter your school code and student details to begin
+                {authMode === 'signin'
+                  ? 'Enter your school code and Roll ID or email to begin'
+                  : 'Verify your school code to join your English lab'}
               </p>
             </div>
             <span className="badge badge-teal">Student Portal</span>
@@ -357,7 +569,7 @@ export default function LoginPage() {
                       void verifySchoolCode(schoolCode);
                     }
                   }}
-                  autoComplete="organization"
+                  autoComplete={sharedLabMode ? 'off' : 'organization'}
                   required
                 />
                 <button
@@ -395,9 +607,13 @@ export default function LoginPage() {
                 <div
                   role="alert"
                   style={{
-                    fontSize: '12px',
+                    background: 'var(--crimson-50)',
+                    border: '1px solid var(--crimson-200)',
                     color: 'var(--crimson-700)',
-                    marginTop: '6px',
+                    borderRadius: '8px',
+                    padding: '8px 10px',
+                    fontSize: '12px',
+                    marginTop: '8px',
                     fontWeight: 500,
                   }}
                 >
@@ -406,6 +622,49 @@ export default function LoginPage() {
               ) : null}
             </div>
 
+            {authMode === 'signup' ? (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'minmax(0, 1.4fr) minmax(0, 1fr)',
+                  gap: '10px',
+                }}
+              >
+                <div className="form-group">
+                  <label className="form-label" htmlFor="fullNameInput">
+                    Full Name
+                  </label>
+                  <input
+                    id="fullNameInput"
+                    className="form-input"
+                    type="text"
+                    placeholder="e.g. Amina Tariq"
+                    value={fullName}
+                    onChange={(event) => setFullName(event.target.value)}
+                    autoComplete={sharedLabMode ? 'off' : 'name'}
+                    maxLength={80}
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="cohortLabelInput">
+                    Cohort / Section
+                  </label>
+                  <input
+                    id="cohortLabelInput"
+                    className="form-input"
+                    type="text"
+                    placeholder="Cohort A"
+                    value={cohortLabel}
+                    onChange={(event) => setCohortLabel(event.target.value)}
+                    autoComplete="off"
+                    maxLength={32}
+                  />
+                </div>
+              </div>
+            ) : null}
+
             <div className="form-group">
               <label className="form-label" htmlFor="studentIdInput">
                 Student ID or School Email
@@ -413,13 +672,26 @@ export default function LoginPage() {
               <input
                 id="studentIdInput"
                 className="form-input"
-                type="email"
-                placeholder="student@school.edu.pk"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                type="text"
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="2026-042 or student@school.edu.pk"
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
                 autoComplete={sharedLabMode ? 'off' : 'username'}
+                maxLength={120}
                 required
               />
+              <div
+                style={{
+                  fontSize: '11.5px',
+                  color: 'var(--ink-500)',
+                  marginTop: '5px',
+                }}
+              >
+                Use your school email or Roll ID like 2026-042
+              </div>
             </div>
 
             <div className="form-group">
@@ -430,13 +702,56 @@ export default function LoginPage() {
                 id="passwordInput"
                 className="form-input"
                 type="password"
-                placeholder="Enter your password"
+                placeholder={
+                  authMode === 'signin'
+                    ? 'Enter your password'
+                    : 'At least 8 characters'
+                }
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                autoComplete={sharedLabMode ? 'off' : 'current-password'}
+                autoComplete={
+                  sharedLabMode
+                    ? 'off'
+                    : authMode === 'signin'
+                      ? 'current-password'
+                      : 'new-password'
+                }
+                minLength={authMode === 'signup' ? 8 : undefined}
+                maxLength={72}
                 required
               />
+              {authMode === 'signin' ? (
+                <div
+                  style={{
+                    fontSize: '11.5px',
+                    color: 'var(--ink-500)',
+                    marginTop: '5px',
+                  }}
+                >
+                  Forgot your password? Ask your school lab teacher for help.
+                </div>
+              ) : null}
             </div>
+
+            {authMode === 'signup' ? (
+              <div className="form-group">
+                <label className="form-label" htmlFor="confirmPasswordInput">
+                  Confirm Password
+                </label>
+                <input
+                  id="confirmPasswordInput"
+                  className="form-input"
+                  type="password"
+                  placeholder="Re-enter your password"
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  autoComplete={sharedLabMode ? 'off' : 'new-password'}
+                  minLength={8}
+                  maxLength={72}
+                  required
+                />
+              </div>
+            ) : null}
 
             <label className="checkbox-card">
               <input
@@ -475,7 +790,17 @@ export default function LoginPage() {
                   marginBottom: '14px',
                 }}
               >
-                {formError}
+                <div>{formError}</div>
+                {showSignInShortcut && authMode === 'signup' ? (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    style={{ marginTop: '8px' }}
+                    onClick={() => handleModeChange('signin')}
+                  >
+                    Switch to Sign In
+                  </button>
+                ) : null}
               </div>
             ) : null}
 
@@ -488,12 +813,21 @@ export default function LoginPage() {
               {submitting ? (
                 <>
                   <Loader2 size={16} className="animate-spin" />
-                  <span>Signing In…</span>
+                  <span>
+                    {authMode === 'signin'
+                      ? 'Signing In…'
+                      : 'Creating Account…'}
+                  </span>
                 </>
-              ) : (
+              ) : authMode === 'signin' ? (
                 <>
                   <span>Sign In as Student</span>
                   <ArrowRight size={16} aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  <UserPlus size={16} aria-hidden="true" />
+                  <span>Create Student Account</span>
                 </>
               )}
             </button>

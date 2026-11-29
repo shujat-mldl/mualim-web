@@ -1,4 +1,8 @@
 import { z } from 'zod';
+export {
+  registerStudentRequestSchema,
+  type RegisterStudentRequest,
+} from '../auth/student-identifier.ts';
 
 export const proficiencyStageSchema = z.enum([
   'foundation',
