@@ -1,7 +1,13 @@
 import { notFound } from 'next/navigation';
-import { UnitOverviewClient } from '@/components/features/learning-path/UnitOverviewClient';
-import { getUnitProgressPct } from '@/lib/curriculum/progress-logic';
-import { getUnitById } from '@/lib/curriculum/queries';
+import {
+  UnitOverviewClient,
+  type UnitStripItem,
+} from '@/components/features/learning-path/UnitOverviewClient';
+import {
+  deriveUnitStatuses,
+  getUnitProgressPct,
+} from '@/lib/curriculum/progress-logic';
+import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import {
   getStudentLessonProgressMap,
@@ -15,16 +21,29 @@ export default async function UnitOverviewPage({
 }) {
   const { unitId } = await params;
 
-  const [unit, progressByLessonId, vocabProgress, student] = await Promise.all([
-    getUnitById(unitId),
-    getStudentLessonProgressMap(),
-    getStudentVocabProgress(),
-    loadStudentShellProfile(),
-  ]);
+  const [allUnits, progressByLessonId, vocabProgress, student] =
+    await Promise.all([
+      getAllUnitsWithLessons(),
+      getStudentLessonProgressMap(),
+      getStudentVocabProgress(),
+      loadStudentShellProfile(),
+    ]);
 
+  const unit = allUnits.find((item) => item.id === unitId);
   if (!unit) {
     notFound();
   }
+
+  const unitStatuses = deriveUnitStatuses(allUnits, progressByLessonId);
+  const allUnitSummaries: UnitStripItem[] = [...allUnits]
+    .sort((a, b) => a.orderIndex - b.orderIndex)
+    .map((item) => ({
+      id: item.id,
+      orderIndex: item.orderIndex,
+      title: item.title,
+      stage: item.stage,
+      status: unitStatuses[item.id] ?? 'locked',
+    }));
 
   const unitProgressPct = getUnitProgressPct(unit, progressByLessonId);
   const unitVocabMasteredCount = new Set(
@@ -40,6 +59,7 @@ export default async function UnitOverviewPage({
   return (
     <UnitOverviewClient
       unit={unit}
+      allUnits={allUnitSummaries}
       progressByLessonId={progressByLessonId}
       unitProgressPct={unitProgressPct}
       unitVocabMasteredCount={unitVocabMasteredCount}

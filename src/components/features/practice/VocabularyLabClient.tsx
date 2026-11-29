@@ -297,7 +297,7 @@ export function VocabularyLabClient({
           setCardNotices((prev) => ({
             ...prev,
             [key]: {
-              tone: 'warn',
+              tone: 'error',
               message:
                 "We didn't catch clear speech — check your headset mic and say the word aloud again.",
             },
@@ -310,7 +310,7 @@ export function VocabularyLabClient({
           setCardNotices((prev) => ({
             ...prev,
             [key]: {
-              tone: 'warn',
+              tone: 'error',
               message: `We heard "${transcript}" — click Listen once and try saying "${card.word}" clearly.`,
             },
           }));

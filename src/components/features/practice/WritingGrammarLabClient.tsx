@@ -31,6 +31,9 @@ interface ExtraFeedback {
   encouragingFeedback: string;
   tenseConsistency?: string;
   vocabularyUsed?: string[];
+  score?: number;
+  passed: boolean;
+  revisionSteps?: string[];
 }
 
 export function WritingGrammarLabClient({
@@ -81,7 +84,14 @@ export function WritingGrammarLabClient({
     const init: Record<string, ExtraFeedback> = {};
     for (const [uid, rec] of Object.entries(initialExtraWritingByUnit)) {
       if (rec.feedbackText) {
-        init[uid] = { encouragingFeedback: rec.feedbackText };
+        init[uid] = {
+          encouragingFeedback: rec.feedbackText,
+          tenseConsistency: rec.tenseConsistency,
+          vocabularyUsed: rec.vocabularyUsed,
+          score: rec.score,
+          passed: Boolean(rec.passed),
+          revisionSteps: rec.revisionSteps,
+        };
       }
     }
     return init;
@@ -317,11 +327,15 @@ export function WritingGrammarLabClient({
       setCheckedByUnit((prev) => ({ ...prev, [uid]: true }));
       setScoreByUnit((prev) => ({ ...prev, [uid]: score }));
 
+      const aiPct = Math.round(
+        (score / Math.max(1, activeAiGrammar.length)) * 100
+      );
+      const aiPassed = aiPct >= 80;
       showToast(
-        score === activeAiGrammar.length
-          ? `${score}/${activeAiGrammar.length} correct on your fresh AI drill!`
-          : `Score: ${score}/${activeAiGrammar.length} — review the highlighted explanations`,
-        score === activeAiGrammar.length ? 'success' : 'warn'
+        aiPassed
+          ? `Passed! ${score}/${activeAiGrammar.length} (${aiPct}%) on your fresh AI drill`
+          : `Not passed yet (${score}/${activeAiGrammar.length} · ${aiPct}%) — review the highlighted explanations`,
+        aiPassed ? 'success' : 'warn'
       );
       return;
     }
@@ -352,10 +366,10 @@ export function WritingGrammarLabClient({
       }
 
       showToast(
-        res.score === res.total
-          ? `${res.score}/${res.total} correct!${res.xpAwarded ? ` +${res.xpAwarded} Fluency XP` : ''}`
-          : `Score: ${res.score}/${res.total} — review highlighted answers`,
-        res.score === res.total ? 'success' : 'warn'
+        res.passed
+          ? `Passed! ${res.score}/${res.total} (${res.scorePct}%)${res.xpAwarded ? ` · +${res.xpAwarded} Fluency XP` : ''}`
+          : `Not passed yet (${res.score}/${res.total} · ${res.scorePct}%) — 80% needed to pass`,
+        res.passed ? 'success' : 'warn'
       );
     } finally {
       setCheckingGrammar(false);
@@ -440,6 +454,9 @@ export function WritingGrammarLabClient({
       const payload = (await response.json()) as
         | {
             error?: string;
+            score?: number;
+            passed?: boolean;
+            revisionSteps?: string[];
             encouragingFeedback?: string;
             tenseConsistency?: string;
             vocabularyUsed?: string[];
@@ -455,16 +472,25 @@ export function WritingGrammarLabClient({
         return;
       }
 
+      const passed = Boolean(payload.passed);
       setFeedbackByUnit((prev) => ({
         ...prev,
         [uid]: {
           encouragingFeedback: payload.encouragingFeedback!,
           tenseConsistency: payload.tenseConsistency,
           vocabularyUsed: payload.vocabularyUsed,
+          score: payload.score,
+          passed,
+          revisionSteps: payload.revisionSteps,
         },
       }));
       setSaveStatus('✓ Draft saved');
-      showToast('Extra writing checked!', 'success');
+      showToast(
+        passed
+          ? `Writing passed! (${payload.score ?? 70}/100)`
+          : `Needs revision (${payload.score ?? 0}/100) — review the feedback below`,
+        passed ? 'success' : 'warn'
+      );
     } catch {
       const message =
         'Network issue while contacting the writing coach. Your draft was NOT lost — please try again.';
@@ -679,15 +705,15 @@ export function WritingGrammarLabClient({
                         fontSize: '12.5px',
                         background: isCorrectChoice
                           ? 'var(--emerald-50)'
-                          : 'var(--amber-50)',
+                          : 'var(--crimson-50)',
                         border: `1px solid ${
                           isCorrectChoice
                             ? 'var(--emerald-100)'
-                            : 'var(--amber-200)'
+                            : 'var(--crimson-200)'
                         }`,
                         color: isCorrectChoice
                           ? 'var(--emerald-700)'
-                          : 'var(--amber-700)',
+                          : 'var(--crimson-700)',
                       }}
                     >
                       <strong>Explanation:</strong> {question.explanation}
@@ -696,6 +722,53 @@ export function WritingGrammarLabClient({
                 </div>
               );
             })}
+
+            {isGrammarChecked ? (() => {
+              const totalQ = Math.max(1, activeGrammarQuestions.length);
+              const scorePct = Math.round((grammarScore / totalQ) * 100);
+              const passedGrammar = scorePct >= 80;
+              return (
+                <div
+                  role={passedGrammar ? 'status' : 'alert'}
+                  style={{
+                    marginBottom: '14px',
+                    padding: '10px 14px',
+                    borderRadius: '10px',
+                    background: passedGrammar
+                      ? 'var(--emerald-50)'
+                      : 'var(--crimson-50)',
+                    border: `1px solid ${
+                      passedGrammar
+                        ? 'var(--emerald-100)'
+                        : 'var(--crimson-200)'
+                    }`,
+                    color: passedGrammar
+                      ? 'var(--emerald-700)'
+                      : 'var(--crimson-700)',
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <span>
+                    {passedGrammar
+                      ? `✓ Passed — ${grammarScore}/${activeGrammarQuestions.length} (${scorePct}%)`
+                      : `Not Passed Yet — ${grammarScore}/${activeGrammarQuestions.length} (${scorePct}% · 80% needed to pass)`}
+                  </span>
+                  <span
+                    className={`badge mono ${
+                      passedGrammar ? 'badge-emerald' : 'badge-crimson'
+                    }`}
+                  >
+                    {grammarScore} / {activeGrammarQuestions.length}
+                  </span>
+                </div>
+              );
+            })() : null}
 
             <div
               style={{
@@ -720,18 +793,6 @@ export function WritingGrammarLabClient({
                   'Check Extra Drill'
                 )}
               </button>
-
-              {isGrammarChecked ? (
-                <span
-                  className={`badge ${
-                    grammarScore === activeGrammarQuestions.length
-                      ? 'badge-emerald'
-                      : 'badge-amber'
-                  }`}
-                >
-                  Score: {grammarScore} / {activeGrammarQuestions.length}
-                </span>
-              ) : null}
             </div>
           </div>
         ) : (
@@ -938,37 +999,120 @@ export function WritingGrammarLabClient({
 
             {currentFeedback ? (
               <div
+                role={currentFeedback.passed ? 'status' : 'alert'}
                 className="mualim-card"
                 style={{
                   marginTop: '14px',
-                  background: 'var(--emerald-50)',
-                  borderColor: 'var(--emerald-100)',
+                  background: currentFeedback.passed
+                    ? 'var(--emerald-50)'
+                    : 'var(--crimson-50)',
+                  borderColor: currentFeedback.passed
+                    ? 'var(--emerald-100)'
+                    : 'var(--crimson-200)',
                 }}
               >
-                <strong style={{ color: 'var(--emerald-700)' }}>
-                  ✓ Extra Writing Check Complete
-                </strong>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '8px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <strong
+                    style={{
+                      color: currentFeedback.passed
+                        ? 'var(--emerald-700)'
+                        : 'var(--crimson-700)',
+                    }}
+                  >
+                    {currentFeedback.passed
+                      ? '✓ Extra Writing Passed'
+                      : typeof currentFeedback.score === 'number'
+                        ? `Needs Revision — ${currentFeedback.score} / 100`
+                        : 'Needs Revision'}
+                  </strong>
+
+                  {typeof currentFeedback.score === 'number' ? (
+                    <span
+                      className={`badge mono ${
+                        currentFeedback.passed
+                          ? 'badge-emerald'
+                          : 'badge-crimson'
+                      }`}
+                    >
+                      {currentFeedback.score} / 100 —{' '}
+                      {currentFeedback.passed ? 'Passed' : 'Needs Revision'}
+                    </span>
+                  ) : null}
+                </div>
+
                 <p
                   style={{
                     fontSize: '13.5px',
-                    color: 'var(--ink-700)',
-                    marginTop: '5px',
+                    color: currentFeedback.passed
+                      ? 'var(--ink-700)'
+                      : 'var(--crimson-700)',
+                    marginTop: '6px',
                   }}
                 >
                   {currentFeedback.encouragingFeedback}
                 </p>
+
+                {!currentFeedback.passed &&
+                currentFeedback.revisionSteps &&
+                currentFeedback.revisionSteps.length > 0 ? (
+                  <div
+                    style={{
+                      marginTop: '10px',
+                      padding: '9px 12px',
+                      borderRadius: '8px',
+                      background: '#FFFFFF',
+                      border: '1px solid var(--crimson-200)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        color: 'var(--crimson-700)',
+                        marginBottom: '4px',
+                      }}
+                    >
+                      Revision Steps to Pass:
+                    </div>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: '18px',
+                        fontSize: '12.5px',
+                        color: 'var(--ink-700)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '4px',
+                      }}
+                    >
+                      {currentFeedback.revisionSteps.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
                 {currentFeedback.tenseConsistency ? (
                   <p
                     style={{
                       fontSize: '12.5px',
-                      color: 'var(--ink-500)',
-                      marginTop: '6px',
+                      color: 'var(--ink-700)',
+                      marginTop: '8px',
                     }}
                   >
                     <strong>Tense &amp; Grammar Note:</strong>{' '}
                     {currentFeedback.tenseConsistency}
                   </p>
                 ) : null}
+
                 {currentFeedback.vocabularyUsed &&
                 currentFeedback.vocabularyUsed.length > 0 ? (
                   <div
