@@ -1,0 +1,1166 @@
+{
+  "id": "u19",
+  "orderIndex": 19,
+  "stage": "advanced",
+  "title": "Academic Discussion, Interpreting Data & Cause-Effect",
+  "focusSkills": "Speaking, Analytical Reasoning & Academic Precision",
+  "summary": "Interpret charts, survey tables, and environmental data aloud, explain cause-and-effect chains carefully, and qualify claims like a young researcher.",
+  "whyItMatters": "Explaining data trends accurately without overclaiming is a hallmark of Advanced academic and professional English.",
+  "speakingTargetMin": 42,
+  "objectives": [
+    "Describe trends in charts and survey tables accurately using precise verbs (\"rose steadily\", \"declined sharply\", \"remained stable\").",
+    "Distinguish correlation from cause-and-effect using careful hedging (\"suggests\", \"contributes to\", \"is linked to\").",
+    "Lead a 2–3 minute analytical briefing explaining a multi-factor school or city trend."
+  ],
+  "vocab": [
+    {
+      "word": "trend",
+      "ipa": "/trend/",
+      "urdu": "رجحان",
+      "ex": "The five-year chart shows a steady upward trend in solar adoption across Punjab."
+    },
+    {
+      "word": "fluctuate",
+      "ipa": "/ˈflʌk.tʃu.eɪt/",
+      "urdu": "اتار چڑھاؤ آنا",
+      "ex": "Monthly rainfall figures fluctuate sharply between dry winters and monsoon peaks."
+    },
+    {
+      "word": "correlation",
+      "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
+      "urdu": "باہمی تعلق",
+      "ex": "Our class survey found a clear correlation between daily reading time and writing clarity."
+    },
+    {
+      "word": "contributing factor",
+      "ipa": "/kənˈtrɪb.juː.tɪŋ ˈfæk.tər/",
+      "urdu": "معاون عنصر",
+      "ex": "Shaded footpaths are one contributing factor behind cooler neighbourhood temperatures."
+    },
+    {
+      "word": "consequently",
+      "ipa": "/ˈkɒn.sɪ.kwənt.li/",
+      "urdu": "نتیجتاً",
+      "ex": "Bus schedules became more reliable; consequently, morning tardiness dropped by half."
+    },
+    {
+      "word": "significant",
+      "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
+      "urdu": "نمایاں / اہم",
+      "ex": "Switching to LED classroom lights led to a significant drop in monthly electricity bills."
+    },
+    {
+      "word": "steady",
+      "ipa": "/ˈsted.i/",
+      "urdu": "مسلسل / مستحکم",
+      "ex": "Library book borrowing showed steady growth across all three terms."
+    },
+    {
+      "word": "draw a conclusion",
+      "ipa": "/drɔː ə kənˈkluː.ʒən/",
+      "urdu": "نتیجہ اخذ کرنا",
+      "ex": "Collect a wider sample before drawing a conclusion from just five interviews."
+    },
+    {
+      "word": "account for",
+      "ipa": "/əˈkaʊnt fɔːr/",
+      "urdu": "کی وجہ بننا / حصہ ہونا",
+      "ex": "Cooling fans and lab computers account for nearly sixty percent of daytime power use."
+    },
+    {
+      "word": "point to",
+      "ipa": "/pɔɪnt tuː/",
+      "urdu": "کی طرف اشارہ کرنا",
+      "ex": "Both water-meter readings point to a leak near the eastern garden tap."
+    },
+    {
+      "word": "methodology",
+      "ipa": "/ˌmeθ.əˈdɒl.ə.dʒi/",
+      "urdu": "تحقیقی طریقہ کار",
+      "ex": "State your survey methodology clearly so classmates know how data was gathered."
+    }
+  ],
+  "requiresCheckpoint": true,
+  "lessons": [
+    {
+      "id": "u19-l1",
+      "unitId": "u19",
+      "orderIndex": 1,
+      "title": "Describing Charts, Surveys & Key Trends Aloud",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Interpret a campus reading-hours and electricity-use chart aloud using the Overview -> Key High/Low -> Notable Comparison structure with crisp present-simple data verbs.",
+        "whyMatters": "Describing graphs clearly without overclaiming is a core skill for university presentations, science competitions, and professional briefings.",
+        "urduIntro": "اس سبق میں آپ گراف اور سروے ڈیٹا کو سادہ حال کے درست افعال (The graph shows..., The data suggests...) اور واضح رجحانات (rose steadily, fluctuated) کے ساتھ بیان کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Presenting a Campus Reading-Hours & Electricity-Use Survey — Computer Lab, Lahore",
+          "role": "Student researcher walking classmates through a three-term school survey chart",
+          "goal": "State the overall trend first, highlight a peak and low point accurately, and avoid \"The graph is showing\" or \"The data are proving my guess\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the continuous-tense chart slip and the overly rigid claim verb, then reveal the polished academic sentence:",
+          "slipSentence": "The graph is showing that library borrowing rose, and the data are proving my guess.",
+          "correctedSentence": "The graph shows that library borrowing rose steadily, and the data suggests a clear upward trend.",
+          "why": "Charts and tables describe permanent visuals using present simple (\"The graph shows\"), and careful researchers say \"The data suggests / indicates\" instead of claiming a small survey \"proves\" a guess."
+        },
+        "conceptTitle": "Overview -> Extremes -> Measured Interpretation",
+        "conceptLead": "Start with the big-picture trend before reading numbers aloud, pair past data with precise trend verbs (\"rose steadily\", \"declined sharply\", \"fluctuated\"), and hedge interpretations cleanly:",
+        "urduConcept": "چارٹ بیان کرتے وقت پہلے مجموعی رجحان بتائیں (The graph shows...)، پھر واضح اتار چڑھاؤ (rose steadily, fluctuated) بیان کریں اور نتیجے کے لیے محتاط افعال (suggests, indicates, points to) استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Use Present Simple for What the Visual Displays",
+            "rule": "Always say \"The graph shows...\", \"The table compares...\", and \"Cooling fans account for...\" — never \"The graph is showing\".",
+            "example": "The bar chart shows a significant upward trend in afternoon library visits across Lahore."
+          },
+          {
+            "title": "Use \"Suggests / Indicates\" Rather Than \"Proves\"",
+            "rule": "In modern academic English, treat \"data\" cleanly with measured verbs (\"The data suggests / indicates / points to a pattern\") instead of claiming absolute proof.",
+            "example": "While monthly bills fluctuate between seasons, the data indicates a steady drop after installing LED bulbs."
+          },
+          {
+            "title": "Pair Trend Verbs With Exact Adverbs",
+            "rule": "Combine \"rose steadily\", \"declined sharply\", \"remained stable\", and \"fluctuated slightly\" to paint the chart in listeners' minds.",
+            "example": "Electricity consumption peaked in June, declined sharply in October, and remained stable throughout winter."
+          }
+        ],
+        "badExample": "\"The graph is showing numbers went up and down. The data are proving my guess about LED lights.\"",
+        "goodExample": "\"Overall, the graph shows a steady downward trend in daytime power use after our LED switch. Although usage fluctuated in June, the data suggests significant long-term savings.\"",
+        "examples": [
+          {
+            "sentence": "The survey chart shows that weekly reading hours rose steadily from two hours in October to four in March.",
+            "tip": "Clean present simple \"shows\" + precise past trend \"rose steadily\"."
+          },
+          {
+            "sentence": "Cooling fans and lab computers account for nearly sixty percent of daytime electricity consumption.",
+            "tip": "Uses Unit 19 phrasal verb \"account for\" accurately."
+          },
+          {
+            "sentence": "Although monthly figures fluctuate during exams, the data indicates a significant correlation with quieter study spaces.",
+            "tip": "Measured academic language pairing \"fluctuate\", \"indicates\", and \"significant\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "The bar graph is showing that solar usage increased last year.",
+            "naturalEnglish": "The bar graph shows that solar usage increased last year.",
+            "urduHint": "چارٹ، جدول یا گراف جو معلومات دکھاتا ہے اسے بیان کرنے کے لیے is showing نہیں بلکہ سادہ حال shows، displays یا illustrates استعمال ہوتا ہے۔",
+            "explanation": "Use present simple (\"shows\", \"illustrates\", \"compares\") when referring to what a graph or table presents."
+          },
+          {
+            "commonSlip": "These survey data are proving my guess about reading habits.",
+            "naturalEnglish": "This survey data suggests a clear pattern in student reading habits.",
+            "urduHint": "تحقیقی گفتگو میں ایک چھوٹے سروے کے لیے \"proving my guess\" کہنا مبالغہ ہے؛ محتاط اور علمی انداز میں \"The data suggests / indicates a clear pattern\" کہیں۔",
+            "explanation": "Academic speakers avoid claiming one survey \"proves a guess\"; instead use measured verbs like \"suggests\", \"indicates\", or \"points to\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Ayesha",
+            "line": "Bilal, let us rehearse our Lahore computer-lab survey presentation — how should we open when our bar chart appears on screen?",
+            "highlight": "bar chart appears on screen",
+            "urduGloss": "بلال، آئیں لاہور کمپیوٹر لیب سروے پریزنٹیشن کی مشق کریں — جب اسکرین پر ہمارا بار چارٹ آئے تو ہمیں آغاز کیسے کرنا چاہیے؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Start with the big picture: overall, the graph shows a steady upward trend in weekly student reading hours across all three terms.",
+            "highlight": "the graph shows a steady upward trend",
+            "urduGloss": "مجموعی تصویر سے آغاز کریں: مجموعی طور پر گراف تینوں ٹرمز میں طلبہ کے ہفتہ وار مطالعے کے گھنٹوں میں مسلسل اضافے کا رجحان دکھاتا ہے۔"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "Clear overview! Next, I will note that borrowing figures fluctuate slightly before mid-terms before peaking in February.",
+            "highlight": "fluctuate slightly",
+            "urduGloss": "واضح جائزہ! اس کے بعد میں یہ نکتہ بیان کروں گی کہ مڈ ٹرمز سے پہلے کتابیں لینے کے اعدادوشمار میں ہلکا اتار چڑھاؤ آتا ہے اور فروری میں یہ عروج پر پہنچتے ہیں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "And for our electricity table: cooling fans and lab desktops account for nearly sixty percent of daytime power, yet LED bulbs created a significant drop.",
+            "highlight": "created a significant drop",
+            "urduGloss": "اور ہمارے بجلی کے جدول کے لیے: پنکھے اور لیب کمپیوٹر دن کی بجلی کے تقریباً ساٹھ فیصد کی وجہ بنتے ہیں، مگر ایل ای ڈی بلبوں نے نمایاں کمی پیدا کی۔"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "Exactly — instead of overclaiming, let us close by saying the data suggests a clear pattern that points to smarter campus habits!",
+            "highlight": "the data suggests a clear pattern",
+            "urduGloss": "بالکل — بڑھا چڑھا کر دعویٰ کرنے کے بجائے آئیں اس بات پر اختتام کریں کہ ڈیٹا ایک واضح رجحان کی نشاندہی کرتا ہے جو کیمپس کی بہتر عادات کی طرف اشارہ کرتا ہے!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "fluctuate",
+            "stressGuide": "FLUK-choo-ayt",
+            "ipa": "/ˈflʌk.tʃu.eɪt/",
+            "tip": "Stress FLUK strongly at the start and blend \"tu\" smoothly into \"choo\"."
+          },
+          {
+            "word": "significant",
+            "stressGuide": "sig-NIF-i-kunt",
+            "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
+            "tip": "Lift your voice clearly onto NIF in the second syllable."
+          },
+          {
+            "word": "trend",
+            "stressGuide": "TREND",
+            "ipa": "/trend/",
+            "tip": "Keep the initial /tr/ cluster crisp and finish cleanly on /nd/."
+          }
+        ],
+        "shadowLines": [
+          "Overall, the graph shows a steady upward trend, although monthly readings fluctuate slightly in winter.",
+          "Cooling fans account for sixty percent of power use, and the data suggests significant savings from LED bulbs."
+        ],
+        "speakPrompt": "Present a 60–90 second overview of a campus survey chart (reading hours or electricity savings in Lahore). Give the overall trend first, note one peak or fluctuation, and close with a measured data interpretation.",
+        "speakStarter": "\"Overall, the graph shows a steady trend in ______. Although figures fluctuate slightly during ______, ______ accounts for ______, and the data suggests ______.\"",
+        "speakingFrame": [
+          "1. Big-picture overview: \"Overall, the graph shows a significant upward/downward trend in ______.\"",
+          "2. Peak, low & share: \"Figures peaked in ______, fluctuated slightly in ______, and ______ accounts for ______.\"",
+          "3. Measured takeaway: \"Taken together, the data suggests / points to a clear pattern in ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Cooling fans and lab desktops account ______ nearly sixty percent of our campus electricity load.",
+            "opts": [
+              "for",
+              "of",
+              "to"
+            ],
+            "ans": "for",
+            "category": "structure",
+            "explanation": "The academic phrasal verb \"account for\" means to make up a proportion or explain a cause."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Monthly rainfall figures ______ sharply between dry winter weeks and monsoon peaks.",
+            "opts": [
+              "fluctuate",
+              "fluctuates",
+              "fluctuating"
+            ],
+            "ans": "fluctuate",
+            "category": "tense",
+            "explanation": "Plural subject \"Monthly rainfall figures\" takes present simple \"fluctuate\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best opening phrase to summarize a chart before listing individual figures:",
+            "opts": [
+              "Overall, the chart illustrates a steady decline in daytime energy waste.",
+              "First of all, 22 then 19 then 18 then 14.",
+              "Unless the chart illustrates a steady decline in daytime energy waste."
+            ],
+            "ans": "Overall, the chart illustrates a steady decline in daytime energy waste.",
+            "category": "connector",
+            "explanation": "Academic chart descriptions always start with an \"Overall\" trend sentence before zooming into details."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses the right tense to describe what a bar chart displays?",
+            "opts": [
+              "The bar graph is showing that library borrowing increased last term.",
+              "The bar graph shows that library borrowing increased last term.",
+              "The bar graph showing that library borrowing increased last term."
+            ],
+            "ans": "The bar graph shows that library borrowing increased last term.",
+            "category": "error_spot",
+            "explanation": "Use present simple (\"shows\", \"displays\") to refer to what a graph presents."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which interpretation uses measured, scholarly academic phrasing?",
+            "opts": [
+              "The data are proving my guess completely.",
+              "The data suggests a clear pattern linking quiet rooms with longer reading sessions.",
+              "The data prove my guess 100 percent."
+            ],
+            "ans": "The data suggests a clear pattern linking quiet rooms with longer reading sessions.",
+            "category": "error_spot",
+            "explanation": "Careful researchers hedge with \"suggests\", \"indicates\", or \"points to\" instead of saying small surveys \"prove a guess\"."
+          }
+        ],
+        "writingPrompt": "Write an 80–120 word academic summary interpreting a three-term Lahore campus survey chart on student reading hours or electricity savings, covering the overall trend, key highs/fluctuations, and a measured conclusion.",
+        "writingPlaceholder": "Example: Overall, the three-term Lahore campus graph shows a steady downward trend in daytime electricity consumption...",
+        "writingSample": "Overall, our three-term Lahore campus graph shows a steady downward trend in daytime electricity use following the switch to LED classroom lighting. While monthly readings still fluctuate between cooler winter weeks and hot May afternoons, daytime consumption declined sharply by twenty-two percent after January. According to meter logs, cooling fans and computer-lab desktops account for nearly sixty percent of remaining power demand. Although a single campus study cannot explain every neighbourhood trend, the data suggests a significant link between efficient lighting and lower utility bills, pointing to clear opportunities for other local schools.",
+        "rubricKeywords": [
+          "shows",
+          "trend",
+          "fluctuate",
+          "significant",
+          "account",
+          "suggests"
+        ],
+        "writingChecklist": [
+          "Use present simple for chart references (\"The graph shows...\") and past simple for completed changes (\"declined sharply\").",
+          "Avoid claiming data \"proves a guess\" — hedge accurately with \"suggests\", \"indicates\", or \"points to\".",
+          "Follow Overview -> Key Extremes / Share -> Measured Interpretation cleanly."
+        ]
+      }
+    },
+    {
+      "id": "u19-l2",
+      "unitId": "u19",
+      "orderIndex": 2,
+      "title": "Explaining Cause-Effect Chains With Careful Hedging",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Explain multi-factor environmental cause-and-effect chains in Multan cleanly using \"because\" vs. \"due to + noun\", \"results in\", and measured hedging like \"tends to\" and \"contributes to\".",
+        "whyMatters": "Real-world phenomena rarely have just one simple cause — accurate cause-effect connectors and careful hedging show true Advanced analytical thinking.",
+        "urduIntro": "اس سبق میں آپ سبب اور نتیجے کے سلسلوں (cause-effect chains) کو محتاط علمی الفاظ (tends to, contributing factor, consequently) اور \"Due to rising temperatures\" نیز \"results in\" کے درست استعمال کے ساتھ بیان کریں گے۔",
+        "scenario": {
+          "setting": "Environmental Science Seminar on Urban Heat & Tree Canopy — Science Wing, Multan",
+          "role": "Seminar speaker analyzing how reduced shade, dark rooftops, and rising heat interact in summer cities",
+          "goal": "Distinguish correlation from causation with careful hedging while avoiding \"Due to temperatures rose\" and \"results into\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the clause error after \"Due to\" and the wrong preposition after \"results\", then reveal the clean academic sentence:",
+          "slipSentence": "Due to summer temperatures rose rapidly, cooling demand grew, and this results into higher electricity costs.",
+          "correctedSentence": "Because summer temperatures rose rapidly (or: Due to rising summer temperatures), cooling demand grew, and this results in higher electricity costs.",
+          "why": "Follow \"Due to\" with a noun phrase (\"rising temperatures\") or use \"Because\" before a full clause (\"temperatures rose\"), and always write \"results in\" (never \"results into\")."
+        },
+        "conceptTitle": "\"Because\" vs. \"Due To\" + \"Results In\" + Academic Hedging",
+        "conceptLead": "Separate noun-based causes (\"due to + noun\") from clause-based causes (\"because + subject + verb\"), pair \"result\" strictly with \"in\", and hedge complex causes carefully:",
+        "urduConcept": "پوری شق (فاعل + فعل) سے پہلے \"Because\" اور صرف اسم یا عبارت سے پہلے \"Due to\" لگائیں؛ نتیجے کے لیے ہمیشہ \"results in\" (results into نہیں) استعمال کریں اور ایک سے زیادہ وجوہات کے لیے \"contributing factor\" کہیں۔",
+        "keyRules": [
+          {
+            "title": "\"Due To\" + Noun Phrase vs. \"Because\" + Full Clause",
+            "rule": "Write \"Due to rising temperatures, water demand grew\" OR \"Because temperatures rose, water demand grew\" — never \"Due to temperatures rose\".",
+            "example": "Due to sparse roadside shade, concrete footpaths absorb intense afternoon heat in Multan."
+          },
+          {
+            "title": "Pair \"Result\" With \"In\" (Never \"Into\")",
+            "rule": "Say \"results in higher costs\", \"leads to cooler courtyards\", and \"stems from limited tree cover\" — never \"results into\".",
+            "example": "Expanding neem tree cover along school lanes often results in noticeably cooler walkways."
+          },
+          {
+            "title": "Distinguish Correlation From Single-Cause Certainty",
+            "rule": "Use \"correlation\", \"contributing factor\", \"tends to\", and \"may contribute to\" before drawing a conclusion from observational data.",
+            "example": "Dark asphalt surfaces are one contributing factor behind urban heat; consequently, reflective roof paint may help."
+          }
+        ],
+        "badExample": "\"Due to trees were cut, heat rose. This results into high bills and proves shade is the only reason.\"",
+        "goodExample": "\"Because tree canopy shrank across newer roads, surface temperatures rose; consequently, cooling demand grew, which results in higher utility bills. Reduced shade appears to be a major contributing factor.\"",
+        "examples": [
+          {
+            "sentence": "Due to rising May temperatures in Multan, afternoon water demand tends to climb sharply.",
+            "tip": "Clean \"Due to + noun phrase\" paired with careful hedging \"tends to\"."
+          },
+          {
+            "sentence": "Installing shaded corridors often results in lower classroom heat; consequently, students focus more steadily.",
+            "tip": "Uses \"results in\" (not \"results into\") and \"consequently\" cleanly."
+          },
+          {
+            "sentence": "Our methodology notes a strong correlation between tree cover and cooler air before drawing a conclusion.",
+            "tip": "Weaves \"methodology\", \"correlation\", and \"drawing a conclusion\" accurately."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Due to summer temperatures rose quickly, classroom water demand grew.",
+            "naturalEnglish": "Because summer temperatures rose quickly, classroom water demand grew.",
+            "urduHint": "\"Due to\" کے بعد ہمیشہ اسم یا اسم نما عبارت آتی ہے (Due to rising temperatures)؛ اگر پورا جملہ (فاعل + فعل) ہو تو اس کے لیے Because استعمال کریں۔",
+            "explanation": "\"Due to\" is a preposition requiring a noun phrase (\"due to rising temperatures\"); \"because\" is a conjunction introducing a subject + verb clause."
+          },
+          {
+            "commonSlip": "Limited campus shade results into much higher cooling costs.",
+            "naturalEnglish": "Limited campus shade results in much higher cooling costs.",
+            "urduHint": "انگریزی میں فعل result کے ساتھ نتیجہ بیان کرنے کے لیے ہمیشہ \"in\" لگتا ہے (results in higher costs)، کبھی \"into\" نہیں لگتا۔",
+            "explanation": "Always pair \"result\" with \"in\" for an outcome (\"results in\") or \"from\" for a source (\"results from\"), never \"results into\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mariam",
+            "line": "In our Multan environmental science seminar, Saad, how should we explain why the western courtyard feels three degrees hotter than the shaded lawn?",
+            "highlight": "three degrees hotter",
+            "urduGloss": "سعد، ملتان ماحولیاتی سائنس سیمینار میں ہمیں یہ کیسے واضح کرنا چاہیے کہ مغربی صحن سایہ دار لان سے تین ڈگری زیادہ گرم کیوں محسوس ہوتا ہے؟"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Let us trace the chain carefully: due to limited tree canopy, bare concrete absorbs direct midday sunlight and releases heat all afternoon.",
+            "highlight": "due to limited tree canopy",
+            "urduGloss": "آئیں سلسلے کو احتیاط سے بیان کریں: درختوں کے کم سائے کی وجہ سے خالی کنکریٹ دوپہر کی براہِ راست دھوپ جذب کرتا ہے اور پوری سہ پہر گرمی خارج کرتا ہے۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "And consequently, that trapped heat results in heavier classroom fan use and faster dehydration during sports period!",
+            "highlight": "results in heavier classroom fan use",
+            "urduGloss": "اور نتیجتاً وہ جمع شدہ گرمی کلاس روم کے پنکھوں کے زیادہ استعمال اور کھیل کے پیریڈ میں جلد پانی کی کمی کا باعث بنتی ہے!"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Exactly — yet let us hedge carefully and explain our methodology: shade is a key contributing factor, alongside wind direction and dark roof paint.",
+            "highlight": "a key contributing factor",
+            "urduGloss": "بالکل — لیکن آئیں احتیاط برتیں اور اپنا تحقیقی طریقہ کار واضح کریں: سایہ ہوا کی سمت اور گہرے رنگ کی چھت کے ساتھ ایک اہم معاون عنصر ہے۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "Smart academic balance! Noting that correlation does not prove a single cause helps us draw a conclusion grounded in real evidence.",
+            "highlight": "draw a conclusion",
+            "urduGloss": "ذہین علمی توازن! یہ واضح کرنا کہ باہمی تعلق صرف ایک ہی وجہ ثابت نہیں کرتا ہمیں حقیقی شواہد پر مبنی نتیجہ اخذ کرنے میں مدد دیتا ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "consequently",
+            "stressGuide": "KON-si-kwunt-lee",
+            "ipa": "/ˈkɒn.sɪ.kwənt.li/",
+            "tip": "Stress KON clearly at the beginning and keep the middle syllables light."
+          },
+          {
+            "word": "correlation",
+            "stressGuide": "kor-uh-LAY-shun",
+            "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
+            "tip": "Lift stress onto LAY right before \"shun\"."
+          },
+          {
+            "word": "methodology",
+            "stressGuide": "meth-uh-DOL-uh-jee",
+            "ipa": "/ˌmeθ.əˈdɒl.ə.dʒi/",
+            "tip": "Place main stress on DOL cleanly in the middle of the word."
+          }
+        ],
+        "shadowLines": [
+          "Due to sparse tree canopy, bare pavement traps midday heat; consequently, this results in heavier cooling demand.",
+          "Our methodology distinguishes correlation from single-cause certainty before drawing a conclusion."
+        ],
+        "speakPrompt": "Explain a multi-factor urban-heat or water-conservation cause-effect chain for a Multan science seminar. Use \"Because\" / \"Due to + noun\", \"results in\", \"consequently\", and careful academic hedging (\"contributing factor\", \"tends to\").",
+        "speakStarter": "\"Because ______, ______. Consequently, this results in ______. However, our methodology shows this is one contributing factor rather than the sole cause, so we should ______ before drawing a conclusion.\"",
+        "speakingFrame": [
+          "1. Clean cause opener: \"Due to [noun phrase] (or Because [subject + verb]), ______ tends to ______.\"",
+          "2. Effect chain: \"Consequently, this results in ______ and may contribute to ______.\"",
+          "3. Hedged academic insight: \"While our methodology reveals a clear correlation, ______ is one contributing factor among others.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Shaded footpaths are one key contributing ______ behind cooler afternoon neighbourhood temperatures.",
+            "opts": [
+              "factor",
+              "headline",
+              "stakeholder"
+            ],
+            "ans": "factor",
+            "category": "structure",
+            "explanation": "A \"contributing factor\" is one of several causes working together to produce an effect."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Reflective white roof paint ______ to lower indoor classroom temperatures during hot Multan summers.",
+            "opts": [
+              "tends",
+              "tend",
+              "tending"
+            ],
+            "ans": "tends",
+            "category": "tense",
+            "explanation": "Singular uncountable subject \"Reflective white roof paint\" pairs with present simple \"tends to\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the strongest academic transition linking a cause to its logical outcome:",
+            "opts": [
+              "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees.",
+              "Tree canopy expanded along the footpath; although, surface temperatures dropped by three degrees.",
+              "Tree canopy expanded along the footpath; unless, surface temperatures dropped by three degrees."
+            ],
+            "ans": "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees.",
+            "category": "connector",
+            "explanation": "\"Consequently\" cleanly signals a formal cause-and-effect link."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses \"Because\" or \"Due to\" with accurate grammar?",
+            "opts": [
+              "Due to temperatures rose sharply, water demand grew.",
+              "Because temperatures rose sharply, water demand grew.",
+              "Because of temperatures rose sharply, water demand grew."
+            ],
+            "ans": "Because temperatures rose sharply, water demand grew.",
+            "category": "error_spot",
+            "explanation": "Use \"Because\" before a full clause (\"temperatures rose\") and reserve \"Due to\" for noun phrases (\"Due to rising temperatures\")."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence pairs \"result\" with the right preposition?",
+            "opts": [
+              "Trapped courtyard heat results into higher afternoon electricity bills.",
+              "Trapped courtyard heat results in higher afternoon electricity bills.",
+              "Trapped courtyard heat results to higher afternoon electricity bills."
+            ],
+            "ans": "Trapped courtyard heat results in higher afternoon electricity bills.",
+            "category": "error_spot",
+            "explanation": "Always write \"results in [outcome]\", never \"results into\"."
+          }
+        ],
+        "writingPrompt": "Write an 85–120 word environmental science seminar brief analyzing how urban tree canopy, surface materials, and afternoon heat interact in Multan, using \"Due to + noun\" or \"Because\", \"results in\", \"consequently\", and careful hedging.",
+        "writingPlaceholder": "Example: During May afternoons in Multan, school courtyards with bare concrete tend to feel significantly hotter than shaded lawns...",
+        "writingSample": "During May afternoons in Multan, bare concrete courtyards tend to feel significantly hotter than tree-shaded paths. Due to limited tree canopy, exposed pavement absorbs intense midday heat and releases it slowly; consequently, this results in heavier classroom fan usage and faster student fatigue. Our thermometer methodology revealed a strong correlation between neem shade and three-degree cooler walkways. However, careful researchers avoid drawing a conclusion from a single variable: roof colour, cross-ventilation, and irrigation timing each act as a contributing factor. Planting native shade trees alongside reflective roof coatings therefore points to a realistic, multi-layered cooling strategy.",
+        "rubricKeywords": [
+          "consequently",
+          "results",
+          "correlation",
+          "methodology",
+          "factor",
+          "conclusion"
+        ],
+        "writingChecklist": [
+          "Check \"Due to + noun phrase\" vs. \"Because + subject + verb\" (zero \"Due to temperatures rose\").",
+          "Verify \"results in\" (never \"results into\") and formal connector \"consequently\".",
+          "Hedge responsibly (\"tends to\", \"contributing factor\", \"correlation\") instead of claiming a single cause."
+        ]
+      }
+    },
+    {
+      "id": "u19-l3",
+      "unitId": "u19",
+      "orderIndex": 3,
+      "title": "Role-Play: Academic Research Seminar & Peer Critique",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Participate in an inter-school research symposium in Islamabad by asking constructive peer-critique questions about sample size, alternative variables, and methodology cleanly.",
+        "whyMatters": "In academic seminars, polite, precise critique (\"Could you clarify what this figure represents?\") strengthens everyone's research without putting speakers on the defensive.",
+        "urduIntro": "اس رول پلے سبق میں آپ اسلام آباد اسٹوڈنٹ ریسرچ سمپوزیم میں تعمیری علمی سوالات پوچھنا سیکھیں گے اور \"Your survey has a small sample size\" نیز \"Could you clarify what this figure represents?\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Inter-School Student Research Symposium on Clean Water & Transit — Seminar Hall, Islamabad",
+          "role": "Peer discussant offering thoughtful methodology feedback and asking clarifying questions after a classmate’s presentation",
+          "goal": "Probe sample size and alternative factors diplomatically while avoiding \"is having small sample\" and \"I want to ask what does this number mean?\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the \"is having\" + missing article error and the indirect-question word-order slip, then reveal the crisp seminar phrasing:",
+          "slipSentence": "Your transit survey is having small sample, and I want to ask what does this number mean?",
+          "correctedSentence": "Your transit survey has a small sample size, and could you clarify what this figure represents?",
+          "why": "Use simple present \"has a small sample size\" (never \"is having small sample\"), and keep statement word order inside polite indirect questions (\"what this figure represents\", not \"what does this number mean\")."
+        },
+        "conceptTitle": "Constructive Peer Critique + Clean Indirect Analytical Questions",
+        "conceptLead": "Critique a peer’s research respectfully by praising one strength first, flagging methodology limits gently with \"has a...\", and keeping indirect questions in statement order:",
+        "urduConcept": "علمی سیمینار میں تنقید سے پہلے تحقیق کی خوبی سراہیں، پھر \"has a small sample size\" کے ساتھ کمی کی نشاندہی کریں، اور بالواسطہ سوال میں سادہ ترتیب (what this figure represents) برقرار رکھیں۔",
+        "keyRules": [
+          {
+            "title": "Say \"Has a Small Sample Size\" (Drop \"Is Having\")",
+            "rule": "Use simple present \"has\" + article \"a\" when discussing study features: \"Your survey has a small sample size\" or \"has clear methodology\".",
+            "example": "Because this pilot has a small sample size of twenty riders, expanding it next month would strengthen your conclusion."
+          },
+          {
+            "title": "Keep Statement Order Inside Indirect Seminar Questions",
+            "rule": "Say \"Could you clarify what this figure represents?\" and \"May I ask how your team controlled for weather?\" — never \"what does this figure represent?\" after \"Could you clarify\".",
+            "example": "Could you clarify what this percentage represents before we compare both bus routes?"
+          },
+          {
+            "title": "Probe Alternative Factors Collaboratively",
+            "rule": "Ask \"Could another contributing factor explain that drop?\" to invite deeper thinking rather than attacking the presenter.",
+            "example": "Your clean-water visuals are clear — could seasonal rainfall also be a contributing factor behind that October drop?"
+          }
+        ],
+        "badExample": "\"Your survey is having small sample! I want to ask what does this number mean? Your conclusion is wrong.\"",
+        "goodExample": "\"Thank you for a clear briefing! Since your survey has a small sample size, could another factor explain that trend? Also, could you clarify what this figure represents?\"",
+        "examples": [
+          {
+            "sentence": "Your methodology is transparent; however, because the survey has a small sample size, we should hedge our conclusion carefully.",
+            "tip": "Praise + gentle methodology critique with accurate \"has a small sample size\"."
+          },
+          {
+            "sentence": "Could you clarify what this figure represents across peak versus off-peak transit hours?",
+            "tip": "Polished indirect analytical question with statement word order."
+          },
+          {
+            "sentence": "Testing whether bus frequency or ticket price is the larger contributing factor would make the correlation even clearer.",
+            "tip": "Collaborative suggestion using Unit 19 vocabulary."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Your clean-water survey is having small sample.",
+            "naturalEnglish": "Your clean-water survey has a small sample size.",
+            "urduHint": "تحقیق یا سروے کی خصوصیت بتاتے وقت is having نہیں بلکہ سادہ حال has لگائیں، اور singular اسم سے پہلے \"a\" شامل کریں (a small sample size)۔",
+            "explanation": "Use simple present \"has\" (not \"is having\") with the indefinite article \"a\": \"has a small sample size\"."
+          },
+          {
+            "commonSlip": "I want to ask what does this number mean on slide four?",
+            "naturalEnglish": "Could you clarify what this figure represents on slide four?",
+            "urduHint": "\"Could you clarify\" یا \"I would like to ask\" کے بعد سوال میں does نہیں لگتا بلکہ سادہ جملے کی ترتیب (what this figure represents) استعمال ہوتی ہے۔",
+            "explanation": "Inside an embedded/indirect question, omit auxiliary \"does\" and use statement word order (\"what this figure represents\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hamza",
+            "line": "Thank you for presenting your Islamabad clean-water and transit study, Zainab! Your charts made the overall trend immediately clear.",
+            "highlight": "made the overall trend immediately clear",
+            "urduGloss": "زینب، اسلام آباد میں صاف پانی اور ٹرانسپورٹ پر اپنا تحقیقی مطالعہ پیش کرنے کا شکریہ! آپ کے چارٹس نے مجموعی رجحان فوراً واضح کر دیا۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Thanks, Hamza! I welcome peer critique — which part of our methodology should we refine before publishing?",
+            "highlight": "part of our methodology",
+            "urduGloss": "شکریہ حمزہ! میں ساتھیوں کی تعمیری رائے کا خیر مقدم کرتی ہوں — شائع کرنے سے پہلے ہمیں اپنے تحقیقی طریقہ کار کے کس حصے کو بہتر بنانا چاہیے؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "First, could you clarify what this figure represents on your third slide — does thirty percent measure fewer delays or higher ridership?",
+            "highlight": "could you clarify what this figure represents",
+            "urduGloss": "پہلے کیا آپ واضح کر سکتی ہیں کہ آپ کی تیسری سلائیڈ پر یہ عدد کس چیز کی نمائندگی کرتا ہے — کیا تیس فیصد تاخیر میں کمی دکھاتا ہے یا مسافروں میں اضافہ؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Good catch! It represents thirty percent shorter average waiting times — I will label that axis much more explicitly.",
+            "highlight": "shorter average waiting times",
+            "urduGloss": "اچھی نشاندہی! یہ اوسط انتظار کے وقت میں تیس فیصد کمی کی نمائندگی کرتا ہے — میں اس محور پر زیادہ واضح لیبل لگا دوں گی۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "And second, because your pilot survey has a small sample size of twenty commuters, could another contributing factor also explain that significant drop?",
+            "highlight": "has a small sample size",
+            "urduGloss": "اور دوسرے، چونکہ آپ کے پائلٹ سروے میں بیس مسافروں کا مختصر نمونہ ہے، کیا کوئی دوسرا معاون عنصر بھی اس نمایاں کمی کی وضاحت کر سکتا ہے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "correlation",
+            "stressGuide": "kor-uh-LAY-shun",
+            "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
+            "tip": "Stress LAY cleanly in the third syllable."
+          },
+          {
+            "word": "methodology",
+            "stressGuide": "meth-uh-DOL-uh-jee",
+            "ipa": "/ˌmeθ.əˈdɒl.ə.dʒi/",
+            "tip": "Keep main stress crisp on DOL in the middle."
+          },
+          {
+            "word": "significant",
+            "stressGuide": "sig-NIF-i-kunt",
+            "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
+            "tip": "Place clear emphasis on NIF and finish softly on \"kunt\"."
+          }
+        ],
+        "shadowLines": [
+          "Could you clarify what this figure represents before we compare both commuter routes?",
+          "Because the pilot survey has a small sample size, gathering wider responses will make our conclusion stronger."
+        ],
+        "speakPrompt": "Role-play giving respectful academic peer critique after a classmate's Islamabad symposium talk on clean water or school transit. Praise one strength, ask an indirect clarifying question, and gently raise sample size or another contributing factor.",
+        "speakStarter": "\"Thank you for a clear presentation! Could you clarify what ______ represents? Also, because this pilot has a small sample size, could another contributing factor explain ______?\"",
+        "speakingFrame": [
+          "1. Affirm strength: \"Thank you — your visual layout and methodology made the main trend very clear.\"",
+          "2. Indirect clarification: \"Could you clarify what this figure represents on ______?\"",
+          "3. Constructive methodology probe: \"Since the survey has a small sample size, could another contributing factor explain that correlation?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Always describe your survey ______ clearly so peers understand how responses were collected.",
+            "opts": [
+              "methodology",
+              "headline",
+              "noticeboard"
+            ],
+            "ans": "methodology",
+            "category": "structure",
+            "explanation": "\"Methodology\" refers to the systematic procedure used to gather and analyze research data."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last Friday our symposium panel ______ two helpful ways to expand our water-quality sample.",
+            "opts": [
+              "suggested",
+              "suggest",
+              "suggesting"
+            ],
+            "ans": "suggested",
+            "category": "tense",
+            "explanation": "\"Last Friday\" marks a completed past session, requiring simple past \"suggested\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the most constructive seminar question probing an alternative explanation:",
+            "opts": [
+              "Could seasonal rainfall also be a contributing factor behind that October drop?",
+              "Your graph is completely wrong because you forgot rainfall.",
+              "Why did you didn't measure rainfall in your weak survey?"
+            ],
+            "ans": "Could seasonal rainfall also be a contributing factor behind that October drop?",
+            "category": "connector",
+            "explanation": "Polite modal questions invite collaborative refinement instead of putting presenters on the defensive."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which methodology critique uses accurate verb and article grammar?",
+            "opts": [
+              "Your transit survey is having small sample.",
+              "Your transit survey has a small sample size.",
+              "Your transit survey having a small sample size."
+            ],
+            "ans": "Your transit survey has a small sample size.",
+            "category": "error_spot",
+            "explanation": "Use simple present \"has\" with the article \"a\": \"has a small sample size\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which polite indirect seminar question uses correct statement word order?",
+            "opts": [
+              "I want to ask what does this number mean?",
+              "Could you clarify what this figure represents?",
+              "Could you clarify what does this figure represent?"
+            ],
+            "ans": "Could you clarify what this figure represents?",
+            "category": "error_spot",
+            "explanation": "Inside an indirect question starting with \"Could you clarify\", omit \"does\" and use statement order (\"what this figure represents\")."
+          }
+        ],
+        "writingPrompt": "Write an 80–120 word peer-review feedback note for a classmate's Islamabad Student Research Symposium talk on clean water or transit, praising one strength, asking a clean indirect clarification question, and recommending a methodology upgrade.",
+        "writingPlaceholder": "Example: Thank you for your clear Islamabad symposium presentation on electric feeder buses. Your charts illustrated the overall trend...",
+        "writingSample": "Thank you for an engaging Islamabad symposium presentation on campus clean-water testing. Your visual charts illustrated the seasonal trend cleanly and explained your filter methodology with poise. Before final publication, I have two constructive suggestions. First, could you clarify what the thirty-percent figure represents on slide three so readers know whether it measures lower turbidity or faster filtration? Second, because your pilot survey has a small sample size of fifteen students, collecting wider weekly readings across two campuses would reduce bias and test whether rainfall is another contributing factor. Expanding the sample will make your correlation even more significant before drawing a final conclusion.",
+        "rubricKeywords": [
+          "clarify",
+          "represents",
+          "sample",
+          "methodology",
+          "correlation",
+          "significant"
+        ],
+        "writingChecklist": [
+          "Write \"has a small sample size\" (never \"is having small sample\").",
+          "Use statement order after \"Could you clarify...\" (\"what this figure represents\", zero \"does\").",
+          "Keep feedback collaborative: open with a genuine strength before suggesting a methodology improvement."
+        ]
+      }
+    },
+    {
+      "id": "u19-l4",
+      "unitId": "u19",
+      "orderIndex": 4,
+      "title": "Writing an Evidence-Backed Cause-and-Effect Analysis",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Synthesize two survey data points, one primary cause-effect mechanism, and a measured conclusion into a crisp 80–120 word analytical brief while avoiding \"affects on\" and overly absolute conclusions (\"definitely\").",
+        "whyMatters": "Writing concise, evidence-backed analytical paragraphs prepares you directly for university essays, research abstracts, and policy memos.",
+        "urduIntro": "اس سبق میں آپ دو ڈیٹا نکات اور سبب و نتیجے کے تجزیے کو ۸۰ تا ۱۲۰ الفاظ کے علمی پیراگراف میں سمونا سیکھیں گے، اور \"affects focus\" (بغیر on کے) نیز \"the evidence suggests that...\" جیسے محتاط اختتامی جملے لکھیں گے۔",
+        "scenario": {
+          "setting": "Preparing an Analytical Brief on Student Commute & Study Focus — Library, Hyderabad",
+          "role": "Student analyst synthesizing a campus survey on morning commute duration and first-period focus",
+          "goal": "Combine data points, cause-effect reasoning, and a hedged conclusion cleanly without \"affects on focus\" or \"we can say that definitely\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the extra preposition after \"affects\" and the unhedged closing overstatement, then reveal the clean analytical sentences:",
+          "slipSentence": "Moreover, long bus rides affect on morning focus. In conclusion, we can say that definitely late buses ruin grades.",
+          "correctedSentence": "Moreover, long bus rides affect morning focus. In conclusion, the evidence suggests that shorter, more reliable commutes support stronger morning concentration.",
+          "why": "Place the direct object straight after \"affect\" (never \"affect on\"), and conclude with evidence-led hedging (\"the evidence suggests that...\") rather than \"we can say that definitely\"."
+        },
+        "conceptTitle": "Data + Mechanism + Measured Conclusion (\"Affects [X]\")",
+        "conceptLead": "Structure an 80–120 word analytical paragraph in three disciplined moves — Two Data Points -> Cause-Effect Mechanism (\"affects\", \"consequently\") -> Evidence-Led Conclusion:",
+        "urduConcept": "تجزیاتی پیراگراف تین منظم حصوں میں لکھیں: دو اعدادوشمار، سبب و نتیجے کا عمل (affects — بغیر on کے، اور consequently)، اور شواہد پر مبنی محتاط نتیجہ (In conclusion, the evidence suggests that...)۔",
+        "keyRules": [
+          {
+            "title": "Drop \"On\" After the Verb \"Affect\"",
+            "rule": "Write \"affects morning focus\" and \"affects attendance\" (verb, no \"on\") — reserve \"on\" strictly for the noun \"effect\" (\"has an effect on focus\").",
+            "example": "Unpredictable traffic affects morning focus and causes arrival times to fluctuate widely."
+          },
+          {
+            "title": "Close With \"The Evidence Suggests That...\" (Drop \"Definitely\")",
+            "rule": "Avoid conversational overstatements like \"we can say that definitely...\" — conclude calmly with \"In conclusion, the evidence suggests that...\".",
+            "example": "In conclusion, the evidence suggests that punctual morning routes contribute to steadier classroom participation."
+          },
+          {
+            "title": "Distinguish \"Affect\" (Verb) vs. \"Effect\" (Noun)",
+            "rule": "Remember \"A\" for Action (\"Long commutes affect stamina\") and \"E\" for End result (\"The main effect is fatigue\").",
+            "example": "Heat affects afternoon concentration, and its clearest effect is slower problem-solving."
+          }
+        ],
+        "badExample": "\"Traffic affects on focus. Students feel tired. In conclusion, we can say that definitely bus time decides everything.\"",
+        "goodExample": "\"Survey figures indicate that commutes over forty minutes affect morning focus; consequently, alertness scores decline. In conclusion, the evidence suggests that reliable scheduling supports steadier learning.\"",
+        "examples": [
+          {
+            "sentence": "Moreover, noisy traffic delays affect morning focus and cause quiz scores to fluctuate across the week.",
+            "tip": "Clean transitive verb \"affect morning focus\" with zero \"on\"."
+          },
+          {
+            "sentence": "Students riding punctual vans reported steady energy, whereas riders facing fifty-minute jams experienced significant fatigue.",
+            "tip": "Synthesizes two contrasting survey data points crisply."
+          },
+          {
+            "sentence": "In conclusion, the evidence suggests that staggered departure times could reduce congestion and improve early attendance.",
+            "tip": "Measured, scholarly closing sentence replacing \"definitely\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Moreover, heavy morning traffic also affects on student focus.",
+            "naturalEnglish": "Moreover, heavy morning traffic also affects student focus.",
+            "urduHint": "فعل affect (اثر انداز ہونا) کے ساتھ on نہیں لگتا: affects student focus۔ لفظ on صرف اسم effect کے ساتھ آتا ہے (has an effect on)۔",
+            "explanation": "\"Affect\" is a transitive verb taking a direct object with no \"on\"; use \"on\" only with the noun \"effect\" (\"an effect on focus\")."
+          },
+          {
+            "commonSlip": "In conclusion, we can say that definitely commute length lowers scores.",
+            "naturalEnglish": "In conclusion, the evidence suggests that longer commutes may lower morning alertness.",
+            "urduHint": "علمی مضمون کے اختتام پر \"we can say that definitely\" غیر رسمی اور مبالغہ آمیز لگتا ہے؛ معیاری علمی انداز \"In conclusion, the evidence suggests that...\" ہے۔",
+            "explanation": "Formal analytical writing anchors conclusions in evidence with measured hedging (\"suggests\", \"indicates\", \"points to\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Amina",
+            "line": "Tariq, let us review our Hyderabad library analytical brief on student commute times and first-period focus!",
+            "highlight": "student commute times",
+            "urduGloss": "طارق، آئیں حیدرآباد لائبریری میں طلبہ کے سفر کے وقت اور پہلے پیریڈ کی توجہ پر اپنے تجزیاتی خلاصے کا جائزہ لیں!"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Our two main data points stand out clearly: students with commutes under twenty minutes showed steady first-period alertness, while riders exceeding fifty minutes saw scores fluctuate.",
+            "highlight": "steady first-period alertness",
+            "urduGloss": "ہمارے دو اہم اعدادوشمار واضح طور پر نمایاں ہیں: بیس منٹ سے کم سفر کرنے والے طلبہ میں پہلے پیریڈ میں مستحکم توجہ رہی، جبکہ پچاس منٹ سے زیادہ سفر کرنے والوں کے اسکور میں اتار چڑھاؤ آیا۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Spot one quick edit in the middle sentence: change \"affects on focus\" to \"affects focus\" — remember the verb \"affect\" never takes \"on\"!",
+            "highlight": "affects focus",
+            "urduGloss": "درمیانی جملے میں ایک فوری اصلاح کریں: \"affects on focus\" کو \"affects focus\" کر دیں — یاد رکھیں فعل affect کے ساتھ کبھی on نہیں آتا!"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Good catch! So it reads: moreover, early traffic stress affects focus; consequently, delayed riders often miss the first ten minutes of warm-up speaking.",
+            "highlight": "early traffic stress affects focus",
+            "urduGloss": "بہترین نشاندہی! تو یہ یوں پڑھا جائے گا: مزید برآں صبح کے ٹریفک کا دباؤ توجہ پر اثر انداز ہوتا ہے؛ نتیجتاً دیر سے پہنچنے والے طلبہ اکثر وارم اپ بولنے کے پہلے دس منٹ کھو دیتے ہیں۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "And let us tighten the final line to: in conclusion, the evidence suggests that reliable van routes and a calm five-minute settling window support stronger morning learning!",
+            "highlight": "in conclusion, the evidence suggests that",
+            "urduGloss": "اور آخری سطر کو یوں بہتر بنائیں: خلاصۂ کلام یہ ہے کہ شواہد اشارہ کرتے ہیں کہ قابلِ اعتماد وین روٹس اور پانچ منٹ کا پرسکون آغاز صبح کی بہتر تعلیم میں مددگار ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "consequently",
+            "stressGuide": "KON-si-kwunt-lee",
+            "ipa": "/ˈkɒn.sɪ.kwənt.li/",
+            "tip": "Stress KON clearly at the start without rushing the final \"lee\"."
+          },
+          {
+            "word": "fluctuate",
+            "stressGuide": "FLUK-choo-ayt",
+            "ipa": "/ˈflʌk.tʃu.eɪt/",
+            "tip": "Keep FLUK sharp and glide cleanly into \"choo-ayt\"."
+          },
+          {
+            "word": "steady",
+            "stressGuide": "STED-ee",
+            "ipa": "/ˈsted.i/",
+            "tip": "Short, clear \"e\" sound on STED (like \"red\"), never stretched like \"steed\"."
+          }
+        ],
+        "shadowLines": [
+          "Moreover, unpredictable morning traffic affects classroom focus; consequently, early participation scores fluctuate.",
+          "In conclusion, the evidence suggests that reliable school transport supports steady first-period concentration."
+        ],
+        "speakPrompt": "Present a crisp 90-second analytical summary of the Hyderabad student commute survey. Cite two contrasting data points, explain how traffic stress affects focus without adding \"on\", and close with \"In conclusion, the evidence suggests that...\".",
+        "speakStarter": "\"Our Hyderabad survey points to a clear correlation between commute length and morning alertness. Moreover, unpredictable traffic affects ______, and consequently ______. In conclusion, the evidence suggests that ______.\"",
+        "speakingFrame": [
+          "1. Two data points: \"Students with short commutes showed steady ______, whereas longer commutes caused ______ to fluctuate.\"",
+          "2. Cause-effect mechanism: \"Moreover, traffic stress affects ______; consequently, delayed students ______.\"",
+          "3. Measured conclusion: \"In conclusion, the evidence suggests that ______ may contribute to stronger morning focus.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Heavy traffic jams have a noticeable ______ on first-period student punctuality.",
+            "opts": [
+              "effect",
+              "affect",
+              "affected"
+            ],
+            "ans": "effect",
+            "category": "structure",
+            "explanation": "After an article + adjective (\"a noticeable _____\") and before \"on\", use the noun \"effect\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. When bus routes became more punctual last term, morning tardiness ______ by nearly half.",
+            "opts": [
+              "dropped",
+              "drops",
+              "dropping"
+            ],
+            "ans": "dropped",
+            "category": "tense",
+            "explanation": "\"Last term\" marks a finished past change, requiring simple past \"dropped\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the cleanest connector introducing a second reinforcing analytical point:",
+            "opts": [
+              "Moreover, noisy rides reduce quiet reading time before assembly.",
+              "Unless, noisy rides reduce quiet reading time before assembly.",
+              "Because of, noisy rides reduce quiet reading time before assembly."
+            ],
+            "ans": "Moreover, noisy rides reduce quiet reading time before assembly.",
+            "category": "connector",
+            "explanation": "\"Moreover\" adds a formal supporting point cleanly in academic prose."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses the verb \"affect\" accurately?",
+            "opts": [
+              "Moreover, long morning commutes also affect on classroom focus.",
+              "Moreover, long morning commutes also affect classroom focus.",
+              "Moreover, long morning commutes also affect to classroom focus."
+            ],
+            "ans": "Moreover, long morning commutes also affect classroom focus.",
+            "category": "error_spot",
+            "explanation": "Place the direct object straight after the verb \"affect\" with zero \"on\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing line reflects measured, evidence-backed academic style?",
+            "opts": [
+              "In conclusion, we can say that definitely traffic ruins all exam scores.",
+              "In conclusion, the evidence suggests that reliable transport supports steadier morning concentration.",
+              "In conclusion, we definitely prove that buses decide everything."
+            ],
+            "ans": "In conclusion, the evidence suggests that reliable transport supports steadier morning concentration.",
+            "category": "error_spot",
+            "explanation": "Anchor formal conclusions in evidence with \"the evidence suggests that...\" rather than conversational \"definitely\"."
+          }
+        ],
+        "writingPrompt": "Write an 85–120 word evidence-backed cause-and-effect brief on how student commute duration affects morning study focus in Hyderabad, synthesizing two survey metrics, \"affects\" cleanly, \"consequently\", and an evidence-led conclusion.",
+        "writingPlaceholder": "Example: A recent Hyderabad campus survey points to a clear correlation between morning commute times and first-period focus...",
+        "writingSample": "A recent Hyderabad campus survey of ninety students points to a clear correlation between morning commute duration and first-period focus. Learners travelling under twenty minutes maintained steady participation across five days, whereas classmates riding over fifty minutes saw quiz alertness fluctuate sharply. Moreover, unpredictable traffic noise directly affects morning stamina; consequently, delayed students often miss warm-up exercises and need extra time to settle. While sleep habits are also a significant contributing factor, the clear methodology strengthens our analysis. In conclusion, the evidence suggests that coordinated van schedules and a calm five-minute arrival window could meaningfully support early classroom focus.",
+        "rubricKeywords": [
+          "affects",
+          "consequently",
+          "fluctuate",
+          "steady",
+          "conclusion",
+          "suggests"
+        ],
+        "writingChecklist": [
+          "Verify \"affects [noun]\" with zero \"on\" (reserve \"on\" strictly for \"an effect on\").",
+          "Close with \"In conclusion, the evidence suggests that...\" (avoid \"we can say that definitely\").",
+          "Synthesize two clear data points, a cause-effect link (\"consequently\"), and one alternative factor."
+        ]
+      }
+    },
+    {
+      "id": "u19-l5",
+      "unitId": "u19",
+      "orderIndex": 5,
+      "title": "Unit 19 Academic Data & Cause-Effect Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Lead a structured 2–3 minute analytical data briefing in Karachi combining trend interpretation, multi-factor cause-effect hedging, and clean \"increase in\" + single-connector syntax.",
+        "whyMatters": "Delivering an evidence-backed analytical talk with exact prepositions and disciplined hedging prepares you for university seminars and the Unit 20 Capstone.",
+        "urduIntro": "اس چیک پوائنٹ سبق میں آپ کراچی ینگ ریسرچرز کانفرنس میں دو سے تین منٹ کا ڈیٹا اور سبب و نتیجے کا تجزیاتی بریف پیش کریں گے، اور \"rapid increase in solar use\" نیز \"Because of..., streets heat up\" (بغیر اضافی so کے) جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Young Researchers Analytical Briefing — Conference Room, Karachi",
+          "role": "Student researcher delivering a 2–3 minute data and cause-effect briefing on solar adoption and urban shade",
+          "goal": "Interpret trends, explain causes with hedging, and avoid \"increase of solar use\" and \"Because of..., so...\" double connectors."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the wrong preposition after \"increase\" and the doubled cause-effect connector before your checkpoint briefing, then reveal the polished academic sentences:",
+          "slipSentence": "There is a rapid increase of solar use in Karachi; meanwhile, because of lack of shade, so streets heat up.",
+          "correctedSentence": "There has been a rapid increase in solar use in Karachi; meanwhile, because of limited shade, streets heat up.",
+          "why": "Use \"increase in [topic]\" (never \"increase of\") with present perfect \"There has been\" for recent change, and NEVER pair \"Because / Because of\" with \"so\" in the same sentence."
+        },
+        "conceptTitle": "Researcher Polish: \"Increase In\" & Single Cause-Effect Connectors",
+        "conceptLead": "Before delivering your Unit 19 analytical briefing, lock in two final academic precision rules alongside your complete trend and hedging toolkit:",
+        "urduConcept": "تحقیقی بریفنگ سے پہلے دو باریک اصول پکے کر لیں: اضافے کے لیے ہمیشہ \"increase in [موضوع]\" (increase of نہیں) لگائیں، اور ایک ہی جملے میں \"Because of\" اور \"so\" دونوں ایک ساتھ کبھی نہ لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Use \"Increase / Drop In [Topic]\"",
+            "rule": "Say \"a rapid increase in solar use\", \"a steady rise in ridership\", and \"a significant drop in bills\" — reserve \"of\" strictly for exact numbers (\"an increase of 30%\").",
+            "example": "There has been a rapid increase in rooftop solar adoption across Karachi schools since 2023."
+          },
+          {
+            "title": "Never Combine \"Because / Because Of\" With \"So\"",
+            "rule": "Choose ONE connector per sentence: \"Because of limited shade, streets heat up\" OR \"Shade is limited, so streets heat up\" — never both.",
+            "example": "Because of limited roadside canopy, asphalt streets absorb heat rapidly during dry coastal afternoons."
+          },
+          {
+            "title": "Unite All Four Research Briefing Moves",
+            "rule": "Overview Trend -> Transparent Methodology -> Multi-Factor Cause-Effect -> Measured Evidence-Led Conclusion.",
+            "example": "The chart shows a significant rise in solar adoption; consequently, the evidence points to lower daytime costs."
+          }
+        ],
+        "badExample": "\"The graph is showing an increase of solar use. Because of high heat, so bills rise and results into stress.\"",
+        "goodExample": "\"The graph shows a rapid increase in solar use across Karachi. Because of rising heat, daytime cooling demand grows, which results in higher utility bills without efficient shade.\"",
+        "examples": [
+          {
+            "sentence": "Over the past three years, there has been a rapid increase in solar adoption across Karachi campuses.",
+            "tip": "Clean present perfect + \"increase in [topic]\"."
+          },
+          {
+            "sentence": "Because of limited coastal tree cover, exposed courtyards heat up rapidly and affect afternoon stamina.",
+            "tip": "Single clean cause connector (no \"so\") + clean transitive \"affect\"."
+          },
+          {
+            "sentence": "Transparent methodology and clear correlation data allow researchers to draw a conclusion responsibly.",
+            "tip": "Polished Unit 19 closing statement."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "There is a rapid increase of solar use across Karachi schools.",
+            "naturalEnglish": "There has been a rapid increase in solar use across Karachi schools.",
+            "urduHint": "کسی شعبے یا چیز میں اضافے کے لیے انگریزی میں \"increase in [topic]\" آتا ہے (increase of نہیں؛ of صرف مخصوص مقدار جیسے increase of 20% کے لیے ہے)۔",
+            "explanation": "Use \"increase in [subject]\" for what is growing (\"increase in solar use\") and \"increase of [amount]\" only for a specific number."
+          },
+          {
+            "commonSlip": "Because of lack of shade, so neighbourhood streets heat up fast.",
+            "naturalEnglish": "Because of limited shade, neighbourhood streets heat up fast.",
+            "urduHint": "اردو کے \"کی وجہ سے ... اس لیے\" کے اثر سے انگریزی میں Because of اور so دونوں لگا دیے جاتے ہیں، مگر انگریزی جملے میں صرف ایک رابطہ لفظ کافی ہے۔",
+            "explanation": "Never pair \"Because\" or \"Because of\" with \"so\" in the same sentence — drop \"so\" cleanly."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Dr. Sana",
+            "line": "Welcome to our Karachi Young Researchers Analytical Briefing, Omar! Walk us through your solar-adoption and urban-shade findings.",
+            "highlight": "Young Researchers Analytical Briefing",
+            "urduGloss": "عمر، کراچی ینگ ریسرچرز تجزیاتی بریفنگ میں خوش آمدید! ہمیں سولر کے استعمال اور شہری سائے پر اپنے تحقیقی نتائج سے آگاہ کریں۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "Thank you! Overall, our chart shows that there has been a rapid increase in solar adoption across twenty surveyed campuses since 2023.",
+            "highlight": "rapid increase in solar adoption",
+            "urduGloss": "شکریہ! مجموعی طور پر ہمارا چارٹ دکھاتا ہے کہ ۲۰۲۳ سے سروے کیے گئے بیس کیمپسز میں سولر کے استعمال میں تیزی سے اضافہ ہوا ہے۔"
+          },
+          {
+            "speaker": "Dr. Sana",
+            "line": "Crisp overview! How did your methodology connect urban tree cover with afternoon electricity demand?",
+            "highlight": "connect urban tree cover",
+            "urduGloss": "واضح جائزہ! آپ کے تحقیقی طریقہ کار نے شہری درختوں کے سائے کو دوپہر کی بجلی کی طلب سے کیسے جوڑا؟"
+          },
+          {
+            "speaker": "Omar",
+            "line": "Because of limited shade, exposed school blocks heat up faster; consequently, cooling fans account for nearly sixty percent of power use and results show a strong correlation with higher bills.",
+            "highlight": "Because of limited shade, exposed school blocks heat up faster",
+            "urduGloss": "کم سائے کی وجہ سے کھلے اسکول بلاکس جلدی گرم ہو جاتے ہیں؛ نتیجتاً پنکھے بجلی کے تقریباً ساٹھ فیصد کی وجہ بنتے ہیں اور نتائج زیادہ بلوں سے مضبوط باہمی تعلق دکھاتے ہیں۔"
+          },
+          {
+            "speaker": "Dr. Sana",
+            "line": "Measured, coherent, and free of overclaiming — you have shown true academic precision ready for the Unit 20 Capstone!",
+            "highlight": "true academic precision",
+            "urduGloss": "محتاط، مربوط اور مبالغے سے پاک — آپ نے حقیقی علمی درستگی دکھائی ہے جو یونٹ ۲۰ کے کیپ اسٹون کے لیے تیار ہے!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "correlation",
+            "stressGuide": "kor-uh-LAY-shun",
+            "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
+            "tip": "Stress LAY cleanly in the third syllable."
+          },
+          {
+            "word": "consequently",
+            "stressGuide": "KON-si-kwunt-lee",
+            "ipa": "/ˈkɒn.sɪ.kwənt.li/",
+            "tip": "Place crisp stress on KON right at the opening."
+          },
+          {
+            "word": "methodology",
+            "stressGuide": "meth-uh-DOL-uh-jee",
+            "ipa": "/ˌmeθ.əˈdɒl.ə.dʒi/",
+            "tip": "Lift your voice clearly onto DOL in the middle."
+          }
+        ],
+        "shadowLines": [
+          "There has been a rapid increase in solar adoption, although monthly generation figures still fluctuate seasonally.",
+          "Because of limited shade, exposed roofs heat up; consequently, our methodology points to combining solar with native trees."
+        ],
+        "speakPrompt": "Deliver a 2–3 minute analytical research briefing in Karachi interpreting a local school or city trend (solar adoption, reading hours, or urban shade). Include overall trend, transparent methodology, hedged cause-effect links, and an evidence-led conclusion.",
+        "speakStarter": "\"Overall, our chart shows there has been a significant increase in ______. Because of ______, ______; consequently, this results in ______. In conclusion, the evidence suggests that ______.\"",
+        "speakingFrame": [
+          "1. Trend & methodology: \"Overall, the graph shows a rapid increase in ______. Our methodology surveyed ______ across ______.\"",
+          "2. Cause-effect & hedging: \"Because of ______, ______ affects ______; consequently, this results in ______, though ______ is also a contributing factor.\"",
+          "3. Evidence-led close: \"In conclusion, the evidence suggests that ______ points to a realistic long-term solution.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which analytical pair uses \"affect\" and \"results\" with accurate prepositions?",
+            "opts": [
+              "High heat affects classroom focus and results in higher cooling costs.",
+              "High heat affects on classroom focus and results into higher cooling costs.",
+              "High heat affects classroom focus and results into higher cooling costs."
+            ],
+            "ans": "High heat affects classroom focus and results in higher cooling costs.",
+            "category": "structure",
+            "explanation": "Drop \"on\" after \"affects\" and pair \"results\" strictly with \"in\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Could you clarify what this survey percentage ______ across winter versus summer months?",
+            "opts": [
+              "represents",
+              "does represent",
+              "representing"
+            ],
+            "ans": "represents",
+            "category": "tense",
+            "explanation": "Keep statement word order inside indirect questions (\"what this percentage represents\")."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the cleanest academic sentence distinguishing correlation from absolute proof:",
+            "opts": [
+              "Although the sample is modest, the data suggests a significant correlation between shade and lower bills.",
+              "Although the sample is modest, but the data are proving my guess completely.",
+              "Due to the sample is modest, so the data suggests a correlation."
+            ],
+            "ans": "Although the sample is modest, the data suggests a significant correlation between shade and lower bills.",
+            "category": "connector",
+            "explanation": "Single contrast connector (\"Although\" without \"but\") paired with measured verb \"suggests\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which trend statement uses the right preposition after \"increase\"?",
+            "opts": [
+              "There is a rapid increase of solar use across Karachi schools.",
+              "There has been a rapid increase in solar use across Karachi schools.",
+              "There has been a rapid increase about solar use across Karachi schools."
+            ],
+            "ans": "There has been a rapid increase in solar use across Karachi schools.",
+            "category": "error_spot",
+            "explanation": "Use \"increase in [topic]\" (\"increase in solar use\"), saving \"of\" for exact quantities (\"an increase of 25%\")."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which cause-effect sentence avoids doubling \"Because of\" with \"so\"?",
+            "opts": [
+              "Because of limited shade, so coastal courtyards heat up rapidly.",
+              "Because of limited shade, coastal courtyards heat up rapidly.",
+              "Because of shade is limited, so coastal courtyards heat up rapidly."
+            ],
+            "ans": "Because of limited shade, coastal courtyards heat up rapidly.",
+            "category": "error_spot",
+            "explanation": "Use \"Because of + noun phrase\" on its own without adding \"so\" in the result clause."
+          }
+        ],
+        "writingPrompt": "Write a polished 85–120 word Young Researchers analytical brief synthesizing a Karachi campus trend (solar adoption, shade, or energy savings), transparent methodology, clean cause-effect chains, and a hedged conclusion.",
+        "writingPlaceholder": "Example: Overall, our Karachi campus energy chart shows that there has been a rapid increase in rooftop solar adoption since 2023...",
+        "writingSample": "Overall, our Karachi campus energy chart shows that there has been a rapid increase in rooftop solar adoption across twenty schools since 2023. While monthly output figures fluctuate slightly during monsoon cloud cover, average daytime utility costs declined sharply by twenty-eight percent. Our methodology compared three-term bills alongside courtyard shade measurements. Because of limited coastal tree cover, bare roofs absorb intense heat; consequently, cooling fans account for nearly sixty percent of power load and directly affect afternoon focus. Although our survey has a modest sample size and building design is another contributing factor, the correlation remains significant. In conclusion, the evidence suggests that pairing solar panels with native shade trees results in lasting savings.",
+        "rubricKeywords": [
+          "increase",
+          "correlation",
+          "consequently",
+          "methodology",
+          "affect",
+          "suggests"
+        ],
+        "writingChecklist": [
+          "Verify \"increase in [topic]\" (no \"increase of\"), \"Because of + noun\" (no \"so\"), and \"results in\" (no \"into\").",
+          "Check \"affects [noun]\" (no \"on\"), \"has a modest sample size\", and \"The graph shows\".",
+          "Conclude with measured, evidence-led hedging (\"In conclusion, the evidence suggests that...\")."
+        ]
+      }
+    }
+  ]
+}

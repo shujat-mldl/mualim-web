@@ -1,0 +1,1172 @@
+{
+  "id": "u20",
+  "orderIndex": 20,
+  "stage": "advanced",
+  "title": "Capstone Fluency: Panel Discussion & Real-World Synthesis",
+  "focusSkills": "Speaking, Moderation, Synthesis & Independent Fluency",
+  "summary": "Bring every Mualim skill together—moderating panel discussions, synthesizing diverse viewpoints, responding spontaneously, and communicating with calm authority.",
+  "whyItMatters": "Completing this capstone proves you can lead discussions, synthesize complex ideas, and speak fluent, independent English in any real-world setting.",
+  "speakingTargetMin": 46,
+  "objectives": [
+    "Moderate or contribute to a multi-speaker panel by bridging viewpoints and keeping discussion focused.",
+    "Synthesize evidence, counter-arguments, and real-world constraints spontaneously without memorized scripts.",
+    "Deliver a poised 3-minute capstone reflection and policy takeaway with natural rhythm and precision."
+  ],
+  "vocab": [
+    {
+      "word": "synthesize",
+      "ipa": "/ˈsɪn.θə.saɪz/",
+      "urdu": "مختلف نکات کو یکجا کرنا",
+      "ex": "At the end of the panel, Ayesha helped synthesize three distinct student proposals."
+    },
+    {
+      "word": "consensus",
+      "ipa": "/kənˈsen.səs/",
+      "urdu": "اتفاقِ رائے",
+      "ex": "After an hour of respectful debate, the council reached consensus on library hours."
+    },
+    {
+      "word": "nuance",
+      "ipa": "/ˈnjuː.ɑːns/",
+      "urdu": "باریک نکتہ / لطیف فرق",
+      "ex": "Recognizing nuance helps speakers avoid overly simple yes-or-no answers."
+    },
+    {
+      "word": "moderate",
+      "ipa": "/ˈmɒd.ər.eɪt/",
+      "urdu": "نظامِ گفتگو چلانا",
+      "ex": "To moderate a panel well, invite quieter voices and summarize transitions clearly."
+    },
+    {
+      "word": "coherent",
+      "ipa": "/kəʊˈhɪə.rənt/",
+      "urdu": "مربوط اور واضح",
+      "ex": "A coherent closing statement ties together every speaker’s strongest insight."
+    },
+    {
+      "word": "diplomatic",
+      "ipa": "/ˌdɪp.ləˈmæt.ɪk/",
+      "urdu": "مصلحت آمیز / شائستہ",
+      "ex": "Using diplomatic phrasing keeps intense policy debates productive and respectful."
+    },
+    {
+      "word": "spontaneous",
+      "ipa": "/spɒnˈteɪ.ni.əs/",
+      "urdu": "برجستہ / فی البدیہہ",
+      "ex": "Months of daily speaking practice build confidence for spontaneous Q&A."
+    },
+    {
+      "word": "long-term",
+      "ipa": "/ˌlɒŋˈtɜːm/",
+      "urdu": "طویل مدتی",
+      "ex": "Effective city planning balances immediate needs with long-term resilience."
+    },
+    {
+      "word": "common ground",
+      "ipa": "/ˌkɒm.ən ˈɡraʊnd/",
+      "urdu": "مشترکہ بنیاد",
+      "ex": "Even opposing panellists found common ground on expanding public parks."
+    },
+    {
+      "word": "build on",
+      "ipa": "/bɪld ɒn/",
+      "urdu": "آگے بڑھانا / اضافہ کرنا",
+      "ex": "I would like to build on Tariq’s point by sharing our school’s survey results."
+    },
+    {
+      "word": "takeaway",
+      "ipa": "/ˈteɪk.ə.weɪ/",
+      "urdu": "بنیادی نتیجہ / حاصل کلام",
+      "ex": "Our main takeaway is that practical local habits drive lasting community change."
+    },
+    {
+      "word": "perspective",
+      "ipa": "/pəˈspek.tɪv/",
+      "urdu": "نقطۂ نظر",
+      "ex": "Hearing a rural student’s perspective enriched the entire education panel."
+    }
+  ],
+  "requiresCheckpoint": true,
+  "lessons": [
+    {
+      "id": "u20-l1",
+      "unitId": "u20",
+      "orderIndex": 1,
+      "title": "Building on Others & Bridging Divergent Viewpoints",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Connect multiple panellists' ideas during an Islamabad youth policy roundtable using polished bridging frames (\"Building on...\", \"Where our two views intersect...\") and clean synthesis verbs.",
+        "whyMatters": "In real-world panels, the strongest voice rarely talks loudest — it is the speaker who weaves different perspectives together toward shared consensus.",
+        "urduIntro": "اس سبق میں آپ پینل گفتگو میں دوسروں کے نکات کو آگے بڑھانا (build on what he said) اور مختلف آرا کے درمیان مشترکہ بنیاد (common ground) تلاش کر کے اتفاقِ رائے پیدا کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Inter-School Youth Policy Roundtable on Future Skills — Auditorium, Islamabad",
+          "role": "Student panellist bridging two viewpoints — technical vocational training versus foundational communication skills",
+          "goal": "Connect both panellists' arguments toward common ground while avoiding \"add on what he told\" and \"are having same goal\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the \"said / told\" + \"add on\" phrasing slip and the continuous-tense verb error, then reveal the polished roundtable sentence:",
+          "slipSentence": "I want to add one more thing on what he told because both sides are having same goal.",
+          "correctedSentence": "I would like to build on what he said because both perspectives share the same underlying goal.",
+          "why": "Use \"build on what he said\" (never \"what he told\" without an object), and say \"both perspectives share the same goal\" (never \"are having same goal\")."
+        },
+        "conceptTitle": "Panel Bridging: \"Build On\" + \"Where Our Views Intersect\"",
+        "conceptLead": "Elevate a multi-speaker discussion from isolated speeches into true dialogue by naming a peer’s insight, identifying common ground, and adding one fresh layer:",
+        "urduConcept": "پینل گفتگو کو مربوط بنانے کے لیے ساتھی کے نکتے کا حوالہ دیں (Building on what he said...)، مشترکہ مقصد واضح کریں (share the same underlying goal) اور پھر اپنا نیا زاویہ شامل کریں۔",
+        "keyRules": [
+          {
+            "title": "Bridge Smoothly With \"Build On What [Speaker] Said\"",
+            "rule": "Use \"Building on Fatima's point...\" or \"I would like to build on what Tariq said...\" — remember \"said\" needs no listener, whereas \"told\" always requires a person.",
+            "example": "Building on what Tariq said about coding labs, oral clarity helps students present technical work."
+          },
+          {
+            "title": "Name Shared Purpose With \"Share the Same Goal\"",
+            "rule": "Use crisp present simple (\"Both perspectives share the same underlying goal\", \"find common ground\") — never \"are having same goal\".",
+            "example": "Where our two views intersect is clear: both perspectives share the same long-term goal of youth readiness."
+          },
+          {
+            "title": "Synthesize Toward Practical Consensus",
+            "rule": "Pull two contrasting ideas together into one unified takeaway so the audience leaves with clarity.",
+            "example": "If we synthesize both proposals, schools can pair digital workshops with weekly speaking circles."
+          }
+        ],
+        "badExample": "\"I want to add one more thing on what he told. Both sides are having same goal so let us do both.\"",
+        "goodExample": "\"I would like to build on what Bilal said: where our two perspectives intersect is that both share the same underlying goal of equipping learners for real careers.\"",
+        "examples": [
+          {
+            "sentence": "Building on Fatima's perspective, pairing vocational crafts with spoken English helps rural graduates stand out.",
+            "tip": "Seamless roundtable bridge using \"Building on\" and \"perspective\"."
+          },
+          {
+            "sentence": "Although panellists began from different priorities, both perspectives share the same underlying goal.",
+            "tip": "Clean present simple \"share\" with \"the same\" (never \"are having same\")."
+          },
+          {
+            "sentence": "Helping opposing teams synthesize common ground is the fastest path to lasting consensus.",
+            "tip": "Weaves Unit 20 vocabulary cleanly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I want to add one more thing on what he told about future skills.",
+            "naturalEnglish": "I would like to build on what he said about future skills.",
+            "urduHint": "جب سننے والے کا نام ساتھ نہ ہو تو told نہیں بلکہ said استعمال ہوتا ہے؛ اور گفتگو میں کسی کا نکتہ آگے بڑھانے کی معیاری ترکیب \"I would like to build on what he said\" ہے۔",
+            "explanation": "Use \"said\" (not \"told\") when no indirect object follows, and use \"build on\" to extend a previous speaker’s idea smoothly."
+          },
+          {
+            "commonSlip": "Both sides are having same goal for student education.",
+            "naturalEnglish": "Both perspectives share the same underlying goal for student education.",
+            "urduHint": "مشترکہ مقصد بیان کرنے کے لیے are having same goal غلط ہے؛ سادہ حال \"share the same goal\" (اور same سے پہلے \"the\") فطری اور مؤثر انگریزی ہے۔",
+            "explanation": "Replace \"are having same\" with \"share the same\" (always placing \"the\" before \"same\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "At this Islamabad Youth Policy Roundtable, I believe schools should invest first in practical digital and coding skills so graduates find modern work quickly.",
+            "highlight": "practical digital and coding skills",
+            "urduGloss": "اسلام آباد یوتھ پالیسی راؤنڈ ٹیبل میں میرا خیال ہے کہ اسکولوں کو پہلے عملی ڈیجیٹل اور کوڈنگ مہارتوں میں سرمایہ کاری کرنی چاہیے تاکہ فارغ التحصیل نوجوانوں کو جلد روزگار مل سکے۔"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "I would like to build on what Fatima said while adding another perspective: even brilliant coders struggle unless they communicate clearly with clients and teams.",
+            "highlight": "build on what Fatima said",
+            "urduGloss": "میں فاطمہ کی بات کو آگے بڑھاتے ہوئے ایک اور نقطۂ نظر شامل کرنا چاہوں گا: باصلاحیت کوڈرز بھی اس وقت تک مشکل میں رہتے ہیں جب تک وہ کلائنٹس اور ٹیموں سے واضح گفتگو نہ کر سکیں۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "That is a fair point! Where our two views intersect is that both perspectives share the same underlying goal: preparing confident, adaptable graduates.",
+            "highlight": "both perspectives share the same underlying goal",
+            "urduGloss": "یہ معقول نکتہ ہے! جہاں ہماری دونوں آرا ملتی ہیں وہ یہ ہے کہ دونوں نقطۂ نظر ایک ہی بنیادی مقصد رکھتے ہیں: پُراعتماد اور باصلاحیت نوجوان تیار کرنا۔"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Exactly — once we recognize that common ground, we can synthesize a balanced curriculum where students build technical projects and pitch them aloud!",
+            "highlight": "synthesize a balanced curriculum",
+            "urduGloss": "بالکل — جب ہم اس مشترکہ بنیاد کو تسلیم کر لیں تو ہم ایک متوازن نصاب یکجا کر سکتے ہیں جہاں طلبہ تکنیکی پروجیکٹس بنائیں اور انہیں بلند آواز میں پیش کریں!"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "It sounds like our roundtable has already reached a coherent consensus — technical skill plus fluent speaking creates real long-term value.",
+            "highlight": "reached a coherent consensus",
+            "urduGloss": "لگتا ہے ہماری میز پر پہلے ہی مربوط اتفاقِ رائے ہو چکا ہے — تکنیکی مہارت اور رواں بول چال مل کر طویل مدتی قدر پیدا کرتی ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "synthesize",
+            "stressGuide": "SIN-thuh-size",
+            "ipa": "/ˈsɪn.θə.saɪz/",
+            "tip": "Stress SIN crisply at the start, keep a light /th/ in the middle, and finish cleanly on \"size\"."
+          },
+          {
+            "word": "consensus",
+            "stressGuide": "kun-SEN-sus",
+            "ipa": "/kənˈsen.səs/",
+            "tip": "Lift your voice clearly onto SEN in the middle syllable."
+          },
+          {
+            "word": "perspective",
+            "stressGuide": "per-SPEK-tiv",
+            "ipa": "/pəˈspek.tɪv/",
+            "tip": "Stress SPEK sharply and keep the opening \"per\" smooth."
+          }
+        ],
+        "shadowLines": [
+          "I would like to build on what Fatima said by connecting digital skills with fluent communication.",
+          "Where our two views intersect is clear: both perspectives share the same underlying goal of long-term readiness."
+        ],
+        "speakPrompt": "During an Islamabad youth roundtable, one panellist argues for digital coding labs and another argues for public-speaking workshops. Bridge both viewpoints, highlight common ground, and synthesize a shared consensus.",
+        "speakStarter": "\"I would like to build on what ______ said while bringing in a second perspective. Where both views intersect is ______, so if we synthesize both ideas, ______.\"",
+        "speakingFrame": [
+          "1. Bridge gracefully: \"I would like to build on what ______ said by adding another perspective: ______.\"",
+          "2. Name common ground: \"Where our two views intersect is clear — both perspectives share the same underlying goal of ______.\"",
+          "3. Synthesize consensus: \"If we synthesize both proposals, our panel reaches a coherent consensus: ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Even opposing panellists found common ______ on investing in community reading spaces.",
+            "opts": [
+              "ground",
+              "headline",
+              "factor"
+            ],
+            "ans": "ground",
+            "category": "structure",
+            "explanation": "The idiom \"common ground\" refers to shared beliefs or goals agreed upon by different sides."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. After listening closely to four speakers, Ayesha ______ their main insights into one coherent proposal.",
+            "opts": [
+              "synthesized",
+              "synthesize",
+              "synthesizing"
+            ],
+            "ans": "synthesized",
+            "category": "tense",
+            "explanation": "Pair \"After listening\" with completed past action \"synthesized\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the strongest bridging phrase to connect two contrasting panellists calmly:",
+            "opts": [
+              "Where our two views intersect is our shared commitment to practical student opportunities.",
+              "Forget what the previous speaker said because only my view counts.",
+              "Because our two views intersect, so we disagree on everything."
+            ],
+            "ans": "Where our two views intersect is our shared commitment to practical student opportunities.",
+            "category": "connector",
+            "explanation": "\"Where our two views intersect is...\" highlights shared purpose and builds panel consensus."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which roundtable turn builds on a previous speaker accurately?",
+            "opts": [
+              "I want to add one more thing on what he told about coding.",
+              "I would like to build on what he said about coding.",
+              "I would like to build on what he told about coding."
+            ],
+            "ans": "I would like to build on what he said about coding.",
+            "category": "error_spot",
+            "explanation": "Use \"build on what he said\" — never \"what he told\" without naming who was told."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence expresses a shared objective in crisp English?",
+            "opts": [
+              "Both sides are having same goal for students.",
+              "Both perspectives share the same underlying goal for students.",
+              "Both perspectives sharing same goal for students."
+            ],
+            "ans": "Both perspectives share the same underlying goal for students.",
+            "category": "error_spot",
+            "explanation": "Use simple present \"share\" and always include \"the\" before \"same\"."
+          }
+        ],
+        "writingPrompt": "Write an 85–120 word Islamabad roundtable reflection synthesizing two divergent perspectives on future student skills (digital literacy vs. fluent speaking), showing common ground and a coherent path to consensus.",
+        "writingPlaceholder": "Example: During our Islamabad Youth Policy Roundtable, panellists explored whether schools should prioritize coding labs or spoken fluency...",
+        "writingSample": "During our Islamabad Youth Policy Roundtable, panellists weighed whether secondary schools should prioritize technical coding labs or spoken communication workshops. Building on what our technology lead said, digital literacy unlocks modern careers; however, another perspective rightly highlighted that students struggle to pitch projects without articulate speaking. Where both views intersect is clear: both perspectives share the same underlying goal of preparing adaptable, confident graduates. Once our panel acknowledged this common ground, we synthesized a coherent long-term consensus — schools should pair hands-on STEM labs with weekly student presentations so technical mastery and fluent communication reinforce each other.",
+        "rubricKeywords": [
+          "build",
+          "perspective",
+          "share",
+          "common",
+          "synthesize",
+          "consensus"
+        ],
+        "writingChecklist": [
+          "Use \"build on what [speaker] said\" (never \"what he told\") and \"share the same goal\" (never \"are having same\").",
+          "Explicitly identify common ground before proposing a unified consensus.",
+          "Include at least four Unit 20 vocabulary words naturally."
+        ]
+      }
+    },
+    {
+      "id": "u20-l2",
+      "unitId": "u20",
+      "orderIndex": 2,
+      "title": "Nuanced Language, Diplomatic Disagreement & Precision",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Express nuanced trade-offs and diplomatic disagreement during a Lahore youth forum on balancing digital tools, reading, and outdoor play while dropping blunt rejections and redundant phrases.",
+        "whyMatters": "Mature speakers rarely frame complex issues as black-and-white — diplomatic nuance persuades listeners far better than blunt dismissals like \"totally wrong\".",
+        "urduIntro": "اس سبق میں آپ حساس موضوعات پر لطیف فرق (nuance) اور شائستہ اختلافِ رائے بیان کرنا سیکھیں گے، اور \"This point is totally wrong\" یا \"In actual reality\" کے بجائے پُروقار علمی جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "City Youth Forum on Balancing Technology, Reading & Outdoor Play — Lahore",
+          "role": "Senior student panellist offering a nuanced, diplomatic counter-perspective on classroom tablet use",
+          "goal": "Weigh short-term versus long-term trade-offs cleanly while avoiding \"totally wrong\" and redundant \"In actual reality\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the undiplomatic dismissal and the redundant opening phrase, then reveal the nuanced English statement:",
+          "slipSentence": "This point is totally wrong. In actual reality, schools need both tablets and paper libraries.",
+          "correctedSentence": "I see that concern, though the evidence points in a different direction. In practice, schools benefit most from balancing digital tools with quiet reading and outdoor play.",
+          "why": "Replace harsh \"totally wrong\" with diplomatic framing (\"I see the concern, though...\"), and replace redundant \"In actual reality\" with crisp \"In practice\"."
+        },
+        "conceptTitle": "Diplomatic Nuance: Short-Term vs. Long-Term + \"In Practice\"",
+        "conceptLead": "Show genuine intellectual maturity by validating a sliver of truth first, contrasting short-term convenience with long-term resilience, and keeping register crisp:",
+        "urduConcept": "پُروقار اختلاف کے لیے پہلے دوسرے نکتے کی جزوی سچائی تسلیم کریں (While that holds true in the short term...)، پھر طویل مدتی پہلو بیان کریں اور \"In actual reality\" کے بجائے مختصر \"In practice\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Disagree Diplomatically With Evidence",
+            "rule": "Swap blunt dismissals (\"totally wrong\") for calm, evidence-led phrasing: \"I see the concern, though the evidence points in a different direction.\"",
+            "example": "I appreciate that perspective; however, classroom observations suggest that unguided screen time reduces deep reading."
+          },
+          {
+            "title": "Cut Redundant Fillers Like \"In Actual Reality\"",
+            "rule": "\"Actual\" and \"reality\" repeat the same idea — use concise Advanced transitions: \"In practice\", \"Over time\", or \"In the long term\".",
+            "example": "In practice, students thrive when guided digital research sits alongside print reading and outdoor sports."
+          },
+          {
+            "title": "Highlight Nuance With Time-Horizon Contrasts",
+            "rule": "Use \"While that holds true in the short term, over time...\" to move debates beyond simplistic yes-or-no slogans.",
+            "example": "While short video clips boost quick recall in the short term, over time deep book reading builds far stronger focus."
+          }
+        ],
+        "badExample": "\"Your point is totally wrong. In actual reality screens hurt kids and everybody knows it.\"",
+        "goodExample": "\"I understand why digital tablets look appealing in the short term; however, in practice schools achieve a healthier long-term balance by pairing guided tech with print libraries and daily outdoor play.\"",
+        "examples": [
+          {
+            "sentence": "I see the concern about printed book costs, though the evidence points in a different direction regarding deep comprehension.",
+            "tip": "Diplomatic disagreement anchored calmly in evidence."
+          },
+          {
+            "sentence": "In practice, recognizing nuance helps families balance learning apps, quiet reading, and evening sports.",
+            "tip": "Crisp \"In practice\" replacing redundant \"In actual reality\"."
+          },
+          {
+            "sentence": "While rapid alerts feel engaging in the short term, over time deliberate reflection builds coherent writing.",
+            "tip": "Sophisticated short-term vs. long-term contrast."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "This panellist's point is totally wrong about digital devices.",
+            "naturalEnglish": "I see the concern, though the evidence points in a different direction regarding digital devices.",
+            "urduHint": "پینل یا مباحثے میں \"totally wrong\" کہنا سخت اور غیر شائستہ لگتا ہے؛ شائستہ اور مؤثر اختلاف \"I see the concern, though the evidence points in a different direction\" سے کریں۔",
+            "explanation": "Diplomatic disagreement respects the speaker while redirecting the audience calmly toward evidence and nuance."
+          },
+          {
+            "commonSlip": "In actual reality, schools need both modern computers and quiet libraries.",
+            "naturalEnglish": "In practice, schools need both modern computers and quiet libraries.",
+            "urduHint": "\"actual\" اور \"reality\" کا مفہوم یکساں ہے، اس لیے \"In actual reality\" میں تکرار ہے؛ اس کی جگہ فصیح \"In practice\" یا \"In reality\" استعمال کریں۔",
+            "explanation": "Avoid the pleonasm \"In actual reality\" — choose crisp \"In practice\" or \"In reality\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Bilal",
+            "line": "At today's Lahore City Youth Forum, one speaker argued that schools should replace every printed book with tablets immediately. How should we respond?",
+            "highlight": "replace every printed book with tablets",
+            "urduGloss": "آج کے لاہور سٹی یوتھ فورم میں ایک مقرر نے دلائل دیے کہ اسکولوں کو فوری طور پر تمام مطبوعہ کتابیں ٹیبلیٹس سے بدل دینی چاہئیں۔ ہمیں کیا جواب دینا چاہیے؟"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Let us stay diplomatic and bring nuance to the table rather than calling their point wrong. First, acknowledge that tablets offer fast search and audio access.",
+            "highlight": "stay diplomatic and bring nuance",
+            "urduGloss": "آئیں شائستہ رہیں اور ان کی بات کو غلط کہنے کے بجائے باریک نکتہ پیش کریں۔ پہلے تسلیم کریں کہ ٹیبلیٹس تیز تلاش اور آڈیو تک رسائی دیتے ہیں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Smart! Then I can say: I see that benefit in the short term, though the evidence points in a different direction when it comes to deep focus and eye fatigue.",
+            "highlight": "the evidence points in a different direction",
+            "urduGloss": "ذہین حکمتِ عملی! پھر میں کہہ سکتا ہوں: میں قلیل مدت میں یہ فائدہ دیکھتا ہوں، تاہم گہری توجہ اور آنکھوں کی تھکن کے معاملے میں شواہد مختلف سمت اشارہ کرتے ہیں۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Exactly — and add: in practice, Lahore schools thrive when guided digital tools complement printed libraries and outdoor play rather than erasing them.",
+            "highlight": "in practice",
+            "urduGloss": "بالکل — اور شامل کریں: عملی طور پر لاہور کے اسکول تب ترقی کرتے ہیں جب رہنمائی یافتہ ڈیجیٹل آلات مطبوعہ لائبریریوں اور بیرونی کھیلوں کو مٹانے کے بجائے ان کے معاون بنیں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "That sounds coherent, balanced, and persuasive — recognizing nuance turns an either-or fight into a thoughtful long-term policy!",
+            "highlight": "coherent, balanced, and persuasive",
+            "urduGloss": "یہ مربوط، متوازن اور مؤثر لگتا ہے — لطیف فرق کو سمجھنا یکطرفہ بحث کو سوچی سمجھی طویل مدتی پالیسی میں بدل دیتا ہے!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "nuance",
+            "stressGuide": "NYOO-ahns",
+            "ipa": "/ˈnjuː.ɑːns/",
+            "tip": "Stress NYOO cleanly at the start and finish smoothly on \"ahns\"."
+          },
+          {
+            "word": "diplomatic",
+            "stressGuide": "dip-luh-MAT-ik",
+            "ipa": "/ˌdɪp.ləˈmæt.ɪk/",
+            "tip": "Lift stress crisply onto MAT in the third syllable."
+          },
+          {
+            "word": "coherent",
+            "stressGuide": "koh-HEER-unt",
+            "ipa": "/kəʊˈhɪə.rənt/",
+            "tip": "Place main stress on HEER and keep the final syllable soft."
+          }
+        ],
+        "shadowLines": [
+          "I see the concern, though the evidence points in a different direction regarding long-term reading focus.",
+          "While digital alerts seem convenient in the short term, in practice balanced habits build coherent thinking."
+        ],
+        "speakPrompt": "Deliver a nuanced 90-second response at the Lahore Youth Forum addressing a classmate who says schools should replace all paper books and outdoor breaks with tablets. Disagree diplomatically, contrast short-term vs. long-term effects, and use \"in practice\" cleanly.",
+        "speakStarter": "\"I appreciate that perspective in the short term; however, the evidence points in a different direction over time. In practice, recognizing nuance means balancing ______ with ______.\"",
+        "speakingFrame": [
+          "1. Diplomatic acknowledgment: \"I see the appeal of ______ in the short term; however, the evidence points in a different direction regarding ______.\"",
+          "2. Nuanced trade-off: \"While ______ holds true briefly, over time ______ protects long-term ______.\"",
+          "3. Practical synthesis: \"In practice, a coherent school policy pairs ______ with ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Recognizing subtle ______ prevents policy speakers from falling into simplistic all-or-nothing answers.",
+            "opts": [
+              "nuance",
+              "corridor",
+              "headline"
+            ],
+            "ans": "nuance",
+            "category": "structure",
+            "explanation": "\"Nuance\" means a subtle distinction or shade of meaning that enriches balanced analysis."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. While digital flashcards ______ quick vocabulary recall, deep reading builds sustained concentration over time.",
+            "opts": [
+              "aid",
+              "aids",
+              "aiding"
+            ],
+            "ans": "aid",
+            "category": "tense",
+            "explanation": "Plural subject \"digital flashcards\" takes present simple \"aid\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the strongest time-horizon contrast for a nuanced forum speech:",
+            "opts": [
+              "While that holds true in the short term, over time students need screen-free rest and print books.",
+              "While that holds true in the short term, but over time students need screen-free rest.",
+              "Because that holds true in the short term, so over time students need screen-free rest."
+            ],
+            "ans": "While that holds true in the short term, over time students need screen-free rest and print books.",
+            "category": "connector",
+            "explanation": "Use \"While\" cleanly on its own (without \"but\") to balance short-term and long-term realities."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which counter-response models diplomatic disagreement effectively?",
+            "opts": [
+              "This point is totally wrong and makes zero sense.",
+              "I see the concern, though the evidence points in a different direction.",
+              "You are completely wrong because everybody knows better."
+            ],
+            "ans": "I see the concern, though the evidence points in a different direction.",
+            "category": "error_spot",
+            "explanation": "Diplomatic phrasing acknowledges the speaker respectfully while grounding disagreement in evidence."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which transition avoids redundant wording?",
+            "opts": [
+              "In actual reality, schools benefit from both technology and outdoor play.",
+              "In practice, schools benefit from both technology and outdoor play.",
+              "In actual real reality, schools benefit from both technology and outdoor play."
+            ],
+            "ans": "In practice, schools benefit from both technology and outdoor play.",
+            "category": "error_spot",
+            "explanation": "Drop redundant \"actual\" before \"reality\"; write crisp \"In practice\" or \"In reality\"."
+          }
+        ],
+        "writingPrompt": "Write an 85–120 word diplomatic counter-argument for the Lahore City Youth Forum arguing for a balanced blend of digital tools, print reading, and outdoor play rather than replacing everything with screens.",
+        "writingPlaceholder": "Example: At our Lahore City Youth Forum, some speakers urged campuses to replace printed libraries entirely with tablets...",
+        "writingSample": "At our Lahore City Youth Forum, some advocates suggested replacing printed libraries entirely with classroom tablets. While digital access certainly boosts quick lookup and audio practice in the short term, I see a different nuance: over time, unguided screens can tire young eyes and fragment deep reading. I appreciate the concern about keeping education modern, though classroom evidence points in a different direction when technology crowds out quiet books and outdoor sports. In practice, schools achieve far stronger long-term resilience by pairing purposeful digital labs with shaded playgrounds and lively print shelves, creating a coherent, diplomatic balance for every learner.",
+        "rubricKeywords": [
+          "nuance",
+          "diplomatic",
+          "practice",
+          "coherent",
+          "long-term",
+          "evidence"
+        ],
+        "writingChecklist": [
+          "Disagree diplomatically (\"I see the concern, though...\", never \"totally wrong\").",
+          "Use crisp \"In practice\" (never redundant \"In actual reality\").",
+          "Contrast short-term convenience with long-term student wellbeing clearly."
+        ]
+      }
+    },
+    {
+      "id": "u20-l3",
+      "unitId": "u20",
+      "orderIndex": 3,
+      "title": "Role-Play: Moderating a Live Student Panel Discussion",
+      "lessonType": "roleplay",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Moderate a live regional youth summit panel in Quetta — opening smoothly, inviting diverse voices with precise prepositions, handling spontaneous audience Q&A, and guiding timing diplomatically.",
+        "whyMatters": "Moderating a live panel tests true independent fluency: listening closely, managing time gracefully, and keeping speakers energized without ever sounding abrupt.",
+        "urduIntro": "اس رول پلے سبق میں آپ کوئٹہ ریجنل یوتھ سمٹ میں لائیو پینل کی نظامت (moderation) کرنا سیکھیں گے — اور \"perspective on water resilience\" نیز \"Mindful of our time, could you share one closing takeaway?\" جیسے پُروقار جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Annual Regional Youth Summit Panel on Climate Resilience & Education — Quetta",
+          "role": "Lead student moderator guiding two panellists and a spontaneous audience question on water resilience",
+          "goal": "Open warmly, invite perspectives cleanly, handle a spontaneous follow-up, and keep time diplomatically while avoiding \"regarding about\" and \"finish fast\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the doubled preposition and the abrupt time-keeping command, then reveal the polished moderator phrasing:",
+          "slipSentence": "Please give your views regarding about water. We are running short of time, so finish fast!",
+          "correctedSentence": "Could you share your perspective on water resilience? Mindful of our time, could you share one closing takeaway?",
+          "why": "Drop \"about\" after \"regarding\" (or simply ask \"your perspective on [topic]\"), and replace harsh \"finish fast\" with gracious time management (\"Mindful of our time, could you share one closing takeaway?\")."
+        },
+        "conceptTitle": "Graceful Moderation: Invite -> Bridge -> Manage Time -> Synthesize",
+        "conceptLead": "Keep any live panel focused and welcoming by asking crisp topic questions (\"perspective on\"), responding smoothly to spontaneous Q&A, and wrapping up with diplomatic time cues:",
+        "urduConcept": "بہترین ماڈریٹر چار ذمہ داریاں شائستگی سے نبھاتا ہے: واضح موضوع پر دعوتِ کلام (perspective on...)، برجستہ سوالات کو جوڑنا، شائستہ وقت کی پابندی (Mindful of our time...)، اور مشترکہ نتیجہ سمیٹنا۔",
+        "keyRules": [
+          {
+            "title": "Ask for a \"Perspective On [Topic]\" (Never \"Regarding About\")",
+            "rule": "Say \"Could you share your perspective on water resilience?\" or \"regarding water conservation\" — never combine \"regarding\" and \"about\".",
+            "example": "Sana, could you share your perspective on how Quetta schools can conserve winter rainwater?"
+          },
+          {
+            "title": "Manage Time With \"Mindful of Our Time...\"",
+            "rule": "Never say \"finish fast\" or \"stop talking\" — steer gently with \"Mindful of our time, could you share one brief closing takeaway?\"",
+            "example": "Thank you for that vivid example — mindful of our time, let us invite one spontaneous question from the hall."
+          },
+          {
+            "title": "Pivot Smoothly to Spontaneous Audience Q&A",
+            "rule": "Thank the audience member, briefly paraphrase their spontaneous question for the whole hall, and direct it to the best panellist.",
+            "example": "Thank you for that spontaneous question on rural internet access — Usman, how does your team address that?"
+          }
+        ],
+        "badExample": "\"Give your views regarding about climate. Next speaker talk. Running short of time, finish fast!\"",
+        "goodExample": "\"Could you share your perspective on climate resilience? Building on that insight, let us hear from our second panellist — and mindful of our time, could each of you share one closing takeaway?\"",
+        "examples": [
+          {
+            "sentence": "To moderate this Quetta summit fairly, I will invite each panellist to share their perspective on water resilience.",
+            "tip": "Uses \"moderate\" and \"perspective on\" cleanly with zero \"regarding about\"."
+          },
+          {
+            "sentence": "Mindful of our time, could you distill your proposal into one memorable closing takeaway for our audience?",
+            "tip": "Gracious, authoritative moderator time-check replacing \"finish fast\"."
+          },
+          {
+            "sentence": "Handling a spontaneous audience follow-up calmly builds real consensus across the auditorium.",
+            "tip": "Connects \"spontaneous\" and \"consensus\" smoothly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Please give your views regarding about water conservation in Quetta.",
+            "naturalEnglish": "Could you share your perspective on water conservation in Quetta?",
+            "urduHint": "\"regarding\" کا مطلب خود \"کے بارے میں\" ہے، اس لیے اس کے ساتھ \"about\" لگانا دوہرا پن ہے؛ فصیح ماڈریٹر سوال \"Could you share your perspective on...?\" ہے۔",
+            "explanation": "Never combine \"regarding\" and \"about\" — write either \"regarding [topic]\" or the warmer panel phrase \"your perspective on [topic]\"."
+          },
+          {
+            "commonSlip": "We are running short of time, so please finish fast.",
+            "naturalEnglish": "Mindful of our time, could you share one closing takeaway?",
+            "urduHint": "لائیو پینل میں \"finish fast\" سخت اور غیر پیشہ ورانہ لگتا ہے؛ باوقار ماڈریشن میں \"Mindful of our time, could you share one closing takeaway?\" کہیں۔",
+            "explanation": "Gracious time cues (\"Mindful of our time...\") keep the panel on schedule while respecting every speaker on stage."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Moderator Ayesha",
+            "line": "Good morning, everyone, and welcome to the Quetta Regional Youth Summit! Usman, could you open by sharing your perspective on climate resilience in local schools?",
+            "highlight": "sharing your perspective on climate resilience",
+            "urduGloss": "صبح بخیر، اور کوئٹہ ریجنل یوتھ سمٹ میں سب کو خوش آمدید! عثمان، کیا آپ مقامی اسکولوں میں ماحولیاتی لچک پر اپنا نقطۂ نظر پیش کر کے آغاز کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Thank you for moderating, Ayesha! In Quetta, water conservation starts with fixing leaking campus pipes and installing simple rainwater barrels before winter snow melts.",
+            "highlight": "water conservation starts with",
+            "urduGloss": "عائشہ، نظامت کرنے کا شکریہ! کوئٹہ میں پانی کا تحفظ اسکول کے رسنے والے پائپ ٹھیک کرنے اور سردیوں کی برف پگھلنے سے پہلے بارش کے پانی کے ڈرم لگانے سے شروع ہوتا ہے۔"
+          },
+          {
+            "speaker": "Moderator Ayesha",
+            "line": "A practical, grounded start — and we just received a spontaneous audience question asking how younger students can help without large budgets. How would you respond?",
+            "highlight": "spontaneous audience question",
+            "urduGloss": "عملی اور مضبوط آغاز — اور ابھی سامعین کی طرف سے ایک برجستہ سوال آیا ہے کہ چھوٹے طلبہ بڑے بجٹ کے بغیر کیسے مدد کر سکتے ہیں۔ آپ کیا جواب دیں گے؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Great spontaneous question! Weekly student water-audit teams cost nothing, track meter readings, and quickly build school-wide consensus around saving every drop.",
+            "highlight": "build school-wide consensus",
+            "urduGloss": "بہترین برجستہ سوال! ہفتہ وار طلبہ واٹر آڈٹ ٹیموں پر کوئی خرچ نہیں آتا، وہ میٹر کی ریڈنگ نوٹ کرتی ہیں اور ہر قطرہ بچانے پر پورے اسکول میں اتفاقِ رائے پیدا کرتی ہیں۔"
+          },
+          {
+            "speaker": "Moderator Ayesha",
+            "line": "Wonderful common ground! Mindful of our time, could you leave our audience with one final closing takeaway before we invite our next speaker?",
+            "highlight": "Mindful of our time, could you leave our audience with one final closing takeaway",
+            "urduGloss": "شاندار مشترکہ بنیاد! وقت کا خیال رکھتے ہوئے، کیا اگلے مقرر کو بلانے سے پہلے آپ سامعین کے لیے ایک آخری بنیادی نتیجہ پیش کر سکتے ہیں؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "moderate",
+            "stressGuide": "MOD-uh-rayt",
+            "ipa": "/ˈmɒd.ər.eɪt/",
+            "tip": "As a verb (\"moderate a panel\"), stress MOD and finish crisply on \"rayt\"."
+          },
+          {
+            "word": "spontaneous",
+            "stressGuide": "spon-TAY-nee-us",
+            "ipa": "/spɒnˈteɪ.ni.əs/",
+            "tip": "Lift your voice clearly onto TAY in the second syllable."
+          },
+          {
+            "word": "consensus",
+            "stressGuide": "kun-SEN-sus",
+            "ipa": "/kənˈsen.səs/",
+            "tip": "Place strong stress on SEN and keep both ends smooth."
+          }
+        ],
+        "shadowLines": [
+          "Could you share your perspective on water resilience before we open the floor to spontaneous questions?",
+          "Mindful of our time, let us synthesize our consensus and invite one closing takeaway from each panellist."
+        ],
+        "speakPrompt": "Role-play moderating a live 2-minute panel segment at the Quetta Regional Youth Summit on climate resilience and education. Open warmly, invite a speaker's perspective on water conservation, bridge a spontaneous audience question, and wrap up graciously on time.",
+        "speakStarter": "\"Welcome to our Quetta Youth Summit panel! First, could you share your perspective on ______? Building on that spontaneous question, ______. Mindful of our time, could you share one closing takeaway?\"",
+        "speakingFrame": [
+          "1. Open & invite: \"Welcome! To begin, could you share your perspective on ______?\"",
+          "2. Bridge spontaneous Q&A: \"Thank you for that spontaneous question — building on ______, how does your approach ______?\"",
+          "3. Diplomatic wrap-up: \"Mindful of our time, could you share one closing takeaway as we synthesize our consensus?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. To ______ a lively student panel well, invite quieter voices and summarize transitions clearly.",
+            "opts": [
+              "moderate",
+              "fluctuate",
+              "convert"
+            ],
+            "ans": "moderate",
+            "category": "structure",
+            "explanation": "To \"moderate\" means to guide a discussion fairly, keep time, and balance speakers."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Months of daily speaking practice build real poise for ______ audience Q&A.",
+            "opts": [
+              "spontaneous",
+              "adjacent",
+              "sensational"
+            ],
+            "ans": "spontaneous",
+            "category": "structure",
+            "explanation": "\"Spontaneous\" means natural and unplanned, responding fluently in the moment."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the cleanest moderator transition linking one speaker’s point to the next panellist:",
+            "opts": [
+              "Building on that perspective, let us hear how rural campuses approach the same challenge.",
+              "Stop now, next person speak quickly about something else.",
+              "Although that perspective, let us hear how rural campuses approach it."
+            ],
+            "ans": "Building on that perspective, let us hear how rural campuses approach the same challenge.",
+            "category": "connector",
+            "explanation": "\"Building on that perspective\" keeps panel turns cohesive and respectful."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which moderator question avoids a doubled preposition?",
+            "opts": [
+              "Please give your views regarding about water resilience.",
+              "Could you share your perspective on water resilience?",
+              "Could you share your perspective regarding about water resilience?"
+            ],
+            "ans": "Could you share your perspective on water resilience?",
+            "category": "error_spot",
+            "explanation": "Never combine \"regarding\" and \"about\" — say \"your perspective on [topic]\" or \"regarding [topic]\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which time-keeping cue sounds diplomatic and authoritative on stage?",
+            "opts": [
+              "We are running short of time, so finish fast!",
+              "Mindful of our time, could you share one closing takeaway?",
+              "Hurry up and stop speaking fast because time finished!"
+            ],
+            "ans": "Mindful of our time, could you share one closing takeaway?",
+            "category": "error_spot",
+            "explanation": "\"Mindful of our time, could you share one closing takeaway?\" manages pacing politely without rushing speakers abruptly."
+          }
+        ],
+        "writingPrompt": "Write an 85–120 word moderator cue script for the Quetta Regional Youth Summit on Climate Resilience & Education, including a warm opening, a clean \"perspective on\" question, a spontaneous Q&A bridge, and a diplomatic time-check closing.",
+        "writingPlaceholder": "Example: Good morning and welcome to the Quetta Regional Youth Summit! As we moderate today's panel on climate resilience...",
+        "writingSample": "Good morning, and welcome to the Quetta Regional Youth Summit panel on climate resilience and education! To open our dialogue, Tariq, could you share your perspective on low-cost water conservation across local campuses? Building on that practical insight, Sana, how can student-led tree planting complement rainwater barrels for long-term resilience? We also welcome a spontaneous question from the front row asking how younger learners can participate without large grants — both panellists clearly see common ground in weekly student water audits. Mindful of our time, could each speaker leave our hall with one coherent closing takeaway as we synthesize today's consensus?",
+        "rubricKeywords": [
+          "moderate",
+          "perspective",
+          "spontaneous",
+          "mindful",
+          "takeaway",
+          "consensus"
+        ],
+        "writingChecklist": [
+          "Use \"perspective on [topic]\" (never \"regarding about\").",
+          "Include diplomatic time-keeping (\"Mindful of our time, could you share one closing takeaway?\").",
+          "Demonstrate warm moderation: open, bridge two voices, welcome a spontaneous question, and synthesize consensus."
+        ]
+      }
+    },
+    {
+      "id": "u20-l4",
+      "unitId": "u20",
+      "orderIndex": 4,
+      "title": "Writing a Capstone Synthesis & Policy Takeaway",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Distill multiple panellists' viewpoints, shared evidence, and one realistic long-term action into a cohesive 90–120 word summit communique using crisp inversion (\"Not only does it...\") and active \"agreed\".",
+        "whyMatters": "Writing a tight policy communique demonstrates Advanced control over emphasis, inversion, and synthesis — skills prized in university writing and leadership reports.",
+        "urduIntro": "اس سبق میں آپ اسٹوڈنٹ سمٹ کے اختتامی اعلامیے (communique) کے لیے ۹۰ تا ۱۲۰ الفاظ کا جامع خلاصہ لکھیں گے اور \"Not only does it save...\" نیز \"All panellists agreed\" جیسے اعلیٰ گرامر اصول استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Publishing the Student Summit Closing Communique — Media Centre, Peshawar",
+          "role": "Lead rapporteur drafting the summit's official one-paragraph synthesis and long-term policy takeaway",
+          "goal": "Unite multiple stakeholder perspectives cleanly while mastering \"Not only does it save..., but it also...\" and \"All panellists agreed\" (never \"were agreed\")."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the missing inversion after \"Not only\" and the incorrect passive form of \"agree\", then reveal the polished communique sentence:",
+          "slipSentence": "Not only it saves energy, but also reduces costs, so all panellists were agreed on this long-term policy.",
+          "correctedSentence": "Not only does it save energy, but it also reduces costs, so all panellists agreed on this long-term policy.",
+          "why": "When a sentence begins with \"Not only\", invert the helper verb before the subject (\"Not only does it save..., but it also...\"), and use active \"agreed\" (never \"were agreed\")."
+        },
+        "conceptTitle": "Communique Synthesis + \"Not Only Does It...\" & Active \"Agreed\"",
+        "conceptLead": "Craft a crisp 90–120 word closing communique moving from Diverse Perspectives -> Shared Evidence -> Emphasized Long-Term Action using clean inversion and active \"agree\":",
+        "urduConcept": "اختتامی اعلامیہ لکھتے وقت جب جملہ \"Not only\" سے شروع کریں تو امدادی فعل فاعل سے پہلے لائیں (Not only does it save..., but it also...)، اور اتفاق کے لیے ہمیشہ فعال فعل \"agreed\" لکھیں (were agreed نہیں)۔",
+        "keyRules": [
+          {
+            "title": "Invert After Opening With \"Not Only\"",
+            "rule": "Follow opening \"Not only\" with \"does / do / did / can + subject + base verb\", and include the subject again in the \"but [subject] also\" clause.",
+            "example": "Not only does peer mentoring raise speaking confidence, but it also strengthens campus unity."
+          },
+          {
+            "title": "Use Active \"Agreed\" (Never \"Were Agreed\")",
+            "rule": "Write \"All panellists agreed on this takeaway\" or \"All delegates reached consensus\" — never \"All panellists were agreed\".",
+            "example": "After weighing budget nuance carefully, all panellists agreed on piloting clean-energy libraries first."
+          },
+          {
+            "title": "Distill Into One Memorable Policy Takeaway",
+            "rule": "Close a coherent synthesis with one realistic, measurable long-term action that stakeholders can start immediately.",
+            "example": "Our primary takeaway is that small, student-monitored habits deliver durable long-term impact."
+          }
+        ],
+        "badExample": "\"Not only it saves power, but also saves money. All panellists were agreed and wrote a long report.\"",
+        "goodExample": "\"Not only does campus solar lighting reduce daytime utility bills, but it also extends evening reading hours. All panellists agreed on this coherent long-term takeaway.\"",
+        "examples": [
+          {
+            "sentence": "Not only does rainwater harvesting conserve scarce supplies, but it also teaches students practical stewardship.",
+            "tip": "Text-book clean inversion: \"Not only does [S] [V], but [S] also [V]\"."
+          },
+          {
+            "sentence": "After hearing rural and urban delegates alike, all panellists agreed on prioritizing bilingual reading clubs.",
+            "tip": "Clean active \"agreed on\" without \"were\"."
+          },
+          {
+            "sentence": "A coherent communique synthesizes diverse viewpoints into one realistic takeaway for long-term action.",
+            "tip": "Demonstrates polished Unit 20 vocabulary."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Not only it saves energy, but also lowers monthly school costs.",
+            "naturalEnglish": "Not only does it save energy, but it also lowers monthly school costs.",
+            "urduHint": "جب جملہ زور دینے کے لیے \"Not only\" سے شروع ہو تو امدادی فعل (does/do/did) فاعل سے پہلے آتا ہے: Not only does it save..., but it also lowers...۔",
+            "explanation": "Negative/restrictive adverbials like \"Not only\" at the start of a sentence trigger subject-auxiliary inversion (\"does it save\"), and the second clause keeps its subject (\"but it also lowers\")."
+          },
+          {
+            "commonSlip": "All panellists were agreed on the final summit takeaway.",
+            "naturalEnglish": "All panellists agreed on the final summit takeaway.",
+            "urduHint": "انگریزی میں \"متفق ہونا\" کے لیے were agreed یا am agree غلط ہے؛ ہمیشہ فعال فعل agreed (یا reached consensus) استعمال کریں۔",
+            "explanation": "\"Agree\" is an active verb, not a passive adjective — write \"All panellists agreed on...\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zainab",
+            "line": "Saad, our Peshawar Student Summit Closing Communique is ready for a final polish — does it synthesize all three panels into one coherent paragraph?",
+            "highlight": "synthesize all three panels into one coherent paragraph",
+            "urduGloss": "سعد، پشاور اسٹوڈنٹ سمٹ کا ہمارا اختتامی اعلامیہ آخری نکھار کے لیے تیار ہے — کیا یہ تینوں پینلز کو ایک مربوط پیراگراف میں یکجا کرتا ہے؟"
+          },
+          {
+            "speaker": "Saad",
+            "line": "The structure is super crisp! Just tighten two Advanced grammar details in sentences three and four.",
+            "highlight": "two Advanced grammar details",
+            "urduGloss": "ساخت بہت واضح ہے! بس تیسرے اور چوتھے جملے میں گرامر کی دو باریک اصلاحات کر لیں۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Aha — I spotted the first one right away! Opening with \"Not only\" needs inversion: \"Not only does our shared solar-library plan save energy, but it also expands evening study hours.\"",
+            "highlight": "Not only does our shared solar-library plan save energy, but it also expands",
+            "urduGloss": "اوہ — میں نے پہلی اصلاح فوراً پکڑ لی! \"Not only\" سے آغاز کرنے پر امدادی فعل پہلے آتا ہے: \"Not only does our shared solar-library plan save energy, but it also expands...\""
+          },
+          {
+            "speaker": "Saad",
+            "line": "Spot on! And right below it, change \"All panellists were agreed\" to active \"All panellists agreed on this realistic long-term takeaway.\"",
+            "highlight": "All panellists agreed",
+            "urduGloss": "بالکل درست! اور اس کے نیچے \"All panellists were agreed\" کو فعال \"All panellists agreed\" میں بدل دیں۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Reading it aloud now, every line flows with authority, nuance, and clear consensus — ready for the Peshawar Media Centre bulletin!",
+            "highlight": "authority, nuance, and clear consensus",
+            "urduGloss": "اب بلند آواز میں پڑھنے پر ہر سطر اعتماد، لطیف توازن اور واضح اتفاقِ رائے کے ساتھ بہتی ہے — پشاور میڈیا سینٹر بلیٹن کے لیے تیار!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "synthesize",
+            "stressGuide": "SIN-thuh-size",
+            "ipa": "/ˈsɪn.θə.saɪz/",
+            "tip": "Stress SIN cleanly at the opening and glide cleanly to \"size\"."
+          },
+          {
+            "word": "coherent",
+            "stressGuide": "koh-HEER-unt",
+            "ipa": "/kəʊˈhɪə.rənt/",
+            "tip": "Lift stress onto HEER smoothly in the middle."
+          },
+          {
+            "word": "takeaway",
+            "stressGuide": "TAYK-uh-way",
+            "ipa": "/ˈteɪk.ə.weɪ/",
+            "tip": "Put clear opening stress on TAYK so the policy takeaway lands firmly."
+          }
+        ],
+        "shadowLines": [
+          "Not only does our solar-library initiative save energy, but it also expands evening reading access.",
+          "After weighing every perspective carefully, all panellists agreed on one coherent long-term takeaway."
+        ],
+        "speakPrompt": "Present a crisp 90-second closing communique for the Peshawar Student Summit synthesizing three stakeholder perspectives (students, teachers, parents) into one realistic long-term policy takeaway, using \"Not only does...\" and active \"agreed\".",
+        "speakStarter": "\"To synthesize today's summit perspectives, all panellists agreed on one coherent long-term takeaway. Not only does ______, but it also ______.\"",
+        "speakingFrame": [
+          "1. Multi-stakeholder synthesis: \"Bringing together student, teacher, and parent perspectives, our summit identified common ground around ______.\"",
+          "2. Inverted emphasis: \"Not only does this initiative ______, but it also ______.\"",
+          "3. Active consensus close: \"Consequently, all panellists agreed on one measurable long-term takeaway: ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. A ______ closing communique ties diverse panel viewpoints into one clear, logical policy message.",
+            "opts": [
+              "coherent",
+              "misleading",
+              "fluctuating"
+            ],
+            "ans": "coherent",
+            "category": "structure",
+            "explanation": "\"Coherent\" means well-organized, unified, and logically connected from start to finish."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Not only ______ weekly speaking circles boost fluency, but they also strengthen teamwork across classes.",
+            "opts": [
+              "do",
+              "does",
+              "are"
+            ],
+            "ans": "do",
+            "category": "tense",
+            "explanation": "Plural subject \"weekly speaking circles\" pairs with inverted auxiliary \"do\" + base verb \"boost\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the strongest closing sentence summarizing a realistic summit policy takeaway:",
+            "opts": [
+              "Our primary takeaway is that pairing modest solar upgrades with student stewardship delivers long-term resilience.",
+              "In actual reality, everybody must have to fix everything right now.",
+              "Because we talked all day, so we wrote a takeaway."
+            ],
+            "ans": "Our primary takeaway is that pairing modest solar upgrades with student stewardship delivers long-term resilience.",
+            "category": "connector",
+            "explanation": "Crisp, forward-looking phrasing makes the policy takeaway concrete and memorable."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses accurate inversion after opening with \"Not only\"?",
+            "opts": [
+              "Not only it saves energy, but also reduces campus electricity costs.",
+              "Not only does it save energy, but it also reduces campus electricity costs.",
+              "Not only does it saves energy, but also reduces campus electricity costs."
+            ],
+            "ans": "Not only does it save energy, but it also reduces campus electricity costs.",
+            "category": "error_spot",
+            "explanation": "Invert \"does\" before \"it\" with base verb \"save\", and include the subject \"it\" before \"also reduces\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence uses the verb \"agree\" accurately?",
+            "opts": [
+              "All panellists were agreed on this long-term takeaway.",
+              "All panellists agreed on this long-term takeaway.",
+              "All panellists are agreed on this long-term takeaway yesterday."
+            ],
+            "ans": "All panellists agreed on this long-term takeaway.",
+            "category": "error_spot",
+            "explanation": "Use active simple past \"agreed on\" (never \"were agreed on\")."
+          }
+        ],
+        "writingPrompt": "Write a cohesive 90–120 word Student Summit Closing Communique from Peshawar synthesizing student, teacher, and community viewpoints into one realistic long-term policy takeaway, using \"Not only does/do...\" and active \"All panellists agreed\".",
+        "writingPlaceholder": "Example: Following two days of diplomatic dialogue at the Peshawar Student Summit, delegates synthesized perspectives from students, educators, and parents...",
+        "writingSample": "Following two days of diplomatic dialogue at the Peshawar Student Summit, delegates synthesized perspectives from students, teachers, and neighbourhood parents into one coherent policy communique. While urban and rural campuses face distinct budget realities, every speaker recognized common ground around clean, well-lit learning spaces. Not only does pairing rooftop solar panels with student energy-audit clubs lower monthly utility bills, but it also extends safe evening reading hours during winter outages. After examining pilot data with healthy nuance, all panellists agreed on launching a shared ten-school toolkit next term. Our primary takeaway is clear: practical local habits anchored in youth leadership deliver lasting long-term resilience.",
+        "rubricKeywords": [
+          "synthesize",
+          "coherent",
+          "not",
+          "agreed",
+          "takeaway",
+          "long-term"
+        ],
+        "writingChecklist": [
+          "Verify clean inversion after opening \"Not only\" (\"Not only does [S] [base verb], but [S] also [verb]\").",
+          "Write active \"All panellists agreed\" (never \"were agreed\").",
+          "Synthesize multiple viewpoints into one realistic, memorable long-term policy takeaway within 90–120 words."
+        ]
+      }
+    },
+    {
+      "id": "u20-l5",
+      "unitId": "u20",
+      "orderIndex": 5,
+      "title": "Unit 20 Mualim Capstone Fluency Showcase",
+      "lessonType": "checkpoint",
+      "totalMin": 18,
+      "speakingMin": 11,
+      "content": {
+        "whatToDo": "Deliver an independent 3-minute Mualim Capstone Fluency Showcase speech across our Karachi & Lahore live link — weaving personal growth, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.",
+        "whyMatters": "This final capstone celebrates your entire journey from Foundation Unit 1 to Advanced Unit 20 — proving you can think, synthesize, and communicate fluently in real-world English anywhere.",
+        "urduIntro": "مبارک ہو! یہ معلم کے بیس یونٹس اور سو اسباق کے سفر کا اختتامی کیپ اسٹون شوکیس ہے۔ اس سبق میں آپ تین منٹ کا خودمختار خطاب پیش کریں گے اور \"Despite facing challenges\" نیز \"I look forward to using English confidently\" جیسے مکمل معیاری جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "National Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link",
+          "role": "Graduating Mualim student speaker delivering a 3-minute capstone reflection and real-world synthesis live to peers, teachers, and families",
+          "goal": "Deliver an unscripted, poised 3-minute capstone synthesis combining balanced evidence, diplomatic nuance, and crisp closing accuracy (\"Despite facing...\", \"I look forward to using...\")."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the extra \"of\" after \"Despite\" and the wrong preposition after \"look forward\", then reveal the polished capstone closing:",
+          "slipSentence": "Despite of facing early speaking nerves, our cohort succeeded, and I am looking forward for using English confidently.",
+          "correctedSentence": "Despite facing early speaking nerves, our cohort succeeded, and I look forward to using English confidently.",
+          "why": "Never put \"of\" after \"Despite\" (say \"Despite facing...\" or \"In spite of facing...\"), and always follow \"look forward to\" with \"-ing\" (\"look forward to using\")."
+        },
+        "conceptTitle": "Mualim Capstone Polish: \"Despite + -ing\" & \"Look Forward To + -ing\"",
+        "conceptLead": "Step onto the National Fluency Showcase stage with calm authority, uniting every Mualim skill from Unit 1 to Unit 20 and locking in two timeless precision rules:",
+        "urduConcept": "اختتامی کیپ اسٹون خطاب میں اپنے پورے تعلیمی سفر کی تمام مہارتیں یکجا کریں اور دو آخری اصول یاد رکھیں: \"Despite\" کے ساتھ کبھی \"of\" نہ لگائیں (Despite facing...)، اور \"look forward to\" کے بعد ہمیشہ verb + ing لگائیں (look forward to using)۔",
+        "keyRules": [
+          {
+            "title": "Use \"Despite\" Without \"Of\"",
+            "rule": "Write \"Despite facing early nerves...\" or \"Despite limited resources...\" — save \"of\" strictly for \"In spite of...\".",
+            "example": "Despite facing early hesitation in Unit 1, steady daily speaking practice transformed my confidence."
+          },
+          {
+            "title": "Follow \"Look Forward To\" With \"-ing\"",
+            "rule": "Remember \"to\" here is a preposition, so always pair it with a noun or gerund: \"I look forward to using English confidently\", \"I look forward to hearing your perspective.\"",
+            "example": "I look forward to mentoring younger learners and contributing to community panels across Pakistan."
+          },
+          {
+            "title": "Deliver a Poised 3-Minute Capstone Synthesis",
+            "rule": "Weave four effortless moves: Personal Reflection -> Evidence-Backed Real-World Synthesis -> Spontaneous Diplomatic Q&A -> Memorable Closing Takeaway.",
+            "example": "Not only has daily speaking built my vocabulary, but it has also given me the calm voice to synthesize ideas and reach consensus."
+          }
+        ],
+        "badExample": "\"Despite of facing hard lessons, we finished. Not only I learned words, also I am looking forward for using English.\"",
+        "goodExample": "\"Despite facing early speaking nerves, daily practice transformed how I think aloud. Not only can I synthesize complex evidence and moderate panels, but I also look forward to using English confidently in every future opportunity.\"",
+        "examples": [
+          {
+            "sentence": "Despite facing early shyness when recording my first warm-up, consistent practice made spontaneous speaking feel natural.",
+            "tip": "Clean \"Despite + -ing\" with zero \"of\"."
+          },
+          {
+            "sentence": "I look forward to using English confidently in university seminars, scholarship interviews, and community leadership panels.",
+            "tip": "Accurate \"look forward to + -ing\" closing line."
+          },
+          {
+            "sentence": "My lasting takeaway is simple: listening with empathy, recognizing nuance, and synthesizing common ground turn speech into genuine impact.",
+            "tip": "Crowning Unit 20 capstone reflection."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Despite of facing initial speaking nerves, our cohort succeeded together.",
+            "naturalEnglish": "Despite facing initial speaking nerves, our cohort succeeded together.",
+            "urduHint": "\"In spite of\" میں \"of\" آتا ہے، لیکن \"Despite\" کے ساتھ کبھی \"of\" نہیں لگتا — براہِ راست Despite facing یا Despite challenges کہیں۔",
+            "explanation": "Never write \"Despite of\" — use \"Despite [noun / -ing]\" directly, or use the three-word equivalent \"In spite of\"."
+          },
+          {
+            "commonSlip": "I am looking forward for using English confidently in my future career.",
+            "naturalEnglish": "I look forward to using English confidently in my future career.",
+            "urduHint": "معیاری ترکیب \"look forward to + verb-ing\" ہے (for کے ساتھ نہیں)؛ اس لیے ہمیشہ I look forward to using / hearing / contributing کہیں۔",
+            "explanation": "\"Look forward\" always takes the preposition \"to\" followed by a gerund (\"-ing\") or noun: \"look forward to using\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Host Mariam",
+            "line": "Welcome across our Karachi and Lahore live link to the National Mualim Student Fluency Showcase! Bilal, as a graduating speaker, what stands out most from your 20-unit journey?",
+            "highlight": "National Mualim Student Fluency Showcase",
+            "urduGloss": "کراچی اور لاہور کے براہِ راست رابطے پر نیشنل معلم اسٹوڈنٹ فلوئنسی شوکیس میں خوش آمدید! بلال، ایک فارغ التحصیل مقرر کے طور پر آپ کے ۲۰ یونٹس کے سفر میں سب سے نمایاں بات کیا رہی؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Thank you, Mariam! Despite facing real hesitation back in Unit 1, practicing aloud every day taught me to think, organize, and speak spontaneously without memorizing scripts.",
+            "highlight": "Despite facing real hesitation",
+            "urduGloss": "شکریہ مریم! یونٹ ۱ میں حقیقی ہچکچاہٹ کے باوجود روزانہ بلند آواز میں مشق نے مجھے رٹا لگائے بغیر سوچنا، ترتیب دینا اور برجستہ بولنا سکھایا۔"
+          },
+          {
+            "speaker": "Host Mariam",
+            "line": "A spontaneous audience question from Lahore just arrived: how will you synthesize these skills beyond school classrooms?",
+            "highlight": "how will you synthesize these skills",
+            "urduGloss": "لاہور سے سامعین کا ایک برجستہ سوال ابھی آیا ہے: آپ اسکول کی کلاسوں سے باہر ان مہارتوں کو کیسے یکجا کریں گے؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Wonderful question! Not only does fluent English help us pitch community ventures and interpret data responsibly, but diplomatic listening also helps diverse groups find common ground and reach consensus.",
+            "highlight": "diplomatic listening also helps diverse groups find common ground",
+            "urduGloss": "شاندار سوال! رواں انگریزی نہ صرف ہمیں سماجی منصوبے پیش کرنے اور ذمہ داری سے ڈیٹا سمجھنے میں مدد دیتی ہے، بلکہ شائستہ سماعت مختلف گروہوں کو مشترکہ بنیاد تلاش کر کے اتفاقِ رائے تک پہنچاتی ہے۔"
+          },
+          {
+            "speaker": "Host Mariam",
+            "line": "An inspiring coherent takeaway, Bilal — we all look forward to seeing how you and every Mualim graduate lead with calm authority!",
+            "highlight": "look forward to seeing",
+            "urduGloss": "ایک متاثر کن مربوط حاصل کلام بلال — ہم سب یہ دیکھنے کے منتظر ہیں کہ آپ اور معلم کے تمام فارغ التحصیل طلبہ پُرسکون اعتماد کے ساتھ کیسے قیادت کرتے ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "synthesize",
+            "stressGuide": "SIN-thuh-size",
+            "ipa": "/ˈsɪn.θə.saɪz/",
+            "tip": "Stress SIN clearly and let the full word ring with calm poise."
+          },
+          {
+            "word": "spontaneous",
+            "stressGuide": "spon-TAY-nee-us",
+            "ipa": "/spɒnˈteɪ.ni.əs/",
+            "tip": "Lift stress cleanly onto TAY in the second syllable."
+          },
+          {
+            "word": "diplomatic",
+            "stressGuide": "dip-luh-MAT-ik",
+            "ipa": "/ˌdɪp.ləˈmæt.ɪk/",
+            "tip": "Emphasize MAT sharply right before \"ik\"."
+          }
+        ],
+        "shadowLines": [
+          "Despite facing early speaking nerves, daily practice gave me the calm confidence to respond spontaneously.",
+          "I look forward to using English confidently to synthesize perspectives, moderate discussions, and drive long-term impact."
+        ],
+        "speakPrompt": "Deliver your crowning 3-minute Mualim Capstone Fluency Showcase speech across Karachi & Lahore: reflect on a challenge you overcame (\"Despite...\"), synthesize how speaking, evidence, and diplomacy solve real-world problems, and close with what you look forward to doing next.",
+        "speakStarter": "\"Despite facing ______ when I began, consistent practice taught me to speak with poise and nuance. Not only can I now ______, but I also look forward to using English confidently to ______.\"",
+        "speakingFrame": [
+          "1. Growth reflection: \"Despite facing ______ early on, daily practice taught me to think and speak spontaneously.\"",
+          "2. Real-world synthesis: \"Not only does clear English let us ______, but diplomatic listening also helps communities build common ground and consensus.\"",
+          "3. Memorable closing takeaway: \"My closing takeaway is ______, and I look forward to using English confidently as I ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence uses \"Not only\" inversion and active \"agreed\" accurately?",
+            "opts": [
+              "Not only does daily speaking build fluency, but it also strengthens poise; all panellists agreed.",
+              "Not only daily speaking builds fluency, but also strengthens poise; all panellists were agreed.",
+              "Not only does daily speaking builds fluency, but it also strengthens poise; all panellists were agreed."
+            ],
+            "ans": "Not only does daily speaking build fluency, but it also strengthens poise; all panellists agreed.",
+            "category": "structure",
+            "explanation": "Invert \"does\" + base verb \"build\", include the subject \"it\" in the second clause, and use active \"agreed\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Over the past twenty units, our cohort ______ from hesitant sentences to poised panel moderation.",
+            "opts": [
+              "has progressed",
+              "progressed since",
+              "is progressing since"
+            ],
+            "ans": "has progressed",
+            "category": "tense",
+            "explanation": "\"Over the past twenty units\" connects past effort up to today, requiring present perfect \"has progressed\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the most graceful moderator line combining diplomatic phrasing and clear synthesis:",
+            "opts": [
+              "Mindful of our time, let us synthesize our common ground into one coherent long-term takeaway.",
+              "Finish fast regarding about time so we can leave.",
+              "In actual reality your point is totally wrong, so stop now."
+            ],
+            "ans": "Mindful of our time, let us synthesize our common ground into one coherent long-term takeaway.",
+            "category": "connector",
+            "explanation": "Gracious time-keeping paired with clear synthesis exemplifies Advanced panel leadership."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which capstone sentence uses \"Despite\" accurately?",
+            "opts": [
+              "Despite of facing early speaking nerves, our cohort succeeded.",
+              "Despite facing early speaking nerves, our cohort succeeded.",
+              "Despite that we faced early speaking nerves, our cohort succeeded."
+            ],
+            "ans": "Despite facing early speaking nerves, our cohort succeeded.",
+            "category": "error_spot",
+            "explanation": "Follow \"Despite\" directly with a noun or \"-ing\" verb (\"Despite facing...\") with zero \"of\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing statement uses \"look forward\" with accurate grammar?",
+            "opts": [
+              "I am looking forward for using English confidently in future panels.",
+              "I look forward to using English confidently in future panels.",
+              "I look forward to use English confidently in future panels."
+            ],
+            "ans": "I look forward to using English confidently in future panels.",
+            "category": "error_spot",
+            "explanation": "Always pair \"look forward to\" with a gerund (\"-ing\"): \"look forward to using\"."
+          }
+        ],
+        "writingPrompt": "Write a crowning 90–120 word Mualim Capstone Fluency Showcase reflection synthesizing your growth from hesitant beginnings to independent fluency, using \"Despite + -ing\", clean inversion or diplomatic nuance, and \"I look forward to + -ing\".",
+        "writingPlaceholder": "Example: Despite facing early hesitation when recording my very first speaking warm-up, steady daily practice across twenty units transformed my voice...",
+        "writingSample": "Despite facing real hesitation when I recorded my first speaking warm-up, steady daily practice across twenty units transformed how I communicate. Early on I worried about memorizing scripts; in practice, learning to listen with empathy, recognize nuance, and respond spontaneously unlocked genuine poise. Not only can I now interpret data objectively and pitch community ventures clearly, but I can also moderate multi-speaker panels and synthesize common ground toward coherent consensus. Every conversation — from classrooms in Lahore to summits in Karachi — has shown that diplomatic English turns good ideas into lasting impact. My final takeaway is simple: consistent courage builds fluency, and I look forward to using English confidently in every opportunity ahead.",
+        "rubricKeywords": [
+          "despite",
+          "synthesize",
+          "spontaneous",
+          "diplomatic",
+          "takeaway",
+          "forward"
+        ],
+        "writingChecklist": [
+          "Check \"Despite + -ing / noun\" (zero \"of\") and \"I look forward to + -ing\" (zero \"for\").",
+          "Weave together Advanced accuracy: clean inversion, diplomatic nuance, and crisp \"In practice\".",
+          "Finish with a memorable, authentic closing takeaway celebrating your independent fluency."
+        ]
+      }
+    }
+  ]
+}
