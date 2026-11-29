@@ -682,9 +682,7 @@ export function LearningPathClient({
       >
         <p>
           <strong>{lockedUnitTitle}</strong> unlocks automatically once you
-          finish the Intermediate units and pass{' '}
-          <strong>Milestone Checkpoint 2</strong> (a short spoken summary +
-          quick review).
+          complete all lessons in the preceding unit along your Learning Path.
         </p>
       </Modal>
     </>

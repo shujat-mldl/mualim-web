@@ -84,6 +84,7 @@ export default async function DashboardPage() {
         <AssignmentsRetriesCard
           assignments={data.assignments}
           retriesSummary={data.retriesSummary}
+          pendingRetriesCount={data.pendingRetriesCount}
           latestFeedbackSessionId={data.latestFeedbackSessionId}
         />
         <SpeakingWarmUpCard topics={data.warmUpTopics} />

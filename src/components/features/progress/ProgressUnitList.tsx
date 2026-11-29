@@ -116,10 +116,8 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
         onClose={() => setLockedTitle(null)}
       >
         <p>
-          <strong>{lockedTitle}</strong> unlocks automatically once you finish
-          the Intermediate units and pass{' '}
-          <strong>Milestone Checkpoint 2</strong> (a short spoken summary +
-          quick review).
+          <strong>{lockedTitle}</strong> unlocks automatically once you complete
+          all lessons in the preceding unit along your Learning Path.
         </p>
       </Modal>
     </>

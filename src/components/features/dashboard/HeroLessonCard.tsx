@@ -68,7 +68,7 @@ export function HeroLessonCard({ lesson }: HeroLessonCardProps) {
           >
             <div
               style={{
-                width: `${Math.max(12, stepProgress)}%`,
+                width: `${Math.min(100, Math.max(0, stepProgress))}%`,
                 height: '100%',
                 background: '#5EEAD4',
                 borderRadius: '999px',
