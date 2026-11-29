@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Mic, Play, Volume2 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
+import { evaluateUnitVocabMastery } from '@/lib/curriculum/mastery-rules';
 import { getLessonStatus } from '@/lib/curriculum/progress-logic';
 import { updateUrduSupportAction } from '@/lib/progress/actions';
 import { speakEnglishText } from '@/lib/speech/tts';
@@ -14,6 +15,7 @@ interface UnitOverviewClientProps {
   unit: CurriculumUnit;
   progressByLessonId: Record<string, LessonProgressRecord>;
   unitProgressPct: number;
+  unitVocabMasteredCount: number;
   initialUrduSupport: boolean;
 }
 
@@ -21,8 +23,13 @@ export function UnitOverviewClient({
   unit,
   progressByLessonId,
   unitProgressPct,
+  unitVocabMasteredCount,
   initialUrduSupport,
 }: UnitOverviewClientProps) {
+  const vocabMastery = evaluateUnitVocabMastery({
+    totalUnitVocab: unit.vocab.length,
+    verifiedOrPracticedCount: unitVocabMasteredCount,
+  });
   const { showToast } = useToast();
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [, startTransition] = useTransition();
@@ -345,8 +352,21 @@ export function UnitOverviewClient({
           </section>
 
           <section className="mualim-card">
-            <div className="card-header" style={{ marginBottom: '10px' }}>
-              <h2 className="card-title">Key Words ({unit.vocab.length})</h2>
+            <div className="card-header" style={{ marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <h2 className="card-title">Key Words ({unit.vocab.length})</h2>
+                {unit.vocab.length > 0 ? (
+                  <span
+                    className={`badge mono ${
+                      vocabMastery.passed ? 'badge-emerald' : 'badge-neutral'
+                    }`}
+                  >
+                    {vocabMastery.passed
+                      ? `✓ ${vocabMastery.masteredPct}% Mastered`
+                      : `${unitVocabMasteredCount}/${unit.vocab.length} · Goal 75%`}
+                  </span>
+                ) : null}
+              </div>
               <Link
                 href={`/practice/vocabulary?unit=${unit.id}`}
                 className="btn btn-ghost btn-sm"

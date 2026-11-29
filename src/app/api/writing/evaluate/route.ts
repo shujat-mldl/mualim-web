@@ -1,4 +1,9 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import {
+  evaluateWritingMastery,
+  findMatchedTargetKeywords,
+} from '@/lib/curriculum/mastery-rules';
 import {
   countWords,
   getWordCountStatus,
@@ -27,17 +32,120 @@ const MAX_EVALS_PER_WINDOW = 20;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const MIN_WORDS_FOR_EVALUATION = 12;
 
+const rawLlmWritingEvalSchema = z.object({
+  score: z.number().min(0).max(100).optional(),
+  tenseConsistency: z.string().trim().min(1),
+  vocabularyUsed: z.array(z.string()).optional().default([]),
+  encouragingFeedback: z.string().trim().min(1),
+  revisionSteps: z.array(z.string().trim().min(1)).optional().default([]),
+});
+
+function buildServerRevisionSteps(input: {
+  targetRange: 'below' | 'in_range' | 'above';
+  wordCount: number;
+  vocabularyUsed: string[];
+  targetKeywords: string[];
+  score: number;
+  llmRevisionSteps: string[];
+}): string[] {
+  const steps: string[] = [];
+  for (const step of input.llmRevisionSteps) {
+    const cleaned = step.trim().slice(0, 220);
+    if (cleaned && !steps.includes(cleaned)) {
+      steps.push(cleaned);
+    }
+    if (steps.length >= 2) break;
+  }
+
+  if (steps.length < 2 && input.targetRange === 'below') {
+    steps.push(
+      `Add about ${Math.max(1, 40 - input.wordCount)} more words with a concrete detail to reach 40–120 words.`
+    );
+  } else if (steps.length < 2 && input.targetRange === 'above') {
+    steps.push(
+      'Trim 1–2 extra phrases so your paragraph stays clearly within 40–120 words.'
+    );
+  }
+
+  if (steps.length < 2 && input.vocabularyUsed.length < 2) {
+    const missingKeywords = input.targetKeywords.filter(
+      (kw) =>
+        !input.vocabularyUsed.some(
+          (used) => used.toLowerCase() === kw.toLowerCase()
+        )
+    );
+    const suggestions = missingKeywords.slice(0, 2).join('" or "');
+    steps.push(
+      suggestions
+        ? `Include at least 2 target lesson keywords — try weaving in "${suggestions}".`
+        : 'Include at least 2 target lesson keywords in your paragraph.'
+    );
+  }
+
+  if (steps.length === 0 && input.score < 70) {
+    steps.push(
+      'Check verb tense consistency and connect your supporting sentences with clear transitions.'
+    );
+  }
+
+  return steps.slice(0, 2);
+}
+
+function mergeMatchedVocabulary(
+  draftText: string,
+  targetKeywords: string[],
+  llmVocabularyUsed: string[]
+): string[] {
+  const deterministic = findMatchedTargetKeywords(draftText, targetKeywords);
+  const merged: string[] = [...deterministic];
+  const seen = new Set(merged.map((w) => w.toLowerCase()));
+
+  for (const raw of llmVocabularyUsed) {
+    const word = raw.trim();
+    if (!word) continue;
+    const key = word.toLowerCase();
+    if (seen.has(key)) continue;
+    // Only accept LLM-reported vocabulary that actually matches a target keyword or appears in draft
+    const matchesTarget = targetKeywords.some(
+      (kw) => kw.trim().toLowerCase() === key
+    );
+    if (matchesTarget && draftText.toLowerCase().includes(key)) {
+      seen.add(key);
+      merged.push(word);
+    }
+  }
+
+  return merged.slice(0, 8);
+}
+
 function buildFallbackEvaluation(
   draftText: string,
   targetKeywords: string[]
 ): WritingEvaluateResponse {
   const wordCount = countWords(draftText);
   const targetRange = getWordCountStatus(wordCount);
-  const lower = draftText.toLowerCase();
+  const vocabularyUsed = findMatchedTargetKeywords(draftText, targetKeywords);
 
-  const vocabularyUsed = targetKeywords.filter((kw) =>
-    lower.includes(kw.toLowerCase())
-  );
+  const sentenceCount = draftText
+    .split(/[.!?]+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 3).length;
+
+  let score = 48;
+  if (targetRange === 'in_range') score += 22;
+  else if (targetRange === 'above') score += 12;
+  else score += Math.min(12, Math.round((wordCount / 40) * 12));
+
+  score += Math.min(16, vocabularyUsed.length * 8);
+  score += Math.min(10, sentenceCount * 3);
+  score = Math.min(92, Math.max(30, Math.round(score)));
+
+  const mastery = evaluateWritingMastery({
+    wordCount,
+    targetRange,
+    vocabularyUsedCount: vocabularyUsed.length,
+    score,
+  });
 
   const rangeNote =
     targetRange === 'in_range'
@@ -49,15 +157,29 @@ function buildFallbackEvaluation(
   const vocabNote =
     vocabularyUsed.length >= 2
       ? `Strong use of target language (${vocabularyUsed.slice(0, 3).join(', ')}).`
-      : 'Tip: weave in 1–2 key words from this unit to make your explanation even clearer.';
+      : 'Tip: weave in at least 2 key words from this unit to strengthen your paragraph.';
+
+  const revisionSteps = mastery.passed
+    ? []
+    : buildServerRevisionSteps({
+        targetRange,
+        wordCount,
+        vocabularyUsed,
+        targetKeywords,
+        score,
+        llmRevisionSteps: [],
+      });
 
   return writingEvaluateResponseSchema.parse({
     wordCount,
     targetRange,
+    score,
+    passed: mastery.passed,
     tenseConsistency:
       'Review your opening time expression and check that action verbs match the same tense throughout.',
     vocabularyUsed: vocabularyUsed.slice(0, 6),
     encouragingFeedback: `${rangeNote} ${vocabNote}`,
+    revisionSteps,
   });
 }
 
@@ -204,16 +326,50 @@ export async function POST(request: Request) {
       }
 
       const rawJson: unknown = JSON.parse(rawContent);
-      const parsedAi = writingEvaluateResponseSchema.safeParse(rawJson);
+      const parsedAi = rawLlmWritingEvalSchema.safeParse(rawJson);
       if (!parsedAi.success) {
         evaluation = buildFallbackEvaluation(draftText, targetKeywords);
       } else {
-        // Authoritatively normalize wordCount & targetRange on the server
-        evaluation = {
-          ...parsedAi.data,
+        // Authoritatively compute wordCount, targetRange, matched keywords, and
+        // Pass/Revise mastery strictly on the server so out-of-range or off-target
+        // drafts can never pass accidentally.
+        const targetRange = getWordCountStatus(wordCount);
+        const vocabularyUsed = mergeMatchedVocabulary(
+          draftText,
+          targetKeywords,
+          parsedAi.data.vocabularyUsed
+        );
+        const score = Math.min(
+          100,
+          Math.max(0, Math.round(parsedAi.data.score ?? 65))
+        );
+        const mastery = evaluateWritingMastery({
           wordCount,
-          targetRange: getWordCountStatus(wordCount),
-        };
+          targetRange,
+          vocabularyUsedCount: vocabularyUsed.length,
+          score,
+        });
+        const revisionSteps = mastery.passed
+          ? parsedAi.data.revisionSteps.slice(0, 2).map((s) => s.slice(0, 220))
+          : buildServerRevisionSteps({
+              targetRange,
+              wordCount,
+              vocabularyUsed,
+              targetKeywords,
+              score,
+              llmRevisionSteps: parsedAi.data.revisionSteps,
+            });
+
+        evaluation = writingEvaluateResponseSchema.parse({
+          wordCount,
+          targetRange,
+          score,
+          passed: mastery.passed,
+          tenseConsistency: parsedAi.data.tenseConsistency,
+          vocabularyUsed,
+          encouragingFeedback: parsedAi.data.encouragingFeedback,
+          revisionSteps,
+        });
       }
     } catch (error) {
       logSanitizedGroqError('/api/writing/evaluate', error);
@@ -235,9 +391,12 @@ export async function POST(request: Request) {
     const feedbackPayload = {
       wordCount: evaluation.wordCount,
       targetRange: evaluation.targetRange,
+      score: evaluation.score,
+      passed: evaluation.passed,
       tenseConsistency: evaluation.tenseConsistency,
       vocabularyUsed: evaluation.vocabularyUsed,
       encouragingFeedback: evaluation.encouragingFeedback,
+      revisionSteps: evaluation.revisionSteps,
     };
 
     if (sourceType === 'extra_hub') {
@@ -275,13 +434,16 @@ export async function POST(request: Request) {
     } else if (lessonId) {
       const { data: existingProgress } = await supabaseClient
         .from('lesson_progress')
-        .select('completed_steps, grammar_checked')
+        .select('completed_steps, grammar_checked, writing_evaluated')
         .eq('user_id', authenticatedUserId)
         .eq('lesson_id', lessonId)
         .maybeSingle();
 
       const grammarChecked = Boolean(existingProgress?.grammar_checked);
-      step4Complete = isStep4Complete(grammarChecked, true);
+      const nextWritingEvaluated = Boolean(
+        existingProgress?.writing_evaluated || evaluation.passed
+      );
+      step4Complete = isStep4Complete(grammarChecked, nextWritingEvaluated);
 
       const nextSteps = new Set<number>(
         normalizeCompletedSteps(existingProgress?.completed_steps ?? [])
@@ -297,7 +459,7 @@ export async function POST(request: Request) {
           lesson_id: lessonId,
           completed_steps: completedSteps,
           writing_draft: draftText,
-          writing_evaluated: true,
+          writing_evaluated: nextWritingEvaluated,
           writing_feedback: evaluation.encouragingFeedback,
         },
         { onConflict: 'user_id,lesson_id' }

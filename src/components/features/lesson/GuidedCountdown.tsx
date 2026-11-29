@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   Loader2,
@@ -10,6 +10,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -17,6 +18,10 @@ import {
   type AudioRecorderController,
   type RecordedAudioResult,
 } from '@/lib/audio/recorder';
+import {
+  evaluateGuidedSpeakingMastery,
+  type GuidedSpeakingMasteryEvaluation,
+} from '@/lib/curriculum/mastery-rules';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type { LessonContent } from '@/types/domain';
@@ -32,10 +37,10 @@ type RehearsalState = 'idle' | 'recording' | 'verifying' | 'upload_error';
 interface VerifiedRehearsalSummary {
   transcript: string;
   verifiedDurationSec: number;
+  evaluation: GuidedSpeakingMasteryEvaluation;
 }
 
 const REHEARSAL_SECONDS = 30;
-const MIN_VERIFIED_REHEARSAL_SEC = 2;
 const EMPTY_BARS = new Array<number>(16).fill(0);
 
 export function GuidedCountdown({
@@ -53,6 +58,26 @@ export function GuidedCountdown({
   const [hasRecoverableBlob, setHasRecoverableBlob] = useState(false);
   const [verifiedSummary, setVerifiedSummary] =
     useState<VerifiedRehearsalSummary | null>(null);
+  const [hasAttempted, setHasAttempted] = useState(false);
+
+  const targetKeywords = useMemo(() => {
+    const rawList = [
+      ...(content.rubricKeywords ?? []),
+      ...(content.pronunciationFocus ?? []).map((item) => item.word),
+    ];
+    const deduped: string[] = [];
+    const seen = new Set<string>();
+    for (const raw of rawList) {
+      const cleaned = raw.trim();
+      if (!cleaned) continue;
+      const key = cleaned.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        deduped.push(cleaned);
+      }
+    }
+    return deduped;
+  }, [content.pronunciationFocus, content.rubricKeywords]);
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -153,18 +178,34 @@ export function GuidedCountdown({
         recorderRef.current?.clearLastBlob();
         setHasRecoverableBlob(false);
 
-        if (
-          verifiedDurationSec < MIN_VERIFIED_REHEARSAL_SEC ||
-          !transcript
-        ) {
+        const evaluation = evaluateGuidedSpeakingMastery({
+          verifiedDurationSec,
+          transcript,
+          targetKeywords,
+        });
+
+        setHasAttempted(true);
+
+        if (!transcript && verifiedDurationSec <= 0) {
+          setVerifiedSummary(null);
           setSilenceNotice(
-            "We didn't hear enough clear speech yet — speak 2–3 sentences aloud using the starter above and try again."
+            "We didn't hear clear speech yet — check your headset mic, speak 2–3 full sentences aloud, and try again."
           );
           setRehearsalState('idle');
           return;
         }
 
-        setVerifiedSummary({ transcript, verifiedDurationSec });
+        setVerifiedSummary({ transcript, verifiedDurationSec, evaluation });
+
+        if (!evaluation.passed) {
+          setRehearsalState('idle');
+          showToast(
+            'Good rehearsal attempt — check the criteria above to hit all speaking targets.',
+            'warn'
+          );
+          return;
+        }
+
         await onCompleteRehearsal();
         setRehearsalState('idle');
       } catch {
@@ -175,7 +216,7 @@ export function GuidedCountdown({
         setRehearsalState('upload_error');
       }
     },
-    [onCompleteRehearsal]
+    [onCompleteRehearsal, showToast, targetKeywords]
   );
 
   const handleFinishRehearsal = useCallback(async () => {
@@ -286,9 +327,40 @@ export function GuidedCountdown({
   const isVerifying = rehearsalState === 'verifying';
   const isUploadError = rehearsalState === 'upload_error';
 
+  const currentEvaluation = useMemo(() => {
+    if (verifiedSummary) {
+      return verifiedSummary.evaluation;
+    }
+    if (guidedSpeakingDone) {
+      const sampleWords = Array.from({ length: 20 }, (_, i) => `word${i}`).join(
+        ' '
+      );
+      const firstKw = targetKeywords[0] ?? '';
+      return evaluateGuidedSpeakingMastery({
+        verifiedDurationSec: 12,
+        transcript: firstKw ? `${sampleWords} ${firstKw}` : sampleWords,
+        targetKeywords,
+      });
+    }
+    return evaluateGuidedSpeakingMastery({
+      verifiedDurationSec: 0,
+      transcript: '',
+      targetKeywords,
+    });
+  }, [guidedSpeakingDone, targetKeywords, verifiedSummary]);
+
+  const matchedKeywordSet = useMemo(
+    () =>
+      new Set(
+        currentEvaluation.matchedKeywords.map((kw) => kw.toLowerCase())
+      ),
+    [currentEvaluation.matchedKeywords]
+  );
+  const displayKeywords = targetKeywords.slice(0, 5);
+
   const transcriptPreview = verifiedSummary
-    ? verifiedSummary.transcript.length > 180
-      ? `${verifiedSummary.transcript.slice(0, 177).trimEnd()}…`
+    ? verifiedSummary.transcript.length > 220
+      ? `${verifiedSummary.transcript.slice(0, 217).trimEnd()}…`
       : verifiedSummary.transcript
     : null;
 
@@ -311,6 +383,14 @@ export function GuidedCountdown({
         </div>
         <div className="instruction-strip-text">{content.speakPrompt}</div>
       </div>
+
+      <MasteryCriteriaBar
+        title="Step 3 Pass Criteria"
+        checks={currentEvaluation.checks}
+        passed={guidedSpeakingDone || currentEvaluation.passed}
+        coachingHint={currentEvaluation.coachingHint}
+        showHint={hasAttempted && !currentEvaluation.passed}
+      />
 
       <h2
         style={{
@@ -571,6 +651,41 @@ export function GuidedCountdown({
         </div>
       ) : null}
 
+      {/* Target Lesson Word Chips right above the rehearsal controls */}
+      {displayKeywords.length > 0 ? (
+        <div
+          style={{
+            marginBottom: '14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '7px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span
+            style={{
+              fontSize: '12px',
+              fontWeight: 700,
+              color: 'var(--ink-500)',
+            }}
+          >
+            Try using at least 1 target word:
+          </span>
+          {displayKeywords.map((word) => {
+            const used = matchedKeywordSet.has(word.toLowerCase());
+            return (
+              <span
+                key={word}
+                className={`badge ${used ? 'badge-emerald' : 'badge-teal'}`}
+              >
+                {used ? <Check size={11} aria-hidden="true" /> : null}
+                <span>{word}</span>
+              </span>
+            );
+          })}
+        </div>
+      ) : null}
+
       {/* Strict linear flow: no premature Speaking Studio detour button here */}
       <div
         style={{
@@ -638,6 +753,50 @@ export function GuidedCountdown({
           </button>
         )}
       </div>
+
+      {!guidedSpeakingDone &&
+      verifiedSummary &&
+      !verifiedSummary.evaluation.passed &&
+      !isRecording &&
+      !isVerifying ? (
+        <div
+          role="status"
+          className="mualim-card"
+          style={{
+            marginTop: '16px',
+            background: 'var(--amber-50)',
+            borderColor: 'var(--amber-200)',
+          }}
+        >
+          <div
+            style={{
+              fontSize: '12.5px',
+              fontWeight: 700,
+              color: 'var(--amber-700)',
+              marginBottom: '4px',
+            }}
+          >
+            Your Rehearsal Transcript ({verifiedSummary.verifiedDurationSec}s ·{' '}
+            {verifiedSummary.evaluation.wordCount} words)
+          </div>
+          {transcriptPreview ? (
+            <p
+              style={{
+                fontSize: '13.5px',
+                color: 'var(--ink-900)',
+                fontStyle: 'italic',
+                marginBottom: '6px',
+              }}
+            >
+              &ldquo;{transcriptPreview}&rdquo;
+            </p>
+          ) : null}
+          <p style={{ fontSize: '12.5px', color: 'var(--ink-700)' }}>
+            Tap <strong>Start 30-Second Rehearsal</strong> above whenever you
+            are ready for another try.
+          </p>
+        </div>
+      ) : null}
 
       {guidedSpeakingDone && !isRecording && !isVerifying ? (
         <div

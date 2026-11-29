@@ -3,7 +3,10 @@ import { UnitOverviewClient } from '@/components/features/learning-path/UnitOver
 import { getUnitProgressPct } from '@/lib/curriculum/progress-logic';
 import { getUnitById } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
-import { getStudentLessonProgressMap } from '@/lib/progress/queries';
+import {
+  getStudentLessonProgressMap,
+  getStudentVocabProgress,
+} from '@/lib/progress/queries';
 
 export default async function UnitOverviewPage({
   params,
@@ -12,9 +15,10 @@ export default async function UnitOverviewPage({
 }) {
   const { unitId } = await params;
 
-  const [unit, progressByLessonId, student] = await Promise.all([
+  const [unit, progressByLessonId, vocabProgress, student] = await Promise.all([
     getUnitById(unitId),
     getStudentLessonProgressMap(),
+    getStudentVocabProgress(),
     loadStudentShellProfile(),
   ]);
 
@@ -23,12 +27,22 @@ export default async function UnitOverviewPage({
   }
 
   const unitProgressPct = getUnitProgressPct(unit, progressByLessonId);
+  const unitVocabMasteredCount = new Set(
+    vocabProgress
+      .filter(
+        (item) =>
+          item.unitId === unit.id &&
+          (item.practiced || item.pronunciationVerified)
+      )
+      .map((item) => item.word.toLowerCase())
+  ).size;
 
   return (
     <UnitOverviewClient
       unit={unit}
       progressByLessonId={progressByLessonId}
       unitProgressPct={unitProgressPct}
+      unitVocabMasteredCount={unitVocabMasteredCount}
       initialUrduSupport={student.urduSupport}
     />
   );
