@@ -1,0 +1,1117 @@
+{
+  "id": "u5",
+  "orderIndex": 5,
+  "stage": "intermediate",
+  "title": "Real-World Problems & Formal Writing",
+  "focusSkills": "Speaking, Reading & Formal Writing",
+  "summary": "Suggest practical solutions for school and community challenges, summarize short readings, and write clear formal emails.",
+  "whyItMatters": "Prepares you to explain ideas persuasively and write concise, respectful messages to teachers or principals.",
+  "speakingTargetMin": 40,
+  "objectives": [
+    "Present a 2-minute proposal for saving water or energy at school.",
+    "Write a clear formal email to your principal in 80–120 words."
+  ],
+  "vocab": [
+    {
+      "word": "sustainable",
+      "ipa": "/səˈsteɪ.nə.bəl/",
+      "urdu": "پائیدار",
+      "ex": "Installing solar fans is a sustainable solution for summer."
+    },
+    {
+      "word": "conservation",
+      "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
+      "urdu": "تحفظ",
+      "ex": "Water conservation starts with fixing leaking taps."
+    },
+    {
+      "word": "proposal",
+      "ipa": "/prəˈpəʊ.zəl/",
+      "urdu": "تجویز",
+      "ex": "We submitted a clear proposal to start a recycling club."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u5-l1",
+      "unitId": "u5",
+      "orderIndex": 1,
+      "title": "Proposing Practical Solutions Aloud",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Present a brief proposal to suggest a water-saving idea for the school and respond politely to a classmate’s feedback.",
+        "whyMatters": "Clear proposals help the school adopt practical solutions and show you can speak confidently in formal settings.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح پانی یا توانائی بچانے کے لیے ایک مختصر تجویز پیش کی جاتی ہے اور دوسروں کی رائے کو مؤدبانہ انداز میں شامل کیا جاتا ہے۔",
+        "scenario": {
+          "setting": "Campus Water-Saving Action Meeting — School Courtyard, Multan",
+          "role": "Student presenting a water-saving proposal to peers and the principal",
+          "goal": "Explain the problem, suggest a practical solution, and state the benefit using polite modals."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the part that sounds unnatural in a formal proposal and rewrite it naturally:",
+          "slipSentence": "We should do something about the water waste and maybe we could fix the taps soon.",
+          "correctedSentence": "We could install tap aerators and encourage students to turn off taps, which would reduce water waste significantly.",
+          "why": "Use polite modals to suggest actions and link the benefit clearly."
+        },
+        "conceptTitle": "Problem → Solution → Benefit Structure",
+        "conceptLead": "Start with a brief problem statement, propose a practical solution, and end with the positive outcome.",
+        "urduConcept": "مسئلہ کا مختصر بیان، حل کی تجویز، اور اس کے فائدے کو واضح ترتیب میں پیش کریں۔",
+        "keyRules": [
+          {
+            "title": "State the Problem Clearly",
+            "rule": "Use a short sentence to describe the issue without blaming anyone.",
+            "example": "Our school loses a lot of water during breaks."
+          },
+          {
+            "title": "Suggest with Polite Modals",
+            "rule": "Use \"could\", \"should\" or \"would\" to propose actions respectfully.",
+            "example": "We could install tap aerators in the bathrooms."
+          },
+          {
+            "title": "Highlight the Benefit",
+            "rule": "Explain how the solution helps the school or community.",
+            "example": "This would save water and lower our utility bills."
+          }
+        ],
+        "badExample": "\"We must fix the taps now, otherwise it's a disaster.\"",
+        "goodExample": "\"We could install tap aerators, which would reduce water waste and lower our bills.\"",
+        "examples": [
+          {
+            "sentence": "Our school loses about 200 litres of water each day during lunch breaks.",
+            "tip": "Start with a factual problem statement."
+          },
+          {
+            "sentence": "We could place reminder signs near the taps to encourage turning them off.",
+            "tip": "Use \"could\" to suggest a practical step."
+          },
+          {
+            "sentence": "This would help conserve water and set a good example for the community.",
+            "tip": "End with a clear benefit."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Please suggest me a solution",
+            "naturalEnglish": "Please suggest a solution to me",
+            "urduHint": "اردو میں \"مجھے ایک حل تجویز کریں\" کا ترجمہ \"suggest a solution to me\" ہوتا ہے، \"suggest me\" نہیں۔",
+            "explanation": "In English, \"suggest\" takes the object directly; use \"to me\" for the indirect object."
+          },
+          {
+            "commonSlip": "We must have to fix the taps",
+            "naturalEnglish": "We need to fix the taps",
+            "urduHint": "اردو میں \"ہمیں ٹاپس ٹھیک کرنا ضروری ہے\" کے لیے \"need to\" یا \"should\" استعمال کریں، \"must have to\" غلط ہے۔",
+            "explanation": "Combine \"must\" and \"have to\" is redundant; use \"need to\" or \"should\" for a natural request."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hina",
+            "line": "I think our school loses a lot of water because the taps stay running during breaks.",
+            "highlight": "loses a lot of water",
+            "urduGloss": "مجھے لگتا ہے کہ ہمارے اسکول میں وقفوں کے دوران ٹاپس جاری رہنے کی وجہ سے بہت زیادہ پانی ضائع ہوتا ہے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "So you suggest that the taps are left on — we could install aerators to control the flow.",
+            "highlight": "So you suggest",
+            "urduGloss": "تو آپ کا مطلب ہے کہ ٹاپس کھلے رہتے ہیں — ہم فلو کنٹرول کے لیے ایئر ایٹرز نصب کر سکتے ہیں۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Yes, and that would reduce water waste and lower our utility bills.",
+            "highlight": "would reduce water waste",
+            "urduGloss": "جی ہاں، اور اس سے پانی کے ضیاع میں کمی آئے گی اور ہمارے بل کم ہوں گے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Building on that, could we also place reminder signs near each tap?",
+            "highlight": "Building on that",
+            "urduGloss": "اس کے ساتھ، کیا ہم ہر ٹاپ کے پاس یاد دہانی کے سائن بھی لگا سکتے ہیں؟"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Great idea! Could you clarify how we will fund the aerators?",
+            "highlight": "Could you clarify",
+            "urduGloss": "زبردست خیال! کیا آپ واضح کر سکتے ہیں کہ ہم ایئر ایٹرز کے لیے فنڈنگ کیسے کریں گے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sustainable",
+            "stressGuide": "sus-TAIN-a-ble",
+            "ipa": "/səˈsteɪ.nə.bəl/",
+            "tip": "Stress the second syllable TAIN."
+          },
+          {
+            "word": "conservation",
+            "stressGuide": "con-ser-VA-tion",
+            "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
+            "tip": "Stress the third syllable VA."
+          },
+          {
+            "word": "proposal",
+            "stressGuide": "pro-PO-sal",
+            "ipa": "/prəˈpəʊ.zəl/",
+            "tip": "Stress the second syllable PO."
+          }
+        ],
+        "shadowLines": [
+          "Our school loses a lot of water during breaks, so we could install tap aerators.",
+          "This would reduce water waste and lower our utility bills."
+        ],
+        "speakPrompt": "Your classmate proposes installing water-saving signs. Paraphrase their idea, suggest adding tap aerators, and ask how to fund the project.",
+        "speakStarter": "\"So you suggest we put up signs — could we also install tap aerators? How will we fund them?\"",
+        "speakingFrame": [
+          "1. Acknowledge & paraphrase: \"So you suggest ______ —\"",
+          "2. Add your solution: \"could we also ______?\"",
+          "3. Ask a clarifying question: \"How will we ______?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses a polite modal to suggest a solution?",
+            "opts": [
+              "We must install aerators now.",
+              "We could install aerators to save water.",
+              "We should installing aerators."
+            ],
+            "ans": "We could install aerators to save water.",
+            "category": "structure",
+            "explanation": "\"Could\" followed by the base verb expresses a polite suggestion."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the sentence that correctly links problem and benefit with \"which would\".",
+            "opts": [
+              "Our taps leak, which would fix the problem.",
+              "Our taps leak, which would save water.",
+              "Our taps leak, which would be fixed."
+            ],
+            "ans": "Our taps leak, which would save water.",
+            "category": "connector",
+            "explanation": "\"Which would\" introduces the result clause; the verb must match the benefit."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Select the correct past-simple form for the verb in this context: \"Yesterday the team ______ a proposal for water saving.\"",
+            "opts": [
+              "presented",
+              "present",
+              "presenting"
+            ],
+            "ans": "presented",
+            "category": "tense",
+            "explanation": "Past simple \"presented\" matches the completed action yesterday."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common phrasing slip \"Please suggest me a solution\"?",
+            "opts": [
+              "Please suggest a solution to me.",
+              "Please suggest me a solution.",
+              "Please suggest solution me."
+            ],
+            "ans": "Please suggest a solution to me.",
+            "category": "error_spot",
+            "explanation": "Use \"suggest a solution to me\"; the indirect object follows \"to\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly replaces the slip \"We must have to fix the taps\"?",
+            "opts": [
+              "We must have to fix the taps.",
+              "We need to fix the taps.",
+              "We must fix the taps to."
+            ],
+            "ans": "We need to fix the taps.",
+            "category": "error_spot",
+            "explanation": "\"Need to\" or \"should\" expresses necessity without redundant \"must have to\"."
+          }
+        ],
+        "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving solution for the school, including the problem, your suggestion, and the expected benefit.",
+        "writingPlaceholder": "Subject: Water-Saving Proposal\nDear Principal,\nI am writing to propose...",
+        "writingSample": "Subject: Water-Saving Proposal\nDear Principal,\nI am writing to propose installing tap aerators in the school bathrooms. Our current taps are often left running, causing a loss of over 200 litres of water each day. Installing aerators would reduce water waste and lower our utility bills. We could also place reminder signs near each tap to encourage students to turn them off. This simple change would promote sustainable water use and set a positive example for the community.\nThank you for considering this suggestion.\nSincerely,\n[Your Name]",
+        "rubricKeywords": [
+          "water",
+          "save",
+          "aerator",
+          "proposal",
+          "benefit",
+          "formal"
+        ],
+        "writingChecklist": [
+          "State the problem with a specific fact (e.g., water loss amount).",
+          "Include at least one Unit 5 vocabulary word (sustainable, conservation, proposal) and use a polite modal (could, should, would).",
+          "End with a clear benefit and a courteous closing."
+        ]
+      }
+    },
+    {
+      "id": "u5-l2",
+      "unitId": "u5",
+      "orderIndex": 2,
+      "title": "Writing a Clear Formal Email",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Write a concise, polite formal email to the principal proposing a water-saving or energy-saving idea for the school.",
+        "whyMatters": "A well-structured email shows respect, clarity, and increases the chance your suggestion will be acted on.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ایک مؤثر اور شائستہ ای-میل لکھ کر اپنے اسکول کے پرنسپل کو توانائی یا پانی کی بچت کی تجویز پیش کی جائے۔",
+        "scenario": {
+          "setting": "Computer Lab Energy-Saving Email Draft – IT Lab, Karachi",
+          "role": "Student drafting an email to the principal about installing motion-sensor lights",
+          "goal": "Compose a clear subject line, purpose sentence, benefit statement, and polite closing within 80–120 words."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the overly formal or awkward phrasing and rewrite it naturally:",
+          "slipSentence": "Kindly do the needful and approve my proposal for installing motion-sensor lights.",
+          "correctedSentence": "Thank you for considering my proposal to install motion-sensor lights in the computer lab.",
+          "why": "Replace the outdated phrase \"Kindly do the needful\" with a courteous thank-you and state the request directly."
+        },
+        "conceptTitle": "Formal Email Structure",
+        "conceptLead": "A good formal email has a clear subject, brief purpose, benefit, and polite sign-off.",
+        "urduConcept": "ایک مؤثر ای-میل میں واضح موضوع، مقصد، فائدہ اور شائستہ اختتام شامل ہونا چاہیے۔",
+        "keyRules": [
+          {
+            "title": "Clear Subject Line",
+            "rule": "Summarize the request in 5-7 words, capitalising key nouns.",
+            "example": "Subject: Motion-Sensor Lights for IT Lab"
+          },
+          {
+            "title": "Purpose First Sentence",
+            "rule": "State who you are and why you write in one concise sentence.",
+            "example": "I am a Year 10 student writing to propose installing motion-sensor lights in the IT lab."
+          },
+          {
+            "title": "Polite Closing",
+            "rule": "End with \"Thank you for your time\" and \"Sincerely, [Your Name]\".",
+            "example": "Thank you for your time. Sincerely, Fatima"
+          }
+        ],
+        "badExample": "\"I beg to state that I want bins in the hallway.\"",
+        "goodExample": "\"I am writing to propose placing recycling bins in the hallway to improve waste management.\"",
+        "examples": [
+          {
+            "sentence": "I am writing to suggest a water-conservation campaign for the school garden.",
+            "tip": "Start with \"I am writing to\" for a formal tone."
+          },
+          {
+            "sentence": "Implementing motion-sensor lights will reduce electricity use by up to 30 %.",
+            "tip": "Mention a concrete benefit."
+          },
+          {
+            "sentence": "Thank you for reviewing my proposal. Sincerely, Omar",
+            "tip": "Close politely with gratitude and your name."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Kindly do the needful",
+            "naturalEnglish": "Thank you for considering my proposal",
+            "urduHint": "اردو میں \"do the needful\" کا کوئی براہِ راست ترجمہ نہیں، اس کے بجائے \"Thank you for considering...\" استعمال کریں۔",
+            "explanation": "The phrase sounds outdated; a polite thank-you is more natural in modern English."
+          },
+          {
+            "commonSlip": "I beg to state that I want bins",
+            "naturalEnglish": "I am writing to propose placing recycling bins",
+            "urduHint": "\"I beg to state\" کا لفظی ترجمہ غلط ہے؛ \"I am writing to propose\" زیادہ مناسب ہے۔",
+            "explanation": "Use a direct, courteous opening rather than an overly formal expression."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Usman",
+            "line": "Subject: Motion-Sensor Lights for IT Lab – could we reduce electricity use?",
+            "highlight": "Subject: Motion-Sensor Lights for IT Lab",
+            "urduGloss": "موضوع: آئی ٹی لیب کے لیے موشن-سینسر لائٹس – کیا ہم بجلی کے استعمال کو کم کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "I am writing to propose installing motion-sensor lights in the computer lab to save energy.",
+            "highlight": "I am writing to propose",
+            "urduGloss": "میں یہ تجویز پیش کرنے کے لیے لکھ رہی ہوں کہ کمپیوٹر لیب میں موشن-سینسر لائٹس نصب کی جائیں تاکہ توانائی بچائی جا سکے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Implementing these lights could cut our electricity bill by about twenty percent.",
+            "highlight": "could cut our electricity bill",
+            "urduGloss": "ان لائٹس کے نصب ہونے سے ہمارا بجلی کا بل تقریباً بیس فیصد کم ہو سکتا ہے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Thank you for considering my proposal. I look forward to your feedback.",
+            "highlight": "Thank you for considering my proposal",
+            "urduGloss": "میری تجویز پر غور کرنے کے لیے شکریہ۔ میں آپ کے ردعمل کا انتظار کر رہی ہوں۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Sincerely, Usman Ahmed, Year 11, IT Club",
+            "highlight": "Sincerely, Usman Ahmed",
+            "urduGloss": "مخلص، عثمان احمد، یئر ۱۱، آئی ٹی کلب"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "proposal",
+            "stressGuide": "pro-PO-sal",
+            "ipa": "/prəˈpəʊ.zəl/",
+            "tip": "Stress the second syllable PO."
+          },
+          {
+            "word": "sincerely",
+            "stressGuide": "sin-CERE-ly",
+            "ipa": "/sɪnˈsɪə.li/",
+            "tip": "Strong stress on CERE, keep the ending light."
+          },
+          {
+            "word": "conservation",
+            "stressGuide": "con-ser-VA-tion",
+            "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
+            "tip": "Emphasise the VA syllable."
+          }
+        ],
+        "shadowLines": [
+          "I am writing to propose installing motion-sensor lights in the IT lab to save energy.",
+          "Thank you for considering my proposal and I look forward to your feedback."
+        ],
+        "speakPrompt": "Imagine you need to email the principal about a water-saving idea. Practice delivering the key parts of the email aloud.",
+        "speakStarter": "\"Subject: Water-Saving Initiative – …\" then \"I am writing to propose …\"",
+        "speakingFrame": [
+          "1. State the subject line clearly.",
+          "2. Open with \"I am writing to propose\" and describe the idea and benefit.",
+          "3. Close politely with \"Thank you for considering…\" and \"Sincerely, [Your Name]\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Choose the correct opening sentence for a formal email:",
+            "opts": [
+              "I am writing to propose installing solar panels.",
+              "I write propose installing solar panels.",
+              "I am writing propose installing solar panels."
+            ],
+            "ans": "I am writing to propose installing solar panels.",
+            "category": "structure",
+            "explanation": "Use \"I am writing to propose\" for a proper formal opening."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which verb correctly completes the sentence? \"The new lights ___ electricity usage by 20 %.\"",
+            "opts": [
+              "reduce",
+              "reduces",
+              "reduced"
+            ],
+            "ans": "reduce",
+            "category": "tense",
+            "explanation": "Use the base form after \"will\"; \"will reduce\" is correct."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Select the most polite way to ask for a response:",
+            "opts": [
+              "Please reply soon.",
+              "Could you please let me know your decision?",
+              "Reply now."
+            ],
+            "ans": "Could you please let me know your decision?",
+            "category": "connector",
+            "explanation": "The modal \"Could you please\" adds politeness."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the outdated phrase \"Kindly do the needful\"?",
+            "opts": [
+              "Thank you for considering my proposal.",
+              "Kindly do the needful regarding my request.",
+              "Please do the needful now."
+            ],
+            "ans": "Thank you for considering my proposal.",
+            "category": "error_spot",
+            "explanation": "Replace \"Kindly do the needful\" with a courteous thank-you."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly replaces \"I beg to state that I want bins\"?",
+            "opts": [
+              "I am writing to propose placing recycling bins in the hallway.",
+              "I beg to state that I want bins in the hallway.",
+              "I want bins in the hallway, please."
+            ],
+            "ans": "I am writing to propose placing recycling bins in the hallway.",
+            "category": "error_spot",
+            "explanation": "Use a direct, polite opening instead of the overly formal phrase."
+          }
+        ],
+        "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving or energy-saving solution for the school.",
+        "writingPlaceholder": "Example: Subject: Water-Saving Initiative – …\\nI am writing to propose installing rain-water collectors in the school courtyard…",
+        "writingSample": "Subject: Energy-Saving Proposal – Motion-Sensor Lights\\nI am writing to propose installing motion-sensor lights in the IT lab. This will reduce electricity consumption by about twenty percent and lower our monthly bill. Thank you for considering my suggestion. I look forward to your response.\\nSincerely, Saad Khan, Year 11, IT Club",
+        "rubricKeywords": [
+          "subject",
+          "proposal",
+          "benefit",
+          "polite",
+          "email",
+          "formal"
+        ],
+        "writingChecklist": [
+          "Include a clear subject line summarizing the request.",
+          "Use the opening phrase \"I am writing to propose\" and mention a specific benefit.",
+          "Close with \"Thank you for considering…\" and a proper sign-off (Sincerely, your name)."
+        ]
+      }
+    },
+    {
+      "id": "u5-l3",
+      "unitId": "u5",
+      "orderIndex": 3,
+      "title": "Role-Play: Presenting a Campus Conservation Plan",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Present a concise, polite proposal for a shade-tree or paper-recycling project and respond to the vice-principal’s budget and timetable questions.",
+        "whyMatters": "Clear, respectful proposals show leadership and help the school adopt sustainable solutions that benefit students and the community.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح اسکول کے ماحول کو بہتر بنانے کے لیے ایک مؤثر اور شائستہ تجویز پیش کی جائے۔",
+        "scenario": {
+          "setting": "School Admin Office, Islamabad – Vice Principal’s desk",
+          "role": "Member of the Eco-Committee pitching a shade-tree or paper-recycling plan",
+          "goal": "Explain the problem, suggest a practical solution, and answer budget or timing queries confidently."
+        },
+        "spotTheSlip": {
+          "prompt": "Identify the unnatural phrasing and replace it with a natural English version:",
+          "slipSentence": "We are having a water shortage during exams, so we need to cope up with the summer heat by planting trees.",
+          "correctedSentence": "We have a water shortage during exams, so we need to cope with the summer heat by planting trees.",
+          "why": "Use \"have\" for a permanent condition and drop \"up\" after \"cope\"; the verb already includes the meaning of managing."
+        },
+        "conceptTitle": "Polite Proposal Structure",
+        "conceptLead": "Start with the problem, present your sustainable solution, and finish with a courteous invitation for feedback or questions.",
+        "urduConcept": "پہلے مسئلہ بیان کریں، پھر پائیدار حل پیش کریں، اور آخر میں رائے یا سوالات کے لیے دعوت دیں۔",
+        "keyRules": [
+          {
+            "title": "State the Problem Clearly",
+            "rule": "Use a brief factual sentence to describe the current issue.",
+            "example": "Our school faces a water shortage during the summer months."
+          },
+          {
+            "title": "Present the Solution Confidently",
+            "rule": "Introduce your proposal with \"I would like to suggest\" or \"We propose\" and give one concrete benefit.",
+            "example": "I would like to suggest planting shade-trees along the courtyard to reduce heat."
+          },
+          {
+            "title": "Invite Feedback Politely",
+            "rule": "End with a question or phrase that welcomes comments, such as \"May I answer any questions?\"",
+            "example": "May I answer any questions about the budget or timeline?"
+          }
+        ],
+        "badExample": "\"We need trees now, otherwise it’s too hot and we can't do anything.\"",
+        "goodExample": "\"We have a water shortage during exams. I would like to suggest planting shade-trees to reduce heat. May I answer any questions about the budget?\"",
+        "examples": [
+          {
+            "sentence": "Our campus experiences high temperatures in July, affecting student comfort.",
+            "tip": "State the issue with a specific time frame."
+          },
+          {
+            "sentence": "We propose a paper-recycling program that could save up to 30 % of waste each term.",
+            "tip": "Introduce the solution with \"We propose\" and give a measurable benefit."
+          },
+          {
+            "sentence": "Could you let us know the budget limit so we can adjust the plan accordingly?",
+            "tip": "Ask for clarification politely using \"Could you let us know\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "We are having a water shortage",
+            "naturalEnglish": "We have a water shortage",
+            "urduHint": "اردو میں \"ہمارے پاس پانی کی کمی ہے\" کے لیے \"are having\" نہیں استعمال ہوتا۔",
+            "explanation": "\"Have\" expresses a state; \"are having\" sounds like a temporary event."
+          },
+          {
+            "commonSlip": "cope up with the summer heat",
+            "naturalEnglish": "cope with the summer heat",
+            "urduHint": "اردو میں \"گرمی سے نمٹنا\" کے لیے \"cope up with\" نہیں بلکہ صرف \"cope with\" استعمال ہوتا ہے۔",
+            "explanation": "\"Cope\" already means to manage; adding \"up\" is redundant."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "Vice-Principal, our campus faces a water shortage during the summer, and the classrooms get very hot.",
+            "highlight": "water shortage during the summer",
+            "urduGloss": "جنابِ ڈائریکٹر، ہمارے کیمپس میں گرمی کے موسم میں پانی کی کمی ہے اور کلاس روم بہت گرم ہو جاتے ہیں۔"
+          },
+          {
+            "speaker": "Vice-Principal",
+            "line": "Thank you for highlighting that, Fatima. What solution do you propose to address the heat?",
+            "highlight": "What solution do you propose",
+            "urduGloss": "اس بات کی نشاندہی کرنے کا شکریہ، فاطمہ۔ آپ کس حل کی تجویز دیتی ہیں؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "I would like to suggest planting shade-trees along the courtyard; this would reduce temperature and conserve water.",
+            "highlight": "planting shade-trees along the courtyard",
+            "urduGloss": "میں صحن کے ساتھ شجرکاری کا مشورہ دیتی ہوں؛ اس سے درجہ حرارت کم ہوگا اور پانی کی بچت ہوگی۔"
+          },
+          {
+            "speaker": "Vice-Principal",
+            "line": "That sounds promising. Could you tell me how much the budget would be and when we could start?",
+            "highlight": "how much the budget would be",
+            "urduGloss": "یہ امید افزا لگتا ہے۔ کیا آپ بتا سکتی ہیں کہ بجٹ کتنا ہوگا اور ہم کب شروع کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "We estimate the cost at three thousand rupees, and we could begin planting in early October after the monsoon season.",
+            "highlight": "estimate the cost at three thousand rupees",
+            "urduGloss": "ہم تین ہزار روپے کے اخراجات کا تخمینہ لگاتے ہیں، اور مون سون کے بعد اکتوبر کے شروع میں شجرکاری شروع کر سکتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sustainable",
+            "stressGuide": "sus-TAIN-a-ble",
+            "ipa": "/səˈsteɪ.nə.bəl/",
+            "tip": "Stress the second syllable TAIN; keep the final \"ble\" light."
+          },
+          {
+            "word": "committee",
+            "stressGuide": "com-MIT-tee",
+            "ipa": "/kəˈmɪt.i/",
+            "tip": "Strong stress on MIT, the ending \"tee\" is short."
+          },
+          {
+            "word": "proposal",
+            "stressGuide": "pro-PO-sal",
+            "ipa": "/prəˈpəʊ.zəl/",
+            "tip": "Emphasize the middle syllable PO; keep the final \"sal\" soft."
+          }
+        ],
+        "shadowLines": [
+          "Our campus faces a water shortage during the summer, so we need to cope with the heat by planting shade-trees.",
+          "We propose a paper-recycling program that could reduce waste by thirty percent each term."
+        ],
+        "speakPrompt": "Present your 2-minute proposal for a shade-tree or paper-recycling plan to the vice-principal, then answer a budget or timeline question.",
+        "speakStarter": "\"Good morning, Sir. I would like to suggest ___ because ___, and I estimate the cost at ___. May I answer any questions?\"",
+        "speakingFrame": [
+          "1. Open with the problem: \"Our school has a water shortage during the summer.\"",
+          "2. Present the solution and benefit: \"I would like to suggest planting shade-trees, which will reduce heat and conserve water.\"",
+          "3. Invite questions and respond politely: \"May I answer any questions about the budget or schedule?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Choose the most polite way to ask about the budget limit:",
+            "opts": [
+              "What is the budget?",
+              "Could you tell me the budget limit, please?",
+              "Give me the budget now."
+            ],
+            "ans": "Could you tell me the budget limit, please?",
+            "category": "structure",
+            "explanation": "Using \"Could you\" with \"please\" asks politely and maintains a respectful tone."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which verb correctly completes the sentence about the timeline?",
+            "opts": [
+              "begin",
+              "began",
+              "begins"
+            ],
+            "ans": "begin",
+            "category": "tense",
+            "explanation": "The sentence refers to a future plan after the monsoon, so the base form \"begin\" follows \"could\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Select the best connector to link the problem and solution:",
+            "opts": [
+              "Because",
+              "So that",
+              "Therefore"
+            ],
+            "ans": "Therefore",
+            "category": "connector",
+            "explanation": "\"Therefore\" shows a logical result, linking the problem to the proposed solution."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common state-verb slip?",
+            "opts": [
+              "We are having a water shortage during exams.",
+              "We have a water shortage during exams.",
+              "We are having water shortage during exams."
+            ],
+            "ans": "We have a water shortage during exams.",
+            "category": "error_spot",
+            "explanation": "Use \"have\" for a lasting condition; \"are having\" sounds like a temporary event."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version correctly uses the verb \"cope\"?",
+            "opts": [
+              "We need to cope up with the summer heat.",
+              "We need to cope with the summer heat.",
+              "We need to coping with the summer heat."
+            ],
+            "ans": "We need to cope with the summer heat.",
+            "category": "error_spot",
+            "explanation": "\"Cope\" already includes the meaning of managing; do not add \"up\" or change the form."
+          }
+        ],
+        "writingPrompt": "Write a formal email of 80–120 words to the principal proposing either a shade-tree planting or a paper-recycling program, including the problem, solution, cost estimate, and a polite request for approval.",
+        "writingPlaceholder": "Subject: Proposal for ___\nDear Principal,\nI am writing to propose ___ because ___. The estimated cost is ___. Could you please consider approving this plan?\nThank you,\n[Your Name]",
+        "writingSample": "Subject: Proposal for Shade-Tree Planting\nDear Principal,\nI am writing to propose planting shade-trees along the school courtyard to reduce heat and conserve water during the summer. The estimated cost is three thousand rupees, and we could start in early October after the monsoon. May I kindly request your approval and any guidance on the budget? Thank you for considering this sustainable initiative.\nSincerely,\nFatima Khan",
+        "rubricKeywords": [
+          "sustain",
+          "conserv",
+          "proposal",
+          "budget",
+          "shade",
+          "recycl"
+        ],
+        "writingChecklist": [
+          "State the problem and its impact on students clearly.",
+          "Include the proposed solution, cost estimate, and a polite request for approval.",
+          "Use at least two Unit-5 vocabulary words (sustainable, conservation, proposal) correctly."
+        ]
+      }
+    },
+    {
+      "id": "u5-l4",
+      "unitId": "u5",
+      "orderIndex": 4,
+      "title": "Summarizing Local Solutions & Writing Action Plans",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Summarize key facts from a short community report and turn them into a concise 2-minute spoken action brief, then write a formal email proposal to the principal.",
+        "whyMatters": "Clear summarising shows you understand the problem, and a well-structured email convinces decision-makers to act on sustainable ideas.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ مقامی رپورٹ کے اہم نکات کیسے مختصر بول چال میں پیش کریں اور پرنسپل کو ایک باقاعدہ ای-میل کیسے لکھیں۔",
+        "scenario": {
+          "setting": "School Library, Lahore – reviewing a report on a solar-fan and rain-water harvesting project",
+          "role": "Student presenter summarizing the report and drafting an email to the principal",
+          "goal": "Deliver a 2-minute spoken brief that highlights the problem, solution and benefits, then compose an 80-120 word formal email proposing the actions."
+        },
+        "spotTheSlip": {
+          "prompt": "Identify the unnatural phrasing in the report excerpt and replace it with natural English:",
+          "slipSentence": "The school will get new solar equipments and it is a good news for our school.",
+          "correctedSentence": "The school will get new solar equipment and it is good news for our school.",
+          "why": "\"Equipment\" is an uncountable noun, so use the singular form, and drop the article before \"good news\"."
+        },
+        "conceptTitle": "From Report to Action Brief & Formal Email",
+        "conceptLead": "First turn the factual report into a short spoken summary, then expand the same ideas into a polite, structured email.",
+        "urduConcept": "رپورٹ کے حقائق کو مختصر بول چال میں پیش کریں اور پھر انہی نکات کو ایک باقاعدہ ای-میل میں منظم انداز میں لکھیں۔",
+        "keyRules": [
+          {
+            "title": "Start with the Problem",
+            "rule": "State the issue clearly in one sentence before offering the solution.",
+            "example": "Our school loses a lot of water during summer breaks."
+          },
+          {
+            "title": "Present the Solution with Benefits",
+            "rule": "Introduce the action, then explain why it is sustainable and helpful.",
+            "example": "Installing a solar-powered fan will reduce electricity use and keep classrooms cool."
+          },
+          {
+            "title": "Close with a Call-to-Action",
+            "rule": "End the brief or email by requesting a specific next step.",
+            "example": "Could we schedule a meeting next week to discuss implementation?"
+          }
+        ],
+        "badExample": "\"We have a good news that we will buy new solar equipments and everyone will be happy.\"",
+        "goodExample": "\"We have good news: the school will receive new solar equipment, which will help us save energy and improve comfort.\"",
+        "examples": [
+          {
+            "sentence": "Our campus currently wastes about 2000 litres of water each month.",
+            "tip": "Start with a clear fact that shows the scale of the problem."
+          },
+          {
+            "sentence": "Installing rain-water harvesting tanks can provide up to 30% of the school’s daily water needs.",
+            "tip": "Mention the concrete benefit of the proposed solution."
+          },
+          {
+            "sentence": "I would appreciate your approval to begin the project by the end of the term.",
+            "tip": "Use a polite request phrase to close the email."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "new solar equipments",
+            "naturalEnglish": "new solar equipment",
+            "urduHint": "اردو میں \"نئی سولر آلات\" کا ترجمہ \"new solar equipment\" ہوتا ہے، کیونکہ equipment غیر شمار شدہ ہے۔",
+            "explanation": "\"Equipment\" is uncountable, so it stays singular regardless of quantity."
+          },
+          {
+            "commonSlip": "a good news for our school",
+            "naturalEnglish": "good news for our school",
+            "urduHint": "اردو میں \"اچھی خبر\" کے ساتھ \"a\" نہیں لگتا؛ صرف \"good news\" درست ہے۔",
+            "explanation": "\"News\" is uncountable, so the article \"a\" is omitted."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "The recent report shows our school loses over 1500 litres of water each month during the dry season.",
+            "highlight": "loses over 1500 litres of water each month",
+            "urduGloss": "حالیہ رپورٹ میں دکھایا گیا ہے کہ ہمارا اسکول ہر ماہ خشک موسم میں 1500 لیٹر سے زیادہ پانی ضائع کرتا ہے۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "So you suggest installing rain-water harvesting tanks — that could provide about a third of our daily water supply.",
+            "highlight": "So you suggest installing rain-water harvesting tanks",
+            "urduGloss": "لہٰذا آپ تجویز کرتے ہیں کہ بارش کے پانی کے ٹینک نصب کیے جائیں — یہ ہماری روزانہ کی پانی کی ضرورت کا تقریباً ایک تہائی پورا کر سکتے ہیں۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Exactly, and the report also recommends new solar equipment to power the classroom fans.",
+            "highlight": "new solar equipment",
+            "urduGloss": "بالکل، اور رپورٹ میں کلاس روم کے پنکھوں کے لیے نئی سولر آلات کی تجویز بھی دی گئی ہے۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "If we adopt these measures, we could reduce electricity use by 20 % and improve comfort for students.",
+            "highlight": "reduce electricity use by 20 %",
+            "urduGloss": "اگر ہم یہ اقدامات اپنائیں تو ہم بجلی کے استعمال میں 20 % کمی اور طلباء کے لیے آرام میں اضافہ کر سکتے ہیں۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Could we schedule a meeting with the principal next week to present a formal proposal?",
+            "highlight": "Could we schedule a meeting",
+            "urduGloss": "کیا ہم اگلے ہفتے پرنسپل کے ساتھ ملاقات کا وقت طے کر سکتے ہیں تاکہ ایک باقاعدہ تجویز پیش کی جا سکے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "conservation",
+            "stressGuide": "con-ser-VA-tion",
+            "ipa": "/ˌkɒn.sɜːˈveɪ.ʃən/",
+            "tip": "Stress the third syllable VA."
+          },
+          {
+            "word": "harvesting",
+            "stressGuide": "HAR-vest-ing",
+            "ipa": "/ˈhɑːr.vɪs.tɪŋ/",
+            "tip": "Strong stress on the first syllable HAR."
+          },
+          {
+            "word": "sustainable",
+            "stressGuide": "sus-TAIN-a-ble",
+            "ipa": "/səˈsteɪ.nə.bəl/",
+            "tip": "Emphasize the second syllable TAIN."
+          }
+        ],
+        "shadowLines": [
+          "Our school loses over 1500 litres of water each month during the dry season.",
+          "Installing rain-water harvesting tanks could provide about a third of our daily water needs."
+        ],
+        "speakPrompt": "Summarize the key findings of the solar-fan and rain-water harvesting report in a 2-minute brief for your classmates.",
+        "speakStarter": "\"The report shows that ___, and by ___ we can ___.\"",
+        "speakingFrame": [
+          "1. State the problem: \"Our school loses ___ water each month.\"",
+          "2. Present the solution and benefit: \"Installing ___ will ___ and ___.\"",
+          "3. End with a call-to-action: \"Could we meet with the principal to approve this?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses the uncountable noun for the equipment?",
+            "opts": [
+              "The school will buy new solar equipments.",
+              "The school will buy new solar equipment.",
+              "The school will buy new solar equipmentses."
+            ],
+            "ans": "The school will buy new solar equipment.",
+            "category": "error_spot",
+            "explanation": "\"Equipment\" is uncountable, so it stays singular without an \"s\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the polite request to schedule a meeting with the principal:",
+            "opts": [
+              "Can we meet the principal tomorrow?",
+              "Could we schedule a meeting with the principal next week?",
+              "Meet the principal now."
+            ],
+            "ans": "Could we schedule a meeting with the principal next week?",
+            "category": "structure",
+            "explanation": "Using \"Could we schedule...\" is a courteous way to ask for a future meeting."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector best links a problem to its solution?",
+            "opts": [
+              "However",
+              "Therefore",
+              "But"
+            ],
+            "ans": "Therefore",
+            "category": "connector",
+            "explanation": "\"Therefore\" shows cause-effect, linking the problem to the proposed solution."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the article error with \"good news\"?",
+            "opts": [
+              "We have a good news for our school.",
+              "We have good news for our school.",
+              "We have good news about our school."
+            ],
+            "ans": "We have good news for our school.",
+            "category": "error_spot",
+            "explanation": "\"News\" is uncountable, so the article \"a\" must be omitted."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which version correctly expresses the benefit of rain-water harvesting?",
+            "opts": [
+              "It will provide a good news for our school.",
+              "It will provide good news for our school.",
+              "It will provide good news to our school."
+            ],
+            "ans": "It will provide good news for our school.",
+            "category": "error_spot",
+            "explanation": "Use \"for\" to indicate the benefit to the school; avoid the unnecessary article."
+          }
+        ],
+        "writingPrompt": "Write a formal email (80–120 words) to your principal proposing the installation of a solar-powered fan and rain-water harvesting system, mentioning the problem, solution, benefits, and a request for a meeting.",
+        "writingPlaceholder": "Subject: Proposal for Solar Fan and Rain-Water Harvesting\nDear Principal ...\nI am writing to ...\nThank you, ...",
+        "writingSample": "Subject: Proposal for Solar-Powered Fan and Rain-Water Harvesting\nDear Principal Khan,\nI am writing to propose installing a solar-powered fan and rain-water harvesting tanks at our school. Our recent water audit shows we lose over 1500 litres each month, and electricity costs are rising. The fan will cut energy use by 20 % while the tanks can supply up to 30 % of our daily water needs, supporting a more sustainable campus. Could we meet next week to discuss implementation details?\nThank you for considering this initiative.\nSincerely,\nAyesha Ahmed",
+        "rubricKeywords": [
+          "sustain",
+          "conserv",
+          "proposal",
+          "email",
+          "action",
+          "benefit"
+        ],
+        "writingChecklist": [
+          "Include a clear subject line and greeting.",
+          "State the problem, solution and specific benefit using at least two Unit 5 vocabulary words.",
+          "End with a polite request for a meeting and a proper closing."
+        ]
+      }
+    },
+    {
+      "id": "u5-l5",
+      "unitId": "u5",
+      "orderIndex": 5,
+      "title": "Unit 5 Speaking & Formal Proposal Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Deliver a concise 2-minute proposal on saving water or energy at school and follow up with a polite formal email to the principal.",
+        "whyMatters": "Clear proposals and professional emails show you can influence change and communicate respectfully with school leaders.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اسکول میں پانی یا توانائی بچانے کے لیے مؤثر پیشکش کیسے دیں اور پرنسپل کو رسمی ای-میل کیسے لکھیں۔",
+        "scenario": {
+          "setting": "School Sustainability Council Pitch Day — Assembly Hall, Peshawar",
+          "role": "Student presenter pitching a water-saving idea to the council and then emailing the principal",
+          "goal": "Present a 2-minute spoken proposal confidently and write a formal email requesting approval."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing in the proposal, then rewrite it naturally:",
+          "slipSentence": "Our team think we should install water taps that turn off automatically, and we hope you will consider it.",
+          "correctedSentence": "Our team believes we should install automatic shut-off taps, and we hope you will consider this proposal.",
+          "why": "Use \"believes\" for a collective opinion and place the noun \"proposal\" after \"consider\" for formality."
+        },
+        "conceptTitle": "Crisp Proposal + Polite Follow-up",
+        "conceptLead": "Structure your spoken pitch with a hook, problem, solution, and a clear call-to-action, then echo the same points in a formal email using polite conditionals.",
+        "urduConcept": "پیشکش کو مختصر رکھیں: مسئلہ، حل، اور درخواست واضح کریں؛ پھر ای-میل میں اسی انداز میں مؤدب شرطی جملے استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Hook & Problem First",
+            "rule": "Start with a brief fact or question that shows why the issue matters, then state the problem clearly.",
+            "example": "Did you know our school wastes over 500 liters of water each day?"
+          },
+          {
+            "title": "Solution with Benefits",
+            "rule": "Present your solution and explain one concrete benefit for the school community.",
+            "example": "Installing sensor-activated taps can cut water use by 30 % and lower our bills."
+          },
+          {
+            "title": "Polite Conditional Request",
+            "rule": "Use \"We would appreciate it if you could…\" or \"I look forward to hearing…\" to close both speech and email.",
+            "example": "We would appreciate it if you could approve the budget for the taps by next week."
+          }
+        ],
+        "badExample": "\"We need taps now, you should approve it quickly.\"",
+        "goodExample": "\"Installing sensor-activated taps will reduce water waste, and we would appreciate it if you could approve the budget by next week.\"",
+        "examples": [
+          {
+            "sentence": "Did you know our school’s water consumption peaks during the lunch break?",
+            "tip": "Start with a surprising fact to capture attention."
+          },
+          {
+            "sentence": "Installing motion-sensor taps can save up to 200 liters daily, easing our utility costs.",
+            "tip": "State the solution and a clear benefit."
+          },
+          {
+            "sentence": "We would appreciate it if you could allocate the necessary funds for this project.",
+            "tip": "Use a polite conditional to request approval."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I look forward to hear from you",
+            "naturalEnglish": "I look forward to hearing from you",
+            "urduHint": "اردو میں \"میں آپ کے جواب کا انتظار کرتا ہوں\" کا ترجمہ \"look forward to hearing\" ہوتا ہے، \"hear\" نہیں۔",
+            "explanation": "After \"look forward to\" use the gerund form (hearing) because the phrase expects a noun-like verb."
+          },
+          {
+            "commonSlip": "We would appreciate if you approve",
+            "naturalEnglish": "We would appreciate it if you could approve",
+            "urduHint": "اردو میں \"ہم آپ کی منظوری کی قدر کریں گے\" کے لیے \"it\" اور \"could\" شامل کرنا ضروری ہے۔",
+            "explanation": "Add \"it\" and the modal \"could\" to make the request polite and grammatically complete."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zainab",
+            "line": "Good morning, everyone. Did you know our school wastes over 400 liters of water each day?",
+            "highlight": "Did you know",
+            "urduGloss": "صبح بخیر، سب کو۔ کیا آپ جانتے ہیں کہ ہمارا اسکول ہر روز ۴۰۰ لیٹر پانی ضائع کرتا ہے؟"
+          },
+          {
+            "speaker": "Omar",
+            "line": "That’s a big issue. Installing sensor-activated taps could cut that waste by almost a third.",
+            "highlight": "sensor-activated taps",
+            "urduGloss": "یہ ایک بڑا مسئلہ ہے۔ سینسر سے چلنے والے نل لگانے سے یہ ضیاع تقریباً ایک تہائی کم ہو سکتا ہے۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "We believe this solution will also lower our water bills, and we would appreciate it if you could approve the budget by next week.",
+            "highlight": "we would appreciate it if you could approve",
+            "urduGloss": "ہمیں یقین ہے کہ یہ حل ہمارے پانی کے بل کو بھی کم کرے گا، اور ہم آپ سے درخواست کرتے ہیں کہ اگلے ہفتے تک بجٹ کی منظوری دیں۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "I’ll prepare a brief proposal document and send it to the principal today.",
+            "highlight": "brief proposal document",
+            "urduGloss": "میں ایک مختصر تجویز دستاویز تیار کر کے آج ہی پرنسپل کو بھیج دوں گا۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Thank you, Omar. I look forward to hearing your feedback after the principal reviews it.",
+            "highlight": "I look forward to hearing",
+            "urduGloss": "شکریہ، عمر۔ میں آپ کے فیڈ بیک کا انتظار کر رہی ہوں جب پرنسپل اس کا جائزہ لے گا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sustainable",
+            "stressGuide": "sus-TAIN-a-ble",
+            "ipa": "/səˈsteɪ.nə.bəl/",
+            "tip": "Stress the second syllable TAIN; keep the final \"ble\" light."
+          },
+          {
+            "word": "conservation",
+            "stressGuide": "con-ser-VA-tion",
+            "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
+            "tip": "Primary stress on VA; start with a soft \"con\"."
+          },
+          {
+            "word": "proposal",
+            "stressGuide": "pro-PO-sal",
+            "ipa": "/prəˈpəʊ.zəl/",
+            "tip": "Stress the middle syllable PO; keep the ending \"sal\" crisp."
+          }
+        ],
+        "shadowLines": [
+          "Did you know our school wastes over 400 liters of water each day?",
+          "We would appreciate it if you could approve the budget by next week."
+        ],
+        "speakPrompt": "Present a 2-minute proposal to the Sustainability Council on how to save water in the school.",
+        "speakStarter": "\"Good morning, everyone. Did you know…? Our solution is… and we would appreciate it if you could approve…\"",
+        "speakingFrame": [
+          "1. Hook with a fact or question: \"Did you know…?\"",
+          "2. Present the solution and its benefit: \"Installing… will…\"",
+          "3. Close with a polite conditional request: \"We would appreciate it if you could approve…\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Choose the sentence that correctly uses a polite conditional request:",
+            "opts": [
+              "We would appreciate if you approve the budget.",
+              "We would appreciate it if you could approve the budget.",
+              "We would appreciate you approve the budget."
+            ],
+            "ans": "We would appreciate it if you could approve the budget.",
+            "category": "structure",
+            "explanation": "The polite form requires \"it\" and the modal \"could\" after \"appreciate\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which verb form completes the sentence about future plans? \"Tomorrow we ______ a brief proposal for the council.\"",
+            "opts": [
+              "prepare",
+              "prepared",
+              "preparing"
+            ],
+            "ans": "prepare",
+            "category": "tense",
+            "explanation": "Use the base form after \"will\" is implied; simple present works for scheduled future actions."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Select the best connector to add a benefit after stating a solution:",
+            "opts": [
+              "because",
+              "and also",
+              "therefore"
+            ],
+            "ans": "therefore",
+            "category": "connector",
+            "explanation": "\"Therefore\" links the solution to its logical benefit."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common gerund slip?",
+            "opts": [
+              "I look forward to hearing from you soon.",
+              "I look forward to hear from you soon.",
+              "I look forward to hearing soon from you."
+            ],
+            "ans": "I look forward to hearing from you soon.",
+            "category": "error_spot",
+            "explanation": "After \"look forward to\" the verb must be in gerund form (hearing)."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Choose the sentence that correctly uses the phrase for polite email closing:",
+            "opts": [
+              "I look forward to hearing your response.",
+              "I look forward to hear your response.",
+              "I look forward hearing your response."
+            ],
+            "ans": "I look forward to hearing your response.",
+            "category": "error_spot",
+            "explanation": "The phrase requires the gerund \"hearing\" after \"to\"."
+          }
+        ],
+        "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving measure for the school and requesting approval.",
+        "writingPlaceholder": "Example: Dear Principal Khan, I am writing to propose installing sensor-activated taps in the school restrooms…",
+        "writingSample": "Dear Principal Khan,\n\nI am writing to propose installing sensor-activated taps in our school restrooms. This sustainable solution can reduce water use by up to 30 % and lower our utility costs. We would appreciate it if you could approve the modest budget of PKR 50,000 by next Friday so we can begin installation before the new term. I look forward to hearing your thoughts and am happy to provide any additional details.\n\nThank you for considering this proposal.\n\nSincerely,\nFatima Ahmed",
+        "rubricKeywords": [
+          "sustain",
+          "conserv",
+          "proposal",
+          "email",
+          "polite",
+          "clarif"
+        ],
+        "writingChecklist": [
+          "Begin with a proper greeting and clear purpose (proposal for water-saving).",
+          "Include at least two vocabulary words (sustainable, conservation, proposal) and a polite conditional sentence.",
+          "End with a courteous closing and a call-to-action (e.g., \"I look forward to hearing…\")."
+        ]
+      }
+    }
+  ]
+}

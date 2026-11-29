@@ -1,0 +1,1098 @@
+{
+  "id": "u8",
+  "orderIndex": 8,
+  "stage": "advanced",
+  "title": "Wellbeing, Expressions & Class Debate",
+  "focusSkills": "Speaking, Vocabulary & Critical Thinking",
+  "summary": "Use natural everyday expressions, support peers empathetically, and defend balanced arguments calmly in extended debate.",
+  "whyItMatters": "Helps you move from prepared answers to fluent, independent English conversation.",
+  "speakingTargetMin": 44,
+  "objectives": [
+    "Use everyday English expressions naturally in conversation.",
+    "Respond politely to a counter-argument during a structured debate."
+  ],
+  "vocab": [],
+  "requiresCheckpoint": true,
+  "lessons": [
+    {
+      "id": "u8-l1",
+      "unitId": "u8",
+      "orderIndex": 1,
+      "title": "Natural Everyday Expressions in Conversation",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice slipping natural everyday expressions into a friendly study-break chat and use them to respond kindly to a peer’s opinion during a short debate.",
+        "whyMatters": "Using common phrases makes you sound fluent and helps keep conversations smooth, especially when you need to stay calm and supportive during a debate.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے عام روزمرہ کے جملے جیسے \"take a breather\" یا \"on the same page\" گفتگو میں قدرتی طور پر استعمال کریں اور دل سے ردِ عمل دیں۔",
+        "scenario": {
+          "setting": "Exam-Week Study Break – Shaded Courtyard Bench, Lahore",
+          "role": "Student taking a short break with two classmates before the next exam",
+          "goal": "Use everyday expressions naturally while discussing study plans and respond politely to a differing suggestion."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing and replace it with a natural expression:",
+          "slipSentence": "I am having too much tension about the maths test.",
+          "correctedSentence": "I am feeling quite stressed about the maths test.",
+          "why": "\"Having too much tension\" is a literal translation; say \"feeling stressed/overwhelmed\" for natural English."
+        },
+        "conceptTitle": "Everyday Expressions for Calm Conversation",
+        "conceptLead": "Insert short, familiar phrases to show empathy and keep the tone relaxed, then add your own view.",
+        "urduConcept": "آرام دہ گفتگو کے لیے عام جملے جیسے \"take a breather\" یا \"on the same page\" استعمال کریں اور پھر اپنی رائے دیں۔",
+        "keyRules": [
+          {
+            "title": "Insert a Relaxing Phrase First",
+            "rule": "Start with a short expression that signals you’re listening and calm.",
+            "example": "Take a breather — I see you’re worried about the chemistry chapter."
+          },
+          {
+            "title": "Link Opinions with \"on the same page\"",
+            "rule": "Use \"on the same page\" to show agreement before adding a new point.",
+            "example": "We’re on the same page about needing more practice, and we could also review past papers together."
+          },
+          {
+            "title": "Break Down Advice Step by Step",
+            "rule": "When giving suggestions, use \"step by step\" to sound supportive and organized.",
+            "example": "Let’s tackle the syllabus step by step, starting with physics formulas."
+          }
+        ],
+        "badExample": "\"We must do hard work and I am having too much tension.\"",
+        "goodExample": "\"We must work hard, and I’m feeling a bit overwhelmed right now.\"",
+        "examples": [
+          {
+            "sentence": "Take a breather — a short walk might clear your mind before the next session.",
+            "tip": "A gentle opening that invites a pause."
+          },
+          {
+            "sentence": "We’re on the same page about needing more revision time.",
+            "tip": "Shows alignment before moving forward."
+          },
+          {
+            "sentence": "Let’s approach the project step by step, beginning with the outline.",
+            "tip": "Provides a clear, manageable plan."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I am having too much tension",
+            "naturalEnglish": "I am feeling quite stressed",
+            "urduHint": "اردو میں ہم \"بہت دباؤ\" کہتے ہیں، لیکن انگریزی میں \"feeling stressed\" زیادہ مناسب ہے۔",
+            "explanation": "\"Having tension\" is a literal translation; use \"feeling stressed/overwhelmed\" to express pressure."
+          },
+          {
+            "commonSlip": "We must do hard work",
+            "naturalEnglish": "We must work hard",
+            "urduHint": "اردو میں \"محنت کرنا\" کا مطلب ہے \"work hard\"، اس لیے \"do hard work\" نہیں کہتے۔",
+            "explanation": "In English the verb \"work\" already carries the idea of effort; add \"hard\" directly after it."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hina",
+            "line": "Take a breather — I can see everyone’s nerves are high before the exams.",
+            "highlight": "Take a breather",
+            "urduGloss": "ایک دم گھٹ لیا — میں دیکھ سکتی ہوں کہ سب کے امتحان سے پہلے دباؤ زیادہ ہے۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "We’re on the same page about needing a quick review, but maybe we should also plan a group quiz later.",
+            "highlight": "We’re on the same page",
+            "urduGloss": "ہم سب ایک ہی صفحے پر ہیں کہ ہمیں جلدی ریویو کی ضرورت ہے، لیکن شاید ہم بعد میں ایک گروپ کوئز بھی پلان کر لیں۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "That sounds good — step by step, we can cover math, then physics, and finish with chemistry.",
+            "highlight": "step by step",
+            "urduGloss": "یہ اچھا خیال ہے — قدم بہ قدم، ہم پہلے ریاضی، پھر فزکس، اور آخر میں کیمسٹری کو کور کر سکتے ہیں۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "I agree, and I’m feeling quite stressed about the chemistry section, so a short break might help.",
+            "highlight": "feeling quite stressed",
+            "urduGloss": "میں متفق ہوں، اور مجھے کیمسٹری سیکشن کے بارے میں کافی دباؤ محسوس ہو رہا ہے، تو ایک چھوٹا وقفہ مددگار ہو سکتا ہے۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Let’s work hard together and meet tomorrow for a quick recap, okay?",
+            "highlight": "work hard",
+            "urduGloss": "آئیے ہم مل کر سخت محنت کریں اور کل ایک مختصر ری کیپ کے لیے ملیں، ٹھیک ہے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "expression",
+            "stressGuide": "ex-PRE-ssion",
+            "ipa": "/ɪkˈsprɛʃən/",
+            "tip": "Stress the second syllable PRE and keep the ending soft."
+          },
+          {
+            "word": "overwhelmed",
+            "stressGuide": "o-ver-WHELMED",
+            "ipa": "/ˌoʊvərˈwɛlmd/",
+            "tip": "Strong stress on WHELMED, let the initial o-sound flow smoothly."
+          },
+          {
+            "word": "perspective",
+            "stressGuide": "per-SEC-tive",
+            "ipa": "/pərˈspɛktɪv/",
+            "tip": "Emphasize SEC, keep the final \"tive\" light."
+          }
+        ],
+        "shadowLines": [
+          "Take a breather — a short walk can clear your mind before the next session.",
+          "We’re on the same page about needing more revision time, and we could also review past papers together."
+        ],
+        "speakPrompt": "Your friend suggests studying all subjects at once. Paraphrase their idea, add a calming phrase, and suggest a step-by-step plan.",
+        "speakStarter": "\"So you think we should study everything together — take a breather, and then we could tackle each subject step by step.\"",
+        "speakingFrame": [
+          "1. Acknowledge & paraphrase: \"So you suggest we study all subjects together...\"",
+          "2. Add a calming expression: \"Take a breather, then...\"",
+          "3. Propose a structured plan: \"We can go step by step, starting with...\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence uses a natural calming expression?",
+            "opts": [
+              "I need a break now.",
+              "Take a breather — let’s stretch for a minute.",
+              "Stop talking."
+            ],
+            "ans": "Take a breather — let’s stretch for a minute.",
+            "category": "structure",
+            "explanation": "\"Take a breather\" is a common idiom to suggest a short pause."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the correct verb form to complete: \"We ___ hard for the upcoming exams.\"",
+            "opts": [
+              "work",
+              "worked",
+              "working"
+            ],
+            "ans": "work",
+            "category": "tense",
+            "explanation": "Use the base form \"work\" with the modal \"must\" implied; \"We must work hard\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which connector best links agreement to a new suggestion?",
+            "opts": [
+              "However",
+              "Building on that",
+              "Because"
+            ],
+            "ans": "Building on that",
+            "category": "connector",
+            "explanation": "\"Building on that\" smoothly adds a new idea after agreeing."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common phrasing slip about stress?",
+            "opts": [
+              "I am having too much tension before the test.",
+              "I am feeling quite stressed before the test.",
+              "I am having tension a lot before the test."
+            ],
+            "ans": "I am feeling quite stressed before the test.",
+            "category": "error_spot",
+            "explanation": "Replace the literal \"having too much tension\" with \"feeling quite stressed\" for natural English."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly expresses the natural phrasing for working hard?",
+            "opts": [
+              "We must do hard work for the project.",
+              "We must work hard for the project.",
+              "We must do hard workly for the project."
+            ],
+            "ans": "We must work hard for the project.",
+            "category": "error_spot",
+            "explanation": "Use \"work hard\"; the verb \"work\" already conveys effort, so \"do hard work\" is redundant."
+          }
+        ],
+        "writingPrompt": "Write a 40-100 word paragraph describing a study-break conversation where you used everyday expressions to stay calm and helped a friend plan a step-by-step revision schedule.",
+        "writingPlaceholder": "Example: During the break we said \"take a breather\" and then decided to review math first, followed by physics...",
+        "writingSample": "During our short break in the courtyard, I said, \"Take a breather — a quick walk will clear our heads.\" We agreed we were on the same page about needing more practice, then planned to cover math step by step, followed by physics, and finally chemistry. I admitted I was feeling quite stressed about the chemistry chapter, and we all promised to work hard together for the upcoming exams.",
+        "rubricKeywords": [
+          "breather",
+          "stress",
+          "work",
+          "step",
+          "page",
+          "agree"
+        ],
+        "writingChecklist": [
+          "Start with the setting and who you were speaking with.",
+          "Include at least two everyday expressions (e.g., \"take a breather\", \"on the same page\").",
+          "Show the step-by-step plan and use the corrected L1 phrases (\"feeling stressed\", \"work hard\")."
+        ]
+      }
+    },
+    {
+      "id": "u8-l2",
+      "unitId": "u8",
+      "orderIndex": 2,
+      "title": "Supporting Peers With Empathetic Language",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice validating a classmate’s feelings with empathetic language and suggest calm next steps using soft modals.",
+        "whyMatters": "Showing empathy builds trust and keeps classroom discussions respectful, especially during debates and peer mentoring.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ہم اپنے ہم جماعت کے جذبات کو سمجھ کر اُن کی مدد کر سکتے ہیں اور نرم انداز میں مشورہ دے سکتے ہیں۔",
+        "scenario": {
+          "setting": "Peer Mentoring Corner Before Oral Presentations — Study Room, Islamabad",
+          "role": "Mentor offering calm advice to a nervous classmate before a debate",
+          "goal": "Listen to the classmate’s worry, validate it empathetically, and suggest a helpful next step using gentle modals."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing and replace it with a natural, empathetic English version:",
+          "slipSentence": "Don’t take tension, you should must sleep early before the debate.",
+          "correctedSentence": "Try not to worry; you really ought to sleep early before the debate.",
+          "why": "Replace the literal translation \"Don’t take tension\" with \"Try not to worry\" and correct the double modal \"should must\" to \"really ought to\" for natural fluency."
+        },
+        "conceptTitle": "Empathetic Validation + Calm Suggestions",
+        "conceptLead": "First acknowledge the feeling, then gently guide with a soft modal suggestion:",
+        "urduConcept": "پہلے ساتھی کے جذبات کی توثیق کریں، پھر نرم انداز میں مشورہ دیں۔",
+        "keyRules": [
+          {
+            "title": "Validate Before Advising",
+            "rule": "Start with a phrase like \"It makes sense that you feel...\" to show you understand.",
+            "example": "It makes sense that you feel nervous about speaking."
+          },
+          {
+            "title": "Use Soft Modals",
+            "rule": "Choose \"could\", \"might\", \"ought to\" or \"should\" to suggest actions without sounding bossy.",
+            "example": "You might try taking a few deep breaths first."
+          },
+          {
+            "title": "Keep It Brief and Positive",
+            "rule": "Offer one clear next step and end with encouragement.",
+            "example": "You really ought to rest a bit, then you’ll feel more confident."
+          }
+        ],
+        "badExample": "\"Don’t take tension, you should must sleep early now.\"",
+        "goodExample": "\"It makes sense that you feel anxious; you might try a short walk and you really ought to get some rest before the debate.\"",
+        "examples": [
+          {
+            "sentence": "It makes sense that you feel anxious about the upcoming debate.",
+            "tip": "Empathetic opening that mirrors the listener’s feeling."
+          },
+          {
+            "sentence": "You might consider reviewing your notes one more time to boost confidence.",
+            "tip": "Soft modal \"might\" offers a gentle suggestion."
+          },
+          {
+            "sentence": "You really ought to get a good night’s sleep so you’re fresh tomorrow.",
+            "tip": "Strong yet polite recommendation using \"ought to\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Don’t take tension",
+            "naturalEnglish": "Try not to worry",
+            "urduHint": "اردو میں ہم \"پریشان نہ ہوں\" کہتے ہیں، \"take tension\" کا براہ راست ترجمہ نہیں ہوتا۔",
+            "explanation": "\"Take tension\" is a literal translation; in English we say \"worry\" or \"be stressed\" and use \"try not to\" for a gentle tone."
+          },
+          {
+            "commonSlip": "You should must sleep early",
+            "naturalEnglish": "You really ought to sleep early",
+            "urduHint": "\"should must\" دونوں ایک ہی معنی رکھتے ہیں؛ صرف ایک موڈل کافی ہے۔",
+            "explanation": "Combine one modal with an adverb for emphasis; \"ought to\" conveys a strong recommendation without the redundant \"should must\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hina",
+            "line": "I’m really nervous about speaking in the debate tomorrow; I think I won’t be able to remember my points.",
+            "highlight": "I’m really nervous",
+            "urduGloss": "مجھے کل کے مباحثے کے بارے میں واقعی گھبراہٹ ہے؛ میرا خیال ہے کہ میں اپنے نکات یاد نہیں رکھ پاؤں گی۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "It makes sense that you feel anxious — you’ve prepared a lot and it’s natural to feel that way.",
+            "highlight": "It makes sense that you feel anxious",
+            "urduGloss": "یہ سمجھ میں آتا ہے کہ آپ کو گھبراہٹ محسوس ہو رہی ہے — آپ نے بہت محنت کی ہے اور یہ فطری ہے۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "What can I do to calm down before the presentation?",
+            "highlight": "What can I do",
+            "urduGloss": "میں پیشکش سے پہلے کیسے پرسکون ہو سکتی ہوں؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "You might try taking a few deep breaths now, and you really ought to get a good night’s sleep before the debate.",
+            "highlight": "You might try",
+            "urduGloss": "آپ ابھی چند گہری سانسیں لے سکتی ہیں، اور آپ کو واقعی اچھی نیند لینا چاہیے اس سے پہلے۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Thanks, that sounds helpful. I’ll follow your advice and feel more prepared.",
+            "highlight": "Thanks, that sounds helpful",
+            "urduGloss": "شکریہ، یہ مددگار لگتا ہے۔ میں آپ کی نصیحت پر عمل کروں گی اور زیادہ تیار محسوس کروں گی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "empathetic",
+            "stressGuide": "em-PA-thet-ic",
+            "ipa": "/ˌɛmpəˈθɛtɪk/",
+            "tip": "Stress the second syllable PA and keep the final syllable light."
+          },
+          {
+            "word": "reassure",
+            "stressGuide": "re-AS-sure",
+            "ipa": "/riːəˈʃʊər/",
+            "tip": "Strong stress on AS, make the ending sound clear."
+          },
+          {
+            "word": "balance",
+            "stressGuide": "BAL-ance",
+            "ipa": "/ˈbæl.əns/",
+            "tip": "Stress the first syllable BAL and keep the second soft."
+          }
+        ],
+        "shadowLines": [
+          "It makes sense that you feel anxious; you might try a short walk before the debate.",
+          "You really ought to get a good night’s sleep so you’ll feel more confident tomorrow."
+        ],
+        "speakPrompt": "Your classmate worries they’ll forget their arguments during the debate. Respond empathetically and suggest one calming step.",
+        "speakStarter": "\"It makes sense that you feel ___; you might try ___ to help you feel more ___.\"",
+        "speakingFrame": [
+          "1. Acknowledge the feeling: \"It makes sense that you feel ___\"",
+          "2. Offer a gentle suggestion with a soft modal: \"You might try ___\"",
+          "3. End with encouragement or a follow-up question: \"Will that help you feel ___?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which phrase best validates a peer’s feeling?",
+            "opts": [
+              "You are wrong about feeling nervous",
+              "It makes sense that you feel anxious",
+              "Stop feeling that way"
+            ],
+            "ans": "It makes sense that you feel anxious",
+            "category": "structure",
+            "explanation": "The phrase acknowledges the emotion politely without judgment."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the correct soft modal sentence for a suggestion:",
+            "opts": [
+              "You must try breathing exercises now",
+              "You might try breathing exercises now",
+              "You should must try breathing exercises now"
+            ],
+            "ans": "You might try breathing exercises now",
+            "category": "connector",
+            "explanation": "\"You might\" offers a gentle, non-imperative suggestion."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which verb form completes the sentence about past preparation?",
+            "opts": [
+              "collaborated",
+              "collaborating",
+              "collaborate"
+            ],
+            "ans": "collaborated",
+            "category": "tense",
+            "explanation": "Past simple \"collaborated\" matches the past time reference."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common preposition slip in this everyday phrase?",
+            "opts": [
+              "Try not to worry about the debate",
+              "Try not to worry the debate",
+              "Try not to worry"
+            ],
+            "ans": "Try not to worry",
+            "category": "error_spot",
+            "explanation": "\"Worry\" does not take a preposition; adding \"about\" repeats the meaning."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly uses the recommended phrasing to avoid a double-modal slip?",
+            "opts": [
+              "You really ought to sleep early before the debate",
+              "You should must sleep early before the debate",
+              "You ought must sleep early before the debate"
+            ],
+            "ans": "You really ought to sleep early before the debate",
+            "category": "error_spot",
+            "explanation": "Use a single modal \"ought to\" with an intensifier; avoid the redundant \"should must\"."
+          }
+        ],
+        "writingPrompt": "Write a 40-100 word paragraph describing how you helped a classmate feel calmer before a debate, using an empathetic validation and one gentle suggestion.",
+        "writingPlaceholder": "Example: My friend was nervous about the debate, so I said ...",
+        "writingSample": "My teammate was worried she would forget her points during the debate. I told her, \"It makes sense that you feel anxious; you might try taking a few deep breaths now.\" Then I suggested she get a good night’s sleep, and she felt much more confident the next day.",
+        "rubricKeywords": [
+          "empath",
+          "validate",
+          "suggest",
+          "calm",
+          "soft",
+          "modal"
+        ],
+        "writingChecklist": [
+          "Include an empathetic validation phrase (e.g., \"It makes sense that you feel...\").",
+          "Use one soft modal suggestion (e.g., \"you might try...\").",
+          "Check that no preposition follows \"worry\" and that only one modal appears in the recommendation."
+        ]
+      }
+    },
+    {
+      "id": "u8-l3",
+      "unitId": "u8",
+      "orderIndex": 3,
+      "title": "Role-Play: Handling Counter-Arguments Calmly",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice acknowledging a partner’s point before presenting your own counter-argument in a school debate.",
+        "whyMatters": "Showing respect for the opponent’s view keeps the debate civil and makes your rebuttal more persuasive.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ دلائل کے دوران مخالف کی رائے کو تسلیم کرتے ہوئے کس طرح مؤدبانہ ردِ عمل دیں۔",
+        "scenario": {
+          "setting": "Inter-House Parliamentary Debate Practice on Digital Study Tools — Debate Hall, Karachi",
+          "role": "Member of the Green House team debating the use of tablets in classrooms",
+          "goal": "Listen to the opposing team’s claim, concede the valid part, and deliver a calm, balanced rebuttal."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural or incorrect phrasing, then see the natural English version:",
+          "slipSentence": "I am totally disagree with that because it may help but also it distracts students.",
+          "correctedSentence": "I respectfully disagree with that because, while it may help, it can still distract students.",
+          "why": "Use \"respectfully disagree\" and the structure \"while it may help, it can still...\" for a polite, balanced response."
+        },
+        "conceptTitle": "Concede First, Then Counter",
+        "conceptLead": "Begin by acknowledging a true point of the opponent, then introduce your own view with calm language.",
+        "urduConcept": "مخالف کے درست نکات کو تسلیم کریں اور پھر مؤدبانہ انداز میں اپنا ردِ عمل پیش کریں۔",
+        "keyRules": [
+          {
+            "title": "Acknowledge the Valid Part",
+            "rule": "Start with a phrase like \"While I appreciate that...\" or \"I respect that...\" to show you heard them.",
+            "example": "While I appreciate that tablets can provide quick access to information..."
+          },
+          {
+            "title": "Use Polite Disagreement",
+            "rule": "Replace \"totally disagree\" with \"respectfully disagree\" to keep the tone courteous.",
+            "example": "I respectfully disagree with the claim that tablets are always beneficial."
+          },
+          {
+            "title": "Present a Balanced Rebuttal",
+            "rule": "Follow the concession with a clear, concise counter-point using \"however\" or \"but\".",
+            "example": "However, they can also be a source of distraction during lessons."
+          }
+        ],
+        "badExample": "\"I am totally disagree with that, it’s useless!\"",
+        "goodExample": "\"I respectfully disagree with that point; while it helps, it can still distract students.\"",
+        "examples": [
+          {
+            "sentence": "While I appreciate that online quizzes are engaging, they can reduce deep learning time.",
+            "tip": "Start with \"While I appreciate that\" to acknowledge the benefit."
+          },
+          {
+            "sentence": "I respectfully disagree with the idea that homework should be eliminated entirely.",
+            "tip": "Use \"respectfully disagree\" for a courteous stance."
+          },
+          {
+            "sentence": "Even though it helps, it can still distract students if not monitored properly.",
+            "tip": "Pair \"Even though\" with \"can still\" for a balanced contrast."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I am totally disagree with that",
+            "naturalEnglish": "I respectfully disagree with that",
+            "urduHint": "اردو میں ہم \"مکمل طور پر\" نہیں کہتے، بلکہ \"احترام کے ساتھ\" استعمال کرتے ہیں۔",
+            "explanation": "\"Disagree\" already expresses opposition; add \"respectfully\" to keep tone polite."
+          },
+          {
+            "commonSlip": "Even though it helps, still it distracts",
+            "naturalEnglish": "Even though it helps, it can still distract students",
+            "urduHint": "\"still it distracts\" کی بجائے \"it can still distract\" زیادہ فطری ہے۔",
+            "explanation": "Use \"can still\" to show possibility and keep the sentence grammatical."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "Our house argues that tablets boost student engagement during lessons.",
+            "highlight": "boost student engagement",
+            "urduGloss": "ہماری ہاؤس کا موقف ہے کہ ٹیبلٹ کلاس میں طلباء کی دلچسپی بڑھاتے ہیں۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "While I appreciate that they boost engagement, I respectfully disagree with the claim that they improve overall learning outcomes.",
+            "highlight": "While I appreciate",
+            "urduGloss": "جبکہ میں اس بات کی قدر کرتا ہوں کہ وہ دلچسپی بڑھاتے ہیں، میں احترام کے ساتھ اس دعوے سے متفق نہیں ہوں کہ وہ مجموعی سیکھنے کے نتائج کو بہتر بناتے ہیں۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Even though it helps, it can still distract students if they switch to games during breaks.",
+            "highlight": "Even though it helps",
+            "urduGloss": "اگرچہ یہ مددگار ہے، لیکن یہ پھر بھی طلباء کو کھیلوں کی طرف مائل کر سکتا ہے۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "However, we could set clear usage guidelines to balance benefits and distractions.",
+            "highlight": "However, we could",
+            "urduGloss": "تاہم، ہم واضح استعمال کے رہنما اصول مقرر کر سکتے ہیں تاکہ فائدے اور خلل کے درمیان توازن برقرار رہے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "That sounds reasonable — could we also include a short training session for teachers on managing tablet use?",
+            "highlight": "could we also include",
+            "urduGloss": "یہ معقول لگتا ہے — کیا ہم اس کے ساتھ اساتذہ کے لیے ایک مختصر تربیتی سیشن بھی شامل کر سکتے ہیں؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "counterargument",
+            "stressGuide": "coun-ter-AR-gum-ent",
+            "ipa": "/ˈkaʊn.tərˌɑːr.ɡjʊmənt/",
+            "tip": "Stress the third syllable AR and keep the final \"ment\" light."
+          },
+          {
+            "word": "respectfully",
+            "stressGuide": "re-SPECT-ful-ly",
+            "ipa": "/rɪˈspɛkt.fəl.i/",
+            "tip": "Emphasize the second syllable SPECT; the ending \"ly\" is soft."
+          },
+          {
+            "word": "balanced",
+            "stressGuide": "BAL-anced",
+            "ipa": "/ˈbæl.ənst/",
+            "tip": "Strong stress on the first syllable BAL, the second is unstressed."
+          }
+        ],
+        "shadowLines": [
+          "While I appreciate that tablets can increase participation, I respectfully disagree with the claim that they always improve learning.",
+          "Even though it helps, it can still distract students if not monitored carefully."
+        ],
+        "speakPrompt": "Your opponent says tablets cause distraction. Concede the valid point and give a calm rebuttal supporting limited use.",
+        "speakStarter": "\"While I appreciate that tablets can distract, I respectfully disagree because...\"",
+        "speakingFrame": [
+          "1. Acknowledge the opponent’s valid point: \"While I appreciate that...\"",
+          "2. State your respectful disagreement: \"I respectfully disagree with...\"",
+          "3. Offer a balanced solution or suggestion: \"However, we could...\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Choose the most polite way to express disagreement in a debate:",
+            "opts": [
+              "I totally disagree with that",
+              "I respectfully disagree with that",
+              "I don't like that at all"
+            ],
+            "ans": "I respectfully disagree with that",
+            "category": "structure",
+            "explanation": "Adding \"respectfully\" keeps the tone courteous while still showing opposition."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which sentence correctly uses \"while\" to concede a point?",
+            "opts": [
+              "While I appreciate that tablets help, they also cause distraction.",
+              "While I appreciate that tablets help, it can still distract students.",
+              "While I appreciate that tablets help, however it distracts."
+            ],
+            "ans": "While I appreciate that tablets help, they also cause distraction.",
+            "category": "error_spot",
+            "explanation": "\"While...\" introduces a concession; the second clause should be a simple statement, not a modal phrase."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Fill in the blank: \"Even though it helps, ___ still distract students.\"",
+            "opts": [
+              "it can",
+              "it may",
+              "it will"
+            ],
+            "ans": "it can",
+            "category": "tense",
+            "explanation": "\"Can\" expresses possibility, matching the contrast introduced by \"Even though\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common preposition slip?",
+            "opts": [
+              "I am totally disagree with that",
+              "I respectfully disagree with that",
+              "I disagree with that totally"
+            ],
+            "ans": "I respectfully disagree with that",
+            "category": "error_spot",
+            "explanation": "\"Disagree\" does not need \"totally\" and needs a polite adverb before it."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Choose the sentence that correctly fixes the slip \"Even though it helps, still it distracts\":",
+            "opts": [
+              "Even though it helps, it can still distract students",
+              "Even though it helps, still it distracts students",
+              "Even though it helps, it still distracts"
+            ],
+            "ans": "Even though it helps, it can still distract students",
+            "category": "error_spot",
+            "explanation": "Use \"it can still\" to make the sentence grammatical and natural."
+          }
+        ],
+        "writingPrompt": "Write a 40–100 word paragraph describing a debate you participated in, mentioning how you acknowledged an opponent’s point and gave a calm rebuttal.",
+        "writingPlaceholder": "Example: In our house debate on tablets, I said, \"While I appreciate...\" and then suggested a balanced guideline...",
+        "writingSample": "In our inter-house debate on digital study tools, I acknowledged that tablets can increase student engagement, but I respectfully disagreed that they always improve learning. I suggested setting clear usage rules and a short teacher training session to balance the benefits with potential distractions. This approach kept the discussion constructive and helped our house win the argument.",
+        "rubricKeywords": [
+          "acknowledge",
+          "respect",
+          "rebutt",
+          "balance",
+          "debate",
+          "tablet"
+        ],
+        "writingChecklist": [
+          "Start by naming the debate topic and your house team.",
+          "Include a concession phrase (e.g., \"While I appreciate that...\") and a respectful disagreement.",
+          "End with a balanced solution or suggestion that shows critical thinking."
+        ]
+      }
+    },
+    {
+      "id": "u8-l4",
+      "unitId": "u8",
+      "orderIndex": 4,
+      "title": "Building a Balanced Argument Paragraph",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice weighing two viewpoints with linking words while, nevertheless, and consequently, and respond politely to a counter-argument in a short debate paragraph.",
+        "whyMatters": "Using balanced connectors shows you can consider both sides of an issue, which is essential for respectful debate and clear writing about wellbeing.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح دو مختلف رائے کو \"while\", \"nevertheless\" اور \"consequently\" جیسے الفاظ کے ذریعے متوازن انداز میں پیش کریں اور بحث کے دوران شائستہ ردعمل دیں۔",
+        "scenario": {
+          "setting": "Library study corner, Peshawar – drafting a position piece on healthy screen-time for students",
+          "role": "Student writer preparing a paragraph for the school wellbeing newsletter with a classmate",
+          "goal": "Present two opposing views on screen-time, link them with the target connectors, and politely address a counter-argument."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural phrasing and replace it with a natural sentence using the correct connector:",
+          "slipSentence": "Screens are fun, but they also cause eye strain, however we should let students use them all day.",
+          "correctedSentence": "Screens are fun, while they can cause eye strain, nevertheless we should limit daily use.",
+          "why": "Use \"while\" to introduce the contrasting point, and \"nevertheless\" to show the concession before the recommendation."
+        },
+        "conceptTitle": "Balanced Connectors for Debate",
+        "conceptLead": "Introduce each side of the issue, then use while, nevertheless, and consequently to show contrast, concession, and result.",
+        "urduConcept": "دو رائے پیش کریں اور \"while\", \"nevertheless\" اور \"consequently\" کے ذریعے ان کے درمیان ربط بنائیں تاکہ دلائل متوازن ہوں۔",
+        "keyRules": [
+          {
+            "title": "Start with While for Contrast",
+            "rule": "Use \"while\" to show two ideas happening at the same time or to contrast them.",
+            "example": "Many students enjoy video games, while excessive play can affect sleep."
+          },
+          {
+            "title": "Introduce Concession with Nevertheless",
+            "rule": "Use \"nevertheless\" after acknowledging a point to present your own stance.",
+            "example": "Screens can tire the eyes, nevertheless they are useful for learning."
+          },
+          {
+            "title": "Show Result with Consequently",
+            "rule": "Use \"consequently\" to link a cause with its effect in your conclusion.",
+            "example": "Students spend too much time on phones, consequently their wellbeing suffers."
+          }
+        ],
+        "badExample": "\"Screens are fun, but they also cause eye strain, however we should let students use them all day.\"",
+        "goodExample": "\"Screens are fun, while they can cause eye strain, nevertheless we should limit daily use, consequently improving students' wellbeing.\"",
+        "examples": [
+          {
+            "sentence": "While many enjoy scrolling, some teachers worry about focus loss.",
+            "tip": "\"While\" sets up the contrast between enjoyment and concern."
+          },
+          {
+            "sentence": "The study shows reduced sleep, nevertheless students still prefer late-night gaming.",
+            "tip": "\"Nevertheless\" acknowledges the data before stating the behavior."
+          },
+          {
+            "sentence": "Heavy screen use leads to fatigue, consequently grades may drop.",
+            "tip": "\"Consequently\" connects the cause (fatigue) with the effect (grade drop)."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "On the other side, screens tire eyes",
+            "naturalEnglish": "On the other hand, screens tire our eyes",
+            "urduHint": "اردو میں \"on the other side\" کا ترجمہ \"دوسری طرف\" ہے، لیکن انگریزی میں \"on the other hand\" استعمال ہوتا ہے اور \"our\" شامل کرنا ضروری ہے۔",
+            "explanation": "\"On the other hand\" is the idiomatic contrast phrase, and \"our eyes\" specifies whose eyes are affected."
+          },
+          {
+            "commonSlip": "Less students sleep eight hours",
+            "naturalEnglish": "Fewer students sleep eight hours",
+            "urduHint": "اردو میں \"less\" عام طور پر غیر شمار شدہ چیزوں کے لیے استعمال ہوتا ہے، لیکن \"students\" قابل شمار ہے؛ اس لیے \"fewer\" درست ہے۔",
+            "explanation": "Use \"fewer\" with countable nouns like \"students\" to indicate a smaller number."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hina",
+            "line": "While many of us enjoy watching videos after school, my brother says it hurts his eyes.",
+            "highlight": "While many of us enjoy watching videos after school",
+            "urduGloss": "جبکہ ہم میں سے بہت سے اسکول کے بعد ویڈیوز دیکھنا پسند کرتے ہیں، میرا بھائی کہتا ہے کہ یہ اس کی آنکھوں کو تکلیف دیتا ہے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "On the other hand, screens tire our eyes, nevertheless they help us learn new skills.",
+            "highlight": "On the other hand, screens tire our eyes, nevertheless",
+            "urduGloss": "دوسری طرف، اسکرین ہماری آنکھوں کو تھکا دیتی ہے، لیکن یہ ہمیں نئی مہارتیں سکھانے میں مدد دیتی ہے۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Consequently, if we set a daily limit, our wellbeing could improve significantly.",
+            "highlight": "Consequently, if we set a daily limit",
+            "urduGloss": "نتیجتاً، اگر ہم روزانہ کی حد مقرر کریں تو ہماری بہبود نمایاں طور پر بہتر ہو سکتی ہے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "I see your point, but fewer students actually sleep eight hours even with limits.",
+            "highlight": "fewer students actually sleep eight hours",
+            "urduGloss": "میں آپ کا نقطہ سمجھتا ہوں، لیکن حقیقت یہ ہے کہ کم طلباء ہی آٹھ گھنٹے سوتے ہیں، چاہے حد مقرر ہو۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "That’s true, so perhaps we should also encourage screen-free evenings to help sleep.",
+            "highlight": "screen-free evenings",
+            "urduGloss": "یہ درست ہے، لہٰذا ہمیں سکرین-فری شاموں کو بھی فروغ دینا چاہیے تاکہ نیند بہتر ہو۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "nevertheless",
+            "stressGuide": "neveR-the-less",
+            "ipa": "/ˌnɛvərˈðɛs/",
+            "tip": "Stress the second syllable \"the\" and keep the ending soft."
+          },
+          {
+            "word": "consequently",
+            "stressGuide": "con-SE-quen-tly",
+            "ipa": "/ˈkɒnsɪkwəntli/",
+            "tip": "Strong stress on \"SE\"; the \"tly\" ends lightly."
+          },
+          {
+            "word": "wellbeing",
+            "stressGuide": "well-BEING",
+            "ipa": "/ˈwɛlbɪŋ/",
+            "tip": "Stress the second syllable \"BEING\" and keep the first light."
+          }
+        ],
+        "shadowLines": [
+          "While many students love gaming, nevertheless it can affect their sleep patterns.",
+          "Consequently, limiting screen time can boost overall wellbeing in school."
+        ],
+        "speakPrompt": "Debate with a partner about daily screen-time limits. Use while, nevertheless, and consequently to weigh both sides.",
+        "speakStarter": "\"While some argue that screens are essential, nevertheless we must consider health impacts, consequently we could set a 2-hour limit.\"",
+        "speakingFrame": [
+          "1. State the first viewpoint with \"while\".",
+          "2. Add a concession using \"nevertheless\".",
+          "3. Conclude with the result using \"consequently\"."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly uses \"while\" to show contrast?",
+            "opts": [
+              "Many students love phones, while they often stay up late.",
+              "Many students love phones, while they love studying.",
+              "Many students love phones while they love studying."
+            ],
+            "ans": "Many students love phones, while they often stay up late.",
+            "category": "structure",
+            "explanation": "\"While\" introduces a contrasting clause; the sentence shows two opposing ideas."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the correct form for a concession after acknowledging a point:",
+            "opts": [
+              "Screens cause eye strain, nevertheless they are useful.",
+              "Screens cause eye strain, nevertheless is useful.",
+              "Screens cause eye strain, nevertheless, they are useful."
+            ],
+            "ans": "Screens cause eye strain, nevertheless they are useful.",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" is placed directly before the new clause without extra commas."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which option correctly uses \"consequently\" to link cause and effect?",
+            "opts": [
+              "Students skip sleep, consequently their grades drop.",
+              "Students skip sleep consequently their grades drop.",
+              "Students skip sleep, consequently, their grades drop."
+            ],
+            "ans": "Students skip sleep, consequently their grades drop.",
+            "category": "connector",
+            "explanation": "A single comma before \"consequently\" is sufficient; no extra comma after."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the common phrasing slip about contrast phrasing?",
+            "opts": [
+              "On the other side, screens tire eyes.",
+              "On the other hand, screens tire our eyes.",
+              "On the other side screens tire eyes."
+            ],
+            "ans": "On the other hand, screens tire our eyes.",
+            "category": "error_spot",
+            "explanation": "Use the idiomatic \"on the other hand\" and include the possessive \"our\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly fixes the countable noun slip?",
+            "opts": [
+              "Less students sleep eight hours each night.",
+              "Fewer students sleep eight hours each night.",
+              "Less students sleep eight hour each night."
+            ],
+            "ans": "Fewer students sleep eight hours each night.",
+            "category": "error_spot",
+            "explanation": "\"Fewer\" is used with countable nouns like \"students\"; the verb phrase remains unchanged."
+          }
+        ],
+        "writingPrompt": "Write a 45–90 word paragraph weighing the benefits and drawbacks of daily screen-time for students, using while, nevertheless, and consequently.",
+        "writingPlaceholder": "Example: While many students enjoy online games, nevertheless they can strain their eyes, consequently ...",
+        "writingSample": "While many students enjoy online games, nevertheless excessive screen-time can strain their eyes and disrupt sleep, consequently their overall wellbeing suffers. By setting a reasonable two-hour limit, schools can help students stay focused and maintain healthier habits.",
+        "rubricKeywords": [
+          "while",
+          "nevertheless",
+          "consequently",
+          "wellbeing",
+          "screen",
+          "balance"
+        ],
+        "writingChecklist": [
+          "Include both sides of the issue using the three target connectors.",
+          "Use accurate countable-noun language (e.g., \"fewer students\").",
+          "Maintain consistent verb tense throughout the paragraph."
+        ]
+      }
+    },
+    {
+      "id": "u8-l5",
+      "unitId": "u8",
+      "orderIndex": 5,
+      "title": "Unit 8 Fluency & Structured Debate Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Practice delivering a balanced 2–3 minute argument, respond calmly to a counter-argument, and close with an empathetic reflection.",
+        "whyMatters": "It builds confidence in public speaking, teaches respectful disagreement, and encourages caring peer support.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح 2–3 منٹ کا متوازن دلائل پیش کریں، برعکس رائے پر پرسکون انداز سے جواب دیں، اور ایک ہمدردی بھرا اختتام کریں۔",
+        "scenario": {
+          "setting": "Capstone Debate & Peer Feedback Showcase — School Auditorium, Lahore",
+          "role": "Debater presenting on student mental health initiatives",
+          "goal": "Deliver a clear opening, respond politely to a counter-argument, and conclude with an empathetic reflection."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot what sounds too formal or awkward in a debate, then show the natural English version:",
+          "slipSentence": "According to my opinion, we should start the program next year.",
+          "correctedSentence": "In my opinion, we should start the program next year.",
+          "why": "Use \"In my opinion\" instead of \"According to my opinion\" for natural flow."
+        },
+        "conceptTitle": "Speak, Respond, Reflect",
+        "conceptLead": "Present your point, listen to a counter-argument, and finish with a caring note.",
+        "urduConcept": "اپنی رائے پیش کریں، برعکس رائے سنیں، اور ہمدردی بھرا اختتام کریں۔",
+        "keyRules": [
+          {
+            "title": "Start with a Clear Opening",
+            "rule": "State your main point in one concise sentence before elaborating.",
+            "example": "In my view, student counseling should be mandatory in all schools."
+          },
+          {
+            "title": "Use Polite Counter-Response",
+            "rule": "Acknowledge the opponent’s point before offering your rebuttal.",
+            "example": "I understand your concern, but the data shows a different trend."
+          },
+          {
+            "title": "Close with Empathy",
+            "rule": "End by acknowledging the audience’s feelings and inviting collaboration.",
+            "example": "Let’s work together to create a supportive environment for every student."
+          }
+        ],
+        "badExample": "According to my opinion, we should start the program next year.",
+        "goodExample": "In my opinion, we should start the program next year.",
+        "examples": [
+          {
+            "sentence": "In my view, student counseling should be mandatory in all schools.",
+            "tip": "Clear, confident opening that sets the stage."
+          },
+          {
+            "sentence": "I understand your concern, but the data shows a different trend.",
+            "tip": "Polite acknowledgment before rebuttal."
+          },
+          {
+            "sentence": "Let’s work together to create a supportive environment for every student.",
+            "tip": "Empathetic closing that invites teamwork."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "According to my opinion, we should start the program next year.",
+            "naturalEnglish": "In my opinion, we should start the program next year.",
+            "urduHint": "اردو میں \"میری رائے کے مطابق\" کہتے ہیں، لیکن انگریزی میں \"According to my opinion\" بہت رسمی اور غیر قدرتی ہے۔",
+            "explanation": "Use the shorter \"In my opinion\" for natural speech."
+          },
+          {
+            "commonSlip": "Let us discuss on wellbeing.",
+            "naturalEnglish": "Let us discuss wellbeing.",
+            "urduHint": "اردو میں \"کے بارے میں بات کرنا\" کہتے ہیں، لیکن انگریزی میں \"discuss on\" نہیں ہوتا۔",
+            "explanation": "Drop \"on\" after \"discuss\" to keep the phrase natural."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Ayesha",
+            "line": "I believe that implementing a peer-support program will significantly reduce student stress.",
+            "highlight": "implementing a peer-support program",
+            "urduGloss": "میرا خیال ہے کہ ایک ہم جماعت سپورٹ پروگرام کے نفاذ سے طلبہ کا دباؤ نمایاں طور پر کم ہو گا۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "I understand your point, but we need to consider the budget constraints first.",
+            "highlight": "I understand your point",
+            "urduGloss": "میں آپ کا نقطہ سمجھتا ہوں، لیکن پہلے ہمیں بجٹ کی پابندیوں پر غور کرنا ہوگا۔"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "I appreciate that concern; however, the data shows that a small investment can yield large benefits.",
+            "highlight": "I appreciate that concern",
+            "urduGloss": "میں اس تشویش کی قدر کرتا ہوں؛ تاہم، ڈیٹا دکھاتا ہے کہ چھوٹا سرمایہ کاری بڑے فائدے دے سکتی ہے۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Building on your idea, could we also include a monthly check-in to monitor progress?",
+            "highlight": "Building on your idea",
+            "urduGloss": "آپ کے خیال پر مبنی، کیا ہم پیش رفت کو مانیٹر کرنے کے لیے ماہانہ چیک-ان شامل کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "Great suggestion! Let’s plan to bring this up in the next committee meeting and support each other along the way.",
+            "highlight": "Let’s plan to bring this up",
+            "urduGloss": "بہت اچھا مشورہ! آئیے اگلے کمیٹی میٹنگ میں اس کو لاتے ہیں اور ایک دوسرے کی مدد کرتے رہتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "perspective",
+            "stressGuide": "per-SPECT-ive",
+            "ipa": "/pərˈspɛktɪv/",
+            "tip": "Strong stress on SPECT, keep the ending light."
+          },
+          {
+            "word": "counterargument",
+            "stressGuide": "COUN-ter-AR-gument",
+            "ipa": "/ˈkaʊntərˌɑːrɡjuːmənt/",
+            "tip": "Stress the first syllable of COUNTER and the second of AR."
+          },
+          {
+            "word": "empathetic",
+            "stressGuide": "em-pa-THET-ic",
+            "ipa": "/ˌem.pəˈθet.ɪk/",
+            "tip": "Place main stress on THET and keep the first two syllables light."
+          }
+        ],
+        "shadowLines": [
+          "In my view, student counseling should be mandatory in all schools.",
+          "I understand your concern, but the data shows a different trend."
+        ],
+        "speakPrompt": "Your teacher has asked you to argue for a new student wellness program. Present your point, respond to a counter-argument, and finish with an empathetic note.",
+        "speakStarter": "\"In my view, we should ______. I understand your concern, but ______. Let’s ______.\"",
+        "speakingFrame": [
+          "1. Open with a clear statement: \"In my view, we should ______.\"",
+          "2. Respond politely: \"I understand your concern, but ______.\"",
+          "3. End with empathy: \"Let’s ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which phrase best starts a balanced argument?",
+            "opts": [
+              "I think we should start the program next year.",
+              "In my view, we should start the program next year.",
+              "Let us discuss wellbeing next year."
+            ],
+            "ans": "In my view, we should start the program next year.",
+            "category": "structure",
+            "explanation": "A concise opening that states your main point."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Choose the correct polite response to a counter-argument:",
+            "opts": [
+              "I disagree with you.",
+              "I understand your concern, but the data shows a different trend.",
+              "Stop arguing now."
+            ],
+            "ans": "I understand your concern, but the data shows a different trend.",
+            "category": "connector",
+            "explanation": "Acknowledges the opponent before rebutting."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which sentence uses a natural closing phrase?",
+            "opts": [
+              "Let us discuss wellbeing next year.",
+              "Let’s work together to create a supportive environment for every student.",
+              "According to my opinion, we should start the program next year."
+            ],
+            "ans": "Let’s work together to create a supportive environment for every student.",
+            "category": "structure",
+            "explanation": "A caring closing invites collaboration."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids a common phrasing slip?",
+            "opts": [
+              "According to my opinion, we should start the program next year.",
+              "In my opinion, we should start the program next year.",
+              "Let us discuss on wellbeing."
+            ],
+            "ans": "In my opinion, we should start the program next year.",
+            "category": "error_spot",
+            "explanation": "Use \"In my opinion\" instead of \"According to my opinion\" for natural speech."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence corrects a preposition error?",
+            "opts": [
+              "Let us discuss on wellbeing.",
+              "Let us discuss wellbeing.",
+              "Let us discussing about wellbeing."
+            ],
+            "ans": "Let us discuss wellbeing.",
+            "category": "error_spot",
+            "explanation": "Drop \"on\" after \"discuss\" to keep the phrase natural."
+          }
+        ],
+        "writingPrompt": "Write 3–4 sentences summarizing a debate you participated in, including your opening statement, a counter-argument you addressed, and an empathetic closing.",
+        "writingPlaceholder": "Example: I opened the debate by saying that student counseling should be mandatory. My opponent argued that the budget was too tight, but I responded that a small investment can yield large benefits. I closed by inviting everyone to support the program together.",
+        "writingSample": "I opened the debate by saying that student counseling should be mandatory in all schools. My opponent argued that the budget was too tight, but I responded that a small investment can yield large benefits. I closed by inviting everyone to support the program together, emphasizing that we all share the responsibility of creating a supportive environment.",
+        "rubricKeywords": [
+          "perspect",
+          "counterarg",
+          "empathet",
+          "argue",
+          "debate",
+          "support"
+        ],
+        "writingChecklist": [
+          "Start with a clear opening statement.",
+          "Use a polite counter-response that acknowledges the opponent’s point.",
+          "Finish with an empathetic invitation for collaboration."
+        ]
+      }
+    }
+  ]
+}
