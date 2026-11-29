@@ -158,6 +158,31 @@ async function awardServerFluencyXp(
   };
 }
 
+/**
+ * Atomically records the student's PKT (Asia/Karachi) daily streak via the
+ * service-role-only RPC. Degrades gracefully if migration 0005 is not applied yet.
+ */
+async function recordServerDailyStreak(
+  userId: string
+): Promise<number | undefined> {
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return undefined;
+  }
+
+  try {
+    const serviceClient = createSupabaseServiceRoleClient();
+    const { data, error } = await serviceClient.rpc('record_daily_streak', {
+      p_user_id: userId,
+    });
+    if (error) {
+      return undefined;
+    }
+    return typeof data === 'number' ? data : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function recordLessonStepAction(
   input: z.input<typeof recordLessonStepSchema>
 ): Promise<RecordLessonStepResult> {
@@ -317,6 +342,8 @@ export async function recordLessonStepAction(
     }
   }
 
+  await recordServerDailyStreak(user.id);
+
   revalidatePath(`/lessons/${lessonId}`);
   revalidatePath(`/units/${lessonBundle.unit.id}`);
   revalidatePath('/dashboard');
@@ -447,6 +474,8 @@ export async function submitLessonGrammarAction(
       xpAwarded: 0,
     };
   }
+
+  await recordServerDailyStreak(user.id);
 
   revalidatePath(`/lessons/${lessonId}`);
   revalidatePath(`/units/${lessonBundle.unit.id}`);
@@ -761,6 +790,10 @@ export async function toggleVocabProgressAction(
       xpAwarded = 5;
       newTotalXp = xpResult.newTotalXp;
     }
+  }
+
+  if (practiced || pronunciationVerified) {
+    await recordServerDailyStreak(user.id);
   }
 
   revalidatePath('/practice/vocabulary');

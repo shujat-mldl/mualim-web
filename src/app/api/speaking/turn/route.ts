@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
 import {
   getGroqClient,
-  GROQ_MODELS,
   GROQ_TIMEOUTS_MS,
   logSanitizedGroqError,
-  withGroqResilience,
+  withGroqLlmFailover,
 } from '@/lib/groq/client';
 import { buildSpeakingCoachSystemPrompt } from '@/lib/groq/prompts';
 import {
@@ -216,11 +215,12 @@ export async function POST(request: Request) {
         content: turn.transcript,
       }));
 
-      const completion = await withGroqResilience(
-        (signal) =>
+      const { result: completion } = await withGroqLlmFailover(
+        '/api/speaking/turn',
+        (model, signal) =>
           groq.chat.completions.create(
             {
-              model: GROQ_MODELS.llm,
+              model,
               temperature: 0.5,
               response_format: { type: 'json_object' },
               messages: [

@@ -59,6 +59,7 @@ export interface Database {
           current_stage: ProficiencyStageDb;
           fluency_xp: number;
           streak_days: number;
+          last_active_date_pkt?: string | null;
           daily_speaking_goal_min: number;
           urdu_support: boolean;
           mic_mode: MicModeDb;
@@ -73,6 +74,7 @@ export interface Database {
           current_stage?: ProficiencyStageDb;
           fluency_xp?: number;
           streak_days?: number;
+          last_active_date_pkt?: string | null;
           daily_speaking_goal_min?: number;
           urdu_support?: boolean;
           mic_mode?: MicModeDb;
@@ -87,6 +89,7 @@ export interface Database {
           current_stage?: ProficiencyStageDb;
           fluency_xp?: number;
           streak_days?: number;
+          last_active_date_pkt?: string | null;
           daily_speaking_goal_min?: number;
           urdu_support?: boolean;
           mic_mode?: MicModeDb;
@@ -438,6 +441,12 @@ export interface Database {
           p_user_id: string;
           p_amount: number;
           p_reason?: string;
+        };
+        Returns: number;
+      };
+      record_daily_streak: {
+        Args: {
+          p_user_id: string;
         };
         Returns: number;
       };

@@ -11,14 +11,15 @@ This runbook guides engineers and school-network administrators through deployin
    - Record **Project URL**, **Anon Public Key**, and **Service Role Key** from **Project Settings → API**.
 
 2. **Apply SQL Migrations in Strict Order**
-   Run the four migrations from `supabase/migrations/` via the Supabase SQL Editor or Supabase CLI (`supabase db push`):
+   Run the five migrations from `supabase/migrations/` in strict order (`0001` → `0002` → `0003` → `0004_role_grants.sql` → `0005_daily_streak_rpc.sql` → `seed.sql`) via the Supabase SQL Editor or Supabase CLI (`supabase db push`):
    1. `supabase/migrations/0001_initial_schema.sql` — creates `schools`, `profiles`, `units`, `lessons`, `lesson_progress`, `vocab_progress`, `writing_submissions`, `speaking_sessions`, `speaking_turns`, and `coaching_cards` (unified proficiency stages: `foundation`, `developing`, `intermediate`, `advanced`).
    2. `supabase/migrations/0002_rls_policies.sql` — enables Row Level Security (RLS) on every table and restricts read/write access strictly to each student's own rows (`auth.uid()`).
    3. `supabase/migrations/0003_triggers_rpcs_indexes.sql` — provisions `handle_new_user()`, server-only atomic `award_fluency_xp(p_user_id, p_amount, p_reason)`, `protect_profile_sensitive_columns()`, and high-scale composite indexes.
    4. `supabase/migrations/0004_role_grants.sql` — grants least-privilege PostgreSQL schema, table, and sequence permissions to `anon`, `authenticated`, and `service_role` so fresh Supabase projects never hit `42501` permission errors.
+   5. `supabase/migrations/0005_daily_streak_rpc.sql` — adds `profiles.last_active_date_pkt`, protects it in `protect_profile_sensitive_columns()`, and creates the server-only atomic `record_daily_streak(p_user_id)` RPC in `Asia/Karachi` (PKT) time.
 
 3. **Apply the Idempotent Curriculum & Partner School Seed**
-   - Run `supabase/seed.sql` (safe to re-run repeatedly via `ON CONFLICT ... DO UPDATE`).
+   - Run `supabase/seed.sql` after `0005_daily_streak_rpc.sql` (safe to re-run repeatedly via `ON CONFLICT ... DO UPDATE`).
    - Seeds partner school **`LHR-094`** (*Model Secondary School, Lahore*, 10-minute shared lab timeout) and all 8 curriculum units (`u1`–`u8`) with lessons.
 
 4. **Verify Database Security & Seed State**
@@ -33,12 +34,14 @@ This runbook guides engineers and school-network administrators through deployin
    WHERE schemaname = 'public'
    ORDER BY tablename;
 
-   -- Confirm award_fluency_xp is executable ONLY by service_role (NOT anon/authenticated/public)
-   SELECT grantee, privilege_type
+   -- Confirm award_fluency_xp and record_daily_streak are executable ONLY by service_role (NOT anon/authenticated/public)
+   SELECT routine_name, grantee, privilege_type
    FROM information_schema.routine_privileges
-   WHERE routine_schema = 'public' AND routine_name = 'award_fluency_xp';
+   WHERE routine_schema = 'public'
+     AND routine_name IN ('award_fluency_xp', 'record_daily_streak')
+   ORDER BY routine_name, grantee;
    ```
-   - Expected: every table has `rowsecurity = true`, and `award_fluency_xp` lists `service_role` (with `PUBLIC`, `anon`, and `authenticated` revoked).
+   - Expected: every table has `rowsecurity = true`, and both `award_fluency_xp` and `record_daily_streak` list `service_role` (with `PUBLIC`, `anon`, and `authenticated` revoked).
 
 5. **Provision Initial Pilot Student Account(s)**
    - In **Authentication → Users → Add User**, create a pilot student account with `user_metadata` containing `{"school_code": "LHR-094", "full_name": "Amina Tariq", "cohort_label": "Cohort A"}`.
@@ -46,12 +49,13 @@ This runbook guides engineers and school-network administrators through deployin
 
 ---
 
-## 2. Groq API Setup (Speech-to-Text & Coaching LLM)
+## 2. Groq API Setup (Speech-to-Text, Orpheus TTS & Coaching LLM Failover)
 
 1. Sign in to the [Groq Console](https://console.groq.com/) and create a dedicated **Production** API key (`GROQ_API_KEY`).
-2. Confirm your organization has active access to both required models:
+2. Confirm your organization has active access to all required models:
    - **STT:** `whisper-large-v3-turbo` (`/api/speaking/transcribe`)
-   - **LLM:** `openai/gpt-oss-120b` (`/api/speaking/turn`, `/api/speaking/feedback`, `/api/writing/evaluate`; optionally overridable via `GROQ_LLM_MODEL`)
+   - **LLM (Primary + Automatic 429 Failover):** `openai/gpt-oss-120b` with automatic `429`/`503`/timeout failover to `openai/gpt-oss-20b` (`/api/speaking/turn`, `/api/speaking/feedback`, `/api/writing/evaluate`, `/api/practice/generate-drill`; optionally overridable via `GROQ_LLM_MODEL` and `GROQ_LLM_FALLBACK_MODEL`)
+   - **TTS (Natural Coach & Lesson Audio):** `canopylabs/orpheus-v1-english` (`/api/speech/tts`, with client-side LRU caching and instant automatic fallback to browser `window.speechSynthesis`; optionally overridable via `GROQ_TTS_MODEL`)
 3. Configure **usage limits & billing alerts** sized for concurrent computer-lab periods (e.g., 30–40 students per lab running simultaneous 3–5 turn sessions).
 4. Remember: `GROQ_API_KEY` is strictly server-only and must **never** use a `NEXT_PUBLIC_` prefix.
 

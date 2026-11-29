@@ -5,6 +5,7 @@ import {
   Check,
   Loader2,
   Mic,
+  Play,
   RefreshCw,
   Square,
   Volume2,
@@ -19,7 +20,7 @@ import {
 } from '@/lib/audio/recorder';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import type { PersistedCoachingCard } from '@/lib/groq/schemas';
-import { speakEnglishText } from '@/lib/speech/tts';
+import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type { MicModeDb } from '@/types/database';
 
 interface CoachingRetryCardProps {
@@ -57,9 +58,13 @@ export function CoachingRetryCard({
   const [lastRetryTranscript, setLastRetryTranscript] = useState<string | null>(
     null
   );
+  const [retryAudioUrl, setRetryAudioUrl] = useState<string | null>(null);
+  const [isPlayingRetry, setIsPlayingRetry] = useState(false);
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const holdStartMsRef = useRef<number>(0);
+  const createdAudioUrlsRef = useRef<Set<string>>(new Set());
+  const retryAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const getRecorder = useCallback((): AudioRecorderController => {
     if (!recorderRef.current) {
@@ -68,23 +73,53 @@ export function CoachingRetryCard({
     return recorderRef.current;
   }, []);
 
-  // Deterministic mic hardware cleanup on unmount and immediate Shared Lab sign-out
+  const stopRetryAudioPlayback = useCallback(() => {
+    const audio = retryAudioRef.current;
+    retryAudioRef.current = null;
+    if (audio) {
+      audio.onended = null;
+      audio.onerror = null;
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch {
+        // Ignore audio pause/reset errors.
+      }
+    }
+    setIsPlayingRetry(false);
+  }, []);
+
+  const revokeAllRetryAudioUrls = useCallback(() => {
+    stopRetryAudioPlayback();
+    if (
+      typeof URL !== 'undefined' &&
+      typeof URL.revokeObjectURL === 'function'
+    ) {
+      for (const url of createdAudioUrlsRef.current) {
+        try {
+          URL.revokeObjectURL(url);
+        } catch {
+          // Ignore already-revoked object URLs.
+        }
+      }
+    }
+    createdAudioUrlsRef.current.clear();
+  }, [stopRetryAudioPlayback]);
+
+  // Deterministic mic hardware & in-memory blob URL cleanup on unmount and Shared Lab sign-out
   useEffect(() => {
     const releaseMedia = () => {
       recorderRef.current?.cancel();
       recorderRef.current?.clearLastBlob();
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {
-          // Ignore synthesis cancellation errors.
-        }
-      }
+      stopSpeechPlayback();
+      revokeAllRetryAudioUrls();
     };
 
     const unsubscribeSignOut = subscribeLabSignOut(() => {
       releaseMedia();
       setHasRecoverableBlob(false);
+      setRetryAudioUrl(null);
+      setLastRetryTranscript(null);
       setMeterBars(EMPTY_BARS);
       setRetryState('idle');
       onRecordingStateChange(false);
@@ -94,9 +129,10 @@ export function CoachingRetryCard({
       unsubscribeSignOut();
       releaseMedia();
     };
-  }, [onRecordingStateChange]);
+  }, [onRecordingStateChange, revokeAllRetryAudioUrls]);
 
   function handleHearModel() {
+    stopRetryAudioPlayback();
     const ok = speakEnglishText(card.improvedText, 0.92);
     if (!ok) {
       showToast(
@@ -104,6 +140,50 @@ export function CoachingRetryCard({
         'warn'
       );
     }
+  }
+
+  function handleTogglePlayRetry() {
+    if (!retryAudioUrl) return;
+
+    if (isPlayingRetry) {
+      stopRetryAudioPlayback();
+      return;
+    }
+
+    stopSpeechPlayback();
+    stopRetryAudioPlayback();
+
+    if (typeof Audio === 'undefined') {
+      showToast('Audio playback is unavailable in this browser.', 'warn');
+      return;
+    }
+
+    const audio = new Audio(retryAudioUrl);
+    retryAudioRef.current = audio;
+    setIsPlayingRetry(true);
+
+    audio.onended = () => {
+      if (retryAudioRef.current === audio) {
+        retryAudioRef.current = null;
+        setIsPlayingRetry(false);
+      }
+    };
+
+    audio.onerror = () => {
+      if (retryAudioRef.current === audio) {
+        retryAudioRef.current = null;
+        setIsPlayingRetry(false);
+      }
+      showToast('Could not replay your recorded retry in this browser.', 'warn');
+    };
+
+    void audio.play().catch(() => {
+      if (retryAudioRef.current === audio) {
+        retryAudioRef.current = null;
+        setIsPlayingRetry(false);
+      }
+      showToast('Could not replay your recorded retry in this browser.', 'warn');
+    });
   }
 
   const uploadAndSubmitRetry = useCallback(
@@ -194,8 +274,19 @@ export function CoachingRetryCard({
           return;
         }
 
+        revokeAllRetryAudioUrls();
+        let nextRetryAudioUrl: string | null = null;
+        if (
+          typeof URL !== 'undefined' &&
+          typeof URL.createObjectURL === 'function'
+        ) {
+          nextRetryAudioUrl = URL.createObjectURL(recording.blob);
+          createdAudioUrlsRef.current.add(nextRetryAudioUrl);
+        }
+
         recorderRef.current?.clearLastBlob();
         setHasRecoverableBlob(false);
+        setRetryAudioUrl(nextRetryAudioUrl);
         setLastRetryTranscript(transcript);
         setRetryState('idle');
 
@@ -220,12 +311,14 @@ export function CoachingRetryCard({
         setRetryState('upload_error');
       }
     },
-    [card.id, onMastered, sessionId, showToast]
+    [card.id, onMastered, revokeAllRetryAudioUrls, sessionId, showToast]
   );
 
   const handleStartRecording = useCallback(async () => {
     if (isAnotherCardRecording || retryState === 'processing') return;
 
+    stopSpeechPlayback();
+    stopRetryAudioPlayback();
     setErrorMsg(null);
     setNotice(null);
     setMeterBars(EMPTY_BARS);
@@ -245,7 +338,13 @@ export function CoachingRetryCard({
       setErrorMsg(mapAudioError(error));
       setRetryState('upload_error');
     }
-  }, [getRecorder, isAnotherCardRecording, onRecordingStateChange, retryState]);
+  }, [
+    getRecorder,
+    isAnotherCardRecording,
+    onRecordingStateChange,
+    retryState,
+    stopRetryAudioPlayback,
+  ]);
 
   const handleStopRecording = useCallback(
     async (enforceHoldMinimum: boolean) => {
@@ -388,15 +487,50 @@ export function CoachingRetryCard({
             <div className="coaching-step-label" style={{ margin: 0 }}>
               2. Try Saying It Like This
             </div>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              style={{ padding: '3px 9px', fontSize: '11.5px' }}
-              onClick={handleHearModel}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'wrap',
+              }}
             >
-              <Volume2 size={13} aria-hidden="true" />
-              <span>Hear Model</span>
-            </button>
+              {retryAudioUrl ? (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  style={{ padding: '3px 9px', fontSize: '11.5px' }}
+                  aria-pressed={isPlayingRetry}
+                  aria-label={
+                    isPlayingRetry
+                      ? 'Stop playing your recorded retry'
+                      : 'Play your recorded retry to compare with the model'
+                  }
+                  onClick={handleTogglePlayRetry}
+                >
+                  {isPlayingRetry ? (
+                    <>
+                      <Square size={12} aria-hidden="true" />
+                      <span>Stop</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play size={12} aria-hidden="true" />
+                      <span>Play My Retry</span>
+                    </>
+                  )}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                style={{ padding: '3px 9px', fontSize: '11.5px' }}
+                onClick={handleHearModel}
+              >
+                <Volume2 size={13} aria-hidden="true" />
+                <span>Hear Model</span>
+              </button>
+            </div>
           </div>
           <div
             style={{

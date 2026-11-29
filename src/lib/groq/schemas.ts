@@ -217,6 +217,32 @@ export const practiceWritingDrillResponseSchema = z.object({
   sampleTip: z.string().trim().min(5).max(300),
 });
 
+// ============================================================================
+// Natural Text-to-Speech (Groq Orpheus) Schemas
+// ============================================================================
+
+export const ORPHEUS_TTS_VOICES = [
+  'autumn',
+  'diana',
+  'hannah',
+  'austin',
+  'daniel',
+  'troy',
+] as const;
+
+export const ttsVoiceSchema = z.enum(ORPHEUS_TTS_VOICES);
+
+export const ttsRequestSchema = z.object({
+  text: z
+    .string()
+    .trim()
+    .min(1, 'Text is required for speech synthesis.')
+    .max(500, 'Text must be 500 characters or fewer.'),
+  voice: ttsVoiceSchema.optional().default('diana'),
+});
+
+export type TtsVoice = z.infer<typeof ttsVoiceSchema>;
+export type TtsRequest = z.infer<typeof ttsRequestSchema>;
 export type VerifySchoolRequest = z.infer<typeof verifySchoolRequestSchema>;
 export type VerifySchoolResponse = z.infer<typeof verifySchoolResponseSchema>;
 export type SpeakingSessionCreateRequest = z.infer<

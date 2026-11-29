@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
 import {
   getGroqClient,
-  GROQ_MODELS,
   GROQ_TIMEOUTS_MS,
   logSanitizedGroqError,
-  withGroqResilience,
+  withGroqLlmFailover,
 } from '@/lib/groq/client';
 import {
   buildPracticeGrammarDrillSystemPrompt,
@@ -172,11 +171,12 @@ export async function POST(request: Request) {
         ? `Generate 3 brand-new multiple-choice grammar questions for unit "${drillReq.unitId}" (${drillReq.unitTitle}), focusing on ${drillReq.focusSkills}. Variation seed: ${variationSeed}.`
         : `Generate 1 fresh 40-120 word guided writing prompt for unit "${drillReq.unitId}" (${drillReq.unitTitle}), focusing on ${drillReq.focusSkills}. Variation seed: ${variationSeed}.`;
 
-    const completion = await withGroqResilience(
-      (signal) =>
+    const { result: completion } = await withGroqLlmFailover(
+      '/api/practice/generate-drill',
+      (model, signal) =>
         groq.chat.completions.create(
           {
-            model: GROQ_MODELS.llm,
+            model,
             temperature: 0.7,
             response_format: { type: 'json_object' },
             messages: [

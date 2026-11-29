@@ -30,7 +30,7 @@ import type {
   CuratedSpeakingTopic,
   SpeakingStudioContext,
 } from '@/lib/speaking/loader';
-import { speakEnglishText } from '@/lib/speech/tts';
+import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import type { MicModeDb } from '@/types/database';
 
 interface SpeakingStudioClientProps {
@@ -78,13 +78,19 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
   const [pendingTurnRetry, setPendingTurnRetry] = useState<{
     transcript: string;
     durationSec: number;
+    audioBlob?: Blob;
   } | null>(null);
   const [hasRecoverableBlob, setHasRecoverableBlob] = useState(false);
+  const [playingStudentMessageId, setPlayingStudentMessageId] = useState<
+    string | null
+  >(null);
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const holdStartMsRef = useRef<number>(0);
   const recTimerRef = useRef<number | null>(null);
   const sessionInitVersionRef = useRef<number>(0);
+  const createdAudioUrlsRef = useRef<Set<string>>(new Set());
+  const studentAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const getRecorder = useCallback((): AudioRecorderController => {
     if (!recorderRef.current) {
@@ -107,24 +113,58 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     setRecordingElapsedSec(0);
   }, [stopRecTimer]);
 
-  // Guarantee hardware cleanup on unmount and immediate Shared Lab sign-out
+  const stopStudentAudioPlayback = useCallback(() => {
+    const audio = studentAudioRef.current;
+    studentAudioRef.current = null;
+    if (audio) {
+      audio.onended = null;
+      audio.onerror = null;
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch {
+        // Ignore audio pause/reset errors.
+      }
+    }
+    setPlayingStudentMessageId(null);
+  }, []);
+
+  const revokeAllStudentAudioUrls = useCallback(() => {
+    stopStudentAudioPlayback();
+    if (
+      typeof URL !== 'undefined' &&
+      typeof URL.revokeObjectURL === 'function'
+    ) {
+      for (const url of createdAudioUrlsRef.current) {
+        try {
+          URL.revokeObjectURL(url);
+        } catch {
+          // Ignore already-revoked object URLs.
+        }
+      }
+    }
+    createdAudioUrlsRef.current.clear();
+  }, [stopStudentAudioPlayback]);
+
+  // Guarantee hardware & in-memory blob URL cleanup on unmount and Shared Lab sign-out
   useEffect(() => {
     const releaseAllMedia = () => {
       stopRecTimer();
       recorderRef.current?.cancel();
       recorderRef.current?.clearLastBlob();
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {
-          // Ignore synthesis cancellation errors.
-        }
-      }
+      stopSpeechPlayback();
+      revokeAllStudentAudioUrls();
     };
 
     const unsubscribeSignOut = subscribeLabSignOut(() => {
       releaseAllMedia();
       setHasRecoverableBlob(false);
+      setPendingTurnRetry(null);
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.audioUrl ? { ...m, audioUrl: undefined } : m
+        )
+      );
       setMeterBars(EMPTY_BARS);
       setRecordingElapsedSec(0);
       setMicCheckOpen(false);
@@ -134,7 +174,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
       unsubscribeSignOut();
       releaseAllMedia();
     };
-  }, [stopRecTimer]);
+  }, [revokeAllStudentAudioUrls, stopRecTimer]);
 
   const retryInitSession = useCallback(() => {
     setErrorMessage(null);
@@ -189,6 +229,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
           return;
         }
 
+        revokeAllStudentAudioUrls();
         setSessionId(payload.sessionId);
         setMessages([
           {
@@ -222,6 +263,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
 
   const handleReplayCoach = useCallback(
     (text: string) => {
+      stopStudentAudioPlayback();
       const ok = speakEnglishText(text, playbackRate);
       if (!ok) {
         showToast(
@@ -230,11 +272,69 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
         );
       }
     },
-    [playbackRate, showToast]
+    [playbackRate, showToast, stopStudentAudioPlayback]
+  );
+
+  const handleTogglePlayStudentAudio = useCallback(
+    (messageId: string, audioUrl: string) => {
+      if (playingStudentMessageId === messageId) {
+        stopStudentAudioPlayback();
+        return;
+      }
+
+      stopSpeechPlayback();
+      stopStudentAudioPlayback();
+
+      if (typeof Audio === 'undefined') {
+        showToast(
+          'Audio playback is unavailable in this browser.',
+          'warn'
+        );
+        return;
+      }
+
+      const audio = new Audio(audioUrl);
+      studentAudioRef.current = audio;
+      setPlayingStudentMessageId(messageId);
+
+      audio.onended = () => {
+        if (studentAudioRef.current === audio) {
+          studentAudioRef.current = null;
+          setPlayingStudentMessageId(null);
+        }
+      };
+
+      audio.onerror = () => {
+        if (studentAudioRef.current === audio) {
+          studentAudioRef.current = null;
+          setPlayingStudentMessageId(null);
+        }
+        showToast(
+          'Could not replay your recording in this browser.',
+          'warn'
+        );
+      };
+
+      void audio.play().catch(() => {
+        if (studentAudioRef.current === audio) {
+          studentAudioRef.current = null;
+          setPlayingStudentMessageId(null);
+        }
+        showToast(
+          'Could not replay your recording in this browser.',
+          'warn'
+        );
+      });
+    },
+    [playingStudentMessageId, showToast, stopStudentAudioPlayback]
   );
 
   const submitStudentTurn = useCallback(
-    async (transcript: string, verifiedDurationSec: number) => {
+    async (
+      transcript: string,
+      verifiedDurationSec: number,
+      audioBlob?: Blob
+    ) => {
       if (!sessionId) {
         setErrorMessage('Speaking session is not ready yet. Please wait.');
         setStudioState('upload_error');
@@ -279,8 +379,12 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
           | undefined;
 
         if (!response.ok || !payload?.coachReply) {
-          // Preserve transcript so student can Retry Coach Reply without re-recording
-          setPendingTurnRetry({ transcript, durationSec: clampedDuration });
+          // Preserve transcript & in-memory audio blob so student can Retry Coach Reply without re-recording
+          setPendingTurnRetry({
+            transcript,
+            durationSec: clampedDuration,
+            audioBlob,
+          });
           setErrorMessage(
             payload?.error ??
               'Could not reach Mualim Coach right now. Your transcript is saved — click Retry Coach Reply.'
@@ -291,6 +395,16 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
 
         const xp = payload.xpAwarded ?? 0;
         const turnNonce = Date.now();
+        let studentAudioUrl: string | undefined;
+        if (
+          audioBlob &&
+          typeof URL !== 'undefined' &&
+          typeof URL.createObjectURL === 'function'
+        ) {
+          studentAudioUrl = URL.createObjectURL(audioBlob);
+          createdAudioUrlsRef.current.add(studentAudioUrl);
+        }
+
         setMessages((prev) => [
           ...prev,
           {
@@ -299,6 +413,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
             transcript,
             durationSec: clampedDuration,
             xpAwarded: xp,
+            ...(studentAudioUrl ? { audioUrl: studentAudioUrl } : {}),
           },
           {
             id: `ai-${turnNonce}`,
@@ -338,7 +453,11 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
           showToast(`Nice turn! +${xp} Fluency XP`, 'success');
         }
       } catch {
-        setPendingTurnRetry({ transcript, durationSec: clampedDuration });
+        setPendingTurnRetry({
+          transcript,
+          durationSec: clampedDuration,
+          audioBlob,
+        });
         setErrorMessage(
           'School Wi-Fi dropped while waiting for your coach’s reply. Your transcript is safe — click Retry Coach Reply.'
         );
@@ -405,7 +524,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
 
         // Enforce 2-second minimum active speech for turn API
         const effectiveDuration = Math.max(2, verifiedDurationSec);
-        await submitStudentTurn(transcript, effectiveDuration);
+        await submitStudentTurn(transcript, effectiveDuration, recording.blob);
       } catch {
         setErrorMessage(
           'School Wi-Fi dropped while uploading your audio. Your recording is preserved — click Retry Upload.'
@@ -420,6 +539,8 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     if (studioState !== 'idle' && studioState !== 'upload_error') return;
     if (!sessionId) return;
 
+    stopSpeechPlayback();
+    stopStudentAudioPlayback();
     setSpeechNotice(null);
     setErrorMessage(null);
     setPendingTurnRetry(null);
@@ -446,7 +567,14 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
       setErrorMessage(mapAudioError(error));
       setStudioState('upload_error');
     }
-  }, [cleanupHardware, getRecorder, sessionId, stopRecTimer, studioState]);
+  }, [
+    cleanupHardware,
+    getRecorder,
+    sessionId,
+    stopRecTimer,
+    stopStudentAudioPlayback,
+    studioState,
+  ]);
 
   const handleStopAndSubmit = useCallback(
     async (enforceHoldMinimum: boolean) => {
@@ -559,7 +687,8 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     if (pendingTurnRetry) {
       void submitStudentTurn(
         pendingTurnRetry.transcript,
-        pendingTurnRetry.durationSec
+        pendingTurnRetry.durationSec,
+        pendingTurnRetry.audioBlob
       );
       return;
     }
@@ -740,7 +869,9 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
             studentFirstName={context.studentFirstName}
             studioState={studioState}
             speechNotice={speechNotice}
+            playingStudentMessageId={playingStudentMessageId}
             onReplayCoach={handleReplayCoach}
+            onTogglePlayStudentAudio={handleTogglePlayStudentAudio}
           />
 
           <RecordingDock
