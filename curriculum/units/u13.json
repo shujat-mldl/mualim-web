@@ -1,0 +1,1166 @@
+{
+  "id": "u13",
+  "orderIndex": 8,
+  "stage": "developing",
+  "title": "Comparing Choices, Health & Healthy Habits",
+  "focusSkills": "Speaking, Comparisons & Reasoning",
+  "summary": "Compare everyday food, sleep, and study choices using clear comparatives, superlatives, and practical health reasons.",
+  "whyItMatters": "Making clear comparisons helps you explain smart decisions in discussions, essays, and daily life.",
+  "speakingTargetMin": 36,
+  "objectives": [
+    "Compare two or more options accurately using comparatives (\"healthier than\", \"more balanced than\") and superlatives.",
+    "Explain how daily habits like hydration, sleep, and exercise support focus in school.",
+    "Deliver a balanced 2-minute comparison recommending a practical healthy habit for students."
+  ],
+  "vocab": [
+    {
+      "word": "nutritious",
+      "ipa": "/njuːˈtrɪʃ.əs/",
+      "urdu": "غذائیت سے بھرپور",
+      "ex": "A nutritious breakfast of eggs and chapati keeps students focused through morning classes."
+    },
+    {
+      "word": "balanced",
+      "ipa": "/ˈbæl.ənst/",
+      "urdu": "متوازن",
+      "ex": "A balanced schedule combines study hours, outdoor play, and proper sleep."
+    },
+    {
+      "word": "hydration",
+      "ipa": "/haɪˈdreɪ.ʃən/",
+      "urdu": "جسم میں پانی کی مقدار",
+      "ex": "Good hydration matters even more during hot May afternoons in Multan."
+    },
+    {
+      "word": "stamina",
+      "ipa": "/ˈstæm.ɪ.nə/",
+      "urdu": "برداشت / جسمانی طاقت",
+      "ex": "Jogging three mornings a week builds stamina for school athletics."
+    },
+    {
+      "word": "preferable",
+      "ipa": "/ˈpref.ər.ə.bəl/",
+      "urdu": "زیادہ بہتر / ترجیحی",
+      "ex": "Fresh seasonal fruit is preferable to sugary packaged snacks during break."
+    },
+    {
+      "word": "alert",
+      "ipa": "/əˈlɜːt/",
+      "urdu": "چوکنا / ہوشیار",
+      "ex": "Sleeping eight hours helps learners stay alert during math and science labs."
+    },
+    {
+      "word": "moderation",
+      "ipa": "/ˌmɒd.əˈreɪ.ʃən/",
+      "urdu": "اعتدال",
+      "ex": "Using screens in moderation protects eyesight and evening rest."
+    },
+    {
+      "word": "cut down on",
+      "ipa": "/kʌt daʊn ɒn/",
+      "urdu": "کم کرنا",
+      "ex": "Our sports coach advised us to cut down on fizzy drinks before matches."
+    },
+    {
+      "word": "stay active",
+      "ipa": "/steɪ ˈæk.tɪv/",
+      "urdu": "متحرک رہنا",
+      "ex": "Walking to the neighbourhood park is an easy way to stay active after homework."
+    },
+    {
+      "word": "weigh the options",
+      "ipa": "/weɪ ði ˈɒp.ʃənz/",
+      "urdu": "مختلف پہلوؤں کا موازنہ کرنا",
+      "ex": "Before choosing a school canteen menu, the committee weighed the options carefully."
+    },
+    {
+      "word": "well-rested",
+      "ipa": "/ˌwelˈres.tɪd/",
+      "urdu": "تازہ دم / اچھی نیند لیا ہوا",
+      "ex": "Well-rested students remember new vocabulary faster than tired classmates."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u13-l1",
+      "unitId": "u13",
+      "orderIndex": 1,
+      "title": "Comparing Daily Food & Sleep Choices Clearly",
+      "lessonType": "standard",
+      "totalMin": 13,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Compare everyday snacks, drinks, and sleep habits using clean comparatives (\"healthier than\", \"more nutritious than\") and superlatives without doubling forms.",
+        "whyMatters": "Accurate comparisons help you explain healthy choices persuasively in class discussions, school surveys, and daily conversations.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ روزمرہ خوراک، مشروبات اور نیند کے انتخاب کا درست موازنہ (healthier than, better than, more nutritious than) کیسے کریں اور \"more healthier\" جیسی عام غلطیوں سے کیسے بچیں۔",
+        "scenario": {
+          "setting": "School Canteen Healthy-Menu Survey — Courtyard Tables, Lahore",
+          "role": "Student comparing snack and drink options with a classmate for a school health survey",
+          "goal": "Compare two food or sleep choices clearly using clean comparatives and one practical health reason."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the doubled comparative and superlative slip, then reveal the natural English comparison:",
+          "slipSentence": "Fresh fruit is more healthier than packaged chips, and plain water is best than fizzy soda.",
+          "correctedSentence": "Fresh fruit is healthier than packaged chips, and plain water is better than fizzy soda.",
+          "why": "Never add \"more\" before an \"-er\" comparative (\"healthier\", not \"more healthier\"), and use \"better than\" (not \"best than\") when comparing two choices."
+        },
+        "conceptTitle": "Clean Comparatives (-er / more) & \"Better Than\"",
+        "conceptLead": "Pick either \"-er\" for short adjectives or \"more\" for longer adjectives — never both — and reserve \"best\" for three or more options:",
+        "urduConcept": "چھوٹی صفات کے ساتھ \"-er\" (healthier) اور لمبی صفات کے ساتھ \"more\" (more nutritious) لگائیں — دونوں ایک ساتھ کبھی نہ لگائیں؛ اور دو چیزوں کے موازنے میں ہمیشہ better than استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Never Double \"More\" + \"-er\"",
+            "rule": "Use \"-er\" for short and \"-y\" adjectives (healthier, fresher, faster) and \"more\" for longer adjectives (more nutritious, more balanced).",
+            "example": "Home-cooked chana chaat is healthier and more nutritious than oily crisps."
+          },
+          {
+            "title": "Use \"Better Than\" for Two Options",
+            "rule": "Use \"better than\" when comparing two things, and \"the best\" when choosing the top option among three or more.",
+            "example": "Plain water is better than soda for hydration, and sleeping eight hours is the best habit of all."
+          },
+          {
+            "title": "Pair \"Preferable\" With \"To\"",
+            "rule": "Say \"X is preferable to Y\" (never \"preferable than\") to sound clear and well-organized.",
+            "example": "Seasonal fruit is preferable to sugary biscuits during morning break."
+          }
+        ],
+        "badExample": "\"Apples are more healthier than chips, and water is best than cola for focus.\"",
+        "goodExample": "\"Apples are healthier than chips, and water is better than cola because good hydration keeps us alert.\"",
+        "examples": [
+          {
+            "sentence": "A balanced breakfast of eggs and chapati is far more nutritious than skipping morning food.",
+            "tip": "Uses \"more nutritious than\" cleanly with a longer adjective."
+          },
+          {
+            "sentence": "Drinking plain water is better than sugary soda, especially on warm Lahore afternoons.",
+            "tip": "Uses \"better than\" accurately to compare two drinks."
+          },
+          {
+            "sentence": "Fresh fruit salad is preferable to fried snacks because it keeps students alert in class.",
+            "tip": "Pairs \"preferable to\" with a concrete health reason."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Fresh fruit is more healthier than packaged chips.",
+            "naturalEnglish": "Fresh fruit is healthier than packaged chips.",
+            "urduHint": "اردو میں \"زیادہ صحت بخش\" کے اثر سے healthier سے پہلے more لگا دیا جاتا ہے، حالانکہ -er کا مطلب خود \"زیادہ\" ہے؛ اس لیے صرف healthier than کہیں۔",
+            "explanation": "\"Healthier\" already carries the comparative meaning (\"more healthy\"), so adding \"more\" creates a double comparative."
+          },
+          {
+            "commonSlip": "Cool water is best than fizzy soda during break.",
+            "naturalEnglish": "Cool water is better than fizzy soda during break.",
+            "urduHint": "دو چیزوں کا موازنہ کرتے وقت than کے ساتھ best نہیں بلکہ ہمیشہ better than آتا ہے؛ best صرف تین یا زیادہ میں سے بہترین کے لیے ہے۔",
+            "explanation": "Use the comparative \"better than\" for comparing two items; reserve the superlative \"the best\" for comparing three or more."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zainab",
+            "line": "Hi Hamza! Are you helping with the Lahore canteen healthy-menu survey during break?",
+            "highlight": "healthy-menu survey",
+            "urduGloss": "سلام حمزہ! کیا آپ بریک کے دوران لاہور کینٹین کے صحت مند مینو سروے میں مدد کر رہے ہیں؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Yes! We are weighing the options between fresh fruit cups, roasted chickpeas, and fried samosas.",
+            "highlight": "weighing the options",
+            "urduGloss": "جی ہاں! ہم تازہ پھلوں کے کپ، بھنے چنے اور تلے ہوئے سموسوں کے درمیان موازنہ کر رہے ہیں۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "In my view, fresh fruit is healthier than packaged chips, and roasted chickpeas are much more nutritious.",
+            "highlight": "healthier than packaged chips",
+            "urduGloss": "میری نظر میں تازہ پھل پیکٹ والے چپس سے زیادہ صحت بخش ہیں، اور بھنے چنے کہیں زیادہ غذائیت سے بھرپور ہیں۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Agreed! What about drinks? Plain lemon water is definitely better than fizzy soda for hydration.",
+            "highlight": "better than fizzy soda",
+            "urduGloss": "متفق! مشروبات کے بارے میں کیا خیال ہے؟ پانی کی کمی دور کرنے کے لیے سادہ لیموں پانی فزی سوڈا سے یقیناً بہتر ہے۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Exactly — balanced snacks are preferable to heavy fried items because they keep us alert during afternoon math!",
+            "highlight": "preferable to heavy fried items",
+            "urduGloss": "بالکل — متوازن ناشتے بھاری تلی ہوئی چیزوں سے زیادہ بہتر ہیں کیونکہ وہ ہمیں دوپہر کے ریاضی کے دوران چوکنا رکھتے ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "nutritious",
+            "stressGuide": "nyoo-TRISH-us",
+            "ipa": "/njuːˈtrɪʃ.əs/",
+            "tip": "Lift your voice clearly onto TRISH and finish softly on \"us\"."
+          },
+          {
+            "word": "balanced",
+            "stressGuide": "BAL-unst",
+            "ipa": "/ˈbæl.ənst/",
+            "tip": "Stress BAL sharply at the start and end with a crisp /st/ sound."
+          },
+          {
+            "word": "preferable",
+            "stressGuide": "PREF-uh-ruh-bul",
+            "ipa": "/ˈpref.ər.ə.bəl/",
+            "tip": "Put main stress on PREF at the beginning, not on the second syllable."
+          }
+        ],
+        "shadowLines": [
+          "Fresh fruit is healthier than packaged chips, and roasted chickpeas are far more nutritious.",
+          "Plain water is better than fizzy soda because good hydration keeps every student alert."
+        ],
+        "speakPrompt": "Compare two school-break snacks or drinks for your campus health survey. Explain which option is healthier and more nutritious, and why it helps students stay alert.",
+        "speakStarter": "\"When I weigh the options for school break, ______ is healthier than ______, and ______ is better than ______ because ______.\"",
+        "speakingFrame": [
+          "1. Compare two snacks: \"In my view, ______ is healthier and more nutritious than ______.\"",
+          "2. Compare drinks or sleep: \"Also, ______ is better than ______ because it supports ______.\"",
+          "3. Clear recommendation: \"Overall, a balanced choice is preferable to ______ so we stay alert in class.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Fresh seasonal fruit is preferable ______ sugary packaged snacks during morning break.",
+            "opts": [
+              "to",
+              "than",
+              "from"
+            ],
+            "ans": "to",
+            "category": "structure",
+            "explanation": "Always pair \"preferable\" with \"to\" (\"preferable to\"), never \"than\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Home-cooked lentils and chapati are ______ than instant noodles.",
+            "opts": [
+              "more nutritious",
+              "nutritiouser",
+              "most nutritious"
+            ],
+            "ans": "more nutritious",
+            "category": "structure",
+            "explanation": "Multi-syllable adjectives like \"nutritious\" take \"more\" in comparatives (\"more nutritious than\")."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to give the health reason behind your comparison:",
+            "opts": [
+              "Sleeping eight hours is healthier than staying up late because it keeps us alert.",
+              "Sleeping eight hours is healthier than staying up late although it keeps us alert.",
+              "Sleeping eight hours is healthier than staying up late unless it keeps us alert."
+            ],
+            "ans": "Sleeping eight hours is healthier than staying up late because it keeps us alert.",
+            "category": "connector",
+            "explanation": "\"Because\" clearly introduces the practical reason supporting your comparison."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence forms the comparative of \"healthy\" accurately?",
+            "opts": [
+              "Fruit is more healthier than packaged chips.",
+              "Fruit is healthier than packaged chips.",
+              "Fruit is most healthier than packaged chips."
+            ],
+            "ans": "Fruit is healthier than packaged chips.",
+            "category": "error_spot",
+            "explanation": "Never combine \"more\" with an \"-er\" comparative; simply say \"healthier than\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence compares two drinks cleanly?",
+            "opts": [
+              "Plain water is best than fizzy soda.",
+              "Plain water is better than fizzy soda.",
+              "Plain water is more better than fizzy soda."
+            ],
+            "ans": "Plain water is better than fizzy soda.",
+            "category": "error_spot",
+            "explanation": "Use \"better than\" (not \"best than\" or \"more better than\") when comparing two options."
+          }
+        ],
+        "writingPrompt": "Write a 55–100 word healthy-canteen recommendation comparing two school snacks and two drinks using accurate comparatives and practical reasons.",
+        "writingPlaceholder": "Example: When we weigh the options for our school break in Lahore, fresh fruit is much healthier than packaged chips...",
+        "writingSample": "When we weigh the options for our school break in Lahore, fresh fruit and roasted chickpeas are far healthier than packaged chips. They are also more nutritious and give steady energy instead of a quick sugar crash. For drinks, cool lemon water is much better than fizzy soda because good hydration keeps students alert during afternoon labs. Overall, a balanced snack is preferable to fried fast food and helps everyone focus better in class.",
+        "rubricKeywords": [
+          "healthier",
+          "nutritious",
+          "balanced",
+          "preferable",
+          "hydration",
+          "alert"
+        ],
+        "writingChecklist": [
+          "Check every comparative to ensure zero double forms (\"healthier\", not \"more healthier\").",
+          "Use \"better than\" for two-way comparisons and \"preferable to\" (not \"than\").",
+          "Give a clear school-focus reason (hydration, energy, staying alert) for each choice."
+        ]
+      }
+    },
+    {
+      "id": "u13-l2",
+      "unitId": "u13",
+      "orderIndex": 2,
+      "title": "Expressing Preferences & Weighing Trade-Offs",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Compare two exercise and daily-energy routines using \"prefer X to Y\", \"whereas\", \"as [adj] as\", and complete superlatives with \"the\".",
+        "whyMatters": "Weighing pros and cons clearly shows thoughtful Developing-stage reasoning instead of one-sided opinions.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ورزش اور فعال رہنے کی دو عادات کے فوائد اور فرق کو \"prefer X to Y\"، \"whereas\" اور \"the + superlative\" کے ساتھ درست انداز میں کیسے بیان کریں۔",
+        "scenario": {
+          "setting": "Morning Walk vs. Evening Sports Club Debate — Sports Field, Rawalpindi",
+          "role": "Student weighing the benefits of brisk morning walks against evening team sports",
+          "goal": "State your preference using \"prefer X to Y\", contrast both options with \"whereas\", and include an accurate superlative with \"the\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the wrong preposition after \"prefer\" and the missing article before the superlative, then reveal the clean English sentence:",
+          "slipSentence": "I prefer cycling than running, even though Saad is tallest runner in our school.",
+          "correctedSentence": "I prefer cycling to running, even though Saad is the tallest runner in our school.",
+          "why": "Always say \"prefer X to Y\" (never \"prefer X than Y\"), and always put \"the\" directly before a superlative (\"the tallest runner\")."
+        },
+        "conceptTitle": "\"Prefer X to Y\", \"Whereas\" & \"The\" + Superlatives",
+        "conceptLead": "Express clear preferences and weigh trade-offs smoothly with three high-utility comparison patterns:",
+        "urduConcept": "اپنی ترجیح بیان کرنے کے لیے \"prefer X to Y\" استعمال کریں، دو پہلوؤں کے فرق کے لیے \"whereas\" لگائیں، اور superlative (جیسے tallest، fastest) سے پہلے ہمیشہ \"the\" ضرور لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Pair \"Prefer\" With \"To\"",
+            "rule": "Write \"I prefer cycling to running\" or \"I prefer morning walks to late-night workouts\" — never \"prefer ... than\".",
+            "example": "I prefer brisk morning walks to heavy evening workouts because the air feels cooler."
+          },
+          {
+            "title": "Always Put \"The\" Before Superlatives",
+            "rule": "Say \"the tallest boy\", \"the fastest runner\", and \"the most practical routine\" — never drop \"the\".",
+            "example": "Consistency is the most effective habit for building stamina over the school term."
+          },
+          {
+            "title": "Balance Two Sides With \"Whereas\" & \"As ... As\"",
+            "rule": "Use \"whereas\" to show a crisp trade-off, and \"as energetic as\" to show equal strength.",
+            "example": "Morning walks calm the mind, whereas evening cricket builds team spirit and stamina."
+          }
+        ],
+        "badExample": "\"I prefer football than jogging. Bilal is fastest player. Morning walk is good, evening is good.\"",
+        "goodExample": "\"I prefer evening football to solo jogging because team play builds stamina, whereas morning walks keep me as calm as possible before class.\"",
+        "examples": [
+          {
+            "sentence": "I prefer cycling to running because cycling feels gentler on the knees while building stamina.",
+            "tip": "Uses \"prefer X to Y\" accurately with a clear health reason."
+          },
+          {
+            "sentence": "Saad is the tallest sprinter on our Rawalpindi team, yet Tariq is just as energetic as him.",
+            "tip": "Includes \"the\" before \"tallest\" and compares evenly with \"as energetic as\"."
+          },
+          {
+            "sentence": "Evening sports build teamwork, whereas a twenty-minute morning walk fits a tighter study schedule.",
+            "tip": "Contrasts two valid trade-offs cleanly using \"whereas\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I prefer cycling than running after school.",
+            "naturalEnglish": "I prefer cycling to running after school.",
+            "urduHint": "اردو میں \"دوڑنے کے مقابلے میں سائیکل چلانے کو ترجیح دیتا ہوں\" کے اثر سے prefer کے ساتھ than لگا دیا جاتا ہے، مگر درست انگریزی prefer X to Y ہے۔",
+            "explanation": "Use \"to\" — never \"than\" — when comparing two nouns or \"-ing\" activities after \"prefer\"."
+          },
+          {
+            "commonSlip": "He is tallest boy in our athletics squad.",
+            "naturalEnglish": "He is the tallest boy in our athletics squad.",
+            "urduHint": "انگریزی میں superlative (جیسے tallest، healthiest، most active) سے پہلے ہمیشہ definite article \"the\" لگانا لازمی ہے۔",
+            "explanation": "Superlatives refer to one unique top rank, so always place \"the\" before them (\"the tallest\", \"the best\", \"the most balanced\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Usman",
+            "line": "Do you stay active with a morning walk before school, or do you join the evening sports club in Rawalpindi?",
+            "highlight": "stay active",
+            "urduGloss": "کیا آپ اسکول سے پہلے صبح کی سیر سے متحرک رہتے ہیں، یا راولپنڈی میں شام کے اسپورٹس کلب میں شامل ہوتے ہیں؟"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Personally, I prefer morning walks to evening matches because cool air keeps me alert all day.",
+            "highlight": "prefer morning walks to evening matches",
+            "urduGloss": "ذاتی طور پر میں شام کے میچوں کے مقابلے میں صبح کی سیر کو ترجیح دیتی ہوں کیونکہ ٹھنڈی ہوا مجھے سارا دن چوکنا رکھتی ہے۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "That makes sense! Morning walks save time, whereas evening badminton builds stamina and lets us laugh with friends.",
+            "highlight": "whereas evening badminton builds stamina",
+            "urduGloss": "یہ بات سمجھ میں آتی ہے! صبح کی سیر سے وقت بچتا ہے، جبکہ شام کا بیڈمنٹن جسمانی طاقت بڑھاتا ہے اور دوستوں کے ساتھ ہنسنے کا موقع دیتا ہے۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "True — your brother is the fastest badminton player on our field, and he still balances hydration and moderation!",
+            "highlight": "the fastest badminton player",
+            "urduGloss": "سچ ہے — آپ کے بھائی ہمارے میدان میں سب سے تیز بیڈمنٹن کھلاڑی ہیں، اور وہ پھر بھی پانی کی مقدار اور اعتدال کا خیال رکھتے ہیں!"
+          },
+          {
+            "speaker": "Usman",
+            "line": "He says staying active in moderation is the best way to feel well-rested at night without exhausting yourself.",
+            "highlight": "in moderation",
+            "urduGloss": "وہ کہتے ہیں کہ اعتدال کے ساتھ متحرک رہنا خود کو تھکائے بغیر رات کو اچھی نیند لینے کا بہترین طریقہ ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "stamina",
+            "stressGuide": "STAM-i-nuh",
+            "ipa": "/ˈstæm.ɪ.nə/",
+            "tip": "Stress STAM strongly at the beginning and keep the next two syllables light."
+          },
+          {
+            "word": "hydration",
+            "stressGuide": "hy-DRAY-shun",
+            "ipa": "/haɪˈdreɪ.ʃən/",
+            "tip": "Lift stress onto DRAY in the middle syllable."
+          },
+          {
+            "word": "moderation",
+            "stressGuide": "mod-uh-RAY-shun",
+            "ipa": "/ˌmɒd.əˈreɪ.ʃən/",
+            "tip": "Place main stress on RAY right before \"shun\"."
+          }
+        ],
+        "shadowLines": [
+          "I prefer cycling to running because it builds stamina while feeling gentle in moderation.",
+          "He is the tallest sprinter in our class, whereas his partner is just as energetic as him."
+        ],
+        "speakPrompt": "Weigh the trade-offs between a brisk morning walk and an evening sports club. State which you prefer using \"prefer X to Y\", contrast both with \"whereas\", and name the single best habit for students.",
+        "speakStarter": "\"When I weigh both routines, I prefer ______ to ______. Morning exercise helps ______, whereas evening sports ______. Overall, the best habit is ______.\"",
+        "speakingFrame": [
+          "1. State preference: \"Personally, I prefer ______ to ______ because it helps me stay active.\"",
+          "2. Weigh trade-offs: \"One benefit is ______, whereas the other option builds stamina / saves time.\"",
+          "3. Top recommendation: \"In my view, the most realistic habit for students is practicing ______ in moderation.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Brisk walking is just as refreshing ______ jogging for busy students.",
+            "opts": [
+              "as",
+              "than",
+              "to"
+            ],
+            "ans": "as",
+            "category": "structure",
+            "explanation": "Equal comparisons always follow the frame \"as + adjective + as\" (\"as refreshing as\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Regular exercise in moderation ______ stamina and helps students sleep deeply.",
+            "opts": [
+              "builds",
+              "build",
+              "building"
+            ],
+            "ans": "builds",
+            "category": "tense",
+            "explanation": "Singular uncountable subject \"Regular exercise\" takes present simple \"builds\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to weigh two contrasting exercise routines:",
+            "opts": [
+              "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
+              "Morning walks fit tight schedules, because evening sports strengthen teamwork.",
+              "Morning walks fit tight schedules, so evening sports strengthen teamwork."
+            ],
+            "ans": "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
+            "category": "connector",
+            "explanation": "\"Whereas\" clearly contrasts two different strengths side by side."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence expresses a preference with the correct preposition?",
+            "opts": [
+              "I prefer cycling than running after homework.",
+              "I prefer cycling to running after homework.",
+              "I prefer cycling from running after homework."
+            ],
+            "ans": "I prefer cycling to running after homework.",
+            "category": "error_spot",
+            "explanation": "Always pair \"prefer\" with \"to\" (\"prefer cycling to running\"), never \"than\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence forms the superlative accurately?",
+            "opts": [
+              "He is tallest boy in our sports club.",
+              "He is the tallest boy in our sports club.",
+              "He is most tallest boy in our sports club."
+            ],
+            "ans": "He is the tallest boy in our sports club.",
+            "category": "error_spot",
+            "explanation": "Always include \"the\" before a superlative adjective (\"the tallest boy\")."
+          }
+        ],
+        "writingPrompt": "Write a 60–105 word comparison weighing morning walks against evening team sports for students in Rawalpindi, stating your clear preference and the single best habit for stamina.",
+        "writingPlaceholder": "Example: Staying active after homework matters for every learner. Personally, I prefer morning walks to evening matches...",
+        "writingSample": "Staying active helps students feel alert and well-rested throughout the term. When I weigh both options in Rawalpindi, I prefer brisk morning walks to late evening matches. A morning walk takes only twenty minutes and clears the mind before assembly, whereas evening cricket builds stronger stamina and teamwork. Both habits work well if practiced in moderation with proper hydration. Ultimately, choosing the most consistent twenty-minute routine is the best way to stay energetic without losing study time.",
+        "rubricKeywords": [
+          "prefer",
+          "whereas",
+          "stamina",
+          "moderation",
+          "hydration",
+          "active"
+        ],
+        "writingChecklist": [
+          "Use \"prefer X to Y\" cleanly without writing \"prefer ... than\".",
+          "Check every superlative (\"the best\", \"the most consistent\") for the required article \"the\".",
+          "Contrast two clear trade-offs smoothly using \"whereas\"."
+        ]
+      }
+    },
+    {
+      "id": "u13-l3",
+      "unitId": "u13",
+      "orderIndex": 3,
+      "title": "Role-Play: Choosing a Healthy School Canteen Menu",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Negotiate two affordable, tasty, nutritious canteen snacks during a live committee role-play while avoiding \"more cheaper\" and \"avoid to eat\".",
+        "whyMatters": "Comparing cost, taste, and nutrition calmly in group meetings helps you persuade peers with evidence instead of stubbornness.",
+        "urduIntro": "اس رول پلے سبق میں آپ اسکول ہیلتھ کمیٹی کے اجلاس میں قیمت، ذائقے اور غذائیت کا موازنہ کر کے صحت مند ناشتوں پر اتفاق کریں گے اور \"cheaper\" نیز \"avoid eating\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Student Health Committee Tasting & Menu Meeting — Canteen Pavilion, Karachi",
+          "role": "Student committee member comparing snack samples to pick two fresh items for the new term",
+          "goal": "Weigh affordability, taste, and nutrition politely, recommend cutting down on fried snacks, and agree on two balanced menu additions."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the doubled comparative and the wrong verb form after \"avoid\", then reveal the clean English sentence:",
+          "slipSentence": "Roasted chana is more cheaper than pastries, and students should avoid to eat fried food daily.",
+          "correctedSentence": "Roasted chana is cheaper than pastries, and students should avoid eating fried food daily.",
+          "why": "Use \"cheaper\" alone (drop \"more\"), and always follow \"avoid\" with an \"-ing\" verb (\"avoid eating\")."
+        },
+        "conceptTitle": "Clean \"Cheaper\" + \"Avoid + -ing\" + Polite Menu Negotiation",
+        "conceptLead": "Evaluate canteen choices respectfully by pairing single-form comparatives with \"avoid + -ing\" and practical \"cut down on\" suggestions:",
+        "urduConcept": "کمیٹی کی گفتگو میں \"cheaper\" کے ساتھ \"more\" نہ لگائیں، اور \"avoid\" کے فوراً بعد ہمیشہ \"-ing\" والا فعل (avoid eating, avoid drinking) استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Use \"Cheaper\" (Not \"More Cheaper\")",
+            "rule": "One-syllable adjectives like cheap, fresh, and quick take \"-er\" on their own: \"cheaper\", \"fresher\", \"quicker\".",
+            "example": "Fresh banana chaat is cheaper and more nutritious than creamy pastries."
+          },
+          {
+            "title": "Follow \"Avoid\" With \"-ing\"",
+            "rule": "Always write \"avoid eating\", \"avoid skipping\", and \"avoid drinking\" — never \"avoid to eat\".",
+            "example": "Students should avoid eating oily snacks every single break and cut down on fizzy drinks."
+          },
+          {
+            "title": "Balance Taste, Cost & Nutrition Politely",
+            "rule": "Acknowledge classmates' love of flavour first, then suggest a tasty, balanced compromise.",
+            "example": "I hear that students want bold flavour — spiced chickpea cups are tasty, cheaper, and preferable to chips."
+          }
+        ],
+        "badExample": "\"This snack is more cheaper. Avoid to eat samosas. Only sell plain salad.\"",
+        "goodExample": "\"Spiced chickpea bowls are cheaper and just as tasty! We should avoid eating fried snacks daily and add two fresh, nutritious choices.\"",
+        "examples": [
+          {
+            "sentence": "Seasonal fruit cups are cheaper than imported snacks and far better for hydration.",
+            "tip": "Uses single-form comparative \"cheaper than\" cleanly."
+          },
+          {
+            "sentence": "Our committee agreed that students should avoid eating greasy fast food every day.",
+            "tip": "Pairs \"avoid\" accurately with the \"-ing\" verb \"eating\"."
+          },
+          {
+            "sentence": "Cutting down on sugary drinks during break helps everyone stay alert through sixth period.",
+            "tip": "Uses \"cut down on\" and \"alert\" naturally in negotiation."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "This roasted snack is more cheaper than packaged biscuits.",
+            "naturalEnglish": "This roasted snack is cheaper than packaged biscuits.",
+            "urduHint": "چھوٹے لفظ cheap کا comparative صرف cheaper بنتا ہے؛ اس سے پہلے more لگانا دوہری غلطی ہے (زیادہ سستا = cheaper)۔",
+            "explanation": "\"Cheaper\" already means \"more cheap\"; drop \"more\" (or add \"much cheaper\" for emphasis)."
+          },
+          {
+            "commonSlip": "We should avoid to eat deep-fried food every day.",
+            "naturalEnglish": "We should avoid eating deep-fried food every day.",
+            "urduHint": "انگریزی میں فعل avoid کے بعد ہمیشہ verb + ing آتا ہے (avoid eating، avoid drinking)، کبھی \"to + verb\" نہیں آتا۔",
+            "explanation": "Always follow \"avoid\" with a gerund (\"-ing\" form): \"avoid eating\", \"avoid buying\", \"avoid skipping\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Fatima",
+            "line": "Welcome to our Karachi canteen tasting meeting, Saad! Let us weigh the options for our two new break-time snacks.",
+            "highlight": "weigh the options",
+            "urduGloss": "سعد، کراچی کینٹین کے ذائقہ جانچ اجلاس میں خوش آمدید! آئیں بریک کے دو نئے ناشتوں کے مختلف پہلوؤں کا موازنہ کریں۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "First, spiced chickpea chaat tastes great, and it is actually cheaper than packaged pastries.",
+            "highlight": "cheaper than packaged pastries",
+            "urduGloss": "پہلے تو مصالحے دار چنا چاٹ کا ذائقہ زبردست ہے، اور یہ پیکٹ والی پیسٹریوں سے سستی بھی ہے۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "That is a strong point — it is nutritious too! What should we choose alongside it so students cut down on fried items?",
+            "highlight": "cut down on fried items",
+            "urduGloss": "یہ مضبوط نکتہ ہے — یہ غذائیت سے بھرپور بھی ہے! اس کے ساتھ ہمیں کیا منتخب کرنا چاہیے تاکہ طلبہ تلی ہوئی چیزیں کم کریں؟"
+          },
+          {
+            "speaker": "Saad",
+            "line": "We should avoid eating heavy fried snacks every day, so fresh seasonal fruit cups with mint lemonade seem preferable to soda.",
+            "highlight": "avoid eating heavy fried snacks",
+            "urduGloss": "ہمیں روزانہ بھاری تلے ہوئے ناشتے کھانے سے بچنا چاہیے، اس لیے پودینے کے لیموں پانی کے ساتھ تازہ موسمی پھل سوڈا سے زیادہ بہتر لگتے ہیں۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Brilliant compromise! Both options are affordable, tasty, and keep classmates alert all afternoon.",
+            "highlight": "keep classmates alert",
+            "urduGloss": "شاندار درمیانی راستہ! دونوں چیزیں کم خرچ اور مزیدار ہیں، اور ساتھیوں کو پوری دوپہر چوکنا رکھیں گی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "nutritious",
+            "stressGuide": "nyoo-TRISH-us",
+            "ipa": "/njuːˈtrɪʃ.əs/",
+            "tip": "Stress TRISH cleanly so the word sounds clear in a group discussion."
+          },
+          {
+            "word": "preferable",
+            "stressGuide": "PREF-uh-ruh-bul",
+            "ipa": "/ˈpref.ər.ə.bəl/",
+            "tip": "Keep main stress right on the opening syllable PREF."
+          },
+          {
+            "word": "alert",
+            "stressGuide": "uh-LURT",
+            "ipa": "/əˈlɜːt/",
+            "tip": "Keep \"uh\" soft and lift stress clearly onto LURT."
+          }
+        ],
+        "shadowLines": [
+          "Spiced chickpea chaat is cheaper and far more nutritious than packaged biscuits.",
+          "Students should avoid eating fried snacks daily and cut down on sugary fizzy drinks."
+        ],
+        "speakPrompt": "Role-play a Karachi Student Health Committee meeting choosing two new canteen items. Compare price, taste, and nutrition, advise classmates what to avoid eating daily, and reach an agreement.",
+        "speakStarter": "\"When we weigh cost and nutrition, ______ is cheaper than ______. Also, students should avoid eating ______ daily, so ______ is preferable to ______.\"",
+        "speakingFrame": [
+          "1. Compare cost & nutrition: \"First, ______ is cheaper and more nutritious than ______.\"",
+          "2. Advise with avoid + -ing: \"We should avoid eating ______ every day and cut down on ______.\"",
+          "3. Propose balanced pick: \"Therefore, ______ is preferable to ______ because it keeps students alert.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Our sports coach advised everyone to cut down ______ sugary drinks during summer.",
+            "opts": [
+              "on",
+              "at",
+              "from"
+            ],
+            "ans": "on",
+            "category": "structure",
+            "explanation": "The phrasal verb is \"cut down on [something]\", meaning to reduce how much you consume."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last Tuesday our committee ______ four healthy snack samples at the canteen pavilion.",
+            "opts": [
+              "tasted",
+              "taste",
+              "tasting"
+            ],
+            "ans": "tasted",
+            "category": "tense",
+            "explanation": "\"Last Tuesday\" signals a completed past action, so use simple past \"tasted\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to conclude a canteen menu recommendation:",
+            "opts": [
+              "Therefore, fruit cups and chickpea bowls are our top two choices.",
+              "Although, fruit cups and chickpea bowls are our top two choices.",
+              "Whereas, fruit cups and chickpea bowls are our top two choices."
+            ],
+            "ans": "Therefore, fruit cups and chickpea bowls are our top two choices.",
+            "category": "connector",
+            "explanation": "\"Therefore\" logically introduces a final recommendation based on earlier reasons."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence compares snack prices accurately?",
+            "opts": [
+              "Fresh fruit chaat is more cheaper than imported pastries.",
+              "Fresh fruit chaat is cheaper than imported pastries.",
+              "Fresh fruit chaat is most cheaper than imported pastries."
+            ],
+            "ans": "Fresh fruit chaat is cheaper than imported pastries.",
+            "category": "error_spot",
+            "explanation": "Never add \"more\" before \"cheaper\" — write \"cheaper than\" or \"much cheaper than\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence uses the verb \"avoid\" correctly?",
+            "opts": [
+              "We should avoid to eat oily fried snacks daily.",
+              "We should avoid eating oily fried snacks daily.",
+              "We should avoid eat oily fried snacks daily."
+            ],
+            "ans": "We should avoid eating oily fried snacks daily.",
+            "category": "error_spot",
+            "explanation": "Always follow \"avoid\" with the \"-ing\" verb form (\"avoid eating\")."
+          }
+        ],
+        "writingPrompt": "Write a 60–105 word canteen-committee summary recommending two affordable, nutritious snacks for your school, explaining why students should cut down on fried items and avoid eating sugary snacks daily.",
+        "writingPlaceholder": "Example: During our Karachi health committee meeting, we weighed the options for affordable, nutritious break-time snacks...",
+        "writingSample": "During our Karachi health committee meeting, we weighed the options for affordable, tasty canteen snacks. First, spiced chickpea chaat is much cheaper and far more nutritious than packaged biscuits. Second, fresh seasonal fruit paired with cool mint lemonade is preferable to fizzy soda because proper hydration keeps learners alert through afternoon classes. While occasional treats are fine in moderation, students should avoid eating greasy fried snacks every day and cut down on excess sugar. Therefore, we recommend adding both balanced options this Monday.",
+        "rubricKeywords": [
+          "cheaper",
+          "nutritious",
+          "avoid",
+          "preferable",
+          "alert",
+          "moderation"
+        ],
+        "writingChecklist": [
+          "Check every price/quality comparison for clean single forms (\"cheaper\", \"healthier\").",
+          "Verify \"avoid\" is followed by \"-ing\" (\"avoid eating\", \"avoid buying\").",
+          "Give balanced, realistic reasons covering cost, taste, and classroom alertness."
+        ]
+      }
+    },
+    {
+      "id": "u13-l4",
+      "unitId": "u13",
+      "orderIndex": 4,
+      "title": "Writing a Practical Comparison Paragraph on Study & Health",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Draft and present a crisp comparison paragraph for exam-week wellness using \"fewer\" for countable nouns, clean \"-ier\" comparatives (\"easier\"), and clear recommendation structure.",
+        "whyMatters": "Distinguishing \"fewer\" from \"less\" and structuring comparison paragraphs cleanly lifts both your writing accuracy and spoken clarity.",
+        "urduIntro": "اس سبق میں آپ امتحانات کے دوران نیند، پانی اور مطالعے کی عادات پر ایک متوازن موازنہ پیراگراف لکھیں گے اور گنی جانے والی چیزوں کے لیے \"fewer students\" نیز \"easier\" کا درست استعمال سیکھیں گے۔",
+        "scenario": {
+          "setting": "Healthy Exam-Week Habits Bulletin — Student Noticeboard, Sialkot",
+          "role": "Student wellness writer comparing late-night cramming against early sleep and steady hydration",
+          "goal": "Write and speak a 3-part comparison paragraph (Two Choices -> Contrasted Evidence -> Recommendation) with zero \"less students\" or \"more easy\" slips."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the countable-noun slip and doubled comparative, then reveal the clean English sentence:",
+          "slipSentence": "During exam week, less students drink enough water, even though sleeping early makes revision more easy.",
+          "correctedSentence": "During exam week, fewer students drink enough water, even though sleeping early makes revision easier.",
+          "why": "Use \"fewer\" before plural countable nouns (\"fewer students\"), and change \"easy\" to \"easier\" (never \"more easy\")."
+        },
+        "conceptTitle": "\"Fewer\" vs. \"Less\" + Clean \"-ier\" Comparatives",
+        "conceptLead": "Structure your exam-week comparison cleanly (Choices -> Contrast -> Recommendation), using \"fewer\" for items you can count and \"-ier\" for \"-y\" adjectives:",
+        "urduConcept": "گنی جانے والی چیزوں (students, hours, mistakes) کے لیے \"fewer\" اور نہ گنی جانے والی چیزوں (water, stress, sugar) کے لیے \"less\" استعمال کریں؛ اور \"more easy\" نہیں بلکہ \"easier\" لکھیں۔",
+        "keyRules": [
+          {
+            "title": "Use \"Fewer\" for Countable Plurals, \"Less\" for Uncountables",
+            "rule": "Say \"fewer students\", \"fewer headaches\", and \"fewer errors\", while saying \"less water\", \"less sugar\", and \"less stress\".",
+            "example": "Well-rested learners make fewer mistakes and feel less stress during morning quizzes."
+          },
+          {
+            "title": "Change \"-y\" to \"-ier\" (Drop \"More\")",
+            "rule": "Short adjectives ending in \"-y\" form comparatives directly: easy -> easier, healthy -> healthier, steady -> steadier.",
+            "example": "Reviewing notes for thirty minutes each evening is far easier than cramming at midnight."
+          },
+          {
+            "title": "Follow the 3-Part Comparison Frame",
+            "rule": "Open by naming two habits, contrast their impact on hydration/sleep/stamina, and close with one clear takeaway.",
+            "example": "Comparing early sleep with midnight cramming shows why well-rested students stay sharper."
+          }
+        ],
+        "badExample": "\"Less students sleep early. Studying with sleep is more easy and gives less errors.\"",
+        "goodExample": "\"Fewer students sleep eight hours during exam week, yet being well-rested makes recall easier and leads to fewer errors.\"",
+        "examples": [
+          {
+            "sentence": "When a campus provides shaded water stations, fewer students forget daily hydration.",
+            "tip": "Pairs \"fewer\" accurately with plural countable \"students\"."
+          },
+          {
+            "sentence": "Packing your study desk early makes waking up refreshed much easier.",
+            "tip": "Uses \"easier\" cleanly without \"more\"."
+          },
+          {
+            "sentence": "Well-rested classmates show stronger stamina and experience less fatigue during long essays.",
+            "tip": "Contrasts countable vs. uncountable nouns cleanly (\"less fatigue\")."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Less students drink enough water during busy exam weeks.",
+            "naturalEnglish": "Fewer students drink enough water during busy exam weeks.",
+            "urduHint": "چونکہ طلبہ (students) گنے جا سکتے ہیں، اس لیے ان کے ساتھ less نہیں بلکہ fewer students استعمال ہوتا ہے؛ less صرف پانی یا وقت جیسی غیر شمار اشیا کے لیے ہے۔",
+            "explanation": "Use \"fewer\" with plural countable nouns (\"fewer students\", \"fewer mistakes\") and \"less\" with uncountable nouns (\"less water\", \"less sleep\")."
+          },
+          {
+            "commonSlip": "Sleeping early makes morning revision more easy.",
+            "naturalEnglish": "Sleeping early makes morning revision easier.",
+            "urduHint": "لفظ easy کا comparative \"easier\" بنتا ہے (y کی جگہ ier)؛ اس کے ساتھ more easy بولنا غلط ہے۔",
+            "explanation": "Two-syllable adjectives ending in \"-y\" take \"-ier\" (\"easier\", \"healthier\", \"happier\"), never \"more easy\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mariam",
+            "line": "Our exam-week wellness bulletin for the Sialkot noticeboard is almost ready, Bilal! What surprised you most in our survey?",
+            "highlight": "wellness bulletin",
+            "urduGloss": "بلال، سیالکوٹ کے نوٹس بورڈ کے لیے ہمارا امتحانی ہفتے کا صحت بلیٹن تقریباً تیار ہے! ہمارے سروے میں کس بات نے آپ کو سب سے زیادہ حیران کیا؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Fewer students drink enough water during exam week than on normal days, even though hydration keeps the brain alert!",
+            "highlight": "Fewer students drink enough water",
+            "urduGloss": "امتحانی ہفتے میں عام دنوں کے مقابلے میں کم طلبہ کافی پانی پیتے ہیں، حالانکہ پانی کی مناسب مقدار دماغ کو چوکنا رکھتی ہے!"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "And look at sleep: cramming past midnight causes more headaches, whereas sleeping by ten makes morning revision much easier.",
+            "highlight": "makes morning revision much easier",
+            "urduGloss": "اور نیند دیکھیں: آدھی رات کے بعد رٹا لگانے سے سر درد بڑھتا ہے، جبکہ دس بجے تک سو جانا صبح کی دہرائی کو بہت آسان بنا دیتا ہے۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Exactly! Well-rested learners feel less stress, build steadier stamina, and make fewer careless mistakes on tests.",
+            "highlight": "fewer careless mistakes",
+            "urduGloss": "بالکل! اچھی نیند لینے والے طلبہ کم ذہنی دباؤ محسوس کرتے ہیں، بہتر برداشت رکھتے ہیں اور ٹیسٹ میں کم لاپرواہ غلطیاں کرتے ہیں۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "Let us close the bulletin with one clear tip: keep a water bottle beside your desk and protect a balanced eight-hour sleep routine!",
+            "highlight": "balanced eight-hour sleep routine",
+            "urduGloss": "آئیں بلیٹن کو ایک واضح مشورے پر ختم کریں: اپنی میز کے پاس پانی کی بوتل رکھیں اور آٹھ گھنٹے کی متوازن نیند کا معمول برقرار رکھیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "hydration",
+            "stressGuide": "hy-DRAY-shun",
+            "ipa": "/haɪˈdreɪ.ʃən/",
+            "tip": "Stress DRAY cleanly in the centre of the word."
+          },
+          {
+            "word": "balanced",
+            "stressGuide": "BAL-unst",
+            "ipa": "/ˈbæl.ənst/",
+            "tip": "Put crisp stress on BAL and pronounce the ending neatly as \"unst\"."
+          },
+          {
+            "word": "stamina",
+            "stressGuide": "STAM-i-nuh",
+            "ipa": "/ˈstæm.ɪ.nə/",
+            "tip": "Emphasize STAM clearly at the start."
+          }
+        ],
+        "shadowLines": [
+          "During exam week, fewer students maintain good hydration even though drinking water makes focusing easier.",
+          "Well-rested learners experience less stress, stronger stamina, and fewer careless errors."
+        ],
+        "speakPrompt": "Present a short spoken bulletin comparing late-night exam cramming with early sleep and steady hydration. Use \"fewer\" for countable nouns, \"easier\", and a clear final recommendation.",
+        "speakStarter": "\"During exam weeks, fewer students ______ than they should. Comparing late-night cramming with eight hours of sleep shows that being well-rested makes focusing easier because ______.\"",
+        "speakingFrame": [
+          "1. Name the two habits: \"Many classmates choose late-night cramming, whereas a balanced sleep routine protects ______.\"",
+          "2. Contrast with fewer / easier: \"When we sleep well and protect hydration, we make fewer ______ and find revision easier.\"",
+          "3. Clear takeaway: \"Therefore, I recommend keeping ______ beside your desk so you stay well-rested and alert.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Drinking water steadily leads to ______ stress and sharper classroom focus.",
+            "opts": [
+              "less",
+              "fewer",
+              "many"
+            ],
+            "ans": "less",
+            "category": "structure",
+            "explanation": "\"Stress\" is uncountable, so pair it with \"less\" (\"less stress\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Well-rested learners ______ new vocabulary faster than exhausted classmates.",
+            "opts": [
+              "remember",
+              "remembers",
+              "remembering"
+            ],
+            "ans": "remember",
+            "category": "tense",
+            "explanation": "Plural subject \"Well-rested learners\" takes the base present-simple verb \"remember\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to highlight the contrast in a comparison paragraph:",
+            "opts": [
+              "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
+              "Late cramming leaves eyes tired, because sleeping by ten refreshes memory.",
+              "Late cramming leaves eyes tired, so sleeping by ten refreshes memory."
+            ],
+            "ans": "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
+            "category": "connector",
+            "explanation": "\"Whereas\" neatly sets two opposing habits side by side."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses \"fewer\" accurately with a countable plural noun?",
+            "opts": [
+              "Less students carry reusable water bottles in winter.",
+              "Fewer students carry reusable water bottles in winter.",
+              "Little students carry reusable water bottles in winter."
+            ],
+            "ans": "Fewer students carry reusable water bottles in winter.",
+            "category": "error_spot",
+            "explanation": "Use \"fewer\" — never \"less\" — before plural countable nouns like \"students\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence forms the comparative of \"easy\" cleanly?",
+            "opts": [
+              "Sleeping early makes morning math revision more easy.",
+              "Sleeping early makes morning math revision easier.",
+              "Sleeping early makes morning math revision most easy."
+            ],
+            "ans": "Sleeping early makes morning math revision easier.",
+            "category": "error_spot",
+            "explanation": "Change \"easy\" directly to \"easier\" without adding \"more\"."
+          }
+        ],
+        "writingPrompt": "Write a structured 65–110 word exam-week wellness bulletin comparing late-night cramming with an early-sleep, steady-hydration habit, and recommend the healthier routine.",
+        "writingPlaceholder": "Example: During exam week in Sialkot, fewer students protect their sleep and hydration than on ordinary school days...",
+        "writingSample": "During exam week in Sialkot, fewer students protect their sleep and daily hydration than during ordinary weeks. Some classmates believe midnight cramming covers more chapters, whereas resting for eight hours actually builds stronger mental stamina. Being well-rested makes recalling formulas far easier and leads to fewer careless mistakes during morning quizzes. Drinking plain water steadily also brings less fatigue and keeps your mind alert without sugary drinks. Therefore, a balanced evening schedule is clearly preferable to staying up late.",
+        "rubricKeywords": [
+          "fewer",
+          "easier",
+          "hydration",
+          "stamina",
+          "balanced",
+          "well-rested"
+        ],
+        "writingChecklist": [
+          "Verify \"fewer\" before countable plurals (fewer students, fewer mistakes) and \"less\" before uncountables (less fatigue).",
+          "Check every \"-y\" comparative (easier, healthier, steadier) with zero \"more\" before it.",
+          "Include all three paragraph parts: two choices, contrasted reasons, and a clear recommendation."
+        ]
+      }
+    },
+    {
+      "id": "u13-l5",
+      "unitId": "u13",
+      "orderIndex": 5,
+      "title": "Unit 8 Comparisons & Healthy Habits Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Deliver a confident 2-minute spoken comparison weighing two student health habits and recommending the most practical routine with clean comparatives and superlatives.",
+        "whyMatters": "Comparing choices logically and recommending balanced habits prepares you to explain complex decisions fluently across the Developing stage.",
+        "urduIntro": "اس چیک پوائنٹ سبق میں آپ طلبہ کی صحت کی دو عادات کا دو منٹ کا متوازن موازنہ پیش کریں گے اور \"the easiest habit\" نیز \"Compared to last term\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "School Wellness Awareness Showcase — Assembly Courtyard, Multan",
+          "role": "Student wellness ambassador giving a 2-minute comparison talk recommending one realistic healthy habit",
+          "goal": "Weigh two everyday habits clearly using Unit 8 vocabulary while avoiding \"the most easiest\" and \"compared than\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the doubled superlative and wrong preposition after \"compared\", then reveal the polished English sentence:",
+          "slipSentence": "Compared than last term, carrying a water bottle is the most easiest habit for Multan summers.",
+          "correctedSentence": "Compared to last term, carrying a water bottle is the easiest habit for Multan summers.",
+          "why": "Say \"Compared to\" (or \"Compared with\", never \"Compared than\"), and use \"the easiest\" without adding \"most\"."
+        },
+        "conceptTitle": "Checkpoint Polish: Clean Superlatives & \"Compared To\"",
+        "conceptLead": "Before delivering your 2-minute wellness comparison, master two final high-value checks alongside your balanced Unit 8 vocabulary:",
+        "urduConcept": "چیک پوائنٹ تقریر سے پہلے دو اہم اصول پکے کر لیں: \"easiest\" سے پہلے \"most\" کبھی نہ لگائیں، اور \"Compared\" کے ساتھ \"than\" نہیں بلکہ \"to\" یا \"with\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Never Double \"Most\" + \"-est\"",
+            "rule": "Say \"the easiest habit\", \"the healthiest snack\", and \"the most balanced routine\" — never \"the most easiest\".",
+            "example": "Carrying a refillable water bottle is the easiest way to protect hydration in Multan."
+          },
+          {
+            "title": "Pair \"Compared\" With \"To\" or \"With\"",
+            "rule": "Open reflections cleanly with \"Compared to last term...\" or \"Compared with fizzy drinks...\" — never \"Compared than\".",
+            "example": "Compared to last term, I feel far more alert because I sleep thirty minutes earlier."
+          },
+          {
+            "title": "Structure Your 2-Minute Recommendation",
+            "rule": "Weigh two realistic habits, cite one personal improvement, and recommend the most feasible choice in moderation.",
+            "example": "I prefer drinking lemon water to buying soda, and cutting down on late screens keeps me well-rested."
+          }
+        ],
+        "badExample": "\"Compared than last year, I avoid to drink soda. Fruit is more healthier and water is the most easiest habit.\"",
+        "goodExample": "\"Compared to last year, I avoid drinking soda. Fresh fruit is healthier than chips, and carrying water is the easiest daily habit.\"",
+        "examples": [
+          {
+            "sentence": "Compared to last term, I sleep earlier and make fewer mistakes during morning science labs.",
+            "tip": "Combines \"Compared to\" with accurate \"fewer\"."
+          },
+          {
+            "sentence": "Stretching for ten minutes is the easiest habit for staying active in moderation.",
+            "tip": "Clean single-form superlative \"the easiest\"."
+          },
+          {
+            "sentence": "Nutritious meals and steady hydration are clearly preferable to skipping breakfast before school.",
+            "tip": "Polished Unit 8 vocabulary in a clear closing claim."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Carrying a water bottle is the most easiest habit to start.",
+            "naturalEnglish": "Carrying a water bottle is the easiest habit to start.",
+            "urduHint": "لفظ easiest خود superlative ہے (سب سے آسان)؛ اس سے پہلے most لگانا غلط ہے، صرف the easiest کہیں۔",
+            "explanation": "Never combine \"most\" with an \"-est\" superlative — use \"the easiest\", \"the healthiest\", \"the quickest\"."
+          },
+          {
+            "commonSlip": "Compared than last term, I feel much more alert in class.",
+            "naturalEnglish": "Compared to last term, I feel much more alert in class.",
+            "urduHint": "انگریزی میں Compared کے بعد than نہیں بلکہ ہمیشہ to یا with استعمال ہوتا ہے (Compared to last term)۔",
+            "explanation": "Always pair \"compared\" with \"to\" or \"with\" — save \"than\" for direct comparatives like \"better than\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Teacher Hina",
+            "line": "Welcome to our Multan Wellness Awareness Showcase, Tariq! Which two daily habits did you compare for your talk?",
+            "highlight": "Multan Wellness Awareness Showcase",
+            "urduGloss": "طارق، ہمارے ملتان ویلنیس آگاہی شوکیس میں خوش آمدید! آپ نے اپنی تقریر کے لیے کون سی دو روزمرہ عادات کا موازنہ کیا؟"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "I weighed drinking plain water against buying sugary drinks, and also compared early sleep with late screen time.",
+            "highlight": "weighed drinking plain water against",
+            "urduGloss": "میں نے سادہ پانی پینے کا میٹھے مشروبات خریدنے سے موازنہ کیا، اور جلدی سونے کا دیر تک اسکرین دیکھنے سے موازنہ کیا۔"
+          },
+          {
+            "speaker": "Teacher Hina",
+            "line": "What personal difference have you noticed compared to last term?",
+            "highlight": "compared to last term",
+            "urduGloss": "پچھلے ٹرم کے مقابلے میں آپ نے اپنے اندر کیا ذاتی فرق محسوس کیا؟"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Compared to last term, I feel much more alert and well-rested! Carrying a bottle is the easiest habit for summer hydration.",
+            "highlight": "the easiest habit",
+            "urduGloss": "پچھلے ٹرم کے مقابلے میں میں خود کو کہیں زیادہ چوکنا اور تازہ دم محسوس کرتا ہوں! گرمیوں میں پانی کی مقدار برقرار رکھنے کے لیے بوتل ساتھ رکھنا سب سے آسان عادت ہے۔"
+          },
+          {
+            "speaker": "Teacher Hina",
+            "line": "Excellent reasoning, Tariq — your comparisons are balanced, persuasive, and show why moderation beats extremes!",
+            "highlight": "moderation beats extremes",
+            "urduGloss": "بہترین استدلال طارق — آپ کا موازنہ متوازن اور مؤثر ہے، اور دکھاتا ہے کہ اعتدال انتہا پسندی سے بہتر ہے!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "nutritious",
+            "stressGuide": "nyoo-TRISH-us",
+            "ipa": "/njuːˈtrɪʃ.əs/",
+            "tip": "Stress TRISH cleanly without rushing the ending."
+          },
+          {
+            "word": "moderation",
+            "stressGuide": "mod-uh-RAY-shun",
+            "ipa": "/ˌmɒd.əˈreɪ.ʃən/",
+            "tip": "Lift your voice onto RAY right before the final syllable."
+          },
+          {
+            "word": "preferable",
+            "stressGuide": "PREF-uh-ruh-bul",
+            "ipa": "/ˈpref.ər.ə.bəl/",
+            "tip": "Keep strong stress on PREF at the opening."
+          }
+        ],
+        "shadowLines": [
+          "Compared to last term, I sleep earlier and find it far easier to stay alert in morning classes.",
+          "Carrying a refillable water bottle is the easiest habit for steady hydration in moderation."
+        ],
+        "speakPrompt": "Deliver a 2-minute Wellness Showcase talk weighing two everyday student habits (snacks, hydration, sleep, or exercise), sharing one change you made compared to last term, and recommending the easiest balanced habit to start.",
+        "speakStarter": "\"Compared to last term, I have worked on a healthier routine. When I weigh ______ against ______, I prefer ______ to ______ because ______. Overall, the easiest habit is ______.\"",
+        "speakingFrame": [
+          "1. Personal contrast: \"Compared to last term, I now avoid ______ and feel much more ______.\"",
+          "2. Weigh two habits: \"I prefer ______ to ______; one is cheaper/healthier, whereas the other ______.\"",
+          "3. Top recommendation: \"In my view, the easiest and most nutritious habit for students is practicing ______ in moderation.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly combines \"prefer\" and \"avoid\"?",
+            "opts": [
+              "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
+              "I prefer fresh fruit than chips, and I avoid to eat fried food daily.",
+              "I prefer fresh fruit to chips, and I avoid to eat fried food daily."
+            ],
+            "ans": "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
+            "category": "structure",
+            "explanation": "Use \"prefer X to Y\" and \"avoid + -ing\" (\"avoid eating\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Good hydration ______ students stay alert during hot May afternoons in Multan.",
+            "opts": [
+              "helps",
+              "help",
+              "helping"
+            ],
+            "ans": "helps",
+            "category": "tense",
+            "explanation": "Uncountable singular subject \"Good hydration\" takes present simple \"helps\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the cleanest comparison between two countable groups:",
+            "opts": [
+              "Fewer students felt tired after switching to a balanced breakfast.",
+              "Less students felt tired after switching to a balanced breakfast.",
+              "Little students felt tired after switching to a balanced breakfast."
+            ],
+            "ans": "Fewer students felt tired after switching to a balanced breakfast.",
+            "category": "connector",
+            "explanation": "Pair plural countable noun \"students\" with \"Fewer\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence forms the superlative accurately?",
+            "opts": [
+              "Drinking water regularly is the most easiest healthy habit.",
+              "Drinking water regularly is the easiest healthy habit.",
+              "Drinking water regularly is easiest healthy habit."
+            ],
+            "ans": "Drinking water regularly is the easiest healthy habit.",
+            "category": "error_spot",
+            "explanation": "Use \"the easiest\" with \"the\" and without adding \"most\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which opening comparison uses the right preposition after \"Compared\"?",
+            "opts": [
+              "Compared than last term, I sleep much earlier now.",
+              "Compared to last term, I sleep much earlier now.",
+              "Compared from last term, I sleep much earlier now."
+            ],
+            "ans": "Compared to last term, I sleep much earlier now.",
+            "category": "error_spot",
+            "explanation": "Always pair \"Compared\" with \"to\" or \"with\", never \"than\"."
+          }
+        ],
+        "writingPrompt": "Write a polished 65–115 word Wellness Showcase reflection comparing your habits today with last term, weighing two healthy choices, and recommending the easiest balanced habit for classmates.",
+        "writingPlaceholder": "Example: Compared to last term, I feel much more alert and well-rested during school in Multan. I prefer drinking lemon water to...",
+        "writingSample": "Compared to last term, I feel far more alert and well-rested during school in Multan. Earlier I bought sugary drinks during break, whereas now I prefer cool water to fizzy soda and cut down on packaged snacks. Nutritious home-cooked meals are cheaper and much healthier than oily fast food, and I avoid eating heavy fried snacks every day. Practicing screen moderation before bed also builds stronger morning stamina and leads to fewer careless test mistakes. Overall, carrying a refillable water bottle is the easiest habit any student can start today.",
+        "rubricKeywords": [
+          "compared",
+          "prefer",
+          "nutritious",
+          "moderation",
+          "easiest",
+          "hydration"
+        ],
+        "writingChecklist": [
+          "Check \"Compared to\" (never \"Compared than\") and \"the easiest\" (never \"the most easiest\").",
+          "Verify \"prefer X to Y\", \"avoid + -ing\", and \"fewer\" before plural countable nouns.",
+          "Recommend one clear, practical habit supported by balanced health reasons."
+        ]
+      }
+    }
+  ]
+}

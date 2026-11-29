@@ -1,0 +1,1166 @@
+{
+  "id": "u14",
+  "orderIndex": 9,
+  "stage": "developing",
+  "title": "Explaining How Things Work (Science & Everyday Tech)",
+  "focusSkills": "Speaking, Process Explanations & Precision",
+  "summary": "Break down solar panels, water filters, and everyday digital devices into clear step-by-step explanations anyone can follow.",
+  "whyItMatters": "Explaining technical processes in plain English is essential for science exhibitions, lab vivas, and modern teamwork.",
+  "speakingTargetMin": 36,
+  "objectives": [
+    "Explain a multi-step scientific or everyday tech process using sequence signposts and present simple.",
+    "Connect causes and results clearly using \"so that\", \"which allows\", and \"as a result\".",
+    "Present a crisp 2-minute demonstration of how a useful device works."
+  ],
+  "vocab": [
+    {
+      "word": "mechanism",
+      "ipa": "/ˈmek.ə.nɪ.zəm/",
+      "urdu": "طریقۂ کار / پرزہ کاری",
+      "ex": "The teacher opened the clock to show how the simple gear mechanism turns."
+    },
+    {
+      "word": "convert",
+      "ipa": "/kənˈvɜːt/",
+      "urdu": "تبدیل کرنا",
+      "ex": "Rooftop solar panels convert sunlight into usable electricity for our computer lab."
+    },
+    {
+      "word": "filter",
+      "ipa": "/ˈfɪl.tər/",
+      "urdu": "چھاننا / فلٹر",
+      "ex": "Layers of sand and charcoal filter dust and impurities out of muddy water."
+    },
+    {
+      "word": "sensor",
+      "ipa": "/ˈsen.sər/",
+      "urdu": "حساس آلہ",
+      "ex": "A soil moisture sensor alerts the garden club when plants need watering."
+    },
+    {
+      "word": "efficient",
+      "ipa": "/ɪˈfɪʃ.ənt/",
+      "urdu": "مؤثر / کم خرچ اور کارآمد",
+      "ex": "LED bulbs are more efficient because they produce bright light with less heat."
+    },
+    {
+      "word": "circuit",
+      "ipa": "/ˈsɜː.kɪt/",
+      "urdu": "برقی دور",
+      "ex": "The buzzer sounds only when the copper wire completes the circuit."
+    },
+    {
+      "word": "component",
+      "ipa": "/kəmˈpəʊ.nənt/",
+      "urdu": "جزو / پرزہ",
+      "ex": "Label each component clearly before demonstrating your science model."
+    },
+    {
+      "word": "battery-powered",
+      "ipa": "/ˈbæt.ər.iˌpaʊ.əd/",
+      "urdu": "بیٹری سے چلنے والا",
+      "ex": "Our group designed a battery-powered study lamp for load-shedding hours."
+    },
+    {
+      "word": "step by step",
+      "ipa": "/step baɪ step/",
+      "urdu": "مرحلہ وار",
+      "ex": "Walk the judges step by step through how the rainwater collector works."
+    },
+    {
+      "word": "keep track of",
+      "ipa": "/kiːp træk ɒv/",
+      "urdu": "نگرانی / حساب رکھنا",
+      "ex": "A simple spreadsheet helps lab monitors keep track of voltage readings."
+    },
+    {
+      "word": "store energy",
+      "ipa": "/stɔːr ˈen.ə.dʒi/",
+      "urdu": "توانائی محفوظ کرنا",
+      "ex": "Rechargeable cells store energy during sunny afternoons for evening classes."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u14-l1",
+      "unitId": "u14",
+      "orderIndex": 1,
+      "title": "Explaining a Simple Process From Start to Finish",
+      "lessonType": "standard",
+      "totalMin": 13,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Walk listeners step by step through how a rooftop solar fan circuit works using present-simple scientific verbs and clear sequence markers.",
+        "whyMatters": "Explaining everyday science in crisp, logical steps builds confidence for lab demonstrations, oral vivas, and team presentations.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ سولر فین سرکٹ جیسے سائنسی عمل کو مرحلہ وار سادہ حال (present simple) اور \"runs on solar power\" جیسے درست انگریزی جملوں کے ساتھ کیسے سمجھایا جائے۔",
+        "scenario": {
+          "setting": "Demonstrating a Rooftop Solar Fan Circuit — Physics Lab, Islamabad",
+          "role": "Student presenter explaining a working solar-powered fan model to classmates",
+          "goal": "Describe the solar circuit step by step using present simple for general facts and natural phrasing (\"runs on solar power\")."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the wrong tense for a scientific fact and the awkward power-source phrasing, then reveal the clean English sentence:",
+          "slipSentence": "Our rooftop panel is converting sunlight every day, and this lab fan is working by solar power.",
+          "correctedSentence": "Our rooftop panel converts sunlight every day, and this lab fan runs on solar power.",
+          "why": "Use present simple (\"converts\", \"runs\") for how machines always work, and say \"runs on solar power\" (not \"is working by solar power\")."
+        },
+        "conceptTitle": "Present Simple + Step-by-Step Signposts for Processes",
+        "conceptLead": "Always explain scientific processes and devices in present simple, moving listeners smoothly from input to output with \"First\", \"Next\", \"Once\", and \"Finally\":",
+        "urduConcept": "سائنسی اصول اور مشینوں کا طریقہ کار ہمیشہ سادہ حال (converts, flows, runs on) میں بیان کریں، اور ہر مرحلے کو First، Next اور Once سے جوڑیں۔",
+        "keyRules": [
+          {
+            "title": "Use Present Simple for Scientific Truths",
+            "rule": "Describe how devices always operate with present simple (\"Sunlight hits the panel\", \"The cell converts light\") — avoid \"is converting\" for general facts.",
+            "example": "First, bright sunlight strikes the solar panel and converts light into electric current."
+          },
+          {
+            "title": "Say \"Runs On\" for Power Sources",
+            "rule": "Write \"runs on solar power\", \"runs on rechargeable batteries\", or \"works with solar power\" — never \"works by solar power\".",
+            "example": "This efficient study fan runs on solar power during sunny Islamabad afternoons."
+          },
+          {
+            "title": "Guide Listeners Step by Step",
+            "rule": "Signpost every stage with \"First\", \"Next\", \"Once the current reaches...\", and \"Finally\" so nobody gets lost.",
+            "example": "Next, copper wires carry the current into the circuit; once it reaches the motor, the blades spin smoothly."
+          }
+        ],
+        "badExample": "\"Panel is taking sun. Wire is bringing power. Fan is working by solar and spinning.\"",
+        "goodExample": "\"First, the solar panel converts sunlight into electricity. Next, the circuit sends current to a rechargeable cell that stores energy, so the fan runs on solar power smoothly.\"",
+        "examples": [
+          {
+            "sentence": "First, the solar panel converts sunlight into clean electrical energy across the rooftop.",
+            "tip": "Clean present simple (\"converts\") for a repeatable scientific fact."
+          },
+          {
+            "sentence": "Once the current completes the circuit, our efficient desk fan runs on solar power quietly.",
+            "tip": "Uses \"Once\" + \"runs on solar power\" naturally."
+          },
+          {
+            "sentence": "Finally, rechargeable cells store energy during midday so the lamp stays battery-powered after sunset.",
+            "tip": "Weaves Unit 9 vocabulary smoothly into the closing step."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "The solar panel is converting sunlight into electricity every day.",
+            "naturalEnglish": "The solar panel converts sunlight into electricity every day.",
+            "urduHint": "سائنسی حقیقت یا مشین کے مستقل کام کے لیے is converting نہیں بلکہ سادہ حال converts استعمال کیا جاتا ہے۔",
+            "explanation": "General scientific processes always use present simple (\"converts\", \"flows\", \"powers\"), not present continuous."
+          },
+          {
+            "commonSlip": "This efficient lab fan is working by solar power.",
+            "naturalEnglish": "This efficient lab fan runs on solar power.",
+            "urduHint": "اردو میں \"سولر پر چلنا\" کے ترجمے میں working by solar بول دیا جاتا ہے، مگر درست انگریزی runs on solar power (یا works with solar power) ہے۔",
+            "explanation": "Use \"runs on [power source]\" to describe what powers a fan, lamp, vehicle, or motor."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Ayesha",
+            "line": "Your solar fan model looks super neat, Saad! Can you walk me step by step through how it works?",
+            "highlight": "step by step",
+            "urduGloss": "سعد، آپ کا سولر فین ماڈل بہت صاف ستھرا لگ رہا ہے! کیا آپ مرحلہ وار سمجھا سکتے ہیں کہ یہ کیسے کام کرتا ہے؟"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Sure! First, this small rooftop panel converts sunlight into direct electric current whenever we place it outside our Islamabad physics lab.",
+            "highlight": "converts sunlight",
+            "urduGloss": "ضرور! پہلے یہ چھوٹا روف ٹاپ پینل جب بھی ہم اسے اسلام آباد کی فزکس لیب کے باہر رکھتے ہیں، دھوپ کو براہِ راست برقی رو میں تبدیل کرتا ہے۔"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "Got it — and where does the current travel next inside the circuit?",
+            "highlight": "inside the circuit",
+            "urduGloss": "سمجھ آ گئی — اور برقی رو سرکٹ کے اندر اگلے مرحلے میں کہاں جاتی ہے؟"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Next, copper wires carry the electricity to a rechargeable cell that helps store energy for cloudy hours.",
+            "highlight": "store energy",
+            "urduGloss": "اس کے بعد تانبے کے تار بجلی کو ایک ری چارج ایبل سیل تک لے جاتے ہیں جو بادلوں والے وقت کے لیے توانائی محفوظ کرتا ہے۔"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "Once you flip the switch, the efficient fan runs on solar power smoothly without wasting heat!",
+            "highlight": "runs on solar power",
+            "urduGloss": "جیسے ہی آپ سوئچ آن کرتے ہیں، یہ مؤثر پنکھا گرمی ضائع کیے بغیر سولر پاور پر روانی سے چلتا ہے!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "convert",
+            "stressGuide": "kun-VURT",
+            "ipa": "/kənˈvɜːt/",
+            "tip": "Keep \"kun\" light and place clear stress on VURT for the verb."
+          },
+          {
+            "word": "circuit",
+            "stressGuide": "SUR-kit",
+            "ipa": "/ˈsɜː.kɪt/",
+            "tip": "Two crisp syllables: SUR-kit — do not pronounce \"cuit\" like \"cute\"."
+          },
+          {
+            "word": "efficient",
+            "stressGuide": "i-FISH-unt",
+            "ipa": "/ɪˈfɪʃ.ənt/",
+            "tip": "Stress FISH clearly in the middle and relax the ending."
+          }
+        ],
+        "shadowLines": [
+          "First, the solar panel converts bright sunlight into steady electrical energy for our circuit.",
+          "Once we close the switch, this efficient fan runs on solar power without wasting electricity."
+        ],
+        "speakPrompt": "Explain step by step how a solar fan or battery-powered study lamp works from start to finish using present simple and sequence signposts.",
+        "speakStarter": "\"Let me explain step by step how this ______ works. First, it converts ______. Next, the circuit ______, so the device runs on ______.\"",
+        "speakingFrame": [
+          "1. Step 1 (Input): \"First, the solar panel (or battery) converts ______ into ______.\"",
+          "2. Step 2 (Path): \"Next, the wires complete the circuit and store energy inside ______.\"",
+          "3. Step 3 (Output): \"Once the switch turns on, the efficient device runs on ______ smoothly.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Rechargeable cells ______ energy during sunny afternoons for evening classes.",
+            "opts": [
+              "store",
+              "stores",
+              "storing"
+            ],
+            "ans": "store",
+            "category": "tense",
+            "explanation": "Plural subject \"Rechargeable cells\" takes base present-simple verb \"store\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which word describes a device that delivers strong output while wasting very little energy?",
+            "opts": [
+              "efficient",
+              "memorable",
+              "opposite"
+            ],
+            "ans": "efficient",
+            "category": "structure",
+            "explanation": "\"Efficient\" means working well with minimal wasted energy, time, or heat."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best sequence cue to show what happens right after closing the switch:",
+            "opts": [
+              "Once the copper wire completes the circuit, the small fan spins immediately.",
+              "Although the copper wire completes the circuit, the small fan spins immediately.",
+              "Unless the copper wire completes the circuit, the small fan spins immediately."
+            ],
+            "ans": "Once the copper wire completes the circuit, the small fan spins immediately.",
+            "category": "connector",
+            "explanation": "\"Once\" cleanly marks the moment one technical step triggers the next."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses the right tense for a scientific fact?",
+            "opts": [
+              "A rooftop solar panel is converting sunlight every day.",
+              "A rooftop solar panel converts sunlight every day.",
+              "A rooftop solar panel converting sunlight every day."
+            ],
+            "ans": "A rooftop solar panel converts sunlight every day.",
+            "category": "error_spot",
+            "explanation": "Always use present simple (\"converts\") for scientific facts and how devices normally operate."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence naturally explains a device's power source?",
+            "opts": [
+              "Our classroom cooling fan is working by solar power.",
+              "Our classroom cooling fan runs on solar power.",
+              "Our classroom cooling fan works from solar power by daily."
+            ],
+            "ans": "Our classroom cooling fan runs on solar power.",
+            "category": "error_spot",
+            "explanation": "Use \"runs on solar power\" (or \"works with solar power\") rather than \"is working by solar power\"."
+          }
+        ],
+        "writingPrompt": "Write a clear 55–100 word step-by-step explanation of how a solar fan or battery-powered study lamp works from start to finish.",
+        "writingPlaceholder": "Example: Our physics lab fan runs on solar power through a simple, efficient circuit. First, the rooftop panel converts sunlight...",
+        "writingSample": "Our physics lab fan in Islamabad runs on solar power through a simple, efficient circuit. First, the rooftop panel converts bright sunlight into direct electric current. Next, insulated copper wires carry that current to a small rechargeable cell that helps store energy for cloudy hours. Once a student flips the switch to complete the circuit, steady current flows to the motor and spins the blades smoothly. Step by step, this clean battery-powered backup keeps classrooms cool during load-shedding.",
+        "rubricKeywords": [
+          "convert",
+          "circuit",
+          "efficient",
+          "store",
+          "runs",
+          "step"
+        ],
+        "writingChecklist": [
+          "Keep every general scientific action in present simple (converts, carries, spins).",
+          "Write \"runs on solar power\" cleanly instead of \"is working by solar power\".",
+          "Guide the reader with sequence cues (First, Next, Once, Step by step)."
+        ]
+      }
+    },
+    {
+      "id": "u14-l2",
+      "unitId": "u14",
+      "orderIndex": 2,
+      "title": "Linking Cause, Purpose & Result Clearly",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Explain why each component inside a low-cost charcoal water filter matters using purpose clauses (\"to + verb\", \"in order to\", \"so that\") and exact singular/plural verb agreement.",
+        "whyMatters": "Telling listeners WHY each part exists — not just listing parts — is what makes a science explanation truly persuasive and easy to remember.",
+        "urduIntro": "اس سبق میں آپ چارکول واٹر فلٹر کے ہر پرزے کا مقصد \"to + فعل\"، \"in order to\" اور \"so that\" کے ساتھ بیان کریں گے، اور \"the charcoal absorbs\" جیسی درست واحد/جمع مطابقت سیکھیں گے۔",
+        "scenario": {
+          "setting": "Building a Low-Cost Charcoal Water Filter — Chemistry Bench, Faisalabad",
+          "role": "Lab partner explaining the role of gravel, fine sand, and crushed charcoal in cleaning muddy water",
+          "goal": "Connect every filter layer to its exact purpose using \"to + verb\" / \"so that\" and crisp subject-verb agreement."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the purpose-clause error and the missing third-person \"-s\", then reveal the clean English sentence:",
+          "slipSentence": "We add fine sand for filtering out dust, and the crushed charcoal absorb bad smells.",
+          "correctedSentence": "We add fine sand to filter out dust, and the crushed charcoal absorbs unpleasant odours.",
+          "why": "Use \"to + base verb\" (\"to filter\", \"in order to trap\") to explain why people do an action, and match singular uncountable \"charcoal\" with \"absorbs\"."
+        },
+        "conceptTitle": "Purpose Clauses (\"To / In Order To / So That\") + Agreement",
+        "conceptLead": "Link each component to its job using \"to / in order to + verb\" or \"so that + subject + verb\", and check every uncountable material noun for a singular verb:",
+        "urduConcept": "کسی قدم کا مقصد بتانے کے لیے \"to + پہلی شکل\" یا \"so that\" لگائیں، اور uncountable ناموں جیسے charcoal، sand اور water کے ساتھ ہمیشہ واحد فعل (absorbs, traps, flows) استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Use \"To / In Order To\" for Purpose",
+            "rule": "After an action (\"We add sand...\"), state the purpose with \"to + base verb\" or \"in order to + base verb\" — avoid \"for filtering\" right after a human action.",
+            "example": "We place clean gravel at the top in order to trap leaves and large stones."
+          },
+          {
+            "title": "Use \"So That\" & \"Which Allows\" for Results",
+            "rule": "Follow \"so that\" with a full subject + verb, or add \"which prevents / which allows\" to explain the smooth outcome.",
+            "example": "Cotton cloth holds the sand in place so that clear water drips gently into the beaker."
+          },
+          {
+            "title": "Match Uncountable Materials With Singular Verbs",
+            "rule": "Material nouns like \"charcoal\", \"sand\", \"gravel\", and \"water\" are singular and always take \"-s\" (absorbs, traps, passes).",
+            "example": "Crushed charcoal absorbs unpleasant odours while fine sand traps tiny clay particles."
+          }
+        ],
+        "badExample": "\"We put gravel for catching leaves. Then sand stop dirt and charcoal absorb smell.\"",
+        "goodExample": "\"We layer gravel at the top to catch leaves. Next, fine sand traps tiny dirt particles, and crushed charcoal absorbs unpleasant odours so that cleaner water collects below.\"",
+        "examples": [
+          {
+            "sentence": "We pack a thick layer of fine sand in order to filter out tiny silt particles cleanly.",
+            "tip": "Uses \"in order to + base verb\" for clear scientific purpose."
+          },
+          {
+            "sentence": "Activated charcoal absorbs unpleasant odours, which allows the filtered water to look clearer.",
+            "tip": "Singular verb \"absorbs\" + result clause \"which allows\"."
+          },
+          {
+            "sentence": "Each component in this filter mechanism works in order so that muddy water drains steadily.",
+            "tip": "Uses \"component\", \"mechanism\", and \"so that\" cleanly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "We add a layer of fine sand for filtering out dust.",
+            "naturalEnglish": "We add a layer of fine sand to filter out dust.",
+            "urduHint": "کسی کام کا مقصد بتانے کے لیے \"کے لیے\" کا ترجمہ for filtering کے بجائے to filter (یا in order to filter) کریں۔",
+            "explanation": "Use \"to + base verb\" (infinitive of purpose) after an action verb (\"add sand to filter\"); reserve \"for + -ing\" for describing what an object is designed for (\"a cloth used for filtering\")."
+          },
+          {
+            "commonSlip": "The crushed charcoal absorb bad smells from the water.",
+            "naturalEnglish": "The crushed charcoal absorbs unpleasant odours from the water.",
+            "urduHint": "مٹی، ریت، پانی اور کوئلہ (charcoal) انگریزی میں واحد (uncountable) شمار ہوتے ہیں، اس لیے فعل کے ساتھ s لگتا ہے: absorbs۔",
+            "explanation": "Uncountable nouns like \"charcoal\", \"water\", and \"sand\" always take singular verbs in present simple (\"absorbs\", \"flows\", \"traps\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Bilal",
+            "line": "Our water-filter bottle is packed cleanly on the Faisalabad chemistry bench! Should we review what each component does before our viva?",
+            "highlight": "what each component does",
+            "urduGloss": "فیصل آباد کی کیمسٹری بینچ پر ہماری واٹر فلٹر بوتل صفائی سے تیار ہے! کیا ہم وائیوا سے پہلے دہرا لیں کہ ہر جزو کیا کام کرتا ہے؟"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Good plan! First, we place small pebbles at the top to trap leaves and twigs before water sinks lower.",
+            "highlight": "to trap leaves and twigs",
+            "urduGloss": "عمدہ منصوبہ! پہلے ہم اوپر چھوٹے کنکر رکھتے ہیں تاکہ پانی کے نیچے جانے سے پہلے پتے اور تنکے روکے جا سکیں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Next, we add fine sand to filter out tiny soil particles, which prevents the lower layer from clogging.",
+            "highlight": "to filter out tiny soil particles",
+            "urduGloss": "اس کے بعد ہم باریک ریت شامل کرتے ہیں تاکہ مٹی کے ننھے ذرات چھن جائیں، جو نچلی تہہ کو بند ہونے سے بچاتا ہے۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Right — and right below the sand, crushed charcoal absorbs unpleasant odours and reduces cloudiness.",
+            "highlight": "crushed charcoal absorbs",
+            "urduGloss": "درست — اور ریت کے بالکل نیچے کچلا ہوا کوئلہ ناگوار بو جذب کرتا ہے اور گدلا پن کم کرتا ہے۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Finally, clean cotton holds the mechanism in place so that clearer water drips into the glass — though we still boil it before drinking!",
+            "highlight": "so that clearer water drips",
+            "urduGloss": "آخر میں صاف روئی اس طریقۂ کار کو جگہ پر روکے رکھتی ہے تاکہ صاف پانی گلاس میں ٹپکے — حالانکہ پینے سے پہلے ہم اسے پھر بھی ابالتے ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "component",
+            "stressGuide": "kum-POH-nunt",
+            "ipa": "/kəmˈpəʊ.nənt/",
+            "tip": "Lift stress clearly onto POH in the middle syllable."
+          },
+          {
+            "word": "mechanism",
+            "stressGuide": "MEK-uh-niz-um",
+            "ipa": "/ˈmek.ə.nɪ.zəm/",
+            "tip": "Place main stress on MEK and keep the \"ch\" crisp like /k/."
+          },
+          {
+            "word": "filter",
+            "stressGuide": "FIL-ter",
+            "ipa": "/ˈfɪl.tər/",
+            "tip": "Stress FIL sharply at the start and finish cleanly."
+          }
+        ],
+        "shadowLines": [
+          "We add fine sand to filter out silt, and crushed charcoal absorbs unpleasant odours.",
+          "Clean cotton holds every component steady so that clearer water flows into the beaker."
+        ],
+        "speakPrompt": "Explain the purpose of three components inside a simple charcoal water filter (pebbles, sand, charcoal) using \"to + verb\", \"so that\", and accurate singular verbs for materials.",
+        "speakStarter": "\"Inside this water filter mechanism, each component has a clear purpose. First, we add ______ to ______. Next, the charcoal absorbs ______ so that ______.\"",
+        "speakingFrame": [
+          "1. Layer 1 purpose: \"First, we place ______ at the top in order to ______.\"",
+          "2. Layer 2 & 3 agreement: \"Next, fine sand filters out ______, and crushed charcoal absorbs ______.\"",
+          "3. Result clause: \"As a result, clean cotton holds the layers so that ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Cotton cloth holds the sand steady ______ clear water drips into the beaker.",
+            "opts": [
+              "so that",
+              "in order",
+              "because of"
+            ],
+            "ans": "so that",
+            "category": "connector",
+            "explanation": "Use \"so that\" before a complete clause with a subject and verb (\"clear water drips\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Fine sand traps silt, ______ prevents the lower cotton cloth from clogging.",
+            "opts": [
+              "which",
+              "who",
+              "where"
+            ],
+            "ans": "which",
+            "category": "connector",
+            "explanation": "Use \", which + verb\" to introduce the result of the whole preceding step."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Every ______ in the filter mechanism must be washed before testing muddy water.",
+            "opts": [
+              "component",
+              "components",
+              "componenting"
+            ],
+            "ans": "component",
+            "category": "structure",
+            "explanation": "Always pair \"Every\" with a singular noun: \"Every component\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence states the purpose of adding sand accurately?",
+            "opts": [
+              "We add fine sand for filtering out tiny particles.",
+              "We add fine sand to filter out tiny particles.",
+              "We add fine sand for filter out tiny particles."
+            ],
+            "ans": "We add fine sand to filter out tiny particles.",
+            "category": "error_spot",
+            "explanation": "Use \"to + base verb\" (or \"in order to + base verb\") to explain why you perform an action."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence has accurate subject-verb agreement with an uncountable material?",
+            "opts": [
+              "The crushed charcoal absorb unpleasant odours.",
+              "The crushed charcoal absorbs unpleasant odours.",
+              "The crushed charcoal are absorbing unpleasant odours always."
+            ],
+            "ans": "The crushed charcoal absorbs unpleasant odours.",
+            "category": "error_spot",
+            "explanation": "Uncountable material noun \"charcoal\" is singular and requires \"absorbs\" in present simple."
+          }
+        ],
+        "writingPrompt": "Write a 60–105 word lab explainer describing how a low-cost charcoal water filter works and why each component is placed in that exact order.",
+        "writingPlaceholder": "Example: Our Faisalabad chemistry group built a simple water filter mechanism using three clean layers. First, we place pebbles...",
+        "writingSample": "Our chemistry group in Faisalabad built a simple water filter mechanism using three carefully washed layers. First, we place clean pebbles at the top in order to catch twigs and large grit. Next, we add fine sand to filter out tiny clay particles, which prevents the lower layer from clogging too quickly. Below the sand, crushed charcoal absorbs unpleasant odours and reduces cloudiness. Finally, clean cotton cloth secures every component so that clearer water drips steadily into the beaker before safe boiling.",
+        "rubricKeywords": [
+          "component",
+          "mechanism",
+          "filter",
+          "absorbs",
+          "order",
+          "so"
+        ],
+        "writingChecklist": [
+          "Use \"to + base verb\" or \"in order to + base verb\" (not \"for filtering\") to explain purpose.",
+          "Verify singular verbs with uncountable nouns (sand filters, charcoal absorbs, water drips).",
+          "Connect cause and outcome smoothly with \"so that\" or \"which prevents\"."
+        ]
+      }
+    },
+    {
+      "id": "u14-l3",
+      "unitId": "u14",
+      "orderIndex": 3,
+      "title": "Role-Play: Demonstrating a Model at the Science Exhibition",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Demonstrate a smart garden soil-moisture sensor at an exhibition booth, guide visitors' eyes clearly, and answer \"What happens if...\" questions calmly.",
+        "whyMatters": "Presenting live science models to teachers, judges, and visitors rewards calm phrasing, natural phrasal verbs (\"runs out\"), and clean object order (\"show you\").",
+        "urduIntro": "اس رول پلے سبق میں آپ سائنس نمائش کے اسٹال پر مٹی کی نمی جانچنے والے سینسر کا عملی مظاہرہ کریں گے، اور \"when the battery runs out\" نیز \"Let me show you\" جیسے فطری جملے بولنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Inter-School STEM Exhibition Booth Q&A — Auditorium Hall, Lahore",
+          "role": "Student exhibitor presenting a battery-powered soil moisture sensor to an exhibition judge",
+          "goal": "Direct attention cleanly (\"Notice how this sensor...\"), explain what happens when the battery runs out, and avoid \"show to you\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural battery verb and extra preposition after \"show\", then reveal the clean English sentence:",
+          "slipSentence": "Let me show to you this switch, and I will explain what happens when the battery finish.",
+          "correctedSentence": "Let me show you this switch, and I will explain what happens when the battery runs out.",
+          "why": "Say \"show you\" directly (no \"to\" before the person), and say \"when the battery runs out\" (not \"when the battery finish\")."
+        },
+        "conceptTitle": "Demo Signposts + \"Show You\" & \"Battery Runs Out\"",
+        "conceptLead": "Keep live exhibition demonstrations crisp by directing listeners' eyes, dropping \"to\" right after \"show\", and using natural tech phrases like \"runs out\":",
+        "urduConcept": "عملی مظاہرے میں سامع کی توجہ \"Notice how...\" اور \"Let me show you...\" (بغیر to کے) سے مبذول کروائیں، اور بیٹری ختم ہونے کے لیے \"the battery runs out\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Say \"Show You [Thing]\" Without \"To\"",
+            "rule": "Place the person directly after \"show\": \"Let me show you this sensor\" (or put the thing first: \"show this sensor to you\").",
+            "example": "Welcome to our booth! Let me show you how this moisture sensor protects school plants."
+          },
+          {
+            "title": "Use \"Runs Out\" for Batteries & Supplies",
+            "rule": "Say \"when the battery runs out\" or \"runs low\" — never \"when the battery finish\".",
+            "example": "When the battery runs out, a yellow LED blinks so our garden monitor recharges it promptly."
+          },
+          {
+            "title": "Direct Attention With \"Notice How...\"",
+            "rule": "Guide a judge’s eyes smoothly using \"Notice how...\", \"If you look closely here...\", and \"As a result...\".",
+            "example": "Notice how the buzzer stops immediately once the soil absorbs enough water."
+          }
+        ],
+        "badExample": "\"Let me show to you circuit. If battery finish, light stops. Sensor tell when dry.\"",
+        "goodExample": "\"Let me show you our compact circuit! Notice how this sensor checks dry soil, and if the battery runs out, a backup solar cell recharges it.\"",
+        "examples": [
+          {
+            "sentence": "Let me show you this small switch that lets students keep track of garden moisture.",
+            "tip": "Direct object order (\"show you this switch\") without extra \"to\"."
+          },
+          {
+            "sentence": "If the rechargeable battery runs out, we simply plug the sensor into our classroom solar panel.",
+            "tip": "Uses \"runs out\" accurately inside a clear Q&A response."
+          },
+          {
+            "sentence": "Notice how each component connects neatly along the board so judges can trace the circuit.",
+            "tip": "Polished exhibition cue using Unit 9 vocabulary."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "What happens when the battery finish during a sunny week?",
+            "naturalEnglish": "What happens when the battery runs out during a sunny week?",
+            "urduHint": "بیٹری یا چارجنگ ختم ہونے کے لیے اردو کے \"ختم ہو جائے\" کا ترجمہ finish نہیں بلکہ runs out (یا dies) ہوتا ہے؛ اور واحد battery کے ساتھ s لگتا ہے (runs out)۔",
+            "explanation": "Use the natural phrasal verb \"runs out\" for depleted batteries, fuel, or time — and match singular \"battery\" with \"runs\"."
+          },
+          {
+            "commonSlip": "Let me show to you this moisture sensor and switch.",
+            "naturalEnglish": "Let me show you this moisture sensor and switch.",
+            "urduHint": "اردو میں \"آپ کو دکھاتا ہوں\" کے اثر سے show کے ساتھ to لگ جاتا ہے، لیکن show کے فوراً بعد you آتا ہے: Let me show you۔",
+            "explanation": "Drop \"to\" when the person comes directly after \"show\" (\"show you this switch\", \"show the judge our model\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Judge Kamran",
+            "line": "Good morning! Your STEM booth looks very well organized — could you walk me through your garden project?",
+            "highlight": "walk me through",
+            "urduGloss": "صبح بخیر! آپ کا اسٹیم اسٹال بہت منظم لگ رہا ہے — کیا آپ مجھے اپنے باغیچے کے پروجیکٹ کے بارے میں بتا سکتی ہیں؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Welcome to our Lahore exhibition booth, Sir! Let me show you this soil moisture sensor and battery-powered circuit.",
+            "highlight": "Let me show you this soil moisture sensor",
+            "urduGloss": "سر، لاہور نمائش کے ہمارے اسٹال میں خوش آمدید! آئیے میں آپ کو یہ مٹی کی نمی کا سینسر اور بیٹری سے چلنے والا سرکٹ دکھاتی ہوں۔"
+          },
+          {
+            "speaker": "Judge Kamran",
+            "line": "Interesting! Notice how cleanly every component is labelled — how does it save water for the school lawn?",
+            "highlight": "every component is labelled",
+            "urduGloss": "دلچسپ! ہر جزو کتنی صفائی سے لیبل کیا گیا ہے — یہ اسکول کے لان کے لیے پانی کیسے بچاتا ہے؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "When the soil feels dry, the sensor completes the circuit and lights a small green bulb so gardeners keep track of watering times.",
+            "highlight": "keep track of watering times",
+            "urduGloss": "جب مٹی خشک ہو تو سینسر برقی دور مکمل کر کے ایک چھوٹا سبز بلب جلاتا ہے تاکہ مالی پانی دینے کے اوقات کا حساب رکھ سکیں۔"
+          },
+          {
+            "speaker": "Judge Kamran",
+            "line": "Smart design! And what happens when the battery runs out after a week of testing?",
+            "highlight": "when the battery runs out",
+            "urduGloss": "ذہین ڈیزائن! اور ایک ہفتے کی جانچ کے بعد جب بیٹری ختم ہو جائے تو کیا ہوتا ہے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sensor",
+            "stressGuide": "SEN-ser",
+            "ipa": "/ˈsen.sər/",
+            "tip": "Stress SEN clearly at the start and relax the second syllable."
+          },
+          {
+            "word": "circuit",
+            "stressGuide": "SUR-kit",
+            "ipa": "/ˈsɜː.kɪt/",
+            "tip": "Pronounce it briskly as two syllables: SUR-kit."
+          },
+          {
+            "word": "component",
+            "stressGuide": "kum-POH-nunt",
+            "ipa": "/kəmˈpəʊ.nənt/",
+            "tip": "Lift stress cleanly onto POH in the middle."
+          }
+        ],
+        "shadowLines": [
+          "Let me show you this compact moisture sensor and how it completes our circuit.",
+          "When the rechargeable battery runs out, a rooftop solar cell stores energy to power it again."
+        ],
+        "speakPrompt": "Role-play demonstrating a smart school science model (a soil sensor, solar lamp, or water alarm) to an exhibition judge in Lahore. Guide their attention cleanly and answer what happens when the battery runs out.",
+        "speakStarter": "\"Welcome to our booth! Let me show you ______. Notice how this sensor/component ______. If the battery runs out, we simply ______.\"",
+        "speakingFrame": [
+          "1. Greet & point: \"Welcome! Let me show you our ______ and each labelled component.\"",
+          "2. Live mechanism: \"Notice how the sensor completes the circuit so students can keep track of ______.\"",
+          "3. Handle Q&A calmly: \"When the battery runs out, our backup ______ steps in cleanly.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. A simple spreadsheet helps our garden club keep track ______ daily moisture readings.",
+            "opts": [
+              "of",
+              "for",
+              "at"
+            ],
+            "ans": "of",
+            "category": "structure",
+            "explanation": "The natural collocation is \"keep track of [something]\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Notice how the green LED ______ up as soon as the sensor detects dry soil.",
+            "opts": [
+              "lights",
+              "light",
+              "lighting"
+            ],
+            "ans": "lights",
+            "category": "tense",
+            "explanation": "Singular subject \"the green LED\" takes present simple \"lights up\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best Q&A opener to guide a judge’s eyes to your device:",
+            "opts": [
+              "Notice how this sensor connects directly to the small buzzer.",
+              "Although this sensor connects directly to the small buzzer.",
+              "Unless this sensor connects directly to the small buzzer."
+            ],
+            "ans": "Notice how this sensor connects directly to the small buzzer.",
+            "category": "connector",
+            "explanation": "\"Notice how...\" directs a listener’s attention smoothly during a live demo."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which question asks about an empty battery accurately?",
+            "opts": [
+              "What happens when the battery finish?",
+              "What happens when the battery runs out?",
+              "What happens when the battery is finish?"
+            ],
+            "ans": "What happens when the battery runs out?",
+            "category": "error_spot",
+            "explanation": "Use \"runs out\" (with singular \"-s\") to talk about a battery losing its charge."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which presentation sentence uses \"show\" with accurate word order?",
+            "opts": [
+              "Let me show to you this moisture sensor.",
+              "Let me show you this moisture sensor.",
+              "Let me showing to you this moisture sensor."
+            ],
+            "ans": "Let me show you this moisture sensor.",
+            "category": "error_spot",
+            "explanation": "Place the listener directly after \"show\" without \"to\": \"Let me show you...\"."
+          }
+        ],
+        "writingPrompt": "Write a 60–105 word exhibition booth demonstration script introducing a sensor or battery-powered device to a judge, explaining how it helps people keep track of something, and answering what happens when the battery runs out.",
+        "writingPlaceholder": "Example: Welcome to our Lahore STEM exhibition booth! Let me show you our battery-powered soil moisture sensor...",
+        "writingSample": "Welcome to our Lahore STEM exhibition booth! Let me show you our battery-powered soil moisture sensor designed to save water on campus. Notice how every component is clearly labelled along this compact circuit. First, two probes sit inside the garden soil to detect dryness. Once the soil becomes dry, the sensor completes the circuit and lights an efficient green LED so gardeners keep track of exact watering needs. When the battery runs out, we recharge it quickly using a small solar cell that stores energy during sunny afternoons.",
+        "rubricKeywords": [
+          "show",
+          "sensor",
+          "component",
+          "circuit",
+          "track",
+          "runs"
+        ],
+        "writingChecklist": [
+          "Write \"Let me show you [device]\" cleanly without adding \"to\" before \"you\".",
+          "Use \"when the battery runs out\" (not \"when the battery finish\").",
+          "Include \"Notice how...\" and at least three Unit 9 vocabulary terms."
+        ]
+      }
+    },
+    {
+      "id": "u14-l4",
+      "unitId": "u14",
+      "orderIndex": 4,
+      "title": "Writing a Clear How-It-Works Explainer Paragraph",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Turn a labelled science diagram into a crisp spoken walkthrough and a concise 60–100 word display-card explainer paragraph with accurate singular verbs and present-simple process steps.",
+        "whyMatters": "Writing concise display cards and technical explainers trains you to cut filler words and communicate complex ideas clearly to any reader.",
+        "urduIntro": "اس سبق میں آپ سائنسی ڈایاگرام کو واضح اور مختصر پیراگراف میں تبدیل کرنا سیکھیں گے، اور \"This device has three parts\" نیز \"First, we turn on the switch\" جیسے درست سادہ حال کے جملے لکھیں گے۔",
+        "scenario": {
+          "setting": "Preparing Display Cards for a School Robotics & Clean-Tech Corner — Karachi",
+          "role": "Student tech writer creating a concise How-It-Works card for a solar-charging LED study lamp",
+          "goal": "Summarize the device’s main parts and step-by-step operation cleanly while avoiding \"This machine have\" and unnecessary \"-ing\" process verbs."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the singular-verb slip and continuous-tense mistake, then reveal the crisp technical sentence:",
+          "slipSentence": "This lamp machine have three main parts. First of all, we are turning on the power switch.",
+          "correctedSentence": "This device has three main parts. First, we turn on the power switch.",
+          "why": "Singular subject \"This device\" requires \"has\" (not \"have\"), and technical process steps use concise \"First, we turn on...\" in present simple."
+        },
+        "conceptTitle": "Diagram-to-Paragraph: \"Has\" + Crisp Present-Simple Steps",
+        "conceptLead": "Turn any diagram into a clean explainer paragraph using three beats — Overview (\"This device has...\"), Step-by-Step Mechanism (present simple), and Everyday Benefit:",
+        "urduConcept": "ڈایاگرام کو پیراگراف میں بیان کرتے وقت تین حصے رکھیں: پرزوں کا تعارف (This device has...)، سادہ حال میں مرحلہ وار طریقہ کار، اور عملی فائدہ۔",
+        "keyRules": [
+          {
+            "title": "Pair Singular Devices With \"Has\"",
+            "rule": "Write \"This device has three parts\", \"The sensor has two probes\", and \"The mechanism has a switch\" — never \"This machine have\".",
+            "example": "Our battery-powered study lamp has three main components: a solar strip, a rechargeable cell, and an LED bulb."
+          },
+          {
+            "title": "Keep Process Steps Crisp in Present Simple",
+            "rule": "Write \"First, we turn on the switch\" or \"First, sunlight hits the panel\" — drop wordy \"First of all, we are turning on...\".",
+            "example": "First, sunlight charges the cell; next, we turn on the switch; finally, the LED delivers bright, efficient light."
+          },
+          {
+            "title": "Close With Why the Tech Matters",
+            "rule": "End your display card with one clear benefit showing how the device helps students or communities.",
+            "example": "As a result, students can read comfortably during evening power cuts without relying on smoky kerosene lamps."
+          }
+        ],
+        "badExample": "\"This lamp machine have three parts. First of all we are putting in sun. Then we are turning on switch.\"",
+        "goodExample": "\"This compact study lamp has three main parts. First, the solar strip converts sunlight to store energy. Next, we turn on the switch so the efficient LED lights the desk cleanly.\"",
+        "examples": [
+          {
+            "sentence": "This rainwater collector has three durable parts: a roof gutter, a mesh filter, and a covered tank.",
+            "tip": "Accurate singular verb \"has\" introducing a clean overview."
+          },
+          {
+            "sentence": "First, we turn on the master switch so electricity flows smoothly through the efficient circuit.",
+            "tip": "Crisp \"First, we turn on\" in simple present."
+          },
+          {
+            "sentence": "As a result, this reliable mechanism converts free sunlight into four hours of evening study light.",
+            "tip": "Combines \"As a result\", \"mechanism\", and \"converts\" cleanly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "This clean-tech machine have three main parts.",
+            "naturalEnglish": "This clean-tech device has three main parts.",
+            "urduHint": "واحد اسم (This device / This machine) کے ساتھ have نہیں بلکہ ہمیشہ has آتا ہے: This device has three main parts۔",
+            "explanation": "Singular third-person subjects always take \"has\" (\"This device has\", \"The filter has\"), while plural subjects take \"have\"."
+          },
+          {
+            "commonSlip": "First of all, we are turning on the main power switch.",
+            "naturalEnglish": "First, we turn on the main power switch.",
+            "urduHint": "طریقہ کار کے مراحل بتاتے وقت we are turning on نہیں بلکہ مختصر اور درست سادہ حال First, we turn on استعمال کریں۔",
+            "explanation": "Process instructions and display cards use crisp present simple (\"First, we turn on...\"), not continuous \"are turning\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Omar",
+            "line": "Let us edit the display card for our Karachi robotics corner — does the first line explain our solar study lamp clearly?",
+            "highlight": "solar study lamp",
+            "urduGloss": "آئیں کراچی روبوٹکس کارنر کے ڈسپلے کارڈ کی تدوین کریں — کیا پہلی سطر ہمارے سولر اسٹڈی لیمپ کو واضح طور پر بیان کرتی ہے؟"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "Almost! Let us change \"have\" to \"has\": This battery-powered device has three main components — a solar strip, a rechargeable cell, and an efficient LED.",
+            "highlight": "This battery-powered device has three main components",
+            "urduGloss": "تقریباً! آئیں have کو has میں بدلیں: اس بیٹری سے چلنے والے آلے کے تین اہم پرزے ہیں — ایک سولر پٹی، ایک ری چارج ایبل سیل، اور ایک مؤثر ایل ای ڈی۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "Good catch! For the working mechanism, should we write: First, the strip converts daytime sunlight to store energy in the cell?",
+            "highlight": "converts daytime sunlight to store energy",
+            "urduGloss": "اچھی نشاندہی! کام کے طریقۂ کار کے لیے کیا ہم یوں لکھیں: پہلے پٹی دن کی دھوپ کو تبدیل کر کے سیل میں توانائی محفوظ کرتی ہے؟"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "Yes — crisp and accurate! Then add: Next, we turn on the side switch so steady current powers the bright LED.",
+            "highlight": "we turn on the side switch",
+            "urduGloss": "جی ہاں — مختصر اور درست! پھر شامل کریں: اس کے بعد ہم سائیڈ سوئچ آن کرتے ہیں تاکہ مستقل برقی رو روشن ایل ای ڈی کو چلائے۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "Finally, let us note the benefit: as a result, learners enjoy four cool, smoke-free hours of study light whenever electricity drops!",
+            "highlight": "as a result",
+            "urduGloss": "آخر میں فائدہ درج کر دیں: نتیجتاً بجلی جانے پر طلبہ کو دھوئیں کے بغیر چار گھنٹے کی ٹھنڈی روشنی میسر آتی ہے!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "mechanism",
+            "stressGuide": "MEK-uh-niz-um",
+            "ipa": "/ˈmek.ə.nɪ.zəm/",
+            "tip": "Stress MEK cleanly at the opening and keep the ending light."
+          },
+          {
+            "word": "efficient",
+            "stressGuide": "i-FISH-unt",
+            "ipa": "/ɪˈfɪʃ.ənt/",
+            "tip": "Lift stress onto FISH and soften the final syllable."
+          },
+          {
+            "word": "convert",
+            "stressGuide": "kun-VURT",
+            "ipa": "/kənˈvɜːt/",
+            "tip": "Stress the second syllable VURT crisply when using it as a verb."
+          }
+        ],
+        "shadowLines": [
+          "This battery-powered device has three main components that convert sunlight into steady light.",
+          "First, we turn on the switch; as a result, the efficient LED lights our desk without heat."
+        ],
+        "speakPrompt": "Present the display-card overview for a solar study lamp or rainwater collector in Karachi. Name its main parts using \"has\", explain how it operates step by step in present simple, and state its practical benefit.",
+        "speakStarter": "\"This clean-tech device has ______ main parts. First, ______ converts ______. Next, we turn on ______, and as a result ______.\"",
+        "speakingFrame": [
+          "1. Parts overview: \"This useful device has ______ main components: ______, ______, and ______.\"",
+          "2. Process steps: \"First, ______ converts ______ to store energy; next, we turn on ______.\"",
+          "3. Practical impact: \"As a result, this efficient mechanism helps students ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Every LED bulb in our Karachi clean-tech corner ______ bright light with very little heat.",
+            "opts": [
+              "produces",
+              "produce",
+              "producing"
+            ],
+            "ans": "produces",
+            "category": "tense",
+            "explanation": "Singular subject \"Every LED bulb\" requires present simple \"produces\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which phrase best introduces the final benefit of a technical mechanism?",
+            "opts": [
+              "As a result, students can study calmly during evening load-shedding.",
+              "Although, students can study calmly during evening load-shedding.",
+              "Whereas, students can study calmly during evening load-shedding."
+            ],
+            "ans": "As a result, students can study calmly during evening load-shedding.",
+            "category": "connector",
+            "explanation": "\"As a result\" smoothly connects how a device works to the benefit it delivers."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which compound adjective describes a lamp that runs without wall electricity?",
+            "opts": [
+              "battery-powered",
+              "soft-spoken",
+              "well-rested"
+            ],
+            "ans": "battery-powered",
+            "category": "structure",
+            "explanation": "\"Battery-powered\" specifically describes a device powered by batteries."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which overview sentence has accurate singular verb agreement?",
+            "opts": [
+              "This solar study device have three main parts.",
+              "This solar study device has three main parts.",
+              "This solar study device having three main parts."
+            ],
+            "ans": "This solar study device has three main parts.",
+            "category": "error_spot",
+            "explanation": "Singular subject \"This solar study device\" always takes \"has\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which process instruction uses crisp, accurate present simple?",
+            "opts": [
+              "First of all, we are turning on the power switch.",
+              "First, we turn on the power switch.",
+              "First, we turning on the power switch."
+            ],
+            "ans": "First, we turn on the power switch.",
+            "category": "error_spot",
+            "explanation": "Explain standard operating steps concisely in simple present (\"First, we turn on...\")."
+          }
+        ],
+        "writingPrompt": "Write a concise 60–105 word display-card explainer for a school robotics or clean-tech device (such as a solar study lamp or rainwater collector), covering its parts, step-by-step operation, and real-world benefit.",
+        "writingPlaceholder": "Example: This battery-powered solar study lamp has three main components: a small solar strip, a rechargeable cell, and an efficient LED...",
+        "writingSample": "This battery-powered solar study lamp has three main components: a compact solar strip, a rechargeable cell, and an efficient LED bulb. First, the solar strip converts afternoon sunlight into electricity in order to store energy inside the cell. Next, we turn on the side switch so current flows cleanly through the circuit. Finally, the LED produces bright, cool light without wasting heat. As a result, students in Karachi can finish evening reading smoothly whenever power drops, making this simple mechanism both affordable and reliable.",
+        "rubricKeywords": [
+          "has",
+          "mechanism",
+          "convert",
+          "efficient",
+          "circuit",
+          "result"
+        ],
+        "writingChecklist": [
+          "Check singular devices with \"has\" (\"This device has...\") and crisp present simple (\"First, we turn on...\").",
+          "Organize cleanly into Overview -> Step-by-Step Operation -> Practical Benefit (\"As a result...\").",
+          "Use at least three Unit 9 vocabulary words naturally."
+        ]
+      }
+    },
+    {
+      "id": "u14-l5",
+      "unitId": "u14",
+      "orderIndex": 5,
+      "title": "Unit 9 Science & Everyday Tech Explainer Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Deliver a clear 2-minute Young Innovators demonstration explaining how an everyday clean-tech device works using crisp present simple, purpose clauses, and clean singular verbs.",
+        "whyMatters": "Presenting how a useful technology operates clearly and persuasively prepares you for science fairs, viva exams, and future technical teamwork.",
+        "urduIntro": "اس چیک پوائنٹ سبق میں آپ دو منٹ کا عملی سائنسی مظاہرہ پیش کریں گے اور \"The wire carries current\" نیز \"It is very useful\" جیسے درست انگریزی جملوں کے ساتھ تمام مہارتیں یکجا کریں گے۔",
+        "scenario": {
+          "setting": "Young Innovators Demo Afternoon — Computer & Science Wing, Peshawar",
+          "role": "Student innovator presenting a working clean-tech device to teachers and classmates",
+          "goal": "Explain the parts, step-by-step mechanism, purpose, and community impact fluently while avoiding \"wire carry\" and \"very much useful\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the missing singular \"-ies\" ending and extra intensifier before your checkpoint demo, then reveal the clean English sentence:",
+          "slipSentence": "The copper wire carry current to the fan, and this solar kit is very much useful for villages.",
+          "correctedSentence": "The copper wire carries current to the fan, and this solar kit is very useful for rural communities.",
+          "why": "Change \"carry\" to \"carries\" after singular subject \"The copper wire\", and say \"very useful\" (never \"very much useful\")."
+        },
+        "conceptTitle": "Checkpoint Mastery: \"-ies\" Agreement & Crisp Technical Clarity",
+        "conceptLead": "Before delivering your 2-minute technical demonstration, polish two final checks alongside your Unit 9 process toolkit:",
+        "urduConcept": "عملی مظاہرے سے پہلے دو آخری نکات یاد رکھیں: واحد فاعل کے ساتھ carry کی شکل carries (اور supply کی supplies) بنتی ہے، اور useful سے پہلے صرف very لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Check Singular \"-y -> -ies\" Verbs",
+            "rule": "For singular subjects ending in consonant + \"y\" verbs, change \"-y\" to \"-ies\": \"The wire carries current\", \"The battery supplies power\".",
+            "example": "Each insulated wire carries steady current safely across the circuit to the fan."
+          },
+          {
+            "title": "Say \"Very Useful\" (Drop \"Much\")",
+            "rule": "Use \"very useful\", \"highly efficient\", or \"truly practical\" — never \"very much useful\".",
+            "example": "This low-cost water filter is very useful for rural communities and school campuses alike."
+          },
+          {
+            "title": "Deliver the Full 4-Beat Tech Talk",
+            "rule": "Combine Device Overview -> Step-by-Step Mechanism -> Purpose & Q&A Safety -> Community Benefit smoothly.",
+            "example": "Let me show you our solar lamp: it has three components, converts sunlight to store energy, and stays very useful during outages."
+          }
+        ],
+        "badExample": "\"This device have wires that is working by solar. The wire carry current and it is very much useful.\"",
+        "goodExample": "\"This device has three efficient components and runs on solar power. The copper wire carries current cleanly to the motor, making it very useful for rural communities.\"",
+        "examples": [
+          {
+            "sentence": "The insulated copper wire carries electric current directly from the solar panel to the fan.",
+            "tip": "Accurate singular verb \"carries\" in a clear process line."
+          },
+          {
+            "sentence": "Because it requires minimal maintenance, this battery-powered sensor is very useful for school gardens.",
+            "tip": "Uses \"very useful\" cleanly without \"much\"."
+          },
+          {
+            "sentence": "Step by step, every component works in harmony so that clean energy powers everyday learning.",
+            "tip": "Strong checkpoint closing weaving Unit 9 vocabulary."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "The copper wire carry electric current directly to the fan.",
+            "naturalEnglish": "The copper wire carries electric current directly to the fan.",
+            "urduHint": "واحد فاعل (The copper wire) کے ساتھ فعل carry میں y ہٹا کر ies لگتا ہے: carries۔",
+            "explanation": "Singular subjects in present simple turn consonant + \"y\" verbs into \"-ies\" (\"carries\", \"supplies\", \"applies\")."
+          },
+          {
+            "commonSlip": "This simple solar kit is very much useful for villages.",
+            "naturalEnglish": "This simple solar kit is very useful for rural communities.",
+            "urduHint": "صفت useful سے پہلے very much لگانا غلط ہے؛ فطری انگریزی میں صرف very useful یا extremely useful کہیں۔",
+            "explanation": "Use \"very\" (not \"very much\") before ordinary adjectives like \"useful\", \"efficient\", or \"helpful\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Teacher Tariq",
+            "line": "Welcome to our Young Innovators Demo Afternoon in Peshawar, Fatima! Which everyday technology will you explain today?",
+            "highlight": "Young Innovators Demo Afternoon",
+            "urduGloss": "فاطمہ، پشاور میں ہمارے نوجوان موجدین کے مظاہرے میں خوش آمدید! آج آپ کون سی روزمرہ ٹیکنالوجی کی وضاحت کریں گی؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Thank you, Sir! Let me show you our solar-charged classroom fan — this compact device has three efficient components.",
+            "highlight": "three efficient components",
+            "urduGloss": "شکریہ سر! آئیے میں آپ کو اپنا سولر چارجڈ کلاس روم پنکھا دکھاتی ہوں — اس مختصر آلے کے تین مؤثر پرزے ہیں۔"
+          },
+          {
+            "speaker": "Teacher Tariq",
+            "line": "Great start! Walk us step by step through the mechanism from sunlight to airflow.",
+            "highlight": "Walk us step by step",
+            "urduGloss": "عمدہ آغاز! دھوپ سے ہوا کے بہاؤ تک کا طریقۂ کار ہمیں مرحلہ وار سمجھائیں۔"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "First, the panel converts sunlight to store energy in a cell. Next, the copper wire carries current through the circuit so that the blades spin quietly.",
+            "highlight": "the copper wire carries current",
+            "urduGloss": "پہلے پینل دھوپ کو تبدیل کر کے سیل میں توانائی محفوظ کرتا ہے۔ پھر تانبے کا تار سرکٹ کے ذریعے برقی رو لے جاتا ہے تاکہ پر خاموشی سے گھومیں۔"
+          },
+          {
+            "speaker": "Teacher Tariq",
+            "line": "Impressive clarity, Fatima — even if the battery runs out on cloudy days, it recharges quickly and is very useful for rural schools!",
+            "highlight": "very useful for rural schools",
+            "urduGloss": "شاندار وضاحت فاطمہ — اگر ابر آلود دنوں میں بیٹری ختم بھی ہو جائے تو یہ جلدی چارج ہو جاتا ہے اور دیہی اسکولوں کے لیے بہت مفید ہے!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "mechanism",
+            "stressGuide": "MEK-uh-niz-um",
+            "ipa": "/ˈmek.ə.nɪ.zəm/",
+            "tip": "Stress MEK sharply and pronounce \"ch\" cleanly as /k/."
+          },
+          {
+            "word": "component",
+            "stressGuide": "kum-POH-nunt",
+            "ipa": "/kəmˈpəʊ.nənt/",
+            "tip": "Emphasize POH in the second syllable clearly."
+          },
+          {
+            "word": "efficient",
+            "stressGuide": "i-FISH-unt",
+            "ipa": "/ɪˈfɪʃ.ənt/",
+            "tip": "Lift your voice onto FISH and relax the final syllable."
+          }
+        ],
+        "shadowLines": [
+          "The copper wire carries current neatly through the circuit so that the efficient fan runs on solar power.",
+          "Because each component is durable and affordable, this simple mechanism is very useful for rural communities."
+        ],
+        "speakPrompt": "Deliver a 2-minute Young Innovators demonstration explaining how a useful device (solar fan, charcoal water filter, soil sensor, or solar lamp) works step by step and why it is very useful for your community.",
+        "speakStarter": "\"Let me show you our ______. This efficient device has ______ components and runs on ______. First, ______, and next the wire/layer carries ______ so that ______.\"",
+        "speakingFrame": [
+          "1. Introduce & point: \"Let me show you our ______, which has ______ components and runs on ______.\"",
+          "2. Step-by-step & purpose: \"First, it converts/filters ______ to ______. Next, the wire/layer carries ______ so that ______.\"",
+          "3. Backup & community impact: \"Even if the battery runs out, ______. As a result, this mechanism is very useful for ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence correctly introduces a live model and explains its power source?",
+            "opts": [
+              "Let me show you this efficient fan that runs on solar power.",
+              "Let me show to you this efficient fan that is working by solar power.",
+              "Let me show you this efficient fan that work by solar power."
+            ],
+            "ans": "Let me show you this efficient fan that runs on solar power.",
+            "category": "structure",
+            "explanation": "Use \"show you\" without \"to\" and \"runs on solar power\" in simple present."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. We place clean sand inside the filter ______ trap tiny dust particles.",
+            "opts": [
+              "to",
+              "for",
+              "because"
+            ],
+            "ans": "to",
+            "category": "connector",
+            "explanation": "Use \"to + base verb\" (\"to trap\", \"in order to trap\") to explain the purpose of an action."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. When the rechargeable battery ______ out, our small solar strip recharges it within two hours.",
+            "opts": [
+              "runs",
+              "finish",
+              "run"
+            ],
+            "ans": "runs",
+            "category": "tense",
+            "explanation": "Singular subject \"battery\" takes \"runs out\" in present simple."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence has accurate singular verb agreement with \"wire\"?",
+            "opts": [
+              "The copper wire carry current directly to the motor.",
+              "The copper wire carries current directly to the motor.",
+              "The copper wire carrying current directly to the motor."
+            ],
+            "ans": "The copper wire carries current directly to the motor.",
+            "category": "error_spot",
+            "explanation": "Singular subject \"The copper wire\" turns \"carry\" into \"carries\" in present simple."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing sentence uses a clean intensifier before \"useful\"?",
+            "opts": [
+              "This low-cost solar lamp is very much useful for rural communities.",
+              "This low-cost solar lamp is very useful for rural communities.",
+              "This low-cost solar lamp is much useful for rural communities."
+            ],
+            "ans": "This low-cost solar lamp is very useful for rural communities.",
+            "category": "error_spot",
+            "explanation": "Use \"very useful\" (never \"very much useful\") directly before an adjective."
+          }
+        ],
+        "writingPrompt": "Write a polished 65–115 word Young Innovators technical explainer walking readers step by step through how one clean-tech device works, why each component matters, and why it is very useful for communities in Pakistan.",
+        "writingPlaceholder": "Example: Let me show you our solar-charged classroom fan built in Peshawar. This efficient device has three main components...",
+        "writingSample": "Let me show you our solar-charged classroom fan built by students in Peshawar. This battery-powered device has three durable components: a rooftop solar panel, a rechargeable cell, and an efficient motor. First, the panel converts afternoon sunlight in order to store energy safely inside the cell. Next, the insulated copper wire carries steady current across the circuit so that the blades spin quietly without wasting heat. A small meter even helps monitors keep track of battery charge, and when the battery runs out, sunny mornings recharge it quickly. As a result, this simple mechanism is very useful for rural schools during warm summer months.",
+        "rubricKeywords": [
+          "component",
+          "convert",
+          "carries",
+          "circuit",
+          "efficient",
+          "mechanism"
+        ],
+        "writingChecklist": [
+          "Check singular verbs (\"This device has\", \"the wire carries\", \"charcoal absorbs\").",
+          "Verify \"runs on\", \"to + verb\" for purpose, \"Let me show you\", and \"very useful\" (no \"much\").",
+          "Guide readers step by step from input through mechanism to community benefit."
+        ]
+      }
+    }
+  ]
+}

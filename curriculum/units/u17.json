@@ -1,0 +1,1166 @@
+{
+  "id": "u17",
+  "orderIndex": 15,
+  "stage": "intermediate",
+  "title": "Media Literacy, Evaluating Claims & Summarizing News",
+  "focusSkills": "Reading, Critical Listening & Spoken Summaries",
+  "summary": "Examine headlines critically, distinguish verified reporting from clickbait or bias, and summarize current stories accurately in your own words.",
+  "whyItMatters": "Evaluating sources carefully and reporting facts objectively prepares you for Advanced academic reading and real-world decision-making.",
+  "speakingTargetMin": 40,
+  "objectives": [
+    "Spot sensational headlines, missing sources, and emotional bias in everyday digital articles.",
+    "Report news facts accurately using neutral reporting verbs (\"reports\", \"notes\", \"estimates\").",
+    "Deliver an objective 2-minute spoken summary comparing two perspectives on a public topic."
+  ],
+  "vocab": [
+    {
+      "word": "headline",
+      "ipa": "/ˈhed.laɪn/",
+      "urdu": "سرخی",
+      "ex": "Read past the headline to check whether the article includes real dates and sources."
+    },
+    {
+      "word": "bias",
+      "ipa": "/ˈbaɪ.əs/",
+      "urdu": "جانبداری / تعصب",
+      "ex": "Balanced journalism avoids bias by interviewing people with different viewpoints."
+    },
+    {
+      "word": "source",
+      "ipa": "/sɔːs/",
+      "urdu": "ذریعہ / ماخذ",
+      "ex": "Before sharing weather alerts, check an official meteorological source."
+    },
+    {
+      "word": "misleading",
+      "ipa": "/ˌmɪsˈliː.dɪŋ/",
+      "urdu": "گمراہ کن",
+      "ex": "A cropped photo without context can create a misleading impression online."
+    },
+    {
+      "word": "verify",
+      "ipa": "/ˈver.ɪ.faɪ/",
+      "urdu": "تصدیق کرنا",
+      "ex": "Student editors verify every statistic before printing the campus bulletin."
+    },
+    {
+      "word": "eyewitness",
+      "ipa": "/ˈaɪˌwɪt.nəs/",
+      "urdu": "عینی شاہد",
+      "ex": "The local reporter quoted an eyewitness who saw the flood-relief camp open."
+    },
+    {
+      "word": "sensational",
+      "ipa": "/senˈseɪ.ʃən.əl/",
+      "urdu": "سنسنی خیز",
+      "ex": "Sensational captions rely on shock value rather than verified facts."
+    },
+    {
+      "word": "cross-check",
+      "ipa": "/ˌkrɒsˈtʃek/",
+      "urdu": "دوسرے ذریعے سے تصدیق کرنا",
+      "ex": "Always cross-check breaking claims across at least two reputable outlets."
+    },
+    {
+      "word": "in context",
+      "ipa": "/ɪn ˈkɒn.tekst/",
+      "urdu": "سیاق و سباق میں",
+      "ex": "A quote makes sense only when listeners hear it in context."
+    },
+    {
+      "word": "fact-check",
+      "ipa": "/ˈfækt.tʃek/",
+      "urdu": "حقائق کی جانچ کرنا",
+      "ex": "Our media club meets every Thursday to fact-check trending school-related posts."
+    },
+    {
+      "word": "objective",
+      "ipa": "/əbˈdʒek.tɪv/",
+      "urdu": "غیر جانبدار / معروضی",
+      "ex": "An objective summary presents key facts without adding personal exaggeration."
+    }
+  ],
+  "requiresCheckpoint": true,
+  "lessons": [
+    {
+      "id": "u17-l1",
+      "unitId": "u17",
+      "orderIndex": 1,
+      "title": "Separating Verified Facts From Sensational Headlines",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Evaluate trending headlines aloud using a 3-question credibility check (source, evidence, neutral tone) while using uncountable \"information\" and crisp reporting verbs like \"reports\" accurately.",
+        "whyMatters": "Reading past sensational clickbait protects you and your community from misleading rumours and trains clear critical thinking.",
+        "urduIntro": "اس سبق میں آپ سنسنی خیز سرخیوں اور مصدقہ خبروں میں فرق کرنا سیکھیں گے، اور \"false information spreads\" نیز \"The article reports that...\" جیسے درست معیاری جملے بولیں گے۔",
+        "scenario": {
+          "setting": "Student Newspaper Editorial Desk — School Media Room, Lahore",
+          "role": "Student junior editor evaluating whether a trending social-media headline deserves space in the campus bulletin",
+          "goal": "Check source, evidence, and tone aloud while avoiding \"fake informations\" and \"the article is telling that\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the countable slip on \"information\" and the wrong reporting verb, then reveal the crisp newsroom sentence:",
+          "slipSentence": "Many fake informations spread online; this viral article is telling that textbook prices fell overnight.",
+          "correctedSentence": "A lot of false information spreads online; this verified article reports that textbook prices fell last month.",
+          "why": "\"Information\" is uncountable (never \"informations\", and it takes singular \"spreads\"), and articles \"report / state / note\" facts rather than \"telling that\"."
+        },
+        "conceptTitle": "3-Check Media Filter + Uncountable \"Information\" & \"Reports\"",
+        "conceptLead": "Before trusting or sharing any headline, ask three quick questions — Who published it? What evidence backs it? Is the wording objective or sensational? — and use accurate news verbs:",
+        "urduConcept": "کسی بھی سرخی پر یقین کرنے سے پہلے تین سوال کریں: ماخذ کون ہے؟ ثبوت کیا ہے؟ زبان غیر جانبدار ہے یا سنسنی خیز؟ اور یاد رکھیں \"information\" واحد ہے نیز مضمون کے لیے \"reports\" استعمال ہوتا ہے۔",
+        "keyRules": [
+          {
+            "title": "Keep \"Information\" Uncountable & Singular",
+            "rule": "Write \"a lot of false information spreads\" or \"unverified information\" — never \"many fake informations\".",
+            "example": "Misleading information spreads rapidly when readers share headlines without checking dates."
+          },
+          {
+            "title": "Use Neutral Reporting Verbs (\"Reports\", \"Notes\", \"States\")",
+            "rule": "Say \"The article reports that...\" or \"The notice states that...\" — never \"The article is telling that...\".",
+            "example": "The official city gazette reports that three new public reading parks will open in Lahore."
+          },
+          {
+            "title": "Read Quotes & Photos \"In Context\"",
+            "rule": "Check whether a sensational headline exaggerates what the body paragraph actually says in context.",
+            "example": "Once we read the statement in context, the alarming headline turned out to be misleading."
+          }
+        ],
+        "badExample": "\"Many fake informations come online. This post is telling that schools close forever!\"",
+        "goodExample": "\"A lot of misleading information circulates online. However, the official notice reports that schools are simply adjusting winter timings by thirty minutes.\"",
+        "examples": [
+          {
+            "sentence": "A lot of false information spreads quickly when sensational headlines hide missing sources.",
+            "tip": "Uncountable \"information\" paired cleanly with singular verb \"spreads\"."
+          },
+          {
+            "sentence": "The student bulletin reports that our media club will fact-check viral campus posts every Thursday.",
+            "tip": "Uses neutral reporting verb \"reports that\" cleanly."
+          },
+          {
+            "sentence": "Reading an article in context helps editors separate verified facts from misleading clickbait.",
+            "tip": "Combines \"in context\", \"misleading\", and \"verified\" naturally."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Many fake informations spread fast during rainy exam weeks.",
+            "naturalEnglish": "A lot of false information spreads fast during rainy exam weeks.",
+            "urduHint": "انگریزی میں information غیر شمار (uncountable) ہے؛ اس کی جمع informations غلط ہے، اور اس کے ساتھ واحد فعل (spreads, is) آتا ہے۔",
+            "explanation": "\"Information\" has no plural \"-s\" and cannot take \"many\"; use \"a lot of / much / false information\" with a singular verb."
+          },
+          {
+            "commonSlip": "This news article is telling that solar panel prices fell.",
+            "naturalEnglish": "This news article reports that solar panel prices fell.",
+            "urduHint": "اخبار یا مضمون کے لیے \"بتا رہا ہے\" کا ترجمہ is telling that نہیں بلکہ سادہ حال میں reports that یا states that ہوتا ہے۔",
+            "explanation": "Articles and reports take neutral verbs like \"reports that\", \"notes that\", or \"states that\" in present simple (and \"tell\" always requires a person: \"told us\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zainab",
+            "line": "Wait before posting that campus alert, Hamza — that headline sounds really sensational! Who published it?",
+            "highlight": "headline sounds really sensational",
+            "urduGloss": "حمزہ، وہ کیمپس الرٹ پوسٹ کرنے سے پہلے رکیے — وہ سرخی کافی سنسنی خیز لگ رہی ہے! اسے کس نے شائع کیا؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "It came from an anonymous page, and I know a lot of false information spreads fast before winter break in Lahore.",
+            "highlight": "a lot of false information spreads fast",
+            "urduGloss": "یہ ایک گمنام صفحے سے آیا ہے، اور مجھے پتا ہے لاہور میں سردیوں کی چھٹیوں سے پہلے بہت سی غلط معلومات تیزی سے پھیلتی ہیں۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Good instinct! Let us cross-check with the official education website to see what the real notice reports.",
+            "highlight": "cross-check with the official education website",
+            "urduGloss": "اچھا اندازہ! آئیں سرکاری تعلیمی ویب سائٹ سے تصدیق کرتے ہیں کہ اصل نوٹس کیا رپورٹ کرتا ہے۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Look — the official bulletin reports that morning classes simply start thirty minutes later because of fog, not that schools closed!",
+            "highlight": "the official bulletin reports that",
+            "urduGloss": "دیکھیں — سرکاری بلیٹن رپورٹ کرتا ہے کہ دھند کی وجہ سے صبح کی کلاسیں صرف تیس منٹ دیر سے شروع ہوں گی، اسکول بند نہیں ہوئے!"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Reading the facts in context exposed how misleading that headline was. Let us print an objective summary instead!",
+            "highlight": "exposed how misleading that headline was",
+            "urduGloss": "حقائق کو سیاق و سباق میں پڑھنے سے واضح ہو گیا کہ وہ سرخی کتنی گمراہ کن تھی۔ آئیں اس کے بجائے غیر جانبدار خلاصہ شائع کریں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "headline",
+            "stressGuide": "HED-line",
+            "ipa": "/ˈhed.laɪn/",
+            "tip": "Stress HED strongly at the start and finish cleanly on \"line\"."
+          },
+          {
+            "word": "sensational",
+            "stressGuide": "sen-SAY-shuh-nul",
+            "ipa": "/senˈseɪ.ʃən.əl/",
+            "tip": "Lift your voice clearly onto SAY in the second syllable."
+          },
+          {
+            "word": "misleading",
+            "stressGuide": "mis-LEE-ding",
+            "ipa": "/ˌmɪsˈliː.dɪŋ/",
+            "tip": "Place main stress on LEE — not on the opening prefix \"mis\"."
+          }
+        ],
+        "shadowLines": [
+          "A lot of false information spreads quickly whenever readers trust sensational headlines without checking sources.",
+          "The verified article reports the facts in context and exposes how misleading the viral caption was."
+        ],
+        "speakPrompt": "Evaluate a sensational social-media headline aloud for your Lahore student newspaper desk. Run through the 3 checks (source, evidence, neutral wording) and explain why readers should cross-check before sharing.",
+        "speakStarter": "\"Before we trust this headline, we must run three checks. First, who is the source? Second, the official bulletin reports that ______, which shows how misleading ______.\"",
+        "speakingFrame": [
+          "1. Flag sensational wording: \"This viral headline sounds sensational because ______, and a lot of false information spreads this way.\"",
+          "2. Verify source & context: \"When we cross-check an official source, the bulletin reports that ______ in context.\"",
+          "3. Editorial decision: \"Therefore, our student desk should fact-check carefully and publish an objective update.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Reading a speaker's quote ______ context prevents readers from forming a misleading impression.",
+            "opts": [
+              "in",
+              "at",
+              "from"
+            ],
+            "ans": "in",
+            "category": "structure",
+            "explanation": "The standard media-literacy phrase is \"in context\" (and its opposite is \"out of context\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Responsible student editors ______ every statistic before printing the Friday gazette.",
+            "opts": [
+              "verify",
+              "verifies",
+              "verifying"
+            ],
+            "ans": "verify",
+            "category": "tense",
+            "explanation": "Plural subject \"Responsible student editors\" takes present simple \"verify\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector contrasting a sensational viral caption with verified reporting:",
+            "opts": [
+              "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
+              "The viral caption claimed schools closed; because the official circular reports a thirty-minute fog delay.",
+              "The viral caption claimed schools closed; so the official circular reports a thirty-minute fog delay."
+            ],
+            "ans": "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
+            "category": "connector",
+            "explanation": "\"However\" cleanly contrasts the misleading rumour with the verified fact."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence treats \"information\" with accurate grammar?",
+            "opts": [
+              "Many fake informations spread online during winter fog.",
+              "A lot of false information spreads online during winter fog.",
+              "A lot of false informations spread online during winter fog."
+            ],
+            "ans": "A lot of false information spreads online during winter fog.",
+            "category": "error_spot",
+            "explanation": "\"Information\" is uncountable — never add \"-s\" or use \"many\", and pair it with singular \"spreads\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence uses a neutral, accurate reporting verb for a news article?",
+            "opts": [
+              "The article is telling that textbook prices fell last month.",
+              "The article reports that textbook prices fell last month.",
+              "The article telling that textbook prices fell last month."
+            ],
+            "ans": "The article reports that textbook prices fell last month.",
+            "category": "error_spot",
+            "explanation": "Use neutral reporting verbs like \"reports that\", \"notes that\", or \"states that\" for articles and bulletins."
+          }
+        ],
+        "writingPrompt": "Write a 65–110 word editorial desk note for your Lahore school newspaper explaining why students should look past sensational headlines, cross-check sources, and share verified facts in context.",
+        "writingPlaceholder": "Example: During foggy winter mornings in Lahore, a lot of false information spreads rapidly through forwarded messages...",
+        "writingSample": "During foggy winter weeks in Lahore, a lot of false information spreads rapidly through forwarded messages and sensational headlines. Before sharing any alarming alert, student readers should apply three quick checks: identify the source, look for real dates and evidence, and examine whether the wording stays objective. Recently, a viral caption claimed campuses were closing; however, the official education bulletin reports that morning classes simply shifted by thirty minutes. Reading announcements in context exposes misleading claims immediately. By taking one minute to cross-check and fact-check, every student helps keep our school community accurately informed.",
+        "rubricKeywords": [
+          "headline",
+          "sensational",
+          "misleading",
+          "source",
+          "reports",
+          "context"
+        ],
+        "writingChecklist": [
+          "Keep \"information\" uncountable and singular (\"a lot of false information spreads\").",
+          "Use neutral reporting verbs (\"reports that\", \"states that\") — never \"is telling that\".",
+          "Include all three media checks (source, evidence, objective tone) clearly."
+        ]
+      }
+    },
+    {
+      "id": "u17-l2",
+      "unitId": "u17",
+      "orderIndex": 2,
+      "title": "Using Reported Speech & Neutral Attribution Accurately",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Convert direct eyewitness and official quotes into accurate reported speech with clean tense backshift while avoiding \"said me\" and \"mentions about\".",
+        "whyMatters": "Accurate attribution and reported speech let you summarize interviews, reports, and city news objectively without distorting what anyone actually said.",
+        "urduIntro": "اس سبق میں آپ براہِ راست بیانات کو غیر جانبدار reported speech میں بدلنا سیکھیں گے اور \"He told me that...\" نیز \"The report mentions bus routes\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Summarizing a City Air-Quality & Public-Transport Report — Computer Lab, Rawalpindi",
+          "role": "Student researcher summarizing quotes from transit officials and eyewitness commuters",
+          "goal": "Shift direct quotes cleanly into reported speech (\"Officials stated that...\", \"Residents noted that...\") with zero \"said me\" or \"mentions about\" errors."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the \"said / told\" mix-up and the extra preposition after \"mentions\", then reveal the clean English sentence:",
+          "slipSentence": "The commuter said me that buses arrived earlier, and the city report mentions about three new electric routes.",
+          "correctedSentence": "The commuter told me that buses arrived earlier, and the city report mentions three new electric routes.",
+          "why": "Use \"told me\" (or \"said to me\", never \"said me\"), and place the topic directly after \"mentions\" without adding \"about\"."
+        },
+        "conceptTitle": "Reported Speech Backshift + \"Told Me\" & \"Mentions [Topic]\"",
+        "conceptLead": "Turn spoken quotes into crisp objective attribution by shifting present verbs back to past (is -> was, will -> would), using \"told [person]\", and dropping \"about\" after \"mentions\":",
+        "urduConcept": "براہِ راست قول کو بالواسطہ بیان (reported speech) میں بدلتے وقت حال کو ماضی میں لے جائیں (is -> was)، شخص کے نام سے پہلے \"told me\" لگائیں (said me نہیں)، اور \"mentions\" کے ساتھ \"about\" نہ لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Use \"Told [Person]\" vs. \"Said That\"",
+            "rule": "Put a person directly after \"told\" (\"He told me that...\") and follow \"said\" directly with \"that\" (\"She said that...\") — never \"He said me\".",
+            "example": "An eyewitness told me that the electric feeder bus reduced her morning wait by fifteen minutes."
+          },
+          {
+            "title": "Drop \"About\" After \"Mentions\"",
+            "rule": "Write \"The report mentions new bus routes\", \"notes air-quality gains\", and \"estimates fuel savings\" — never \"mentions about\".",
+            "example": "The Rawalpindi transport report mentions three clean-bus corridors and notes cleaner air along Murree Road."
+          },
+          {
+            "title": "Backshift Tenses Consistently in Past Reporting",
+            "rule": "When the reporting verb is past (\"stated\", \"noted\", \"told\"), shift \"is -> was\", \"can -> could\", and \"will -> would\" cleanly.",
+            "example": "Direct: \"Air quality will improve.\" -> Reported: Officials stated that air quality would improve."
+          }
+        ],
+        "badExample": "\"The official said me that traffic is better. Also the report mentions about electric buses.\"",
+        "goodExample": "\"The official told me that morning traffic was moving faster, and the report mentions twelve new electric buses across Rawalpindi.\"",
+        "examples": [
+          {
+            "sentence": "An eyewitness told our student reporter that the shaded bus stop opened on schedule.",
+            "tip": "Clean \"told [person] that\" with past tense backshift."
+          },
+          {
+            "sentence": "The municipal study mentions public-transport upgrades and estimates lower morning smog levels.",
+            "tip": "Uses \"mentions\" directly with no \"about\", paired with \"estimates\"."
+          },
+          {
+            "sentence": "Citing both official data and commuter voices keeps our summary objective and free of bias.",
+            "tip": "Weaves Unit 15 vocabulary naturally."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "He said me that the transport notice was genuine.",
+            "naturalEnglish": "He told me that the transport notice was genuine.",
+            "urduHint": "اردو میں \"اس نے مجھ سے کہا\" کی وجہ سے said me بول دیا جاتا ہے، مگر انگریزی میں person کے ساتھ ہمیشہ told me (یا said to me) آتا ہے؛ said کے بعد براہِ راست that آتا ہے۔",
+            "explanation": "Never write \"said me\" — use \"told me that...\" when naming the listener, or \"said that...\" without a listener."
+          },
+          {
+            "commonSlip": "The transport report mentions about three new electric bus routes.",
+            "naturalEnglish": "The transport report mentions three new electric bus routes.",
+            "urduHint": "فعل mention (ذکر کرنا) کے ساتھ about نہیں لگایا جاتا؛ براہِ راست موضوع کا نام لکھیں: mentions three new bus routes۔",
+            "explanation": "\"Mention\" takes a direct object with no \"about\" (just like \"discuss\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Bilal",
+            "line": "Amina, I just read Rawalpindi's new city air-quality and public-transport report in the computer lab — want to compare notes?",
+            "highlight": "public-transport report",
+            "urduGloss": "آمنہ، میں نے ابھی کمپیوٹر لیب میں راولپنڈی کی نئی فضائی معیار اور پبلک ٹرانسپورٹ رپورٹ پڑھی ہے — کیا نوٹس کا موازنہ کریں؟"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Yes! Let us keep our summary objective by attributing every fact to a verified source. What did city officials state?",
+            "highlight": "attributing every fact to a verified source",
+            "urduGloss": "جی ہاں! آئیں ہر حقیقت کو مصدقہ ماخذ سے منسوب کر کے اپنے خلاصے کو غیر جانبدار رکھیں۔ شہر کے حکام نے کیا بیان دیا؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Officials stated that twelve electric feeder buses would join the main route next month, and the report mentions lower dust readings.",
+            "highlight": "the report mentions lower dust readings",
+            "urduGloss": "حکام نے بیان دیا کہ اگلے مہینے بارہ الیکٹرک فیڈر بسیں مرکزی روٹ پر شامل ہوں گی، اور رپورٹ گردوغبار کی کمی کا ذکر کرتی ہے۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Nice clean attribution! Did you also include a commuter eyewitness so our report avoids one-sided bias?",
+            "highlight": "commuter eyewitness",
+            "urduGloss": "عمدہ اور صاف حوالہ! کیا آپ نے کسی مسافر عینی شاہد کی بات بھی شامل کی تاکہ ہماری رپورٹ یکطرفہ جانبداری سے بچ سکے؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Yes — a college student told me that the electric ride felt much quieter, though she noted that rush-hour seating was still tight.",
+            "highlight": "a college student told me that",
+            "urduGloss": "جی ہاں — ایک کالج طالبہ نے مجھے بتایا کہ الیکٹرک بس کا سفر کافی پُرسکون محسوس ہوا، تاہم انہوں نے نوٹ کیا کہ رش کے اوقات میں نشستیں ابھی کم ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "objective",
+            "stressGuide": "ub-JEK-tiv",
+            "ipa": "/əbˈdʒek.tɪv/",
+            "tip": "Stress JEK sharply in the middle and keep the opening \"ub\" very soft."
+          },
+          {
+            "word": "source",
+            "stressGuide": "SORS",
+            "ipa": "/sɔːs/",
+            "tip": "One clean, steady syllable ending with a crisp /s/ sound."
+          },
+          {
+            "word": "eyewitness",
+            "stressGuide": "EYE-wit-nis",
+            "ipa": "/ˈaɪˌwɪt.nəs/",
+            "tip": "Place main stress on EYE and keep \"wit-nis\" clear and even."
+          }
+        ],
+        "shadowLines": [
+          "An eyewitness told me that the new electric buses felt quieter, and the report mentions three new routes.",
+          "Officials stated that air quality would improve once commuters switched from smoky vans to public transit."
+        ],
+        "speakPrompt": "Summarize a short Rawalpindi city transport and air-quality report aloud using neutral attribution (\"Officials stated that...\", \"An eyewitness told me that...\", \"The report mentions...\"). Include two viewpoints so your summary stays objective.",
+        "speakStarter": "\"According to a verified city source, the transport report mentions ______. Officials stated that ______, while an eyewitness commuter told me that ______.\"",
+        "speakingFrame": [
+          "1. Official source: \"The city report mentions ______ and estimates that ______.\"",
+          "2. Reported speech quote: \"Officials stated that ______, while an eyewitness told me that ______.\"",
+          "3. Objective balance: \"Including both sources keeps our summary balanced and free of bias.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Direct: \"Twelve new electric buses will start next month.\" -> Officials stated that twelve new electric buses ______ start the following month.",
+            "opts": [
+              "would",
+              "will",
+              "are"
+            ],
+            "ans": "would",
+            "category": "tense",
+            "explanation": "In past reported speech (\"stated that\"), shift \"will\" back cleanly to \"would\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which person can provide direct firsthand observations of an event for a news article?",
+            "opts": [
+              "eyewitness",
+              "headline",
+              "qualification"
+            ],
+            "ans": "eyewitness",
+            "category": "structure",
+            "explanation": "An \"eyewitness\" personally saw an event happen and can share firsthand details."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to pair an official claim with a commuter’s concern objectively:",
+            "opts": [
+              "Officials noted lower fuel costs, while a commuter noted that evening queues remained long.",
+              "Officials noted lower fuel costs, because a commuter noted that evening queues remained long.",
+              "Officials noted lower fuel costs, so a commuter noted that evening queues remained long."
+            ],
+            "ans": "Officials noted lower fuel costs, while a commuter noted that evening queues remained long.",
+            "category": "connector",
+            "explanation": "\"While\" balances two distinct perspectives calmly without taking a biased side."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which reported-speech sentence uses \"told\" and \"said\" accurately?",
+            "opts": [
+              "The librarian said me that the notice was genuine.",
+              "The librarian told me that the notice was genuine.",
+              "The librarian told that the notice was genuine."
+            ],
+            "ans": "The librarian told me that the notice was genuine.",
+            "category": "error_spot",
+            "explanation": "Use \"told + person\" (\"told me\") or \"said + that\" (\"said that\") — never \"said me\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence uses the verb \"mention\" cleanly?",
+            "opts": [
+              "The air-quality report mentions about three electric bus routes.",
+              "The air-quality report mentions three electric bus routes.",
+              "The air-quality report mentioning about three electric bus routes."
+            ],
+            "ans": "The air-quality report mentions three electric bus routes.",
+            "category": "error_spot",
+            "explanation": "Drop \"about\" directly after \"mentions\" — place the topic right after the verb."
+          }
+        ],
+        "writingPrompt": "Write a 65–110 word objective summary of Rawalpindi's new electric-bus and air-quality report using reported speech (\"stated that\", \"told me that\") and \"mentions\" accurately without bias.",
+        "writingPlaceholder": "Example: A recent Rawalpindi transport report mentions twelve new electric feeder buses designed to improve morning air quality...",
+        "writingSample": "A verified Rawalpindi transport report mentions twelve new electric feeder buses designed to ease traffic and reduce urban dust. City officials stated that the new routes would lower daily emissions along major commuter roads by next spring. To keep the coverage objective and free of bias, our student reporter also interviewed an eyewitness passenger at Saddar station. She told me that the electric buses ran quietly and arrived on time, although she noted that seating was still limited during rush hour. Citing both official data and commuter feedback provides a balanced picture in context.",
+        "rubricKeywords": [
+          "mentions",
+          "stated",
+          "told",
+          "eyewitness",
+          "objective",
+          "source"
+        ],
+        "writingChecklist": [
+          "Check every reported sentence for \"told me that\" (never \"said me\") and past tense backshift (\"would\", \"was\").",
+          "Verify \"mentions [topic]\" with zero \"about\" after it.",
+          "Include both an official source and an eyewitness perspective for balanced reporting."
+        ]
+      }
+    },
+    {
+      "id": "u17-l3",
+      "unitId": "u17",
+      "orderIndex": 3,
+      "title": "Role-Play: Fact-Checking Desk Briefing",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Question a questionable campus health rumour diplomatically during a student radio briefing, propose a cross-check, and avoid \"Why did you believed\" and missing \"the\" before \"internet\".",
+        "whyMatters": "Challenging dubious claims politely without shaming classmates is the best way to stop misinformation from spreading across schools and families.",
+        "urduIntro": "اس رول پلے سبق میں آپ اسکول ریڈیو فیکٹ چیک ٹیم کے اجلاس میں مشکوک پوسٹ پر شائستگی سے سوال اٹھانا سیکھیں گے اور \"Why did you believe...\" نیز \"on the internet\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "School Radio & Bulletin Fact-Check Team Reviewing a Trending Campus Health Post — Peshawar",
+          "role": "Fact-check lead gently guiding a teammate to verify a trending herbal-remedy post before broadcasting it",
+          "goal": "Ask diplomatic verification questions (\"Could we cross-check that figure?\"), insist on verified sources, and avoid \"did you believed\" or \"on internet\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the doubled past verb after \"did\" and the missing article before \"internet\", then reveal the clean English sentences:",
+          "slipSentence": "Why did you believed that health post? Just because it is written on internet does not mean it is true!",
+          "correctedSentence": "Why did you believe that health post? Just because it appears on the internet does not mean it is verified!",
+          "why": "Always pair \"did\" with the base verb (\"did you believe\"), and always include \"the\" before \"internet\" (\"on the internet\")."
+        },
+        "conceptTitle": "Diplomatic Fact-Checking + \"Did You Believe\" & \"On the Internet\"",
+        "conceptLead": "Question shaky posts calmly using respectful modal questions (\"Could we cross-check...?\"), crisp \"did + base verb\" forms, and \"on the internet\":",
+        "urduConcept": "کسی مشکوک پوسٹ پر تنقید کے بجائے شائستہ سوال کریں (\"Could we cross-check that?\")؛ سوال میں did کے بعد فعل کی پہلی شکل (believe) رکھیں، اور internet سے پہلے ہمیشہ \"the\" لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Use Base Verb After \"Did\" in Past Questions",
+            "rule": "Write \"Why did you believe...?\", \"Where did you find...?\", and \"Did the author cite...?\" — never \"did you believed\".",
+            "example": "Where did you find that health statistic, and did the post cite a medical source?"
+          },
+          {
+            "title": "Always Say \"On the Internet\" (With \"The\")",
+            "rule": "Write \"appears on the internet\" or \"circulates online\" — never drop \"the\" before \"internet\", and remember posting online never equals proof.",
+            "example": "Even when a claim appears on the internet thousands of times, we still need to verify it."
+          },
+          {
+            "title": "Challenge Claims Diplomatically, Not Personally",
+            "rule": "Focus on the claim and source (\"Could we cross-check that figure?\") rather than attacking your teammate.",
+            "example": "I see why that post caught your eye — could we cross-check it with our clinic nurse before broadcasting?"
+          }
+        ],
+        "badExample": "\"Why did you believed this? You are careless. It is written on internet so maybe fake.\"",
+        "goodExample": "\"I can see why that post looked convincing, yet appearing on the internet isn't proof on its own. Could we cross-check it with a verified health source first?\"",
+        "examples": [
+          {
+            "sentence": "Before we broadcast on Peshawar school radio, could we cross-check that figure with two reliable outlets?",
+            "tip": "Diplomatic modal question focusing on verification, not blame."
+          },
+          {
+            "sentence": "Where did you find that chart, and did it explain the sample size in context?",
+            "tip": "Clean past questions using \"did + base verb\"."
+          },
+          {
+            "sentence": "Because misleading claims spread easily on the internet, our desk verifies every health tip with a doctor or nurse.",
+            "tip": "Includes \"on the internet\" and Unit 15 vocabulary naturally."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Why did you believed that viral health message?",
+            "naturalEnglish": "Why did you believe that viral health message?",
+            "urduHint": "ماضی کے سوال میں did خود ماضی کی علامت ہے، اس لیے اس کے بعد believed نہیں بلکہ پہلی شکل believe آتی ہے (Why did you believe?)۔",
+            "explanation": "Never put a past-tense \"-ed\" verb after \"did\" — always use \"did + subject + base verb\"."
+          },
+          {
+            "commonSlip": "It is written on internet, so many students think it is true.",
+            "naturalEnglish": "It appears on the internet, so we still need to verify it.",
+            "urduHint": "انگریزی میں لفظ internet سے پہلے ہمیشہ \"the\" آتا ہے (on the internet)، اور کسی بات کا انٹرنیٹ پر ہونا اس کی سچائی کا ثبوت نہیں۔",
+            "explanation": "Always include \"the\" before \"internet\" (\"on the internet\"), or simply use the adverb \"online\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Tariq",
+            "line": "Before our Peshawar school radio bulletin goes live, Fatima, should we read this viral post claiming cold water causes instant flu?",
+            "highlight": "viral post",
+            "urduGloss": "فاطمہ، پشاور اسکول ریڈیو بلیٹن لائیو ہونے سے پہلے کیا ہمیں یہ وائرل پوسٹ پڑھنی چاہیے جس میں دعویٰ ہے کہ ٹھنڈا پانی فوراً فلو کر دیتا ہے؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "Hold on, Tariq — I see why students shared it, yet it sounds slightly misleading. Where did you find the original source?",
+            "highlight": "Where did you find the original source?",
+            "urduGloss": "رکیے طارق — میں سمجھتی ہوں طلبہ نے اسے کیوں شیئر کیا، مگر یہ تھوڑا گمراہ کن لگتا ہے۔ آپ کو اصل ماخذ کہاں سے ملا؟"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Honestly, I saw it on a chat group — why did I believe it so fast just because it appears on the internet?",
+            "highlight": "appears on the internet",
+            "urduGloss": "سچ کہوں تو میں نے اسے ایک چیٹ گروپ میں دیکھا — میں نے محض انٹرنیٹ پر آنے کی وجہ سے اس پر اتنی جلدی یقین کیوں کر لیا؟"
+          },
+          {
+            "speaker": "Fatima",
+            "line": "No worries at all! Sensational health posts often play on fear and personal bias. Could we cross-check it with Nurse Rubina or an official health site?",
+            "highlight": "Could we cross-check it",
+            "urduGloss": "کوئی بات نہیں! سنسنی خیز صحت کی پوسٹس اکثر خوف اور ذاتی تعصب سے کھیلتی ہیں۔ کیا ہم نرس روبینہ یا کسی سرکاری صحت کی ویب سائٹ سے اس کی تصدیق کر لیں؟"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Smart call! Let us verify the facts first and broadcast a calm, objective health tip instead.",
+            "highlight": "verify the facts first",
+            "urduGloss": "دانشمندانہ فیصلہ! آئیں پہلے حقائق کی تصدیق کرتے ہیں اور اس کے بجائے ایک پُرسکون، غیر جانبدار صحت کا مشورہ نشر کرتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "bias",
+            "stressGuide": "BY-us",
+            "ipa": "/ˈbaɪ.əs/",
+            "tip": "Two clear syllables: stress BY strongly and finish gently on \"us\"."
+          },
+          {
+            "word": "misleading",
+            "stressGuide": "mis-LEE-ding",
+            "ipa": "/ˌmɪsˈliː.dɪŋ/",
+            "tip": "Lift stress onto LEE cleanly."
+          },
+          {
+            "word": "verify",
+            "stressGuide": "VER-i-fy",
+            "ipa": "/ˈver.ɪ.faɪ/",
+            "tip": "Stress VER crisply at the opening and pronounce \"fy\" clearly."
+          }
+        ],
+        "shadowLines": [
+          "Could we cross-check that claim with a verified medical source before our bulletin goes live?",
+          "Even if a dramatic claim appears on the internet, our team still needs to fact-check it objectively."
+        ],
+        "speakPrompt": "Role-play a Peshawar school radio fact-check briefing where a teammate brings an unverified health post from social media. Question it diplomatically, check where they found it, and agree on how to verify it.",
+        "speakStarter": "\"I see why that post caught your attention, yet could we cross-check ______? Just because it appears on the internet does not mean ______, so let us verify ______.\"",
+        "speakingFrame": [
+          "1. Diplomatic pause: \"I understand why that post looked urgent, yet it sounds slightly sensational / misleading.\"",
+          "2. Clean past question: \"Where did you find it, and did the post cite an official source?\"",
+          "3. Collaborative fix: \"Just because something appears on the internet isn't enough — could we cross-check it with ______?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Always ______ breaking claims across at least two reputable outlets before broadcasting.",
+            "opts": [
+              "cross-check",
+              "prepone",
+              "apologize"
+            ],
+            "ans": "cross-check",
+            "category": "structure",
+            "explanation": "\"Cross-check\" means confirming a fact against a second independent, trustworthy source."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ______ the viral post include a real date or an official medical link?",
+            "opts": [
+              "Did",
+              "Was",
+              "Has"
+            ],
+            "ans": "Did",
+            "category": "tense",
+            "explanation": "Use \"Did + subject + base verb\" (\"Did the viral post include...\") for a past Yes/No question."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the most diplomatic way to challenge a teammate’s unverified statistic:",
+            "opts": [
+              "Could we cross-check that figure with the health clinic before we print it?",
+              "You are totally wrong and careless for bringing that number.",
+              "Stop talking because that statistic is obvious nonsense."
+            ],
+            "ans": "Could we cross-check that figure with the health clinic before we print it?",
+            "category": "connector",
+            "explanation": "Diplomatic fact-checking focuses calmly on verifying the source rather than blaming the speaker."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which past question uses \"did\" accurately?",
+            "opts": [
+              "Why did you believed that viral health post?",
+              "Why did you believe that viral health post?",
+              "Why did you believing that viral health post?"
+            ],
+            "ans": "Why did you believe that viral health post?",
+            "category": "error_spot",
+            "explanation": "Always pair \"did\" with the base verb (\"believe\"), never past tense \"believed\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence uses \"internet\" accurately with a media-literacy mindset?",
+            "opts": [
+              "It is written on internet, so it must be true.",
+              "It appears on the internet, so we still need to verify it.",
+              "It appears on internet, so verify about it."
+            ],
+            "ans": "It appears on the internet, so we still need to verify it.",
+            "category": "error_spot",
+            "explanation": "Always include \"the\" before \"internet\" (\"on the internet\") and check sources before believing claims."
+          }
+        ],
+        "writingPrompt": "Write a 65–110 word Peshawar student-radio fact-checking checklist explaining how editors politely question viral posts found on the internet, check for bias, and verify claims before broadcast.",
+        "writingPlaceholder": "Example: At our Peshawar school radio desk, we follow a calm fact-checking routine whenever a trending post appears on the internet...",
+        "writingSample": "At our Peshawar school radio desk, we follow a calm routine whenever a trending claim appears on the internet. First, we never blame a classmate who shares a rumour; instead, we ask diplomatically, \"Where did you find the original source, and could we cross-check that figure?\" Second, we inspect the caption for sensational wording or personal bias that might create a misleading impression. Finally, we verify every health or weather claim with a qualified nurse, teacher, or official circular before broadcasting. Careful fact-checking protects our campus and builds lasting listener trust.",
+        "rubricKeywords": [
+          "internet",
+          "verify",
+          "cross-check",
+          "bias",
+          "misleading",
+          "source"
+        ],
+        "writingChecklist": [
+          "Use \"did + base verb\" in any past question (\"Where did you find...\", \"Why did you believe...\").",
+          "Include \"the\" before \"internet\" (\"on the internet\").",
+          "Demonstrate a polite, source-focused tone that avoids shaming classmates."
+        ]
+      }
+    },
+    {
+      "id": "u17-l4",
+      "unitId": "u17",
+      "orderIndex": 4,
+      "title": "Writing a Crisp Objective News Brief",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Summarize a regional solar-water science project into a crisp 70–110 word objective news brief covering Who, What, Where, When, and Why while avoiding \"According to..., it says\" and \"a new news\".",
+        "whyMatters": "Writing neutral, fact-first summaries trains you to separate verified reporting from personal opinion — a vital skill for Advanced reading and academic writing.",
+        "urduIntro": "اس سبق میں آپ کون، کیا، کہاں، کب اور کیوں (5Ws) کی بنیاد پر ۷۰ تا ۱۱۰ الفاظ کی غیر جانبدار خبر لکھنا سیکھیں گے اور \"According to the report, ...\" نیز \"a new report\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Covering a Regional Science & Solar-Water Project for the School Gazette — Sialkot",
+          "role": "Student gazette reporter drafting a neutral 1-paragraph news brief on a solar water-filtration launch",
+          "goal": "Present Who, What, Where, When, and Why objectively with crisp attribution and zero \"According to..., it says\" or \"a new news\" errors."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the doubled attribution clause and the uncountable \"news\" error, then reveal the clean newsroom sentence:",
+          "slipSentence": "A new news arrived in Sialkot today: according to the report, it says that solar pumps cut electricity bills by half.",
+          "correctedSentence": "A new report arrived in Sialkot today: according to the study, solar pumps cut electricity bills by half.",
+          "why": "Never write \"a news\" (use \"a new report\" or \"new information\"), and drop \"it says that\" right after \"According to the report,\"."
+        },
+        "conceptTitle": "5W Objective News Brief + Clean \"According To\" & \"News\"",
+        "conceptLead": "Lead with the single clearest verified fact (Who + What + Where + When), add one attributed statistic and eyewitness voice, and keep \"according to\" and \"news\" grammatically clean:",
+        "urduConcept": "غیر جانبدار خبر کی ابتدا واضح حقائق (کون، کیا، کہاں، کب) سے کریں؛ \"According to the report,\" کے بعد دوبارہ \"it says\" نہ لگائیں، اور \"news\" غیر شمار ہے اس لیے \"a new report\" یا \"a piece of news\" لکھیں۔",
+        "keyRules": [
+          {
+            "title": "Drop \"It Says That\" After \"According To\"",
+            "rule": "Write \"According to the report, solar filters serve 400 students\" — never double up with \"According to the report, it says that...\".",
+            "example": "According to the Sialkot science coordinator, the solar pump operates six hours every sunny day."
+          },
+          {
+            "title": "Keep \"News\" Uncountable (Never \"A News\")",
+            "rule": "Say \"good news\", \"the latest news is\", \"a new report\", or \"an encouraging news item\" — never \"a new news\".",
+            "example": "Encouraging news arrived this morning when the district gazette published the lab's verified results."
+          },
+          {
+            "title": "Lead With 5Ws & Zero Personal Exaggeration",
+            "rule": "Answer Who, What, Where, When, and Why in objective language, cutting dramatic words like \"miraculous\" or \"shocking\".",
+            "example": "On Tuesday in Sialkot, three public schools launched a solar-powered water filter to provide clean drinking water."
+          }
+        ],
+        "badExample": "\"A new news came! According to the report, it says that the shocking amazing solar filter is the greatest thing ever!\"",
+        "goodExample": "\"A new report from Sialkot highlights a student-assisted solar water filter launched on Tuesday. According to project records, the unit provides clean drinking water for 400 learners.\"",
+        "examples": [
+          {
+            "sentence": "According to the verified district report, the Sialkot solar pump reduced daytime fuel costs by forty percent.",
+            "tip": "Clean \"According to [source], [subject + verb]\" with zero \"it says\"."
+          },
+          {
+            "sentence": "A new report arrived at our school gazette desk detailing how three campuses share clean-water maintenance.",
+            "tip": "Uses countable \"a new report\" cleanly instead of \"a new news\"."
+          },
+          {
+            "sentence": "Writing an objective headline and concise 5W lead keeps student journalism trustworthy.",
+            "tip": "Applies Unit 15 principles directly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "According to the report, it says that clean water reached three schools.",
+            "naturalEnglish": "According to the report, clean water reached three schools.",
+            "urduHint": "جب جملہ \"According to the report,\" سے شروع ہو جائے تو اس کے بعد دوبارہ \"it says that\" لگانا دوہرا پن ہے؛ براہِ راست اصل فاعل اور خبر لکھیں۔",
+            "explanation": "\"According to the report\" already attributes the statement, so go straight into the fact without adding \"it says that\"."
+          },
+          {
+            "commonSlip": "A new news arrived at our school gazette office today.",
+            "naturalEnglish": "A new report arrived at our school gazette office today.",
+            "urduHint": "لفظ news انگریزی میں غیر شمار (uncountable) ہے، اس لیے اس کے ساتھ \"a\" نہیں لگتا؛ یا تو صرف \"Fresh news arrived\" کہیں یا \"a new report\" لکھیں۔",
+            "explanation": "\"News\" is uncountable and singular (\"The news is encouraging\"); never write \"a news\" — say \"a new report\" or \"new information\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Usman",
+            "line": "Sana, a new report arrived at our Sialkot gazette desk about the regional solar-water filtration project! Let us draft a crisp 5W brief.",
+            "highlight": "a new report arrived",
+            "urduGloss": "ثنا، سیالکوٹ گزٹ ڈیسک پر علاقائی سولر واٹر فلٹریشن پروجیکٹ کے بارے میں ایک نئی رپورٹ موصول ہوئی ہے! آئیں ۵ ڈبلیوز پر مبنی مختصر خبر تیار کریں۔"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Great! For Who, What, Where, and When: on Tuesday in Sialkot, local engineers and student volunteers launched a solar-powered water filter serving three schools.",
+            "highlight": "launched a solar-powered water filter",
+            "urduGloss": "شاندار! کون، کیا، کہاں اور کب کے لیے: منگل کو سیالکوٹ میں مقامی انجینئرز اور طالب علم رضاکاروں نے تین اسکولوں کے لیے سولر واٹر فلٹر کا افتتاح کیا۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Clean lead! Next, let us attribute the main figure smoothly: according to the project report, the system provides 600 litres of clean water daily.",
+            "highlight": "according to the project report, the system provides",
+            "urduGloss": "واضح آغاز! اگلا اہم اعدادوشمار صاف حوالے سے لکھتے ہیں: پروجیکٹ رپورٹ کے مطابق یہ نظام روزانہ ۶۰۰ لیٹر صاف پانی فراہم کرتا ہے۔"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Notice how objective that sounds without sensational adjectives! Should we also add one short eyewitness quote from a student monitor?",
+            "highlight": "objective that sounds",
+            "urduGloss": "دیکھیں سنسنی خیز الفاظ کے بغیر یہ کتنا غیر جانبدار لگتا ہے! کیا ہم کسی طالب علم مانیٹر کا مختصر عینی شاہد قول بھی شامل کریں؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Yes — adding a verified source and an accurate headline will make our Sialkot gazette brief completely trustworthy!",
+            "highlight": "verified source and an accurate headline",
+            "urduGloss": "جی ہاں — مصدقہ ماخذ اور درست سرخی شامل کرنے سے ہمارے سیالکوٹ گزٹ کی خبر مکمل طور پر قابلِ اعتماد بن جائے گی!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "headline",
+            "stressGuide": "HED-line",
+            "ipa": "/ˈhed.laɪn/",
+            "tip": "Put clear stress on HED at the start."
+          },
+          {
+            "word": "objective",
+            "stressGuide": "ub-JEK-tiv",
+            "ipa": "/əbˈdʒek.tɪv/",
+            "tip": "Stress JEK cleanly in the centre."
+          },
+          {
+            "word": "source",
+            "stressGuide": "SORS",
+            "ipa": "/sɔːs/",
+            "tip": "Keep the vowel smooth and finish with a crisp /s/."
+          }
+        ],
+        "shadowLines": [
+          "A new report arrived in Sialkot detailing how three campuses launched a shared solar water filter.",
+          "According to the official source, the objective summary covers Who, What, Where, When, and Why cleanly."
+        ],
+        "speakPrompt": "Present a 60–90 second objective spoken news brief for your Sialkot school gazette covering a regional solar-water or clean-campus project. Hit all 5Ws and attribute one verified figure using \"According to...\".",
+        "speakStarter": "\"A new report from Sialkot highlights ______. On ______, ______ launched ______ to ______. According to the official source, ______.\"",
+        "speakingFrame": [
+          "1. Objective headline & 5W lead: \"On ______ in ______, ______ launched ______ in order to ______.\"",
+          "2. Attributed fact: \"According to the verified report, ______ (no 'it says that').\"",
+          "3. Eyewitness & neutral close: \"One eyewitness student noted that ______, keeping the brief balanced and objective.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. The latest news from our Sialkot science project ______ encouraging for all three campuses.",
+            "opts": [
+              "is",
+              "are",
+              "were being"
+            ],
+            "ans": "is",
+            "category": "tense",
+            "explanation": "\"News\" is uncountable and always takes a singular verb (\"The latest news is...\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which headline is genuinely objective and free of sensational exaggeration?",
+            "opts": [
+              "Three Sialkot Schools Launch Shared Solar Water Filter",
+              "SHOCKING MIRACLE MACHINE CHANGES WATER FOREVER!",
+              "You Won't Believe What Happened at This School!"
+            ],
+            "ans": "Three Sialkot Schools Launch Shared Solar Water Filter",
+            "category": "structure",
+            "explanation": "An objective headline states the verified Who and What calmly without clickbait."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best closing connector to add a student eyewitness detail:",
+            "opts": [
+              "In addition, a student monitor noted that daily filter checks take only five minutes.",
+              "Unless, a student monitor noted that daily filter checks take only five minutes.",
+              "Although, a student monitor noted that daily filter checks take only five minutes."
+            ],
+            "ans": "In addition, a student monitor noted that daily filter checks take only five minutes.",
+            "category": "connector",
+            "explanation": "\"In addition\" smoothly adds a verified supporting detail to an objective brief."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which attribution sentence avoids doubling \"According to\" with \"it says\"?",
+            "opts": [
+              "According to the report, it says that solar pumps save forty percent on energy.",
+              "According to the report, solar pumps save forty percent on energy.",
+              "According to the report, it is telling that solar pumps save energy."
+            ],
+            "ans": "According to the report, solar pumps save forty percent on energy.",
+            "category": "error_spot",
+            "explanation": "Follow \"According to [source],\" directly with the subject and fact — never add \"it says that\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence handles \"news / report\" accurately?",
+            "opts": [
+              "A new news arrived at our school gazette today.",
+              "A new report arrived at our school gazette today.",
+              "Many new news arrived at our school gazette today."
+            ],
+            "ans": "A new report arrived at our school gazette today.",
+            "category": "error_spot",
+            "explanation": "\"News\" is uncountable (never \"a new news\"); write \"a new report\" or \"new information\"."
+          }
+        ],
+        "writingPrompt": "Write a crisp 70–110 word objective news brief for your Sialkot school gazette covering a regional solar-water or community science launch. Include an objective headline, all 5Ws, one \"According to...\" fact, and an eyewitness note.",
+        "writingPlaceholder": "Example: Headline: Three Sialkot Schools Launch Solar Water Filter. On Tuesday morning in Sialkot, local engineers and students...",
+        "writingSample": "Headline: Three Sialkot Schools Launch Solar Water Filter. On Tuesday morning in Sialkot, community engineers and student volunteers opened a shared solar-powered water filtration unit serving three neighbouring campuses. The project aims to supply clean drinking water steadily during summer load-shedding. According to the official engineering report, the efficient system filters 600 litres daily while cutting electricity use by forty percent. In addition, an eyewitness student monitor noted that daily filter checks take only five minutes before assembly. A new report next month will review maintenance costs so nearby schools can cross-check results objectively.",
+        "rubricKeywords": [
+          "headline",
+          "according",
+          "report",
+          "objective",
+          "source",
+          "eyewitness"
+        ],
+        "writingChecklist": [
+          "Cover all 5Ws (Who, What, Where, When, Why) calmly without sensational exaggeration.",
+          "Write \"According to [source], [subject + verb]\" with zero \"it says that\".",
+          "Never write \"a news\" — use \"a new report\" or uncountable \"the news is\"."
+        ]
+      }
+    },
+    {
+      "id": "u17-l5",
+      "unitId": "u17",
+      "orderIndex": 5,
+      "title": "Unit 15 Intermediate Stage Media Literacy Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Deliver a poised 2-minute spoken media brief at the Quetta Student Press Colloquium summarizing a real public story objectively, flagging one potential bias, and recommending a clear verification step.",
+        "whyMatters": "Completing this Intermediate Stage capstone proves you can evaluate claims, spot bias, and report news objectively — unlocking the Advanced stage.",
+        "urduIntro": "یہ انٹرمیڈیٹ اسٹیج کا اختتامی چیک پوائنٹ ہے! اس سبق میں آپ دو منٹ کا غیر جانبدار میڈیا بریف پیش کریں گے اور \"verify the source\" نیز \"very misleading\" جیسے درست معیاری جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Inter-School Media Literacy & Student Press Colloquium — Auditorium, Quetta",
+          "role": "Student press representative delivering an objective 2-minute media-literacy analysis to teachers and peers",
+          "goal": "Summarize a public story neutrally, identify one source of bias or sensational framing, and recommend verification while avoiding \"verify about\" and \"too much misleading\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the extra preposition after \"verify\" and the awkward intensifier before \"misleading\", then reveal the polished English sentence:",
+          "slipSentence": "Readers should verify about the original source because that viral headline is too much misleading.",
+          "correctedSentence": "Readers should verify the original source because that viral headline is very misleading.",
+          "why": "Drop \"about\" directly after \"verify\" (\"verify the source\"), and use \"very / highly misleading\" (never \"too much misleading\") before an adjective."
+        },
+        "conceptTitle": "Intermediate Capstone: \"Verify [Source]\" & Crisp Objective Tone",
+        "conceptLead": "Before presenting your Intermediate Stage capstone brief, lock in two final polish checks alongside your complete Unit 15 media-literacy toolkit:",
+        "urduConcept": "انٹرمیڈیٹ چیک پوائنٹ سے پہلے دو آخری اصول یاد رکھیں: verify کے فوراً بعد موضوع یا ماخذ لگائیں (verify the source — بغیر about کے)، اور misleading سے پہلے \"too much\" کے بجائے \"very\" یا \"highly\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Drop \"About\" After \"Verify\" (Just Like \"Discuss\" & \"Mention\")",
+            "rule": "Write \"verify the source\", \"verify the date\", and \"verify every figure\" — never \"verify about\".",
+            "example": "Before quoting any trending headline, student editors verify the source across two reputable outlets."
+          },
+          {
+            "title": "Use \"Very / Highly Misleading\" (Never \"Too Much\")",
+            "rule": "Place \"very\", \"highly\", or \"deeply\" before adjectives like misleading, sensational, or biased — save \"too much\" for uncountable nouns (\"too much bias\").",
+            "example": "Cropping a five-year-old weather photo creates a very misleading impression for readers."
+          },
+          {
+            "title": "Deliver the 3-Part Media Literacy Brief",
+            "rule": "Move smoothly from Objective 5W Summary -> Potential Bias / Context Check -> Recommended Verification Action.",
+            "example": "According to city records, bus routes expanded; however, one sensational post omitted maintenance costs, so readers should cross-check official tables."
+          }
+        ],
+        "badExample": "\"A new news came on internet. Headline is too much misleading. People must verify about the source.\"",
+        "goodExample": "\"A viral claim circulated on the internet this week with a very misleading headline. Readers should verify the original source and read the official data in context.\"",
+        "examples": [
+          {
+            "sentence": "Responsible readers verify the source and check publication dates before forwarding breaking alerts.",
+            "tip": "Direct object after \"verify\" with zero \"about\"."
+          },
+          {
+            "sentence": "Removing a scientist's full quote from context made the viral headline very misleading.",
+            "tip": "Clean intensifier \"very misleading\" without \"too much\"."
+          },
+          {
+            "sentence": "According to two independent outlets in Quetta, objective reporting reduces bias and builds public trust.",
+            "tip": "Polished capstone closing weaving Unit 15 vocabulary."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Students should always verify about the source before sharing alerts.",
+            "naturalEnglish": "Students should always verify the source before sharing alerts.",
+            "urduHint": "انگریزی میں verify کے ساتھ about نہیں لگتا؛ براہِ راست وہ چیز لکھیں جس کی تصدیق کرنی ہے: verify the source، verify the date۔",
+            "explanation": "\"Verify\" is transitive and takes its object directly with no \"about\"."
+          },
+          {
+            "commonSlip": "That cropped headline is too much misleading for young readers.",
+            "naturalEnglish": "That cropped headline is very misleading for young readers.",
+            "urduHint": "صفت misleading سے پہلے too much غلط ہے (too much صرف غیر شمار اسموں جیسے too much bias کے لیے ہے)؛ صفت کے لیے very misleading یا highly misleading کہیں۔",
+            "explanation": "Use \"very\" or \"highly\" (never \"too much\") directly before adjectives like \"misleading\" or \"sensational\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Moderator Ayesha",
+            "line": "Welcome to our Quetta Student Press Colloquium, Hamza! Could you deliver your 2-minute media-literacy brief?",
+            "highlight": "Quetta Student Press Colloquium",
+            "urduGloss": "حمزہ، کوئٹہ اسٹوڈنٹ پریس کولوکوئم میں خوش آمدید! کیا آپ اپنا دو منٹ کا میڈیا لٹریسی بریف پیش کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Thank you! This week a new report covered Quetta's solar water-saving initiative, yet a sensational online caption claimed reservoirs were completely empty.",
+            "highlight": "a sensational online caption",
+            "urduGloss": "شکریہ! اس ہفتے ایک نئی رپورٹ میں کوئٹہ کے سولر واٹر سیونگ اقدام کا ذکر ہوا، مگر ایک سنسنی خیز آن لائن کیپشن نے دعویٰ کیا کہ ذخائر مکمل خالی ہیں۔"
+          },
+          {
+            "speaker": "Moderator Ayesha",
+            "line": "Why was that viral caption so harmful, and what bias did your team spot?",
+            "highlight": "what bias did your team spot",
+            "urduGloss": "وہ وائرل کیپشن اتنا نقصان دہ کیوں تھا، اور آپ کی ٹیم نے اس میں کون سی جانبداری پکڑی؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "That headline was very misleading because it cropped an old drought photo out of context and interviewed zero local engineers.",
+            "highlight": "very misleading",
+            "urduGloss": "وہ سرخی بہت گمراہ کن تھی کیونکہ اس نے خشک سالی کی ایک پرانی تصویر سیاق و سباق سے ہٹ کر لگائی اور کسی مقامی انجینئر کا انٹرویو نہیں لیا۔"
+          },
+          {
+            "speaker": "Moderator Ayesha",
+            "line": "Clear, objective analysis, Hamza — reminding peers to verify the source and cross-check figures shows you are ready for the Advanced stage!",
+            "highlight": "verify the source",
+            "urduGloss": "واضح اور غیر جانبدار تجزیہ حمزہ — ساتھیوں کو ماخذ کی تصدیق اور اعدادوشمار جانچنے کی یاد دہانی ثابت کرتی ہے کہ آپ ایڈوانسڈ اسٹیج کے لیے تیار ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sensational",
+            "stressGuide": "sen-SAY-shuh-nul",
+            "ipa": "/senˈseɪ.ʃən.əl/",
+            "tip": "Stress SAY clearly so the contrast with \"objective\" stands out."
+          },
+          {
+            "word": "bias",
+            "stressGuide": "BY-us",
+            "ipa": "/ˈbaɪ.əs/",
+            "tip": "Keep strong stress on BY and finish smoothly on \"us\"."
+          },
+          {
+            "word": "objective",
+            "stressGuide": "ub-JEK-tiv",
+            "ipa": "/əbˈdʒek.tɪv/",
+            "tip": "Lift stress cleanly onto JEK."
+          }
+        ],
+        "shadowLines": [
+          "Responsible readers verify the source in context because cropped captions can be very misleading.",
+          "According to independent reports, objective journalism reduces bias and helps communities make wise choices."
+        ],
+        "speakPrompt": "Deliver a 2-minute Intermediate Stage capstone media brief: summarize a real local news topic objectively (5Ws), flag one sensational bias or missing context, and recommend a concrete verification step.",
+        "speakStarter": "\"According to a verified report from ______, ______. However, one viral headline on the internet was very misleading because ______. Therefore, readers should verify the source by ______.\"",
+        "speakingFrame": [
+          "1. Objective 5W summary: \"A new report highlights ______; according to official data, ______.\"",
+          "2. Bias & context critique: \"However, one viral headline was very misleading because it showed bias by ______.\"",
+          "3. Verification takeaway: \"Before sharing, everyone should verify the source and cross-check ______ in context.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence uses accurate reported speech and clean attribution?",
+            "opts": [
+              "An eyewitness said me that the report mentions about new buses.",
+              "An eyewitness told me that the report mentions three new electric bus routes.",
+              "According to the eyewitness, it says that new buses came."
+            ],
+            "ans": "An eyewitness told me that the report mentions three new electric bus routes.",
+            "category": "structure",
+            "explanation": "Use \"told me that\" (not \"said me\") and \"mentions\" directly with no \"about\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Why ______ so many readers forward that sensational headline without checking the date?",
+            "opts": [
+              "did",
+              "were",
+              "have"
+            ],
+            "ans": "did",
+            "category": "tense",
+            "explanation": "Pair \"did\" cleanly with the base verb \"forward\" in a past question."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the cleanest sentence handling uncountable \"information\" and \"the internet\":",
+            "opts": [
+              "False information spreads fast on the internet unless readers fact-check sources.",
+              "Many fake informations spread fast on internet unless readers fact-check sources.",
+              "A new news spreads fast on internet unless readers fact-check sources."
+            ],
+            "ans": "False information spreads fast on the internet unless readers fact-check sources.",
+            "category": "connector",
+            "explanation": "Keep \"information\" uncountable/singular and always include \"the\" before \"internet\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which verification reminder uses \"verify\" accurately?",
+            "opts": [
+              "Everyone should verify about the source before forwarding alerts.",
+              "Everyone should verify the source before forwarding alerts.",
+              "Everyone should verifying about the source before forwarding alerts."
+            ],
+            "ans": "Everyone should verify the source before forwarding alerts.",
+            "category": "error_spot",
+            "explanation": "Place the direct object right after \"verify\" with zero \"about\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence critiques a cropped headline with accurate phrasing?",
+            "opts": [
+              "That cropped headline is too much misleading for students.",
+              "That cropped headline is very misleading for students.",
+              "That cropped headline is too much sensational for students."
+            ],
+            "ans": "That cropped headline is very misleading for students.",
+            "category": "error_spot",
+            "explanation": "Use \"very\" or \"highly\" (never \"too much\") directly before adjectives like \"misleading\"."
+          }
+        ],
+        "writingPrompt": "Write a polished 75–120 word Intermediate Stage capstone media brief summarizing a regional news story objectively, explaining why one viral headline was very misleading, and outlining how readers can verify the source.",
+        "writingPlaceholder": "Example: At our Quetta Student Press Colloquium, our team compared an official water-conservation report with a viral online post...",
+        "writingSample": "At our Quetta Student Press Colloquium, our team compared an official water-conservation report with a viral post circulating on the internet. According to the verified district study, three neighbourhood campuses installed solar drip-irrigation systems that reduced daily water waste by thirty-five percent. In addition, an eyewitness school gardener told me that plants stayed healthier throughout May. However, a sensational online headline was very misleading because it reused a five-year-old drought photograph out of context and showed clear bias by ignoring engineer data. Before sharing dramatic claims, readers should verify the source, cross-check publication dates, and favour objective reporting.",
+        "rubricKeywords": [
+          "verify",
+          "source",
+          "misleading",
+          "bias",
+          "objective",
+          "context"
+        ],
+        "writingChecklist": [
+          "Verify \"verify the source\" (no \"about\") and \"very misleading\" (no \"too much\").",
+          "Check \"According to [source],\" (no \"it says\"), \"told me\", \"on the internet\", and uncountable \"information\".",
+          "Balance objective 5W reporting with a clear bias critique and practical verification step."
+        ]
+      }
+    }
+  ]
+}

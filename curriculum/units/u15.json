@@ -1,0 +1,1166 @@
+{
+  "id": "u15",
+  "orderIndex": 10,
+  "stage": "developing",
+  "title": "Giving Advice, Solving Problems & Making Plans",
+  "focusSkills": "Speaking, Problem-Solving & Modals",
+  "summary": "Offer practical advice, brainstorm fair team solutions, and coordinate realistic plans using natural modals and conditionals.",
+  "whyItMatters": "Giving constructive suggestions and organizing shared plans marks the bridge from Developing confidence to Intermediate fluency.",
+  "speakingTargetMin": 38,
+  "objectives": [
+    "Give helpful, polite advice using \"should\", \"could\", \"why don’t we...\", and \"it might help to...\".",
+    "Discuss likely outcomes clearly with first-conditional sentences (\"If we start early, we will...\").",
+    "Lead a structured 2-minute problem-solving plan for a school or community task."
+  ],
+  "vocab": [
+    {
+      "word": "practical",
+      "ipa": "/ˈpræk.tɪ.kəl/",
+      "urdu": "عملی / قابلِ عمل",
+      "ex": "Pairing senior and junior readers is a practical way to support new learners."
+    },
+    {
+      "word": "compromise",
+      "ipa": "/ˈkɒm.prə.maɪz/",
+      "urdu": "سمجھوتہ / درمیانی راستہ",
+      "ex": "Both clubs reached a fair compromise on sharing the auditorium stage."
+    },
+    {
+      "word": "priority",
+      "ipa": "/praɪˈɒr.ə.ti/",
+      "urdu": "ترجیح",
+      "ex": "Fixing the lab projector before Friday’s seminar is our top priority."
+    },
+    {
+      "word": "backup plan",
+      "ipa": "/ˈbæk.ʌp plæn/",
+      "urdu": "متبادل منصوبہ",
+      "ex": "Always prepare a backup plan in case rain interrupts an outdoor event."
+    },
+    {
+      "word": "obstacle",
+      "ipa": "/ˈɒb.stə.kəl/",
+      "urdu": "رکاوٹ",
+      "ex": "Limited rehearsal time was our main obstacle, so we split tasks wisely."
+    },
+    {
+      "word": "coordinate",
+      "ipa": "/kəʊˈɔː.dɪ.neɪt/",
+      "urdu": "ہم آہنگی پیدا کرنا",
+      "ex": "Hamza helped coordinate volunteers from three different classrooms."
+    },
+    {
+      "word": "realistic",
+      "ipa": "/ˌrɪəˈlɪs.tɪk/",
+      "urdu": "حقیقت پسندانہ",
+      "ex": "Setting a realistic twenty-minute daily speaking goal beats cramming once a month."
+    },
+    {
+      "word": "work out a solution",
+      "ipa": "/wɜːk aʊt ə səˈluː.ʃən/",
+      "urdu": "حل نکالنا",
+      "ex": "When two teams wanted the same lab slot, they worked out a solution calmly."
+    },
+    {
+      "word": "run out of time",
+      "ipa": "/rʌn aʊt ɒv taɪm/",
+      "urdu": "وقت ختم ہو جانا",
+      "ex": "If we rehearse with a timer, we will not run out of time on stage."
+    },
+    {
+      "word": "talk it through",
+      "ipa": "/tɔːk ɪt θruː/",
+      "urdu": "تفصیل سے بات کر کے سلجھانا",
+      "ex": "Whenever teammates disagree, it helps to talk it through respectfully."
+    },
+    {
+      "word": "feasible",
+      "ipa": "/ˈfiː.zə.bəl/",
+      "urdu": "ممکن / قابلِ عمل",
+      "ex": "Collecting clean notebooks for a book drive is feasible within two weeks."
+    }
+  ],
+  "requiresCheckpoint": true,
+  "lessons": [
+    {
+      "id": "u15-l1",
+      "unitId": "u15",
+      "orderIndex": 1,
+      "title": "Giving Friendly, Practical Advice With Modals",
+      "lessonType": "standard",
+      "totalMin": 13,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Offer warm, encouraging study advice aloud using \"should\", \"ought to\", and \"could try + -ing\" while treating \"advice\" accurately as uncountable.",
+        "whyMatters": "Offering practical suggestions politely makes peers feel supported instead of lectured, whether at a study desk or in group projects.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ساتھیوں کو دوستانہ اور عملی مشورہ should، ought to اور could try + ing کے ساتھ کیسے دیں اور \"should practice\" نیز \"a piece of advice\" کا درست استعمال کیسے کریں۔",
+        "scenario": {
+          "setting": "Peer Study Help Desk Before Mid-Term Quizzes — Library Corner, Quetta",
+          "role": "Senior peer helper advising a younger classmate who feels behind before mid-term quizzes",
+          "goal": "Offer two realistic study suggestions with clean modal grammar and zero \"should to\" or \"one advice\" slips."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the extra \"to\" after \"should\" and the countable slip on \"advice\", then reveal the natural English sentence:",
+          "slipSentence": "Let me give you one advice: you should to practice speaking aloud for fifteen minutes daily.",
+          "correctedSentence": "Let me give you a piece of advice: you should practice speaking aloud for fifteen minutes daily.",
+          "why": "Drop \"to\" directly after \"should\" (\"should practice\"), and say \"some advice\" or \"a piece of advice\" (never \"one advice\")."
+        },
+        "conceptTitle": "Friendly Advice Modals + Uncountable \"Advice\"",
+        "conceptLead": "Pair \"should / could\" directly with a base verb, soften suggestions with \"could try + -ing\" or \"it might help to\", and always keep \"advice\" uncountable:",
+        "urduConcept": "دوستانہ مشورے کے لیے should یا could کے فوراً بعد فعل کی پہلی شکل (بغیر to کے) لگائیں، اور لفظ advice کو کبھی جمع یا \"one advice\" نہ لکھیں بلکہ some advice یا a piece of advice کہیں۔",
+        "keyRules": [
+          {
+            "title": "Drop \"To\" After \"Should\" & \"Could\"",
+            "rule": "Follow \"should\" and \"could\" directly with the base verb (\"should set\", \"could try\") — save \"to\" for \"ought to\" and \"it might help to\".",
+            "example": "You should set a realistic daily priority, and you ought to review tough chapters early."
+          },
+          {
+            "title": "Keep \"Advice\" Uncountable",
+            "rule": "Say \"some advice\", \"practical advice\", or \"a piece of advice\" — never \"an advice\", \"one advice\", or \"advices\".",
+            "example": "May I share a piece of practical advice that helped me stay calm before quizzes?"
+          },
+          {
+            "title": "Soften Advice With Encouraging Starters",
+            "rule": "Open with \"It might help to...\", \"Why don't we...\", or \"You could try + -ing\" so your classmate feels respected.",
+            "example": "You could try explaining each rule aloud to a partner for ten minutes after school."
+          }
+        ],
+        "badExample": "\"I give you one advice. You should to read five hours nonstop and finish everything tonight.\"",
+        "goodExample": "\"Let me share a piece of practical advice: you should set one realistic priority each afternoon, and you could try reviewing flashcards aloud.\"",
+        "examples": [
+          {
+            "sentence": "You should practice summarizing one paragraph aloud every afternoon so you do not run out of time.",
+            "tip": "Clean modal \"should practice\" without \"to\"."
+          },
+          {
+            "sentence": "May I offer some realistic advice? It might help to tackle your hardest chapter first.",
+            "tip": "Uses uncountable \"some advice\" with a gentle modal opener."
+          },
+          {
+            "sentence": "Why don't we talk it through together and set two clear priorities before Thursday's quiz?",
+            "tip": "Warm collaborative suggestion using Unit 10 vocabulary."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "You should to practice speaking aloud every day.",
+            "naturalEnglish": "You should practice speaking aloud every day.",
+            "urduHint": "انگریزی میں modal verb یعنی should کے فوراً بعد to نہیں لگتا؛ براہِ راست فعل کی پہلی شکل (should practice) آتی ہے۔",
+            "explanation": "Never place \"to\" immediately after \"should\", \"could\", or \"must\"; write \"should practice\" (or use \"ought to practice\")."
+          },
+          {
+            "commonSlip": "Let me give you one advice for your mid-term quizzes.",
+            "naturalEnglish": "Let me give you a piece of advice for your mid-term quizzes.",
+            "urduHint": "اردو میں ہم \"ایک مشورہ\" گن کر کہتے ہیں، لیکن انگریزی میں advice غیر شمار (uncountable) ہے؛ اس کے ساتھ some advice یا a piece of advice لگائیں۔",
+            "explanation": "\"Advice\" is uncountable in English, so never say \"one advice\" or \"an advice\"; use \"some advice\" or \"a piece of advice\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Amina",
+            "line": "Hi Hamza! Thanks for running the library study help desk in Quetta — I feel nervous about next week's English and science quizzes.",
+            "highlight": "library study help desk",
+            "urduGloss": "سلام حمزہ! کوئٹہ میں لائبریری اسٹڈی ہیلپ ڈیسک چلانے کا شکریہ — مجھے اگلے ہفتے کے انگریزی اور سائنس کوئز کی فکر ہو رہی ہے۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "I completely understand, Amina! Let us talk it through calmly — may I share a piece of practical advice?",
+            "highlight": "a piece of practical advice",
+            "urduGloss": "آمنہ، میں بالکل سمجھتا ہوں! آئیں اسے سکون سے بات کر کے سلجھاتے ہیں — کیا میں ایک عملی مشورہ دے سکتا ہوں؟"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Yes, please! My biggest obstacle is trying to revise every chapter in a single evening.",
+            "highlight": "biggest obstacle",
+            "urduGloss": "جی بالکل! میری سب سے بڑی رکاوٹ یہ ہے کہ میں ایک ہی شام میں تمام ابواب دہرانے کی کوشش کرتی ہوں۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "You should choose one clear priority each day instead, and you could try practicing aloud for twenty minutes.",
+            "highlight": "You should choose one clear priority",
+            "urduGloss": "اس کے بجائے آپ کو ہر روز ایک واضح ترجیح چننی چاہیے، اور آپ بیس منٹ بلند آواز میں مشق کرنے کی کوشش کر سکتی ہیں۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "That sounds much more realistic! Why don't we sketch a simple five-day plan right now so I do not run out of time?",
+            "highlight": "much more realistic",
+            "urduGloss": "یہ کہیں زیادہ حقیقت پسندانہ لگتا ہے! کیوں نہ ہم ابھی پانچ دن کا سادہ منصوبہ بنا لیں تاکہ میرا وقت ختم نہ ہو؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "practical",
+            "stressGuide": "PRAK-ti-kul",
+            "ipa": "/ˈpræk.tɪ.kəl/",
+            "tip": "Stress PRAK crisply at the opening and glide lightly through the final two syllables."
+          },
+          {
+            "word": "priority",
+            "stressGuide": "pry-OR-i-tee",
+            "ipa": "/praɪˈɒr.ə.ti/",
+            "tip": "Lift your voice onto OR in the second syllable clearly."
+          },
+          {
+            "word": "realistic",
+            "stressGuide": "ree-uh-LIS-tik",
+            "ipa": "/ˌrɪəˈlɪs.tɪk/",
+            "tip": "Place main stress on LIS right before \"tik\"."
+          }
+        ],
+        "shadowLines": [
+          "May I share a piece of practical advice? You should set one realistic priority every afternoon.",
+          "It might help to talk it through with a study partner so you never run out of time."
+        ],
+        "speakPrompt": "A younger classmate at the Quetta library help desk feels overwhelmed before mid-term quizzes. Offer two friendly, realistic study suggestions using clean modals and uncountable \"advice\".",
+        "speakStarter": "\"I understand how you feel. May I offer a piece of practical advice? First, you should ______, and you could also try ______.\"",
+        "speakingFrame": [
+          "1. Empathize & open: \"Let us talk it through calmly — may I share a piece of practical advice?\"",
+          "2. Two modal tips: \"First, you should set one clear priority; second, you could try ______.\"",
+          "3. Encouraging close: \"It might help to ______, which makes your goal much more realistic.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. You could try ______ key vocabulary aloud for ten minutes before dinner.",
+            "opts": [
+              "practicing",
+              "to practice",
+              "practice"
+            ],
+            "ans": "practicing",
+            "category": "structure",
+            "explanation": "Use \"could try + -ing\" (\"could try practicing\") when suggesting a helpful method to experiment with."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Students ______ review difficult formulas two days early instead of cramming at midnight.",
+            "opts": [
+              "ought to",
+              "should to",
+              "could to"
+            ],
+            "ans": "ought to",
+            "category": "structure",
+            "explanation": "\"Ought\" takes \"to\" (\"ought to review\"), whereas \"should\" and \"could\" never take \"to\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the warmest collaborative starter to propose a study checklist:",
+            "opts": [
+              "Why don't we write a realistic three-day checklist together?",
+              "You must obey my three-day checklist immediately.",
+              "Although we write a realistic three-day checklist together?"
+            ],
+            "ans": "Why don't we write a realistic three-day checklist together?",
+            "category": "connector",
+            "explanation": "\"Why don't we...?\" invites teamwork politely without sounding bossy."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which advice sentence uses \"should\" accurately?",
+            "opts": [
+              "You should to practice aloud for fifteen minutes daily.",
+              "You should practice aloud for fifteen minutes daily.",
+              "You should practicing aloud for fifteen minutes daily."
+            ],
+            "ans": "You should practice aloud for fifteen minutes daily.",
+            "category": "error_spot",
+            "explanation": "Always follow \"should\" directly with the base verb (\"should practice\"), with no \"to\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence treats the uncountable noun \"advice\" accurately?",
+            "opts": [
+              "Let me give you one advice for your speaking quiz.",
+              "Let me give you a piece of advice for your speaking quiz.",
+              "Let me give you many advices for your speaking quiz."
+            ],
+            "ans": "Let me give you a piece of advice for your speaking quiz.",
+            "category": "error_spot",
+            "explanation": "\"Advice\" is uncountable — use \"a piece of advice\" or \"some advice\", never \"one advice\" or \"advices\"."
+          }
+        ],
+        "writingPrompt": "Write a 55–100 word encouraging note offering practical study advice to a classmate who feels worried before mid-term quizzes, using \"should\", \"could try + -ing\", and \"a piece of advice\".",
+        "writingPlaceholder": "Example: Dear Sana, I know mid-term week feels busy, so let me share a piece of practical advice...",
+        "writingSample": "Dear Sana, I know mid-term week in Quetta feels stressful when several chapters pile up, so let me share a piece of practical advice. First, you should pick just one priority subject each evening instead of trying to read everything at once. Second, you could try summarizing each topic aloud with a friend for fifteen minutes. It might also help to pack a realistic timer so you do not run out of time before dinner. Why don't we talk it through at the library desk tomorrow?",
+        "rubricKeywords": [
+          "advice",
+          "should",
+          "practical",
+          "priority",
+          "realistic",
+          "try"
+        ],
+        "writingChecklist": [
+          "Verify \"should\" and \"could\" are followed directly by a base verb (zero \"should to\").",
+          "Use \"some advice\" or \"a piece of advice\" (never \"one advice\" or \"advices\").",
+          "Keep your tone encouraging and give at least two realistic steps."
+        ]
+      }
+    },
+    {
+      "id": "u15-l2",
+      "unitId": "u15",
+      "orderIndex": 2,
+      "title": "Planning Ahead With \"If...\" Conditions",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Coordinate an outdoor school tree-plantation drive and smart backup plans using clean first-conditional sentences (\"If + present simple, ... will + base verb\") and positive \"unless\" clauses.",
+        "whyMatters": "Thinking ahead about real possibilities and stating clear \"If...\" backup plans helps teams handle weather, supplies, and deadlines smoothly.",
+        "urduIntro": "اس سبق میں آپ پہلی شرطیہ ساخت (If + سادہ حال، ... will + پہلی شکل) کے ساتھ متبادل منصوبے بنانا سیکھیں گے اور \"If it rains\" نیز \"Unless you confirm\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Organizing an Outdoor Tree-Plantation Drive — School Courtyard, Hyderabad",
+          "role": "Student eco-club coordinator preparing schedules and weather backup plans for forty saplings",
+          "goal": "State realistic plans and backup actions cleanly using present simple inside the \"if\" and \"unless\" clauses."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the extra \"will\" inside the if-clause and the double negative after \"unless\", then reveal the clean English sentence:",
+          "slipSentence": "If it will rain tomorrow, we will shift indoors; unless you don't confirm early, saplings may dry out.",
+          "correctedSentence": "If it rains tomorrow, we will shift indoors; unless you confirm early, the saplings may dry out.",
+          "why": "Use present simple (\"If it rains\") inside an \"if\" clause (save \"will\" for the result), and remember \"unless\" already means \"if not\", so follow it with a positive verb (\"Unless you confirm\")."
+        },
+        "conceptTitle": "First Conditionals (\"If + Present, Will\") & Clean \"Unless\"",
+        "conceptLead": "Keep \"will\" strictly in the result clause — never right after \"if\" — and remember that \"unless\" already carries \"not\" inside its meaning:",
+        "urduConcept": "پہلی شرطیہ ساخت میں \"If\" والے حصے میں ہمیشہ سادہ حال (will کے بغیر) رکھیں اور نتیجے میں \"will\" لگائیں؛ نیز \"unless\" کا مطلب خود \"اگر نہیں\" ہے، اس لیے اس کے ساتھ \"don't\" نہ لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Present Simple in the \"If\" Clause, \"Will\" in the Result",
+            "rule": "Write \"If it rains, we will move indoors\" or \"If we coordinate early, the drive will finish on time\" — never \"If it will rain\".",
+            "example": "If our volunteers arrive at eight, we will plant all forty neem saplings before noon."
+          },
+          {
+            "title": "Use a Positive Verb After \"Unless\"",
+            "rule": "\"Unless\" means \"if ... not\", so write \"Unless you confirm early\" — never \"Unless you don't confirm\".",
+            "example": "Unless we water the new saplings daily, the Hyderabad heat will dry the soil quickly."
+          },
+          {
+            "title": "Build a Feasible Backup Plan",
+            "rule": "Pair \"obstacle\" and \"backup plan\" with first conditionals so your team feels prepared for surprises.",
+            "example": "If heat becomes an obstacle, our backup plan will move the briefing under the shaded verandah."
+          }
+        ],
+        "badExample": "\"If it will rain, we shift hall. Unless we don't bring spades, we cannot plant.\"",
+        "goodExample": "\"If it rains tomorrow, we will shift the orientation into the hall. Unless we coordinate spades early, planting will take twice as long.\"",
+        "examples": [
+          {
+            "sentence": "If we coordinate volunteer teams by Thursday, our plantation drive will stay completely feasible.",
+            "tip": "Clean first conditional: present simple \"coordinate\" -> future \"will stay\"."
+          },
+          {
+            "sentence": "Unless every house confirms its watering roster early, the young saplings will struggle.",
+            "tip": "Positive verb \"confirms\" cleanly following \"Unless\"."
+          },
+          {
+            "sentence": "If unexpected wind creates an obstacle, our backup plan will protect the potted seedlings indoors.",
+            "tip": "Weaves \"obstacle\" and \"backup plan\" into accurate conditional grammar."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "If it will rain tomorrow morning, we will shift the ceremony indoors.",
+            "naturalEnglish": "If it rains tomorrow morning, we will shift the ceremony indoors.",
+            "urduHint": "اردو میں \"اگر کل بارش ہوگی\" کہنے سے If کے ساتھ will لگ جاتا ہے، مگر انگریزی میں If والے حصے میں ہمیشہ سادہ حال (rains) آتا ہے اور will دوسرے حصے میں لگتا ہے۔",
+            "explanation": "Never place \"will\" inside an \"if\" condition clause; use present simple (\"If it rains\") and put \"will\" in the main result clause."
+          },
+          {
+            "commonSlip": "Unless you don't confirm the delivery early, the saplings will arrive late.",
+            "naturalEnglish": "Unless you confirm the delivery early, the saplings will arrive late.",
+            "urduHint": "لفظ unless کا مطلب خود \"اگر نہیں\" ہے، اس لیے اس کے ساتھ don't لگانا دوہری نفی بن جاتا ہے؛ درست شکل Unless you confirm ہے۔",
+            "explanation": "\"Unless\" already contains \"not\" (\"if you do not\"), so always follow it with a positive verb."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Bilal",
+            "line": "Our Hyderabad courtyard looks ready for Saturday's tree-plantation drive, Zainab! Have we prepared a solid backup plan?",
+            "highlight": "solid backup plan",
+            "urduGloss": "زینب، ہفتے کی شجرکاری مہم کے لیے ہمارا حیدرآباد کا صحن تیار لگ رہا ہے! کیا ہم نے مضبوط متبادل منصوبہ تیار کر لیا ہے؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Yes! If it rains on Saturday morning, we will hold the welcome briefing inside the auditorium and plant afterward.",
+            "highlight": "If it rains on Saturday morning",
+            "urduGloss": "جی ہاں! اگر ہفتے کی صبح بارش ہوئی تو ہم استقبالیہ بریفنگ آڈیٹوریم کے اندر کریں گے اور بعد میں پودے لگائیں گے۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Very sensible! What is our biggest practical obstacle with forty neem and jamun saplings?",
+            "highlight": "practical obstacle",
+            "urduGloss": "بہت معقول! نیم اور جامن کے چالیس پودوں کے ساتھ ہماری سب سے بڑی عملی رکاوٹ کیا ہے؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Unless we confirm the nursery delivery by Friday afternoon, our volunteers will lose an hour waiting at the gate.",
+            "highlight": "Unless we confirm the nursery delivery",
+            "urduGloss": "جب تک ہم جمعہ کی دوپہر تک نرسری کی ترسیل کی تصدیق نہ کر لیں، ہمارے رضاکار گیٹ پر انتظار میں ایک گھنٹہ ضائع کر دیں گے۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "I will call the nursery today! If we coordinate tools and watering groups cleanly, the whole project will be completely feasible.",
+            "highlight": "If we coordinate tools",
+            "urduGloss": "میں آج ہی نرسری فون کر دوں گا! اگر ہم اوزاروں اور پانی دینے والے گروپوں میں اچھی ہم آہنگی پیدا کریں تو پورا منصوبہ آسانی سے ممکن ہو جائے گا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "coordinate",
+            "stressGuide": "koh-OR-di-nayt",
+            "ipa": "/kəʊˈɔː.dɪ.neɪt/",
+            "tip": "Stress OR clearly in the second syllable and finish crisply on \"nayt\"."
+          },
+          {
+            "word": "obstacle",
+            "stressGuide": "OB-stuh-kul",
+            "ipa": "/ˈɒb.stə.kəl/",
+            "tip": "Place strong stress on OB at the opening and glide over \"stuh-kul\"."
+          },
+          {
+            "word": "feasible",
+            "stressGuide": "FEE-zuh-bul",
+            "ipa": "/ˈfiː.zə.bəl/",
+            "tip": "Stretch FEE cleanly at the start and keep the ending light."
+          }
+        ],
+        "shadowLines": [
+          "If it rains tomorrow morning, we will move our orientation indoors and follow our backup plan.",
+          "Unless we coordinate tools and confirm delivery early, our volunteers will run out of time."
+        ],
+        "speakPrompt": "Explain your team's preparation and weather backup plan for a school tree-plantation drive in Hyderabad. Include two clean first-conditional sentences (\"If...\") and one accurate \"Unless...\" warning.",
+        "speakStarter": "\"To keep our tree-plantation drive feasible, we planned ahead. If ______, we will ______. Also, unless we ______, ______ will happen.\"",
+        "speakingFrame": [
+          "1. Core plan condition: \"If we coordinate ______ by Friday, our team will ______.\"",
+          "2. Weather backup plan: \"If ______ creates an obstacle, our backup plan will ______.\"",
+          "3. Clean unless warning: \"Unless we confirm ______, volunteers will ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. If our volunteers ______ at eight o'clock, we will finish planting before noon.",
+            "opts": [
+              "arrive",
+              "will arrive",
+              "arrived"
+            ],
+            "ans": "arrive",
+            "category": "tense",
+            "explanation": "Use present simple (\"arrive\") inside the \"if\" clause of a first conditional."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which word describes a goal that is genuinely achievable with the time and tools you have?",
+            "opts": [
+              "feasible",
+              "sensational",
+              "nervous"
+            ],
+            "ans": "feasible",
+            "category": "structure",
+            "explanation": "\"Feasible\" means possible and workable in real-world conditions."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best conditional connector meaning \"if we do not\":",
+            "opts": [
+              "Unless we label the watering schedule, some saplings will dry out.",
+              "If we label the watering schedule, some saplings will dry out.",
+              "Because we label the watering schedule, some saplings will dry out."
+            ],
+            "ans": "Unless we label the watering schedule, some saplings will dry out.",
+            "category": "connector",
+            "explanation": "\"Unless\" cleanly expresses \"if we do not label...\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which first-conditional sentence has the right verb forms in both clauses?",
+            "opts": [
+              "If it will rain tomorrow, we will shift the ceremony indoors.",
+              "If it rains tomorrow, we will shift the ceremony indoors.",
+              "If it rains tomorrow, we shifting the ceremony indoors."
+            ],
+            "ans": "If it rains tomorrow, we will shift the ceremony indoors.",
+            "category": "error_spot",
+            "explanation": "Use present simple (\"rains\") after \"if\" and \"will + base verb\" (\"will shift\") in the main result clause."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which \"unless\" sentence avoids a double negative?",
+            "opts": [
+              "Unless you don't confirm early, the nursery will delay delivery.",
+              "Unless you confirm early, the nursery will delay delivery.",
+              "Unless you will not confirm early, the nursery will delay delivery."
+            ],
+            "ans": "Unless you confirm early, the nursery will delay delivery.",
+            "category": "error_spot",
+            "explanation": "Because \"unless\" already means \"if not\", follow it with a positive present-simple verb (\"confirm\")."
+          }
+        ],
+        "writingPrompt": "Write a 60–105 word preparation brief for an outdoor tree-plantation drive in Hyderabad, using two accurate \"If...\" backup plans and one clean \"Unless...\" reminder.",
+        "writingPlaceholder": "Example: Our eco-club is organizing a tree-plantation drive in Hyderabad this Saturday. If we coordinate four student teams early...",
+        "writingSample": "Our eco-club is organizing a tree-plantation drive in our school courtyard in Hyderabad this Saturday. If we coordinate four volunteer groups by Friday, planting forty neem saplings will stay completely feasible before noon. We also built a clear backup plan for any weather obstacle: if it rains in the morning, we will move the opening briefing into the hall and plant once the showers pass. Unless every house confirms its watering roster early, the young seedlings will struggle in dry winds. Smart planning ensures lasting greenery.",
+        "rubricKeywords": [
+          "coordinate",
+          "feasible",
+          "obstacle",
+          "backup",
+          "unless",
+          "will"
+        ],
+        "writingChecklist": [
+          "Check every \"If\" clause to verify zero \"will\" inside it (\"If it rains, we will...\").",
+          "Verify your \"Unless\" clause uses a positive verb (\"Unless every house confirms...\").",
+          "Include a realistic obstacle and a clear backup plan."
+        ]
+      }
+    },
+    {
+      "id": "u15-l3",
+      "unitId": "u15",
+      "orderIndex": 3,
+      "title": "Role-Play: Solving a Group Project Schedule Clash",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Negotiate a fair compromise between two student clubs sharing the same Islamabad auditorium slot using natural verb collocations (\"reach a compromise\", \"move earlier\").",
+        "whyMatters": "Talking through schedule clashes calmly and proposing fair trade-offs is an essential leadership skill in schools and future workplaces.",
+        "urduIntro": "اس رول پلے سبق میں آپ دو اسٹوڈنٹ کلبوں کے درمیان آڈیٹوریم کے وقت کے تصادم کو بات چیت سے سلجھائیں گے اور \"reach a compromise\" نیز \"move the meeting earlier\" جیسے درست انگریزی جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Resolving Auditorium & Lab Booking Overlap Between Two Student Clubs — Islamabad",
+          "role": "Drama & Debate Club representative meeting the Robotics Club lead to resolve a Thursday afternoon booking clash",
+          "goal": "Listen to both priorities, propose a fair split (\"What if we...\"), reach a compromise cleanly, and avoid \"do a compromise\" or \"prepone\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the unnatural verb before \"compromise\" and the non-standard scheduling verb, then reveal the natural English sentence:",
+          "slipSentence": "Let us do a compromise: can we prepone the robotics test to one o'clock?",
+          "correctedSentence": "Let us reach a compromise: can we move the robotics test earlier to one o'clock?",
+          "why": "In English you \"reach a compromise\" (not \"do a compromise\"), and say \"move [an event] earlier\" or \"bring forward\" (instead of \"prepone\")."
+        },
+        "conceptTitle": "Fair Negotiation: \"Reach a Compromise\" & \"Move Earlier\"",
+        "conceptLead": "Turn a tense scheduling clash into teamwork by acknowledging the other team’s priority, proposing a balanced split, and using natural negotiation collocations:",
+        "urduConcept": "مذاکرات میں پہلے دوسرے فریق کی ترجیح تسلیم کریں، پھر \"What if we...?\" کے ساتھ تجویز دیں، اور ہمیشہ \"reach a compromise\" نیز \"move earlier\" (یا bring forward) استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Say \"Reach a Compromise\" (Not \"Do a Compromise\")",
+            "rule": "Pair \"compromise\" with \"reach\" or \"find\", or use \"compromise\" directly as a verb (\"Let us compromise fairly\").",
+            "example": "I am sure both clubs can talk it through and reach a fair compromise today."
+          },
+          {
+            "title": "Say \"Move Earlier / Bring Forward\" (Avoid \"Prepone\")",
+            "rule": "While \"postpone\" is standard English for moving later, use \"move earlier\" or \"bring forward\" when moving a meeting earlier.",
+            "example": "Could we move our sound check earlier by thirty minutes so your club gets the full stage?"
+          },
+          {
+            "title": "Use \"What If We Split...?\" to Work Out a Solution",
+            "rule": "Test fair ideas collaboratively with \"What if we...?\" and confirm every detail before wrapping up.",
+            "example": "What if we split the two-hour block and coordinate our setup together?"
+          }
+        ],
+        "badExample": "\"No, we booked first! Do a compromise and prepone your lab demo right now.\"",
+        "goodExample": "\"I understand your robotics demo is a high priority. Let us reach a fair compromise: what if we move our rehearsal earlier by thirty minutes and split the hall?\"",
+        "examples": [
+          {
+            "sentence": "Whenever two societies clash on room timings, it helps to talk it through and reach a compromise.",
+            "tip": "Combines \"talk it through\" and \"reach a compromise\" cleanly."
+          },
+          {
+            "sentence": "Could we move the planning meeting earlier to half past one so nobody runs out of time?",
+            "tip": "Natural alternative to \"prepone\" with exact time clarity."
+          },
+          {
+            "sentence": "If we coordinate our stage setup together, we will work out a solution that respects both priorities.",
+            "tip": "Blends first conditional with Unit 10 collocations."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Let us do a compromise so both clubs can rehearse.",
+            "naturalEnglish": "Let us reach a compromise so both clubs can rehearse.",
+            "urduHint": "اردو میں \"سمجھوتہ کرنا\" کے اثر سے do a compromise بول دیا جاتا ہے، مگر معیاری انگریزی میں reach a compromise یا find a compromise درست ہے۔",
+            "explanation": "Standard English collocates \"compromise\" with \"reach\" or \"find\" — never \"do a compromise\"."
+          },
+          {
+            "commonSlip": "Can we prepone our Thursday club meeting to two o'clock?",
+            "naturalEnglish": "Can we move our Thursday club meeting earlier to two o'clock?",
+            "urduHint": "لفظ postpone (مؤخر کرنا) معیاری انگریزی میں موجود ہے، مگر prepone کی جگہ عالمی معیاری انگریزی میں move earlier یا bring forward استعمال کریں۔",
+            "explanation": "Use \"move [event] earlier\" or \"bring [event] forward\" so international and academic listeners understand immediately."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Saad",
+            "line": "Thanks for meeting in the Islamabad student lounge, Mariam! Both our Debate Club and your Robotics Club booked the auditorium for Thursday at two.",
+            "highlight": "booked the auditorium",
+            "urduGloss": "مریم، اسلام آباد کے اسٹوڈنٹ لاؤنج میں ملنے کا شکریہ! ہمارے ڈیبیٹ کلب اور آپ کے روبوٹکس کلب دونوں نے جمعرات کو دو بجے آڈیٹوریم بک کر رکھا ہے۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "I saw that clash on the noticeboard too! Let us talk it through calmly — I am confident we can reach a compromise.",
+            "highlight": "reach a compromise",
+            "urduGloss": "میں نے بھی نوٹس بورڈ پر وہ تصادم دیکھا! آئیں سکون سے بات کر کے سلجھاتے ہیں — مجھے یقین ہے ہم ایک درمیانی راستے پر پہنچ سکتے ہیں۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "What is your top priority? Our debaters mainly need forty-five minutes with the stage microphone.",
+            "highlight": "top priority",
+            "urduGloss": "آپ کی سب سے بڑی ترجیح کیا ہے؟ ہمارے مقررین کو بنیادی طور پر اسٹیج مائیکروفون کے ساتھ پینتالیس منٹ درکار ہیں۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "We need space to test our solar robot track. What if we move our setup earlier to half past one in the adjacent courtyard, then share the stage at two forty-five?",
+            "highlight": "move our setup earlier",
+            "urduGloss": "ہمیں اپنے سولر روبوٹ ٹریک کی جانچ کے لیے جگہ چاہیے۔ کیسا رہے اگر ہم اپنا سیٹ اپ ڈیڑھ بجے ملحقہ صحن میں پہلے کر لیں اور پونے تین بجے اسٹیج شیئر کریں؟"
+          },
+          {
+            "speaker": "Saad",
+            "line": "That works out a solution for everyone! Let us coordinate with the teacher right now so neither club runs out of time.",
+            "highlight": "works out a solution",
+            "urduGloss": "اس سے سب کے لیے حل نکل آتا ہے! آئیں ابھی استاد کے ساتھ ہم آہنگی کر لیں تاکہ کسی کلب کا وقت ختم نہ ہو۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "compromise",
+            "stressGuide": "KOM-pruh-mize",
+            "ipa": "/ˈkɒm.prə.maɪz/",
+            "tip": "Stress KOM clearly at the opening and finish sharply with \"mize\"."
+          },
+          {
+            "word": "coordinate",
+            "stressGuide": "koh-OR-di-nayt",
+            "ipa": "/kəʊˈɔː.dɪ.neɪt/",
+            "tip": "Lift stress onto OR in the second syllable."
+          },
+          {
+            "word": "priority",
+            "stressGuide": "pry-OR-i-tee",
+            "ipa": "/praɪˈɒr.ə.ti/",
+            "tip": "Stress OR clearly and keep the last two syllables crisp."
+          }
+        ],
+        "shadowLines": [
+          "Let us talk it through calmly so both clubs can reach a fair compromise today.",
+          "Could we move our rehearsal earlier by thirty minutes so neither team runs out of time?"
+        ],
+        "speakPrompt": "Role-play resolving a Thursday auditorium booking clash between two student clubs in Islamabad. Acknowledge the other club's priority, suggest moving one part earlier, and reach a fair compromise.",
+        "speakStarter": "\"I understand your club's priority is ______. Let us talk it through and reach a compromise: what if we move ______ earlier to ______ so both teams ______?\"",
+        "speakingFrame": [
+          "1. Acknowledge priority: \"I hear that ______ is your top priority this Thursday.\"",
+          "2. Propose split / shift: \"Let us reach a compromise: what if we move ______ earlier to ______ and split ______?\"",
+          "3. Confirm next step: \"If we coordinate with ______, we will work out a solution and nobody will run out of time.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which collaborative question politely tests a new schedule split?",
+            "opts": [
+              "What if we split the auditorium into two forty-five-minute slots?",
+              "We must take the whole auditorium and you leave.",
+              "What if we will split the auditorium yesterday?"
+            ],
+            "ans": "What if we split the auditorium into two forty-five-minute slots?",
+            "category": "structure",
+            "explanation": "\"What if we + verb...?\" is a natural, diplomatic way to brainstorm a fair compromise."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last Thursday both student clubs ______ out a fair solution within ten minutes.",
+            "opts": [
+              "worked",
+              "work",
+              "working"
+            ],
+            "ans": "worked",
+            "category": "tense",
+            "explanation": "\"Last Thursday\" marks a finished past event, so use simple past \"worked\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best linking phrase to keep both teams focused on fairness:",
+            "opts": [
+              "If we coordinate our setup together, neither club will run out of time.",
+              "If we will coordinate our setup together, neither club will run out of time.",
+              "Unless we don't coordinate our setup together, neither club will run out of time."
+            ],
+            "ans": "If we coordinate our setup together, neither club will run out of time.",
+            "category": "connector",
+            "explanation": "Clean first conditional with present simple in the if-clause and \"will\" in the result."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses the right verb before \"compromise\"?",
+            "opts": [
+              "Let us do a compromise on Thursday's hall booking.",
+              "Let us reach a compromise on Thursday's hall booking.",
+              "Let us take a compromise on Thursday's hall booking."
+            ],
+            "ans": "Let us reach a compromise on Thursday's hall booking.",
+            "category": "error_spot",
+            "explanation": "Always say \"reach a compromise\" or \"find a compromise\", never \"do a compromise\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which request uses standard English to shift a meeting to an earlier time?",
+            "opts": [
+              "Can we prepone the club meeting to half past one?",
+              "Can we move the club meeting earlier to half past one?",
+              "Can we preponed the club meeting to half past one?"
+            ],
+            "ans": "Can we move the club meeting earlier to half past one?",
+            "category": "error_spot",
+            "explanation": "Use \"move [event] earlier\" or \"bring [event] forward\" instead of \"prepone\"."
+          }
+        ],
+        "writingPrompt": "Write a 60–105 word recap email or note to your activity coordinator summarizing the fair compromise reached between the Debate and Robotics Clubs in Islamabad.",
+        "writingPlaceholder": "Example: Dear Sir Kamran, Mariam and I talked through Thursday's auditorium clash and reached a fair compromise...",
+        "writingSample": "Dear Sir Kamran, Mariam and I talked through Thursday's auditorium booking clash and worked out a fair solution for both clubs. Because the Debate Club's top priority is stage microphone practice while the Robotics Club needs floor setup time, we agreed to reach a compromise. The Robotics team will move its initial setup earlier to half past one in the adjacent corridor, allowing debaters to use the stage until two forty-five. Afterward, both teams will coordinate smoothly so nobody runs out of time. Thank you for approving this feasible schedule.",
+        "rubricKeywords": [
+          "compromise",
+          "priority",
+          "earlier",
+          "coordinate",
+          "solution",
+          "feasible"
+        ],
+        "writingChecklist": [
+          "Write \"reach a compromise\" (never \"do a compromise\") and \"move earlier\" (never \"prepone\").",
+          "Show respect for both teams' priorities clearly.",
+          "Include concrete timings so the teacher can approve the plan immediately."
+        ]
+      }
+    },
+    {
+      "id": "u15-l4",
+      "unitId": "u15",
+      "orderIndex": 4,
+      "title": "Writing a Step-by-Step Event Action Plan",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Outline a realistic 3-step action plan and backup plan for a weekend book-collection drive in Lahore while eliminating \"discuss about\" and doubled modals like \"must have to\".",
+        "whyMatters": "Presenting clear priorities, responsibilities, and backup steps turns good intentions into well-run school and community projects.",
+        "urduIntro": "اس سبق میں آپ کمیونٹی اسکول کے لیے کتابیں جمع کرنے کی مہم کا تین مراحل پر مشتمل عملی منصوبہ لکھیں گے اور \"discuss the budget\" نیز \"needs to bring\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Planning a Weekend Book-Collection Drive for a Local Community School — Lahore",
+          "role": "Student project planner presenting a 3-step book drive action plan to classmates and a teacher",
+          "goal": "Lay out realistic priorities, task assignments, and a backup plan cleanly without \"discuss about\" or \"must have to\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the extra preposition after \"discuss\" and the doubled necessity modal, then reveal the clean English sentence:",
+          "slipSentence": "Today we will discuss about the transport budget, and everyone must have to bring two sturdy boxes.",
+          "correctedSentence": "Today we will discuss the transport budget, and everyone needs to bring two sturdy boxes.",
+          "why": "Place the topic directly after \"discuss\" (never \"discuss about\"), and choose ONE necessity verb (\"needs to\", \"must\", or \"has to\" — never \"must have to\")."
+        },
+        "conceptTitle": "3-Step Action Plan + Clean \"Discuss\" & Single Modals",
+        "conceptLead": "Structure any project plan cleanly into Goal & Priority -> 3 Realistic Steps -> Backup Plan, keeping \"discuss\" preposition-free and using only one necessity verb at a time:",
+        "urduConcept": "عملی منصوبے کو تین حصوں میں لکھیں: مقصد و ترجیح، تین حقیقت پسندانہ مراحل، اور متبادل منصوبہ؛ نیز discuss کے ساتھ about اور must کے ساتھ have to کبھی نہ لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Drop \"About\" After \"Discuss\"",
+            "rule": "Write \"discuss the budget\", \"discuss transport\", and \"discuss our timeline\" — never \"discuss about\".",
+            "example": "First, our planning group will discuss the book-sorting schedule and label storage bins."
+          },
+          {
+            "title": "Use One Necessity Verb — Never \"Must Have To\"",
+            "rule": "Pick \"needs to bring\", \"should bring\", or \"must bring\" — never stack \"must\" and \"have to\" together.",
+            "example": "Each classroom representative needs to bring two clean cardboard boxes by Thursday."
+          },
+          {
+            "title": "Make Every Step Feasible & Time-Bound",
+            "rule": "Pair each step with who owns it, when it finishes, and one backup plan if an obstacle appears.",
+            "example": "If fewer boxes arrive on Friday, our backup plan will borrow spare crates from the library."
+          }
+        ],
+        "badExample": "\"We will discuss about book drive. Everyone must have to bring books. Then we go school.\"",
+        "goodExample": "\"First we will discuss our realistic goal of 150 storybooks. Next, each class representative needs to collect labelled boxes by Friday, and our backup plan covers extra transport.\"",
+        "examples": [
+          {
+            "sentence": "Before printing flyers, our committee will discuss the collection timeline and top priorities.",
+            "tip": "Direct object after \"discuss\" with zero \"about\"."
+          },
+          {
+            "sentence": "Every volunteer needs to bring clean tape and markers so sorting stays fast and practical.",
+            "tip": "Single clean necessity verb \"needs to bring\"."
+          },
+          {
+            "sentence": "Setting a realistic two-week target keeps our Lahore book drive feasible for busy students.",
+            "tip": "Combines \"realistic\", \"practical\", and \"feasible\" smoothly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "This afternoon we will discuss about the transport budget.",
+            "naturalEnglish": "This afternoon we will discuss the transport budget.",
+            "urduHint": "انگریزی میں discuss کا مطلب ہی \"کے بارے میں بات کرنا\" ہے، اس لیے اس کے ساتھ about لگانا غلط ہے؛ صرف discuss the budget لکھیں۔",
+            "explanation": "Place the topic straight after \"discuss\" with no \"about\" (or say \"talk about the budget\")."
+          },
+          {
+            "commonSlip": "Everyone must have to bring two clean boxes by Friday.",
+            "naturalEnglish": "Everyone needs to bring two clean boxes by Friday.",
+            "urduHint": "must اور have to دونوں کا مطلب \"ضروری ہے\" ہے؛ دونوں کو ایک ساتھ جوڑنا (must have to) غلط ہے۔ صرف needs to یا must استعمال کریں۔",
+            "explanation": "Never stack \"must\" and \"have to\" in the same verb phrase — choose \"needs to bring\", \"has to bring\", or \"must bring\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hina",
+            "line": "Our Lahore weekend book-collection drive starts next Monday, Usman! Let us discuss the three main action steps before meeting Miss Sana.",
+            "highlight": "discuss the three main action steps",
+            "urduGloss": "عثمان، لاہور میں ہماری ہفتہ وار کتابیں جمع کرنے کی مہم اگلے پیر سے شروع ہو رہی ہے! آئیں مس ثنا سے ملنے سے پہلے تین اہم عملی مراحل پر بات کر لیں۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "First, our top priority is setting a realistic target — collecting 150 clean storybooks in two weeks feels completely feasible.",
+            "highlight": "completely feasible",
+            "urduGloss": "پہلے ہماری سب سے بڑی ترجیح ایک حقیقت پسندانہ ہدف طے کرنا ہے — دو ہفتوں میں ۱۵۰ صاف کہانی کی کتابیں جمع کرنا بالکل قابلِ عمل لگتا ہے۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Agreed! Second, each class prefect needs to bring two sturdy boxes and sort books by reading level.",
+            "highlight": "needs to bring two sturdy boxes",
+            "urduGloss": "متفق! دوسرے نمبر پر ہر کلاس پریفیکٹ کو دو مضبوط ڈبے لانے کی ضرورت ہے اور کتابوں کو پڑھنے کی سطح کے مطابق الگ کرنا ہوگا۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Third, we should coordinate Saturday delivery with two volunteer parents so our team does not run out of time.",
+            "highlight": "coordinate Saturday delivery",
+            "urduGloss": "تیسرے نمبر پر ہمیں دو رضاکار والدین کے ساتھ ہفتے کی ترسیل میں ہم آہنگی پیدا کرنی چاہیے تاکہ ہماری ٹیم کا وقت ختم نہ ہو۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "And what is our practical backup plan? If rain delays Saturday morning, we will move delivery to Sunday afternoon!",
+            "highlight": "practical backup plan",
+            "urduGloss": "اور ہمارا عملی متبادل منصوبہ کیا ہے؟ اگر بارش ہفتے کی صبح تاخیر کرے تو ہم ترسیل اتوار کی دوپہر منتقل کر دیں گے!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "feasible",
+            "stressGuide": "FEE-zuh-bul",
+            "ipa": "/ˈfiː.zə.bəl/",
+            "tip": "Stress FEE clearly and keep the last two syllables light."
+          },
+          {
+            "word": "practical",
+            "stressGuide": "PRAK-ti-kul",
+            "ipa": "/ˈpræk.tɪ.kəl/",
+            "tip": "Keep sharp stress on PRAK right at the beginning."
+          },
+          {
+            "word": "realistic",
+            "stressGuide": "ree-uh-LIS-tik",
+            "ipa": "/ˌrɪəˈlɪs.tɪk/",
+            "tip": "Lift stress cleanly onto LIS before the crisp \"tik\" ending."
+          }
+        ],
+        "shadowLines": [
+          "First, our committee will discuss the collection schedule and set a realistic, feasible goal.",
+          "Every team leader needs to bring clean boxes, and our practical backup plan prepares for rain."
+        ],
+        "speakPrompt": "Present a 3-step action plan for a weekend book-collection or clean-campus drive in Lahore. Name your priority, assign what volunteers need to bring, and state one realistic backup plan.",
+        "speakStarter": "\"Today I would like to discuss our three-step action plan for ______. First, our priority is ______. Second, each volunteer needs to ______, and finally our backup plan is ______.\"",
+        "speakingFrame": [
+          "1. Goal & priority: \"First, let us discuss our realistic goal of ______, which is feasible within ______.\"",
+          "2. Concrete responsibilities: \"Second, every class monitor needs to ______, while our team coordinates ______.\"",
+          "3. Backup step: \"Third, if ______ creates an obstacle, our practical backup plan will ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Setting a ______ goal of 150 books keeps volunteers motivated and organized.",
+            "opts": [
+              "realistic",
+              "misleading",
+              "unexpected"
+            ],
+            "ans": "realistic",
+            "category": "structure",
+            "explanation": "\"Realistic\" describes a sensible, achievable target."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. If we ______ flyers on Monday morning, students will bring clean books all week.",
+            "opts": [
+              "post",
+              "will post",
+              "posting"
+            ],
+            "ans": "post",
+            "category": "tense",
+            "explanation": "Use present simple (\"post\") in the \"if\" clause of a first conditional."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best sequence trio to structure a 3-step action plan cleanly:",
+            "opts": [
+              "First..., Second..., Finally...",
+              "Although..., Because..., Unless...",
+              "However..., Whereas..., Yet..."
+            ],
+            "ans": "First..., Second..., Finally...",
+            "category": "connector",
+            "explanation": "Numbered sequence markers guide readers and listeners clearly through every action step."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses \"discuss\" accurately?",
+            "opts": [
+              "Today we will discuss about our book-drive budget.",
+              "Today we will discuss our book-drive budget.",
+              "Today we will discussing about our book-drive budget."
+            ],
+            "ans": "Today we will discuss our book-drive budget.",
+            "category": "error_spot",
+            "explanation": "Never add \"about\" after \"discuss\" — place the topic directly after the verb."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence expresses a task requirement cleanly without doubling modals?",
+            "opts": [
+              "Everyone must have to bring two sturdy boxes.",
+              "Everyone needs to bring two sturdy boxes.",
+              "Everyone should must bring two sturdy boxes."
+            ],
+            "ans": "Everyone needs to bring two sturdy boxes.",
+            "category": "error_spot",
+            "explanation": "Use one clean verb of necessity (\"needs to bring\" or \"must bring\"), never \"must have to\"."
+          }
+        ],
+        "writingPrompt": "Write a structured 65–110 word 3-step action plan for a weekend book-collection drive in Lahore, including your realistic priority, what volunteers need to do, and a practical backup plan.",
+        "writingPlaceholder": "Example: Our student committee wants to discuss a practical three-step plan for our Lahore book-collection drive. First, our priority is...",
+        "writingSample": "Our student committee met to discuss a practical three-step action plan for our weekend book-collection drive in Lahore. First, our top priority is collecting 150 clean storybooks for a nearby community school, which is realistic and feasible within two weeks. Second, each classroom prefect needs to bring two labelled cardboard boxes by Thursday so volunteers can sort books neatly by reading level. Third, two parents will coordinate van delivery on Saturday morning. Finally, we prepared a simple backup plan: if heavy rain causes an obstacle on Saturday, we will move delivery to Sunday afternoon.",
+        "rubricKeywords": [
+          "discuss",
+          "practical",
+          "realistic",
+          "feasible",
+          "priority",
+          "backup"
+        ],
+        "writingChecklist": [
+          "Check \"discuss [topic]\" with zero \"about\" and single necessity verbs (\"needs to\", no \"must have to\").",
+          "Organize cleanly into First -> Second -> Third -> Backup Plan.",
+          "Use at least four Unit 10 vocabulary words naturally."
+        ]
+      }
+    },
+    {
+      "id": "u15-l5",
+      "unitId": "u15",
+      "orderIndex": 5,
+      "title": "Unit 10 Developing Stage Problem-Solving Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Lead a confident 2-minute problem-solving pitch at the Rawalpindi Student Organizers Forum, combining friendly advice, fair compromise, and clean first-conditional backup plans.",
+        "whyMatters": "Completing this Developing Stage capstone demonstrates you can advise peers, resolve clashes, and plan projects independently as you enter Intermediate fluency.",
+        "urduIntro": "یہ ڈیولپنگ اسٹیج کا اختتامی چیک پوائنٹ ہے! اس سبق میں آپ دو منٹ کا مسئلہ حل کرنے کا منصوبہ پیش کریں گے اور \"If we divide tasks, it will be easier\" نیز \"solve this problem\" جیسے درست جملے استعمال کریں گے۔",
+        "scenario": {
+          "setting": "Student Organizers Planning Forum — Main Hall, Rawalpindi",
+          "role": "Student project lead presenting a practical solution and backup plan for a busy school showcase",
+          "goal": "Pitch a calm 2-minute solution combining modals, compromise, and first conditionals while avoiding \"If we will...\" and \"solve out\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the \"will\" inside the if-clause and the unnecessary word after \"solve\", then reveal the clean English sentence:",
+          "slipSentence": "Let us solve out this timetable clash: if we will divide tasks fairly, planning gets easier.",
+          "correctedSentence": "Let us solve this timetable clash: if we divide tasks fairly, planning will be much easier.",
+          "why": "Say \"solve this problem\" (or \"work out a solution\", never \"solve out\"), and put present simple after \"if\" with \"will\" in the result (\"If we divide..., it will be...\")."
+        },
+        "conceptTitle": "Developing Capstone: Clean Conditionals & \"Solve\" vs. \"Work Out\"",
+        "conceptLead": "Before pitching your Developing Stage capstone plan, lock in two final polish points alongside your complete Unit 10 problem-solving toolkit:",
+        "urduConcept": "ڈیولپنگ چیک پوائنٹ پیش کرنے سے پہلے دو آخری اصول یاد رکھیں: \"If\" کے ساتھ سادہ حال اور نتیجے میں \"will\" رکھیں، اور \"solve out\" کے بجائے \"solve this problem\" یا \"work out a solution\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Keep \"If + Present Simple -> Will + Base Verb\"",
+            "rule": "Check every future plan aloud: \"If we divide tasks, it will be easier\", \"If rain arrives, we will move indoors\".",
+            "example": "If we coordinate volunteers early, our Rawalpindi showcase will run without a single delay."
+          },
+          {
+            "title": "Say \"Solve [Problem]\" or \"Work Out a Solution\"",
+            "rule": "Never combine the two into \"solve out\" — write \"solve this problem\", \"resolve this clash\", or \"work out a solution\".",
+            "example": "Let us talk it through calmly so we can solve this obstacle and reach a fair compromise."
+          },
+          {
+            "title": "Deliver a Crisp 3-Part Problem-Solving Pitch",
+            "rule": "Move smoothly from Problem & Priority -> Practical Compromise & Advice -> First-Conditional Backup Plan.",
+            "example": "Our top priority is fairness; you should split tasks cleanly, and if an obstacle appears, our backup plan will step in."
+          }
+        ],
+        "badExample": "\"We must have to solve out this obstacle. If we will do a compromise and prepone setup, we finish.\"",
+        "goodExample": "\"We need to solve this obstacle calmly. If we reach a fair compromise and move setup earlier, our showcase will succeed smoothly.\"",
+        "examples": [
+          {
+            "sentence": "If we divide tasks across three realistic committees, coordinating the forum will be much easier.",
+            "tip": "Clean first conditional with \"divide\" -> \"will be\"."
+          },
+          {
+            "sentence": "Let us talk it through respectfully so we can solve this problem and reach a lasting compromise.",
+            "tip": "Uses \"solve this problem\" cleanly without \"out\"."
+          },
+          {
+            "sentence": "Unless we confirm our backup generator early, an unexpected outage will interrupt the closing talk.",
+            "tip": "Strong capstone backup warning using Unit 10 vocabulary."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "If we will divide the tasks fairly, planning gets much easier.",
+            "naturalEnglish": "If we divide the tasks fairly, planning will be much easier.",
+            "urduHint": "پہلی شرطیہ ساخت میں will ہمیشہ نتیجے والے حصے (it will be easier) میں آتا ہے، If والے حصے (If we divide) میں نہیں۔",
+            "explanation": "Keep present simple inside the \"if\" clause (\"If we divide\") and move \"will\" into the future result clause (\"will be easier\")."
+          },
+          {
+            "commonSlip": "Let us sit together and solve out this scheduling problem.",
+            "naturalEnglish": "Let us sit together and solve this scheduling problem.",
+            "urduHint": "انگریزی میں work out a solution اور sort out درست ہیں، مگر solve کے ساتھ out نہیں لگتا؛ صرف solve this problem کہیں۔",
+            "explanation": "\"Solve\" does not take \"out\"; say \"solve this problem\" or use the phrasal verb \"work out a solution\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Teacher Kamran",
+            "line": "Welcome to our Rawalpindi Student Organizers Planning Forum, Tariq! What school obstacle is your team tackling today?",
+            "highlight": "Student Organizers Planning Forum",
+            "urduGloss": "طارق، راولپنڈی اسٹوڈنٹ آرگنائزرز پلاننگ فورم میں خوش آمدید! آج آپ کی ٹیم کس اسکول رکاوٹ کو حل کر رہی ہے؟"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Thank you, Sir! Two societies need the main hall next Friday, so we talked it through to solve this problem fairly.",
+            "highlight": "solve this problem fairly",
+            "urduGloss": "شکریہ سر! اگلے جمعے دو سوسائٹیوں کو مین ہال چاہیے، اس لیے ہم نے اس مسئلے کو منصفانہ حل کرنے کے لیے تفصیل سے بات کی۔"
+          },
+          {
+            "speaker": "Teacher Kamran",
+            "line": "Excellent initiative! What practical compromise and task plan are you recommending?",
+            "highlight": "practical compromise",
+            "urduGloss": "بہترین اقدام! آپ کون سا عملی درمیانی راستہ اور منصوبہ تجویز کر رہے ہیں؟"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "We reached a compromise to move setup earlier by thirty minutes. If we divide tasks across three realistic groups, coordinating both shows will be much easier.",
+            "highlight": "If we divide tasks across three realistic groups",
+            "urduGloss": "ہم نے سیٹ اپ تیس منٹ پہلے کرنے کا سمجھوتہ کر لیا ہے۔ اگر ہم کام تین حقیقت پسندانہ گروپوں میں بانٹ دیں تو دونوں پروگراموں میں ہم آہنگی بہت آسان ہو جائے گی۔"
+          },
+          {
+            "speaker": "Teacher Kamran",
+            "line": "Thoughtful, feasible, and well-structured — with a backup plan ready too, you are clearly ready for the Intermediate stage!",
+            "highlight": "ready for the Intermediate stage",
+            "urduGloss": "سوچا سمجھا، قابلِ عمل اور منظم — متبادل منصوبے کی تیاری کے ساتھ آپ واضح طور پر انٹرمیڈیٹ اسٹیج کے لیے تیار ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "compromise",
+            "stressGuide": "KOM-pruh-mize",
+            "ipa": "/ˈkɒm.prə.maɪz/",
+            "tip": "Stress KOM clearly at the opening and glide cleanly to \"mize\"."
+          },
+          {
+            "word": "obstacle",
+            "stressGuide": "OB-stuh-kul",
+            "ipa": "/ˈɒb.stə.kəl/",
+            "tip": "Put strong stress on OB right at the start."
+          },
+          {
+            "word": "coordinate",
+            "stressGuide": "koh-OR-di-nayt",
+            "ipa": "/kəʊˈɔː.dɪ.neɪt/",
+            "tip": "Lift your voice clearly onto OR in the second syllable."
+          }
+        ],
+        "shadowLines": [
+          "Let us talk it through calmly so we can solve this problem and reach a fair compromise.",
+          "If we divide tasks across realistic teams, coordinating our showcase will be much easier."
+        ],
+        "speakPrompt": "Deliver a 2-minute Developing Stage capstone pitch solving a real school challenge (a room clash, noisy hallway, or rainy-day event). Offer friendly advice, propose a fair compromise, and include a clean first-conditional backup plan.",
+        "speakStarter": "\"Today I would like to discuss how we can solve ______. First, our priority should be ______. If we divide tasks fairly, ______ will be much easier, and our backup plan is ______.\"",
+        "speakingFrame": [
+          "1. Problem & advice: \"To solve this obstacle, we should set one clear priority and talk it through calmly.\"",
+          "2. Compromise & condition: \"If we reach a compromise and divide tasks fairly, coordinating ______ will be much easier.\"",
+          "3. Backup & close: \"Unless we confirm ______ early, we might run out of time — so our feasible backup plan is ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence uses \"advice\" and \"should\" cleanly?",
+            "opts": [
+              "May I give you one advice? You should to set a backup plan.",
+              "May I share a piece of advice? You should prepare a backup plan.",
+              "May I share advices? You must have to prepare a backup plan."
+            ],
+            "ans": "May I share a piece of advice? You should prepare a backup plan.",
+            "category": "structure",
+            "explanation": "Use \"a piece of advice\" (uncountable) and \"should + base verb\" (no \"to\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Both student societies ______ a fair compromise after talking through their priorities.",
+            "opts": [
+              "reached",
+              "did",
+              "preponed"
+            ],
+            "ans": "reached",
+            "category": "tense",
+            "explanation": "Use the accurate collocation \"reached a compromise\" in simple past."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the clean \"unless\" reminder for an event organizer:",
+            "opts": [
+              "Unless we confirm volunteers by Thursday, setup will run late.",
+              "Unless we don't confirm volunteers by Thursday, setup will run late.",
+              "Unless we will confirm volunteers by Thursday, setup will run late."
+            ],
+            "ans": "Unless we confirm volunteers by Thursday, setup will run late.",
+            "category": "connector",
+            "explanation": "Follow \"Unless\" with a positive present-simple verb (\"confirm\")."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which first-conditional sentence puts \"will\" in the right clause?",
+            "opts": [
+              "If we will divide tasks fairly, planning gets easier.",
+              "If we divide tasks fairly, planning will be much easier.",
+              "If we will divide tasks fairly, planning will gets easier."
+            ],
+            "ans": "If we divide tasks fairly, planning will be much easier.",
+            "category": "error_spot",
+            "explanation": "Use present simple in the \"if\" clause (\"If we divide\") and \"will + base verb\" in the result (\"will be\")."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence avoids the non-standard phrase \"solve out\"?",
+            "opts": [
+              "Let us work together to solve out this obstacle.",
+              "Let us work together to solve this obstacle.",
+              "Let us discuss about how to solve out this obstacle."
+            ],
+            "ans": "Let us work together to solve this obstacle.",
+            "category": "error_spot",
+            "explanation": "Say \"solve this obstacle\" (no \"out\") or use \"work out a solution\"."
+          }
+        ],
+        "writingPrompt": "Write a polished 65–115 word Developing Stage capstone plan explaining how your school team will solve an upcoming event clash or weather obstacle, including realistic advice, a fair compromise, and a first-conditional backup plan.",
+        "writingPlaceholder": "Example: At our Rawalpindi planning forum, our team met to discuss how to solve Friday's auditorium overlap...",
+        "writingSample": "At our Rawalpindi student forum, two clubs met to discuss how to solve Friday's auditorium schedule clash. First, we talked it through calmly and agreed to reach a compromise rather than delay either showcase. We decided to move stage setup earlier by thirty minutes so both priorities stay realistic and feasible. If we divide tasks cleanly across three small teams, coordinating microphones and seating will be much easier for everyone. Each representative also needs to confirm their volunteer list by Thursday; unless we verify early, we could run out of time. Finally, if rain affects outdoor waiting areas, our practical backup plan will open two adjacent classrooms.",
+        "rubricKeywords": [
+          "compromise",
+          "solve",
+          "coordinate",
+          "obstacle",
+          "backup",
+          "feasible"
+        ],
+        "writingChecklist": [
+          "Verify zero \"will\" inside \"If\" clauses and a positive verb after \"Unless\".",
+          "Check \"solve this problem\" (no \"out\"), \"reach a compromise\" (no \"do\"), and \"discuss\" (no \"about\").",
+          "Present a clear priority, realistic task split, and feasible backup plan."
+        ]
+      }
+    }
+  ]
+}

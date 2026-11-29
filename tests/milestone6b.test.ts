@@ -13,29 +13,14 @@ import {
 import { FALLBACK_CURRICULUM_UNITS } from '../src/lib/curriculum/fallback-data.ts';
 import { lessonContentSchema } from '../src/lib/curriculum/schemas.ts';
 
-const AUTHORED_M6B_UNIT_IDS = [
-  'u1',
-  'u2',
-  'u3',
-  'u4',
-  'u5',
-  'u6',
-  'u7',
-  'u8',
-] as const;
-
-describe('Milestone 6B — 40-Lesson AI Curriculum Pipeline & Compiled Seed', () => {
-  it('has all 8 unit JSON files (u1.json..u8.json) with exactly 5 lessons each (40 lessons total)', () => {
-    const authoredBlueprintUnits = AUTHORED_M6B_UNIT_IDS.map((id) => {
-      const unit = CURRICULUM_BLUEPRINT.find((candidate) => candidate.id === id);
-      assert.ok(unit, `Expected ${id} to remain defined in CURRICULUM_BLUEPRINT`);
-      return unit;
-    });
+describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled Seed', () => {
+  it('has all 20 unit JSON files (u1.json..u20.json) with exactly 5 lessons each (100 lessons total)', () => {
+    assert.equal(CURRICULUM_BLUEPRINT.length, 20);
 
     const seenLessonIds = new Set<string>();
     let totalLessons = 0;
 
-    for (const blueprintUnit of authoredBlueprintUnits) {
+    for (const blueprintUnit of CURRICULUM_BLUEPRINT) {
       const unitUrl = new URL(
         `../curriculum/units/${blueprintUnit.id}.json`,
         import.meta.url
@@ -164,7 +149,7 @@ describe('Milestone 6B — 40-Lesson AI Curriculum Pipeline & Compiled Seed', ()
       }
     }
 
-    assert.equal(totalLessons, 40, 'Expected exactly 40 rich lessons total');
+    assert.equal(totalLessons, 100, 'Expected exactly 100 rich lessons total');
   });
 
   it('preserves the verified flagship u1-l1 lesson verbatim in curriculum/units/u1.json', () => {
@@ -184,7 +169,7 @@ describe('Milestone 6B — 40-Lesson AI Curriculum Pipeline & Compiled Seed', ()
     assert.deepEqual(flagshipJson.content, flagshipFallback.content);
   });
 
-  it('compiles supabase/seed.sql with LHR-094, all 8 unit IDs, all 40 lesson IDs, and zero forbidden terms', () => {
+  it('compiles supabase/seed.sql with LHR-094, all 20 unit IDs, all 100 lesson IDs, and zero forbidden terms', () => {
     const seedSql = readFileSync(
       new URL('../supabase/seed.sql', import.meta.url),
       'utf8'
@@ -201,12 +186,7 @@ describe('Milestone 6B — 40-Lesson AI Curriculum Pipeline & Compiled Seed', ()
       'supabase/seed.sql must include partner school LHR-094'
     );
 
-    const authoredBlueprintUnits = CURRICULUM_BLUEPRINT.filter((unit) =>
-      (AUTHORED_M6B_UNIT_IDS as readonly string[]).includes(unit.id)
-    );
-    assert.equal(authoredBlueprintUnits.length, 8);
-
-    for (const unit of authoredBlueprintUnits) {
+    for (const unit of CURRICULUM_BLUEPRINT) {
       assert.ok(
         seedSql.includes(`'${unit.id}',`),
         `supabase/seed.sql must include unit ID ${unit.id}`
@@ -219,7 +199,7 @@ describe('Milestone 6B — 40-Lesson AI Curriculum Pipeline & Compiled Seed', ()
       }
     }
 
-    // Verify all 40 lesson JSONB literals in supabase/seed.sql parse cleanly
+    // Verify all 100 lesson JSONB literals in supabase/seed.sql parse cleanly
     const lessonBlockStart = seedSql.indexOf('INSERT INTO public.lessons');
     assert.ok(
       lessonBlockStart !== -1,
@@ -231,8 +211,8 @@ describe('Milestone 6B — 40-Lesson AI Curriculum Pipeline & Compiled Seed', ()
     );
     assert.equal(
       jsonbMatches.length,
-      40,
-      'Expected 40 parseable lesson content_json literals in supabase/seed.sql'
+      100,
+      'Expected 100 parseable lesson content_json literals in supabase/seed.sql'
     );
 
     for (const match of jsonbMatches) {

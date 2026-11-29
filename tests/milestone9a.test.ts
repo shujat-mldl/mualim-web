@@ -288,37 +288,88 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     }
   });
 
-  it('aligns authored u1..u8 orderIndex from blueprint and enforces --strict-20 when requested', () => {
+  it('validates all 20/20 authored units and 100/100 rich lessons in --strict-20 mode with aligned orderIndex', () => {
     const unitsDir = fileURLToPath(
       new URL('../curriculum/units', import.meta.url)
     );
-    const partial = loadAndValidateAuthoredUnits({
+    const full = loadAndValidateAuthoredUnits({
       unitsDir,
-      strict20: false,
+      strict20: true,
     });
 
-    assert.equal(partial.units.length, 8);
-    assert.equal(partial.totalLessons, 40);
-    assert.equal(partial.blueprintUnitCount, 20);
-    assert.equal(partial.blueprintLessonCount, 100);
+    assert.equal(full.units.length, 20);
+    assert.equal(full.totalLessons, 100);
+    assert.equal(full.missingUnitIds.length, 0);
+    assert.equal(full.blueprintUnitCount, 20);
+    assert.equal(full.blueprintLessonCount, 100);
     assert.deepEqual(
-      partial.units.map((u) => [u.id, u.orderIndex]),
+      full.units.map((u) => [u.id, u.orderIndex]),
       [
         ['u1', 1],
+        ['u9', 2],
+        ['u10', 3],
+        ['u11', 4],
+        ['u12', 5],
         ['u2', 6],
         ['u3', 7],
+        ['u13', 8],
+        ['u14', 9],
+        ['u15', 10],
         ['u4', 11],
         ['u5', 12],
         ['u6', 13],
+        ['u16', 14],
+        ['u17', 15],
         ['u7', 16],
         ['u8', 17],
+        ['u18', 18],
+        ['u19', 19],
+        ['u20', 20],
       ]
     );
 
-    assert.throws(
-      () => loadAndValidateAuthoredUnits({ unitsDir, strict20: true }),
-      /Strict 20-unit check failed/
+    // Verify quality invariants on all 12 new authored units (u9..u20, 60 lessons)
+    const l1JargonRegex = /\bL1\b/;
+    const newUnitIds = new Set(
+      Array.from({ length: 12 }, (_, i) => `u${i + 9}`)
     );
+    for (const unit of full.units.filter((u) => newUnitIds.has(u.id))) {
+      for (const lesson of unit.lessons) {
+        const c = lesson.content;
+        assert.ok(URDU_SCRIPT_REGEX.test(c.urduIntro), `${lesson.id} urduIntro`);
+        assert.ok(
+          URDU_SCRIPT_REGEX.test(c.urduConcept),
+          `${lesson.id} urduConcept`
+        );
+        for (const trap of c.l1Traps) {
+          assert.ok(
+            URDU_SCRIPT_REGEX.test(trap.urduHint),
+            `${lesson.id} trap urduHint`
+          );
+        }
+        assert.equal(c.modelDialogue.length, 5, `${lesson.id} 5 turns`);
+        for (let i = 0; i < c.modelDialogue.length; i += 1) {
+          const turn = c.modelDialogue[i];
+          assert.ok(turn);
+          if (i > 0) {
+            assert.notEqual(turn.speaker, c.modelDialogue[i - 1]?.speaker);
+          }
+          assert.ok(
+            turn.line.includes(turn.highlight),
+            `${lesson.id} highlight must appear verbatim in line`
+          );
+          assert.ok(
+            URDU_SCRIPT_REGEX.test(turn.urduGloss),
+            `${lesson.id} urduGloss`
+          );
+        }
+        assert.equal(
+          l1JargonRegex.test(JSON.stringify(c)),
+          false,
+          `${lesson.id} must not expose academic "L1" jargon`
+        );
+      }
+    }
   });
 
   it('scopes UnitOverviewClient Unit Strip to current stage and emits two-phase shift in seed.sql', () => {

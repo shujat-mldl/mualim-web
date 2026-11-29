@@ -1,0 +1,1166 @@
+{
+  "id": "u11",
+  "orderIndex": 4,
+  "stage": "foundation",
+  "title": "Asking Questions & Navigating School Life",
+  "focusSkills": "Speaking, Question Forms & Practical Listening",
+  "summary": "Form clear Wh- and Yes/No questions, ask for directions around campus, and get help at school offices or libraries.",
+  "whyItMatters": "Accurate question structure removes hesitation whenever you need information in class, libraries, or new places.",
+  "speakingTargetMin": 34,
+  "objectives": [
+    "Form accurate Yes/No and Wh- questions with correct auxiliary word order (\"do\", \"does\", \"is\", \"can\").",
+    "Give and follow step-by-step campus directions using clear location phrases.",
+    "Handle practical school conversations at the library desk, canteen, and admin office calmly."
+  ],
+  "vocab": [
+    {
+      "word": "corridor",
+      "ipa": "/ˈkɒr.ɪ.dɔːr/",
+      "urdu": "راہداری / برآمدہ",
+      "ex": "Walk straight down the main corridor to reach the computer lab."
+    },
+    {
+      "word": "noticeboard",
+      "ipa": "/ˈnəʊ.tɪs.bɔːd/",
+      "urdu": "نوٹس بورڈ",
+      "ex": "The updated library hours are pinned on the entrance noticeboard."
+    },
+    {
+      "word": "inquire",
+      "ipa": "/ɪnˈkwaɪər/",
+      "urdu": "معلومات حاصل کرنا",
+      "ex": "Students can inquire at the front office about science club registration."
+    },
+    {
+      "word": "opposite",
+      "ipa": "/ˈɒp.ə.zɪt/",
+      "urdu": "سامنے",
+      "ex": "The chemistry lab is directly opposite the school courtyard."
+    },
+    {
+      "word": "adjacent",
+      "ipa": "/əˈdʒeɪ.sənt/",
+      "urdu": "ملحقہ / برابر میں",
+      "ex": "The reading room is adjacent to the main staircase."
+    },
+    {
+      "word": "landmark",
+      "ipa": "/ˈlænd.mɑːk/",
+      "urdu": "نمایاں نشان",
+      "ex": "The tall banyan tree serves as an easy landmark near the gate."
+    },
+    {
+      "word": "register",
+      "ipa": "/ˈredʒ.ɪ.stər/",
+      "urdu": "اندراج کروانا",
+      "ex": "Where do new students register for the debating society?"
+    },
+    {
+      "word": "straight ahead",
+      "ipa": "/streɪt əˈhed/",
+      "urdu": "بالکل سیدھے آگے",
+      "ex": "Go straight ahead past the water cooler, then turn left."
+    },
+    {
+      "word": "double-check",
+      "ipa": "/ˌdʌb.əlˈtʃek/",
+      "urdu": "دوبارہ تصدیق کرنا",
+      "ex": "Let us double-check the room number before the seminar starts."
+    },
+    {
+      "word": "sign up",
+      "ipa": "/saɪn ʌp/",
+      "urdu": "نام درج کروانا",
+      "ex": "How can I sign up for the weekend robotics workshop?"
+    },
+    {
+      "word": "campus",
+      "ipa": "/ˈkæm.pəs/",
+      "urdu": "اسکول کا احاطہ",
+      "ex": "Senior prefects welcomed new learners with a guided tour of the campus."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u11-l1",
+      "unitId": "u11",
+      "orderIndex": 1,
+      "title": "Asking Clear Wh- & Yes/No Questions",
+      "lessonType": "standard",
+      "totalMin": 12,
+      "speakingMin": 7,
+      "content": {
+        "whatToDo": "Build clear Yes/No and Wh- questions aloud by placing auxiliary verbs (is, are, do, does, can) before the subject.",
+        "whyMatters": "Accurate question order makes it effortless to ask teachers, prefects, and classmates for details whenever you join clubs or classes.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ انگریزی میں واضح سوالات (Wh- اور Yes/No) بناتے وقت امدادی فعل (is, do, does, can) کو فاعل سے پہلے کیسے رکھا جائے۔",
+        "scenario": {
+          "setting": "Joining an After-School Science & Reading Club — School Noticeboard, Karachi",
+          "role": "Student asking a senior club coordinator for timings, room numbers, and sign-up steps",
+          "goal": "Ask three accurate Wh- and Yes/No questions to learn where the club meets, when it starts, and how to register."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the missing word-order swap and missing helper verb in these two questions, then reveal the natural English version:",
+          "slipSentence": "Excuse me, where the library is? When the science club starts?",
+          "correctedSentence": "Excuse me, where is the library? When does the science club start?",
+          "why": "Put \"is\" before \"the library\" (\"Where is the library?\"), and add \"does\" + base verb (\"When does the science club start?\")."
+        },
+        "conceptTitle": "Question Word + Helper Verb + Subject + Base Verb",
+        "conceptLead": "Follow one reliable order for almost every direct English question: place \"is / are / do / does / can\" right before the subject:",
+        "urduConcept": "براہِ راست سوال بناتے وقت یہ سادہ ترتیب یاد رکھیں: سوالیہ لفظ + امدادی فعل (is / do / does / can) + فاعل + بنیادی فعل۔",
+        "keyRules": [
+          {
+            "title": "Swap \"Is / Are\" Before the Subject",
+            "rule": "In questions with \"be\", move \"is\" or \"are\" right after the Wh- word (\"Where is the noticeboard?\", \"Are the forms here?\").",
+            "example": "Where is the new science noticeboard on campus?"
+          },
+          {
+            "title": "Add \"Do / Does\" + Base Verb",
+            "rule": "For action verbs in present simple, insert \"do\" (I/you/we/they) or \"does\" (he/she/it) and keep the main verb in base form (no \"-s\").",
+            "example": "When does the reading club start, and do we need to bring a notebook?"
+          },
+          {
+            "title": "Use \"Can\" for Ability & Sign-Up Steps",
+            "rule": "Place \"can\" before the subject to ask about rules or how to register (\"How can I sign up?\").",
+            "example": "How can new students register for the weekend robotics workshop?"
+          }
+        ],
+        "badExample": "\"Where the club meets? When assembly starts? We need a notebook?\"",
+        "goodExample": "\"Where does the club meet? When does assembly start? Do we need to bring a notebook?\"",
+        "examples": [
+          {
+            "sentence": "Excuse me, where is the main noticeboard for club sign-ups?",
+            "tip": "Moves \"is\" cleanly before \"the main noticeboard\"."
+          },
+          {
+            "sentence": "When does the after-school reading club start on Thursdays?",
+            "tip": "Adds \"does\" and keeps \"start\" in its base form."
+          },
+          {
+            "sentence": "Do we need to register at the front office before we sign up?",
+            "tip": "Clear Yes/No question starting with \"Do we\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Excuse me, where the library is?",
+            "naturalEnglish": "Excuse me, where is the library?",
+            "urduHint": "اردو میں فعل جملے کے آخر میں آتا ہے (\"لائبریری کہاں ہے؟\")، مگر انگریزی سوال میں is فاعل سے پہلے آتا ہے: Where is the library?",
+            "explanation": "In direct English questions, invert the subject and \"be\" verb so \"is / are\" comes immediately after \"where / when / who\"."
+          },
+          {
+            "commonSlip": "When the morning assembly starts?",
+            "naturalEnglish": "When does the morning assembly start?",
+            "urduHint": "انگریزی میں سادہ حال کا سوال بناتے وقت امدادی فعل do یا does لگانا ضروری ہے، اور اس کے بعد فعل کی پہلی شکل (start) آتی ہے۔",
+            "explanation": "Insert \"does\" before singular subjects and drop \"-s\" from the main verb: \"When does the assembly start?\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Ahsan",
+            "line": "Excuse me, Sana! I saw the reading club poster on the noticeboard — where is the meeting room?",
+            "highlight": "where is the meeting room?",
+            "urduGloss": "معاف کیجیے ثنا! میں نے نوٹس بورڈ پر ریڈنگ کلب کا پوسٹر دیکھا — میٹنگ روم کہاں ہے؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "It is inside the ground-floor library near the eastern corridor. Are you planning to sign up?",
+            "highlight": "planning to sign up",
+            "urduGloss": "یہ مشرقی راہداری کے قریب گراؤنڈ فلور لائبریری کے اندر ہے۔ کیا آپ نام درج کروانے کا ارادہ رکھتے ہیں؟"
+          },
+          {
+            "speaker": "Ahsan",
+            "line": "Yes! When does the club start after classes, and do we need to register at the front office first?",
+            "highlight": "When does the club start",
+            "urduGloss": "جی ہاں! کلاسوں کے بعد کلب کب شروع ہوتا ہے، اور کیا ہمیں پہلے فرنٹ آفس میں اندراج کروانا ہوگا؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "It starts at two o'clock every Wednesday. You can simply inquire at the library desk and write your name on the sheet.",
+            "highlight": "inquire at the library desk",
+            "urduGloss": "یہ ہر بدھ کو دو بجے شروع ہوتا ہے۔ آپ بس لائبریری ڈیسک پر معلومات لے کر شیٹ پر اپنا نام لکھ سکتے ہیں۔"
+          },
+          {
+            "speaker": "Ahsan",
+            "line": "That sounds easy! Do we need to bring our own storybook, or does the library lend copies?",
+            "highlight": "Do we need to bring",
+            "urduGloss": "یہ تو بہت آسان ہے! کیا ہمیں اپنی کہانی کی کتاب لانی ہوگی، یا لائبریری کاپیاں ادھار دیتی ہے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "inquire",
+            "stressGuide": "in-KWIRE",
+            "ipa": "/ɪnˈkwaɪər/",
+            "tip": "Keep \"in\" light and stress KWIRE clearly in the second syllable."
+          },
+          {
+            "word": "noticeboard",
+            "stressGuide": "NO-tis-bord",
+            "ipa": "/ˈnəʊ.tɪs.bɔːd/",
+            "tip": "Put main stress on NO and keep all three syllables crisp."
+          },
+          {
+            "word": "register",
+            "stressGuide": "REJ-i-ster",
+            "ipa": "/ˈredʒ.ɪ.stər/",
+            "tip": "Stress REJ sharply at the start with a clear \"j\" sound."
+          }
+        ],
+        "shadowLines": [
+          "Excuse me, where is the library, and when does the science club start?",
+          "How can new students register, and do we need to double-check the room number?"
+        ],
+        "speakPrompt": "You just saw a club poster on the school noticeboard in Karachi. Ask a senior student three clear questions about where the club meets, when it starts, and how to sign up.",
+        "speakStarter": "\"Excuse me, I saw the noticeboard poster! Where is ______? When does ______ start, and how can I ______?\"",
+        "speakingFrame": [
+          "1. Location question: \"Excuse me, where is the ______ on campus?\"",
+          "2. Time question with do/does: \"When does the ______ start, and do we need to ______?\"",
+          "3. Registration question: \"How can I sign up or inquire at ______?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. ______ new students need to bring a notebook to the reading club?",
+            "opts": [
+              "Do",
+              "Does",
+              "Is"
+            ],
+            "ans": "Do",
+            "category": "structure",
+            "explanation": "Use \"Do\" with plural subjects (\"new students\") and the base verb \"need\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. How ______ I register for the weekend robotics workshop?",
+            "opts": [
+              "can",
+              "am",
+              "has"
+            ],
+            "ans": "can",
+            "category": "structure",
+            "explanation": "Place \"can\" before the subject \"I\" and the base verb \"register\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best question joining two club details cleanly:",
+            "opts": [
+              "Where does the club meet, and when does it finish?",
+              "Where does the club meet, because when does it finish?",
+              "Where does the club meet, although when does it finish?"
+            ],
+            "ans": "Where does the club meet, and when does it finish?",
+            "category": "connector",
+            "explanation": "\"And\" links two related questions smoothly in a single polite turn."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which direct question has the right English word order?",
+            "opts": [
+              "Excuse me, where the library is?",
+              "Excuse me, where is the library?",
+              "Excuse me, where does the library is?"
+            ],
+            "ans": "Excuse me, where is the library?",
+            "category": "error_spot",
+            "explanation": "In a direct question with \"be\", place \"is\" directly after \"where\" and before \"the library\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which question uses \"does\" accurately to ask about assembly time?",
+            "opts": [
+              "When the assembly starts?",
+              "When does the assembly start?",
+              "When does the assembly starts?"
+            ],
+            "ans": "When does the assembly start?",
+            "category": "error_spot",
+            "explanation": "Use \"does\" before singular subject \"the assembly\" and keep the main verb in base form (\"start\")."
+          }
+        ],
+        "writingPrompt": "Write a 45–90 word dialogue or message to a club prefect in Karachi asking four clear questions about joining an after-school science or reading club.",
+        "writingPlaceholder": "Example: Excuse me, Sana! I read about the science club on the entrance noticeboard. Where is the lab room, and when does the club start...",
+        "writingSample": "Excuse me, Sana! I just read the poster for the after-school reading club on our entrance noticeboard. Where is the meeting room on campus, and when does the first session start? Also, how can new students register, and do we need to inquire at the front office before we sign up? I want to double-check the schedule so I arrive on time this Thursday. Thank you for helping me!",
+        "rubricKeywords": [
+          "noticeboard",
+          "register",
+          "inquire",
+          "sign",
+          "where",
+          "when"
+        ],
+        "writingChecklist": [
+          "Put \"is / are\" before the subject in every direct \"be\" question (\"Where is...\").",
+          "Use \"do / does\" + base verb (no \"-s\" on the main verb) in action questions.",
+          "Include at least three Unit 4 words such as noticeboard, register, inquire, or sign up."
+        ]
+      }
+    },
+    {
+      "id": "u11-l2",
+      "unitId": "u11",
+      "orderIndex": 2,
+      "title": "Giving & Following Campus Directions Clearly",
+      "lessonType": "standard",
+      "totalMin": 13,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Give crisp step-by-step directions around your school using action verbs, clear landmarks, and accurate prepositions like \"opposite\", \"adjacent to\", and \"behind\".",
+        "whyMatters": "Giving clear directions helps visiting parents, teachers, and new students navigate campus effortlessly without confusion.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اسکول کے احاطے میں واضح اور درست راستہ کیسے بتائیں اور \"take left side\" یا \"back side of\" کے بجائے فطری انگریزی الفاظ جیسے turn left، opposite اور behind کیسے استعمال کریں۔",
+        "scenario": {
+          "setting": "Guiding Visiting Parents on Open-House Morning — Main Gate & Courtyard, Lahore",
+          "role": "Student volunteer stationed at the main gate welcoming parents and giving campus directions",
+          "goal": "Guide a visiting parent clearly from the main gate to the science lab and auditorium using landmarks and clean directional phrasing."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the two unnatural direction phrases, then reveal the crisp English directions:",
+          "slipSentence": "Go straight and take left side. The science lab is back side of the hall.",
+          "correctedSentence": "Go straight ahead and turn left. The science lab is right behind the hall.",
+          "why": "Say \"Go straight ahead and turn left\" (not \"take left side\"), and say \"behind the hall\" (not \"back side of the hall\")."
+        },
+        "conceptTitle": "Landmark + Action Verb + Precise Location",
+        "conceptLead": "Give easy-to-follow campus directions in three steps: name the path (\"straight ahead\"), name a clear landmark, and finish with an exact location preposition:",
+        "urduConcept": "راستہ بتاتے وقت تین چیزیں واضح کریں: سیدھے یا بائیں/دائیں مڑنے کی ہدایت، کوئی نمایاں نشان (landmark)، اور درست مقام (opposite، behind، adjacent to)۔",
+        "keyRules": [
+          {
+            "title": "Use Clean Direction Verbs",
+            "rule": "Say \"Go straight ahead\", \"Walk past the noticeboard\", \"Turn left\", or \"Turn right\" — avoid \"take left side\".",
+            "example": "Walk straight ahead past the water cooler, then turn left at the courtyard."
+          },
+          {
+            "title": "Use \"Behind\", \"Opposite\", and \"Adjacent To\"",
+            "rule": "Say \"behind the hall\" (not \"back side of\"), \"opposite the courtyard\" (across from), and \"adjacent to the stairs\" (right next to).",
+            "example": "The computer lab is opposite the courtyard and adjacent to the main staircase."
+          },
+          {
+            "title": "Anchor Directions With One Landmark",
+            "rule": "Mention a visible landmark like the tall banyan tree, noticeboard, or water cooler so listeners stay confident.",
+            "example": "You will spot the large banyan tree near the gate — turn right right beside it."
+          }
+        ],
+        "badExample": "\"Walk straight, take right side near tree, hall is back side of courtyard.\"",
+        "goodExample": "\"Go straight ahead past the banyan tree, then turn right into the main corridor. The auditorium is directly behind the courtyard.\"",
+        "examples": [
+          {
+            "sentence": "Walk straight ahead down the shaded corridor until you reach the entrance noticeboard.",
+            "tip": "Combines \"straight ahead\" with a clear visual landmark."
+          },
+          {
+            "sentence": "The chemistry lab is directly opposite the courtyard and adjacent to the staff room.",
+            "tip": "Uses both \"opposite\" and \"adjacent to\" accurately."
+          },
+          {
+            "sentence": "Turn left at the banyan tree; the sports room sits right behind the main hall.",
+            "tip": "Uses \"turn left\" and \"behind\" naturally."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Go straight and take left side after the gate.",
+            "naturalEnglish": "Go straight ahead and turn left after the gate.",
+            "urduHint": "اردو میں \"بائیں طرف مڑ جائیں\" کے اثر سے take left side بول دیا جاتا ہے، مگر درست انگریزی turn left یا turn right ہے۔",
+            "explanation": "Use the crisp verb phrases \"go straight ahead\", \"turn left\", and \"turn right\" — drop \"take\" and \"side\"."
+          },
+          {
+            "commonSlip": "The computer lab is back side of the auditorium.",
+            "naturalEnglish": "The computer lab is behind the auditorium.",
+            "urduHint": "اردو کے \"پیچھے کی طرف\" کا لفظی ترجمہ back side of بن جاتا ہے، لیکن قدرتی انگریزی میں صرف behind استعمال ہوتا ہے۔",
+            "explanation": "Replace \"back side of\" with the simple, clear preposition \"behind\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Visiting Parent",
+            "line": "Good morning! Excuse me, where is the science exhibition hall? This is my first time on campus.",
+            "highlight": "first time on campus",
+            "urduGloss": "صبح بخیر! معاف کیجیے، سائنس نمائش کا ہال کہاں ہے؟ کیمپس میں یہ میرا پہلا موقع ہے۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Welcome to our Open House, Uncle! Go straight ahead past that tall banyan tree — it is our best landmark.",
+            "highlight": "Go straight ahead",
+            "urduGloss": "ہمارے اوپن ہاؤس میں خوش آمدید انکل! اس اونچے برگد کے درخت سے بالکل سیدھے آگے جائیں — یہ ہمارا سب سے آسان نشان ہے۔"
+          },
+          {
+            "speaker": "Visiting Parent",
+            "line": "I see the banyan tree clearly. Do I turn left or right after the main courtyard?",
+            "highlight": "turn left or right",
+            "urduGloss": "مجھے برگد کا درخت صاف نظر آ رہا ہے۔ کیا میں مرکزی صحن کے بعد بائیں مڑوں یا دائیں؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Turn left into the long corridor. The exhibition hall is directly opposite the library and adjacent to the computer lab.",
+            "highlight": "opposite the library",
+            "urduGloss": "لمبی راہداری میں بائیں مڑ جائیں۔ نمائش کا ہال لائبریری کے بالکل سامنے اور کمپیوٹر لیب کے برابر میں ہے۔"
+          },
+          {
+            "speaker": "Visiting Parent",
+            "line": "And where is the refreshment desk? Is it behind the exhibition hall?",
+            "highlight": "behind the exhibition hall",
+            "urduGloss": "اور ریفریشمنٹ ڈیسک کہاں ہے؟ کیا وہ نمائش ہال کے پیچھے ہے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "corridor",
+            "stressGuide": "KOR-i-dor",
+            "ipa": "/ˈkɒr.ɪ.dɔːr/",
+            "tip": "Stress KOR clearly at the start and finish cleanly with \"dor\"."
+          },
+          {
+            "word": "opposite",
+            "stressGuide": "OP-uh-zit",
+            "ipa": "/ˈɒp.ə.zɪt/",
+            "tip": "Place main stress on OP and keep the final syllable short like \"zit\"."
+          },
+          {
+            "word": "adjacent",
+            "stressGuide": "uh-JAY-sunt",
+            "ipa": "/əˈdʒeɪ.sənt/",
+            "tip": "Lift your voice onto JAY in the middle syllable."
+          }
+        ],
+        "shadowLines": [
+          "Go straight ahead past the tall banyan tree, then turn left into the main corridor.",
+          "The science lab is directly opposite the courtyard and right behind the assembly hall."
+        ],
+        "speakPrompt": "Welcome a visiting parent at the main gate of your school in Lahore and give clear 3-step directions to both the library and the science lab.",
+        "speakStarter": "\"Welcome to our campus! First, go straight ahead past ______. Then turn left/right at ______, and you will see the library directly opposite ______.\"",
+        "speakingFrame": [
+          "1. Welcome & first move: \"Welcome! Go straight ahead down the corridor past ______.\"",
+          "2. Turn & landmark: \"At the ______, turn left/right and walk toward ______.\"",
+          "3. Exact location: \"The library is opposite ______, and the science lab sits right behind / adjacent to ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. The reading room is adjacent ______ the main staircase.",
+            "opts": [
+              "to",
+              "of",
+              "from"
+            ],
+            "ans": "to",
+            "category": "structure",
+            "explanation": "Always pair \"adjacent\" with the preposition \"to\" (\"adjacent to the staircase\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Which word means \"directly across from\" when describing campus rooms?",
+            "opts": [
+              "opposite",
+              "punctual",
+              "generous"
+            ],
+            "ans": "opposite",
+            "category": "structure",
+            "explanation": "\"Opposite\" means facing or directly across from another place."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best sequence connector between two walking directions:",
+            "opts": [
+              "Walk past the noticeboard, then turn right into the science wing.",
+              "Walk past the noticeboard, although turn right into the science wing.",
+              "Walk past the noticeboard, because turn right into the science wing."
+            ],
+            "ans": "Walk past the noticeboard, then turn right into the science wing.",
+            "category": "connector",
+            "explanation": "\"Then\" clearly links the first walking step to the next turn."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which direction sounds crisp and natural?",
+            "opts": [
+              "Go straight and take left side at the courtyard.",
+              "Go straight ahead and turn left at the courtyard.",
+              "Go straight and take the left side turn."
+            ],
+            "ans": "Go straight ahead and turn left at the courtyard.",
+            "category": "error_spot",
+            "explanation": "Use \"go straight ahead\" and \"turn left\" instead of \"take left side\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence correctly describes a room located at the rear of the hall?",
+            "opts": [
+              "The sports room is back side of the hall.",
+              "The sports room is behind the hall.",
+              "The sports room is on back side from the hall."
+            ],
+            "ans": "The sports room is behind the hall.",
+            "category": "error_spot",
+            "explanation": "Use the clean preposition \"behind\" rather than \"back side of\"."
+          }
+        ],
+        "writingPrompt": "Write clear 50–95 word walking directions guiding a visiting parent from your school’s main gate to two campus locations (such as the library and science lab).",
+        "writingPlaceholder": "Example: Welcome to our campus in Lahore! From the main gate, go straight ahead past the tall banyan tree...",
+        "writingSample": "Welcome to our campus in Lahore! From the main gate, go straight ahead past the tall banyan tree and the entrance noticeboard. Walk down the shaded corridor until you reach the central courtyard, then turn left. You will see our school library directly opposite the garden bench. If you also want to visit the science lab, continue ten steps past the library; it is adjacent to the main staircase and right behind the assembly hall.",
+        "rubricKeywords": [
+          "straight",
+          "corridor",
+          "opposite",
+          "adjacent",
+          "landmark",
+          "behind"
+        ],
+        "writingChecklist": [
+          "Use \"go straight ahead\" and \"turn left / turn right\" (never \"take left side\").",
+          "Use \"behind\" (never \"back side of\") alongside \"opposite\" or \"adjacent to\".",
+          "Mention at least one clear campus landmark so visitors cannot lose their way."
+        ]
+      }
+    },
+    {
+      "id": "u11-l3",
+      "unitId": "u11",
+      "orderIndex": 3,
+      "title": "Role-Play: Getting Help at the School Library & Office",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice polite indirect questions at the school library desk and admin office, ask accurately about book limits, and double-check details calmly.",
+        "whyMatters": "Polite indirect questions make conversations with librarians, clerks, and school staff smooth, respectful, and clear.",
+        "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ اسکول کی لائبریری یا دفتر میں شائستہ بالواسطہ سوالات (Could you tell me where...) کیسے پوچھیں اور قابلِ شمار چیزوں کے لیے How many books کا درست استعمال کیسے کریں۔",
+        "scenario": {
+          "setting": "Issuing a Library Card & Asking About Club Timings — School Library Desk, Islamabad",
+          "role": "Student visiting the library desk to register for a card and confirm borrowing rules",
+          "goal": "Use polite indirect questions to find the registration form, ask how many books you can borrow, and double-check return dates before thanking the librarian."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the word-order slip inside the polite question and the countable-noun error, then reveal the natural English version:",
+          "slipSentence": "Could you tell me where is the library form, and how much books can I issue?",
+          "correctedSentence": "Could you tell me where the library form is, and how many books can I borrow?",
+          "why": "Inside \"Could you tell me...\", use statement word order (\"where the form is\"), and use \"how many\" + \"borrow\" for countable books."
+        },
+        "conceptTitle": "Polite Indirect Questions & \"How Many Books\"",
+        "conceptLead": "Soften office and library questions with \"Could you tell me...\" (keeping statement order afterward) and match \"how many\" to countable nouns like books and forms:",
+        "urduConcept": "\"Could you tell me\" کے بعد سوال کی ترتیب سادہ جملے جیسی رہتی ہے (where the form is)، اور گنی جانے والی چیزوں جیسے کتابوں کے لیے ہمیشہ how many لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Use Statement Order After \"Could You Tell Me\"",
+            "rule": "Say \"Could you tell me where the form is?\" and \"Could you tell me when the library closes?\" — do NOT invert twice.",
+            "example": "Excuse me, could you tell me where the registration desk is?"
+          },
+          {
+            "title": "Pair \"How Many\" With Countable Nouns",
+            "rule": "Use \"how many\" for items you can count (books, days, forms) and \"how much\" for uncountable nouns (time, paper, water).",
+            "example": "How many books can a student borrow at one time, and for how many days?"
+          },
+          {
+            "title": "Double-Check & Thank Clearly",
+            "rule": "Repeat the key rule or deadline briefly to double-check you understood, then close with genuine thanks.",
+            "example": "Just to double-check, I return both books within seven days — thank you very much!"
+          }
+        ],
+        "badExample": "\"Tell me where is the form. How much books can I issue? Okay bye.\"",
+        "goodExample": "\"Excuse me, could you tell me where the membership form is? Also, how many books can I borrow each week?\"",
+        "examples": [
+          {
+            "sentence": "Excuse me, could you tell me where the club sign-up sheet is kept?",
+            "tip": "Clean indirect question with statement order (\"where the sheet is\")."
+          },
+          {
+            "sentence": "How many books can I borrow with a new student library card?",
+            "tip": "Uses \"how many\" and natural verb \"borrow\" for library books."
+          },
+          {
+            "sentence": "Let me double-check — should I return this form to the admin office before two o'clock?",
+            "tip": "Uses \"double-check\" to confirm office instructions accurately."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Could you tell me where is the registration form?",
+            "naturalEnglish": "Could you tell me where the registration form is?",
+            "urduHint": "جب سوال \"Could you tell me\" سے شروع ہو جائے تو اس کے بعد والے حصے میں is فاعل کے بعد آتا ہے (where the form is)، پہلے نہیں۔",
+            "explanation": "\"Could you tell me\" already carries the question order, so the clause that follows stays in statement order: \"where the form is\"."
+          },
+          {
+            "commonSlip": "How much books can I issue from the library?",
+            "naturalEnglish": "How many books can I borrow from the library?",
+            "urduHint": "کتابیں گنی جا سکتی ہیں اس لیے how much نہیں بلکہ how many books کہیں، اور لائبریری سے کتاب لینے کے لیے borrow (یا check out) زیادہ فطری ہے۔",
+            "explanation": "Use \"how many\" with plural countable nouns like \"books\", and remember that the librarian \"issues\" a book while the student \"borrows\" it."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mariam",
+            "line": "Good afternoon, Uncle Rashid! I am new to this campus — could you tell me where the library card form is?",
+            "highlight": "where the library card form is",
+            "urduGloss": "دوپہر بخیر انکل راشد! میں اس کیمپس میں نئی ہوں — کیا آپ بتا سکتے ہیں کہ لائبریری کارڈ کا فارم کہاں ہے؟"
+          },
+          {
+            "speaker": "Uncle Rashid",
+            "line": "Welcome to our Islamabad library, Mariam! The registration forms are right here in this blue folder.",
+            "highlight": "registration forms",
+            "urduGloss": "اسلام آباد کی ہماری لائبریری میں خوش آمدید مریم! رجسٹریشن فارم بالکل یہاں اس نیلے فولڈر میں ہیں۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "Thank you! Once I register, how many books can I borrow at the same time?",
+            "highlight": "how many books can I borrow",
+            "urduGloss": "شکریہ! اندراج کروانے کے بعد میں ایک وقت میں کتنی کتابیں ادھار لے سکتی ہوں؟"
+          },
+          {
+            "speaker": "Uncle Rashid",
+            "line": "You can borrow up to two books for seven days, and you can renew them if you need extra time.",
+            "highlight": "two books for seven days",
+            "urduGloss": "آپ سات دن کے لیے زیادہ سے زیادہ دو کتابیں ادھار لے سکتی ہیں، اور مزید وقت چاہیے ہو تو تجدید کروا سکتی ہیں۔"
+          },
+          {
+            "speaker": "Mariam",
+            "line": "Let me double-check: I fill in this form and inquire about reading club timings at four o'clock. Thank you so much!",
+            "highlight": "Let me double-check",
+            "urduGloss": "میں دوبارہ تصدیق کر لوں: میں یہ فارم پُر کروں اور چار بجے ریڈنگ کلب کے اوقات معلوم کروں۔ آپ کا بہت شکریہ!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "inquire",
+            "stressGuide": "in-KWIRE",
+            "ipa": "/ɪnˈkwaɪər/",
+            "tip": "Stress KWIRE smoothly in the second syllable."
+          },
+          {
+            "word": "campus",
+            "stressGuide": "KAM-pus",
+            "ipa": "/ˈkæm.pəs/",
+            "tip": "Give strong stress to KAM and soften the final \"pus\"."
+          },
+          {
+            "word": "register",
+            "stressGuide": "REJ-i-ster",
+            "ipa": "/ˈredʒ.ɪ.stər/",
+            "tip": "Stress REJ clearly at the start and keep the ending light."
+          }
+        ],
+        "shadowLines": [
+          "Excuse me, could you tell me where the library registration form is?",
+          "How many books can I borrow at once, and let me double-check the return date."
+        ],
+        "speakPrompt": "Role-play visiting your school library desk in Islamabad to get a library card. Use an indirect question to find the form, ask how many books you can borrow, and double-check the return rule.",
+        "speakStarter": "\"Good afternoon! Could you tell me where ______ is? Also, how many books can I borrow, and just to double-check, ______?\"",
+        "speakingFrame": [
+          "1. Polite indirect question: \"Excuse me, could you tell me where the ______ is?\"",
+          "2. Countable limit question: \"Once I register, how many ______ can I borrow at one time?\"",
+          "3. Confirm & thank: \"Let me double-check: I return them within ______. Thank you for your help!\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Could you tell me when the school library ______ on Fridays?",
+            "opts": [
+              "closes",
+              "does close",
+              "close"
+            ],
+            "ans": "closes",
+            "category": "structure",
+            "explanation": "After \"Could you tell me when...\", use statement word order with the third-person verb \"closes\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last week our class ______ twenty new science encyclopedias from the reading room.",
+            "opts": [
+              "borrowed",
+              "borrow",
+              "borrowing"
+            ],
+            "ans": "borrowed",
+            "category": "tense",
+            "explanation": "Use past simple \"borrowed\" because \"Last week\" signals a completed past action."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best linking phrase to confirm an instruction politely:",
+            "opts": [
+              "Just to double-check, should I submit this form before two o'clock?",
+              "However double-check, should I submit this form before two o'clock?",
+              "Because double-check, should I submit this form before two o'clock?"
+            ],
+            "ans": "Just to double-check, should I submit this form before two o'clock?",
+            "category": "connector",
+            "explanation": "\"Just to double-check\" is a warm, natural spoken cue before confirming a detail."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which indirect question uses the right word order?",
+            "opts": [
+              "Could you tell me where is the library card form?",
+              "Could you tell me where the library card form is?",
+              "Could you tell me where does the library card form is?"
+            ],
+            "ans": "Could you tell me where the library card form is?",
+            "category": "error_spot",
+            "explanation": "Inside an indirect question starting with \"Could you tell me\", place \"is\" after the subject: \"where the form is\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which question asks about library book limits accurately?",
+            "opts": [
+              "How much books can I issue?",
+              "How many books can I borrow?",
+              "How much books can I borrow?"
+            ],
+            "ans": "How many books can I borrow?",
+            "category": "error_spot",
+            "explanation": "Books are countable, so use \"how many books\", and use \"borrow\" when the student is taking books home."
+          }
+        ],
+        "writingPrompt": "Write a 50–95 word polite script or note summarizing a short visit to your school library desk, including one indirect question, a \"how many\" question, and a closing confirmation.",
+        "writingPlaceholder": "Example: Good afternoon! I am new to the Islamabad campus. Could you tell me where the library card form is...",
+        "writingSample": "Good afternoon, Uncle Rashid! I just transferred to this campus and would like to register for a library card. Could you tell me where the application form is kept? I also wanted to inquire about the borrowing rules: how many books can I borrow at once, and how many days may I keep them? Just to double-check, I should hand the signed form back to your desk before two o'clock. Thank you very much for your help!",
+        "rubricKeywords": [
+          "register",
+          "inquire",
+          "borrow",
+          "campus",
+          "double-check",
+          "many"
+        ],
+        "writingChecklist": [
+          "Use statement order after \"Could you tell me...\" (\"where the form is\").",
+          "Write \"how many books can I borrow\" (never \"how much books can I issue\").",
+          "Close by double-checking one detail and thanking the staff member politely."
+        ]
+      }
+    },
+    {
+      "id": "u11-l4",
+      "unitId": "u11",
+      "orderIndex": 4,
+      "title": "Writing a Helpful New-Student Campus Guide",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Create a friendly orientation walkthrough and structured welcome guide explaining three key school locations and answers to common new-student questions.",
+        "whyMatters": "Organizing locations, floor numbers, and helpful tips clearly lets you guide newcomers confidently in both speech and writing.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ نئے طلبہ کے لیے اسکول کی تین اہم جگہوں اور مفید معلومات پر مشتمل واضح گائیڈ کیسے لکھیں اور \"ask from\" یا \"in the second floor\" جیسی غلطیوں سے کیسے بچیں۔",
+        "scenario": {
+          "setting": "Creating a Welcome Orientation Card for New Classmates — Activity Room, Rawalpindi",
+          "role": "Senior student preparing a spoken and written campus guide for incoming learners",
+          "goal": "Describe three essential rooms with accurate floor prepositions (\"on the first floor\") and natural \"ask [person]\" phrasing."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the extra preposition after \"ask\" and the wrong floor preposition, then reveal the natural English sentence:",
+          "slipSentence": "If you feel lost, you can ask from any prefect; the computer lab is in the second floor.",
+          "correctedSentence": "If you feel lost, you can ask any prefect; the computer lab is on the second floor.",
+          "why": "Drop \"from\" directly after \"ask\" (\"ask any prefect\"), and always use \"on\" for building floors (\"on the second floor\")."
+        },
+        "conceptTitle": "\"Ask [Person]\" + \"On the [Floor]\" + Clear Campus Guide",
+        "conceptLead": "Structure a helpful campus guide around three key landmarks, always pairing floors with \"on\" and placing the person directly after \"ask\":",
+        "urduConcept": "نئے طلبہ کی رہنمائی میں تین اہم جگہوں کو ترتیب سے بیان کریں؛ منزل کے ساتھ ہمیشہ \"on\" (on the second floor) لگائیں اور ask کے بعد from نہ لگائیں۔",
+        "keyRules": [
+          {
+            "title": "Place the Person Directly After \"Ask\"",
+            "rule": "Say \"ask the prefect\", \"ask your teacher\", or \"ask a librarian\" — never \"ask from the prefect\".",
+            "example": "Whenever you need a timetable update, you can ask the class prefect politely."
+          },
+          {
+            "title": "Use \"On\" for Every Building Floor",
+            "rule": "Always say \"on the ground floor\", \"on the first floor\", and \"on the second floor\" — never \"in the second floor\".",
+            "example": "Our computer lab is on the second floor, right adjacent to the reading room."
+          },
+          {
+            "title": "Group Tips Into 3 Quick Landmarks",
+            "rule": "Guide newcomers logically from the entrance (noticeboard) to the courtyard (library) and upstairs (labs).",
+            "example": "First check the entrance noticeboard; next visit the library opposite the courtyard; finally head upstairs to the science lab."
+          }
+        ],
+        "badExample": "\"You can ask from prefect. Library is back side of gate and computer lab is in the second floor.\"",
+        "goodExample": "\"You can ask any prefect for help. The library sits behind the main gate, and the computer lab is on the second floor.\"",
+        "examples": [
+          {
+            "sentence": "Whenever you want to double-check a room change, ask the prefect standing near the noticeboard.",
+            "tip": "Uses \"ask the prefect\" cleanly without \"from\"."
+          },
+          {
+            "sentence": "The chemistry lab is on the second floor, directly opposite the art room.",
+            "tip": "Pairs \"on the second floor\" accurately with \"opposite\"."
+          },
+          {
+            "sentence": "Use the tall neem tree as your central landmark whenever you explore our campus.",
+            "tip": "Highlights a helpful landmark in natural welcoming language."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "You can ask from the prefect near the gate.",
+            "naturalEnglish": "You can ask the prefect near the gate.",
+            "urduHint": "اردو میں \"پریفیکٹ سے پوچھیں\" کی وجہ سے ask کے ساتھ from لگا دیا جاتا ہے، مگر انگریزی میں ask کے فوراً بعد شخص آتا ہے (ask the prefect)۔",
+            "explanation": "Never put \"from\" after \"ask\" when naming the person you are questioning: say \"ask the prefect\", \"ask your teacher\"."
+          },
+          {
+            "commonSlip": "The computer lab is in the second floor.",
+            "naturalEnglish": "The computer lab is on the second floor.",
+            "urduHint": "عمارت کی کسی بھی منزل (ground floor, first floor, second floor) کے ساتھ انگریزی میں in نہیں بلکہ ہمیشہ on استعمال ہوتا ہے۔",
+            "explanation": "Use \"on\" for floors of a building: \"on the ground floor\", \"on the first floor\", \"on the second floor\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Tariq",
+            "line": "Let us review our orientation card for new students in Rawalpindi — which three campus spots should we highlight first?",
+            "highlight": "orientation card",
+            "urduGloss": "آئیں راولپنڈی میں نئے طلبہ کے لیے اپنے تعارفی کارڈ کا جائزہ لیں — ہمیں پہلے کن تین جگہوں کو نمایاں کرنا چاہیے؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "First, the entrance noticeboard right beside the main corridor, because every weekly schedule is posted there.",
+            "highlight": "entrance noticeboard",
+            "urduGloss": "پہلے مرکزی راہداری کے بالکل ساتھ داخلی نوٹس بورڈ، کیونکہ ہر ہفتہ وار نظام الاوقات وہاں لگا ہوتا ہے۔"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Smart choice! Second, let us point them to the library on the ground floor, opposite the shaded courtyard.",
+            "highlight": "on the ground floor",
+            "urduGloss": "عمدہ انتخاب! دوسرے نمبر پر انہیں گراؤنڈ فلور پر سایہ دار صحن کے سامنے لائبریری کی نشاندہی کرتے ہیں۔"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Third, we should mention that the computer lab is on the second floor, adjacent to the staircase landmark.",
+            "highlight": "on the second floor",
+            "urduGloss": "تیسرے نمبر پر ہمیں یہ بتانا چاہیے کہ کمپیوٹر لیب دوسری منزل پر سیڑھیوں کے نشان کے بالکل برابر میں ہے۔"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "And let us add a friendly note at the bottom: if you ever feel unsure, simply ask a prefect or inquire at the office!",
+            "highlight": "ask a prefect",
+            "urduGloss": "اور نیچے ایک دوستانہ نوٹ شامل کر دیتے ہیں: اگر کبھی الجھن ہو تو بس کسی پریفیکٹ سے پوچھ لیں یا دفتر میں معلوم کر لیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "landmark",
+            "stressGuide": "LAND-mark",
+            "ipa": "/ˈlænd.mɑːk/",
+            "tip": "Stress LAND firmly at the start and release the \"d\" softly into \"mark\"."
+          },
+          {
+            "word": "corridor",
+            "stressGuide": "KOR-i-dor",
+            "ipa": "/ˈkɒr.ɪ.dɔːr/",
+            "tip": "Keep KOR strong and pronounce all three syllables smoothly."
+          },
+          {
+            "word": "noticeboard",
+            "stressGuide": "NO-tis-bord",
+            "ipa": "/ˈnəʊ.tɪs.bɔːd/",
+            "tip": "Put clear stress on NO and keep \"tis\" light."
+          }
+        ],
+        "shadowLines": [
+          "Our computer lab is on the second floor, adjacent to the main staircase.",
+          "Whenever you need to double-check a room number, simply ask any prefect near the noticeboard."
+        ],
+        "speakPrompt": "Record a friendly spoken welcome guide for a brand-new student at your school. Highlight three key places (noticeboard, library, and lab) using clear landmarks and accurate floor prepositions.",
+        "speakStarter": "\"Welcome to our campus! First, check the noticeboard near ______. Next, the library is on the ______ floor, and if you ever need help, simply ask ______.\"",
+        "speakingFrame": [
+          "1. Entrance tip: \"Welcome! First, stop by the noticeboard along the ______ corridor to double-check ______.\"",
+          "2. Ground & upstairs rooms: \"The library is on the ______ floor opposite ______, while the lab is on the ______ floor.\"",
+          "3. Friendly reassurance: \"If you ever feel unsure, just ask a prefect or inquire at ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. The tall neem tree near the gate serves as an easy ______ for new students.",
+            "opts": [
+              "landmark",
+              "routine",
+              "mentor"
+            ],
+            "ans": "landmark",
+            "category": "structure",
+            "explanation": "A \"landmark\" is a clear, visible feature that helps people recognize where they are."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Every Monday morning the office staff ______ fresh club flyers on the noticeboard.",
+            "opts": [
+              "pin",
+              "pinned",
+              "pinning"
+            ],
+            "ans": "pin",
+            "category": "tense",
+            "explanation": "\"Every Monday morning\" signals a regular routine with plural subject \"staff\", so use present simple \"pin\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the best connector to close a welcome guide with helpful reassurance:",
+            "opts": [
+              "Finally, if you ever lose your way, simply ask any prefect in a blue badge.",
+              "Finally, although you ever lose your way, simply ask any prefect in a blue badge.",
+              "Finally, because you ever lose your way, simply ask any prefect in a blue badge."
+            ],
+            "ans": "Finally, if you ever lose your way, simply ask any prefect in a blue badge.",
+            "category": "connector",
+            "explanation": "\"Finally, if...\" smoothly introduces a final conditional tip for newcomers."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence uses the verb \"ask\" accurately?",
+            "opts": [
+              "You can ask from the prefect for your room number.",
+              "You can ask the prefect for your room number.",
+              "You can asking from the prefect for your room number."
+            ],
+            "ans": "You can ask the prefect for your room number.",
+            "category": "error_spot",
+            "explanation": "Never add \"from\" after \"ask\" before a person — write \"ask the prefect\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence uses the right preposition for a building floor?",
+            "opts": [
+              "The computer lab is in the second floor.",
+              "The computer lab is on the second floor.",
+              "The computer lab is at inside the second floor."
+            ],
+            "ans": "The computer lab is on the second floor.",
+            "category": "error_spot",
+            "explanation": "Always use \"on\" before building floors (\"on the ground floor\", \"on the first floor\", \"on the second floor\")."
+          }
+        ],
+        "writingPrompt": "Write a friendly 60–105 word New-Student Campus Guide introducing three key locations at your school, one helpful landmark, and where newcomers can ask for help.",
+        "writingPlaceholder": "Example: Welcome to our campus in Rawalpindi! First, look at the entrance noticeboard near the main corridor to double-check your schedule...",
+        "writingSample": "Welcome to our campus in Rawalpindi! Here are three helpful spots for your first week. First, check the entrance noticeboard along the main corridor to double-check daily club schedules. Next, walk straight ahead past the tall banyan landmark to reach the library on the ground floor, directly opposite the courtyard. Finally, our computer lab is on the second floor, adjacent to the central staircase. Whenever you want to sign up for a club or need directions, simply ask any prefect or inquire at the front office!",
+        "rubricKeywords": [
+          "noticeboard",
+          "corridor",
+          "landmark",
+          "floor",
+          "opposite",
+          "campus"
+        ],
+        "writingChecklist": [
+          "Use \"on the ground / first / second floor\" (never \"in the second floor\").",
+          "Write \"ask a prefect / teacher\" directly without adding \"from\".",
+          "Highlight three distinct campus locations with clear sequence words (First, Next, Finally)."
+        ]
+      }
+    },
+    {
+      "id": "u11-l5",
+      "unitId": "u11",
+      "orderIndex": 5,
+      "title": "Unit 4 Navigating School Life Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Act as a Campus Ambassador in a 2-minute spoken walkthrough: ask three accurate follow-up questions and give clear step-by-step campus directions.",
+        "whyMatters": "Combining accurate English questions with clear directions removes hesitation whenever you navigate schools, libraries, or new cities.",
+        "urduIntro": "اس چیک پوائنٹ سبق میں آپ کیمپس ایمبیسیڈر کے طور پر دو منٹ کی رہنمائی پیش کریں گے: درست ترتیب کے ساتھ سوالات پوچھنا (Why are you...) اور \"walk to the end and turn right\" جیسی واضح ہدایات دینا۔",
+        "scenario": {
+          "setting": "Campus Ambassador Welcome Walkthrough — Main Courtyard, Multan",
+          "role": "Student Campus Ambassador guiding a new transfer student through their first morning",
+          "goal": "Ask friendly, accurate questions about the new student’s classes, give crisp step-by-step directions, and double-check every key detail."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the question word-order slip and the awkward direction phrase before your checkpoint talk, then reveal the natural English version:",
+          "slipSentence": "Why you are going to the science wing? Walk till the end and turn right side.",
+          "correctedSentence": "Why are you going to the science wing? Walk to the end of the corridor and turn right.",
+          "why": "Invert \"are\" before \"you\" in direct questions (\"Why are you going...\"), and say \"walk to the end and turn right\" (not \"walk till... turn right side\")."
+        },
+        "conceptTitle": "Checkpoint Mastery: Crisp Questions + Clear Directions",
+        "conceptLead": "Bring all Unit 4 patterns together smoothly: invert helper verbs in direct questions, keep statement order after \"Could you tell me\", and give clean turns without \"side\":",
+        "urduConcept": "اس چیک پوائنٹ میں براہِ راست سوالات میں امدادی فعل پہلے رکھیں (Why are you...)، اور راستہ بتاتے وقت walk to the end اور turn right جیسے صاف جملے استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Invert Direct Questions Every Time",
+            "rule": "Say \"Why are you going?\", \"Where is the hall?\", and \"When does class start?\" — always place the helper verb before the subject.",
+            "example": "Why are you looking for the physics lab — do you have your practical period next?"
+          },
+          {
+            "title": "Use \"Walk to the End\" & \"Turn Right / Left\"",
+            "rule": "Replace \"walk till the end and turn right side\" with \"walk to the end of the corridor and turn right\".",
+            "example": "Walk to the end of the shaded corridor and turn right near the noticeboard."
+          },
+          {
+            "title": "Combine Landmarks, Floors & Indirect Politeness",
+            "rule": "Mix \"on the first floor\", \"opposite\", \"adjacent to\", and polite confirmations (\"Let me double-check\") naturally.",
+            "example": "The office is on the ground floor, opposite the courtyard — could you tell me which club you want to sign up for?"
+          }
+        ],
+        "badExample": "\"Where you are going? Walk till the end, take right side, lab is in first floor back side of stairs.\"",
+        "goodExample": "\"Where are you headed? Walk to the end of the corridor and turn right; the lab is on the first floor, right behind the stairs.\"",
+        "examples": [
+          {
+            "sentence": "Why are you heading to the computer lab right now — does your coding session start at ten?",
+            "tip": "Inverts both direct questions cleanly (\"are you\", \"does your session\")."
+          },
+          {
+            "sentence": "Walk to the end of the courtyard and turn right; the library is adjacent to the office.",
+            "tip": "Crisp walking instruction paired with \"adjacent to\"."
+          },
+          {
+            "sentence": "Just to double-check, could you tell me where your homeroom teacher’s desk is?",
+            "tip": "Pairs \"double-check\" with clean indirect-question word order."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Why you are going to the chemistry lab early?",
+            "naturalEnglish": "Why are you going to the chemistry lab early?",
+            "urduHint": "براہِ راست سوال میں are ہمیشہ you سے پہلے آتا ہے: Why are you going...? نہ کہ Why you are going...?",
+            "explanation": "Invert \"are\" and \"you\" in direct present-continuous questions: \"Why are you going?\", \"Where are you sitting?\"."
+          },
+          {
+            "commonSlip": "Walk till the end of the hallway and turn right side.",
+            "naturalEnglish": "Walk to the end of the hallway and turn right.",
+            "urduHint": "فاصلے یا جگہ کے اختتام کے لیے till کے بجائے to the end استعمال کریں، اور turn right کے ساتھ side نہ لگائیں۔",
+            "explanation": "Save \"until / till\" for time (\"until two o'clock\"); use \"to the end\" for places, and say simply \"turn right\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Usman",
+            "line": "Welcome to our Multan campus, Hamza! Why are you carrying two lab manuals — do you have chemistry first period?",
+            "highlight": "Why are you carrying",
+            "urduGloss": "ہمارے ملتان کیمپس میں خوش آمدید حمزہ! آپ دو لیب مینوئل کیوں اٹھا کر جا رہے ہیں — کیا آپ کا پہلا پیریڈ کیمسٹری کا ہے؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Yes, I just transferred yesterday! Could you tell me where the chemistry lab is?",
+            "highlight": "where the chemistry lab is",
+            "urduGloss": "جی ہاں، میرا تبادلہ کل ہی ہوا ہے! کیا آپ بتا سکتے ہیں کہ کیمسٹری لیب کہاں ہے؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Glad to help! Walk to the end of this main corridor and turn right beside the tall mango tree landmark.",
+            "highlight": "Walk to the end of this main corridor and turn right",
+            "urduGloss": "مدد کر کے خوشی ہوگی! اس مرکزی راہداری کے آخر تک جائیں اور آم کے اونچے درخت کے نشان کے پاس دائیں مڑ جائیں۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Got it! Is the lab on the ground floor, or is it upstairs?",
+            "highlight": "on the ground floor",
+            "urduGloss": "سمجھ گیا! کیا لیب گراؤنڈ فلور پر ہے، یا اوپر کی منزل پر؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "It is on the first floor, directly opposite the library and adjacent to the reading room. Ask any prefect if you want to double-check!",
+            "highlight": "opposite the library and adjacent to the reading room",
+            "urduGloss": "یہ پہلی منزل پر لائبریری کے بالکل سامنے اور ریڈنگ روم کے برابر میں ہے۔ دوبارہ تصدیق کرنی ہو تو کسی بھی پریفیکٹ سے پوچھ لیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "opposite",
+            "stressGuide": "OP-uh-zit",
+            "ipa": "/ˈɒp.ə.zɪt/",
+            "tip": "Stress OP clearly and avoid turning the ending into \"site\"."
+          },
+          {
+            "word": "adjacent",
+            "stressGuide": "uh-JAY-sunt",
+            "ipa": "/əˈdʒeɪ.sənt/",
+            "tip": "Lift stress onto JAY and keep the opening \"uh\" very light."
+          },
+          {
+            "word": "campus",
+            "stressGuide": "KAM-pus",
+            "ipa": "/ˈkæm.pəs/",
+            "tip": "Place strong stress on KAM so the word sounds bright and natural."
+          }
+        ],
+        "shadowLines": [
+          "Why are you going to the science wing — does your lab session start at nine?",
+          "Walk to the end of the corridor and turn right; the library is on the first floor, opposite the courtyard."
+        ],
+        "speakPrompt": "Deliver a 2-minute Campus Ambassador walkthrough in Multan: ask a new student two welcoming questions, guide them to the library and science lab, and tell them how to register for a club.",
+        "speakStarter": "\"Welcome to our campus! Which class are you looking for first? Walk to the end of this corridor and turn right to reach ______.\"",
+        "speakingFrame": [
+          "1. Welcome & questions: \"Welcome! Why are you looking for ______, and when does your ______ start?\"",
+          "2. Clear directions: \"Walk to the end of the corridor and turn left/right; it is on the ______ floor, opposite ______ and adjacent to ______.\"",
+          "3. Sign-up tip & close: \"To sign up for clubs, check the noticeboard or ask a prefect to double-check ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which indirect question politely asks for the school office location?",
+            "opts": [
+              "Could you tell me where is the front office?",
+              "Could you tell me where the front office is?",
+              "Could you tell me where does the front office is?"
+            ],
+            "ans": "Could you tell me where the front office is?",
+            "category": "structure",
+            "explanation": "After \"Could you tell me\", keep statement order: \"where the front office is\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. When ______ our school library open each morning?",
+            "opts": [
+              "does",
+              "do",
+              "is"
+            ],
+            "ans": "does",
+            "category": "tense",
+            "explanation": "Use \"does\" + base verb \"open\" for the singular subject \"our school library\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Choose the cleanest sentence linking a floor number and nearby room:",
+            "opts": [
+              "The science lab is on the first floor, adjacent to the main staircase.",
+              "The science lab is in the first floor, back side of the main staircase.",
+              "The science lab is at the first floor, adjacent of the main staircase."
+            ],
+            "ans": "The science lab is on the first floor, adjacent to the main staircase.",
+            "category": "structure",
+            "explanation": "Use \"on\" for floors and \"adjacent to\" for neighbouring rooms."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which direct question uses the right English word order?",
+            "opts": [
+              "Why you are going to the computer lab?",
+              "Why are you going to the computer lab?",
+              "Why do you are going to the computer lab?"
+            ],
+            "ans": "Why are you going to the computer lab?",
+            "category": "error_spot",
+            "explanation": "In a direct present-continuous question, place \"are\" right before \"you\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which walking direction uses accurate English phrasing?",
+            "opts": [
+              "Walk till the end of the corridor and turn right side.",
+              "Walk to the end of the corridor and turn right.",
+              "Walk until the end of the corridor and take right side."
+            ],
+            "ans": "Walk to the end of the corridor and turn right.",
+            "category": "error_spot",
+            "explanation": "Use \"to the end\" for places (not \"till\") and say simply \"turn right\" (not \"turn right side\")."
+          }
+        ],
+        "writingPrompt": "Write a 65–115 word Campus Ambassador welcome script that asks a newcomer two polite questions, gives step-by-step directions to two rooms, and explains how to sign up for a school club.",
+        "writingPlaceholder": "Example: Welcome to our campus in Multan! Where are you heading first, and when does your first class start? To find the library...",
+        "writingSample": "Welcome to our campus in Multan! Which classroom are you looking for first, and when does your science lab start? To reach the library, walk to the end of the entrance corridor and turn right beside the tall mango tree landmark. It is on the ground floor, directly opposite the shaded courtyard. Our chemistry lab is on the first floor, adjacent to the staircase. If you want to sign up for the reading club, check the noticeboard or inquire at the library desk — how many books would you like to borrow this week? Simply ask any prefect if you need to double-check!",
+        "rubricKeywords": [
+          "corridor",
+          "opposite",
+          "adjacent",
+          "campus",
+          "noticeboard",
+          "inquire"
+        ],
+        "writingChecklist": [
+          "Check every direct question (\"Where are you...\", \"When does...\") for inverted word order.",
+          "Use \"walk to the end\", \"turn right/left\", \"on the first floor\", and \"ask a prefect\" accurately.",
+          "Include at least four Unit 4 vocabulary words naturally."
+        ]
+      }
+    }
+  ]
+}
