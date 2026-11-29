@@ -1,8 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Loader2 } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { Check, Loader2, RotateCcw } from 'lucide-react';
+import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
 import { useToast } from '@/components/ui/Toast';
+import {
+  evaluateGrammarMastery,
+  evaluateWritingMastery,
+  findMatchedTargetKeywords,
+} from '@/lib/curriculum/mastery-rules';
 import {
   countWords,
   getWordCountMeta,
@@ -29,6 +35,9 @@ interface WritingFeedbackData {
   encouragingFeedback: string;
   tenseConsistency?: string;
   vocabularyUsed?: string[];
+  score?: number;
+  passed: boolean;
+  revisionSteps?: string[];
 }
 
 interface GrammarWritingTabsProps {
@@ -41,13 +50,16 @@ interface GrammarWritingTabsProps {
   initialWritingEvaluated: boolean;
   initialWritingFeedback: string | null;
   onGrammarCompleted: (payload: {
+    passed: boolean;
     score: number;
+    scorePct: number;
     answers: Record<string, string>;
     completedSteps?: number[];
     xpAwarded?: number;
     newTotalXp?: number;
   }) => void;
   onWritingCompleted: (payload: {
+    passed: boolean;
     draftText: string;
     feedbackText: string;
     completedSteps?: number[];
@@ -67,16 +79,48 @@ export function GrammarWritingTabs({
   onWritingCompleted,
 }: GrammarWritingTabsProps) {
   const { showToast } = useToast();
+  const lc = lesson.content;
   const [activeTab, setActiveTab] = useState<'grammar' | 'writing'>('grammar');
 
   // Grammar state
   const [answers, setAnswers] = useState<Record<string, string>>(
     initialGrammarAnswers
   );
-  const [grammarChecked, setGrammarChecked] = useState(initialGrammarChecked);
+  const [grammarPassed, setGrammarPassed] = useState(initialGrammarChecked);
+  const [grammarSubmitted, setGrammarSubmitted] = useState(
+    initialGrammarChecked ||
+      (initialGrammarScore !== null &&
+        Object.keys(initialGrammarAnswers).length > 0)
+  );
   const [grammarScore, setGrammarScore] = useState<number | null>(
     initialGrammarScore
   );
+  const [missedQuestionIds, setMissedQuestionIds] = useState<string[]>(() => {
+    if (
+      initialGrammarScore === null ||
+      Object.keys(initialGrammarAnswers).length === 0
+    ) {
+      return [];
+    }
+    return lc.grammarQs
+      .filter(
+        (q) =>
+          Boolean(initialGrammarAnswers[q.id]) &&
+          initialGrammarAnswers[q.id] !== q.ans
+      )
+      .map((q) => q.id);
+  });
+  const [lockedCorrectIds, setLockedCorrectIds] = useState<string[]>(() => {
+    if (
+      initialGrammarScore === null ||
+      Object.keys(initialGrammarAnswers).length === 0
+    ) {
+      return [];
+    }
+    return lc.grammarQs
+      .filter((q) => initialGrammarAnswers[q.id] === q.ans)
+      .map((q) => q.id);
+  });
   const [checkingGrammar, setCheckingGrammar] = useState(false);
 
   const localDraftKey = `mualim_draft_lesson_${lesson.id}`;
@@ -109,12 +153,13 @@ export function GrammarWritingTabs({
   );
   const [savingDraft, setSavingDraft] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
-  const [writingEvaluated, setWritingEvaluated] = useState(
-    initialWritingEvaluated
-  );
+  const [writingPassed, setWritingPassed] = useState(initialWritingEvaluated);
   const [feedback, setFeedback] = useState<WritingFeedbackData | null>(
     initialWritingFeedback
-      ? { encouragingFeedback: initialWritingFeedback }
+      ? {
+          encouragingFeedback: initialWritingFeedback,
+          passed: initialWritingEvaluated,
+        }
       : null
   );
   const [evalError, setEvalError] = useState<string | null>(null);
@@ -123,7 +168,6 @@ export function GrammarWritingTabs({
   >({});
 
   const autosaveTimerRef = useRef<number | null>(null);
-  const lc = lesson.content;
   const wordCount = countWords(draft);
   const wcMeta = getWordCountMeta(wordCount);
 
@@ -135,9 +179,108 @@ export function GrammarWritingTabs({
     };
   }, []);
 
+  const lockedCorrectSet = useMemo(
+    () => new Set(lockedCorrectIds),
+    [lockedCorrectIds]
+  );
+
+  const grammarMastery = useMemo(() => {
+    const total = lc.grammarQs.length;
+    const correct =
+      grammarScore !== null
+        ? grammarScore
+        : grammarPassed
+          ? total
+          : lockedCorrectIds.length;
+    return evaluateGrammarMastery({
+      correctCount: correct,
+      totalCount: total,
+      missedQuestionIds,
+    });
+  }, [
+    grammarPassed,
+    grammarScore,
+    lc.grammarQs.length,
+    lockedCorrectIds.length,
+    missedQuestionIds,
+  ]);
+
+  const liveMatchedKeywords = useMemo(
+    () => findMatchedTargetKeywords(draft, lc.rubricKeywords),
+    [draft, lc.rubricKeywords]
+  );
+
+  const effectiveWritingVocabCount =
+    feedback?.vocabularyUsed && editedDraft === null
+      ? Math.max(feedback.vocabularyUsed.length, liveMatchedKeywords.length)
+      : liveMatchedKeywords.length;
+
+  const writingMastery = useMemo(() => {
+    const scoreVal =
+      feedback?.score !== undefined
+        ? feedback.score
+        : writingPassed
+          ? 80
+          : 0;
+    const evaluation = evaluateWritingMastery({
+      wordCount,
+      targetRange: wcMeta.status,
+      vocabularyUsedCount: effectiveWritingVocabCount,
+      score: scoreVal,
+    });
+
+    const checks = evaluation.checks.map((check) =>
+      check.id === 'writing-score' &&
+      feedback?.score === undefined &&
+      !writingPassed
+        ? { ...check, detail: 'Pending check' }
+        : check
+    );
+
+    return {
+      ...evaluation,
+      passed: writingPassed || (Boolean(feedback?.passed) && evaluation.passed),
+      checks,
+    };
+  }, [
+    effectiveWritingVocabCount,
+    feedback?.passed,
+    feedback?.score,
+    wcMeta.status,
+    wordCount,
+    writingPassed,
+  ]);
+
   function handleSelectOption(questionId: string, option: string) {
+    if (lockedCorrectSet.has(questionId) && !grammarPassed) {
+      return;
+    }
     setAnswers((prev) => ({ ...prev, [questionId]: option }));
-    setGrammarChecked(false);
+    if (grammarSubmitted && !grammarPassed) {
+      setGrammarSubmitted(false);
+    }
+  }
+
+  function handleRetryMissedQuestions() {
+    if (missedQuestionIds.length === 0) return;
+    const missedSet = new Set(missedQuestionIds);
+    const correctIds = lc.grammarQs
+      .filter((q) => !missedSet.has(q.id))
+      .map((q) => q.id);
+
+    setLockedCorrectIds(correctIds);
+    setAnswers((prev) => {
+      const next = { ...prev };
+      for (const missedId of missedQuestionIds) {
+        delete next[missedId];
+      }
+      return next;
+    });
+    setGrammarSubmitted(false);
+    showToast(
+      `Correct answers locked! Fix the ${missedQuestionIds.length} missed ${missedQuestionIds.length === 1 ? 'question' : 'questions'} and check again.`,
+      'success'
+    );
   }
 
   async function handleCheckGrammar() {
@@ -153,8 +296,19 @@ export function GrammarWritingTabs({
         return;
       }
 
-      setGrammarChecked(true);
+      const missedSet = new Set(result.missedQuestionIds);
+      const nextLockedCorrect = lc.grammarQs
+        .filter((q) => !missedSet.has(q.id))
+        .map((q) => q.id);
+
+      setGrammarSubmitted(true);
       setGrammarScore(result.score);
+      setMissedQuestionIds(result.missedQuestionIds);
+      setLockedCorrectIds(nextLockedCorrect);
+
+      const nextPassed = grammarPassed || result.passed;
+      setGrammarPassed(nextPassed);
+
       if (result.xpAwarded > 0 || result.newTotalXp !== undefined) {
         dispatchFluencyXpUpdate({
           delta: result.xpAwarded,
@@ -163,8 +317,11 @@ export function GrammarWritingTabs({
             : {}),
         });
       }
+
       onGrammarCompleted({
+        passed: nextPassed,
         score: result.score,
+        scorePct: result.scorePct,
         answers,
         completedSteps: result.completedSteps,
         xpAwarded: result.xpAwarded,
@@ -172,10 +329,10 @@ export function GrammarWritingTabs({
       });
 
       showToast(
-        result.score === result.total
-          ? `${result.score}/${result.total} correct! Great job!`
-          : `Score: ${result.score}/${result.total} — review highlighted answers`,
-        result.score === result.total ? 'success' : 'warn'
+        result.passed
+          ? `Grammar mastered! ${result.score}/${result.total} (${result.scorePct}%)`
+          : `Score: ${result.score}/${result.total} (${result.scorePct}%) — click Retry Missed Questions to reach 80%+`,
+        result.passed ? 'success' : 'warn'
       );
     } finally {
       setCheckingGrammar(false);
@@ -272,9 +429,12 @@ export function GrammarWritingTabs({
       const payload = (await response.json()) as
         | {
             error?: string;
+            score?: number;
+            passed?: boolean;
             encouragingFeedback?: string;
             tenseConsistency?: string;
             vocabularyUsed?: string[];
+            revisionSteps?: string[];
             completedSteps?: number[];
           }
         | undefined;
@@ -288,21 +448,32 @@ export function GrammarWritingTabs({
         return;
       }
 
-      setWritingEvaluated(true);
+      const evalPassed = Boolean(payload.passed);
+      const nextPassed = writingPassed || evalPassed;
+      setWritingPassed(nextPassed);
       setSaveStatus('✓ Draft saved');
       setFeedback({
         encouragingFeedback: payload.encouragingFeedback,
         tenseConsistency: payload.tenseConsistency,
         vocabularyUsed: payload.vocabularyUsed,
+        score: payload.score,
+        passed: evalPassed,
+        revisionSteps: payload.revisionSteps,
       });
 
       onWritingCompleted({
+        passed: nextPassed,
         draftText: draft,
         feedbackText: payload.encouragingFeedback,
         completedSteps: payload.completedSteps,
       });
 
-      showToast('Writing checked!', 'success');
+      showToast(
+        evalPassed
+          ? `Writing passed! (${payload.score ?? 70}/100)`
+          : `Writing checked (${payload.score ?? 0}/100) — revise using the tips below to pass`,
+        evalPassed ? 'success' : 'warn'
+      );
     } catch {
       const message =
         'Network issue while contacting the writing coach. Your draft was NOT lost — please try again.';
@@ -312,6 +483,11 @@ export function GrammarWritingTabs({
       setEvaluating(false);
     }
   }
+
+  const matchedKeywordSet = useMemo(
+    () => new Set(liveMatchedKeywords.map((w) => w.toLowerCase())),
+    [liveMatchedKeywords]
+  );
 
   return (
     <>
@@ -330,8 +506,8 @@ export function GrammarWritingTabs({
             Grammar &amp; Writing Practice
           </h2>
           <div style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
-            Reinforce what you just spoke with {lc.grammarQs.length} quick
-            grammar items and a short paragraph.
+            Master {lc.grammarQs.length} grammar items (≥ 80%) and a 40–120 word
+            paragraph (≥ 70%) to complete Step 4.
           </div>
         </div>
 
@@ -347,7 +523,7 @@ export function GrammarWritingTabs({
             className={`segmented-btn ${activeTab === 'grammar' ? 'active' : ''}`}
             onClick={() => setActiveTab('grammar')}
           >
-            Grammar {grammarChecked ? '✓' : `(${lc.grammarQs.length} Qs)`}
+            Grammar {grammarPassed ? '✓' : `(${lc.grammarQs.length} Qs)`}
           </button>
           <button
             type="button"
@@ -356,16 +532,30 @@ export function GrammarWritingTabs({
             className={`segmented-btn ${activeTab === 'writing' ? 'active' : ''}`}
             onClick={() => setActiveTab('writing')}
           >
-            Writing {writingEvaluated ? '✓' : '(40–120w)'}
+            Writing {writingPassed ? '✓' : '(40–120w)'}
           </button>
         </div>
       </div>
 
       {activeTab === 'grammar' ? (
         <div>
+          <MasteryCriteriaBar
+            title="Grammar Mastery Criteria"
+            checks={grammarMastery.checks}
+            passed={grammarPassed}
+            coachingHint={grammarMastery.coachingHint}
+            showHint={grammarSubmitted && !grammarPassed}
+          />
+
           {lc.grammarQs.map((question) => {
             const chosen = answers[question.id];
-            const isCorrectChoice = chosen === question.ans;
+            const isLockedCorrect = lockedCorrectSet.has(question.id);
+            const isMissed =
+              grammarSubmitted && missedQuestionIds.includes(question.id);
+            const isCorrectChoice =
+              (grammarSubmitted && !isMissed && chosen === question.ans) ||
+              isLockedCorrect;
+
             return (
               <div key={question.id} style={{ marginBottom: '16px' }}>
                 <div
@@ -386,25 +576,49 @@ export function GrammarWritingTabs({
                   >
                     {question.prompt}
                   </div>
-                  {question.category ? (
-                    <span className="badge badge-neutral">
-                      {GRAMMAR_CATEGORY_LABELS[question.category]}
-                    </span>
-                  ) : null}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    {isLockedCorrect ? (
+                      <span className="badge badge-emerald">
+                        <Check size={11} aria-hidden="true" />
+                        <span>Correct</span>
+                      </span>
+                    ) : null}
+                    {question.category ? (
+                      <span className="badge badge-neutral">
+                        {GRAMMAR_CATEGORY_LABELS[question.category]}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
                 {question.opts.map((option) => {
                   let optionClass = '';
-                  if (grammarChecked) {
+                  if (isLockedCorrect) {
                     if (option === question.ans) optionClass = 'correct';
-                    else if (chosen === option) optionClass = 'wrong';
+                  } else if (grammarSubmitted) {
+                    if (grammarPassed && option === question.ans) {
+                      optionClass = 'correct';
+                    } else if (chosen === option && chosen !== question.ans) {
+                      optionClass = 'wrong';
+                    } else if (chosen === option && chosen === question.ans) {
+                      optionClass = 'correct';
+                    }
                   } else if (chosen === option) {
                     optionClass = 'selected';
                   }
+
                   return (
                     <button
                       key={option}
                       type="button"
                       className={`quiz-option ${optionClass}`}
+                      disabled={isLockedCorrect && !grammarPassed}
                       aria-pressed={chosen === option}
                       onClick={() => handleSelectOption(question.id, option)}
                     >
@@ -413,7 +627,7 @@ export function GrammarWritingTabs({
                   );
                 })}
 
-                {grammarChecked && question.explanation ? (
+                {grammarSubmitted && question.explanation ? (
                   <div
                     style={{
                       marginTop: '6px',
@@ -448,21 +662,38 @@ export function GrammarWritingTabs({
               flexWrap: 'wrap',
             }}
           >
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={checkingGrammar}
-              onClick={() => void handleCheckGrammar()}
-            >
-              {checkingGrammar ? (
-                <>
-                  <Loader2 size={15} className="animate-spin" />
-                  <span>Checking…</span>
-                </>
-              ) : (
-                'Check My Answers'
-              )}
-            </button>
+            {grammarSubmitted &&
+            !grammarPassed &&
+            missedQuestionIds.length > 0 ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleRetryMissedQuestions}
+              >
+                <RotateCcw size={15} aria-hidden="true" />
+                <span>
+                  Retry Missed Questions ({missedQuestionIds.length})
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={checkingGrammar}
+                onClick={() => void handleCheckGrammar()}
+              >
+                {checkingGrammar ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin" />
+                    <span>Checking…</span>
+                  </>
+                ) : lockedCorrectIds.length > 0 && !grammarPassed ? (
+                  'Re-Check Answers'
+                ) : (
+                  'Check My Answers'
+                )}
+              </button>
+            )}
 
             <button
               type="button"
@@ -472,30 +703,69 @@ export function GrammarWritingTabs({
               Switch to Writing →
             </button>
 
-            {grammarChecked && grammarScore !== null ? (
+            {grammarSubmitted && grammarScore !== null ? (
               <span
                 className={`badge ${
-                  grammarScore === lc.grammarQs.length
-                    ? 'badge-emerald'
-                    : 'badge-amber'
+                  grammarPassed ? 'badge-emerald' : 'badge-amber'
                 }`}
               >
-                Score: {grammarScore} / {lc.grammarQs.length}{' '}
-                {grammarScore === lc.grammarQs.length
-                  ? '· Great job!'
-                  : '· Review highlighted items'}
+                Score: {grammarScore} / {lc.grammarQs.length} (
+                {grammarMastery.scorePct}%){' '}
+                {grammarPassed ? '· Mastered' : '· Need ≥ 80%'}
               </span>
             ) : null}
           </div>
         </div>
       ) : (
         <div>
-          <div className="instruction-strip" style={{ marginBottom: '14px' }}>
+          <div className="instruction-strip" style={{ marginBottom: '12px' }}>
             <div className="instruction-strip-title">
               Writing Prompt — Unit {unit.orderIndex}
             </div>
             <div className="instruction-strip-text">{lc.writingPrompt}</div>
           </div>
+
+          <MasteryCriteriaBar
+            title="Writing Pass Criteria"
+            checks={writingMastery.checks}
+            passed={writingPassed}
+            coachingHint={writingMastery.coachingHint}
+            showHint={Boolean(feedback) && !writingPassed}
+          />
+
+          {lc.rubricKeywords.length > 0 ? (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'wrap',
+                marginBottom: '12px',
+              }}
+            >
+              <span
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  color: 'var(--ink-500)',
+                }}
+              >
+                Target keywords (use ≥ 2):
+              </span>
+              {lc.rubricKeywords.map((kw) => {
+                const used = matchedKeywordSet.has(kw.toLowerCase());
+                return (
+                  <span
+                    key={kw}
+                    className={`badge ${used ? 'badge-emerald' : 'badge-teal'}`}
+                  >
+                    {used ? <Check size={11} aria-hidden="true" /> : null}
+                    <span>{kw}</span>
+                  </span>
+                );
+              })}
+            </div>
+          ) : null}
 
           {lc.writingChecklist && lc.writingChecklist.length > 0 ? (
             <div
@@ -683,39 +953,115 @@ export function GrammarWritingTabs({
             </div>
           ) : null}
 
-          {writingEvaluated && feedback ? (
+          {feedback ? (
             <div
               className="mualim-card"
               style={{
                 marginTop: '14px',
-                background: 'var(--emerald-50)',
-                borderColor: 'var(--emerald-100)',
+                background: feedback.passed
+                  ? 'var(--emerald-50)'
+                  : 'var(--amber-50)',
+                borderColor: feedback.passed
+                  ? 'var(--emerald-100)'
+                  : 'var(--amber-200)',
               }}
             >
-              <strong style={{ color: 'var(--emerald-700)' }}>
-                ✓ Writing Check Complete
-              </strong>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <strong
+                  style={{
+                    color: feedback.passed
+                      ? 'var(--emerald-700)'
+                      : 'var(--amber-700)',
+                  }}
+                >
+                  {feedback.passed
+                    ? '✓ Writing Check Passed'
+                    : 'Revision Needed to Pass'}
+                </strong>
+
+                {typeof feedback.score === 'number' ? (
+                  <span
+                    className={`badge mono ${
+                      feedback.passed ? 'badge-emerald' : 'badge-amber'
+                    }`}
+                  >
+                    {feedback.score} / 100 —{' '}
+                    {feedback.passed ? 'Passed' : 'Needs Revision'}
+                  </span>
+                ) : null}
+              </div>
+
               <p
                 style={{
                   fontSize: '13.5px',
                   color: 'var(--ink-700)',
-                  marginTop: '5px',
+                  marginTop: '6px',
                 }}
               >
                 {feedback.encouragingFeedback}
               </p>
+
+              {!feedback.passed &&
+              feedback.revisionSteps &&
+              feedback.revisionSteps.length > 0 ? (
+                <div
+                  style={{
+                    marginTop: '10px',
+                    padding: '9px 12px',
+                    borderRadius: '8px',
+                    background: '#FFFFFF',
+                    border: '1px solid var(--amber-200)',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      color: 'var(--amber-700)',
+                      marginBottom: '4px',
+                    }}
+                  >
+                    Quick Revision Steps:
+                  </div>
+                  <ul
+                    style={{
+                      margin: 0,
+                      paddingLeft: '18px',
+                      fontSize: '12.5px',
+                      color: 'var(--ink-700)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '4px',
+                    }}
+                  >
+                    {feedback.revisionSteps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
               {feedback.tenseConsistency ? (
                 <p
                   style={{
                     fontSize: '12.5px',
                     color: 'var(--ink-500)',
-                    marginTop: '6px',
+                    marginTop: '8px',
                   }}
                 >
                   <strong>Tense &amp; Grammar Note:</strong>{' '}
                   {feedback.tenseConsistency}
                 </p>
               ) : null}
+
               {feedback.vocabularyUsed && feedback.vocabularyUsed.length > 0 ? (
                 <div
                   style={{

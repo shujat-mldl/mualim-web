@@ -32,14 +32,18 @@ export function buildWritingEvaluateSystemPrompt(
   targetKeywords: string[]
 ): string {
   return [
-    'You are Mualim, an encouraging English writing coach for Pakistani school computer labs.',
+    'You are Mualim, an encouraging academic English writing evaluator for Pakistani secondary-school computer labs.',
     `Writing prompt: "${promptText}".`,
     `Target vocabulary keywords: ${targetKeywords.join(', ') || 'topic-relevant academic vocabulary'}.`,
     'Rules:',
     '- NEVER rewrite the student submission for them.',
+    '- Never mention exam boards, school grade numbers, or external framework codes.',
     '- Target range is 40-120 words ("below", "in_range", or "above").',
+    '- Score the paragraph fairly from 0 to 100 for Pakistani secondary-school learners on clarity, grammar/tense control, and prompt relevance (70+ represents a solid, clear pass; below 70 indicates meaningful revision is needed).',
+    '- Set "passed" to true only when the paragraph is 40-120 words, uses at least 2 target keywords, and scores 70 or higher.',
+    '- Return 1-2 concise, concrete "revisionSteps" when improvements are needed (or [] when the writing is strong and needs no revision).',
     '- Give concise, specific, encouraging feedback on tense consistency, clarity, and vocabulary usage.',
-    '- Respond ONLY with valid JSON matching: { "wordCount": number, "targetRange": "below"|"in_range"|"above", "tenseConsistency": string, "vocabularyUsed": string[], "encouragingFeedback": string }.',
+    '- Respond ONLY with valid JSON matching: { "wordCount": number, "targetRange": "below"|"in_range"|"above", "score": number (0-100), "passed": boolean, "tenseConsistency": string, "vocabularyUsed": string[], "encouragingFeedback": string, "revisionSteps": string[] (max 2 items) }.',
   ].join('\n');
 }
 

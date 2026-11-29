@@ -166,9 +166,12 @@ export const writingEvaluateRequestSchema = z.object({
 export const writingEvaluateResponseSchema = z.object({
   wordCount: z.number().int().min(0),
   targetRange: z.enum(['below', 'in_range', 'above']),
+  score: z.number().int().min(0).max(100),
+  passed: z.boolean(),
   tenseConsistency: z.string().min(1),
   vocabularyUsed: z.array(z.string()),
   encouragingFeedback: z.string().min(1),
+  revisionSteps: z.array(z.string().trim().min(1).max(220)).max(2),
 });
 
 // ============================================================================

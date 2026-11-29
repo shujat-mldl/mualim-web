@@ -588,9 +588,12 @@ describe('Groq & Auth Zod Schemas', () => {
       writingEvaluateResponseSchema.safeParse({
         wordCount: 54,
         targetRange: 'in_range',
+        score: 84,
+        passed: true,
         tenseConsistency: 'Consistent past tense throughout.',
         vocabularyUsed: ['courtyard', 'magnificent'],
         encouragingFeedback: 'Clear description with strong past-tense verbs.',
+        revisionSteps: [],
       }).success,
       true
     );

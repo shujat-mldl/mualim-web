@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { getExtraPracticeContentForUnit } from '@/lib/curriculum/fallback-data';
+import { evaluateGrammarMastery } from '@/lib/curriculum/mastery-rules';
 import {
   countWords,
   isLessonMilestoneEligible,
@@ -85,6 +86,9 @@ export interface SubmitGrammarResult {
   error?: string;
   score: number;
   total: number;
+  scorePct: number;
+  passed: boolean;
+  missedQuestionIds: string[];
   correctByQuestionId: Record<string, string>;
   step4Complete?: boolean;
   completedSteps?: number[];
@@ -257,13 +261,25 @@ export async function recordLessonStepAction(
   const grammarChecked = Boolean(existing?.grammar_checked);
   const writingEvaluated = Boolean(existing?.writing_evaluated);
 
-  // Step 4 (index 3) marks complete ONLY when both Grammar AND Writing are finished.
-  if (stepIndex === 3) {
+  // Enforce mastery flags per step:
+  // - Step 1 (index 0): requires verified warm-up completion
+  // - Step 2 (index 1): marks complete when called after concept mastery
+  // - Step 3 (index 2): requires verified guided speaking completion
+  // - Step 4 (index 3): requires BOTH Grammar (>=80%) AND Writing (Passed)
+  if (stepIndex === 0) {
+    if (nextWarmupDone) {
+      nextStepsSet.add(0);
+    }
+  } else if (stepIndex === 1) {
+    nextStepsSet.add(1);
+  } else if (stepIndex === 2) {
+    if (nextGuidedDone) {
+      nextStepsSet.add(2);
+    }
+  } else if (stepIndex === 3) {
     if (isStep4Complete(grammarChecked, writingEvaluated)) {
       nextStepsSet.add(3);
     }
-  } else if (stepIndex !== 4) {
-    nextStepsSet.add(stepIndex);
   }
 
   if (warmupDone) {
@@ -371,6 +387,9 @@ export async function submitLessonGrammarAction(
       error: parsed.error.issues[0]?.message ?? 'Invalid grammar submission.',
       score: 0,
       total: 0,
+      scorePct: 0,
+      passed: false,
+      missedQuestionIds: [],
       correctByQuestionId: {},
       xpAwarded: 0,
     };
@@ -384,6 +403,9 @@ export async function submitLessonGrammarAction(
       error: 'Lesson not found.',
       score: 0,
       total: 0,
+      scorePct: 0,
+      passed: false,
+      missedQuestionIds: [],
       correctByQuestionId: {},
       xpAwarded: 0,
     };
@@ -397,20 +419,32 @@ export async function submitLessonGrammarAction(
       error: `Please answer all ${questions.length} questions first (${answeredCount}/${questions.length} chosen).`,
       score: 0,
       total: questions.length,
+      scorePct: 0,
+      passed: false,
+      missedQuestionIds: [],
       correctByQuestionId: {},
       xpAwarded: 0,
     };
   }
 
-  // Authoritative server-side grading against lessons.content_json
+  // Authoritative server-side grading across ALL questions in lesson.content.grammarQs
   const correctByQuestionId: Record<string, string> = {};
+  const missedQuestionIds: string[] = [];
   let score = 0;
   for (const question of questions) {
     correctByQuestionId[question.id] = question.ans;
     if (answers[question.id] === question.ans) {
       score += 1;
+    } else {
+      missedQuestionIds.push(question.id);
     }
   }
+
+  const mastery = evaluateGrammarMastery({
+    correctCount: score,
+    totalCount: questions.length,
+    missedQuestionIds,
+  });
 
   const auth = await getAuthenticatedClient();
   if (auth.mode === 'unauthenticated') {
@@ -419,6 +453,9 @@ export async function submitLessonGrammarAction(
       error: 'Please sign in to check and save grammar answers.',
       score: 0,
       total: questions.length,
+      scorePct: 0,
+      passed: false,
+      missedQuestionIds: [],
       correctByQuestionId: {},
       xpAwarded: 0,
     };
@@ -429,6 +466,9 @@ export async function submitLessonGrammarAction(
       ok: true,
       score,
       total: questions.length,
+      scorePct: mastery.scorePct,
+      passed: mastery.passed,
+      missedQuestionIds: mastery.missedQuestionIds,
       correctByQuestionId,
       xpAwarded: 0,
     };
@@ -437,13 +477,16 @@ export async function submitLessonGrammarAction(
   const { supabase, user } = auth;
   const { data: existing } = await supabase
     .from('lesson_progress')
-    .select('completed_steps, writing_evaluated, grammar_score')
+    .select('completed_steps, grammar_checked, writing_evaluated, grammar_score')
     .eq('user_id', user.id)
     .eq('lesson_id', lessonId)
     .maybeSingle();
 
+  const nextGrammarChecked = Boolean(
+    existing?.grammar_checked || mastery.passed
+  );
   const writingEvaluated = Boolean(existing?.writing_evaluated);
-  const step4Done = isStep4Complete(true, writingEvaluated);
+  const step4Done = isStep4Complete(nextGrammarChecked, writingEvaluated);
   const nextSteps = new Set<number>(
     normalizeCompletedSteps(existing?.completed_steps ?? [])
   );
@@ -458,7 +501,7 @@ export async function submitLessonGrammarAction(
       lesson_id: lessonId,
       completed_steps: finalSteps,
       grammar_answers: answers,
-      grammar_checked: true,
+      grammar_checked: nextGrammarChecked,
       grammar_score: score,
     },
     { onConflict: 'user_id,lesson_id' }
@@ -470,6 +513,9 @@ export async function submitLessonGrammarAction(
       error: 'Could not save your grammar results. Please retry.',
       score,
       total: questions.length,
+      scorePct: mastery.scorePct,
+      passed: mastery.passed,
+      missedQuestionIds: mastery.missedQuestionIds,
       correctByQuestionId,
       xpAwarded: 0,
     };
@@ -484,6 +530,9 @@ export async function submitLessonGrammarAction(
     ok: true,
     score,
     total: questions.length,
+    scorePct: mastery.scorePct,
+    passed: mastery.passed,
+    missedQuestionIds: mastery.missedQuestionIds,
     correctByQuestionId,
     step4Complete: step4Done,
     completedSteps: finalSteps,
@@ -504,6 +553,9 @@ export async function submitExtraGrammarAction(
       error: parsed.error.issues[0]?.message ?? 'Invalid extra drill input.',
       score: 0,
       total: 0,
+      scorePct: 0,
+      passed: false,
+      missedQuestionIds: [],
       correctByQuestionId: {},
       xpAwarded: 0,
     };
@@ -517,6 +569,9 @@ export async function submitExtraGrammarAction(
       error: 'Practice unit not found.',
       score: 0,
       total: 0,
+      scorePct: 0,
+      passed: false,
+      missedQuestionIds: [],
       correctByQuestionId: {},
       xpAwarded: 0,
     };
@@ -532,19 +587,31 @@ export async function submitExtraGrammarAction(
       error: `Please answer all ${extra.grammarQs.length} questions first (${answeredCount}/${extra.grammarQs.length} chosen).`,
       score: 0,
       total: extra.grammarQs.length,
+      scorePct: 0,
+      passed: false,
+      missedQuestionIds: [],
       correctByQuestionId: {},
       xpAwarded: 0,
     };
   }
 
   const correctByQuestionId: Record<string, string> = {};
+  const missedQuestionIds: string[] = [];
   let score = 0;
   for (const question of extra.grammarQs) {
     correctByQuestionId[question.id] = question.ans;
     if (answers[question.id] === question.ans) {
       score += 1;
+    } else {
+      missedQuestionIds.push(question.id);
     }
   }
+
+  const mastery = evaluateGrammarMastery({
+    correctCount: score,
+    totalCount: extra.grammarQs.length,
+    missedQuestionIds,
+  });
 
   const auth = await getAuthenticatedClient();
   let xpAwarded = 0;
@@ -576,6 +643,9 @@ export async function submitExtraGrammarAction(
     ok: true,
     score,
     total: extra.grammarQs.length,
+    scorePct: mastery.scorePct,
+    passed: mastery.passed,
+    missedQuestionIds: mastery.missedQuestionIds,
     correctByQuestionId,
     xpAwarded,
     ...(newTotalXp !== undefined ? { newTotalXp } : {}),

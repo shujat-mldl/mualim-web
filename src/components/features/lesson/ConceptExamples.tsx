@@ -15,8 +15,10 @@ import {
   Square,
   Volume2,
 } from 'lucide-react';
+import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
+import { evaluateConceptMastery } from '@/lib/curriculum/mastery-rules';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import {
   playDialogueSequence,
@@ -29,6 +31,8 @@ import type { LessonContent } from '@/types/domain';
 interface ConceptExamplesProps {
   content: LessonContent;
   urduSupport: boolean;
+  initialMastered: boolean;
+  onConceptMasteryChange: (passed: boolean) => void;
 }
 
 function renderHighlightedLine(line: string, highlight?: string): ReactNode {
@@ -63,11 +67,32 @@ function renderHighlightedLine(line: string, highlight?: string): ReactNode {
 export function ConceptExamples({
   content,
   urduSupport,
+  initialMastered,
+  onConceptMasteryChange,
 }: ConceptExamplesProps) {
   const { showToast } = useToast();
   const [playingTurnIndex, setPlayingTurnIndex] = useState<number | null>(null);
   const [showDialogueUrdu, setShowDialogueUrdu] = useState(true);
+  const [listenedCount, setListenedCount] = useState(initialMastered ? 2 : 0);
+  const [noSpeakersFallback, setNoSpeakersFallback] = useState(false);
   const dialogueControllerRef = useRef<DialogueSequenceController | null>(null);
+  const lastReportedPassedRef = useRef<boolean>(initialMastered);
+
+  const reportMasteryIfChanged = useCallback(
+    (nextListens: number, nextFallback: boolean) => {
+      const evaluation = evaluateConceptMastery({
+        listenedCount: nextListens,
+        reviewedRulesAndTraps:
+          nextListens >= 2 || nextFallback || initialMastered,
+        noSpeakersFallback: nextFallback,
+      });
+      if (evaluation.passed !== lastReportedPassedRef.current) {
+        lastReportedPassedRef.current = evaluation.passed;
+        onConceptMasteryChange(evaluation.passed);
+      }
+    },
+    [initialMastered, onConceptMasteryChange]
+  );
 
   const stopDialoguePlayback = useCallback(() => {
     dialogueControllerRef.current?.stop();
@@ -93,6 +118,10 @@ export function ConceptExamples({
   function handleHearModel(text: string, rate = 0.95) {
     stopDialoguePlayback();
     const spoken = speakEnglishText(text, rate);
+    const nextListens = listenedCount + 1;
+    setListenedCount(nextListens);
+    reportMasteryIfChanged(nextListens, noSpeakersFallback);
+
     if (!spoken) {
       showToast(
         'Audio playback is unavailable in this browser — read the model aloud slowly.',
@@ -130,6 +159,10 @@ export function ConceptExamples({
       }
     );
 
+    const nextListens = Math.max(listenedCount + 2, 2);
+    setListenedCount(nextListens);
+    reportMasteryIfChanged(nextListens, noSpeakersFallback);
+
     if (!controller) {
       showToast(
         'Audio playback is unavailable in this browser — read the dialogue aloud with a partner.',
@@ -140,6 +173,19 @@ export function ConceptExamples({
 
     dialogueControllerRef.current = controller;
   }
+
+  function handleToggleNoSpeakersFallback(checked: boolean) {
+    setNoSpeakersFallback(checked);
+    reportMasteryIfChanged(listenedCount, checked);
+  }
+
+  const effectiveListens = Math.max(listenedCount, initialMastered ? 2 : 0);
+  const conceptMastery = evaluateConceptMastery({
+    listenedCount: effectiveListens,
+    reviewedRulesAndTraps:
+      effectiveListens >= 2 || noSpeakersFallback || initialMastered,
+    noSpeakersFallback,
+  });
 
   const firstSpeaker = content.modelDialogue?.[0]?.speaker ?? '';
   const hasDialogueUrdu = Boolean(
@@ -157,6 +203,45 @@ export function ConceptExamples({
           Model&rdquo; below to practice natural stress and rhythm.
         </div>
       </div>
+
+      <MasteryCriteriaBar
+        title="Step 2 Pass Criteria"
+        checks={conceptMastery.checks}
+        passed={conceptMastery.passed}
+        coachingHint={conceptMastery.coachingHint}
+        showHint={listenedCount > 0 && !conceptMastery.passed}
+      />
+
+      {!conceptMastery.passed || noSpeakersFallback ? (
+        <label
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontSize: '12.5px',
+            color: 'var(--ink-700)',
+            cursor: 'pointer',
+            marginBottom: '12px',
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={noSpeakersFallback}
+            onChange={(event) =>
+              handleToggleNoSpeakersFallback(event.target.checked)
+            }
+            style={{
+              accentColor: 'var(--teal-600)',
+              width: '15px',
+              height: '15px',
+              flexShrink: 0,
+            }}
+          />
+          <span>
+            My lab PC has no speakers — I read the examples and traps aloud
+          </span>
+        </label>
+      ) : null}
 
       <h2
         style={{

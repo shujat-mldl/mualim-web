@@ -53,6 +53,9 @@ export function LessonWorkspaceClient({
     normalizeCompletedSteps(initialProgress.completedSteps)
   );
   const [warmupDone, setWarmupDone] = useState(initialProgress.warmupDone);
+  const [conceptMastered, setConceptMastered] = useState(
+    normalizeCompletedSteps(initialProgress.completedSteps).includes(1)
+  );
   const [guidedSpeakingDone, setGuidedSpeakingDone] = useState(
     initialProgress.guidedSpeakingDone
   );
@@ -172,6 +175,22 @@ export function LessonWorkspaceClient({
     showToast('Guided speaking rehearsal saved (+20 Fluency XP)', 'success');
   }, [guidedSpeakingDone, lesson.id, showToast]);
 
+  const handleConceptMasteryChange = useCallback(
+    (passed: boolean) => {
+      setConceptMastered(passed);
+      if (passed && !completedSteps.includes(1)) {
+        const nextCompleted = normalizeCompletedSteps([...completedSteps, 1]);
+        setCompletedSteps(nextCompleted);
+        void recordLessonStepAction({
+          lessonId: lesson.id,
+          stepIndex: 1,
+        });
+        showToast('Step 2 Concept & Model Examples mastered!', 'success');
+      }
+    },
+    [completedSteps, lesson.id, showToast]
+  );
+
   function handleSelectStep(nextStep: number) {
     setActiveStep(nextStep);
     if (nextStep === 4) {
@@ -182,14 +201,32 @@ export function LessonWorkspaceClient({
   async function handleNextStep() {
     let nextCompleted = completedSteps;
 
-    // Step 4 (index 3) completes ONLY if both Grammar and Writing are done
-    if (activeStep !== 3 && !completedSteps.includes(activeStep)) {
-      nextCompleted = normalizeCompletedSteps([...completedSteps, activeStep]);
-      setCompletedSteps(nextCompleted);
-      void recordLessonStepAction({
-        lessonId: lesson.id,
-        stepIndex: activeStep,
-      });
+    // Enforce mastery gates on every step — students may still preview ahead,
+    // but a step only turns green once its pass criteria are met.
+    if (activeStep === 0 && !warmupDone) {
+      showToast(
+        'Previewing Step 2 — complete the Step 1 warm-up criteria to mark Step 1 mastered.',
+        'warn'
+      );
+    } else if (activeStep === 1) {
+      if (conceptMastered && !completedSteps.includes(1)) {
+        nextCompleted = normalizeCompletedSteps([...completedSteps, 1]);
+        setCompletedSteps(nextCompleted);
+        void recordLessonStepAction({
+          lessonId: lesson.id,
+          stepIndex: 1,
+        });
+      } else if (!conceptMastered) {
+        showToast(
+          'Previewing Step 3 — listen to 2 model examples (or confirm read-aloud) to master Step 2.',
+          'warn'
+        );
+      }
+    } else if (activeStep === 2 && !guidedSpeakingDone) {
+      showToast(
+        'Previewing Step 4 — finish the Step 3 rehearsal criteria to mark Step 3 mastered.',
+        'warn'
+      );
     } else if (
       activeStep === 3 &&
       isStep4Complete(grammarChecked, writingEvaluated) &&
@@ -201,6 +238,14 @@ export function LessonWorkspaceClient({
         lessonId: lesson.id,
         stepIndex: 3,
       });
+    } else if (
+      activeStep === 3 &&
+      !isStep4Complete(grammarChecked, writingEvaluated)
+    ) {
+      showToast(
+        'Previewing Step 5 — pass both Grammar (≥ 80%) and Writing (≥ 70%) to master Step 4.',
+        'warn'
+      );
     }
 
     const nextIdx = Math.min(4, activeStep + 1);
@@ -285,6 +330,8 @@ export function LessonWorkspaceClient({
           <ConceptExamples
             content={lesson.content}
             urduSupport={urduSupport}
+            initialMastered={conceptMastered}
+            onConceptMasteryChange={handleConceptMasteryChange}
           />
         ) : null}
 
@@ -307,6 +354,7 @@ export function LessonWorkspaceClient({
             initialWritingEvaluated={writingEvaluated}
             initialWritingFeedback={writingFeedback}
             onGrammarCompleted={({
+              passed,
               score,
               answers: nextAnswers,
               completedSteps: serverSteps,
@@ -314,8 +362,9 @@ export function LessonWorkspaceClient({
               newTotalXp,
             }) => {
               setGrammarAnswers(nextAnswers);
-              setGrammarChecked(true);
               setGrammarScore(score);
+              const nextGrammarPassed = grammarChecked || passed;
+              setGrammarChecked(nextGrammarPassed);
               if (newTotalXp !== undefined) {
                 setFluencyXp(newTotalXp);
               } else if (xpAwarded && xpAwarded > 0) {
@@ -326,25 +375,27 @@ export function LessonWorkspaceClient({
                   ? serverSteps
                   : completedSteps
               );
-              if (isStep4Complete(true, writingEvaluated)) {
+              if (isStep4Complete(nextGrammarPassed, writingEvaluated)) {
                 nextSteps.add(3);
               }
               setCompletedSteps(normalizeCompletedSteps(Array.from(nextSteps)));
             }}
             onWritingCompleted={({
+              passed,
               draftText,
               feedbackText,
               completedSteps: serverSteps,
             }) => {
               setWritingDraft(draftText);
-              setWritingEvaluated(true);
+              const nextWritingPassed = writingEvaluated || passed;
+              setWritingEvaluated(nextWritingPassed);
               setWritingFeedback(feedbackText);
               const nextSteps = new Set(
                 serverSteps && serverSteps.length > 0
                   ? serverSteps
                   : completedSteps
               );
-              if (isStep4Complete(grammarChecked, true)) {
+              if (isStep4Complete(grammarChecked, nextWritingPassed)) {
                 nextSteps.add(3);
               }
               setCompletedSteps(normalizeCompletedSteps(Array.from(nextSteps)));
