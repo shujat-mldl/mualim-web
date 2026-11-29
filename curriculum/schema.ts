@@ -152,7 +152,7 @@ export type CurriculumLessonFileEntry = z.infer<
 
 export const curriculumUnitFileSchema = z.object({
   id: z.string().trim().min(1),
-  orderIndex: z.number().int().min(1).max(8),
+  orderIndex: z.number().int().min(1).max(20),
   stage: z.enum(['foundation', 'developing', 'intermediate', 'advanced']),
   title: z.string().trim().min(1),
   focusSkills: z.string().trim().min(1),

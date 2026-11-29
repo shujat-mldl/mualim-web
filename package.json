@@ -11,6 +11,7 @@
     "curriculum:generate": "node scripts/generate-curriculum.ts",
     "curriculum:compile": "node scripts/compile-seed.ts",
     "curriculum:validate": "node scripts/compile-seed.ts --check-only",
+    "db:seed": "node scripts/push-seed-supabase.ts",
     "test:domain": "node --test tests/domain.test.ts",
     "test:speaking": "node --test tests/speaking.test.ts",
     "test:hardening": "node --test tests/hardening.test.ts",
@@ -19,7 +20,8 @@
     "test:milestone6b": "node --test tests/milestone6b.test.ts",
     "test:milestone7a": "node --test tests/milestone7a.test.ts",
     "test:milestone8a": "node --test tests/milestone8a.test.ts",
-    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a"
+    "test:milestone9a": "node --test tests/milestone9a.test.ts",
+    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -53,9 +53,9 @@ export const PARTNER_SCHOOL_SEED = {
 } as const;
 
 /**
- * Unified 40-lesson curriculum blueprint (8 units x 5 lessons).
- * Preserves all 8 existing unit IDs/metadata from supabase/seed.sql,
- * all existing lesson IDs, and the verified flagship u1-l1 lesson.
+ * Unified 100-lesson curriculum blueprint (20 units x 5 lessons, 5 units per stage).
+ * Preserves all 8 existing unit IDs/metadata (`u1`–`u8`), all existing lesson IDs,
+ * and the verified flagship `u1-l1` lesson while scaling cleanly to 20 units.
  */
 export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
   {
@@ -195,8 +195,744 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
     ],
   },
   {
-    id: 'u2',
+    id: 'u9',
     orderIndex: 2,
+    stageDb: 'foundation',
+    stageLabel: 'Foundation',
+    title: 'Daily Routines, Time & Polite Requests',
+    focusSkills: 'Speaking, Listening & Everyday Politeness',
+    summary:
+      'Describe your school-day routine with clear time expressions and make polite classroom requests naturally.',
+    whyItMatters:
+      'Talking smoothly about daily habits and making polite requests is the foundation of everyday English fluency.',
+    speakingTargetMin: 34,
+    objectives: [
+      'Describe morning, school, and evening routines using accurate present-simple verbs and time phrases.',
+      'Make and respond to polite requests using "Could you...", "May I...", and "Would you mind...".',
+      'Speak clearly for 2 minutes comparing your weekday and weekend study routines.',
+    ],
+    vocab: [
+      {
+        word: 'routine',
+        ipa: '/ruːˈtiːn/',
+        urdu: 'معمول',
+        ex: 'A steady study routine helps Bilal finish homework before dinner.',
+      },
+      {
+        word: 'punctual',
+        ipa: '/ˈpʌŋk.tʃu.əl/',
+        urdu: 'وقت کا پابند',
+        ex: 'Being punctual for morning assembly shows respect for teachers and classmates.',
+      },
+      {
+        word: 'schedule',
+        ipa: '/ˈʃed.juːl/',
+        urdu: 'نظام الاوقات',
+        ex: 'Our science lab schedule is posted beside the classroom noticeboard.',
+      },
+      {
+        word: 'courteous',
+        ipa: '/ˈkɜː.ti.əs/',
+        urdu: 'شائستہ',
+        ex: 'Using "please" and "excuse me" makes every classroom request more courteous.',
+      },
+      {
+        word: 'borrow',
+        ipa: '/ˈbɒr.əʊ/',
+        urdu: 'ادھار لینا',
+        ex: 'May I borrow your geometry compass for the next ten minutes?',
+      },
+      {
+        word: 'lend',
+        ipa: '/lend/',
+        urdu: 'ادھار دینا',
+        ex: 'Could you lend me a blue pen until the end of the quiz?',
+      },
+      {
+        word: 'manage time',
+        ipa: '/ˈmæn.ɪdʒ taɪm/',
+        urdu: 'وقت کا درست استعمال کرنا',
+        ex: 'Writing a short checklist helps students manage time during exam weeks.',
+      },
+      {
+        word: 'take a break',
+        ipa: '/teɪk ə breɪk/',
+        urdu: 'تھوڑا آرام کرنا',
+        ex: 'We take a break in the shaded courtyard after third period.',
+      },
+      {
+        word: 'run late',
+        ipa: '/rʌn leɪt/',
+        urdu: 'دیر ہو جانا',
+        ex: 'If the school van runs late in rain, we inform the homeroom teacher politely.',
+      },
+      {
+        word: 'on time',
+        ipa: '/ɒn taɪm/',
+        urdu: 'عین وقت پر',
+        ex: 'Every group submitted its English reading log on time.',
+      },
+      {
+        word: 'excuse me',
+        ipa: '/ɪkˈskjuːz miː/',
+        urdu: 'معاف کیجیے',
+        ex: 'Excuse me, Miss Sana, could you repeat the page number please?',
+      },
+    ],
+    requiresCheckpoint: false,
+    lessons: [
+      {
+        id: 'u9-l1',
+        unitId: 'u9',
+        orderIndex: 1,
+        title: 'Describing Your School-Day Routine Clearly',
+        lessonType: 'standard',
+        totalMin: 12,
+        speakingMin: 7,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Morning Homeroom Routine Exchange — Boys & Girls Campus, Lahore',
+        targetLanguageFocus:
+          'Using present simple with frequency adverbs ("usually", "always", "rarely") and crisp time phrases ("at half past seven", "before lunch").',
+        l1TrapsFocus: [
+          '"at 7 o’clock in the morning time" -> "at 7 o’clock in the morning"',
+          '"I am waking up at six every day" -> "I wake up at six every day"',
+        ],
+        pronunciationWords: ['routine', 'punctual', 'schedule'],
+      },
+      {
+        id: 'u9-l2',
+        unitId: 'u9',
+        orderIndex: 2,
+        title: 'Asking for Help & Borrowing Items Politely',
+        lessonType: 'standard',
+        totalMin: 13,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Sharing Lab Equipment & Stationery — Classroom Desk Row, Faisalabad',
+        targetLanguageFocus:
+          'Distinguishing "borrow" vs. "lend" and softening blunt imperatives into polite modals ("Could you lend me...", "May I borrow...").',
+        l1TrapsFocus: [
+          '"Give me your ruler" (blunt command) -> "Could I please borrow your ruler?"',
+          '"Can you borrow me a pen?" -> "Can you lend me a pen?"',
+        ],
+        pronunciationWords: ['courteous', 'borrow', 'excuse'],
+      },
+      {
+        id: 'u9-l3',
+        unitId: 'u9',
+        orderIndex: 3,
+        title: 'Role-Play: Arriving Late & Rescheduling Study Time',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Explaining a Rain-Delayed School Bus & Planning After-School Practice — School Corridor, Karachi',
+        targetLanguageFocus:
+          'Apologizing politely for running late, stating exact times accurately, and agreeing on a clear afternoon study slot.',
+        l1TrapsFocus: [
+          '"What is the time in your watch?" -> "What time is it by your watch?"',
+          '"I came late because traffic" -> "I arrived late because of the traffic"',
+        ],
+        pronunciationWords: ['schedule', 'punctual', 'apologize'],
+      },
+      {
+        id: 'u9-l4',
+        unitId: 'u9',
+        orderIndex: 4,
+        title: 'Comparing Weekday & Weekend Routines',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Weekly Study-Planner Workshop — School Library, Multan',
+        targetLanguageFocus:
+          'Linking daily sequence words ("first", "afterward", "finally") to speak and write a well-paced routine paragraph.',
+        l1TrapsFocus: [
+          '"In Sunday I visit my grandparents" -> "On Sunday I visit my grandparents"',
+          '"She go to coaching at four" -> "She goes to study club at four"',
+        ],
+        pronunciationWords: ['routine', 'evening', 'manage'],
+      },
+      {
+        id: 'u9-l5',
+        unitId: 'u9',
+        orderIndex: 5,
+        title: 'Unit 2 Daily Routines & Polite Requests Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Student Time-Management Sharing Circle — Activity Hall, Rawalpindi',
+        targetLanguageFocus:
+          'Presenting a fluent 2-minute overview of a balanced school day while weaving in two polite classroom requests naturally.',
+        l1TrapsFocus: [
+          '"Every days I read for twenty minutes" -> "Every day I read for twenty minutes"',
+          '"Please open the light" -> "Please turn on the light"',
+        ],
+        pronunciationWords: ['punctual', 'courteous', 'schedule'],
+      },
+    ],
+  },
+  {
+    id: 'u10',
+    orderIndex: 3,
+    stageDb: 'foundation',
+    stageLabel: 'Foundation',
+    title: 'Describing People, Family & Community Helpers',
+    focusSkills: 'Speaking, Descriptive Vocabulary & Listening',
+    summary:
+      'Introduce family members, teachers, and neighbourhood helpers with warm personality words and accurate details.',
+    whyItMatters:
+      'Knowing how to describe people respectfully helps you introduce friends, appreciate mentors, and speak warmly in any conversation.',
+    speakingTargetMin: 34,
+    objectives: [
+      'Describe a person’s appearance, daily role, and character traits using clear adjectives.',
+      'Explain how family members and community helpers support local neighbourhoods.',
+      'Deliver a confident 2-minute spoken tribute about someone you admire.',
+    ],
+    vocab: [
+      {
+        word: 'dependable',
+        ipa: '/dɪˈpen.də.bəl/',
+        urdu: 'قابلِ بھروسا',
+        ex: 'Uncle Rashid, our school librarian, is dependable and always helps us find books.',
+      },
+      {
+        word: 'generous',
+        ipa: '/ˈdʒen.ər.əs/',
+        urdu: 'سخی / فیاض',
+        ex: 'Our neighbour is generous with her time and tutors younger children.',
+      },
+      {
+        word: 'patient',
+        ipa: '/ˈpeɪ.ʃənt/',
+        urdu: 'صابر / تحمل مزاج',
+        ex: 'A patient teacher explains a tricky grammar rule calmly until everyone understands.',
+      },
+      {
+        word: 'cheerful',
+        ipa: '/ˈtʃɪə.fəl/',
+        urdu: 'خوش مزاج',
+        ex: 'Her cheerful greeting makes every morning assembly brighter.',
+      },
+      {
+        word: 'dedicated',
+        ipa: '/ˈded.ɪ.keɪ.tɪd/',
+        urdu: 'لگن والا / وقف شدہ',
+        ex: 'Dedicated nurses at our local clinic care for dozens of families each day.',
+      },
+      {
+        word: 'mentor',
+        ipa: '/ˈmen.tɔːr/',
+        urdu: 'رہنما / سرپرست',
+        ex: 'My older sister acts as a mentor whenever I prepare for a class speech.',
+      },
+      {
+        word: 'neighbourhood',
+        ipa: '/ˈneɪ.bə.hʊd/',
+        urdu: 'محلہ / پڑوس',
+        ex: 'Volunteers across our neighbourhood planted neem trees along the main lane.',
+      },
+      {
+        word: 'soft-spoken',
+        ipa: '/ˌsɒftˈspəʊ.kən/',
+        urdu: 'نرم گو',
+        ex: 'Our science lab technician is soft-spoken yet firm about safety goggles.',
+      },
+      {
+        word: 'look up to',
+        ipa: '/lʊk ʌp tuː/',
+        urdu: 'قدر کرنا / مثالی ماننا',
+        ex: 'Many younger students look up to the school cricket captain for his fair play.',
+      },
+      {
+        word: 'lend a hand',
+        ipa: '/lend ə hænd/',
+        urdu: 'مدد کرنا',
+        ex: 'Classmates quickly lend a hand whenever someone carries heavy lab models.',
+      },
+      {
+        word: 'hardworking',
+        ipa: '/ˌhɑːdˈwɜː.kɪŋ/',
+        urdu: 'محنتی',
+        ex: 'Hardworking shopkeepers open early every morning to serve our street.',
+      },
+    ],
+    requiresCheckpoint: false,
+    lessons: [
+      {
+        id: 'u10-l1',
+        unitId: 'u10',
+        orderIndex: 1,
+        title: 'Introducing Family Members & Close Friends',
+        lessonType: 'standard',
+        totalMin: 12,
+        speakingMin: 7,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'New-Term Partner Introductions — Classroom Circle, Islamabad',
+        targetLanguageFocus:
+          'Combining appearance, role, and personality adjectives smoothly with "is", "has", and "works as a...".',
+        l1TrapsFocus: [
+          '"He is my cousin brother" -> "He is my cousin"',
+          '"She is my real sister" -> "She is my sister / older sister"',
+        ],
+        pronunciationWords: ['cheerful', 'generous', 'patient'],
+      },
+      {
+        id: 'u10-l2',
+        unitId: 'u10',
+        orderIndex: 2,
+        title: 'Describing Personality & Habits Accurately',
+        lessonType: 'standard',
+        totalMin: 13,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Appreciating Teachers & Lab Staff on Teachers’ Day — Staff Courtyard, Peshawar',
+        targetLanguageFocus:
+          'Supporting every personality adjective with a concrete example ("She is patient because she always...").',
+        l1TrapsFocus: [
+          '"My uncle is a doctor by profession" (redundant) -> "My uncle is a doctor"',
+          '"He is having a kind heart" -> "He has a kind heart"',
+        ],
+        pronunciationWords: ['dependable', 'dedicated', 'mentor'],
+      },
+      {
+        id: 'u10-l3',
+        unitId: 'u10',
+        orderIndex: 3,
+        title: 'Role-Play: Interviewing a Local Community Helper',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'School Newsletter Interview With a Community Clinic Nurse & Rescue Volunteer — Quetta',
+        targetLanguageFocus:
+          'Greeting a guest respectfully, asking warm follow-up questions about their daily work, and summarizing what makes them inspiring.',
+        l1TrapsFocus: [
+          '"What is your good name?" -> "May I ask your name? / Could you introduce yourself?"',
+          '"Since how many years you work here?" -> "How long have you worked here?"',
+        ],
+        pronunciationWords: ['neighbourhood', 'dedicated', 'generous'],
+      },
+      {
+        id: 'u10-l4',
+        unitId: 'u10',
+        orderIndex: 4,
+        title: 'Writing & Sharing a Short Portrait of Someone You Admire',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Community Heroes Wall Exhibit — School Library, Hyderabad',
+        targetLanguageFocus:
+          'Organizing a descriptive profile (Who they are -> Two character traits with examples -> Why I look up to them).',
+        l1TrapsFocus: [
+          '"He is very much hardworking" -> "He is very hardworking"',
+          '"She always helps to everyone" -> "She always helps everyone"',
+        ],
+        pronunciationWords: ['hardworking', 'mentor', 'cheerful'],
+      },
+      {
+        id: 'u10-l5',
+        unitId: 'u10',
+        orderIndex: 5,
+        title: 'Unit 3 People & Community Helpers Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Community Gratitude Assembly — School Auditorium, Sialkot',
+        targetLanguageFocus:
+          'Delivering a warm 2-minute spoken portrait using accurate articles, descriptive collocations, and concrete examples.',
+        l1TrapsFocus: [
+          '"She is elder than me" -> "She is older than me"',
+          '"Everyone respect our librarian" -> "Everyone respects our librarian"',
+        ],
+        pronunciationWords: ['dependable', 'neighbourhood', 'patient'],
+      },
+    ],
+  },
+  {
+    id: 'u11',
+    orderIndex: 4,
+    stageDb: 'foundation',
+    stageLabel: 'Foundation',
+    title: 'Asking Questions & Navigating School Life',
+    focusSkills: 'Speaking, Question Forms & Practical Listening',
+    summary:
+      'Form clear Wh- and Yes/No questions, ask for directions around campus, and get help at school offices or libraries.',
+    whyItMatters:
+      'Accurate question structure removes hesitation whenever you need information in class, libraries, or new places.',
+    speakingTargetMin: 34,
+    objectives: [
+      'Form accurate Yes/No and Wh- questions with correct auxiliary word order ("do", "does", "is", "can").',
+      'Give and follow step-by-step campus directions using clear location phrases.',
+      'Handle practical school conversations at the library desk, canteen, and admin office calmly.',
+    ],
+    vocab: [
+      {
+        word: 'corridor',
+        ipa: '/ˈkɒr.ɪ.dɔːr/',
+        urdu: 'راہداری / برآمدہ',
+        ex: 'Walk straight down the main corridor to reach the computer lab.',
+      },
+      {
+        word: 'noticeboard',
+        ipa: '/ˈnəʊ.tɪs.bɔːd/',
+        urdu: 'نوٹس بورڈ',
+        ex: 'The updated library hours are pinned on the entrance noticeboard.',
+      },
+      {
+        word: 'inquire',
+        ipa: '/ɪnˈkwaɪər/',
+        urdu: 'معلومات حاصل کرنا',
+        ex: 'Students can inquire at the front office about science club registration.',
+      },
+      {
+        word: 'opposite',
+        ipa: '/ˈɒp.ə.zɪt/',
+        urdu: 'سامنے',
+        ex: 'The chemistry lab is directly opposite the school courtyard.',
+      },
+      {
+        word: 'adjacent',
+        ipa: '/əˈdʒeɪ.sənt/',
+        urdu: 'ملحقہ / برابر میں',
+        ex: 'The reading room is adjacent to the main staircase.',
+      },
+      {
+        word: 'landmark',
+        ipa: '/ˈlænd.mɑːk/',
+        urdu: 'نمایاں نشان',
+        ex: 'The tall banyan tree serves as an easy landmark near the gate.',
+      },
+      {
+        word: 'register',
+        ipa: '/ˈredʒ.ɪ.stər/',
+        urdu: 'اندراج کروانا',
+        ex: 'Where do new students register for the debating society?',
+      },
+      {
+        word: 'straight ahead',
+        ipa: '/streɪt əˈhed/',
+        urdu: 'بالکل سیدھے آگے',
+        ex: 'Go straight ahead past the water cooler, then turn left.',
+      },
+      {
+        word: 'double-check',
+        ipa: '/ˌdʌb.əlˈtʃek/',
+        urdu: 'دوبارہ تصدیق کرنا',
+        ex: 'Let us double-check the room number before the seminar starts.',
+      },
+      {
+        word: 'sign up',
+        ipa: '/saɪn ʌp/',
+        urdu: 'نام درج کروانا',
+        ex: 'How can I sign up for the weekend robotics workshop?',
+      },
+      {
+        word: 'campus',
+        ipa: '/ˈkæm.pəs/',
+        urdu: 'اسکول کا احاطہ',
+        ex: 'Senior prefects welcomed new learners with a guided tour of the campus.',
+      },
+    ],
+    requiresCheckpoint: false,
+    lessons: [
+      {
+        id: 'u11-l1',
+        unitId: 'u11',
+        orderIndex: 1,
+        title: 'Asking Clear Wh- & Yes/No Questions',
+        lessonType: 'standard',
+        totalMin: 12,
+        speakingMin: 7,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Joining an After-School Science & Reading Club — School Noticeboard, Karachi',
+        targetLanguageFocus:
+          'Placing auxiliary verbs before the subject ("Where does the club meet?", "Do we need a notebook?") with natural rising/falling intonation.',
+        l1TrapsFocus: [
+          '"Where the library is?" -> "Where is the library?"',
+          '"When the assembly starts?" -> "When does the assembly start?"',
+        ],
+        pronunciationWords: ['inquire', 'noticeboard', 'register'],
+      },
+      {
+        id: 'u11-l2',
+        unitId: 'u11',
+        orderIndex: 2,
+        title: 'Giving & Following Campus Directions Clearly',
+        lessonType: 'standard',
+        totalMin: 13,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Guiding Visiting Parents on Open-House Morning — Main Gate & Courtyard, Lahore',
+        targetLanguageFocus:
+          'Combining sequence verbs ("walk past", "turn left at") with precise prepositions ("opposite", "next to", "on the first floor").',
+        l1TrapsFocus: [
+          '"Go straight and take left side" -> "Go straight ahead and turn left"',
+          '"It is back side of the hall" -> "It is behind the hall"',
+        ],
+        pronunciationWords: ['corridor', 'opposite', 'adjacent'],
+      },
+      {
+        id: 'u11-l3',
+        unitId: 'u11',
+        orderIndex: 3,
+        title: 'Role-Play: Getting Help at the School Library & Office',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Issuing a Library Card & Asking About Club Timings — School Library Desk, Islamabad',
+        targetLanguageFocus:
+          'Opening with polite indirect questions ("Could you tell me where..."), confirming details aloud, and thanking staff clearly.',
+        l1TrapsFocus: [
+          '"Could you tell me where is the form?" -> "Could you tell me where the form is?"',
+          '"How much books can I issue?" -> "How many books can I borrow?"',
+        ],
+        pronunciationWords: ['inquire', 'campus', 'register'],
+      },
+      {
+        id: 'u11-l4',
+        unitId: 'u11',
+        orderIndex: 4,
+        title: 'Writing a Helpful New-Student Campus Guide',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Creating a Welcome Orientation Card for New Classmates — Activity Room, Rawalpindi',
+        targetLanguageFocus:
+          'Explaining three key school locations and helpful FAQ answers clearly in both spoken walkthroughs and structured paragraphs.',
+        l1TrapsFocus: [
+          '"You can ask from the prefect" -> "You can ask the prefect"',
+          '"In the second floor is the lab" -> "The lab is on the second floor"',
+        ],
+        pronunciationWords: ['landmark', 'corridor', 'noticeboard'],
+      },
+      {
+        id: 'u11-l5',
+        unitId: 'u11',
+        orderIndex: 5,
+        title: 'Unit 4 Navigating School Life Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Campus Ambassador Welcome Walkthrough — Main Courtyard, Multan',
+        targetLanguageFocus:
+          'Asking three accurate follow-up questions and giving clear step-by-step campus directions during a 2-minute spoken guide.',
+        l1TrapsFocus: [
+          '"Why you are going to the lab?" -> "Why are you going to the lab?"',
+          '"Walk till the end and turn right side" -> "Walk to the end and turn right"',
+        ],
+        pronunciationWords: ['opposite', 'adjacent', 'campus'],
+      },
+    ],
+  },
+  {
+    id: 'u12',
+    orderIndex: 5,
+    stageDb: 'foundation',
+    stageLabel: 'Foundation',
+    title: 'Clear Storytelling: Simple Past & Everyday Events',
+    focusSkills: 'Speaking, Narrative Flow & Past Tense',
+    summary:
+      'Retell school matches, rainy-day adventures, and memorable weekend events in clear chronological order using simple past verbs.',
+    whyItMatters:
+      'Telling everyday stories smoothly in the past tense prepares you to move confidently from Foundation into Developing fluency.',
+    speakingTargetMin: 36,
+    objectives: [
+      'Use regular and high-frequency irregular past-simple verbs accurately while telling a story.',
+      'Organize everyday events with clear beginning, middle, and ending markers ("first", "suddenly", "in the end").',
+      'Speak fluently for 2 minutes about a memorable school or family event.',
+    ],
+    vocab: [
+      {
+        word: 'memorable',
+        ipa: '/ˈmem.ər.ə.bəl/',
+        urdu: 'یادگار',
+        ex: 'Our inter-school sports morning became the most memorable day of the term.',
+      },
+      {
+        word: 'unexpected',
+        ipa: '/ˌʌn.ɪkˈspek.tɪd/',
+        urdu: 'غیر متوقع',
+        ex: 'An unexpected downpour turned the cricket match into an indoor quiz.',
+      },
+      {
+        word: 'excited',
+        ipa: '/ɪkˈsaɪ.tɪd/',
+        urdu: 'پُرجوش',
+        ex: 'The whole class felt excited when our model rocket lifted off cleanly.',
+      },
+      {
+        word: 'celebrate',
+        ipa: '/ˈsel.ɪ.breɪt/',
+        urdu: 'جشن منانا',
+        ex: 'We stayed after school to celebrate our team’s clean-campus award.',
+      },
+      {
+        word: 'nervous',
+        ipa: '/ˈnɜː.vəs/',
+        urdu: 'گھبرایا ہوا',
+        ex: 'Zainab felt nervous before her first speech, but her voice grew steady.',
+      },
+      {
+        word: 'proud',
+        ipa: '/praʊd/',
+        urdu: 'فخر محسوس کرنے والا',
+        ex: 'Our teacher looked proud when every teammate spoke without reading notes.',
+      },
+      {
+        word: 'turning point',
+        ipa: '/ˈtɜː.nɪŋ pɔɪnt/',
+        urdu: 'اہم موڑ',
+        ex: 'The turning point of the match came in the final over.',
+      },
+      {
+        word: 'in the end',
+        ipa: '/ɪn ði end/',
+        urdu: 'آخر کار',
+        ex: 'In the end, both teams shook hands and shared cold lemonade.',
+      },
+      {
+        word: 'all of a sudden',
+        ipa: '/ɔːl əv ə ˈsʌd.ən/',
+        urdu: 'اچانک',
+        ex: 'All of a sudden, the power blinked out right before our slide show.',
+      },
+      {
+        word: 'cheer on',
+        ipa: '/tʃɪər ɒn/',
+        urdu: 'حوصلہ افزائی کرنا',
+        ex: 'Friends gathered along the boundary rope to cheer on the runners.',
+      },
+      {
+        word: 'lesson learned',
+        ipa: '/ˈles.ən lɜːnd/',
+        urdu: 'حاصل کردہ سبق',
+        ex: 'My biggest lesson learned was to test the microphone ten minutes early.',
+      },
+    ],
+    requiresCheckpoint: true,
+    lessons: [
+      {
+        id: 'u12-l1',
+        unitId: 'u12',
+        orderIndex: 1,
+        title: 'Setting the Scene: Who, Where & When in the Past',
+        lessonType: 'standard',
+        totalMin: 13,
+        speakingMin: 8,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Recounting an Inter-House Sports Morning — School Ground, Faisalabad',
+        targetLanguageFocus:
+          'Opening a past story smoothly ("Last Friday morning...", "Our class gathered...") using consistent simple-past verbs.',
+        l1TrapsFocus: [
+          '"Yesterday night it rained heavily" -> "Last night it rained heavily"',
+          '"We were went to the stadium" -> "We went to the stadium"',
+        ],
+        pronunciationWords: ['memorable', 'excited', 'celebrate'],
+      },
+      {
+        id: 'u12-l2',
+        unitId: 'u12',
+        orderIndex: 2,
+        title: 'Mastering Irregular Past Verbs & Negatives',
+        lessonType: 'standard',
+        totalMin: 13,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Talking About a Surprise Rainy-Day Assembly Change — Hallway, Peshawar',
+        targetLanguageFocus:
+          'Using irregular past verbs (brought, caught, felt, spoke, won) and clean negatives ("did not + base verb").',
+        l1TrapsFocus: [
+          '"We didn’t brought umbrellas" -> "We didn’t bring umbrellas"',
+          '"He catched the ball cleanly" -> "He caught the ball cleanly"',
+        ],
+        pronunciationWords: ['unexpected', 'nervous', 'brought'],
+      },
+      {
+        id: 'u12-l3',
+        unitId: 'u12',
+        orderIndex: 3,
+        title: 'Role-Play: Sharing a Memorable Weekend Event With a Friend',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Monday Morning Courtyard Catch-Up After a Family Book Fair Visit — Lahore',
+        targetLanguageFocus:
+          'Telling a lively 3-part event while reacting naturally to a friend’s story ("Really? What happened next?", "That sounds wonderful!").',
+        l1TrapsFocus: [
+          '"I enjoyed a lot at the book fair" -> "I enjoyed the book fair a lot / I had a great time"',
+          '"Then I told him that come with me" -> "Then I asked him to come with me"',
+        ],
+        pronunciationWords: ['memorable', 'suddenly', 'proud'],
+      },
+      {
+        id: 'u12-l4',
+        unitId: 'u12',
+        orderIndex: 4,
+        title: 'Structuring a Clear 3-Part Story Paragraph',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Writing a Short Event Report for the School Wall Magazine — Quetta',
+        targetLanguageFocus:
+          'Connecting Setting -> Turning Point -> Lesson Learned aloud and in a concise 50–100 word narrative paragraph.',
+        l1TrapsFocus: [
+          '"In last week our team won" -> "Last week our team won"',
+          '"We were very much happy" -> "We were very happy"',
+        ],
+        pronunciationWords: ['celebrate', 'unexpected', 'memorable'],
+      },
+      {
+        id: 'u12-l5',
+        unitId: 'u12',
+        orderIndex: 5,
+        title: 'Unit 5 Foundation Stage Storytelling Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Foundation Stage Story Circle — School Auditorium, Hyderabad',
+        targetLanguageFocus:
+          'Delivering a polished 2-minute chronological story with consistent simple past verbs, vivid feelings, and a clear ending reflection.',
+        l1TrapsFocus: [
+          '"She didn’t forgot her lines" -> "She didn’t forget her lines"',
+          '"After that we returned back home" -> "After that we returned home"',
+        ],
+        pronunciationWords: ['memorable', 'unexpected', 'celebrate'],
+      },
+    ],
+  },
+  {
+    id: 'u2',
+    orderIndex: 6,
     stageDb: 'developing',
     stageLabel: 'Developing',
     title: 'Smart Digital Communication',
@@ -331,7 +1067,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
   },
   {
     id: 'u3',
-    orderIndex: 3,
+    orderIndex: 7,
     stageDb: 'developing',
     stageLabel: 'Developing',
     title: 'Clear Explanations & Everyday Tenses',
@@ -459,8 +1195,560 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
     ],
   },
   {
+    id: 'u13',
+    orderIndex: 8,
+    stageDb: 'developing',
+    stageLabel: 'Developing',
+    title: 'Comparing Choices, Health & Healthy Habits',
+    focusSkills: 'Speaking, Comparisons & Reasoning',
+    summary:
+      'Compare everyday food, sleep, and study choices using clear comparatives, superlatives, and practical health reasons.',
+    whyItMatters:
+      'Making clear comparisons helps you explain smart decisions in discussions, essays, and daily life.',
+    speakingTargetMin: 36,
+    objectives: [
+      'Compare two or more options accurately using comparatives ("healthier than", "more balanced than") and superlatives.',
+      'Explain how daily habits like hydration, sleep, and exercise support focus in school.',
+      'Deliver a balanced 2-minute comparison recommending a practical healthy habit for students.',
+    ],
+    vocab: [
+      {
+        word: 'nutritious',
+        ipa: '/njuːˈtrɪʃ.əs/',
+        urdu: 'غذائیت سے بھرپور',
+        ex: 'A nutritious breakfast of eggs and chapati keeps students focused through morning classes.',
+      },
+      {
+        word: 'balanced',
+        ipa: '/ˈbæl.ənst/',
+        urdu: 'متوازن',
+        ex: 'A balanced schedule combines study hours, outdoor play, and proper sleep.',
+      },
+      {
+        word: 'hydration',
+        ipa: '/haɪˈdreɪ.ʃən/',
+        urdu: 'جسم میں پانی کی مقدار',
+        ex: 'Good hydration matters even more during hot May afternoons in Multan.',
+      },
+      {
+        word: 'stamina',
+        ipa: '/ˈstæm.ɪ.nə/',
+        urdu: 'برداشت / جسمانی طاقت',
+        ex: 'Jogging three mornings a week builds stamina for school athletics.',
+      },
+      {
+        word: 'preferable',
+        ipa: '/ˈpref.ər.ə.bəl/',
+        urdu: 'زیادہ بہتر / ترجیحی',
+        ex: 'Fresh seasonal fruit is preferable to sugary packaged snacks during break.',
+      },
+      {
+        word: 'alert',
+        ipa: '/əˈlɜːt/',
+        urdu: 'چوکنا / ہوشیار',
+        ex: 'Sleeping eight hours helps learners stay alert during math and science labs.',
+      },
+      {
+        word: 'moderation',
+        ipa: '/ˌmɒd.əˈreɪ.ʃən/',
+        urdu: 'اعتدال',
+        ex: 'Using screens in moderation protects eyesight and evening rest.',
+      },
+      {
+        word: 'cut down on',
+        ipa: '/kʌt daʊn ɒn/',
+        urdu: 'کم کرنا',
+        ex: 'Our sports coach advised us to cut down on fizzy drinks before matches.',
+      },
+      {
+        word: 'stay active',
+        ipa: '/steɪ ˈæk.tɪv/',
+        urdu: 'متحرک رہنا',
+        ex: 'Walking to the neighbourhood park is an easy way to stay active after homework.',
+      },
+      {
+        word: 'weigh the options',
+        ipa: '/weɪ ði ˈɒp.ʃənz/',
+        urdu: 'مختلف پہلوؤں کا موازنہ کرنا',
+        ex: 'Before choosing a school canteen menu, the committee weighed the options carefully.',
+      },
+      {
+        word: 'well-rested',
+        ipa: '/ˌwelˈres.tɪd/',
+        urdu: 'تازہ دم / اچھی نیند لیا ہوا',
+        ex: 'Well-rested students remember new vocabulary faster than tired classmates.',
+      },
+    ],
+    requiresCheckpoint: false,
+    lessons: [
+      {
+        id: 'u13-l1',
+        unitId: 'u13',
+        orderIndex: 1,
+        title: 'Comparing Daily Food & Sleep Choices Clearly',
+        lessonType: 'standard',
+        totalMin: 13,
+        speakingMin: 8,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'School Canteen Healthy-Menu Survey — Courtyard Tables, Lahore',
+        targetLanguageFocus:
+          'Forming accurate comparatives ("healthier than", "more nutritious than") and superlatives ("the most practical option") without doubling forms.',
+        l1TrapsFocus: [
+          '"Fruit is more healthier than chips" -> "Fruit is healthier than chips"',
+          '"Water is best than soda" -> "Water is better than soda"',
+        ],
+        pronunciationWords: ['nutritious', 'balanced', 'preferable'],
+      },
+      {
+        id: 'u13-l2',
+        unitId: 'u13',
+        orderIndex: 2,
+        title: 'Expressing Preferences & Weighing Trade-Offs',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Morning Walk vs. Evening Sports Club Debate — Sports Field, Rawalpindi',
+        targetLanguageFocus:
+          'Using "prefer X to Y", "whereas", and "as energetic as" cleanly when comparing two healthy routines.',
+        l1TrapsFocus: [
+          '"I prefer cycling than running" -> "I prefer cycling to running"',
+          '"He is tallest boy in class" -> "He is the tallest boy in class"',
+        ],
+        pronunciationWords: ['stamina', 'hydration', 'moderation'],
+      },
+      {
+        id: 'u13-l3',
+        unitId: 'u13',
+        orderIndex: 3,
+        title: 'Role-Play: Choosing a Healthy School Canteen Menu',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Student Health Committee Tasting & Menu Meeting — Canteen Pavilion, Karachi',
+        targetLanguageFocus:
+          'Comparing cost, taste, and nutrition politely in live dialogue to agree on two fresh snack options for classmates.',
+        l1TrapsFocus: [
+          '"This snack is more cheaper" -> "This snack is cheaper"',
+          '"We should avoid to eat fried food daily" -> "We should avoid eating fried food daily"',
+        ],
+        pronunciationWords: ['nutritious', 'preferable', 'alert'],
+      },
+      {
+        id: 'u13-l4',
+        unitId: 'u13',
+        orderIndex: 4,
+        title: 'Writing a Practical Comparison Paragraph on Study & Health',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Healthy Exam-Week Habits Bulletin — Student Noticeboard, Sialkot',
+        targetLanguageFocus:
+          'Structuring a comparison paragraph (Two choices -> Key contrast with reasons -> Clear recommendation) using accurate comparatives.',
+        l1TrapsFocus: [
+          '"Less students drink enough water" -> "Fewer students drink enough water"',
+          '"Sleeping early is more easy" -> "Sleeping early is easier"',
+        ],
+        pronunciationWords: ['hydration', 'balanced', 'stamina'],
+      },
+      {
+        id: 'u13-l5',
+        unitId: 'u13',
+        orderIndex: 5,
+        title: 'Unit 8 Comparisons & Healthy Habits Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'School Wellness Awareness Showcase — Assembly Courtyard, Multan',
+        targetLanguageFocus:
+          'Delivering a structured 2-minute spoken comparison weighing two student routines and recommending the healthiest choice with evidence.',
+        l1TrapsFocus: [
+          '"It is the most easiest habit" -> "It is the easiest habit"',
+          '"Compared than last term, I sleep earlier" -> "Compared to last term, I sleep earlier"',
+        ],
+        pronunciationWords: ['nutritious', 'moderation', 'preferable'],
+      },
+    ],
+  },
+  {
+    id: 'u14',
+    orderIndex: 9,
+    stageDb: 'developing',
+    stageLabel: 'Developing',
+    title: 'Explaining How Things Work (Science & Everyday Tech)',
+    focusSkills: 'Speaking, Process Explanations & Precision',
+    summary:
+      'Break down solar panels, water filters, and everyday digital devices into clear step-by-step explanations anyone can follow.',
+    whyItMatters:
+      'Explaining technical processes in plain English is essential for science exhibitions, lab vivas, and modern teamwork.',
+    speakingTargetMin: 36,
+    objectives: [
+      'Explain a multi-step scientific or everyday tech process using sequence signposts and present simple.',
+      'Connect causes and results clearly using "so that", "which allows", and "as a result".',
+      'Present a crisp 2-minute demonstration of how a useful device works.',
+    ],
+    vocab: [
+      {
+        word: 'mechanism',
+        ipa: '/ˈmek.ə.nɪ.zəm/',
+        urdu: 'طریقۂ کار / پرزہ کاری',
+        ex: 'The teacher opened the clock to show how the simple gear mechanism turns.',
+      },
+      {
+        word: 'convert',
+        ipa: '/kənˈvɜːt/',
+        urdu: 'تبدیل کرنا',
+        ex: 'Rooftop solar panels convert sunlight into usable electricity for our computer lab.',
+      },
+      {
+        word: 'filter',
+        ipa: '/ˈfɪl.tər/',
+        urdu: 'چھاننا / فلٹر',
+        ex: 'Layers of sand and charcoal filter dust and impurities out of muddy water.',
+      },
+      {
+        word: 'sensor',
+        ipa: '/ˈsen.sər/',
+        urdu: 'حساس آلہ',
+        ex: 'A soil moisture sensor alerts the garden club when plants need watering.',
+      },
+      {
+        word: 'efficient',
+        ipa: '/ɪˈfɪʃ.ənt/',
+        urdu: 'مؤثر / کم خرچ اور کارآمد',
+        ex: 'LED bulbs are more efficient because they produce bright light with less heat.',
+      },
+      {
+        word: 'circuit',
+        ipa: '/ˈsɜː.kɪt/',
+        urdu: 'برقی دور',
+        ex: 'The buzzer sounds only when the copper wire completes the circuit.',
+      },
+      {
+        word: 'component',
+        ipa: '/kəmˈpəʊ.nənt/',
+        urdu: 'جزو / پرزہ',
+        ex: 'Label each component clearly before demonstrating your science model.',
+      },
+      {
+        word: 'battery-powered',
+        ipa: '/ˈbæt.ər.iˌpaʊ.əd/',
+        urdu: 'بیٹری سے چلنے والا',
+        ex: 'Our group designed a battery-powered study lamp for load-shedding hours.',
+      },
+      {
+        word: 'step by step',
+        ipa: '/step baɪ step/',
+        urdu: 'مرحلہ وار',
+        ex: 'Walk the judges step by step through how the rainwater collector works.',
+      },
+      {
+        word: 'keep track of',
+        ipa: '/kiːp træk ɒv/',
+        urdu: 'نگرانی / حساب رکھنا',
+        ex: 'A simple spreadsheet helps lab monitors keep track of voltage readings.',
+      },
+      {
+        word: 'store energy',
+        ipa: '/stɔːr ˈen.ə.dʒi/',
+        urdu: 'توانائی محفوظ کرنا',
+        ex: 'Rechargeable cells store energy during sunny afternoons for evening classes.',
+      },
+    ],
+    requiresCheckpoint: false,
+    lessons: [
+      {
+        id: 'u14-l1',
+        unitId: 'u14',
+        orderIndex: 1,
+        title: 'Explaining a Simple Process From Start to Finish',
+        lessonType: 'standard',
+        totalMin: 13,
+        speakingMin: 8,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Demonstrating a Rooftop Solar Fan Circuit — Physics Lab, Islamabad',
+        targetLanguageFocus:
+          'Using present simple for scientific facts ("Sunlight hits the cell...") alongside clear step markers ("First", "Next", "Once it reaches...").',
+        l1TrapsFocus: [
+          '"The panel is converting sunlight every day" -> "The panel converts sunlight every day"',
+          '"It is working by solar power" -> "It runs on solar power / works with solar power"',
+        ],
+        pronunciationWords: ['convert', 'circuit', 'efficient'],
+      },
+      {
+        id: 'u14-l2',
+        unitId: 'u14',
+        orderIndex: 2,
+        title: 'Linking Cause, Purpose & Result Clearly',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Building a Low-Cost Charcoal Water Filter — Chemistry Bench, Faisalabad',
+        targetLanguageFocus:
+          'Explaining why each part exists using "in order to", "so that", and "which prevents..." with precise subject-verb agreement.',
+        l1TrapsFocus: [
+          '"We add sand for filtering cleanly" -> "We add sand to filter out fine particles"',
+          '"The charcoal absorb bad smells" -> "The charcoal absorbs unpleasant odours"',
+        ],
+        pronunciationWords: ['component', 'mechanism', 'filter'],
+      },
+      {
+        id: 'u14-l3',
+        unitId: 'u14',
+        orderIndex: 3,
+        title: 'Role-Play: Demonstrating a Model at the Science Exhibition',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Inter-School STEM Exhibition Booth Q&A — Auditorium Hall, Lahore',
+        targetLanguageFocus:
+          'Guiding a visitor’s attention ("Notice how this sensor..."), answering "What happens if..." questions calmly, and simplifying technical terms.',
+        l1TrapsFocus: [
+          '"What happens when the battery finish?" -> "What happens when the battery runs out?"',
+          '"Let me show to you this switch" -> "Let me show you this switch"',
+        ],
+        pronunciationWords: ['sensor', 'circuit', 'component'],
+      },
+      {
+        id: 'u14-l4',
+        unitId: 'u14',
+        orderIndex: 4,
+        title: 'Writing a Clear How-It-Works Explainer Paragraph',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Preparing Display Cards for a School Robotics & Clean-Tech Corner — Karachi',
+        targetLanguageFocus:
+          'Transforming a labelled diagram into a smooth spoken walkthrough and a concise 60–100 word process paragraph.',
+        l1TrapsFocus: [
+          '"This machine have three parts" -> "This device has three main parts"',
+          '"First of all, we are turning on the switch" -> "First, we turn on the switch"',
+        ],
+        pronunciationWords: ['mechanism', 'efficient', 'convert'],
+      },
+      {
+        id: 'u14-l5',
+        unitId: 'u14',
+        orderIndex: 5,
+        title: 'Unit 9 Science & Everyday Tech Explainer Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Young Innovators Demo Afternoon — Computer & Science Wing, Peshawar',
+        targetLanguageFocus:
+          'Delivering a clear 2-minute step-by-step explanation of an everyday technology using accurate present simple, purpose clauses, and key vocabulary.',
+        l1TrapsFocus: [
+          '"The wire carry current to the fan" -> "The wire carries current to the fan"',
+          '"It is very much useful for villages" -> "It is very useful for rural communities"',
+        ],
+        pronunciationWords: ['mechanism', 'component', 'efficient'],
+      },
+    ],
+  },
+  {
+    id: 'u15',
+    orderIndex: 10,
+    stageDb: 'developing',
+    stageLabel: 'Developing',
+    title: 'Giving Advice, Solving Problems & Making Plans',
+    focusSkills: 'Speaking, Problem-Solving & Modals',
+    summary:
+      'Offer practical advice, brainstorm fair team solutions, and coordinate realistic plans using natural modals and conditionals.',
+    whyItMatters:
+      'Giving constructive suggestions and organizing shared plans marks the bridge from Developing confidence to Intermediate fluency.',
+    speakingTargetMin: 38,
+    objectives: [
+      'Give helpful, polite advice using "should", "could", "why don’t we...", and "it might help to...".',
+      'Discuss likely outcomes clearly with first-conditional sentences ("If we start early, we will...").',
+      'Lead a structured 2-minute problem-solving plan for a school or community task.',
+    ],
+    vocab: [
+      {
+        word: 'practical',
+        ipa: '/ˈpræk.tɪ.kəl/',
+        urdu: 'عملی / قابلِ عمل',
+        ex: 'Pairing senior and junior readers is a practical way to support new learners.',
+      },
+      {
+        word: 'compromise',
+        ipa: '/ˈkɒm.prə.maɪz/',
+        urdu: 'سمجھوتہ / درمیانی راستہ',
+        ex: 'Both clubs reached a fair compromise on sharing the auditorium stage.',
+      },
+      {
+        word: 'priority',
+        ipa: '/praɪˈɒr.ə.ti/',
+        urdu: 'ترجیح',
+        ex: 'Fixing the lab projector before Friday’s seminar is our top priority.',
+      },
+      {
+        word: 'backup plan',
+        ipa: '/ˈbæk.ʌp plæn/',
+        urdu: 'متبادل منصوبہ',
+        ex: 'Always prepare a backup plan in case rain interrupts an outdoor event.',
+      },
+      {
+        word: 'obstacle',
+        ipa: '/ˈɒb.stə.kəl/',
+        urdu: 'رکاوٹ',
+        ex: 'Limited rehearsal time was our main obstacle, so we split tasks wisely.',
+      },
+      {
+        word: 'coordinate',
+        ipa: '/kəʊˈɔː.dɪ.neɪt/',
+        urdu: 'ہم آہنگی پیدا کرنا',
+        ex: 'Hamza helped coordinate volunteers from three different classrooms.',
+      },
+      {
+        word: 'realistic',
+        ipa: '/ˌrɪəˈlɪs.tɪk/',
+        urdu: 'حقیقت پسندانہ',
+        ex: 'Setting a realistic twenty-minute daily speaking goal beats cramming once a month.',
+      },
+      {
+        word: 'work out a solution',
+        ipa: '/wɜːk aʊt ə səˈluː.ʃən/',
+        urdu: 'حل نکالنا',
+        ex: 'When two teams wanted the same lab slot, they worked out a solution calmly.',
+      },
+      {
+        word: 'run out of time',
+        ipa: '/rʌn aʊt ɒv taɪm/',
+        urdu: 'وقت ختم ہو جانا',
+        ex: 'If we rehearse with a timer, we will not run out of time on stage.',
+      },
+      {
+        word: 'talk it through',
+        ipa: '/tɔːk ɪt θruː/',
+        urdu: 'تفصیل سے بات کر کے سلجھانا',
+        ex: 'Whenever teammates disagree, it helps to talk it through respectfully.',
+      },
+      {
+        word: 'feasible',
+        ipa: '/ˈfiː.zə.bəl/',
+        urdu: 'ممکن / قابلِ عمل',
+        ex: 'Collecting clean notebooks for a book drive is feasible within two weeks.',
+      },
+    ],
+    requiresCheckpoint: true,
+    lessons: [
+      {
+        id: 'u15-l1',
+        unitId: 'u15',
+        orderIndex: 1,
+        title: 'Giving Friendly, Practical Advice With Modals',
+        lessonType: 'standard',
+        totalMin: 13,
+        speakingMin: 8,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Peer Study Help Desk Before Mid-Term Quizzes — Library Corner, Quetta',
+        targetLanguageFocus:
+          'Using "should", "ought to", and "could try + -ing" to offer encouraging advice without sounding bossy.',
+        l1TrapsFocus: [
+          '"You should to practice aloud daily" -> "You should practice aloud daily"',
+          '"I give you one advice" -> "Let me give you a piece of advice / some advice"',
+        ],
+        pronunciationWords: ['practical', 'priority', 'realistic'],
+      },
+      {
+        id: 'u15-l2',
+        unitId: 'u15',
+        orderIndex: 2,
+        title: 'Planning Ahead With "If..." Conditions',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Organizing an Outdoor Tree-Plantation Drive — School Courtyard, Hyderabad',
+        targetLanguageFocus:
+          'Forming accurate first conditionals ("If it rains tomorrow, we will move...") without putting "will" inside the if-clause.',
+        l1TrapsFocus: [
+          '"If it will rain, we will shift indoors" -> "If it rains, we will shift indoors"',
+          '"Unless you don’t confirm early..." -> "Unless you confirm early..."',
+        ],
+        pronunciationWords: ['coordinate', 'obstacle', 'feasible'],
+      },
+      {
+        id: 'u15-l3',
+        unitId: 'u15',
+        orderIndex: 3,
+        title: 'Role-Play: Solving a Group Project Schedule Clash',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Resolving Auditorium & Lab Booking Overlap Between Two Student Clubs — Islamabad',
+        targetLanguageFocus:
+          'Listening to both priorities, proposing a fair compromise ("What if we split..."), and agreeing on concrete next steps.',
+        l1TrapsFocus: [
+          '"Let us do a compromise" -> "Let us reach a compromise"',
+          '"Can we prepone the meeting?" -> "Can we move the meeting earlier?"',
+        ],
+        pronunciationWords: ['compromise', 'coordinate', 'priority'],
+      },
+      {
+        id: 'u15-l4',
+        unitId: 'u15',
+        orderIndex: 4,
+        title: 'Writing a Step-by-Step Event Action Plan',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Planning a Weekend Book-Collection Drive for a Local Community School — Lahore',
+        targetLanguageFocus:
+          'Presenting a clear 3-step plan with priorities and a backup plan aloud and in a well-organized 60–100 word paragraph.',
+        l1TrapsFocus: [
+          '"We will discuss about the budget" -> "We will discuss the budget"',
+          '"Everyone must have to bring boxes" -> "Everyone needs to bring boxes"',
+        ],
+        pronunciationWords: ['feasible', 'practical', 'realistic'],
+      },
+      {
+        id: 'u15-l5',
+        unitId: 'u15',
+        orderIndex: 5,
+        title: 'Unit 10 Developing Stage Problem-Solving Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Student Organizers Planning Forum — Main Hall, Rawalpindi',
+        targetLanguageFocus:
+          'Delivering a confident 2-minute problem-solving pitch combining polite advice, realistic priorities, and accurate first-conditional backup plans.',
+        l1TrapsFocus: [
+          '"If we will divide tasks, it gets easier" -> "If we divide tasks, it will be easier"',
+          '"Let us solve out this problem" -> "Let us solve this problem / work out a solution"',
+        ],
+        pronunciationWords: ['compromise', 'obstacle', 'coordinate'],
+      },
+    ],
+  },
+  {
     id: 'u4',
-    orderIndex: 4,
+    orderIndex: 11,
     stageDb: 'intermediate',
     stageLabel: 'Intermediate',
     title: 'Telling Stories About Heritage & Places',
@@ -614,7 +1902,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
   },
   {
     id: 'u5',
-    orderIndex: 5,
+    orderIndex: 12,
     stageDb: 'intermediate',
     stageLabel: 'Intermediate',
     title: 'Real-World Problems & Formal Writing',
@@ -749,7 +2037,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
   },
   {
     id: 'u6',
-    orderIndex: 6,
+    orderIndex: 13,
     stageDb: 'intermediate',
     stageLabel: 'Intermediate',
     title: 'Youth Leadership & Structured Presentations',
@@ -877,8 +2165,376 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
     ],
   },
   {
+    id: 'u16',
+    orderIndex: 14,
+    stageDb: 'intermediate',
+    stageLabel: 'Intermediate',
+    title: 'Interview Skills, Career Goals & Self-Introduction',
+    focusSkills: 'Speaking, Professional Introductions & Reflection',
+    summary:
+      'Introduce yourself with poise, describe strengths using real school achievements, and answer scholarship or club interview questions clearly.',
+    whyItMatters:
+      'Confident self-introductions and structured answers open doors to scholarships, internships, leadership roles, and future careers.',
+    speakingTargetMin: 40,
+    objectives: [
+      'Deliver a concise 60-second self-introduction highlighting strengths, interests, and future learning goals.',
+      'Answer behavioural interview questions using the Situation -> Action -> Result framework.',
+      'Write a clear, polite personal statement paragraph explaining why you are a strong candidate.',
+    ],
+    vocab: [
+      {
+        word: 'aspiration',
+        ipa: '/ˌæs.pɪˈreɪ.ʃən/',
+        urdu: 'آرزو / بلند مقصد',
+        ex: 'Her aspiration is to study renewable engineering and support rural electrification.',
+      },
+      {
+        word: 'strength',
+        ipa: '/streŋθ/',
+        urdu: 'خوبی / مضبوط پہلو',
+        ex: 'One of Bilal’s key strengths is explaining complex math steps patiently.',
+      },
+      {
+        word: 'accomplishment',
+        ipa: '/əˈkʌm.plɪʃ.mənt/',
+        urdu: 'کامیابی / کارنامہ',
+        ex: 'Organizing our school book drive was a proud accomplishment for the whole team.',
+      },
+      {
+        word: 'motivation',
+        ipa: '/ˌməʊ.tɪˈveɪ.ʃən/',
+        urdu: 'جذبہ / محرک',
+        ex: 'Solving local water challenges is his main motivation for joining the STEM society.',
+      },
+      {
+        word: 'adaptable',
+        ipa: '/əˈdæp.tə.bəl/',
+        urdu: 'حالات کے مطابق ڈھلنے والا',
+        ex: 'Being adaptable helped our group move the showcase indoors smoothly during rain.',
+      },
+      {
+        word: 'qualification',
+        ipa: '/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/',
+        urdu: 'اہلیت',
+        ex: 'Review every qualification listed in the scholarship notice before preparing your folder.',
+      },
+      {
+        word: 'articulate',
+        ipa: '/ɑːˈtɪk.jʊ.lət/',
+        urdu: 'واضح اور خوش بیان',
+        ex: 'Practising aloud makes candidates far more articulate during panel interviews.',
+      },
+      {
+        word: 'stand out',
+        ipa: '/stænd aʊt/',
+        urdu: 'نمایاں نظر آنا',
+        ex: 'Sharing one specific project result helps your interview answer stand out.',
+      },
+      {
+        word: 'take responsibility',
+        ipa: '/teɪk rɪˌspɒn.səˈbɪl.ə.ti/',
+        urdu: 'ذمہ داری سنبھالنا',
+        ex: 'During the seminar, Sana volunteered to take responsibility for welcoming guests.',
+      },
+      {
+        word: 'build experience',
+        ipa: '/bɪld ɪkˈspɪə.ri.əns/',
+        urdu: 'تجربہ حاصل کرنا',
+        ex: 'Volunteering at the community library is a practical way to build experience.',
+      },
+      {
+        word: 'shortlist',
+        ipa: '/ˈʃɔːt.lɪst/',
+        urdu: 'منتخب امیدواروں کی فہرست',
+        ex: 'Six students from our campus made the shortlist for the summer coding camp.',
+      },
+    ],
+    requiresCheckpoint: false,
+    lessons: [
+      {
+        id: 'u16-l1',
+        unitId: 'u16',
+        orderIndex: 1,
+        title: 'Crafting a Confident 60-Second Self-Introduction',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 9,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Summer Robotics & Youth Coding Camp Selection Briefing — IT Lab, Karachi',
+        targetLanguageFocus:
+          'Structuring Present Role -> Core Strength with Evidence -> Future Goal in natural, polite English without memorized cliches.',
+        l1TrapsFocus: [
+          '"Myself Usman, I belong to Karachi" -> "My name is Usman, and I am from Karachi"',
+          '"I am having strong interest in science" -> "I have a strong interest in science"',
+        ],
+        pronunciationWords: ['aspiration', 'articulate', 'motivation'],
+      },
+      {
+        id: 'u16-l2',
+        unitId: 'u16',
+        orderIndex: 2,
+        title: 'Sharing Strengths & Achievements With Present Perfect',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Student Council & Peer-Tutor Selection Prep — Seminar Room, Lahore',
+        targetLanguageFocus:
+          'Pairing present perfect ("I have led two...") with simple past details ("Last month, our team...") to show real accomplishments accurately.',
+        l1TrapsFocus: [
+          '"I have joined the club last year" -> "I joined the club last year / I have been in the club since last year"',
+          '"I did many achievements in school" -> "I achieved several milestones at school"',
+        ],
+        pronunciationWords: ['accomplishment', 'adaptable', 'qualification'],
+      },
+      {
+        id: 'u16-l3',
+        unitId: 'u16',
+        orderIndex: 3,
+        title: 'Role-Play: Mock Scholarship & Leadership Interview',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 10,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Youth Science Fellowship Panel Interview — Conference Room, Islamabad',
+        targetLanguageFocus:
+          'Answering "Tell us about a challenge you overcame" calmly with Situation -> Action -> Result and asking one thoughtful closing question.',
+        l1TrapsFocus: [
+          '"Actually I am very much confident" -> "I feel confident because I have practised..."',
+          '"I want to ask one doubt about the schedule" -> "May I ask one question about the schedule?"',
+        ],
+        pronunciationWords: ['articulate', 'shortlist', 'aspiration'],
+      },
+      {
+        id: 'u16-l4',
+        unitId: 'u16',
+        orderIndex: 4,
+        title: 'Writing a Focused Statement of Purpose Paragraph',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Applying for an Inter-School Summer Internship & Mentorship Program — Faisalabad',
+        targetLanguageFocus:
+          'Explaining career curiosity, one real school contribution, and how the program fits future goals in a crisp 80–120 word statement.',
+        l1TrapsFocus: [
+          '"I am eager for learning new skills" -> "I am eager to learn new skills"',
+          '"This opportunity will help me in growing" -> "This opportunity will help me grow"',
+        ],
+        pronunciationWords: ['motivation', 'accomplishment', 'qualification'],
+      },
+      {
+        id: 'u16-l5',
+        unitId: 'u16',
+        orderIndex: 5,
+        title: 'Unit 14 Interview & Career Readiness Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Career Exploration & Mock Interview Day — School Auditorium, Multan',
+        targetLanguageFocus:
+          'Delivering a polished 2-minute self-introduction plus a Situation-Action-Result answer with clear word stress and genuine poise.',
+        l1TrapsFocus: [
+          '"I am working in the lab since two terms" -> "I have worked in the lab for two terms"',
+          '"Thank you for giving me this golden chance" (over-ornate) -> "Thank you for the opportunity to speak with you today"',
+        ],
+        pronunciationWords: ['aspiration', 'adaptable', 'articulate'],
+      },
+    ],
+  },
+  {
+    id: 'u17',
+    orderIndex: 15,
+    stageDb: 'intermediate',
+    stageLabel: 'Intermediate',
+    title: 'Media Literacy, Evaluating Claims & Summarizing News',
+    focusSkills: 'Reading, Critical Listening & Spoken Summaries',
+    summary:
+      'Examine headlines critically, distinguish verified reporting from clickbait or bias, and summarize current stories accurately in your own words.',
+    whyItMatters:
+      'Evaluating sources carefully and reporting facts objectively prepares you for Advanced academic reading and real-world decision-making.',
+    speakingTargetMin: 40,
+    objectives: [
+      'Spot sensational headlines, missing sources, and emotional bias in everyday digital articles.',
+      'Report news facts accurately using neutral reporting verbs ("reports", "notes", "estimates").',
+      'Deliver an objective 2-minute spoken summary comparing two perspectives on a public topic.',
+    ],
+    vocab: [
+      {
+        word: 'headline',
+        ipa: '/ˈhed.laɪn/',
+        urdu: 'سرخی',
+        ex: 'Read past the headline to check whether the article includes real dates and sources.',
+      },
+      {
+        word: 'bias',
+        ipa: '/ˈbaɪ.əs/',
+        urdu: 'جانبداری / تعصب',
+        ex: 'Balanced journalism avoids bias by interviewing people with different viewpoints.',
+      },
+      {
+        word: 'source',
+        ipa: '/sɔːs/',
+        urdu: 'ذریعہ / ماخذ',
+        ex: 'Before sharing weather alerts, check an official meteorological source.',
+      },
+      {
+        word: 'misleading',
+        ipa: '/ˌmɪsˈliː.dɪŋ/',
+        urdu: 'گمراہ کن',
+        ex: 'A cropped photo without context can create a misleading impression online.',
+      },
+      {
+        word: 'verify',
+        ipa: '/ˈver.ɪ.faɪ/',
+        urdu: 'تصدیق کرنا',
+        ex: 'Student editors verify every statistic before printing the campus bulletin.',
+      },
+      {
+        word: 'eyewitness',
+        ipa: '/ˈaɪˌwɪt.nəs/',
+        urdu: 'عینی شاہد',
+        ex: 'The local reporter quoted an eyewitness who saw the flood-relief camp open.',
+      },
+      {
+        word: 'sensational',
+        ipa: '/senˈseɪ.ʃən.əl/',
+        urdu: 'سنسنی خیز',
+        ex: 'Sensational captions rely on shock value rather than verified facts.',
+      },
+      {
+        word: 'cross-check',
+        ipa: '/ˌkrɒsˈtʃek/',
+        urdu: 'دوسرے ذریعے سے تصدیق کرنا',
+        ex: 'Always cross-check breaking claims across at least two reputable outlets.',
+      },
+      {
+        word: 'in context',
+        ipa: '/ɪn ˈkɒn.tekst/',
+        urdu: 'سیاق و سباق میں',
+        ex: 'A quote makes sense only when listeners hear it in context.',
+      },
+      {
+        word: 'fact-check',
+        ipa: '/ˈfækt.tʃek/',
+        urdu: 'حقائق کی جانچ کرنا',
+        ex: 'Our media club meets every Thursday to fact-check trending school-related posts.',
+      },
+      {
+        word: 'objective',
+        ipa: '/əbˈdʒek.tɪv/',
+        urdu: 'غیر جانبدار / معروضی',
+        ex: 'An objective summary presents key facts without adding personal exaggeration.',
+      },
+    ],
+    requiresCheckpoint: true,
+    lessons: [
+      {
+        id: 'u17-l1',
+        unitId: 'u17',
+        orderIndex: 1,
+        title: 'Separating Verified Facts From Sensational Headlines',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Student Newspaper Editorial Desk — School Media Room, Lahore',
+        targetLanguageFocus:
+          'Evaluating a claim aloud with structured checks ("Who published it?", "What evidence supports it?", "Is the language neutral or sensational?").',
+        l1TrapsFocus: [
+          '"Many fake informations spread fast" -> "A lot of false information spreads fast"',
+          '"The article is telling that prices fell" -> "The article reports that prices fell"',
+        ],
+        pronunciationWords: ['headline', 'sensational', 'misleading'],
+      },
+      {
+        id: 'u17-l2',
+        unitId: 'u17',
+        orderIndex: 2,
+        title: 'Using Reported Speech & Neutral Attribution Accurately',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Summarizing a City Air-Quality & Public-Transport Report — Computer Lab, Rawalpindi',
+        targetLanguageFocus:
+          'Shifting direct quotes cleanly into reported speech ("Officials stated that...", "Residents noted that...") with accurate tense backshift.',
+        l1TrapsFocus: [
+          '"He said me that the notice was genuine" -> "He told me that the notice was genuine"',
+          '"The report mentions about bus routes" -> "The report mentions bus routes"',
+        ],
+        pronunciationWords: ['objective', 'source', 'eyewitness'],
+      },
+      {
+        id: 'u17-l3',
+        unitId: 'u17',
+        orderIndex: 3,
+        title: 'Role-Play: Fact-Checking Desk Briefing',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'School Radio & Bulletin Fact-Check Team Reviewing a Trending Campus Health Post — Peshawar',
+        targetLanguageFocus:
+          'Questioning questionable claims diplomatically ("Could we cross-check that figure?"), citing a reliable source, and agreeing on accurate wording.',
+        l1TrapsFocus: [
+          '"Why did you believed this post?" -> "Why did you believe this post?"',
+          '"It is written on internet so it is true" -> "It appears on the internet, so we still need to verify it"',
+        ],
+        pronunciationWords: ['bias', 'misleading', 'verify'],
+      },
+      {
+        id: 'u17-l4',
+        unitId: 'u17',
+        orderIndex: 4,
+        title: 'Writing a Crisp Objective News Brief',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Covering a Regional Science & Solar-Water Project for the School Gazette — Sialkot',
+        targetLanguageFocus:
+          'Summarizing Who, What, Where, When, and Why objectively in a 70–110 word news brief without editorializing.',
+        l1TrapsFocus: [
+          '"According to the report, it says that..." -> "According to the report, ..."',
+          '"A new news arrived today" -> "A new report arrived today / New information arrived today"',
+        ],
+        pronunciationWords: ['headline', 'objective', 'source'],
+      },
+      {
+        id: 'u17-l5',
+        unitId: 'u17',
+        orderIndex: 5,
+        title: 'Unit 15 Intermediate Stage Media Literacy Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Inter-School Media Literacy & Student Press Colloquium — Auditorium, Quetta',
+        targetLanguageFocus:
+          'Delivering a 2-minute spoken media brief that summarizes a real news story objectively, flags one potential bias, and recommends a verification step.',
+        l1TrapsFocus: [
+          '"People should verify about the source" -> "People should verify the source"',
+          '"The headline is too much misleading" -> "The headline is very misleading"',
+        ],
+        pronunciationWords: ['sensational', 'bias', 'objective'],
+      },
+    ],
+  },
+  {
     id: 'u7',
-    orderIndex: 7,
+    orderIndex: 16,
     stageDb: 'advanced',
     stageLabel: 'Advanced',
     title: 'Analytical Reading & Concise Summaries',
@@ -1001,7 +2657,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
   },
   {
     id: 'u8',
-    orderIndex: 8,
+    orderIndex: 17,
     stageDb: 'advanced',
     stageLabel: 'Advanced',
     title: 'Wellbeing, Expressions & Class Debate',
@@ -1112,6 +2768,564 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"Let us discuss on wellbeing" -> "Let us discuss wellbeing"',
         ],
         pronunciationWords: ['perspective', 'counterargument', 'empathetic'],
+      },
+    ],
+  },
+  {
+    id: 'u18',
+    orderIndex: 18,
+    stageDb: 'advanced',
+    stageLabel: 'Advanced',
+    title: 'Persuasive Pitching, Community Entrepreneurship & Impact',
+    focusSkills: 'Speaking, Persuasive Structure & Social Impact',
+    summary:
+      'Design and pitch practical community ventures—from solar repair kiosks to textbook exchanges—using persuasive framing, clear impact metrics, and confident Q&A.',
+    whyItMatters:
+      'Pitching an idea concisely with real social impact prepares you for youth competitions, university showcases, and community leadership.',
+    speakingTargetMin: 42,
+    objectives: [
+      'Pitch a community initiative in 2–3 minutes using Problem -> Solution -> Measurable Impact -> Call to Action.',
+      'Defend feasibility, cost, and sustainability calmly during panel Q&A.',
+      'Write a persuasive executive pitch summary that inspires partners and mentors.',
+    ],
+    vocab: [
+      {
+        word: 'venture',
+        ipa: '/ˈven.tʃər/',
+        urdu: 'کاروباری یا سماجی اقدام',
+        ex: 'Students launched a low-cost recycled-notebook venture for local primary schools.',
+      },
+      {
+        word: 'prototype',
+        ipa: '/ˈprəʊ.tə.taɪp/',
+        urdu: 'ابتدائی نمونہ',
+        ex: 'Our team tested a solar charging prototype before pitching to community mentors.',
+      },
+      {
+        word: 'scalable',
+        ipa: '/ˈskeɪ.lə.bəl/',
+        urdu: 'وسعت کے قابل',
+        ex: 'A peer-led textbook exchange is scalable across every campus in the district.',
+      },
+      {
+        word: 'impact',
+        ipa: '/ˈɪm.pækt/',
+        urdu: 'اثر / مثبت تبدیلی',
+        ex: 'Track measurable impact, such as how many families save electricity each month.',
+      },
+      {
+        word: 'stakeholder',
+        ipa: '/ˈsteɪkˌhəʊl.dər/',
+        urdu: 'فریقِ کار / متعلقہ فرد',
+        ex: 'Teachers, parents, and local artisans are key stakeholders in a school craft fair.',
+      },
+      {
+        word: 'viable',
+        ipa: '/ˈvaɪ.ə.bəl/',
+        urdu: 'عملی اور پائیدار',
+        ex: 'Keeping material costs under five hundred rupees makes the kit financially viable.',
+      },
+      {
+        word: 'revenue',
+        ipa: '/ˈrev.ə.njuː/',
+        urdu: 'آمدنی',
+        ex: 'Modest revenue from campus tote bags funds free stationery for younger learners.',
+      },
+      {
+        word: 'pitch an idea',
+        ipa: '/pɪtʃ ən aɪˈdɪə/',
+        urdu: 'تجویز مؤثر انداز میں پیش کرنا',
+        ex: 'Each finalist had three minutes to pitch an idea to the entrepreneurship jury.',
+      },
+      {
+        word: 'bridge the gap',
+        ipa: '/brɪdʒ ðə ɡæp/',
+        urdu: 'خلا پُر کرنا',
+        ex: 'Weekend digital-literacy circles help bridge the gap for first-time computer users.',
+      },
+      {
+        word: 'break even',
+        ipa: '/breɪk ˈiː.vən/',
+        urdu: 'لاگت پوری کرنا',
+        ex: 'Our student cooperative expects to break even within its first two months.',
+      },
+      {
+        word: 'resourceful',
+        ipa: '/rɪˈzɔːs.fəl/',
+        urdu: 'ذہین اور وسائل کا بہتر استعمال کرنے والا',
+        ex: 'Resourceful founders test simple solutions before asking for large grants.',
+      },
+    ],
+    requiresCheckpoint: false,
+    lessons: [
+      {
+        id: 'u18-l1',
+        unitId: 'u18',
+        orderIndex: 1,
+        title: 'Framing a Compelling Problem & Value Proposition',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 9,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Youth Social Entrepreneurship Incubator Kickoff — Innovation Lab, Karachi',
+        targetLanguageFocus:
+          'Hooking listeners with a real community pain point and articulating a crisp one-sentence value proposition ("We help X solve Y by...").',
+        l1TrapsFocus: [
+          '"Our project is basically for helping students" -> "Our project helps students by..."',
+          '"We want to do a startup" -> "We want to launch / build a social venture"',
+        ],
+        pronunciationWords: ['venture', 'prototype', 'scalable'],
+      },
+      {
+        id: 'u18-l2',
+        unitId: 'u18',
+        orderIndex: 2,
+        title: 'Explaining Costs, Feasibility & Measurable Impact',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Budget Review for a Student Eco-Bag & Book-Swap Cooperative — Classroom, Faisalabad',
+        targetLanguageFocus:
+          'Using precise impact language ("reduces waste by...", "reaches 120 households") and second conditionals ("If we partnered with local shops, we could...").',
+        l1TrapsFocus: [
+          '"If we would get funding, we will expand" -> "If we received funding, we would expand"',
+          '"We will return back the seed grant" -> "We will repay the seed grant"',
+        ],
+        pronunciationWords: ['viable', 'revenue', 'stakeholder'],
+      },
+      {
+        id: 'u18-l3',
+        unitId: 'u18',
+        orderIndex: 3,
+        title: 'Role-Play: Pitching to a Community Mentor Panel',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 10,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'National Youth Impact Pitch Showcase — Auditorium Stage, Islamabad',
+        targetLanguageFocus:
+          'Delivering a crisp 90-second opening pitch and fielding tough mentor questions about quality control and volunteer retention gracefully.',
+        l1TrapsFocus: [
+          '"We are having zero competitors" -> "Our approach differs from existing options because..."',
+          '"This idea is 100 percent guaranteed success" -> "Our pilot results suggest strong potential"',
+        ],
+        pronunciationWords: ['prototype', 'impact', 'resourceful'],
+      },
+      {
+        id: 'u18-l4',
+        unitId: 'u18',
+        orderIndex: 4,
+        title: 'Writing a Concise Executive Pitch Summary',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Submitting a One-Paragraph Venture Proposal for a School Seed-Grant Fund — Lahore',
+        targetLanguageFocus:
+          'Blending persuasive precision with realistic evidence in an 80–120 word executive summary suitable for mentors and school leaders.',
+        l1TrapsFocus: [
+          '"Beside lowering costs, it saves paper" -> "Besides lowering costs, it saves paper"',
+          '"Each stakeholders benefit from it" -> "Every stakeholder benefits from it"',
+        ],
+        pronunciationWords: ['scalable', 'viable', 'stakeholder'],
+      },
+      {
+        id: 'u18-l5',
+        unitId: 'u18',
+        orderIndex: 5,
+        title: 'Unit 18 Persuasive Pitching & Impact Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Community Changemakers Demo Day — Main Hall, Sialkot',
+        targetLanguageFocus:
+          'Delivering a confident 2–3 minute end-to-end venture pitch with clear impact metrics, persuasive signposting, and poised Q&A handling.',
+        l1TrapsFocus: [
+          '"We aim on scaling this project" -> "We aim to scale this project"',
+          '"It gives a big impact to families" -> "It has a meaningful impact on families"',
+        ],
+        pronunciationWords: ['venture', 'scalable', 'resourceful'],
+      },
+    ],
+  },
+  {
+    id: 'u19',
+    orderIndex: 19,
+    stageDb: 'advanced',
+    stageLabel: 'Advanced',
+    title: 'Academic Discussion, Interpreting Data & Cause-Effect',
+    focusSkills: 'Speaking, Analytical Reasoning & Academic Precision',
+    summary:
+      'Interpret charts, survey tables, and environmental data aloud, explain cause-and-effect chains carefully, and qualify claims like a young researcher.',
+    whyItMatters:
+      'Explaining data trends accurately without overclaiming is a hallmark of Advanced academic and professional English.',
+    speakingTargetMin: 42,
+    objectives: [
+      'Describe trends in charts and survey tables accurately using precise verbs ("rose steadily", "declined sharply", "remained stable").',
+      'Distinguish correlation from cause-and-effect using careful hedging ("suggests", "contributes to", "is linked to").',
+      'Lead a 2–3 minute analytical briefing explaining a multi-factor school or city trend.',
+    ],
+    vocab: [
+      {
+        word: 'trend',
+        ipa: '/trend/',
+        urdu: 'رجحان',
+        ex: 'The five-year chart shows a steady upward trend in solar adoption across Punjab.',
+      },
+      {
+        word: 'fluctuate',
+        ipa: '/ˈflʌk.tʃu.eɪt/',
+        urdu: 'اتار چڑھاؤ آنا',
+        ex: 'Monthly rainfall figures fluctuate sharply between dry winters and monsoon peaks.',
+      },
+      {
+        word: 'correlation',
+        ipa: '/ˌkɒr.əˈleɪ.ʃən/',
+        urdu: 'باہمی تعلق',
+        ex: 'Our class survey found a clear correlation between daily reading time and writing clarity.',
+      },
+      {
+        word: 'contributing factor',
+        ipa: '/kənˈtrɪb.juː.tɪŋ ˈfæk.tər/',
+        urdu: 'معاون عنصر',
+        ex: 'Shaded footpaths are one contributing factor behind cooler neighbourhood temperatures.',
+      },
+      {
+        word: 'consequently',
+        ipa: '/ˈkɒn.sɪ.kwənt.li/',
+        urdu: 'نتیجتاً',
+        ex: 'Bus schedules became more reliable; consequently, morning tardiness dropped by half.',
+      },
+      {
+        word: 'significant',
+        ipa: '/sɪɡˈnɪf.ɪ.kənt/',
+        urdu: 'نمایاں / اہم',
+        ex: 'Switching to LED classroom lights led to a significant drop in monthly electricity bills.',
+      },
+      {
+        word: 'steady',
+        ipa: '/ˈsted.i/',
+        urdu: 'مسلسل / مستحکم',
+        ex: 'Library book borrowing showed steady growth across all three terms.',
+      },
+      {
+        word: 'draw a conclusion',
+        ipa: '/drɔː ə kənˈkluː.ʒən/',
+        urdu: 'نتیجہ اخذ کرنا',
+        ex: 'Collect a wider sample before drawing a conclusion from just five interviews.',
+      },
+      {
+        word: 'account for',
+        ipa: '/əˈkaʊnt fɔːr/',
+        urdu: 'کی وجہ بننا / حصہ ہونا',
+        ex: 'Cooling fans and lab computers account for nearly sixty percent of daytime power use.',
+      },
+      {
+        word: 'point to',
+        ipa: '/pɔɪnt tuː/',
+        urdu: 'کی طرف اشارہ کرنا',
+        ex: 'Both water-meter readings point to a leak near the eastern garden tap.',
+      },
+      {
+        word: 'methodology',
+        ipa: '/ˌmeθ.əˈdɒl.ə.dʒi/',
+        urdu: 'تحقیقی طریقہ کار',
+        ex: 'State your survey methodology clearly so classmates know how data was gathered.',
+      },
+    ],
+    requiresCheckpoint: true,
+    lessons: [
+      {
+        id: 'u19-l1',
+        unitId: 'u19',
+        orderIndex: 1,
+        title: 'Describing Charts, Surveys & Key Trends Aloud',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 9,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Presenting a Campus Reading-Hours & Electricity-Use Survey — Computer Lab, Lahore',
+        targetLanguageFocus:
+          'Describing visual data cleanly with Overview -> Key High/Low -> Notable Comparison using accurate trend verbs and adverbs.',
+        l1TrapsFocus: [
+          '"The graph is showing that usage increased" -> "The graph shows that usage increased"',
+          '"The data are proving my guess" -> "The data suggests / indicates a clear pattern"',
+        ],
+        pronunciationWords: ['fluctuate', 'significant', 'trend'],
+      },
+      {
+        id: 'u19-l2',
+        unitId: 'u19',
+        orderIndex: 2,
+        title: 'Explaining Cause-Effect Chains With Careful Hedging',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'Environmental Science Seminar on Urban Heat & Tree Canopy — Science Wing, Multan',
+        targetLanguageFocus:
+          'Linking causes and effects precisely ("leads to", "stems from", "consequently") while avoiding rigid overstatements with hedging ("tends to", "may contribute to").',
+        l1TrapsFocus: [
+          '"Due to temperatures rose, water demand grew" -> "Because temperatures rose, water demand grew / Due to rising temperatures..."',
+          '"This results into higher costs" -> "This results in higher costs"',
+        ],
+        pronunciationWords: ['consequently', 'correlation', 'methodology'],
+      },
+      {
+        id: 'u19-l3',
+        unitId: 'u19',
+        orderIndex: 3,
+        title: 'Role-Play: Academic Research Seminar & Peer Critique',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 10,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Inter-School Student Research Symposium on Clean Water & Transit — Seminar Hall, Islamabad',
+        targetLanguageFocus:
+          'Asking constructive analytical questions ("Could another factor explain that drop?") and refining conclusions collaboratively.',
+        l1TrapsFocus: [
+          '"Your survey is having small sample" -> "Your survey has a small sample size"',
+          '"I want to ask what does this number mean?" -> "Could you clarify what this figure represents?"',
+        ],
+        pronunciationWords: ['correlation', 'methodology', 'significant'],
+      },
+      {
+        id: 'u19-l4',
+        unitId: 'u19',
+        orderIndex: 4,
+        title: 'Writing an Evidence-Backed Cause-and-Effect Analysis',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Preparing an Analytical Brief on Student Commute & Study Focus — Library, Hyderabad',
+        targetLanguageFocus:
+          'Synthesizing two data points, one primary cause-effect mechanism, and a measured conclusion in an 80–120 word analytical paragraph.',
+        l1TrapsFocus: [
+          '"Moreover, it also affects on focus" -> "Moreover, it affects focus"',
+          '"In conclusion, we can say that definitely..." -> "In conclusion, the evidence suggests that..."',
+        ],
+        pronunciationWords: ['consequently', 'fluctuate', 'steady'],
+      },
+      {
+        id: 'u19-l5',
+        unitId: 'u19',
+        orderIndex: 5,
+        title: 'Unit 19 Academic Data & Cause-Effect Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'Young Researchers Analytical Briefing — Conference Room, Karachi',
+        targetLanguageFocus:
+          'Delivering a structured 2–3 minute data interpretation and cause-effect synthesis with accurate hedging, trend vocabulary, and clear signposting.',
+        l1TrapsFocus: [
+          '"There is a rapid increase of solar use" -> "There has been a rapid increase in solar use"',
+          '"Because of lack of shade, so streets heat up" -> "Because of limited shade, streets heat up"',
+        ],
+        pronunciationWords: ['correlation', 'consequently', 'methodology'],
+      },
+    ],
+  },
+  {
+    id: 'u20',
+    orderIndex: 20,
+    stageDb: 'advanced',
+    stageLabel: 'Advanced',
+    title: 'Capstone Fluency: Panel Discussion & Real-World Synthesis',
+    focusSkills: 'Speaking, Moderation, Synthesis & Independent Fluency',
+    summary:
+      'Bring every Mualim skill together—moderating panel discussions, synthesizing diverse viewpoints, responding spontaneously, and communicating with calm authority.',
+    whyItMatters:
+      'Completing this capstone proves you can lead discussions, synthesize complex ideas, and speak fluent, independent English in any real-world setting.',
+    speakingTargetMin: 46,
+    objectives: [
+      'Moderate or contribute to a multi-speaker panel by bridging viewpoints and keeping discussion focused.',
+      'Synthesize evidence, counter-arguments, and real-world constraints spontaneously without memorized scripts.',
+      'Deliver a poised 3-minute capstone reflection and policy takeaway with natural rhythm and precision.',
+    ],
+    vocab: [
+      {
+        word: 'synthesize',
+        ipa: '/ˈsɪn.θə.saɪz/',
+        urdu: 'مختلف نکات کو یکجا کرنا',
+        ex: 'At the end of the panel, Ayesha helped synthesize three distinct student proposals.',
+      },
+      {
+        word: 'consensus',
+        ipa: '/kənˈsen.səs/',
+        urdu: 'اتفاقِ رائے',
+        ex: 'After an hour of respectful debate, the council reached consensus on library hours.',
+      },
+      {
+        word: 'nuance',
+        ipa: '/ˈnjuː.ɑːns/',
+        urdu: 'باریک نکتہ / لطیف فرق',
+        ex: 'Recognizing nuance helps speakers avoid overly simple yes-or-no answers.',
+      },
+      {
+        word: 'moderate',
+        ipa: '/ˈmɒd.ər.eɪt/',
+        urdu: 'نظامِ گفتگو چلانا',
+        ex: 'To moderate a panel well, invite quieter voices and summarize transitions clearly.',
+      },
+      {
+        word: 'coherent',
+        ipa: '/kəʊˈhɪə.rənt/',
+        urdu: 'مربوط اور واضح',
+        ex: 'A coherent closing statement ties together every speaker’s strongest insight.',
+      },
+      {
+        word: 'diplomatic',
+        ipa: '/ˌdɪp.ləˈmæt.ɪk/',
+        urdu: 'مصلحت آمیز / شائستہ',
+        ex: 'Using diplomatic phrasing keeps intense policy debates productive and respectful.',
+      },
+      {
+        word: 'spontaneous',
+        ipa: '/spɒnˈteɪ.ni.əs/',
+        urdu: 'برجستہ / فی البدیہہ',
+        ex: 'Months of daily speaking practice build confidence for spontaneous Q&A.',
+      },
+      {
+        word: 'long-term',
+        ipa: '/ˌlɒŋˈtɜːm/',
+        urdu: 'طویل مدتی',
+        ex: 'Effective city planning balances immediate needs with long-term resilience.',
+      },
+      {
+        word: 'common ground',
+        ipa: '/ˌkɒm.ən ˈɡraʊnd/',
+        urdu: 'مشترکہ بنیاد',
+        ex: 'Even opposing panellists found common ground on expanding public parks.',
+      },
+      {
+        word: 'build on',
+        ipa: '/bɪld ɒn/',
+        urdu: 'آگے بڑھانا / اضافہ کرنا',
+        ex: 'I would like to build on Tariq’s point by sharing our school’s survey results.',
+      },
+      {
+        word: 'takeaway',
+        ipa: '/ˈteɪk.ə.weɪ/',
+        urdu: 'بنیادی نتیجہ / حاصل کلام',
+        ex: 'Our main takeaway is that practical local habits drive lasting community change.',
+      },
+      {
+        word: 'perspective',
+        ipa: '/pəˈspek.tɪv/',
+        urdu: 'نقطۂ نظر',
+        ex: 'Hearing a rural student’s perspective enriched the entire education panel.',
+      },
+    ],
+    requiresCheckpoint: true,
+    lessons: [
+      {
+        id: 'u20-l1',
+        unitId: 'u20',
+        orderIndex: 1,
+        title: 'Building on Others & Bridging Divergent Viewpoints',
+        lessonType: 'standard',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Core Pattern & Everyday Speaking',
+        pakistaniContext:
+          'Inter-School Youth Policy Roundtable on Future Skills — Auditorium, Islamabad',
+        targetLanguageFocus:
+          'Using panel-bridging expressions ("Building on Fatima’s point...", "Where our two views intersect is...") to connect speakers seamlessly.',
+        l1TrapsFocus: [
+          '"I want to add one more thing on what he told" -> "I would like to build on what he said"',
+          '"Both sides are having same goal" -> "Both perspectives share the same underlying goal"',
+        ],
+        pronunciationWords: ['synthesize', 'consensus', 'perspective'],
+      },
+      {
+        id: 'u20-l2',
+        unitId: 'u20',
+        orderIndex: 2,
+        title: 'Nuanced Language, Diplomatic Disagreement & Precision',
+        lessonType: 'standard',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
+        pakistaniContext:
+          'City Youth Forum on Balancing Technology, Reading & Outdoor Play — Lahore',
+        targetLanguageFocus:
+          'Expressing nuanced trade-offs ("While that holds true in the short term, over time...") and repairing subtle register slips under pressure.',
+        l1TrapsFocus: [
+          '"This point is totally wrong" -> "I see the concern, though the evidence points in a different direction"',
+          '"In actual reality, schools need both" -> "In practice, schools need both"',
+        ],
+        pronunciationWords: ['nuance', 'diplomatic', 'coherent'],
+      },
+      {
+        id: 'u20-l3',
+        unitId: 'u20',
+        orderIndex: 3,
+        title: 'Role-Play: Moderating a Live Student Panel Discussion',
+        lessonType: 'roleplay',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Real-World Pakistani School / Community Roleplay',
+        pakistaniContext:
+          'Annual Regional Youth Summit Panel on Climate Resilience & Education — Quetta',
+        targetLanguageFocus:
+          'Opening a panel cleanly, guiding turns diplomatically, handling an unexpected audience follow-up spontaneously, and summarizing common ground.',
+        l1TrapsFocus: [
+          '"Please give your views regarding about water" -> "Could you share your perspective on water resilience?"',
+          '"We are running short of time, so finish fast" -> "Mindful of our time, could you share one closing takeaway?"',
+        ],
+        pronunciationWords: ['moderate', 'spontaneous', 'consensus'],
+      },
+      {
+        id: 'u20-l4',
+        unitId: 'u20',
+        orderIndex: 4,
+        title: 'Writing a Capstone Synthesis & Policy Takeaway',
+        lessonType: 'standard',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Extended Speaking & Structured Paragraph Writing',
+        pakistaniContext:
+          'Publishing the Student Summit Closing Communique — Media Centre, Peshawar',
+        targetLanguageFocus:
+          'Distilling multiple stakeholder viewpoints, shared evidence, and one realistic long-term action into a cohesive 90–120 word synthesis.',
+        l1TrapsFocus: [
+          '"Not only it saves energy, but also reduces cost" -> "Not only does it save energy, but it also reduces costs"',
+          '"All panellists were agreed on this" -> "All panellists agreed on this"',
+        ],
+        pronunciationWords: ['synthesize', 'coherent', 'takeaway'],
+      },
+      {
+        id: 'u20-l5',
+        unitId: 'u20',
+        orderIndex: 5,
+        title: 'Unit 20 Mualim Capstone Fluency Showcase',
+        lessonType: 'checkpoint',
+        totalMin: 18,
+        speakingMin: 11,
+        arcRole: 'Unit Speaking & Mastery Checkpoint',
+        pakistaniContext:
+          'National Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link',
+        targetLanguageFocus:
+          'Delivering an independent 3-minute capstone synthesis weaving personal reflection, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.',
+        l1TrapsFocus: [
+          '"Despite of facing challenges, we succeeded" -> "Despite facing challenges, we succeeded"',
+          '"Looking forward for using English confidently" -> "I look forward to using English confidently"',
+        ],
+        pronunciationWords: ['synthesize', 'spontaneous', 'diplomatic'],
       },
     ],
   },

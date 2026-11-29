@@ -88,12 +88,15 @@ export function UnitOverviewClient({
   const checkpointTopicParam = encodeURIComponent(
     `Unit ${unit.orderIndex} Speaking Checkpoint: ${unit.title}`
   );
+  const stageUnits = [...allUnits]
+    .filter((item) => item.stage === unit.stage)
+    .sort((a, b) => a.orderIndex - b.orderIndex);
 
   return (
     <>
-      {/* Learning Path Unit Strip (Units 1–8) for frictionless unit context & switching */}
+      {/* Stage-scoped Learning Path Unit Strip for frictionless single-row unit switching */}
       <nav
-        aria-label="Learning Path Units"
+        aria-label={`${unit.stage} Stage Units`}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -118,7 +121,7 @@ export function UnitOverviewClient({
           }}
         >
           <ArrowLeft size={14} aria-hidden="true" />
-          <span>All Units</span>
+          <span>All Units ({allUnits.length})</span>
         </Link>
 
         <span
@@ -131,6 +134,16 @@ export function UnitOverviewClient({
           }}
         />
 
+        <span
+          className="badge badge-teal"
+          style={{
+            fontSize: '11.5px',
+            flexShrink: 0,
+          }}
+        >
+          {unit.stage} Stage
+        </span>
+
         <div
           style={{
             display: 'flex',
@@ -140,7 +153,7 @@ export function UnitOverviewClient({
             flex: 1,
           }}
         >
-          {allUnits.map((item) => {
+          {stageUnits.map((item) => {
             const isCurrent = item.id === unit.id;
             const isCompleted = item.status === 'completed';
             const isActivePathUnit = item.status === 'active';
