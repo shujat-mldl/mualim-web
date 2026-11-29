@@ -1,17 +1,12 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PARTNER_SCHOOL_SEED } from '../curriculum/blueprint.ts';
+import { loadAndValidateAuthoredUnits } from '../curriculum/load-units.ts';
 import {
-  CURRICULUM_BLUEPRINT,
-  PARTNER_SCHOOL_SEED,
-} from '../curriculum/blueprint.ts';
-import {
-  curriculumUnitFileSchema,
   findForbiddenTerms,
-  richLessonContentSchema,
   type CurriculumUnitFile,
 } from '../curriculum/schema.ts';
-import { lessonContentSchema } from '../src/lib/curriculum/schemas.ts';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(SCRIPT_DIR, '..');
@@ -39,147 +34,10 @@ function sqlJsonb(value: unknown, pretty = false): string {
   return `'${indented}'::jsonb`;
 }
 
-function loadAndValidateAllUnits(): CurriculumUnitFile[] {
-  const errors: string[] = [];
-  const loadedUnits: CurriculumUnitFile[] = [];
-  const seenUnitIds = new Set<string>();
-  const seenLessonIds = new Set<string>();
-
-  for (const blueprintUnit of CURRICULUM_BLUEPRINT) {
-    const filePath = resolve(UNITS_DIR, `${blueprintUnit.id}.json`);
-    if (!existsSync(filePath)) {
-      errors.push(`Missing unit file: curriculum/units/${blueprintUnit.id}.json`);
-      continue;
-    }
-
-    let rawJson: unknown;
-    try {
-      rawJson = JSON.parse(readFileSync(filePath, 'utf8'));
-    } catch (parseErr) {
-      errors.push(
-        `Invalid JSON in curriculum/units/${blueprintUnit.id}.json: ${
-          parseErr instanceof Error ? parseErr.message : String(parseErr)
-        }`
-      );
-      continue;
-    }
-
-    const forbiddenInUnit = findForbiddenTerms(rawJson);
-    if (forbiddenInUnit.length > 0) {
-      errors.push(
-        `Forbidden terms in ${blueprintUnit.id}.json: ${forbiddenInUnit.join(', ')}`
-      );
-    }
-
-    const parsedUnit = curriculumUnitFileSchema.safeParse(rawJson);
-    if (!parsedUnit.success) {
-      for (const issue of parsedUnit.error.issues) {
-        errors.push(
-          `${blueprintUnit.id}.json [${issue.path.join('.') || 'root'}]: ${issue.message}`
-        );
-      }
-      continue;
-    }
-
-    const unit = parsedUnit.data;
-
-    if (unit.id !== blueprintUnit.id) {
-      errors.push(
-        `${blueprintUnit.id}.json has mismatched id "${unit.id}" (expected "${blueprintUnit.id}")`
-      );
-    }
-    if (seenUnitIds.has(unit.id)) {
-      errors.push(`Duplicate unit ID: ${unit.id}`);
-    }
-    seenUnitIds.add(unit.id);
-
-    if (unit.lessons.length !== 5) {
-      errors.push(
-        `${unit.id}.json must contain exactly 5 lessons (found ${unit.lessons.length})`
-      );
-    }
-
-    const sortedLessons = [...unit.lessons].sort(
-      (a, b) => a.orderIndex - b.orderIndex
-    );
-
-    for (const expectedLesson of blueprintUnit.lessons) {
-      const found = sortedLessons.find((l) => l.id === expectedLesson.id);
-      if (!found) {
-        errors.push(
-          `${unit.id}.json is missing expected lesson "${expectedLesson.id}"`
-        );
-        continue;
-      }
-
-      if (seenLessonIds.has(found.id)) {
-        errors.push(`Duplicate lesson ID across curriculum: ${found.id}`);
-      }
-      seenLessonIds.add(found.id);
-
-      if (found.unitId !== unit.id) {
-        errors.push(
-          `Lesson ${found.id} has mismatched unitId "${found.unitId}"`
-        );
-      }
-      if (found.orderIndex !== expectedLesson.orderIndex) {
-        errors.push(
-          `Lesson ${found.id} has orderIndex ${found.orderIndex} (expected ${expectedLesson.orderIndex})`
-        );
-      }
-
-      // Verify both backwards-compatible runtime schema and strict rich schema
-      const baseParsed = lessonContentSchema.safeParse(found.content);
-      if (!baseParsed.success) {
-        for (const issue of baseParsed.error.issues) {
-          errors.push(
-            `Lesson ${found.id} failed lessonContentSchema [${issue.path.join('.')}]: ${issue.message}`
-          );
-        }
-      }
-
-      const richParsed = richLessonContentSchema.safeParse(found.content);
-      if (!richParsed.success) {
-        for (const issue of richParsed.error.issues) {
-          errors.push(
-            `Lesson ${found.id} failed richLessonContentSchema [${issue.path.join('.')}]: ${issue.message}`
-          );
-        }
-      }
-
-      // Explicit grammar answer integrity check
-      for (const q of found.content.grammarQs) {
-        if (!q.opts.includes(q.ans)) {
-          errors.push(
-            `Lesson ${found.id} grammar question ${q.id} answer "${q.ans}" is not in opts`
-          );
-        }
-      }
-    }
-
-    loadedUnits.push({
-      ...unit,
-      lessons: sortedLessons,
-    });
-  }
-
-  if (loadedUnits.length !== 8) {
-    errors.push(`Expected 8 valid units, found ${loadedUnits.length}`);
-  }
-  if (seenLessonIds.size !== 40) {
-    errors.push(`Expected 40 unique lessons, found ${seenLessonIds.size}`);
-  }
-
-  if (errors.length > 0) {
-    throw new Error(
-      `Curriculum validation failed with ${errors.length} issue(s):\n- ${errors.join('\n- ')}`
-    );
-  }
-
-  return loadedUnits.sort((a, b) => a.orderIndex - b.orderIndex);
-}
-
-function compileSeedSql(units: readonly CurriculumUnitFile[]): string {
+function compileSeedSql(
+  units: readonly CurriculumUnitFile[],
+  blueprintUnitCount: number
+): string {
   const unitValuesSql = units
     .map((unit) => {
       return [
@@ -200,6 +58,8 @@ function compileSeedSql(units: readonly CurriculumUnitFile[]): string {
     })
     .join(',\n');
 
+  const unitIdListSql = units.map((unit) => sqlString(unit.id)).join(', ');
+
   const allLessons = units.flatMap((u) => u.lessons);
   const lessonValuesSql = allLessons
     .map((lesson) => {
@@ -218,9 +78,9 @@ function compileSeedSql(units: readonly CurriculumUnitFile[]): string {
     })
     .join(',\n');
 
-  const sql = `-- Mualim — Idempotent Curriculum & Partner School Seed (Compiled from curriculum/units/u1.json..u8.json)
+  const sql = `-- Mualim — Idempotent Curriculum & Partner School Seed (${units.length}/${blueprintUnitCount} Authored Units)
 -- Unified, grade-agnostic progression: Foundation -> Developing -> Intermediate -> Advanced
--- 8 Units x 5 Rich Lessons = 40 Lessons. Safe to re-run repeatedly (ON CONFLICT ... DO UPDATE).
+-- ${units.length} Units x 5 Rich Lessons = ${allLessons.length} Lessons. Safe to re-run repeatedly (ON CONFLICT ... DO UPDATE).
 -- Generated by scripts/compile-seed.ts — do not hand-edit; edit JSON files and run \`npm run curriculum:compile\`.
 
 -- ============================================================================
@@ -235,8 +95,17 @@ SET
   shared_lab_timeout_sec = EXCLUDED.shared_lab_timeout_sec;
 
 -- ============================================================================
--- 2. Eight Unified Proficiency Units (u1 - u8)
+-- 2. Unified Proficiency Units (${units.length} of ${blueprintUnitCount} Blueprint Units)
 -- ============================================================================
+-- Two-phase order_index shift inside a transaction so re-ordering units (e.g.,
+-- u2 moving 2 -> 6 when scaling from 8 to 20 units) never triggers a transient
+-- UNIQUE(order_index) collision on public.units.
+BEGIN;
+
+UPDATE public.units
+SET order_index = order_index + 1000
+WHERE id IN (${unitIdListSql});
+
 INSERT INTO public.units (
   id,
   order_index,
@@ -265,8 +134,10 @@ SET
   vocab_json = EXCLUDED.vocab_json,
   requires_checkpoint = EXCLUDED.requires_checkpoint;
 
+COMMIT;
+
 -- ============================================================================
--- 3. Forty Rich Lessons (u1-l1 through u8-l5) With Complete 5-Step Payloads
+-- 3. Rich Lessons (${allLessons.length} Lessons) With Complete 5-Step Payloads
 -- ============================================================================
 INSERT INTO public.lessons (
   id,
@@ -301,21 +172,56 @@ SET
   return sql;
 }
 
-function main(): void {
-  const args = new Set(process.argv.slice(2));
-  const checkOnly = args.has('--check-only');
+interface CompileCliOptions {
+  checkOnly: boolean;
+  strict20: boolean;
+}
 
-  for (const arg of args) {
-    if (arg !== '--check-only') {
+function parseCliArgs(argv: readonly string[]): CompileCliOptions {
+  let checkOnly = false;
+  let strict20 = false;
+  let allowPartial = false;
+
+  for (const arg of argv) {
+    if (arg === '--check-only') {
+      checkOnly = true;
+    } else if (arg === '--strict-20') {
+      strict20 = true;
+    } else if (arg === '--allow-partial') {
+      allowPartial = true;
+    } else if (arg === '--help' || arg === '-h') {
+      console.log(
+        [
+          'Usage: node scripts/compile-seed.ts [options]',
+          '',
+          'Options:',
+          '  --check-only     Validate authored unit JSONs and existing seed.sql without writing',
+          '  --allow-partial  Compile available authored unit JSON files (default)',
+          '  --strict-20      Require all 20 units (100 lessons) to exist on disk',
+        ].join('\n')
+      );
+      process.exit(0);
+    } else {
       throw new Error(`Unknown CLI flag: ${arg}`);
     }
   }
 
-  const units = loadAndValidateAllUnits();
-  const totalLessons = units.reduce((sum, u) => sum + u.lessons.length, 0);
-  const compiledSql = compileSeedSql(units);
+  if (strict20 && allowPartial) {
+    throw new Error('Cannot combine --strict-20 with --allow-partial.');
+  }
 
-  if (checkOnly) {
+  return { checkOnly, strict20 };
+}
+
+function main(): void {
+  const options = parseCliArgs(process.argv.slice(2));
+  const result = loadAndValidateAuthoredUnits({
+    unitsDir: UNITS_DIR,
+    strict20: options.strict20,
+  });
+  const compiledSql = compileSeedSql(result.units, result.blueprintUnitCount);
+
+  if (options.checkOnly) {
     if (existsSync(SEED_SQL_PATH)) {
       const existingSql = readFileSync(SEED_SQL_PATH, 'utf8');
       const forbiddenExisting = findForbiddenTerms(existingSql);
@@ -325,15 +231,16 @@ function main(): void {
         );
       }
     }
+    const modeLabel = options.strict20 ? 'strict-20' : 'allow-partial';
     console.log(
-      `[validate] PASS — ${units.length}/8 units and ${totalLessons}/40 rich lessons validated with 0 schema errors and 0 forbidden terms.`
+      `[validate] PASS (${modeLabel}) — ${result.units.length}/${result.blueprintUnitCount} units and ${result.totalLessons}/${result.blueprintLessonCount} rich lessons validated with 0 schema errors and 0 forbidden terms.`
     );
     return;
   }
 
   writeFileSync(SEED_SQL_PATH, compiledSql, 'utf8');
   console.log(
-    `[compile] Wrote supabase/seed.sql (${units.length} units, ${totalLessons} rich lessons, ${(compiledSql.length / 1024).toFixed(1)} KB).`
+    `[compile] Wrote supabase/seed.sql (${result.units.length}/${result.blueprintUnitCount} units, ${result.totalLessons} rich lessons, ${(compiledSql.length / 1024).toFixed(1)} KB).`
   );
 }
 

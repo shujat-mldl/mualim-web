@@ -13,15 +13,29 @@ import {
 import { FALLBACK_CURRICULUM_UNITS } from '../src/lib/curriculum/fallback-data.ts';
 import { lessonContentSchema } from '../src/lib/curriculum/schemas.ts';
 
+const AUTHORED_M6B_UNIT_IDS = [
+  'u1',
+  'u2',
+  'u3',
+  'u4',
+  'u5',
+  'u6',
+  'u7',
+  'u8',
+] as const;
+
 describe('Milestone 6B — 40-Lesson AI Curriculum Pipeline & Compiled Seed', () => {
   it('has all 8 unit JSON files (u1.json..u8.json) with exactly 5 lessons each (40 lessons total)', () => {
-    const unitIds = CURRICULUM_BLUEPRINT.map((u) => u.id);
-    assert.deepEqual(unitIds, ['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8']);
+    const authoredBlueprintUnits = AUTHORED_M6B_UNIT_IDS.map((id) => {
+      const unit = CURRICULUM_BLUEPRINT.find((candidate) => candidate.id === id);
+      assert.ok(unit, `Expected ${id} to remain defined in CURRICULUM_BLUEPRINT`);
+      return unit;
+    });
 
     const seenLessonIds = new Set<string>();
     let totalLessons = 0;
 
-    for (const blueprintUnit of CURRICULUM_BLUEPRINT) {
+    for (const blueprintUnit of authoredBlueprintUnits) {
       const unitUrl = new URL(
         `../curriculum/units/${blueprintUnit.id}.json`,
         import.meta.url
@@ -187,7 +201,12 @@ describe('Milestone 6B — 40-Lesson AI Curriculum Pipeline & Compiled Seed', ()
       'supabase/seed.sql must include partner school LHR-094'
     );
 
-    for (const unit of CURRICULUM_BLUEPRINT) {
+    const authoredBlueprintUnits = CURRICULUM_BLUEPRINT.filter((unit) =>
+      (AUTHORED_M6B_UNIT_IDS as readonly string[]).includes(unit.id)
+    );
+    assert.equal(authoredBlueprintUnits.length, 8);
+
+    for (const unit of authoredBlueprintUnits) {
       assert.ok(
         seedSql.includes(`'${unit.id}',`),
         `supabase/seed.sql must include unit ID ${unit.id}`

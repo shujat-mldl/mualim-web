@@ -134,10 +134,9 @@ export function getWordCountMeta(wordCount: number): {
 
 /**
  * Computes each unit's unlock status dynamically from per-lesson progress
- * using strict sequential progression (Coursera/Udemy style):
- * - A brand-new student starts with ONLY Unit 1 active/unlocked.
- * - Each subsequent unit (Units 2–8) remains locked until all preceding units
- *   reach 100% completion.
+ * using strict sequential progression ordered by `orderIndex` (Coursera/Udemy style):
+ * - A brand-new student starts with ONLY the first unit (`orderIndex: 1`) active/unlocked.
+ * - Each subsequent unit remains locked until all preceding units reach 100% completion.
  */
 export function deriveUnitStatuses(
   units: readonly CurriculumUnit[],
