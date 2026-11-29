@@ -1,6 +1,6 @@
 {
   "id": "u5",
-  "orderIndex": 5,
+  "orderIndex": 12,
   "stage": "intermediate",
   "title": "Real-World Problems & Formal Writing",
   "focusSkills": "Speaking, Reading & Formal Writing",
@@ -29,6 +29,54 @@
       "ipa": "/prəˈpəʊ.zəl/",
       "urdu": "تجویز",
       "ex": "We submitted a clear proposal to start a recycling club."
+    },
+    {
+      "word": "initiative",
+      "ipa": "/ɪˈnɪʃ.ə.tɪv/",
+      "urdu": "عملی قدم / پہل",
+      "ex": "Our eco-committee launched a campus shade-tree initiative before May exams."
+    },
+    {
+      "word": "implement",
+      "ipa": "/ˈɪm.plɪ.ment/",
+      "urdu": "نافذ / عملی شکل دینا",
+      "ex": "The school can implement motion-sensor lights in the IT lab within two weeks."
+    },
+    {
+      "word": "harvesting",
+      "ipa": "/ˈhɑː.vɪs.tɪŋ/",
+      "urdu": "جمع کرنا (جیسے بارش کا پانی)",
+      "ex": "Rainwater harvesting tanks help irrigate the school courtyard during dry months."
+    },
+    {
+      "word": "committee",
+      "ipa": "/kəˈmɪt.i/",
+      "urdu": "کمیٹی / مجلس",
+      "ex": "Our student sustainability committee presented its budget clearly to the Vice Principal."
+    },
+    {
+      "word": "sincerely",
+      "ipa": "/sɪnˈsɪə.li/",
+      "urdu": "خلوص کے ساتھ",
+      "ex": "Close a formal email to your principal cleanly with \"Sincerely\" followed by your full name."
+    },
+    {
+      "word": "put forward",
+      "ipa": "/pʊt ˈfɔː.wəd/",
+      "urdu": "تجویز پیش کرنا",
+      "ex": "Students put forward a realistic plan to fix leaking taps near the playground."
+    },
+    {
+      "word": "cut down on",
+      "ipa": "/kʌt daʊn ɒn/",
+      "urdu": "کم کرنا",
+      "ex": "Turning off idle lab monitors helps our campus cut down on daytime electricity waste."
+    },
+    {
+      "word": "look forward to",
+      "ipa": "/lʊk ˈfɔː.wəd tuː/",
+      "urdu": "منتظر رہنا",
+      "ex": "Thank you for reviewing our proposal; we look forward to hearing your guidance."
     }
   ],
   "requiresCheckpoint": false,
@@ -174,8 +222,8 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses a polite modal to suggest a solution?",
             "opts": [
-              "We must install aerators now.",
               "We could install aerators to save water.",
+              "We must install aerators now.",
               "We should installing aerators."
             ],
             "ans": "We could install aerators to save water.",
@@ -198,9 +246,9 @@
             "id": "q3",
             "prompt": "3. Select the correct past-simple form for the verb in this context: \"Yesterday the team ______ a proposal for water saving.\"",
             "opts": [
-              "presented",
+              "presenting",
               "present",
-              "presenting"
+              "presented"
             ],
             "ans": "presented",
             "category": "tense",
@@ -211,8 +259,8 @@
             "prompt": "4. Which sentence avoids the common phrasing slip \"Please suggest me a solution\"?",
             "opts": [
               "Please suggest a solution to me.",
-              "Please suggest me a solution.",
-              "Please suggest solution me."
+              "Please suggest solution me.",
+              "Please suggest me a solution."
             ],
             "ans": "Please suggest a solution to me.",
             "category": "error_spot",
@@ -390,9 +438,9 @@
             "id": "q1",
             "prompt": "1. Choose the correct opening sentence for a formal email:",
             "opts": [
-              "I am writing to propose installing solar panels.",
               "I write propose installing solar panels.",
-              "I am writing propose installing solar panels."
+              "I am writing propose installing solar panels.",
+              "I am writing to propose installing solar panels."
             ],
             "ans": "I am writing to propose installing solar panels.",
             "category": "structure",
@@ -415,8 +463,8 @@
             "prompt": "3. Select the most polite way to ask for a response:",
             "opts": [
               "Please reply soon.",
-              "Could you please let me know your decision?",
-              "Reply now."
+              "Reply now.",
+              "Could you please let me know your decision?"
             ],
             "ans": "Could you please let me know your decision?",
             "category": "connector",
@@ -426,8 +474,8 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the outdated phrase \"Kindly do the needful\"?",
             "opts": [
-              "Thank you for considering my proposal.",
               "Kindly do the needful regarding my request.",
+              "Thank you for considering my proposal.",
               "Please do the needful now."
             ],
             "ans": "Thank you for considering my proposal.",
@@ -438,8 +486,8 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly replaces \"I beg to state that I want bins\"?",
             "opts": [
-              "I am writing to propose placing recycling bins in the hallway.",
               "I beg to state that I want bins in the hallway.",
+              "I am writing to propose placing recycling bins in the hallway.",
               "I want bins in the hallway, please."
             ],
             "ans": "I am writing to propose placing recycling bins in the hallway.",
@@ -449,7 +497,7 @@
         ],
         "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving or energy-saving solution for the school.",
         "writingPlaceholder": "Example: Subject: Water-Saving Initiative – …\\nI am writing to propose installing rain-water collectors in the school courtyard…",
-        "writingSample": "Subject: Energy-Saving Proposal – Motion-Sensor Lights\\nI am writing to propose installing motion-sensor lights in the IT lab. This will reduce electricity consumption by about twenty percent and lower our monthly bill. Thank you for considering my suggestion. I look forward to your response.\\nSincerely, Saad Khan, Year 11, IT Club",
+        "writingSample": "Subject: Energy-Saving Proposal for Our IT Lab\n\nDear Principal,\n\nI am writing this formal email to propose installing motion-sensor LED lights in our Karachi computer lab. One clear benefit of this proposal is cutting wasted daytime electricity by nearly twenty percent while lowering monthly utility bills. Our student eco-committee would be glad to share cost estimates at your convenience. Thank you for considering our polite request, and I look forward to hearing from you.\n\nSincerely,\nSaad Khan",
         "rubricKeywords": [
           "subject",
           "proposal",
@@ -606,9 +654,9 @@
             "id": "q1",
             "prompt": "1. Choose the most polite way to ask about the budget limit:",
             "opts": [
-              "What is the budget?",
               "Could you tell me the budget limit, please?",
-              "Give me the budget now."
+              "Give me the budget now.",
+              "What is the budget?"
             ],
             "ans": "Could you tell me the budget limit, please?",
             "category": "structure",
@@ -618,8 +666,8 @@
             "id": "q2",
             "prompt": "2. Which verb correctly completes the sentence about the timeline?",
             "opts": [
-              "begin",
               "began",
+              "begin",
               "begins"
             ],
             "ans": "begin",
@@ -655,8 +703,8 @@
             "prompt": "5. Which version correctly uses the verb \"cope\"?",
             "opts": [
               "We need to cope up with the summer heat.",
-              "We need to cope with the summer heat.",
-              "We need to coping with the summer heat."
+              "We need to coping with the summer heat.",
+              "We need to cope with the summer heat."
             ],
             "ans": "We need to cope with the summer heat.",
             "category": "error_spot",
@@ -822,9 +870,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses the uncountable noun for the equipment?",
             "opts": [
+              "The school will buy new solar equipmentses.",
               "The school will buy new solar equipments.",
-              "The school will buy new solar equipment.",
-              "The school will buy new solar equipmentses."
+              "The school will buy new solar equipment."
             ],
             "ans": "The school will buy new solar equipment.",
             "category": "error_spot",
@@ -834,9 +882,9 @@
             "id": "q2",
             "prompt": "2. Choose the polite request to schedule a meeting with the principal:",
             "opts": [
-              "Can we meet the principal tomorrow?",
+              "Meet the principal now.",
               "Could we schedule a meeting with the principal next week?",
-              "Meet the principal now."
+              "Can we meet the principal tomorrow?"
             ],
             "ans": "Could we schedule a meeting with the principal next week?",
             "category": "structure",
@@ -846,8 +894,8 @@
             "id": "q3",
             "prompt": "3. Which connector best links a problem to its solution?",
             "opts": [
-              "However",
               "Therefore",
+              "However",
               "But"
             ],
             "ans": "Therefore",
@@ -858,8 +906,8 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the article error with \"good news\"?",
             "opts": [
-              "We have a good news for our school.",
               "We have good news for our school.",
+              "We have a good news for our school.",
               "We have good news about our school."
             ],
             "ans": "We have good news for our school.",
@@ -870,9 +918,9 @@
             "id": "q5",
             "prompt": "5. Which version correctly expresses the benefit of rain-water harvesting?",
             "opts": [
+              "It will provide good news to our school.",
               "It will provide a good news for our school.",
-              "It will provide good news for our school.",
-              "It will provide good news to our school."
+              "It will provide good news for our school."
             ],
             "ans": "It will provide good news for our school.",
             "category": "error_spot",
@@ -881,7 +929,7 @@
         ],
         "writingPrompt": "Write a formal email (80–120 words) to your principal proposing the installation of a solar-powered fan and rain-water harvesting system, mentioning the problem, solution, benefits, and a request for a meeting.",
         "writingPlaceholder": "Subject: Proposal for Solar Fan and Rain-Water Harvesting\nDear Principal ...\nI am writing to ...\nThank you, ...",
-        "writingSample": "Subject: Proposal for Solar-Powered Fan and Rain-Water Harvesting\nDear Principal Khan,\nI am writing to propose installing a solar-powered fan and rain-water harvesting tanks at our school. Our recent water audit shows we lose over 1500 litres each month, and electricity costs are rising. The fan will cut energy use by 20 % while the tanks can supply up to 30 % of our daily water needs, supporting a more sustainable campus. Could we meet next week to discuss implementation details?\nThank you for considering this initiative.\nSincerely,\nAyesha Ahmed",
+        "writingSample": "Subject: Action Proposal for Solar Fans and Water Conservation\n\nDear Principal Khan,\n\nI am writing this email to submit a practical action proposal for rooftop solar fans and rainwater harvesting tanks. Our recent conservation audit showed that leaking taps waste over 1,500 litres monthly while electricity bills keep rising. A clear benefit of this sustainable plan is cutting cooling power use by twenty percent and supplying clean garden water year-round. Could we meet next Tuesday to discuss next steps?\n\nSincerely,\nAyesha Ahmed",
         "rubricKeywords": [
           "sustain",
           "conserv",
@@ -1039,8 +1087,8 @@
             "prompt": "1. Choose the sentence that correctly uses a polite conditional request:",
             "opts": [
               "We would appreciate if you approve the budget.",
-              "We would appreciate it if you could approve the budget.",
-              "We would appreciate you approve the budget."
+              "We would appreciate you approve the budget.",
+              "We would appreciate it if you could approve the budget."
             ],
             "ans": "We would appreciate it if you could approve the budget.",
             "category": "structure",
@@ -1062,9 +1110,9 @@
             "id": "q3",
             "prompt": "3. Select the best connector to add a benefit after stating a solution:",
             "opts": [
+              "therefore",
               "because",
-              "and also",
-              "therefore"
+              "and also"
             ],
             "ans": "therefore",
             "category": "connector",
@@ -1074,9 +1122,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common gerund slip?",
             "opts": [
-              "I look forward to hearing from you soon.",
               "I look forward to hear from you soon.",
-              "I look forward to hearing soon from you."
+              "I look forward to hearing soon from you.",
+              "I look forward to hearing from you soon."
             ],
             "ans": "I look forward to hearing from you soon.",
             "category": "error_spot",
@@ -1086,8 +1134,8 @@
             "id": "q5",
             "prompt": "5. Choose the sentence that correctly uses the phrase for polite email closing:",
             "opts": [
-              "I look forward to hearing your response.",
               "I look forward to hear your response.",
+              "I look forward to hearing your response.",
               "I look forward hearing your response."
             ],
             "ans": "I look forward to hearing your response.",
@@ -1097,7 +1145,7 @@
         ],
         "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving measure for the school and requesting approval.",
         "writingPlaceholder": "Example: Dear Principal Khan, I am writing to propose installing sensor-activated taps in the school restrooms…",
-        "writingSample": "Dear Principal Khan,\n\nI am writing to propose installing sensor-activated taps in our school restrooms. This sustainable solution can reduce water use by up to 30 % and lower our utility costs. We would appreciate it if you could approve the modest budget of PKR 50,000 by next Friday so we can begin installation before the new term. I look forward to hearing your thoughts and am happy to provide any additional details.\n\nThank you for considering this proposal.\n\nSincerely,\nFatima Ahmed",
+        "writingSample": "Subject: Sustainable Water Conservation Proposal\n\nDear Principal Khan,\n\nI am writing this email to present our student council’s water conservation proposal for installing automatic shut-off taps across school washrooms. This sustainable upgrade can cut daily water waste by thirty percent and reduce utility bills. We would appreciate it if you could review our modest budget estimate by Friday, and we are glad to clarify any cost detail in a brief meeting. Thank you for considering our polite request.\n\nSincerely,\nFatima Ahmed",
         "rubricKeywords": [
           "sustain",
           "conserv",

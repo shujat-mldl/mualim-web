@@ -54,7 +54,7 @@ VALUES
       "Use polite phrases to join or guide a group discussion.",
       "Speak clearly for 2 minutes about a teamwork experience."
     ]'::jsonb,
-    '[{"word":"collaborate","ipa":"/kəˈlæb.ə.reɪt/","urdu":"مل کر کام کرنا","ex":"Our lab group collaborated to build a solar water heater."},{"word":"contribute","ipa":"/kənˈtrɪb.juːt/","urdu":"حصہ ڈالنا","ex":"Every student contributed one idea to the presentation."},{"word":"clarify","ipa":"/ˈklær.ɪ.faɪ/","urdu":"وضاحت کرنا","ex":"Could you clarify what you meant by the second step?"}]'::jsonb,
+    '[{"word":"collaborate","ipa":"/kəˈlæb.ə.reɪt/","urdu":"مل کر کام کرنا","ex":"Our lab group collaborated to build a solar water heater."},{"word":"contribute","ipa":"/kənˈtrɪb.juːt/","urdu":"حصہ ڈالنا","ex":"Every student contributed one idea to the presentation."},{"word":"clarify","ipa":"/ˈklær.ɪ.faɪ/","urdu":"وضاحت کرنا","ex":"Could you clarify what you meant by the second step?"},{"word":"paraphrase","ipa":"/ˈpær.ə.freɪz/","urdu":"اپنے الفاظ میں دہرانا","ex":"Before adding your suggestion, paraphrase your partner’s main point clearly."},{"word":"teammate","ipa":"/ˈtiːm.meɪt/","urdu":"ساتھی / ٹیم کا رکن","ex":"Every teammate helped prepare labels for our Faisalabad science fair booth."},{"word":"exhibition","ipa":"/ˌek.sɪˈbɪʃ.ən/","urdu":"نمائش","ex":"Our class built a working solar model for the annual school science exhibition."},{"word":"progress","ipa":"/ˈprəʊ.ɡres/","urdu":"پیش رفت","ex":"Hamza shared a brief progress update with our computer lab teacher in Multan."},{"word":"take turns","ipa":"/teɪk tɜːnz/","urdu":"باری باری بولنا","ex":"Taking turns politely gives quieter classmates space to share fresh ideas."},{"word":"build on","ipa":"/bɪld ɒn/","urdu":"خیال کو آگے بڑھانا","ex":"Building on Ayesha’s suggestion, could we add two real measurements to our poster?"},{"word":"divide tasks","ipa":"/dɪˈvaɪd tɑːsks/","urdu":"کام تقسیم کرنا","ex":"If we divide tasks fairly today, our group will finish the booth before Friday."},{"word":"on the same page","ipa":"/ɒn ðə seɪm peɪdʒ/","urdu":"متفق / ہم خیال","ex":"A quick summary keeps every group member on the same page before rehearsals."}]'::jsonb,
     false
   ),
   (
@@ -138,7 +138,7 @@ VALUES
       "Give a clear opinion with two simple supporting reasons.",
       "Spot respectful versus rude wording in messages and discussions."
     ]'::jsonb,
-    '[{"word":"verify","ipa":"/ˈver.ɪ.faɪ/","urdu":"تصدیق کرنا","ex":"Always verify a news headline before forwarding it."},{"word":"etiquette","ipa":"/ˈet.ɪ.ket/","urdu":"آداب","ex":"Good digital etiquette means replying politely in study groups."},{"word":"credible","ipa":"/ˈkred.ə.bəl/","urdu":"قابلِ اعتماد","ex":"Check whether the website is a credible educational source."}]'::jsonb,
+    '[{"word":"verify","ipa":"/ˈver.ɪ.faɪ/","urdu":"تصدیق کرنا","ex":"Always verify a news headline before forwarding it."},{"word":"etiquette","ipa":"/ˈet.ɪ.ket/","urdu":"آداب","ex":"Good digital etiquette means replying politely in study groups."},{"word":"credible","ipa":"/ˈkred.ə.bəl/","urdu":"قابلِ اعتماد","ex":"Check whether the website is a credible educational source."},{"word":"rumour","ipa":"/ˈruː.mər/","urdu":"افواہ","ex":"Never forward a holiday rumour in your study group without checking official school notices."},{"word":"official","ipa":"/əˈfɪʃ.əl/","urdu":"سرکاری / باضابطہ","ex":"Always confirm exam changes on the school’s official portal before messaging classmates."},{"word":"responsible","ipa":"/rɪˈspɒn.sə.bəl/","urdu":"ذمہ دار","ex":"Responsible digital citizens double-check links and avoid rude replies online."},{"word":"trustworthy","ipa":"/ˈtrʌstˌwɜː.ði/","urdu":"قابلِ اعتبار","ex":"Educational portals and verified city bulletins are trustworthy sources of information."},{"word":"disagree politely","ipa":"/ˌdɪs.əˈɡriː pəˈlaɪt.li/","urdu":"شائستگی سے اختلاف کرنا","ex":"In our Islamabad media club, students learn to disagree politely using clear reasons."},{"word":"check the source","ipa":"/tʃek ðə sɔːs/","urdu":"ذریعے کی تصدیق کرنا","ex":"Before forwarding any monsoon alert, take thirty seconds to check the source."},{"word":"in my view","ipa":"/ɪn maɪ vjuː/","urdu":"میری نظر میں","ex":"In my view, sharing verified facts keeps every class chat calm and helpful."},{"word":"on the other hand","ipa":"/ɒn ði ˈʌð.ər hænd/","urdu":"دوسری جانب","ex":"Fast chats save time; on the other hand, rushing often spreads misleading alerts."}]'::jsonb,
     false
   ),
   (
@@ -154,7 +154,7 @@ VALUES
       "Keep verbs consistent when talking about finished past events.",
       "Connect short sentences naturally using because, although, and however."
     ]'::jsonb,
-    '[{"word":"sequence","ipa":"/ˈsiː.kwəns/","urdu":"ترتیب","ex":"Explain the experiment in the right sequence."},{"word":"contrast","ipa":"/ˈkɒn.trɑːst/","urdu":"موازنہ / فرق","ex":"Use \"although\" to show a contrast between two ideas."}]'::jsonb,
+    '[{"word":"sequence","ipa":"/ˈsiː.kwəns/","urdu":"ترتیب","ex":"Explain the experiment in the right sequence."},{"word":"contrast","ipa":"/ˈkɒn.trɑːst/","urdu":"موازنہ / فرق","ex":"Use \"although\" to show a contrast between two ideas."},{"word":"consistent","ipa":"/kənˈsɪs.tənt/","urdu":"مستقل / یکساں","ex":"Keep your past-tense verbs consistent when describing yesterday’s physics lab trial."},{"word":"connector","ipa":"/kəˈnek.tər/","urdu":"جوڑنے والا لفظ","ex":"Choosing the right connector like \"because\" or \"although\" makes explanations flow smoothly."},{"word":"routine","ipa":"/ruːˈtiːn/","urdu":"روزمرہ معمول","ex":"Compare your daily study routine in present simple with a finished past breakthrough."},{"word":"measure","ipa":"/ˈmeʒ.ər/","urdu":"پیمائش کرنا","ex":"First we measured five hundred millilitres of river water for the filtration trial."},{"word":"filter","ipa":"/ˈfɪl.tər/","urdu":"چھاننا","ex":"Next, our chemistry partners filtered the sample through clean sand and recorded results."},{"word":"however","ipa":"/haʊˈev.ər/","urdu":"تاہم","ex":"The first trial looked clear; however, the second beaker remained slightly cloudy."},{"word":"although","ipa":"/ɔːlˈðəʊ/","urdu":"اگرچہ","ex":"Although rain fell across Sialkot, our group walked calmly to the library."},{"word":"in order","ipa":"/ɪn ˈɔː.dər/","urdu":"ترتیب سے","ex":"Explaining lab steps in order helps absent classmates catch up without confusion."},{"word":"catch up","ipa":"/kætʃ ʌp/","urdu":"پچھلا کام پورا کرنا","ex":"Saad stayed after chemistry class to help his partner catch up on the notes."}]'::jsonb,
     false
   ),
   (
@@ -222,7 +222,7 @@ VALUES
       "Pronounce longer descriptive words clearly with natural stress.",
       "Write a short, well-organized paragraph about a place you visited."
     ]'::jsonb,
-    '[{"word":"heritage","ipa":"/ˈher.ɪ.tɪdʒ/","urdu":"ورثہ","ex":"Lahore Fort is a proud symbol of Pakistan’s cultural heritage."},{"word":"architectural","ipa":"/ˌɑː.kɪˈtek.tʃər.əl/","urdu":"تعمیراتی","ex":"The Mughal architectural details on the arches are remarkable."},{"word":"preserved","ipa":"/prɪˈzɜːvd/","urdu":"محفوظ","ex":"The artwork on the Picture Wall is carefully preserved."},{"word":"courtyard","ipa":"/ˈkɔːt.jɑːd/","urdu":"صحن","ex":"Our group gathered in the main courtyard before the guided tour."},{"word":"inscription","ipa":"/ɪnˈskrɪp.ʃən/","urdu":"کتبہ","ex":"A carved inscription above the gate tells when it was built."},{"word":"magnificent","ipa":"/mæɡˈnɪf.ɪ.sənt/","urdu":"شاندار","ex":"We saw a magnificent view of Badshahi Mosque from the terrace."}]'::jsonb,
+    '[{"word":"heritage","ipa":"/ˈher.ɪ.tɪdʒ/","urdu":"ورثہ","ex":"Lahore Fort is a proud symbol of Pakistan’s cultural heritage."},{"word":"architectural","ipa":"/ˌɑː.kɪˈtek.tʃər.əl/","urdu":"تعمیراتی","ex":"The Mughal architectural details on the arches are remarkable."},{"word":"preserved","ipa":"/prɪˈzɜːvd/","urdu":"محفوظ","ex":"The artwork on the Picture Wall is carefully preserved."},{"word":"courtyard","ipa":"/ˈkɔːt.jɑːd/","urdu":"صحن","ex":"Our group gathered in the main courtyard before the guided tour."},{"word":"inscription","ipa":"/ɪnˈskrɪp.ʃən/","urdu":"کتبہ","ex":"A carved inscription above the gate tells when it was built."},{"word":"magnificent","ipa":"/mæɡˈnɪf.ɪ.sənt/","urdu":"شاندار","ex":"We saw a magnificent view of Badshahi Mosque from the terrace."},{"word":"artisan","ipa":"/ˌɑː.tɪˈzæn/","urdu":"کاریگر / ہنرمند","ex":"Skilled Mughal artisans carved delicate geometric patterns into red sandstone."},{"word":"monument","ipa":"/ˈmɒn.jʊ.mənt/","urdu":"تاریخی یادگار","ex":"Taxila and Rohtas Fort remain proud monuments that connect students with history."},{"word":"restore","ipa":"/rɪˈstɔːr/","urdu":"بحال کرنا","ex":"Conservation experts worked carefully to restore the painted tiles on the Picture Wall."},{"word":"guided tour","ipa":"/ˌɡaɪ.dɪd ˈtʊər/","urdu":"رہنمائی کے ساتھ سیر","ex":"During our guided tour of Lahore Fort, we gathered near Alamgiri Gate."},{"word":"date back to","ipa":"/deɪt bæk tuː/","urdu":"قدیم دور سے تعلق رکھنا","ex":"The carved marble pavilion and archway date back to the seventeenth century."}]'::jsonb,
     true
   ),
   (
@@ -238,7 +238,7 @@ VALUES
       "Present a 2-minute proposal for saving water or energy at school.",
       "Write a clear formal email to your principal in 80–120 words."
     ]'::jsonb,
-    '[{"word":"sustainable","ipa":"/səˈsteɪ.nə.bəl/","urdu":"پائیدار","ex":"Installing solar fans is a sustainable solution for summer."},{"word":"conservation","ipa":"/ˌkɒn.səˈveɪ.ʃən/","urdu":"تحفظ","ex":"Water conservation starts with fixing leaking taps."},{"word":"proposal","ipa":"/prəˈpəʊ.zəl/","urdu":"تجویز","ex":"We submitted a clear proposal to start a recycling club."}]'::jsonb,
+    '[{"word":"sustainable","ipa":"/səˈsteɪ.nə.bəl/","urdu":"پائیدار","ex":"Installing solar fans is a sustainable solution for summer."},{"word":"conservation","ipa":"/ˌkɒn.səˈveɪ.ʃən/","urdu":"تحفظ","ex":"Water conservation starts with fixing leaking taps."},{"word":"proposal","ipa":"/prəˈpəʊ.zəl/","urdu":"تجویز","ex":"We submitted a clear proposal to start a recycling club."},{"word":"initiative","ipa":"/ɪˈnɪʃ.ə.tɪv/","urdu":"عملی قدم / پہل","ex":"Our eco-committee launched a campus shade-tree initiative before May exams."},{"word":"implement","ipa":"/ˈɪm.plɪ.ment/","urdu":"نافذ / عملی شکل دینا","ex":"The school can implement motion-sensor lights in the IT lab within two weeks."},{"word":"harvesting","ipa":"/ˈhɑː.vɪs.tɪŋ/","urdu":"جمع کرنا (جیسے بارش کا پانی)","ex":"Rainwater harvesting tanks help irrigate the school courtyard during dry months."},{"word":"committee","ipa":"/kəˈmɪt.i/","urdu":"کمیٹی / مجلس","ex":"Our student sustainability committee presented its budget clearly to the Vice Principal."},{"word":"sincerely","ipa":"/sɪnˈsɪə.li/","urdu":"خلوص کے ساتھ","ex":"Close a formal email to your principal cleanly with \"Sincerely\" followed by your full name."},{"word":"put forward","ipa":"/pʊt ˈfɔː.wəd/","urdu":"تجویز پیش کرنا","ex":"Students put forward a realistic plan to fix leaking taps near the playground."},{"word":"cut down on","ipa":"/kʌt daʊn ɒn/","urdu":"کم کرنا","ex":"Turning off idle lab monitors helps our campus cut down on daytime electricity waste."},{"word":"look forward to","ipa":"/lʊk ˈfɔː.wəd tuː/","urdu":"منتظر رہنا","ex":"Thank you for reviewing our proposal; we look forward to hearing your guidance."}]'::jsonb,
     false
   ),
   (
@@ -254,7 +254,7 @@ VALUES
       "Structure a short talk with an opening hook, two key points, and a closing takeaway.",
       "Answer follow-up questions clearly without memorizing a script."
     ]'::jsonb,
-    '[{"word":"initiative","ipa":"/ɪˈnɪʃ.ə.tɪv/","urdu":"پہل / اقدام","ex":"Students launched a peer-tutoring initiative after school."},{"word":"persuasive","ipa":"/pəˈsweɪ.sɪv/","urdu":"مؤثر","ex":"Clear real-world examples make your talk more persuasive."}]'::jsonb,
+    '[{"word":"initiative","ipa":"/ɪˈnɪʃ.ə.tɪv/","urdu":"پہل / اقدام","ex":"Students launched a peer-tutoring initiative after school."},{"word":"persuasive","ipa":"/pəˈsweɪ.sɪv/","urdu":"مؤثر","ex":"Clear real-world examples make your talk more persuasive."},{"word":"audience","ipa":"/ˈɔː.di.əns/","urdu":"سامعین","ex":"Start with a relatable question so your assembly audience leans in immediately."},{"word":"signpost","ipa":"/ˈsaɪn.pəʊst/","urdu":"واضح رہنما اشارہ دینا","ex":"Use clear phrases like \"First\" and \"Moving to my second point\" to signpost your talk."},{"word":"confident","ipa":"/ˈkɒn.fɪ.dənt/","urdu":"پُراعتماد","ex":"Rehearsing key bullet points aloud builds a calm, confident voice on stage."},{"word":"transition","ipa":"/trænˈzɪʃ.ən/","urdu":"ہموار منتقلی","ex":"A smooth transition connects your opening story directly to your first supporting reason."},{"word":"volunteer","ipa":"/ˌvɒl.ənˈtɪər/","urdu":"رضاکار / رضاکارانہ پیشکش کرنا","ex":"Thirty senior students volunteered to mentor younger readers twice a week."},{"word":"opening hook","ipa":"/ˈəʊ.pən.ɪŋ hʊk/","urdu":"توجہ مبذول کرانے والا آغاز","ex":"A crisp opening hook grabs listeners’ curiosity in the first fifteen seconds."},{"word":"key takeaway","ipa":"/kiː ˈteɪk.ə.weɪ/","urdu":"بنیادی پیغام","ex":"End every three-minute presentation with one memorable key takeaway for your peers."},{"word":"make a decision","ipa":"/meɪk ə dɪˈsɪʒ.ən/","urdu":"فیصلہ کرنا","ex":"Clear scheduling facts helped the student council make a decision quickly."},{"word":"think on your feet","ipa":"/θɪŋk ɒn jɔː fiːt/","urdu":"برجستہ جواب دینا","ex":"Using the Thank-Answer-Example frame helps speakers think on their feet during Q&A."}]'::jsonb,
     false
   ),
   (
@@ -304,7 +304,7 @@ VALUES
       "Identify an author’s main claim and supporting evidence.",
       "Paraphrase a passage accurately without copying sentences word-for-word."
     ]'::jsonb,
-    '[{"word":"evidence","ipa":"/ˈev.ɪ.dəns/","urdu":"ثبوت / شواہد","ex":"Support your opinion with concrete evidence from the article."}]'::jsonb,
+    '[{"word":"evidence","ipa":"/ˈev.ɪ.dəns/","urdu":"ثبوت / شواہد","ex":"Support your opinion with concrete evidence from the article."},{"word":"claim","ipa":"/kleɪm/","urdu":"مرکزی دعویٰ","ex":"Identify the author’s main claim before listing the statistics that support it."},{"word":"paraphrase","ipa":"/ˈpær.ə.freɪz/","urdu":"اپنے الفاظ میں مفہوم بیان کرنا","ex":"Paraphrase the solar micro-grid passage accurately without copying full sentences."},{"word":"concise","ipa":"/kənˈsaɪs/","urdu":"مختصر اور جامع","ex":"A concise newsletter digest captures key evidence in under ninety words."},{"word":"objective","ipa":"/əbˈdʒek.tɪv/","urdu":"غیر جانبدار / معروضی","ex":"Maintain an objective reporting tone when summarizing non-fiction science articles."},{"word":"analyze","ipa":"/ˈæn.ə.laɪz/","urdu":"تجزیہ کرنا","ex":"In our Lahore senior library, learners analyze articles on urban tree canopy."},{"word":"argument","ipa":"/ˈɑː.ɡjʊ.mənt/","urdu":"استدلال / دلیل","ex":"Check whether each paragraph adds concrete data to strengthen the author’s argument."},{"word":"accurate","ipa":"/ˈæk.jʊ.rət/","urdu":"درست / صحیح","ex":"Double-check percentages so your spoken summary stays completely accurate."},{"word":"significant","ipa":"/sɪɡˈnɪf.ɪ.kənt/","urdu":"نمایاں / اہم","ex":"Micro-grids led to a significant drop in evening outages across northern villages."},{"word":"in your own words","ipa":"/ɪn jɔːr əʊn wɜːdz/","urdu":"اپنے الفاظ میں","ex":"Restating main points in your own words proves genuine reading comprehension."},{"word":"point out","ipa":"/pɔɪnt aʊt/","urdu":"نشان دہی کرنا","ex":"The author points out that rainwater harvesting lowers summer irrigation costs."}]'::jsonb,
     true
   ),
   (
@@ -320,7 +320,7 @@ VALUES
       "Use everyday English expressions naturally in conversation.",
       "Respond politely to a counter-argument during a structured debate."
     ]'::jsonb,
-    '[]'::jsonb,
+    '[{"word":"wellbeing","ipa":"/ˌwelˈbiː.ɪŋ/","urdu":"فلاح و بہبود / تندرستی","ex":"Healthy sleep and screen limits protect student wellbeing during busy exam weeks."},{"word":"empathetic","ipa":"/ˌem.pəˈθet.ɪk/","urdu":"ہمدردانہ","ex":"An empathetic classmate listens calmly before offering gentle advice."},{"word":"perspective","ipa":"/pəˈspek.tɪv/","urdu":"نقطۂ نظر","ex":"Respecting your opponent’s perspective makes a parliamentary debate far stronger."},{"word":"counterargument","ipa":"/ˈkaʊn.tərˌɑː.ɡjʊ.mənt/","urdu":"جوابی دلیل","ex":"Acknowledge a valid point briefly before delivering a focused counterargument."},{"word":"overwhelmed","ipa":"/ˌəʊ.vəˈwelmd/","urdu":"دباؤ کا شکار","ex":"When a friend feels overwhelmed before speeches, break the task into small steps."},{"word":"reassure","ipa":"/ˌriː.əˈʃʊər/","urdu":"تسلی دینا","ex":"Warm peer feedback helps reassure nervous speakers right before going on stage."},{"word":"nevertheless","ipa":"/ˌnev.ə.ðəˈles/","urdu":"اس کے باوجود","ex":"Digital study apps save time; nevertheless, late-night screens can disrupt rest."},{"word":"consequently","ipa":"/ˈkɒn.sɪ.kwənt.li/","urdu":"نتیجتاً","ex":"Many students cut evening screen time; consequently, their morning focus improved."},{"word":"take a breather","ipa":"/teɪk ə ˈbriː.ðər/","urdu":"تھوڑا دم لینا / آرام کرنا","ex":"Let us take a breather in the shaded courtyard before starting our next revision block."},{"word":"step by step","ipa":"/step baɪ step/","urdu":"قدم بہ قدم","ex":"Tackling tough exam topics step by step replaces stress with steady progress."},{"word":"respectfully disagree","ipa":"/rɪˈspekt.fəl.i ˌdɪs.əˈɡriː/","urdu":"ادب سے اختلاف کرنا","ex":"Strong debaters respectfully disagree with an idea without ever attacking a person."}]'::jsonb,
     true
   ),
   (
@@ -545,8 +545,8 @@ VALUES
           "prompt": "1. Which phrase politely asks a partner to explain a step again?",
           "opts": [
             "What are you saying?",
-            "Could you clarify that second step?",
-            "Stop talking now."
+            "Stop talking now.",
+            "Could you clarify that second step?"
           ],
           "ans": "Could you clarify that second step?",
           "category": "structure",
@@ -556,9 +556,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Yesterday our lab team ______ well together to finish on time.",
           "opts": [
-            "collaborated",
             "collaborating",
-            "collaborate"
+            "collaborate",
+            "collaborated"
           ],
           "ans": "collaborated",
           "category": "tense",
@@ -592,9 +592,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which request sounds natural when you missed a teammate’s point?",
           "opts": [
-            "Please repeat again your second step.",
             "Could you repeat your second step, please?",
-            "You repeat again the second step now."
+            "You repeat again the second step now.",
+            "Please repeat again your second step."
           ],
           "ans": "Could you repeat your second step, please?",
           "category": "error_spot",
@@ -603,7 +603,7 @@ VALUES
       ],
       "writingPrompt": "Write 3–4 sentences summarizing a group project you worked on and how each teammate contributed.",
       "writingPlaceholder": "Example: Last week our group collaborated on a science poster. Ali gathered the facts, and I contributed the diagram...",
-      "writingSample": "Last week our cohort collaborated on a clean-energy project. My partner explained the main diagram, and I contributed two real examples from Lahore. Whenever someone was unsure, we paused to clarify each step together.",
+      "writingSample": "Last week our school group collaborated on a clean-energy project for the Lahore science exhibition. My partner Ayesha explained the main solar diagram, and I contributed two real measurements from our courtyard test. Whenever a teammate looked unsure, we paused politely to clarify each step together. Listening closely helped our whole team stay calm, organized, and proud of our presentation.",
       "rubricKeywords": [
         "collaborat",
         "contribut",
@@ -760,9 +760,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which phrase politely asks a classmate to explain something again?",
           "opts": [
-            "Can you explain that?",
+            "Explain it now.",
             "Could you clarify that, please?",
-            "Explain it now."
+            "Can you explain that?"
           ],
           "ans": "Could you clarify that, please?",
           "category": "structure",
@@ -772,9 +772,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Yesterday our team ______ the ecosystem poster together.",
           "opts": [
-            "collaborated",
             "collaborate",
-            "collaborating"
+            "collaborating",
+            "collaborated"
           ],
           "ans": "collaborated",
           "category": "tense",
@@ -796,9 +796,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common phrasing slip \"I am not understanding\"?",
           "opts": [
+            "I not understand the task.",
             "I am not understanding the task.",
-            "I do not understand the task.",
-            "I not understand the task."
+            "I do not understand the task."
           ],
           "ans": "I do not understand the task.",
           "category": "error_spot",
@@ -808,9 +808,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly uses the verb \"tell\" without the extra preposition?",
           "opts": [
-            "She told to me the deadline.",
             "She told me the deadline.",
-            "She told me to the deadline."
+            "She told me to the deadline.",
+            "She told to me the deadline."
           ],
           "ans": "She told me the deadline.",
           "category": "error_spot",
@@ -819,7 +819,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph describing a group activity in class where you invited a quieter classmate to speak, repeated their idea, and added your suggestion.",
       "writingPlaceholder": "Example: In our biology class we were making a poster about the local river. I asked Ayesha to share her thoughts...",
-      "writingSample": "In our biology class we created an ecosystem poster. I asked Fatima, who was quiet, to share her idea about adding a pond. She said a small pond would help show the water cycle, and I repeated, \"So you suggest a pond — that’s a great start.\" Then I added that we could draw reeds around it and asked Zainab for her view.",
+      "writingSample": "In our biology class in Rawalpindi, our team designed a colourful ecosystem poster together. Because Fatima had not spoken yet, I paused to invite her politely to take a turn and share her suggestion. She proposed drawing a small wetland pond, so I paraphrased her main point before suggesting reeds around the water. Whenever someone felt unsure, we clarified each label calmly as a team.",
       "rubricKeywords": [
         "invite",
         "paraphras",
@@ -977,8 +977,8 @@ VALUES
           "prompt": "1. Which sentence correctly uses a polite request for help?",
           "opts": [
             "Can you bring the markers?",
-            "Could you bring the markers, please?",
-            "Bring the markers now."
+            "Bring the markers now.",
+            "Could you bring the markers, please?"
           ],
           "ans": "Could you bring the markers, please?",
           "category": "structure",
@@ -1001,8 +1001,8 @@ VALUES
           "prompt": "3. Which connector best links a new idea to a partner’s suggestion?",
           "opts": [
             "But I think",
-            "Building on your idea",
-            "So anyway"
+            "So anyway",
+            "Building on your idea"
           ],
           "ans": "Building on your idea",
           "category": "connector",
@@ -1025,8 +1025,8 @@ VALUES
           "prompt": "5. Which request sounds natural and avoids the slip \"reply back quickly\"?",
           "opts": [
             "Reply quickly when you have the answer.",
-            "Reply back quickly when you have the answer.",
-            "Please reply quickly when you have the answer."
+            "Please reply quickly when you have the answer.",
+            "Reply back quickly when you have the answer."
           ],
           "ans": "Please reply quickly when you have the answer.",
           "category": "error_spot",
@@ -1035,7 +1035,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph describing how your group planned the science-fair booth, who prepared each part, and how you clarified any doubts.",
       "writingPlaceholder": "Example: Our team decided to use recycled cardboard for the booth. I gathered the cardboard, Fatima prepared the experiment, and we clarified the safety steps together...",
-      "writingSample": "Our group chose recycled cardboard for the booth because it’s cheap and eco-friendly. I gathered the sheets, Zainab prepared the experiment demo, and Saad set up the poster board. When we weren’t sure about the wiring, we clarified the steps together, and the booth was ready by Friday.",
+      "writingSample": "Our team collaborated smoothly to prepare our Faisalabad science fair booth using sturdy recycled cardboard. We divided every task fairly: I contributed the display panels, Zainab tested the solar demo, and Saad arranged the visitor handout. Whenever anyone felt unsure about the wiring sequence, we paused politely to clarify each step together so our fair exhibit was ready before Friday morning.",
       "rubricKeywords": [
         "collaborat",
         "contribut",
@@ -1205,8 +1205,8 @@ VALUES
           "prompt": "2. Choose the correct past tense verb for a mistake made yesterday.",
           "opts": [
             "make",
-            "made",
-            "making"
+            "making",
+            "made"
           ],
           "ans": "made",
           "category": "tense",
@@ -1216,9 +1216,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector smoothly adds a new idea after a teammate’s point?",
           "opts": [
-            "But we should",
             "Building on that",
-            "Because of that"
+            "Because of that",
+            "But we should"
           ],
           "ans": "Building on that",
           "category": "connector",
@@ -1229,8 +1229,8 @@ VALUES
           "prompt": "4. Which sentence avoids the common slip \"doing a mistake\"?",
           "opts": [
             "We are doing a mistake in the code",
-            "We made a mistake in the code",
-            "We do a mistake in the code"
+            "We do a mistake in the code",
+            "We made a mistake in the code"
           ],
           "ans": "We made a mistake in the code",
           "category": "error_spot",
@@ -1240,8 +1240,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly uses the time expression without \"on\"?",
           "opts": [
-            "We will finish the test on yesterday",
             "We will finish the test yesterday",
+            "We will finish the test on yesterday",
             "We will finish the test on tomorrow"
           ],
           "ans": "We will finish the test yesterday",
@@ -1251,7 +1251,7 @@ VALUES
       ],
       "writingPrompt": "Write a 4-sentence paragraph reporting your group’s progress on a school project, mentioning what each member completed, what still needs to be done, and one next step.",
       "writingPlaceholder": "Example: Yesterday our team completed the research section. Ali wrote the introduction, and I contributed the data charts. We still need to edit the conclusion, and could we meet tomorrow to finalize it?",
-      "writingSample": "Yesterday our group finished the research outline for the science fair. Ayesha compiled the background information, while Bilal created the data tables. We still need to design the poster layout, and could we schedule a quick meeting tomorrow to decide on the final design?",
+      "writingSample": "Yesterday our team met our Multan computer lab teacher to share a clear progress update on our science project. We collaborated closely all week: Ayesha contributed the background research, while Bilal organized the measurement tables cleanly. We still need to finish the diagram labels, so we clarified each next step and scheduled a short afternoon check-in to review our final layout.",
       "rubricKeywords": [
         "progress",
         "collaborat",
@@ -1432,9 +1432,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to add your suggestion after a teammate’s point:",
           "opts": [
+            "I don’t care about a summary.",
             "Building on that, we could add a summary.",
-            "Your idea is wrong, we need a summary.",
-            "I don’t care about a summary."
+            "Your idea is wrong, we need a summary."
           ],
           "ans": "Building on that, we could add a summary.",
           "category": "connector",
@@ -1444,9 +1444,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the \"more better\" slip?",
           "opts": [
+            "Our teamwork was better more after the changes.",
             "Our teamwork was more better after the changes.",
-            "Our teamwork was much better after the changes.",
-            "Our teamwork was better more after the changes."
+            "Our teamwork was much better after the changes."
           ],
           "ans": "Our teamwork was much better after the changes.",
           "category": "error_spot",
@@ -1456,9 +1456,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly uses the preposition after \"listen\"?",
           "opts": [
+            "We were listening for our partner’s feedback.",
             "We were listening our partner’s feedback.",
-            "We were listening to our partner’s feedback.",
-            "We were listening for our partner’s feedback."
+            "We were listening to our partner’s feedback."
           ],
           "ans": "We were listening to our partner’s feedback.",
           "category": "error_spot",
@@ -1467,7 +1467,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph describing a recent group project, paraphrase a teammate’s contribution, add one polite suggestion, and end with a short reflection on the teamwork result.",
       "writingPlaceholder": "Example: In our science fair, Ali suggested we start with a video. I thought we could also add clear labels on the posters. This helped us achieve much better teamwork.",
-      "writingSample": "In our inter-house showcase, Sara suggested we open with a short video of our experiment. I added that we could also include clear labels on each poster to explain the steps. Together we created a handout for the judges, and the whole process gave us much better teamwork and confidence.",
+      "writingSample": "During our Lahore inter-house showcase, our group collaborated closely on a clean-water display. When Sara contributed the idea of opening with a short demo, I paraphrased her point first and made a polite suggestion to add labelled step cards. Whenever a detail seemed unclear, we paused to clarify our roles calmly. Listening with respect gave us much stronger teamwork and real confidence.",
       "rubricKeywords": [
         "collaborat",
         "contribut",
@@ -1636,8 +1636,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the sentence with the correct position of \"usually\":",
           "opts": [
-            "Usually I am punctual for class.",
             "I usually review my notes after dinner.",
+            "Usually I am punctual for class.",
             "I review usually my notes after dinner."
           ],
           "ans": "I usually review my notes after dinner.",
@@ -1648,9 +1648,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector best shows the next step in your afternoon routine?",
           "opts": [
+            "Because lunch, I take a short break before homework.",
             "After lunch, I take a short break before homework.",
-            "Although lunch, I take a short break before homework.",
-            "Because lunch, I take a short break before homework."
+            "Although lunch, I take a short break before homework."
           ],
           "ans": "After lunch, I take a short break before homework.",
           "category": "connector",
@@ -1672,9 +1672,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence uses the right verb tense for a daily habit?",
           "opts": [
+            "I waking up at six every school morning.",
             "I am waking up at six every school morning.",
-            "I wake up at six every school morning.",
-            "I waking up at six every school morning."
+            "I wake up at six every school morning."
           ],
           "ans": "I wake up at six every school morning.",
           "category": "tense",
@@ -1853,8 +1853,8 @@ VALUES
           "prompt": "2. Would you mind ______ your notes with me for five minutes?",
           "opts": [
             "share",
-            "sharing",
-            "to share"
+            "to share",
+            "sharing"
           ],
           "ans": "sharing",
           "category": "structure",
@@ -1864,8 +1864,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector links your request smoothly to your reason?",
           "opts": [
-            "Could you lend me a ruler because I forgot my geometry box?",
             "Could you lend me a ruler although I forgot my geometry box?",
+            "Could you lend me a ruler because I forgot my geometry box?",
             "Could you lend me a ruler unless I forgot my geometry box?"
           ],
           "ans": "Could you lend me a ruler because I forgot my geometry box?",
@@ -1876,8 +1876,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence replaces a blunt command with a polite request?",
           "opts": [
-            "Give me your ruler right now.",
             "Could I please borrow your ruler for a moment?",
+            "Give me your ruler right now.",
             "You give me your ruler quickly."
           ],
           "ans": "Could I please borrow your ruler for a moment?",
@@ -1888,8 +1888,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence uses \"borrow\" and \"lend\" accurately?",
           "opts": [
-            "Can you borrow me a blue pen until the end of class?",
             "Can you lend me a blue pen until the end of class?",
+            "Can you borrow me a blue pen until the end of class?",
             "May I lend your blue pen until the end of class?"
           ],
           "ans": "Can you lend me a blue pen until the end of class?",
@@ -2057,8 +2057,8 @@ VALUES
           "prompt": "1. Which sentence politely asks to move a study session to a new time?",
           "opts": [
             "We change the time to two o''clock.",
-            "Could we reschedule our study session for two o''clock?",
-            "Change the study schedule right now."
+            "Change the study schedule right now.",
+            "Could we reschedule our study session for two o''clock?"
           ],
           "ans": "Could we reschedule our study session for two o''clock?",
           "category": "structure",
@@ -2068,9 +2068,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Yesterday morning our school van ______ fifteen minutes late in the rain.",
           "opts": [
-            "arrived",
             "arrive",
-            "arriving"
+            "arriving",
+            "arrived"
           ],
           "ans": "arrived",
           "category": "tense",
@@ -2080,9 +2080,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best linking phrase: \"Assembly starts soon, ______ let us meet after lunch.\"",
           "opts": [
+            "although",
             "so",
-            "because",
-            "although"
+            "because"
           ],
           "ans": "so",
           "category": "connector",
@@ -2092,8 +2092,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which question asks for the time accurately?",
           "opts": [
-            "What is the time in your watch?",
             "What time is it by your watch?",
+            "What is the time in your watch?",
             "What time is on inside your watch?"
           ],
           "ans": "What time is it by your watch?",
@@ -2104,9 +2104,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly explains a delay using a noun phrase?",
           "opts": [
-            "I arrived late because traffic.",
             "I arrived late because of the heavy traffic.",
-            "I arrived late because of the bus broke down."
+            "I arrived late because of the bus broke down.",
+            "I arrived late because traffic."
           ],
           "ans": "I arrived late because of the heavy traffic.",
           "category": "error_spot",
@@ -2272,8 +2272,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Every evening my brother ______ his uniform before going to sleep.",
           "opts": [
-            "prepare",
             "prepares",
+            "prepare",
             "preparing"
           ],
           "ans": "prepares",
@@ -2284,9 +2284,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the best sequence word: \"First I finish my quiz. ______, I organize my study desk.\"",
           "opts": [
-            "Afterward",
             "Although",
-            "Unless"
+            "Unless",
+            "Afterward"
           ],
           "ans": "Afterward",
           "category": "connector",
@@ -2296,9 +2296,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector shows a clear contrast between weekdays and Sunday?",
           "opts": [
+            "On weekdays I wake up early; first on Sunday I sleep until eight.",
             "On weekdays I wake up early; however, on Sunday I sleep until eight.",
-            "On weekdays I wake up early; because on Sunday I sleep until eight.",
-            "On weekdays I wake up early; first on Sunday I sleep until eight."
+            "On weekdays I wake up early; because on Sunday I sleep until eight."
           ],
           "ans": "On weekdays I wake up early; however, on Sunday I sleep until eight.",
           "category": "connector",
@@ -2308,8 +2308,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses the right preposition before a day of the week?",
           "opts": [
-            "In Sunday I visit my grandparents in Multan.",
             "On Sunday I visit my grandparents in Multan.",
+            "In Sunday I visit my grandparents in Multan.",
             "At Sunday I visit my grandparents in Multan."
           ],
           "ans": "On Sunday I visit my grandparents in Multan.",
@@ -2320,9 +2320,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence uses accurate third-person present simple?",
           "opts": [
-            "She go to study club at four every afternoon.",
+            "She going to study club at four every afternoon.",
             "She goes to study club at four every afternoon.",
-            "She going to study club at four every afternoon."
+            "She go to study club at four every afternoon."
           ],
           "ans": "She goes to study club at four every afternoon.",
           "category": "error_spot",
@@ -2488,9 +2488,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which request uses \"lend\" and a polite modal accurately?",
           "opts": [
-            "Borrow me your notebook quickly.",
+            "Give me your notebook now.",
             "Excuse me, could you lend me your notebook for five minutes?",
-            "Give me your notebook now."
+            "Borrow me your notebook quickly."
           ],
           "ans": "Excuse me, could you lend me your notebook for five minutes?",
           "category": "structure",
@@ -2500,9 +2500,9 @@ VALUES
           "id": "q2",
           "prompt": "2. On weekdays our English study group ______ at four in the afternoon.",
           "opts": [
+            "meeting",
             "meet",
-            "meets",
-            "meeting"
+            "meets"
           ],
           "ans": "meets",
           "category": "tense",
@@ -2513,8 +2513,8 @@ VALUES
           "prompt": "3. Choose the best linking word: \"Our van ran late ______ the heavy rain.\"",
           "opts": [
             "because of",
-            "because",
-            "although"
+            "although",
+            "because"
           ],
           "ans": "because of",
           "category": "connector",
@@ -2524,8 +2524,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses \"every\" accurately?",
           "opts": [
-            "Every days I practice speaking aloud for fifteen minutes.",
             "Every day I practice speaking aloud for fifteen minutes.",
+            "Every days I practice speaking aloud for fifteen minutes.",
             "Every mornings I practice speaking aloud for fifteen minutes."
           ],
           "ans": "Every day I practice speaking aloud for fifteen minutes.",
@@ -2536,9 +2536,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which polite request uses the right verb for classroom lights?",
           "opts": [
-            "Please open the light before we read.",
+            "You open the light right now.",
             "Could you please turn on the light before we read?",
-            "You open the light right now."
+            "Please open the light before we read."
           ],
           "ans": "Could you please turn on the light before we read?",
           "category": "error_spot",
@@ -2716,9 +2716,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the sentence that pairs \"is\" and \"has\" accurately:",
           "opts": [
+            "My grandmother is patient and is a warm smile.",
             "My grandmother is patient and has a warm smile.",
-            "My grandmother has patient and is a warm smile.",
-            "My grandmother is patient and is a warm smile."
+            "My grandmother has patient and is a warm smile."
           ],
           "ans": "My grandmother is patient and has a warm smile.",
           "category": "structure",
@@ -2729,8 +2729,8 @@ VALUES
           "prompt": "3. Which connector links a personality trait to its supporting example?",
           "opts": [
             "My friend is generous because he shares his notes before quizzes.",
-            "My friend is generous although he shares his notes before quizzes.",
-            "My friend is generous unless he shares his notes before quizzes."
+            "My friend is generous unless he shares his notes before quizzes.",
+            "My friend is generous although he shares his notes before quizzes."
           ],
           "ans": "My friend is generous because he shares his notes before quizzes.",
           "category": "connector",
@@ -2740,8 +2740,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which introduction uses the natural English word for a cousin?",
           "opts": [
-            "He is my cousin brother Tariq.",
             "He is my cousin Tariq.",
+            "He is my cousin brother Tariq.",
             "He is my real cousin brother Tariq."
           ],
           "ans": "He is my cousin Tariq.",
@@ -2753,8 +2753,8 @@ VALUES
           "prompt": "5. Which sentence introduces a sister naturally?",
           "opts": [
             "Sana is my real sister, and she is very cheerful.",
-            "Sana is my older sister, and she is very cheerful.",
-            "Sana is real sister of me, and she is very cheerful."
+            "Sana is real sister of me, and she is very cheerful.",
+            "Sana is my older sister, and she is very cheerful."
           ],
           "ans": "Sana is my older sister, and she is very cheerful.",
           "category": "error_spot",
@@ -2920,9 +2920,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which word describes a teacher who can always be trusted to keep promises?",
           "opts": [
+            "unexpected",
             "dependable",
-            "nervous",
-            "unexpected"
+            "nervous"
           ],
           "ans": "dependable",
           "category": "structure",
@@ -2932,9 +2932,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Every morning Uncle Rashid ______ the library doors five minutes early.",
           "opts": [
-            "unlock",
+            "unlocking",
             "unlocks",
-            "unlocking"
+            "unlock"
           ],
           "ans": "unlocks",
           "category": "tense",
@@ -2944,9 +2944,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to link a calm style with firm lab safety:",
           "opts": [
-            "Our lab instructor is soft-spoken, yet he is firm about safety goggles.",
             "Our lab instructor is soft-spoken, because he is firm about safety goggles.",
-            "Our lab instructor is soft-spoken, so he is firm about safety goggles."
+            "Our lab instructor is soft-spoken, so he is firm about safety goggles.",
+            "Our lab instructor is soft-spoken, yet he is firm about safety goggles."
           ],
           "ans": "Our lab instructor is soft-spoken, yet he is firm about safety goggles.",
           "category": "connector",
@@ -2956,8 +2956,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence states a person’s job naturally without extra filler?",
           "opts": [
-            "My uncle is a doctor by profession.",
             "My uncle is a doctor.",
+            "My uncle is a doctor by profession.",
             "My uncle is doctor by his profession."
           ],
           "ans": "My uncle is a doctor.",
@@ -2968,8 +2968,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence describes a personal quality with the correct verb form?",
           "opts": [
-            "Miss Sana is having a kind heart and great patience.",
             "Miss Sana has a kind heart and great patience.",
+            "Miss Sana is having a kind heart and great patience.",
             "Miss Sana having a kind heart and great patience."
           ],
           "ans": "Miss Sana has a kind heart and great patience.",
@@ -3136,8 +3136,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Nurse Rubina has served our neighbourhood clinic ______ nine years.",
           "opts": [
-            "for",
             "since",
+            "for",
             "from"
           ],
           "ans": "for",
@@ -3148,9 +3148,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Last winter local rescue volunteers ______ blankets to twenty families.",
           "opts": [
-            "deliver",
             "delivered",
-            "delivering"
+            "delivering",
+            "deliver"
           ],
           "ans": "delivered",
           "category": "tense",
@@ -3160,9 +3160,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the warmest transition before asking your next interview question:",
           "opts": [
-            "That sounds truly inspiring — may I ask what advice you have for students?",
+            "Whatever, what advice do you have for students?",
             "Okay finish that — tell me your advice now.",
-            "Whatever, what advice do you have for students?"
+            "That sounds truly inspiring — may I ask what advice you have for students?"
           ],
           "ans": "That sounds truly inspiring — may I ask what advice you have for students?",
           "category": "connector",
@@ -3172,9 +3172,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which question politely asks a guest for their name?",
           "opts": [
-            "What is your good name, sir?",
+            "Tell me your good name right now.",
             "May I ask your name, please?",
-            "Tell me your good name right now."
+            "What is your good name, sir?"
           ],
           "ans": "May I ask your name, please?",
           "category": "error_spot",
@@ -3185,8 +3185,8 @@ VALUES
           "prompt": "5. Which question correctly asks how long someone has held their role?",
           "opts": [
             "Since how many years you work at this clinic?",
-            "How long have you worked at this clinic?",
-            "From how many years are you working here?"
+            "From how many years are you working here?",
+            "How long have you worked at this clinic?"
           ],
           "ans": "How long have you worked at this clinic?",
           "category": "error_spot",
@@ -3352,8 +3352,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Which closing sentence explains why you admire someone naturally?",
           "opts": [
-            "I look up to her because she stays patient and generous every day.",
             "I look up her because she stays patient and generous every day.",
+            "I look up to her because she stays patient and generous every day.",
             "I look to up her because she stays patient and generous every day."
           ],
           "ans": "I look up to her because she stays patient and generous every day.",
@@ -3364,8 +3364,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Last month Uncle Saleem ______ three students'' bicycles before morning assembly.",
           "opts": [
-            "repair",
             "repaired",
+            "repair",
             "repairing"
           ],
           "ans": "repaired",
@@ -3388,9 +3388,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses the right intensifier before \"hardworking\"?",
           "opts": [
-            "Our school gardener is very much hardworking.",
+            "Our school gardener is too much hardworking.",
             "Our school gardener is very hardworking.",
-            "Our school gardener is too much hardworking."
+            "Our school gardener is very much hardworking."
           ],
           "ans": "Our school gardener is very hardworking.",
           "category": "error_spot",
@@ -3401,8 +3401,8 @@ VALUES
           "prompt": "5. Which sentence uses the verb \"help\" accurately?",
           "opts": [
             "She always helps to everyone on our lane.",
-            "She always helps everyone on our lane.",
-            "She always helping to everyone on our lane."
+            "She always helping to everyone on our lane.",
+            "She always helps everyone on our lane."
           ],
           "ans": "She always helps everyone on our lane.",
           "category": "error_spot",
@@ -3568,9 +3568,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence introduces a family member and job cleanly?",
           "opts": [
+            "My real cousin is having a nurse job.",
             "My cousin brother is a nurse by profession.",
-            "My cousin is a dedicated nurse at the local clinic.",
-            "My real cousin is having a nurse job."
+            "My cousin is a dedicated nurse at the local clinic."
           ],
           "ans": "My cousin is a dedicated nurse at the local clinic.",
           "category": "structure",
@@ -3581,8 +3581,8 @@ VALUES
           "prompt": "2. Our neighbourhood librarian ______ students find reading books for over ten years.",
           "opts": [
             "has helped",
-            "have helped",
-            "is helping to"
+            "is helping to",
+            "have helped"
           ],
           "ans": "has helped",
           "category": "tense",
@@ -3592,8 +3592,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to link character and community admiration:",
           "opts": [
-            "He is dependable and generous, so everyone in our lane admires him.",
             "He is dependable and generous, although everyone in our lane admires him.",
+            "He is dependable and generous, so everyone in our lane admires him.",
             "He is dependable and generous, unless everyone in our lane admires him."
           ],
           "ans": "He is dependable and generous, so everyone in our lane admires him.",
@@ -3616,8 +3616,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence has accurate subject-verb agreement with \"everyone\"?",
           "opts": [
-            "Everyone in our school respect our dependable librarian.",
             "Everyone in our school respects our dependable librarian.",
+            "Everyone in our school respect our dependable librarian.",
             "Everyone in our school are respecting our dependable librarian."
           ],
           "ans": "Everyone in our school respects our dependable librarian.",
@@ -3784,9 +3784,9 @@ VALUES
           "id": "q1",
           "prompt": "1. ______ new students need to bring a notebook to the reading club?",
           "opts": [
-            "Do",
             "Does",
-            "Is"
+            "Is",
+            "Do"
           ],
           "ans": "Do",
           "category": "structure",
@@ -3796,8 +3796,8 @@ VALUES
           "id": "q2",
           "prompt": "2. How ______ I register for the weekend robotics workshop?",
           "opts": [
-            "can",
             "am",
+            "can",
             "has"
           ],
           "ans": "can",
@@ -3809,8 +3809,8 @@ VALUES
           "prompt": "3. Choose the best question joining two club details cleanly:",
           "opts": [
             "Where does the club meet, and when does it finish?",
-            "Where does the club meet, because when does it finish?",
-            "Where does the club meet, although when does it finish?"
+            "Where does the club meet, although when does it finish?",
+            "Where does the club meet, because when does it finish?"
           ],
           "ans": "Where does the club meet, and when does it finish?",
           "category": "connector",
@@ -3832,8 +3832,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which question uses \"does\" accurately to ask about assembly time?",
           "opts": [
-            "When the assembly starts?",
             "When does the assembly start?",
+            "When the assembly starts?",
             "When does the assembly starts?"
           ],
           "ans": "When does the assembly start?",
@@ -4000,9 +4000,9 @@ VALUES
           "id": "q1",
           "prompt": "1. The reading room is adjacent ______ the main staircase.",
           "opts": [
-            "to",
             "of",
-            "from"
+            "from",
+            "to"
           ],
           "ans": "to",
           "category": "structure",
@@ -4013,8 +4013,8 @@ VALUES
           "prompt": "2. Which word means \"directly across from\" when describing campus rooms?",
           "opts": [
             "opposite",
-            "punctual",
-            "generous"
+            "generous",
+            "punctual"
           ],
           "ans": "opposite",
           "category": "structure",
@@ -4228,9 +4228,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Last week our class ______ twenty new science encyclopedias from the reading room.",
           "opts": [
+            "borrowing",
             "borrowed",
-            "borrow",
-            "borrowing"
+            "borrow"
           ],
           "ans": "borrowed",
           "category": "tense",
@@ -4240,8 +4240,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best linking phrase to confirm an instruction politely:",
           "opts": [
-            "Just to double-check, should I submit this form before two o''clock?",
             "However double-check, should I submit this form before two o''clock?",
+            "Just to double-check, should I submit this form before two o''clock?",
             "Because double-check, should I submit this form before two o''clock?"
           ],
           "ans": "Just to double-check, should I submit this form before two o''clock?",
@@ -4253,8 +4253,8 @@ VALUES
           "prompt": "4. Which indirect question uses the right word order?",
           "opts": [
             "Could you tell me where is the library card form?",
-            "Could you tell me where the library card form is?",
-            "Could you tell me where does the library card form is?"
+            "Could you tell me where does the library card form is?",
+            "Could you tell me where the library card form is?"
           ],
           "ans": "Could you tell me where the library card form is?",
           "category": "error_spot",
@@ -4264,9 +4264,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which question asks about library book limits accurately?",
           "opts": [
+            "How much books can I borrow?",
             "How much books can I issue?",
-            "How many books can I borrow?",
-            "How much books can I borrow?"
+            "How many books can I borrow?"
           ],
           "ans": "How many books can I borrow?",
           "category": "error_spot",
@@ -4432,9 +4432,9 @@ VALUES
           "id": "q1",
           "prompt": "1. The tall neem tree near the gate serves as an easy ______ for new students.",
           "opts": [
-            "landmark",
             "routine",
-            "mentor"
+            "mentor",
+            "landmark"
           ],
           "ans": "landmark",
           "category": "structure",
@@ -4444,9 +4444,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Every Monday morning the office staff ______ fresh club flyers on the noticeboard.",
           "opts": [
-            "pin",
+            "pinning",
             "pinned",
-            "pinning"
+            "pin"
           ],
           "ans": "pin",
           "category": "tense",
@@ -4456,9 +4456,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to close a welcome guide with helpful reassurance:",
           "opts": [
+            "Finally, because you ever lose your way, simply ask any prefect in a blue badge.",
             "Finally, if you ever lose your way, simply ask any prefect in a blue badge.",
-            "Finally, although you ever lose your way, simply ask any prefect in a blue badge.",
-            "Finally, because you ever lose your way, simply ask any prefect in a blue badge."
+            "Finally, although you ever lose your way, simply ask any prefect in a blue badge."
           ],
           "ans": "Finally, if you ever lose your way, simply ask any prefect in a blue badge.",
           "category": "connector",
@@ -4468,9 +4468,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses the verb \"ask\" accurately?",
           "opts": [
-            "You can ask from the prefect for your room number.",
             "You can ask the prefect for your room number.",
-            "You can asking from the prefect for your room number."
+            "You can asking from the prefect for your room number.",
+            "You can ask from the prefect for your room number."
           ],
           "ans": "You can ask the prefect for your room number.",
           "category": "error_spot",
@@ -4480,9 +4480,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence uses the right preposition for a building floor?",
           "opts": [
-            "The computer lab is in the second floor.",
+            "The computer lab is at inside the second floor.",
             "The computer lab is on the second floor.",
-            "The computer lab is at inside the second floor."
+            "The computer lab is in the second floor."
           ],
           "ans": "The computer lab is on the second floor.",
           "category": "error_spot",
@@ -4661,8 +4661,8 @@ VALUES
           "prompt": "2. When ______ our school library open each morning?",
           "opts": [
             "does",
-            "do",
-            "is"
+            "is",
+            "do"
           ],
           "ans": "does",
           "category": "tense",
@@ -4672,9 +4672,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest sentence linking a floor number and nearby room:",
           "opts": [
-            "The science lab is on the first floor, adjacent to the main staircase.",
             "The science lab is in the first floor, back side of the main staircase.",
-            "The science lab is at the first floor, adjacent of the main staircase."
+            "The science lab is at the first floor, adjacent of the main staircase.",
+            "The science lab is on the first floor, adjacent to the main staircase."
           ],
           "ans": "The science lab is on the first floor, adjacent to the main staircase.",
           "category": "structure",
@@ -4684,8 +4684,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which direct question uses the right English word order?",
           "opts": [
-            "Why you are going to the computer lab?",
             "Why are you going to the computer lab?",
+            "Why you are going to the computer lab?",
             "Why do you are going to the computer lab?"
           ],
           "ans": "Why are you going to the computer lab?",
@@ -4696,9 +4696,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which walking direction uses accurate English phrasing?",
           "opts": [
-            "Walk till the end of the corridor and turn right side.",
+            "Walk until the end of the corridor and take right side.",
             "Walk to the end of the corridor and turn right.",
-            "Walk until the end of the corridor and take right side."
+            "Walk till the end of the corridor and turn right side."
           ],
           "ans": "Walk to the end of the corridor and turn right.",
           "category": "error_spot",
@@ -4864,9 +4864,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Last Friday our house ______ along the boundary rope to support the runners.",
           "opts": [
-            "gathered",
             "gather",
-            "gathering"
+            "gathering",
+            "gathered"
           ],
           "ans": "gathered",
           "category": "tense",
@@ -4889,8 +4889,8 @@ VALUES
           "prompt": "3. Choose the best connector to show what happened right after the race:",
           "opts": [
             "Afterward, both teams shook hands and celebrated with cold lemonade.",
-            "Although, both teams shook hands and celebrated with cold lemonade.",
-            "Unless, both teams shook hands and celebrated with cold lemonade."
+            "Unless, both teams shook hands and celebrated with cold lemonade.",
+            "Although, both teams shook hands and celebrated with cold lemonade."
           ],
           "ans": "Afterward, both teams shook hands and celebrated with cold lemonade.",
           "category": "connector",
@@ -4901,8 +4901,8 @@ VALUES
           "prompt": "4. Which time expression sounds completely natural in English?",
           "opts": [
             "Yesterday night it rained heavily.",
-            "Last night it rained heavily.",
-            "In yesterday night it rained heavily."
+            "In yesterday night it rained heavily.",
+            "Last night it rained heavily."
           ],
           "ans": "Last night it rained heavily.",
           "category": "error_spot",
@@ -5080,9 +5080,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Yesterday Zainab ______ calmly without reading notes during the indoor assembly.",
           "opts": [
+            "speaking",
             "spoke",
-            "speaked",
-            "speaking"
+            "speaked"
           ],
           "ans": "spoke",
           "category": "tense",
@@ -5092,8 +5092,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Even when the power went out, our class ______ lose focus.",
           "opts": [
-            "didn''t",
             "wasn''t",
+            "didn''t",
             "don''t"
           ],
           "ans": "didn''t",
@@ -5116,8 +5116,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which negative past sentence uses the right verb form?",
           "opts": [
-            "We didn''t brought umbrellas to assembly.",
             "We didn''t bring umbrellas to assembly.",
+            "We didn''t brought umbrellas to assembly.",
             "We didn''t bringing umbrellas to assembly."
           ],
           "ans": "We didn''t bring umbrellas to assembly.",
@@ -5129,8 +5129,8 @@ VALUES
           "prompt": "5. Which sentence uses the correct irregular past tense of \"catch\"?",
           "opts": [
             "He catched the falling poster cleanly.",
-            "He caught the falling poster cleanly.",
-            "He catch the falling poster cleanly yesterday."
+            "He catch the falling poster cleanly yesterday.",
+            "He caught the falling poster cleanly."
           ],
           "ans": "He caught the falling poster cleanly.",
           "category": "error_spot",
@@ -5296,9 +5296,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which warm response keeps a friend’s weekend story going naturally?",
           "opts": [
-            "Really? What happened next?",
             "Stop now, that is enough.",
-            "Tell me nothing else."
+            "Tell me nothing else.",
+            "Really? What happened next?"
           ],
           "ans": "Really? What happened next?",
           "category": "structure",
@@ -5308,9 +5308,9 @@ VALUES
           "id": "q2",
           "prompt": "2. At the book fair my parents ______ proud when my brother answered the quiz.",
           "opts": [
+            "feeling",
             "felt",
-            "feel",
-            "feeling"
+            "feel"
           ],
           "ans": "felt",
           "category": "tense",
@@ -5321,8 +5321,8 @@ VALUES
           "prompt": "3. Choose the best linking word: \"A quiz began on stage, ______ I invited my brother to join.\"",
           "opts": [
             "so",
-            "although",
-            "unless"
+            "unless",
+            "although"
           ],
           "ans": "so",
           "category": "connector",
@@ -5332,9 +5332,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses the verb \"enjoy\" accurately?",
           "opts": [
-            "I enjoyed a lot at the Lahore book fair.",
             "I enjoyed the Lahore book fair a lot.",
-            "I enjoyed very much at there."
+            "I enjoyed very much at there.",
+            "I enjoyed a lot at the Lahore book fair."
           ],
           "ans": "I enjoyed the Lahore book fair a lot.",
           "category": "error_spot",
@@ -5344,9 +5344,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly reports asking a cousin to join you?",
           "opts": [
+            "Then I asked to him that come with me.",
             "Then I told him that come with me to the stall.",
-            "Then I asked him to come with me to the stall.",
-            "Then I asked to him that come with me."
+            "Then I asked him to come with me to the stall."
           ],
           "ans": "Then I asked him to come with me to the stall.",
           "category": "error_spot",
@@ -5513,8 +5513,8 @@ VALUES
           "prompt": "1. Which phrase introduces the key middle moment when a story changes direction?",
           "opts": [
             "The turning point came when...",
-            "Every day we wake up when...",
-            "Excuse me, where is..."
+            "Excuse me, where is...",
+            "Every day we wake up when..."
           ],
           "ans": "The turning point came when...",
           "category": "structure",
@@ -5524,8 +5524,8 @@ VALUES
           "id": "q2",
           "prompt": "2. When the scoreboard went dark, our team captain ______ calm and answered clearly.",
           "opts": [
-            "stayed",
             "stay",
+            "stayed",
             "staying"
           ],
           "ans": "stayed",
@@ -5536,9 +5536,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best closing connector for the final sentence of your story:",
           "opts": [
-            "In the end, we won the trophy and learned to trust teamwork.",
             "Because the end, we won the trophy and learned to trust teamwork.",
-            "Although the end, we won the trophy and learned to trust teamwork."
+            "Although the end, we won the trophy and learned to trust teamwork.",
+            "In the end, we won the trophy and learned to trust teamwork."
           ],
           "ans": "In the end, we won the trophy and learned to trust teamwork.",
           "category": "connector",
@@ -5548,9 +5548,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which opening time phrase is grammatically clean?",
           "opts": [
-            "In last week our team won the inter-house quiz.",
             "Last week our team won the inter-house quiz.",
-            "On last week our team won the inter-house quiz."
+            "On last week our team won the inter-house quiz.",
+            "In last week our team won the inter-house quiz."
           ],
           "ans": "Last week our team won the inter-house quiz.",
           "category": "error_spot",
@@ -5560,9 +5560,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence expresses happiness cleanly?",
           "opts": [
+            "We were much happy when the results were announced.",
             "We were very much happy when the results were announced.",
-            "We were very happy when the results were announced.",
-            "We were much happy when the results were announced."
+            "We were very happy when the results were announced."
           ],
           "ans": "We were very happy when the results were announced.",
           "category": "error_spot",
@@ -5729,8 +5729,8 @@ VALUES
           "prompt": "1. Which past-tense opening is clean and natural?",
           "opts": [
             "In yesterday night we were went to the school hall.",
-            "Last Friday we went to the school hall in Hyderabad.",
-            "On last Friday we were went to the school hall."
+            "On last Friday we were went to the school hall.",
+            "Last Friday we went to the school hall in Hyderabad."
           ],
           "ans": "Last Friday we went to the school hall in Hyderabad.",
           "category": "structure",
@@ -5740,9 +5740,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Yesterday our teammates ______ the fallen banner before it touched the floor.",
           "opts": [
+            "catch",
             "caught",
-            "catched",
-            "catch"
+            "catched"
           ],
           "ans": "caught",
           "category": "tense",
@@ -5753,8 +5753,8 @@ VALUES
           "prompt": "3. Choose the best connector to link a nervous start with a proud finish:",
           "opts": [
             "Although we felt nervous backstage, we spoke steadily in the end.",
-            "Although we felt nervous backstage, but we spoke steadily in the end.",
-            "Because we felt nervous backstage, we spoke steadily in the end."
+            "Because we felt nervous backstage, we spoke steadily in the end.",
+            "Although we felt nervous backstage, but we spoke steadily in the end."
           ],
           "ans": "Although we felt nervous backstage, we spoke steadily in the end.",
           "category": "connector",
@@ -5764,9 +5764,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which negative past sentence uses the correct verb form?",
           "opts": [
+            "Zainab didn''t forgetting her lines during the play.",
             "Zainab didn''t forgot her lines during the play.",
-            "Zainab didn''t forget her lines during the play.",
-            "Zainab didn''t forgetting her lines during the play."
+            "Zainab didn''t forget her lines during the play."
           ],
           "ans": "Zainab didn''t forget her lines during the play.",
           "category": "error_spot",
@@ -5776,9 +5776,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which closing sentence avoids redundant wording?",
           "opts": [
-            "After celebrating with our teachers, we returned back home.",
             "After celebrating with our teachers, we returned home.",
-            "After celebrating with our teachers, we returned back to home."
+            "After celebrating with our teachers, we returned back to home.",
+            "After celebrating with our teachers, we returned back home."
           ],
           "ans": "After celebrating with our teachers, we returned home.",
           "category": "error_spot",
@@ -5945,8 +5945,8 @@ VALUES
           "prompt": "1. Which phrase correctly starts a polite opinion?",
           "opts": [
             "According to me",
-            "In my view",
-            "My opinion is"
+            "My opinion is",
+            "In my view"
           ],
           "ans": "In my view",
           "category": "structure",
@@ -5956,9 +5956,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the correct verb form for the singular noun \"news\":",
           "opts": [
-            "news are",
             "news is",
-            "news were"
+            "news were",
+            "news are"
           ],
           "ans": "news is",
           "category": "error_spot",
@@ -5968,9 +5968,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector best links a second reason?",
           "opts": [
-            "Also",
+            "Moreover",
             "Second",
-            "Moreover"
+            "Also"
           ],
           "ans": "Second",
           "category": "connector",
@@ -5980,9 +5980,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common phrasing slip \"According to me\"?",
           "opts": [
-            "According to me, the claim is false.",
+            "My view says the claim is false.",
             "In my opinion, the claim is false.",
-            "My view says the claim is false."
+            "According to me, the claim is false."
           ],
           "ans": "In my opinion, the claim is false.",
           "category": "error_spot",
@@ -5993,8 +5993,8 @@ VALUES
           "prompt": "5. Which version corrects the subject-verb error in \"This news are fake\"?",
           "opts": [
             "This news are fake",
-            "This news is fake",
-            "These news is fake"
+            "These news is fake",
+            "This news is fake"
           ],
           "ans": "This news is fake",
           "category": "error_spot",
@@ -6160,9 +6160,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which phrase best acknowledges a partner’s idea before disagreeing?",
           "opts": [
-            "I disagree completely",
+            "Stop talking",
             "I see your point",
-            "Stop talking"
+            "I disagree completely"
           ],
           "ans": "I see your point",
           "category": "structure",
@@ -6173,8 +6173,8 @@ VALUES
           "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"Yesterday we ______ the article’s source before the meeting.\"",
           "opts": [
             "verify",
-            "verified",
-            "verifying"
+            "verifying",
+            "verified"
           ],
           "ans": "verified",
           "category": "tense",
@@ -6184,9 +6184,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector introduces a respectful counter-argument?",
           "opts": [
-            "but",
             "however",
-            "and"
+            "and",
+            "but"
           ],
           "ans": "however",
           "category": "connector",
@@ -6196,9 +6196,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common phrasing slip \"I am agree with you\"?",
           "opts": [
-            "I am agree with you",
             "I agree with you",
-            "I am agreeing with you"
+            "I am agreeing with you",
+            "I am agree with you"
           ],
           "ans": "I agree with you",
           "category": "error_spot",
@@ -6209,8 +6209,8 @@ VALUES
           "prompt": "5. Which sentence correctly uses the uncountable noun for the common phrasing slip about \"many informations online\"?",
           "opts": [
             "many informations online",
-            "a lot of information online",
-            "many information online"
+            "many information online",
+            "a lot of information online"
           ],
           "ans": "a lot of information online",
           "category": "error_spot",
@@ -6219,7 +6219,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-100 word paragraph describing a news article you discussed in the club, state your opinion, and give two simple reasons supporting it.",
       "writingPlaceholder": "Example: In our media club we read an article about climate change. I think the data is unreliable because...",
-      "writingSample": "In our Media Literacy Club we examined an online article about a new technology. I believe the piece is not credible because the author provides no verifiable sources and the statistics seem exaggerated. While the headline is catchy, I think we should verify the facts before sharing it with others.",
+      "writingSample": "In our Islamabad Media Literacy Club, we reviewed an online article claiming a new battery charges phones in two seconds. Although I agree the headline sounds exciting, I politely disagree that the post is credible because it cites zero independent sources. Good digital etiquette means offering a calm counter-reason and encouraging classmates to verify surprising claims before sharing them.",
       "rubricKeywords": [
         "agree",
         "disagree",
@@ -6376,8 +6376,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses a polite modal for a request?",
           "opts": [
-            "Send me the notice now.",
             "Could you forward the notice, please?",
+            "Send me the notice now.",
             "Send the notice!"
           ],
           "ans": "Could you forward the notice, please?",
@@ -6388,8 +6388,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the past simple form to describe what you did earlier today.",
           "opts": [
-            "verify",
             "verified",
+            "verify",
             "verifying"
           ],
           "ans": "verified",
@@ -6400,9 +6400,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector best links your opinion to supporting reasons?",
           "opts": [
-            "because",
             "but",
-            "however"
+            "however",
+            "because"
           ],
           "ans": "because",
           "category": "connector",
@@ -6412,9 +6412,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common \"return back\" slip?",
           "opts": [
+            "Please return the message after you read it.",
             "Please return back the message after you read it.",
-            "Please forward the message after you read it.",
-            "Please return the message after you read it."
+            "Please forward the message after you read it."
           ],
           "ans": "Please forward the message after you read it.",
           "category": "error_spot",
@@ -6435,7 +6435,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph describing how you checked a forwarded alert about the exam, what you found, and your polite opinion with two reasons.",
       "writingPlaceholder": "Example: I saw a message about the exam being delayed. I opened the school website and the weather department’s page...",
-      "writingSample": "I saw a forwarded alert saying the morning exam would be moved because of the monsoon. I opened the school’s official portal and the national weather service; both confirmed the exam remains at 9 am and forecast only light drizzle. Therefore, I think we should keep the schedule because the school has already announced it and the weather is not severe. I asked my friends to forward the official notice so everyone stays informed.",
+      "writingSample": "Yesterday a forwarded rumour in our Lahore class chat claimed morning exams were cancelled due to monsoon rain. Before replying, I visited our school’s official portal to verify the real fact: classes remained on schedule with only light drizzle expected. In my polite opinion, checking official updates prevents panic and keeps classmates focused. I shared the verified link calmly so everyone stayed informed.",
       "rubricKeywords": [
         "verify",
         "official",
@@ -6592,9 +6592,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the sentence that correctly uses a polite request for advice:",
           "opts": [
+            "Give me advice the article.",
             "Give me an advice on the article.",
-            "Could you give me advice on the article?",
-            "Give me advice the article."
+            "Could you give me advice on the article?"
           ],
           "ans": "Could you give me advice on the article?",
           "category": "structure",
@@ -6604,8 +6604,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Which verb form correctly completes the sentence about past teamwork?",
           "opts": [
-            "verified",
             "verifying",
+            "verified",
             "verify"
           ],
           "ans": "verified",
@@ -6616,9 +6616,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Select the best connector to add a second reason:",
           "opts": [
-            "Also,",
+            "Because,",
             "But,",
-            "Because,"
+            "Also,"
           ],
           "ans": "Also,",
           "category": "connector",
@@ -6628,9 +6628,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common \"advice\" slip?",
           "opts": [
-            "Give me an advice on how to check it.",
             "Give me advice on how to check it.",
-            "Give me an advise on how to check it."
+            "Give me an advise on how to check it.",
+            "Give me an advice on how to check it."
           ],
           "ans": "Give me advice on how to check it.",
           "category": "error_spot",
@@ -6651,7 +6651,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-80 word advisory paragraph that states one digital etiquette rule, gives two reasons why it is important, and ends with a polite suggestion for classmates.",
       "writingPlaceholder": "Example: I think we should always verify news before sharing it. First, it stops false rumors. Second, it builds trust among readers. Could everyone check the source before posting?",
-      "writingSample": "I believe we should verify any news before posting it in our class chat. First, it prevents the spread of false rumors, and second, it makes our group discussions more trustworthy. Could everyone take a moment to check the source and link before sharing?",
+      "writingSample": "One essential rule of digital etiquette is to verify every forwarded alert before posting it in a school study group. First, checking whether a link comes from a credible source prevents false rumours from worrying classmates. Second, following this helpful advice keeps class chats calm and focused on homework. Could everyone pause for ten seconds and add a polite source check before sharing?",
       "rubricKeywords": [
         "verify",
         "advice",
@@ -6808,9 +6808,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the sentence that correctly uses the vocabulary word \"credible\":",
           "opts": [
-            "The rumor was credible, so we shared it immediately.",
+            "Credible is a nice word for any story.",
             "The article is credible because it cites official sources.",
-            "Credible is a nice word for any story."
+            "The rumor was credible, so we shared it immediately."
           ],
           "ans": "The article is credible because it cites official sources.",
           "category": "structure",
@@ -6845,8 +6845,8 @@ VALUES
           "prompt": "4. Which sentence avoids the redundant family term?",
           "opts": [
             "My cousin brother sent the link.",
-            "My cousin sent the link.",
-            "My cousin brother of mine sent the link."
+            "My cousin brother of mine sent the link.",
+            "My cousin sent the link."
           ],
           "ans": "My cousin sent the link.",
           "category": "error_spot",
@@ -6856,8 +6856,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which wording correctly expresses the advice without redundancy?",
           "opts": [
-            "Do not forward without checking it first time.",
             "Check the source before forwarding.",
+            "Do not forward without checking it first time.",
             "Do not forward without checking it first time now."
           ],
           "ans": "Check the source before forwarding.",
@@ -6867,7 +6867,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-100 word paragraph giving your opinion on why fact-checking online news is essential, include two reasons, and show a polite way to disagree with a classmate’s opposite view.",
       "writingPlaceholder": "Example: I think we must verify news before sharing because ... and ... . If someone says ... I would respond ...",
-      "writingSample": "I think we must verify news before sharing because it stops rumors and because it shows respect for our classmates. If a peer argues that speed is more important, I would say, \"I see your point, however checking the source first keeps our information trustworthy.\"",
+      "writingSample": "In my opinion, good digital etiquette requires students to verify online headlines before forwarding them. There are two clear reasons: first, checking credible educational portals stops misleading rumours quickly; second, it shows respect for classmates’ study time. If a peer argues that sharing fast matters more, I would reply in a polite tone: \"I hear your view; however, verifying the source protects everyone.\"",
       "rubricKeywords": [
         "verify",
         "etiquett",
@@ -7024,9 +7024,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses present simple for a daily habit?",
           "opts": [
+            "I always checking the equipment before class.",
             "I always check the equipment before class.",
-            "I always checked the equipment before class.",
-            "I always checking the equipment before class."
+            "I always checked the equipment before class."
           ],
           "ans": "I always check the equipment before class.",
           "category": "tense",
@@ -7036,9 +7036,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the sentence that correctly links two ideas with \"because\".",
           "opts": [
-            "We succeeded because we followed the correct sequence.",
             "We succeeded because we following the correct sequence.",
-            "We succeeded because we followed correct sequence."
+            "We succeeded because we followed correct sequence.",
+            "We succeeded because we followed the correct sequence."
           ],
           "ans": "We succeeded because we followed the correct sequence.",
           "category": "connector",
@@ -7048,9 +7048,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which option uses \"although\" correctly to show contrast?",
           "opts": [
+            "Although the lab was quiet, we hearing the circuit humming.",
             "Although the lab was quiet, we heard the circuit humming.",
-            "Although the lab was quiet we heard the circuit humming.",
-            "Although the lab was quiet, we hearing the circuit humming."
+            "Although the lab was quiet we heard the circuit humming."
           ],
           "ans": "Although the lab was quiet, we heard the circuit humming.",
           "category": "connector",
@@ -7060,8 +7060,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common slip \"I did not knew the result\"?",
           "opts": [
-            "I did not knew the result.",
             "I did not know the result.",
+            "I did not knew the result.",
             "I did not knowing the result."
           ],
           "ans": "I did not know the result.",
@@ -7073,8 +7073,8 @@ VALUES
           "prompt": "5. Which sentence avoids the common slip \"Yesterday we go to the lab\"?",
           "opts": [
             "Yesterday we go to the lab.",
-            "Yesterday we went to the lab.",
-            "Yesterday we going to the lab."
+            "Yesterday we going to the lab.",
+            "Yesterday we went to the lab."
           ],
           "ans": "Yesterday we went to the lab.",
           "category": "error_spot",
@@ -7083,7 +7083,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph describing your everyday lab routine and what you did yesterday during the solar circuit test, using at least one connector.",
       "writingPlaceholder": "Example: Every morning I check the equipment, and yesterday we tested the solar circuit because the sun was bright...",
-      "writingSample": "Every morning I check the voltage meter and arrange the tools before class starts. Yesterday we went to the lab early, tested the solar circuit, and recorded the voltage because the sunlight was strong. Although the weather was hot, the readings were clear, and now we will practice the sequence again tomorrow to keep our results consistent.",
+      "writingSample": "In my everyday present routine, I check the physics bench and arrange our tools before class begins. In contrast, yesterday’s past solar-circuit trial was unusually lively because bright Lahore sunshine gave strong voltage readings. First we wired the panel, and next we recorded three clear numbers in sequence. Connecting present habits with past lab trials helps our group practice steady, accurate explanations.",
       "rubricKeywords": [
         "present",
         "past",
@@ -7240,9 +7240,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the correct way to show cause:",
           "opts": [
+            "Because it was late we left early.",
             "Because of it was late, we left early.",
-            "Because it was late, we left early.",
-            "Because it was late we left early."
+            "Because it was late, we left early."
           ],
           "ans": "Because it was late, we left early.",
           "category": "structure",
@@ -7252,9 +7252,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Which sentence correctly uses a contrast connector?",
           "opts": [
-            "Although it was noisy, but we studied.",
             "Although it was noisy, we studied.",
-            "Although it was noisy we studied, however."
+            "Although it was noisy we studied, however.",
+            "Although it was noisy, but we studied."
           ],
           "ans": "Although it was noisy, we studied.",
           "category": "connector",
@@ -7276,8 +7276,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common preposition slip after \"because\"?",
           "opts": [
-            "Because of it was hot, we opened the windows.",
             "Because it was hot, we opened the windows.",
+            "Because of it was hot, we opened the windows.",
             "Because it was hot of the room, we opened the windows."
           ],
           "ans": "Because it was hot, we opened the windows.",
@@ -7289,8 +7289,8 @@ VALUES
           "prompt": "5. Which sentence corrects the \"although\" slip?",
           "opts": [
             "Although it rained, but we went out.",
-            "Although it rained, we went out.",
-            "Although it rained but we went out."
+            "Although it rained but we went out.",
+            "Although it rained, we went out."
           ],
           "ans": "Although it rained, we went out.",
           "category": "error_spot",
@@ -7299,7 +7299,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph about a recent walk to the library in rain, explaining why you kept walking and noting one contrast you observed.",
       "writingPlaceholder": "Example: Yesterday we walked to the library because it was hot, although the sky was dark we enjoyed the fresh smell of wet books...",
-      "writingSample": "Yesterday we walked to the library because it was hot, although the rain fell heavily we kept moving, however the wet path made us slower. Inside, the quiet room was perfect for study, and we finished our homework before the storm passed.",
+      "writingSample": "Yesterday our study group walked to the Sialkot library because we needed quiet space for our quiz. Although dark monsoon clouds brought steady rain, we kept moving with our umbrellas; however, the slippery courtyard slowed our pace. Using clear linking words helps show both the cause of our trip and the contrast between the stormy walk and the calm reading room inside.",
       "rubricKeywords": [
         "because",
         "although",
@@ -7456,9 +7456,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses a sequencing connector?",
           "opts": [
-            "First we measured the water, then we filtered it.",
+            "First we measured the water, then we filter it.",
             "First we measure the water, then we filtered it.",
-            "First we measured the water, then we filter it."
+            "First we measured the water, then we filtered it."
           ],
           "ans": "First we measured the water, then we filtered it.",
           "category": "structure",
@@ -7468,9 +7468,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the past-tense form that completes the sentence: \"After we ___ the sand, the water became clear.\"",
           "opts": [
+            "adding",
             "add",
-            "added",
-            "adding"
+            "added"
           ],
           "ans": "added",
           "category": "tense",
@@ -7480,9 +7480,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector best shows contrast between two trial results?",
           "opts": [
-            "because",
+            "and",
             "although",
-            "and"
+            "because"
           ],
           "ans": "although",
           "category": "connector",
@@ -7504,9 +7504,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which version correctly tells a past action without the present progressive slip?",
           "opts": [
-            "Then I am adding sand.",
             "Then I added sand.",
-            "Then I add sand."
+            "Then I add sand.",
+            "Then I am adding sand."
           ],
           "ans": "Then I added sand.",
           "category": "error_spot",
@@ -7515,7 +7515,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-100 word paragraph explaining the water-filtration experiment you performed, listing each step in order and comparing the two trial results.",
       "writingPlaceholder": "Example: First we measured the water temperature, then we added sand, filtered it, and observed the clarity. The first trial was clear because...",
-      "writingSample": "First we measured 500 ml of river water and noted its temperature. Then we added a layer of fine sand and filtered the water for ten minutes. The water turned clear, because the sand trapped most particles. In the second trial the water stayed cloudy, although we used the same amount of sand, however the first trial gave a clearer result, so we will repeat it tomorrow.",
+      "writingSample": "Yesterday we performed our water-filtration lab in clear sequence using consistent past-tense verbs. First, we measured five hundred millilitres of cloudy water and recorded its clarity. Next, we layered clean sand and filtered the sample steadily for ten minutes. In contrast to our second trial, which stayed slightly murky, the first beaker turned clear because we rinsed the sand carefully and connected every step properly.",
       "rubricKeywords": [
         "sequenc",
         "past",
@@ -7673,8 +7673,8 @@ VALUES
           "prompt": "1. Which sentence correctly uses a contrast connector?",
           "opts": [
             "I was tired, however I kept studying.",
-            "I was tired however I kept studying.",
-            "I was tired, and however I kept studying."
+            "I was tired, and however I kept studying.",
+            "I was tired however I kept studying."
           ],
           "ans": "I was tired, however I kept studying.",
           "category": "connector",
@@ -7721,8 +7721,8 @@ VALUES
           "prompt": "5. Which sentence correctly omits the unnecessary preposition with a month reference?",
           "opts": [
             "In last month we finished the project.",
-            "Last month we finished the project.",
-            "Last month we finished the project in."
+            "Last month we finished the project in.",
+            "Last month we finished the project."
           ],
           "ans": "Last month we finished the project.",
           "category": "error_spot",
@@ -7888,9 +7888,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the correct past-tense verb for the completed action: \"Yesterday we ______ the experiment successfully.\"",
           "opts": [
-            "complete",
             "completed",
-            "completing"
+            "completing",
+            "complete"
           ],
           "ans": "completed",
           "category": "tense",
@@ -7901,8 +7901,8 @@ VALUES
           "prompt": "2. Which connector best shows a reason?",
           "opts": [
             "although",
-            "because",
-            "however"
+            "however",
+            "because"
           ],
           "ans": "because",
           "category": "connector",
@@ -7912,9 +7912,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Select the sentence that keeps tense consistent within the same time frame:",
           "opts": [
-            "I am reading the report, and I learned a lot.",
+            "I read the report, and I am learning a lot.",
             "I read the report, and I learned a lot.",
-            "I read the report, and I am learning a lot."
+            "I am reading the report, and I learned a lot."
           ],
           "ans": "I read the report, and I learned a lot.",
           "category": "structure",
@@ -7925,8 +7925,8 @@ VALUES
           "prompt": "4. Which sentence avoids the common phrasing slip with \"don’t\"?",
           "opts": [
             "He does not follow the sequence.",
-            "He don’t follow the sequence.",
-            "He don''t follow the sequence."
+            "He don''t follow the sequence.",
+            "He don’t follow the sequence."
           ],
           "ans": "He does not follow the sequence.",
           "category": "error_spot",
@@ -7936,8 +7936,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which version correctly adds the missing object after \"enjoyed\"?",
           "opts": [
-            "We enjoyed the lab activity very much yesterday.",
             "We enjoyed very much yesterday.",
+            "We enjoyed the lab activity very much yesterday.",
             "We enjoyed very much the lab activity yesterday."
           ],
           "ans": "We enjoyed the lab activity very much yesterday.",
@@ -7947,7 +7947,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-100 word paragraph describing a recent lab activity, why it was important, and compare it with another activity you have done.",
       "writingPlaceholder": "Example: Last week we conducted a chemistry experiment on acid-base reactions. It helped us understand pH, and compared to the earlier physics demo, it was more hands-on...",
-      "writingSample": "Last week our class conducted a chemistry experiment on acid-base reactions. It showed a clear color change, so we knew the reaction was complete. Compared to the previous physics demonstration, the lab was more interactive, and we enjoyed the lab activity very much yesterday.",
+      "writingSample": "Last week our class in Quetta completed a chemistry trial on natural indicators, keeping every past-tense verb consistent in clear sequence. First we tested lemon juice, and next we added baking soda because we wanted to observe the colour shift. Although our earlier physics demonstration was lively, this lab offered an exciting contrast; however, careful measurement remained essential in both activities.",
       "rubricKeywords": [
         "tense",
         "sequence",
@@ -8104,9 +8104,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Fresh seasonal fruit is preferable ______ sugary packaged snacks during morning break.",
           "opts": [
-            "to",
             "than",
-            "from"
+            "from",
+            "to"
           ],
           "ans": "to",
           "category": "structure",
@@ -8116,9 +8116,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Home-cooked lentils and chapati are ______ than instant noodles.",
           "opts": [
+            "most nutritious",
             "more nutritious",
-            "nutritiouser",
-            "most nutritious"
+            "nutritiouser"
           ],
           "ans": "more nutritious",
           "category": "structure",
@@ -8128,9 +8128,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to give the health reason behind your comparison:",
           "opts": [
-            "Sleeping eight hours is healthier than staying up late because it keeps us alert.",
+            "Sleeping eight hours is healthier than staying up late unless it keeps us alert.",
             "Sleeping eight hours is healthier than staying up late although it keeps us alert.",
-            "Sleeping eight hours is healthier than staying up late unless it keeps us alert."
+            "Sleeping eight hours is healthier than staying up late because it keeps us alert."
           ],
           "ans": "Sleeping eight hours is healthier than staying up late because it keeps us alert.",
           "category": "connector",
@@ -8140,8 +8140,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence forms the comparative of \"healthy\" accurately?",
           "opts": [
-            "Fruit is more healthier than packaged chips.",
             "Fruit is healthier than packaged chips.",
+            "Fruit is more healthier than packaged chips.",
             "Fruit is most healthier than packaged chips."
           ],
           "ans": "Fruit is healthier than packaged chips.",
@@ -8152,8 +8152,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence compares two drinks cleanly?",
           "opts": [
-            "Plain water is best than fizzy soda.",
             "Plain water is better than fizzy soda.",
+            "Plain water is best than fizzy soda.",
             "Plain water is more better than fizzy soda."
           ],
           "ans": "Plain water is better than fizzy soda.",
@@ -8321,8 +8321,8 @@ VALUES
           "prompt": "1. Brisk walking is just as refreshing ______ jogging for busy students.",
           "opts": [
             "as",
-            "than",
-            "to"
+            "to",
+            "than"
           ],
           "ans": "as",
           "category": "structure",
@@ -8332,9 +8332,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Regular exercise in moderation ______ stamina and helps students sleep deeply.",
           "opts": [
-            "builds",
+            "building",
             "build",
-            "building"
+            "builds"
           ],
           "ans": "builds",
           "category": "tense",
@@ -8344,8 +8344,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to weigh two contrasting exercise routines:",
           "opts": [
-            "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
             "Morning walks fit tight schedules, because evening sports strengthen teamwork.",
+            "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
             "Morning walks fit tight schedules, so evening sports strengthen teamwork."
           ],
           "ans": "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
@@ -8357,8 +8357,8 @@ VALUES
           "prompt": "4. Which sentence expresses a preference with the correct preposition?",
           "opts": [
             "I prefer cycling than running after homework.",
-            "I prefer cycling to running after homework.",
-            "I prefer cycling from running after homework."
+            "I prefer cycling from running after homework.",
+            "I prefer cycling to running after homework."
           ],
           "ans": "I prefer cycling to running after homework.",
           "category": "error_spot",
@@ -8368,9 +8368,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence forms the superlative accurately?",
           "opts": [
-            "He is tallest boy in our sports club.",
             "He is the tallest boy in our sports club.",
-            "He is most tallest boy in our sports club."
+            "He is most tallest boy in our sports club.",
+            "He is tallest boy in our sports club."
           ],
           "ans": "He is the tallest boy in our sports club.",
           "category": "error_spot",
@@ -8536,9 +8536,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Our sports coach advised everyone to cut down ______ sugary drinks during summer.",
           "opts": [
-            "on",
             "at",
-            "from"
+            "from",
+            "on"
           ],
           "ans": "on",
           "category": "structure",
@@ -8548,9 +8548,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Last Tuesday our committee ______ four healthy snack samples at the canteen pavilion.",
           "opts": [
-            "tasted",
             "taste",
-            "tasting"
+            "tasting",
+            "tasted"
           ],
           "ans": "tasted",
           "category": "tense",
@@ -8560,9 +8560,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to conclude a canteen menu recommendation:",
           "opts": [
+            "Whereas, fruit cups and chickpea bowls are our top two choices.",
             "Therefore, fruit cups and chickpea bowls are our top two choices.",
-            "Although, fruit cups and chickpea bowls are our top two choices.",
-            "Whereas, fruit cups and chickpea bowls are our top two choices."
+            "Although, fruit cups and chickpea bowls are our top two choices."
           ],
           "ans": "Therefore, fruit cups and chickpea bowls are our top two choices.",
           "category": "connector",
@@ -8572,9 +8572,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence compares snack prices accurately?",
           "opts": [
-            "Fresh fruit chaat is more cheaper than imported pastries.",
             "Fresh fruit chaat is cheaper than imported pastries.",
-            "Fresh fruit chaat is most cheaper than imported pastries."
+            "Fresh fruit chaat is most cheaper than imported pastries.",
+            "Fresh fruit chaat is more cheaper than imported pastries."
           ],
           "ans": "Fresh fruit chaat is cheaper than imported pastries.",
           "category": "error_spot",
@@ -8752,9 +8752,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Drinking water steadily leads to ______ stress and sharper classroom focus.",
           "opts": [
-            "less",
             "fewer",
-            "many"
+            "many",
+            "less"
           ],
           "ans": "less",
           "category": "structure",
@@ -8765,8 +8765,8 @@ VALUES
           "prompt": "2. Well-rested learners ______ new vocabulary faster than exhausted classmates.",
           "opts": [
             "remember",
-            "remembers",
-            "remembering"
+            "remembering",
+            "remembers"
           ],
           "ans": "remember",
           "category": "tense",
@@ -8776,8 +8776,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to highlight the contrast in a comparison paragraph:",
           "opts": [
-            "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
             "Late cramming leaves eyes tired, because sleeping by ten refreshes memory.",
+            "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
             "Late cramming leaves eyes tired, so sleeping by ten refreshes memory."
           ],
           "ans": "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
@@ -8800,9 +8800,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence forms the comparative of \"easy\" cleanly?",
           "opts": [
+            "Sleeping early makes morning math revision most easy.",
             "Sleeping early makes morning math revision more easy.",
-            "Sleeping early makes morning math revision easier.",
-            "Sleeping early makes morning math revision most easy."
+            "Sleeping early makes morning math revision easier."
           ],
           "ans": "Sleeping early makes morning math revision easier.",
           "category": "error_spot",
@@ -8968,8 +8968,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly combines \"prefer\" and \"avoid\"?",
           "opts": [
-            "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
             "I prefer fresh fruit than chips, and I avoid to eat fried food daily.",
+            "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
             "I prefer fresh fruit to chips, and I avoid to eat fried food daily."
           ],
           "ans": "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
@@ -8980,9 +8980,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Good hydration ______ students stay alert during hot May afternoons in Multan.",
           "opts": [
+            "helping",
             "helps",
-            "help",
-            "helping"
+            "help"
           ],
           "ans": "helps",
           "category": "tense",
@@ -8992,9 +8992,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest comparison between two countable groups:",
           "opts": [
-            "Fewer students felt tired after switching to a balanced breakfast.",
+            "Little students felt tired after switching to a balanced breakfast.",
             "Less students felt tired after switching to a balanced breakfast.",
-            "Little students felt tired after switching to a balanced breakfast."
+            "Fewer students felt tired after switching to a balanced breakfast."
           ],
           "ans": "Fewer students felt tired after switching to a balanced breakfast.",
           "category": "connector",
@@ -9005,8 +9005,8 @@ VALUES
           "prompt": "4. Which sentence forms the superlative accurately?",
           "opts": [
             "Drinking water regularly is the most easiest healthy habit.",
-            "Drinking water regularly is the easiest healthy habit.",
-            "Drinking water regularly is easiest healthy habit."
+            "Drinking water regularly is easiest healthy habit.",
+            "Drinking water regularly is the easiest healthy habit."
           ],
           "ans": "Drinking water regularly is the easiest healthy habit.",
           "category": "error_spot",
@@ -9016,8 +9016,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which opening comparison uses the right preposition after \"Compared\"?",
           "opts": [
-            "Compared than last term, I sleep much earlier now.",
             "Compared to last term, I sleep much earlier now.",
+            "Compared than last term, I sleep much earlier now.",
             "Compared from last term, I sleep much earlier now."
           ],
           "ans": "Compared to last term, I sleep much earlier now.",
@@ -9184,9 +9184,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Rechargeable cells ______ energy during sunny afternoons for evening classes.",
           "opts": [
-            "store",
             "stores",
-            "storing"
+            "storing",
+            "store"
           ],
           "ans": "store",
           "category": "tense",
@@ -9197,8 +9197,8 @@ VALUES
           "prompt": "2. Which word describes a device that delivers strong output while wasting very little energy?",
           "opts": [
             "efficient",
-            "memorable",
-            "opposite"
+            "opposite",
+            "memorable"
           ],
           "ans": "efficient",
           "category": "structure",
@@ -9208,9 +9208,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best sequence cue to show what happens right after closing the switch:",
           "opts": [
+            "Unless the copper wire completes the circuit, the small fan spins immediately.",
             "Once the copper wire completes the circuit, the small fan spins immediately.",
-            "Although the copper wire completes the circuit, the small fan spins immediately.",
-            "Unless the copper wire completes the circuit, the small fan spins immediately."
+            "Although the copper wire completes the circuit, the small fan spins immediately."
           ],
           "ans": "Once the copper wire completes the circuit, the small fan spins immediately.",
           "category": "connector",
@@ -9220,9 +9220,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses the right tense for a scientific fact?",
           "opts": [
-            "A rooftop solar panel is converting sunlight every day.",
+            "A rooftop solar panel converting sunlight every day.",
             "A rooftop solar panel converts sunlight every day.",
-            "A rooftop solar panel converting sunlight every day."
+            "A rooftop solar panel is converting sunlight every day."
           ],
           "ans": "A rooftop solar panel converts sunlight every day.",
           "category": "error_spot",
@@ -9232,9 +9232,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence naturally explains a device''s power source?",
           "opts": [
-            "Our classroom cooling fan is working by solar power.",
             "Our classroom cooling fan runs on solar power.",
-            "Our classroom cooling fan works from solar power by daily."
+            "Our classroom cooling fan works from solar power by daily.",
+            "Our classroom cooling fan is working by solar power."
           ],
           "ans": "Our classroom cooling fan runs on solar power.",
           "category": "error_spot",
@@ -9400,9 +9400,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Cotton cloth holds the sand steady ______ clear water drips into the beaker.",
           "opts": [
+            "because of",
             "so that",
-            "in order",
-            "because of"
+            "in order"
           ],
           "ans": "so that",
           "category": "connector",
@@ -9412,9 +9412,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Fine sand traps silt, ______ prevents the lower cotton cloth from clogging.",
           "opts": [
-            "which",
             "who",
-            "where"
+            "where",
+            "which"
           ],
           "ans": "which",
           "category": "connector",
@@ -9425,8 +9425,8 @@ VALUES
           "prompt": "3. Every ______ in the filter mechanism must be washed before testing muddy water.",
           "opts": [
             "component",
-            "components",
-            "componenting"
+            "componenting",
+            "components"
           ],
           "ans": "component",
           "category": "structure",
@@ -9436,9 +9436,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence states the purpose of adding sand accurately?",
           "opts": [
-            "We add fine sand for filtering out tiny particles.",
             "We add fine sand to filter out tiny particles.",
-            "We add fine sand for filter out tiny particles."
+            "We add fine sand for filter out tiny particles.",
+            "We add fine sand for filtering out tiny particles."
           ],
           "ans": "We add fine sand to filter out tiny particles.",
           "category": "error_spot",
@@ -9448,9 +9448,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence has accurate subject-verb agreement with an uncountable material?",
           "opts": [
+            "The crushed charcoal are absorbing unpleasant odours always.",
             "The crushed charcoal absorb unpleasant odours.",
-            "The crushed charcoal absorbs unpleasant odours.",
-            "The crushed charcoal are absorbing unpleasant odours always."
+            "The crushed charcoal absorbs unpleasant odours."
           ],
           "ans": "The crushed charcoal absorbs unpleasant odours.",
           "category": "error_spot",
@@ -9629,8 +9629,8 @@ VALUES
           "prompt": "2. Notice how the green LED ______ up as soon as the sensor detects dry soil.",
           "opts": [
             "lights",
-            "light",
-            "lighting"
+            "lighting",
+            "light"
           ],
           "ans": "lights",
           "category": "tense",
@@ -9640,8 +9640,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best Q&A opener to guide a judge’s eyes to your device:",
           "opts": [
-            "Notice how this sensor connects directly to the small buzzer.",
             "Although this sensor connects directly to the small buzzer.",
+            "Notice how this sensor connects directly to the small buzzer.",
             "Unless this sensor connects directly to the small buzzer."
           ],
           "ans": "Notice how this sensor connects directly to the small buzzer.",
@@ -9653,8 +9653,8 @@ VALUES
           "prompt": "4. Which question asks about an empty battery accurately?",
           "opts": [
             "What happens when the battery finish?",
-            "What happens when the battery runs out?",
-            "What happens when the battery is finish?"
+            "What happens when the battery is finish?",
+            "What happens when the battery runs out?"
           ],
           "ans": "What happens when the battery runs out?",
           "category": "error_spot",
@@ -9664,9 +9664,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which presentation sentence uses \"show\" with accurate word order?",
           "opts": [
-            "Let me show to you this moisture sensor.",
+            "Let me showing to you this moisture sensor.",
             "Let me show you this moisture sensor.",
-            "Let me showing to you this moisture sensor."
+            "Let me show to you this moisture sensor."
           ],
           "ans": "Let me show you this moisture sensor.",
           "category": "error_spot",
@@ -9832,9 +9832,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Every LED bulb in our Karachi clean-tech corner ______ bright light with very little heat.",
           "opts": [
-            "produces",
+            "producing",
             "produce",
-            "producing"
+            "produces"
           ],
           "ans": "produces",
           "category": "tense",
@@ -9868,9 +9868,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which overview sentence has accurate singular verb agreement?",
           "opts": [
-            "This solar study device have three main parts.",
+            "This solar study device having three main parts.",
             "This solar study device has three main parts.",
-            "This solar study device having three main parts."
+            "This solar study device have three main parts."
           ],
           "ans": "This solar study device has three main parts.",
           "category": "error_spot",
@@ -9881,8 +9881,8 @@ VALUES
           "prompt": "5. Which process instruction uses crisp, accurate present simple?",
           "opts": [
             "First of all, we are turning on the power switch.",
-            "First, we turn on the power switch.",
-            "First, we turning on the power switch."
+            "First, we turning on the power switch.",
+            "First, we turn on the power switch."
           ],
           "ans": "First, we turn on the power switch.",
           "category": "error_spot",
@@ -10048,9 +10048,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly introduces a live model and explains its power source?",
           "opts": [
+            "Let me show you this efficient fan that work by solar power.",
             "Let me show you this efficient fan that runs on solar power.",
-            "Let me show to you this efficient fan that is working by solar power.",
-            "Let me show you this efficient fan that work by solar power."
+            "Let me show to you this efficient fan that is working by solar power."
           ],
           "ans": "Let me show you this efficient fan that runs on solar power.",
           "category": "structure",
@@ -10060,9 +10060,9 @@ VALUES
           "id": "q2",
           "prompt": "2. We place clean sand inside the filter ______ trap tiny dust particles.",
           "opts": [
-            "to",
             "for",
-            "because"
+            "because",
+            "to"
           ],
           "ans": "to",
           "category": "connector",
@@ -10073,8 +10073,8 @@ VALUES
           "prompt": "3. When the rechargeable battery ______ out, our small solar strip recharges it within two hours.",
           "opts": [
             "runs",
-            "finish",
-            "run"
+            "run",
+            "finish"
           ],
           "ans": "runs",
           "category": "tense",
@@ -10084,8 +10084,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence has accurate singular verb agreement with \"wire\"?",
           "opts": [
-            "The copper wire carry current directly to the motor.",
             "The copper wire carries current directly to the motor.",
+            "The copper wire carry current directly to the motor.",
             "The copper wire carrying current directly to the motor."
           ],
           "ans": "The copper wire carries current directly to the motor.",
@@ -10096,9 +10096,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which closing sentence uses a clean intensifier before \"useful\"?",
           "opts": [
+            "This low-cost solar lamp is much useful for rural communities.",
             "This low-cost solar lamp is very much useful for rural communities.",
-            "This low-cost solar lamp is very useful for rural communities.",
-            "This low-cost solar lamp is much useful for rural communities."
+            "This low-cost solar lamp is very useful for rural communities."
           ],
           "ans": "This low-cost solar lamp is very useful for rural communities.",
           "category": "error_spot",
@@ -10265,8 +10265,8 @@ VALUES
           "prompt": "1. You could try ______ key vocabulary aloud for ten minutes before dinner.",
           "opts": [
             "practicing",
-            "to practice",
-            "practice"
+            "practice",
+            "to practice"
           ],
           "ans": "practicing",
           "category": "structure",
@@ -10276,9 +10276,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Students ______ review difficult formulas two days early instead of cramming at midnight.",
           "opts": [
-            "ought to",
             "should to",
-            "could to"
+            "could to",
+            "ought to"
           ],
           "ans": "ought to",
           "category": "structure",
@@ -10300,9 +10300,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which advice sentence uses \"should\" accurately?",
           "opts": [
-            "You should to practice aloud for fifteen minutes daily.",
+            "You should practicing aloud for fifteen minutes daily.",
             "You should practice aloud for fifteen minutes daily.",
-            "You should practicing aloud for fifteen minutes daily."
+            "You should to practice aloud for fifteen minutes daily."
           ],
           "ans": "You should practice aloud for fifteen minutes daily.",
           "category": "error_spot",
@@ -10312,9 +10312,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence treats the uncountable noun \"advice\" accurately?",
           "opts": [
+            "Let me give you many advices for your speaking quiz.",
             "Let me give you one advice for your speaking quiz.",
-            "Let me give you a piece of advice for your speaking quiz.",
-            "Let me give you many advices for your speaking quiz."
+            "Let me give you a piece of advice for your speaking quiz."
           ],
           "ans": "Let me give you a piece of advice for your speaking quiz.",
           "category": "error_spot",
@@ -10480,9 +10480,9 @@ VALUES
           "id": "q1",
           "prompt": "1. If our volunteers ______ at eight o''clock, we will finish planting before noon.",
           "opts": [
+            "arrived",
             "arrive",
-            "will arrive",
-            "arrived"
+            "will arrive"
           ],
           "ans": "arrive",
           "category": "tense",
@@ -10492,9 +10492,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Which word describes a goal that is genuinely achievable with the time and tools you have?",
           "opts": [
-            "feasible",
+            "nervous",
             "sensational",
-            "nervous"
+            "feasible"
           ],
           "ans": "feasible",
           "category": "structure",
@@ -10504,9 +10504,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best conditional connector meaning \"if we do not\":",
           "opts": [
-            "Unless we label the watering schedule, some saplings will dry out.",
             "If we label the watering schedule, some saplings will dry out.",
-            "Because we label the watering schedule, some saplings will dry out."
+            "Because we label the watering schedule, some saplings will dry out.",
+            "Unless we label the watering schedule, some saplings will dry out."
           ],
           "ans": "Unless we label the watering schedule, some saplings will dry out.",
           "category": "connector",
@@ -10516,9 +10516,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which first-conditional sentence has the right verb forms in both clauses?",
           "opts": [
-            "If it will rain tomorrow, we will shift the ceremony indoors.",
             "If it rains tomorrow, we will shift the ceremony indoors.",
-            "If it rains tomorrow, we shifting the ceremony indoors."
+            "If it rains tomorrow, we shifting the ceremony indoors.",
+            "If it will rain tomorrow, we will shift the ceremony indoors."
           ],
           "ans": "If it rains tomorrow, we will shift the ceremony indoors.",
           "category": "error_spot",
@@ -10528,9 +10528,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which \"unless\" sentence avoids a double negative?",
           "opts": [
-            "Unless you don''t confirm early, the nursery will delay delivery.",
+            "Unless you will not confirm early, the nursery will delay delivery.",
             "Unless you confirm early, the nursery will delay delivery.",
-            "Unless you will not confirm early, the nursery will delay delivery."
+            "Unless you don''t confirm early, the nursery will delay delivery."
           ],
           "ans": "Unless you confirm early, the nursery will delay delivery.",
           "category": "error_spot",
@@ -10697,8 +10697,8 @@ VALUES
           "prompt": "1. Which collaborative question politely tests a new schedule split?",
           "opts": [
             "What if we split the auditorium into two forty-five-minute slots?",
-            "We must take the whole auditorium and you leave.",
-            "What if we will split the auditorium yesterday?"
+            "What if we will split the auditorium yesterday?",
+            "We must take the whole auditorium and you leave."
           ],
           "ans": "What if we split the auditorium into two forty-five-minute slots?",
           "category": "structure",
@@ -10708,9 +10708,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Last Thursday both student clubs ______ out a fair solution within ten minutes.",
           "opts": [
-            "worked",
+            "working",
             "work",
-            "working"
+            "worked"
           ],
           "ans": "worked",
           "category": "tense",
@@ -10720,9 +10720,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best linking phrase to keep both teams focused on fairness:",
           "opts": [
-            "If we coordinate our setup together, neither club will run out of time.",
+            "Unless we don''t coordinate our setup together, neither club will run out of time.",
             "If we will coordinate our setup together, neither club will run out of time.",
-            "Unless we don''t coordinate our setup together, neither club will run out of time."
+            "If we coordinate our setup together, neither club will run out of time."
           ],
           "ans": "If we coordinate our setup together, neither club will run out of time.",
           "category": "connector",
@@ -10732,8 +10732,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses the right verb before \"compromise\"?",
           "opts": [
-            "Let us do a compromise on Thursday''s hall booking.",
             "Let us reach a compromise on Thursday''s hall booking.",
+            "Let us do a compromise on Thursday''s hall booking.",
             "Let us take a compromise on Thursday''s hall booking."
           ],
           "ans": "Let us reach a compromise on Thursday''s hall booking.",
@@ -10744,9 +10744,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which request uses standard English to shift a meeting to an earlier time?",
           "opts": [
-            "Can we prepone the club meeting to half past one?",
+            "Can we preponed the club meeting to half past one?",
             "Can we move the club meeting earlier to half past one?",
-            "Can we preponed the club meeting to half past one?"
+            "Can we prepone the club meeting to half past one?"
           ],
           "ans": "Can we move the club meeting earlier to half past one?",
           "category": "error_spot",
@@ -10912,8 +10912,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Setting a ______ goal of 150 books keeps volunteers motivated and organized.",
           "opts": [
-            "realistic",
             "misleading",
+            "realistic",
             "unexpected"
           ],
           "ans": "realistic",
@@ -10924,9 +10924,9 @@ VALUES
           "id": "q2",
           "prompt": "2. If we ______ flyers on Monday morning, students will bring clean books all week.",
           "opts": [
-            "post",
             "will post",
-            "posting"
+            "posting",
+            "post"
           ],
           "ans": "post",
           "category": "tense",
@@ -10936,8 +10936,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best sequence trio to structure a 3-step action plan cleanly:",
           "opts": [
-            "First..., Second..., Finally...",
             "Although..., Because..., Unless...",
+            "First..., Second..., Finally...",
             "However..., Whereas..., Yet..."
           ],
           "ans": "First..., Second..., Finally...",
@@ -10948,9 +10948,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses \"discuss\" accurately?",
           "opts": [
-            "Today we will discuss about our book-drive budget.",
             "Today we will discuss our book-drive budget.",
-            "Today we will discussing about our book-drive budget."
+            "Today we will discussing about our book-drive budget.",
+            "Today we will discuss about our book-drive budget."
           ],
           "ans": "Today we will discuss our book-drive budget.",
           "category": "error_spot",
@@ -10961,8 +10961,8 @@ VALUES
           "prompt": "5. Which sentence expresses a task requirement cleanly without doubling modals?",
           "opts": [
             "Everyone must have to bring two sturdy boxes.",
-            "Everyone needs to bring two sturdy boxes.",
-            "Everyone should must bring two sturdy boxes."
+            "Everyone should must bring two sturdy boxes.",
+            "Everyone needs to bring two sturdy boxes."
           ],
           "ans": "Everyone needs to bring two sturdy boxes.",
           "category": "error_spot",
@@ -11141,8 +11141,8 @@ VALUES
           "prompt": "2. Both student societies ______ a fair compromise after talking through their priorities.",
           "opts": [
             "reached",
-            "did",
-            "preponed"
+            "preponed",
+            "did"
           ],
           "ans": "reached",
           "category": "tense",
@@ -11152,9 +11152,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the clean \"unless\" reminder for an event organizer:",
           "opts": [
-            "Unless we confirm volunteers by Thursday, setup will run late.",
+            "Unless we will confirm volunteers by Thursday, setup will run late.",
             "Unless we don''t confirm volunteers by Thursday, setup will run late.",
-            "Unless we will confirm volunteers by Thursday, setup will run late."
+            "Unless we confirm volunteers by Thursday, setup will run late."
           ],
           "ans": "Unless we confirm volunteers by Thursday, setup will run late.",
           "category": "connector",
@@ -11164,9 +11164,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which first-conditional sentence puts \"will\" in the right clause?",
           "opts": [
-            "If we will divide tasks fairly, planning gets easier.",
+            "If we will divide tasks fairly, planning will gets easier.",
             "If we divide tasks fairly, planning will be much easier.",
-            "If we will divide tasks fairly, planning will gets easier."
+            "If we will divide tasks fairly, planning gets easier."
           ],
           "ans": "If we divide tasks fairly, planning will be much easier.",
           "category": "error_spot",
@@ -11176,9 +11176,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence avoids the non-standard phrase \"solve out\"?",
           "opts": [
-            "Let us work together to solve out this obstacle.",
             "Let us work together to solve this obstacle.",
-            "Let us discuss about how to solve out this obstacle."
+            "Let us discuss about how to solve out this obstacle.",
+            "Let us work together to solve out this obstacle."
           ],
           "ans": "Let us work together to solve this obstacle.",
           "category": "error_spot",
@@ -11356,9 +11356,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the sentence with proper article use before a singular noun:",
           "opts": [
-            "Lahore Fort is old building.",
             "Lahore Fort is an old building.",
-            "Lahore Fort is the old building."
+            "Lahore Fort is the old building.",
+            "Lahore Fort is old building."
           ],
           "ans": "Lahore Fort is an old building.",
           "category": "structure",
@@ -11369,8 +11369,8 @@ VALUES
           "prompt": "3. Which connector smoothly adds a new detail about the place?",
           "opts": [
             "Also, the courtyard was beautiful.",
-            "But the courtyard was beautiful.",
-            "And the courtyard was beautiful."
+            "And the courtyard was beautiful.",
+            "But the courtyard was beautiful."
           ],
           "ans": "Also, the courtyard was beautiful.",
           "category": "connector",
@@ -11380,9 +11380,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common preposition slip?",
           "opts": [
+            "The fort is magnificent about its history.",
             "The fort is very much magnificent.",
-            "The fort is truly magnificent.",
-            "The fort is magnificent about its history."
+            "The fort is truly magnificent."
           ],
           "ans": "The fort is truly magnificent.",
           "category": "error_spot",
@@ -11393,8 +11393,8 @@ VALUES
           "prompt": "5. Which version correctly expresses the idea without the common phrasing slip \"Lahore Fort is old building\"?",
           "opts": [
             "Lahore Fort is old building.",
-            "Lahore Fort is an old building.",
-            "Lahore Fort is old building, it is famous."
+            "Lahore Fort is old building, it is famous.",
+            "Lahore Fort is an old building."
           ],
           "ans": "Lahore Fort is an old building.",
           "category": "error_spot",
@@ -11403,7 +11403,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph describing a memorable visit to a historic place, using past-tense verbs and at least two of the key stress words (heritage, architectural, magnificent).",
       "writingPlaceholder": "Example: Last weekend I visited the Lahore Fort ...",
-      "writingSample": "Last weekend I visited the Lahore Fort and felt the HER-i-tage in every stone. The courtyard was mag-NIF-i-cent, and the ar-chi-TEC-tural arches glittered in the afternoon sun. I read an old inscription that told the story of the fort’s founding and left feeling deeply connected to our history.",
+      "writingSample": "Last weekend our class visited Lahore Fort and admired Pakistan’s rich cultural heritage up close. The main courtyard looked truly magnificent, and the Mughal architectural arches glowed warmly in the afternoon sun. I studied a carved marble inscription that told a vivid story of past artisans and royal builders. Every architectural detail helped me feel deeply proud of our shared history.",
       "rubricKeywords": [
         "heritag",
         "architectur",
@@ -11561,8 +11561,8 @@ VALUES
           "prompt": "1. Which sentence keeps the past tense consistently?",
           "opts": [
             "We entered the courtyard and see the inscription.",
-            "We entered the courtyard and saw the inscription.",
-            "We enter the courtyard and saw the inscription."
+            "We enter the courtyard and saw the inscription.",
+            "We entered the courtyard and saw the inscription."
           ],
           "ans": "We entered the courtyard and saw the inscription.",
           "category": "tense",
@@ -11572,9 +11572,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the sentence with the correct article before a specific landmark:",
           "opts": [
-            "We admired a Lahore Fort during sunset.",
             "We admired the Lahore Fort during sunset.",
-            "We admired Lahore Fort during sunset."
+            "We admired Lahore Fort during sunset.",
+            "We admired a Lahore Fort during sunset."
           ],
           "ans": "We admired the Lahore Fort during sunset.",
           "category": "structure",
@@ -11585,8 +11585,8 @@ VALUES
           "prompt": "3. Which connector smoothly adds a new detail to a story?",
           "opts": [
             "Also, we saw the gate.",
-            "But we saw the gate.",
-            "Building on that, we saw the gate."
+            "Building on that, we saw the gate.",
+            "But we saw the gate."
           ],
           "ans": "Building on that, we saw the gate.",
           "category": "connector",
@@ -11597,8 +11597,8 @@ VALUES
           "prompt": "4. Which sentence avoids the article slip \"We reached to the fort early\"?",
           "opts": [
             "We reached the fort early.",
-            "We reached to the fort early.",
-            "We reached at the fort early."
+            "We reached at the fort early.",
+            "We reached to the fort early."
           ],
           "ans": "We reached the fort early.",
           "category": "error_spot",
@@ -11608,9 +11608,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence corrects the verb-form slip \"Last winter we go and see Sheesh Mahal\"?",
           "opts": [
-            "Last winter we go and see Sheesh Mahal.",
+            "Last winter we gone and seen Sheesh Mahal.",
             "Last winter we went and saw Sheesh Mahal.",
-            "Last winter we gone and seen Sheesh Mahal."
+            "Last winter we go and see Sheesh Mahal."
           ],
           "ans": "Last winter we went and saw Sheesh Mahal.",
           "category": "error_spot",
@@ -11777,8 +11777,8 @@ VALUES
           "prompt": "1. Which sentence correctly uses past passive to describe a structure?",
           "opts": [
             "The tower was built in 1590 and still stands.",
-            "The tower built in 1590 and still stands.",
-            "The tower was building in 1590 and still stands."
+            "The tower was building in 1590 and still stands.",
+            "The tower built in 1590 and still stands."
           ],
           "ans": "The tower was built in 1590 and still stands.",
           "category": "structure",
@@ -11788,8 +11788,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the correct plural passive form for the arches:",
           "opts": [
-            "The arches were carved by artisans.",
             "The arches was carved by artisans.",
+            "The arches were carved by artisans.",
             "The arches are carved by artisans."
           ],
           "ans": "The arches were carved by artisans.",
@@ -11800,9 +11800,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector smoothly adds a new detail about preservation?",
           "opts": [
-            "Moreover, the walls were preserved.",
             "But, the walls were preserved.",
-            "Because, the walls were preserved."
+            "Because, the walls were preserved.",
+            "Moreover, the walls were preserved."
           ],
           "ans": "Moreover, the walls were preserved.",
           "category": "connector",
@@ -11812,9 +11812,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common slip \"The gate was build in 1673\"?",
           "opts": [
-            "The gate was built in 1673.",
+            "The gate built in 1673.",
             "The gate was build in 1673.",
-            "The gate built in 1673."
+            "The gate was built in 1673."
           ],
           "ans": "The gate was built in 1673.",
           "category": "error_spot",
@@ -11824,8 +11824,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which version correctly forms the passive for \"The fort constructed by artisans\"?",
           "opts": [
-            "The fort was constructed by artisans.",
             "The fort constructed by artisans.",
+            "The fort was constructed by artisans.",
             "The fort was constructing by artisans."
           ],
           "ans": "The fort was constructed by artisans.",
@@ -11835,7 +11835,7 @@ VALUES
       ],
       "writingPrompt": "Write a 45–90 word paragraph describing a historic place you visited, using past-tense verbs and at least two passive-voice sentences.",
       "writingPlaceholder": "Example: I visited the old library where the marble columns were built in the 1800s and the original books were preserved carefully...",
-      "writingSample": "I explored the ancient courtyard of Rohtas Fort last summer. The massive gate was built in 1673, and its intricate stone carvings were preserved by the heritage team. The inscription on the wall was carved by master calligraphers, and the surrounding arches were restored in 2020. Walking through, I felt the echo of centuries past.",
+      "writingSample": "Last summer I visited Rohtas Fort near Rawalpindi to describe its vivid architectural details in past tense and passive voice. The massive stone gate was built in the sixteenth century, and intricate inscriptions were carved by skilled artisans. Today, this proud heritage monument is carefully preserved so visiting students can admire how strong limestone walls were constructed without modern machinery.",
       "rubricKeywords": [
         "past",
         "passiv",
@@ -11993,8 +11993,8 @@ VALUES
           "prompt": "1. Choose the polite way to ask a visitor where they would like to start the tour:",
           "opts": [
             "Where do you want to start?",
-            "Could you tell me where you would like to start the tour?",
-            "Start now."
+            "Start now.",
+            "Could you tell me where you would like to start the tour?"
           ],
           "ans": "Could you tell me where you would like to start the tour?",
           "category": "structure",
@@ -12004,9 +12004,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Which verb correctly completes the sentence in past tense? \"Yesterday we ___ the courtyard and listened to the guide.\"",
           "opts": [
-            "explored",
+            "explores",
             "exploring",
-            "explores"
+            "explored"
           ],
           "ans": "explored",
           "category": "tense",
@@ -12028,9 +12028,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common preposition slip?",
           "opts": [
-            "We will enter into the courtyard soon.",
+            "We will entering into the courtyard soon.",
             "We will enter the courtyard soon.",
-            "We will entering into the courtyard soon."
+            "We will enter into the courtyard soon."
           ],
           "ans": "We will enter the courtyard soon.",
           "category": "error_spot",
@@ -12040,9 +12040,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which version correctly uses the verb \"comprise\"?",
           "opts": [
-            "The wall comprises of many arches.",
             "The wall comprises many arches.",
-            "The wall comprises many arches of marble."
+            "The wall comprises many arches of marble.",
+            "The wall comprises of many arches."
           ],
           "ans": "The wall comprises many arches.",
           "category": "error_spot",
@@ -12208,9 +12208,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses simple past for a completed visit?",
           "opts": [
-            "I have visited the fort yesterday.",
+            "I was visiting the fort yesterday.",
             "I visited the fort yesterday.",
-            "I was visiting the fort yesterday."
+            "I have visited the fort yesterday."
           ],
           "ans": "I visited the fort yesterday.",
           "category": "tense",
@@ -12232,8 +12232,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector best adds a new detail about the fort?",
           "opts": [
-            "Also, the arches were beautiful.",
             "But the arches were beautiful.",
+            "Also, the arches were beautiful.",
             "So the arches were beautiful."
           ],
           "ans": "Also, the arches were beautiful.",
@@ -12244,9 +12244,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common plural-noun slip?",
           "opts": [
+            "I explored one of the oldest fort’s in the city.",
             "I explored one of the oldest fort in the city.",
-            "I explored one of the oldest forts in the city.",
-            "I explored one of the oldest fort’s in the city."
+            "I explored one of the oldest forts in the city."
           ],
           "ans": "I explored one of the oldest forts in the city.",
           "category": "error_spot",
@@ -12256,9 +12256,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly uses the past-time phrase?",
           "opts": [
-            "The inscription was carved four hundred years back.",
             "The inscription was carved four hundred years ago.",
-            "The inscription was carved four hundred years agoed."
+            "The inscription was carved four hundred years agoed.",
+            "The inscription was carved four hundred years back."
           ],
           "ans": "The inscription was carved four hundred years ago.",
           "category": "error_spot",
@@ -12424,8 +12424,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses a polite modal to suggest a solution?",
           "opts": [
-            "We must install aerators now.",
             "We could install aerators to save water.",
+            "We must install aerators now.",
             "We should installing aerators."
           ],
           "ans": "We could install aerators to save water.",
@@ -12448,9 +12448,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Select the correct past-simple form for the verb in this context: \"Yesterday the team ______ a proposal for water saving.\"",
           "opts": [
-            "presented",
+            "presenting",
             "present",
-            "presenting"
+            "presented"
           ],
           "ans": "presented",
           "category": "tense",
@@ -12461,8 +12461,8 @@ VALUES
           "prompt": "4. Which sentence avoids the common phrasing slip \"Please suggest me a solution\"?",
           "opts": [
             "Please suggest a solution to me.",
-            "Please suggest me a solution.",
-            "Please suggest solution me."
+            "Please suggest solution me.",
+            "Please suggest me a solution."
           ],
           "ans": "Please suggest a solution to me.",
           "category": "error_spot",
@@ -12640,9 +12640,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the correct opening sentence for a formal email:",
           "opts": [
-            "I am writing to propose installing solar panels.",
             "I write propose installing solar panels.",
-            "I am writing propose installing solar panels."
+            "I am writing propose installing solar panels.",
+            "I am writing to propose installing solar panels."
           ],
           "ans": "I am writing to propose installing solar panels.",
           "category": "structure",
@@ -12665,8 +12665,8 @@ VALUES
           "prompt": "3. Select the most polite way to ask for a response:",
           "opts": [
             "Please reply soon.",
-            "Could you please let me know your decision?",
-            "Reply now."
+            "Reply now.",
+            "Could you please let me know your decision?"
           ],
           "ans": "Could you please let me know your decision?",
           "category": "connector",
@@ -12676,8 +12676,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the outdated phrase \"Kindly do the needful\"?",
           "opts": [
-            "Thank you for considering my proposal.",
             "Kindly do the needful regarding my request.",
+            "Thank you for considering my proposal.",
             "Please do the needful now."
           ],
           "ans": "Thank you for considering my proposal.",
@@ -12688,8 +12688,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly replaces \"I beg to state that I want bins\"?",
           "opts": [
-            "I am writing to propose placing recycling bins in the hallway.",
             "I beg to state that I want bins in the hallway.",
+            "I am writing to propose placing recycling bins in the hallway.",
             "I want bins in the hallway, please."
           ],
           "ans": "I am writing to propose placing recycling bins in the hallway.",
@@ -12699,7 +12699,7 @@ VALUES
       ],
       "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving or energy-saving solution for the school.",
       "writingPlaceholder": "Example: Subject: Water-Saving Initiative – …\\nI am writing to propose installing rain-water collectors in the school courtyard…",
-      "writingSample": "Subject: Energy-Saving Proposal – Motion-Sensor Lights\\nI am writing to propose installing motion-sensor lights in the IT lab. This will reduce electricity consumption by about twenty percent and lower our monthly bill. Thank you for considering my suggestion. I look forward to your response.\\nSincerely, Saad Khan, Year 11, IT Club",
+      "writingSample": "Subject: Energy-Saving Proposal for Our IT Lab\n\nDear Principal,\n\nI am writing this formal email to propose installing motion-sensor LED lights in our Karachi computer lab. One clear benefit of this proposal is cutting wasted daytime electricity by nearly twenty percent while lowering monthly utility bills. Our student eco-committee would be glad to share cost estimates at your convenience. Thank you for considering our polite request, and I look forward to hearing from you.\n\nSincerely,\nSaad Khan",
       "rubricKeywords": [
         "subject",
         "proposal",
@@ -12856,9 +12856,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the most polite way to ask about the budget limit:",
           "opts": [
-            "What is the budget?",
             "Could you tell me the budget limit, please?",
-            "Give me the budget now."
+            "Give me the budget now.",
+            "What is the budget?"
           ],
           "ans": "Could you tell me the budget limit, please?",
           "category": "structure",
@@ -12868,8 +12868,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Which verb correctly completes the sentence about the timeline?",
           "opts": [
-            "begin",
             "began",
+            "begin",
             "begins"
           ],
           "ans": "begin",
@@ -12905,8 +12905,8 @@ VALUES
           "prompt": "5. Which version correctly uses the verb \"cope\"?",
           "opts": [
             "We need to cope up with the summer heat.",
-            "We need to cope with the summer heat.",
-            "We need to coping with the summer heat."
+            "We need to coping with the summer heat.",
+            "We need to cope with the summer heat."
           ],
           "ans": "We need to cope with the summer heat.",
           "category": "error_spot",
@@ -13072,9 +13072,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses the uncountable noun for the equipment?",
           "opts": [
+            "The school will buy new solar equipmentses.",
             "The school will buy new solar equipments.",
-            "The school will buy new solar equipment.",
-            "The school will buy new solar equipmentses."
+            "The school will buy new solar equipment."
           ],
           "ans": "The school will buy new solar equipment.",
           "category": "error_spot",
@@ -13084,9 +13084,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the polite request to schedule a meeting with the principal:",
           "opts": [
-            "Can we meet the principal tomorrow?",
+            "Meet the principal now.",
             "Could we schedule a meeting with the principal next week?",
-            "Meet the principal now."
+            "Can we meet the principal tomorrow?"
           ],
           "ans": "Could we schedule a meeting with the principal next week?",
           "category": "structure",
@@ -13096,8 +13096,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector best links a problem to its solution?",
           "opts": [
-            "However",
             "Therefore",
+            "However",
             "But"
           ],
           "ans": "Therefore",
@@ -13108,8 +13108,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the article error with \"good news\"?",
           "opts": [
-            "We have a good news for our school.",
             "We have good news for our school.",
+            "We have a good news for our school.",
             "We have good news about our school."
           ],
           "ans": "We have good news for our school.",
@@ -13120,9 +13120,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which version correctly expresses the benefit of rain-water harvesting?",
           "opts": [
+            "It will provide good news to our school.",
             "It will provide a good news for our school.",
-            "It will provide good news for our school.",
-            "It will provide good news to our school."
+            "It will provide good news for our school."
           ],
           "ans": "It will provide good news for our school.",
           "category": "error_spot",
@@ -13131,7 +13131,7 @@ VALUES
       ],
       "writingPrompt": "Write a formal email (80–120 words) to your principal proposing the installation of a solar-powered fan and rain-water harvesting system, mentioning the problem, solution, benefits, and a request for a meeting.",
       "writingPlaceholder": "Subject: Proposal for Solar Fan and Rain-Water Harvesting\nDear Principal ...\nI am writing to ...\nThank you, ...",
-      "writingSample": "Subject: Proposal for Solar-Powered Fan and Rain-Water Harvesting\nDear Principal Khan,\nI am writing to propose installing a solar-powered fan and rain-water harvesting tanks at our school. Our recent water audit shows we lose over 1500 litres each month, and electricity costs are rising. The fan will cut energy use by 20 % while the tanks can supply up to 30 % of our daily water needs, supporting a more sustainable campus. Could we meet next week to discuss implementation details?\nThank you for considering this initiative.\nSincerely,\nAyesha Ahmed",
+      "writingSample": "Subject: Action Proposal for Solar Fans and Water Conservation\n\nDear Principal Khan,\n\nI am writing this email to submit a practical action proposal for rooftop solar fans and rainwater harvesting tanks. Our recent conservation audit showed that leaking taps waste over 1,500 litres monthly while electricity bills keep rising. A clear benefit of this sustainable plan is cutting cooling power use by twenty percent and supplying clean garden water year-round. Could we meet next Tuesday to discuss next steps?\n\nSincerely,\nAyesha Ahmed",
       "rubricKeywords": [
         "sustain",
         "conserv",
@@ -13289,8 +13289,8 @@ VALUES
           "prompt": "1. Choose the sentence that correctly uses a polite conditional request:",
           "opts": [
             "We would appreciate if you approve the budget.",
-            "We would appreciate it if you could approve the budget.",
-            "We would appreciate you approve the budget."
+            "We would appreciate you approve the budget.",
+            "We would appreciate it if you could approve the budget."
           ],
           "ans": "We would appreciate it if you could approve the budget.",
           "category": "structure",
@@ -13312,9 +13312,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Select the best connector to add a benefit after stating a solution:",
           "opts": [
+            "therefore",
             "because",
-            "and also",
-            "therefore"
+            "and also"
           ],
           "ans": "therefore",
           "category": "connector",
@@ -13324,9 +13324,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common gerund slip?",
           "opts": [
-            "I look forward to hearing from you soon.",
             "I look forward to hear from you soon.",
-            "I look forward to hearing soon from you."
+            "I look forward to hearing soon from you.",
+            "I look forward to hearing from you soon."
           ],
           "ans": "I look forward to hearing from you soon.",
           "category": "error_spot",
@@ -13336,8 +13336,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Choose the sentence that correctly uses the phrase for polite email closing:",
           "opts": [
-            "I look forward to hearing your response.",
             "I look forward to hear your response.",
+            "I look forward to hearing your response.",
             "I look forward hearing your response."
           ],
           "ans": "I look forward to hearing your response.",
@@ -13347,7 +13347,7 @@ VALUES
       ],
       "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving measure for the school and requesting approval.",
       "writingPlaceholder": "Example: Dear Principal Khan, I am writing to propose installing sensor-activated taps in the school restrooms…",
-      "writingSample": "Dear Principal Khan,\n\nI am writing to propose installing sensor-activated taps in our school restrooms. This sustainable solution can reduce water use by up to 30 % and lower our utility costs. We would appreciate it if you could approve the modest budget of PKR 50,000 by next Friday so we can begin installation before the new term. I look forward to hearing your thoughts and am happy to provide any additional details.\n\nThank you for considering this proposal.\n\nSincerely,\nFatima Ahmed",
+      "writingSample": "Subject: Sustainable Water Conservation Proposal\n\nDear Principal Khan,\n\nI am writing this email to present our student council’s water conservation proposal for installing automatic shut-off taps across school washrooms. This sustainable upgrade can cut daily water waste by thirty percent and reduce utility bills. We would appreciate it if you could review our modest budget estimate by Friday, and we are glad to clarify any cost detail in a brief meeting. Thank you for considering our polite request.\n\nSincerely,\nFatima Ahmed",
       "rubricKeywords": [
         "sustain",
         "conserv",
@@ -13504,9 +13504,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses a signposting phrase?",
           "opts": [
-            "First, the initiative helps us read more.; First we help reading.",
             "First, the initiative helps us read more; second, it builds confidence.",
-            "First we help reading, second we build confidence."
+            "First we help reading, second we build confidence.",
+            "First, the initiative helps us read more.; First we help reading."
           ],
           "ans": "First, the initiative helps us read more; second, it builds confidence.",
           "category": "structure",
@@ -13516,9 +13516,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the correct past tense form for a completed talk:",
           "opts": [
-            "presented",
+            "present",
             "presenting",
-            "present"
+            "presented"
           ],
           "ans": "presented",
           "category": "tense",
@@ -13528,9 +13528,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector best adds a supportive idea after a partner’s suggestion?",
           "opts": [
-            "Building on that,",
+            "Because,",
             "However,",
-            "Because,"
+            "Building on that,"
           ],
           "ans": "Building on that,",
           "category": "connector",
@@ -13540,9 +13540,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the self-introduction slip?",
           "opts": [
-            "Myself Hamza from Cohort B will speak now.",
+            "I am Hamza from Cohort B, myself speaking.",
             "My name is Hamza, I am from Cohort B.",
-            "I am Hamza from Cohort B, myself speaking."
+            "Myself Hamza from Cohort B will speak now."
           ],
           "ans": "My name is Hamza, I am from Cohort B.",
           "category": "error_spot",
@@ -13552,9 +13552,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which version correctly replaces the verb \"tell\" with a natural alternative?",
           "opts": [
-            "Today I will tell about reading.",
             "Today I will talk about reading.",
-            "Today I will speak about reading."
+            "Today I will speak about reading.",
+            "Today I will tell about reading."
           ],
           "ans": "Today I will talk about reading.",
           "category": "error_spot",
@@ -13563,7 +13563,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-100 word paragraph describing your 3-minute assembly talk: introduce yourself, give a hook, outline two benefits of the reading initiative, and end with a call-to-action.",
       "writingPlaceholder": "Example: Good morning, I’m ... First, ...; second, ...; so let’s ...",
-      "writingSample": "Good morning, I’m Hamza from Cohort B. Did you know that just 15 minutes of reading each day can lift our grades? First, the initiative gives us a quiet moment to improve comprehension; second, it builds confidence across the school. Let’s all pick a book today and watch our school shine brighter!",
+      "writingSample": "Good morning! My name is Hamza from Cohort B, and I opened our Lahore assembly with a simple hook: \"Could fifteen quiet minutes of reading lift every subject we study?\" Next, I signposted two benefits of our student reading initiative so the audience could follow easily: stronger vocabulary and calmer focus. Speaking at a steady pace helped me feel confident, and I closed with one clear takeaway: let us read together every morning.",
       "rubricKeywords": [
         "hook",
         "signpost",
@@ -13720,8 +13720,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the most polite way to start a response to a question:",
           "opts": [
-            "What do you want?",
             "Thank you for your question,",
+            "What do you want?",
             "Listen carefully,"
           ],
           "ans": "Thank you for your question,",
@@ -13733,8 +13733,8 @@ VALUES
           "prompt": "2. Which verb form correctly completes the sentence: \"I ___ the exact cost yet, but I will check tomorrow.\"",
           "opts": [
             "do not have",
-            "did not have",
-            "am not having"
+            "am not having",
+            "did not have"
           ],
           "ans": "do not have",
           "category": "tense",
@@ -13756,9 +13756,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common phrasing slip with \"thank you for clearing my doubt\"?",
           "opts": [
+            "Thank you for the clearing of my doubt.",
             "Thank you for your question.",
-            "Thank you for clearing my doubt.",
-            "Thank you for the clearing of my doubt."
+            "Thank you for clearing my doubt."
           ],
           "ans": "Thank you for your question.",
           "category": "error_spot",
@@ -13768,9 +13768,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly replaces the slip \"I am not knowing the exact cost\"?",
           "opts": [
-            "I do not have the exact figure yet, but I will find out.",
+            "I do not know the exact cost yet.",
             "I am not knowing the exact cost.",
-            "I do not know the exact cost yet."
+            "I do not have the exact figure yet, but I will find out."
           ],
           "ans": "I do not have the exact figure yet, but I will find out.",
           "category": "error_spot",
@@ -13779,7 +13779,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph describing how you answered a follow-up question after your short talk, using the thank-answer-example structure.",
       "writingPlaceholder": "Example: After my talk on volunteering, Sara asked about the budget. I thanked her, said I didn’t have the exact figure yet, and gave last year’s estimate...",
-      "writingSample": "After my three-minute presentation on student volunteering, Ali asked how many volunteers we had recruited. I thanked him, said I did not have the exact figure yet, but mentioned that we already had thirty committed members who each contributed ten hours last semester. This response kept the audience engaged and showed I was prepared to give concrete details.",
+      "writingSample": "After my three-minute leadership presentation in Islamabad, a classmate raised a thoughtful follow-up question about how many student volunteers had joined our reading club. I thanked him calmly, gave a direct answer that I did not have this week’s updated total yet, and clarified our progress with a real example: thirty committed volunteers already tutored younger peers last term. Using the thank-answer-example method kept my response poised and helpful.",
       "rubricKeywords": [
         "thank",
         "answer",
@@ -13936,9 +13936,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence uses the correct signpost for the opening point?",
           "opts": [
-            "First, we will order books.",
+            "First we will order books.",
             "We will first order books.",
-            "First we will order books."
+            "First, we will order books."
           ],
           "ans": "First, we will order books.",
           "category": "structure",
@@ -13949,8 +13949,8 @@ VALUES
           "prompt": "2. Choose the best verb form to describe past teamwork on the proposal:",
           "opts": [
             "collaborated",
-            "collaborate",
-            "collaborating"
+            "collaborating",
+            "collaborate"
           ],
           "ans": "collaborated",
           "category": "tense",
@@ -13972,9 +13972,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common preposition slip?",
           "opts": [
+            "We should order twenty storybooks for the library.",
             "We should order twenty storybooks.",
-            "We should order for twenty storybooks.",
-            "We should order twenty storybooks for the library."
+            "We should order for twenty storybooks."
           ],
           "ans": "We should order twenty storybooks.",
           "category": "error_spot",
@@ -13985,8 +13985,8 @@ VALUES
           "prompt": "5. Which request sounds natural when you need a fast decision?",
           "opts": [
             "We need to make a quick decision now.",
-            "We need to take a quick decision now.",
-            "We need to quick decision now."
+            "We need to quick decision now.",
+            "We need to take a quick decision now."
           ],
           "ans": "We need to make a quick decision now.",
           "category": "error_spot",
@@ -13995,7 +13995,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-100 word paragraph summarizing your pitch for the student library initiative, including the hook, two benefits, and a closing call-to-action.",
       "writingPlaceholder": "Example: I began by asking if anyone struggles to find a quiet study space… First, the book-swap will… Second, the tutoring corner will… Finally, I asked the council to support…",
-      "writingSample": "I opened by asking, \"Did you know many students lack a quiet place to study after school?\" First, the book-swap will provide free storybooks for every learner, removing the cost barrier. Second, the tutoring corner will pair seniors with juniors for after-school sessions, raising grades and confidence. Finally, I urged the council to vote for this initiative so our school can become a thriving reading hub.",
+      "writingSample": "During our Karachi student council pitch, I opened with a relatable hook asking where classmates find quiet storybooks after school. Then I signposted two clear benefits of our library initiative: free peer book swaps and senior-junior tutoring corners. When a teacher asked about timing, we explained how a fair weekly schedule lets both clubs collaborate without crowding the hall. Closing with realistic facts convinced the council to support our plan.",
       "rubricKeywords": [
         "hook",
         "benefit",
@@ -14152,9 +14152,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the sentence that correctly uses a transition word to add a point:",
           "opts": [
-            "Our club helped many students. Also, we organized events.",
             "Our club helped many students. Furthermore, we organized events.",
-            "Our club helped many students. And also we organized events."
+            "Our club helped many students. And also we organized events.",
+            "Our club helped many students. Also, we organized events."
           ],
           "ans": "Our club helped many students. Furthermore, we organized events.",
           "category": "connector",
@@ -14188,9 +14188,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the redundant opinion phrase?",
           "opts": [
-            "In my opinion, I think we should start the club.",
+            "In my opinion we should start the club, I think.",
             "In my opinion, we should start the club.",
-            "In my opinion we should start the club, I think."
+            "In my opinion, I think we should start the club."
           ],
           "ans": "In my opinion, we should start the club.",
           "category": "error_spot",
@@ -14200,9 +14200,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which version correctly introduces an example?",
           "opts": [
+            "For example peer tutoring improves grades.",
             "For example like peer tutoring improves grades.",
-            "For example, peer tutoring improves grades.",
-            "For example peer tutoring improves grades."
+            "For example, peer tutoring improves grades."
           ],
           "ans": "For example, peer tutoring improves grades.",
           "category": "error_spot",
@@ -14211,7 +14211,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-100 word persuasive paragraph proposing a new school initiative. Include at least two real school examples and use at least two transition words.",
       "writingPlaceholder": "Example: I think we should start a peer-tutoring club because it improves grades. For example, ...",
-      "writingSample": "I think we should launch a peer-tutoring club because it raises academic performance. For example, our science club’s tutoring sessions increased math scores by 12 % last year. Furthermore, students who participated reported higher confidence in class. Finally, by joining together we can create a supportive learning environment for all.",
+      "writingSample": "Launching a student peer-tutoring initiative in Bahawalpur is a practical way to support every learner. Using smooth transitions makes our case far more persuasive. For example, our science club’s weekly study circle lifted math quiz scores by twelve percent last term. Furthermore, mentoring helps senior students clarify tricky concepts aloud while building confidence for younger peers. Finally, backing each point with real campus examples shows why this initiative deserves whole-school support.",
       "rubricKeywords": [
         "persuas",
         "example",
@@ -14369,8 +14369,8 @@ VALUES
           "prompt": "1. Which sentence correctly uses a signpost for the second point?",
           "opts": [
             "First, we will start the campaign, and then we will discuss the budget.",
-            "Second, we will discuss the budget after the introduction.",
-            "Then we discuss the budget after the first point."
+            "Then we discuss the budget after the first point.",
+            "Second, we will discuss the budget after the introduction."
           ],
           "ans": "Second, we will discuss the budget after the introduction.",
           "category": "connector",
@@ -14380,9 +14380,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"Last week the team ______ a persuasive flyer.\"",
           "opts": [
+            "creates",
             "created",
-            "creating",
-            "creates"
+            "creating"
           ],
           "ans": "created",
           "category": "tense",
@@ -14392,9 +14392,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which option best adds a new idea without sounding abrupt?",
           "opts": [
-            "Building on your idea, we could also launch a poster series.",
+            "I don’t care, let’s just do it.",
             "Your idea is wrong, we need my plan.",
-            "I don’t care, let’s just do it."
+            "Building on your idea, we could also launch a poster series."
           ],
           "ans": "Building on your idea, we could also launch a poster series.",
           "category": "connector",
@@ -14416,8 +14416,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which request sounds natural when thanking the audience?",
           "opts": [
-            "Thank you for listening me.",
             "Thank you for listening to me.",
+            "Thank you for listening me.",
             "Thank you listening to me."
           ],
           "ans": "Thank you for listening to me.",
@@ -14427,7 +14427,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40–100 word paragraph summarizing a 3-minute presentation you gave on a school initiative, including your hook, two key points, and a closing call-to-action.",
       "writingPlaceholder": "Example: I opened with a story about clean water, then explained how we can recycle bottles and reduce waste, and ended by urging everyone to join the club...",
-      "writingSample": "I began with a short story about how litter affects our playground, then I presented two practical steps: placing recycling bins in every classroom and organizing weekly clean-up drives. Finally, I challenged my classmates to pledge to keep our school green, and thanked everyone for listening to me.",
+      "writingSample": "At our Sialkot Youth Voices Showcase, I opened my green-campus initiative talk with a vivid hook about plastic litter near the sports field. Next, I signposted two persuasive points clearly: placing labelled recycling bins in every corridor and organizing weekly student clean-up teams. Backing each point with real school examples kept listeners engaged. Finally, I closed with a calm invitation for every student to join, and thanked the hall for listening to me.",
       "rubricKeywords": [
         "initiativ",
         "persuas",
@@ -14584,9 +14584,9 @@ VALUES
           "id": "q1",
           "prompt": "1. One of Bilal''s strongest ______ is staying calm when answering panel questions.",
           "opts": [
+            "strong",
             "strengths",
-            "strength",
-            "strong"
+            "strength"
           ],
           "ans": "strengths",
           "category": "structure",
@@ -14597,8 +14597,8 @@ VALUES
           "prompt": "2. Which word describes a speaker who expresses complex ideas clearly and smoothly?",
           "opts": [
             "articulate",
-            "misleading",
-            "unexpected"
+            "unexpected",
+            "misleading"
           ],
           "ans": "articulate",
           "category": "structure",
@@ -14608,9 +14608,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector to link your school strength with your future aspiration:",
           "opts": [
-            "Because I enjoy solving local water problems, my aspiration is to study environmental engineering.",
+            "Unless I enjoy solving local water problems, my aspiration is to study environmental engineering.",
             "Although I enjoy solving local water problems, my aspiration is to study environmental engineering.",
-            "Unless I enjoy solving local water problems, my aspiration is to study environmental engineering."
+            "Because I enjoy solving local water problems, my aspiration is to study environmental engineering."
           ],
           "ans": "Because I enjoy solving local water problems, my aspiration is to study environmental engineering.",
           "category": "connector",
@@ -14620,8 +14620,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which self-introduction opener sounds poised and grammatically accurate?",
           "opts": [
-            "Myself Usman, and I belong to Karachi.",
             "My name is Usman, and I am from Karachi.",
+            "Myself Usman, and I belong to Karachi.",
             "Myself is Usman from Karachi."
           ],
           "ans": "My name is Usman, and I am from Karachi.",
@@ -14800,9 +14800,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Since last autumn, Mariam ______ three after-school reading circles for younger learners.",
           "opts": [
-            "has led",
+            "is leading",
             "led",
-            "is leading"
+            "has led"
           ],
           "ans": "has led",
           "category": "tense",
@@ -14812,9 +14812,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Which adjective describes a candidate who adjusts calmly when plans suddenly change?",
           "opts": [
+            "opposite",
             "adaptable",
-            "sensational",
-            "opposite"
+            "sensational"
           ],
           "ans": "adaptable",
           "category": "structure",
@@ -14824,9 +14824,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best transition from a general experience summary to a dated example:",
           "opts": [
+            "Unless, last November our team organized a 200-book library swap.",
             "For instance, last November our team organized a 200-book library swap.",
-            "Although, last November our team organized a 200-book library swap.",
-            "Unless, last November our team organized a 200-book library swap."
+            "Although, last November our team organized a 200-book library swap."
           ],
           "ans": "For instance, last November our team organized a 200-book library swap.",
           "category": "connector",
@@ -14836,9 +14836,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence pairs \"last year\" with the correct verb tense?",
           "opts": [
+            "I have been joining the debate society last year.",
             "I have joined the debate society last year.",
-            "I joined the debate society last year.",
-            "I have been joining the debate society last year."
+            "I joined the debate society last year."
           ],
           "ans": "I joined the debate society last year.",
           "category": "error_spot",
@@ -14848,8 +14848,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence expresses school achievements in natural English?",
           "opts": [
-            "I did many achievements in the Lahore robotics club.",
             "I achieved several meaningful milestones in the Lahore robotics club.",
+            "I did many achievements in the Lahore robotics club.",
             "I made doing many achievements in the Lahore robotics club."
           ],
           "ans": "I achieved several meaningful milestones in the Lahore robotics club.",
@@ -15029,8 +15029,8 @@ VALUES
           "prompt": "2. When the projector failed, Hina ______ responsibility and drew a clear backup chart.",
           "opts": [
             "took",
-            "did",
-            "made"
+            "made",
+            "did"
           ],
           "ans": "took",
           "category": "tense",
@@ -15040,9 +15040,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest Result signpost to finish a Situation-Action-Result interview answer:",
           "opts": [
+            "Unless, our team presented calmly and earned second place.",
             "As a result, our team presented calmly and earned second place.",
-            "Although, our team presented calmly and earned second place.",
-            "Unless, our team presented calmly and earned second place."
+            "Although, our team presented calmly and earned second place."
           ],
           "ans": "As a result, our team presented calmly and earned second place.",
           "category": "connector",
@@ -15053,8 +15053,8 @@ VALUES
           "prompt": "4. Which interview reply expresses poised, evidence-based confidence?",
           "opts": [
             "Actually I am very much confident in everything.",
-            "I feel confident because I have practiced guiding team presentations.",
-            "Actually I very much confident for this."
+            "Actually I very much confident for this.",
+            "I feel confident because I have practiced guiding team presentations."
           ],
           "ans": "I feel confident because I have practiced guiding team presentations.",
           "category": "error_spot",
@@ -15065,8 +15065,8 @@ VALUES
           "prompt": "5. Which closing line asks the interview panel for details accurately?",
           "opts": [
             "I want to ask one doubt about the weekly mentor schedule.",
-            "May I ask one question about the weekly mentor schedule?",
-            "Clear my one doubt about the weekly mentor schedule."
+            "Clear my one doubt about the weekly mentor schedule.",
+            "May I ask one question about the weekly mentor schedule?"
           ],
           "ans": "May I ask one question about the weekly mentor schedule?",
           "category": "error_spot",
@@ -15244,8 +15244,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Last summer six shortlisted students ______ directly with engineers at the Faisalabad innovation hub.",
           "opts": [
-            "worked",
             "have worked",
+            "worked",
             "working"
           ],
           "ans": "worked",
@@ -15256,9 +15256,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best linking phrase to connect your school achievement to your future goal:",
           "opts": [
-            "Building on this accomplishment, I am eager to learn how teams scale solar prototypes.",
             "Although this accomplishment, I am eager to learn how teams scale solar prototypes.",
-            "Unless this accomplishment, I am eager to learn how teams scale solar prototypes."
+            "Unless this accomplishment, I am eager to learn how teams scale solar prototypes.",
+            "Building on this accomplishment, I am eager to learn how teams scale solar prototypes."
           ],
           "ans": "Building on this accomplishment, I am eager to learn how teams scale solar prototypes.",
           "category": "connector",
@@ -15268,9 +15268,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which personal-statement sentence uses \"eager\" cleanly?",
           "opts": [
+            "I am eager of learning practical lab testing skills.",
             "I am eager for learning practical lab testing skills.",
-            "I am eager to learn practical lab testing skills.",
-            "I am eager of learning practical lab testing skills."
+            "I am eager to learn practical lab testing skills."
           ],
           "ans": "I am eager to learn practical lab testing skills.",
           "category": "error_spot",
@@ -15280,9 +15280,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which closing sentence uses \"help me\" accurately?",
           "opts": [
-            "This mentorship will help me in growing as a clear speaker.",
             "This mentorship will help me grow as a clear speaker.",
-            "This mentorship will help me for growing as a clear speaker."
+            "This mentorship will help me for growing as a clear speaker.",
+            "This mentorship will help me in growing as a clear speaker."
           ],
           "ans": "This mentorship will help me grow as a clear speaker.",
           "category": "error_spot",
@@ -15448,8 +15448,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence uses clean infinitive structure for a personal statement?",
           "opts": [
-            "I am eager to learn new skills, and this fellowship will help me grow.",
             "I am eager for learning new skills, and this fellowship will help me in growing.",
+            "I am eager to learn new skills, and this fellowship will help me grow.",
             "I am eager to learn new skills, and this fellowship will help me in growing."
           ],
           "ans": "I am eager to learn new skills, and this fellowship will help me grow.",
@@ -15460,9 +15460,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Last November Sana ______ responsibility for welcoming thirty parents to our science fair.",
           "opts": [
-            "took",
             "has taken",
-            "taking"
+            "taking",
+            "took"
           ],
           "ans": "took",
           "category": "tense",
@@ -15472,9 +15472,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest opening to ask the interview panel about next steps:",
           "opts": [
+            "Before we wrap up, clarify my one doubt about the mentorship schedule.",
             "Before we wrap up, may I ask one question about the mentorship schedule?",
-            "Before we wrap up, I want to ask one doubt about the mentorship schedule.",
-            "Before we wrap up, clarify my one doubt about the mentorship schedule."
+            "Before we wrap up, I want to ask one doubt about the mentorship schedule."
           ],
           "ans": "Before we wrap up, may I ask one question about the mentorship schedule?",
           "category": "connector",
@@ -15484,9 +15484,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence accurately describes an ongoing duration of two terms?",
           "opts": [
+            "I working in the computer lab for two terms.",
             "I am working in the computer lab since two terms.",
-            "I have worked in the computer lab for two terms.",
-            "I working in the computer lab for two terms."
+            "I have worked in the computer lab for two terms."
           ],
           "ans": "I have worked in the computer lab for two terms.",
           "category": "error_spot",
@@ -15496,8 +15496,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which closing line sounds genuinely poised and natural in a modern interview?",
           "opts": [
-            "Thank you for giving me this golden chance today.",
             "Thank you for the opportunity to speak with you today.",
+            "Thank you for giving me this golden chance today.",
             "Actually I am very much thankful for this golden chance."
           ],
           "ans": "Thank you for the opportunity to speak with you today.",
@@ -15507,7 +15507,7 @@ VALUES
       ],
       "writingPrompt": "Write a polished 75–120 word mock-interview summary combining your self-introduction, how long you have participated in a school role, one Situation-Action-Result accomplishment, and a poised closing thank-you.",
       "writingPlaceholder": "Example: Good morning! My name is Bilal, and I am from Multan. I have worked as a student helper in our science lab for two terms...",
-      "writingSample": "Good morning! My name is Bilal, and I am from Multan. I have a strong interest in renewable energy, and I have worked as a student helper in our school science lab for two terms. One of my key strengths is staying adaptable under pressure. For instance, last month a sudden power cut stopped our projector right before an exhibition demo; I took responsibility for presenting our battery-powered prototype directly to visitors, and as a result our team made the shortlist for the regional showcase. I am eager to learn from your mentors so this fellowship can help me grow toward my engineering aspiration. Thank you for the opportunity to speak with you today.",
+      "writingSample": "Good morning! My name is Bilal, and I am from Multan. I have worked as a student helper in our school science lab for two terms. One of my key strengths is staying adaptable under pressure. Last month, when a sudden power cut stopped our projector before a demo, I took responsibility for presenting our battery-powered prototype directly to visitors; that proud accomplishment helped our team make the regional shortlist. I am eager to learn from your mentors so this fellowship supports my engineering aspiration. Thank you for the opportunity to speak with you today.",
       "rubricKeywords": [
         "worked",
         "adaptable",
@@ -15664,8 +15664,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Reading a speaker''s quote ______ context prevents readers from forming a misleading impression.",
           "opts": [
-            "in",
             "at",
+            "in",
             "from"
           ],
           "ans": "in",
@@ -15688,8 +15688,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the best connector contrasting a sensational viral caption with verified reporting:",
           "opts": [
-            "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
             "The viral caption claimed schools closed; because the official circular reports a thirty-minute fog delay.",
+            "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
             "The viral caption claimed schools closed; so the official circular reports a thirty-minute fog delay."
           ],
           "ans": "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
@@ -15701,8 +15701,8 @@ VALUES
           "prompt": "4. Which sentence treats \"information\" with accurate grammar?",
           "opts": [
             "Many fake informations spread online during winter fog.",
-            "A lot of false information spreads online during winter fog.",
-            "A lot of false informations spread online during winter fog."
+            "A lot of false informations spread online during winter fog.",
+            "A lot of false information spreads online during winter fog."
           ],
           "ans": "A lot of false information spreads online during winter fog.",
           "category": "error_spot",
@@ -15713,8 +15713,8 @@ VALUES
           "prompt": "5. Which sentence uses a neutral, accurate reporting verb for a news article?",
           "opts": [
             "The article is telling that textbook prices fell last month.",
-            "The article reports that textbook prices fell last month.",
-            "The article telling that textbook prices fell last month."
+            "The article telling that textbook prices fell last month.",
+            "The article reports that textbook prices fell last month."
           ],
           "ans": "The article reports that textbook prices fell last month.",
           "category": "error_spot",
@@ -15880,8 +15880,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Direct: \"Twelve new electric buses will start next month.\" -> Officials stated that twelve new electric buses ______ start the following month.",
           "opts": [
-            "would",
             "will",
+            "would",
             "are"
           ],
           "ans": "would",
@@ -15892,9 +15892,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Which person can provide direct firsthand observations of an event for a news article?",
           "opts": [
-            "eyewitness",
+            "qualification",
             "headline",
-            "qualification"
+            "eyewitness"
           ],
           "ans": "eyewitness",
           "category": "structure",
@@ -15917,8 +15917,8 @@ VALUES
           "prompt": "4. Which reported-speech sentence uses \"told\" and \"said\" accurately?",
           "opts": [
             "The librarian said me that the notice was genuine.",
-            "The librarian told me that the notice was genuine.",
-            "The librarian told that the notice was genuine."
+            "The librarian told that the notice was genuine.",
+            "The librarian told me that the notice was genuine."
           ],
           "ans": "The librarian told me that the notice was genuine.",
           "category": "error_spot",
@@ -15928,9 +15928,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence uses the verb \"mention\" cleanly?",
           "opts": [
-            "The air-quality report mentions about three electric bus routes.",
+            "The air-quality report mentioning about three electric bus routes.",
             "The air-quality report mentions three electric bus routes.",
-            "The air-quality report mentioning about three electric bus routes."
+            "The air-quality report mentions about three electric bus routes."
           ],
           "ans": "The air-quality report mentions three electric bus routes.",
           "category": "error_spot",
@@ -16096,9 +16096,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Always ______ breaking claims across at least two reputable outlets before broadcasting.",
           "opts": [
-            "cross-check",
             "prepone",
-            "apologize"
+            "apologize",
+            "cross-check"
           ],
           "ans": "cross-check",
           "category": "structure",
@@ -16132,9 +16132,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which past question uses \"did\" accurately?",
           "opts": [
-            "Why did you believed that viral health post?",
+            "Why did you believing that viral health post?",
             "Why did you believe that viral health post?",
-            "Why did you believing that viral health post?"
+            "Why did you believed that viral health post?"
           ],
           "ans": "Why did you believe that viral health post?",
           "category": "error_spot",
@@ -16144,9 +16144,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence uses \"internet\" accurately with a media-literacy mindset?",
           "opts": [
+            "It appears on internet, so verify about it.",
             "It is written on internet, so it must be true.",
-            "It appears on the internet, so we still need to verify it.",
-            "It appears on internet, so verify about it."
+            "It appears on the internet, so we still need to verify it."
           ],
           "ans": "It appears on the internet, so we still need to verify it.",
           "category": "error_spot",
@@ -16312,8 +16312,8 @@ VALUES
           "id": "q1",
           "prompt": "1. The latest news from our Sialkot science project ______ encouraging for all three campuses.",
           "opts": [
-            "is",
             "are",
+            "is",
             "were being"
           ],
           "ans": "is",
@@ -16325,8 +16325,8 @@ VALUES
           "prompt": "2. Which headline is genuinely objective and free of sensational exaggeration?",
           "opts": [
             "Three Sialkot Schools Launch Shared Solar Water Filter",
-            "SHOCKING MIRACLE MACHINE CHANGES WATER FOREVER!",
-            "You Won''t Believe What Happened at This School!"
+            "You Won''t Believe What Happened at This School!",
+            "SHOCKING MIRACLE MACHINE CHANGES WATER FOREVER!"
           ],
           "ans": "Three Sialkot Schools Launch Shared Solar Water Filter",
           "category": "structure",
@@ -16361,8 +16361,8 @@ VALUES
           "prompt": "5. Which sentence handles \"news / report\" accurately?",
           "opts": [
             "A new news arrived at our school gazette today.",
-            "A new report arrived at our school gazette today.",
-            "Many new news arrived at our school gazette today."
+            "Many new news arrived at our school gazette today.",
+            "A new report arrived at our school gazette today."
           ],
           "ans": "A new report arrived at our school gazette today.",
           "category": "error_spot",
@@ -16528,8 +16528,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence uses accurate reported speech and clean attribution?",
           "opts": [
-            "An eyewitness said me that the report mentions about new buses.",
             "An eyewitness told me that the report mentions three new electric bus routes.",
+            "An eyewitness said me that the report mentions about new buses.",
             "According to the eyewitness, it says that new buses came."
           ],
           "ans": "An eyewitness told me that the report mentions three new electric bus routes.",
@@ -16540,9 +16540,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Why ______ so many readers forward that sensational headline without checking the date?",
           "opts": [
-            "did",
             "were",
-            "have"
+            "have",
+            "did"
           ],
           "ans": "did",
           "category": "tense",
@@ -16552,9 +16552,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest sentence handling uncountable \"information\" and \"the internet\":",
           "opts": [
+            "A new news spreads fast on internet unless readers fact-check sources.",
             "False information spreads fast on the internet unless readers fact-check sources.",
-            "Many fake informations spread fast on internet unless readers fact-check sources.",
-            "A new news spreads fast on internet unless readers fact-check sources."
+            "Many fake informations spread fast on internet unless readers fact-check sources."
           ],
           "ans": "False information spreads fast on the internet unless readers fact-check sources.",
           "category": "connector",
@@ -16564,8 +16564,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which verification reminder uses \"verify\" accurately?",
           "opts": [
-            "Everyone should verify about the source before forwarding alerts.",
             "Everyone should verify the source before forwarding alerts.",
+            "Everyone should verify about the source before forwarding alerts.",
             "Everyone should verifying about the source before forwarding alerts."
           ],
           "ans": "Everyone should verify the source before forwarding alerts.",
@@ -16576,9 +16576,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence critiques a cropped headline with accurate phrasing?",
           "opts": [
-            "That cropped headline is too much misleading for students.",
+            "That cropped headline is too much sensational for students.",
             "That cropped headline is very misleading for students.",
-            "That cropped headline is too much sensational for students."
+            "That cropped headline is too much misleading for students."
           ],
           "ans": "That cropped headline is very misleading for students.",
           "category": "error_spot",
@@ -16744,9 +16744,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses an academic verb to introduce a claim?",
           "opts": [
-            "The writer says that trees are good.",
+            "The article tells that trees help.",
             "The author argues that trees cool streets.",
-            "The article tells that trees help."
+            "The writer says that trees are good."
           ],
           "ans": "The author argues that trees cool streets.",
           "category": "structure",
@@ -16756,9 +16756,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the sentence with the correct singular form of the word for proof:",
           "opts": [
+            "Strong evidences supports the finding.",
             "Strong evidences support the finding.",
-            "Strong evidence supports the finding.",
-            "Strong evidences supports the finding."
+            "Strong evidence supports the finding."
           ],
           "ans": "Strong evidence supports the finding.",
           "category": "error_spot",
@@ -16768,10 +16768,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which connector best links a claim with its supporting data?",
           "opts": [
-            "Because",
+            "Thus",
             "However",
-            "Furthermore",
-            "Thus"
+            "Furthermore"
           ],
           "ans": "Thus",
           "category": "connector",
@@ -16782,8 +16781,8 @@ VALUES
           "prompt": "4. Which sentence avoids the common slip of using \"tells\" for an academic claim?",
           "opts": [
             "The author tells that trees cool streets.",
-            "The author states that trees cool streets.",
-            "The author mentions that trees cool streets."
+            "The author mentions that trees cool streets.",
+            "The author states that trees cool streets."
           ],
           "ans": "The author states that trees cool streets.",
           "category": "error_spot",
@@ -16804,7 +16803,7 @@ VALUES
       ],
       "writingPrompt": "Write a 45–90 word paragraph summarising the article’s main claim about urban trees and at least two pieces of evidence the author uses.",
       "writingPlaceholder": "Example: The article argues that increasing tree canopy lowers street temperatures. It cites a 15 % temperature drop in tree-rich neighborhoods and notes reduced energy use for cooling in those areas...",
-      "writingSample": "The article argues that expanding the urban tree canopy can significantly cool city streets. Evidence includes a recent survey showing a 15 % temperature reduction in neighborhoods with dense canopy, and a municipal report that tree-lined streets consume less electricity for air-conditioning. Together, these points demonstrate that planting more trees is a cost-effective cooling strategy.",
+      "writingSample": "To summarize the Lahore library article in my own words, the author’s main claim is that expanding the urban tree canopy significantly cools city streets. To support this argument, the writer presents two concrete pieces of evidence: a neighbourhood survey recording fifteen percent lower afternoon heat and a municipal report showing reduced classroom air-conditioning use. Paraphrasing both data points clearly demonstrates why urban forestry is a cost-effective cooling strategy.",
       "rubricKeywords": [
         "claim",
         "evidenc",
@@ -16961,9 +16960,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses a synonym for \"shows\" without changing meaning?",
           "opts": [
-            "The chart shows a rise in temperature.",
+            "The chart displays a rise in temperature.",
             "The chart indicates a rise in temperature.",
-            "The chart displays a rise in temperature."
+            "The chart shows a rise in temperature."
           ],
           "ans": "The chart indicates a rise in temperature.",
           "category": "connector",
@@ -16973,9 +16972,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the sentence that avoids copying a phrase of five or more words from the source:",
           "opts": [
-            "The article states that water pollution is a serious issue.",
             "The article states that water pollution is a serious issue, and it needs action.",
-            "The article states that water pollution is a serious issue, which requires immediate measures."
+            "The article states that water pollution is a serious issue, which requires immediate measures.",
+            "The article states that water pollution is a serious issue."
           ],
           "ans": "The article states that water pollution is a serious issue, which requires immediate measures.",
           "category": "error_spot",
@@ -16985,9 +16984,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which option correctly changes an active sentence to passive while keeping the meaning?",
           "opts": [
+            "Researchers have discovered new evidence.",
             "Researchers discovered new evidence.",
-            "New evidence was discovered by researchers.",
-            "Researchers have discovered new evidence."
+            "New evidence was discovered by researchers."
           ],
           "ans": "New evidence was discovered by researchers.",
           "category": "structure",
@@ -16997,9 +16996,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common slip \"The reason is because\"?",
           "opts": [
+            "The reason because the river level fell.",
             "The reason is because the river level fell.",
-            "The reason is that the river level fell.",
-            "The reason because the river level fell."
+            "The reason is that the river level fell."
           ],
           "ans": "The reason is that the river level fell.",
           "category": "error_spot",
@@ -17009,9 +17008,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which version correctly fixes the comparative error \"Compared to last year than this year\"?",
           "opts": [
+            "Compared to last year, this year...",
             "Compared to last year than this year, rainfall increased.",
-            "Compared to last year, this year rainfall increased.",
-            "Compared to last year, this year..."
+            "Compared to last year, this year rainfall increased."
           ],
           "ans": "Compared to last year, this year...",
           "category": "error_spot",
@@ -17020,7 +17019,7 @@ VALUES
       ],
       "writingPrompt": "Write a concise 60-80 word paragraph summarising the main claim and two pieces of evidence from a non-fiction article on clean water, using your own wording.",
       "writingPlaceholder": "Example: The article argues that installing filtration systems reduces disease. It cites a 30 % drop in infections and mentions improved community health as evidence...",
-      "writingSample": "The article argues that installing community filtration systems dramatically lowers disease rates. It cites a 30 % reduction in infections after the new plants were introduced and notes that residents reported better overall health, confirming the system’s effectiveness.",
+      "writingSample": "To summarize the clean-water article accurately, the author’s central claim is that community filtration plants substantially reduce waterborne illness. Rather than copying sentences word-for-word, I paraphrased two pieces of concrete evidence using fresh sentence structure: local clinics recorded a thirty percent drop in infections after installation, and surveyed families reported steadier school attendance. Restating verified statistics accurately proves genuine understanding of non-fiction reporting.",
       "rubricKeywords": [
         "paraphras",
         "evidenc",
@@ -17177,9 +17176,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the sentence that correctly introduces evidence:",
           "opts": [
+            "The data showing many villages have power.",
             "The data shows that many villages have power.",
-            "The data show that many villages have power.",
-            "The data showing many villages have power."
+            "The data show that many villages have power."
           ],
           "ans": "The data show that many villages have power.",
           "category": "error_spot",
@@ -17213,9 +17212,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common question-form slip?",
           "opts": [
-            "What the author means here is clear.",
+            "What the author does mean here?",
             "What does the author mean here?",
-            "What the author does mean here?"
+            "What the author means here is clear."
           ],
           "ans": "What does the author mean here?",
           "category": "error_spot",
@@ -17226,8 +17225,8 @@ VALUES
           "prompt": "5. Which sentence corrects the preposition error in this common phrasing slip?",
           "opts": [
             "Let me describe the chart in detail.",
-            "Let me describe about the chart in detail.",
-            "Let me describe about the chart."
+            "Let me describe about the chart.",
+            "Let me describe about the chart in detail."
           ],
           "ans": "Let me describe the chart in detail.",
           "category": "error_spot",
@@ -17236,7 +17235,7 @@ VALUES
       ],
       "writingPrompt": "Write a 45–90 word paragraph summarizing the article on solar micro-grids, include two pieces of evidence, and answer the question: \"What does the author mean by economic uplift?\"",
       "writingPlaceholder": "Example: The article claims that solar micro-grids improve electricity access. The chart shows...",
-      "writingSample": "The article claims that solar micro-grids provide reliable electricity to remote villages. According to the chart, 78 % of households saw a 30 % drop in outages, and the survey reports that 85 % of residents feel safer at night. When the author mentions \"economic uplift,\" he means that stable power lets small businesses stay open longer, boosting family incomes.",
+      "writingSample": "In our Karachi reading circle, I summarized an article whose main claim is that solar microgrids deliver dependable electricity to northern villages in Gilgit. Two pieces of evidence back this argument: seventy-eight percent of connected households saw thirty percent fewer outages, and eighty-five percent of residents felt safer after dusk. When peers asked me to clarify \"economic uplift\", I explained that steady power keeps local workshops open longer and raises family income.",
       "rubricKeywords": [
         "summari",
         "evidenc",
@@ -17393,9 +17392,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which phrase correctly introduces evidence in an objective summary?",
           "opts": [
+            "I think the data shows",
             "The article says that",
-            "According to the study",
-            "I think the data shows"
+            "According to the study"
           ],
           "ans": "According to the study",
           "category": "connector",
@@ -17406,8 +17405,8 @@ VALUES
           "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"The report ___ (show) a rise in solar installations last year.\"",
           "opts": [
             "showed",
-            "showing",
-            "shows"
+            "shows",
+            "showing"
           ],
           "ans": "showed",
           "category": "tense",
@@ -17417,9 +17416,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which sentence uses a proper linking phrase for contrast?",
           "opts": [
-            "The costs are high; however, adoption is increasing.",
+            "The costs are high; but adoption is increasing.",
             "The costs are high, and adoption is increasing.",
-            "The costs are high; but adoption is increasing."
+            "The costs are high; however, adoption is increasing."
           ],
           "ans": "The costs are high; however, adoption is increasing.",
           "category": "connector",
@@ -17452,7 +17451,7 @@ VALUES
       ],
       "writingPrompt": "Write a 60-100 word objective summary of a recent article on solar energy growth, mentioning the main claim and at least two pieces of evidence.",
       "writingPlaceholder": "Example: The article claims that solar adoption is rising despite high costs. It cites a 20% sales increase and notes recent research shows the market will double by 2030...",
-      "writingSample": "The article claims solar adoption is rising despite high costs. It cites a 20% increase in sales and highlights that recent research shows the market will double by 2030, driven by new government incentives. Consequently, the author suggests continued investment in renewable infrastructure.",
+      "writingSample": "This concise, objective summary outlines a recent article on rapid solar energy growth across Pakistan. Despite high initial installation costs, the writer notes a twenty percent rise in household adoption and cites recent research predicting that renewable capacity will double by 2030. Supported by concrete utility evidence and policy incentives, the report concludes neutrally that long-term solar investment lowers energy strain without adding personal opinion.",
       "rubricKeywords": [
         "objective",
         "concise",
@@ -17609,8 +17608,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses a signal phrase for evidence?",
           "opts": [
-            "The study shows that water use fell.",
             "For example, the study shows that water use fell.",
+            "The study shows that water use fell.",
             "It is showing that water use fell."
           ],
           "ans": "For example, the study shows that water use fell.",
@@ -17621,8 +17620,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the correct past-simple form to describe the study’s finding.",
           "opts": [
-            "reduced",
             "reducing",
+            "reduced",
             "reduce"
           ],
           "ans": "reduced",
@@ -17633,8 +17632,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Which version avoids a redundancy when introducing the claim?",
           "opts": [
-            "The author says that the claim is that...",
             "The author claims that...",
+            "The author says that the claim is that...",
             "The author is claiming that..."
           ],
           "ans": "The author claims that...",
@@ -17658,8 +17657,8 @@ VALUES
           "prompt": "5. Which version sounds natural for expressing dependence on rainfall?",
           "opts": [
             "It is depending on local rainfall.",
-            "It depends on local rainfall.",
-            "It depend on local rainfall."
+            "It depend on local rainfall.",
+            "It depends on local rainfall."
           ],
           "ans": "It depends on local rainfall.",
           "category": "error_spot",
@@ -17668,7 +17667,7 @@ VALUES
       ],
       "writingPrompt": "Write a 45-70 word spoken-style paragraph summarizing the article’s main claim and two pieces of evidence, using your own words.",
       "writingPlaceholder": "Example: The author argues that ... The study shows ... and ... In short, ...",
-      "writingSample": "The author argues that smarter irrigation can cut water waste, and the study shows a 20 % reduction after farms adopted drip systems; additionally, rain-water harvesting lowered overall consumption by 15 %. In short, both methods together provide a clear path to conserving water.",
+      "writingSample": "When speaking concisely to summarize the article at our Quetta reading colloquium, I highlighted the author’s central claim that smarter farm irrigation sharply reduces water waste. Paraphrasing the study cleanly in my own words, I cited two pieces of concrete evidence: drip irrigation cut field losses by twenty percent, and rainwater harvesting lowered seasonal consumption by fifteen percent. Together, these verified figures offer a practical conservation roadmap.",
       "rubricKeywords": [
         "claim",
         "evid",
@@ -17825,8 +17824,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence uses a natural calming expression?",
           "opts": [
-            "I need a break now.",
             "Take a breather — let’s stretch for a minute.",
+            "I need a break now.",
             "Stop talking."
           ],
           "ans": "Take a breather — let’s stretch for a minute.",
@@ -17837,9 +17836,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the correct verb form to complete: \"We ___ hard for the upcoming exams.\"",
           "opts": [
+            "working",
             "work",
-            "worked",
-            "working"
+            "worked"
           ],
           "ans": "work",
           "category": "tense",
@@ -17850,8 +17849,8 @@ VALUES
           "prompt": "3. Which connector best links agreement to a new suggestion?",
           "opts": [
             "However",
-            "Building on that",
-            "Because"
+            "Because",
+            "Building on that"
           ],
           "ans": "Building on that",
           "category": "connector",
@@ -17862,8 +17861,8 @@ VALUES
           "prompt": "4. Which sentence avoids the common phrasing slip about stress?",
           "opts": [
             "I am having too much tension before the test.",
-            "I am feeling quite stressed before the test.",
-            "I am having tension a lot before the test."
+            "I am having tension a lot before the test.",
+            "I am feeling quite stressed before the test."
           ],
           "ans": "I am feeling quite stressed before the test.",
           "category": "error_spot",
@@ -17873,8 +17872,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly expresses the natural phrasing for working hard?",
           "opts": [
-            "We must do hard work for the project.",
             "We must work hard for the project.",
+            "We must do hard work for the project.",
             "We must do hard workly for the project."
           ],
           "ans": "We must work hard for the project.",
@@ -18053,8 +18052,8 @@ VALUES
           "id": "q2",
           "prompt": "2. Choose the correct soft modal sentence for a suggestion:",
           "opts": [
-            "You must try breathing exercises now",
             "You might try breathing exercises now",
+            "You must try breathing exercises now",
             "You should must try breathing exercises now"
           ],
           "ans": "You might try breathing exercises now",
@@ -18065,9 +18064,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which verb form completes the sentence about past preparation?",
           "opts": [
-            "collaborated",
+            "collaborate",
             "collaborating",
-            "collaborate"
+            "collaborated"
           ],
           "ans": "collaborated",
           "category": "tense",
@@ -18077,8 +18076,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common preposition slip in this everyday phrase?",
           "opts": [
-            "Try not to worry about the debate",
             "Try not to worry the debate",
+            "Try not to worry about the debate",
             "Try not to worry"
           ],
           "ans": "Try not to worry",
@@ -18089,8 +18088,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence correctly uses the recommended phrasing to avoid a double-modal slip?",
           "opts": [
-            "You really ought to sleep early before the debate",
             "You should must sleep early before the debate",
+            "You really ought to sleep early before the debate",
             "You ought must sleep early before the debate"
           ],
           "ans": "You really ought to sleep early before the debate",
@@ -18100,7 +18099,7 @@ VALUES
       ],
       "writingPrompt": "Write a 40-100 word paragraph describing how you helped a classmate feel calmer before a debate, using an empathetic validation and one gentle suggestion.",
       "writingPlaceholder": "Example: My friend was nervous about the debate, so I said ...",
-      "writingSample": "My teammate was worried she would forget her points during the debate. I told her, \"It makes sense that you feel anxious; you might try taking a few deep breaths now.\" Then I suggested she get a good night’s sleep, and she felt much more confident the next day.",
+      "writingSample": "Before our Islamabad oral presentation, my classmate felt anxious about forgetting her key points. Using empathetic language, I paused to validate her worry calmly: \"It makes complete sense to feel nervous before speaking to a large hall.\" Next, I softened my advice with a polite modal and suggested taking a short breather, reviewing three bullet cues, and sleeping early. By morning, she felt calm, reassured, and ready to present.",
       "rubricKeywords": [
         "empath",
         "validate",
@@ -18257,9 +18256,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Choose the most polite way to express disagreement in a debate:",
           "opts": [
+            "I don''t like that at all",
             "I totally disagree with that",
-            "I respectfully disagree with that",
-            "I don''t like that at all"
+            "I respectfully disagree with that"
           ],
           "ans": "I respectfully disagree with that",
           "category": "structure",
@@ -18281,8 +18280,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Fill in the blank: \"Even though it helps, ___ still distract students.\"",
           "opts": [
-            "it can",
             "it may",
+            "it can",
             "it will"
           ],
           "ans": "it can",
@@ -18293,8 +18292,8 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence avoids the common preposition slip?",
           "opts": [
-            "I am totally disagree with that",
             "I respectfully disagree with that",
+            "I am totally disagree with that",
             "I disagree with that totally"
           ],
           "ans": "I respectfully disagree with that",
@@ -18305,9 +18304,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Choose the sentence that correctly fixes the slip \"Even though it helps, still it distracts\":",
           "opts": [
-            "Even though it helps, it can still distract students",
+            "Even though it helps, it still distracts",
             "Even though it helps, still it distracts students",
-            "Even though it helps, it still distracts"
+            "Even though it helps, it can still distract students"
           ],
           "ans": "Even though it helps, it can still distract students",
           "category": "error_spot",
@@ -18473,9 +18472,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence correctly uses \"while\" to show contrast?",
           "opts": [
+            "Many students love phones while they love studying.",
             "Many students love phones, while they often stay up late.",
-            "Many students love phones, while they love studying.",
-            "Many students love phones while they love studying."
+            "Many students love phones, while they love studying."
           ],
           "ans": "Many students love phones, while they often stay up late.",
           "category": "structure",
@@ -18486,8 +18485,8 @@ VALUES
           "prompt": "2. Choose the correct form for a concession after acknowledging a point:",
           "opts": [
             "Screens cause eye strain, nevertheless they are useful.",
-            "Screens cause eye strain, nevertheless is useful.",
-            "Screens cause eye strain, nevertheless, they are useful."
+            "Screens cause eye strain, nevertheless, they are useful.",
+            "Screens cause eye strain, nevertheless is useful."
           ],
           "ans": "Screens cause eye strain, nevertheless they are useful.",
           "category": "connector",
@@ -18510,8 +18509,8 @@ VALUES
           "prompt": "4. Which sentence avoids the common phrasing slip about contrast phrasing?",
           "opts": [
             "On the other side, screens tire eyes.",
-            "On the other hand, screens tire our eyes.",
-            "On the other side screens tire eyes."
+            "On the other side screens tire eyes.",
+            "On the other hand, screens tire our eyes."
           ],
           "ans": "On the other hand, screens tire our eyes.",
           "category": "error_spot",
@@ -18532,7 +18531,7 @@ VALUES
       ],
       "writingPrompt": "Write a 45–90 word paragraph weighing the benefits and drawbacks of daily screen-time for students, using while, nevertheless, and consequently.",
       "writingPlaceholder": "Example: While many students enjoy online games, nevertheless they can strain their eyes, consequently ...",
-      "writingSample": "While many students enjoy online games, nevertheless excessive screen-time can strain their eyes and disrupt sleep, consequently their overall wellbeing suffers. By setting a reasonable two-hour limit, schools can help students stay focused and maintain healthier habits.",
+      "writingSample": "While educational apps and online research tools help students review lessons efficiently, excessive evening screen time can strain eyes and disrupt healthy sleep. Nevertheless, banning devices completely ignores their real classroom value; consequently, families and schools need a thoughtful balance. Setting a reasonable two-hour evening limit and encouraging outdoor breaks protects student wellbeing, sharpens morning concentration, and supports healthier daily study habits across our campus.",
       "rubricKeywords": [
         "while",
         "nevertheless",
@@ -18713,9 +18712,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Which sentence uses a natural closing phrase?",
           "opts": [
+            "According to my opinion, we should start the program next year.",
             "Let us discuss wellbeing next year.",
-            "Let’s work together to create a supportive environment for every student.",
-            "According to my opinion, we should start the program next year."
+            "Let’s work together to create a supportive environment for every student."
           ],
           "ans": "Let’s work together to create a supportive environment for every student.",
           "category": "structure",
@@ -18726,8 +18725,8 @@ VALUES
           "prompt": "4. Which sentence avoids a common phrasing slip?",
           "opts": [
             "According to my opinion, we should start the program next year.",
-            "In my opinion, we should start the program next year.",
-            "Let us discuss on wellbeing."
+            "Let us discuss on wellbeing.",
+            "In my opinion, we should start the program next year."
           ],
           "ans": "In my opinion, we should start the program next year.",
           "category": "error_spot",
@@ -18737,8 +18736,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence corrects a preposition error?",
           "opts": [
-            "Let us discuss on wellbeing.",
             "Let us discuss wellbeing.",
+            "Let us discuss on wellbeing.",
             "Let us discussing about wellbeing."
           ],
           "ans": "Let us discuss wellbeing.",
@@ -18918,8 +18917,8 @@ VALUES
           "prompt": "2. Last autumn our team ______ a working solar-lamp prototype across twelve households.",
           "opts": [
             "piloted",
-            "pilot",
-            "piloting"
+            "piloting",
+            "pilot"
           ],
           "ans": "piloted",
           "category": "tense",
@@ -18929,9 +18928,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the crispest connector to explain HOW your prototype solves a problem:",
           "opts": [
-            "Our venture reduces plastic waste by providing durable canvas book bags.",
+            "Our venture reduces plastic waste unless providing durable canvas book bags.",
             "Our venture reduces plastic waste although providing durable canvas book bags.",
-            "Our venture reduces plastic waste unless providing durable canvas book bags."
+            "Our venture reduces plastic waste by providing durable canvas book bags."
           ],
           "ans": "Our venture reduces plastic waste by providing durable canvas book bags.",
           "category": "connector",
@@ -18941,9 +18940,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which value-proposition sentence sounds sharp and persuasive without weak fillers?",
           "opts": [
-            "Our project is basically for helping students with expensive textbooks.",
+            "Our project is basically for help students save book money.",
             "Our venture helps students cut textbook costs by sixty percent through peer exchanges.",
-            "Our project is basically for help students save book money."
+            "Our project is basically for helping students with expensive textbooks."
           ],
           "ans": "Our venture helps students cut textbook costs by sixty percent through peer exchanges.",
           "category": "error_spot",
@@ -18953,9 +18952,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence uses an accurate entrepreneurial verb?",
           "opts": [
+            "Next term we want to making a startup for solar repairs.",
             "Next term we want to do a startup for solar repairs.",
-            "Next term we want to launch a social venture for solar repairs.",
-            "Next term we want to making a startup for solar repairs."
+            "Next term we want to launch a social venture for solar repairs."
           ],
           "ans": "Next term we want to launch a social venture for solar repairs.",
           "category": "error_spot",
@@ -19145,9 +19144,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest sentence expressing measurable impact for community stakeholders:",
           "opts": [
-            "Consequently, our venture reduces single-use plastic waste across 120 local households.",
+            "Although, our venture reduces single-use plastic waste across 120 local households.",
             "Unless, our venture reduces single-use plastic waste across 120 local households.",
-            "Although, our venture reduces single-use plastic waste across 120 local households."
+            "Consequently, our venture reduces single-use plastic waste across 120 local households."
           ],
           "ans": "Consequently, our venture reduces single-use plastic waste across 120 local households.",
           "category": "connector",
@@ -19157,9 +19156,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which second-conditional sentence uses the right verb forms in both clauses?",
           "opts": [
-            "If we would get seed funding, we will expand to five schools.",
+            "If we would receive seed funding, we would expand to five schools.",
             "If we received seed funding, we would expand to five schools.",
-            "If we would receive seed funding, we would expand to five schools."
+            "If we would get seed funding, we will expand to five schools."
           ],
           "ans": "If we received seed funding, we would expand to five schools.",
           "category": "error_spot",
@@ -19169,9 +19168,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence states loan repayment in crisp financial English?",
           "opts": [
+            "Our cooperative will repay back the seed grant in three months.",
             "Our cooperative will return back the seed grant in three months.",
-            "Our cooperative will repay the seed grant in three months.",
-            "Our cooperative will repay back the seed grant in three months."
+            "Our cooperative will repay the seed grant in three months."
           ],
           "ans": "Our cooperative will repay the seed grant in three months.",
           "category": "error_spot",
@@ -19349,9 +19348,9 @@ VALUES
           "id": "q2",
           "prompt": "2. During last month''s pilot, our student kiosk ______ twenty-eight broken study lamps.",
           "opts": [
+            "repairing",
             "repaired",
-            "repairs",
-            "repairing"
+            "repairs"
           ],
           "ans": "repaired",
           "category": "tense",
@@ -19362,8 +19361,8 @@ VALUES
           "prompt": "3. Choose the most poised transition to acknowledge existing options before explaining your advantage:",
           "opts": [
             "While commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
-            "While commercial shops serve downtown homes, but our campus kiosk differs by training students directly.",
-            "Because commercial shops serve downtown homes, our campus kiosk differs by training students directly."
+            "Because commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
+            "While commercial shops serve downtown homes, but our campus kiosk differs by training students directly."
           ],
           "ans": "While commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
           "category": "connector",
@@ -19373,9 +19372,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which Q&A reply addresses competition credibly?",
           "opts": [
-            "We are having zero competitors anywhere in the city.",
+            "We have zero competitors and nobody can copy us.",
             "Our approach differs from existing options because we operate inside schools at material cost.",
-            "We have zero competitors and nobody can copy us."
+            "We are having zero competitors anywhere in the city."
           ],
           "ans": "Our approach differs from existing options because we operate inside schools at material cost.",
           "category": "error_spot",
@@ -19386,8 +19385,8 @@ VALUES
           "prompt": "5. Which forecast sounds grounded and trustworthy to a mentor jury?",
           "opts": [
             "This venture is 100 percent guaranteed success with zero risk.",
-            "Our three-week pilot results suggest strong potential for measurable community impact.",
-            "We guarantee 100 percent revenue immediately."
+            "We guarantee 100 percent revenue immediately.",
+            "Our three-week pilot results suggest strong potential for measurable community impact."
           ],
           "ans": "Our three-week pilot results suggest strong potential for measurable community impact.",
           "category": "error_spot",
@@ -19553,9 +19552,9 @@ VALUES
           "id": "q1",
           "prompt": "1. The display table stood right ______ the main auditorium entrance during Demo Day.",
           "opts": [
-            "beside",
             "besides",
-            "consequently"
+            "consequently",
+            "beside"
           ],
           "ans": "beside",
           "category": "structure",
@@ -19565,9 +19564,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Each student founder ______ one clear section of the executive summary before submission.",
           "opts": [
+            "reviewing",
             "reviews",
-            "review",
-            "reviewing"
+            "review"
           ],
           "ans": "reviews",
           "category": "tense",
@@ -19577,9 +19576,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the strongest closing call to action for an executive grant summary:",
           "opts": [
+            "We demand funding right away because we want to do a startup.",
             "We respectfully request a 15,000-rupee revolving grant to launch our Lahore pilot this October.",
-            "Please give us a lot of money soon whenever you can.",
-            "We demand funding right away because we want to do a startup."
+            "Please give us a lot of money soon whenever you can."
           ],
           "ans": "We respectfully request a 15,000-rupee revolving grant to launch our Lahore pilot this October.",
           "category": "connector",
@@ -19589,9 +19588,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses \"Besides\" accurately to introduce an additional benefit?",
           "opts": [
-            "Beside lowering family costs, our venture reduces campus paper waste.",
             "Besides lowering family costs, our venture reduces campus paper waste.",
-            "Besides of lowering family costs, our venture reduces campus paper waste."
+            "Besides of lowering family costs, our venture reduces campus paper waste.",
+            "Beside lowering family costs, our venture reduces campus paper waste."
           ],
           "ans": "Besides lowering family costs, our venture reduces campus paper waste.",
           "category": "error_spot",
@@ -19601,9 +19600,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence has accurate singular agreement after \"Every / Each\"?",
           "opts": [
+            "Every stakeholders benefits from our recycled-notebook venture.",
             "Each stakeholders benefit from our recycled-notebook venture.",
-            "Every stakeholder benefits from our recycled-notebook venture.",
-            "Every stakeholders benefits from our recycled-notebook venture."
+            "Every stakeholder benefits from our recycled-notebook venture."
           ],
           "ans": "Every stakeholder benefits from our recycled-notebook venture.",
           "category": "error_spot",
@@ -19781,9 +19780,9 @@ VALUES
           "id": "q2",
           "prompt": "2. If we ______ a revolving alumni grant, we would train twenty student technicians and repay the fund in one term.",
           "opts": [
-            "received",
             "would receive",
-            "receiving"
+            "receiving",
+            "received"
           ],
           "ans": "received",
           "category": "tense",
@@ -19793,8 +19792,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the most credible Q&A line for a Demo Day panel:",
           "opts": [
-            "Our pilot results suggest strong demand, and our model differs from commercial shops by training students.",
             "We are having zero competitors and 100 percent guaranteed success.",
+            "Our pilot results suggest strong demand, and our model differs from commercial shops by training students.",
             "Our project is basically for helping people and we want to do a startup."
           ],
           "ans": "Our pilot results suggest strong demand, and our model differs from commercial shops by training students.",
@@ -19806,8 +19805,8 @@ VALUES
           "prompt": "4. Which scaling statement uses \"aim\" accurately?",
           "opts": [
             "We aim on scaling our solar-repair venture to six schools.",
-            "We aim to scale our solar-repair venture to six schools.",
-            "We aim for scale our solar-repair venture to six schools."
+            "We aim for scale our solar-repair venture to six schools.",
+            "We aim to scale our solar-repair venture to six schools."
           ],
           "ans": "We aim to scale our solar-repair venture to six schools.",
           "category": "error_spot",
@@ -19817,8 +19816,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence describes community impact using natural English collocations?",
           "opts": [
-            "Our cooperative gives a big impact to Sialkot families.",
             "Our cooperative has a meaningful impact on Sialkot families.",
+            "Our cooperative gives a big impact to Sialkot families.",
             "Our cooperative makes a big impact to Sialkot families."
           ],
           "ans": "Our cooperative has a meaningful impact on Sialkot families.",
@@ -19828,7 +19827,7 @@ VALUES
       ],
       "writingPrompt": "Write a polished 85–120 word Demo Day closing pitch summarizing your community venture in Sialkot: problem hook, prototype viability, measurable impact (\"has a meaningful impact on\"), scaling goal (\"aim to scale\"), and exact call to action.",
       "writingPlaceholder": "Example: Every winter evening in Sialkot, sudden load-shedding disrupts study hours for hardworking students...",
-      "writingSample": "Every winter evening in Sialkot, load-shedding interrupts homework for hundreds of hardworking students. To bridge the gap, our resourceful team is launching BrightDesk, a campus solar-lamp repair and lending venture. Unlike commercial inverter shops, our approach differs by training student technicians to fix affordable study lamps at material cost. Our pilot results suggest strong potential: twenty-eight restored lamps already have a meaningful impact on local families. Besides generating modest revenue to break even within two months, every stakeholder benefits from cleaner, quieter study light. Next year we aim to scale across six campuses; if we received a 20,000-rupee revolving seed grant today, we would expand immediately and repay it within one term.",
+      "writingSample": "Every winter evening in Sialkot, load-shedding interrupts homework for hardworking students. To bridge the gap, our resourceful team is launching BrightDesk, a campus solar-lamp repair and lending venture. Unlike commercial shops, we train student technicians to fix study lamps at material cost. Our pilot results suggest strong potential: twenty-eight restored lamps already have a meaningful impact on local families. Besides generating modest revenue to break even in two months, every stakeholder benefits. Next year we aim to scale across six campuses; with a 20,000-rupee revolving seed grant, we would expand immediately and repay it within one term.",
       "rubricKeywords": [
         "venture",
         "aim",
@@ -19985,8 +19984,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Cooling fans and lab desktops account ______ nearly sixty percent of our campus electricity load.",
           "opts": [
-            "for",
             "of",
+            "for",
             "to"
           ],
           "ans": "for",
@@ -19998,8 +19997,8 @@ VALUES
           "prompt": "2. Monthly rainfall figures ______ sharply between dry winter weeks and monsoon peaks.",
           "opts": [
             "fluctuate",
-            "fluctuates",
-            "fluctuating"
+            "fluctuating",
+            "fluctuates"
           ],
           "ans": "fluctuate",
           "category": "tense",
@@ -20010,8 +20009,8 @@ VALUES
           "prompt": "3. Choose the best opening phrase to summarize a chart before listing individual figures:",
           "opts": [
             "Overall, the chart illustrates a steady decline in daytime energy waste.",
-            "First of all, 22 then 19 then 18 then 14.",
-            "Unless the chart illustrates a steady decline in daytime energy waste."
+            "Unless the chart illustrates a steady decline in daytime energy waste.",
+            "First of all, 22 then 19 then 18 then 14."
           ],
           "ans": "Overall, the chart illustrates a steady decline in daytime energy waste.",
           "category": "connector",
@@ -20022,8 +20021,8 @@ VALUES
           "prompt": "4. Which sentence uses the right tense to describe what a bar chart displays?",
           "opts": [
             "The bar graph is showing that library borrowing increased last term.",
-            "The bar graph shows that library borrowing increased last term.",
-            "The bar graph showing that library borrowing increased last term."
+            "The bar graph showing that library borrowing increased last term.",
+            "The bar graph shows that library borrowing increased last term."
           ],
           "ans": "The bar graph shows that library borrowing increased last term.",
           "category": "error_spot",
@@ -20033,9 +20032,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which interpretation uses measured, scholarly academic phrasing?",
           "opts": [
+            "The data prove my guess 100 percent.",
             "The data are proving my guess completely.",
-            "The data suggests a clear pattern linking quiet rooms with longer reading sessions.",
-            "The data prove my guess 100 percent."
+            "The data suggests a clear pattern linking quiet rooms with longer reading sessions."
           ],
           "ans": "The data suggests a clear pattern linking quiet rooms with longer reading sessions.",
           "category": "error_spot",
@@ -20201,9 +20200,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Shaded footpaths are one key contributing ______ behind cooler afternoon neighbourhood temperatures.",
           "opts": [
-            "factor",
+            "stakeholder",
             "headline",
-            "stakeholder"
+            "factor"
           ],
           "ans": "factor",
           "category": "structure",
@@ -20225,9 +20224,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the strongest academic transition linking a cause to its logical outcome:",
           "opts": [
-            "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees.",
             "Tree canopy expanded along the footpath; although, surface temperatures dropped by three degrees.",
-            "Tree canopy expanded along the footpath; unless, surface temperatures dropped by three degrees."
+            "Tree canopy expanded along the footpath; unless, surface temperatures dropped by three degrees.",
+            "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees."
           ],
           "ans": "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees.",
           "category": "connector",
@@ -20249,8 +20248,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence pairs \"result\" with the right preposition?",
           "opts": [
-            "Trapped courtyard heat results into higher afternoon electricity bills.",
             "Trapped courtyard heat results in higher afternoon electricity bills.",
+            "Trapped courtyard heat results into higher afternoon electricity bills.",
             "Trapped courtyard heat results to higher afternoon electricity bills."
           ],
           "ans": "Trapped courtyard heat results in higher afternoon electricity bills.",
@@ -20430,8 +20429,8 @@ VALUES
           "prompt": "2. Last Friday our symposium panel ______ two helpful ways to expand our water-quality sample.",
           "opts": [
             "suggested",
-            "suggest",
-            "suggesting"
+            "suggesting",
+            "suggest"
           ],
           "ans": "suggested",
           "category": "tense",
@@ -20441,9 +20440,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the most constructive seminar question probing an alternative explanation:",
           "opts": [
+            "Why did you didn''t measure rainfall in your weak survey?",
             "Could seasonal rainfall also be a contributing factor behind that October drop?",
-            "Your graph is completely wrong because you forgot rainfall.",
-            "Why did you didn''t measure rainfall in your weak survey?"
+            "Your graph is completely wrong because you forgot rainfall."
           ],
           "ans": "Could seasonal rainfall also be a contributing factor behind that October drop?",
           "category": "connector",
@@ -20453,9 +20452,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which methodology critique uses accurate verb and article grammar?",
           "opts": [
-            "Your transit survey is having small sample.",
+            "Your transit survey having a small sample size.",
             "Your transit survey has a small sample size.",
-            "Your transit survey having a small sample size."
+            "Your transit survey is having small sample."
           ],
           "ans": "Your transit survey has a small sample size.",
           "category": "error_spot",
@@ -20465,9 +20464,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which polite indirect seminar question uses correct statement word order?",
           "opts": [
+            "Could you clarify what does this figure represent?",
             "I want to ask what does this number mean?",
-            "Could you clarify what this figure represents?",
-            "Could you clarify what does this figure represent?"
+            "Could you clarify what this figure represents?"
           ],
           "ans": "Could you clarify what this figure represents?",
           "category": "error_spot",
@@ -20645,8 +20644,8 @@ VALUES
           "id": "q2",
           "prompt": "2. When bus routes became more punctual last term, morning tardiness ______ by nearly half.",
           "opts": [
-            "dropped",
             "drops",
+            "dropped",
             "dropping"
           ],
           "ans": "dropped",
@@ -20657,9 +20656,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest connector introducing a second reinforcing analytical point:",
           "opts": [
-            "Moreover, noisy rides reduce quiet reading time before assembly.",
             "Unless, noisy rides reduce quiet reading time before assembly.",
-            "Because of, noisy rides reduce quiet reading time before assembly."
+            "Because of, noisy rides reduce quiet reading time before assembly.",
+            "Moreover, noisy rides reduce quiet reading time before assembly."
           ],
           "ans": "Moreover, noisy rides reduce quiet reading time before assembly.",
           "category": "connector",
@@ -20669,9 +20668,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which sentence uses the verb \"affect\" accurately?",
           "opts": [
-            "Moreover, long morning commutes also affect on classroom focus.",
             "Moreover, long morning commutes also affect classroom focus.",
-            "Moreover, long morning commutes also affect to classroom focus."
+            "Moreover, long morning commutes also affect to classroom focus.",
+            "Moreover, long morning commutes also affect on classroom focus."
           ],
           "ans": "Moreover, long morning commutes also affect classroom focus.",
           "category": "error_spot",
@@ -20850,8 +20849,8 @@ VALUES
           "prompt": "1. Which analytical pair uses \"affect\" and \"results\" with accurate prepositions?",
           "opts": [
             "High heat affects classroom focus and results in higher cooling costs.",
-            "High heat affects on classroom focus and results into higher cooling costs.",
-            "High heat affects classroom focus and results into higher cooling costs."
+            "High heat affects classroom focus and results into higher cooling costs.",
+            "High heat affects on classroom focus and results into higher cooling costs."
           ],
           "ans": "High heat affects classroom focus and results in higher cooling costs.",
           "category": "structure",
@@ -20861,9 +20860,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Could you clarify what this survey percentage ______ across winter versus summer months?",
           "opts": [
-            "represents",
+            "representing",
             "does represent",
-            "representing"
+            "represents"
           ],
           "ans": "represents",
           "category": "tense",
@@ -20873,9 +20872,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest academic sentence distinguishing correlation from absolute proof:",
           "opts": [
+            "Due to the sample is modest, so the data suggests a correlation.",
             "Although the sample is modest, the data suggests a significant correlation between shade and lower bills.",
-            "Although the sample is modest, but the data are proving my guess completely.",
-            "Due to the sample is modest, so the data suggests a correlation."
+            "Although the sample is modest, but the data are proving my guess completely."
           ],
           "ans": "Although the sample is modest, the data suggests a significant correlation between shade and lower bills.",
           "category": "connector",
@@ -20885,9 +20884,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which trend statement uses the right preposition after \"increase\"?",
           "opts": [
+            "There has been a rapid increase about solar use across Karachi schools.",
             "There is a rapid increase of solar use across Karachi schools.",
-            "There has been a rapid increase in solar use across Karachi schools.",
-            "There has been a rapid increase about solar use across Karachi schools."
+            "There has been a rapid increase in solar use across Karachi schools."
           ],
           "ans": "There has been a rapid increase in solar use across Karachi schools.",
           "category": "error_spot",
@@ -20897,9 +20896,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which cause-effect sentence avoids doubling \"Because of\" with \"so\"?",
           "opts": [
-            "Because of limited shade, so coastal courtyards heat up rapidly.",
+            "Because of shade is limited, so coastal courtyards heat up rapidly.",
             "Because of limited shade, coastal courtyards heat up rapidly.",
-            "Because of shade is limited, so coastal courtyards heat up rapidly."
+            "Because of limited shade, so coastal courtyards heat up rapidly."
           ],
           "ans": "Because of limited shade, coastal courtyards heat up rapidly.",
           "category": "error_spot",
@@ -20908,7 +20907,7 @@ VALUES
       ],
       "writingPrompt": "Write a polished 85–120 word Young Researchers analytical brief synthesizing a Karachi campus trend (solar adoption, shade, or energy savings), transparent methodology, clean cause-effect chains, and a hedged conclusion.",
       "writingPlaceholder": "Example: Overall, our Karachi campus energy chart shows that there has been a rapid increase in rooftop solar adoption since 2023...",
-      "writingSample": "Overall, our Karachi campus energy chart shows that there has been a rapid increase in rooftop solar adoption across twenty schools since 2023. While monthly output figures fluctuate slightly during monsoon cloud cover, average daytime utility costs declined sharply by twenty-eight percent. Our methodology compared three-term bills alongside courtyard shade measurements. Because of limited coastal tree cover, bare roofs absorb intense heat; consequently, cooling fans account for nearly sixty percent of power load and directly affect afternoon focus. Although our survey has a modest sample size and building design is another contributing factor, the correlation remains significant. In conclusion, the evidence suggests that pairing solar panels with native shade trees results in lasting savings.",
+      "writingSample": "Overall, our Karachi campus energy chart shows there has been a rapid increase in rooftop solar adoption across twenty schools since 2023. While monthly output figures fluctuate during monsoon clouds, daytime utility costs declined by twenty-eight percent. Our methodology compared three-term bills with courtyard shade readings. Because of limited coastal tree cover, bare roofs trap heat; consequently, cooling fans account for sixty percent of power load and directly affect afternoon focus. Although our sample size is modest, the correlation remains significant. In conclusion, the evidence suggests that pairing solar panels with native shade trees results in lasting savings.",
       "rubricKeywords": [
         "increase",
         "correlation",
@@ -21065,9 +21064,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Even opposing panellists found common ______ on investing in community reading spaces.",
           "opts": [
-            "ground",
             "headline",
-            "factor"
+            "factor",
+            "ground"
           ],
           "ans": "ground",
           "category": "structure",
@@ -21077,8 +21076,8 @@ VALUES
           "id": "q2",
           "prompt": "2. After listening closely to four speakers, Ayesha ______ their main insights into one coherent proposal.",
           "opts": [
-            "synthesized",
             "synthesize",
+            "synthesized",
             "synthesizing"
           ],
           "ans": "synthesized",
@@ -21089,8 +21088,8 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the strongest bridging phrase to connect two contrasting panellists calmly:",
           "opts": [
-            "Where our two views intersect is our shared commitment to practical student opportunities.",
             "Forget what the previous speaker said because only my view counts.",
+            "Where our two views intersect is our shared commitment to practical student opportunities.",
             "Because our two views intersect, so we disagree on everything."
           ],
           "ans": "Where our two views intersect is our shared commitment to practical student opportunities.",
@@ -21101,9 +21100,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which roundtable turn builds on a previous speaker accurately?",
           "opts": [
-            "I want to add one more thing on what he told about coding.",
             "I would like to build on what he said about coding.",
-            "I would like to build on what he told about coding."
+            "I would like to build on what he told about coding.",
+            "I want to add one more thing on what he told about coding."
           ],
           "ans": "I would like to build on what he said about coding.",
           "category": "error_spot",
@@ -21113,9 +21112,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence expresses a shared objective in crisp English?",
           "opts": [
-            "Both sides are having same goal for students.",
             "Both perspectives share the same underlying goal for students.",
-            "Both perspectives sharing same goal for students."
+            "Both perspectives sharing same goal for students.",
+            "Both sides are having same goal for students."
           ],
           "ans": "Both perspectives share the same underlying goal for students.",
           "category": "error_spot",
@@ -21281,8 +21280,8 @@ VALUES
           "id": "q1",
           "prompt": "1. Recognizing subtle ______ prevents policy speakers from falling into simplistic all-or-nothing answers.",
           "opts": [
-            "nuance",
             "corridor",
+            "nuance",
             "headline"
           ],
           "ans": "nuance",
@@ -21293,9 +21292,9 @@ VALUES
           "id": "q2",
           "prompt": "2. While digital flashcards ______ quick vocabulary recall, deep reading builds sustained concentration over time.",
           "opts": [
-            "aid",
+            "aiding",
             "aids",
-            "aiding"
+            "aid"
           ],
           "ans": "aid",
           "category": "tense",
@@ -21305,9 +21304,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the strongest time-horizon contrast for a nuanced forum speech:",
           "opts": [
+            "Because that holds true in the short term, so over time students need screen-free rest.",
             "While that holds true in the short term, over time students need screen-free rest and print books.",
-            "While that holds true in the short term, but over time students need screen-free rest.",
-            "Because that holds true in the short term, so over time students need screen-free rest."
+            "While that holds true in the short term, but over time students need screen-free rest."
           ],
           "ans": "While that holds true in the short term, over time students need screen-free rest and print books.",
           "category": "connector",
@@ -21317,9 +21316,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which counter-response models diplomatic disagreement effectively?",
           "opts": [
+            "You are completely wrong because everybody knows better.",
             "This point is totally wrong and makes zero sense.",
-            "I see the concern, though the evidence points in a different direction.",
-            "You are completely wrong because everybody knows better."
+            "I see the concern, though the evidence points in a different direction."
           ],
           "ans": "I see the concern, though the evidence points in a different direction.",
           "category": "error_spot",
@@ -21329,8 +21328,8 @@ VALUES
           "id": "q5",
           "prompt": "5. Which transition avoids redundant wording?",
           "opts": [
-            "In actual reality, schools benefit from both technology and outdoor play.",
             "In practice, schools benefit from both technology and outdoor play.",
+            "In actual reality, schools benefit from both technology and outdoor play.",
             "In actual real reality, schools benefit from both technology and outdoor play."
           ],
           "ans": "In practice, schools benefit from both technology and outdoor play.",
@@ -21497,9 +21496,9 @@ VALUES
           "id": "q1",
           "prompt": "1. To ______ a lively student panel well, invite quieter voices and summarize transitions clearly.",
           "opts": [
-            "moderate",
+            "convert",
             "fluctuate",
-            "convert"
+            "moderate"
           ],
           "ans": "moderate",
           "category": "structure",
@@ -21509,9 +21508,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Months of daily speaking practice build real poise for ______ audience Q&A.",
           "opts": [
+            "sensational",
             "spontaneous",
-            "adjacent",
-            "sensational"
+            "adjacent"
           ],
           "ans": "spontaneous",
           "category": "structure",
@@ -21521,9 +21520,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the cleanest moderator transition linking one speaker’s point to the next panellist:",
           "opts": [
-            "Building on that perspective, let us hear how rural campuses approach the same challenge.",
             "Stop now, next person speak quickly about something else.",
-            "Although that perspective, let us hear how rural campuses approach it."
+            "Although that perspective, let us hear how rural campuses approach it.",
+            "Building on that perspective, let us hear how rural campuses approach the same challenge."
           ],
           "ans": "Building on that perspective, let us hear how rural campuses approach the same challenge.",
           "category": "connector",
@@ -21533,9 +21532,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which moderator question avoids a doubled preposition?",
           "opts": [
-            "Please give your views regarding about water resilience.",
+            "Could you share your perspective regarding about water resilience?",
             "Could you share your perspective on water resilience?",
-            "Could you share your perspective regarding about water resilience?"
+            "Please give your views regarding about water resilience."
           ],
           "ans": "Could you share your perspective on water resilience?",
           "category": "error_spot",
@@ -21545,9 +21544,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which time-keeping cue sounds diplomatic and authoritative on stage?",
           "opts": [
-            "We are running short of time, so finish fast!",
             "Mindful of our time, could you share one closing takeaway?",
-            "Hurry up and stop speaking fast because time finished!"
+            "Hurry up and stop speaking fast because time finished!",
+            "We are running short of time, so finish fast!"
           ],
           "ans": "Mindful of our time, could you share one closing takeaway?",
           "category": "error_spot",
@@ -21713,8 +21712,8 @@ VALUES
           "id": "q1",
           "prompt": "1. A ______ closing communique ties diverse panel viewpoints into one clear, logical policy message.",
           "opts": [
-            "coherent",
             "misleading",
+            "coherent",
             "fluctuating"
           ],
           "ans": "coherent",
@@ -21725,9 +21724,9 @@ VALUES
           "id": "q2",
           "prompt": "2. Not only ______ weekly speaking circles boost fluency, but they also strengthen teamwork across classes.",
           "opts": [
-            "do",
             "does",
-            "are"
+            "are",
+            "do"
           ],
           "ans": "do",
           "category": "tense",
@@ -21737,9 +21736,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the strongest closing sentence summarizing a realistic summit policy takeaway:",
           "opts": [
-            "Our primary takeaway is that pairing modest solar upgrades with student stewardship delivers long-term resilience.",
+            "Because we talked all day, so we wrote a takeaway.",
             "In actual reality, everybody must have to fix everything right now.",
-            "Because we talked all day, so we wrote a takeaway."
+            "Our primary takeaway is that pairing modest solar upgrades with student stewardship delivers long-term resilience."
           ],
           "ans": "Our primary takeaway is that pairing modest solar upgrades with student stewardship delivers long-term resilience.",
           "category": "connector",
@@ -21761,9 +21760,9 @@ VALUES
           "id": "q5",
           "prompt": "5. Which sentence uses the verb \"agree\" accurately?",
           "opts": [
-            "All panellists were agreed on this long-term takeaway.",
             "All panellists agreed on this long-term takeaway.",
-            "All panellists are agreed on this long-term takeaway yesterday."
+            "All panellists are agreed on this long-term takeaway yesterday.",
+            "All panellists were agreed on this long-term takeaway."
           ],
           "ans": "All panellists agreed on this long-term takeaway.",
           "category": "error_spot",
@@ -21929,9 +21928,9 @@ VALUES
           "id": "q1",
           "prompt": "1. Which sentence uses \"Not only\" inversion and active \"agreed\" accurately?",
           "opts": [
+            "Not only does daily speaking builds fluency, but it also strengthens poise; all panellists were agreed.",
             "Not only does daily speaking build fluency, but it also strengthens poise; all panellists agreed.",
-            "Not only daily speaking builds fluency, but also strengthens poise; all panellists were agreed.",
-            "Not only does daily speaking builds fluency, but it also strengthens poise; all panellists were agreed."
+            "Not only daily speaking builds fluency, but also strengthens poise; all panellists were agreed."
           ],
           "ans": "Not only does daily speaking build fluency, but it also strengthens poise; all panellists agreed.",
           "category": "structure",
@@ -21942,8 +21941,8 @@ VALUES
           "prompt": "2. Over the past twenty units, our cohort ______ from hesitant sentences to poised panel moderation.",
           "opts": [
             "has progressed",
-            "progressed since",
-            "is progressing since"
+            "is progressing since",
+            "progressed since"
           ],
           "ans": "has progressed",
           "category": "tense",
@@ -21953,9 +21952,9 @@ VALUES
           "id": "q3",
           "prompt": "3. Choose the most graceful moderator line combining diplomatic phrasing and clear synthesis:",
           "opts": [
-            "Mindful of our time, let us synthesize our common ground into one coherent long-term takeaway.",
+            "In actual reality your point is totally wrong, so stop now.",
             "Finish fast regarding about time so we can leave.",
-            "In actual reality your point is totally wrong, so stop now."
+            "Mindful of our time, let us synthesize our common ground into one coherent long-term takeaway."
           ],
           "ans": "Mindful of our time, let us synthesize our common ground into one coherent long-term takeaway.",
           "category": "connector",
@@ -21965,9 +21964,9 @@ VALUES
           "id": "q4",
           "prompt": "4. Which capstone sentence uses \"Despite\" accurately?",
           "opts": [
+            "Despite that we faced early speaking nerves, our cohort succeeded.",
             "Despite of facing early speaking nerves, our cohort succeeded.",
-            "Despite facing early speaking nerves, our cohort succeeded.",
-            "Despite that we faced early speaking nerves, our cohort succeeded."
+            "Despite facing early speaking nerves, our cohort succeeded."
           ],
           "ans": "Despite facing early speaking nerves, our cohort succeeded.",
           "category": "error_spot",
@@ -21988,7 +21987,7 @@ VALUES
       ],
       "writingPrompt": "Write a crowning 90–120 word Mualim Capstone Fluency Showcase reflection synthesizing your growth from hesitant beginnings to independent fluency, using \"Despite + -ing\", clean inversion or diplomatic nuance, and \"I look forward to + -ing\".",
       "writingPlaceholder": "Example: Despite facing early hesitation when recording my very first speaking warm-up, steady daily practice across twenty units transformed my voice...",
-      "writingSample": "Despite facing real hesitation when I recorded my first speaking warm-up, steady daily practice across twenty units transformed how I communicate. Early on I worried about memorizing scripts; in practice, learning to listen with empathy, recognize nuance, and respond spontaneously unlocked genuine poise. Not only can I now interpret data objectively and pitch community ventures clearly, but I can also moderate multi-speaker panels and synthesize common ground toward coherent consensus. Every conversation — from classrooms in Lahore to summits in Karachi — has shown that diplomatic English turns good ideas into lasting impact. My final takeaway is simple: consistent courage builds fluency, and I look forward to using English confidently in every opportunity ahead.",
+      "writingSample": "Despite facing real hesitation during my very first speaking warm-up, steady daily practice across twenty units transformed how I communicate. Early on I worried about memorizing scripts; in practice, empathetic listening, recognizing nuance, and responding spontaneously unlocked genuine poise. Not only can I interpret data objectively and pitch community ventures clearly, but I can also moderate panels and synthesize common ground toward coherent consensus. Every conversation has shown that diplomatic English turns good ideas into lasting impact. My final takeaway is simple: consistent courage builds fluency, and I look forward to using English confidently ahead.",
       "rubricKeywords": [
         "despite",
         "synthesize",

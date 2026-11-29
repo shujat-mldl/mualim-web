@@ -223,9 +223,9 @@
             "id": "q1",
             "prompt": "1. Rechargeable cells ______ energy during sunny afternoons for evening classes.",
             "opts": [
-              "store",
               "stores",
-              "storing"
+              "storing",
+              "store"
             ],
             "ans": "store",
             "category": "tense",
@@ -236,8 +236,8 @@
             "prompt": "2. Which word describes a device that delivers strong output while wasting very little energy?",
             "opts": [
               "efficient",
-              "memorable",
-              "opposite"
+              "opposite",
+              "memorable"
             ],
             "ans": "efficient",
             "category": "structure",
@@ -247,9 +247,9 @@
             "id": "q3",
             "prompt": "3. Choose the best sequence cue to show what happens right after closing the switch:",
             "opts": [
+              "Unless the copper wire completes the circuit, the small fan spins immediately.",
               "Once the copper wire completes the circuit, the small fan spins immediately.",
-              "Although the copper wire completes the circuit, the small fan spins immediately.",
-              "Unless the copper wire completes the circuit, the small fan spins immediately."
+              "Although the copper wire completes the circuit, the small fan spins immediately."
             ],
             "ans": "Once the copper wire completes the circuit, the small fan spins immediately.",
             "category": "connector",
@@ -259,9 +259,9 @@
             "id": "q4",
             "prompt": "4. Which sentence uses the right tense for a scientific fact?",
             "opts": [
-              "A rooftop solar panel is converting sunlight every day.",
+              "A rooftop solar panel converting sunlight every day.",
               "A rooftop solar panel converts sunlight every day.",
-              "A rooftop solar panel converting sunlight every day."
+              "A rooftop solar panel is converting sunlight every day."
             ],
             "ans": "A rooftop solar panel converts sunlight every day.",
             "category": "error_spot",
@@ -271,9 +271,9 @@
             "id": "q5",
             "prompt": "5. Which sentence naturally explains a device's power source?",
             "opts": [
-              "Our classroom cooling fan is working by solar power.",
               "Our classroom cooling fan runs on solar power.",
-              "Our classroom cooling fan works from solar power by daily."
+              "Our classroom cooling fan works from solar power by daily.",
+              "Our classroom cooling fan is working by solar power."
             ],
             "ans": "Our classroom cooling fan runs on solar power.",
             "category": "error_spot",
@@ -439,9 +439,9 @@
             "id": "q1",
             "prompt": "1. Cotton cloth holds the sand steady ______ clear water drips into the beaker.",
             "opts": [
+              "because of",
               "so that",
-              "in order",
-              "because of"
+              "in order"
             ],
             "ans": "so that",
             "category": "connector",
@@ -451,9 +451,9 @@
             "id": "q2",
             "prompt": "2. Fine sand traps silt, ______ prevents the lower cotton cloth from clogging.",
             "opts": [
-              "which",
               "who",
-              "where"
+              "where",
+              "which"
             ],
             "ans": "which",
             "category": "connector",
@@ -464,8 +464,8 @@
             "prompt": "3. Every ______ in the filter mechanism must be washed before testing muddy water.",
             "opts": [
               "component",
-              "components",
-              "componenting"
+              "componenting",
+              "components"
             ],
             "ans": "component",
             "category": "structure",
@@ -475,9 +475,9 @@
             "id": "q4",
             "prompt": "4. Which sentence states the purpose of adding sand accurately?",
             "opts": [
-              "We add fine sand for filtering out tiny particles.",
               "We add fine sand to filter out tiny particles.",
-              "We add fine sand for filter out tiny particles."
+              "We add fine sand for filter out tiny particles.",
+              "We add fine sand for filtering out tiny particles."
             ],
             "ans": "We add fine sand to filter out tiny particles.",
             "category": "error_spot",
@@ -487,9 +487,9 @@
             "id": "q5",
             "prompt": "5. Which sentence has accurate subject-verb agreement with an uncountable material?",
             "opts": [
+              "The crushed charcoal are absorbing unpleasant odours always.",
               "The crushed charcoal absorb unpleasant odours.",
-              "The crushed charcoal absorbs unpleasant odours.",
-              "The crushed charcoal are absorbing unpleasant odours always."
+              "The crushed charcoal absorbs unpleasant odours."
             ],
             "ans": "The crushed charcoal absorbs unpleasant odours.",
             "category": "error_spot",
@@ -668,8 +668,8 @@
             "prompt": "2. Notice how the green LED ______ up as soon as the sensor detects dry soil.",
             "opts": [
               "lights",
-              "light",
-              "lighting"
+              "lighting",
+              "light"
             ],
             "ans": "lights",
             "category": "tense",
@@ -679,8 +679,8 @@
             "id": "q3",
             "prompt": "3. Choose the best Q&A opener to guide a judge’s eyes to your device:",
             "opts": [
-              "Notice how this sensor connects directly to the small buzzer.",
               "Although this sensor connects directly to the small buzzer.",
+              "Notice how this sensor connects directly to the small buzzer.",
               "Unless this sensor connects directly to the small buzzer."
             ],
             "ans": "Notice how this sensor connects directly to the small buzzer.",
@@ -692,8 +692,8 @@
             "prompt": "4. Which question asks about an empty battery accurately?",
             "opts": [
               "What happens when the battery finish?",
-              "What happens when the battery runs out?",
-              "What happens when the battery is finish?"
+              "What happens when the battery is finish?",
+              "What happens when the battery runs out?"
             ],
             "ans": "What happens when the battery runs out?",
             "category": "error_spot",
@@ -703,9 +703,9 @@
             "id": "q5",
             "prompt": "5. Which presentation sentence uses \"show\" with accurate word order?",
             "opts": [
-              "Let me show to you this moisture sensor.",
+              "Let me showing to you this moisture sensor.",
               "Let me show you this moisture sensor.",
-              "Let me showing to you this moisture sensor."
+              "Let me show to you this moisture sensor."
             ],
             "ans": "Let me show you this moisture sensor.",
             "category": "error_spot",
@@ -871,9 +871,9 @@
             "id": "q1",
             "prompt": "1. Every LED bulb in our Karachi clean-tech corner ______ bright light with very little heat.",
             "opts": [
-              "produces",
+              "producing",
               "produce",
-              "producing"
+              "produces"
             ],
             "ans": "produces",
             "category": "tense",
@@ -907,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which overview sentence has accurate singular verb agreement?",
             "opts": [
-              "This solar study device have three main parts.",
+              "This solar study device having three main parts.",
               "This solar study device has three main parts.",
-              "This solar study device having three main parts."
+              "This solar study device have three main parts."
             ],
             "ans": "This solar study device has three main parts.",
             "category": "error_spot",
@@ -920,8 +920,8 @@
             "prompt": "5. Which process instruction uses crisp, accurate present simple?",
             "opts": [
               "First of all, we are turning on the power switch.",
-              "First, we turn on the power switch.",
-              "First, we turning on the power switch."
+              "First, we turning on the power switch.",
+              "First, we turn on the power switch."
             ],
             "ans": "First, we turn on the power switch.",
             "category": "error_spot",
@@ -1087,9 +1087,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly introduces a live model and explains its power source?",
             "opts": [
+              "Let me show you this efficient fan that work by solar power.",
               "Let me show you this efficient fan that runs on solar power.",
-              "Let me show to you this efficient fan that is working by solar power.",
-              "Let me show you this efficient fan that work by solar power."
+              "Let me show to you this efficient fan that is working by solar power."
             ],
             "ans": "Let me show you this efficient fan that runs on solar power.",
             "category": "structure",
@@ -1099,9 +1099,9 @@
             "id": "q2",
             "prompt": "2. We place clean sand inside the filter ______ trap tiny dust particles.",
             "opts": [
-              "to",
               "for",
-              "because"
+              "because",
+              "to"
             ],
             "ans": "to",
             "category": "connector",
@@ -1112,8 +1112,8 @@
             "prompt": "3. When the rechargeable battery ______ out, our small solar strip recharges it within two hours.",
             "opts": [
               "runs",
-              "finish",
-              "run"
+              "run",
+              "finish"
             ],
             "ans": "runs",
             "category": "tense",
@@ -1123,8 +1123,8 @@
             "id": "q4",
             "prompt": "4. Which sentence has accurate singular verb agreement with \"wire\"?",
             "opts": [
-              "The copper wire carry current directly to the motor.",
               "The copper wire carries current directly to the motor.",
+              "The copper wire carry current directly to the motor.",
               "The copper wire carrying current directly to the motor."
             ],
             "ans": "The copper wire carries current directly to the motor.",
@@ -1135,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which closing sentence uses a clean intensifier before \"useful\"?",
             "opts": [
+              "This low-cost solar lamp is much useful for rural communities.",
               "This low-cost solar lamp is very much useful for rural communities.",
-              "This low-cost solar lamp is very useful for rural communities.",
-              "This low-cost solar lamp is much useful for rural communities."
+              "This low-cost solar lamp is very useful for rural communities."
             ],
             "ans": "This low-cost solar lamp is very useful for rural communities.",
             "category": "error_spot",

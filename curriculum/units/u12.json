@@ -223,9 +223,9 @@
             "id": "q1",
             "prompt": "1. Last Friday our house ______ along the boundary rope to support the runners.",
             "opts": [
-              "gathered",
               "gather",
-              "gathering"
+              "gathering",
+              "gathered"
             ],
             "ans": "gathered",
             "category": "tense",
@@ -248,8 +248,8 @@
             "prompt": "3. Choose the best connector to show what happened right after the race:",
             "opts": [
               "Afterward, both teams shook hands and celebrated with cold lemonade.",
-              "Although, both teams shook hands and celebrated with cold lemonade.",
-              "Unless, both teams shook hands and celebrated with cold lemonade."
+              "Unless, both teams shook hands and celebrated with cold lemonade.",
+              "Although, both teams shook hands and celebrated with cold lemonade."
             ],
             "ans": "Afterward, both teams shook hands and celebrated with cold lemonade.",
             "category": "connector",
@@ -260,8 +260,8 @@
             "prompt": "4. Which time expression sounds completely natural in English?",
             "opts": [
               "Yesterday night it rained heavily.",
-              "Last night it rained heavily.",
-              "In yesterday night it rained heavily."
+              "In yesterday night it rained heavily.",
+              "Last night it rained heavily."
             ],
             "ans": "Last night it rained heavily.",
             "category": "error_spot",
@@ -439,9 +439,9 @@
             "id": "q1",
             "prompt": "1. Yesterday Zainab ______ calmly without reading notes during the indoor assembly.",
             "opts": [
+              "speaking",
               "spoke",
-              "speaked",
-              "speaking"
+              "speaked"
             ],
             "ans": "spoke",
             "category": "tense",
@@ -451,8 +451,8 @@
             "id": "q2",
             "prompt": "2. Even when the power went out, our class ______ lose focus.",
             "opts": [
-              "didn't",
               "wasn't",
+              "didn't",
               "don't"
             ],
             "ans": "didn't",
@@ -475,8 +475,8 @@
             "id": "q4",
             "prompt": "4. Which negative past sentence uses the right verb form?",
             "opts": [
-              "We didn't brought umbrellas to assembly.",
               "We didn't bring umbrellas to assembly.",
+              "We didn't brought umbrellas to assembly.",
               "We didn't bringing umbrellas to assembly."
             ],
             "ans": "We didn't bring umbrellas to assembly.",
@@ -488,8 +488,8 @@
             "prompt": "5. Which sentence uses the correct irregular past tense of \"catch\"?",
             "opts": [
               "He catched the falling poster cleanly.",
-              "He caught the falling poster cleanly.",
-              "He catch the falling poster cleanly yesterday."
+              "He catch the falling poster cleanly yesterday.",
+              "He caught the falling poster cleanly."
             ],
             "ans": "He caught the falling poster cleanly.",
             "category": "error_spot",
@@ -655,9 +655,9 @@
             "id": "q1",
             "prompt": "1. Which warm response keeps a friend’s weekend story going naturally?",
             "opts": [
-              "Really? What happened next?",
               "Stop now, that is enough.",
-              "Tell me nothing else."
+              "Tell me nothing else.",
+              "Really? What happened next?"
             ],
             "ans": "Really? What happened next?",
             "category": "structure",
@@ -667,9 +667,9 @@
             "id": "q2",
             "prompt": "2. At the book fair my parents ______ proud when my brother answered the quiz.",
             "opts": [
+              "feeling",
               "felt",
-              "feel",
-              "feeling"
+              "feel"
             ],
             "ans": "felt",
             "category": "tense",
@@ -680,8 +680,8 @@
             "prompt": "3. Choose the best linking word: \"A quiz began on stage, ______ I invited my brother to join.\"",
             "opts": [
               "so",
-              "although",
-              "unless"
+              "unless",
+              "although"
             ],
             "ans": "so",
             "category": "connector",
@@ -691,9 +691,9 @@
             "id": "q4",
             "prompt": "4. Which sentence uses the verb \"enjoy\" accurately?",
             "opts": [
-              "I enjoyed a lot at the Lahore book fair.",
               "I enjoyed the Lahore book fair a lot.",
-              "I enjoyed very much at there."
+              "I enjoyed very much at there.",
+              "I enjoyed a lot at the Lahore book fair."
             ],
             "ans": "I enjoyed the Lahore book fair a lot.",
             "category": "error_spot",
@@ -703,9 +703,9 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly reports asking a cousin to join you?",
             "opts": [
+              "Then I asked to him that come with me.",
               "Then I told him that come with me to the stall.",
-              "Then I asked him to come with me to the stall.",
-              "Then I asked to him that come with me."
+              "Then I asked him to come with me to the stall."
             ],
             "ans": "Then I asked him to come with me to the stall.",
             "category": "error_spot",
@@ -872,8 +872,8 @@
             "prompt": "1. Which phrase introduces the key middle moment when a story changes direction?",
             "opts": [
               "The turning point came when...",
-              "Every day we wake up when...",
-              "Excuse me, where is..."
+              "Excuse me, where is...",
+              "Every day we wake up when..."
             ],
             "ans": "The turning point came when...",
             "category": "structure",
@@ -883,8 +883,8 @@
             "id": "q2",
             "prompt": "2. When the scoreboard went dark, our team captain ______ calm and answered clearly.",
             "opts": [
-              "stayed",
               "stay",
+              "stayed",
               "staying"
             ],
             "ans": "stayed",
@@ -895,9 +895,9 @@
             "id": "q3",
             "prompt": "3. Choose the best closing connector for the final sentence of your story:",
             "opts": [
-              "In the end, we won the trophy and learned to trust teamwork.",
               "Because the end, we won the trophy and learned to trust teamwork.",
-              "Although the end, we won the trophy and learned to trust teamwork."
+              "Although the end, we won the trophy and learned to trust teamwork.",
+              "In the end, we won the trophy and learned to trust teamwork."
             ],
             "ans": "In the end, we won the trophy and learned to trust teamwork.",
             "category": "connector",
@@ -907,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which opening time phrase is grammatically clean?",
             "opts": [
-              "In last week our team won the inter-house quiz.",
               "Last week our team won the inter-house quiz.",
-              "On last week our team won the inter-house quiz."
+              "On last week our team won the inter-house quiz.",
+              "In last week our team won the inter-house quiz."
             ],
             "ans": "Last week our team won the inter-house quiz.",
             "category": "error_spot",
@@ -919,9 +919,9 @@
             "id": "q5",
             "prompt": "5. Which sentence expresses happiness cleanly?",
             "opts": [
+              "We were much happy when the results were announced.",
               "We were very much happy when the results were announced.",
-              "We were very happy when the results were announced.",
-              "We were much happy when the results were announced."
+              "We were very happy when the results were announced."
             ],
             "ans": "We were very happy when the results were announced.",
             "category": "error_spot",
@@ -1088,8 +1088,8 @@
             "prompt": "1. Which past-tense opening is clean and natural?",
             "opts": [
               "In yesterday night we were went to the school hall.",
-              "Last Friday we went to the school hall in Hyderabad.",
-              "On last Friday we were went to the school hall."
+              "On last Friday we were went to the school hall.",
+              "Last Friday we went to the school hall in Hyderabad."
             ],
             "ans": "Last Friday we went to the school hall in Hyderabad.",
             "category": "structure",
@@ -1099,9 +1099,9 @@
             "id": "q2",
             "prompt": "2. Yesterday our teammates ______ the fallen banner before it touched the floor.",
             "opts": [
+              "catch",
               "caught",
-              "catched",
-              "catch"
+              "catched"
             ],
             "ans": "caught",
             "category": "tense",
@@ -1112,8 +1112,8 @@
             "prompt": "3. Choose the best connector to link a nervous start with a proud finish:",
             "opts": [
               "Although we felt nervous backstage, we spoke steadily in the end.",
-              "Although we felt nervous backstage, but we spoke steadily in the end.",
-              "Because we felt nervous backstage, we spoke steadily in the end."
+              "Because we felt nervous backstage, we spoke steadily in the end.",
+              "Although we felt nervous backstage, but we spoke steadily in the end."
             ],
             "ans": "Although we felt nervous backstage, we spoke steadily in the end.",
             "category": "connector",
@@ -1123,9 +1123,9 @@
             "id": "q4",
             "prompt": "4. Which negative past sentence uses the correct verb form?",
             "opts": [
+              "Zainab didn't forgetting her lines during the play.",
               "Zainab didn't forgot her lines during the play.",
-              "Zainab didn't forget her lines during the play.",
-              "Zainab didn't forgetting her lines during the play."
+              "Zainab didn't forget her lines during the play."
             ],
             "ans": "Zainab didn't forget her lines during the play.",
             "category": "error_spot",
@@ -1135,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which closing sentence avoids redundant wording?",
             "opts": [
-              "After celebrating with our teachers, we returned back home.",
               "After celebrating with our teachers, we returned home.",
-              "After celebrating with our teachers, we returned back to home."
+              "After celebrating with our teachers, we returned back to home.",
+              "After celebrating with our teachers, we returned back home."
             ],
             "ans": "After celebrating with our teachers, we returned home.",
             "category": "error_spot",

@@ -235,9 +235,9 @@
             "id": "q2",
             "prompt": "2. Choose the sentence that pairs \"is\" and \"has\" accurately:",
             "opts": [
+              "My grandmother is patient and is a warm smile.",
               "My grandmother is patient and has a warm smile.",
-              "My grandmother has patient and is a warm smile.",
-              "My grandmother is patient and is a warm smile."
+              "My grandmother has patient and is a warm smile."
             ],
             "ans": "My grandmother is patient and has a warm smile.",
             "category": "structure",
@@ -248,8 +248,8 @@
             "prompt": "3. Which connector links a personality trait to its supporting example?",
             "opts": [
               "My friend is generous because he shares his notes before quizzes.",
-              "My friend is generous although he shares his notes before quizzes.",
-              "My friend is generous unless he shares his notes before quizzes."
+              "My friend is generous unless he shares his notes before quizzes.",
+              "My friend is generous although he shares his notes before quizzes."
             ],
             "ans": "My friend is generous because he shares his notes before quizzes.",
             "category": "connector",
@@ -259,8 +259,8 @@
             "id": "q4",
             "prompt": "4. Which introduction uses the natural English word for a cousin?",
             "opts": [
-              "He is my cousin brother Tariq.",
               "He is my cousin Tariq.",
+              "He is my cousin brother Tariq.",
               "He is my real cousin brother Tariq."
             ],
             "ans": "He is my cousin Tariq.",
@@ -272,8 +272,8 @@
             "prompt": "5. Which sentence introduces a sister naturally?",
             "opts": [
               "Sana is my real sister, and she is very cheerful.",
-              "Sana is my older sister, and she is very cheerful.",
-              "Sana is real sister of me, and she is very cheerful."
+              "Sana is real sister of me, and she is very cheerful.",
+              "Sana is my older sister, and she is very cheerful."
             ],
             "ans": "Sana is my older sister, and she is very cheerful.",
             "category": "error_spot",
@@ -439,9 +439,9 @@
             "id": "q1",
             "prompt": "1. Which word describes a teacher who can always be trusted to keep promises?",
             "opts": [
+              "unexpected",
               "dependable",
-              "nervous",
-              "unexpected"
+              "nervous"
             ],
             "ans": "dependable",
             "category": "structure",
@@ -451,9 +451,9 @@
             "id": "q2",
             "prompt": "2. Every morning Uncle Rashid ______ the library doors five minutes early.",
             "opts": [
-              "unlock",
+              "unlocking",
               "unlocks",
-              "unlocking"
+              "unlock"
             ],
             "ans": "unlocks",
             "category": "tense",
@@ -463,9 +463,9 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to link a calm style with firm lab safety:",
             "opts": [
-              "Our lab instructor is soft-spoken, yet he is firm about safety goggles.",
               "Our lab instructor is soft-spoken, because he is firm about safety goggles.",
-              "Our lab instructor is soft-spoken, so he is firm about safety goggles."
+              "Our lab instructor is soft-spoken, so he is firm about safety goggles.",
+              "Our lab instructor is soft-spoken, yet he is firm about safety goggles."
             ],
             "ans": "Our lab instructor is soft-spoken, yet he is firm about safety goggles.",
             "category": "connector",
@@ -475,8 +475,8 @@
             "id": "q4",
             "prompt": "4. Which sentence states a person’s job naturally without extra filler?",
             "opts": [
-              "My uncle is a doctor by profession.",
               "My uncle is a doctor.",
+              "My uncle is a doctor by profession.",
               "My uncle is doctor by his profession."
             ],
             "ans": "My uncle is a doctor.",
@@ -487,8 +487,8 @@
             "id": "q5",
             "prompt": "5. Which sentence describes a personal quality with the correct verb form?",
             "opts": [
-              "Miss Sana is having a kind heart and great patience.",
               "Miss Sana has a kind heart and great patience.",
+              "Miss Sana is having a kind heart and great patience.",
               "Miss Sana having a kind heart and great patience."
             ],
             "ans": "Miss Sana has a kind heart and great patience.",
@@ -655,8 +655,8 @@
             "id": "q1",
             "prompt": "1. Nurse Rubina has served our neighbourhood clinic ______ nine years.",
             "opts": [
-              "for",
               "since",
+              "for",
               "from"
             ],
             "ans": "for",
@@ -667,9 +667,9 @@
             "id": "q2",
             "prompt": "2. Last winter local rescue volunteers ______ blankets to twenty families.",
             "opts": [
-              "deliver",
               "delivered",
-              "delivering"
+              "delivering",
+              "deliver"
             ],
             "ans": "delivered",
             "category": "tense",
@@ -679,9 +679,9 @@
             "id": "q3",
             "prompt": "3. Choose the warmest transition before asking your next interview question:",
             "opts": [
-              "That sounds truly inspiring — may I ask what advice you have for students?",
+              "Whatever, what advice do you have for students?",
               "Okay finish that — tell me your advice now.",
-              "Whatever, what advice do you have for students?"
+              "That sounds truly inspiring — may I ask what advice you have for students?"
             ],
             "ans": "That sounds truly inspiring — may I ask what advice you have for students?",
             "category": "connector",
@@ -691,9 +691,9 @@
             "id": "q4",
             "prompt": "4. Which question politely asks a guest for their name?",
             "opts": [
-              "What is your good name, sir?",
+              "Tell me your good name right now.",
               "May I ask your name, please?",
-              "Tell me your good name right now."
+              "What is your good name, sir?"
             ],
             "ans": "May I ask your name, please?",
             "category": "error_spot",
@@ -704,8 +704,8 @@
             "prompt": "5. Which question correctly asks how long someone has held their role?",
             "opts": [
               "Since how many years you work at this clinic?",
-              "How long have you worked at this clinic?",
-              "From how many years are you working here?"
+              "From how many years are you working here?",
+              "How long have you worked at this clinic?"
             ],
             "ans": "How long have you worked at this clinic?",
             "category": "error_spot",
@@ -871,8 +871,8 @@
             "id": "q1",
             "prompt": "1. Which closing sentence explains why you admire someone naturally?",
             "opts": [
-              "I look up to her because she stays patient and generous every day.",
               "I look up her because she stays patient and generous every day.",
+              "I look up to her because she stays patient and generous every day.",
               "I look to up her because she stays patient and generous every day."
             ],
             "ans": "I look up to her because she stays patient and generous every day.",
@@ -883,8 +883,8 @@
             "id": "q2",
             "prompt": "2. Last month Uncle Saleem ______ three students' bicycles before morning assembly.",
             "opts": [
-              "repair",
               "repaired",
+              "repair",
               "repairing"
             ],
             "ans": "repaired",
@@ -907,9 +907,9 @@
             "id": "q4",
             "prompt": "4. Which sentence uses the right intensifier before \"hardworking\"?",
             "opts": [
-              "Our school gardener is very much hardworking.",
+              "Our school gardener is too much hardworking.",
               "Our school gardener is very hardworking.",
-              "Our school gardener is too much hardworking."
+              "Our school gardener is very much hardworking."
             ],
             "ans": "Our school gardener is very hardworking.",
             "category": "error_spot",
@@ -920,8 +920,8 @@
             "prompt": "5. Which sentence uses the verb \"help\" accurately?",
             "opts": [
               "She always helps to everyone on our lane.",
-              "She always helps everyone on our lane.",
-              "She always helping to everyone on our lane."
+              "She always helping to everyone on our lane.",
+              "She always helps everyone on our lane."
             ],
             "ans": "She always helps everyone on our lane.",
             "category": "error_spot",
@@ -1087,9 +1087,9 @@
             "id": "q1",
             "prompt": "1. Which sentence introduces a family member and job cleanly?",
             "opts": [
+              "My real cousin is having a nurse job.",
               "My cousin brother is a nurse by profession.",
-              "My cousin is a dedicated nurse at the local clinic.",
-              "My real cousin is having a nurse job."
+              "My cousin is a dedicated nurse at the local clinic."
             ],
             "ans": "My cousin is a dedicated nurse at the local clinic.",
             "category": "structure",
@@ -1100,8 +1100,8 @@
             "prompt": "2. Our neighbourhood librarian ______ students find reading books for over ten years.",
             "opts": [
               "has helped",
-              "have helped",
-              "is helping to"
+              "is helping to",
+              "have helped"
             ],
             "ans": "has helped",
             "category": "tense",
@@ -1111,8 +1111,8 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to link character and community admiration:",
             "opts": [
-              "He is dependable and generous, so everyone in our lane admires him.",
               "He is dependable and generous, although everyone in our lane admires him.",
+              "He is dependable and generous, so everyone in our lane admires him.",
               "He is dependable and generous, unless everyone in our lane admires him."
             ],
             "ans": "He is dependable and generous, so everyone in our lane admires him.",
@@ -1135,8 +1135,8 @@
             "id": "q5",
             "prompt": "5. Which sentence has accurate subject-verb agreement with \"everyone\"?",
             "opts": [
-              "Everyone in our school respect our dependable librarian.",
               "Everyone in our school respects our dependable librarian.",
+              "Everyone in our school respect our dependable librarian.",
               "Everyone in our school are respecting our dependable librarian."
             ],
             "ans": "Everyone in our school respects our dependable librarian.",

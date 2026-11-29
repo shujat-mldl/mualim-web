@@ -30,6 +30,54 @@
       "ipa": "/ˈklær.ɪ.faɪ/",
       "urdu": "وضاحت کرنا",
       "ex": "Could you clarify what you meant by the second step?"
+    },
+    {
+      "word": "paraphrase",
+      "ipa": "/ˈpær.ə.freɪz/",
+      "urdu": "اپنے الفاظ میں دہرانا",
+      "ex": "Before adding your suggestion, paraphrase your partner’s main point clearly."
+    },
+    {
+      "word": "teammate",
+      "ipa": "/ˈtiːm.meɪt/",
+      "urdu": "ساتھی / ٹیم کا رکن",
+      "ex": "Every teammate helped prepare labels for our Faisalabad science fair booth."
+    },
+    {
+      "word": "exhibition",
+      "ipa": "/ˌek.sɪˈbɪʃ.ən/",
+      "urdu": "نمائش",
+      "ex": "Our class built a working solar model for the annual school science exhibition."
+    },
+    {
+      "word": "progress",
+      "ipa": "/ˈprəʊ.ɡres/",
+      "urdu": "پیش رفت",
+      "ex": "Hamza shared a brief progress update with our computer lab teacher in Multan."
+    },
+    {
+      "word": "take turns",
+      "ipa": "/teɪk tɜːnz/",
+      "urdu": "باری باری بولنا",
+      "ex": "Taking turns politely gives quieter classmates space to share fresh ideas."
+    },
+    {
+      "word": "build on",
+      "ipa": "/bɪld ɒn/",
+      "urdu": "خیال کو آگے بڑھانا",
+      "ex": "Building on Ayesha’s suggestion, could we add two real measurements to our poster?"
+    },
+    {
+      "word": "divide tasks",
+      "ipa": "/dɪˈvaɪd tɑːsks/",
+      "urdu": "کام تقسیم کرنا",
+      "ex": "If we divide tasks fairly today, our group will finish the booth before Friday."
+    },
+    {
+      "word": "on the same page",
+      "ipa": "/ɒn ðə seɪm peɪdʒ/",
+      "urdu": "متفق / ہم خیال",
+      "ex": "A quick summary keeps every group member on the same page before rehearsals."
     }
   ],
   "requiresCheckpoint": false,
@@ -176,8 +224,8 @@
             "prompt": "1. Which phrase politely asks a partner to explain a step again?",
             "opts": [
               "What are you saying?",
-              "Could you clarify that second step?",
-              "Stop talking now."
+              "Stop talking now.",
+              "Could you clarify that second step?"
             ],
             "ans": "Could you clarify that second step?",
             "category": "structure",
@@ -187,9 +235,9 @@
             "id": "q2",
             "prompt": "2. Yesterday our lab team ______ well together to finish on time.",
             "opts": [
-              "collaborated",
               "collaborating",
-              "collaborate"
+              "collaborate",
+              "collaborated"
             ],
             "ans": "collaborated",
             "category": "tense",
@@ -223,9 +271,9 @@
             "id": "q5",
             "prompt": "5. Which request sounds natural when you missed a teammate’s point?",
             "opts": [
-              "Please repeat again your second step.",
               "Could you repeat your second step, please?",
-              "You repeat again the second step now."
+              "You repeat again the second step now.",
+              "Please repeat again your second step."
             ],
             "ans": "Could you repeat your second step, please?",
             "category": "error_spot",
@@ -234,7 +282,7 @@
         ],
         "writingPrompt": "Write 3–4 sentences summarizing a group project you worked on and how each teammate contributed.",
         "writingPlaceholder": "Example: Last week our group collaborated on a science poster. Ali gathered the facts, and I contributed the diagram...",
-        "writingSample": "Last week our cohort collaborated on a clean-energy project. My partner explained the main diagram, and I contributed two real examples from Lahore. Whenever someone was unsure, we paused to clarify each step together.",
+        "writingSample": "Last week our school group collaborated on a clean-energy project for the Lahore science exhibition. My partner Ayesha explained the main solar diagram, and I contributed two real measurements from our courtyard test. Whenever a teammate looked unsure, we paused politely to clarify each step together. Listening closely helped our whole team stay calm, organized, and proud of our presentation.",
         "rubricKeywords": [
           "collaborat",
           "contribut",
@@ -391,9 +439,9 @@
             "id": "q1",
             "prompt": "1. Which phrase politely asks a classmate to explain something again?",
             "opts": [
-              "Can you explain that?",
+              "Explain it now.",
               "Could you clarify that, please?",
-              "Explain it now."
+              "Can you explain that?"
             ],
             "ans": "Could you clarify that, please?",
             "category": "structure",
@@ -403,9 +451,9 @@
             "id": "q2",
             "prompt": "2. Yesterday our team ______ the ecosystem poster together.",
             "opts": [
-              "collaborated",
               "collaborate",
-              "collaborating"
+              "collaborating",
+              "collaborated"
             ],
             "ans": "collaborated",
             "category": "tense",
@@ -427,9 +475,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common phrasing slip \"I am not understanding\"?",
             "opts": [
+              "I not understand the task.",
               "I am not understanding the task.",
-              "I do not understand the task.",
-              "I not understand the task."
+              "I do not understand the task."
             ],
             "ans": "I do not understand the task.",
             "category": "error_spot",
@@ -439,9 +487,9 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly uses the verb \"tell\" without the extra preposition?",
             "opts": [
-              "She told to me the deadline.",
               "She told me the deadline.",
-              "She told me to the deadline."
+              "She told me to the deadline.",
+              "She told to me the deadline."
             ],
             "ans": "She told me the deadline.",
             "category": "error_spot",
@@ -450,7 +498,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a group activity in class where you invited a quieter classmate to speak, repeated their idea, and added your suggestion.",
         "writingPlaceholder": "Example: In our biology class we were making a poster about the local river. I asked Ayesha to share her thoughts...",
-        "writingSample": "In our biology class we created an ecosystem poster. I asked Fatima, who was quiet, to share her idea about adding a pond. She said a small pond would help show the water cycle, and I repeated, \"So you suggest a pond — that’s a great start.\" Then I added that we could draw reeds around it and asked Zainab for her view.",
+        "writingSample": "In our biology class in Rawalpindi, our team designed a colourful ecosystem poster together. Because Fatima had not spoken yet, I paused to invite her politely to take a turn and share her suggestion. She proposed drawing a small wetland pond, so I paraphrased her main point before suggesting reeds around the water. Whenever someone felt unsure, we clarified each label calmly as a team.",
         "rubricKeywords": [
           "invite",
           "paraphras",
@@ -608,8 +656,8 @@
             "prompt": "1. Which sentence correctly uses a polite request for help?",
             "opts": [
               "Can you bring the markers?",
-              "Could you bring the markers, please?",
-              "Bring the markers now."
+              "Bring the markers now.",
+              "Could you bring the markers, please?"
             ],
             "ans": "Could you bring the markers, please?",
             "category": "structure",
@@ -632,8 +680,8 @@
             "prompt": "3. Which connector best links a new idea to a partner’s suggestion?",
             "opts": [
               "But I think",
-              "Building on your idea",
-              "So anyway"
+              "So anyway",
+              "Building on your idea"
             ],
             "ans": "Building on your idea",
             "category": "connector",
@@ -656,8 +704,8 @@
             "prompt": "5. Which request sounds natural and avoids the slip \"reply back quickly\"?",
             "opts": [
               "Reply quickly when you have the answer.",
-              "Reply back quickly when you have the answer.",
-              "Please reply quickly when you have the answer."
+              "Please reply quickly when you have the answer.",
+              "Reply back quickly when you have the answer."
             ],
             "ans": "Please reply quickly when you have the answer.",
             "category": "error_spot",
@@ -666,7 +714,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how your group planned the science-fair booth, who prepared each part, and how you clarified any doubts.",
         "writingPlaceholder": "Example: Our team decided to use recycled cardboard for the booth. I gathered the cardboard, Fatima prepared the experiment, and we clarified the safety steps together...",
-        "writingSample": "Our group chose recycled cardboard for the booth because it’s cheap and eco-friendly. I gathered the sheets, Zainab prepared the experiment demo, and Saad set up the poster board. When we weren’t sure about the wiring, we clarified the steps together, and the booth was ready by Friday.",
+        "writingSample": "Our team collaborated smoothly to prepare our Faisalabad science fair booth using sturdy recycled cardboard. We divided every task fairly: I contributed the display panels, Zainab tested the solar demo, and Saad arranged the visitor handout. Whenever anyone felt unsure about the wiring sequence, we paused politely to clarify each step together so our fair exhibit was ready before Friday morning.",
         "rubricKeywords": [
           "collaborat",
           "contribut",
@@ -836,8 +884,8 @@
             "prompt": "2. Choose the correct past tense verb for a mistake made yesterday.",
             "opts": [
               "make",
-              "made",
-              "making"
+              "making",
+              "made"
             ],
             "ans": "made",
             "category": "tense",
@@ -847,9 +895,9 @@
             "id": "q3",
             "prompt": "3. Which connector smoothly adds a new idea after a teammate’s point?",
             "opts": [
-              "But we should",
               "Building on that",
-              "Because of that"
+              "Because of that",
+              "But we should"
             ],
             "ans": "Building on that",
             "category": "connector",
@@ -860,8 +908,8 @@
             "prompt": "4. Which sentence avoids the common slip \"doing a mistake\"?",
             "opts": [
               "We are doing a mistake in the code",
-              "We made a mistake in the code",
-              "We do a mistake in the code"
+              "We do a mistake in the code",
+              "We made a mistake in the code"
             ],
             "ans": "We made a mistake in the code",
             "category": "error_spot",
@@ -871,8 +919,8 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly uses the time expression without \"on\"?",
             "opts": [
-              "We will finish the test on yesterday",
               "We will finish the test yesterday",
+              "We will finish the test on yesterday",
               "We will finish the test on tomorrow"
             ],
             "ans": "We will finish the test yesterday",
@@ -882,7 +930,7 @@
         ],
         "writingPrompt": "Write a 4-sentence paragraph reporting your group’s progress on a school project, mentioning what each member completed, what still needs to be done, and one next step.",
         "writingPlaceholder": "Example: Yesterday our team completed the research section. Ali wrote the introduction, and I contributed the data charts. We still need to edit the conclusion, and could we meet tomorrow to finalize it?",
-        "writingSample": "Yesterday our group finished the research outline for the science fair. Ayesha compiled the background information, while Bilal created the data tables. We still need to design the poster layout, and could we schedule a quick meeting tomorrow to decide on the final design?",
+        "writingSample": "Yesterday our team met our Multan computer lab teacher to share a clear progress update on our science project. We collaborated closely all week: Ayesha contributed the background research, while Bilal organized the measurement tables cleanly. We still need to finish the diagram labels, so we clarified each next step and scheduled a short afternoon check-in to review our final layout.",
         "rubricKeywords": [
           "progress",
           "collaborat",
@@ -1063,9 +1111,9 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to add your suggestion after a teammate’s point:",
             "opts": [
+              "I don’t care about a summary.",
               "Building on that, we could add a summary.",
-              "Your idea is wrong, we need a summary.",
-              "I don’t care about a summary."
+              "Your idea is wrong, we need a summary."
             ],
             "ans": "Building on that, we could add a summary.",
             "category": "connector",
@@ -1075,9 +1123,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the \"more better\" slip?",
             "opts": [
+              "Our teamwork was better more after the changes.",
               "Our teamwork was more better after the changes.",
-              "Our teamwork was much better after the changes.",
-              "Our teamwork was better more after the changes."
+              "Our teamwork was much better after the changes."
             ],
             "ans": "Our teamwork was much better after the changes.",
             "category": "error_spot",
@@ -1087,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly uses the preposition after \"listen\"?",
             "opts": [
+              "We were listening for our partner’s feedback.",
               "We were listening our partner’s feedback.",
-              "We were listening to our partner’s feedback.",
-              "We were listening for our partner’s feedback."
+              "We were listening to our partner’s feedback."
             ],
             "ans": "We were listening to our partner’s feedback.",
             "category": "error_spot",
@@ -1098,7 +1146,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a recent group project, paraphrase a teammate’s contribution, add one polite suggestion, and end with a short reflection on the teamwork result.",
         "writingPlaceholder": "Example: In our science fair, Ali suggested we start with a video. I thought we could also add clear labels on the posters. This helped us achieve much better teamwork.",
-        "writingSample": "In our inter-house showcase, Sara suggested we open with a short video of our experiment. I added that we could also include clear labels on each poster to explain the steps. Together we created a handout for the judges, and the whole process gave us much better teamwork and confidence.",
+        "writingSample": "During our Lahore inter-house showcase, our group collaborated closely on a clean-water display. When Sara contributed the idea of opening with a short demo, I paraphrased her point first and made a polite suggestion to add labelled step cards. Whenever a detail seemed unclear, we paused to clarify our roles calmly. Listening with respect gave us much stronger teamwork and real confidence.",
         "rubricKeywords": [
           "collaborat",
           "contribut",

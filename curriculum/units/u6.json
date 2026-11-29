@@ -1,6 +1,6 @@
 {
   "id": "u6",
-  "orderIndex": 6,
+  "orderIndex": 13,
   "stage": "intermediate",
   "title": "Youth Leadership & Structured Presentations",
   "focusSkills": "Speaking & Presentation Skills",
@@ -23,6 +23,60 @@
       "ipa": "/pəˈsweɪ.sɪv/",
       "urdu": "مؤثر",
       "ex": "Clear real-world examples make your talk more persuasive."
+    },
+    {
+      "word": "audience",
+      "ipa": "/ˈɔː.di.əns/",
+      "urdu": "سامعین",
+      "ex": "Start with a relatable question so your assembly audience leans in immediately."
+    },
+    {
+      "word": "signpost",
+      "ipa": "/ˈsaɪn.pəʊst/",
+      "urdu": "واضح رہنما اشارہ دینا",
+      "ex": "Use clear phrases like \"First\" and \"Moving to my second point\" to signpost your talk."
+    },
+    {
+      "word": "confident",
+      "ipa": "/ˈkɒn.fɪ.dənt/",
+      "urdu": "پُراعتماد",
+      "ex": "Rehearsing key bullet points aloud builds a calm, confident voice on stage."
+    },
+    {
+      "word": "transition",
+      "ipa": "/trænˈzɪʃ.ən/",
+      "urdu": "ہموار منتقلی",
+      "ex": "A smooth transition connects your opening story directly to your first supporting reason."
+    },
+    {
+      "word": "volunteer",
+      "ipa": "/ˌvɒl.ənˈtɪər/",
+      "urdu": "رضاکار / رضاکارانہ پیشکش کرنا",
+      "ex": "Thirty senior students volunteered to mentor younger readers twice a week."
+    },
+    {
+      "word": "opening hook",
+      "ipa": "/ˈəʊ.pən.ɪŋ hʊk/",
+      "urdu": "توجہ مبذول کرانے والا آغاز",
+      "ex": "A crisp opening hook grabs listeners’ curiosity in the first fifteen seconds."
+    },
+    {
+      "word": "key takeaway",
+      "ipa": "/kiː ˈteɪk.ə.weɪ/",
+      "urdu": "بنیادی پیغام",
+      "ex": "End every three-minute presentation with one memorable key takeaway for your peers."
+    },
+    {
+      "word": "make a decision",
+      "ipa": "/meɪk ə dɪˈsɪʒ.ən/",
+      "urdu": "فیصلہ کرنا",
+      "ex": "Clear scheduling facts helped the student council make a decision quickly."
+    },
+    {
+      "word": "think on your feet",
+      "ipa": "/θɪŋk ɒn jɔː fiːt/",
+      "urdu": "برجستہ جواب دینا",
+      "ex": "Using the Thank-Answer-Example frame helps speakers think on their feet during Q&A."
     }
   ],
   "requiresCheckpoint": false,
@@ -168,9 +222,9 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly uses a signposting phrase?",
             "opts": [
-              "First, the initiative helps us read more.; First we help reading.",
               "First, the initiative helps us read more; second, it builds confidence.",
-              "First we help reading, second we build confidence."
+              "First we help reading, second we build confidence.",
+              "First, the initiative helps us read more.; First we help reading."
             ],
             "ans": "First, the initiative helps us read more; second, it builds confidence.",
             "category": "structure",
@@ -180,9 +234,9 @@
             "id": "q2",
             "prompt": "2. Choose the correct past tense form for a completed talk:",
             "opts": [
-              "presented",
+              "present",
               "presenting",
-              "present"
+              "presented"
             ],
             "ans": "presented",
             "category": "tense",
@@ -192,9 +246,9 @@
             "id": "q3",
             "prompt": "3. Which connector best adds a supportive idea after a partner’s suggestion?",
             "opts": [
-              "Building on that,",
+              "Because,",
               "However,",
-              "Because,"
+              "Building on that,"
             ],
             "ans": "Building on that,",
             "category": "connector",
@@ -204,9 +258,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the self-introduction slip?",
             "opts": [
-              "Myself Hamza from Cohort B will speak now.",
+              "I am Hamza from Cohort B, myself speaking.",
               "My name is Hamza, I am from Cohort B.",
-              "I am Hamza from Cohort B, myself speaking."
+              "Myself Hamza from Cohort B will speak now."
             ],
             "ans": "My name is Hamza, I am from Cohort B.",
             "category": "error_spot",
@@ -216,9 +270,9 @@
             "id": "q5",
             "prompt": "5. Which version correctly replaces the verb \"tell\" with a natural alternative?",
             "opts": [
-              "Today I will tell about reading.",
               "Today I will talk about reading.",
-              "Today I will speak about reading."
+              "Today I will speak about reading.",
+              "Today I will tell about reading."
             ],
             "ans": "Today I will talk about reading.",
             "category": "error_spot",
@@ -227,7 +281,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing your 3-minute assembly talk: introduce yourself, give a hook, outline two benefits of the reading initiative, and end with a call-to-action.",
         "writingPlaceholder": "Example: Good morning, I’m ... First, ...; second, ...; so let’s ...",
-        "writingSample": "Good morning, I’m Hamza from Cohort B. Did you know that just 15 minutes of reading each day can lift our grades? First, the initiative gives us a quiet moment to improve comprehension; second, it builds confidence across the school. Let’s all pick a book today and watch our school shine brighter!",
+        "writingSample": "Good morning! My name is Hamza from Cohort B, and I opened our Lahore assembly with a simple hook: \"Could fifteen quiet minutes of reading lift every subject we study?\" Next, I signposted two benefits of our student reading initiative so the audience could follow easily: stronger vocabulary and calmer focus. Speaking at a steady pace helped me feel confident, and I closed with one clear takeaway: let us read together every morning.",
         "rubricKeywords": [
           "hook",
           "signpost",
@@ -384,8 +438,8 @@
             "id": "q1",
             "prompt": "1. Choose the most polite way to start a response to a question:",
             "opts": [
-              "What do you want?",
               "Thank you for your question,",
+              "What do you want?",
               "Listen carefully,"
             ],
             "ans": "Thank you for your question,",
@@ -397,8 +451,8 @@
             "prompt": "2. Which verb form correctly completes the sentence: \"I ___ the exact cost yet, but I will check tomorrow.\"",
             "opts": [
               "do not have",
-              "did not have",
-              "am not having"
+              "am not having",
+              "did not have"
             ],
             "ans": "do not have",
             "category": "tense",
@@ -420,9 +474,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common phrasing slip with \"thank you for clearing my doubt\"?",
             "opts": [
+              "Thank you for the clearing of my doubt.",
               "Thank you for your question.",
-              "Thank you for clearing my doubt.",
-              "Thank you for the clearing of my doubt."
+              "Thank you for clearing my doubt."
             ],
             "ans": "Thank you for your question.",
             "category": "error_spot",
@@ -432,9 +486,9 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly replaces the slip \"I am not knowing the exact cost\"?",
             "opts": [
-              "I do not have the exact figure yet, but I will find out.",
+              "I do not know the exact cost yet.",
               "I am not knowing the exact cost.",
-              "I do not know the exact cost yet."
+              "I do not have the exact figure yet, but I will find out."
             ],
             "ans": "I do not have the exact figure yet, but I will find out.",
             "category": "error_spot",
@@ -443,7 +497,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how you answered a follow-up question after your short talk, using the thank-answer-example structure.",
         "writingPlaceholder": "Example: After my talk on volunteering, Sara asked about the budget. I thanked her, said I didn’t have the exact figure yet, and gave last year’s estimate...",
-        "writingSample": "After my three-minute presentation on student volunteering, Ali asked how many volunteers we had recruited. I thanked him, said I did not have the exact figure yet, but mentioned that we already had thirty committed members who each contributed ten hours last semester. This response kept the audience engaged and showed I was prepared to give concrete details.",
+        "writingSample": "After my three-minute leadership presentation in Islamabad, a classmate raised a thoughtful follow-up question about how many student volunteers had joined our reading club. I thanked him calmly, gave a direct answer that I did not have this week’s updated total yet, and clarified our progress with a real example: thirty committed volunteers already tutored younger peers last term. Using the thank-answer-example method kept my response poised and helpful.",
         "rubricKeywords": [
           "thank",
           "answer",
@@ -600,9 +654,9 @@
             "id": "q1",
             "prompt": "1. Which sentence uses the correct signpost for the opening point?",
             "opts": [
-              "First, we will order books.",
+              "First we will order books.",
               "We will first order books.",
-              "First we will order books."
+              "First, we will order books."
             ],
             "ans": "First, we will order books.",
             "category": "structure",
@@ -613,8 +667,8 @@
             "prompt": "2. Choose the best verb form to describe past teamwork on the proposal:",
             "opts": [
               "collaborated",
-              "collaborate",
-              "collaborating"
+              "collaborating",
+              "collaborate"
             ],
             "ans": "collaborated",
             "category": "tense",
@@ -636,9 +690,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the common preposition slip?",
             "opts": [
+              "We should order twenty storybooks for the library.",
               "We should order twenty storybooks.",
-              "We should order for twenty storybooks.",
-              "We should order twenty storybooks for the library."
+              "We should order for twenty storybooks."
             ],
             "ans": "We should order twenty storybooks.",
             "category": "error_spot",
@@ -649,8 +703,8 @@
             "prompt": "5. Which request sounds natural when you need a fast decision?",
             "opts": [
               "We need to make a quick decision now.",
-              "We need to take a quick decision now.",
-              "We need to quick decision now."
+              "We need to quick decision now.",
+              "We need to take a quick decision now."
             ],
             "ans": "We need to make a quick decision now.",
             "category": "error_spot",
@@ -659,7 +713,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph summarizing your pitch for the student library initiative, including the hook, two benefits, and a closing call-to-action.",
         "writingPlaceholder": "Example: I began by asking if anyone struggles to find a quiet study space… First, the book-swap will… Second, the tutoring corner will… Finally, I asked the council to support…",
-        "writingSample": "I opened by asking, \"Did you know many students lack a quiet place to study after school?\" First, the book-swap will provide free storybooks for every learner, removing the cost barrier. Second, the tutoring corner will pair seniors with juniors for after-school sessions, raising grades and confidence. Finally, I urged the council to vote for this initiative so our school can become a thriving reading hub.",
+        "writingSample": "During our Karachi student council pitch, I opened with a relatable hook asking where classmates find quiet storybooks after school. Then I signposted two clear benefits of our library initiative: free peer book swaps and senior-junior tutoring corners. When a teacher asked about timing, we explained how a fair weekly schedule lets both clubs collaborate without crowding the hall. Closing with realistic facts convinced the council to support our plan.",
         "rubricKeywords": [
           "hook",
           "benefit",
@@ -816,9 +870,9 @@
             "id": "q1",
             "prompt": "1. Choose the sentence that correctly uses a transition word to add a point:",
             "opts": [
-              "Our club helped many students. Also, we organized events.",
               "Our club helped many students. Furthermore, we organized events.",
-              "Our club helped many students. And also we organized events."
+              "Our club helped many students. And also we organized events.",
+              "Our club helped many students. Also, we organized events."
             ],
             "ans": "Our club helped many students. Furthermore, we organized events.",
             "category": "connector",
@@ -852,9 +906,9 @@
             "id": "q4",
             "prompt": "4. Which sentence avoids the redundant opinion phrase?",
             "opts": [
-              "In my opinion, I think we should start the club.",
+              "In my opinion we should start the club, I think.",
               "In my opinion, we should start the club.",
-              "In my opinion we should start the club, I think."
+              "In my opinion, I think we should start the club."
             ],
             "ans": "In my opinion, we should start the club.",
             "category": "error_spot",
@@ -864,9 +918,9 @@
             "id": "q5",
             "prompt": "5. Which version correctly introduces an example?",
             "opts": [
+              "For example peer tutoring improves grades.",
               "For example like peer tutoring improves grades.",
-              "For example, peer tutoring improves grades.",
-              "For example peer tutoring improves grades."
+              "For example, peer tutoring improves grades."
             ],
             "ans": "For example, peer tutoring improves grades.",
             "category": "error_spot",
@@ -875,7 +929,7 @@
         ],
         "writingPrompt": "Write a 40-100 word persuasive paragraph proposing a new school initiative. Include at least two real school examples and use at least two transition words.",
         "writingPlaceholder": "Example: I think we should start a peer-tutoring club because it improves grades. For example, ...",
-        "writingSample": "I think we should launch a peer-tutoring club because it raises academic performance. For example, our science club’s tutoring sessions increased math scores by 12 % last year. Furthermore, students who participated reported higher confidence in class. Finally, by joining together we can create a supportive learning environment for all.",
+        "writingSample": "Launching a student peer-tutoring initiative in Bahawalpur is a practical way to support every learner. Using smooth transitions makes our case far more persuasive. For example, our science club’s weekly study circle lifted math quiz scores by twelve percent last term. Furthermore, mentoring helps senior students clarify tricky concepts aloud while building confidence for younger peers. Finally, backing each point with real campus examples shows why this initiative deserves whole-school support.",
         "rubricKeywords": [
           "persuas",
           "example",
@@ -1033,8 +1087,8 @@
             "prompt": "1. Which sentence correctly uses a signpost for the second point?",
             "opts": [
               "First, we will start the campaign, and then we will discuss the budget.",
-              "Second, we will discuss the budget after the introduction.",
-              "Then we discuss the budget after the first point."
+              "Then we discuss the budget after the first point.",
+              "Second, we will discuss the budget after the introduction."
             ],
             "ans": "Second, we will discuss the budget after the introduction.",
             "category": "connector",
@@ -1044,9 +1098,9 @@
             "id": "q2",
             "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"Last week the team ______ a persuasive flyer.\"",
             "opts": [
+              "creates",
               "created",
-              "creating",
-              "creates"
+              "creating"
             ],
             "ans": "created",
             "category": "tense",
@@ -1056,9 +1110,9 @@
             "id": "q3",
             "prompt": "3. Which option best adds a new idea without sounding abrupt?",
             "opts": [
-              "Building on your idea, we could also launch a poster series.",
+              "I don’t care, let’s just do it.",
               "Your idea is wrong, we need my plan.",
-              "I don’t care, let’s just do it."
+              "Building on your idea, we could also launch a poster series."
             ],
             "ans": "Building on your idea, we could also launch a poster series.",
             "category": "connector",
@@ -1080,8 +1134,8 @@
             "id": "q5",
             "prompt": "5. Which request sounds natural when thanking the audience?",
             "opts": [
-              "Thank you for listening me.",
               "Thank you for listening to me.",
+              "Thank you for listening me.",
               "Thank you listening to me."
             ],
             "ans": "Thank you for listening to me.",
@@ -1091,7 +1145,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph summarizing a 3-minute presentation you gave on a school initiative, including your hook, two key points, and a closing call-to-action.",
         "writingPlaceholder": "Example: I opened with a story about clean water, then explained how we can recycle bottles and reduce waste, and ended by urging everyone to join the club...",
-        "writingSample": "I began with a short story about how litter affects our playground, then I presented two practical steps: placing recycling bins in every classroom and organizing weekly clean-up drives. Finally, I challenged my classmates to pledge to keep our school green, and thanked everyone for listening to me.",
+        "writingSample": "At our Sialkot Youth Voices Showcase, I opened my green-campus initiative talk with a vivid hook about plastic litter near the sports field. Next, I signposted two persuasive points clearly: placing labelled recycling bins in every corridor and organizing weekly student clean-up teams. Backing each point with real school examples kept listeners engaged. Finally, I closed with a calm invitation for every student to join, and thanked the hall for listening to me.",
         "rubricKeywords": [
           "initiativ",
           "persuas",

@@ -235,8 +235,8 @@
             "id": "q2",
             "prompt": "2. Choose the sentence with the correct position of \"usually\":",
             "opts": [
-              "Usually I am punctual for class.",
               "I usually review my notes after dinner.",
+              "Usually I am punctual for class.",
               "I review usually my notes after dinner."
             ],
             "ans": "I usually review my notes after dinner.",
@@ -247,9 +247,9 @@
             "id": "q3",
             "prompt": "3. Which connector best shows the next step in your afternoon routine?",
             "opts": [
+              "Because lunch, I take a short break before homework.",
               "After lunch, I take a short break before homework.",
-              "Although lunch, I take a short break before homework.",
-              "Because lunch, I take a short break before homework."
+              "Although lunch, I take a short break before homework."
             ],
             "ans": "After lunch, I take a short break before homework.",
             "category": "connector",
@@ -271,9 +271,9 @@
             "id": "q5",
             "prompt": "5. Which sentence uses the right verb tense for a daily habit?",
             "opts": [
+              "I waking up at six every school morning.",
               "I am waking up at six every school morning.",
-              "I wake up at six every school morning.",
-              "I waking up at six every school morning."
+              "I wake up at six every school morning."
             ],
             "ans": "I wake up at six every school morning.",
             "category": "tense",
@@ -452,8 +452,8 @@
             "prompt": "2. Would you mind ______ your notes with me for five minutes?",
             "opts": [
               "share",
-              "sharing",
-              "to share"
+              "to share",
+              "sharing"
             ],
             "ans": "sharing",
             "category": "structure",
@@ -463,8 +463,8 @@
             "id": "q3",
             "prompt": "3. Which connector links your request smoothly to your reason?",
             "opts": [
-              "Could you lend me a ruler because I forgot my geometry box?",
               "Could you lend me a ruler although I forgot my geometry box?",
+              "Could you lend me a ruler because I forgot my geometry box?",
               "Could you lend me a ruler unless I forgot my geometry box?"
             ],
             "ans": "Could you lend me a ruler because I forgot my geometry box?",
@@ -475,8 +475,8 @@
             "id": "q4",
             "prompt": "4. Which sentence replaces a blunt command with a polite request?",
             "opts": [
-              "Give me your ruler right now.",
               "Could I please borrow your ruler for a moment?",
+              "Give me your ruler right now.",
               "You give me your ruler quickly."
             ],
             "ans": "Could I please borrow your ruler for a moment?",
@@ -487,8 +487,8 @@
             "id": "q5",
             "prompt": "5. Which sentence uses \"borrow\" and \"lend\" accurately?",
             "opts": [
-              "Can you borrow me a blue pen until the end of class?",
               "Can you lend me a blue pen until the end of class?",
+              "Can you borrow me a blue pen until the end of class?",
               "May I lend your blue pen until the end of class?"
             ],
             "ans": "Can you lend me a blue pen until the end of class?",
@@ -656,8 +656,8 @@
             "prompt": "1. Which sentence politely asks to move a study session to a new time?",
             "opts": [
               "We change the time to two o'clock.",
-              "Could we reschedule our study session for two o'clock?",
-              "Change the study schedule right now."
+              "Change the study schedule right now.",
+              "Could we reschedule our study session for two o'clock?"
             ],
             "ans": "Could we reschedule our study session for two o'clock?",
             "category": "structure",
@@ -667,9 +667,9 @@
             "id": "q2",
             "prompt": "2. Yesterday morning our school van ______ fifteen minutes late in the rain.",
             "opts": [
-              "arrived",
               "arrive",
-              "arriving"
+              "arriving",
+              "arrived"
             ],
             "ans": "arrived",
             "category": "tense",
@@ -679,9 +679,9 @@
             "id": "q3",
             "prompt": "3. Choose the best linking phrase: \"Assembly starts soon, ______ let us meet after lunch.\"",
             "opts": [
+              "although",
               "so",
-              "because",
-              "although"
+              "because"
             ],
             "ans": "so",
             "category": "connector",
@@ -691,8 +691,8 @@
             "id": "q4",
             "prompt": "4. Which question asks for the time accurately?",
             "opts": [
-              "What is the time in your watch?",
               "What time is it by your watch?",
+              "What is the time in your watch?",
               "What time is on inside your watch?"
             ],
             "ans": "What time is it by your watch?",
@@ -703,9 +703,9 @@
             "id": "q5",
             "prompt": "5. Which sentence correctly explains a delay using a noun phrase?",
             "opts": [
-              "I arrived late because traffic.",
               "I arrived late because of the heavy traffic.",
-              "I arrived late because of the bus broke down."
+              "I arrived late because of the bus broke down.",
+              "I arrived late because traffic."
             ],
             "ans": "I arrived late because of the heavy traffic.",
             "category": "error_spot",
@@ -871,8 +871,8 @@
             "id": "q1",
             "prompt": "1. Every evening my brother ______ his uniform before going to sleep.",
             "opts": [
-              "prepare",
               "prepares",
+              "prepare",
               "preparing"
             ],
             "ans": "prepares",
@@ -883,9 +883,9 @@
             "id": "q2",
             "prompt": "2. Choose the best sequence word: \"First I finish my quiz. ______, I organize my study desk.\"",
             "opts": [
-              "Afterward",
               "Although",
-              "Unless"
+              "Unless",
+              "Afterward"
             ],
             "ans": "Afterward",
             "category": "connector",
@@ -895,9 +895,9 @@
             "id": "q3",
             "prompt": "3. Which connector shows a clear contrast between weekdays and Sunday?",
             "opts": [
+              "On weekdays I wake up early; first on Sunday I sleep until eight.",
               "On weekdays I wake up early; however, on Sunday I sleep until eight.",
-              "On weekdays I wake up early; because on Sunday I sleep until eight.",
-              "On weekdays I wake up early; first on Sunday I sleep until eight."
+              "On weekdays I wake up early; because on Sunday I sleep until eight."
             ],
             "ans": "On weekdays I wake up early; however, on Sunday I sleep until eight.",
             "category": "connector",
@@ -907,8 +907,8 @@
             "id": "q4",
             "prompt": "4. Which sentence uses the right preposition before a day of the week?",
             "opts": [
-              "In Sunday I visit my grandparents in Multan.",
               "On Sunday I visit my grandparents in Multan.",
+              "In Sunday I visit my grandparents in Multan.",
               "At Sunday I visit my grandparents in Multan."
             ],
             "ans": "On Sunday I visit my grandparents in Multan.",
@@ -919,9 +919,9 @@
             "id": "q5",
             "prompt": "5. Which sentence uses accurate third-person present simple?",
             "opts": [
-              "She go to study club at four every afternoon.",
+              "She going to study club at four every afternoon.",
               "She goes to study club at four every afternoon.",
-              "She going to study club at four every afternoon."
+              "She go to study club at four every afternoon."
             ],
             "ans": "She goes to study club at four every afternoon.",
             "category": "error_spot",
@@ -1087,9 +1087,9 @@
             "id": "q1",
             "prompt": "1. Which request uses \"lend\" and a polite modal accurately?",
             "opts": [
-              "Borrow me your notebook quickly.",
+              "Give me your notebook now.",
               "Excuse me, could you lend me your notebook for five minutes?",
-              "Give me your notebook now."
+              "Borrow me your notebook quickly."
             ],
             "ans": "Excuse me, could you lend me your notebook for five minutes?",
             "category": "structure",
@@ -1099,9 +1099,9 @@
             "id": "q2",
             "prompt": "2. On weekdays our English study group ______ at four in the afternoon.",
             "opts": [
+              "meeting",
               "meet",
-              "meets",
-              "meeting"
+              "meets"
             ],
             "ans": "meets",
             "category": "tense",
@@ -1112,8 +1112,8 @@
             "prompt": "3. Choose the best linking word: \"Our van ran late ______ the heavy rain.\"",
             "opts": [
               "because of",
-              "because",
-              "although"
+              "although",
+              "because"
             ],
             "ans": "because of",
             "category": "connector",
@@ -1123,8 +1123,8 @@
             "id": "q4",
             "prompt": "4. Which sentence uses \"every\" accurately?",
             "opts": [
-              "Every days I practice speaking aloud for fifteen minutes.",
               "Every day I practice speaking aloud for fifteen minutes.",
+              "Every days I practice speaking aloud for fifteen minutes.",
               "Every mornings I practice speaking aloud for fifteen minutes."
             ],
             "ans": "Every day I practice speaking aloud for fifteen minutes.",
@@ -1135,9 +1135,9 @@
             "id": "q5",
             "prompt": "5. Which polite request uses the right verb for classroom lights?",
             "opts": [
-              "Please open the light before we read.",
+              "You open the light right now.",
               "Could you please turn on the light before we read?",
-              "You open the light right now."
+              "Please open the light before we read."
             ],
             "ans": "Could you please turn on the light before we read?",
             "category": "error_spot",

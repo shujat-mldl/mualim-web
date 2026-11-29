@@ -223,9 +223,9 @@
             "id": "q1",
             "prompt": "1. Fresh seasonal fruit is preferable ______ sugary packaged snacks during morning break.",
             "opts": [
-              "to",
               "than",
-              "from"
+              "from",
+              "to"
             ],
             "ans": "to",
             "category": "structure",
@@ -235,9 +235,9 @@
             "id": "q2",
             "prompt": "2. Home-cooked lentils and chapati are ______ than instant noodles.",
             "opts": [
+              "most nutritious",
               "more nutritious",
-              "nutritiouser",
-              "most nutritious"
+              "nutritiouser"
             ],
             "ans": "more nutritious",
             "category": "structure",
@@ -247,9 +247,9 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to give the health reason behind your comparison:",
             "opts": [
-              "Sleeping eight hours is healthier than staying up late because it keeps us alert.",
+              "Sleeping eight hours is healthier than staying up late unless it keeps us alert.",
               "Sleeping eight hours is healthier than staying up late although it keeps us alert.",
-              "Sleeping eight hours is healthier than staying up late unless it keeps us alert."
+              "Sleeping eight hours is healthier than staying up late because it keeps us alert."
             ],
             "ans": "Sleeping eight hours is healthier than staying up late because it keeps us alert.",
             "category": "connector",
@@ -259,8 +259,8 @@
             "id": "q4",
             "prompt": "4. Which sentence forms the comparative of \"healthy\" accurately?",
             "opts": [
-              "Fruit is more healthier than packaged chips.",
               "Fruit is healthier than packaged chips.",
+              "Fruit is more healthier than packaged chips.",
               "Fruit is most healthier than packaged chips."
             ],
             "ans": "Fruit is healthier than packaged chips.",
@@ -271,8 +271,8 @@
             "id": "q5",
             "prompt": "5. Which sentence compares two drinks cleanly?",
             "opts": [
-              "Plain water is best than fizzy soda.",
               "Plain water is better than fizzy soda.",
+              "Plain water is best than fizzy soda.",
               "Plain water is more better than fizzy soda."
             ],
             "ans": "Plain water is better than fizzy soda.",
@@ -440,8 +440,8 @@
             "prompt": "1. Brisk walking is just as refreshing ______ jogging for busy students.",
             "opts": [
               "as",
-              "than",
-              "to"
+              "to",
+              "than"
             ],
             "ans": "as",
             "category": "structure",
@@ -451,9 +451,9 @@
             "id": "q2",
             "prompt": "2. Regular exercise in moderation ______ stamina and helps students sleep deeply.",
             "opts": [
-              "builds",
+              "building",
               "build",
-              "building"
+              "builds"
             ],
             "ans": "builds",
             "category": "tense",
@@ -463,8 +463,8 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to weigh two contrasting exercise routines:",
             "opts": [
-              "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
               "Morning walks fit tight schedules, because evening sports strengthen teamwork.",
+              "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
               "Morning walks fit tight schedules, so evening sports strengthen teamwork."
             ],
             "ans": "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
@@ -476,8 +476,8 @@
             "prompt": "4. Which sentence expresses a preference with the correct preposition?",
             "opts": [
               "I prefer cycling than running after homework.",
-              "I prefer cycling to running after homework.",
-              "I prefer cycling from running after homework."
+              "I prefer cycling from running after homework.",
+              "I prefer cycling to running after homework."
             ],
             "ans": "I prefer cycling to running after homework.",
             "category": "error_spot",
@@ -487,9 +487,9 @@
             "id": "q5",
             "prompt": "5. Which sentence forms the superlative accurately?",
             "opts": [
-              "He is tallest boy in our sports club.",
               "He is the tallest boy in our sports club.",
-              "He is most tallest boy in our sports club."
+              "He is most tallest boy in our sports club.",
+              "He is tallest boy in our sports club."
             ],
             "ans": "He is the tallest boy in our sports club.",
             "category": "error_spot",
@@ -655,9 +655,9 @@
             "id": "q1",
             "prompt": "1. Our sports coach advised everyone to cut down ______ sugary drinks during summer.",
             "opts": [
-              "on",
               "at",
-              "from"
+              "from",
+              "on"
             ],
             "ans": "on",
             "category": "structure",
@@ -667,9 +667,9 @@
             "id": "q2",
             "prompt": "2. Last Tuesday our committee ______ four healthy snack samples at the canteen pavilion.",
             "opts": [
-              "tasted",
               "taste",
-              "tasting"
+              "tasting",
+              "tasted"
             ],
             "ans": "tasted",
             "category": "tense",
@@ -679,9 +679,9 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to conclude a canteen menu recommendation:",
             "opts": [
+              "Whereas, fruit cups and chickpea bowls are our top two choices.",
               "Therefore, fruit cups and chickpea bowls are our top two choices.",
-              "Although, fruit cups and chickpea bowls are our top two choices.",
-              "Whereas, fruit cups and chickpea bowls are our top two choices."
+              "Although, fruit cups and chickpea bowls are our top two choices."
             ],
             "ans": "Therefore, fruit cups and chickpea bowls are our top two choices.",
             "category": "connector",
@@ -691,9 +691,9 @@
             "id": "q4",
             "prompt": "4. Which sentence compares snack prices accurately?",
             "opts": [
-              "Fresh fruit chaat is more cheaper than imported pastries.",
               "Fresh fruit chaat is cheaper than imported pastries.",
-              "Fresh fruit chaat is most cheaper than imported pastries."
+              "Fresh fruit chaat is most cheaper than imported pastries.",
+              "Fresh fruit chaat is more cheaper than imported pastries."
             ],
             "ans": "Fresh fruit chaat is cheaper than imported pastries.",
             "category": "error_spot",
@@ -871,9 +871,9 @@
             "id": "q1",
             "prompt": "1. Drinking water steadily leads to ______ stress and sharper classroom focus.",
             "opts": [
-              "less",
               "fewer",
-              "many"
+              "many",
+              "less"
             ],
             "ans": "less",
             "category": "structure",
@@ -884,8 +884,8 @@
             "prompt": "2. Well-rested learners ______ new vocabulary faster than exhausted classmates.",
             "opts": [
               "remember",
-              "remembers",
-              "remembering"
+              "remembering",
+              "remembers"
             ],
             "ans": "remember",
             "category": "tense",
@@ -895,8 +895,8 @@
             "id": "q3",
             "prompt": "3. Choose the best connector to highlight the contrast in a comparison paragraph:",
             "opts": [
-              "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
               "Late cramming leaves eyes tired, because sleeping by ten refreshes memory.",
+              "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
               "Late cramming leaves eyes tired, so sleeping by ten refreshes memory."
             ],
             "ans": "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
@@ -919,9 +919,9 @@
             "id": "q5",
             "prompt": "5. Which sentence forms the comparative of \"easy\" cleanly?",
             "opts": [
+              "Sleeping early makes morning math revision most easy.",
               "Sleeping early makes morning math revision more easy.",
-              "Sleeping early makes morning math revision easier.",
-              "Sleeping early makes morning math revision most easy."
+              "Sleeping early makes morning math revision easier."
             ],
             "ans": "Sleeping early makes morning math revision easier.",
             "category": "error_spot",
@@ -1087,8 +1087,8 @@
             "id": "q1",
             "prompt": "1. Which sentence correctly combines \"prefer\" and \"avoid\"?",
             "opts": [
-              "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
               "I prefer fresh fruit than chips, and I avoid to eat fried food daily.",
+              "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
               "I prefer fresh fruit to chips, and I avoid to eat fried food daily."
             ],
             "ans": "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
@@ -1099,9 +1099,9 @@
             "id": "q2",
             "prompt": "2. Good hydration ______ students stay alert during hot May afternoons in Multan.",
             "opts": [
+              "helping",
               "helps",
-              "help",
-              "helping"
+              "help"
             ],
             "ans": "helps",
             "category": "tense",
@@ -1111,9 +1111,9 @@
             "id": "q3",
             "prompt": "3. Choose the cleanest comparison between two countable groups:",
             "opts": [
-              "Fewer students felt tired after switching to a balanced breakfast.",
+              "Little students felt tired after switching to a balanced breakfast.",
               "Less students felt tired after switching to a balanced breakfast.",
-              "Little students felt tired after switching to a balanced breakfast."
+              "Fewer students felt tired after switching to a balanced breakfast."
             ],
             "ans": "Fewer students felt tired after switching to a balanced breakfast.",
             "category": "connector",
@@ -1124,8 +1124,8 @@
             "prompt": "4. Which sentence forms the superlative accurately?",
             "opts": [
               "Drinking water regularly is the most easiest healthy habit.",
-              "Drinking water regularly is the easiest healthy habit.",
-              "Drinking water regularly is easiest healthy habit."
+              "Drinking water regularly is easiest healthy habit.",
+              "Drinking water regularly is the easiest healthy habit."
             ],
             "ans": "Drinking water regularly is the easiest healthy habit.",
             "category": "error_spot",
@@ -1135,8 +1135,8 @@
             "id": "q5",
             "prompt": "5. Which opening comparison uses the right preposition after \"Compared\"?",
             "opts": [
-              "Compared than last term, I sleep much earlier now.",
               "Compared to last term, I sleep much earlier now.",
+              "Compared than last term, I sleep much earlier now.",
               "Compared from last term, I sleep much earlier now."
             ],
             "ans": "Compared to last term, I sleep much earlier now.",
