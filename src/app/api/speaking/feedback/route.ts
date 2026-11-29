@@ -2,10 +2,9 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
   getGroqClient,
-  GROQ_MODELS,
   GROQ_TIMEOUTS_MS,
   logSanitizedGroqError,
-  withGroqResilience,
+  withGroqLlmFailover,
 } from '@/lib/groq/client';
 import { buildSpeakingFeedbackSystemPrompt } from '@/lib/groq/prompts';
 import {
@@ -307,11 +306,12 @@ export async function POST(request: Request) {
         )
         .join('\n');
 
-      const completion = await withGroqResilience(
-        (signal) =>
+      const { result: completion } = await withGroqLlmFailover(
+        '/api/speaking/feedback',
+        (model, signal) =>
           groq.chat.completions.create(
             {
-              model: GROQ_MODELS.llm,
+              model,
               temperature: 0.3,
               response_format: { type: 'json_object' },
               messages: [

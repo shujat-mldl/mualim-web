@@ -1,5 +1,94 @@
 'use client';
 
+import { LAB_SIGNOUT_EVENT } from '@/lib/events/student-events';
+import type { TtsVoice } from '@/lib/groq/schemas';
+
+const TTS_CACHE_MAX_ENTRIES = 40;
+const TTS_FETCH_TIMEOUT_MS = 4500;
+const DEFAULT_TTS_VOICE: TtsVoice = 'diana';
+const ALTERNATE_DIALOGUE_VOICE: TtsVoice = 'daniel';
+
+/**
+ * In-memory client LRU cache mapping `${voice}::${text}` -> `blob:` URL.
+ * Never persisted to localStorage/sessionStorage and strictly revoked on
+ * cache eviction or shared-lab sign-out ('mualim:signout').
+ */
+const ttsBlobCache = new Map<string, string>();
+
+let activeAudio: HTMLAudioElement | null = null;
+let activeFetchController: AbortController | null = null;
+let activePlaybackToken = 0;
+let signOutListenerAttached = false;
+
+function revokeObjectUrlSafe(url: string): void {
+  if (typeof URL === 'undefined' || typeof URL.revokeObjectURL !== 'function') {
+    return;
+  }
+  try {
+    URL.revokeObjectURL(url);
+  } catch {
+    // Ignore already-revoked object URLs.
+  }
+}
+
+function getCachedTtsUrl(cacheKey: string): string | null {
+  const existing = ttsBlobCache.get(cacheKey);
+  if (!existing) {
+    return null;
+  }
+  // Refresh LRU recency by moving key to the newest position
+  ttsBlobCache.delete(cacheKey);
+  ttsBlobCache.set(cacheKey, existing);
+  return existing;
+}
+
+function setCachedTtsUrl(cacheKey: string, blobUrl: string): void {
+  const previous = ttsBlobCache.get(cacheKey);
+  if (previous) {
+    ttsBlobCache.delete(cacheKey);
+    if (previous !== blobUrl) {
+      revokeObjectUrlSafe(previous);
+    }
+  }
+
+  ttsBlobCache.set(cacheKey, blobUrl);
+
+  while (ttsBlobCache.size > TTS_CACHE_MAX_ENTRIES) {
+    const oldestKey = ttsBlobCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    const oldestUrl = ttsBlobCache.get(oldestKey);
+    ttsBlobCache.delete(oldestKey);
+    if (oldestUrl) {
+      revokeObjectUrlSafe(oldestUrl);
+    }
+  }
+}
+
+/**
+ * Revokes all cached in-memory Orpheus TTS `blob:` URLs immediately.
+ * Called automatically on 'mualim:signout' and from SharedLabGuard so zero
+ * audio blobs linger across shared computer lab sessions.
+ */
+export function clearTtsAudioCache(): void {
+  for (const blobUrl of ttsBlobCache.values()) {
+    revokeObjectUrlSafe(blobUrl);
+  }
+  ttsBlobCache.clear();
+}
+
+function ensureSignOutListener(): void {
+  if (signOutListenerAttached || typeof window === 'undefined') {
+    return;
+  }
+  signOutListenerAttached = true;
+  window.addEventListener(LAB_SIGNOUT_EVENT, () => {
+    stopSpeechPlayback();
+    clearTtsAudioCache();
+  });
+}
+
+ensureSignOutListener();
+
 export function isSpeechSynthesisAvailable(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -8,26 +97,68 @@ export function isSpeechSynthesisAvailable(): boolean {
   );
 }
 
-/**
- * Stops any active browser SpeechSynthesis playback safely.
- */
-export function stopSpeechPlayback(): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    return;
-  }
+function isHtmlAudioPlaybackAvailable(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof Audio !== 'undefined' &&
+    typeof fetch === 'function' &&
+    typeof URL !== 'undefined' &&
+    typeof URL.createObjectURL === 'function'
+  );
+}
 
-  try {
-    window.speechSynthesis.cancel();
-  } catch {
-    // Ignore synthesis cancellation errors.
-  }
+function clampPlaybackRate(rate: number): number {
+  if (!Number.isFinite(rate)) return 1.0;
+  return Math.min(2.0, Math.max(0.5, rate));
 }
 
 /**
- * Plays an English word or sentence via the browser Web Speech API
- * (speechSynthesis) with graceful fallback when unsupported in lab browsers.
+ * Stops any active HTML5 Audio (Orpheus TTS), aborts any in-flight TTS fetch,
+ * and cancels browser SpeechSynthesis playback safely.
  */
-export function speakEnglishText(text: string, rate = 0.95): boolean {
+export function stopSpeechPlayback(): void {
+  activePlaybackToken += 1;
+
+  if (activeFetchController) {
+    try {
+      activeFetchController.abort();
+    } catch {
+      // Ignore abort errors.
+    }
+    activeFetchController = null;
+  }
+
+  if (activeAudio) {
+    const audio = activeAudio;
+    activeAudio = null;
+    audio.onended = null;
+    audio.onerror = null;
+    try {
+      audio.pause();
+      audio.currentTime = 0;
+    } catch {
+      // Ignore audio pause/reset errors.
+    }
+  }
+
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore synthesis cancellation errors.
+    }
+  }
+}
+
+function speakWithBrowserSynthesis(
+  text: string,
+  rate: number,
+  options?: {
+    pitch?: number;
+    onEnd?: () => void;
+    onError?: () => void;
+  }
+): boolean {
   if (!isSpeechSynthesisAvailable()) {
     return false;
   }
@@ -36,12 +167,214 @@ export function speakEnglishText(text: string, rate = 0.95): boolean {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-GB';
-    utterance.rate = rate;
+    utterance.rate = clampPlaybackRate(rate);
+    if (options?.pitch !== undefined) {
+      utterance.pitch = options.pitch;
+    }
+    if (options?.onEnd) {
+      utterance.onend = options.onEnd;
+    }
+    if (options?.onError) {
+      utterance.onerror = (event) => {
+        const errCode = 'error' in event ? String(event.error) : '';
+        if (errCode === 'canceled' || errCode === 'interrupted') {
+          return;
+        }
+        options.onError?.();
+      };
+    }
     window.speechSynthesis.speak(utterance);
     return true;
   } catch {
     return false;
   }
+}
+
+async function fetchOrpheusAudioUrl(
+  text: string,
+  voice: TtsVoice,
+  token: number
+): Promise<string | null> {
+  if (!isHtmlAudioPlaybackAvailable()) {
+    return null;
+  }
+
+  const trimmed = text.trim();
+  if (!trimmed || trimmed.length > 500) {
+    return null;
+  }
+
+  const cacheKey = `${voice}::${trimmed}`;
+  const cached = getCachedTtsUrl(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
+  const controller = new AbortController();
+  activeFetchController = controller;
+  const timeoutId = window.setTimeout(
+    () => controller.abort(),
+    TTS_FETCH_TIMEOUT_MS
+  );
+
+  try {
+    const response = await fetch('/api/speech/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: trimmed, voice }),
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      return null;
+    }
+
+    const blob = await response.blob();
+    if (blob.size === 0 || token !== activePlaybackToken) {
+      return null;
+    }
+
+    const blobUrl = URL.createObjectURL(blob);
+    setCachedTtsUrl(cacheKey, blobUrl);
+    return blobUrl;
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timeoutId);
+    if (activeFetchController === controller) {
+      activeFetchController = null;
+    }
+  }
+}
+
+function playBlobUrlWithHtmlAudio(
+  blobUrl: string,
+  rate: number,
+  token: number,
+  callbacks?: {
+    onEnded?: () => void;
+    onPlaybackError?: () => void;
+  }
+): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (typeof Audio === 'undefined' || token !== activePlaybackToken) {
+      resolve(false);
+      return;
+    }
+
+    const audio = new Audio(blobUrl);
+    const clampedRate = clampPlaybackRate(rate);
+    audio.playbackRate = clampedRate;
+    activeAudio = audio;
+
+    let settled = false;
+    const settle = (started: boolean) => {
+      if (settled) return;
+      settled = true;
+      resolve(started);
+    };
+
+    audio.onended = () => {
+      if (activeAudio === audio) {
+        activeAudio = null;
+      }
+      if (token === activePlaybackToken) {
+        callbacks?.onEnded?.();
+      }
+    };
+
+    audio.onerror = () => {
+      if (activeAudio === audio) {
+        activeAudio = null;
+      }
+      if (!settled) {
+        settle(false);
+      } else if (token === activePlaybackToken) {
+        callbacks?.onPlaybackError?.();
+      }
+    };
+
+    audio
+      .play()
+      .then(() => {
+        if (token !== activePlaybackToken) {
+          audio.onended = null;
+          audio.onerror = null;
+          try {
+            audio.pause();
+          } catch {
+            // Ignore pause errors.
+          }
+          if (activeAudio === audio) {
+            activeAudio = null;
+          }
+          settle(false);
+          return;
+        }
+        audio.playbackRate = clampedRate;
+        settle(true);
+      })
+      .catch(() => {
+        if (activeAudio === audio) {
+          activeAudio = null;
+        }
+        settle(false);
+      });
+  });
+}
+
+/**
+ * Plays an English word, sentence, or coach prompt via Groq Orpheus TTS
+ * (/api/speech/tts) with an in-memory LRU audio cache and instant fallback
+ * to browser Web Speech API (speechSynthesis) when offline or unavailable.
+ */
+export function speakEnglishText(
+  text: string,
+  rate = 1.0,
+  voice: TtsVoice = DEFAULT_TTS_VOICE
+): boolean {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+
+  const trimmed = text.trim();
+  if (!trimmed) {
+    return false;
+  }
+
+  const canUseHtmlAudio = isHtmlAudioPlaybackAvailable();
+  const canUseSynthesis = isSpeechSynthesisAvailable();
+  if (!canUseHtmlAudio && !canUseSynthesis) {
+    return false;
+  }
+
+  ensureSignOutListener();
+  stopSpeechPlayback();
+  const token = activePlaybackToken;
+
+  if (!canUseHtmlAudio || trimmed.length > 500) {
+    return speakWithBrowserSynthesis(trimmed, rate);
+  }
+
+  void (async () => {
+    const blobUrl = await fetchOrpheusAudioUrl(trimmed, voice, token);
+    if (token !== activePlaybackToken) {
+      return;
+    }
+
+    if (blobUrl) {
+      const started = await playBlobUrlWithHtmlAudio(blobUrl, rate, token);
+      if (started || token !== activePlaybackToken) {
+        return;
+      }
+    }
+
+    if (token === activePlaybackToken) {
+      speakWithBrowserSynthesis(trimmed, rate);
+    }
+  })();
+
+  return true;
 }
 
 export interface DialogueSequenceController {
@@ -57,21 +390,34 @@ export interface DialogueSequenceOptions {
 }
 
 /**
- * Plays a sequence of English dialogue lines one by one with a brief pause
- * between speakers and deterministic cancellation support.
+ * Plays a sequence of English dialogue lines one by one using Groq Orpheus TTS
+ * (alternating natural voices across speakers with LRU caching) and seamless
+ * per-line browser SpeechSynthesis fallback, with deterministic cancellation.
  */
 export function playDialogueSequence(
   lines: readonly string[],
   options: DialogueSequenceOptions = {}
 ): DialogueSequenceController | null {
-  if (!isSpeechSynthesisAvailable() || lines.length === 0) {
+  if (typeof window === 'undefined' || lines.length === 0) {
     return null;
   }
 
+  const canUseHtmlAudio = isHtmlAudioPlaybackAvailable();
+  const canUseSynthesis = isSpeechSynthesisAvailable();
+  if (!canUseHtmlAudio && !canUseSynthesis) {
+    return null;
+  }
+
+  ensureSignOutListener();
+  stopSpeechPlayback();
+
+  const seqToken = activePlaybackToken;
   const rate = options.rate ?? 0.93;
   const pauseMs = options.pauseMs ?? 280;
   let cancelled = false;
   let nextTimer: number | null = null;
+
+  const isActive = () => !cancelled && seqToken === activePlaybackToken;
 
   const clearPendingTimer = () => {
     if (nextTimer !== null) {
@@ -80,54 +426,79 @@ export function playDialogueSequence(
     }
   };
 
-  const speakAt = (index: number) => {
-    if (cancelled) return;
+  const failSequence = () => {
+    if (!isActive()) return;
+    cancelled = true;
+    clearPendingTimer();
+    options.onError?.();
+  };
+
+  const speakAt = async (index: number) => {
+    if (!isActive()) return;
+
     const line = lines[index];
     if (line === undefined) {
       options.onComplete?.();
       return;
     }
 
-    try {
-      options.onLineStart?.(index);
-      const utterance = new SpeechSynthesisUtterance(line);
-      utterance.lang = 'en-GB';
-      utterance.rate = rate;
-      utterance.pitch = index % 2 === 0 ? 1.0 : 1.06;
+    const advanceToNext = () => {
+      if (!isActive()) return;
+      if (index + 1 >= lines.length) {
+        options.onComplete?.();
+        return;
+      }
+      nextTimer = window.setTimeout(() => {
+        nextTimer = null;
+        void speakAt(index + 1);
+      }, pauseMs);
+    };
 
-      utterance.onend = () => {
-        if (cancelled) return;
-        if (index + 1 >= lines.length) {
-          options.onComplete?.();
+    options.onLineStart?.(index);
+
+    const trimmed = line.trim();
+    if (!trimmed) {
+      advanceToNext();
+      return;
+    }
+
+    const voice: TtsVoice =
+      index % 2 === 0 ? DEFAULT_TTS_VOICE : ALTERNATE_DIALOGUE_VOICE;
+
+    if (canUseHtmlAudio && trimmed.length <= 500) {
+      const blobUrl = await fetchOrpheusAudioUrl(trimmed, voice, seqToken);
+      if (!isActive()) return;
+
+      if (blobUrl) {
+        const started = await playBlobUrlWithHtmlAudio(
+          blobUrl,
+          rate,
+          seqToken,
+          {
+            onEnded: advanceToNext,
+            onPlaybackError: failSequence,
+          }
+        );
+        if (started || !isActive()) {
           return;
         }
-        nextTimer = window.setTimeout(() => {
-          nextTimer = null;
-          speakAt(index + 1);
-        }, pauseMs);
-      };
+      }
+    }
 
-      utterance.onerror = (event) => {
-        if (cancelled) return;
-        const errCode = 'error' in event ? String(event.error) : '';
-        if (errCode === 'canceled' || errCode === 'interrupted') {
-          return;
-        }
-        cancelled = true;
-        clearPendingTimer();
-        options.onError?.();
-      };
+    if (!isActive()) return;
 
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      cancelled = true;
-      clearPendingTimer();
-      options.onError?.();
+    const fallbackStarted = speakWithBrowserSynthesis(trimmed, rate, {
+      pitch: index % 2 === 0 ? 1.0 : 1.06,
+      onEnd: advanceToNext,
+      onError: failSequence,
+    });
+
+    if (!fallbackStarted) {
+      failSequence();
     }
   };
 
-  stopSpeechPlayback();
-  speakAt(0);
+  void speakAt(0);
 
   return {
     stop() {

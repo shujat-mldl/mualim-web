@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Loader2, Sparkles, Volume2 } from 'lucide-react';
+import { Loader2, Play, Sparkles, Square, Volume2 } from 'lucide-react';
 import type { StudioMachineState } from '@/lib/speaking/helpers';
 
 export interface StudioTranscriptMessage {
@@ -11,6 +11,7 @@ export interface StudioTranscriptMessage {
   inlineTip?: string | null;
   durationSec?: number;
   xpAwarded?: number;
+  audioUrl?: string;
 }
 
 interface TranscriptFeedProps {
@@ -18,7 +19,9 @@ interface TranscriptFeedProps {
   studentFirstName: string;
   studioState: StudioMachineState;
   speechNotice: string | null;
+  playingStudentMessageId: string | null;
   onReplayCoach: (text: string) => void;
+  onTogglePlayStudentAudio: (messageId: string, audioUrl: string) => void;
 }
 
 export function TranscriptFeed({
@@ -26,7 +29,9 @@ export function TranscriptFeed({
   studentFirstName,
   studioState,
   speechNotice,
+  playingStudentMessageId,
   onReplayCoach,
+  onTogglePlayStudentAudio,
 }: TranscriptFeedProps) {
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
@@ -83,6 +88,35 @@ export function TranscriptFeed({
                   <Sparkles size={11} aria-hidden="true" />
                   <span>+{msg.xpAwarded} XP</span>
                 </span>
+              ) : null}
+
+              {msg.speaker === 'student' && msg.audioUrl ? (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  style={{ padding: '2px 7px', fontSize: '11.5px' }}
+                  aria-label={
+                    playingStudentMessageId === msg.id
+                      ? 'Stop playing your recorded voice'
+                      : 'Play your recorded voice'
+                  }
+                  aria-pressed={playingStudentMessageId === msg.id}
+                  onClick={() =>
+                    onTogglePlayStudentAudio(msg.id, msg.audioUrl!)
+                  }
+                >
+                  {playingStudentMessageId === msg.id ? (
+                    <>
+                      <Square size={12} aria-hidden="true" />
+                      <span>Stop</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play size={12} aria-hidden="true" />
+                      <span>Play My Voice</span>
+                    </>
+                  )}
+                </button>
               ) : null}
 
               {msg.speaker === 'ai' ? (

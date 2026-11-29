@@ -7,9 +7,9 @@ import {
 } from '@/lib/curriculum/progress-logic';
 import {
   getGroqClient,
-  GROQ_MODELS,
   GROQ_TIMEOUTS_MS,
-  withGroqResilience,
+  logSanitizedGroqError,
+  withGroqLlmFailover,
 } from '@/lib/groq/client';
 import { buildWritingEvaluateSystemPrompt } from '@/lib/groq/prompts';
 import {
@@ -177,11 +177,12 @@ export async function POST(request: Request) {
         targetKeywords
       );
 
-      const completion = await withGroqResilience(
-        (signal) =>
+      const { result: completion } = await withGroqLlmFailover(
+        '/api/writing/evaluate',
+        (model, signal) =>
           groq.chat.completions.create(
             {
-              model: GROQ_MODELS.llm,
+              model,
               temperature: 0.3,
               response_format: { type: 'json_object' },
               messages: [
@@ -214,7 +215,8 @@ export async function POST(request: Request) {
           targetRange: getWordCountStatus(wordCount),
         };
       }
-    } catch {
+    } catch (error) {
+      logSanitizedGroqError('/api/writing/evaluate', error);
       return NextResponse.json(
         {
           error:

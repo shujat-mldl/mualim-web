@@ -5,11 +5,15 @@ let groqSingleton: Groq | null = null;
 export const GROQ_MODELS = {
   whisper: 'whisper-large-v3-turbo',
   llm: process.env.GROQ_LLM_MODEL?.trim() || 'openai/gpt-oss-120b',
+  llmFallback:
+    process.env.GROQ_LLM_FALLBACK_MODEL?.trim() || 'openai/gpt-oss-20b',
+  tts: process.env.GROQ_TTS_MODEL?.trim() || 'canopylabs/orpheus-v1-english',
 } as const;
 
 export const GROQ_TIMEOUTS_MS = {
   whisper: 12_000,
   llm: 15_000,
+  tts: 10_000,
 } as const;
 
 /**
@@ -33,18 +37,34 @@ export function getGroqClient(): Groq {
   return groqSingleton;
 }
 
-function isRetryableGroqError(error: unknown): boolean {
+function getGroqErrorStatus(error: unknown): number | undefined {
+  if (!error || typeof error !== 'object') return undefined;
+  return 'status' in error && typeof error.status === 'number'
+    ? error.status
+    : undefined;
+}
+
+function isGroqTimeoutError(error: unknown): boolean {
   if (!error || typeof error !== 'object') return false;
-  const status =
-    'status' in error && typeof error.status === 'number'
-      ? error.status
-      : undefined;
-  if (status === 429 || (status !== undefined && status >= 500)) {
-    return true;
-  }
   const name =
     'name' in error && typeof error.name === 'string' ? error.name : '';
   return name === 'AbortError' || name === 'APIConnectionTimeoutError';
+}
+
+function isRetryableGroqError(error: unknown): boolean {
+  const status = getGroqErrorStatus(error);
+  if (status === 429 || (status !== undefined && status >= 500)) {
+    return true;
+  }
+  return isGroqTimeoutError(error);
+}
+
+function isFailoverEligibleGroqLlmError(error: unknown): boolean {
+  const status = getGroqErrorStatus(error);
+  if (status === 429 || status === 503) {
+    return true;
+  }
+  return isGroqTimeoutError(error);
 }
 
 /**
@@ -79,6 +99,54 @@ export async function withGroqResilience<T>(
   }
 
   throw lastError;
+}
+
+/**
+ * Executes a Groq LLM operation on the primary model (`openai/gpt-oss-120b`)
+ * with automatic failover to the faster fallback model (`openai/gpt-oss-20b`)
+ * when quota/rate limits (429), service unavailability (503), or timeouts occur.
+ * Client validation/auth errors (400/401/422) fail fast without failover.
+ */
+export async function withGroqLlmFailover<T>(
+  route: string,
+  operation: (model: string, signal: AbortSignal) => Promise<T>,
+  timeoutMs: number = GROQ_TIMEOUTS_MS.llm
+): Promise<{ result: T; modelUsed: string; usedFallback: boolean }> {
+  const primaryModel = GROQ_MODELS.llm;
+  const fallbackModel = GROQ_MODELS.llmFallback;
+
+  try {
+    const result = await withGroqResilience(
+      (signal) => operation(primaryModel, signal),
+      timeoutMs
+    );
+    return { result, modelUsed: primaryModel, usedFallback: false };
+  } catch (error) {
+    if (
+      !isFailoverEligibleGroqLlmError(error) ||
+      fallbackModel === primaryModel
+    ) {
+      throw error;
+    }
+
+    const status = getGroqErrorStatus(error) ?? 'timeout';
+    console.warn('[groq-llm-failover]', {
+      route,
+      primaryModel,
+      fallbackModel,
+      status,
+    });
+
+    const fallbackResult = await withGroqResilience(
+      (signal) => operation(fallbackModel, signal),
+      timeoutMs
+    );
+    return {
+      result: fallbackResult,
+      modelUsed: fallbackModel,
+      usedFallback: true,
+    };
+  }
 }
 
 /**

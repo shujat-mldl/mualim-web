@@ -74,8 +74,34 @@ export async function authenticateSpeakingApi(): Promise<SpeakingApiAuthResult> 
 }
 
 /**
+ * Atomically records a student's daily learning activity in Asia/Karachi (PKT)
+ * time via the service-role-only RPC. Degrades gracefully if migration 0005
+ * has not yet been applied in an environment.
+ */
+export async function recordDailyStreak(
+  userId: string
+): Promise<number | undefined> {
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return undefined;
+  }
+
+  try {
+    const serviceClient = createSupabaseServiceRoleClient();
+    const { data, error } = await serviceClient.rpc('record_daily_streak', {
+      p_user_id: userId,
+    });
+    if (error) {
+      return undefined;
+    }
+    return typeof data === 'number' ? data : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * Invokes the service-role-only atomic XP RPC after verifying session/card
- * ownership on the server.
+ * ownership on the server, and records the student's PKT daily streak.
  */
 export async function awardSpeakingXp(
   userId: string,
@@ -92,6 +118,8 @@ export async function awardSpeakingXp(
     p_amount: Math.min(100, Math.max(1, amount)),
     p_reason: reason.slice(0, 120),
   });
+
+  await recordDailyStreak(userId);
 
   if (error) {
     return { awarded: false };
