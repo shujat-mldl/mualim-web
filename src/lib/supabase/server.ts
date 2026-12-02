@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type User } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
+import { cache } from 'react';
 import type { Database } from '@/types/database';
 
 export function isSupabaseServerConfigured(): boolean {
@@ -39,6 +40,24 @@ export async function createSupabaseServerClient() {
     },
   });
 }
+
+/**
+ * Request-level deduplicated authentication check via React.cache().
+ * Ensures Supabase Auth (`getUser()`) executes at most once per server render
+ * even when layouts, pages, and parallel loaders all request the current user.
+ */
+export const getAuthenticatedUser = cache(async (): Promise<User | null> => {
+  if (!isSupabaseServerConfigured()) {
+    return null;
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  return user;
+});
 
 /**
  * Server-only Supabase client with Service Role privileges.

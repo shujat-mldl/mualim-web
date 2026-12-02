@@ -10,7 +10,7 @@ import { getLessonStatus } from '@/lib/curriculum/progress-logic';
 import { updateUrduSupportAction } from '@/lib/progress/actions';
 import { speakEnglishText } from '@/lib/speech/tts';
 import type {
-  CurriculumUnit,
+  CurriculumUnitMetadata,
   LessonProgressRecord,
   ProficiencyStage,
   UnitUnlockStatus,
@@ -25,7 +25,7 @@ export interface UnitStripItem {
 }
 
 interface UnitOverviewClientProps {
-  unit: CurriculumUnit;
+  unit: CurriculumUnitMetadata;
   allUnits: UnitStripItem[];
   progressByLessonId: Record<string, LessonProgressRecord>;
   unitProgressPct: number;

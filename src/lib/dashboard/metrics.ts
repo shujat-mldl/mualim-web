@@ -6,8 +6,10 @@ import {
 import { getTodayDatePkt } from '../progress/streak.ts';
 import type {
   CompetencyMetric,
-  CurriculumUnit,
+  CurriculumLessonMetadata,
+  CurriculumUnitMetadata,
   DashboardAssignment,
+  LessonContent,
   LessonProgressRecord,
   ProficiencyStage,
   RecommendedLessonSummary,
@@ -18,6 +20,15 @@ import type {
 } from '../../types/domain.ts';
 
 const MS_PER_DAY = 86_400_000;
+const DEFAULT_LESSON_GRAMMAR_QUESTION_COUNT = 5;
+
+export type CompetencyLessonInput = CurriculumLessonMetadata & {
+  content?: Pick<LessonContent, 'grammarQs'>;
+};
+
+export type CompetencyUnitInput = Omit<CurriculumUnitMetadata, 'lessons'> & {
+  lessons: readonly CompetencyLessonInput[];
+};
 
 export const WEEK_DAYS: readonly WeeklySpeakingPoint['day'][] = [
   'Mon',
@@ -161,7 +172,7 @@ export function computePktWeeklySpeaking(
 }
 
 export interface ComputeCompetenciesInput {
-  units: readonly CurriculumUnit[];
+  units: readonly CompetencyUnitInput[];
   unitStatuses: Readonly<Record<string, UnitUnlockStatus>>;
   progressByLessonId: Readonly<
     Record<string, LessonProgressRecord | undefined>
@@ -220,15 +231,17 @@ export function computeCompetencies(
   }
 
   // 2. Writing & Grammar
-  // Real grammar accuracy percentage using each lesson's actual grammarQs.length,
+  // Real grammar accuracy percentage using each lesson's actual grammarQs.length
+  // (or metadata question count when lightweight metadata units are passed),
   // blended with evaluated writing submissions (lesson + extra practice).
   const grammarQuestionCountByLessonId = new Map<string, number>();
   for (const unit of units) {
     for (const lesson of unit.lessons) {
-      grammarQuestionCountByLessonId.set(
-        lesson.id,
-        lesson.content.grammarQs.length
-      );
+      const questionCount =
+        lesson.content?.grammarQs.length ??
+        lesson.grammarQuestionCount ??
+        DEFAULT_LESSON_GRAMMAR_QUESTION_COUNT;
+      grammarQuestionCountByLessonId.set(lesson.id, questionCount);
     }
   }
 
@@ -330,7 +343,7 @@ export function computeCompetencies(
 }
 
 export function buildDynamicStages(
-  units: readonly CurriculumUnit[],
+  units: readonly CurriculumUnitMetadata[],
   unitStatuses: Readonly<Record<string, UnitUnlockStatus>>
 ): StageStepItem[] {
   const stageOrder: ProficiencyStage[] = [
@@ -392,7 +405,7 @@ export function buildDynamicStages(
 }
 
 export function pickRecommendedLesson(
-  units: readonly CurriculumUnit[],
+  units: readonly CurriculumUnitMetadata[],
   progressByLessonId: Readonly<
     Record<string, LessonProgressRecord | undefined>
   >,
@@ -443,7 +456,7 @@ export function pickRecommendedLesson(
  * zero fake due dates or hardcoded unit titles.
  */
 export function buildDynamicAssignments(
-  activeUnit: CurriculumUnit | undefined
+  activeUnit: CurriculumUnitMetadata | undefined
 ): DashboardAssignment[] {
   if (!activeUnit) {
     return [];

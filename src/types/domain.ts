@@ -133,7 +133,7 @@ export interface LessonContent {
   writingChecklist?: string[];
 }
 
-export interface CurriculumLesson {
+export interface CurriculumLessonMetadata {
   id: string;
   unitId: string;
   orderIndex: number;
@@ -141,10 +141,14 @@ export interface CurriculumLesson {
   lessonType: 'standard' | 'roleplay' | 'checkpoint';
   totalMin: number;
   speakingMin: number;
+  grammarQuestionCount?: number;
+}
+
+export interface CurriculumLesson extends CurriculumLessonMetadata {
   content: LessonContent;
 }
 
-export interface CurriculumUnit {
+export interface CurriculumUnitMetadata {
   id: string;
   orderIndex: number;
   stage: ProficiencyStage;
@@ -156,6 +160,11 @@ export interface CurriculumUnit {
   objectives: string[];
   vocab: VocabItem[];
   requiresCheckpoint: boolean;
+  lessons: CurriculumLessonMetadata[];
+}
+
+export interface CurriculumUnit
+  extends Omit<CurriculumUnitMetadata, 'lessons'> {
   lessons: CurriculumLesson[];
 }
 

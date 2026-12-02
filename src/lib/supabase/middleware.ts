@@ -48,6 +48,12 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
+  // Self-authenticating API routes verify sessions directly (authenticateSpeakingApi,
+  // verify-school, register, evaluate, health), so skip redundant Auth RTT here.
+  if (pathname.startsWith('/api/')) {
+    return NextResponse.next({ request });
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(url, anonKey, {

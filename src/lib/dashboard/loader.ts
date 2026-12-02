@@ -1,10 +1,11 @@
+import { cache } from 'react';
 import {
   deriveStudentStage,
   deriveUnitStatuses,
   getOverallPathProgressPct,
   getUnitProgressPct,
 } from '@/lib/curriculum/progress-logic';
-import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
+import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
 import {
   buildDynamicAssignments,
   buildDynamicStages,
@@ -21,12 +22,13 @@ import {
 import { getTodayDatePkt } from '@/lib/progress/streak';
 import {
   createSupabaseServerClient,
+  getAuthenticatedUser,
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
 import {
   getInitials,
   type CompetencyMetric,
-  type CurriculumUnit,
+  type CurriculumUnitMetadata,
   type DashboardViewModel,
   type LessonProgressRecord,
   type ProficiencyStage,
@@ -71,8 +73,8 @@ function buildDevPreviewProfile(
 
 interface AggregatedStudentContext {
   student: StudentShellProfile;
-  units: CurriculumUnit[];
-  activeUnit: CurriculumUnit | undefined;
+  units: CurriculumUnitMetadata[];
+  activeUnit: CurriculumUnitMetadata | undefined;
   progressByLessonId: Record<string, LessonProgressRecord>;
   unitStatuses: Record<string, UnitUnlockStatus>;
   vocabProgress: VocabProgressItem[];
@@ -83,68 +85,79 @@ interface AggregatedStudentContext {
   latestFeedbackSessionId: string;
 }
 
-async function loadAggregatedStudentContext(): Promise<AggregatedStudentContext> {
-  const [units, progressByLessonId, vocabProgress] = await Promise.all([
-    getAllUnitsWithLessons(),
-    getStudentLessonProgressMap(),
-    getStudentVocabProgress(),
-  ]);
+const loadAggregatedStudentContext = cache(
+  async (): Promise<AggregatedStudentContext> => {
+    if (!isSupabaseServerConfigured()) {
+      if (process.env.NODE_ENV === 'production') {
+        throw new Error('Supabase configuration is required in production.');
+      }
 
-  const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
-  const derivedStage = deriveStudentStage(units, unitStatuses);
-  const activeUnit =
-    units.find((u) => unitStatuses[u.id] === 'active') ?? units[0];
-  const activeUnitId = activeUnit?.id ?? 'u1';
+      const [units, progressByLessonId, vocabProgress] = await Promise.all([
+        getAllUnitsMetadata(),
+        getStudentLessonProgressMap(),
+        getStudentVocabProgress(),
+      ]);
 
-  if (!isSupabaseServerConfigured()) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('Supabase configuration is required in production.');
+      const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
+      const derivedStage = deriveStudentStage(units, unitStatuses);
+      const activeUnit =
+        units.find((u) => unitStatuses[u.id] === 'active') ?? units[0];
+      const activeUnitId = activeUnit?.id ?? 'u1';
+
+      const previewStudent = buildDevPreviewProfile(activeUnitId, derivedStage);
+      const weekly = computePktWeeklySpeaking([]);
+      const competencies = computeCompetencies({
+        units,
+        unitStatuses,
+        progressByLessonId,
+        vocabProgress,
+        completedSpeakingScores: [],
+        totalVerifiedSpeakingSec: 0,
+        verifiedSpeakingTurnsCount: 0,
+        evaluatedWritingCount: 0,
+      });
+      const retries = buildRetriesSummary([], null);
+
+      return {
+        student: previewStudent,
+        units,
+        activeUnit,
+        progressByLessonId,
+        unitStatuses,
+        vocabProgress,
+        weeklySpeaking: weekly.weeklySpeaking,
+        competencies,
+        pendingRetriesCount: retries.pendingRetriesCount,
+        retriesSummary: retries.retriesSummary,
+        latestFeedbackSessionId: retries.targetSessionId,
+      };
     }
 
-    const previewStudent = buildDevPreviewProfile(activeUnitId, derivedStage);
-    const weekly = computePktWeeklySpeaking([]);
-    const competencies = computeCompetencies({
-      units,
-      unitStatuses,
+    const [units, user, supabase] = await Promise.all([
+      getAllUnitsMetadata(),
+      getAuthenticatedUser(),
+      createSupabaseServerClient(),
+    ]);
+
+    if (!user) {
+      throw new Error('Authentication required to load student workspace.');
+    }
+
+    const [
       progressByLessonId,
       vocabProgress,
-      completedSpeakingScores: [],
-      totalVerifiedSpeakingSec: 0,
-      verifiedSpeakingTurnsCount: 0,
-      evaluatedWritingCount: 0,
-    });
-    const retries = buildRetriesSummary([], null);
-
-    return {
-      student: previewStudent,
-      units,
-      activeUnit,
-      progressByLessonId,
-      unitStatuses,
-      vocabProgress,
-      weeklySpeaking: weekly.weeklySpeaking,
-      competencies,
-      pendingRetriesCount: retries.pendingRetriesCount,
-      retriesSummary: retries.retriesSummary,
-      latestFeedbackSessionId: retries.targetSessionId,
-    };
-  }
-
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    throw new Error('Authentication required to load student workspace.');
-  }
-
-  const [profileRes, sessionsRes, writingSubsRes, studentTurnsCountRes] =
-    await Promise.all([
+      profileRes,
+      sessionsRes,
+      writingSubsRes,
+      studentTurnsCountRes,
+      unretriedCardsRes,
+    ] = await Promise.all([
+      getStudentLessonProgressMap(),
+      getStudentVocabProgress(),
       supabase
         .from('profiles')
         .select(
-          'id, school_id, full_name, cohort_label, current_stage, fluency_xp, streak_days, daily_speaking_goal_min, urdu_support'
+          'id, school_id, full_name, cohort_label, current_stage, fluency_xp, streak_days, daily_speaking_goal_min, urdu_support, schools(code, name, shared_lab_timeout_sec)'
         )
         .eq('id', user.id)
         .maybeSingle(),
@@ -161,154 +174,149 @@ async function loadAggregatedStudentContext(): Promise<AggregatedStudentContext>
         .from('speaking_turns')
         .select('id', { count: 'exact', head: true })
         .eq('speaker', 'student'),
+      supabase
+        .from('coaching_cards')
+        .select('id, session_id, focus_area, title')
+        .eq('retried', false),
     ]);
 
-  const profile = profileRes.data;
-  if (!profile) {
-    throw new Error('Student profile record not found.');
-  }
-
-  const sessions = sessionsRes.data ?? [];
-  const completedSessions = sessions.filter((s) => s.status === 'completed');
-  const completedSessionIds = completedSessions.map((s) => s.id);
-  const completedSessionRank = new Map<string, number>(
-    completedSessionIds.map((id, idx) => [id, idx])
-  );
-
-  const [schoolRes, unretriedCardsRes] = await Promise.all([
-    supabase
-      .from('schools')
-      .select('code, name, shared_lab_timeout_sec')
-      .eq('id', profile.school_id)
-      .maybeSingle(),
-    completedSessionIds.length > 0
-      ? supabase
-          .from('coaching_cards')
-          .select('id, session_id, focus_area, title')
-          .in('session_id', completedSessionIds)
-          .eq('retried', false)
-      : Promise.resolve({ data: [] as Array<{
-          id: string;
-          session_id: string;
-          focus_area: string;
-          title: string;
-        }> }),
-  ]);
-
-  const school = schoolRes.data;
-  const now = new Date();
-  const weeklyMetrics = computePktWeeklySpeaking(
-    sessions.map((s) => ({
-      startedAt: s.started_at,
-      activeSpeakingSec: s.active_speaking_sec ?? 0,
-    })),
-    now
-  );
-
-  const writingSubs = writingSubsRes.data ?? [];
-  let writingTodayCount = 0;
-  let evaluatedWritingCount = 0;
-
-  for (const sub of writingSubs) {
-    const updated = new Date(sub.updated_at);
-    if (
-      !Number.isNaN(updated.getTime()) &&
-      getTodayDatePkt(updated) === weeklyMetrics.todayDatePkt
-    ) {
-      writingTodayCount += 1;
+    const profile = profileRes.data;
+    if (!profile) {
+      throw new Error('Student profile record not found.');
     }
 
-    const fb = sub.feedback_json;
-    if (
-      fb &&
-      typeof fb === 'object' &&
-      !Array.isArray(fb) &&
-      Object.keys(fb).length > 0
-    ) {
-      evaluatedWritingCount += 1;
-    }
-  }
+    const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
+    const derivedStage = deriveStudentStage(units, unitStatuses);
+    const activeUnit =
+      units.find((u) => unitStatuses[u.id] === 'active') ?? units[0];
+    const activeUnitId = activeUnit?.id ?? 'u1';
 
-  const speakingTodayMin = weeklyMetrics.todaySpeakingMin;
-  const writingTodayMin = Math.min(25, writingTodayCount * 5);
-  const listeningTodayMin =
-    speakingTodayMin > 0 ? Math.max(1, Math.round(speakingTodayMin * 0.2)) : 0;
-
-  const completedSpeakingScores = completedSessions
-    .map((s) => s.overall_score)
-    .filter((score): score is number => typeof score === 'number');
-  const totalVerifiedSpeakingSec = sessions.reduce(
-    (sum, s) => sum + Math.max(0, s.active_speaking_sec ?? 0),
-    0
-  );
-  const verifiedSpeakingTurnsCount = studentTurnsCountRes.count ?? 0;
-
-  const competencies = computeCompetencies({
-    units,
-    unitStatuses,
-    progressByLessonId,
-    vocabProgress,
-    completedSpeakingScores,
-    totalVerifiedSpeakingSec,
-    verifiedSpeakingTurnsCount,
-    evaluatedWritingCount,
-  });
-
-  const unretriedCards: UnretriedCoachingCardSummary[] = (
-    unretriedCardsRes.data ?? []
-  )
-    .map((card) => ({
-      id: card.id,
-      sessionId: card.session_id,
-      focusArea: card.focus_area,
-      title: card.title,
-    }))
-    .sort(
-      (a, b) =>
-        (completedSessionRank.get(a.sessionId) ?? Number.MAX_SAFE_INTEGER) -
-        (completedSessionRank.get(b.sessionId) ?? Number.MAX_SAFE_INTEGER)
+    const sessions = sessionsRes.data ?? [];
+    const completedSessions = sessions.filter((s) => s.status === 'completed');
+    const completedSessionIds = completedSessions.map((s) => s.id);
+    const completedSessionRank = new Map<string, number>(
+      completedSessionIds.map((id, idx) => [id, idx])
     );
 
-  const latestCompletedSessionId = completedSessions[0]?.id ?? null;
-  const retries = buildRetriesSummary(unretriedCards, latestCompletedSessionId);
+    const rawSchool = profile.schools;
+    const school = Array.isArray(rawSchool)
+      ? (rawSchool[0] ?? null)
+      : rawSchool;
+    const now = new Date();
+    const weeklyMetrics = computePktWeeklySpeaking(
+      sessions.map((s) => ({
+        startedAt: s.started_at,
+        activeSpeakingSec: s.active_speaking_sec ?? 0,
+      })),
+      now
+    );
 
-  const firstName =
-    profile.full_name.trim().split(/\s+/)[0] ?? profile.full_name;
+    const writingSubs = writingSubsRes.data ?? [];
+    let writingTodayCount = 0;
+    let evaluatedWritingCount = 0;
 
-  const student: StudentShellProfile = {
-    id: profile.id,
-    fullName: profile.full_name,
-    firstName,
-    initials: getInitials(profile.full_name),
-    cohortLabel: profile.cohort_label,
-    schoolName: school?.name ?? 'Partner School',
-    schoolCode: school?.code ?? '',
-    currentStage: derivedStage,
-    fluencyXp: profile.fluency_xp,
-    streakDays: profile.streak_days,
-    dailySpeakingGoalMin: profile.daily_speaking_goal_min,
-    speakingTodayMin,
-    writingTodayMin,
-    listeningTodayMin,
-    activeUnitId,
-    sharedLabTimeoutSec: school?.shared_lab_timeout_sec ?? 600,
-    urduSupport: profile.urdu_support,
-  };
+    for (const sub of writingSubs) {
+      const updated = new Date(sub.updated_at);
+      if (
+        !Number.isNaN(updated.getTime()) &&
+        getTodayDatePkt(updated) === weeklyMetrics.todayDatePkt
+      ) {
+        writingTodayCount += 1;
+      }
 
-  return {
-    student,
-    units,
-    activeUnit,
-    progressByLessonId,
-    unitStatuses,
-    vocabProgress,
-    weeklySpeaking: weeklyMetrics.weeklySpeaking,
-    competencies,
-    pendingRetriesCount: retries.pendingRetriesCount,
-    retriesSummary: retries.retriesSummary,
-    latestFeedbackSessionId: retries.targetSessionId,
-  };
-}
+      const fb = sub.feedback_json;
+      if (
+        fb &&
+        typeof fb === 'object' &&
+        !Array.isArray(fb) &&
+        Object.keys(fb).length > 0
+      ) {
+        evaluatedWritingCount += 1;
+      }
+    }
+
+    const speakingTodayMin = weeklyMetrics.todaySpeakingMin;
+    const writingTodayMin = Math.min(25, writingTodayCount * 5);
+    const listeningTodayMin =
+      speakingTodayMin > 0 ? Math.max(1, Math.round(speakingTodayMin * 0.2)) : 0;
+
+    const completedSpeakingScores = completedSessions
+      .map((s) => s.overall_score)
+      .filter((score): score is number => typeof score === 'number');
+    const totalVerifiedSpeakingSec = sessions.reduce(
+      (sum, s) => sum + Math.max(0, s.active_speaking_sec ?? 0),
+      0
+    );
+    const verifiedSpeakingTurnsCount = studentTurnsCountRes.count ?? 0;
+
+    const competencies = computeCompetencies({
+      units,
+      unitStatuses,
+      progressByLessonId,
+      vocabProgress,
+      completedSpeakingScores,
+      totalVerifiedSpeakingSec,
+      verifiedSpeakingTurnsCount,
+      evaluatedWritingCount,
+    });
+
+    const unretriedCards: UnretriedCoachingCardSummary[] = (
+      unretriedCardsRes.data ?? []
+    )
+      .filter((card) => completedSessionRank.has(card.session_id))
+      .map((card) => ({
+        id: card.id,
+        sessionId: card.session_id,
+        focusArea: card.focus_area,
+        title: card.title,
+      }))
+      .sort(
+        (a, b) =>
+          (completedSessionRank.get(a.sessionId) ?? Number.MAX_SAFE_INTEGER) -
+          (completedSessionRank.get(b.sessionId) ?? Number.MAX_SAFE_INTEGER)
+      );
+
+    const latestCompletedSessionId = completedSessions[0]?.id ?? null;
+    const retries = buildRetriesSummary(unretriedCards, latestCompletedSessionId);
+
+    const firstName =
+      profile.full_name.trim().split(/\s+/)[0] ?? profile.full_name;
+
+    const student: StudentShellProfile = {
+      id: profile.id,
+      fullName: profile.full_name,
+      firstName,
+      initials: getInitials(profile.full_name),
+      cohortLabel: profile.cohort_label,
+      schoolName: school?.name ?? 'Partner School',
+      schoolCode: school?.code ?? '',
+      currentStage: derivedStage,
+      fluencyXp: profile.fluency_xp,
+      streakDays: profile.streak_days,
+      dailySpeakingGoalMin: profile.daily_speaking_goal_min,
+      speakingTodayMin,
+      writingTodayMin,
+      listeningTodayMin,
+      activeUnitId,
+      sharedLabTimeoutSec: school?.shared_lab_timeout_sec ?? 600,
+      urduSupport: profile.urdu_support,
+    };
+
+    return {
+      student,
+      units,
+      activeUnit,
+      progressByLessonId,
+      unitStatuses,
+      vocabProgress,
+      weeklySpeaking: weeklyMetrics.weeklySpeaking,
+      competencies,
+      pendingRetriesCount: retries.pendingRetriesCount,
+      retriesSummary: retries.retriesSummary,
+      latestFeedbackSessionId: retries.targetSessionId,
+    };
+  }
+);
 
 export async function loadStudentShellProfile(): Promise<StudentShellProfile> {
   const context = await loadAggregatedStudentContext();

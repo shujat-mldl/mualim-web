@@ -1,6 +1,6 @@
 import { VocabularyLabClient } from '@/components/features/practice/VocabularyLabClient';
 import { deriveUnitStatuses } from '@/lib/curriculum/progress-logic';
-import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
+import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import {
   getStudentLessonProgressMap,
@@ -15,7 +15,7 @@ export default async function VocabularyPracticePage({
   const [params, units, progressByLessonId, vocabProgress, student] =
     await Promise.all([
       searchParams,
-      getAllUnitsWithLessons(),
+      getAllUnitsMetadata(),
       getStudentLessonProgressMap(),
       getStudentVocabProgress(),
       loadStudentShellProfile(),
