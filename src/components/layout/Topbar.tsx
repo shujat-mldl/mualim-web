@@ -173,11 +173,11 @@ export function Topbar({
 
         <button
           type="button"
-          className="btn btn-ghost btn-sm"
+          className="signout-pill-top"
           onClick={onSignOut}
           title="Sign out"
         >
-          <LogOut size={15} aria-hidden="true" />
+          <LogOut size={14} aria-hidden="true" />
           <span>Sign Out</span>
         </button>
       </div>

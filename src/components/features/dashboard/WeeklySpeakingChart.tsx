@@ -24,7 +24,12 @@ export function WeeklySpeakingChart({
   return (
     <section className="mualim-card col-6">
       <div className="card-header" style={{ marginBottom: '8px', flexWrap: 'wrap' }}>
-        <h3 className="card-title">Weekly Active Speaking</h3>
+        <div>
+          <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
+            7-Day Activity
+          </div>
+          <h3 className="card-title">Weekly Active Speaking</h3>
+        </div>
         {rightMeta ? (
           <span style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
             {rightMeta}
