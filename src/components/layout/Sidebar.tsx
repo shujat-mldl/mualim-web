@@ -174,18 +174,8 @@ export function Sidebar({
             {student.initials}
           </div>
           <div className="sidebar-footer-text" style={{ minWidth: 0, flex: 1 }}>
-            <div
-              style={{
-                fontSize: '13px',
-                fontWeight: 700,
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-              }}
-            >
-              {student.fullName}
-            </div>
-            <div style={{ fontSize: '11.5px', color: 'var(--ink-500)' }}>
+            <div className="sidebar-student-name">{student.fullName}</div>
+            <div className="sidebar-student-meta">
               {student.currentStage} Stage · {student.cohortLabel}
             </div>
           </div>

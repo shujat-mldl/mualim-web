@@ -54,30 +54,25 @@ export default async function ProgressPage() {
       {/* Top Proficiency Readiness Summary */}
       <div className="grid-12" style={{ marginBottom: '22px' }}>
         <div className="mualim-card col-3">
-          <div
-            style={{
-              fontSize: '12px',
-              fontWeight: 700,
-              color: 'var(--ink-500)',
-            }}
-          >
-            Stage Readiness
+          <div className="micro-tile-header">
+            <span className="status-dot emerald" aria-hidden="true" />
+            <span className="kpi-eyebrow">Stage Readiness</span>
           </div>
           <div
+            className="kpi-value"
             style={{
-              fontSize: '22px',
-              fontWeight: 800,
               color: 'var(--teal-700)',
-              marginTop: '6px',
+              marginTop: '8px',
             }}
           >
             {student.currentStage}
           </div>
           <div
+            className="mono"
             style={{
               fontSize: '12px',
               color: 'var(--ink-500)',
-              marginTop: '4px',
+              marginTop: '6px',
             }}
           >
             {data.overallProgressPct}% overall path complete
@@ -85,31 +80,21 @@ export default async function ProgressPage() {
         </div>
 
         <div className="mualim-card col-3">
-          <div
-            style={{
-              fontSize: '12px',
-              fontWeight: 700,
-              color: 'var(--ink-500)',
-            }}
-          >
-            Speaking This Week
+          <div className="micro-tile-header">
+            <span
+              className={`status-dot ${ratioPct >= 50 ? 'emerald' : data.weeklySpeakingTotalMin > 0 ? 'amber' : 'slate'}`}
+              aria-hidden="true"
+            />
+            <span className="kpi-eyebrow">Speaking This Week</span>
           </div>
-          <div
-            className="mono"
-            style={{
-              fontSize: '22px',
-              fontWeight: 800,
-              color: 'var(--ink-900)',
-              marginTop: '6px',
-            }}
-          >
+          <div className="kpi-value" style={{ marginTop: '8px' }}>
             {data.weeklySpeakingTotalMin} min
           </div>
           <div
             style={{
               fontSize: '12px',
-              color: 'var(--emerald-700)',
-              marginTop: '4px',
+              color: ratioPct >= 50 ? 'var(--emerald-700)' : 'var(--ink-500)',
+              marginTop: '6px',
               fontWeight: 600,
             }}
           >
@@ -118,31 +103,21 @@ export default async function ProgressPage() {
         </div>
 
         <div className="mualim-card col-3">
-          <div
-            style={{
-              fontSize: '12px',
-              fontWeight: 700,
-              color: 'var(--ink-500)',
-            }}
-          >
-            Units Completed
+          <div className="micro-tile-header">
+            <span
+              className={`status-dot ${data.completedUnitsCount > 0 ? 'emerald' : 'slate'}`}
+              aria-hidden="true"
+            />
+            <span className="kpi-eyebrow">Units Completed</span>
           </div>
-          <div
-            className="mono"
-            style={{
-              fontSize: '22px',
-              fontWeight: 800,
-              color: 'var(--ink-900)',
-              marginTop: '6px',
-            }}
-          >
+          <div className="kpi-value" style={{ marginTop: '8px' }}>
             {data.completedUnitsCount} / {data.totalUnitsCount}
           </div>
           <div
             style={{
               fontSize: '12px',
               color: 'var(--ink-500)',
-              marginTop: '4px',
+              marginTop: '6px',
             }}
           >
             {data.checkpoint1Passed
@@ -152,31 +127,21 @@ export default async function ProgressPage() {
         </div>
 
         <div className="mualim-card col-3">
-          <div
-            style={{
-              fontSize: '12px',
-              fontWeight: 700,
-              color: 'var(--ink-500)',
-            }}
-          >
-            Vocabulary Practiced
+          <div className="micro-tile-header">
+            <span
+              className={`status-dot ${data.practicedVocabCount > 0 ? 'amber' : 'slate'}`}
+              aria-hidden="true"
+            />
+            <span className="kpi-eyebrow">Vocabulary Practiced</span>
           </div>
-          <div
-            className="mono"
-            style={{
-              fontSize: '22px',
-              fontWeight: 800,
-              color: 'var(--ink-900)',
-              marginTop: '6px',
-            }}
-          >
+          <div className="kpi-value" style={{ marginTop: '8px' }}>
             {data.practicedVocabCount} / {data.totalUnlockedVocabCount}
           </div>
           <div
             style={{
               fontSize: '12px',
               color: 'var(--ink-500)',
-              marginTop: '4px',
+              marginTop: '6px',
             }}
           >
             Across unlocked units
@@ -188,36 +153,59 @@ export default async function ProgressPage() {
       <div className="grid-12" style={{ marginBottom: '22px' }}>
         <section className="mualim-card col-6">
           <div className="card-header">
-            <h2 className="card-title">Five English Competencies</h2>
+            <div>
+              <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
+                Live Mastery
+              </div>
+              <h2 className="card-title">Five English Competencies</h2>
+            </div>
             <span className="badge badge-neutral">Live Mastery</span>
           </div>
 
-          {data.competencies.map((item) => (
-            <div key={item.name} className="skill-row">
-              <div className="skill-row-top">
-                <span style={{ fontWeight: 600, color: 'var(--ink-900)' }}>
-                  {item.name}
-                </span>
-                <span
-                  className="mono"
-                  style={{
-                    fontSize: '12.5px',
-                    fontWeight: 700,
-                    color:
-                      item.score >= 75 ? 'var(--teal-700)' : 'var(--ink-700)',
-                  }}
-                >
-                  {item.score}%
-                </span>
+          {data.competencies.map((item) => {
+            const dotTone =
+              item.score >= 75 ? 'emerald' : item.score > 0 ? 'amber' : 'slate';
+            return (
+              <div key={item.name} className="skill-row">
+                <div className="skill-row-top">
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontWeight: 600,
+                      color: 'var(--ink-900)',
+                    }}
+                  >
+                    <span
+                      className={`status-dot ${dotTone}`}
+                      aria-hidden="true"
+                    />
+                    <span>{item.name}</span>
+                  </span>
+                  <span
+                    className="mono"
+                    style={{
+                      fontSize: '13px',
+                      fontWeight: 700,
+                      color:
+                        item.score >= 75 ? 'var(--teal-700)' : 'var(--ink-700)',
+                    }}
+                  >
+                    {item.score}%
+                  </span>
+                </div>
+                <div className="progress-track">
+                  <div
+                    className={`progress-fill ${item.tone === 'amber' ? 'amber' : ''}`}
+                    style={{
+                      width: `${Math.min(100, Math.max(0, item.score))}%`,
+                    }}
+                  />
+                </div>
               </div>
-              <div className="progress-track">
-                <div
-                  className={`progress-fill ${item.tone === 'amber' ? 'amber' : ''}`}
-                  style={{ width: `${Math.min(100, Math.max(0, item.score))}%` }}
-                />
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </section>
 
         <WeeklySpeakingChart

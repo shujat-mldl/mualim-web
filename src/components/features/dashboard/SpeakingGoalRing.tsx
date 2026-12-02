@@ -25,61 +25,78 @@ export function SpeakingGoalRing({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center',
+        justifyContent: 'space-between',
+        gap: '14px',
       }}
     >
-      <h3 className="card-title" style={{ marginBottom: '16px' }}>
-        Today’s Speaking Goal
-      </h3>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '8px',
+        }}
+      >
+        <h3 className="kpi-eyebrow" style={{ margin: 0 }}>
+          Today’s Speaking Goal
+        </h3>
+        <span className="mono" style={{ fontSize: '12px', fontWeight: 700, color: '#0F766E' }}>
+          {clampedPct}%
+        </span>
+      </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
         <svg
-          width="104"
-          height="104"
-          viewBox="0 0 104 104"
+          width="110"
+          height="110"
+          viewBox="0 0 110 110"
           role="img"
           aria-label={`${clampedPct}% of daily speaking goal`}
           style={{ flexShrink: 0 }}
         >
           <circle
-            cx="52"
-            cy="52"
+            cx="55"
+            cy="55"
             r={radius}
             fill="none"
             stroke="#E2E8F0"
             strokeWidth="9"
           />
           <circle
-            cx="52"
-            cy="52"
+            cx="55"
+            cy="55"
             r={radius}
             fill="none"
-            stroke="#0F766E"
+            stroke={clampedPct >= 100 ? '#047857' : '#0D9488'}
             strokeWidth="9"
             strokeLinecap="round"
             strokeDasharray={circumference.toFixed(1)}
             strokeDashoffset={dashOffset.toFixed(1)}
-            transform="rotate(-90 52 52)"
+            transform="rotate(-90 55 55)"
           />
           <text
-            x="52"
-            y="49"
+            x="55"
+            y="52"
             textAnchor="middle"
             fontFamily="var(--font-plus-jakarta-sans), sans-serif"
-            fontSize="20"
+            fontSize="24"
             fontWeight="800"
             fill="#0F172A"
+            style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' }}
           >
             {speakingTodayMin}m
           </text>
           <text
-            x="52"
-            y="65"
+            x="55"
+            y="69"
             textAnchor="middle"
+            fontFamily="var(--font-ibm-plex-mono), monospace"
             fontSize="11"
-            fill="#475569"
+            fontWeight="600"
+            fill="#64748B"
+            style={{ fontVariantNumeric: 'tabular-nums' }}
           >
-            of {speakingTargetMin}m
+            / {speakingTargetMin}m
           </text>
         </svg>
 
@@ -87,19 +104,13 @@ export function SpeakingGoalRing({
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '8px',
+            gap: '6px',
             alignItems: 'flex-start',
+            minWidth: 0,
           }}
         >
-          <div
-            style={{
-              fontSize: '16px',
-              fontWeight: 800,
-              color: 'var(--ink-900)',
-            }}
-          >
-            {activeSpeakingRatioPct}% active speaking
-          </div>
+          <span className="kpi-eyebrow">Active Speaking</span>
+          <div className="kpi-value">{activeSpeakingRatioPct}%</div>
           <span
             className={`badge ${ratioGoalMet ? 'badge-emerald' : 'badge-amber'}`}
           >
