@@ -33,6 +33,7 @@ import {
 import type {
   CurriculumLesson,
   CurriculumUnit,
+  CurriculumUnitMetadata,
   LessonProgressRecord,
   ProficiencyStage,
 } from '../src/types/domain.ts';
@@ -415,6 +416,48 @@ describe('Real-Time Zero-Start Dashboard Metrics & PKT Speaking', () => {
       'Past-Tense Consistency & Clear Signposting'
     );
     assert.equal(retries.targetSessionId, 'sess-newest');
+  });
+
+  it('computes Writing & Grammar competency accurately from lightweight CurriculumUnitMetadata without lesson.content', () => {
+    const metadataUnits: CurriculumUnitMetadata[] = makeMockCurriculumUnits().map(
+      (unit) => ({
+        ...unit,
+        lessons: unit.lessons.map((lesson) => ({
+          id: lesson.id,
+          unitId: lesson.unitId,
+          orderIndex: lesson.orderIndex,
+          title: lesson.title,
+          lessonType: lesson.lessonType,
+          totalMin: lesson.totalMin,
+          speakingMin: lesson.speakingMin,
+        })),
+      })
+    );
+
+    const progressByLessonId: Record<string, LessonProgressRecord> = {
+      'u1-l1': makeProgressRecord('u1-l1', {
+        completedSteps: [0, 1, 2, 3],
+        grammarChecked: true,
+        // Metadata units default to 5 grammar questions per lesson -> 4/5 = 80%
+        grammarScore: 4,
+        writingEvaluated: true,
+      }),
+    };
+    const unitStatuses = deriveUnitStatuses(metadataUnits, progressByLessonId);
+    const metrics = computeCompetencies({
+      units: metadataUnits,
+      unitStatuses,
+      progressByLessonId,
+      vocabProgress: [],
+      completedSpeakingScores: [],
+      totalVerifiedSpeakingSec: 0,
+      verifiedSpeakingTurnsCount: 0,
+      evaluatedWritingCount: 1,
+    });
+
+    const writingGrammar = metrics.find((m) => m.name === 'Writing & Grammar');
+    // (4/5 = 80%) * 0.7 = 56 + 30 writing blend = 86%
+    assert.equal(writingGrammar?.score, 86);
   });
 
   it('computes PKT (Asia/Karachi) weekly speaking buckets and rounds short active sessions up to at least 1 min', () => {

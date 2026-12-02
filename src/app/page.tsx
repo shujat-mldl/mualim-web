@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import {
-  createSupabaseServerClient,
+  getAuthenticatedUser,
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
 
@@ -11,10 +11,7 @@ export default async function HomePage() {
     redirect('/login');
   }
 
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUser();
 
   if (user) {
     redirect('/dashboard');

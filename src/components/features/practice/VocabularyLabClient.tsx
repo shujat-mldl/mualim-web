@@ -37,7 +37,7 @@ import {
 import { matchSpokenVocabularyWord } from '@/lib/speaking/helpers';
 import { speakEnglishText } from '@/lib/speech/tts';
 import type {
-  CurriculumUnit,
+  CurriculumUnitMetadata,
   ProficiencyStage,
   VocabItem,
   VocabProgressItem,
@@ -51,7 +51,7 @@ interface EnrichedVocabCard extends VocabItem {
 }
 
 interface VocabularyLabClientProps {
-  unlockedUnits: CurriculumUnit[];
+  unlockedUnits: CurriculumUnitMetadata[];
   initialFilterUnitId: string;
   initialVocabProgress: VocabProgressItem[];
   initialUrduSupport: boolean;

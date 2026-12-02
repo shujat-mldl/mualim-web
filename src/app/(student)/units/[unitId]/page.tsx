@@ -7,7 +7,7 @@ import {
   deriveUnitStatuses,
   getUnitProgressPct,
 } from '@/lib/curriculum/progress-logic';
-import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
+import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import {
   getStudentLessonProgressMap,
@@ -23,7 +23,7 @@ export default async function UnitOverviewPage({
 
   const [allUnits, progressByLessonId, vocabProgress, student] =
     await Promise.all([
-      getAllUnitsWithLessons(),
+      getAllUnitsMetadata(),
       getStudentLessonProgressMap(),
       getStudentVocabProgress(),
       loadStudentShellProfile(),

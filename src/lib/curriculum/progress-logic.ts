@@ -1,6 +1,6 @@
 import type {
-  CurriculumLesson,
-  CurriculumUnit,
+  CurriculumLessonMetadata,
+  CurriculumUnitMetadata,
   LessonProgressRecord,
   LessonStatus,
   ProficiencyStage,
@@ -29,7 +29,7 @@ export function normalizeCompletedSteps(steps: readonly number[]): number[] {
  * - 'upcoming' otherwise
  */
 export function getLessonStatus(
-  _lesson: Pick<CurriculumLesson, 'id'>,
+  _lesson: Pick<CurriculumLessonMetadata, 'id'>,
   completedSteps: readonly number[]
 ): LessonStatus {
   const normalized = normalizeCompletedSteps(completedSteps);
@@ -47,7 +47,7 @@ export function getLessonStatus(
  * lessons never collide or bleed across units.
  */
 export function getUnitProgressPct(
-  unit: Pick<CurriculumUnit, 'lessons'>,
+  unit: { readonly lessons: readonly Pick<CurriculumLessonMetadata, 'id'>[] },
   progressByLessonId: Readonly<
     Record<string, Pick<LessonProgressRecord, 'completedSteps'> | undefined>
   >
@@ -139,7 +139,7 @@ export function getWordCountMeta(wordCount: number): {
  * - Each subsequent unit remains locked until all preceding units reach 100% completion.
  */
 export function deriveUnitStatuses(
-  units: readonly CurriculumUnit[],
+  units: readonly CurriculumUnitMetadata[],
   progressByLessonId: Readonly<
     Record<string, Pick<LessonProgressRecord, 'completedSteps'> | undefined>
   >
@@ -168,7 +168,7 @@ export function deriveUnitStatuses(
 }
 
 export function deriveStudentStage(
-  units: readonly CurriculumUnit[],
+  units: readonly CurriculumUnitMetadata[],
   unitStatuses: Readonly<Record<string, UnitUnlockStatus>>
 ): ProficiencyStage {
   const activeUnit = units.find((u) => unitStatuses[u.id] === 'active');
@@ -182,7 +182,9 @@ export function deriveStudentStage(
 }
 
 export function getOverallPathProgressPct(
-  units: readonly CurriculumUnit[],
+  units: readonly {
+    readonly lessons: readonly Pick<CurriculumLessonMetadata, 'id'>[];
+  }[],
   progressByLessonId: Readonly<
     Record<string, Pick<LessonProgressRecord, 'completedSteps'> | undefined>
   >

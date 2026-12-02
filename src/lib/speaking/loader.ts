@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
+import { getLessonById, getUnitById } from '@/lib/curriculum/queries';
 import {
   speakingFeedbackDimensionSchema,
   type PersistedCoachingCard,
@@ -8,6 +8,7 @@ import { getDevPreviewSessionStore } from '@/lib/speaking/api-auth';
 import { parseSpeakingQueryParams } from '@/lib/speaking/helpers';
 import {
   createSupabaseServerClient,
+  getAuthenticatedUser,
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
 import type { MicModeDb, ProficiencyStageDb } from '@/types/database';
@@ -159,7 +160,15 @@ export async function loadSpeakingStudioContext(searchParams: {
   topic?: string | string[];
 }): Promise<SpeakingStudioContext> {
   const parsedParams = parseSpeakingQueryParams(searchParams);
-  const units = await getAllUnitsWithLessons();
+
+  // Start targeted single-lesson or single-unit lookup in parallel (skip full curriculum read!)
+  const lessonBundlePromise = parsedParams.lessonId
+    ? getLessonById(parsedParams.lessonId)
+    : Promise.resolve(null);
+  const unitOnlyPromise =
+    !parsedParams.lessonId && parsedParams.unitId
+      ? getUnitById(parsedParams.unitId)
+      : Promise.resolve(null);
 
   // Resolve student preferences & today's verified active speaking time
   let studentFirstName = 'Learner';
@@ -176,10 +185,10 @@ export async function loadSpeakingStudioContext(searchParams: {
       throw new Error('Supabase configuration is required in production.');
     }
   } else {
-    const supabase = await createSupabaseServerClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const [user, supabase] = await Promise.all([
+      getAuthenticatedUser(),
+      createSupabaseServerClient(),
+    ]);
 
     if (!user) {
       throw new Error('Authentication required for Speaking Studio.');
@@ -224,21 +233,16 @@ export async function loadSpeakingStudioContext(searchParams: {
   const stageLabel = toDisplayStage(stageDb);
   const curatedTopics = getCuratedTopicsForStage(stageLabel);
 
-  // Resolve optional ?unit= & ?lesson= & ?topic= against cached curriculum
-  let matchedUnit = parsedParams.unitId
-    ? (units.find((u) => u.id === parsedParams.unitId) ?? null)
-    : null;
-  let matchedLesson = null;
+  // Resolve optional ?unit= & ?lesson= & ?topic= against targeted cached queries
+  const [lessonBundle, unitOnly] = await Promise.all([
+    lessonBundlePromise,
+    unitOnlyPromise,
+  ]);
+  const matchedLesson = lessonBundle?.lesson ?? null;
+  let matchedUnit = lessonBundle?.unit ?? unitOnly ?? null;
 
-  if (parsedParams.lessonId) {
-    for (const unit of units) {
-      const found = unit.lessons.find((l) => l.id === parsedParams.lessonId);
-      if (found) {
-        matchedLesson = found;
-        matchedUnit = unit;
-        break;
-      }
-    }
+  if (!matchedLesson && !matchedUnit && parsedParams.unitId) {
+    matchedUnit = await getUnitById(parsedParams.unitId);
   }
 
   let initialTopic: CuratedSpeakingTopic;
@@ -315,13 +319,10 @@ export async function findLatestCompletedFeedbackSessionId(): Promise<
     return completed?.id ?? null;
   }
 
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const user = await getAuthenticatedUser();
   if (!user) return null;
 
+  const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from('speaking_sessions')
     .select('id')
@@ -379,15 +380,12 @@ export async function loadSpeakingFeedbackSession(
     };
   }
 
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const user = await getAuthenticatedUser();
   if (!user) {
     return null;
   }
 
+  const supabase = await createSupabaseServerClient();
   const [sessionRes, cardsRes, turnsRes, profileRes] = await Promise.all([
     supabase
       .from('speaking_sessions')

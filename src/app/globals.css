@@ -1870,3 +1870,37 @@ button {
     grid-column: span 12;
   }
 }
+
+/* ==========================================================================
+   LOADING SKELETONS (Instant Navigation Streaming Feedback)
+   ========================================================================== */
+@keyframes mualim-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.skeleton-block {
+  background: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  animation: mualim-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-block.subtle {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.skeleton-block.pill {
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+  }
+}

@@ -3,7 +3,7 @@ import {
   deriveStudentStage,
   deriveUnitStatuses,
 } from '@/lib/curriculum/progress-logic';
-import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
+import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
 import { getStudentLessonProgressMap } from '@/lib/progress/queries';
 import type { ProficiencyStage } from '@/types/domain';
 
@@ -29,7 +29,7 @@ export default async function LearningPathPage({
 }) {
   const [params, units, progressByLessonId] = await Promise.all([
     searchParams,
-    getAllUnitsWithLessons(),
+    getAllUnitsMetadata(),
     getStudentLessonProgressMap(),
   ]);
 

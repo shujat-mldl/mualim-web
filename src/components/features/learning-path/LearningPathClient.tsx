@@ -10,7 +10,7 @@ import {
   getUnitProgressPct,
 } from '@/lib/curriculum/progress-logic';
 import type {
-  CurriculumUnit,
+  CurriculumUnitMetadata,
   LessonProgressRecord,
   ProficiencyStage,
   UnitUnlockStatus,
@@ -28,7 +28,7 @@ const STAGE_FILTERS: StageFilter[] = [
 ];
 
 interface LearningPathClientProps {
-  units: CurriculumUnit[];
+  units: CurriculumUnitMetadata[];
   progressByLessonId: Record<string, LessonProgressRecord>;
   unitStatuses: Record<string, UnitUnlockStatus>;
   currentStage: ProficiencyStage;
