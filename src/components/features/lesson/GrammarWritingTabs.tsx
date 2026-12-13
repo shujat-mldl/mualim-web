@@ -1,7 +1,25 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Check, Loader2, RotateCcw } from 'lucide-react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Eye,
+  EyeOff,
+  LayoutGrid,
+  List,
+  Loader2,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
 import { useToast } from '@/components/ui/Toast';
 import {
@@ -21,6 +39,7 @@ import {
 import type {
   CurriculumLesson,
   CurriculumUnit,
+  GrammarQuestion,
   GrammarQuestionCategory,
 } from '@/types/domain';
 
@@ -68,6 +87,42 @@ interface GrammarWritingTabsProps {
   }) => void;
 }
 
+const BLANK_REGEX = /_{3,}/;
+
+function renderPromptWithPuzzleSlot(
+  question: GrammarQuestion,
+  chosen: string | undefined,
+  state: 'empty' | 'filled' | 'correct' | 'wrong'
+): ReactNode {
+  if (!BLANK_REGEX.test(question.prompt)) {
+    return <div className="puzzle-prompt-headline">{question.prompt}</div>;
+  }
+
+  const parts = question.prompt.split(BLANK_REGEX);
+  const slotText =
+    state === 'correct'
+      ? chosen || question.ans
+      : chosen || 'tap a tile below';
+
+  return (
+    <div className="puzzle-prompt-sentence">
+      {parts.map((segment, idx) => (
+        <span key={`${question.id}-seg-${idx}`}>
+          {segment}
+          {idx < parts.length - 1 ? (
+            <span className={`puzzle-slot is-${state}`}>
+              {state === 'correct' ? (
+                <Check size={13} aria-hidden="true" />
+              ) : null}
+              <span>{slotText}</span>
+            </span>
+          ) : null}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function GrammarWritingTabs({
   unit,
   lesson,
@@ -84,7 +139,11 @@ export function GrammarWritingTabs({
   const lc = lesson.content;
   const [activeTab, setActiveTab] = useState<'grammar' | 'writing'>('grammar');
 
-  // Grammar state
+  // Grammar Card Deck & state
+  const [grammarViewMode, setGrammarViewMode] = useState<'deck' | 'sheet'>(
+    'deck'
+  );
+  const [activeQuestionIndex, setActiveQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>(
     initialGrammarAnswers
   );
@@ -156,6 +215,7 @@ export function GrammarWritingTabs({
   const [savingDraft, setSavingDraft] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
   const [writingPassed, setWritingPassed] = useState(initialWritingEvaluated);
+  const [showModelSample, setShowModelSample] = useState(false);
   const [feedback, setFeedback] = useState<WritingFeedbackData | null>(
     initialWritingFeedback
       ? {
@@ -257,9 +317,30 @@ export function GrammarWritingTabs({
     if (lockedCorrectSet.has(questionId) && !grammarPassed) {
       return;
     }
-    setAnswers((prev) => ({ ...prev, [questionId]: option }));
+
+    const nextAnswers = { ...answers, [questionId]: option };
+    setAnswers(nextAnswers);
+
     if (grammarSubmitted && !grammarPassed) {
       setGrammarSubmitted(false);
+    }
+
+    // Synchronous auto-advance to next unanswered question in Card Deck mode
+    if (grammarViewMode === 'deck' && lc.grammarQs.length > 1) {
+      const currentIdx = lc.grammarQs.findIndex((q) => q.id === questionId);
+      const start = currentIdx >= 0 ? currentIdx : activeQuestionIndex;
+      for (let offset = 1; offset < lc.grammarQs.length; offset += 1) {
+        const candidateIdx = (start + offset) % lc.grammarQs.length;
+        const candidate = lc.grammarQs[candidateIdx];
+        if (
+          candidate &&
+          !lockedCorrectSet.has(candidate.id) &&
+          !nextAnswers[candidate.id]
+        ) {
+          setActiveQuestionIndex(candidateIdx);
+          break;
+        }
+      }
     }
   }
 
@@ -279,6 +360,11 @@ export function GrammarWritingTabs({
       return next;
     });
     setGrammarSubmitted(false);
+
+    // Synchronously focus the first missed question in Card Deck mode
+    const firstMissedIndex = lc.grammarQs.findIndex((q) => missedSet.has(q.id));
+    setActiveQuestionIndex(firstMissedIndex >= 0 ? firstMissedIndex : 0);
+
     showToast(
       `Correct answers locked! Fix the ${missedQuestionIds.length} missed ${missedQuestionIds.length === 1 ? 'question' : 'questions'} and check again.`,
       'success'
@@ -503,6 +589,127 @@ export function GrammarWritingTabs({
     [liveMatchedKeywords]
   );
 
+  const safeActiveIdx = Math.min(
+    Math.max(0, activeQuestionIndex),
+    Math.max(0, lc.grammarQs.length - 1)
+  );
+  const visibleQuestions =
+    grammarViewMode === 'deck' && lc.grammarQs[safeActiveIdx]
+      ? [lc.grammarQs[safeActiveIdx]!]
+      : lc.grammarQs;
+
+  const answeredCount = lc.grammarQs.filter((q) => Boolean(answers[q.id])).length;
+  const wordGaugePct = Math.min(100, Math.round((wordCount / 80) * 100));
+
+  function renderQuestionCard(question: GrammarQuestion, displayIdx: number) {
+    const chosen = answers[question.id];
+    const isLockedCorrect = lockedCorrectSet.has(question.id);
+    const isMissed =
+      grammarSubmitted && missedQuestionIds.includes(question.id);
+    const isCorrectChoice =
+      (grammarSubmitted && !isMissed && chosen === question.ans) ||
+      isLockedCorrect;
+
+    const slotState: 'empty' | 'filled' | 'correct' | 'wrong' = isCorrectChoice
+      ? 'correct'
+      : isMissed
+        ? 'wrong'
+        : chosen
+          ? 'filled'
+          : 'empty';
+
+    return (
+      <div key={question.id} className="puzzle-card">
+        <div className="puzzle-card-head">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
+            <span className="badge badge-teal mono">
+              Q{displayIdx + 1} of {lc.grammarQs.length}
+            </span>
+            {question.category ? (
+              <span className="badge badge-neutral">
+                {GRAMMAR_CATEGORY_LABELS[question.category]}
+              </span>
+            ) : null}
+          </div>
+
+          {isCorrectChoice ? (
+            <span className="badge badge-emerald">
+              <Check size={11} aria-hidden="true" />
+              <span>Correct</span>
+            </span>
+          ) : isMissed ? (
+            <span className="badge badge-crimson">Needs Retry</span>
+          ) : chosen ? (
+            <span className="badge badge-teal">Selected</span>
+          ) : (
+            <span className="badge badge-neutral">Choose 1 tile</span>
+          )}
+        </div>
+
+        {renderPromptWithPuzzleSlot(question, chosen, slotState)}
+
+        <div className="puzzle-options-stack">
+          {question.opts.map((option, optIdx) => {
+            let optionClass = '';
+            if (isLockedCorrect) {
+              if (option === question.ans) optionClass = 'correct';
+            } else if (grammarSubmitted) {
+              if (grammarPassed && option === question.ans) {
+                optionClass = 'correct';
+              } else if (chosen === option && chosen !== question.ans) {
+                optionClass = 'wrong';
+              } else if (chosen === option && chosen === question.ans) {
+                optionClass = 'correct';
+              }
+            } else if (chosen === option) {
+              optionClass = 'selected';
+            }
+
+            return (
+              <button
+                key={option}
+                type="button"
+                className={`quiz-option puzzle-opt-btn ${optionClass}`}
+                disabled={isLockedCorrect && !grammarPassed}
+                aria-pressed={chosen === option}
+                onClick={() => handleSelectOption(question.id, option)}
+              >
+                <span className="puzzle-opt-key" aria-hidden="true">
+                  {String.fromCharCode(65 + optIdx)}
+                </span>
+                <span>{option}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {grammarSubmitted && question.explanation ? (
+          <div
+            style={{
+              marginTop: '10px',
+              padding: '9px 12px',
+              borderRadius: '9px',
+              fontSize: '12.5px',
+              background: isCorrectChoice
+                ? 'var(--emerald-50)'
+                : 'var(--crimson-50)',
+              border: `1px solid ${
+                isCorrectChoice
+                  ? 'var(--emerald-100)'
+                  : 'var(--crimson-200)'
+              }`,
+              color: isCorrectChoice
+                ? 'var(--emerald-700)'
+                : 'var(--crimson-700)',
+            }}
+          >
+            <strong>Why:</strong> {question.explanation}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <>
       <div
@@ -512,11 +719,11 @@ export function GrammarWritingTabs({
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '12px',
-          marginBottom: '16px',
+          marginBottom: '14px',
         }}
       >
         <div>
-          <h2 style={{ fontSize: '19px', fontWeight: 800 }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 800 }}>
             Grammar &amp; Writing Practice
           </h2>
           <div style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
@@ -561,117 +768,131 @@ export function GrammarWritingTabs({
             showHint={grammarSubmitted && !grammarPassed}
           />
 
-          {lc.grammarQs.map((question) => {
-            const chosen = answers[question.id];
-            const isLockedCorrect = lockedCorrectSet.has(question.id);
-            const isMissed =
-              grammarSubmitted && missedQuestionIds.includes(question.id);
-            const isCorrectChoice =
-              (grammarSubmitted && !isMissed && chosen === question.ans) ||
-              isLockedCorrect;
+          {/* Grammar Question Jumper Pills + Card Deck / Full Sheet Toggle */}
+          <div className="puzzle-deck-toolbar">
+            <div
+              className="puzzle-jumper-pills"
+              role="group"
+              aria-label="Grammar questions"
+            >
+              {lc.grammarQs.map((q, idx) => {
+                const isCurrent =
+                  grammarViewMode === 'deck' && idx === safeActiveIdx;
+                const isLocked = lockedCorrectSet.has(q.id);
+                const isWrong =
+                  grammarSubmitted && missedQuestionIds.includes(q.id);
+                const isRight =
+                  isLocked ||
+                  (grammarSubmitted && !isWrong && answers[q.id] === q.ans);
+                const isAnswered = Boolean(answers[q.id]);
 
-            return (
-              <div key={question.id} style={{ marginBottom: '16px' }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '10px',
-                    flexWrap: 'wrap',
-                    marginBottom: '8px',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontWeight: 700,
-                      fontSize: '14px',
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    className={`puzzle-jumper-btn ${isCurrent ? 'is-current' : ''} ${
+                      isRight
+                        ? 'is-right'
+                        : isWrong
+                          ? 'is-wrong'
+                          : isAnswered
+                            ? 'is-answered'
+                            : ''
+                    }`}
+                    aria-pressed={isCurrent}
+                    onClick={() => {
+                      setGrammarViewMode('deck');
+                      setActiveQuestionIndex(idx);
                     }}
                   >
-                    {question.prompt}
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    {isLockedCorrect ? (
-                      <span className="badge badge-emerald">
-                        <Check size={11} aria-hidden="true" />
-                        <span>Correct</span>
-                      </span>
+                    <span>Q{idx + 1}</span>
+                    {isRight ? (
+                      <Check size={11} aria-hidden="true" />
+                    ) : isWrong ? (
+                      <span aria-hidden="true">!</span>
+                    ) : isAnswered ? (
+                      <span className="puzzle-dot-filled" aria-hidden="true" />
                     ) : null}
-                    {question.category ? (
-                      <span className="badge badge-neutral">
-                        {GRAMMAR_CATEGORY_LABELS[question.category]}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-                {question.opts.map((option) => {
-                  let optionClass = '';
-                  if (isLockedCorrect) {
-                    if (option === question.ans) optionClass = 'correct';
-                  } else if (grammarSubmitted) {
-                    if (grammarPassed && option === question.ans) {
-                      optionClass = 'correct';
-                    } else if (chosen === option && chosen !== question.ans) {
-                      optionClass = 'wrong';
-                    } else if (chosen === option && chosen === question.ans) {
-                      optionClass = 'correct';
-                    }
-                  } else if (chosen === option) {
-                    optionClass = 'selected';
-                  }
+                  </button>
+                );
+              })}
+            </div>
 
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      className={`quiz-option ${optionClass}`}
-                      disabled={isLockedCorrect && !grammarPassed}
-                      aria-pressed={chosen === option}
-                      onClick={() => handleSelectOption(question.id, option)}
-                    >
-                      {option}
-                    </button>
-                  );
-                })}
+            <div
+              className="segmented"
+              role="group"
+              aria-label="Grammar layout mode"
+            >
+              <button
+                type="button"
+                className={`segmented-btn ${grammarViewMode === 'deck' ? 'active' : ''}`}
+                aria-pressed={grammarViewMode === 'deck'}
+                onClick={() => setGrammarViewMode('deck')}
+              >
+                <LayoutGrid size={13} aria-hidden="true" style={{ display: 'inline', marginRight: '5px' }} />
+                <span>Card Deck</span>
+              </button>
+              <button
+                type="button"
+                className={`segmented-btn ${grammarViewMode === 'sheet' ? 'active' : ''}`}
+                aria-pressed={grammarViewMode === 'sheet'}
+                onClick={() => setGrammarViewMode('sheet')}
+              >
+                <List size={13} aria-hidden="true" style={{ display: 'inline', marginRight: '5px' }} />
+                <span>Full Sheet</span>
+              </button>
+            </div>
+          </div>
 
-                {grammarSubmitted && question.explanation ? (
-                  <div
-                    style={{
-                      marginTop: '6px',
-                      padding: '8px 12px',
-                      borderRadius: '8px',
-                      fontSize: '12.5px',
-                      background: isCorrectChoice
-                        ? 'var(--emerald-50)'
-                        : 'var(--crimson-50)',
-                      border: `1px solid ${
-                        isCorrectChoice
-                          ? 'var(--emerald-100)'
-                          : 'var(--crimson-200)'
-                      }`,
-                      color: isCorrectChoice
-                        ? 'var(--emerald-700)'
-                        : 'var(--crimson-700)',
-                    }}
-                  >
-                    <strong>Why:</strong> {question.explanation}
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
+          <div className="puzzle-deck-body">
+            {visibleQuestions.map((question) => {
+              const actualIdx = lc.grammarQs.findIndex(
+                (q) => q.id === question.id
+              );
+              return renderQuestionCard(
+                question,
+                actualIdx >= 0 ? actualIdx : 0
+              );
+            })}
+          </div>
+
+          {grammarViewMode === 'deck' && lc.grammarQs.length > 1 ? (
+            <div className="puzzle-card-nav">
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                disabled={safeActiveIdx <= 0}
+                onClick={() =>
+                  setActiveQuestionIndex((prev) => Math.max(0, prev - 1))
+                }
+              >
+                <ArrowLeft size={14} aria-hidden="true" />
+                <span>Previous Question</span>
+              </button>
+              <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
+                {answeredCount} / {lc.grammarQs.length} answered
+              </span>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                disabled={safeActiveIdx >= lc.grammarQs.length - 1}
+                onClick={() =>
+                  setActiveQuestionIndex((prev) =>
+                    Math.min(lc.grammarQs.length - 1, prev + 1)
+                  )
+                }
+              >
+                <span>Next Question</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </button>
+            </div>
+          ) : null}
 
           {grammarSubmitted && !grammarPassed && grammarScore !== null ? (
             <div
               role="alert"
               style={{
+                marginTop: '12px',
                 marginBottom: '12px',
                 padding: '10px 14px',
                 borderRadius: '10px',
@@ -698,14 +919,8 @@ export function GrammarWritingTabs({
             </div>
           ) : null}
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              flexWrap: 'wrap',
-            }}
-          >
+          {/* Always-visible Grammar Action Footer */}
+          <div className="puzzle-footer-actions">
             {grammarSubmitted &&
             !grammarPassed &&
             missedQuestionIds.length > 0 ? (
@@ -761,14 +976,8 @@ export function GrammarWritingTabs({
           </div>
         </div>
       ) : (
+        /* WRITING SUB-STAGE — Split Live-Keyword Coaching Pad */
         <div>
-          <div className="instruction-strip" style={{ marginBottom: '12px' }}>
-            <div className="instruction-strip-title">
-              Writing Prompt — Unit {unit.orderIndex}
-            </div>
-            <div className="instruction-strip-text">{lc.writingPrompt}</div>
-          </div>
-
           <MasteryCriteriaBar
             title="Writing Pass Criteria"
             checks={writingMastery.checks}
@@ -777,363 +986,419 @@ export function GrammarWritingTabs({
             showHint={Boolean(feedback) && !writingPassed}
           />
 
-          {lc.rubricKeywords.length > 0 ? (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                flexWrap: 'wrap',
-                marginBottom: '12px',
-              }}
-            >
-              <span
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  color: 'var(--ink-500)',
-                }}
-              >
-                Target keywords (use ≥ 2):
-              </span>
-              {lc.rubricKeywords.map((kw) => {
-                const used = matchedKeywordSet.has(kw.toLowerCase());
-                return (
-                  <span
-                    key={kw}
-                    className={`badge ${used ? 'badge-emerald' : 'badge-teal'}`}
-                  >
-                    {used ? <Check size={11} aria-hidden="true" /> : null}
-                    <span>{kw}</span>
-                  </span>
-                );
-              })}
-            </div>
-          ) : null}
+          <div className="writing-studio-split">
+            {/* LEFT COLUMN: Prompt, Live Word Gauge, Live Keyword Radar & Checklist */}
+            <div className="writing-studio-sidebar">
+              <div className="mission-ticket-card">
+                <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '6px' }}>
+                  Writing Prompt — Unit {unit.orderIndex}
+                </div>
+                <p style={{ fontSize: '14px', color: 'var(--ink-900)', lineHeight: 1.55 }}>
+                  {lc.writingPrompt}
+                </p>
 
-          {lc.writingChecklist && lc.writingChecklist.length > 0 ? (
-            <div
-              className="mualim-card"
-              style={{
-                marginBottom: '14px',
-                padding: '13px 16px',
-                background: 'var(--surface-muted)',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '8px',
-                  marginBottom: '8px',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <strong style={{ fontSize: '12.5px', color: 'var(--teal-700)' }}>
-                  Before You Submit Checklist
-                </strong>
-                <span
-                  className={`badge ${
-                    lc.writingChecklist.every((_, idx) =>
-                      Boolean(checkedChecklist[idx])
-                    )
-                      ? 'badge-emerald'
-                      : 'badge-neutral'
-                  }`}
-                >
-                  {
-                    lc.writingChecklist.filter((_, idx) =>
-                      Boolean(checkedChecklist[idx])
-                    ).length
-                  }{' '}
-                  / {lc.writingChecklist.length} checked
-                </span>
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '7px',
-                }}
-              >
-                {lc.writingChecklist.map((item, idx) => (
-                  <label
-                    key={`${idx}-${item}`}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '9px',
-                      fontSize: '13px',
-                      color: 'var(--ink-700)',
-                      cursor: 'pointer',
-                    }}
+                {/* Live 40–120 Word Gauge Bar */}
+                <div className="word-gauge-card">
+                  <div className="word-gauge-head">
+                    <span>Word Gauge</span>
+                    <span className="mono">{wordCount} / 40–120w</span>
+                  </div>
+                  <div
+                    className="progress-track"
+                    role="progressbar"
+                    aria-label="Writing word count progress"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={wordGaugePct}
                   >
-                    <input
-                      type="checkbox"
-                      checked={Boolean(checkedChecklist[idx])}
-                      onChange={(event) =>
-                        setCheckedChecklist((prev) => ({
-                          ...prev,
-                          [idx]: event.target.checked,
-                        }))
-                      }
-                      style={{
-                        marginTop: '3px',
-                        accentColor: 'var(--teal-600)',
-                        width: '15px',
-                        height: '15px',
-                        flexShrink: 0,
-                      }}
+                    <div
+                      className={`progress-fill ${
+                        wcMeta.status === 'in_range'
+                          ? 'emerald'
+                          : wcMeta.status === 'above'
+                            ? 'amber'
+                            : ''
+                      }`}
+                      style={{ width: `${wordGaugePct}%` }}
                     />
-                    <span
-                      style={{
-                        textDecoration: checkedChecklist[idx]
-                          ? 'line-through'
-                          : 'none',
-                        color: checkedChecklist[idx]
-                          ? 'var(--ink-400)'
-                          : 'var(--ink-900)',
-                      }}
-                    >
-                      {item}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          ) : null}
+                  </div>
+                </div>
 
-          <label htmlFor="lessonWritingInput" className="sr-only">
-            Lesson writing response
-          </label>
-          <textarea
-            id="lessonWritingInput"
-            className="form-textarea"
-            rows={5}
-            value={draft}
-            placeholder={lc.writingPlaceholder}
-            aria-describedby="lessonWritingWordCount"
-            onChange={(event) => handleDraftChange(event.target.value)}
-          />
-
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginTop: '10px',
-              flexWrap: 'wrap',
-              gap: '10px',
-            }}
-          >
-            <div
-              id="lessonWritingWordCount"
-              aria-live="polite"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                flexWrap: 'wrap',
-              }}
-            >
-              <span className={`wc-pill ${wcMeta.className}`}>
-                <strong>{wordCount}</strong> words · {wcMeta.label}
-              </span>
-              <span
-                style={{
-                  fontSize: '12px',
-                  color: 'var(--teal-700)',
-                  fontWeight: 500,
-                }}
-              >
-                {saveStatus}
-              </span>
-            </div>
-
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                disabled={savingDraft}
-                onClick={() => void handleManualSaveDraft()}
-              >
-                {savingDraft ? 'Saving…' : 'Save Draft'}
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={handleTrySample}
-              >
-                Try Sample Text
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                disabled={evaluating}
-                onClick={() => void handleEvaluateWriting()}
-              >
-                {evaluating ? (
-                  <>
-                    <Loader2 size={14} className="animate-spin" />
-                    <span>Checking…</span>
-                  </>
-                ) : (
-                  'Check My Writing'
-                )}
-              </button>
-            </div>
-          </div>
-
-          {evalError ? (
-            <div
-              role="alert"
-              className="mualim-card"
-              style={{
-                marginTop: '14px',
-                background: 'var(--crimson-50)',
-                borderColor: 'var(--crimson-200)',
-                color: 'var(--crimson-700)',
-                fontSize: '13.5px',
-              }}
-            >
-              {evalError}
-            </div>
-          ) : null}
-
-          {feedback ? (
-            <div
-              role={feedback.passed ? 'status' : 'alert'}
-              className="mualim-card"
-              style={{
-                marginTop: '14px',
-                background: feedback.passed
-                  ? 'var(--emerald-50)'
-                  : 'var(--crimson-50)',
-                borderColor: feedback.passed
-                  ? 'var(--emerald-100)'
-                  : 'var(--crimson-200)',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '8px',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <strong
-                  style={{
-                    color: feedback.passed
-                      ? 'var(--emerald-700)'
-                      : 'var(--crimson-700)',
-                  }}
-                >
-                  {feedback.passed
-                    ? '✓ Writing Check Passed'
-                    : typeof feedback.score === 'number'
-                      ? `Needs Revision — ${feedback.score} / 100`
-                      : 'Needs Revision'}
-                </strong>
-
-                {typeof feedback.score === 'number' ? (
-                  <span
-                    className={`badge mono ${
-                      feedback.passed ? 'badge-emerald' : 'badge-crimson'
-                    }`}
-                  >
-                    {feedback.score} / 100 —{' '}
-                    {feedback.passed ? 'Passed' : 'Needs Revision'}
-                  </span>
+                {/* Live-Lighting Rubric Keyword Chips */}
+                {lc.rubricKeywords.length > 0 ? (
+                  <div className="keyword-radar-block">
+                    <div className="keyword-radar-label">
+                      <Sparkles size={13} aria-hidden="true" />
+                      <span>Target keywords (use ≥ 2):</span>
+                    </div>
+                    <div className="keyword-radar-chips">
+                      {lc.rubricKeywords.map((kw) => {
+                        const used = matchedKeywordSet.has(kw.toLowerCase());
+                        return (
+                          <span
+                            key={kw}
+                            className={`keyword-chip-live ${used ? 'is-lit' : ''}`}
+                          >
+                            {used ? <Check size={12} aria-hidden="true" /> : null}
+                            <span>{kw}</span>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
                 ) : null}
+
+                {/* Collapsible Model Sample Preview */}
+                <div style={{ marginTop: '10px' }}>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    style={{ paddingLeft: 0, color: 'var(--teal-700)' }}
+                    aria-expanded={showModelSample}
+                    onClick={() => setShowModelSample((prev) => !prev)}
+                  >
+                    {showModelSample ? (
+                      <>
+                        <EyeOff size={14} aria-hidden="true" />
+                        <span>Hide Model Sample</span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye size={14} aria-hidden="true" />
+                        <span>Peek at Model Sample</span>
+                      </>
+                    )}
+                  </button>
+                  {showModelSample ? (
+                    <div className="model-sample-box">
+                      &ldquo;{lc.writingSample}&rdquo;
+                    </div>
+                  ) : null}
+                </div>
               </div>
 
-              <p
-                style={{
-                  fontSize: '13.5px',
-                  color: feedback.passed
-                    ? 'var(--ink-700)'
-                    : 'var(--crimson-700)',
-                  marginTop: '6px',
-                }}
-              >
-                {feedback.encouragingFeedback}
-              </p>
-
-              {!feedback.passed &&
-              feedback.revisionSteps &&
-              feedback.revisionSteps.length > 0 ? (
+              {lc.writingChecklist && lc.writingChecklist.length > 0 ? (
                 <div
+                  className="mualim-card"
                   style={{
-                    marginTop: '10px',
-                    padding: '9px 12px',
-                    borderRadius: '8px',
-                    background: '#FFFFFF',
-                    border: '1px solid var(--crimson-200)',
+                    padding: '13px 15px',
+                    background: 'var(--surface-muted)',
                   }}
                 >
                   <div
                     style={{
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      color: 'var(--crimson-700)',
-                      marginBottom: '4px',
-                    }}
-                  >
-                    Quick Revision Steps:
-                  </div>
-                  <ul
-                    style={{
-                      margin: 0,
-                      paddingLeft: '18px',
-                      fontSize: '12.5px',
-                      color: 'var(--ink-700)',
                       display: 'flex',
-                      flexDirection: 'column',
-                      gap: '4px',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '8px',
+                      marginBottom: '8px',
+                      flexWrap: 'wrap',
                     }}
                   >
-                    {feedback.revisionSteps.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              {feedback.tenseConsistency ? (
-                <p
-                  style={{
-                    fontSize: '12.5px',
-                    color: 'var(--ink-500)',
-                    marginTop: '8px',
-                  }}
-                >
-                  <strong>Tense &amp; Grammar Note:</strong>{' '}
-                  {feedback.tenseConsistency}
-                </p>
-              ) : null}
-
-              {feedback.vocabularyUsed && feedback.vocabularyUsed.length > 0 ? (
-                <div
-                  style={{
-                    display: 'flex',
-                    gap: '6px',
-                    flexWrap: 'wrap',
-                    marginTop: '8px',
-                  }}
-                >
-                  {feedback.vocabularyUsed.map((word) => (
-                    <span key={word} className="badge badge-teal">
-                      {word}
+                    <strong style={{ fontSize: '12.5px', color: 'var(--teal-700)' }}>
+                      Before You Submit Checklist
+                    </strong>
+                    <span
+                      className={`badge ${
+                        lc.writingChecklist.every((_, idx) =>
+                          Boolean(checkedChecklist[idx])
+                        )
+                          ? 'badge-emerald'
+                          : 'badge-neutral'
+                      }`}
+                    >
+                      {
+                        lc.writingChecklist.filter((_, idx) =>
+                          Boolean(checkedChecklist[idx])
+                        ).length
+                      }{' '}
+                      / {lc.writingChecklist.length} checked
                     </span>
-                  ))}
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
+                    {lc.writingChecklist.map((item, idx) => (
+                      <label
+                        key={`${idx}-${item}`}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '9px',
+                          fontSize: '13px',
+                          color: 'var(--ink-700)',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={Boolean(checkedChecklist[idx])}
+                          onChange={(event) =>
+                            setCheckedChecklist((prev) => ({
+                              ...prev,
+                              [idx]: event.target.checked,
+                            }))
+                          }
+                          style={{
+                            marginTop: '3px',
+                            accentColor: 'var(--teal-600)',
+                            width: '15px',
+                            height: '15px',
+                            flexShrink: 0,
+                          }}
+                        />
+                        <span
+                          style={{
+                            textDecoration: checkedChecklist[idx]
+                              ? 'line-through'
+                              : 'none',
+                            color: checkedChecklist[idx]
+                              ? 'var(--ink-400)'
+                              : 'var(--ink-900)',
+                          }}
+                        >
+                          {item}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
                 </div>
               ) : null}
             </div>
-          ) : null}
+
+            {/* RIGHT COLUMN: Writing Pad + Controls + Coach Feedback */}
+            <div className="writing-studio-editor">
+              <label htmlFor="lessonWritingInput" className="sr-only">
+                Lesson writing response
+              </label>
+              <textarea
+                id="lessonWritingInput"
+                className="form-textarea"
+                rows={7}
+                value={draft}
+                placeholder={lc.writingPlaceholder}
+                aria-describedby="lessonWritingWordCount"
+                onChange={(event) => handleDraftChange(event.target.value)}
+              />
+
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginTop: '10px',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                }}
+              >
+                <div
+                  id="lessonWritingWordCount"
+                  aria-live="polite"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <span className={`wc-pill ${wcMeta.className}`}>
+                    <strong>{wordCount}</strong> words · {wcMeta.label}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '12px',
+                      color: 'var(--teal-700)',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {saveStatus}
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    disabled={savingDraft}
+                    onClick={() => void handleManualSaveDraft()}
+                  >
+                    {savingDraft ? 'Saving…' : 'Save Draft'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={handleTrySample}
+                  >
+                    Try Sample Text
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={evaluating}
+                    onClick={() => void handleEvaluateWriting()}
+                  >
+                    {evaluating ? (
+                      <>
+                        <Loader2 size={14} className="animate-spin" />
+                        <span>Checking…</span>
+                      </>
+                    ) : (
+                      'Check My Writing'
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {evalError ? (
+                <div
+                  role="alert"
+                  className="mualim-card"
+                  style={{
+                    marginTop: '14px',
+                    background: 'var(--crimson-50)',
+                    borderColor: 'var(--crimson-200)',
+                    color: 'var(--crimson-700)',
+                    fontSize: '13.5px',
+                  }}
+                >
+                  {evalError}
+                </div>
+              ) : null}
+
+              {feedback ? (
+                <div
+                  role={feedback.passed ? 'status' : 'alert'}
+                  className="mualim-card"
+                  style={{
+                    marginTop: '14px',
+                    background: feedback.passed
+                      ? 'var(--emerald-50)'
+                      : 'var(--crimson-50)',
+                    borderColor: feedback.passed
+                      ? 'var(--emerald-100)'
+                      : 'var(--crimson-200)',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '8px',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <strong
+                      style={{
+                        color: feedback.passed
+                          ? 'var(--emerald-700)'
+                          : 'var(--crimson-700)',
+                      }}
+                    >
+                      {feedback.passed
+                        ? '✓ Writing Check Passed'
+                        : typeof feedback.score === 'number'
+                          ? `Needs Revision — ${feedback.score} / 100`
+                          : 'Needs Revision'}
+                    </strong>
+
+                    {typeof feedback.score === 'number' ? (
+                      <span
+                        className={`badge mono ${
+                          feedback.passed ? 'badge-emerald' : 'badge-crimson'
+                        }`}
+                      >
+                        {feedback.score} / 100 —{' '}
+                        {feedback.passed ? 'Passed' : 'Needs Revision'}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <p
+                    style={{
+                      fontSize: '13.5px',
+                      color: feedback.passed
+                        ? 'var(--ink-700)'
+                        : 'var(--crimson-700)',
+                      marginTop: '6px',
+                    }}
+                  >
+                    {feedback.encouragingFeedback}
+                  </p>
+
+                  {!feedback.passed &&
+                  feedback.revisionSteps &&
+                  feedback.revisionSteps.length > 0 ? (
+                    <div
+                      style={{
+                        marginTop: '10px',
+                        padding: '9px 12px',
+                        borderRadius: '8px',
+                        background: '#FFFFFF',
+                        border: '1px solid var(--crimson-200)',
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          color: 'var(--crimson-700)',
+                          marginBottom: '4px',
+                        }}
+                      >
+                        Quick Revision Steps:
+                      </div>
+                      <ul
+                        style={{
+                          margin: 0,
+                          paddingLeft: '18px',
+                          fontSize: '12.5px',
+                          color: 'var(--ink-700)',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px',
+                        }}
+                      >
+                        {feedback.revisionSteps.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {feedback.tenseConsistency ? (
+                    <p
+                      style={{
+                        fontSize: '12.5px',
+                        color: 'var(--ink-500)',
+                        marginTop: '8px',
+                      }}
+                    >
+                      <strong>Tense &amp; Grammar Note:</strong>{' '}
+                      {feedback.tenseConsistency}
+                    </p>
+                  ) : null}
+
+                  {feedback.vocabularyUsed &&
+                  feedback.vocabularyUsed.length > 0 ? (
+                    <div
+                      style={{
+                        display: 'flex',
+                        gap: '6px',
+                        flexWrap: 'wrap',
+                        marginTop: '8px',
+                      }}
+                    >
+                      {feedback.vocabularyUsed.map((word) => (
+                        <span key={word} className="badge badge-teal">
+                          {word}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          </div>
         </div>
       )}
     </>

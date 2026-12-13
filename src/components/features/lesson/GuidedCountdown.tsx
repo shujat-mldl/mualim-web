@@ -13,11 +13,14 @@ import {
   Loader2,
   Mic,
   RefreshCw,
+  Sparkles,
   Square,
   Volume2,
   X,
 } from 'lucide-react';
+import type { CoachRate } from '@/components/features/lesson/LessonCoachDock';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -41,6 +44,7 @@ import type { LessonContent } from '@/types/domain';
 
 interface GuidedCountdownProps {
   content: LessonContent;
+  coachRate?: CoachRate;
   guidedSpeakingDone: boolean;
   onCompleteRehearsal: () => Promise<void>;
 }
@@ -67,11 +71,16 @@ function getServerTtsSnapshot(): TtsPlaybackSnapshot {
 
 export function GuidedCountdown({
   content,
+  coachRate = 1.0,
   guidedSpeakingDone,
   onCompleteRehearsal,
 }: GuidedCountdownProps) {
   const { showToast } = useToast();
-  const [showStarter, setShowStarter] = useState(false);
+  const hasShadowLines = Boolean(
+    content.shadowLines && content.shadowLines.length > 0
+  );
+  const [cueTab, setCueTab] = useState<'frame' | 'echo'>('frame');
+  const [echoChecked, setEchoChecked] = useState<Record<number, boolean>>({});
   const [rehearsalState, setRehearsalState] = useState<RehearsalState>('idle');
   const [secondsLeft, setSecondsLeft] = useState(REHEARSAL_SECONDS);
   const [meterBars, setMeterBars] = useState<number[]>(EMPTY_BARS);
@@ -81,6 +90,7 @@ export function GuidedCountdown({
   const [verifiedSummary, setVerifiedSummary] =
     useState<VerifiedRehearsalSummary | null>(null);
   const [hasAttempted, setHasAttempted] = useState(false);
+
   const ttsSnapshot = useSyncExternalStore(
     subscribeTtsPlayback,
     getTtsPlaybackSnapshot,
@@ -213,7 +223,6 @@ export function GuidedCountdown({
         const transcript = (payload?.transcript ?? '').trim();
         const verifiedDurationSec = payload?.verifiedDurationSec ?? 0;
 
-        // Transcription completed cleanly; discard retained audio blob
         recorderRef.current?.clearLastBlob();
         setHasRecoverableBlob(false);
 
@@ -395,7 +404,7 @@ export function GuidedCountdown({
       ),
     [currentEvaluation.matchedKeywords]
   );
-  const displayKeywords = targetKeywords.slice(0, 5);
+  const displayKeywords = targetKeywords.slice(0, 6);
 
   const transcriptPreview = verifiedSummary
     ? verifiedSummary.transcript.length > 220
@@ -403,31 +412,48 @@ export function GuidedCountdown({
       : verifiedSummary.transcript
     : null;
 
-  function handleListenShadowLine(line: string) {
+  function handleListenCueText(text: string, rate: number = coachRate) {
     if (isRecording) return;
-    if (
-      ttsSnapshot.phase !== 'idle' &&
-      ttsSnapshot.activeText === line.trim()
-    ) {
+    const trimmed = text.trim();
+    if (ttsSnapshot.phase !== 'idle' && ttsSnapshot.activeText === trimmed) {
       stopSpeechPlayback();
       return;
     }
-    const spoken = speakEnglishText(line, 0.92);
+    const spoken = speakEnglishText(trimmed, rate);
     if (!spoken) {
       showToast(
-        'Audio playback is unavailable in this browser — read the echo line aloud slowly.',
+        'Audio playback is unavailable in this browser — read the prompt line aloud slowly.',
         'warn'
       );
     }
   }
 
+  const coachVariant = guidedSpeakingDone
+    ? 'celebrating'
+    : coachRate === 0.85
+      ? 'calm'
+      : coachRate === 1.15
+        ? 'fast'
+        : 'natural';
+
+  const ringRadius = 38;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringProgress = (REHEARSAL_SECONDS - secondsLeft) / REHEARSAL_SECONDS;
+  const ringDashOffset = ringCircumference * (1 - ringProgress);
+
+  const starterPreviewActive =
+    ttsSnapshot.phase !== 'idle' &&
+    ttsSnapshot.activeText === content.speakStarter.trim();
+
   return (
     <>
-      <div className="instruction-strip">
-        <div className="instruction-strip-title">
+      <div className="stage-step-eyebrow-row">
+        <span className="badge badge-teal">
           Step 3 · Guided Speaking (30-Second Rehearsal)
-        </div>
-        <div className="instruction-strip-text">{content.speakPrompt}</div>
+        </span>
+        <h2 style={{ fontSize: '21px', fontWeight: 800 }}>
+          Practice Saying It Aloud
+        </h2>
       </div>
 
       <MasteryCriteriaBar
@@ -438,499 +464,578 @@ export function GuidedCountdown({
         showHint={hasAttempted && !currentEvaluation.passed}
       />
 
-      <h2
-        style={{
-          fontSize: '20px',
-          fontWeight: 800,
-          marginBottom: '10px',
-        }}
-      >
-        Practice Saying It Aloud
-      </h2>
+      <div className="stage-split-grid">
+        {/* LEFT COLUMN — 2-Tab Coaching Cue Deck */}
+        <div className="stage-split-col">
+          {hasShadowLines ? (
+            <div
+              className="cue-deck-tabs"
+              role="group"
+              aria-label="Rehearsal cue deck"
+            >
+              <button
+                type="button"
+                className={`beat-pill-btn ${cueTab === 'frame' ? 'active' : ''}`}
+                aria-pressed={cueTab === 'frame'}
+                onClick={() => setCueTab('frame')}
+              >
+                Speaking Frame &amp; Target Words
+              </button>
+              <button
+                type="button"
+                className={`beat-pill-btn ${cueTab === 'echo' ? 'active' : ''}`}
+                aria-pressed={cueTab === 'echo'}
+                onClick={() => setCueTab('echo')}
+              >
+                Echo &amp; Shadow Lines ({content.shadowLines?.length ?? 0})
+              </button>
+            </div>
+          ) : null}
 
-      {/* Optional Echo Model Lines Warm-Up (Milestone 6A) */}
-      {content.shadowLines && content.shadowLines.length > 0 ? (
-        <div
-          className="mualim-card"
-          style={{
-            marginBottom: '14px',
-            background: 'var(--surface-muted)',
-            padding: '14px 16px',
-          }}
-        >
-          <div
-            style={{
-              fontSize: '12.5px',
-              fontWeight: 700,
-              color: 'var(--teal-700)',
-              marginBottom: '8px',
-            }}
-          >
-            1. Echo Model Lines (Optional Warm-Up)
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {content.shadowLines.map((line, index) => {
-              const isLineLoading =
-                ttsSnapshot.phase === 'loading' &&
-                ttsSnapshot.activeText === line.trim();
-              const isLinePlaying =
-                ttsSnapshot.phase === 'playing' &&
-                ttsSnapshot.activeText === line.trim();
+          {cueTab === 'frame' || !hasShadowLines ? (
+            <div className="mission-ticket-card">
+              <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '6px' }}>
+                Your Rehearsal Prompt
+              </div>
+              <p className="mission-ticket-lead">{content.speakPrompt}</p>
 
-              return (
-                <div
-                  key={line}
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: '10px',
-                    flexWrap: 'wrap',
-                    padding: '9px 11px',
-                    borderRadius: '9px',
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border-subtle)',
-                  }}
-                >
-                  <span style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
-                    &ldquo;{line}&rdquo;
-                  </span>
+              {/* Starter Sentence Preview with Orpheus Audio */}
+              <div className="starter-preview-box">
+                <div className="starter-preview-head">
+                  <span className="kpi-eyebrow">Sentence Starter</span>
                   <button
                     type="button"
-                    className={`btn ${isLineLoading || isLinePlaying ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
-                    style={{ padding: '4px 10px' }}
+                    className={`btn btn-sm ${
+                      starterPreviewActive ? 'btn-outline-teal' : 'btn-secondary'
+                    }`}
+                    style={{ padding: '3px 9px', minHeight: '30px' }}
                     disabled={isRecording}
-                    aria-label={`Listen to echo model line ${index + 1}`}
-                    aria-pressed={isLineLoading || isLinePlaying}
-                    onClick={() => handleListenShadowLine(line)}
+                    onClick={() =>
+                      handleListenCueText(content.speakStarter, coachRate)
+                    }
                   >
-                    {isLineLoading ? (
-                      <Loader2
-                        size={14}
-                        className="animate-spin"
-                        aria-hidden="true"
-                      />
-                    ) : isLinePlaying ? (
+                    {starterPreviewActive ? (
                       <Square size={12} aria-hidden="true" />
                     ) : (
-                      <Volume2 size={14} aria-hidden="true" />
+                      <Volume2 size={13} aria-hidden="true" />
                     )}
-                    <span>
-                      {isLineLoading
-                        ? 'Loading…'
-                        : isLinePlaying
-                          ? 'Playing'
-                          : 'Listen'}
-                    </span>
+                    <span>{starterPreviewActive ? 'Stop' : 'Hear Starter'}</span>
                   </button>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
-
-      <div style={{ marginBottom: '16px' }}>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          style={{ color: 'var(--teal-700)', paddingLeft: 0 }}
-          aria-expanded={showStarter}
-          onClick={() => setShowStarter((prev) => !prev)}
-        >
-          {showStarter
-            ? '▾ Hide Sentence Starters'
-            : '▸ Need help starting? Show Sentence Starters'}
-        </button>
-
-        {showStarter ? (
-          <div
-            className="mualim-card"
-            style={{
-              background: 'var(--surface-muted)',
-              marginTop: '8px',
-              padding: '14px',
-            }}
-          >
-            {content.speakingFrame && content.speakingFrame.length > 0 ? (
-              <ol
-                style={{
-                  margin: 0,
-                  paddingLeft: '20px',
-                  listStyleType: 'decimal',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px',
-                  fontSize: '13.5px',
-                  color: 'var(--ink-900)',
-                }}
-              >
-                {content.speakingFrame.map((frameLine, idx) => (
-                  <li key={`${idx}-${frameLine}`}>
-                    {frameLine.replace(/^\d+\.\s*/, '')}
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <div style={{ fontSize: '14px', color: 'var(--ink-900)' }}>
-                {content.speakStarter}
+                <p style={{ fontSize: '13.5px', color: 'var(--ink-900)', marginTop: '4px' }}>
+                  {content.speakStarter}
+                </p>
               </div>
+
+              {/* Fill-in Speaking Frame Steps */}
+              {content.speakingFrame && content.speakingFrame.length > 0 ? (
+                <div className="speaking-frame-box">
+                  <div className="kpi-eyebrow" style={{ marginBottom: '6px' }}>
+                    3-Step Speaking Frame
+                  </div>
+                  <ol className="speaking-frame-list">
+                    {content.speakingFrame.map((frameLine, idx) => (
+                      <li key={`${idx}-${frameLine}`}>
+                        {frameLine.replace(/^\d+\.\s*/, '')}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : null}
+
+              {/* Live-Lighting Target Keyword Chips */}
+              {displayKeywords.length > 0 ? (
+                <div className="keyword-radar-block">
+                  <div className="keyword-radar-label">
+                    <Sparkles size={13} aria-hidden="true" />
+                    <span>
+                      Target words (light up green when heard in your speech):
+                    </span>
+                  </div>
+                  <div className="keyword-radar-chips">
+                    {displayKeywords.map((word) => {
+                      const used = matchedKeywordSet.has(word.toLowerCase());
+                      return (
+                        <span
+                          key={word}
+                          className={`keyword-chip-live ${used ? 'is-lit' : ''}`}
+                        >
+                          {used ? <Check size={12} aria-hidden="true" /> : null}
+                          <span>{word}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <div className="mission-ticket-card">
+              <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '8px' }}>
+                Echo &amp; Shadow Lines (Listen, then Repeat Aloud)
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                {content.shadowLines?.map((line, index) => {
+                  const isLineLoading =
+                    ttsSnapshot.phase === 'loading' &&
+                    ttsSnapshot.activeText === line.trim();
+                  const isLinePlaying =
+                    ttsSnapshot.phase === 'playing' &&
+                    ttsSnapshot.activeText === line.trim();
+                  const isChecked = Boolean(echoChecked[index]);
+
+                  return (
+                    <div
+                      key={line}
+                      className={`echo-line-card ${isChecked ? 'is-done' : ''}`}
+                    >
+                      <label className="echo-line-check">
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={(event) =>
+                            setEchoChecked((prev) => ({
+                              ...prev,
+                              [index]: event.target.checked,
+                            }))
+                          }
+                          style={{
+                            accentColor: 'var(--emerald-600)',
+                            width: '16px',
+                            height: '16px',
+                            flexShrink: 0,
+                          }}
+                        />
+                        <span>&ldquo;{line}&rdquo;</span>
+                      </label>
+
+                      <div className="echo-line-btns">
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          style={{ padding: '4px 8px', minHeight: '32px' }}
+                          disabled={isRecording}
+                          aria-label={`Listen slowly to echo line ${index + 1}`}
+                          onClick={() => handleListenCueText(line, 0.85)}
+                        >
+                          <Volume2 size={13} aria-hidden="true" />
+                          <span>0.85x</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`btn ${
+                            isLineLoading || isLinePlaying
+                              ? 'btn-outline-teal'
+                              : 'btn-secondary'
+                          } btn-sm`}
+                          style={{ padding: '4px 10px', minHeight: '32px' }}
+                          disabled={isRecording}
+                          aria-label={`Listen to echo model line ${index + 1}`}
+                          aria-pressed={isLineLoading || isLinePlaying}
+                          onClick={() => handleListenCueText(line, coachRate)}
+                        >
+                          {isLineLoading ? (
+                            <Loader2
+                              size={14}
+                              className="animate-spin"
+                              aria-hidden="true"
+                            />
+                          ) : isLinePlaying ? (
+                            <Square size={12} aria-hidden="true" />
+                          ) : (
+                            <Volume2 size={14} aria-hidden="true" />
+                          )}
+                          <span>
+                            {isLineLoading
+                              ? 'Loading…'
+                              : isLinePlaying
+                                ? 'Playing'
+                                : 'Listen'}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* RIGHT COLUMN — Always-Visible Face-to-Face Coach 30-Second Rehearsal Stage */}
+        <div
+          className={`voice-coach-stage ${isRecording ? 'is-recording' : ''} ${
+            guidedSpeakingDone ? 'is-mastered' : ''
+          }`}
+        >
+          <div className="voice-coach-stage-top">
+            <strong style={{ fontSize: '13.5px', color: 'var(--teal-700)' }}>
+              30-Second Voice Rehearsal
+            </strong>
+            {guidedSpeakingDone ? (
+              <span className="badge badge-emerald">
+                <Check size={12} aria-hidden="true" />
+                <span>Verified (+20 XP)</span>
+              </span>
+            ) : (
+              <span className="badge badge-teal">Goal: 2–3 sentences</span>
             )}
           </div>
-        ) : null}
-      </div>
 
-      {/* Active Cobalt Recording Banner + Live 16-Segment AnalyserNode Meter */}
-      {isRecording ? (
-        <div
-          className="live-stt-bubble"
-          role="status"
-          aria-live="polite"
-          style={{
-            marginBottom: '16px',
-            flexDirection: 'column',
-            gap: '10px',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '10px',
-              width: '100%',
-            }}
-          >
-            <span className="live-dot" aria-hidden="true" />
-            <div style={{ flex: 1 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '12px',
-                  flexWrap: 'wrap',
-                }}
+          <div className="voice-coach-avatar-well">
+            <SpeakUpCoachAvatar
+              size={78}
+              variant={coachVariant}
+              isRecording={isRecording}
+              isSpeaking={ttsSnapshot.phase !== 'idle'}
+            />
+
+            <div className="rehearsal-ring-wrap">
+              <svg
+                width="86"
+                height="86"
+                viewBox="0 0 86 86"
+                aria-hidden="true"
               >
-                <strong
-                  style={{ fontSize: '12.5px', color: 'var(--cobalt-700)' }}
+                <circle
+                  cx="43"
+                  cy="43"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="#E2E8F0"
+                  strokeWidth="6"
+                />
+                <circle
+                  cx="43"
+                  cy="43"
+                  r={ringRadius}
+                  fill="none"
+                  stroke={isRecording ? '#1D4ED8' : '#0F766E'}
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={ringCircumference.toFixed(1)}
+                  strokeDashoffset={ringDashOffset.toFixed(1)}
+                  transform="rotate(-90 43 43)"
+                />
+                <text
+                  x="43"
+                  y="47"
+                  textAnchor="middle"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
+                  fontSize="14"
+                  fontWeight="700"
+                  fill={isRecording ? '#1E40AF' : '#0F172A'}
                 >
-                  Recording Guided Rehearsal
-                </strong>
-                <span
-                  className="recording-status-pill mono"
-                  style={{ fontWeight: 700 }}
-                >
-                  00:{String(secondsLeft).padStart(2, '0')} remaining
-                </span>
-              </div>
-              <div
-                style={{
-                  fontSize: '13px',
-                  color: 'var(--ink-700)',
-                  marginTop: '3px',
-                }}
-              >
-                Speak 2–3 clear sentences at a steady pace. Click
-                &ldquo;Finish &amp; Verify Rehearsal&rdquo; when you are done.
-              </div>
+                  00:{String(secondsLeft).padStart(2, '0')}
+                </text>
+              </svg>
             </div>
           </div>
 
-          <div
-            className="studio-meter-track"
-            style={{ width: '100%' }}
-            role="meter"
-            aria-label="Guided rehearsal microphone input level"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(
-              (meterBars.reduce((sum, v) => sum + v, 0) /
-                Math.max(1, meterBars.length)) *
-                100
-            )}
-          >
-            {meterBars.map((level, idx) => {
-              const lit = level > 0.08;
-              const scaleY = lit ? Math.max(0.25, Math.min(1, level)) : 0.22;
-              return (
-                <div
-                  key={idx}
-                  className={`studio-meter-seg ${lit ? 'recording-lit' : ''}`}
-                  style={{ transform: `scaleY(${scaleY.toFixed(2)})` }}
-                />
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
-
-      {/* Post-attempt No-Speech Notice (Crimson Red) */}
-      {silenceNotice && !isRecording ? (
-        <div
-          role="alert"
-          className="mualim-card"
-          style={{
-            marginBottom: '16px',
-            background: 'var(--crimson-50)',
-            borderColor: 'var(--crimson-200)',
-            color: 'var(--crimson-700)',
-            fontSize: '13.5px',
-          }}
-        >
-          {silenceNotice}
-        </div>
-      ) : null}
-
-      {/* Wi-Fi Drop / Mic Error Recovery Card */}
-      {isUploadError && errorMsg ? (
-        <div
-          role="alert"
-          className="mualim-card"
-          style={{
-            marginBottom: '16px',
-            background: 'var(--crimson-50)',
-            borderColor: 'var(--crimson-200)',
-            color: 'var(--crimson-700)',
-            fontSize: '13.5px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '12px',
-            flexWrap: 'wrap',
-          }}
-        >
-          <span>{errorMsg}</span>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {hasRecoverableBlob ? (
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={handleRetryUpload}
-              >
-                <RefreshCw size={14} aria-hidden="true" />
-                <span>Retry Upload</span>
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={handleRecordAgain}
-            >
-              <Mic size={14} aria-hidden="true" />
-              <span>Record Again</span>
-            </button>
-          </div>
-        </div>
-      ) : null}
-
-      {/* Target Lesson Word Chips right above the rehearsal controls */}
-      {displayKeywords.length > 0 ? (
-        <div
-          style={{
-            marginBottom: '14px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '7px',
-            flexWrap: 'wrap',
-          }}
-        >
-          <span
-            style={{
-              fontSize: '12px',
-              fontWeight: 700,
-              color: 'var(--ink-500)',
-            }}
-          >
-            Try using at least 1 target word:
-          </span>
-          {displayKeywords.map((word) => {
-            const used = matchedKeywordSet.has(word.toLowerCase());
-            return (
-              <span
-                key={word}
-                className={`badge ${used ? 'badge-emerald' : 'badge-teal'}`}
-              >
-                {used ? <Check size={11} aria-hidden="true" /> : null}
-                <span>{word}</span>
-              </span>
-            );
-          })}
-        </div>
-      ) : null}
-
-      {/* Strict linear flow: no premature Speaking Studio detour button here */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          flexWrap: 'wrap',
-        }}
-      >
-        {isRecording ? (
-          <>
-            <button
-              type="button"
-              className="btn btn-lg"
+          {/* Active Cobalt Recording Banner + Live 16-Segment Meter */}
+          {isRecording ? (
+            <div
+              className="live-stt-bubble"
+              role="status"
+              aria-live="polite"
               style={{
-                background: 'var(--cobalt-600)',
-                color: '#FFFFFF',
+                flexDirection: 'column',
+                gap: '10px',
               }}
-              disabled={isVerifying}
-              onClick={() => void handleFinishRehearsal()}
             >
-              <Square size={15} aria-hidden="true" />
-              <span>Finish &amp; Verify Rehearsal</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={handleCancel}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '10px',
+                  width: '100%',
+                }}
+              >
+                <span className="live-dot" aria-hidden="true" />
+                <div style={{ flex: 1 }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '10px',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <strong
+                      style={{ fontSize: '12.5px', color: 'var(--cobalt-700)' }}
+                    >
+                      Recording Guided Rehearsal
+                    </strong>
+                    <span
+                      className="recording-status-pill mono"
+                      style={{ fontWeight: 700 }}
+                    >
+                      00:{String(secondsLeft).padStart(2, '0')} remaining
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      fontSize: '12.5px',
+                      color: 'var(--ink-700)',
+                      marginTop: '3px',
+                    }}
+                  >
+                    Speak 2–3 clear sentences at a steady pace. Click
+                    &ldquo;Finish &amp; Verify Rehearsal&rdquo; when done.
+                  </div>
+                </div>
+              </div>
+
+              <div
+                className="studio-meter-track"
+                style={{ width: '100%' }}
+                role="meter"
+                aria-label="Guided rehearsal microphone input level"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(
+                  (meterBars.reduce((sum, v) => sum + v, 0) /
+                    Math.max(1, meterBars.length)) *
+                    100
+                )}
+              >
+                {meterBars.map((level, idx) => {
+                  const lit = level > 0.08;
+                  const scaleY = lit ? Math.max(0.25, Math.min(1, level)) : 0.22;
+                  return (
+                    <div
+                      key={idx}
+                      className={`studio-meter-seg ${lit ? 'recording-lit' : ''}`}
+                      style={{ transform: `scaleY(${scaleY.toFixed(2)})` }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          {silenceNotice && !isRecording ? (
+            <div
+              role="alert"
+              style={{
+                padding: '10px 12px',
+                borderRadius: '10px',
+                background: 'var(--crimson-50)',
+                border: '1px solid var(--crimson-200)',
+                color: 'var(--crimson-700)',
+                fontSize: '13px',
+              }}
             >
-              <X size={15} aria-hidden="true" />
-              <span>Cancel</span>
-            </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            className={`btn btn-lg ${guidedSpeakingDone ? 'btn-secondary' : ''}`}
-            style={
-              guidedSpeakingDone
-                ? undefined
-                : { background: 'var(--emerald-600)', color: '#FFFFFF' }
-            }
-            disabled={isVerifying}
-            onClick={() => void handleStartRecording()}
-          >
-            {isVerifying ? (
+              {silenceNotice}
+            </div>
+          ) : null}
+
+          {isUploadError && errorMsg ? (
+            <div
+              role="alert"
+              style={{
+                padding: '10px 12px',
+                borderRadius: '10px',
+                background: 'var(--crimson-50)',
+                border: '1px solid var(--crimson-200)',
+                color: 'var(--crimson-700)',
+                fontSize: '13px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '10px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <span>{errorMsg}</span>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                {hasRecoverableBlob ? (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={handleRetryUpload}
+                  >
+                    <RefreshCw size={14} aria-hidden="true" />
+                    <span>Retry Upload</span>
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={handleRecordAgain}
+                >
+                  <Mic size={14} aria-hidden="true" />
+                  <span>Record Again</span>
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {/* Primary Rehearsal CTA (Space/Enter native keyboard activation supported) */}
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {isRecording ? (
               <>
-                <Loader2
-                  size={16}
-                  className="animate-spin"
-                  aria-hidden="true"
-                />
-                <span>Verifying Your Speech…</span>
+                <button
+                  type="button"
+                  className="btn btn-lg"
+                  style={{
+                    background: 'var(--cobalt-600)',
+                    color: '#FFFFFF',
+                    flex: '1 1 200px',
+                  }}
+                  disabled={isVerifying}
+                  onClick={() => void handleFinishRehearsal()}
+                >
+                  <Square size={15} aria-hidden="true" />
+                  <span>Finish &amp; Verify Rehearsal</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={handleCancel}
+                >
+                  <X size={15} aria-hidden="true" />
+                  <span>Cancel</span>
+                </button>
               </>
             ) : (
-              <>
-                <Mic size={16} aria-hidden="true" />
-                <span>
-                  {guidedSpeakingDone
-                    ? 'Record Again (Verified ✓)'
-                    : 'Start 30-Second Rehearsal'}
-                </span>
-              </>
+              <button
+                type="button"
+                className={`btn btn-lg ${guidedSpeakingDone ? 'btn-secondary' : ''}`}
+                style={
+                  guidedSpeakingDone
+                    ? { width: '100%' }
+                    : {
+                        width: '100%',
+                        background: 'var(--emerald-600)',
+                        color: '#FFFFFF',
+                      }
+                }
+                disabled={isVerifying}
+                onClick={() => void handleStartRecording()}
+              >
+                {isVerifying ? (
+                  <>
+                    <Loader2
+                      size={16}
+                      className="animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Verifying Your Speech…</span>
+                  </>
+                ) : (
+                  <>
+                    <Mic size={16} aria-hidden="true" />
+                    <span>
+                      {guidedSpeakingDone
+                        ? 'Record Again (Verified ✓)'
+                        : 'Start 30-Second Rehearsal'}
+                    </span>
+                  </>
+                )}
+              </button>
             )}
-          </button>
-        )}
+          </div>
+
+          {!guidedSpeakingDone &&
+          verifiedSummary &&
+          !verifiedSummary.evaluation.passed &&
+          !isRecording &&
+          !isVerifying ? (
+            <div
+              role="alert"
+              style={{
+                padding: '11px 13px',
+                borderRadius: '10px',
+                background: 'var(--crimson-50)',
+                border: '1px solid var(--crimson-200)',
+              }}
+            >
+              <div
+                style={{
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  color: 'var(--crimson-700)',
+                  marginBottom: '4px',
+                }}
+              >
+                Not Mastered Yet — Your Rehearsal Transcript (
+                {verifiedSummary.verifiedDurationSec}s ·{' '}
+                {verifiedSummary.evaluation.wordCount} words)
+              </div>
+              {transcriptPreview ? (
+                <p
+                  style={{
+                    fontSize: '13px',
+                    color: 'var(--ink-900)',
+                    fontStyle: 'italic',
+                    marginBottom: '5px',
+                  }}
+                >
+                  &ldquo;{transcriptPreview}&rdquo;
+                </p>
+              ) : null}
+              <p style={{ fontSize: '12px', color: 'var(--crimson-700)' }}>
+                Tap <strong>Start 30-Second Rehearsal</strong> above whenever
+                you are ready for another try.
+              </p>
+            </div>
+          ) : null}
+
+          {guidedSpeakingDone && !isRecording && !isVerifying ? (
+            <div
+              style={{
+                padding: '12px 14px',
+                borderRadius: '11px',
+                background: 'var(--emerald-50)',
+                border: '1px solid var(--emerald-100)',
+              }}
+            >
+              <strong
+                style={{
+                  color: 'var(--emerald-700)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '13.5px',
+                }}
+              >
+                <Check size={15} aria-hidden="true" />
+                <span>
+                  {verifiedSummary
+                    ? `${verifiedSummary.verifiedDurationSec}s of clear speech verified (+20 Fluency XP)`
+                    : 'Guided Rehearsal Verified (+20 Fluency XP)'}
+                </span>
+              </strong>
+
+              {transcriptPreview ? (
+                <p
+                  style={{
+                    fontSize: '13px',
+                    color: 'var(--ink-900)',
+                    marginTop: '6px',
+                    fontStyle: 'italic',
+                  }}
+                >
+                  &ldquo;{transcriptPreview}&rdquo;
+                </p>
+              ) : null}
+
+              <p
+                style={{
+                  fontSize: '12.5px',
+                  color: 'var(--ink-700)',
+                  marginTop: '4px',
+                }}
+              >
+                Great pacing and clarity! Click Continue for your quick Grammar
+                &amp; Writing practice.
+              </p>
+            </div>
+          ) : null}
+        </div>
       </div>
-
-      {!guidedSpeakingDone &&
-      verifiedSummary &&
-      !verifiedSummary.evaluation.passed &&
-      !isRecording &&
-      !isVerifying ? (
-        <div
-          role="alert"
-          className="mualim-card"
-          style={{
-            marginTop: '16px',
-            background: 'var(--crimson-50)',
-            borderColor: 'var(--crimson-200)',
-          }}
-        >
-          <div
-            style={{
-              fontSize: '12.5px',
-              fontWeight: 700,
-              color: 'var(--crimson-700)',
-              marginBottom: '4px',
-            }}
-          >
-            Not Mastered Yet — Your Rehearsal Transcript (
-            {verifiedSummary.verifiedDurationSec}s ·{' '}
-            {verifiedSummary.evaluation.wordCount} words)
-          </div>
-          {transcriptPreview ? (
-            <p
-              style={{
-                fontSize: '13.5px',
-                color: 'var(--ink-900)',
-                fontStyle: 'italic',
-                marginBottom: '6px',
-              }}
-            >
-              &ldquo;{transcriptPreview}&rdquo;
-            </p>
-          ) : null}
-          <p style={{ fontSize: '12.5px', color: 'var(--crimson-700)' }}>
-            Tap <strong>Start 30-Second Rehearsal</strong> above whenever you
-            are ready for another try.
-          </p>
-        </div>
-      ) : null}
-
-      {guidedSpeakingDone && !isRecording && !isVerifying ? (
-        <div
-          className="mualim-card"
-          style={{
-            marginTop: '16px',
-            background: 'var(--emerald-50)',
-            borderColor: 'var(--emerald-100)',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '8px',
-              flexWrap: 'wrap',
-            }}
-          >
-            <strong
-              style={{
-                color: 'var(--emerald-700)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-              }}
-            >
-              <Check size={15} aria-hidden="true" />
-              <span>
-                {verifiedSummary
-                  ? `${verifiedSummary.verifiedDurationSec}s of clear speech verified (+20 Fluency XP)`
-                  : 'Guided Rehearsal Verified (+20 Fluency XP)'}
-              </span>
-            </strong>
-          </div>
-
-          {transcriptPreview ? (
-            <p
-              style={{
-                fontSize: '13.5px',
-                color: 'var(--ink-900)',
-                marginTop: '6px',
-                fontStyle: 'italic',
-              }}
-            >
-              &ldquo;{transcriptPreview}&rdquo;
-            </p>
-          ) : null}
-
-          <p
-            style={{
-              fontSize: '13.5px',
-              color: 'var(--ink-700)',
-              marginTop: '5px',
-            }}
-          >
-            Great pacing and clarity! Click Continue for your quick Grammar
-            &amp; Writing practice.
-          </p>
-        </div>
-      ) : null}
     </>
   );
 }

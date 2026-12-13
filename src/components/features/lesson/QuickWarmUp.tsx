@@ -1,8 +1,16 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import {
   Check,
+  ChevronDown,
+  ChevronUp,
   Eye,
   EyeOff,
   Loader2,
@@ -13,9 +21,12 @@ import {
   Square,
   Target,
   UserCheck,
+  Volume2,
   X,
 } from 'lucide-react';
+import type { CoachRate } from '@/components/features/lesson/LessonCoachDock';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
@@ -26,13 +37,20 @@ import {
 } from '@/lib/audio/recorder';
 import { evaluateWarmUpMastery } from '@/lib/curriculum/mastery-rules';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
-import { stopSpeechPlayback } from '@/lib/speech/tts';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
 import type { CurriculumLesson, CurriculumUnit } from '@/types/domain';
 
 interface QuickWarmUpProps {
   unit: CurriculumUnit;
   lesson: CurriculumLesson;
   urduSupport: boolean;
+  coachRate?: CoachRate;
   warmupDone: boolean;
   onCompleteWarmUp: () => Promise<void>;
 }
@@ -47,11 +65,20 @@ interface WarmUpAttempt {
 const WARMUP_SECONDS = 15;
 const TRANSCRIBE_TIMEOUT_MS = 25_000;
 const EMPTY_BARS = new Array<number>(16).fill(0);
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
 
 export function QuickWarmUp({
   unit,
   lesson,
   urduSupport,
+  coachRate = 1.0,
   warmupDone,
   onCompleteWarmUp,
 }: QuickWarmUpProps) {
@@ -65,10 +92,17 @@ export function QuickWarmUp({
   const [saving, setSaving] = useState(false);
   const [slipExpanded, setSlipExpanded] = useState(false);
   const [slipRevealedEver, setSlipRevealedEver] = useState(warmupDone);
+  const [showWhyMatters, setShowWhyMatters] = useState(false);
   const [lastAttempt, setLastAttempt] = useState<WarmUpAttempt | null>(null);
   const [hasAttempted, setHasAttempted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [hasRecoverableBlob, setHasRecoverableBlob] = useState(false);
+
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -349,6 +383,22 @@ export function QuickWarmUp({
     }
   }
 
+  function handleHearNaturalFix(sentence: string) {
+    if (isRecording) return;
+    const trimmed = sentence.trim();
+    if (ttsSnapshot.phase !== 'idle' && ttsSnapshot.activeText === trimmed) {
+      stopSpeechPlayback();
+      return;
+    }
+    const spoken = speakEnglishText(trimmed, coachRate);
+    if (!spoken) {
+      showToast(
+        'Audio playback is unavailable in this browser — read the natural English fix aloud.',
+        'warn'
+      );
+    }
+  }
+
   const effectiveEvaluation =
     warmupDone && !lastAttempt
       ? evaluateWarmUpMastery({
@@ -368,6 +418,24 @@ export function QuickWarmUp({
   const isVerifying = micState === 'verifying';
   const isUploadError = micState === 'upload_error';
 
+  const slipFixText = lc.spotTheSlip?.correctedSentence.trim() ?? '';
+  const isSlipFixPlaying =
+    Boolean(slipFixText) &&
+    ttsSnapshot.phase !== 'idle' &&
+    ttsSnapshot.activeText === slipFixText;
+
+  const coachVariant = warmupDone
+    ? 'celebrating'
+    : coachRate === 0.85
+      ? 'calm'
+      : coachRate === 1.15
+        ? 'fast'
+        : 'natural';
+
+  const elapsedPct = Math.round(
+    ((WARMUP_SECONDS - secondsLeft) / WARMUP_SECONDS) * 100
+  );
+
   const transcriptPreview = lastAttempt?.transcript
     ? lastAttempt.transcript.length > 180
       ? `${lastAttempt.transcript.slice(0, 177).trimEnd()}…`
@@ -376,11 +444,11 @@ export function QuickWarmUp({
 
   return (
     <>
-      <div className="instruction-strip">
-        <div className="instruction-strip-title">
+      <div className="stage-step-eyebrow-row">
+        <span className="badge badge-teal">
           Step 1 · Goal &amp; 15-Second Spoken Warm-Up
-        </div>
-        <div className="instruction-strip-text">{lc.whatToDo}</div>
+        </span>
+        <h2 style={{ fontSize: '21px', fontWeight: 800 }}>{lesson.title}</h2>
       </div>
 
       <MasteryCriteriaBar
@@ -391,300 +459,191 @@ export function QuickWarmUp({
         showHint={hasAttempted && !warmupDone}
       />
 
-      <h2
-        style={{
-          fontSize: '21px',
-          fontWeight: 800,
-          marginBottom: '8px',
-        }}
-      >
-        {lesson.title}
-      </h2>
-      <p
-        style={{
-          color: 'var(--ink-700)',
-          fontSize: '14.5px',
-          maxWidth: '760px',
-        }}
-      >
-        {unit.summary}
-      </p>
-
-      {urduSupport ? <UrduGloss text={lc.urduIntro} /> : null}
-
-      {/* Real-World Scenario Card (Milestone 6A optional) */}
-      {lc.scenario ? (
-        <div
-          className="mualim-card"
-          style={{
-            marginTop: '16px',
-            background: 'var(--surface-muted)',
-            padding: '15px 18px',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '8px',
-              marginBottom: '10px',
-              flexWrap: 'wrap',
-            }}
-          >
-            <strong
-              style={{
-                fontSize: '12.5px',
-                color: 'var(--teal-700)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em',
-              }}
-            >
-              Real-World Scenario
-            </strong>
-            <span className="badge badge-teal">Context</span>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '12px',
-            }}
-          >
-            <div
-              style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}
-            >
-              <MapPin
-                size={15}
-                style={{
-                  color: 'var(--teal-700)',
-                  marginTop: '2px',
-                  flexShrink: 0,
-                }}
-                aria-hidden="true"
-              />
-              <div>
-                <div
-                  style={{
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    color: 'var(--ink-500)',
-                  }}
-                >
-                  Setting
-                </div>
-                <div style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
-                  {lc.scenario.setting}
-                </div>
-              </div>
-            </div>
-
-            <div
-              style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}
-            >
-              <UserCheck
-                size={15}
-                style={{
-                  color: 'var(--teal-700)',
-                  marginTop: '2px',
-                  flexShrink: 0,
-                }}
-                aria-hidden="true"
-              />
-              <div>
-                <div
-                  style={{
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    color: 'var(--ink-500)',
-                  }}
-                >
-                  Your Role
-                </div>
-                <div style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
-                  {lc.scenario.role}
-                </div>
-              </div>
-            </div>
-
-            <div
-              style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}
-            >
-              <Target
-                size={15}
-                style={{
-                  color: 'var(--teal-700)',
-                  marginTop: '2px',
-                  flexShrink: 0,
-                }}
-                aria-hidden="true"
-              />
-              <div>
-                <div
-                  style={{
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    color: 'var(--ink-500)',
-                  }}
-                >
-                  Goal
-                </div>
-                <div style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
-                  {lc.scenario.goal}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {/* Interactive Spot the Slip Warm-Up Card (Milestone 6A optional) */}
-      {lc.spotTheSlip ? (
-        <div
-          className="mualim-card"
-          style={{
-            marginTop: '14px',
-            background: 'var(--amber-50)',
-            borderColor: 'var(--amber-200)',
-            padding: '15px 18px',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '10px',
-              flexWrap: 'wrap',
-              marginBottom: '8px',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-              <Sparkles
-                size={15}
-                style={{ color: 'var(--amber-700)' }}
-                aria-hidden="true"
-              />
-              <strong style={{ fontSize: '13.5px', color: 'var(--amber-700)' }}>
-                Spot the Slip
-              </strong>
-              {slipRevealedEver ? (
-                <span className="badge badge-emerald">
-                  <Check size={11} aria-hidden="true" />
-                  <span>Reviewed</span>
-                </span>
-              ) : null}
-            </div>
-
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              aria-expanded={slipExpanded}
-              onClick={handleToggleSpotSlip}
-            >
-              {slipExpanded ? (
-                <>
-                  <EyeOff size={14} aria-hidden="true" />
-                  <span>Hide Natural English</span>
-                </>
-              ) : (
-                <>
-                  <Eye size={14} aria-hidden="true" />
-                  <span>Reveal Natural English</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <p
-            style={{
-              fontSize: '13px',
-              color: 'var(--ink-700)',
-              marginBottom: '8px',
-            }}
-          >
-            {lc.spotTheSlip.prompt}
-          </p>
-
-          <div
-            style={{
-              padding: '10px 12px',
-              borderRadius: '9px',
-              background: '#FFFFFF',
-              border: '1px solid var(--amber-200)',
-              fontSize: '14px',
-              color: 'var(--ink-900)',
-              fontStyle: 'italic',
-            }}
-          >
-            &ldquo;{lc.spotTheSlip.slipSentence}&rdquo;
-          </div>
-
-          {slipExpanded ? (
-            <div
-              role="status"
-              style={{
-                marginTop: '10px',
-                padding: '11px 13px',
-                borderRadius: '9px',
-                background: 'var(--emerald-50)',
-                border: '1px solid var(--emerald-100)',
-              }}
-            >
-              <div
-                style={{
-                  fontSize: '11.5px',
-                  fontWeight: 700,
-                  color: 'var(--emerald-700)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                  marginBottom: '3px',
-                }}
+      <div className="stage-split-grid">
+        {/* LEFT COLUMN — Compact Mission Ticket & Interactive Tap-to-Flip Ear Check */}
+        <div className="stage-split-col">
+          <div className="mission-ticket-card">
+            <div className="mission-ticket-head">
+              <span className="kpi-eyebrow" style={{ color: 'var(--teal-700)' }}>
+                Mission Briefing
+              </span>
+              <button
+                type="button"
+                className="mission-why-chip"
+                aria-expanded={showWhyMatters}
+                onClick={() => setShowWhyMatters((prev) => !prev)}
               >
-                Natural English
+                <span>Why this matters</span>
+                {showWhyMatters ? (
+                  <ChevronUp size={13} aria-hidden="true" />
+                ) : (
+                  <ChevronDown size={13} aria-hidden="true" />
+                )}
+              </button>
+            </div>
+
+            <p className="mission-ticket-lead">{lc.whatToDo}</p>
+
+            {showWhyMatters ? (
+              <div className="mission-why-drawer">
+                <p style={{ fontSize: '13.5px', color: 'var(--ink-700)' }}>
+                  {lc.whyMatters}
+                </p>
+                <p
+                  style={{
+                    fontSize: '12.5px',
+                    color: 'var(--ink-500)',
+                    marginTop: '6px',
+                  }}
+                >
+                  Unit focus: {unit.summary}
+                </p>
               </div>
-              <div
-                style={{
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  color: 'var(--emerald-700)',
-                }}
-              >
-                &ldquo;{lc.spotTheSlip.correctedSentence}&rdquo;
+            ) : null}
+
+            {urduSupport ? <UrduGloss text={lc.urduIntro} /> : null}
+
+            {lc.scenario ? (
+              <div className="scenario-badge-strip">
+                <div className="scenario-mini-pill">
+                  <MapPin size={14} aria-hidden="true" />
+                  <div>
+                    <span className="scenario-mini-label">Setting</span>
+                    <span className="scenario-mini-val">
+                      {lc.scenario.setting}
+                    </span>
+                  </div>
+                </div>
+                <div className="scenario-mini-pill">
+                  <UserCheck size={14} aria-hidden="true" />
+                  <div>
+                    <span className="scenario-mini-label">Your Role</span>
+                    <span className="scenario-mini-val">
+                      {lc.scenario.role}
+                    </span>
+                  </div>
+                </div>
+                <div className="scenario-mini-pill">
+                  <Target size={14} aria-hidden="true" />
+                  <div>
+                    <span className="scenario-mini-label">Goal</span>
+                    <span className="scenario-mini-val">
+                      {lc.scenario.goal}
+                    </span>
+                  </div>
+                </div>
               </div>
+            ) : null}
+          </div>
+
+          {/* Tap-to-Flip Spot the Slip Challenge Card */}
+          {lc.spotTheSlip ? (
+            <div
+              className={`flip-slip-card ${slipExpanded ? 'is-flipped' : ''}`}
+            >
+              <div className="flip-slip-header">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                  <Sparkles
+                    size={15}
+                    style={{ color: 'var(--amber-700)' }}
+                    aria-hidden="true"
+                  />
+                  <strong style={{ fontSize: '13.5px', color: 'var(--amber-700)' }}>
+                    Spot the Slip
+                  </strong>
+                  {slipRevealedEver ? (
+                    <span className="badge badge-emerald">
+                      <Check size={11} aria-hidden="true" />
+                      <span>Reviewed</span>
+                    </span>
+                  ) : null}
+                </div>
+
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  aria-expanded={slipExpanded}
+                  onClick={handleToggleSpotSlip}
+                >
+                  {slipExpanded ? (
+                    <>
+                      <EyeOff size={14} aria-hidden="true" />
+                      <span>Hide Natural Fix</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye size={14} aria-hidden="true" />
+                      <span>Reveal Natural Fix</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
               <p
                 style={{
-                  fontSize: '12.5px',
+                  fontSize: '13px',
                   color: 'var(--ink-700)',
-                  marginTop: '5px',
+                  marginBottom: '8px',
                 }}
               >
-                <strong>Why it works:</strong> {lc.spotTheSlip.why}
+                {lc.spotTheSlip.prompt}
               </p>
+
+              <div className="flip-slip-front">
+                <span className="flip-slip-tag is-slip">Awkward Slip</span>
+                <span>&ldquo;{lc.spotTheSlip.slipSentence}&rdquo;</span>
+              </div>
+
+              {slipExpanded ? (
+                <div className="flip-slip-back" role="status">
+                  <div className="flip-slip-back-top">
+                    <span className="flip-slip-tag is-fix">Natural English</span>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${
+                        isSlipFixPlaying ? 'btn-outline-teal' : 'btn-secondary'
+                      }`}
+                      style={{ padding: '4px 10px', minHeight: '32px' }}
+                      disabled={isRecording}
+                      onClick={() =>
+                        handleHearNaturalFix(lc.spotTheSlip!.correctedSentence)
+                      }
+                    >
+                      {isSlipFixPlaying ? (
+                        <Square size={12} aria-hidden="true" />
+                      ) : (
+                        <Volume2 size={13} aria-hidden="true" />
+                      )}
+                      <span>
+                        {isSlipFixPlaying ? 'Stop' : 'Hear Natural Fix'}
+                      </span>
+                    </button>
+                  </div>
+                  <div className="flip-slip-corrected">
+                    &ldquo;{lc.spotTheSlip.correctedSentence}&rdquo;
+                  </div>
+                  <p
+                    style={{
+                      fontSize: '12.5px',
+                      color: 'var(--ink-700)',
+                      marginTop: '6px',
+                    }}
+                  >
+                    <strong>Why it works:</strong> {lc.spotTheSlip.why}
+                  </p>
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>
-      ) : null}
 
-      <div className="grid-12" style={{ marginTop: '16px' }}>
+        {/* RIGHT COLUMN — Face-to-Face Coach 15-Second Voice Stage */}
         <div
-          className="mualim-card col-7"
-          style={{
-            background: 'var(--teal-50)',
-            borderColor: 'var(--teal-100)',
-          }}
+          className={`voice-coach-stage ${isRecording ? 'is-recording' : ''} ${
+            warmupDone ? 'is-mastered' : ''
+          }`}
         >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '8px',
-              marginBottom: '6px',
-              flexWrap: 'wrap',
-            }}
-          >
+          <div className="voice-coach-stage-top">
             <strong style={{ fontSize: '13.5px', color: 'var(--teal-700)' }}>
               Quick 15-Second Spoken Warm-Up
             </strong>
@@ -698,15 +657,31 @@ export function QuickWarmUp({
             )}
           </div>
 
-          <p
-            style={{
-              fontSize: '13.5px',
-              color: 'var(--ink-900)',
-              marginBottom: '12px',
-            }}
-          >
-            Say 1–2 full sentences aloud right now (at least 5s &amp; 8 words):{' '}
-            <em>{lc.speakPrompt}</em>
+          <div className="voice-coach-avatar-well">
+            <SpeakUpCoachAvatar
+              size={76}
+              variant={coachVariant}
+              isRecording={isRecording}
+              isSpeaking={isSlipFixPlaying}
+            />
+            <div className="voice-coach-timer-meta">
+              <span
+                className={`mono voice-coach-clock ${
+                  isRecording ? 'is-recording' : ''
+                }`}
+              >
+                00:{String(secondsLeft).padStart(2, '0')}
+              </span>
+              <span className="voice-coach-clock-sub">
+                {isRecording
+                  ? `${elapsedPct}% elapsed · speak naturally`
+                  : 'Target: ≥ 5s & ≥ 8 words'}
+              </span>
+            </div>
+          </div>
+
+          <p className="voice-coach-prompt">
+            Say 1–2 full sentences aloud right now: <em>{lc.speakPrompt}</em>
           </p>
 
           {/* Active Cobalt Recording Banner + Live 16-Segment AnalyserNode Meter */}
@@ -716,7 +691,6 @@ export function QuickWarmUp({
               role="status"
               aria-live="polite"
               style={{
-                marginBottom: '12px',
                 flexDirection: 'column',
                 gap: '10px',
               }}
@@ -785,9 +759,8 @@ export function QuickWarmUp({
             <div
               role="alert"
               style={{
-                marginBottom: '12px',
                 padding: '10px 12px',
-                borderRadius: '9px',
+                borderRadius: '10px',
                 background: 'var(--crimson-50)',
                 border: '1px solid var(--crimson-200)',
                 color: 'var(--crimson-700)',
@@ -828,10 +801,11 @@ export function QuickWarmUp({
               <>
                 <button
                   type="button"
-                  className="btn btn-sm"
+                  className="btn"
                   style={{
                     background: 'var(--cobalt-600)',
                     color: '#FFFFFF',
+                    flex: '1 1 180px',
                   }}
                   disabled={isVerifying || saving}
                   onClick={() => void handleFinishRecording()}
@@ -841,7 +815,7 @@ export function QuickWarmUp({
                 </button>
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-secondary"
                   onClick={handleCancel}
                 >
                   <X size={14} aria-hidden="true" />
@@ -851,14 +825,15 @@ export function QuickWarmUp({
             ) : (
               <button
                 type="button"
-                className={`btn ${warmupDone ? 'btn-secondary' : 'btn-primary'} btn-sm`}
+                className={`btn ${warmupDone ? 'btn-secondary' : 'btn-primary'}`}
+                style={{ width: '100%' }}
                 disabled={isVerifying || saving}
                 onClick={() => void handleStartWarmUp()}
               >
                 {isVerifying || saving ? (
                   <>
                     <Loader2
-                      size={14}
+                      size={15}
                       className="animate-spin"
                       aria-hidden="true"
                     />
@@ -868,7 +843,7 @@ export function QuickWarmUp({
                   </>
                 ) : (
                   <>
-                    <Mic size={14} aria-hidden="true" />
+                    <Mic size={15} aria-hidden="true" />
                     <span>
                       {warmupDone
                         ? 'Try Warm-Up Again'
@@ -884,11 +859,12 @@ export function QuickWarmUp({
 
           {transcriptPreview && !isRecording && !isVerifying ? (
             <div
-              role={!warmupDone && !effectiveEvaluation.passed ? 'alert' : 'status'}
+              role={
+                !warmupDone && !effectiveEvaluation.passed ? 'alert' : 'status'
+              }
               style={{
-                marginTop: '12px',
                 padding: '9px 12px',
-                borderRadius: '9px',
+                borderRadius: '10px',
                 background:
                   !warmupDone && !effectiveEvaluation.passed
                     ? 'var(--crimson-50)'
@@ -905,31 +881,14 @@ export function QuickWarmUp({
                     : 'var(--ink-700)',
               }}
             >
-              <strong>What we heard ({lastAttempt?.verifiedDurationSec}s):</strong>{' '}
+              <strong>
+                What we heard ({lastAttempt?.verifiedDurationSec}s):
+              </strong>{' '}
               <span style={{ fontStyle: 'italic' }}>
                 &ldquo;{transcriptPreview}&rdquo;
               </span>
             </div>
           ) : null}
-        </div>
-
-        <div
-          className="mualim-card col-5"
-          style={{ background: 'var(--surface-muted)' }}
-        >
-          <div
-            style={{
-              fontSize: '12.5px',
-              fontWeight: 700,
-              color: 'var(--teal-700)',
-              marginBottom: '6px',
-            }}
-          >
-            Why This Matters
-          </div>
-          <p style={{ fontSize: '13.5px', color: 'var(--ink-700)' }}>
-            {lc.whyMatters}
-          </p>
         </div>
       </div>
     </>

@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef, type KeyboardEvent } from 'react';
+import { useRef, type CSSProperties, type KeyboardEvent } from 'react';
+import { Check } from 'lucide-react';
 
 export interface LessonStepMeta {
   index: number;
@@ -59,11 +60,32 @@ export function FiveStepStepper({
     tabRefs.current[nextIndex]?.focus();
   }
 
+  const highestMastered =
+    completedSteps.length > 0 ? Math.max(...completedSteps) : 0;
+  const progressAnchor = Math.max(activeStep, highestMastered);
+  const progressPct = Math.round(
+    (progressAnchor / Math.max(1, LESSON_STEP_DEFS.length - 1)) * 100
+  );
+
   return (
-    <div className="stepper" role="tablist" aria-label="Lesson Steps">
+    <div
+      className="stepper stepper-constellation"
+      role="tablist"
+      aria-label="Lesson Steps"
+      style={
+        {
+          '--stepper-progress': `${progressPct}%`,
+        } as CSSProperties
+      }
+    >
+      <div className="stepper-filament-track" aria-hidden="true">
+        <div className="stepper-filament-fill" />
+      </div>
+
       {LESSON_STEP_DEFS.map((step) => {
         const isActive = activeStep === step.index;
-        const isDone = completedSteps.includes(step.index) && !isActive;
+        const isMastered = completedSteps.includes(step.index);
+        const isDone = isMastered && !isActive;
 
         let statusText = `Step ${step.index + 1}`;
         if (isDone) {
@@ -73,7 +95,7 @@ export function FiveStepStepper({
             (grammarChecked ? 1 : 0) + (writingEvaluated ? 1 : 0);
           if (subDone === 1) {
             statusText = '1/2 done';
-          } else if (subDone === 2 && completedSteps.includes(3)) {
+          } else if (subDone === 2 && isMastered) {
             statusText = '✓ Done';
           }
         }
@@ -91,11 +113,23 @@ export function FiveStepStepper({
             aria-selected={isActive}
             tabIndex={isActive ? 0 : -1}
             title={step.label}
-            className={`step-btn ${isActive ? 'active' : isDone ? 'done' : ''}`}
+            className={`step-btn step-node-btn ${
+              isActive ? 'active' : isDone ? 'done' : ''
+            }`}
             onClick={() => onSelectStep(step.index)}
             onKeyDown={(event) => handleTabKeyDown(event, step.index)}
           >
-            <span className="step-num">{statusText}</span>
+            <div className="step-node-top">
+              <span
+                className={`step-node-orb ${
+                  isMastered ? 'is-done' : isActive ? 'is-active' : ''
+                }`}
+                aria-hidden="true"
+              >
+                {isMastered ? <Check size={13} /> : step.index + 1}
+              </span>
+              <span className="step-num">{statusText}</span>
+            </div>
             <span className="step-title">{step.label}</span>
           </button>
         );

@@ -3461,6 +3461,1513 @@ button {
   }
 }
 
+/* ==========================================================================
+   PHASE B — ONE-BEAT-AT-A-TIME LESSON STAGE, COACH DOCK & UNIT QUEST HUB
+   ========================================================================== */
+.lesson-stage-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lesson-stage-header {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lesson-stage-top-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lesson-stage-node-pills,
+.lesson-stage-quick-jumps {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lesson-node-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--teal-50);
+  border: 1px solid var(--teal-100);
+  color: var(--teal-700);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lesson-node-link:hover {
+  background: var(--teal-100);
+  border-color: var(--teal-600);
+}
+
+.lesson-node-link.is-subtle {
+  background: var(--surface-muted);
+  border-color: var(--border-subtle);
+  color: var(--ink-700);
+}
+
+.lesson-node-link.is-subtle:hover {
+  background: var(--teal-50);
+  border-color: var(--teal-600);
+  color: var(--teal-700);
+}
+
+.lesson-stage-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lesson-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-500);
+  margin-top: 4px;
+}
+
+.lesson-stage-right-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Connected 5-Node Constellation Track Stepper */
+.stepper-constellation {
+  position: relative;
+  margin-bottom: 0;
+  padding: 6px 0;
+}
+
+.stepper-filament-track {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 26px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stepper-filament-fill {
+  height: 100%;
+  width: var(--stepper-progress, 0%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #047857 0%, #149868 65%, #0F766E 100%);
+  transition: width 0.3s ease;
+}
+
+.step-node-btn {
+  position: relative;
+  z-index: 1;
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.step-node-btn.active {
+  border-width: 1.5px;
+  border-color: var(--teal-600);
+  background: linear-gradient(160deg, var(--teal-50) 0%, #FFFFFF 100%);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16), var(--shadow-sm);
+}
+
+.step-node-btn.done {
+  border-color: var(--emerald-100);
+  background: linear-gradient(160deg, var(--emerald-50) 0%, #FFFFFF 100%);
+}
+
+.step-node-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.step-node-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface-muted);
+  border: 1.5px solid var(--border);
+  color: var(--ink-700);
+  flex-shrink: 0;
+}
+
+.step-node-orb.is-active {
+  background: var(--teal-600);
+  border-color: var(--teal-700);
+  color: #FFFFFF;
+}
+
+.step-node-orb.is-done {
+  background: var(--emerald-600);
+  border-color: var(--emerald-700);
+  color: #FFFFFF;
+}
+
+.lesson-stage-shell {
+  min-height: 380px;
+  padding: 24px 26px;
+  border-radius: 20px;
+}
+
+.lesson-stage-transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lesson-stage-counter {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+/* Persistent Contextual "Ask SpeakUp Coach" Dock */
+.coach-dock {
+  background: linear-gradient(135deg, rgba(240, 253, 250, 0.96) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border: 1px solid var(--teal-100);
+  border-radius: 18px;
+  padding: 13px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coach-dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.coach-dock-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.coach-dock-copy {
+  min-width: 0;
+}
+
+.coach-dock-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--teal-700);
+}
+
+.coach-dock-tip {
+  font-size: 13px;
+  color: var(--ink-700);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.coach-dock-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.coach-pace-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.coach-pace-pill {
+  border: none;
+  background: transparent;
+  color: var(--ink-700);
+  min-height: 30px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.coach-pace-pill.active {
+  background: var(--teal-600);
+  color: #FFFFFF;
+}
+
+.coach-dock-hint-popover {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--amber-200);
+}
+
+.coach-dock-hint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.coach-dock-hint-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber-700);
+}
+
+/* Shared Split-Stage Layout for Steps 1 & 3 */
+.stage-step-eyebrow-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.stage-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.stage-split-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mission-ticket-card {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.mission-ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.mission-why-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  min-height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  color: var(--teal-700);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mission-why-chip:hover {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+}
+
+.mission-ticket-lead {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink-900);
+  line-height: 1.55;
+}
+
+.mission-why-drawer {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+}
+
+.scenario-badge-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.scenario-mini-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  color: var(--teal-700);
+}
+
+.scenario-mini-pill svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.scenario-mini-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+
+.scenario-mini-val {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-900);
+  line-height: 1.35;
+}
+
+/* Interactive Flip-Card Spot the Slip & Speaking Slips */
+.flip-slip-card {
+  background: var(--amber-50);
+  border: 1px solid var(--amber-200);
+  border-radius: 16px;
+  padding: 15px 16px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.flip-slip-card.is-flipped {
+  border-color: var(--emerald-600);
+  background: linear-gradient(180deg, var(--amber-50) 0%, #FFFFFF 100%);
+}
+
+.flip-slip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.flip-slip-front {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--crimson-200);
+  font-size: 14px;
+  color: var(--ink-900);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flip-slip-back {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--emerald-50);
+  border: 1px solid var(--emerald-100);
+}
+
+.flip-slip-back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.flip-slip-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flip-slip-tag.is-slip {
+  color: var(--crimson-700);
+}
+
+.flip-slip-tag.is-fix {
+  color: var(--emerald-700);
+}
+
+.flip-slip-corrected {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--emerald-700);
+}
+
+/* Face-to-Face Coach Voice Stage (Steps 1 & 3) */
+.voice-coach-stage {
+  background: linear-gradient(160deg, var(--teal-50) 0%, #FFFFFF 60%);
+  border: 1.5px solid var(--teal-100);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.voice-coach-stage.is-recording {
+  background: linear-gradient(160deg, var(--cobalt-50) 0%, #FFFFFF 65%);
+  border-color: var(--cobalt-600);
+}
+
+.voice-coach-stage.is-mastered {
+  border-color: var(--emerald-600);
+}
+
+.voice-coach-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.voice-coach-avatar-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid var(--border-subtle);
+}
+
+.voice-coach-timer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.voice-coach-clock {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink-900);
+  line-height: 1.1;
+}
+
+.voice-coach-clock.is-recording {
+  color: var(--cobalt-700);
+}
+
+.voice-coach-clock-sub {
+  font-size: 12px;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+
+.voice-coach-prompt {
+  font-size: 13.5px;
+  color: var(--ink-900);
+  line-height: 1.5;
+}
+
+.rehearsal-ring-wrap {
+  flex-shrink: 0;
+}
+
+/* Step 2: 4-Beat Interactive Concept Deck */
+.beat-switcher,
+.cue-deck-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.beat-pill-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-700);
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.beat-pill-btn:hover {
+  border-color: var(--teal-600);
+  color: var(--teal-700);
+}
+
+.beat-pill-btn.active {
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+  color: #FFFFFF;
+}
+
+.beat-deck-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contrast-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contrast-card {
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+}
+
+.contrast-card.is-avoid {
+  background: var(--crimson-50);
+  border-color: var(--crimson-200);
+}
+
+.contrast-card.is-natural {
+  background: var(--emerald-50);
+  border-color: var(--emerald-100);
+}
+
+.contrast-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.contrast-card-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+.contrast-card.is-avoid .contrast-card-label {
+  color: var(--crimson-700);
+}
+
+.contrast-card.is-natural .contrast-card-label {
+  color: var(--emerald-700);
+  margin-bottom: 0;
+}
+
+.contrast-card-text {
+  font-size: 14.5px;
+  color: var(--ink-900);
+}
+
+.rule-pill-deck {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rule-pill-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.rule-selector-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--ink-700);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.rule-selector-pill.active {
+  background: var(--teal-50);
+  border-color: var(--teal-600);
+  color: var(--teal-700);
+  font-weight: 700;
+}
+
+.rule-pill-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rule-pill-example {
+  font-size: 13px;
+  color: var(--teal-700);
+  background: var(--teal-50);
+  border: 1px solid var(--teal-100);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-weight: 600;
+}
+
+.model-voices-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.model-voices-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.model-voice-card {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 13px 15px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.model-voice-card.is-playing {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+}
+
+.model-voice-card.is-listened {
+  border-color: var(--emerald-600);
+}
+
+.model-voice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.model-voice-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.model-voice-tip {
+  font-size: 12.5px;
+  color: var(--teal-700);
+}
+
+.no-speakers-fallback-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+.slips-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.dialogue-deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.karaoke-dialogue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.karaoke-turn-card {
+  width: min(100%, 660px);
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.karaoke-turn-card.is-primary {
+  align-self: flex-start;
+  background: var(--teal-50);
+  border-color: var(--teal-100);
+}
+
+.karaoke-turn-card.is-partner {
+  align-self: flex-end;
+  background: var(--surface);
+}
+
+.karaoke-turn-card.is-active-turn {
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.karaoke-turn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.stress-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.stress-spotlight-card {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stress-word-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stress-word-title {
+  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.stress-ipa {
+  font-size: 12px;
+  color: var(--ink-500);
+}
+
+.stress-guide-banner {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--teal-50);
+  border: 1px solid var(--teal-100);
+  color: var(--teal-700);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stress-audio-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.beat-micro-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Step 3: Cue Deck, Live-Lighting Keyword Chips & Echo Lines */
+.starter-preview-box,
+.speaking-frame-box {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+}
+
+.starter-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.speaking-frame-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+  color: var(--ink-900);
+}
+
+.keyword-radar-block {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.keyword-radar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal-700);
+}
+
+.keyword-radar-chips {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.keyword-chip-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid var(--teal-100);
+  color: var(--teal-700);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.keyword-chip-live.is-lit {
+  background: var(--emerald-600);
+  border-color: var(--emerald-700);
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(4, 120, 87, 0.28);
+}
+
+.echo-line-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+}
+
+.echo-line-card.is-done {
+  border-color: var(--emerald-600);
+  background: var(--emerald-50);
+}
+
+.echo-line-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 200px;
+  font-size: 13.5px;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.echo-line-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Step 4: Tactile .puzzle-slot Grammar Deck & Split Writing Studio */
+.puzzle-deck-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.puzzle-jumper-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.puzzle-jumper-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--ink-700);
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.puzzle-jumper-btn.is-current {
+  border-color: var(--teal-600);
+  background: var(--teal-700);
+  color: #FFFFFF;
+}
+
+.puzzle-jumper-btn.is-answered:not(.is-current) {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+  color: var(--teal-700);
+}
+
+.puzzle-jumper-btn.is-right:not(.is-current) {
+  border-color: var(--emerald-600);
+  background: var(--emerald-50);
+  color: var(--emerald-700);
+}
+
+.puzzle-jumper-btn.is-wrong:not(.is-current) {
+  border-color: var(--crimson-600);
+  background: var(--crimson-50);
+  color: var(--crimson-700);
+}
+
+.puzzle-dot-filled {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.puzzle-deck-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.puzzle-card {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.puzzle-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.puzzle-prompt-sentence,
+.puzzle-prompt-headline {
+  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--ink-900);
+  margin-bottom: 14px;
+}
+
+.puzzle-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 12px;
+  margin: 0 4px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  vertical-align: baseline;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.puzzle-slot.is-empty {
+  background: #FFFFFF;
+  border: 1.5px dashed var(--teal-600);
+  color: var(--ink-500);
+  font-weight: 600;
+}
+
+.puzzle-slot.is-filled {
+  background: var(--teal-50);
+  border: 1.5px solid var(--teal-600);
+  color: var(--teal-700);
+}
+
+.puzzle-slot.is-correct {
+  background: var(--emerald-50);
+  border: 1.5px solid var(--emerald-600);
+  color: var(--emerald-700);
+}
+
+.puzzle-slot.is-wrong {
+  background: var(--crimson-50);
+  border: 1.5px solid var(--crimson-600);
+  color: var(--crimson-700);
+}
+
+.puzzle-options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.puzzle-opt-btn {
+  margin-bottom: 0;
+  border-radius: 12px;
+}
+
+.puzzle-opt-key {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--ink-700);
+  flex-shrink: 0;
+}
+
+.quiz-option.selected .puzzle-opt-key {
+  background: var(--teal-600);
+  border-color: var(--teal-700);
+  color: #FFFFFF;
+}
+
+.quiz-option.correct .puzzle-opt-key {
+  background: var(--emerald-600);
+  border-color: var(--emerald-700);
+  color: #FFFFFF;
+}
+
+.quiz-option.wrong .puzzle-opt-key {
+  background: var(--crimson-600);
+  border-color: var(--crimson-700);
+  color: #FFFFFF;
+}
+
+.puzzle-card-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.puzzle-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.writing-studio-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.writing-studio-sidebar,
+.writing-studio-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.word-gauge-card {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+}
+
+.word-gauge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-700);
+  margin-bottom: 6px;
+}
+
+.model-sample-box {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--teal-100);
+  font-size: 13px;
+  color: var(--ink-700);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Step 5: Celebration Launchpad & Connected Constellation Nodes */
+.summary-launchpad {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-celebration-hero {
+  align-items: center;
+}
+
+.summary-celebration-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.summary-studio-handoff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--teal-50) 0%, #FFFFFF 65%);
+  border: 1px solid var(--teal-100);
+}
+
+.summary-constellation-strip {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.summary-constellation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.summary-node-tile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-muted);
+  color: var(--teal-700);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.summary-node-tile:hover {
+  border-color: var(--teal-600);
+  background: var(--teal-50);
+  transform: translateY(-1px);
+}
+
+.summary-node-tile.is-campus {
+  background: linear-gradient(135deg, #04483C 0%, #0B132B 100%);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #ECFDF5;
+}
+
+.summary-node-tile.is-campus .summary-node-title {
+  color: #FFFFFF;
+}
+
+.summary-node-tile.is-campus .summary-node-sub {
+  color: #A7F3D0;
+}
+
+.summary-node-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.summary-node-sub {
+  font-size: 12px;
+  color: var(--ink-500);
+}
+
+/* Unit Quest Hub (/units/[unitId]) */
+.unit-quest-hero {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 58%);
+  border-color: var(--teal-100);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.unit-quest-hero-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.unit-quest-hero-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.unit-quest-ring-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--teal-100);
+  flex-shrink: 0;
+}
+
+.unit-quest-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.unit-quest-progress-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--teal-100);
+}
+
+.unit-quest-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.unit-quest-track::before {
+  content: "";
+  position: absolute;
+  left: 34px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--teal-600) 0%, var(--border) 100%);
+  pointer-events: none;
+}
+
+.unit-quest-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-muted);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.unit-quest-node:hover {
+  border-color: var(--teal-600);
+  background: #FFFFFF;
+}
+
+.unit-quest-node.is-active {
+  border: 1.5px solid var(--teal-600);
+  background: linear-gradient(90deg, var(--teal-50) 0%, #FFFFFF 45%);
+  box-shadow: var(--shadow-xs);
+}
+
+.unit-quest-node.is-completed {
+  border-color: var(--emerald-100);
+  background: linear-gradient(90deg, var(--emerald-50) 0%, #FFFFFF 45%);
+}
+
+.unit-quest-node-orb-col {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.unit-quest-node-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.unit-quest-node-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.unit-quest-node-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink-900);
+}
+
+.unit-quest-node-meta {
+  font-size: 12.5px;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+
+.unit-vocab-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--ink-500);
+  margin-bottom: 12px;
+}
+
+.unit-vocab-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13.5px;
+  color: var(--ink-900);
+}
+
+.unit-vocab-preview-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.unit-vocab-preview-card {
+  padding: 11px 13px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.unit-practice-launch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 920px) {
+  .stage-split-grid,
+  .writing-studio-split,
+  .contrast-split-grid,
+  .scenario-badge-strip {
+    grid-template-columns: 1fr;
+  }
+  .stepper-filament-track {
+    display: none;
+  }
+  .lesson-stage-shell {
+    padding: 18px 16px;
+  }
+  .unit-quest-node {
+    flex-wrap: wrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

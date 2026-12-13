@@ -1,12 +1,30 @@
 'use client';
 
-import { useCallback, useRef, useState, useTransition } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useTransition,
+} from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Compass,
+  Dumbbell,
+  Layers,
+  Map,
+} from 'lucide-react';
 import { ConceptExamples } from '@/components/features/lesson/ConceptExamples';
 import { FiveStepStepper } from '@/components/features/lesson/FiveStepStepper';
 import { GrammarWritingTabs } from '@/components/features/lesson/GrammarWritingTabs';
 import { GuidedCountdown } from '@/components/features/lesson/GuidedCountdown';
+import {
+  LessonCoachDock,
+  type CoachRate,
+} from '@/components/features/lesson/LessonCoachDock';
 import { LessonSummaryHandoff } from '@/components/features/lesson/LessonSummaryHandoff';
 import { QuickWarmUp } from '@/components/features/lesson/QuickWarmUp';
 import { useToast } from '@/components/ui/Toast';
@@ -15,7 +33,11 @@ import {
   isStep4Complete,
   normalizeCompletedSteps,
 } from '@/lib/curriculum/progress-logic';
-import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
+import {
+  dispatchFluencyXpUpdate,
+  dispatchUrduSupportUpdate,
+  subscribeUrduSupportUpdate,
+} from '@/lib/events/student-events';
 import {
   recordLessonStepAction,
   updateUrduSupportAction,
@@ -49,6 +71,7 @@ export function LessonWorkspaceClient({
 
   const [activeStep, setActiveStep] = useState(0);
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
+  const [coachRate, setCoachRate] = useState<CoachRate>(1.0);
   const [fluencyXp, setFluencyXp] = useState(initialFluencyXp);
   const [completedSteps, setCompletedSteps] = useState<number[]>(
     normalizeCompletedSteps(initialProgress.completedSteps)
@@ -81,6 +104,13 @@ export function LessonWorkspaceClient({
   const [milestoneAwarded, setMilestoneAwarded] = useState(
     initialProgress.milestoneAwarded
   );
+
+  // Sync live Urdu support toggle with Floating SpeakUp HUD
+  useEffect(() => {
+    return subscribeUrduSupportUpdate((enabled) => {
+      setUrduSupport(enabled);
+    });
+  }, []);
 
   const studioHref = `/speaking-studio?unit=${encodeURIComponent(unit.id)}&lesson=${encodeURIComponent(lesson.id)}&topic=${encodeURIComponent(lesson.title)}`;
 
@@ -273,47 +303,85 @@ export function LessonWorkspaceClient({
   function handleToggleUrdu() {
     const next = !urduSupport;
     setUrduSupport(next);
+    dispatchUrduSupportUpdate(next);
     startTransition(async () => {
       await updateUrduSupportAction({ enabled: next });
     });
   }
 
   return (
-    <>
-      {/* Lesson Header — strictly NO Speaking Studio detour button here */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '12px',
-          marginBottom: '16px',
-        }}
-      >
-        <div>
-          <h1 style={{ fontSize: '21px', fontWeight: 800 }}>
-            Unit {unit.orderIndex} · {lesson.title}
-          </h1>
-          <div style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
-            {unit.stage} Stage · {lesson.speakingMin} min speaking /{' '}
-            {lesson.totalMin} min total
+    <div className="lesson-stage-wrapper">
+      {/* Connected Constellation Stage Header — strictly NO premature Speaking Studio detour */}
+      <header className="lesson-stage-header">
+        <div className="lesson-stage-top-links">
+          <div className="lesson-stage-node-pills">
+            <Link
+              href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
+              className="lesson-node-link"
+            >
+              <Compass size={13} aria-hidden="true" />
+              <span>← Unit {unit.orderIndex} Constellation</span>
+            </Link>
+            <Link href={`/units/${unit.id}`} className="lesson-node-link">
+              <Map size={13} aria-hidden="true" />
+              <span>Unit {unit.orderIndex} Quest Hub</span>
+            </Link>
+          </div>
+
+          <div className="lesson-stage-quick-jumps">
+            <Link
+              href={`/practice/vocabulary?unit=${encodeURIComponent(unit.id)}`}
+              className="lesson-node-link is-subtle"
+            >
+              <Layers size={13} aria-hidden="true" />
+              <span>Vocab Deck</span>
+            </Link>
+            <Link
+              href={`/practice/writing-grammar?unit=${encodeURIComponent(unit.id)}`}
+              className="lesson-node-link is-subtle"
+            >
+              <Dumbbell size={13} aria-hidden="true" />
+              <span>Skill Gym</span>
+            </Link>
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            aria-pressed={urduSupport}
-            onClick={handleToggleUrdu}
-          >
-            Urdu Support: <strong>{urduSupport ? 'ON' : 'OFF'}</strong>
-          </button>
-        </div>
-      </div>
+        <div className="lesson-stage-title-row">
+          <div>
+            <h1 style={{ fontSize: '22px', fontWeight: 800 }}>
+              Unit {unit.orderIndex} · {lesson.title}
+            </h1>
+            <div className="lesson-stage-meta">
+              <span className="badge badge-teal">{unit.stage} Stage</span>
+              <span>
+                {lesson.speakingMin} min speaking / {lesson.totalMin} min total
+              </span>
+            </div>
+          </div>
 
-      {/* Horizontal 5-Step Stepper */}
+          <div className="lesson-stage-right-pills">
+            <span
+              className={`badge mono ${
+                completedSteps.length >= 5 ? 'badge-emerald' : 'badge-teal'
+              }`}
+            >
+              <CheckCircle2 size={13} aria-hidden="true" />
+              <span>{completedSteps.length}/5 Mastered</span>
+            </span>
+
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              aria-pressed={urduSupport}
+              onClick={handleToggleUrdu}
+            >
+              Urdu Support: <strong>{urduSupport ? 'ON' : 'OFF'}</strong>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Connected 5-Node Constellation Track */}
       <FiveStepStepper
         activeStep={activeStep}
         completedSteps={completedSteps}
@@ -322,21 +390,21 @@ export function LessonWorkspaceClient({
         onSelectStep={handleSelectStep}
       />
 
-      {/* Active Step Panel */}
+      {/* Focused One-Beat-at-a-Time Stage Card */}
       <section
         ref={stepPanelRef}
-        className="mualim-card"
+        className="mualim-card lesson-stage-shell"
         role="tabpanel"
         id={`lesson-panel-${activeStep}`}
         aria-labelledby={`lesson-tab-${activeStep}`}
         tabIndex={-1}
-        style={{ minHeight: '360px', padding: '26px' }}
       >
         {activeStep === 0 ? (
           <QuickWarmUp
             unit={unit}
             lesson={lesson}
             urduSupport={urduSupport}
+            coachRate={coachRate}
             warmupDone={warmupDone}
             onCompleteWarmUp={handleCompleteWarmUp}
           />
@@ -346,6 +414,7 @@ export function LessonWorkspaceClient({
           <ConceptExamples
             content={lesson.content}
             urduSupport={urduSupport}
+            coachRate={coachRate}
             initialMastered={conceptMastered}
             onConceptMasteryChange={handleConceptMasteryChange}
           />
@@ -354,6 +423,7 @@ export function LessonWorkspaceClient({
         {activeStep === 2 ? (
           <GuidedCountdown
             content={lesson.content}
+            coachRate={coachRate}
             guidedSpeakingDone={guidedSpeakingDone}
             onCompleteRehearsal={handleCompleteGuidedRehearsal}
           />
@@ -431,16 +501,18 @@ export function LessonWorkspaceClient({
         ) : null}
       </section>
 
-      {/* Step Footer Navigation */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginTop: '16px',
-          gap: '12px',
-        }}
-      >
+      {/* Persistent Contextual "Ask SpeakUp Coach" Bar */}
+      <LessonCoachDock
+        activeStep={activeStep}
+        lesson={lesson}
+        urduSupport={urduSupport}
+        coachRate={coachRate}
+        onChangeCoachRate={setCoachRate}
+        onToggleUrdu={handleToggleUrdu}
+      />
+
+      {/* Crisp Stage Transport Bar */}
+      <div className="lesson-stage-transport">
         <button
           type="button"
           className="btn btn-secondary"
@@ -451,7 +523,7 @@ export function LessonWorkspaceClient({
           <span>Previous</span>
         </button>
 
-        <div style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
+        <div className="lesson-stage-counter mono">
           Step {activeStep + 1} of 5
         </div>
 
@@ -471,6 +543,6 @@ export function LessonWorkspaceClient({
           </Link>
         )}
       </div>
-    </>
+    </div>
   );
 }
