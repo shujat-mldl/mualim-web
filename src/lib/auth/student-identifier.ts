@@ -3,6 +3,51 @@ import { z } from 'zod';
 const BASIC_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
+ * Shared school-lab NAT rate-limit bounds (15-minute sliding window per IP).
+ * Sized so 40–60 lab workstations sharing one outbound school IP can sign in
+ * or self-register simultaneously without false HTTP 429 lockouts while
+ * keeping automated brute-force enumeration bounded.
+ */
+export const MAX_SCHOOL_LOOKUPS_PER_WINDOW = 250;
+export const SCHOOL_LOOKUP_WINDOW_MS = 15 * 60 * 1000;
+export const MAX_REGISTRATIONS_PER_WINDOW = 150;
+export const REGISTRATION_WINDOW_MS = 15 * 60 * 1000;
+
+/**
+ * Pure client-side guard that suppresses redundant `/api/auth/verify-school`
+ * network lookups on `#schoolCodeInput` blur events (e.g. partial <3-char
+ * input, an already in-flight lookup, an already-verified code, or an
+ * unedited code that just failed validation/lookup).
+ */
+export function shouldSkipBlurSchoolVerify(input: {
+  rawCode: string;
+  verifiedCode: string | null;
+  lastFailedCode: string | null;
+  isVerifying: boolean;
+}): boolean {
+  const normalized = input.rawCode.trim().toUpperCase();
+  if (normalized.length < 3) {
+    return true;
+  }
+  if (input.isVerifying) {
+    return true;
+  }
+  if (
+    input.verifiedCode !== null &&
+    input.verifiedCode.trim().toUpperCase() === normalized
+  ) {
+    return true;
+  }
+  if (
+    input.lastFailedCode !== null &&
+    input.lastFailedCode.trim().toUpperCase() === normalized
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
  * Normalizes a student login identifier (either a real school email or a Roll ID)
  * into a deterministic Supabase Auth email scoped to the verified school code.
  *

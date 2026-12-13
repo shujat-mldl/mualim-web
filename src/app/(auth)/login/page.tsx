@@ -1,12 +1,15 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, CheckCircle2, Loader2, UserPlus } from 'lucide-react';
 import { SHARED_LAB_STORAGE_KEY } from '@/components/layout/SharedLabGuard';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useToast } from '@/components/ui/Toast';
-import { normalizeStudentLoginEmail } from '@/lib/auth/student-identifier';
+import {
+  normalizeStudentLoginEmail,
+  shouldSkipBlurSchoolVerify,
+} from '@/lib/auth/student-identifier';
 import {
   createSupabaseBrowserClient,
   isSupabaseConfigured,
@@ -26,7 +29,14 @@ export default function LoginPage() {
     null
   );
   const [schoolError, setSchoolError] = useState<string | null>(null);
+  const [lastFailedSchoolCode, setLastFailedSchoolCode] = useState<
+    string | null
+  >(null);
   const [verifyingSchool, setVerifyingSchool] = useState(false);
+  const inFlightVerifyRef = useRef<{
+    code: string;
+    promise: Promise<SchoolSummary | null>;
+  } | null>(null);
 
   const [fullName, setFullName] = useState('');
   const [cohortLabel, setCohortLabel] = useState('Cohort A');
@@ -68,43 +78,78 @@ export default function LoginPage() {
       return null;
     }
 
-    setVerifyingSchool(true);
-    setSchoolError(null);
-
-    try {
-      const response = await fetch('/api/auth/verify-school', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ schoolCode: trimmed }),
-      });
-
-      const payload = (await response.json()) as
-        | SchoolSummary
-        | { error?: string };
-
-      if (!response.ok || !('id' in payload)) {
-        setVerifiedSchool(null);
-        setSchoolError(
-          'error' in payload && payload.error
-            ? payload.error
-            : 'School code could not be verified.'
-        );
-        return null;
-      }
-
-      setSchoolCode(payload.code);
-      setVerifiedSchool(payload);
-      setSchoolError(null);
-      return payload;
-    } catch {
+    if (trimmed.length < 3 || trimmed.length > 32) {
       setVerifiedSchool(null);
       setSchoolError(
-        'Network issue while verifying school code. Please retry.'
+        trimmed.length < 3
+          ? 'Enter a valid school code (e.g. LHR-094).'
+          : 'School code is too long.'
       );
+      setLastFailedSchoolCode(trimmed);
       return null;
-    } finally {
-      setVerifyingSchool(false);
     }
+
+    if (verifiedSchool && verifiedSchool.code === trimmed) {
+      setSchoolError(null);
+      return verifiedSchool;
+    }
+
+    if (inFlightVerifyRef.current && inFlightVerifyRef.current.code === trimmed) {
+      return inFlightVerifyRef.current.promise;
+    }
+
+    const promise = (async (): Promise<SchoolSummary | null> => {
+      setVerifyingSchool(true);
+      setSchoolError(null);
+
+      try {
+        const response = await fetch('/api/auth/verify-school', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ schoolCode: trimmed }),
+        });
+
+        const payload = (await response.json()) as
+          | SchoolSummary
+          | { error?: string };
+
+        if (!response.ok || !('id' in payload)) {
+          setVerifiedSchool(null);
+          setSchoolError(
+            'error' in payload && payload.error
+              ? payload.error
+              : 'School code could not be verified.'
+          );
+          if (response.status === 400 || response.status === 404) {
+            setLastFailedSchoolCode(trimmed);
+          } else {
+            setLastFailedSchoolCode(null);
+          }
+          return null;
+        }
+
+        setSchoolCode(payload.code);
+        setVerifiedSchool(payload);
+        setSchoolError(null);
+        setLastFailedSchoolCode(null);
+        return payload;
+      } catch {
+        setVerifiedSchool(null);
+        setSchoolError(
+          'Network issue while verifying school code. Please retry.'
+        );
+        setLastFailedSchoolCode(null);
+        return null;
+      } finally {
+        if (inFlightVerifyRef.current?.code === trimmed) {
+          inFlightVerifyRef.current = null;
+        }
+        setVerifyingSchool(false);
+      }
+    })();
+
+    inFlightVerifyRef.current = { code: trimmed, promise };
+    return promise;
   }
 
   async function handleSignIn(activeSchool: SchoolSummary) {
@@ -568,9 +613,17 @@ export default function LoginPage() {
                     setSchoolCode(event.target.value.toUpperCase());
                     if (verifiedSchool) setVerifiedSchool(null);
                     if (schoolError) setSchoolError(null);
+                    if (lastFailedSchoolCode) setLastFailedSchoolCode(null);
                   }}
                   onBlur={() => {
-                    if (schoolCode.trim()) {
+                    if (
+                      !shouldSkipBlurSchoolVerify({
+                        rawCode: schoolCode,
+                        verifiedCode: verifiedSchool?.code ?? null,
+                        lastFailedCode: lastFailedSchoolCode,
+                        isVerifying: verifyingSchool,
+                      })
+                    ) {
                       void verifySchoolCode(schoolCode);
                     }
                   }}

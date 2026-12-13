@@ -3,8 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import {
+  MAX_REGISTRATIONS_PER_WINDOW,
+  MAX_SCHOOL_LOOKUPS_PER_WINDOW,
+  REGISTRATION_WINDOW_MS,
+  SCHOOL_LOOKUP_WINDOW_MS,
   normalizeStudentLoginEmail,
   registerStudentRequestSchema,
+  shouldSkipBlurSchoolVerify,
 } from '../src/lib/auth/student-identifier.ts';
 import { registerStudentRequestSchema as groqSchemasRegisterExport } from '../src/lib/groq/schemas.ts';
 
@@ -148,7 +153,114 @@ describe('Student Registration Request Schema (registerStudentRequestSchema)', (
   });
 });
 
+describe('Shared School-Lab NAT Rate Limits & Blur Deduplication', () => {
+  it('exports shared-lab NAT rate-limit constants sized for 40-60 concurrent workstations', () => {
+    assert.equal(MAX_SCHOOL_LOOKUPS_PER_WINDOW, 250);
+    assert.equal(SCHOOL_LOOKUP_WINDOW_MS, 900_000);
+    assert.equal(MAX_REGISTRATIONS_PER_WINDOW, 150);
+    assert.equal(REGISTRATION_WINDOW_MS, 900_000);
+  });
+
+  it('skips blur school verification for empty, whitespace, or <3-char partial inputs', () => {
+    for (const rawCode of ['', '   ', 'L', 'LH', '  lh ']) {
+      assert.equal(
+        shouldSkipBlurSchoolVerify({
+          rawCode,
+          verifiedCode: null,
+          lastFailedCode: null,
+          isVerifying: false,
+        }),
+        true,
+        `Expected partial/empty code "${rawCode}" to skip blur verification`
+      );
+    }
+  });
+
+  it('skips blur school verification while an existing lookup is already in flight', () => {
+    assert.equal(
+      shouldSkipBlurSchoolVerify({
+        rawCode: 'LHR-094',
+        verifiedCode: null,
+        lastFailedCode: null,
+        isVerifying: true,
+      }),
+      true
+    );
+  });
+
+  it('skips blur school verification when rawCode matches verifiedCode or lastFailedCode regardless of case/spaces', () => {
+    assert.equal(
+      shouldSkipBlurSchoolVerify({
+        rawCode: ' lhr-094 ',
+        verifiedCode: 'LHR-094',
+        lastFailedCode: null,
+        isVerifying: false,
+      }),
+      true
+    );
+
+    assert.equal(
+      shouldSkipBlurSchoolVerify({
+        rawCode: ' bad-999 ',
+        verifiedCode: null,
+        lastFailedCode: 'BAD-999',
+        isVerifying: false,
+      }),
+      true
+    );
+  });
+
+  it('allows blur school verification for a fresh >=3-char code or after editing a verified/failed code', () => {
+    assert.equal(
+      shouldSkipBlurSchoolVerify({
+        rawCode: 'LHR-094',
+        verifiedCode: null,
+        lastFailedCode: null,
+        isVerifying: false,
+      }),
+      false
+    );
+
+    assert.equal(
+      shouldSkipBlurSchoolVerify({
+        rawCode: 'KHI-102',
+        verifiedCode: 'LHR-094',
+        lastFailedCode: null,
+        isVerifying: false,
+      }),
+      false
+    );
+
+    assert.equal(
+      shouldSkipBlurSchoolVerify({
+        rawCode: 'KHI-102',
+        verifiedCode: null,
+        lastFailedCode: 'BAD-999',
+        isVerifying: false,
+      }),
+      false
+    );
+  });
+});
+
 describe('Student Registration API & Login UI Security Contracts', () => {
+  it('wires shared-lab NAT rate-limit constants into /api/auth/verify-school', () => {
+    const routePath = path.resolve(
+      process.cwd(),
+      'src/app/api/auth/verify-school/route.ts'
+    );
+    const source = fs.readFileSync(routePath, 'utf8');
+
+    assert.match(source, /import[\s\S]*MAX_SCHOOL_LOOKUPS_PER_WINDOW[\s\S]*from\s+['"]@\/lib\/auth\/student-identifier['"]/);
+    assert.match(source, /import[\s\S]*SCHOOL_LOOKUP_WINDOW_MS[\s\S]*from\s+['"]@\/lib\/auth\/student-identifier['"]/);
+    assert.match(
+      source,
+      /checkDistributedRateLimit\(\s*`verify-school:\$\{clientIp\}`\s*,\s*MAX_SCHOOL_LOOKUPS_PER_WINDOW\s*,\s*SCHOOL_LOOKUP_WINDOW_MS\s*\)/
+    );
+    assert.match(source, /status:\s*429/);
+    assert.match(source, /'Retry-After':\s*String\(limit\.retryAfterSec\)/);
+  });
+
   it('enforces server-only registration safeguards and profile upsert in /api/auth/register', () => {
     const routePath = path.resolve(
       process.cwd(),
@@ -156,8 +268,12 @@ describe('Student Registration API & Login UI Security Contracts', () => {
     );
     const source = fs.readFileSync(routePath, 'utf8');
 
-    assert.match(source, /checkDistributedRateLimit\(/);
-    assert.match(source, /`register:\$\{clientIp\}`/);
+    assert.match(source, /import[\s\S]*MAX_REGISTRATIONS_PER_WINDOW[\s\S]*from\s+['"]@\/lib\/auth\/student-identifier['"]/);
+    assert.match(source, /import[\s\S]*REGISTRATION_WINDOW_MS[\s\S]*from\s+['"]@\/lib\/auth\/student-identifier['"]/);
+    assert.match(
+      source,
+      /checkDistributedRateLimit\(\s*`register:\$\{clientIp\}`\s*,\s*MAX_REGISTRATIONS_PER_WINDOW\s*,\s*REGISTRATION_WINDOW_MS\s*\)/
+    );
     assert.match(source, /status:\s*503/);
     assert.match(source, /email_confirm:\s*true/);
     assert.match(source, /status:\s*409/);
@@ -170,7 +286,7 @@ describe('Student Registration API & Login UI Security Contracts', () => {
     assert.match(source, /ignoreDuplicates:\s*true/);
   });
 
-  it('keeps /login client-safe, Cobalt-free, and wired to normalizeStudentLoginEmail', () => {
+  it('keeps /login client-safe, Cobalt-free, single-flight deduped, and wired to normalizeStudentLoginEmail', () => {
     const loginPath = path.resolve(
       process.cwd(),
       'src/app/(auth)/login/page.tsx'
@@ -178,6 +294,8 @@ describe('Student Registration API & Login UI Security Contracts', () => {
     const source = fs.readFileSync(loginPath, 'utf8');
 
     assert.match(source, /normalizeStudentLoginEmail/);
+    assert.match(source, /shouldSkipBlurSchoolVerify/);
+    assert.match(source, /inFlightVerifyRef/);
     assert.match(source, /Create Account/);
     assert.match(source, /Sign In/);
     assert.match(source, /\/api\/auth\/register/);

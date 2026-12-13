@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import {
+  MAX_REGISTRATIONS_PER_WINDOW,
+  REGISTRATION_WINDOW_MS,
   normalizeStudentLoginEmail,
   registerStudentRequestSchema,
 } from '@/lib/auth/student-identifier';
@@ -11,9 +13,6 @@ import {
   createSupabaseServiceRoleClient,
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
-
-const MAX_REGISTRATIONS_PER_WINDOW = 60;
-const REGISTRATION_WINDOW_MS = 15 * 60 * 1000;
 
 const LOCAL_PREVIEW_SCHOOLS: Record<
   string,
