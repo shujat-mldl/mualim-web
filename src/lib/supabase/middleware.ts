@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import type { Database } from '@/types/database';
 
-const STUDENT_ROUTE_PREFIXES = [
+const PROTECTED_ROUTE_PREFIXES = [
   '/dashboard',
   '/learning-path',
   '/units',
@@ -11,10 +11,11 @@ const STUDENT_ROUTE_PREFIXES = [
   '/practice',
   '/feedback',
   '/progress',
+  '/teacher',
 ];
 
-function isStudentRoute(pathname: string): boolean {
-  return STUDENT_ROUTE_PREFIXES.some(
+function isProtectedRoute(pathname: string): boolean {
+  return PROTECTED_ROUTE_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   );
 }
@@ -27,7 +28,7 @@ export async function updateSession(request: NextRequest) {
   if (!url || !anonKey) {
     // Fail closed in production so unauthenticated users can never reach protected routes.
     if (process.env.NODE_ENV === 'production') {
-      if (isStudentRoute(pathname) || pathname.startsWith('/api/')) {
+      if (isProtectedRoute(pathname) || pathname.startsWith('/api/')) {
         return NextResponse.json(
           {
             error:
@@ -77,7 +78,7 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user && isStudentRoute(pathname)) {
+  if (!user && isProtectedRoute(pathname)) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
     loginUrl.searchParams.set('next', pathname);

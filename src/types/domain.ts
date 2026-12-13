@@ -19,6 +19,7 @@ export interface SchoolSummary {
 
 export interface StudentShellProfile {
   id: string;
+  role?: 'student' | 'teacher' | 'coordinator';
   fullName: string;
   firstName: string;
   initials: string;
@@ -289,6 +290,68 @@ export interface ProgressViewModel {
   competencies: CompetencyMetric[];
   weeklySpeaking: WeeklySpeakingPoint[];
   unitSummaries: ProgressUnitSummary[];
+}
+
+export interface TeacherCohortStudentRow {
+  id: string;
+  fullName: string;
+  initials: string;
+  cohortLabel: string;
+  currentStage: ProficiencyStage;
+  fluencyXp: number;
+  streakDays: number;
+  lastActiveDatePkt: string | null;
+  verifiedSpeakingMinTotal: number;
+  verifiedSpeakingMin7d: number;
+  completedSessionsCount: number;
+  avgSpeakingScore: number | null;
+  lessonsMasteredCount: number;
+  lessonsInProgressCount: number;
+  vocabVerifiedCount: number;
+  writingEvaluatedCount: number;
+  pendingRetriesCount: number;
+  isAtRiskInactive: boolean;
+}
+
+export interface TeacherFocusAreaInsight {
+  focusArea: string;
+  totalOccurrences: number;
+  affectedStudentsCount: number;
+  retriedCount: number;
+  retryRatePct: number;
+  sampleMistakeSummary: string;
+  sampleImprovedText: string;
+}
+
+export interface TeacherStageCount {
+  stage: ProficiencyStage;
+  count: number;
+  pct: number;
+}
+
+export interface TeacherCohortKpis {
+  totalStudents: number;
+  activeStudents7d: number;
+  activeStudents7dPct: number;
+  atRiskStudentsCount: number;
+  totalVerifiedSpeakingMin: number;
+  avgSpeakingMinPerStudent: number;
+  totalLessonsMastered: number;
+  avgRubricScore: number | null;
+}
+
+export interface TeacherDashboardViewModel {
+  schoolName: string;
+  schoolCode: string;
+  viewerName: string;
+  viewerRoleLabel: 'Teacher' | 'Lab Coordinator' | 'Preview Coordinator';
+  generatedDatePkt: string;
+  cohorts: string[];
+  kpis: TeacherCohortKpis;
+  stageDistribution: TeacherStageCount[];
+  topFocusAreas: TeacherFocusAreaInsight[];
+  students: TeacherCohortStudentRow[];
+  isDevPreview: boolean;
 }
 
 export function getSpeakingRatioPct(

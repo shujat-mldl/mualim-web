@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {
   BarChart3,
   BookOpen,
+  GraduationCap,
   Home,
   Layers,
   Map,
@@ -43,7 +44,27 @@ export function Sidebar({
   student,
   onNavigate,
 }: SidebarProps) {
+  const isStaff =
+    student.role === 'teacher' || student.role === 'coordinator';
+
   const groups: NavGroupConfig[] = [
+    ...(isStaff
+      ? [
+          {
+            title: 'School Staff',
+            items: [
+              {
+                label: 'Cohort Analytics',
+                tooltip: 'Cohort Analytics',
+                href: '/teacher',
+                isActive: (path: string) => path.startsWith('/teacher'),
+                icon: GraduationCap,
+                badge: 'Staff',
+              },
+            ],
+          },
+        ]
+      : []),
     {
       title: 'My Learning',
       items: [
@@ -180,7 +201,9 @@ export function Sidebar({
           <div className="sidebar-footer-text" style={{ minWidth: 0, flex: 1 }}>
             <div className="sidebar-student-name">{student.fullName}</div>
             <div className="sidebar-student-meta">
-              {student.currentStage} Stage · {student.cohortLabel}
+              {isStaff
+                ? `${student.role === 'coordinator' ? 'Lab Coordinator' : 'School Teacher'}${student.schoolCode ? ` · ${student.schoolCode}` : ''}`
+                : `${student.currentStage} Stage · ${student.cohortLabel}`}
             </div>
           </div>
         </div>

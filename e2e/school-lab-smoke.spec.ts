@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -474,5 +475,125 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     }));
     expect(storageAfterSignOut.lessonDraft).toBeNull();
     expect(storageAfterSignOut.extraDraft).toBeNull();
+  });
+
+  test('6. Teacher & Lab Coordinator analytics portal, cohort/at-risk filtering & CSV export (/teacher)', async ({
+    page,
+  }) => {
+    await page.goto('/teacher');
+
+    // School header & read-only context
+    await expect(
+      page.getByRole('heading', {
+        name: /Model Secondary School, Lahore — Cohort & Lab Analytics/,
+      })
+    ).toBeVisible();
+    await expect(page.getByText('LHR-094', { exact: true })).toBeVisible();
+    await expect(
+      page.getByText('School Analytics · Read-Only', { exact: true })
+    ).toBeVisible();
+
+    // All 4 cohort KPI cards render cleanly
+    for (const kpiTitle of [
+      'Active Learners (7d PKT)',
+      'Verified Lab Speaking',
+      'Lessons Mastered',
+      'Avg Speaking Rubric',
+    ]) {
+      await expect(
+        page.locator('.kpi-eyebrow').getByText(kpiTitle, { exact: true })
+      ).toBeVisible();
+    }
+    await expect(page.getByText('8 / 10', { exact: true })).toBeVisible();
+    await expect(page.getByText('2 need attention', { exact: true })).toBeVisible();
+
+    // Top Coaching Focus Areas & Proficiency Stage Distribution cards
+    await expect(
+      page.getByRole('heading', { name: 'Top Coaching Focus Areas' })
+    ).toBeVisible();
+    for (const focusArea of [
+      'Past-Tense Consistency',
+      'Redundant Prepositions',
+      'Article Precision',
+      'Topic Signposting',
+    ]) {
+      await expect(page.getByText(focusArea, { exact: true })).toBeVisible();
+    }
+
+    await expect(
+      page.getByRole('heading', { name: 'Proficiency Stage Distribution' })
+    ).toBeVisible();
+    for (const stage of [
+      'Foundation',
+      'Developing',
+      'Intermediate',
+      'Advanced',
+    ]) {
+      await expect(
+        page.locator('.skill-row').getByText(stage, { exact: true })
+      ).toBeVisible();
+    }
+
+    // 10-student preview roster renders (staff profile excluded from student rows)
+    const rosterTable = page.getByRole('table', {
+      name: 'School cohort learner progress',
+    });
+    const rosterRows = rosterTable.locator('tbody tr');
+    await expect(rosterRows).toHaveCount(10);
+    await expect(rosterTable).not.toContainText('Prof. Nadia Qureshi');
+
+    // Exercise Cohort filtering -> Cohort A has 5 students
+    const cohortSelect = page.getByLabel('Filter by cohort');
+    await cohortSelect.selectOption('Cohort A');
+    await expect(rosterRows).toHaveCount(5);
+    await expect(rosterTable).toContainText('Amina Tariq');
+    await expect(rosterTable).toContainText('Zainab Raza');
+    await expect(rosterTable).not.toContainText('Hamza Nawaz');
+
+    // Combine with Needs Attention (0 min / 7d) -> 1 Cohort A learner (Zainab Raza)
+    await page.getByRole('button', { name: /Needs Attention \(2\)/ }).click();
+    await expect(rosterRows).toHaveCount(1);
+    await expect(rosterTable).toContainText('Zainab Raza');
+    await expect(rosterTable).not.toContainText('Danish Ali');
+
+    // Broaden back to All Cohorts while Needs Attention remains active -> both inactive learners
+    await cohortSelect.selectOption('ALL');
+    await expect(rosterRows).toHaveCount(2);
+    await expect(rosterTable).toContainText('Zainab Raza');
+    await expect(rosterTable).toContainText('Danish Ali');
+
+    // Reset Filters restores full 10-student preview roster
+    const resetBtn = page.getByRole('button', { name: 'Reset Filters' });
+    await expect(resetBtn).toBeVisible();
+    await resetBtn.click();
+    await expect(rosterRows).toHaveCount(10);
+    await expect(cohortSelect).toHaveValue('ALL');
+    await expect(resetBtn).toBeHidden();
+
+    // Trigger Export Cohort CSV and validate filename + RFC-4180 CSV contents
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Export Cohort CSV' }).click(),
+    ]);
+
+    expect(download.suggestedFilename()).toMatch(
+      /^speakup-lhr-094-cohort-\d{4}-\d{2}-\d{2}\.csv$/
+    );
+
+    const downloadPath = await download.path();
+    expect(downloadPath).toBeTruthy();
+    const csvContent = readFileSync(downloadPath!, 'utf8');
+    const csvLines = csvContent.split(/\r?\n/);
+
+    expect(csvLines).toHaveLength(11);
+    expect(csvLines[0]).toBe(
+      'Student Name,Cohort,Proficiency Stage,Verified Speaking Min (7d PKT),Verified Speaking Min (Total),Lessons Mastered,Lessons In Progress,Avg Speaking Score,Daily Streak (PKT),Last Active (PKT),Vocab Verified,Writing Evaluated,Pending Coaching Retries,Activity Status'
+    );
+    expect(csvContent).toContain('Amina Tariq,Cohort A,Advanced,');
+    expect(csvContent).toContain('Active (7d)');
+    expect(csvContent).toContain('Zainab Raza,Cohort A,Foundation,0,');
+    expect(csvContent).toContain('Danish Ali,Cohort B,Developing,0,');
+    expect(csvContent).toContain('Needs Attention (0 min / 7d)');
+    expect(csvContent).not.toContain('Prof. Nadia Qureshi');
   });
 });

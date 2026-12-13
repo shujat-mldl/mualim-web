@@ -52,6 +52,7 @@ function buildDevPreviewProfile(
   const fullName = 'Student Learner';
   return {
     id: 'preview-student',
+    role: 'student',
     fullName,
     firstName: 'Learner',
     initials: getInitials(fullName),
@@ -154,13 +155,30 @@ const loadAggregatedStudentContext = cache(
     ] = await Promise.all([
       getStudentLessonProgressMap(),
       getStudentVocabProgress(),
-      supabase
-        .from('profiles')
-        .select(
-          'id, school_id, full_name, cohort_label, current_stage, fluency_xp, streak_days, daily_speaking_goal_min, urdu_support, schools(code, name, shared_lab_timeout_sec)'
-        )
-        .eq('id', user.id)
-        .maybeSingle(),
+      (async () => {
+        const withRole = await supabase
+          .from('profiles')
+          .select(
+            'id, school_id, role, full_name, cohort_label, current_stage, fluency_xp, streak_days, daily_speaking_goal_min, urdu_support, schools(code, name, shared_lab_timeout_sec)'
+          )
+          .eq('id', user.id)
+          .maybeSingle();
+
+        if (
+          withRole.error &&
+          (withRole.error.code === '42703' ||
+            withRole.error.message.toLowerCase().includes('role'))
+        ) {
+          return supabase
+            .from('profiles')
+            .select(
+              'id, school_id, full_name, cohort_label, current_stage, fluency_xp, streak_days, daily_speaking_goal_min, urdu_support, schools(code, name, shared_lab_timeout_sec)'
+            )
+            .eq('id', user.id)
+            .maybeSingle();
+        }
+        return withRole;
+      })(),
       supabase
         .from('speaking_sessions')
         .select('id, active_speaking_sec, overall_score, started_at, status')
@@ -282,8 +300,15 @@ const loadAggregatedStudentContext = cache(
     const firstName =
       profile.full_name.trim().split(/\s+/)[0] ?? profile.full_name;
 
+    const resolvedRole =
+      'role' in profile &&
+      (profile.role === 'teacher' || profile.role === 'coordinator')
+        ? profile.role
+        : 'student';
+
     const student: StudentShellProfile = {
       id: profile.id,
+      role: resolvedRole,
       fullName: profile.full_name,
       firstName,
       initials: getInitials(profile.full_name),

@@ -204,12 +204,35 @@ export default function LoginPage() {
         return;
       }
 
-      // Enforce multi-school tenancy: student profile must match verified school
-      const { data: profile, error: profileError } = await supabase
+      // Enforce multi-school tenancy: profile must match verified school.
+      // Select role with zero-downtime fallback if migration 0006 is not applied yet.
+      let profile: { school_id: string; role?: string } | null = null;
+      let profileError: { code?: string; message?: string } | null = null;
+
+      const roleQuery = await supabase
         .from('profiles')
-        .select('school_id')
+        .select('school_id, role')
         .eq('id', authData.user.id)
         .maybeSingle();
+
+      if (
+        roleQuery.error &&
+        (roleQuery.error.code === '42703' ||
+          roleQuery.error.message.toLowerCase().includes('role'))
+      ) {
+        const legacyQuery = await supabase
+          .from('profiles')
+          .select('school_id')
+          .eq('id', authData.user.id)
+          .maybeSingle();
+        profile = legacyQuery.data
+          ? { school_id: legacyQuery.data.school_id, role: 'student' }
+          : null;
+        profileError = legacyQuery.error;
+      } else {
+        profile = roleQuery.data;
+        profileError = roleQuery.error;
+      }
 
       if (profileError || !profile || profile.school_id !== activeSchool.id) {
         await supabase.auth.signOut();
@@ -219,8 +242,10 @@ export default function LoginPage() {
         return;
       }
 
+      const isSchoolStaff =
+        profile.role === 'teacher' || profile.role === 'coordinator';
       showToast(`Welcome back to ${activeSchool.name}`, 'success');
-      router.push('/dashboard');
+      router.push(isSchoolStaff ? '/teacher' : '/dashboard');
       router.refresh();
     } catch {
       setFormError('Unable to sign in right now. Please try again.');

@@ -77,6 +77,9 @@ function getBreadcrumbs(
       { label: 'My Progress' },
     ];
   }
+  if (pathname.startsWith('/teacher')) {
+    return [{ label: 'Cohort Analytics' }];
+  }
 
   return [{ label: 'Dashboard', href: '/dashboard' }];
 }
@@ -92,6 +95,10 @@ export function Topbar({
   onSignOut,
 }: TopbarProps) {
   const isDashboard = pathname === '/dashboard';
+  const isTeacherContext =
+    pathname.startsWith('/teacher') ||
+    student.role === 'teacher' ||
+    student.role === 'coordinator';
   const breadcrumbs = getBreadcrumbs(pathname, student.activeUnitId);
   const ratio = getSpeakingRatioPct(
     student.speakingTodayMin,
@@ -139,25 +146,33 @@ export function Topbar({
       </div>
 
       <div className="topbar-right">
-        {!isDashboard ? (
-          <span
-            className="speaking-pill-top"
-            title={`Daily speaking goal (${student.speakingTodayMin}/${student.dailySpeakingGoalMin} min) and active speaking share (${ratio}%, goal 50%+). Only active student speech counts.`}
-          >
-            <span className="speaking-dot" aria-hidden="true" />
-            {student.speakingTodayMin}/{student.dailySpeakingGoalMin} min ·{' '}
-            {ratio}%
+        {isTeacherContext ? (
+          <span className="badge badge-teal">
+            School Analytics · Read-Only
           </span>
-        ) : null}
+        ) : (
+          <>
+            {!isDashboard ? (
+              <span
+                className="speaking-pill-top"
+                title={`Daily speaking goal (${student.speakingTodayMin}/${student.dailySpeakingGoalMin} min) and active speaking share (${ratio}%, goal 50%+). Only active student speech counts.`}
+              >
+                <span className="speaking-dot" aria-hidden="true" />
+                {student.speakingTodayMin}/{student.dailySpeakingGoalMin} min ·{' '}
+                {ratio}%
+              </span>
+            ) : null}
 
-        <span
-          className="xp-pill-top mono"
-          title="Total Fluency XP earned from speaking turns, lessons, and coaching retries"
-          aria-live="polite"
-        >
-          <Sparkles size={13} aria-hidden="true" />
-          <span>{fluencyXp.toLocaleString()} XP</span>
-        </span>
+            <span
+              className="xp-pill-top mono"
+              title="Total Fluency XP earned from speaking turns, lessons, and coaching retries"
+              aria-live="polite"
+            >
+              <Sparkles size={13} aria-hidden="true" />
+              <span>{fluencyXp.toLocaleString()} XP</span>
+            </span>
+          </>
+        )}
 
         {sharedLabMode ? (
           <button

@@ -20,6 +20,8 @@ export type SpeakingSpeakerDb = 'ai' | 'student';
 
 export type WritingSourceTypeDb = 'lesson' | 'extra_hub';
 
+export type UserRoleDb = 'student' | 'teacher' | 'coordinator';
+
 export interface Database {
   public: {
     Tables: {
@@ -54,6 +56,7 @@ export interface Database {
         Row: {
           id: string;
           school_id: string;
+          role?: UserRoleDb;
           full_name: string;
           cohort_label: string;
           current_stage: ProficiencyStageDb;
@@ -69,6 +72,7 @@ export interface Database {
         Insert: {
           id: string;
           school_id: string;
+          role?: UserRoleDb;
           full_name: string;
           cohort_label?: string;
           current_stage?: ProficiencyStageDb;
@@ -84,6 +88,7 @@ export interface Database {
         Update: {
           id?: string;
           school_id?: string;
+          role?: UserRoleDb;
           full_name?: string;
           cohort_label?: string;
           current_stage?: ProficiencyStageDb;
@@ -449,6 +454,10 @@ export interface Database {
           p_user_id: string;
         };
         Returns: number;
+      };
+      get_my_teacher_school_id: {
+        Args: Record<string, never>;
+        Returns: string | null;
       };
     };
     Enums: Record<string, never>;
