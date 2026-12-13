@@ -11,6 +11,7 @@ const PROTECTED_ROUTE_PREFIXES = [
   '/practice',
   '/feedback',
   '/progress',
+  '/placement',
   '/teacher',
 ];
 

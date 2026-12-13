@@ -596,4 +596,155 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     expect(csvContent).toContain('Needs Attention (0 min / 7d)');
     expect(csvContent).not.toContain('Prof. Nadia Qureshi');
   });
+
+  test('7. Optional 3-minute spoken placement check & Intermediate stage unlock (/dashboard -> /placement -> /learning-path)', async ({
+    page,
+  }) => {
+    await stubTts(page);
+
+    // Ensure clean dev_preview placement state so Journey 7 is idempotent on retries
+    await page.request.post('/api/placement/skip', {
+      data: { resetDevPreview: true },
+    });
+
+    const placementTranscripts = [
+      'On a typical school morning, I wake up early, review my timetable, and arrive before assembly. First, we attend science class, and one lab activity I genuinely enjoy is practicing clear spoken English presentations with classmates.',
+      'Last term, our team built a solar water filter for the campus exhibition. First, we gathered clean sand, charcoal, and plastic bottles; then we tested drainage speed carefully, and as a result our demonstration earned enthusiastic applause.',
+      'In my view, dedicating half of each English period to speaking aloud is essential because regular conversation builds real confidence quickly. Furthermore, while silent worksheets reinforce spelling rules, guided speaking prepares students for university interviews and teamwork.',
+    ];
+    let transcribeIndex = 0;
+
+    await page.route('**/api/speaking/transcribe', async (route) => {
+      const request = route.request();
+      expect(request.method()).toBe('POST');
+      expect(request.headers()['content-type'] ?? '').toContain(
+        'multipart/form-data'
+      );
+
+      const transcript =
+        placementTranscripts[
+          Math.min(transcribeIndex, placementTranscripts.length - 1)
+        ]!;
+      transcribeIndex += 1;
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          transcript,
+          verifiedDurationSec: 18,
+        }),
+      });
+    });
+
+    // 1. Verify optional placement invite banner renders on /dashboard and opens /placement
+    await page.goto('/dashboard');
+    const inviteLink = page.getByRole('link', {
+      name: /Take 3-Min Spoken Check \(\+30 XP\)/,
+    });
+    await expect(inviteLink).toBeVisible();
+    await inviteLink.click();
+    await page.waitForURL('**/placement');
+
+    await expect(
+      page.getByRole('heading', { name: 'Adaptive Spoken Placement Check' })
+    ).toBeVisible();
+
+    const xpPill = page.locator('.xp-pill-top');
+    const initialXp = parseXpCount(await xpPill.textContent());
+
+    // 2. Record all 3 graduated spoken prompts via fake mic stream
+    for (let promptIdx = 0; promptIdx < 3; promptIdx += 1) {
+      await expect(
+        page.getByText(`Prompt ${promptIdx + 1} of 3`, { exact: true })
+      ).toBeVisible();
+
+      const startBtn = page.getByRole('button', { name: 'Start Recording' });
+      await startBtn.click();
+
+      const stopBtn = page.getByRole('button', {
+        name: 'Stop & Verify Speech',
+      });
+      await expect(stopBtn).toHaveClass(/\brecording\b/);
+      await page.waitForTimeout(350);
+      await stopBtn.click();
+
+      await expect(page.getByText(/18s verified/)).toBeVisible();
+
+      if (promptIdx < 2) {
+        await page.getByRole('button', { name: 'Next Prompt →' }).click();
+      }
+    }
+
+    expect(transcribeIndex).toBe(3);
+
+    // 3. Submit placement evaluation and assert Intermediate Stage recommendation + +30 XP
+    const evalPromise = page.waitForResponse(
+      (res) =>
+        res.request().method() === 'POST' &&
+        res.url().includes('/api/placement/evaluate') &&
+        res.status() === 200
+    );
+    await page
+      .getByRole('button', { name: 'Finish & Get My Stage Recommendation' })
+      .click();
+    await evalPromise;
+
+    await expect(
+      page.getByRole('heading', { name: 'Intermediate Stage Unlocked' })
+    ).toBeVisible();
+    await expect(page.getByText('+30 XP', { exact: true })).toBeVisible();
+    await expect
+      .poll(async () => parseXpCount(await xpPill.textContent()))
+      .toBe(initialXp + 30);
+
+    for (const barLabel of [
+      'Fluency & Pacing',
+      'Grammar & Tense Control',
+      'Vocabulary Range',
+    ]) {
+      await expect(
+        page.locator('.skill-row').getByText(barLabel, { exact: true })
+      ).toBeVisible();
+    }
+
+    const startStageLink = page.getByRole('link', {
+      name: /Start Intermediate Stage \(Unit \d+ ·/,
+    });
+    await expect(startStageLink).toBeVisible();
+    await expect(startStageLink).toHaveAttribute('href', '/units/u4');
+
+    // 4. Verify Learning Path reflects Intermediate (u4) as Active & earlier stages open while Advanced stays locked
+    await page.getByRole('link', { name: 'View Full Learning Path' }).click();
+    await page.waitForURL('**/learning-path');
+
+    await expect(
+      page.getByRole('button', { name: 'Intermediate · Current' })
+    ).toBeVisible();
+
+    const activeNode = page.locator('.roadmap-node.active');
+    await expect(activeNode).toHaveCount(1);
+    await expect(activeNode).toContainText('Intermediate');
+    await expect(
+      activeNode.getByRole('link', { name: 'Continue Unit →' })
+    ).toHaveAttribute('href', '/units/u4');
+
+    // Foundation (u1) and Developing (u2) units are open (unlocked/completed) and NOT locked
+    await expect(
+      page.locator('.roadmap-node:not(.locked) a[href="/units/u1"]')
+    ).toBeVisible();
+    await expect(
+      page.locator('.roadmap-node:not(.locked) a[href="/units/u2"]')
+    ).toBeVisible();
+
+    // Advanced units remain earned (locked) after placement
+    const lockedNodes = page.locator('.roadmap-node.locked');
+    await expect(lockedNodes.last()).toContainText('Advanced');
+
+    // 5. Returning to /dashboard hides the placement invite banner (persisted dev_preview state)
+    await page.goto('/dashboard');
+    await expect(
+      page.getByRole('link', { name: /Take 3-Min Spoken Check \(\+30 XP\)/ })
+    ).toBeHidden();
+  });
 });

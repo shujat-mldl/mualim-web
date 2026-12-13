@@ -1,6 +1,7 @@
 import { WritingGrammarLabClient } from '@/components/features/practice/WritingGrammarLabClient';
 import { deriveUnitStatuses } from '@/lib/curriculum/progress-logic';
 import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
+import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import {
   getStudentExtraWritingMap,
   getStudentLessonProgressMap,
@@ -14,15 +15,20 @@ export default async function WritingGrammarPracticePage({
     tab?: string | string[];
   }>;
 }) {
-  const [params, units, progressByLessonId, extraWritingByUnit] =
+  const [params, units, progressByLessonId, extraWritingByUnit, student] =
     await Promise.all([
       searchParams,
       getAllUnitsWithLessons(),
       getStudentLessonProgressMap(),
       getStudentExtraWritingMap(),
+      loadStudentShellProfile(),
     ]);
 
-  const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
+  const unitStatuses = deriveUnitStatuses(
+    units,
+    progressByLessonId,
+    student.placedStage
+  );
   const unlockedUnits = units.filter(
     (unit) => unitStatuses[unit.id] !== 'locked' && unit.lessons.length > 0
   );

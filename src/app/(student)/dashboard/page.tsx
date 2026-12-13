@@ -6,6 +6,7 @@ import { SpeakingGoalRing } from '@/components/features/dashboard/SpeakingGoalRi
 import { SpeakingWarmUpCard } from '@/components/features/dashboard/SpeakingWarmUpCard';
 import { StageProgressBar } from '@/components/features/dashboard/StageProgressBar';
 import { WeeklySpeakingChart } from '@/components/features/dashboard/WeeklySpeakingChart';
+import { PlacementInviteBanner } from '@/components/features/placement/PlacementInviteBanner';
 import { loadDashboardViewModel } from '@/lib/dashboard/loader';
 import { getSpeakingRatioPct } from '@/types/domain';
 
@@ -66,6 +67,11 @@ export default async function DashboardPage() {
           </span>
         </div>
       </div>
+
+      {/* Optional First-Login 3-Minute Spoken Placement Invite */}
+      <PlacementInviteBanner
+        initialVisible={Boolean(data.showPlacementInvite)}
+      />
 
       {/* BAND 1: Single Primary Action Hero + Crisp Daily Speaking Goal */}
       <div className="grid-12" style={{ marginBottom: '22px' }}>

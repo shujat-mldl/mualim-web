@@ -132,24 +132,46 @@ export function getWordCountMeta(wordCount: number): {
   };
 }
 
+const STAGE_ORDER_RANK: Record<ProficiencyStage, number> = {
+  Foundation: 0,
+  Developing: 1,
+  Intermediate: 2,
+  Advanced: 3,
+};
+
 /**
  * Computes each unit's unlock status dynamically from per-lesson progress
- * using strict sequential progression ordered by `orderIndex` (Coursera/Udemy style):
- * - A brand-new student starts with ONLY the first unit (`orderIndex: 1`) active/unlocked.
- * - Each subsequent unit remains locked until all preceding units reach 100% completion.
+ * using strict sequential progression ordered by `orderIndex` (Coursera/Udemy style),
+ * optionally shifted forward by a server-verified `placedStage` floor:
+ * - A brand-new student without placement starts with ONLY `orderIndex: 1` active.
+ * - If a student placed into `Developing` or `Intermediate`, earlier-stage units are
+ *   marked `'unlocked'` (or `'completed'` if finished) for optional review, while the
+ *   first unit of the placed stage becomes `'active'` and subsequent units stay `'locked'`.
+ * - Placement caps at `Intermediate` (`floorRank <= 2`) so `Advanced` is always earned.
  */
 export function deriveUnitStatuses(
   units: readonly CurriculumUnitMetadata[],
   progressByLessonId: Readonly<
     Record<string, Pick<LessonProgressRecord, 'completedSteps'> | undefined>
-  >
+  >,
+  placedStage?: ProficiencyStage | null
 ): Record<string, UnitUnlockStatus> {
+  const floorRank = placedStage
+    ? Math.min(2, Math.max(0, STAGE_ORDER_RANK[placedStage] ?? 0))
+    : 0;
   const sorted = [...units].sort((a, b) => a.orderIndex - b.orderIndex);
   const statuses: Record<string, UnitUnlockStatus> = {};
   let activeAssigned = false;
 
   for (const unit of sorted) {
     const pct = getUnitProgressPct(unit, progressByLessonId);
+    const unitRank = STAGE_ORDER_RANK[unit.stage] ?? 0;
+
+    if (unitRank < floorRank) {
+      statuses[unit.id] =
+        unit.lessons.length > 0 && pct >= 100 ? 'completed' : 'unlocked';
+      continue;
+    }
 
     if (!activeAssigned) {
       if (unit.lessons.length > 0 && pct >= 100) {
@@ -173,6 +195,14 @@ export function deriveStudentStage(
 ): ProficiencyStage {
   const activeUnit = units.find((u) => unitStatuses[u.id] === 'active');
   if (activeUnit) return activeUnit.stage;
+
+  const advancedUnits = units.filter((u) => u.stage === 'Advanced');
+  if (
+    advancedUnits.length > 0 &&
+    advancedUnits.every((u) => unitStatuses[u.id] === 'completed')
+  ) {
+    return 'Advanced';
+  }
 
   const allCompleted =
     units.length > 0 && units.every((u) => unitStatuses[u.id] === 'completed');

@@ -4,6 +4,7 @@ import {
   deriveUnitStatuses,
 } from '@/lib/curriculum/progress-logic';
 import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
+import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import { getStudentLessonProgressMap } from '@/lib/progress/queries';
 import type { ProficiencyStage } from '@/types/domain';
 
@@ -27,13 +28,18 @@ export default async function LearningPathPage({
 }: {
   searchParams: Promise<{ stage?: string | string[] }>;
 }) {
-  const [params, units, progressByLessonId] = await Promise.all([
+  const [params, units, progressByLessonId, student] = await Promise.all([
     searchParams,
     getAllUnitsMetadata(),
     getStudentLessonProgressMap(),
+    loadStudentShellProfile(),
   ]);
 
-  const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
+  const unitStatuses = deriveUnitStatuses(
+    units,
+    progressByLessonId,
+    student.placedStage
+  );
   const currentStage = deriveStudentStage(units, unitStatuses);
   const activeUnit =
     units.find((u) => unitStatuses[u.id] === 'active') ?? units[0];

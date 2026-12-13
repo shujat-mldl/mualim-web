@@ -27,6 +27,8 @@ export interface StudentShellProfile {
   schoolName: string;
   schoolCode: string;
   currentStage: ProficiencyStage;
+  placedStage?: ProficiencyStage | null;
+  placementCompleted?: boolean;
   fluencyXp: number;
   streakDays: number;
   dailySpeakingGoalMin: number;
@@ -226,7 +228,7 @@ export interface RecommendedLessonSummary {
 
 export interface StageStepItem {
   stage: ProficiencyStage;
-  status: 'completed' | 'active' | 'locked';
+  status: 'completed' | 'active' | 'unlocked' | 'locked';
   label: string;
   href: string;
 }
@@ -267,6 +269,7 @@ export interface DashboardViewModel {
   warmUpTopics: string[];
   competencies: CompetencyMetric[];
   weeklySpeaking: WeeklySpeakingPoint[];
+  showPlacementInvite?: boolean;
 }
 
 export interface ProgressUnitSummary {

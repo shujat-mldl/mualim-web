@@ -21,7 +21,11 @@ export default async function VocabularyPracticePage({
       loadStudentShellProfile(),
     ]);
 
-  const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
+  const unitStatuses = deriveUnitStatuses(
+    units,
+    progressByLessonId,
+    student.placedStage
+  );
   const unlockedUnits = units.filter(
     (unit) => unitStatuses[unit.id] !== 'locked' && unit.vocab.length > 0
   );

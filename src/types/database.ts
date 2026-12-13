@@ -22,6 +22,8 @@ export type WritingSourceTypeDb = 'lesson' | 'extra_hub';
 
 export type UserRoleDb = 'student' | 'teacher' | 'coordinator';
 
+export type PlacedStageDb = 'foundation' | 'developing' | 'intermediate';
+
 export interface Database {
   public: {
     Tables: {
@@ -60,6 +62,8 @@ export interface Database {
           full_name: string;
           cohort_label: string;
           current_stage: ProficiencyStageDb;
+          placed_stage?: PlacedStageDb | null;
+          placement_completed_at?: string | null;
           fluency_xp: number;
           streak_days: number;
           last_active_date_pkt?: string | null;
@@ -76,6 +80,8 @@ export interface Database {
           full_name: string;
           cohort_label?: string;
           current_stage?: ProficiencyStageDb;
+          placed_stage?: PlacedStageDb | null;
+          placement_completed_at?: string | null;
           fluency_xp?: number;
           streak_days?: number;
           last_active_date_pkt?: string | null;
@@ -92,6 +98,8 @@ export interface Database {
           full_name?: string;
           cohort_label?: string;
           current_stage?: ProficiencyStageDb;
+          placed_stage?: PlacedStageDb | null;
+          placement_completed_at?: string | null;
           fluency_xp?: number;
           streak_days?: number;
           last_active_date_pkt?: string | null;
@@ -458,6 +466,14 @@ export interface Database {
       get_my_teacher_school_id: {
         Args: Record<string, never>;
         Returns: string | null;
+      };
+      complete_spoken_placement: {
+        Args: {
+          p_user_id: string;
+          p_recommended_stage: PlacedStageDb;
+          p_xp_bonus?: number;
+        };
+        Returns: Json;
       };
     };
     Enums: Record<string, never>;

@@ -390,16 +390,11 @@ export function buildDynamicStages(
       };
     }
 
-    const firstStageUnit = stageUnits[0];
     return {
       stage,
-      status: 'active',
-      label: firstStageUnit
-        ? `${stage} (Unit ${firstStageUnit.orderIndex})`
-        : stage,
-      href: firstStageUnit
-        ? `/units/${firstStageUnit.id}`
-        : `/learning-path?stage=${stage}`,
+      status: 'unlocked',
+      label: `${stage} (Unlocked)`,
+      href: `/learning-path?stage=${stage}`,
     };
   });
 }

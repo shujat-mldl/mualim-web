@@ -77,6 +77,12 @@ function getBreadcrumbs(
       { label: 'My Progress' },
     ];
   }
+  if (pathname.startsWith('/placement')) {
+    return [
+      { label: 'Dashboard', href: '/dashboard' },
+      { label: 'Spoken Placement Check' },
+    ];
+  }
   if (pathname.startsWith('/teacher')) {
     return [{ label: 'Cohort Analytics' }];
   }

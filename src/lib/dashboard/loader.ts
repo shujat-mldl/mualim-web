@@ -4,6 +4,7 @@ import {
   deriveUnitStatuses,
   getOverallPathProgressPct,
   getUnitProgressPct,
+  normalizeCompletedSteps,
 } from '@/lib/curriculum/progress-logic';
 import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
 import {
@@ -15,6 +16,7 @@ import {
   pickRecommendedLesson,
   type UnretriedCoachingCardSummary,
 } from '@/lib/dashboard/metrics';
+import { getDevPreviewPlacementState } from '@/lib/placement/evaluator';
 import {
   getStudentLessonProgressMap,
   getStudentVocabProgress,
@@ -27,6 +29,7 @@ import {
 } from '@/lib/supabase/server';
 import {
   getInitials,
+  toDisplayStage,
   type CompetencyMetric,
   type CurriculumUnitMetadata,
   type DashboardViewModel,
@@ -39,6 +42,39 @@ import {
   type WeeklySpeakingPoint,
 } from '@/types/domain';
 
+function isMissingColumnError(
+  error: { code?: string; message?: string } | null,
+  columnNames: readonly string[]
+): boolean {
+  if (!error) return false;
+  if (error.code === '42703') return true;
+  const lower = (error.message ?? '').toLowerCase();
+  return columnNames.some((col) => lower.includes(col.toLowerCase()));
+}
+
+function toPlacedStageLabel(
+  raw: string | null | undefined
+): ProficiencyStage | null {
+  if (
+    raw === 'foundation' ||
+    raw === 'developing' ||
+    raw === 'intermediate'
+  ) {
+    return toDisplayStage(raw);
+  }
+  return null;
+}
+
+function hasAnyLessonProgress(
+  progressByLessonId: Readonly<Record<string, LessonProgressRecord | undefined>>
+): boolean {
+  return Object.values(progressByLessonId).some(
+    (record) =>
+      record !== undefined &&
+      normalizeCompletedSteps(record.completedSteps).length > 0
+  );
+}
+
 const DEFAULT_WARM_UP_TOPICS = [
   'Describing Your Favorite Place in Lahore',
   'Explaining a School Science Experiment',
@@ -47,7 +83,10 @@ const DEFAULT_WARM_UP_TOPICS = [
 
 function buildDevPreviewProfile(
   activeUnitId: string,
-  stage: ProficiencyStage
+  stage: ProficiencyStage,
+  placedStage: ProficiencyStage | null,
+  placementCompleted: boolean,
+  fluencyXp: number
 ): StudentShellProfile {
   const fullName = 'Student Learner';
   return {
@@ -60,7 +99,9 @@ function buildDevPreviewProfile(
     schoolName: 'Model Secondary School, Lahore',
     schoolCode: 'LHR-094',
     currentStage: stage,
-    fluencyXp: 0,
+    placedStage,
+    placementCompleted,
+    fluencyXp,
     streakDays: 0,
     dailySpeakingGoalMin: 30,
     speakingTodayMin: 0,
@@ -84,6 +125,7 @@ interface AggregatedStudentContext {
   pendingRetriesCount: number;
   retriesSummary: string;
   latestFeedbackSessionId: string;
+  showPlacementInvite: boolean;
 }
 
 const loadAggregatedStudentContext = cache(
@@ -99,13 +141,25 @@ const loadAggregatedStudentContext = cache(
         getStudentVocabProgress(),
       ]);
 
-      const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
+      const devPlacement = getDevPreviewPlacementState();
+      const placedStageLabel = toPlacedStageLabel(devPlacement.placedStageDb);
+      const unitStatuses = deriveUnitStatuses(
+        units,
+        progressByLessonId,
+        placedStageLabel
+      );
       const derivedStage = deriveStudentStage(units, unitStatuses);
       const activeUnit =
         units.find((u) => unitStatuses[u.id] === 'active') ?? units[0];
       const activeUnitId = activeUnit?.id ?? 'u1';
 
-      const previewStudent = buildDevPreviewProfile(activeUnitId, derivedStage);
+      const previewStudent = buildDevPreviewProfile(
+        activeUnitId,
+        derivedStage,
+        placedStageLabel,
+        devPlacement.completed,
+        devPlacement.xpBonusAwarded
+      );
       const weekly = computePktWeeklySpeaking([]);
       const competencies = computeCompetencies({
         units,
@@ -118,6 +172,10 @@ const loadAggregatedStudentContext = cache(
         evaluatedWritingCount: 0,
       });
       const retries = buildRetriesSummary([], null);
+      const showPlacementInvite =
+        !devPlacement.completed &&
+        previewStudent.role !== 'teacher' &&
+        previewStudent.role !== 'coordinator';
 
       return {
         student: previewStudent,
@@ -131,6 +189,7 @@ const loadAggregatedStudentContext = cache(
         pendingRetriesCount: retries.pendingRetriesCount,
         retriesSummary: retries.retriesSummary,
         latestFeedbackSessionId: retries.targetSessionId,
+        showPlacementInvite,
       };
     }
 
@@ -156,6 +215,25 @@ const loadAggregatedStudentContext = cache(
       getStudentLessonProgressMap(),
       getStudentVocabProgress(),
       (async () => {
+        const withPlacement = await supabase
+          .from('profiles')
+          .select(
+            'id, school_id, role, full_name, cohort_label, current_stage, placed_stage, placement_completed_at, fluency_xp, streak_days, daily_speaking_goal_min, urdu_support, schools(code, name, shared_lab_timeout_sec)'
+          )
+          .eq('id', user.id)
+          .maybeSingle();
+
+        if (
+          !withPlacement.error ||
+          !isMissingColumnError(withPlacement.error, [
+            'placed_stage',
+            'placement_completed_at',
+            'role',
+          ])
+        ) {
+          return withPlacement;
+        }
+
         const withRole = await supabase
           .from('profiles')
           .select(
@@ -166,8 +244,7 @@ const loadAggregatedStudentContext = cache(
 
         if (
           withRole.error &&
-          (withRole.error.code === '42703' ||
-            withRole.error.message.toLowerCase().includes('role'))
+          isMissingColumnError(withRole.error, ['role'])
         ) {
           return supabase
             .from('profiles')
@@ -203,7 +280,20 @@ const loadAggregatedStudentContext = cache(
       throw new Error('Student profile record not found.');
     }
 
-    const unitStatuses = deriveUnitStatuses(units, progressByLessonId);
+    const rawPlacedStage =
+      'placed_stage' in profile && typeof profile.placed_stage === 'string'
+        ? profile.placed_stage
+        : null;
+    const placementCompleted = Boolean(
+      'placement_completed_at' in profile && profile.placement_completed_at
+    );
+    const placedStageLabel = toPlacedStageLabel(rawPlacedStage);
+
+    const unitStatuses = deriveUnitStatuses(
+      units,
+      progressByLessonId,
+      placedStageLabel
+    );
     const derivedStage = deriveStudentStage(units, unitStatuses);
     const activeUnit =
       units.find((u) => unitStatuses[u.id] === 'active') ?? units[0];
@@ -316,6 +406,8 @@ const loadAggregatedStudentContext = cache(
       schoolName: school?.name ?? 'Partner School',
       schoolCode: school?.code ?? '',
       currentStage: derivedStage,
+      placedStage: placedStageLabel,
+      placementCompleted,
       fluencyXp: profile.fluency_xp,
       streakDays: profile.streak_days,
       dailySpeakingGoalMin: profile.daily_speaking_goal_min,
@@ -326,6 +418,12 @@ const loadAggregatedStudentContext = cache(
       sharedLabTimeoutSec: school?.shared_lab_timeout_sec ?? 600,
       urduSupport: profile.urdu_support,
     };
+
+    const showPlacementInvite =
+      !placementCompleted &&
+      resolvedRole !== 'teacher' &&
+      resolvedRole !== 'coordinator' &&
+      !hasAnyLessonProgress(progressByLessonId);
 
     return {
       student,
@@ -339,6 +437,7 @@ const loadAggregatedStudentContext = cache(
       pendingRetriesCount: retries.pendingRetriesCount,
       retriesSummary: retries.retriesSummary,
       latestFeedbackSessionId: retries.targetSessionId,
+      showPlacementInvite,
     };
   }
 );
@@ -369,6 +468,7 @@ export async function loadDashboardViewModel(): Promise<DashboardViewModel> {
     warmUpTopics: DEFAULT_WARM_UP_TOPICS,
     competencies: ctx.competencies,
     weeklySpeaking: ctx.weeklySpeaking,
+    showPlacementInvite: ctx.showPlacementInvite,
   };
 }
 

@@ -248,6 +248,50 @@ export const ttsRequestSchema = z.object({
   voice: ttsVoiceSchema.optional().default('diana'),
 });
 
+// ============================================================================
+// Adaptive 3-Minute Spoken Placement Diagnostic Schemas
+// ============================================================================
+
+export const placedStageSchema = z.enum([
+  'foundation',
+  'developing',
+  'intermediate',
+]);
+
+export const placementPromptIdSchema = z.enum([
+  'p1-everyday',
+  'p2-past-event',
+  'p3-opinion',
+]);
+
+export const placementPromptResponseSchema = z.object({
+  promptId: placementPromptIdSchema,
+  transcript: z.string().trim().min(1).max(1200),
+  verifiedDurationSec: z.number().int().min(0).max(120),
+});
+
+export const placementEvaluateRequestSchema = z.object({
+  responses: z.array(placementPromptResponseSchema).min(1).max(3),
+});
+
+export const placementEvaluateResponseSchema = z.object({
+  recommendedStage: placedStageSchema,
+  stageDisplayLabel: z.enum(['Foundation', 'Developing', 'Intermediate']),
+  unlockedUnitId: z.enum(['u1', 'u2', 'u4']),
+  unlockedUnitTitle: z.string().min(1),
+  overallScore: z.number().int().min(0).max(100),
+  fluencyScore: z.number().int().min(0).max(100),
+  grammarScore: z.number().int().min(0).max(100),
+  vocabularyScore: z.number().int().min(0).max(100),
+  totalVerifiedSec: z.number().int().min(0),
+  totalWords: z.number().int().min(0),
+  strengthSummary: z.string().min(1),
+  focusNextTip: z.string().min(1),
+  xpAwarded: z.number().int().min(0).max(50),
+  newTotalXp: z.number().int().min(0).optional(),
+  alreadyCompleted: z.boolean(),
+});
+
 export type TtsVoice = z.infer<typeof ttsVoiceSchema>;
 export type TtsRequest = z.infer<typeof ttsRequestSchema>;
 export type VerifySchoolRequest = z.infer<typeof verifySchoolRequestSchema>;
@@ -291,4 +335,11 @@ export type PracticeGrammarDrillResponse = z.infer<
 >;
 export type PracticeWritingDrillResponse = z.infer<
   typeof practiceWritingDrillResponseSchema
+>;
+export type PlacedStage = z.infer<typeof placedStageSchema>;
+export type PlacementEvaluateRequest = z.infer<
+  typeof placementEvaluateRequestSchema
+>;
+export type PlacementEvaluateResponse = z.infer<
+  typeof placementEvaluateResponseSchema
 >;

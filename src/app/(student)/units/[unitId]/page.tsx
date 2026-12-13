@@ -34,7 +34,11 @@ export default async function UnitOverviewPage({
     notFound();
   }
 
-  const unitStatuses = deriveUnitStatuses(allUnits, progressByLessonId);
+  const unitStatuses = deriveUnitStatuses(
+    allUnits,
+    progressByLessonId,
+    student.placedStage
+  );
   const allUnitSummaries: UnitStripItem[] = [...allUnits]
     .sort((a, b) => a.orderIndex - b.orderIndex)
     .map((item) => ({
