@@ -3,10 +3,12 @@
 import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Award, Lock } from 'lucide-react';
+import { Award, Compass, Lock, Map, ListTree } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import {
   getLessonStatus,
+  getOverallPathProgressPct,
   getUnitProgressPct,
 } from '@/lib/curriculum/progress-logic';
 import type {
@@ -19,13 +21,36 @@ import type {
 type StageFilter = 'All' | ProficiencyStage;
 type ViewMode = 'roadmap' | 'structured';
 
-const STAGE_FILTERS: StageFilter[] = [
-  'All',
+const CANONICAL_STAGES: ProficiencyStage[] = [
   'Foundation',
   'Developing',
   'Intermediate',
   'Advanced',
 ];
+
+const STAGE_FILTERS: StageFilter[] = ['All', ...CANONICAL_STAGES];
+
+const STAGE_WORLD_META: Record<
+  ProficiencyStage,
+  { subtitle: string; themeClass: string }
+> = {
+  Foundation: {
+    subtitle: 'Everyday greetings, routines, and clear spoken sentence patterns',
+    themeClass: 'stage-world-foundation',
+  },
+  Developing: {
+    subtitle: 'Stories, describing events, and confident school discussions',
+    themeClass: 'stage-world-developing',
+  },
+  Intermediate: {
+    subtitle: 'Explaining processes, viewpoints, and structured group presentations',
+    themeClass: 'stage-world-intermediate',
+  },
+  Advanced: {
+    subtitle: 'Persuasive debate, analytical discussion, and fluent delivery',
+    themeClass: 'stage-world-advanced',
+  },
+};
 
 interface LearningPathClientProps {
   units: CurriculumUnitMetadata[];
@@ -56,6 +81,25 @@ export function LearningPathClient({
     if (stageFilter === 'All') return units;
     return units.filter((u) => u.stage === stageFilter);
   }, [stageFilter, units]);
+
+  const overallPct = useMemo(
+    () => getOverallPathProgressPct(units, progressByLessonId),
+    [progressByLessonId, units]
+  );
+
+  const completedUnitsCount = useMemo(
+    () =>
+      units.filter((u) => getUnitProgressPct(u, progressByLessonId) >= 100)
+        .length,
+    [progressByLessonId, units]
+  );
+
+  const stageGroups = useMemo(() => {
+    return CANONICAL_STAGES.map((stage) => ({
+      stage,
+      units: visibleUnits.filter((u) => u.stage === stage),
+    })).filter((group) => group.units.length > 0);
+  }, [visibleUnits]);
 
   const checkpoint1Passed = useMemo(() => {
     const foundationalAndDeveloping = units.filter(
@@ -103,231 +147,436 @@ export function LearningPathClient({
     syncPathUrl(stageFilter, nextView);
   }
 
+  const miniRingR = 18;
+  const miniRingCirc = 2 * Math.PI * miniRingR;
+
   return (
-    <>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '14px',
-          marginBottom: '18px',
-        }}
-      >
-        <div>
-          <h1 style={{ fontSize: '24px', fontWeight: 800 }}>Learning Path</h1>
-          <p
-            style={{
-              fontSize: '14px',
-              color: 'var(--ink-500)',
-              marginTop: '3px',
-            }}
+    <div className="world-map-shell">
+      {/* Connected 4-Stage World Map Hero Card */}
+      <section className="world-map-hero">
+        <div className="world-map-hero-top">
+          <Link
+            href={`/dashboard?unit=${encodeURIComponent(activeUnitId)}`}
+            className="lesson-node-link"
           >
-            One continuous English progression from Foundation to Advanced —
-            switch between Visual Path and Structured Study anytime.
-          </p>
+            <Compass size={14} aria-hidden="true" />
+            <span>← Spider-Web Campus</span>
+          </Link>
+
+          <div
+            className="segmented"
+            role="group"
+            aria-label="Learning Path Display Mode"
+          >
+            <button
+              type="button"
+              className={`segmented-btn ${viewMode === 'roadmap' ? 'active' : ''}`}
+              aria-pressed={viewMode === 'roadmap'}
+              onClick={() => handleViewModeChange('roadmap')}
+            >
+              <Map size={13} aria-hidden="true" />
+              <span>Quest World Map</span>
+            </button>
+            <button
+              type="button"
+              className={`segmented-btn ${viewMode === 'structured' ? 'active' : ''}`}
+              aria-pressed={viewMode === 'structured'}
+              onClick={() => handleViewModeChange('structured')}
+            >
+              <ListTree size={13} aria-hidden="true" />
+              <span>Structured Index</span>
+            </button>
+          </div>
         </div>
 
+        <div className="world-map-hero-main">
+          <div className="world-map-identity">
+            <SpeakUpCoachAvatar size={72} variant="natural" />
+            <div>
+              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#FFFFFF' }}>
+                20-Unit Quest World Map
+              </h1>
+              <p
+                style={{
+                  fontSize: '13.5px',
+                  color: '#CBD5E1',
+                  marginTop: '4px',
+                }}
+              >
+                One continuous English progression from Foundation to Advanced —
+                jump into any unlocked unit or inspect it on your Spider-Web
+                Campus.
+              </p>
+            </div>
+          </div>
+
+          <div className="world-map-overall-box">
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '10px',
+                marginBottom: '6px',
+              }}
+            >
+              <span
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  color: '#A7F3D0',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                }}
+              >
+                Overall Path Mastery
+              </span>
+              <span
+                className="mono"
+                style={{ fontSize: '13px', fontWeight: 800, color: '#FFFFFF' }}
+              >
+                {overallPct}% · {completedUnitsCount}/{units.length} units
+              </span>
+            </div>
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-label="Overall 20-unit learning path mastery"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={overallPct}
+              style={{ background: 'rgba(255, 255, 255, 0.16)' }}
+            >
+              <div
+                className="progress-fill emerald"
+                style={{ width: `${overallPct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Stage Filter Pill Bar synced with ?stage= */}
         <div
-          className="segmented"
+          className="world-map-stage-filters"
           role="group"
-          aria-label="Learning Path Display Mode"
+          aria-label="Filter by Proficiency Stage"
         >
-          <button
-            type="button"
-            className={`segmented-btn ${viewMode === 'roadmap' ? 'active' : ''}`}
-            aria-pressed={viewMode === 'roadmap'}
-            onClick={() => handleViewModeChange('roadmap')}
-          >
-            Visual Path
-          </button>
-          <button
-            type="button"
-            className={`segmented-btn ${viewMode === 'structured' ? 'active' : ''}`}
-            aria-pressed={viewMode === 'structured'}
-            onClick={() => handleViewModeChange('structured')}
-          >
-            Structured Study
-          </button>
+          {STAGE_FILTERS.map((stage) => (
+            <button
+              key={stage}
+              type="button"
+              className={`world-stage-pill ${stageFilter === stage ? 'active' : ''}`}
+              aria-pressed={stageFilter === stage}
+              onClick={() => handleStageFilterChange(stage)}
+            >
+              {stage === 'All' ? 'All Stages' : stage}
+              {stage === currentStage ? ' · Current' : ''}
+            </button>
+          ))}
         </div>
-      </div>
-
-      {/* Stage Filter Chips synced with ?stage= */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          flexWrap: 'wrap',
-          marginBottom: '20px',
-        }}
-      >
-        <span
-          style={{
-            fontSize: '12.5px',
-            color: 'var(--ink-500)',
-            fontWeight: 600,
-          }}
-        >
-          Filter by Stage:
-        </span>
-        {STAGE_FILTERS.map((stage) => (
-          <button
-            key={stage}
-            type="button"
-            className={`state-chip-btn ${stageFilter === stage ? 'active' : ''}`}
-            aria-pressed={stageFilter === stage}
-            onClick={() => handleStageFilterChange(stage)}
-          >
-            {stage === 'All' ? 'All Stages' : stage}
-            {stage === currentStage ? ' · Current' : ''}
-          </button>
-        ))}
-      </div>
+      </section>
 
       {viewMode === 'roadmap' ? (
-        <div className="roadmap-track">
-          {visibleUnits.map((unit) => {
-            const status = unitStatuses[unit.id] ?? 'unlocked';
-            const isLocked = status === 'locked';
-            const isActive = status === 'active';
-            const isDone = status === 'completed';
-            const progressPct = getUnitProgressPct(unit, progressByLessonId);
+        <div className="world-map-regions">
+          {stageGroups.map((group) => {
+            const meta = STAGE_WORLD_META[group.stage];
+            const stageMasteredCount = group.units.filter(
+              (u) => getUnitProgressPct(u, progressByLessonId) >= 100
+            ).length;
 
             return (
-              <Fragment key={unit.id}>
-                <div className={`roadmap-node ${status}`}>
-                  <div className={`roadmap-dot ${status}`} aria-hidden="true">
-                    {isDone ? '✓' : isLocked ? '•' : unit.orderIndex}
-                  </div>
-
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        flexWrap: 'wrap',
-                        marginBottom: '5px',
-                      }}
-                    >
-                      <span
-                        className={`badge ${
-                          isActive
-                            ? 'badge-teal'
-                            : isDone
-                              ? 'badge-emerald'
-                              : 'badge-neutral'
-                        }`}
-                      >
-                        Unit {unit.orderIndex} · {unit.stage}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '12.5px',
-                          color: 'var(--ink-500)',
-                          fontWeight: 500,
-                        }}
-                      >
-                        {unit.focusSkills} · {unit.speakingTargetMin} min
-                        speaking
-                      </span>
-                    </div>
-
-                    <h2 style={{ fontSize: '16.5px', fontWeight: 700 }}>
-                      {unit.title}
-                    </h2>
-                    <p
-                      style={{
-                        fontSize: '13.5px',
-                        color: 'var(--ink-500)',
-                        marginTop: '3px',
-                      }}
-                    >
-                      {unit.summary}
-                    </p>
-
-                    {isLocked ? (
-                      <div
-                        style={{
-                          fontSize: '12px',
-                          color: 'var(--amber-700)',
-                          marginTop: '6px',
-                          fontWeight: 500,
-                        }}
-                      >
-                        Complete Intermediate units and pass Milestone
-                        Checkpoint 2 to unlock.
-                      </div>
-                    ) : (
+              <Fragment key={group.stage}>
+                <section
+                  className={`world-map-stage-group ${meta.themeClass}`}
+                  aria-label={`${group.stage} Stage units`}
+                >
+                  <div className="world-stage-banner">
+                    <div>
                       <div
                         style={{
                           display: 'flex',
                           alignItems: 'center',
-                          gap: '12px',
-                          marginTop: '10px',
-                          maxWidth: '340px',
+                          gap: '8px',
+                          flexWrap: 'wrap',
                         }}
                       >
-                        <div
-                          className="progress-track"
-                          role="progressbar"
-                          aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
-                          aria-valuemin={0}
-                          aria-valuemax={100}
-                          aria-valuenow={progressPct}
-                          style={{ flex: 1 }}
-                        >
-                          <div
-                            className={`progress-fill ${isDone ? 'emerald' : ''}`}
-                            style={{ width: `${progressPct}%` }}
-                          />
-                        </div>
-                        <span
-                          className="mono"
+                        <h2
                           style={{
-                            fontSize: '12px',
-                            fontWeight: 700,
-                            color: 'var(--ink-700)',
+                            fontSize: '18px',
+                            fontWeight: 800,
+                            color: 'var(--ink-900)',
                           }}
                         >
-                          {progressPct}%
-                        </span>
+                          {group.stage} Stage
+                        </h2>
+                        {group.stage === currentStage ? (
+                          <span className="badge badge-teal">Current Stage</span>
+                        ) : null}
                       </div>
-                    )}
+                      <p
+                        style={{
+                          fontSize: '13px',
+                          color: 'var(--ink-600)',
+                          marginTop: '2px',
+                        }}
+                      >
+                        {meta.subtitle}
+                      </p>
+                    </div>
+
+                    <span className="badge badge-neutral mono">
+                      {stageMasteredCount} / {group.units.length} mastered
+                    </span>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
-                    {isLocked ? (
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => setLockedUnitTitle(unit.title)}
-                      >
-                        <Lock size={14} aria-hidden="true" />
-                        <span>Locked</span>
-                      </button>
-                    ) : (
-                      <Link
-                        href={`/units/${unit.id}`}
-                        className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-                      >
-                        {isActive
-                          ? 'Continue Unit →'
-                          : isDone
-                            ? 'Review Unit'
-                            : 'Open Unit'}
-                      </Link>
-                    )}
-                  </div>
-                </div>
+                  {/* 2-Column Winding Constellation Quest Grid */}
+                  <div className="quest-winding-grid">
+                    {group.units.map((unit) => {
+                      const status = unitStatuses[unit.id] ?? 'unlocked';
+                      const isLocked = status === 'locked';
+                      const isActive = status === 'active';
+                      const isDone = status === 'completed';
+                      const progressPct = getUnitProgressPct(
+                        unit,
+                        progressByLessonId
+                      );
+                      const ringOffset =
+                        miniRingCirc - (progressPct / 100) * miniRingCirc;
 
-                {/* Milestone Checkpoint 1 after Unit 3 */}
-                {stageFilter === 'All' && unit.id === 'u3' ? (
+                      return (
+                        <article
+                          key={unit.id}
+                          className={`roadmap-node quest-unit-node ${status}`}
+                        >
+                          <div className="quest-node-top">
+                            {/* Circular SVG Unit Mastery Ring */}
+                            <svg
+                              width="46"
+                              height="46"
+                              viewBox="0 0 46 46"
+                              aria-hidden="true"
+                              style={{ flexShrink: 0 }}
+                            >
+                              <circle
+                                cx="23"
+                                cy="23"
+                                r={miniRingR}
+                                fill="none"
+                                stroke={isLocked ? '#CBD5E1' : '#E2E8F0'}
+                                strokeWidth="4.5"
+                              />
+                              {!isLocked ? (
+                                <circle
+                                  cx="23"
+                                  cy="23"
+                                  r={miniRingR}
+                                  fill="none"
+                                  stroke={isDone ? '#149868' : '#0F766E'}
+                                  strokeWidth="4.5"
+                                  strokeLinecap="round"
+                                  strokeDasharray={miniRingCirc.toFixed(1)}
+                                  strokeDashoffset={ringOffset.toFixed(1)}
+                                  transform="rotate(-90 23 23)"
+                                />
+                              ) : null}
+                              <text
+                                x="23"
+                                y="27"
+                                textAnchor="middle"
+                                fontFamily="var(--font-ibm-plex-mono), monospace"
+                                fontSize="11"
+                                fontWeight="700"
+                                fill={isLocked ? '#475569' : '#0F172A'}
+                              >
+                                {isDone ? '✓' : `U${unit.orderIndex}`}
+                              </text>
+                            </svg>
+
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div className="quest-node-badges">
+                                <span
+                                  className={`badge ${
+                                    isActive
+                                      ? 'badge-teal'
+                                      : isDone
+                                        ? 'badge-emerald'
+                                        : 'badge-neutral'
+                                  }`}
+                                >
+                                  Unit {unit.orderIndex} · {unit.stage}
+                                </span>
+                                <span
+                                  className={`badge ${
+                                    isActive
+                                      ? 'badge-amber'
+                                      : isDone
+                                        ? 'badge-emerald'
+                                        : 'badge-neutral'
+                                  }`}
+                                >
+                                  {isDone
+                                    ? 'Completed'
+                                    : isActive
+                                      ? 'Current Quest'
+                                      : isLocked
+                                        ? 'Locked'
+                                        : 'Open'}
+                                </span>
+                              </div>
+
+                              <h2
+                                style={{
+                                  fontSize: '16px',
+                                  fontWeight: 800,
+                                  color: 'var(--ink-900)',
+                                  marginTop: '6px',
+                                }}
+                              >
+                                {unit.title}
+                              </h2>
+                            </div>
+                          </div>
+
+                          <p
+                            style={{
+                              fontSize: '13px',
+                              color: 'var(--ink-600)',
+                              margin: 0,
+                              lineHeight: 1.48,
+                            }}
+                          >
+                            {unit.summary}
+                          </p>
+
+                          <div
+                            style={{
+                              fontSize: '12px',
+                              color: 'var(--ink-500)',
+                              fontWeight: 500,
+                            }}
+                          >
+                            {unit.focusSkills} · {unit.speakingTargetMin} min
+                            speaking
+                          </div>
+
+                          {/* 5 Connected Lesson Mini-Orbs (L1..L5) */}
+                          <div
+                            className="quest-lesson-orbs"
+                            aria-label={`Lessons in Unit ${unit.orderIndex}`}
+                          >
+                            {unit.lessons.map((lesson, idx) => {
+                              const completedSteps =
+                                progressByLessonId[lesson.id]?.completedSteps ??
+                                [];
+                              const lessonStatus = isLocked
+                                ? 'upcoming'
+                                : getLessonStatus(lesson, completedSteps);
+                              return (
+                                <span
+                                  key={lesson.id}
+                                  className={`quest-lesson-orb ${lessonStatus} ${
+                                    isLocked ? 'locked' : ''
+                                  }`}
+                                  title={`Lesson ${idx + 1}: ${lesson.title}`}
+                                >
+                                  {lessonStatus === 'completed'
+                                    ? '✓'
+                                    : `L${idx + 1}`}
+                                </span>
+                              );
+                            })}
+                          </div>
+
+                          {isLocked ? (
+                            <div
+                              style={{
+                                fontSize: '12px',
+                                color: '#475569',
+                                background: '#F8FAFC',
+                                border: '1px solid #CBD5E1',
+                                borderRadius: '9px',
+                                padding: '8px 10px',
+                                fontWeight: 500,
+                              }}
+                            >
+                              Complete earlier units to unlock this{' '}
+                              {unit.stage} quest.
+                            </div>
+                          ) : (
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '10px',
+                              }}
+                            >
+                              <div
+                                className="progress-track"
+                                role="progressbar"
+                                aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                                aria-valuenow={progressPct}
+                                style={{ flex: 1 }}
+                              >
+                                <div
+                                  className={`progress-fill ${isDone ? 'emerald' : ''}`}
+                                  style={{ width: `${progressPct}%` }}
+                                />
+                              </div>
+                              <span
+                                className="mono"
+                                style={{
+                                  fontSize: '12px',
+                                  fontWeight: 700,
+                                  color: 'var(--ink-700)',
+                                }}
+                              >
+                                {progressPct}%
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="quest-node-actions">
+                            {isLocked ? (
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm"
+                                onClick={() => setLockedUnitTitle(unit.title)}
+                              >
+                                <Lock size={14} aria-hidden="true" />
+                                <span>Locked</span>
+                              </button>
+                            ) : (
+                              <>
+                                <Link
+                                  href={`/units/${unit.id}`}
+                                  className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                                >
+                                  {isActive
+                                    ? 'Continue Unit →'
+                                    : 'Open Unit Quest →'}
+                                </Link>
+                                <Link
+                                  href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
+                                  className="btn btn-ghost btn-sm"
+                                  style={{ color: 'var(--teal-700)' }}
+                                >
+                                  Spider-Web ↗
+                                </Link>
+                              </>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                {/* Stage Checkpoint 1 after Developing Stage */}
+                {stageFilter === 'All' && group.stage === 'Developing' ? (
                   <div
                     className={`checkpoint-banner ${checkpoint1Passed ? 'passed' : ''}`}
-                    style={{ margin: '6px 0' }}
                   >
                     <div
                       style={{
@@ -342,7 +591,7 @@ export function LearningPathClient({
                       >
                         <Award size={14} aria-hidden="true" />
                         <span>
-                          Milestone Checkpoint 1 ·{' '}
+                          Stage Checkpoint 1 ·{' '}
                           {checkpoint1Passed ? 'Passed' : 'Upcoming'}
                         </span>
                       </span>
@@ -356,8 +605,8 @@ export function LearningPathClient({
                         }}
                       >
                         {checkpoint1Passed
-                          ? 'Developing Stage Complete — Unlocked Intermediate Units'
-                          : 'Finish Units 1–3 to complete Developing Stage and advance smoothly.'}
+                          ? 'Foundation & Developing Stages Complete — Unlocked Intermediate Quests'
+                          : 'Complete Foundation & Developing units to cross Stage Checkpoint 1 smoothly.'}
                       </span>
                     </div>
                     <Link
@@ -373,11 +622,10 @@ export function LearningPathClient({
                   </div>
                 ) : null}
 
-                {/* Milestone Checkpoint 2 after Unit 6 */}
-                {stageFilter === 'All' && unit.id === 'u6' ? (
+                {/* Stage Checkpoint 2 after Intermediate Stage */}
+                {stageFilter === 'All' && group.stage === 'Intermediate' ? (
                   <div
                     className={`checkpoint-banner ${checkpoint2Passed ? 'passed' : ''}`}
-                    style={{ margin: '6px 0' }}
                   >
                     <div
                       style={{
@@ -396,7 +644,7 @@ export function LearningPathClient({
                           <Lock size={14} aria-hidden="true" />
                         )}
                         <span>
-                          Milestone Checkpoint 2 ·{' '}
+                          Stage Checkpoint 2 ·{' '}
                           {checkpoint2Passed
                             ? 'Passed'
                             : 'Unlocks Advanced Stage'}
@@ -411,8 +659,8 @@ export function LearningPathClient({
                         }}
                       >
                         {checkpoint2Passed
-                          ? 'Intermediate Stage Complete — Advanced Units Unlocked'
-                          : 'Finish Units 4–6 to unlock Analytical Reading & Debate units.'}
+                          ? 'Intermediate Stage Complete — Advanced Quests Unlocked'
+                          : 'Finish Intermediate units to unlock Analytical Reading & Debate quests.'}
                       </span>
                     </div>
                     <Link
@@ -428,7 +676,7 @@ export function LearningPathClient({
           })}
         </div>
       ) : (
-        /* Structured Study Syllabus View */
+        /* Structured Index Syllabus View */
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {visibleUnits.map((unit) => {
             const status = unitStatuses[unit.id] ?? 'unlocked';
@@ -445,9 +693,9 @@ export function LearningPathClient({
                   padding: '20px',
                   ...(isLocked
                     ? {
-                        background: 'var(--surface-muted)',
+                        background: '#F8FAFC',
                         borderStyle: 'dashed',
-                        borderColor: 'var(--border)',
+                        borderColor: '#CBD5E1',
                       }
                     : {}),
                 }}
@@ -500,7 +748,8 @@ export function LearningPathClient({
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '12px',
+                      gap: '10px',
+                      flexWrap: 'wrap',
                     }}
                   >
                     <div style={{ width: '110px' }}>
@@ -542,12 +791,21 @@ export function LearningPathClient({
                         <span>Locked</span>
                       </button>
                     ) : (
-                      <Link
-                        href={`/units/${unit.id}`}
-                        className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-                      >
-                        Open Unit
-                      </Link>
+                      <>
+                        <Link
+                          href={`/units/${unit.id}`}
+                          className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                        >
+                          {isActive ? 'Continue Unit →' : 'Open Unit'}
+                        </Link>
+                        <Link
+                          href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
+                          className="btn btn-ghost btn-sm"
+                          style={{ color: 'var(--teal-700)' }}
+                        >
+                          Spider-Web ↗
+                        </Link>
+                      </>
                     )}
                   </div>
                 </div>
@@ -556,13 +814,13 @@ export function LearningPathClient({
                   <p
                     style={{
                       fontSize: '13px',
-                      color: 'var(--amber-700)',
+                      color: '#475569',
                       marginTop: '12px',
                       fontWeight: 500,
                     }}
                   >
-                    Complete Intermediate units and pass Milestone Checkpoint 2
-                    to unlock this unit’s objectives and lessons.
+                    Complete preceding units and pass the Stage Checkpoint to
+                    unlock this unit’s objectives and lessons.
                   </p>
                 ) : (
                   <div
@@ -718,6 +976,6 @@ export function LearningPathClient({
           complete all lessons in the preceding unit along your Learning Path.
         </p>
       </Modal>
-    </>
+    </div>
   );
 }

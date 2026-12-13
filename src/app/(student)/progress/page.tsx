@@ -1,8 +1,44 @@
-import { Flame, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import {
+  Award,
+  BookOpen,
+  Check,
+  Compass,
+  Flame,
+  Map,
+  Mic,
+  Sparkles,
+  Trophy,
+} from 'lucide-react';
 import { WeeklySpeakingChart } from '@/components/features/dashboard/WeeklySpeakingChart';
 import { ProgressUnitList } from '@/components/features/progress/ProgressUnitList';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { loadProgressViewModel } from '@/lib/dashboard/loader';
 import { getSpeakingRatioPct } from '@/types/domain';
+
+function getPentagonPoint(
+  index: number,
+  total: number,
+  radius: number,
+  cx: number,
+  cy: number
+): { x: number; y: number } {
+  const angle = -Math.PI / 2 + (index * 2 * Math.PI) / Math.max(1, total);
+  return {
+    x: cx + Math.cos(angle) * radius,
+    y: cy + Math.sin(angle) * radius,
+  };
+}
+
+function getShortCompetencyLabel(name: string): string {
+  const lower = name.toLowerCase();
+  if (lower.includes('speak')) return 'Speaking';
+  if (lower.includes('pronunc')) return 'Pronunc.';
+  if (lower.includes('vocab')) return 'Vocab';
+  if (lower.includes('writ') || lower.includes('gram')) return 'Writing';
+  if (lower.includes('listen') || lower.includes('comp')) return 'Listening';
+  return name.split(' ')[0] ?? name;
+}
 
 export default async function ProgressPage() {
   const data = await loadProgressViewModel();
@@ -13,46 +49,225 @@ export default async function ProgressPage() {
     student.listeningTodayMin
   );
 
+  const overallPct = Math.min(100, Math.max(0, data.overallProgressPct));
+  const ringR = 36;
+  const ringCirc = 2 * Math.PI * ringR;
+  const ringOffset = ringCirc - (overallPct / 100) * ringCirc;
+
+  // 5 Deterministic Fluency Milestone Badges
+  const milestoneBadges = [
+    {
+      id: 'streak',
+      title: 'Active Streak',
+      earned: student.streakDays >= 3,
+      detail:
+        student.streakDays >= 3
+          ? `${student.streakDays}-day PKT learning streak active`
+          : `${student.streakDays} / 3 consecutive days`,
+      icon: Flame,
+    },
+    {
+      id: 'speaking-ratio',
+      title: 'Speaking-First Ratio',
+      earned: ratioPct >= 50,
+      detail:
+        ratioPct >= 50
+          ? `${ratioPct}% active speaking today (50%+ goal met)`
+          : `${ratioPct}% / 50% active speaking today`,
+      icon: Mic,
+    },
+    {
+      id: 'vocab-builder',
+      title: 'Vocabulary Builder',
+      earned: data.practicedVocabCount >= 10,
+      detail:
+        data.practicedVocabCount >= 10
+          ? `${data.practicedVocabCount} words practiced aloud`
+          : `${data.practicedVocabCount} / 10 words practiced`,
+      icon: BookOpen,
+    },
+    {
+      id: 'checkpoint-1',
+      title: 'Checkpoint 1 Gate',
+      earned: data.checkpoint1Passed,
+      detail: data.checkpoint1Passed
+        ? 'Foundation & Developing milestone passed'
+        : 'Complete Foundation & Developing units',
+      icon: Award,
+    },
+    {
+      id: 'unit-mastery',
+      title: 'Unit Mastery',
+      earned: data.completedUnitsCount >= 1,
+      detail:
+        data.completedUnitsCount >= 1
+          ? `${data.completedUnitsCount} of ${data.totalUnitsCount} units mastered`
+          : `0 / ${data.totalUnitsCount} units completed`,
+      icon: Trophy,
+    },
+  ];
+  const earnedBadgesCount = milestoneBadges.filter((b) => b.earned).length;
+
+  // 5-Competency Pentagon Geometry (viewBox 0 0 260 220)
+  const pentCx = 130;
+  const pentCy = 114;
+  const pentMaxR = 62;
+  const pentDims = data.competencies.slice(0, 5);
+  const pentRings = [0.33, 0.66, 1.0];
+  const pentDataPoints = pentDims.map((item, idx) => {
+    const pct = Math.min(100, Math.max(12, item.score));
+    return getPentagonPoint(
+      idx,
+      pentDims.length,
+      (pct / 100) * pentMaxR,
+      pentCx,
+      pentCy
+    );
+  });
+  const pentPolygonPoints = pentDataPoints
+    .map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
+    .join(' ');
+  const pentAriaSummary = pentDims
+    .map((item) => `${item.name} ${item.score}%`)
+    .join(', ');
+
   return (
-    <>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-end',
-          flexWrap: 'wrap',
-          gap: '14px',
-          marginBottom: '20px',
-        }}
-      >
-        <div>
-          <h1 style={{ fontSize: '24px', fontWeight: 800 }}>My Progress</h1>
-          <p
-            style={{
-              fontSize: '14px',
-              color: 'var(--ink-500)',
-              marginTop: '3px',
-            }}
-          >
-            {student.currentStage} Stage · {student.cohortLabel} ·{' '}
-            {student.schoolName}
-          </p>
-        </div>
+    <div className="passport-shell">
+      {/* Deep-Forest/Teal SpeakUp Mastery Passport Hero */}
+      <section className="passport-hero">
+        <div className="passport-hero-main">
+          <div className="passport-hero-identity">
+            <SpeakUpCoachAvatar
+              size={78}
+              variant={overallPct >= 50 ? 'celebrating' : 'natural'}
+            />
 
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <span className="badge badge-amber">
-            <Flame size={14} aria-hidden="true" />
-            <span className="mono">{student.streakDays}-Day Streak</span>
-          </span>
-          <span className="badge badge-teal">
-            <Sparkles size={14} aria-hidden="true" />
-            <span className="mono">{student.fluencyXp} Fluency XP</span>
-          </span>
-        </div>
-      </div>
+            <svg
+              width="90"
+              height="90"
+              viewBox="0 0 90 90"
+              role="img"
+              aria-label={`Overall learning path mastery: ${overallPct}%`}
+              style={{ flexShrink: 0 }}
+            >
+              <circle
+                cx="45"
+                cy="45"
+                r={ringR}
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.16)"
+                strokeWidth="7.5"
+              />
+              <circle
+                cx="45"
+                cy="45"
+                r={ringR}
+                fill="none"
+                stroke="#34D399"
+                strokeWidth="7.5"
+                strokeLinecap="round"
+                strokeDasharray={ringCirc.toFixed(1)}
+                strokeDashoffset={ringOffset.toFixed(1)}
+                transform="rotate(-90 45 45)"
+              />
+              <text
+                x="45"
+                y="45"
+                textAnchor="middle"
+                fontFamily="var(--font-plus-jakarta-sans), sans-serif"
+                fontSize="20"
+                fontWeight="800"
+                fill="#FFFFFF"
+              >
+                {overallPct}%
+              </text>
+              <text
+                x="45"
+                y="60"
+                textAnchor="middle"
+                fontFamily="var(--font-ibm-plex-mono), monospace"
+                fontSize="9.5"
+                fontWeight="600"
+                fill="#A7F3D0"
+              >
+                PATH
+              </text>
+            </svg>
 
-      {/* Top Proficiency Readiness Summary */}
-      <div className="grid-12" style={{ marginBottom: '22px' }}>
+            <div>
+              <span
+                className="badge"
+                style={{
+                  background: 'rgba(11, 18, 32, 0.5)',
+                  border: '1px solid rgba(52, 211, 153, 0.35)',
+                  color: '#6EE7B7',
+                  marginBottom: '6px',
+                }}
+              >
+                SpeakUp Mastery Passport · {student.currentStage} Stage
+              </span>
+              <h1
+                style={{
+                  fontSize: '24px',
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                My Progress
+              </h1>
+              <p
+                style={{
+                  fontSize: '13.5px',
+                  color: '#CBD5E1',
+                  marginTop: '3px',
+                }}
+              >
+                {student.cohortLabel} · {student.schoolName} ·{' '}
+                <strong style={{ color: '#A7F3D0' }}>
+                  {earnedBadgesCount} / {milestoneBadges.length} milestones earned
+                </strong>
+              </p>
+
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                  marginTop: '10px',
+                }}
+              >
+                <span className="badge badge-amber">
+                  <Flame size={14} aria-hidden="true" />
+                  <span className="mono">{student.streakDays}-Day Streak</span>
+                </span>
+                <span className="badge badge-teal">
+                  <Sparkles size={14} aria-hidden="true" />
+                  <span className="mono">{student.fluencyXp} Fluency XP</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="passport-hero-actions">
+            <Link href="/dashboard" className="btn btn-outline-white btn-sm">
+              <Compass size={14} aria-hidden="true" />
+              <span>← Spider-Web Campus</span>
+            </Link>
+            <Link href="/learning-path" className="btn btn-outline-white btn-sm">
+              <Map size={14} aria-hidden="true" />
+              <span>20-Unit World Map</span>
+            </Link>
+            <Link href="/speaking-studio" className="btn btn-white btn-sm">
+              <Mic size={14} aria-hidden="true" />
+              <span>AI Speaking Studio</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Top Proficiency Readiness KPI Strip */}
+      <div className="grid-12">
         <div className="mualim-card col-3">
           <div className="micro-tile-header">
             <span className="status-dot emerald" aria-hidden="true" />
@@ -150,8 +365,53 @@ export default async function ProgressPage() {
         </div>
       </div>
 
-      {/* Middle Row: Five Competencies + Weekly Active Speaking */}
-      <div className="grid-12" style={{ marginBottom: '22px' }}>
+      {/* Earned Fluency Milestones Showcase Strip */}
+      <section className="mualim-card" aria-label="Earned Fluency Milestones">
+        <div className="card-header">
+          <div>
+            <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
+              Passport Stamps
+            </div>
+            <h2 className="card-title">Earned Fluency Milestones</h2>
+          </div>
+          <span className="badge badge-emerald mono">
+            {earnedBadgesCount} / {milestoneBadges.length} unlocked
+          </span>
+        </div>
+
+        <div className="milestone-badge-grid">
+          {milestoneBadges.map((badge) => {
+            const Icon = badge.icon;
+            return (
+              <div
+                key={badge.id}
+                className={`milestone-badge-tile ${
+                  badge.earned ? 'earned' : 'upcoming'
+                }`}
+              >
+                <div className="milestone-badge-icon" aria-hidden="true">
+                  <Icon size={18} />
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <div className="milestone-badge-title">
+                    <span>{badge.title}</span>
+                    {badge.earned ? (
+                      <span className="badge badge-emerald" style={{ fontSize: '10px', padding: '1px 6px' }}>
+                        <Check size={10} aria-hidden="true" />
+                        <span>Earned</span>
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="milestone-badge-detail">{badge.detail}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Middle Row: 5-Competency Pentagon + Bars + Weekly Active Speaking */}
+      <div className="grid-12">
         <section className="mualim-card col-6">
           <div className="card-header">
             <div>
@@ -160,8 +420,117 @@ export default async function ProgressPage() {
               </div>
               <h2 className="card-title">Five English Competencies</h2>
             </div>
-            <span className="badge badge-neutral">Live Mastery</span>
+            <span className="badge badge-teal">Pentagon Profile</span>
           </div>
+
+          {pentDims.length >= 3 ? (
+            <div className="fluency-radar-wrap" style={{ marginBottom: '16px' }}>
+              <svg
+                width="260"
+                height="220"
+                viewBox="0 0 260 220"
+                role="img"
+                aria-label={`Five English competencies pentagon chart: ${pentAriaSummary}`}
+                className="fluency-radar-svg"
+              >
+                {pentRings.map((ratio) => {
+                  const ringPts = pentDims
+                    .map((_, idx) => {
+                      const pt = getPentagonPoint(
+                        idx,
+                        pentDims.length,
+                        pentMaxR * ratio,
+                        pentCx,
+                        pentCy
+                      );
+                      return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+                    })
+                    .join(' ');
+                  return (
+                    <polygon
+                      key={ratio}
+                      points={ringPts}
+                      fill={
+                        ratio === 1.0 ? 'rgba(15, 118, 110, 0.03)' : 'none'
+                      }
+                      stroke={ratio === 1.0 ? '#94A3B8' : '#CBD5E1'}
+                      strokeWidth={ratio === 1.0 ? '1.2' : '1'}
+                      strokeDasharray={ratio === 1.0 ? undefined : '3 3'}
+                    />
+                  );
+                })}
+
+                {pentDims.map((item, idx) => {
+                  const outer = getPentagonPoint(
+                    idx,
+                    pentDims.length,
+                    pentMaxR,
+                    pentCx,
+                    pentCy
+                  );
+                  return (
+                    <line
+                      key={`spoke-${item.name}`}
+                      x1={pentCx}
+                      y1={pentCy}
+                      x2={outer.x.toFixed(1)}
+                      y2={outer.y.toFixed(1)}
+                      stroke="#E2E8F0"
+                      strokeWidth="1"
+                    />
+                  );
+                })}
+
+                <polygon
+                  points={pentPolygonPoints}
+                  fill="rgba(20, 152, 104, 0.22)"
+                  stroke="#0F766E"
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
+                />
+
+                {pentDataPoints.map((pt, idx) => (
+                  <circle
+                    key={`vertex-${pentDims[idx]?.name ?? idx}`}
+                    cx={pt.x.toFixed(1)}
+                    cy={pt.y.toFixed(1)}
+                    r="3.8"
+                    fill="#04483C"
+                    stroke="#FFFFFF"
+                    strokeWidth="1.4"
+                  />
+                ))}
+
+                {pentDims.map((item, idx) => {
+                  const labelPt = getPentagonPoint(
+                    idx,
+                    pentDims.length,
+                    pentMaxR + 18,
+                    pentCx,
+                    pentCy
+                  );
+                  const dx = labelPt.x - pentCx;
+                  const anchor =
+                    Math.abs(dx) < 8 ? 'middle' : dx > 0 ? 'start' : 'end';
+                  const dy = labelPt.y < pentCy - pentMaxR * 0.7 ? -2 : 4;
+                  return (
+                    <text
+                      key={`label-${item.name}`}
+                      x={labelPt.x.toFixed(1)}
+                      y={(labelPt.y + dy).toFixed(1)}
+                      textAnchor={anchor}
+                      fontFamily="var(--font-plus-jakarta-sans), sans-serif"
+                      fontSize="10.5"
+                      fontWeight="700"
+                      fill="#334155"
+                    >
+                      {getShortCompetencyLabel(item.name)}
+                    </text>
+                  );
+                })}
+              </svg>
+            </div>
+          ) : null}
 
           {data.competencies.map((item) => {
             const dotTone =
@@ -223,8 +592,8 @@ export default async function ProgressPage() {
         />
       </div>
 
-      {/* Per-Unit Completion Summary */}
+      {/* Stage-Filterable 20-Unit Passport Grid */}
       <ProgressUnitList unitSummaries={data.unitSummaries} />
-    </>
+    </div>
   );
 }

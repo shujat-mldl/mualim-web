@@ -10,7 +10,11 @@ import {
 export default async function VocabularyPracticePage({
   searchParams,
 }: {
-  searchParams: Promise<{ unit?: string | string[] }>;
+  searchParams: Promise<{
+    unit?: string | string[];
+    q?: string | string[];
+    view?: string | string[];
+  }>;
 }) {
   const [params, units, progressByLessonId, vocabProgress, student] =
     await Promise.all([
@@ -36,12 +40,20 @@ export default async function VocabularyPracticePage({
       ? unitParam
       : 'all';
 
+  const rawQ = Array.isArray(params.q) ? params.q[0] : params.q;
+  const initialSearchQuery = typeof rawQ === 'string' ? rawQ.trim() : '';
+
+  const rawView = Array.isArray(params.view) ? params.view[0] : params.view;
+  const initialViewMode: 'deck' | 'grid' = rawView === 'grid' ? 'grid' : 'deck';
+
   return (
     <VocabularyLabClient
       unlockedUnits={unlockedUnits}
       initialFilterUnitId={initialFilterUnitId}
       initialVocabProgress={vocabProgress}
       initialUrduSupport={student.urduSupport}
+      initialSearchQuery={initialSearchQuery}
+      initialViewMode={initialViewMode}
     />
   );
 }
