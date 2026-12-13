@@ -387,7 +387,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
           });
           setErrorMessage(
             payload?.error ??
-              'Could not reach Mualim Coach right now. Your transcript is saved — click Retry Coach Reply.'
+              'Could not reach SpeakUp Coach right now. Your transcript is saved — click Retry Coach Reply.'
           );
           setStudioState('upload_error');
           return;

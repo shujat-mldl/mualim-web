@@ -59,7 +59,7 @@ export function TranscriptFeed({
           }}
         >
           <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-          <span>Starting your speaking session with Mualim Coach…</span>
+          <span>Starting your speaking session with SpeakUp Coach…</span>
         </div>
       ) : null}
 
@@ -68,7 +68,7 @@ export function TranscriptFeed({
           <div className="msg-meta">
             <span>
               {msg.speaker === 'ai'
-                ? 'Mualim AI Coach'
+                ? 'SpeakUp AI Coach'
                 : `${studentFirstName} (You)`}
             </span>
 
@@ -201,7 +201,7 @@ export function TranscriptFeed({
           }}
         >
           <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-          <span>Mualim Coach is preparing a reply…</span>
+          <span>SpeakUp Coach is preparing a reply…</span>
         </div>
       ) : null}
 

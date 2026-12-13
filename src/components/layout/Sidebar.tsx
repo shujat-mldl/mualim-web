@@ -119,6 +119,8 @@ export function Sidebar({
     },
   ];
 
+  const showCompactMark = collapsed && !mobileOpen;
+
   return (
     <aside
       id="mainSidebar"
@@ -130,12 +132,14 @@ export function Sidebar({
           href="/dashboard"
           className="brand-lockup"
           onClick={onNavigate}
+          aria-label="SpeakUp by Mualim — Go to Dashboard"
         >
-          <BrandLogo size={30} />
-          <div className="brand-text" style={{ textAlign: 'left' }}>
-            <span className="brand-name">Mualim</span>
-            <span className="brand-sub">Speaking-First English</span>
-          </div>
+          <BrandLogo
+            variant={showCompactMark ? 'mark' : 'lockup'}
+            size={showCompactMark ? 28 : 34}
+            surface="on-dark"
+            priority
+          />
         </Link>
       </div>
 
@@ -153,7 +157,7 @@ export function Sidebar({
                   onClick={onNavigate}
                   className={`nav-item ${active ? 'active' : ''}`}
                   data-tooltip={item.tooltip}
-                  title={collapsed ? item.tooltip : undefined}
+                  title={showCompactMark ? item.tooltip : undefined}
                   aria-current={active ? 'page' : undefined}
                 >
                   <Icon size={18} aria-hidden="true" />

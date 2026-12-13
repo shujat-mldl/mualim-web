@@ -363,7 +363,7 @@ VALUES
     'advanced',
     'Capstone Fluency: Panel Discussion & Real-World Synthesis',
     'Speaking, Moderation, Synthesis & Independent Fluency',
-    'Bring every Mualim skill together—moderating panel discussions, synthesizing diverse viewpoints, responding spontaneously, and communicating with calm authority.',
+    'Bring every SpeakUp by Mualim skill together—moderating panel discussions, synthesizing diverse viewpoints, responding spontaneously, and communicating with calm authority.',
     'Completing this capstone proves you can lead discussions, synthesize complex ideas, and speak fluent, independent English in any real-world setting.',
     46,
     '[
@@ -21791,17 +21791,17 @@ VALUES
     'u20-l5',
     'u20',
     5,
-    'Unit 20 Mualim Capstone Fluency Showcase',
+    'Unit 20 SpeakUp by Mualim Capstone Fluency Showcase',
     'checkpoint',
     18,
     11,
     '{
-      "whatToDo": "Deliver an independent 3-minute Mualim Capstone Fluency Showcase speech across our Karachi & Lahore live link — weaving personal growth, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.",
+      "whatToDo": "Deliver an independent 3-minute SpeakUp by Mualim Capstone Fluency Showcase speech across our Karachi & Lahore live link — weaving personal growth, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.",
       "whyMatters": "This final capstone celebrates your entire journey from Foundation Unit 1 to Advanced Unit 20 — proving you can think, synthesize, and communicate fluently in real-world English anywhere.",
       "urduIntro": "مبارک ہو! یہ معلم کے بیس یونٹس اور سو اسباق کے سفر کا اختتامی کیپ اسٹون شوکیس ہے۔ اس سبق میں آپ تین منٹ کا خودمختار خطاب پیش کریں گے اور \"Despite facing challenges\" نیز \"I look forward to using English confidently\" جیسے مکمل معیاری جملے استعمال کریں گے۔",
       "scenario": {
-        "setting": "National Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link",
-        "role": "Graduating Mualim student speaker delivering a 3-minute capstone reflection and real-world synthesis live to peers, teachers, and families",
+        "setting": "National SpeakUp by Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link",
+        "role": "Graduating SpeakUp by Mualim student speaker delivering a 3-minute capstone reflection and real-world synthesis live to peers, teachers, and families",
         "goal": "Deliver an unscripted, poised 3-minute capstone synthesis combining balanced evidence, diplomatic nuance, and crisp closing accuracy (\"Despite facing...\", \"I look forward to using...\")."
       },
       "spotTheSlip": {
@@ -21810,8 +21810,8 @@ VALUES
         "correctedSentence": "Despite facing early speaking nerves, our cohort succeeded, and I look forward to using English confidently.",
         "why": "Never put \"of\" after \"Despite\" (say \"Despite facing...\" or \"In spite of facing...\"), and always follow \"look forward to\" with \"-ing\" (\"look forward to using\")."
       },
-      "conceptTitle": "Mualim Capstone Polish: \"Despite + -ing\" & \"Look Forward To + -ing\"",
-      "conceptLead": "Step onto the National Fluency Showcase stage with calm authority, uniting every Mualim skill from Unit 1 to Unit 20 and locking in two timeless precision rules:",
+      "conceptTitle": "SpeakUp by Mualim Capstone Polish: \"Despite + -ing\" & \"Look Forward To + -ing\"",
+      "conceptLead": "Step onto the National Fluency Showcase stage with calm authority, uniting every SpeakUp by Mualim skill from Unit 1 to Unit 20 and locking in two timeless precision rules:",
       "urduConcept": "اختتامی کیپ اسٹون خطاب میں اپنے پورے تعلیمی سفر کی تمام مہارتیں یکجا کریں اور دو آخری اصول یاد رکھیں: \"Despite\" کے ساتھ کبھی \"of\" نہ لگائیں (Despite facing...)، اور \"look forward to\" کے بعد ہمیشہ verb + ing لگائیں (look forward to using)۔",
       "keyRules": [
         {
@@ -21863,8 +21863,8 @@ VALUES
       "modelDialogue": [
         {
           "speaker": "Host Mariam",
-          "line": "Welcome across our Karachi and Lahore live link to the National Mualim Student Fluency Showcase! Bilal, as a graduating speaker, what stands out most from your 20-unit journey?",
-          "highlight": "National Mualim Student Fluency Showcase",
+          "line": "Welcome across our Karachi and Lahore live link to the National SpeakUp by Mualim Student Fluency Showcase! Bilal, as a graduating speaker, what stands out most from your 20-unit journey?",
+          "highlight": "National SpeakUp by Mualim Student Fluency Showcase",
           "urduGloss": "کراچی اور لاہور کے براہِ راست رابطے پر نیشنل معلم اسٹوڈنٹ فلوئنسی شوکیس میں خوش آمدید! بلال، ایک فارغ التحصیل مقرر کے طور پر آپ کے ۲۰ یونٹس کے سفر میں سب سے نمایاں بات کیا رہی؟"
         },
         {
@@ -21887,7 +21887,7 @@ VALUES
         },
         {
           "speaker": "Host Mariam",
-          "line": "An inspiring coherent takeaway, Bilal — we all look forward to seeing how you and every Mualim graduate lead with calm authority!",
+          "line": "An inspiring coherent takeaway, Bilal — we all look forward to seeing how you and every SpeakUp by Mualim graduate lead with calm authority!",
           "highlight": "look forward to seeing",
           "urduGloss": "ایک متاثر کن مربوط حاصل کلام بلال — ہم سب یہ دیکھنے کے منتظر ہیں کہ آپ اور معلم کے تمام فارغ التحصیل طلبہ پُرسکون اعتماد کے ساتھ کیسے قیادت کرتے ہیں!"
         }
@@ -21916,7 +21916,7 @@ VALUES
         "Despite facing early speaking nerves, daily practice gave me the calm confidence to respond spontaneously.",
         "I look forward to using English confidently to synthesize perspectives, moderate discussions, and drive long-term impact."
       ],
-      "speakPrompt": "Deliver your crowning 3-minute Mualim Capstone Fluency Showcase speech across Karachi & Lahore: reflect on a challenge you overcame (\"Despite...\"), synthesize how speaking, evidence, and diplomacy solve real-world problems, and close with what you look forward to doing next.",
+      "speakPrompt": "Deliver your crowning 3-minute SpeakUp by Mualim Capstone Fluency Showcase speech across Karachi & Lahore: reflect on a challenge you overcame (\"Despite...\"), synthesize how speaking, evidence, and diplomacy solve real-world problems, and close with what you look forward to doing next.",
       "speakStarter": "\"Despite facing ______ when I began, consistent practice taught me to speak with poise and nuance. Not only can I now ______, but I also look forward to using English confidently to ______.\"",
       "speakingFrame": [
         "1. Growth reflection: \"Despite facing ______ early on, daily practice taught me to think and speak spontaneously.\"",
@@ -21985,7 +21985,7 @@ VALUES
           "explanation": "Always pair \"look forward to\" with a gerund (\"-ing\"): \"look forward to using\"."
         }
       ],
-      "writingPrompt": "Write a crowning 90–120 word Mualim Capstone Fluency Showcase reflection synthesizing your growth from hesitant beginnings to independent fluency, using \"Despite + -ing\", clean inversion or diplomatic nuance, and \"I look forward to + -ing\".",
+      "writingPrompt": "Write a crowning 90–120 word SpeakUp by Mualim Capstone Fluency Showcase reflection synthesizing your growth from hesitant beginnings to independent fluency, using \"Despite + -ing\", clean inversion or diplomatic nuance, and \"I look forward to + -ing\".",
       "writingPlaceholder": "Example: Despite facing early hesitation when recording my very first speaking warm-up, steady daily practice across twenty units transformed my voice...",
       "writingSample": "Despite facing real hesitation during my very first speaking warm-up, steady daily practice across twenty units transformed how I communicate. Early on I worried about memorizing scripts; in practice, empathetic listening, recognizing nuance, and responding spontaneously unlocked genuine poise. Not only can I interpret data objectively and pitch community ventures clearly, but I can also moderate panels and synthesize common ground toward coherent consensus. Every conversation has shown that diplomatic English turns good ideas into lasting impact. My final takeaway is simple: consistent courage builds fluency, and I look forward to using English confidently ahead.",
       "rubricKeywords": [

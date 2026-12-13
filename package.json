@@ -22,6 +22,7 @@
     "test:milestone8a": "node --test tests/milestone8a.test.ts",
     "test:milestone9a": "node --test tests/milestone9a.test.ts",
     "test:auth-register": "node --test tests/auth-register.test.ts",
+    "test": "npm run test:all",
     "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register"
   },
   "dependencies": {

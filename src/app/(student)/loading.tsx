@@ -1,7 +1,7 @@
 export default function StudentWorkspaceLoading() {
   return (
     <div role="status" aria-live="polite" aria-label="Loading workspace">
-      <span className="sr-only">Loading your Mualim workspace…</span>
+      <span className="sr-only">Loading your SpeakUp by Mualim workspace…</span>
 
       {/* Header Row Skeleton */}
       <div

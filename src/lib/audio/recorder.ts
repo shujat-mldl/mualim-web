@@ -94,7 +94,7 @@ function stopMediaStream(stream: MediaStream | null): void {
  */
 export function mapAudioError(error: unknown): string {
   if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
-    return 'Microphone recording is not supported in this browser or requires a secure (HTTPS) connection. Ask your lab teacher to open Mualim in Chrome or Edge.';
+    return 'Microphone recording is not supported in this browser or requires a secure (HTTPS) connection. Ask your lab teacher to open SpeakUp by Mualim in Chrome or Edge.';
   }
 
   const name =

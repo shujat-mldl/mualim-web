@@ -3556,7 +3556,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
     title: 'Capstone Fluency: Panel Discussion & Real-World Synthesis',
     focusSkills: 'Speaking, Moderation, Synthesis & Independent Fluency',
     summary:
-      'Bring every Mualim skill together—moderating panel discussions, synthesizing diverse viewpoints, responding spontaneously, and communicating with calm authority.',
+      'Bring every SpeakUp by Mualim skill together—moderating panel discussions, synthesizing diverse viewpoints, responding spontaneously, and communicating with calm authority.',
     whyItMatters:
       'Completing this capstone proves you can lead discussions, synthesize complex ideas, and speak fluent, independent English in any real-world setting.',
     speakingTargetMin: 46,
@@ -3721,13 +3721,13 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         id: 'u20-l5',
         unitId: 'u20',
         orderIndex: 5,
-        title: 'Unit 20 Mualim Capstone Fluency Showcase',
+        title: 'Unit 20 SpeakUp by Mualim Capstone Fluency Showcase',
         lessonType: 'checkpoint',
         totalMin: 18,
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'National Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link',
+          'National SpeakUp by Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link',
         targetLanguageFocus:
           'Delivering an independent 3-minute capstone synthesis weaving personal reflection, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.',
         l1TrapsFocus: [

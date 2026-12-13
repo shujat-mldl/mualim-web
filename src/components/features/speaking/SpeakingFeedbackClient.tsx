@@ -353,8 +353,8 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
             }}
           >
             <strong>Accent Note:</strong> Natural Pakistani English is welcome —
-            Mualim focuses on clear pronunciation, steady pacing, and being easy
-            to understand.
+            SpeakUp by Mualim focuses on clear pronunciation, steady pacing, and
+            being easy to understand.
           </div>
         </section>
 

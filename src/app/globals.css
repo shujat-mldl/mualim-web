@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   MUALIM DESIGN SYSTEM — PHASE 1 PRODUCTION TOKENS
+   SPEAKUP BY MUALIM DESIGN SYSTEM — PHASE 1 PRODUCTION TOKENS
    Strict Semantic Color Rule:
    - Cobalt (#1D4ED8) is STRICTLY reserved for active mic recording states
      and keyboard :focus-visible outlines.
    ========================================================================== */
 :root {
+  /* Official SpeakUp by Mualim Brand Tokens */
+  --brand-forest: #04483C;
+  --brand-teal: #0F766E;
+  --brand-mid: #149868;
+  --brand-up: #20A854;
+  --brand-sage: #70BCA0;
+
   /* Brand & Accent */
-  --teal-700: #0D5C56;
+  --teal-700: #04483C;
   --teal-600: #0F766E;
   --teal-500: #14B8A6;
   --teal-100: #CCFBF1;
@@ -74,6 +81,12 @@
 }
 
 @theme inline {
+  --color-brand-forest: var(--brand-forest);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-mid: var(--brand-mid);
+  --color-brand-up: var(--brand-up);
+  --color-brand-sage: var(--brand-sage);
+
   --color-teal-700: var(--teal-700);
   --color-teal-600: var(--teal-600);
   --color-teal-500: var(--teal-500);
@@ -200,7 +213,7 @@ button {
   z-index: 40;
 }
 
-.sidebar.collapsed {
+.sidebar.collapsed:not(.mobile-open) {
   width: var(--sidebar-rail-w);
 }
 
@@ -209,14 +222,36 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--navy-border);
   gap: 10px;
 }
 
-.sidebar.collapsed .sidebar-brand {
+.sidebar.collapsed:not(.mobile-open) .sidebar-brand {
   justify-content: center;
   padding: 0 8px;
+}
+
+.brand-surface-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 5px 10px;
+  box-shadow: 0 1px 3px rgba(2, 6, 23, 0.22);
+}
+
+.brand-surface-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 1px 3px rgba(2, 6, 23, 0.22);
 }
 
 .brand-lockup {
@@ -259,11 +294,11 @@ button {
   color: #34D399;
 }
 
-.sidebar.collapsed .brand-text,
-.sidebar.collapsed .nav-label,
-.sidebar.collapsed .nav-section-title,
-.sidebar.collapsed .nav-badge,
-.sidebar.collapsed .sidebar-footer-text {
+.sidebar.collapsed:not(.mobile-open) .brand-text,
+.sidebar.collapsed:not(.mobile-open) .nav-label,
+.sidebar.collapsed:not(.mobile-open) .nav-section-title,
+.sidebar.collapsed:not(.mobile-open) .nav-badge,
+.sidebar.collapsed:not(.mobile-open) .sidebar-footer-text {
   display: none;
 }
 
@@ -277,7 +312,7 @@ button {
   gap: 6px;
 }
 
-.sidebar.collapsed .sidebar-nav {
+.sidebar.collapsed:not(.mobile-open) .sidebar-nav {
   overflow: visible;
 }
 
@@ -309,7 +344,7 @@ button {
   position: relative;
 }
 
-.sidebar.collapsed .nav-item {
+.sidebar.collapsed:not(.mobile-open) .nav-item {
   justify-content: center;
   padding: 10px;
 }
@@ -374,7 +409,7 @@ button {
 }
 
 /* Collapsed icon rail tooltips */
-.sidebar.collapsed .nav-item:hover::after {
+.sidebar.collapsed:not(.mobile-open) .nav-item:hover::after {
   content: attr(data-tooltip);
   position: absolute;
   left: calc(100% + 10px);
@@ -409,7 +444,7 @@ button {
   border: 1px solid var(--navy-border);
 }
 
-.sidebar.collapsed .sidebar-student-card {
+.sidebar.collapsed:not(.mobile-open) .sidebar-student-card {
   justify-content: center;
   padding: 6px;
   background: transparent;

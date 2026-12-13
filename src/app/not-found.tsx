@@ -26,16 +26,11 @@ export default function NotFound() {
         <div
           style={{
             display: 'inline-flex',
-            alignItems: 'center',
-            gap: '10px',
+            justifyContent: 'center',
             marginBottom: '20px',
           }}
         >
-          <BrandLogo size={32} />
-          <div style={{ textAlign: 'left' }}>
-            <span className="brand-name">Mualim</span>
-            <span className="brand-sub">Speaking-First English</span>
-          </div>
+          <BrandLogo variant="lockup" size={40} surface="light" />
         </div>
 
         <div

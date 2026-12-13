@@ -362,30 +362,25 @@ export default function LoginPage() {
         </svg>
 
         <div className="login-hero-content">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <BrandLogo size={34} />
-            <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-plus-jakarta-sans), sans-serif',
-                  fontSize: '21px',
-                  fontWeight: 800,
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                Mualim
-              </div>
-              <div
-                style={{
-                  fontSize: '11px',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  color: '#99F6E4',
-                  fontWeight: 600,
-                }}
-              >
-                Speaking-First English Lab
-              </div>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              gap: '10px',
+            }}
+          >
+            <BrandLogo variant="lockup" size={44} surface="on-dark" priority />
+            <div
+              style={{
+                fontSize: '11px',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: '#99F6E4',
+                fontWeight: 700,
+              }}
+            >
+              Speaking-First English Lab
             </div>
           </div>
 
@@ -473,6 +468,16 @@ export default function LoginPage() {
       <section className="login-form-side">
         <div className="login-card">
           <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              marginBottom: '18px',
+            }}
+          >
+            <BrandLogo variant="lockup" size={42} surface="light" priority />
+          </div>
+
+          <div
             className="segmented"
             role="tablist"
             aria-label="Student account access mode"
@@ -525,8 +530,8 @@ export default function LoginPage() {
             <div>
               <h2 style={{ fontSize: '22px', fontWeight: 800 }}>
                 {authMode === 'signin'
-                  ? 'Sign in to Mualim'
-                  : 'Create Student Account'}
+                  ? 'Sign in to SpeakUp by Mualim'
+                  : 'Create your SpeakUp account'}
               </h2>
               <p
                 style={{
@@ -537,7 +542,7 @@ export default function LoginPage() {
               >
                 {authMode === 'signin'
                   ? 'Enter your school code and Roll ID or email to begin'
-                  : 'Verify your school code to join your English lab'}
+                  : 'Verify your school code to join your SpeakUp English lab'}
               </p>
             </div>
             <span className="badge badge-teal">Student Portal</span>

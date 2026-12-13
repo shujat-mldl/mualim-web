@@ -1,29 +1,62 @@
-interface BrandLogoProps {
+const LOCKUP_ASPECT_RATIO = 1200 / 298;
+
+export interface BrandLogoProps {
+  variant?: 'lockup' | 'mark';
   size?: number;
+  surface?: 'light' | 'on-dark';
+  priority?: boolean;
+  className?: string;
+  alt?: string;
 }
 
-export function BrandLogo({ size = 30 }: BrandLogoProps) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-    >
-      <rect width="32" height="32" rx="9" fill="#0F766E" />
-      <path
-        d="M8 22V14C8 9.58 11.58 6 16 6C20.42 6 24 9.58 24 14V22"
-        stroke="#CCFBF1"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M12.5 22V15.5M16 22V12M19.5 22V15.5"
-        stroke="#FFFFFF"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
+export function BrandLogo({
+  variant = 'lockup',
+  size,
+  surface = 'light',
+  priority = false,
+  className,
+  alt = 'SpeakUp by Mualim',
+}: BrandLogoProps) {
+  const isLockup = variant === 'lockup';
+  const resolvedHeight = size ?? (isLockup ? 36 : 32);
+  const resolvedWidth = isLockup
+    ? Math.round(resolvedHeight * LOCKUP_ASPECT_RATIO)
+    : resolvedHeight;
+  const src = isLockup
+    ? '/brand/speakup-by-mualim-lockup.png'
+    : '/brand/speakup-mark.png';
+
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      width={resolvedWidth}
+      height={resolvedHeight}
+      loading="eager"
+      decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : undefined}
+      className={surface === 'light' ? className : undefined}
+      style={{
+        display: 'block',
+        objectFit: 'contain',
+        flexShrink: 0,
+      }}
+    />
   );
+
+  if (surface === 'on-dark') {
+    const surfaceClass = isLockup
+      ? 'brand-surface-pill'
+      : 'brand-surface-mark';
+    return (
+      <span
+        className={className ? `${surfaceClass} ${className}` : surfaceClass}
+      >
+        {img}
+      </span>
+    );
+  }
+
+  return img;
 }
