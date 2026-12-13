@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Award, Mic, RefreshCw } from 'lucide-react';
+import { ArrowRight, Award, Compass, Mic, RefreshCw } from 'lucide-react';
 import { CoachingRetryCard } from '@/components/features/speaking/CoachingRetryCard';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
 import type { PersistedCoachingCard } from '@/lib/groq/schemas';
 import { formatDurationMMSS, getRubricBand } from '@/lib/speaking/helpers';
@@ -11,6 +12,29 @@ import type { SpeakingFeedbackSessionData } from '@/lib/speaking/loader';
 
 interface SpeakingFeedbackClientProps {
   data: SpeakingFeedbackSessionData;
+}
+
+const RADAR_SHORT_LABELS: Record<string, string> = {
+  'Grammar Accuracy': 'Grammar',
+  'Clear Pronunciation': 'Pronunc.',
+  'Sentence Structure': 'Structure',
+  'Vocabulary Choice': 'Vocab',
+  'Fluency & Pacing': 'Fluency',
+  'Staying on Topic': 'On Topic',
+};
+
+function getRadarPoint(
+  index: number,
+  total: number,
+  radius: number,
+  cx: number,
+  cy: number
+): { x: number; y: number } {
+  const angle = -Math.PI / 2 + (index * 2 * Math.PI) / Math.max(1, total);
+  return {
+    x: cx + Math.cos(angle) * radius,
+    y: cy + Math.sin(angle) * radius,
+  };
 }
 
 export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
@@ -21,10 +45,14 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
   const [activeRecordingCardId, setActiveRecordingCardId] = useState<
     string | null
   >(null);
+  const [cardFilter, setCardFilter] = useState<'all' | 'pending'>('all');
 
   const masteredCount = cards.filter((c) => c.retried).length;
+  const pendingCount = Math.max(0, cards.length - masteredCount);
   const allRetriesMastered =
     cards.length > 0 && masteredCount === cards.length;
+  const visibleCards =
+    cardFilter === 'pending' ? cards.filter((c) => !c.retried) : cards;
 
   const scorePct = Math.min(100, Math.max(0, data.overallScore));
   const ringRadius = 38;
@@ -42,9 +70,36 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
   if (data.unitId) practiceAgainParams.set('unit', data.unitId);
   if (data.lessonId) practiceAgainParams.set('lesson', data.lessonId);
 
+  const campusHref = data.unitId
+    ? `/dashboard?unit=${encodeURIComponent(data.unitId)}`
+    : '/dashboard';
+
+  // 6-Axis Spoken Fluency Radar Geometry (viewBox 0 0 260 220)
+  const radarCx = 130;
+  const radarCy = 110;
+  const radarMaxR = 62;
+  const radarDims = data.dimensions.slice(0, 6);
+  const radarRings = [0.33, 0.66, 1.0];
+  const radarDataPoints = radarDims.map((dim, idx) => {
+    const pct = Math.min(100, Math.max(12, dim.score));
+    return getRadarPoint(
+      idx,
+      radarDims.length,
+      (pct / 100) * radarMaxR,
+      radarCx,
+      radarCy
+    );
+  });
+  const radarPolygonPoints = radarDataPoints
+    .map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`)
+    .join(' ');
+  const radarAriaSummary = radarDims
+    .map((dim) => `${dim.key} ${dim.score}%`)
+    .join(', ');
+
   return (
     <>
-      {/* Overall Summary Band — Midnight Navy Hero */}
+      {/* Overall Summary Band — Expressive Coach & Fluency Score Hero */}
       <section className="feedback-hero-banner">
         <div
           style={{
@@ -59,64 +114,78 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '20px',
+              gap: '18px',
               flexWrap: 'wrap',
             }}
           >
-            {/* Accessible Fluency Score Ring */}
-            <svg
-              width="98"
-              height="98"
-              viewBox="0 0 98 98"
-              role="img"
-              aria-label={`Overall speaking fluency score: ${scorePct} out of 100`}
-              style={{ flexShrink: 0 }}
-            >
-              <circle
-                cx="49"
-                cy="49"
-                r={ringRadius}
-                fill="none"
-                stroke="rgba(255, 255, 255, 0.16)"
-                strokeWidth="8"
+            <div className="feedback-hero-visuals">
+              <SpeakUpCoachAvatar
+                size={84}
+                variant={
+                  scorePct >= 80 || allRetriesMastered
+                    ? 'celebrating'
+                    : 'natural'
+                }
               />
-              <circle
-                cx="49"
-                cy="49"
-                r={ringRadius}
-                fill="none"
-                stroke="#34D399"
-                strokeWidth="8"
-                strokeLinecap="round"
-                strokeDasharray={ringCircumference.toFixed(1)}
-                strokeDashoffset={ringOffset.toFixed(1)}
-                transform="rotate(-90 49 49)"
-              />
-              <text
-                x="49"
-                y="47"
-                textAnchor="middle"
-                fontFamily="var(--font-plus-jakarta-sans), sans-serif"
-                fontSize="24"
-                fontWeight="800"
-                fill="#FFFFFF"
-                style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' }}
+
+              {/* Accessible Fluency Score Ring */}
+              <svg
+                width="98"
+                height="98"
+                viewBox="0 0 98 98"
+                role="img"
+                aria-label={`Overall speaking fluency score: ${scorePct} out of 100`}
+                style={{ flexShrink: 0 }}
               >
-                {scorePct}
-              </text>
-              <text
-                x="49"
-                y="63"
-                textAnchor="middle"
-                fontFamily="var(--font-ibm-plex-mono), monospace"
-                fontSize="10.5"
-                fontWeight="600"
-                fill="#94A3B8"
-                style={{ fontVariantNumeric: 'tabular-nums' }}
-              >
-                / 100
-              </text>
-            </svg>
+                <circle
+                  cx="49"
+                  cy="49"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="rgba(255, 255, 255, 0.16)"
+                  strokeWidth="8"
+                />
+                <circle
+                  cx="49"
+                  cy="49"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="#34D399"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  strokeDasharray={ringCircumference.toFixed(1)}
+                  strokeDashoffset={ringOffset.toFixed(1)}
+                  transform="rotate(-90 49 49)"
+                />
+                <text
+                  x="49"
+                  y="47"
+                  textAnchor="middle"
+                  fontFamily="var(--font-plus-jakarta-sans), sans-serif"
+                  fontSize="24"
+                  fontWeight="800"
+                  fill="#FFFFFF"
+                  style={{
+                    fontVariantNumeric: 'tabular-nums',
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  {scorePct}
+                </text>
+                <text
+                  x="49"
+                  y="63"
+                  textAnchor="middle"
+                  fontFamily="var(--font-ibm-plex-mono), monospace"
+                  fontSize="10.5"
+                  fontWeight="600"
+                  fill="#94A3B8"
+                  style={{ fontVariantNumeric: 'tabular-nums' }}
+                >
+                  / 100
+                </text>
+              </svg>
+            </div>
 
             <div>
               <span
@@ -155,6 +224,11 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
           </div>
 
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <Link href={campusHref} className="btn btn-outline-white">
+              <Compass size={15} aria-hidden="true" />
+              <span>← Spider-Web Campus</span>
+            </Link>
+
             {data.lessonId ? (
               <Link href={`/lessons/${data.lessonId}`} className="btn btn-white">
                 <span>Back to Lesson</span>
@@ -174,16 +248,12 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
               <RefreshCw size={15} aria-hidden="true" />
               <span>Practice Again</span>
             </Link>
-
-            <Link href="/dashboard" className="btn btn-outline-white">
-              Dashboard
-            </Link>
           </div>
         </div>
       </section>
 
       <div className="grid-12">
-        {/* 6-Dimension Speaking Rubric — Pure-White Elevated Card */}
+        {/* 6-Dimension Speaking Rubric + 6-Axis Radar — Pure-White Elevated Card */}
         <section className="mualim-card col-5">
           <div className="card-header">
             <div>
@@ -196,6 +266,136 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
               </div>
             </div>
           </div>
+
+          {/* 6-Axis Spoken Fluency Radar Chart */}
+          {radarDims.length >= 3 ? (
+            <div className="fluency-radar-wrap">
+              <svg
+                width="260"
+                height="220"
+                viewBox="0 0 260 220"
+                role="img"
+                aria-label={`6-axis spoken fluency radar: ${radarAriaSummary}`}
+                className="fluency-radar-svg"
+              >
+                {/* Concentric hexagon guide rings (33%, 66%, 100%) */}
+                {radarRings.map((ratio) => {
+                  const ringPts = radarDims
+                    .map((_, idx) => {
+                      const pt = getRadarPoint(
+                        idx,
+                        radarDims.length,
+                        radarMaxR * ratio,
+                        radarCx,
+                        radarCy
+                      );
+                      return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+                    })
+                    .join(' ');
+                  return (
+                    <polygon
+                      key={ratio}
+                      points={ringPts}
+                      fill={
+                        ratio === 1.0
+                          ? 'rgba(15, 118, 110, 0.03)'
+                          : 'none'
+                      }
+                      stroke={ratio === 1.0 ? '#94A3B8' : '#CBD5E1'}
+                      strokeWidth={ratio === 1.0 ? '1.2' : '1'}
+                      strokeDasharray={ratio === 1.0 ? undefined : '3 3'}
+                    />
+                  );
+                })}
+
+                {/* Radial spokes from center to each dimension vertex */}
+                {radarDims.map((dim, idx) => {
+                  const outer = getRadarPoint(
+                    idx,
+                    radarDims.length,
+                    radarMaxR,
+                    radarCx,
+                    radarCy
+                  );
+                  return (
+                    <line
+                      key={`spoke-${dim.key}`}
+                      x1={radarCx}
+                      y1={radarCy}
+                      x2={outer.x.toFixed(1)}
+                      y2={outer.y.toFixed(1)}
+                      stroke="#E2E8F0"
+                      strokeWidth="1"
+                    />
+                  );
+                })}
+
+                {/* Student fluency polygon */}
+                <polygon
+                  points={radarPolygonPoints}
+                  fill="rgba(20, 152, 104, 0.22)"
+                  stroke="#0F766E"
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
+                />
+
+                {/* Vertex dots */}
+                {radarDataPoints.map((pt, idx) => (
+                  <circle
+                    key={`dot-${radarDims[idx]?.key ?? idx}`}
+                    cx={pt.x.toFixed(1)}
+                    cy={pt.y.toFixed(1)}
+                    r="3.8"
+                    fill="#04483C"
+                    stroke="#FFFFFF"
+                    strokeWidth="1.4"
+                  />
+                ))}
+
+                {/* Axis short labels */}
+                {radarDims.map((dim, idx) => {
+                  const labelPt = getRadarPoint(
+                    idx,
+                    radarDims.length,
+                    radarMaxR + 17,
+                    radarCx,
+                    radarCy
+                  );
+                  const dx = labelPt.x - radarCx;
+                  const anchor =
+                    Math.abs(dx) < 8
+                      ? 'middle'
+                      : dx > 0
+                        ? 'start'
+                        : 'end';
+                  const dy =
+                    labelPt.y < radarCy - radarMaxR * 0.8
+                      ? -2
+                      : labelPt.y > radarCy + radarMaxR * 0.8
+                        ? 8
+                        : 3;
+                  const shortTag =
+                    RADAR_SHORT_LABELS[dim.key] ??
+                    dim.key.split(' ')[0] ??
+                    dim.key;
+                  return (
+                    <text
+                      key={`label-${dim.key}`}
+                      x={labelPt.x.toFixed(1)}
+                      y={(labelPt.y + dy).toFixed(1)}
+                      textAnchor={anchor}
+                      fontFamily="var(--font-plus-jakarta-sans), sans-serif"
+                      fontSize="10.5"
+                      fontWeight="700"
+                      fill="#334155"
+                    >
+                      {shortTag}
+                    </text>
+                  );
+                })}
+              </svg>
+            </div>
+          ) : null}
 
           {/* Semantic Micro-Tile Highlights */}
           <div className="micro-tile-grid" style={{ marginBottom: '18px' }}>
@@ -341,7 +541,9 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                 >
                   <div
                     className={`progress-fill ${band.barClass}`}
-                    style={{ width: `${Math.min(100, Math.max(0, dim.score))}%` }}
+                    style={{
+                      width: `${Math.min(100, Math.max(0, dim.score))}%`,
+                    }}
                   />
                 </div>
               </div>
@@ -365,7 +567,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
           </div>
         </section>
 
-        {/* Accessible 4-Step Coaching Cards */}
+        {/* Accessible Voice-Duel Coaching Cards */}
         <section className="col-7">
           {allRetriesMastered ? (
             <div className="milestone-banner">
@@ -406,17 +608,44 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
             </div>
           ) : null}
 
-          <div style={{ marginBottom: '12px' }}>
-            <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
-              Guided Coaching
+          <div className="feedback-deck-header">
+            <div>
+              <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
+                Voice-Duel Guided Coaching
+              </div>
+              <h2 style={{ fontSize: '18px', fontWeight: 800 }}>
+                Sentences to Practice Again
+              </h2>
+              <p style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
+                Compare slow and natural coach audio, then speak each sentence
+                aloud to earn Fluency XP.
+              </p>
             </div>
-            <h2 style={{ fontSize: '18px', fontWeight: 800 }}>
-              Sentences to Practice Again
-            </h2>
-            <p style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
-              Listen to the model phrasing and say each sentence aloud to earn
-              +35 Fluency XP.
-            </p>
+
+            {cards.length > 0 ? (
+              <div
+                className="feedback-deck-filter-row"
+                role="group"
+                aria-label="Filter coaching retry cards"
+              >
+                <button
+                  type="button"
+                  className={`studio-pill-btn ${cardFilter === 'all' ? 'active' : ''}`}
+                  aria-pressed={cardFilter === 'all'}
+                  onClick={() => setCardFilter('all')}
+                >
+                  All Cards ({cards.length})
+                </button>
+                <button
+                  type="button"
+                  className={`studio-pill-btn ${cardFilter === 'pending' ? 'active' : ''}`}
+                  aria-pressed={cardFilter === 'pending'}
+                  onClick={() => setCardFilter('pending')}
+                >
+                  Needs Retry ({pendingCount})
+                </button>
+              </div>
+            ) : null}
           </div>
 
           {cards.length === 0 ? (
@@ -429,8 +658,21 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                 <span>Start Another Speaking Session</span>
               </Link>
             </div>
+          ) : visibleCards.length === 0 ? (
+            <div className="mualim-card">
+              <p style={{ color: 'var(--emerald-700)', fontWeight: 700, marginBottom: '8px' }}>
+                Every retry card in this session is mastered!
+              </p>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setCardFilter('all')}
+              >
+                Show All {cards.length} Cards
+              </button>
+            </div>
           ) : (
-            cards.map((card) => (
+            visibleCards.map((card) => (
               <CoachingRetryCard
                 key={card.id}
                 sessionId={data.sessionId}

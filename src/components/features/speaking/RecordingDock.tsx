@@ -106,7 +106,9 @@ export function RecordingDock({
                 : `Ready — ${micMode === 'hold' ? 'press and hold the mic while speaking' : 'click the mic to begin speaking'}`;
 
   return (
-    <div className={`recording-dock ${isRecording ? 'is-recording' : ''}`}>
+    <div
+      className={`recording-dock studio-tactile-dock ${isRecording ? 'is-recording' : ''}`}
+    >
       {/* Wi-Fi drop / API recovery banner */}
       {studioState === 'upload_error' && errorMessage ? (
         <div
@@ -148,7 +150,7 @@ export function RecordingDock({
                     <span>
                       {recoveryStrategy === 'retry_turn'
                         ? 'Retry Coach Reply'
-                        : 'Retry Upload'}
+                        : 'Resend Saved Audio'}
                     </span>
                   </button>
                 ) : null}
@@ -165,7 +167,7 @@ export function RecordingDock({
         </div>
       ) : null}
 
-      {/* Status + Live 16-Segment AnalyserNode Meter */}
+      {/* Status + Live 16-Segment Spectrum */}
       <div
         style={{
           display: 'flex',
@@ -226,9 +228,9 @@ export function RecordingDock({
         aria-valuenow={
           isRecording
             ? Math.round(
-                ((meterBars.reduce((s, v) => s + v, 0) /
+                (meterBars.reduce((s, v) => s + v, 0) /
                   Math.max(1, meterBars.length)) *
-                  100)
+                  100
               )
             : 0
         }
@@ -371,7 +373,11 @@ export function RecordingDock({
         >
           <button
             type="button"
-            className={`btn ${shouldWrapUp ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+            className={`btn ${
+              shouldWrapUp || studentTurnCount >= 1
+                ? 'btn-primary'
+                : 'btn-secondary'
+            } btn-sm`}
             disabled={!canViewFeedback}
             onClick={onViewFeedback}
             title={

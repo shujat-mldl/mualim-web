@@ -27,8 +27,9 @@
     "test:ux-a11y": "node --test tests/ux-accessibility.test.ts",
     "test:constellation": "node --test tests/constellation.test.ts",
     "test:lesson-stage": "node --test tests/lesson-stage.test.ts",
+    "test:speaking-stage": "node --test tests/speaking-stage.test.ts",
     "test": "npm run test:all",
-    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register && npm run test:teacher && npm run test:placement && npm run test:ux-a11y && npm run test:constellation && npm run test:lesson-stage",
+    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register && npm run test:teacher && npm run test:placement && npm run test:ux-a11y && npm run test:constellation && npm run test:lesson-stage && npm run test:speaking-stage",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },

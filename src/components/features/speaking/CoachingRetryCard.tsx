@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import {
+  Award,
   Check,
   Loader2,
   Mic,
@@ -62,6 +63,24 @@ function getServerTtsSnapshot(): TtsPlaybackSnapshot {
   return SERVER_TTS_SNAPSHOT;
 }
 
+function computeWordMatchPct(spoken: string, target: string): number {
+  const normalize = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9'\s]/g, ' ')
+      .split(/\s+/)
+      .filter((token) => token.length > 0);
+
+  const targetWords = normalize(target);
+  if (targetWords.length === 0) return 100;
+  const spokenSet = new Set(normalize(spoken));
+  let matched = 0;
+  for (const word of targetWords) {
+    if (spokenSet.has(word)) matched += 1;
+  }
+  return Math.round((matched / targetWords.length) * 100);
+}
+
 export function CoachingRetryCard({
   sessionId,
   card,
@@ -81,6 +100,10 @@ export function CoachingRetryCard({
   );
   const [retryAudioUrl, setRetryAudioUrl] = useState<string | null>(null);
   const [isPlayingRetry, setIsPlayingRetry] = useState(false);
+  const [activeModelRate, setActiveModelRate] = useState<0.85 | 1.0 | null>(
+    null
+  );
+  const [earnedRetryXp, setEarnedRetryXp] = useState<number>(0);
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const holdStartMsRef = useRef<number>(0);
@@ -165,15 +188,20 @@ export function CoachingRetryCard({
     ttsSnapshot.phase === 'playing' &&
     ttsSnapshot.activeText === card.improvedText.trim();
   const isModelActive = isModelLoading || isModelPlaying;
+  const isSlowActive = isModelActive && activeModelRate === 0.85;
+  const isNaturalActive = isModelActive && activeModelRate === 1.0;
 
-  function handleHearModel() {
-    if (isModelActive) {
+  function handleHearModelAtRate(rate: 0.85 | 1.0) {
+    if (isModelActive && activeModelRate === rate) {
       stopSpeechPlayback();
+      setActiveModelRate(null);
       return;
     }
     stopRetryAudioPlayback();
-    const ok = speakEnglishText(card.improvedText, 0.92);
+    setActiveModelRate(rate);
+    const ok = speakEnglishText(card.improvedText, rate);
     if (!ok) {
+      setActiveModelRate(null);
       showToast(
         'Audio playback is unavailable in this browser — read the recommended sentence aloud.',
         'warn'
@@ -354,6 +382,9 @@ export function CoachingRetryCard({
         setRetryState('idle');
 
         const xp = retryData.xpAwarded ?? 0;
+        if (xp > 0) {
+          setEarnedRetryXp(xp);
+        }
         onMastered({
           cardId: card.id,
           xpAwarded: xp,
@@ -464,10 +495,15 @@ export function CoachingRetryCard({
   const isRecording = retryState === 'recording';
   const isProcessing = retryState === 'processing';
   const disabled = isAnotherCardRecording || isProcessing;
+  const wordMatchPct = lastRetryTranscript
+    ? computeWordMatchPct(lastRetryTranscript, card.improvedText)
+    : null;
 
   return (
-    <article className={`coaching-card ${card.retried ? 'mastered' : ''}`}>
-      {/* Step 1: Focus Area & Title */}
+    <article
+      className={`coaching-card ${card.retried ? 'mastered' : ''} ${isRecording ? 'is-recording' : ''}`}
+    >
+      {/* Card Header: Focus Area, Title & Trophy Badge */}
       <div
         style={{
           display: 'flex',
@@ -490,27 +526,23 @@ export function CoachingRetryCard({
 
         {card.retried ? (
           <span className="badge badge-emerald">
-            <Check size={13} aria-hidden="true" />
-            <span>Mastered</span>
+            <Award size={13} aria-hidden="true" />
+            <span>
+              {earnedRetryXp > 0
+                ? `Mastered (+${earnedRetryXp} XP)`
+                : 'Mastered (+10 XP)'}
+            </span>
           </span>
         ) : null}
       </div>
 
-      {/* Steps 2 & 3: What You Said & Try Saying It Like This */}
-      <div className="coaching-steps-flow">
+      {/* Side-by-Side Voice-Duel Comparison Stage */}
+      <div className="voice-duel-grid">
         <div
-          className="coaching-step-box original full-span"
+          className="voice-duel-panel coaching-step-box original"
           aria-label="What you said during your session"
         >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '8px',
-              marginBottom: '4px',
-            }}
-          >
+          <div className="voice-duel-panel-head">
             <div className="coaching-step-label" style={{ margin: 0 }}>
               1. What You Said
             </div>
@@ -526,7 +558,7 @@ export function CoachingRetryCard({
             style={{
               fontSize: '12.5px',
               color: 'var(--ink-700)',
-              marginTop: '6px',
+              marginTop: '8px',
             }}
           >
             <strong>What to notice:</strong> {card.mistakeSummary}
@@ -534,90 +566,23 @@ export function CoachingRetryCard({
         </div>
 
         <div
-          className="coaching-step-box improved full-span"
+          className="voice-duel-panel coaching-step-box improved"
           aria-label="Recommended improved phrasing"
         >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '8px',
-              marginBottom: '6px',
-              flexWrap: 'wrap',
-            }}
-          >
+          <div className="voice-duel-panel-head">
             <div className="coaching-step-label" style={{ margin: 0 }}>
               2. Try Saying It Like This
             </div>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                flexWrap: 'wrap',
-              }}
-            >
-              {retryAudioUrl ? (
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  style={{ padding: '3px 9px', fontSize: '11.5px' }}
-                  aria-pressed={isPlayingRetry}
-                  aria-label={
-                    isPlayingRetry
-                      ? 'Stop playing your recorded retry'
-                      : 'Play your recorded retry to compare with the model'
-                  }
-                  onClick={handleTogglePlayRetry}
-                >
-                  {isPlayingRetry ? (
-                    <>
-                      <Square size={12} aria-hidden="true" />
-                      <span>Stop</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play size={12} aria-hidden="true" />
-                      <span>Play My Retry</span>
-                    </>
-                  )}
-                </button>
-              ) : null}
-              <button
-                type="button"
-                className={`btn ${isModelActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
-                style={{ padding: '3px 9px', fontSize: '11.5px' }}
-                aria-label="Hear Model"
-                aria-pressed={isModelActive}
-                onClick={handleHearModel}
-              >
-                {isModelLoading ? (
-                  <Loader2
-                    size={13}
-                    className="animate-spin"
-                    aria-hidden="true"
-                  />
-                ) : isModelPlaying ? (
-                  <Square size={12} aria-hidden="true" />
-                ) : (
-                  <Volume2 size={13} aria-hidden="true" />
-                )}
-                <span>
-                  {isModelLoading
-                    ? 'Loading…'
-                    : isModelPlaying
-                      ? 'Playing'
-                      : 'Hear Model'}
-                </span>
-              </button>
-            </div>
+            <span className="badge badge-emerald" style={{ fontSize: '10.5px' }}>
+              Coach Target
+            </span>
           </div>
           <div
             style={{
               fontSize: '14.5px',
-              fontWeight: 600,
+              fontWeight: 700,
               color: 'var(--emerald-700)',
+              lineHeight: 1.45,
             }}
           >
             <span className="sr-only">Recommended phrasing: </span>
@@ -627,10 +592,87 @@ export function CoachingRetryCard({
             style={{
               fontSize: '12.5px',
               color: 'var(--ink-700)',
-              marginTop: '6px',
+              marginTop: '8px',
             }}
           >
             <strong>Why it helps:</strong> {card.explanation}
+          </div>
+
+          <div
+            className="voice-duel-audio-pills"
+            role="group"
+            aria-label="Coach model audio comparison"
+          >
+            <button
+              type="button"
+              className={`btn ${isSlowActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
+              style={{ padding: '4px 10px', fontSize: '11.5px' }}
+              aria-label="Hear model at 0.85x Slow speed"
+              aria-pressed={isSlowActive}
+              onClick={() => handleHearModelAtRate(0.85)}
+            >
+              {isSlowActive && isModelLoading ? (
+                <Loader2
+                  size={12}
+                  className="animate-spin"
+                  aria-hidden="true"
+                />
+              ) : isSlowActive && isModelPlaying ? (
+                <Square size={11} aria-hidden="true" />
+              ) : (
+                <Volume2 size={12} aria-hidden="true" />
+              )}
+              <span>{isSlowActive ? 'Stop 0.85x' : '0.85x Slow'}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`btn ${isNaturalActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
+              style={{ padding: '4px 10px', fontSize: '11.5px' }}
+              aria-label="Hear model at 1.0x Natural speed"
+              aria-pressed={isNaturalActive}
+              onClick={() => handleHearModelAtRate(1.0)}
+            >
+              {isNaturalActive && isModelLoading ? (
+                <Loader2
+                  size={12}
+                  className="animate-spin"
+                  aria-hidden="true"
+                />
+              ) : isNaturalActive && isModelPlaying ? (
+                <Square size={11} aria-hidden="true" />
+              ) : (
+                <Volume2 size={12} aria-hidden="true" />
+              )}
+              <span>{isNaturalActive ? 'Stop 1.0x' : '1.0x Natural'}</span>
+            </button>
+
+            {retryAudioUrl ? (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                style={{ padding: '4px 10px', fontSize: '11.5px' }}
+                aria-pressed={isPlayingRetry}
+                aria-label={
+                  isPlayingRetry
+                    ? 'Stop playing your recorded retry'
+                    : 'Play your recorded retry to compare with the model'
+                }
+                onClick={handleTogglePlayRetry}
+              >
+                {isPlayingRetry ? (
+                  <>
+                    <Square size={11} aria-hidden="true" />
+                    <span>Stop</span>
+                  </>
+                ) : (
+                  <>
+                    <Play size={11} aria-hidden="true" />
+                    <span>Play My Retry</span>
+                  </>
+                )}
+              </button>
+            ) : null}
           </div>
         </div>
       </div>
@@ -738,16 +780,33 @@ export function CoachingRetryCard({
       {lastRetryTranscript ? (
         <div
           style={{
-            padding: '8px 12px',
-            borderRadius: '9px',
+            padding: '10px 12px',
+            borderRadius: '10px',
             background: 'var(--emerald-50)',
             border: '1px solid var(--emerald-100)',
             color: 'var(--emerald-700)',
             fontSize: '12.5px',
             marginBottom: '10px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '10px',
+            flexWrap: 'wrap',
           }}
         >
-          <strong>Your retry:</strong> &ldquo;{lastRetryTranscript}&rdquo;
+          <span>
+            <strong>Your retry:</strong> &ldquo;{lastRetryTranscript}&rdquo;
+          </span>
+          {wordMatchPct !== null ? (
+            <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
+              <Check size={12} aria-hidden="true" />
+              <span>
+                {wordMatchPct >= 75
+                  ? `Strong match (${wordMatchPct}%)`
+                  : `${wordMatchPct}% target words matched`}
+              </span>
+            </span>
+          ) : null}
         </div>
       ) : null}
 

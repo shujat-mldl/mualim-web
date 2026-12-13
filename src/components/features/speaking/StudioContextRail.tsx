@@ -4,13 +4,12 @@ import { useState, useSyncExternalStore } from 'react';
 import {
   ChevronDown,
   ChevronUp,
-  Clock,
-  Headphones,
   Keyboard,
   Lightbulb,
   Mic,
   SlidersHorizontal,
-  Target,
+  Sparkles,
+  Volume2,
 } from 'lucide-react';
 import {
   formatDurationMMSS,
@@ -31,10 +30,9 @@ interface StudioContextRailProps {
   studioState: StudioMachineState;
   micMode: MicModeDb;
   spaceShortcut: boolean;
-  micChecked: boolean;
   onMicModeChange: (mode: MicModeDb) => void;
   onSpaceShortcutToggle: () => void;
-  onOpenMicCheck: () => void;
+  onSpeakHint: (hint: string) => void;
   hints: string[];
 }
 
@@ -66,10 +64,9 @@ export function StudioContextRail({
   studioState,
   micMode,
   spaceShortcut,
-  micChecked,
   onMicModeChange,
   onSpaceShortcutToggle,
-  onOpenMicCheck,
+  onSpeakHint,
   hints,
 }: StudioContextRailProps) {
   const isStackedViewport = useSyncExternalStore(
@@ -80,20 +77,29 @@ export function StudioContextRail({
   const [controlsOverride, setControlsOverride] = useState<boolean | null>(null);
   const controlsExpanded = controlsOverride ?? !isStackedViewport;
   const [hintsExpanded, setHintsExpanded] = useState(true);
-  const [revealedCount, setRevealedCount] = useState(2);
+  const [revealedCount, setRevealedCount] = useState(3);
+  const [selectedHint, setSelectedHint] = useState<string | null>(null);
 
   const todayTotalMin = Math.round(
     (todaySpeakingSec + activeSpeakingSec) / 60
   );
+  const goalPct =
+    dailySpeakingGoalMin > 0
+      ? Math.min(100, Math.round((todayTotalMin / dailySpeakingGoalMin) * 100))
+      : 0;
+  const ringR = 20;
+  const ringCirc = 2 * Math.PI * ringR;
+  const ringOffset = ringCirc * (1 - goalPct / 100);
+
   const visibleHints = hints.slice(0, Math.min(hints.length, revealedCount));
 
   return (
     <aside
-      className="studio-rail"
-      aria-label="Speaking Session Context and Controls"
+      className="studio-rail studio-mission-rail"
+      aria-label="Speaking Session Mission and Cue Deck"
     >
-      {/* Topic & Task Prompt */}
-      <div>
+      {/* Compact Mission Ticket Card */}
+      <div className="studio-mission-card">
         <div
           style={{
             display: 'flex',
@@ -103,13 +109,16 @@ export function StudioContextRail({
             marginBottom: '6px',
           }}
         >
-          <span className="badge badge-teal">Speaking Topic</span>
-          {micChecked ? (
-            <span className="badge badge-emerald">✓ Mic Ready</span>
-          ) : null}
+          <span className="badge badge-teal">
+            <Sparkles size={11} aria-hidden="true" />
+            <span>Mission Prompt</span>
+          </span>
+          <span className="badge badge-neutral mono">
+            Turn {Math.min(studentTurnCount + 1, 5)} / 5
+          </span>
         </div>
 
-        <h1 style={{ fontSize: '17px', fontWeight: 800, lineHeight: 1.3 }}>
+        <h1 style={{ fontSize: '16.5px', fontWeight: 800, lineHeight: 1.3 }}>
           {selectedTopic.topicTitle}
         </h1>
         <p
@@ -117,7 +126,7 @@ export function StudioContextRail({
             fontSize: '13px',
             color: 'var(--ink-700)',
             marginTop: '6px',
-            lineHeight: 1.5,
+            lineHeight: 1.48,
           }}
         >
           {selectedTopic.taskPrompt}
@@ -128,9 +137,9 @@ export function StudioContextRail({
             <label
               htmlFor="studioTopicSelector"
               className="form-label"
-              style={{ fontSize: '11.5px', marginBottom: '4px' }}
+              style={{ fontSize: '11px', marginBottom: '4px' }}
             >
-              Change Topic (before Turn 1)
+              Switch Topic (before Turn 1)
             </label>
             <select
               id="studioTopicSelector"
@@ -138,7 +147,7 @@ export function StudioContextRail({
               value={selectedTopic.id}
               onChange={(event) => onSelectTopic(event.target.value)}
               disabled={studioState !== 'idle'}
-              style={{ fontSize: '12.5px', padding: '7px 10px' }}
+              style={{ fontSize: '12.5px', padding: '6px 10px', minHeight: '36px' }}
             >
               {curatedTopics.map((topic) => (
                 <option key={topic.id} value={topic.id}>
@@ -150,94 +159,138 @@ export function StudioContextRail({
         ) : null}
       </div>
 
-      {/* Verified Active Speaking Metrics */}
-      <div
-        style={{
-          padding: '12px',
-          borderRadius: '12px',
-          background: 'var(--surface-muted)',
-          border: '1px solid var(--border-subtle)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
+      {/* Daily Speaking Goal Mini Ring */}
+      <div className="studio-goal-mini-card">
+        <svg
+          width="52"
+          height="52"
+          viewBox="0 0 52 52"
+          role="img"
+          aria-label={`Daily speaking goal ${goalPct}% complete`}
+          style={{ flexShrink: 0 }}
         >
-          <span
-            className="meta-inline"
-            style={{
-              fontSize: '12px',
-              color: 'var(--ink-500)',
-              fontWeight: 600,
-            }}
+          <circle
+            cx="26"
+            cy="26"
+            r={ringR}
+            fill="none"
+            stroke="#E2E8F0"
+            strokeWidth="5"
+          />
+          <circle
+            cx="26"
+            cy="26"
+            r={ringR}
+            fill="none"
+            stroke={goalPct >= 100 ? '#047857' : '#0F766E'}
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeDasharray={ringCirc.toFixed(1)}
+            strokeDashoffset={ringOffset.toFixed(1)}
+            transform="rotate(-90 26 26)"
+          />
+          <text
+            x="26"
+            y="30"
+            textAnchor="middle"
+            fontFamily="var(--font-ibm-plex-mono), monospace"
+            fontSize="11"
+            fontWeight="700"
+            fill="#0F172A"
           >
-            <Clock size={14} aria-hidden="true" />
-            <span>Verified Active Speech</span>
-          </span>
-          <strong
+            {goalPct}%
+          </text>
+        </svg>
+
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div className="kpi-eyebrow">Active Speaking</div>
+          <div
             className="mono"
-            style={{ fontSize: '15px', color: 'var(--teal-700)' }}
+            style={{ fontSize: '15px', fontWeight: 800, color: 'var(--teal-700)' }}
           >
-            {formatDurationMMSS(activeSpeakingSec)}
-          </strong>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            fontSize: '12px',
-          }}
-        >
-          <span
-            className="meta-inline"
-            style={{ color: 'var(--ink-500)', fontWeight: 600 }}
-          >
-            <Target size={14} aria-hidden="true" />
-            <span>Student Turns</span>
-          </span>
-          <strong className="mono" style={{ color: 'var(--ink-900)' }}>
-            {studentTurnCount} / 4
-          </strong>
-        </div>
-
-        <div
-          style={{
-            fontSize: '11.5px',
-            color: 'var(--ink-500)',
-            paddingTop: '6px',
-            borderTop: '1px solid var(--border-subtle)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '3px',
-          }}
-        >
-          <span>Goal: 3–4 turns, ≥50% active speaking</span>
-          <span className="mono" style={{ color: 'var(--teal-700)' }}>
-            Today: {todayTotalMin} / {dailySpeakingGoalMin} min speaking
-          </span>
+            {formatDurationMMSS(activeSpeakingSec)} this chat
+          </div>
+          <div style={{ fontSize: '11.5px', color: 'var(--ink-500)' }}>
+            Today: {todayTotalMin} / {dailySpeakingGoalMin} min goal
+          </div>
         </div>
       </div>
 
-      {/* Hardware & Input Controls */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm"
-          style={{ width: '100%' }}
-          onClick={onOpenMicCheck}
+      {/* Interactive Tap-to-Use Speaking Cue Chips */}
+      <div className="studio-cue-deck">
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px',
+          }}
         >
-          <Headphones size={15} aria-hidden="true" />
-          <span>Mic &amp; Speakers Check</span>
-        </button>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            aria-expanded={hintsExpanded}
+            onClick={() => setHintsExpanded((prev) => !prev)}
+            style={{ padding: '2px 4px', fontSize: '12.5px', fontWeight: 700 }}
+          >
+            <Lightbulb size={14} aria-hidden="true" />
+            <span>Speaking Cue Chips</span>
+          </button>
 
+          {hintsExpanded && revealedCount < hints.length ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              style={{
+                padding: '2px 6px',
+                fontSize: '11.5px',
+                color: 'var(--teal-700)',
+              }}
+              onClick={() => setRevealedCount(hints.length)}
+            >
+              + More
+            </button>
+          ) : null}
+        </div>
+
+        {hintsExpanded ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            {visibleHints.length === 0 ? (
+              <div style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
+                Helpful sentence starters will appear once your coach greets you.
+              </div>
+            ) : (
+              visibleHints.map((hint) => {
+                const isSelected = selectedHint === hint;
+                return (
+                  <button
+                    key={hint}
+                    type="button"
+                    className={`studio-cue-chip ${isSelected ? 'is-selected' : ''}`}
+                    disabled={studioState === 'recording'}
+                    aria-pressed={isSelected}
+                    title="Tap to hear this starter cue aloud"
+                    onClick={() => {
+                      setSelectedHint(hint);
+                      onSpeakHint(hint);
+                    }}
+                  >
+                    <Volume2
+                      size={13}
+                      aria-hidden="true"
+                      style={{ flexShrink: 0, marginTop: '2px', color: 'var(--teal-700)' }}
+                    />
+                    <span>{hint}</span>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        ) : null}
+      </div>
+
+      {/* Collapsible Lab Microphone Controls */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <button
           type="button"
           className="btn btn-ghost btn-sm"
@@ -254,7 +307,7 @@ export function StudioContextRail({
         >
           <span className="meta-inline">
             <SlidersHorizontal size={13} aria-hidden="true" />
-            <span>Session Controls &amp; Hints</span>
+            <span>Lab Mic Settings</span>
           </span>
           {controlsExpanded ? (
             <ChevronUp size={14} aria-hidden="true" />
@@ -266,7 +319,7 @@ export function StudioContextRail({
         {controlsExpanded ? (
           <div
             id="studioSessionControlsPanel"
-            style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
+            style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
           >
             <div>
               <div
@@ -334,72 +387,6 @@ export function StudioContextRail({
               </span>
               <strong>{spaceShortcut ? 'ON' : 'OFF'}</strong>
             </button>
-
-            {/* Helpful Speaking Hints */}
-            <div
-              style={{
-                paddingTop: '10px',
-                borderTop: '1px solid var(--border-subtle)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '8px',
-                }}
-              >
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  aria-expanded={hintsExpanded}
-                  onClick={() => setHintsExpanded((prev) => !prev)}
-                  style={{
-                    padding: '2px 4px',
-                    fontSize: '12.5px',
-                    fontWeight: 700,
-                  }}
-                >
-                  <Lightbulb size={14} aria-hidden="true" />
-                  <span>Helpful Speaking Hints</span>
-                </button>
-
-                {hintsExpanded && revealedCount < hints.length ? (
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    style={{
-                      padding: '2px 6px',
-                      fontSize: '11.5px',
-                      color: 'var(--teal-700)',
-                    }}
-                    onClick={() => setRevealedCount(hints.length)}
-                  >
-                    + More
-                  </button>
-                ) : null}
-              </div>
-
-              {hintsExpanded ? (
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '6px',
-                  }}
-                >
-                  {visibleHints.map((hint) => (
-                    <div key={hint} className="hint-pill">
-                      {hint}
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
           </div>
         ) : null}
       </div>

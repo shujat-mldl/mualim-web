@@ -71,7 +71,7 @@ export function TranscriptFeed({
   return (
     <div
       ref={scrollContainerRef}
-      className="transcript-scroll-area"
+      className="transcript-scroll-area studio-glass-stream"
       role="log"
       aria-live="polite"
       aria-relevant="additions text"

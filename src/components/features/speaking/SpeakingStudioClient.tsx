@@ -1,14 +1,34 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import {
+  Clock,
+  Compass,
+  Headphones,
+  Loader2,
+  Mic,
+  Square,
+  Users,
+  Volume2,
+} from 'lucide-react';
 import { MicCheckModal } from '@/components/features/speaking/MicCheckModal';
+import { PartnerTurnStage } from '@/components/features/speaking/PartnerTurnStage';
 import { RecordingDock } from '@/components/features/speaking/RecordingDock';
 import { StudioContextRail } from '@/components/features/speaking/StudioContextRail';
 import {
   TranscriptFeed,
   type StudioTranscriptMessage,
 } from '@/components/features/speaking/TranscriptFeed';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -23,6 +43,7 @@ import {
 import { updateSpeakingPreferencesAction } from '@/lib/progress/actions';
 import {
   canTriggerSpacebarShortcut,
+  formatDurationMMSS,
   resolveRetryRecoveryStrategy,
   type StudioMachineState,
 } from '@/lib/speaking/helpers';
@@ -30,25 +51,48 @@ import type {
   CuratedSpeakingTopic,
   SpeakingStudioContext,
 } from '@/lib/speaking/loader';
-import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
 import type { MicModeDb } from '@/types/database';
 
 interface SpeakingStudioClientProps {
   context: SpeakingStudioContext;
+  initialPlaybackRate?: 0.85 | 1.0 | 1.15;
+  initialStudioMode?: 'coach' | 'partner';
 }
 
 const EMPTY_BARS = new Array<number>(16).fill(0);
 const STUDIO_API_TIMEOUT_MS = 25_000;
 const PLAYBACK_SPEEDS = [
-  { label: '0.85x', rate: 0.85 },
-  { label: '1.0x', rate: 1.0 },
-  { label: '1.15x', rate: 1.15 },
-] as const;
+  { label: '0.85x Calm', rate: 0.85 as const },
+  { label: '1.0x Natural', rate: 1.0 as const },
+  { label: '1.15x Energetic', rate: 1.15 as const },
+];
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
 
-export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
+
+export function SpeakingStudioClient({
+  context,
+  initialPlaybackRate = 1.0,
+  initialStudioMode = 'coach',
+}: SpeakingStudioClientProps) {
   const router = useRouter();
   const { showToast } = useToast();
 
+  const [studioMode, setStudioMode] = useState<'coach' | 'partner'>(
+    initialStudioMode
+  );
   const [selectedTopic, setSelectedTopic] = useState<CuratedSpeakingTopic>(
     context.initialTopic
   );
@@ -67,7 +111,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
   const [spaceShortcut, setSpaceShortcut] = useState<boolean>(
     context.initialSpaceShortcut
   );
-  const [playbackRate, setPlaybackRate] = useState<number>(1.0);
+  const [playbackRate, setPlaybackRate] = useState<number>(initialPlaybackRate);
 
   const [micCheckOpen, setMicCheckOpen] = useState(false);
   const [micChecked, setMicChecked] = useState(false);
@@ -85,6 +129,12 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
   const [playingStudentMessageId, setPlayingStudentMessageId] = useState<
     string | null
   >(null);
+
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const holdStartMsRef = useRef<number>(0);
@@ -162,9 +212,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
       setHasRecoverableBlob(false);
       setPendingTurnRetry(null);
       setMessages((prev) =>
-        prev.map((m) =>
-          m.audioUrl ? { ...m, audioUrl: undefined } : m
-        )
+        prev.map((m) => (m.audioUrl ? { ...m, audioUrl: undefined } : m))
       );
       setMeterBars(EMPTY_BARS);
       setRecordingElapsedSec(0);
@@ -183,7 +231,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     setSessionInitNonce((prev) => prev + 1);
   }, []);
 
-  // Create speaking session once per selected topic
+  // Create speaking session once per selected topic (always runs on mount so AI Coach is ready immediately)
   useEffect(() => {
     const controller = new AbortController();
     let timedOut = false;
@@ -280,7 +328,12 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
   const handleReplayCoach = useCallback(
     (text: string) => {
       stopStudentAudioPlayback();
-      const ok = speakEnglishText(text, playbackRate);
+      const trimmed = text.trim();
+      if (ttsSnapshot.phase !== 'idle' && ttsSnapshot.activeText === trimmed) {
+        stopSpeechPlayback();
+        return;
+      }
+      const ok = speakEnglishText(trimmed, playbackRate);
       if (!ok) {
         showToast(
           'Audio playback is unavailable in this browser — read your coach’s prompt above.',
@@ -288,7 +341,13 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
         );
       }
     },
-    [playbackRate, showToast, stopStudentAudioPlayback]
+    [
+      playbackRate,
+      showToast,
+      stopStudentAudioPlayback,
+      ttsSnapshot.activeText,
+      ttsSnapshot.phase,
+    ]
   );
 
   const handleTogglePlayStudentAudio = useCallback(
@@ -407,7 +466,6 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
           | undefined;
 
         if (!response.ok || !payload?.coachReply) {
-          // Preserve transcript & in-memory audio blob so student can Retry Coach Reply without re-recording
           setPendingTurnRetry({
             transcript,
             durationSec: clampedDuration,
@@ -513,7 +571,10 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
 
         const formData = new FormData();
         formData.append('audio', file);
-        formData.append('clientDurationSec', String(Math.max(1, recording.durationSec)));
+        formData.append(
+          'clientDurationSec',
+          String(Math.max(1, recording.durationSec))
+        );
 
         const controller = new AbortController();
         const timeoutId = window.setTimeout(
@@ -543,7 +604,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
         if (!response.ok) {
           setErrorMessage(
             payload?.error ??
-              'Upload failed on lab Wi-Fi. Your recording is preserved — click Retry Upload.'
+              'Upload failed on lab Wi-Fi. Your recording is preserved — click Resend Saved Audio.'
           );
           setStudioState('upload_error');
           return;
@@ -562,12 +623,11 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
           return;
         }
 
-        // Enforce 2-second minimum active speech for turn API
         const effectiveDuration = Math.max(2, verifiedDurationSec);
         await submitStudentTurn(transcript, effectiveDuration, recording.blob);
       } catch {
         setErrorMessage(
-          'School Wi-Fi dropped while uploading your audio. Your recording is preserved — click Retry Upload.'
+          'School Wi-Fi dropped while uploading your audio. Your recording is preserved — click Resend Saved Audio.'
         );
         setStudioState('upload_error');
       }
@@ -679,8 +739,10 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     }
   }, [handleStopAndSubmit, studioState]);
 
-  // Opt-in Spacebar shortcut (OFF by default, blocked in modals & interactive inputs, ignores key repeat)
+  // Opt-in Spacebar shortcut (OFF by default, blocked in modals, partner mode, & interactive inputs)
   useEffect(() => {
+    if (studioMode !== 'coach') return;
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.code !== 'Space') return;
 
@@ -715,6 +777,7 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     handleStopAndSubmit,
     micCheckOpen,
     spaceShortcut,
+    studioMode,
     studioState,
   ]);
 
@@ -763,13 +826,26 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
   }, [retryInitSession, sessionId]);
 
   const handleOpenMicCheck = useCallback(() => {
-    // Never hold two simultaneous getUserMedia streams
     if (recorderRef.current?.isRecording()) {
       cleanupHardware();
       setStudioState('idle');
     }
     setMicCheckOpen(true);
   }, [cleanupHardware]);
+
+  const handleSwitchStudioMode = useCallback(
+    (nextMode: 'coach' | 'partner') => {
+      if (nextMode === studioMode) return;
+      if (recorderRef.current?.isRecording()) {
+        cleanupHardware();
+        setStudioState('idle');
+      }
+      stopSpeechPlayback();
+      stopStudentAudioPlayback();
+      setStudioMode(nextMode);
+    },
+    [cleanupHardware, stopStudentAudioPlayback, studioMode]
+  );
 
   const handleMicModeChange = useCallback(
     (nextMode: MicModeDb) => {
@@ -855,98 +931,295 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     hasLastBlob: hasRecoverableBlob,
   });
 
+  const isCoachSpeaking =
+    ttsSnapshot.phase === 'playing' || ttsSnapshot.phase === 'loading';
+  const isRecording = studioState === 'recording';
+
+  const latestCoachMessage = useMemo(() => {
+    for (let i = messages.length - 1; i >= 0; i -= 1) {
+      const msg = messages[i];
+      if (msg?.speaker === 'ai') return msg;
+    }
+    return null;
+  }, [messages]);
+
+  const coachAvatarVariant =
+    studioState === 'generating_feedback'
+      ? 'celebrating'
+      : playbackRate <= 0.86
+        ? 'calm'
+        : playbackRate >= 1.14
+          ? 'fast'
+          : 'natural';
+
+  const coachStateLabel = isRecording
+    ? 'Listening to You…'
+    : studioState === 'thinking' || studioState === 'transcribing'
+      ? 'Coach Thinking…'
+      : isCoachSpeaking
+        ? 'Coach Speaking…'
+        : studioState === 'initializing'
+          ? 'Connecting Coach…'
+          : 'Your Turn to Speak';
+
+  const constellationHref = selectedTopic.unitId
+    ? `/dashboard?unit=${encodeURIComponent(selectedTopic.unitId)}`
+    : '/dashboard';
+
+  const isLatestPromptPlaying = Boolean(
+    latestCoachMessage &&
+      ttsSnapshot.phase !== 'idle' &&
+      ttsSnapshot.activeText === latestCoachMessage.transcript.trim()
+  );
+
   return (
-    <>
-      <div className="studio-workspace-grid">
-        {/* ZONE 1: Context & Controls Rail */}
-        <StudioContextRail
-          selectedTopic={selectedTopic}
-          curatedTopics={context.curatedTopics}
-          canChangeTopic={studentTurnCount === 0}
-          onSelectTopic={handleSelectTopic}
-          activeSpeakingSec={activeSpeakingSec}
-          todaySpeakingSec={context.todaySpeakingSec}
-          dailySpeakingGoalMin={context.dailySpeakingGoalMin}
-          studentTurnCount={studentTurnCount}
-          studioState={studioState}
-          micMode={micMode}
-          spaceShortcut={spaceShortcut}
-          micChecked={micChecked}
-          onMicModeChange={handleMicModeChange}
-          onSpaceShortcutToggle={handleSpaceShortcutToggle}
-          onOpenMicCheck={handleOpenMicCheck}
-          hints={hints}
-        />
+    <div className="studio-shell-stack">
+      {/* Connected Constellation Top Studio Bar */}
+      <div className="studio-top-hud">
+        <div className="studio-top-hud-left">
+          <Link href={constellationHref} className="lesson-node-link">
+            <Compass size={13} aria-hidden="true" />
+            <span>← Spider-Web Campus</span>
+          </Link>
 
-        {/* ZONES 2 & 3: Live Transcript + Recording Dock */}
-        <section className="studio-conversation-col">
-          <div className="studio-stage-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <strong style={{ fontSize: '14.5px', color: 'var(--ink-900)' }}>
-                Live AI Speaking Studio
-              </strong>
-              <span className="badge badge-neutral">
-                {context.stageLabel} Stage
-              </span>
-            </div>
+          <span className="badge badge-teal">{context.stageLabel} Stage</span>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
-                Coach Speed:
-              </span>
-              <div
-                className="segmented"
-                role="group"
-                aria-label="Coach Playback Speed"
-                style={{ padding: '2px' }}
+          <div
+            className="segmented"
+            role="group"
+            aria-label="Speaking Studio Mode"
+          >
+            <button
+              type="button"
+              className={`segmented-btn ${studioMode === 'coach' ? 'active' : ''}`}
+              aria-pressed={studioMode === 'coach'}
+              onClick={() => handleSwitchStudioMode('coach')}
+            >
+              <Mic
+                size={13}
+                aria-hidden="true"
+                style={{ display: 'inline', marginRight: '5px' }}
+              />
+              <span>1-on-1 AI Coach</span>
+            </button>
+            <button
+              type="button"
+              className={`segmented-btn ${studioMode === 'partner' ? 'active' : ''}`}
+              aria-pressed={studioMode === 'partner'}
+              onClick={() => handleSwitchStudioMode('partner')}
+            >
+              <Users
+                size={13}
+                aria-hidden="true"
+                style={{ display: 'inline', marginRight: '5px' }}
+              />
+              <span>2-Up Partner Lab</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="studio-top-hud-right">
+          <div
+            className="segmented"
+            role="group"
+            aria-label="Coach Playback Speed"
+            style={{ padding: '2px' }}
+          >
+            {PLAYBACK_SPEEDS.map((sp) => (
+              <button
+                key={sp.label}
+                type="button"
+                className={`segmented-btn ${playbackRate === sp.rate ? 'active' : ''}`}
+                aria-pressed={playbackRate === sp.rate}
+                style={{ padding: '3px 8px', fontSize: '11.5px' }}
+                onClick={() => setPlaybackRate(sp.rate)}
               >
-                {PLAYBACK_SPEEDS.map((sp) => (
-                  <button
-                    key={sp.label}
-                    type="button"
-                    className={`segmented-btn ${playbackRate === sp.rate ? 'active' : ''}`}
-                    aria-pressed={playbackRate === sp.rate}
-                    style={{ padding: '2px 7px', fontSize: '11px' }}
-                    onClick={() => setPlaybackRate(sp.rate)}
-                  >
-                    {sp.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+                {sp.label}
+              </button>
+            ))}
           </div>
 
-          <TranscriptFeed
-            messages={messages}
-            studentFirstName={context.studentFirstName}
-            studioState={studioState}
-            speechNotice={speechNotice}
-            playingStudentMessageId={playingStudentMessageId}
-            onReplayCoach={handleReplayCoach}
-            onTogglePlayStudentAudio={handleTogglePlayStudentAudio}
-          />
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={handleOpenMicCheck}
+          >
+            <Headphones size={14} aria-hidden="true" />
+            <span>Mic &amp; Speakers Check</span>
+          </button>
 
-          <RecordingDock
+          {micChecked ? (
+            <span className="badge badge-emerald">✓ Mic Ready</span>
+          ) : null}
+
+          <span
+            className="badge badge-teal mono"
+            title="Verified active speaking duration in this session"
+          >
+            <Clock size={12} aria-hidden="true" />
+            <span>{formatDurationMMSS(activeSpeakingSec)}</span>
+          </span>
+        </div>
+      </div>
+
+      {studioMode === 'partner' ? (
+        <PartnerTurnStage
+          topic={selectedTopic}
+          studentFirstName={context.studentFirstName}
+          playbackRate={playbackRate}
+          hints={hints}
+          onSwitchToAiCoach={() => handleSwitchStudioMode('coach')}
+        />
+      ) : (
+        <div className="studio-workspace-grid">
+          {/* ZONE 1: Compact Mission & Cue Deck */}
+          <StudioContextRail
+            selectedTopic={selectedTopic}
+            curatedTopics={context.curatedTopics}
+            canChangeTopic={studentTurnCount === 0}
+            onSelectTopic={handleSelectTopic}
+            activeSpeakingSec={activeSpeakingSec}
+            todaySpeakingSec={context.todaySpeakingSec}
+            dailySpeakingGoalMin={context.dailySpeakingGoalMin}
+            studentTurnCount={studentTurnCount}
             studioState={studioState}
-            sessionReady={sessionId !== null}
             micMode={micMode}
             spaceShortcut={spaceShortcut}
-            recordingElapsedSec={recordingElapsedSec}
-            meterBars={meterBars}
-            studentTurnCount={studentTurnCount}
-            shouldWrapUp={shouldWrapUp}
-            errorMessage={errorMessage}
-            recoveryStrategy={recoveryStrategy}
-            onClickMic={handleClickMic}
-            onHoldPointerDown={handleHoldPointerDown}
-            onHoldPointerUp={handleHoldPointerUp}
-            onCancelRecording={handleCancelRecording}
-            onRetryUploadOrTurn={handleRetryUploadOrTurn}
-            onDismissErrorAndRecordAgain={handleDismissErrorAndRecordAgain}
-            onViewFeedback={() => void handleViewFeedback()}
+            onMicModeChange={handleMicModeChange}
+            onSpaceShortcutToggle={handleSpaceShortcutToggle}
+            onSpeakHint={handleReplayCoach}
+            hints={hints}
           />
-        </section>
-      </div>
+
+          {/* ZONES 2 & 3: Face-to-Face Coach Spotlight + Glass Stream + Tactile Dock */}
+          <section className="studio-conversation-col">
+            {/* Face-to-Face Expressive Coach Spotlight */}
+            <div
+              className={`studio-coach-spotlight ${isRecording ? 'is-recording' : ''}`}
+            >
+              <div className="studio-spotlight-avatar-wrap">
+                <SpeakUpCoachAvatar
+                  size={104}
+                  variant={coachAvatarVariant}
+                  isSpeaking={isCoachSpeaking}
+                  isRecording={isRecording}
+                />
+              </div>
+
+              <div className="studio-spotlight-body">
+                <div className="studio-spotlight-meta">
+                  <span
+                    className={`studio-state-pill ${
+                      isRecording
+                        ? 'is-recording'
+                        : isCoachSpeaking
+                          ? 'is-speaking'
+                          : ''
+                    }`}
+                  >
+                    {coachStateLabel}
+                  </span>
+
+                  <div
+                    className="studio-turn-dots"
+                    aria-label={`${studentTurnCount} of 5 turns completed`}
+                  >
+                    {[1, 2, 3, 4, 5].map((num) => (
+                      <span
+                        key={num}
+                        className={`studio-turn-dot ${
+                          studentTurnCount >= num
+                            ? 'is-done'
+                            : studentTurnCount + 1 === num
+                              ? 'is-current'
+                              : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    ))}
+                    <span className="studio-turn-label mono">
+                      Turn {Math.min(studentTurnCount + 1, 5)}/5
+                    </span>
+                  </div>
+                </div>
+
+                <p className="studio-spotlight-question">
+                  {latestCoachMessage ? (
+                    latestCoachMessage.transcript
+                  ) : studioState === 'initializing' ? (
+                    <span className="meta-inline">
+                      <Loader2
+                        size={14}
+                        className="animate-spin"
+                        aria-hidden="true"
+                      />
+                      <span>Preparing your opening question…</span>
+                    </span>
+                  ) : (
+                    selectedTopic.taskPrompt
+                  )}
+                </p>
+
+                {latestCoachMessage ? (
+                  <div className="studio-spotlight-actions">
+                    <button
+                      type="button"
+                      className="btn btn-outline-white btn-sm"
+                      disabled={isRecording}
+                      aria-pressed={isLatestPromptPlaying}
+                      onClick={() =>
+                        handleReplayCoach(latestCoachMessage.transcript)
+                      }
+                    >
+                      {isLatestPromptPlaying ? (
+                        <>
+                          <Square size={12} aria-hidden="true" />
+                          <span>Stop Audio</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 size={14} aria-hidden="true" />
+                          <span>Replay Question</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            <TranscriptFeed
+              messages={messages}
+              studentFirstName={context.studentFirstName}
+              studioState={studioState}
+              speechNotice={speechNotice}
+              playingStudentMessageId={playingStudentMessageId}
+              onReplayCoach={handleReplayCoach}
+              onTogglePlayStudentAudio={handleTogglePlayStudentAudio}
+            />
+
+            <RecordingDock
+              studioState={studioState}
+              sessionReady={sessionId !== null}
+              micMode={micMode}
+              spaceShortcut={spaceShortcut}
+              recordingElapsedSec={recordingElapsedSec}
+              meterBars={meterBars}
+              studentTurnCount={studentTurnCount}
+              shouldWrapUp={shouldWrapUp}
+              errorMessage={errorMessage}
+              recoveryStrategy={recoveryStrategy}
+              onClickMic={handleClickMic}
+              onHoldPointerDown={handleHoldPointerDown}
+              onHoldPointerUp={handleHoldPointerUp}
+              onCancelRecording={handleCancelRecording}
+              onRetryUploadOrTurn={handleRetryUploadOrTurn}
+              onDismissErrorAndRecordAgain={handleDismissErrorAndRecordAgain}
+              onViewFeedback={() => void handleViewFeedback()}
+            />
+          </section>
+        </div>
+      )}
 
       <MicCheckModal
         open={micCheckOpen}
@@ -957,6 +1230,6 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
           showToast('Headset & microphone check complete', 'success');
         }}
       />
-    </>
+    </div>
   );
 }
