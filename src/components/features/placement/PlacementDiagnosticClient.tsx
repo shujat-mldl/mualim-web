@@ -1,6 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -34,7 +40,13 @@ import {
   type PlacementPromptId,
 } from '@/lib/placement/evaluator';
 import { formatDurationMMSS } from '@/lib/speaking/helpers';
-import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
 import type { ProficiencyStage } from '@/types/domain';
 
 interface PlacementDiagnosticClientProps {
@@ -62,6 +74,15 @@ type DiagnosticUiState =
 
 const EMPTY_BARS = new Array<number>(16).fill(0);
 const TOTAL_SEGMENTS = 16;
+const PLACEMENT_API_TIMEOUT_MS = 25_000;
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
 
 function isPromptAnswerReady(answer: RecordedPromptAnswer | undefined): boolean {
   return Boolean(
@@ -98,6 +119,11 @@ export function PlacementDiagnosticClient({
   const recTimerRef = useRef<number | null>(null);
   const selfAudioRef = useRef<HTMLAudioElement | null>(null);
   const createdAudioUrlsRef = useRef<Set<string>>(new Set());
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   const currentPrompt = PLACEMENT_PROMPTS[stepIndex] ?? PLACEMENT_PROMPTS[0]!;
   const currentAnswer = answersByPromptId[currentPrompt.id];
@@ -190,7 +216,19 @@ export function PlacementDiagnosticClient({
     };
   }, [revokeAllAudioUrls, stopRecTimer]);
 
+  const isPromptLoading =
+    ttsSnapshot.phase === 'loading' &&
+    ttsSnapshot.activeText === currentPrompt.prompt.trim();
+  const isPromptPlaying =
+    ttsSnapshot.phase === 'playing' &&
+    ttsSnapshot.activeText === currentPrompt.prompt.trim();
+  const isPromptTtsActive = isPromptLoading || isPromptPlaying;
+
   const handleListenPrompt = () => {
+    if (isPromptTtsActive) {
+      stopSpeechPlayback();
+      return;
+    }
     stopSelfAudio();
     speakEnglishText(currentPrompt.prompt, 0.96);
   };
@@ -254,10 +292,22 @@ export function PlacementDiagnosticClient({
         String(Math.max(1, Math.round(recorded.durationSec)))
       );
 
-      const response = await fetch('/api/speaking/transcribe', {
-        method: 'POST',
-        body: formData,
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(
+        () => controller.abort(),
+        PLACEMENT_API_TIMEOUT_MS
+      );
+
+      let response: Response;
+      try {
+        response = await fetch('/api/speaking/transcribe', {
+          method: 'POST',
+          body: formData,
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
       const payload = (await response.json().catch(() => ({}))) as {
         transcript?: string;
@@ -321,10 +371,14 @@ export function PlacementDiagnosticClient({
         setShortNotice(null);
       }
     } catch (error) {
+      const isAbort =
+        error instanceof Error && error.name === 'AbortError';
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Could not transcribe your recording. Please try again.'
+        isAbort
+          ? 'School Wi-Fi timed out while verifying your audio. Please try again.'
+          : error instanceof Error
+            ? error.message
+            : 'Could not transcribe your recording. Please try again.'
       );
     } finally {
       setRecordingElapsedSec(0);
@@ -424,11 +478,23 @@ export function PlacementDiagnosticClient({
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/placement/evaluate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ responses: orderedResponses }),
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(
+        () => controller.abort(),
+        PLACEMENT_API_TIMEOUT_MS
+      );
+
+      let response: Response;
+      try {
+        response = await fetch('/api/placement/evaluate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({ responses: orderedResponses }),
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
       const payload = (await response.json().catch(() => ({}))) as
         | PlacementEvaluateResponse
@@ -625,7 +691,14 @@ export function PlacementDiagnosticClient({
                   {bar.score}%
                 </span>
               </div>
-              <div className="progress-track">
+              <div
+                className="progress-track"
+                role="progressbar"
+                aria-label={`${bar.label}: ${bar.score}%`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.min(100, Math.max(0, bar.score))}
+              >
                 <div
                   className="progress-fill"
                   style={{ width: `${Math.min(100, Math.max(0, bar.score))}%` }}
@@ -840,12 +913,29 @@ export function PlacementDiagnosticClient({
 
             <button
               type="button"
-              className="btn btn-secondary btn-sm"
+              className={`btn ${isPromptTtsActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
               disabled={isRecording || isBusy}
+              aria-pressed={isPromptTtsActive}
               onClick={handleListenPrompt}
             >
-              <Volume2 size={14} aria-hidden="true" />
-              <span>Listen to Prompt</span>
+              {isPromptLoading ? (
+                <Loader2
+                  size={14}
+                  className="animate-spin"
+                  aria-hidden="true"
+                />
+              ) : isPromptPlaying ? (
+                <Square size={12} aria-hidden="true" />
+              ) : (
+                <Volume2 size={14} aria-hidden="true" />
+              )}
+              <span>
+                {isPromptLoading
+                  ? 'Loading Prompt…'
+                  : isPromptPlaying
+                    ? 'Stop Prompt'
+                    : 'Listen to Prompt'}
+              </span>
             </button>
           </div>
 

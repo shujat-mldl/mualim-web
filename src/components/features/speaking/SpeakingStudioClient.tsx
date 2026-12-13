@@ -38,6 +38,7 @@ interface SpeakingStudioClientProps {
 }
 
 const EMPTY_BARS = new Array<number>(16).fill(0);
+const STUDIO_API_TIMEOUT_MS = 25_000;
 const PLAYBACK_SPEEDS = [
   { label: '0.85x', rate: 0.85 },
   { label: '1.0x', rate: 1.0 },
@@ -185,6 +186,11 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
   // Create speaking session once per selected topic
   useEffect(() => {
     const controller = new AbortController();
+    let timedOut = false;
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, STUDIO_API_TIMEOUT_MS);
     const version = sessionInitVersionRef.current + 1;
     sessionInitVersionRef.current = version;
 
@@ -216,7 +222,10 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
             }
           | undefined;
 
-        if (controller.signal.aborted || sessionInitVersionRef.current !== version) {
+        if (
+          (!timedOut && controller.signal.aborted) ||
+          sessionInitVersionRef.current !== version
+        ) {
           return;
         }
 
@@ -247,16 +256,23 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
         setPendingTurnRetry(null);
         setStudioState('idle');
       } catch {
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted && !timedOut) return;
         setErrorMessage(
-          'Unable to reach the speaking server. Check school Wi-Fi and refresh.'
+          timedOut
+            ? 'Starting your speaking session timed out on school Wi-Fi. Click Retry.'
+            : 'Unable to reach the speaking server. Check school Wi-Fi and refresh.'
         );
         setStudioState('upload_error');
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     }
 
     void initSession();
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
     // Intentionally re-run ONLY when selectedTopic or explicit retryInitSession nonce changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedTopic, sessionInitNonce]);
@@ -352,18 +368,30 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
           transcript: m.transcript,
         }));
 
-        const response = await fetch('/api/speaking/turn', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            sessionId,
-            topicTitle: selectedTopic.topicTitle,
-            stage: context.stageDb,
-            recentTurns,
-            studentTranscript: transcript,
-            durationSec: clampedDuration,
-          }),
-        });
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(
+          () => controller.abort(),
+          STUDIO_API_TIMEOUT_MS
+        );
+
+        let response: Response;
+        try {
+          response = await fetch('/api/speaking/turn', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              sessionId,
+              topicTitle: selectedTopic.topicTitle,
+              stage: context.stageDb,
+              recentTurns,
+              studentTranscript: transcript,
+              durationSec: clampedDuration,
+            }),
+          });
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
 
         const payload = (await response.json()) as
           | {
@@ -487,10 +515,22 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
         formData.append('audio', file);
         formData.append('clientDurationSec', String(Math.max(1, recording.durationSec)));
 
-        const response = await fetch('/api/speaking/transcribe', {
-          method: 'POST',
-          body: formData,
-        });
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(
+          () => controller.abort(),
+          STUDIO_API_TIMEOUT_MS
+        );
+
+        let response: Response;
+        try {
+          response = await fetch('/api/speaking/transcribe', {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal,
+          });
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
 
         const payload = (await response.json()) as
           | {
@@ -772,11 +812,23 @@ export function SpeakingStudioClient({ context }: SpeakingStudioClientProps) {
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/speaking/feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sessionId }),
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(
+        () => controller.abort(),
+        STUDIO_API_TIMEOUT_MS
+      );
+
+      let response: Response;
+      try {
+        response = await fetch('/api/speaking/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({ sessionId }),
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
       const payload = (await response.json()) as { error?: string } | undefined;
 

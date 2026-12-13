@@ -58,16 +58,18 @@ export function MasteryCriteriaBar({
           {title}
         </span>
 
-        {passed ? (
-          <span className="badge badge-emerald">
-            <Check size={12} aria-hidden="true" />
-            <span>Step Mastered</span>
-          </span>
-        ) : (
-          <span className="badge badge-neutral mono">
-            {checks.filter((c) => c.met).length} / {checks.length} met
-          </span>
-        )}
+        <div aria-live="polite" aria-atomic="true">
+          {passed ? (
+            <span className="badge badge-emerald">
+              <Check size={12} aria-hidden="true" />
+              <span>Step Mastered</span>
+            </span>
+          ) : (
+            <span className="badge badge-neutral mono">
+              {checks.filter((c) => c.met).length} / {checks.length} met
+            </span>
+          )}
+        </div>
       </div>
 
       <div

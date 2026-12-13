@@ -1,8 +1,23 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Loader2, Play, Sparkles, Square, Volume2 } from 'lucide-react';
 import type { StudioMachineState } from '@/lib/speaking/helpers';
+import {
+  getTtsPlaybackSnapshot,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
+
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
 
 export interface StudioTranscriptMessage {
   id: string;
@@ -33,14 +48,29 @@ export function TranscriptFeed({
   onReplayCoach,
   onTogglePlayStudentAudio,
 }: TranscriptFeedProps) {
-  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    const el = scrollContainerRef.current;
+    if (el) {
+      const reduce = window.matchMedia?.(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      el.scrollTo({
+        top: el.scrollHeight,
+        behavior: reduce ? 'auto' : 'smooth',
+      });
+    }
   }, [messages.length, studioState, speechNotice]);
 
   return (
     <div
+      ref={scrollContainerRef}
       className="transcript-scroll-area"
       role="log"
       aria-live="polite"
@@ -119,18 +149,51 @@ export function TranscriptFeed({
                 </button>
               ) : null}
 
-              {msg.speaker === 'ai' ? (
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  style={{ padding: '2px 7px', fontSize: '11.5px' }}
-                  aria-label="Listen to coach reply again"
-                  onClick={() => onReplayCoach(msg.transcript)}
-                >
-                  <Volume2 size={13} aria-hidden="true" />
-                  <span>Listen</span>
-                </button>
-              ) : null}
+              {msg.speaker === 'ai' ? (() => {
+                const isCoachLoading =
+                  ttsSnapshot.phase === 'loading' &&
+                  ttsSnapshot.activeText === msg.transcript.trim();
+                const isCoachPlaying =
+                  ttsSnapshot.phase === 'playing' &&
+                  ttsSnapshot.activeText === msg.transcript.trim();
+                const isCoachActive = isCoachLoading || isCoachPlaying;
+
+                return (
+                  <button
+                    type="button"
+                    className={`btn ${isCoachActive ? 'btn-outline-teal' : 'btn-ghost'} btn-sm`}
+                    style={{ padding: '2px 7px', fontSize: '11.5px' }}
+                    aria-label="Listen to coach reply again"
+                    aria-pressed={isCoachActive}
+                    onClick={() => {
+                      if (isCoachActive) {
+                        stopSpeechPlayback();
+                      } else {
+                        onReplayCoach(msg.transcript);
+                      }
+                    }}
+                  >
+                    {isCoachLoading ? (
+                      <Loader2
+                        size={13}
+                        className="animate-spin"
+                        aria-hidden="true"
+                      />
+                    ) : isCoachPlaying ? (
+                      <Square size={12} aria-hidden="true" />
+                    ) : (
+                      <Volume2 size={13} aria-hidden="true" />
+                    )}
+                    <span>
+                      {isCoachLoading
+                        ? 'Loading…'
+                        : isCoachPlaying
+                          ? 'Playing'
+                          : 'Listen'}
+                    </span>
+                  </button>
+                );
+              })() : null}
             </div>
           </div>
 
@@ -204,8 +267,6 @@ export function TranscriptFeed({
           <span>SpeakUp Coach is preparing a reply…</span>
         </div>
       ) : null}
-
-      <div ref={bottomRef} />
     </div>
   );
 }

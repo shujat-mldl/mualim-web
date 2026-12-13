@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState, useTransition } from 'react';
+import { useCallback, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ConceptExamples } from '@/components/features/lesson/ConceptExamples';
@@ -45,6 +45,7 @@ export function LessonWorkspaceClient({
 }: LessonWorkspaceClientProps) {
   const { showToast } = useToast();
   const [, startTransition] = useTransition();
+  const stepPanelRef = useRef<HTMLElement | null>(null);
 
   const [activeStep, setActiveStep] = useState(0);
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
@@ -191,8 +192,20 @@ export function LessonWorkspaceClient({
     [completedSteps, lesson.id, showToast]
   );
 
-  function handleSelectStep(nextStep: number) {
+  const focusStepPanel = useCallback(() => {
+    window.requestAnimationFrame(() => {
+      stepPanelRef.current?.focus();
+    });
+  }, []);
+
+  function handleSelectStep(
+    nextStep: number,
+    options?: { preserveTabFocus?: boolean }
+  ) {
     setActiveStep(nextStep);
+    if (!options?.preserveTabFocus) {
+      focusStepPanel();
+    }
     if (nextStep === 4) {
       void triggerStep5MilestoneIfReady(completedSteps);
     }
@@ -250,6 +263,7 @@ export function LessonWorkspaceClient({
 
     const nextIdx = Math.min(4, activeStep + 1);
     setActiveStep(nextIdx);
+    focusStepPanel();
 
     if (nextIdx === 4) {
       await triggerStep5MilestoneIfReady(nextCompleted);
@@ -310,10 +324,12 @@ export function LessonWorkspaceClient({
 
       {/* Active Step Panel */}
       <section
+        ref={stepPanelRef}
         className="mualim-card"
         role="tabpanel"
         id={`lesson-panel-${activeStep}`}
         aria-labelledby={`lesson-tab-${activeStep}`}
+        tabIndex={-1}
         style={{ minHeight: '360px', padding: '26px' }}
       >
         {activeStep === 0 ? (
@@ -429,7 +445,7 @@ export function LessonWorkspaceClient({
           type="button"
           className="btn btn-secondary"
           disabled={activeStep === 0}
-          onClick={() => setActiveStep((prev) => Math.max(0, prev - 1))}
+          onClick={() => handleSelectStep(Math.max(0, activeStep - 1))}
         >
           <ArrowLeft size={16} aria-hidden="true" />
           <span>Previous</span>

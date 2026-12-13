@@ -1,6 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import {
   Check,
   Loader2,
@@ -23,7 +30,13 @@ import {
   type GuidedSpeakingMasteryEvaluation,
 } from '@/lib/curriculum/mastery-rules';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
-import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
 import type { LessonContent } from '@/types/domain';
 
 interface GuidedCountdownProps {
@@ -41,7 +54,16 @@ interface VerifiedRehearsalSummary {
 }
 
 const REHEARSAL_SECONDS = 30;
+const TRANSCRIBE_TIMEOUT_MS = 25_000;
 const EMPTY_BARS = new Array<number>(16).fill(0);
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
 
 export function GuidedCountdown({
   content,
@@ -59,6 +81,11 @@ export function GuidedCountdown({
   const [verifiedSummary, setVerifiedSummary] =
     useState<VerifiedRehearsalSummary | null>(null);
   const [hasAttempted, setHasAttempted] = useState(false);
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   const targetKeywords = useMemo(() => {
     const rawList = [
@@ -148,10 +175,22 @@ export function GuidedCountdown({
           String(Math.max(1, recording.durationSec))
         );
 
-        const response = await fetch('/api/speaking/transcribe', {
-          method: 'POST',
-          body: formData,
-        });
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(
+          () => controller.abort(),
+          TRANSCRIBE_TIMEOUT_MS
+        );
+
+        let response: Response;
+        try {
+          response = await fetch('/api/speaking/transcribe', {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal,
+          });
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
 
         const payload = (await response.json()) as
           | {
@@ -366,6 +405,13 @@ export function GuidedCountdown({
 
   function handleListenShadowLine(line: string) {
     if (isRecording) return;
+    if (
+      ttsSnapshot.phase !== 'idle' &&
+      ttsSnapshot.activeText === line.trim()
+    ) {
+      stopSpeechPlayback();
+      return;
+    }
     const spoken = speakEnglishText(line, 0.92);
     if (!spoken) {
       showToast(
@@ -423,37 +469,63 @@ export function GuidedCountdown({
             1. Echo Model Lines (Optional Warm-Up)
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {content.shadowLines.map((line, index) => (
-              <div
-                key={line}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '10px',
-                  flexWrap: 'wrap',
-                  padding: '9px 11px',
-                  borderRadius: '9px',
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border-subtle)',
-                }}
-              >
-                <span style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
-                  &ldquo;{line}&rdquo;
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  style={{ padding: '4px 10px' }}
-                  disabled={isRecording}
-                  aria-label={`Listen to echo model line ${index + 1}`}
-                  onClick={() => handleListenShadowLine(line)}
+            {content.shadowLines.map((line, index) => {
+              const isLineLoading =
+                ttsSnapshot.phase === 'loading' &&
+                ttsSnapshot.activeText === line.trim();
+              const isLinePlaying =
+                ttsSnapshot.phase === 'playing' &&
+                ttsSnapshot.activeText === line.trim();
+
+              return (
+                <div
+                  key={line}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '10px',
+                    flexWrap: 'wrap',
+                    padding: '9px 11px',
+                    borderRadius: '9px',
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
                 >
-                  <Volume2 size={14} aria-hidden="true" />
-                  <span>Listen</span>
-                </button>
-              </div>
-            ))}
+                  <span style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}>
+                    &ldquo;{line}&rdquo;
+                  </span>
+                  <button
+                    type="button"
+                    className={`btn ${isLineLoading || isLinePlaying ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
+                    style={{ padding: '4px 10px' }}
+                    disabled={isRecording}
+                    aria-label={`Listen to echo model line ${index + 1}`}
+                    aria-pressed={isLineLoading || isLinePlaying}
+                    onClick={() => handleListenShadowLine(line)}
+                  >
+                    {isLineLoading ? (
+                      <Loader2
+                        size={14}
+                        className="animate-spin"
+                        aria-hidden="true"
+                      />
+                    ) : isLinePlaying ? (
+                      <Square size={12} aria-hidden="true" />
+                    ) : (
+                      <Volume2 size={14} aria-hidden="true" />
+                    )}
+                    <span>
+                      {isLineLoading
+                        ? 'Loading…'
+                        : isLinePlaying
+                          ? 'Playing'
+                          : 'Listen'}
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       ) : null}

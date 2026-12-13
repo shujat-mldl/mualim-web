@@ -1,6 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import {
   Check,
   Loader2,
@@ -20,7 +26,13 @@ import {
 } from '@/lib/audio/recorder';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import type { PersistedCoachingCard } from '@/lib/groq/schemas';
-import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
 import type { MicModeDb } from '@/types/database';
 
 interface CoachingRetryCardProps {
@@ -40,6 +52,15 @@ interface CoachingRetryCardProps {
 type CardRetryState = 'idle' | 'recording' | 'processing' | 'upload_error';
 
 const EMPTY_BARS = new Array<number>(16).fill(0);
+const RETRY_API_TIMEOUT_MS = 25_000;
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
 
 export function CoachingRetryCard({
   sessionId,
@@ -63,8 +84,14 @@ export function CoachingRetryCard({
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const holdStartMsRef = useRef<number>(0);
+  const keyboardHoldActiveRef = useRef(false);
   const createdAudioUrlsRef = useRef<Set<string>>(new Set());
   const retryAudioRef = useRef<HTMLAudioElement | null>(null);
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   const getRecorder = useCallback((): AudioRecorderController => {
     if (!recorderRef.current) {
@@ -131,7 +158,19 @@ export function CoachingRetryCard({
     };
   }, [onRecordingStateChange, revokeAllRetryAudioUrls]);
 
+  const isModelLoading =
+    ttsSnapshot.phase === 'loading' &&
+    ttsSnapshot.activeText === card.improvedText.trim();
+  const isModelPlaying =
+    ttsSnapshot.phase === 'playing' &&
+    ttsSnapshot.activeText === card.improvedText.trim();
+  const isModelActive = isModelLoading || isModelPlaying;
+
   function handleHearModel() {
+    if (isModelActive) {
+      stopSpeechPlayback();
+      return;
+    }
     stopRetryAudioPlayback();
     const ok = speakEnglishText(card.improvedText, 0.92);
     if (!ok) {
@@ -209,10 +248,22 @@ export function CoachingRetryCard({
           String(Math.max(1, recording.durationSec))
         );
 
-        const transcribeRes = await fetch('/api/speaking/transcribe', {
-          method: 'POST',
-          body: formData,
-        });
+        const transcribeController = new AbortController();
+        const transcribeTimeoutId = window.setTimeout(
+          () => transcribeController.abort(),
+          RETRY_API_TIMEOUT_MS
+        );
+
+        let transcribeRes: Response;
+        try {
+          transcribeRes = await fetch('/api/speaking/transcribe', {
+            method: 'POST',
+            body: formData,
+            signal: transcribeController.signal,
+          });
+        } finally {
+          window.clearTimeout(transcribeTimeoutId);
+        }
 
         const transcribeData = (await transcribeRes.json()) as
           | {
@@ -244,15 +295,27 @@ export function CoachingRetryCard({
           return;
         }
 
-        const retryRes = await fetch('/api/speaking/retry', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            sessionId,
-            cardId: card.id,
-            retryTranscript: transcript,
-          }),
-        });
+        const retryController = new AbortController();
+        const retryTimeoutId = window.setTimeout(
+          () => retryController.abort(),
+          RETRY_API_TIMEOUT_MS
+        );
+
+        let retryRes: Response;
+        try {
+          retryRes = await fetch('/api/speaking/retry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: retryController.signal,
+            body: JSON.stringify({
+              sessionId,
+              cardId: card.id,
+              retryTranscript: transcript,
+            }),
+          });
+        } finally {
+          window.clearTimeout(retryTimeoutId);
+        }
 
         const retryData = (await retryRes.json()) as
           | {
@@ -523,12 +586,30 @@ export function CoachingRetryCard({
               ) : null}
               <button
                 type="button"
-                className="btn btn-secondary btn-sm"
+                className={`btn ${isModelActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
                 style={{ padding: '3px 9px', fontSize: '11.5px' }}
+                aria-label="Hear Model"
+                aria-pressed={isModelActive}
                 onClick={handleHearModel}
               >
-                <Volume2 size={13} aria-hidden="true" />
-                <span>Hear Model</span>
+                {isModelLoading ? (
+                  <Loader2
+                    size={13}
+                    className="animate-spin"
+                    aria-hidden="true"
+                  />
+                ) : isModelPlaying ? (
+                  <Square size={12} aria-hidden="true" />
+                ) : (
+                  <Volume2 size={13} aria-hidden="true" />
+                )}
+                <span>
+                  {isModelLoading
+                    ? 'Loading…'
+                    : isModelPlaying
+                      ? 'Playing'
+                      : 'Hear Model'}
+                </span>
               </button>
             </div>
           </div>
@@ -691,52 +772,73 @@ export function CoachingRetryCard({
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           {isRecording ? (
-            <>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={handleCancelRecording}
-              >
-                <X size={14} aria-hidden="true" />
-                <span>Cancel</span>
-              </button>
-              {micMode === 'click' ? (
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  style={{
-                    background: 'var(--cobalt-600)',
-                    color: '#FFFFFF',
-                  }}
-                  onClick={() => void handleStopRecording(false)}
-                >
-                  <Square size={14} aria-hidden="true" />
-                  <span>Stop &amp; Check</span>
-                </button>
-              ) : null}
-            </>
-          ) : micMode === 'hold' ? (
             <button
               type="button"
-              className={`btn btn-sm ${card.retried ? 'btn-secondary' : ''}`}
+              className="btn btn-secondary btn-sm"
+              onClick={handleCancelRecording}
+            >
+              <X size={14} aria-hidden="true" />
+              <span>Cancel</span>
+            </button>
+          ) : null}
+
+          {micMode === 'hold' ? (
+            <button
+              type="button"
+              className={`btn btn-sm ${!isRecording && card.retried ? 'btn-secondary' : ''}`}
               style={
-                card.retried
-                  ? undefined
-                  : { background: 'var(--emerald-600)', color: '#FFFFFF' }
+                isRecording
+                  ? { background: 'var(--cobalt-600)', color: '#FFFFFF' }
+                  : card.retried
+                    ? undefined
+                    : { background: 'var(--emerald-600)', color: '#FFFFFF' }
               }
               disabled={disabled}
               onPointerDown={(event) => {
-                if (disabled) return;
+                if (disabled || isRecording) return;
                 event.currentTarget.setPointerCapture(event.pointerId);
                 void handleStartRecording();
               }}
               onPointerUp={() => void handleStopRecording(true)}
               onPointerCancel={() => void handleStopRecording(true)}
+              onKeyDown={(event) => {
+                if (
+                  !disabled &&
+                  !isRecording &&
+                  !event.repeat &&
+                  (event.key === ' ' || event.key === 'Enter')
+                ) {
+                  event.preventDefault();
+                  keyboardHoldActiveRef.current = true;
+                  void handleStartRecording();
+                }
+              }}
+              onKeyUp={(event) => {
+                if (
+                  keyboardHoldActiveRef.current &&
+                  (event.key === ' ' || event.key === 'Enter')
+                ) {
+                  event.preventDefault();
+                  keyboardHoldActiveRef.current = false;
+                  void handleStopRecording(true);
+                }
+              }}
+              onBlur={() => {
+                if (keyboardHoldActiveRef.current && isRecording) {
+                  keyboardHoldActiveRef.current = false;
+                  void handleStopRecording(true);
+                }
+              }}
             >
               {isProcessing ? (
                 <>
                   <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                   <span>Checking…</span>
+                </>
+              ) : isRecording ? (
+                <>
+                  <Mic size={14} aria-hidden="true" />
+                  <span>Release to Check</span>
                 </>
               ) : (
                 <>
@@ -746,6 +848,19 @@ export function CoachingRetryCard({
                   </span>
                 </>
               )}
+            </button>
+          ) : isRecording ? (
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{
+                background: 'var(--cobalt-600)',
+                color: '#FFFFFF',
+              }}
+              onClick={() => void handleStopRecording(false)}
+            >
+              <Square size={14} aria-hidden="true" />
+              <span>Stop &amp; Check</span>
             </button>
           ) : (
             <button

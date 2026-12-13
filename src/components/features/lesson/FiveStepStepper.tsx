@@ -1,5 +1,7 @@
 'use client';
 
+import { useRef, type KeyboardEvent } from 'react';
+
 export interface LessonStepMeta {
   index: number;
   short: string;
@@ -19,7 +21,10 @@ interface FiveStepStepperProps {
   completedSteps: number[];
   grammarChecked: boolean;
   writingEvaluated: boolean;
-  onSelectStep: (stepIndex: number) => void;
+  onSelectStep: (
+    stepIndex: number,
+    options?: { preserveTabFocus?: boolean }
+  ) => void;
 }
 
 export function FiveStepStepper({
@@ -29,6 +34,31 @@ export function FiveStepStepper({
   writingEvaluated,
   onSelectStep,
 }: FiveStepStepperProps) {
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  function handleTabKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number
+  ) {
+    const count = LESSON_STEP_DEFS.length;
+    let nextIndex: number | null = null;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % count;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = count - 1;
+    }
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    onSelectStep(nextIndex, { preserveTabFocus: true });
+    tabRefs.current[nextIndex]?.focus();
+  }
+
   return (
     <div className="stepper" role="tablist" aria-label="Lesson Steps">
       {LESSON_STEP_DEFS.map((step) => {
@@ -51,13 +81,19 @@ export function FiveStepStepper({
         return (
           <button
             key={step.index}
+            ref={(el) => {
+              tabRefs.current[step.index] = el;
+            }}
             type="button"
             role="tab"
             id={`lesson-tab-${step.index}`}
             aria-controls={`lesson-panel-${step.index}`}
             aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
+            title={step.label}
             className={`step-btn ${isActive ? 'active' : isDone ? 'done' : ''}`}
             onClick={() => onSelectStep(step.index)}
+            onKeyDown={(event) => handleTabKeyDown(event, step.index)}
           >
             <span className="step-num">{statusText}</span>
             <span className="step-title">{step.label}</span>

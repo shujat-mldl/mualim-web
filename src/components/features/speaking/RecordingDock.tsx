@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import {
   ArrowRight,
   Loader2,
@@ -56,6 +57,7 @@ export function RecordingDock({
   onDismissErrorAndRecordAgain,
   onViewFeedback,
 }: RecordingDockProps) {
+  const keyboardHoldActiveRef = useRef(false);
   const isRecording = studioState === 'recording';
   const isBusy =
     studioState === 'initializing' ||
@@ -196,6 +198,7 @@ export function RecordingDock({
             </span>
           ) : null}
           <span
+            aria-live="polite"
             style={{
               fontSize: '12.5px',
               fontWeight: 600,
@@ -296,6 +299,33 @@ export function RecordingDock({
               }}
               onPointerUp={onHoldPointerUp}
               onPointerCancel={onHoldPointerUp}
+              onKeyDown={(event) => {
+                if (
+                  !isMicDisabled &&
+                  !event.repeat &&
+                  (event.key === ' ' || event.key === 'Enter')
+                ) {
+                  event.preventDefault();
+                  keyboardHoldActiveRef.current = true;
+                  onHoldPointerDown();
+                }
+              }}
+              onKeyUp={(event) => {
+                if (
+                  keyboardHoldActiveRef.current &&
+                  (event.key === ' ' || event.key === 'Enter')
+                ) {
+                  event.preventDefault();
+                  keyboardHoldActiveRef.current = false;
+                  onHoldPointerUp();
+                }
+              }}
+              onBlur={() => {
+                if (keyboardHoldActiveRef.current && isRecording) {
+                  keyboardHoldActiveRef.current = false;
+                  onHoldPointerUp();
+                }
+              }}
             >
               {isBusy ? (
                 <Loader2 size={24} className="animate-spin" aria-hidden="true" />

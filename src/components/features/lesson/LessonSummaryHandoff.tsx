@@ -57,7 +57,7 @@ export function LessonSummaryHandoff({
                 marginTop: '3px',
               }}
             >
-              Your Fluency Points ({fluencyXp} XP) and unit progress have been
+              Your Fluency XP ({fluencyXp} XP) and unit progress have been
               updated.
             </p>
           </div>

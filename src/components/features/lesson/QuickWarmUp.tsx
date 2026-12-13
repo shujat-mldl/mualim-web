@@ -45,6 +45,7 @@ interface WarmUpAttempt {
 }
 
 const WARMUP_SECONDS = 15;
+const TRANSCRIBE_TIMEOUT_MS = 25_000;
 const EMPTY_BARS = new Array<number>(16).fill(0);
 
 export function QuickWarmUp({
@@ -152,10 +153,22 @@ export function QuickWarmUp({
           String(Math.max(1, recording.durationSec))
         );
 
-        const response = await fetch('/api/speaking/transcribe', {
-          method: 'POST',
-          body: formData,
-        });
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(
+          () => controller.abort(),
+          TRANSCRIBE_TIMEOUT_MS
+        );
+
+        let response: Response;
+        try {
+          response = await fetch('/api/speaking/transcribe', {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal,
+          });
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
 
         const payload = (await response.json()) as
           | {

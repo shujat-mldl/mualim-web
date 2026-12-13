@@ -1,12 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import {
+  ChevronDown,
+  ChevronUp,
   Clock,
   Headphones,
   Keyboard,
   Lightbulb,
   Mic,
+  SlidersHorizontal,
   Target,
 } from 'lucide-react';
 import {
@@ -35,6 +38,22 @@ interface StudioContextRailProps {
   hints: string[];
 }
 
+function subscribeStackedViewport(callback: () => void): () => void {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  const mq = window.matchMedia('(max-width: 1120px)');
+  mq.addEventListener('change', callback);
+  return () => mq.removeEventListener('change', callback);
+}
+
+function getStackedViewportSnapshot(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(max-width: 1120px)').matches;
+}
+
+function getServerStackedViewportSnapshot(): boolean {
+  return false;
+}
+
 export function StudioContextRail({
   selectedTopic,
   curatedTopics,
@@ -53,6 +72,13 @@ export function StudioContextRail({
   onOpenMicCheck,
   hints,
 }: StudioContextRailProps) {
+  const isStackedViewport = useSyncExternalStore(
+    subscribeStackedViewport,
+    getStackedViewportSnapshot,
+    getServerStackedViewportSnapshot
+  );
+  const [controlsOverride, setControlsOverride] = useState<boolean | null>(null);
+  const controlsExpanded = controlsOverride ?? !isStackedViewport;
   const [hintsExpanded, setHintsExpanded] = useState(true);
   const [revealedCount, setRevealedCount] = useState(2);
 
@@ -212,122 +238,168 @@ export function StudioContextRail({
           <span>Mic &amp; Speakers Check</span>
         </button>
 
-        <div>
-          <div
-            className="meta-inline"
-            style={{
-              fontSize: '11.5px',
-              fontWeight: 700,
-              color: 'var(--ink-500)',
-              marginBottom: '5px',
-            }}
-          >
-            <Mic size={13} aria-hidden="true" />
-            <span>Microphone Mode</span>
-          </div>
-          <div
-            className="segmented"
-            role="group"
-            aria-label="Microphone Mode"
-            style={{ width: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr' }}
-          >
-            <button
-              type="button"
-              className={`segmented-btn ${micMode === 'click' ? 'active' : ''}`}
-              aria-pressed={micMode === 'click'}
-              disabled={studioState === 'recording'}
-              onClick={() => onMicModeChange('click')}
-              style={{ fontSize: '11.5px', padding: '5px 6px' }}
-            >
-              Click to Speak
-            </button>
-            <button
-              type="button"
-              className={`segmented-btn ${micMode === 'hold' ? 'active' : ''}`}
-              aria-pressed={micMode === 'hold'}
-              disabled={studioState === 'recording'}
-              onClick={() => onMicModeChange('hold')}
-              style={{ fontSize: '11.5px', padding: '5px 6px' }}
-            >
-              Hold to Speak
-            </button>
-          </div>
-        </div>
-
         <button
           type="button"
           className="btn btn-ghost btn-sm"
-          role="switch"
-          aria-checked={spaceShortcut}
-          onClick={onSpaceShortcutToggle}
+          aria-expanded={controlsExpanded}
+          aria-controls="studioSessionControlsPanel"
+          onClick={() => setControlsOverride(!controlsExpanded)}
           style={{
             justifyContent: 'space-between',
             border: '1px solid var(--border-subtle)',
-            background: spaceShortcut ? 'var(--teal-50)' : 'var(--surface)',
-            color: spaceShortcut ? 'var(--teal-700)' : 'var(--ink-700)',
+            background: 'var(--surface-muted)',
+            color: 'var(--ink-700)',
             fontSize: '12px',
           }}
         >
           <span className="meta-inline">
-            <Keyboard size={14} aria-hidden="true" />
-            <span>Spacebar Shortcut</span>
+            <SlidersHorizontal size={13} aria-hidden="true" />
+            <span>Session Controls &amp; Hints</span>
           </span>
-          <strong>{spaceShortcut ? 'ON' : 'OFF'}</strong>
+          {controlsExpanded ? (
+            <ChevronUp size={14} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={14} aria-hidden="true" />
+          )}
         </button>
-      </div>
 
-      {/* Helpful Speaking Hints */}
-      <div
-        style={{
-          paddingTop: '10px',
-          borderTop: '1px solid var(--border-subtle)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '8px',
-          }}
-        >
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            aria-expanded={hintsExpanded}
-            onClick={() => setHintsExpanded((prev) => !prev)}
-            style={{ padding: '2px 4px', fontSize: '12.5px', fontWeight: 700 }}
+        {controlsExpanded ? (
+          <div
+            id="studioSessionControlsPanel"
+            style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
           >
-            <Lightbulb size={14} aria-hidden="true" />
-            <span>Helpful Speaking Hints</span>
-          </button>
+            <div>
+              <div
+                className="meta-inline"
+                style={{
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  color: 'var(--ink-500)',
+                  marginBottom: '5px',
+                }}
+              >
+                <Mic size={13} aria-hidden="true" />
+                <span>Microphone Mode</span>
+              </div>
+              <div
+                className="segmented"
+                role="group"
+                aria-label="Microphone Mode"
+                style={{
+                  width: '100%',
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                }}
+              >
+                <button
+                  type="button"
+                  className={`segmented-btn ${micMode === 'click' ? 'active' : ''}`}
+                  aria-pressed={micMode === 'click'}
+                  disabled={studioState === 'recording'}
+                  onClick={() => onMicModeChange('click')}
+                  style={{ fontSize: '11.5px', padding: '5px 6px' }}
+                >
+                  Click to Speak
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn ${micMode === 'hold' ? 'active' : ''}`}
+                  aria-pressed={micMode === 'hold'}
+                  disabled={studioState === 'recording'}
+                  onClick={() => onMicModeChange('hold')}
+                  style={{ fontSize: '11.5px', padding: '5px 6px' }}
+                >
+                  Hold to Speak
+                </button>
+              </div>
+            </div>
 
-          {hintsExpanded && revealedCount < hints.length ? (
             <button
               type="button"
               className="btn btn-ghost btn-sm"
+              role="switch"
+              aria-checked={spaceShortcut}
+              onClick={onSpaceShortcutToggle}
               style={{
-                padding: '2px 6px',
-                fontSize: '11.5px',
-                color: 'var(--teal-700)',
+                justifyContent: 'space-between',
+                border: '1px solid var(--border-subtle)',
+                background: spaceShortcut ? 'var(--teal-50)' : 'var(--surface)',
+                color: spaceShortcut ? 'var(--teal-700)' : 'var(--ink-700)',
+                fontSize: '12px',
               }}
-              onClick={() => setRevealedCount(hints.length)}
             >
-              + More
+              <span className="meta-inline">
+                <Keyboard size={14} aria-hidden="true" />
+                <span>Spacebar Shortcut</span>
+              </span>
+              <strong>{spaceShortcut ? 'ON' : 'OFF'}</strong>
             </button>
-          ) : null}
-        </div>
 
-        {hintsExpanded ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            {visibleHints.map((hint) => (
-              <div key={hint} className="hint-pill">
-                {hint}
+            {/* Helpful Speaking Hints */}
+            <div
+              style={{
+                paddingTop: '10px',
+                borderTop: '1px solid var(--border-subtle)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                }}
+              >
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  aria-expanded={hintsExpanded}
+                  onClick={() => setHintsExpanded((prev) => !prev)}
+                  style={{
+                    padding: '2px 4px',
+                    fontSize: '12.5px',
+                    fontWeight: 700,
+                  }}
+                >
+                  <Lightbulb size={14} aria-hidden="true" />
+                  <span>Helpful Speaking Hints</span>
+                </button>
+
+                {hintsExpanded && revealedCount < hints.length ? (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    style={{
+                      padding: '2px 6px',
+                      fontSize: '11.5px',
+                      color: 'var(--teal-700)',
+                    }}
+                    onClick={() => setRevealedCount(hints.length)}
+                  >
+                    + More
+                  </button>
+                ) : null}
               </div>
-            ))}
+
+              {hintsExpanded ? (
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '6px',
+                  }}
+                >
+                  {visibleHints.map((hint) => (
+                    <div key={hint} className="hint-pill">
+                      {hint}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </div>
         ) : null}
       </div>

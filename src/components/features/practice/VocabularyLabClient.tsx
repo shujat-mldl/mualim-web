@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   useTransition,
 } from 'react';
 import { useRouter } from 'next/navigation';
@@ -14,6 +15,7 @@ import {
   Loader2,
   Mic,
   RefreshCw,
+  Search,
   Square,
   Volume2,
   X,
@@ -35,7 +37,13 @@ import {
   updateUrduSupportAction,
 } from '@/lib/progress/actions';
 import { matchSpokenVocabularyWord } from '@/lib/speaking/helpers';
-import { speakEnglishText } from '@/lib/speech/tts';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
 import type {
   CurriculumUnitMetadata,
   ProficiencyStage,
@@ -63,8 +71,18 @@ interface CardFeedbackNotice {
 }
 
 type CardMicPhase = 'idle' | 'recording' | 'processing';
+type VocabStatusFilter = 'all' | 'needs_practice' | 'verified';
 
 const EMPTY_BARS = new Array<number>(16).fill(0);
+const TRANSCRIBE_TIMEOUT_MS = 25_000;
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
 
 function vocabKey(unitId: string, word: string): string {
   return `${unitId}::${word}`;
@@ -81,7 +99,14 @@ export function VocabularyLabClient({
   const [, startTransition] = useTransition();
 
   const [filterUnitId, setFilterUnitId] = useState(initialFilterUnitId);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<VocabStatusFilter>('all');
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   // Single-card real microphone recording state
   const [activeCardKey, setActiveCardKey] = useState<string | null>(null);
@@ -135,13 +160,7 @@ export function VocabularyLabClient({
     stoppingRef.current = false;
     recorderRef.current?.cancel();
     recorderRef.current?.clearLastBlob();
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // Ignore synthesis cancellation errors.
-      }
-    }
+    stopSpeechPlayback();
   }, []);
 
   // Deterministic hardware cleanup on unmount and Shared Lab sign-out
@@ -177,9 +196,38 @@ export function VocabularyLabClient({
   }, [unlockedUnits]);
 
   const visibleCards = useMemo(() => {
-    if (filterUnitId === 'all') return allCards;
-    return allCards.filter((card) => card.unitId === filterUnitId);
-  }, [allCards, filterUnitId]);
+    const q = searchQuery.trim().toLowerCase();
+    return allCards.filter((card) => {
+      if (filterUnitId !== 'all' && card.unitId !== filterUnitId) {
+        return false;
+      }
+      const key = vocabKey(card.unitId, card.word);
+      if (
+        statusFilter === 'needs_practice' &&
+        (practicedMap[key] || pronunciationMap[key])
+      ) {
+        return false;
+      }
+      if (statusFilter === 'verified' && !pronunciationMap[key]) {
+        return false;
+      }
+      if (
+        q &&
+        !card.word.toLowerCase().includes(q) &&
+        !card.ex.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [
+    allCards,
+    filterUnitId,
+    practicedMap,
+    pronunciationMap,
+    searchQuery,
+    statusFilter,
+  ]);
 
   const practicedCount = useMemo(
     () =>
@@ -223,6 +271,13 @@ export function VocabularyLabClient({
   }
 
   function handleListenWord(card: EnrichedVocabCard) {
+    if (
+      ttsSnapshot.phase !== 'idle' &&
+      ttsSnapshot.activeText === card.word.trim()
+    ) {
+      stopSpeechPlayback();
+      return;
+    }
     const spoken = speakEnglishText(card.word);
     if (!spoken) {
       showToast(
@@ -259,10 +314,22 @@ export function VocabularyLabClient({
           String(Math.max(1, recording.durationSec))
         );
 
-        const transcribeRes = await fetch('/api/speaking/transcribe', {
-          method: 'POST',
-          body: formData,
-        });
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(
+          () => controller.abort(),
+          TRANSCRIBE_TIMEOUT_MS
+        );
+
+        let transcribeRes: Response;
+        try {
+          transcribeRes = await fetch('/api/speaking/transcribe', {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal,
+          });
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
 
         const transcribeData = (await transcribeRes.json()) as
           | {
@@ -571,11 +638,149 @@ export function VocabularyLabClient({
         ))}
       </div>
 
+      {/* Search & Practice Status Filter Toolbar */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+          flexWrap: 'wrap',
+          marginBottom: '18px',
+        }}
+      >
+        <div
+          style={{
+            position: 'relative',
+            flex: '1 1 260px',
+            maxWidth: '380px',
+          }}
+        >
+          <Search
+            size={15}
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: '12px',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              color: 'var(--ink-500)',
+              pointerEvents: 'none',
+            }}
+          />
+          <input
+            type="search"
+            className="form-input"
+            aria-label="Search vocabulary words"
+            placeholder="Search word or example..."
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            style={{ paddingLeft: '36px' }}
+          />
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <div
+            className="segmented"
+            role="group"
+            aria-label="Vocabulary Practice Status"
+          >
+            <button
+              type="button"
+              className={`segmented-btn ${statusFilter === 'all' ? 'active' : ''}`}
+              aria-pressed={statusFilter === 'all'}
+              onClick={() => setStatusFilter('all')}
+            >
+              All
+            </button>
+            <button
+              type="button"
+              className={`segmented-btn ${statusFilter === 'needs_practice' ? 'active' : ''}`}
+              aria-pressed={statusFilter === 'needs_practice'}
+              onClick={() => setStatusFilter('needs_practice')}
+            >
+              Needs Practice
+            </button>
+            <button
+              type="button"
+              className={`segmented-btn ${statusFilter === 'verified' ? 'active' : ''}`}
+              aria-pressed={statusFilter === 'verified'}
+              onClick={() => setStatusFilter('verified')}
+            >
+              Verified
+            </button>
+          </div>
+
+          {searchQuery.trim() !== '' || statusFilter !== 'all' ? (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                setSearchQuery('');
+                setStatusFilter('all');
+              }}
+            >
+              Clear Search
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      {visibleCards.length === 0 ? (
+        <section
+          className="mualim-card"
+          style={{ textAlign: 'center', padding: '28px 20px' }}
+        >
+          <p
+            style={{
+              fontSize: '15px',
+              fontWeight: 700,
+              color: 'var(--ink-900)',
+              marginBottom: '6px',
+            }}
+          >
+            No vocabulary cards match your current search or filter.
+          </p>
+          <p
+            style={{
+              fontSize: '13.5px',
+              color: 'var(--ink-500)',
+              marginBottom: '14px',
+            }}
+          >
+            Try clearing your search text or switching back to All words.
+          </p>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => {
+              setSearchQuery('');
+              setStatusFilter('all');
+            }}
+          >
+            Clear Search
+          </button>
+        </section>
+      ) : (
       <div className="vocab-grid">
         {visibleCards.map((card) => {
           const key = vocabKey(card.unitId, card.word);
           const isMastered = Boolean(practicedMap[key]);
           const isVerified = Boolean(pronunciationMap[key]);
+          const isWordLoading =
+            ttsSnapshot.phase === 'loading' &&
+            ttsSnapshot.activeText === card.word.trim();
+          const isWordPlaying =
+            ttsSnapshot.phase === 'playing' &&
+            ttsSnapshot.activeText === card.word.trim();
+          const isWordTtsActive = isWordLoading || isWordPlaying;
           const isThisRecording =
             activeCardKey === key && micPhase === 'recording';
           const isThisProcessing =
@@ -623,13 +828,30 @@ export function VocabularyLabClient({
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     <button
                       type="button"
-                      className="btn btn-ghost btn-sm"
+                      className={`btn ${isWordTtsActive ? 'btn-outline-teal' : 'btn-ghost'} btn-sm`}
                       style={{ padding: '4px 8px' }}
                       aria-label={`Listen to ${card.word}`}
+                      aria-pressed={isWordTtsActive}
                       onClick={() => handleListenWord(card)}
                     >
-                      <Volume2 size={15} aria-hidden="true" />
-                      <span>Listen</span>
+                      {isWordLoading ? (
+                        <Loader2
+                          size={15}
+                          className="animate-spin"
+                          aria-hidden="true"
+                        />
+                      ) : isWordPlaying ? (
+                        <Square size={13} aria-hidden="true" />
+                      ) : (
+                        <Volume2 size={15} aria-hidden="true" />
+                      )}
+                      <span>
+                        {isWordLoading
+                          ? 'Loading…'
+                          : isWordPlaying
+                            ? 'Playing'
+                            : 'Listen'}
+                      </span>
                     </button>
 
                     {isThisRecording ? (
@@ -864,6 +1086,7 @@ export function VocabularyLabClient({
           );
         })}
       </div>
+      )}
     </>
   );
 }

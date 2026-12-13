@@ -24,6 +24,8 @@ import type {
   GrammarQuestionCategory,
 } from '@/types/domain';
 
+const WRITING_EVAL_TIMEOUT_MS = 25_000;
+
 const GRAMMAR_CATEGORY_LABELS: Record<GrammarQuestionCategory, string> = {
   error_spot: 'Spot the Error',
   connector: 'Connector',
@@ -413,18 +415,30 @@ export function GrammarWritingTabs({
     persistLocalDraft(draft);
 
     try {
-      const response = await fetch('/api/writing/evaluate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          unitId: unit.id,
-          lessonId: lesson.id,
-          sourceType: 'lesson',
-          promptText: lc.writingPrompt,
-          draftText: draft,
-          targetKeywords: lc.rubricKeywords,
-        }),
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(
+        () => controller.abort(),
+        WRITING_EVAL_TIMEOUT_MS
+      );
+
+      let response: Response;
+      try {
+        response = await fetch('/api/writing/evaluate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            unitId: unit.id,
+            lessonId: lesson.id,
+            sourceType: 'lesson',
+            promptText: lc.writingPrompt,
+            draftText: draft,
+            targetKeywords: lc.rubricKeywords,
+          }),
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
       const payload = (await response.json()) as
         | {
@@ -891,13 +905,16 @@ export function GrammarWritingTabs({
             </div>
           ) : null}
 
+          <label htmlFor="lessonWritingInput" className="sr-only">
+            Lesson writing response
+          </label>
           <textarea
             id="lessonWritingInput"
             className="form-textarea"
             rows={5}
             value={draft}
             placeholder={lc.writingPlaceholder}
-            aria-label="Lesson writing response"
+            aria-describedby="lessonWritingWordCount"
             onChange={(event) => handleDraftChange(event.target.value)}
           />
 
@@ -912,6 +929,8 @@ export function GrammarWritingTabs({
             }}
           >
             <div
+              id="lessonWritingWordCount"
+              aria-live="polite"
               style={{
                 display: 'flex',
                 alignItems: 'center',

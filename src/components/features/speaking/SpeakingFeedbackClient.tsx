@@ -331,7 +331,14 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                     </span>
                   </div>
                 </div>
-                <div className="progress-track">
+                <div
+                  className="progress-track"
+                  role="progressbar"
+                  aria-label={`${dim.key}: ${dim.score}%, ${band.label}`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.min(100, Math.max(0, dim.score))}
+                >
                   <div
                     className={`progress-fill ${band.barClass}`}
                     style={{ width: `${Math.min(100, Math.max(0, dim.score))}%` }}

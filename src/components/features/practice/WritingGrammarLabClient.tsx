@@ -27,6 +27,8 @@ interface WritingGrammarLabClientProps {
   initialExtraWritingByUnit: Record<string, ExtraWritingRecord>;
 }
 
+const PRACTICE_API_TIMEOUT_MS = 25_000;
+
 interface ExtraFeedback {
   encouragingFeedback: string;
   tenseConsistency?: string;
@@ -190,17 +192,29 @@ export function WritingGrammarLabClient({
     setEvalError(null);
 
     try {
-      const response = await fetch('/api/practice/generate-drill', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          unitId: selectedUnit.id,
-          unitTitle: selectedUnit.title,
-          stage: selectedUnit.stage.toLowerCase(),
-          focusSkills: selectedUnit.focusSkills,
-          mode,
-        }),
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(
+        () => controller.abort(),
+        PRACTICE_API_TIMEOUT_MS
+      );
+
+      let response: Response;
+      try {
+        response = await fetch('/api/practice/generate-drill', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            unitId: selectedUnit.id,
+            unitTitle: selectedUnit.title,
+            stage: selectedUnit.stage.toLowerCase(),
+            focusSkills: selectedUnit.focusSkills,
+            mode,
+          }),
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
       const payload = (await response.json()) as
         | {
@@ -438,18 +452,30 @@ export function WritingGrammarLabClient({
 
     setEvaluating(true);
     try {
-      const response = await fetch('/api/writing/evaluate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          unitId: uid,
-          lessonId: null,
-          sourceType: 'extra_hub',
-          promptText: activeWritingPrompt,
-          draftText: currentDraft,
-          targetKeywords: activeKeywords,
-        }),
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(
+        () => controller.abort(),
+        PRACTICE_API_TIMEOUT_MS
+      );
+
+      let response: Response;
+      try {
+        response = await fetch('/api/writing/evaluate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            unitId: uid,
+            lessonId: null,
+            sourceType: 'extra_hub',
+            promptText: activeWritingPrompt,
+            draftText: currentDraft,
+            targetKeywords: activeKeywords,
+          }),
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
 
       const payload = (await response.json()) as
         | {
@@ -903,13 +929,16 @@ export function WritingGrammarLabClient({
               ) : null}
             </div>
 
+            <label htmlFor="wlabWritingInput" className="sr-only">
+              Extra skill practice writing draft
+            </label>
             <textarea
               id="wlabWritingInput"
               className="form-textarea"
               rows={6}
               value={currentDraft}
               placeholder={activeWritingPlaceholder}
-              aria-label="Extra skill practice writing draft"
+              aria-describedby="wlabWritingWordCount"
               onChange={(event) => handleDraftChange(event.target.value)}
             />
 
@@ -924,6 +953,8 @@ export function WritingGrammarLabClient({
               }}
             >
               <div
+                id="wlabWritingWordCount"
+                aria-live="polite"
                 style={{
                   display: 'flex',
                   alignItems: 'center',

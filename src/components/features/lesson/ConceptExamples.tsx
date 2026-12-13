@@ -5,11 +5,13 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  Loader2,
   MessageSquare,
   Play,
   Square,
@@ -21,10 +23,13 @@ import { UrduGloss } from '@/components/ui/UrduGloss';
 import { evaluateConceptMastery } from '@/lib/curriculum/mastery-rules';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import {
+  getTtsPlaybackSnapshot,
   playDialogueSequence,
   speakEnglishText,
   stopSpeechPlayback,
+  subscribeTtsPlayback,
   type DialogueSequenceController,
+  type TtsPlaybackSnapshot,
 } from '@/lib/speech/tts';
 import type { LessonContent } from '@/types/domain';
 
@@ -64,6 +69,15 @@ function renderHighlightedLine(line: string, highlight?: string): ReactNode {
   );
 }
 
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
+
 export function ConceptExamples({
   content,
   urduSupport,
@@ -77,6 +91,11 @@ export function ConceptExamples({
   const [noSpeakersFallback, setNoSpeakersFallback] = useState(false);
   const dialogueControllerRef = useRef<DialogueSequenceController | null>(null);
   const lastReportedPassedRef = useRef<boolean>(initialMastered);
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   const reportMasteryIfChanged = useCallback(
     (nextListens: number, nextFallback: boolean) => {
@@ -116,6 +135,16 @@ export function ConceptExamples({
   }, [stopDialoguePlayback]);
 
   function handleHearModel(text: string, rate = 0.95) {
+    const trimmed = text.trim();
+    if (
+      playingTurnIndex === null &&
+      ttsSnapshot.phase !== 'idle' &&
+      ttsSnapshot.activeText === trimmed
+    ) {
+      stopSpeechPlayback();
+      return;
+    }
+
     stopDialoguePlayback();
     const spoken = speakEnglishText(text, rate);
     const nextListens = listenedCount + 1;
@@ -369,48 +398,76 @@ export function ConceptExamples({
       </h3>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        {content.examples.map((example, index) => (
-          <div
-            key={example.sentence}
-            className="mualim-card"
-            style={{
-              background: 'var(--surface-muted)',
-              padding: '14px 16px',
-            }}
-          >
+        {content.examples.map((example, index) => {
+          const isLoadingExample =
+            playingTurnIndex === null &&
+            ttsSnapshot.phase === 'loading' &&
+            ttsSnapshot.activeText === example.sentence.trim();
+          const isPlayingExample =
+            playingTurnIndex === null &&
+            ttsSnapshot.phase === 'playing' &&
+            ttsSnapshot.activeText === example.sentence.trim();
+
+          return (
             <div
+              key={example.sentence}
+              className="mualim-card"
               style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '12px',
-                flexWrap: 'wrap',
+                background: 'var(--surface-muted)',
+                padding: '14px 16px',
               }}
             >
-              <div style={{ fontSize: '14.5px', color: 'var(--ink-900)' }}>
-                {example.sentence}
-              </div>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                aria-label={`Hear model example ${index + 1}`}
-                onClick={() => handleHearModel(example.sentence)}
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '12px',
+                  flexWrap: 'wrap',
+                }}
               >
-                <Volume2 size={15} aria-hidden="true" />
-                <span>Hear Model</span>
-              </button>
+                <div style={{ fontSize: '14.5px', color: 'var(--ink-900)' }}>
+                  {example.sentence}
+                </div>
+                <button
+                  type="button"
+                  className={`btn ${isLoadingExample || isPlayingExample ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
+                  aria-label={`Hear model example ${index + 1}`}
+                  aria-pressed={isLoadingExample || isPlayingExample}
+                  onClick={() => handleHearModel(example.sentence)}
+                >
+                  {isLoadingExample ? (
+                    <Loader2
+                      size={15}
+                      className="animate-spin"
+                      aria-hidden="true"
+                    />
+                  ) : isPlayingExample ? (
+                    <Square size={13} aria-hidden="true" />
+                  ) : (
+                    <Volume2 size={15} aria-hidden="true" />
+                  )}
+                  <span>
+                    {isLoadingExample
+                      ? 'Loading…'
+                      : isPlayingExample
+                        ? 'Playing'
+                        : 'Hear Model'}
+                  </span>
+                </button>
+              </div>
+              <div
+                style={{
+                  fontSize: '12.5px',
+                  color: 'var(--teal-700)',
+                  marginTop: '5px',
+                }}
+              >
+                Tip: {example.tip}
+              </div>
             </div>
-            <div
-              style={{
-                fontSize: '12.5px',
-                color: 'var(--teal-700)',
-                marginTop: '5px',
-              }}
-            >
-              Tip: {example.tip}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Common Urdu-to-English Traps (Milestone 6A optional) */}
@@ -657,13 +714,43 @@ export function ConceptExamples({
 
                     <button
                       type="button"
-                      className="btn btn-ghost btn-sm"
+                      className={`btn ${
+                        playingTurnIndex === null &&
+                        ttsSnapshot.activeText === turn.line.trim() &&
+                        ttsSnapshot.phase !== 'idle'
+                          ? 'btn-outline-teal'
+                          : 'btn-ghost'
+                      } btn-sm`}
                       style={{ padding: '3px 8px', fontSize: '12px' }}
                       aria-label={`Listen to ${turn.speaker} turn ${idx + 1}`}
                       onClick={() => handleHearModel(turn.line, 0.93)}
                     >
-                      <Volume2 size={14} aria-hidden="true" />
-                      <span>Listen</span>
+                      {playingTurnIndex === null &&
+                      ttsSnapshot.phase === 'loading' &&
+                      ttsSnapshot.activeText === turn.line.trim() ? (
+                        <Loader2
+                          size={14}
+                          className="animate-spin"
+                          aria-hidden="true"
+                        />
+                      ) : playingTurnIndex === null &&
+                        ttsSnapshot.phase === 'playing' &&
+                        ttsSnapshot.activeText === turn.line.trim() ? (
+                        <Square size={12} aria-hidden="true" />
+                      ) : (
+                        <Volume2 size={14} aria-hidden="true" />
+                      )}
+                      <span>
+                        {playingTurnIndex === null &&
+                        ttsSnapshot.phase === 'loading' &&
+                        ttsSnapshot.activeText === turn.line.trim()
+                          ? 'Loading…'
+                          : playingTurnIndex === null &&
+                              ttsSnapshot.phase === 'playing' &&
+                              ttsSnapshot.activeText === turn.line.trim()
+                            ? 'Playing'
+                            : 'Listen'}
+                      </span>
                     </button>
                   </div>
 
@@ -731,13 +818,43 @@ export function ConceptExamples({
                   </strong>
                   <button
                     type="button"
-                    className="btn btn-secondary btn-sm"
+                    className={`btn ${
+                      playingTurnIndex === null &&
+                      ttsSnapshot.activeText === item.word.trim() &&
+                      ttsSnapshot.phase !== 'idle'
+                        ? 'btn-outline-teal'
+                        : 'btn-secondary'
+                    } btn-sm`}
                     style={{ padding: '3px 9px' }}
                     aria-label={`Listen to ${item.word}`}
                     onClick={() => handleHearModel(item.word, 0.88)}
                   >
-                    <Volume2 size={14} aria-hidden="true" />
-                    <span>Listen</span>
+                    {playingTurnIndex === null &&
+                    ttsSnapshot.phase === 'loading' &&
+                    ttsSnapshot.activeText === item.word.trim() ? (
+                      <Loader2
+                        size={14}
+                        className="animate-spin"
+                        aria-hidden="true"
+                      />
+                    ) : playingTurnIndex === null &&
+                      ttsSnapshot.phase === 'playing' &&
+                      ttsSnapshot.activeText === item.word.trim() ? (
+                      <Square size={12} aria-hidden="true" />
+                    ) : (
+                      <Volume2 size={14} aria-hidden="true" />
+                    )}
+                    <span>
+                      {playingTurnIndex === null &&
+                      ttsSnapshot.phase === 'loading' &&
+                      ttsSnapshot.activeText === item.word.trim()
+                        ? 'Loading…'
+                        : playingTurnIndex === null &&
+                            ttsSnapshot.phase === 'playing' &&
+                            ttsSnapshot.activeText === item.word.trim()
+                          ? 'Playing'
+                          : 'Listen'}
+                    </span>
                   </button>
                 </div>
 
