@@ -1,6 +1,6 @@
-# Mualim Production Deployment Runbook
+# SpeakUp by Mualim — Production Deployment Runbook
 
-This runbook guides engineers and school-network administrators through deploying **Mualim** (`mualim-web`) to production for Pakistani secondary-school computer labs on **Supabase + Groq + Upstash Redis + Vercel**.
+This runbook guides engineers and school-network administrators through deploying **SpeakUp by Mualim** (`mualim-web`) to production for Pakistani secondary-school computer labs on **Supabase + Groq + Upstash Redis + Vercel**.
 
 ---
 
@@ -20,7 +20,7 @@ This runbook guides engineers and school-network administrators through deployin
 
 3. **Apply the Idempotent Curriculum & Partner School Seed**
    - Run `supabase/seed.sql` after `0005_daily_streak_rpc.sql` (safe to re-run repeatedly via `ON CONFLICT ... DO UPDATE`).
-   - Seeds partner school **`LHR-094`** (*Model Secondary School, Lahore*, 10-minute shared lab timeout) and all 8 curriculum units (`u1`–`u8`) with lessons.
+   - Seeds partner school **`LHR-094`** (*Model Secondary School, Lahore*, 10-minute shared lab timeout) and all 20 curriculum units (`u1`–`u20`, 100 lessons).
 
 4. **Verify Database Security & Seed State**
    Run these quick SQL verification queries in the Supabase SQL Editor:
@@ -63,13 +63,13 @@ This runbook guides engineers and school-network administrators through deployin
 
 ## 3. Upstash Redis Setup (Recommended for >100 Concurrent Students)
 
-Mualim enforces per-user and per-IP rate limits across all AI and pre-auth routes (`/api/speaking/*`, `/api/writing/evaluate`, `/api/auth/verify-school`). Without Redis, rate limits run per serverless instance in memory; for multi-school traffic on Vercel, configure Upstash Redis REST:
+SpeakUp by Mualim enforces per-user and per-IP rate limits (`mualim:rl:*` Redis key prefix) across all AI and pre-auth routes (`/api/speaking/*`, `/api/writing/evaluate`, `/api/practice/generate-drill`, `/api/auth/verify-school` at **250/15m** per school NAT IP, and `/api/auth/register` at **150/15m** per school NAT IP). Without Redis, rate limits run per serverless instance in memory; for multi-school traffic on Vercel, configure Upstash Redis REST:
 
 1. Create a free or Pay-As-You-Go Redis database in [Upstash Console](https://console.upstash.com/) in the region closest to your Vercel deployment.
 2. Copy the **REST URL** and **REST Token** from the database dashboard:
    - `UPSTASH_REDIS_REST_URL`
    - `UPSTASH_REDIS_REST_TOKEN`
-3. **Classroom Failover Guarantee:** Mualim uses standard `fetch` against Upstash REST with a `2000ms` timeout. If Upstash is transiently unreachable, Mualim logs a sanitized warning (without credentials) and fails over automatically to its in-memory sliding-window limiter so a live school period is never disrupted.
+3. **Classroom Failover Guarantee:** SpeakUp by Mualim uses standard `fetch` against Upstash REST with a `2000ms` timeout. If Upstash is transiently unreachable, the server logs a sanitized warning (without credentials) and fails over automatically to its in-memory sliding-window limiter so a live school period is never disrupted.
 
 ---
 
@@ -78,7 +78,7 @@ Mualim enforces per-user and per-IP rate limits across all AI and pre-auth route
 1. **Connect Repository**
    - Import the private GitHub repo (`shujat-mldl/mualim-web`) in Vercel.
    - Framework Preset: **Next.js** (Node.js **22.x**).
-   - Build Command: `npm run build` (CI also runs `typecheck`, `lint`, `test:all`, and `build`).
+   - Build Command: `npm run build` (CI also runs `typecheck`, `lint`, `test:all`, `build`, and `test:e2e`).
 
 2. **Configure Environment Variables (Production & Preview)**
    Add every variable documented in `.env.example`:
@@ -129,9 +129,9 @@ Run all 10 checks on a real school-lab workstation (Chromium / Edge + wired head
 2. **Dashboard 3-Band Load (`/dashboard`)** — Confirm Hero lesson card, Daily Speaking Goal Ring, unified Stage Progress Bar (`Foundation → Developing → Intermediate → Advanced`), Topbar Fluency XP pill, Competencies, and Weekly Speaking chart render cleanly with live student data.
 3. **5-Step Lesson + Grammar & Writing (`/lessons/u4-l1`)** — Complete Steps 1–4, verify Grammar check feedback, submit a 40–120 word paragraph via **Check My Writing** (`POST /api/writing/evaluate`), reload the page, and confirm progress persists.
 4. **Headset & Microphone Check (`MicCheckModal`)** — Open **Check Mic & Speakers** inside Speaking Studio, grant microphone permission, verify the 16-segment live input meter reacts to speech, run the speaker tone test, and close the modal (confirm browser mic indicator turns off).
-5. **AI Speaking Studio Multi-Turn Session (`/speaking-studio`)** — Record at least 2 spoken turns in **Click to Speak** (and test **Hold to Speak** ≥2s), confirm Whisper transcribes speech accurately, Llama Coach replies with inline tips and hints, and the Topbar Fluency XP pill increments immediately (`+20 XP`) without a page reload.
+5. **AI Speaking Studio Multi-Turn Session (`/speaking-studio`)** — Record at least 2 spoken turns in **Click to Speak** (and test **Hold to Speak** ≥2s), confirm Whisper transcribes speech accurately, SpeakUp AI Coach (`openai/gpt-oss-120b` → `openai/gpt-oss-20b` failover) replies with inline tips and hints, and the Topbar Fluency XP pill increments immediately (`+20 XP`) without a page reload.
 6. **Lab Wi-Fi Drop Recovery** — Open DevTools → Network → **Offline**, finish a spoken turn, confirm the crimson recovery banner appears with **Retry Upload** (preserving the cached audio blob), switch back to **Online**, and click **Retry Upload** to submit without re-recording.
 7. **Speaking Feedback & Coaching Retry (`/feedback/[sessionId]`)** — Click **View Feedback**, verify the overall score ring, 6-dimension rubric, Accent Note, and 4-step coaching cards; click **Hear Model**, then record an inline retry aloud to verify mastery status, idempotent **`+35 Fluency XP`**, and immediate Topbar XP update.
 8. **Shared Lab Sign-Out & Hardware Stop** — Start a recording in Speaking Studio, click **Sign Out** in the Topbar (and test the **Preview 2-Min Warning** modal in Shared Lab Mode), and verify the browser microphone indicator shuts off immediately, TTS stops, `localStorage`/`sessionStorage` are cleared, and the browser redirects to `/login`.
-9. **Resilience & Boundaries** — Visit an invalid route (e.g. `/does-not-exist`) and an invalid feedback ID (`/feedback/not-a-uuid`) to confirm Mualim's calm, student-friendly 404 page renders with working **Back to Dashboard** and **Open Learning Path** links.
+9. **Resilience & Boundaries** — Visit an invalid route (e.g. `/does-not-exist`) and an invalid feedback ID (`/feedback/not-a-uuid`) to confirm SpeakUp by Mualim's calm, student-friendly 404 page renders with working **Back to Dashboard** and **Open Learning Path** links.
 10. **Console & Network Cleanliness** — Review DevTools Console and Network tabs across the full session: confirm **0 uncaught console errors**, **0 unexpected 4xx/5xx responses**, and **0 server secrets** in client bundles or network payloads.

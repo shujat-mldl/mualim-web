@@ -1,0 +1,478 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/**
+ * Generates a valid 60-byte silent PCM WAV buffer (8 kHz, 16-bit mono) so
+ * intercepted `/api/speech/tts` calls resolve instantaneously in Chromium
+ * without touching external Groq endpoints or logging playback errors.
+ */
+function createSilentWavBuffer(): Buffer {
+  const dataSize = 16;
+  const buffer = Buffer.alloc(44 + dataSize);
+  buffer.write('RIFF', 0, 'ascii');
+  buffer.writeUInt32LE(36 + dataSize, 4);
+  buffer.write('WAVE', 8, 'ascii');
+  buffer.write('fmt ', 12, 'ascii');
+  buffer.writeUInt32LE(16, 16); // PCM subchunk size
+  buffer.writeUInt16LE(1, 20); // PCM format
+  buffer.writeUInt16LE(1, 22); // Mono
+  buffer.writeUInt32LE(8000, 24); // Sample rate
+  buffer.writeUInt32LE(16000, 28); // Byte rate
+  buffer.writeUInt16LE(2, 32); // Block align
+  buffer.writeUInt16LE(16, 34); // Bits per sample
+  buffer.write('data', 36, 'ascii');
+  buffer.writeUInt32LE(dataSize, 40);
+  return buffer;
+}
+
+const SILENT_WAV = createSilentWavBuffer();
+
+async function stubTts(page: Page): Promise<void> {
+  await page.route('**/api/speech/tts', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'audio/wav',
+      body: SILENT_WAV,
+    });
+  });
+}
+
+function parseXpCount(text: string | null): number {
+  const digits = (text ?? '').replace(/[^0-9]/g, '');
+  return digits ? Number.parseInt(digits, 10) : 0;
+}
+
+test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
+  test('1. Brand assets, single-flight school lookup dedupe & Roll-ID self-signup (/login -> /dashboard)', async ({
+    page,
+  }) => {
+    let verifySchoolCalls = 0;
+    let registerStatus = 0;
+
+    page.on('request', (request) => {
+      if (
+        request.method() === 'POST' &&
+        request.url().includes('/api/auth/verify-school')
+      ) {
+        verifySchoolCalls += 1;
+      }
+    });
+
+    page.on('response', (response) => {
+      if (
+        response.request().method() === 'POST' &&
+        response.url().includes('/api/auth/register')
+      ) {
+        registerStatus = response.status();
+      }
+    });
+
+    await page.goto('/login');
+    await expect(page).toHaveTitle(/SpeakUp by Mualim/);
+
+    // Verify every visible official SpeakUp by Mualim brand logo image loads cleanly
+    const brandLogos = page.locator('img[alt="SpeakUp by Mualim"]');
+    await expect(brandLogos).toHaveCount(2);
+    const loadedStates = await brandLogos.evaluateAll((imgs) =>
+      imgs.map((el) => {
+        const img = el as HTMLImageElement;
+        return {
+          visible: img.offsetWidth > 0 && img.offsetHeight > 0,
+          complete: img.complete,
+          naturalWidth: img.naturalWidth,
+        };
+      })
+    );
+    for (const state of loadedStates) {
+      expect(state.visible).toBe(true);
+      expect(state.complete).toBe(true);
+      expect(state.naturalWidth).toBeGreaterThan(0);
+    }
+
+    // Partial <3-char school code blur must NOT hit /api/auth/verify-school
+    const schoolCodeInput = page.locator('#schoolCodeInput');
+    await schoolCodeInput.fill('LH');
+    await schoolCodeInput.blur();
+    await page.waitForTimeout(250);
+    expect(verifySchoolCalls).toBe(0);
+
+    // Switch to Create Account tab
+    await page.getByRole('tab', { name: 'Create Account' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Create your SpeakUp account' })
+    ).toBeVisible();
+
+    // Fill student fields first, then fill LHR-094 and click submit immediately so
+    // blur + submit race directly exercises single-flight deduplication
+    await page.locator('#fullNameInput').fill('Amina Tariq');
+    await page.locator('#cohortLabelInput').fill('Cohort A');
+    await page.locator('#studentIdInput').fill('2026-042');
+    await page.locator('#passwordInput').fill('speakup-lab-2026');
+    await page.locator('#confirmPasswordInput').fill('speakup-lab-2026');
+    await schoolCodeInput.fill('LHR-094');
+
+    await page.getByRole('button', { name: 'Create Student Account' }).click();
+
+    await page.waitForURL('**/dashboard');
+    expect(verifySchoolCalls).toBeLessThanOrEqual(1);
+    expect(verifySchoolCalls).toBe(1);
+    expect(registerStatus).toBe(201);
+
+    await expect(
+      page.getByRole('heading', { name: 'Today’s Speaking Goal' })
+    ).toBeVisible();
+    await expect(page.getByText(/Foundation/i).first()).toBeVisible();
+  });
+
+  test('2. Responsive shell: expanded Midnight Navy sidebar, auto-collapsed 64px rail & mobile drawer (<= 960px)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/dashboard');
+
+    const sidebar = page.locator('#mainSidebar');
+    await expect(sidebar).toBeVisible();
+    await expect(sidebar).not.toHaveClass(/\bcollapsed\b/);
+    await expect(
+      sidebar.locator(
+        '.brand-surface-pill img[src="/brand/speakup-by-mualim-lockup.png"]'
+      )
+    ).toBeVisible();
+
+    // Navigate to lesson workspace where desktop sidebar auto-collapses to 64px icon rail
+    await page.goto('/lessons/u1-l1');
+    await expect(sidebar).toHaveClass(/\bcollapsed\b/);
+    await expect(
+      sidebar.locator('.brand-surface-mark img[src="/brand/speakup-mark.png"]')
+    ).toBeVisible();
+
+    // Switch to mobile viewport (<= 960px) while on collapsed lesson route and open drawer
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page
+      .getByRole('button', { name: /Expand sidebar|Collapse sidebar/ })
+      .click();
+
+    await expect(sidebar).toHaveClass(/\bmobile-open\b/);
+    await expect(
+      sidebar.locator(
+        '.brand-surface-pill img[src="/brand/speakup-by-mualim-lockup.png"]'
+      )
+    ).toBeVisible();
+    await expect(
+      sidebar.locator('.nav-label', { hasText: 'Learning Path' })
+    ).toBeVisible();
+    await expect(
+      sidebar.locator('.nav-label', { hasText: 'Speaking' }).first()
+    ).toBeVisible();
+  });
+
+  test('3. 5-step lesson mastery gates & live Topbar XP sync (/lessons/u4-l3)', async ({
+    page,
+  }) => {
+    await stubTts(page);
+
+    const transcribeUploads: string[] = [];
+    await page.route('**/api/speaking/transcribe', async (route) => {
+      const request = route.request();
+      const contentType = request.headers()['content-type'] ?? '';
+      expect(request.method()).toBe('POST');
+      expect(contentType).toContain('multipart/form-data');
+
+      const bodyText = request.postDataBuffer()?.toString('latin1') ?? '';
+      expect(bodyText).toContain('name="audio"');
+      transcribeUploads.push(bodyText);
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          transcript:
+            'Lahore Fort was built and expanded during the Mughal era. Its famous Alamgiri Gate was constructed in 1673, the halls were decorated with mirrors, and today the monument is preserved as national heritage.',
+          verifiedDurationSec: 16,
+        }),
+      });
+    });
+
+    await page.goto('/lessons/u4-l3');
+    await expect(
+      page.getByRole('heading', {
+        name: /Unit 4 · Describing How Things Were Built/,
+      })
+    ).toBeVisible();
+
+    const xpPill = page.locator('.xp-pill-top');
+    const initialXp = parseXpCount(await xpPill.textContent());
+
+    // --- Step 1: 15-Second Spoken Warm-Up (active Cobalt recording + XP increment) ---
+    await page.getByRole('button', { name: 'Record 15-Sec Warm-Up' }).click();
+    await expect(
+      page.getByText('Listening to your 15-second warm-up…')
+    ).toBeVisible();
+    await page.waitForTimeout(350);
+
+    await page.getByRole('button', { name: 'Finish & Verify Warm-Up' }).click();
+    await expect(page.getByText('Mastered (+10 XP)')).toBeVisible();
+    await expect
+      .poll(async () => parseXpCount(await xpPill.textContent()))
+      .toBe(initialXp + 10);
+    expect(transcribeUploads).toHaveLength(1);
+
+    // --- Step 2: Concept & Model Examples (2 model audio listens) ---
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(
+      page.getByText('Step 2 · Key Concept & Model Examples')
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Hear model example 1' }).click();
+    await page.getByRole('button', { name: 'Hear model example 2' }).click();
+    await expect(page.getByText('Step 2 Pass Criteria')).toBeVisible();
+    await expect(
+      page
+        .getByRole('region', { name: 'Step mastery criteria' })
+        .getByText('Step Mastered')
+    ).toBeVisible();
+
+    // --- Step 3: Guided Speaking 30-Second Rehearsal ---
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(
+      page.getByText('Step 3 · Guided Speaking (30-Second Rehearsal)')
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Start 30-Second Rehearsal' }).click();
+    await expect(page.getByText('Recording Guided Rehearsal')).toBeVisible();
+    await page.waitForTimeout(350);
+
+    await page
+      .getByRole('button', { name: 'Finish & Verify Rehearsal' })
+      .click();
+    await expect(
+      page.getByText('16s of clear speech verified (+20 Fluency XP)')
+    ).toBeVisible();
+    await expect
+      .poll(async () => parseXpCount(await xpPill.textContent()))
+      .toBe(initialXp + 30);
+    expect(transcribeUploads).toHaveLength(2);
+
+    // --- Step 4: Grammar MCQ (honest Crimson fail -> Retry Missed -> Pass) + Writing Lab ---
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Grammar & Writing Practice' })
+    ).toBeVisible();
+
+    // Submit intentionally wrong answers (< 80%) to verify honest Crimson failure
+    for (const wrongOpt of [
+      'were constructed',
+      'was set',
+      'This tiled wall was paint 400 years ago.',
+    ]) {
+      await page.getByRole('button', { name: wrongOpt, exact: true }).click();
+    }
+    await page.getByRole('button', { name: 'Check My Answers' }).click();
+
+    await expect(page.getByText(/80% needed to pass/).first()).toBeVisible();
+    const retryMissedBtn = page.getByRole('button', {
+      name: /Retry Missed Questions \(3\)/,
+    });
+    await expect(retryMissedBtn).toBeVisible();
+
+    // Retry missed questions with correct answers for u4-l3
+    await retryMissedBtn.click();
+    for (const correctOpt of [
+      'was constructed',
+      'were set',
+      'This tiled wall was painted over 400 years ago.',
+    ]) {
+      await page.getByRole('button', { name: correctOpt, exact: true }).click();
+    }
+    await page
+      .getByRole('button', { name: /^(Check My Answers|Re-Check Answers)$/ })
+      .click();
+    await expect(page.getByText(/Score: 3 \/ 3 \(100%\)/)).toBeVisible();
+
+    // Switch to Writing tab and pass deterministic rubric evaluation (>= 40 words, >= 2 keywords)
+    await page.getByRole('tab', { name: /^Writing/ }).click();
+    const writingDraft =
+      'Lahore Fort was built and expanded over several centuries during the Mughal era. Its famous Alamgiri Gate was constructed in 1673, and the halls of Sheesh Mahal were decorated with intricate mirrors. Today, the monument is preserved as a proud national heritage site.';
+    await page.locator('#lessonWritingInput').fill(writingDraft);
+    await page.getByRole('button', { name: 'Check My Writing' }).click();
+    await expect(page.getByText('✓ Writing Check Passed')).toBeVisible();
+
+    // --- Step 5: Summary Milestone (+50 XP) & Speaking Studio Handoff ---
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(
+      page.getByText('Lesson Milestone Reached · +50 Fluency XP')
+    ).toBeVisible();
+    await expect(page.getByText('5 / 5')).toBeVisible();
+    await expect
+      .poll(async () => parseXpCount(await xpPill.textContent()))
+      .toBe(initialXp + 80);
+
+    const studioLink = page.getByRole('link', {
+      name: 'Open AI Speaking Studio',
+    });
+    await expect(studioLink).toBeVisible();
+    await expect(studioLink).toHaveAttribute('href', /^\/speaking-studio\?/);
+  });
+
+  test('4. AI Speaking Studio conversation loop & 6-dimension feedback (/speaking-studio -> /feedback/[sessionId])', async ({
+    page,
+  }) => {
+    await stubTts(page);
+
+    let studioTranscribeCount = 0;
+    await page.route('**/api/speaking/transcribe', async (route) => {
+      const request = route.request();
+      expect(request.method()).toBe('POST');
+      expect(request.headers()['content-type'] ?? '').toContain(
+        'multipart/form-data'
+      );
+      studioTranscribeCount += 1;
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          transcript:
+            'Last week our school science group collaborated on a clean energy solar water heater and explained every step clearly during our presentation.',
+          verifiedDurationSec: 12,
+        }),
+      });
+    });
+
+    const sessionPromise = page.waitForResponse(
+      (res) =>
+        res.request().method() === 'POST' &&
+        res.url().includes('/api/speaking/session') &&
+        res.status() === 201
+    );
+
+    await page.goto('/speaking-studio');
+    await sessionPromise;
+
+    const coachBubbles = page.locator('.msg-bubble.ai');
+    await expect(coachBubbles.first()).toContainText('SpeakUp AI Coach');
+
+    // Open and cleanly close School Lab Mic & Headset Check modal
+    await page.getByRole('button', { name: 'Mic & Speakers Check' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'School Lab Mic & Headset Check' })
+    ).toBeVisible();
+    await page
+      .getByRole('button', { name: 'All Set — Ready to Speak' })
+      .click();
+    await expect(
+      page.getByRole('heading', { name: 'School Lab Mic & Headset Check' })
+    ).toBeHidden();
+    await expect(page.getByText('✓ Mic Ready')).toBeVisible();
+
+    // Record a real MediaRecorder turn and verify student + follow-up AI Coach bubbles append
+    const micButton = page.locator('.studio-mic-btn');
+    await expect(micButton).toHaveAttribute('aria-label', 'Click to Speak');
+    await micButton.click();
+
+    await expect(micButton).toHaveClass(/\brecording\b/);
+    await expect(micButton).toHaveAttribute('aria-label', 'Stop & Send Turn');
+    await page.waitForTimeout(400);
+
+    const turnPromise = page.waitForResponse(
+      (res) =>
+        res.request().method() === 'POST' &&
+        res.url().includes('/api/speaking/turn') &&
+        res.status() === 200
+    );
+    await micButton.click();
+    await turnPromise;
+    expect(studioTranscribeCount).toBe(1);
+
+    await expect(page.locator('.msg-bubble.student')).toHaveCount(1);
+    await expect(
+      page.getByRole('button', { name: 'Play your recorded voice' })
+    ).toBeVisible();
+    await expect(coachBubbles).toHaveCount(2);
+
+    // Generate 6-dimension feedback and navigate to /feedback/[sessionId]
+    const feedbackPromise = page.waitForResponse(
+      (res) =>
+        res.request().method() === 'POST' &&
+        res.url().includes('/api/speaking/feedback') &&
+        res.status() === 200
+    );
+    await page.getByRole('button', { name: 'View Feedback' }).click();
+    await feedbackPromise;
+    await page.waitForURL('**/feedback/**');
+
+    for (const dimension of [
+      'Grammar Accuracy',
+      'Clear Pronunciation',
+      'Sentence Structure',
+      'Vocabulary Choice',
+      'Fluency & Pacing',
+      'Staying on Topic',
+    ]) {
+      await expect(
+        page.locator('.skill-row').getByText(dimension, { exact: true })
+      ).toBeVisible();
+    }
+
+    await expect(
+      page.getByText(/SpeakUp by Mualim focuses on clear pronunciation/i)
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Sentences to Practice Again' })
+    ).toBeVisible();
+    await expect(page.locator('.coaching-card').first()).toBeVisible();
+    await expect(
+      page.getByText('1. What You Said').first()
+    ).toBeVisible();
+    await expect(
+      page.getByText('2. Try Saying It Like This').first()
+    ).toBeVisible();
+  });
+
+  test('5. Shared Computer Lab Mode warning modal & full sign-out workstation wipe', async ({
+    page,
+  }) => {
+    await page.goto('/dashboard');
+
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'mualim_draft_lesson_u1-l1',
+        'secret student draft'
+      );
+      window.localStorage.setItem(
+        'mualim_extra_draft_u1',
+        'extra writing draft'
+      );
+    });
+
+    // Open Shared Computer Lab Mode info modal -> preview 2-minute inactivity reminder -> extend
+    await page.getByRole('button', { name: 'Shared Lab Mode' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Shared Computer Lab Mode Active' })
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Preview 2-Min Warning' }).click();
+    await expect(
+      page.getByRole('heading', {
+        name: 'Still working? (2 minutes remaining)',
+      })
+    ).toBeVisible();
+
+    await page.getByRole('button', { name: 'Stay Signed In' }).click();
+    await expect(
+      page.getByRole('heading', {
+        name: 'Still working? (2 minutes remaining)',
+      })
+    ).toBeHidden();
+
+    // Sign out and assert hard redirect to /login + full localStorage workstation wipe
+    await page.getByRole('button', { name: 'Sign Out' }).click();
+    await page.waitForURL('**/login');
+
+    const storageAfterSignOut = await page.evaluate(() => ({
+      lessonDraft: window.localStorage.getItem('mualim_draft_lesson_u1-l1'),
+      extraDraft: window.localStorage.getItem('mualim_extra_draft_u1'),
+    }));
+    expect(storageAfterSignOut.lessonDraft).toBeNull();
+    expect(storageAfterSignOut.extraDraft).toBeNull();
+  });
+});

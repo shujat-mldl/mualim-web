@@ -172,11 +172,16 @@ export interface DevPreviewSpeakingSession {
   }>;
 }
 
-const devSessionStore = new Map<string, DevPreviewSpeakingSession>();
+const globalForDevSessions = globalThis as typeof globalThis & {
+  __speakupDevPreviewSessionStore?: Map<string, DevPreviewSpeakingSession>;
+};
 
 export function getDevPreviewSessionStore(): Map<
   string,
   DevPreviewSpeakingSession
 > {
-  return devSessionStore;
+  if (!globalForDevSessions.__speakupDevPreviewSessionStore) {
+    globalForDevSessions.__speakupDevPreviewSessionStore = new Map();
+  }
+  return globalForDevSessions.__speakupDevPreviewSessionStore;
 }

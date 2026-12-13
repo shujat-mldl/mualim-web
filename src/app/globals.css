@@ -2060,6 +2060,10 @@ button {
 }
 
 @media (max-width: 960px) {
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
   .login-layout {
     grid-template-columns: 1fr;
   }
@@ -2084,6 +2088,21 @@ button {
   .col-5,
   .col-3 {
     grid-column: span 12;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar .breadcrumb,
+  .topbar .speaking-pill-top {
+    display: none;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
+  .lab-neutral-pill,
+  .signout-pill-top {
+    padding: 5px 9px;
+    font-size: 11px;
   }
 }
 

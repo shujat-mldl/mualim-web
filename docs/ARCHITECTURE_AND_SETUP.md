@@ -1,7 +1,8 @@
-# Mualim — Architecture & Production Setup Guide (`ARCHITECTURE_AND_SETUP.md`)
+# SpeakUp by Mualim — Architecture & Production Setup Guide (`ARCHITECTURE_AND_SETUP.md`)
 
-> **Stack:** Next.js (App Router, TypeScript, Tailwind CSS) · Supabase (Auth, PostgreSQL with RLS, Storage) · Groq (`whisper-large-v3-turbo` STT + `llama-3.3-70b-versatile` LLM)  
+> **Stack:** Next.js 16.4 (App Router, React 19.3, TypeScript, Tailwind CSS v4) · Supabase (`ap-south-1` Auth, PostgreSQL with RLS) · Groq (`whisper-large-v3-turbo` STT + `openai/gpt-oss-120b` → `openai/gpt-oss-20b` LLM failover + `canopylabs/orpheus-v1-english` neural TTS) · Upstash Redis (`mualim:rl:*`)  
 > **Target Environment:** Desktop-first Pakistani school computer labs (variable Wi-Fi, budget headsets, shared PCs).
+> **Authoritative Specs:** See [`docs/handoff/`](./handoff/CONTEXT_TRANSFER.md) for the complete 4-document production handoff pack.
 
 ---
 
@@ -11,17 +12,24 @@ Place the finalized HTML prototype inside `docs/reference/` so engineers and cod
 
 ```text
 mualim-web/
+├── curriculum/
+│   ├── blueprint.ts                        # 20-unit, 100-lesson curriculum blueprint (u1–u20)
+│   └── units/u1.json .. u20.json           # Authored rich lesson & vocab JSON
 ├── docs/
-│   ├── CONTEXT_TRANSFER.md
+│   ├── handoff/                            # Authoritative SpeakUp by Mualim specs (4 docs)
 │   ├── ARCHITECTURE_AND_SETUP.md
-│   ├── INITIAL_SETUP_PROMPT.md
-│   └── reference/
-│       └── mualim_speaking_first_english_learning_platform_phase_1_prototype.html
+│   └── DEPLOYMENT_RUNBOOK.md
+├── e2e/
+│   └── school-lab-smoke.spec.ts            # Hermetic 5-journey Playwright Chromium suite
+├── public/brand/                           # Official SpeakUp by Mualim lockup, mark & master logo
 ├── supabase/
 │   ├── migrations/
 │   │   ├── 0001_initial_schema.sql
-│   │   └── 0002_rls_policies.sql
-│   └── seed.sql
+│   │   ├── 0002_rls_policies.sql
+│   │   ├── 0003_triggers_rpcs_indexes.sql
+│   │   ├── 0004_role_grants.sql
+│   │   └── 0005_daily_streak_rpc.sql
+│   └── seed.sql                            # Compiled 20 units (u1–u20, 100 lessons) + LHR-094
 ├── src/
 │   ├── app/
 │   │   ├── (auth)/
@@ -39,46 +47,58 @@ mualim-web/
 │   │   │   ├── feedback/[sessionId]/page.tsx
 │   │   │   └── progress/page.tsx
 │   │   ├── api/
+│   │   │   ├── auth/
+│   │   │   │   ├── verify-school/route.ts  # School code lookup (250/15m shared-lab NAT limit)
+│   │   │   │   └── register/route.ts       # Roll-ID/email signup (150/15m shared-lab NAT limit)
+│   │   │   ├── health/route.ts             # Production readiness check
+│   │   │   ├── practice/
+│   │   │   │   └── generate-drill/route.ts # GPT-OSS extra grammar/writing drill generator
 │   │   │   ├── speaking/
+│   │   │   │   ├── session/route.ts        # Speaking session lifecycle
 │   │   │   │   ├── transcribe/route.ts     # Groq Whisper STT
-│   │   │   │   ├── turn/route.ts           # Groq Llama conversational coach + hints
-│   │   │   │   └── feedback/route.ts       # Groq Llama 6-dim scores + 4-step coaching cards
-│   │   │   ├── writing/
-│   │   │   │   └── evaluate/route.ts       # Groq Llama rubric feedback
-│   │   │   └── auth/
-│   │   │       └── verify-school/route.ts  # School code lookup (safe public projection)
-│   │   ├── globals.css                     # Mualim design tokens + Tailwind theme
+│   │   │   │   ├── turn/route.ts           # Groq GPT-OSS conversational coach + hints
+│   │   │   │   ├── feedback/route.ts       # Groq GPT-OSS 6-dim scores + coaching cards
+│   │   │   │   └── retry/route.ts          # Coaching card spoken retry verification
+│   │   │   ├── speech/
+│   │   │   │   └── tts/route.ts            # Groq Orpheus neural TTS
+│   │   │   └── writing/
+│   │   │       └── evaluate/route.ts       # Groq GPT-OSS rubric feedback
+│   │   ├── globals.css                     # SpeakUp by Mualim design tokens + Tailwind v4 theme
 │   │   ├── layout.tsx                      # next/font (Plus Jakarta Sans, IBM Plex Sans/Mono, Noto Nastaliq Urdu)
 │   │   └── page.tsx                        # Redirects to /dashboard or /login
 │   ├── components/
-│   │   ├── ui/                             # Button, Card, Badge, ProgressBar, Modal (with focus trap/restore), Toast, SegmentedControl, UrduGloss
-│   │   ├── layout/                         # AppShell, Sidebar, Topbar, SharedLabModal
+│   │   ├── ui/                             # BrandLogo, Modal, Toast, UrduGloss, etc.
+│   │   ├── layout/                         # AppShell, Sidebar, Topbar, SharedLabGuard
 │   │   └── features/
 │   │       ├── dashboard/                  # HeroLessonCard, SpeakingGoalRing, StageProgressBar, WeeklySpeakingChart
 │   │       ├── learning-path/              # VisualPathView, StructuredStudyView
-│   │       ├── lesson/                     # FiveStepStepper, QuickWarmUp, GuidedCountdown, GrammarWritingTabs
-│   │       ├── speaking/                   # AiTutorAvatar, MicDock, MicCheckModal, WaveformCanvas, TranscriptPanel
-│   │       └── feedback/                   # RubricPanel, CoachingCard
+│   │       ├── lesson/                     # FiveStepStepper, QuickWarmUp, GuidedSpeaking, GrammarWritingTabs
+│   │       ├── speaking/                   # RecordingDock, MicCheckModal, TranscriptFeed, SpeakingFeedbackClient
+│   │       └── practice/                   # WritingGrammarLabClient, VocabularyLabClient
 │   ├── lib/
+│   │   ├── auth/
+│   │   │   └── student-identifier.ts       # Roll-ID normalization + shared-lab NAT rate-limit constants
 │   │   ├── supabase/
 │   │   │   ├── client.ts                   # Browser client (@supabase/ssr createBrowserClient)
 │   │   │   ├── server.ts                   # Server Component & Route Handler client
 │   │   │   └── middleware.ts               # Auth session refresh + route protection
 │   │   ├── groq/
-│   │   │   ├── client.ts                   # Server-only Groq SDK instance
-│   │   │   ├── prompts.ts                  # System prompts & pedagogical guardrails
+│   │   │   ├── client.ts                   # Server-only Groq SDK instance + 120b->20b failover
+│   │   │   ├── prompts.ts                  # SpeakUp by Mualim system prompts & guardrails
 │   │   │   └── schemas.ts                  # Zod schemas for structured JSON AI outputs
+│   │   ├── rate-limit.ts                   # Upstash Redis (`mualim:rl:*`) + in-memory failover
+│   │   ├── speech/
+│   │   │   └── tts.ts                      # Orpheus TTS client cache + speechSynthesis fallback
 │   │   └── audio/
 │   │       └── recorder.ts                 # MediaRecorder (webm/opus) + Web Audio AnalyserNode
 │   ├── types/
-│   │   ├── database.ts                     # Generated via `supabase gen types typescript`
-│   │   └── domain.ts                       # Shared UI/API domain types
-│   └── middleware.ts                       # Next.js middleware calling lib/supabase/middleware.ts
+│   │   ├── database.ts
+│   │   └── domain.ts
+│   └── proxy.ts                            # Next.js 16 proxy calling lib/supabase/middleware.ts
 ├── .env.example
-├── .eslintrc.json
-├── .prettierrc
+├── eslint.config.mjs
 ├── next.config.ts
-├── tailwind.config.ts
+├── playwright.config.ts
 └── tsconfig.json
 ```
 
@@ -87,8 +107,8 @@ mualim-web/
 ## 2. Supabase Architecture (Auth, PostgreSQL Schema & RLS)
 
 ### 2.1 Authentication & Shared Computer Lab Mode
-1. **School Code Verification:** Before sign-in, `/login` validates the school code via `POST /api/auth/verify-school` (returns only `{ id, code, name }` — never leaks student rosters).
-2. **Student Sign-In:** Uses `supabase.auth.signInWithPassword({ email, password })`, verifying that the authenticated user's `profiles.school_id` matches the verified school.
+1. **School Code Verification:** Before sign-in or self-signup, `/login` validates the school code via `POST /api/auth/verify-school` (returns only `{ id, code, name, sharedLabTimeoutSec }` — never leaks student rosters; single-flight and `onBlur` deduped on the client; rate-limited at **250/15m** per school NAT IP).
+2. **Student Sign-In & Self-Signup:** Supports Roll-ID (`@students.mualim.local`) and school-email sign-in via `supabase.auth.signInWithPassword` as well as first-day self-registration via `POST /api/auth/register` (**150/15m** per school NAT IP), enforcing `profiles.school_id` tenancy match.
 3. **Shared Lab Mode Enforcement (`SharedLabGuard` in `(student)/layout.tsx`):**
    - Stores `shared_lab_mode` flag in `sessionStorage` (default `true` on school PCs).
    - Tracks idle time silently; at **8 minutes idle (2 minutes left)** opens the accessible warning modal (**Stay Signed In** / **Sign Out Now**).
@@ -100,7 +120,7 @@ mualim-web/
 | :--- | :--- | :--- |
 | `schools` | `id (uuid PK)`, `code (text unique)`, `name`, `city`, `shared_lab_timeout_sec (int default 600)` | Multi-school tenancy & lab timeout config |
 | `profiles` | `id (uuid PK FK auth.users)`, `school_id`, `full_name`, `cohort_label`, `current_stage`, `fluency_xp (int)`, `streak_days (int)`, `daily_speaking_goal_min (int default 30)`, `urdu_support (bool)`, `mic_mode (text)`, `space_shortcut (bool)` | Student profile, preferences & gamification |
-| `units` | `id (text PK)`, `order_index`, `stage`, `title`, `focus_skills`, `summary`, `why_it_matters`, `speaking_target_min`, `objectives (jsonb)`, `vocab_json (jsonb)`, `requires_checkpoint (bool)` | Unified proficiency curriculum units |
+| `units` | `id (text PK)`, `order_index`, `stage`, `title`, `focus_skills`, `summary`, `why_it_matters`, `speaking_target_min`, `objectives (jsonb)`, `vocab_json (jsonb)`, `requires_checkpoint (bool)` | 20 unified proficiency curriculum units (`u1`–`u20`, 100 lessons) |
 | `lessons` | `id (text PK)`, `unit_id (FK units)`, `order_index`, `title`, `lesson_type`, `total_min`, `speaking_min`, `content_json (jsonb)` | Distinct 5-step lesson content per `lesson_id` |
 | `lesson_progress` | `id (uuid PK)`, `user_id (FK auth.users)`, `lesson_id (FK lessons)`, `completed_steps (int[])`, `warmup_done`, `guided_speaking_done`, `grammar_answers (jsonb)`, `grammar_checked`, `grammar_score`, `writing_draft`, `writing_evaluated`, `writing_feedback`, `milestone_awarded`, `updated_at` — **UNIQUE `(user_id, lesson_id)`** | Per-lesson progress (never collides across sibling lessons) |
 | `speaking_sessions` | `id (uuid PK)`, `user_id`, `unit_id`, `lesson_id`, `topic_title`, `active_speaking_sec (int)`, `overall_score (int)`, `dimensions_json (jsonb)`, `status`, `started_at`, `completed_at` | Speaking Studio sessions & verified active speech time |
@@ -138,21 +158,23 @@ All Groq API calls run exclusively inside **Next.js Route Handlers (`src/app/api
    - Accepts `multipart/form-data` (`audio` blob + `durationSec`).
    - Calls `groq.audio.transcriptions.create({ file, model: 'whisper-large-v3-turbo', language: 'en', response_format: 'verbose_json' })`.
    - Returns `{ transcript, verifiedDurationSec }` (ignoring empty/silent clips so noise doesn't count as speaking time).
-2. **`POST /api/speaking/turn` (Groq Llama):**
+2. **`POST /api/speaking/turn` (Groq GPT-OSS Coaching LLM):**
    - Inputs (Zod-validated): `sessionId`, `topicTitle`, `stage`, `recentTurns[]`, `studentTranscript`.
-   - Calls `groq.chat.completions.create({ model: 'llama-3.3-70b-versatile', response_format: { type: 'json_object' }, temperature: 0.5 })`.
+   - Calls `openai/gpt-oss-120b` (automatic failover to `openai/gpt-oss-20b` on `429`/`503`/timeout) with structured JSON output.
    - Zod-validated JSON output: `{ coachReply: string, inlineTip: string | null, nextHints: string[], shouldWrapUp: boolean }`.
    - Saves both student & AI turns to `speaking_turns` and increments `speaking_sessions.active_speaking_sec` atomically.
-3. **`POST /api/speaking/feedback` (Groq Llama):**
+3. **`POST /api/speaking/feedback` (Groq GPT-OSS Evaluator):**
    - Reads full session turns from Supabase, generates Zod-validated JSON: `{ overallScore, dimensions[6], coachingCards[2] }` (each card strictly containing `focusArea`, `title`, `originalText`, `mistakeSummary`, `explanation`, `improvedText`).
    - Persists to `speaking_sessions` and `coaching_cards`.
-4. **`POST /api/writing/evaluate` (Groq Llama):**
-   - Evaluates `draftText` against the unit/lesson rubric (`wordCount`, `targetRange`, `tenseConsistency`, `vocabularyUsed`, `encouragingFeedback`) without rewriting the student's work.
+4. **`POST /api/writing/evaluate` & `POST /api/practice/generate-drill` (Groq GPT-OSS):**
+   - Evaluates `draftText` against the unit/lesson rubric (`wordCount`, `targetRange`, `score`, `passed`, `tenseConsistency`, `vocabularyUsed`, `encouragingFeedback`, `revisionSteps`) without rewriting the student's work, and generates extra grammar/writing practice drills with `openai/gpt-oss-120b` → `openai/gpt-oss-20b` failover.
+5. **`POST /api/speech/tts` (Groq Orpheus Neural TTS):**
+   - Synthesizes natural English model & coach speech via `canopylabs/orpheus-v1-english` (`wav` stream), backed by a client-side LRU cache and instant automatic fallback to browser `window.speechSynthesis`.
 
 ### 3.3 Resilience for Pakistani School-Lab Internet
-- Wrap every Groq request in an `AbortController` timeout (`12s` for Whisper, `15s` for Llama) with 1 automatic retry on transient `429`/`5xx` errors.
+- Wrap every Groq request in an `AbortController` timeout (`12s` for Whisper, `15s` for GPT-OSS LLM) with automatic primary→fallback (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`) failover on transient `429`/`5xx`/timeout errors.
 - Keep the recorded `Blob` in client memory until `POST /api/speaking/transcribe` succeeds — if Wi-Fi drops, transition cleanly to the `Error` studio state with a **Reconnect / Retry Upload** button so the student never loses their spoken turn.
-- Enforce per-user rate limits (e.g., max 60 speaking turns/hour) to protect school API budgets.
+- Enforce distributed per-user and per-IP rate limits (`mualim:rl:*` via Upstash Redis with in-memory failover), including `250/15m` for `/api/auth/verify-school` and `150/15m` for `/api/auth/register` to support 40–60 lab workstations behind a single school NAT IP.
 
 ---
 
@@ -172,14 +194,18 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 # Server-Only Secrets (NEVER prefix with NEXT_PUBLIC_)
 SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
-GROQ_API_KEY=gsk_your_groq_api_key
+GROQ_API_KEY=your_groq_api_key
+UPSTASH_REDIS_REST_URL=https://your-upstash-db.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your-upstash-redis-rest-token
 ```
 
 ### 4.3 Git & GitHub Workflow
 - Default branch: `main` (protected; always green).
 - Feature branches: `feat/phase1-shell-dashboard`, `feat/lesson-workspace`, `feat/speaking-studio-groq`, `feat/supabase-schema`.
-- Lightweight GitHub Actions CI (`.github/workflows/ci.yml`) running on every push/PR:
+- GitHub Actions CI (`.github/workflows/ci.yml`) running on every push/PR:
   1. `npm ci`
   2. `npm run typecheck` (`tsc --noEmit`)
   3. `npm run lint`
-  4. `npm run build`
+  4. `npm run test:all`
+  5. `npm run build`
+  6. `npx playwright install --with-deps chromium && npm run test:e2e`

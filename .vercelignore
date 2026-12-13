@@ -1,1 +1,4 @@
 incoming_packs/
+test-results/
+playwright-report/
+e2e/

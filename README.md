@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SpeakUp by Mualim (`mualim-web`)
 
-## Getting Started
+**SpeakUp by Mualim** is a speaking-first, AI-coached English fluency web application engineered for Pakistani school computer labs (shared workstations, budget wired headsets, and variable school Wi-Fi).
 
-First, run the development server:
+## Product Overview
+
+- **Speaking-First Standard:** Every 60-minute school lab session targets **>= 50% active verified speaking time**, supported by interactive listening, contextual Urdu scaffolding, grammar drills, and rubric-guided writing.
+- **Unified Progression:** Four grade-agnostic proficiency stages — **Foundation → Developing → Intermediate → Advanced** — spanning **20 units (`u1`–`u20`)**, **100 distinct 5-step lessons**, and **221 vocabulary items**.
+- **Shared-Lab Ready:** Multi-school code verification (`LHR-094` etc.), Roll-ID or school-email authentication, **Shared Computer Lab Mode** (10-minute idle timeout with 2-minute warning modal and full storage/hardware wipe on sign-out), and shared-NAT rate limits (`250/15m` school lookups, `150/15m` self-registrations).
+
+## Technology Stack
+
+- **Frontend & Server Runtime:** Next.js 16.4 (App Router, Turbopack), React 19.3, TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`), Tailwind CSS v4.
+- **Database & Auth:** Supabase (`ap-south-1` PostgreSQL + Auth + strict Row Level Security on every table + server-only `service_role` RPCs `award_fluency_xp` and `record_daily_streak` in `Asia/Karachi` PKT).
+- **Speech & Coaching AI (Strictly Server-Side via Groq):**
+  - **STT:** `whisper-large-v3-turbo` (`/api/speaking/transcribe`)
+  - **Coaching & Evaluation LLM:** `openai/gpt-oss-120b` with automatic failover to `openai/gpt-oss-20b` (`/api/speaking/turn`, `/api/speaking/feedback`, `/api/writing/evaluate`, `/api/practice/generate-drill`)
+  - **Neural TTS:** `canopylabs/orpheus-v1-english` (`/api/speech/tts`) with client LRU cache and automatic browser `window.speechSynthesis` fallback
+- **Distributed Rate Limiting:** Upstash Redis REST (`mualim:rl:*` key prefix) with automatic `2000ms` timeout failover to an in-memory sliding-window limiter.
+
+## Local Development Setup
+
+1. **Install dependencies (Node.js 22+):**
+   ```bash
+   npm ci
+   ```
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` and supply your project credentials (never commit `.env.local` or prefix server secrets with `NEXT_PUBLIC_`):
+   - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase publishable anon key
+   - `NEXT_PUBLIC_APP_URL` — Canonical app URL (`http://localhost:3000` locally)
+   - `SUPABASE_SERVICE_ROLE_KEY` — Server-only key for `/api/auth/*` and atomic XP/streak RPCs
+   - `GROQ_API_KEY` — Server-only key for Whisper STT, GPT-OSS coaching/evaluation, and Orpheus TTS
+   - `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` — Optional locally; recommended in production for multi-instance rate limiting
+3. **Apply database migrations & seed (in strict order):**
+   Run `supabase/migrations/0001_initial_schema.sql` through `0005_daily_streak_rpc.sql` against your Supabase database, then seed the 20 units, 100 lessons, and partner school `LHR-094`:
+   ```bash
+   npm run db:seed
+   ```
+4. **Start the dev server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000). Without Supabase/Groq env vars configured locally, development mode runs in deterministic `dev_preview` mode (`LHR-094`).
+
+## Verification & Quality Gates
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run typecheck            # TypeScript strict typecheck (tsc --noEmit)
+npm run lint                 # ESLint (next/core-web-vitals + typescript)
+npm test                     # All 10 Node unit, schema, curriculum & contract suites
+npm run curriculum:validate  # Validate all 20 units & 100 lessons (0 forbidden terms)
+npm run build                # Next.js production build
+npm run test:e2e             # Hermetic Playwright Chromium 5-journey school-lab smoke suite
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Authoritative Documentation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Context Transfer & Operational Overview](docs/handoff/CONTEXT_TRANSFER.md)
+- [Software Engineering Specification](docs/handoff/SOFTWARE_ENGINEERING_SPECIFICATION.md)
+- [Design System & Branding Guide](docs/handoff/DESIGN_SYSTEM_AND_BRANDING.md)
+- [UI/UX Design Specification](docs/handoff/UI_UX_DESIGN_SPECIFICATION.md)
+- [Production Deployment Runbook](docs/DEPLOYMENT_RUNBOOK.md)
+- [Architecture & Setup Guide](docs/ARCHITECTURE_AND_SETUP.md)
