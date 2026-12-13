@@ -8,7 +8,12 @@ import {
 } from '@/components/layout/SharedLabGuard';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
-import { subscribeFluencyXpUpdate } from '@/lib/events/student-events';
+import {
+  dispatchUrduSupportUpdate,
+  subscribeFluencyXpUpdate,
+  subscribeUrduSupportUpdate,
+} from '@/lib/events/student-events';
+import { updateUrduSupportAction } from '@/lib/progress/actions';
 import type { StudentShellProfile } from '@/types/domain';
 
 interface AppShellProps {
@@ -16,21 +21,11 @@ interface AppShellProps {
   children: ReactNode;
 }
 
-function isImmersiveRoute(pathname: string): boolean {
-  return (
-    pathname.startsWith('/lessons/') || pathname.startsWith('/speaking-studio')
-  );
-}
-
 export function AppShell({ student, children }: AppShellProps) {
   const pathname = usePathname();
   const sharedLabMode = useSharedLabMode();
 
-  const [collapseOverride, setCollapseOverride] = useState<{
-    pathname: string;
-    collapsed: boolean;
-  } | null>(null);
-  const [mobileOverride, setMobileOverride] = useState<{
+  const [drawerOverride, setDrawerOverride] = useState<{
     pathname: string;
     open: boolean;
   } | null>(null);
@@ -40,6 +35,8 @@ export function AppShell({ student, children }: AppShellProps) {
     baseXp: number;
     value: number;
   } | null>(null);
+  const [urduSupport, setUrduSupport] = useState<boolean>(student.urduSupport);
+  const [urduUpdating, setUrduUpdating] = useState(false);
 
   const displayedFluencyXp =
     xpOverride && xpOverride.baseXp === student.fluencyXp
@@ -65,20 +62,22 @@ export function AppShell({ student, children }: AppShellProps) {
     });
   }, [student.fluencyXp]);
 
+  // Keep global Urdu support pill synchronized across HUD and workspace toggles
+  useEffect(() => {
+    return subscribeUrduSupportUpdate((enabled) => {
+      setUrduSupport(enabled);
+    });
+  }, []);
+
   const sidebarToggleRef = useRef<HTMLButtonElement | null>(null);
   const restoreFocusOnCloseRef = useRef(false);
 
-  const sidebarCollapsed =
-    collapseOverride?.pathname === pathname
-      ? collapseOverride.collapsed
-      : isImmersiveRoute(pathname);
+  const drawerOpen =
+    drawerOverride?.pathname === pathname ? drawerOverride.open : false;
 
-  const mobileSidebarOpen =
-    mobileOverride?.pathname === pathname ? mobileOverride.open : false;
-
-  // Mobile drawer: body scroll lock, focus trap inside #mainSidebar, Escape close & focus restore
+  // Universal slide-over Quick-Map drawer: body scroll lock, focus trap inside #mainSidebar, Escape close & focus restore
   useEffect(() => {
-    if (!mobileSidebarOpen) return;
+    if (!drawerOpen) return;
 
     const toggleButton = sidebarToggleRef.current;
     const previousOverflow = document.body.style.overflow;
@@ -99,7 +98,7 @@ export function AppShell({ student, children }: AppShellProps) {
       if (event.key === 'Escape') {
         event.preventDefault();
         restoreFocusOnCloseRef.current = true;
-        setMobileOverride({ pathname, open: false });
+        setDrawerOverride({ pathname, open: false });
         return;
       }
 
@@ -132,28 +131,40 @@ export function AppShell({ student, children }: AppShellProps) {
         toggleButton?.focus();
       }
     };
-  }, [mobileSidebarOpen, pathname]);
+  }, [drawerOpen, pathname]);
 
   const handleToggleSidebar = useCallback(() => {
-    if (window.innerWidth <= 960) {
-      setMobileOverride({ pathname, open: !mobileSidebarOpen });
-    } else {
-      setCollapseOverride({ pathname, collapsed: !sidebarCollapsed });
-    }
-  }, [mobileSidebarOpen, pathname, sidebarCollapsed]);
+    setDrawerOverride({ pathname, open: !drawerOpen });
+  }, [drawerOpen, pathname]);
 
-  const handleExpandRail = useCallback(() => {
-    setCollapseOverride({ pathname, collapsed: false });
+  const handleCloseDrawer = useCallback(() => {
+    setDrawerOverride({ pathname, open: false });
   }, [pathname]);
 
-  const handleCloseMobileSidebar = useCallback(() => {
-    setMobileOverride({ pathname, open: false });
-  }, [pathname]);
-
-  const handleScrimCloseMobileSidebar = useCallback(() => {
+  const handleScrimCloseDrawer = useCallback(() => {
     restoreFocusOnCloseRef.current = true;
-    setMobileOverride({ pathname, open: false });
+    setDrawerOverride({ pathname, open: false });
   }, [pathname]);
+
+  const handleToggleUrduSupport = useCallback(async () => {
+    if (urduUpdating) return;
+    const next = !urduSupport;
+    setUrduSupport(next);
+    dispatchUrduSupportUpdate(next);
+    setUrduUpdating(true);
+    try {
+      const result = await updateUrduSupportAction({ enabled: next });
+      if (!result.ok) {
+        setUrduSupport(!next);
+        dispatchUrduSupportUpdate(!next);
+      }
+    } catch {
+      setUrduSupport(!next);
+      dispatchUrduSupportUpdate(!next);
+    } finally {
+      setUrduUpdating(false);
+    }
+  }, [urduSupport, urduUpdating]);
 
   const handleCloseLabInfo = useCallback(() => {
     setLabInfoOpen(false);
@@ -163,48 +174,60 @@ export function AppShell({ student, children }: AppShellProps) {
     setSignOutSignal((prev) => prev + 1);
   }, []);
 
+  const isDashboardCanvas = pathname === '/dashboard';
+  const isTeacherRoute = pathname.startsWith('/teacher');
   const fullBleed = pathname.startsWith('/speaking-studio');
 
+  const mainClassName = isDashboardCanvas
+    ? 'page-content page-content-canvas'
+    : fullBleed
+      ? 'workspace-content full-bleed'
+      : isTeacherRoute
+        ? 'workspace-content teacher-daylight-content'
+        : 'workspace-content';
+
   return (
-    <div className="app-shell">
+    <div
+      className={`app-shell ${isDashboardCanvas ? 'is-canvas-route' : ''} ${
+        isTeacherRoute ? 'is-teacher-route' : ''
+      }`.trim()}
+    >
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
       <div
-        className={`mobile-drawer-scrim ${mobileSidebarOpen ? 'open' : ''}`}
-        onClick={handleScrimCloseMobileSidebar}
+        className={`sidebar-backdrop mobile-drawer-scrim ${drawerOpen ? 'open' : ''}`}
+        onClick={handleScrimCloseDrawer}
         aria-hidden="true"
       />
 
       <Sidebar
         pathname={pathname}
-        collapsed={sidebarCollapsed}
-        mobileOpen={mobileSidebarOpen}
+        collapsed={false}
+        mobileOpen={drawerOpen}
         student={student}
-        onNavigate={handleCloseMobileSidebar}
-        onExpandRail={handleExpandRail}
+        onNavigate={handleCloseDrawer}
+        onClose={handleScrimCloseDrawer}
       />
 
-      <div className="main-col">
+      <div className="main-col main-wrapper">
         <Topbar
           pathname={pathname}
-          sidebarCollapsed={sidebarCollapsed}
-          mobileSidebarOpen={mobileSidebarOpen}
+          drawerOpen={drawerOpen}
           sidebarToggleRef={sidebarToggleRef}
           onToggleSidebar={handleToggleSidebar}
           student={student}
           fluencyXp={displayedFluencyXp}
+          urduSupport={urduSupport}
+          urduUpdating={urduUpdating}
+          onToggleUrduSupport={() => void handleToggleUrduSupport()}
           sharedLabMode={sharedLabMode}
           onOpenLabInfo={() => setLabInfoOpen(true)}
           onSignOut={handleSignOut}
         />
 
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className={`workspace-content ${fullBleed ? 'full-bleed' : ''}`}
-        >
+        <main id="main-content" tabIndex={-1} className={mainClassName}>
           {children}
         </main>
       </div>

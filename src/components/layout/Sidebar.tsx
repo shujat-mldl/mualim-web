@@ -12,6 +12,7 @@ import {
   PanelLeftOpen,
   PenLine,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import type { StudentShellProfile } from '@/types/domain';
@@ -22,6 +23,7 @@ interface SidebarProps {
   mobileOpen: boolean;
   student: StudentShellProfile;
   onNavigate?: () => void;
+  onClose?: () => void;
   onExpandRail?: () => void;
 }
 
@@ -45,6 +47,7 @@ export function Sidebar({
   mobileOpen,
   student,
   onNavigate,
+  onClose,
   onExpandRail,
 }: SidebarProps) {
   const isStaff =
@@ -160,11 +163,23 @@ export function Sidebar({
         >
           <BrandLogo
             variant={showCompactMark ? 'mark' : 'lockup'}
-            size={showCompactMark ? 28 : 34}
+            size={showCompactMark ? 28 : 30}
             surface="on-dark"
             priority
           />
         </Link>
+
+        {!showCompactMark ? (
+          <button
+            type="button"
+            className="sidebar-close-btn"
+            onClick={onClose ?? onNavigate}
+            aria-label="Close quick-jump drawer"
+            title="Close navigation drawer"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        ) : null}
       </div>
 
       <nav className="sidebar-nav">

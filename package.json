@@ -25,8 +25,9 @@
     "test:teacher": "node --test tests/teacher-analytics.test.ts",
     "test:placement": "node --test tests/placement.test.ts",
     "test:ux-a11y": "node --test tests/ux-accessibility.test.ts",
+    "test:constellation": "node --test tests/constellation.test.ts",
     "test": "npm run test:all",
-    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register && npm run test:teacher && npm run test:placement && npm run test:ux-a11y",
+    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register && npm run test:teacher && npm run test:placement && npm run test:ux-a11y && npm run test:constellation",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },

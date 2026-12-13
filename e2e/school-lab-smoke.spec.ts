@@ -122,35 +122,56 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.getByRole('heading', { name: 'Today’s Speaking Goal' })
     ).toBeVisible();
     await expect(page.getByText(/Foundation/i).first()).toBeVisible();
+    await expect(page.locator('.constellation-dock')).toBeVisible();
+    await expect(page.getByLabel('Explore unit constellation')).toBeVisible();
   });
 
-  test('2. Responsive shell: expanded Midnight Navy sidebar, auto-collapsed 64px rail & mobile drawer (<= 960px)', async ({
+  test('2. Floating SpeakUp HUD, Spatial Spider-Web Constellation & Universal Slide-Over Quick-Map Drawer', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/dashboard');
 
     const sidebar = page.locator('#mainSidebar');
-    await expect(sidebar).toBeVisible();
-    await expect(sidebar).not.toHaveClass(/\bcollapsed\b/);
-    await expect(
-      sidebar.locator(
-        '.brand-surface-pill img[src="/brand/speakup-by-mualim-lockup.png"]'
-      )
-    ).toBeVisible();
+    await expect(sidebar).not.toHaveClass(/\bmobile-open\b/);
 
-    // Navigate to lesson workspace where desktop sidebar auto-collapses to 64px icon rail
-    await page.goto('/lessons/u1-l1');
-    await expect(sidebar).toHaveClass(/\bcollapsed\b/);
-    await expect(
-      sidebar.locator('.brand-surface-mark img[src="/brand/speakup-mark.png"]')
-    ).toBeVisible();
+    const stage = page.locator('.constellation-stage');
+    const dock = page.locator('.constellation-dock');
+    await expect(stage).toBeVisible();
+    await expect(dock).toBeVisible();
 
-    // Switch to mobile viewport (<= 960px) while on collapsed lesson route and open drawer
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page
-      .getByRole('button', { name: /Expand sidebar|Collapse sidebar/ })
-      .click();
+    // Focus the active Unit Classroom branch hub, then switch to Unit 1 via the Unit Switcher and step into Lesson 1
+    const unitHubNode = page.locator('button[data-node-id="unit-hub"]');
+    await unitHubNode.click();
+    await expect(unitHubNode).toHaveAttribute('aria-pressed', 'true');
+    await expect(dock).toContainText(/Unit \d+:/);
+
+    await page.getByLabel('Explore unit constellation').selectOption('u1');
+    await expect(dock).toContainText(/Unit 1:/);
+
+    const lessonNode = page.locator('button[data-node-id="lesson-u1-l1"]');
+    await lessonNode.click();
+    await expect(lessonNode).toHaveAttribute('aria-pressed', 'true');
+    await expect(dock).toContainText(/Lesson 1/);
+
+    const dockCta = dock.locator('a[href="/lessons/u1-l1"]');
+    await expect(dockCta).toBeVisible();
+    await dockCta.click();
+    await page.waitForURL('**/lessons/u1-l1');
+
+    // Floating HUD shows 1-click Constellation return pill on inner student routes
+    const backToConstellation = page.getByRole('link', {
+      name: 'Constellation',
+      exact: true,
+    });
+    await expect(backToConstellation).toBeVisible();
+    await expect(backToConstellation).toHaveAttribute('href', '/dashboard');
+
+    // Universal Slide-Over Quick-Map Drawer on desktop (1280x800) + Escape close
+    const drawerToggle = page.getByRole('button', {
+      name: /Expand sidebar|Collapse sidebar/,
+    });
+    await drawerToggle.click();
 
     await expect(sidebar).toHaveClass(/\bmobile-open\b/);
     await expect(
@@ -164,6 +185,29 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(
       sidebar.locator('.nav-label', { hasText: 'Speaking' }).first()
     ).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(sidebar).not.toHaveClass(/\bmobile-open\b/);
+
+    // Switch to mobile viewport (390x844) and verify slide-over Quick-Map Drawer
+    await page.setViewportSize({ width: 390, height: 844 });
+    await drawerToggle.click();
+
+    await expect(sidebar).toHaveClass(/\bmobile-open\b/);
+    await expect(
+      sidebar.locator(
+        '.brand-surface-pill img[src="/brand/speakup-by-mualim-lockup.png"]'
+      )
+    ).toBeVisible();
+    await expect(
+      sidebar.locator('.nav-label', { hasText: 'Learning Path' })
+    ).toBeVisible();
+    await expect(
+      sidebar.locator('.nav-label', { hasText: 'Speaking' }).first()
+    ).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(sidebar).not.toHaveClass(/\bmobile-open\b/);
   });
 
   test('3. 5-step lesson mastery gates & live Topbar XP sync (/lessons/u4-l3)', async ({

@@ -2,6 +2,7 @@ import { cache } from 'react';
 import {
   deriveStudentStage,
   deriveUnitStatuses,
+  getLessonStatus,
   getOverallPathProgressPct,
   getUnitProgressPct,
   normalizeCompletedSteps,
@@ -31,6 +32,10 @@ import {
   getInitials,
   toDisplayStage,
   type CompetencyMetric,
+  type ConstellationDashboardViewModel,
+  type ConstellationLessonSnap,
+  type ConstellationUnitSnapshot,
+  type ConstellationVocabSnap,
   type CurriculumUnitMetadata,
   type DashboardViewModel,
   type LessonProgressRecord,
@@ -469,6 +474,128 @@ export async function loadDashboardViewModel(): Promise<DashboardViewModel> {
     competencies: ctx.competencies,
     weeklySpeaking: ctx.weeklySpeaking,
     showPlacementInvite: ctx.showPlacementInvite,
+  };
+}
+
+export async function loadConstellationDashboardViewModel(
+  requestedUnitId?: string
+): Promise<ConstellationDashboardViewModel> {
+  const ctx = await loadAggregatedStudentContext();
+  const recommendedLesson = pickRecommendedLesson(
+    ctx.units,
+    ctx.progressByLessonId,
+    ctx.unitStatuses
+  );
+  const stages = buildDynamicStages(ctx.units, ctx.unitStatuses);
+  const assignments = buildDynamicAssignments(ctx.activeUnit);
+
+  const vocabProgressLookup = new Map<string, VocabProgressItem>();
+  for (const item of ctx.vocabProgress) {
+    vocabProgressLookup.set(
+      `${item.unitId}::${item.word.toLowerCase()}`,
+      item
+    );
+  }
+
+  const sortedUnits = [...ctx.units].sort(
+    (a, b) => a.orderIndex - b.orderIndex
+  );
+
+  const unitSnapshots: ConstellationUnitSnapshot[] = sortedUnits.map((unit) => {
+    const sortedLessons = [...unit.lessons].sort(
+      (a, b) => a.orderIndex - b.orderIndex
+    );
+
+    const lessons: ConstellationLessonSnap[] = sortedLessons.map((lesson) => {
+      const completedSteps = normalizeCompletedSteps(
+        ctx.progressByLessonId[lesson.id]?.completedSteps ?? []
+      );
+      return {
+        id: lesson.id,
+        unitId: lesson.unitId,
+        orderIndex: lesson.orderIndex,
+        title: lesson.title,
+        lessonType: lesson.lessonType,
+        totalMin: lesson.totalMin,
+        speakingMin: lesson.speakingMin,
+        completedStepsCount: completedSteps.length,
+        status: getLessonStatus(lesson, completedSteps),
+      };
+    });
+
+    const lessonsCompleted = lessons.filter(
+      (l) => l.status === 'completed'
+    ).length;
+
+    const vocab: ConstellationVocabSnap[] = unit.vocab.map((entry) => {
+      const record = vocabProgressLookup.get(
+        `${unit.id}::${entry.word.toLowerCase()}`
+      );
+      const pronunciationVerified = Boolean(record?.pronunciationVerified);
+      const practiced = Boolean(record?.practiced || pronunciationVerified);
+      return {
+        word: entry.word,
+        ipa: entry.ipa,
+        urdu: entry.urdu,
+        ex: entry.ex,
+        practiced,
+        pronunciationVerified,
+      };
+    });
+
+    const practicedVocabCount = vocab.filter((v) => v.practiced).length;
+
+    return {
+      unit: {
+        id: unit.id,
+        orderIndex: unit.orderIndex,
+        stage: unit.stage,
+        title: unit.title,
+        summary: unit.summary,
+        focusSkills: unit.focusSkills,
+        speakingTargetMin: unit.speakingTargetMin,
+        status: ctx.unitStatuses[unit.id] ?? 'locked',
+        progressPct: getUnitProgressPct(unit, ctx.progressByLessonId),
+        lessonsCompleted,
+        totalLessons: lessons.length,
+        practicedVocabCount,
+        totalVocabCount: vocab.length,
+      },
+      lessons,
+      vocab,
+    };
+  });
+
+  const requestedExists =
+    typeof requestedUnitId === 'string' &&
+    unitSnapshots.some((snap) => snap.unit.id === requestedUnitId);
+
+  const selectedUnitId = requestedExists
+    ? requestedUnitId
+    : unitSnapshots.some((snap) => snap.unit.id === ctx.student.activeUnitId)
+      ? ctx.student.activeUnitId
+      : (unitSnapshots[0]?.unit.id ?? 'u1');
+
+  const overallProgressPct = getOverallPathProgressPct(
+    ctx.units,
+    ctx.progressByLessonId
+  );
+
+  return {
+    student: ctx.student,
+    recommendedLesson,
+    stages,
+    assignments,
+    retriesSummary: ctx.retriesSummary,
+    pendingRetriesCount: ctx.pendingRetriesCount,
+    latestFeedbackSessionId: ctx.latestFeedbackSessionId,
+    warmUpTopics: DEFAULT_WARM_UP_TOPICS,
+    competencies: ctx.competencies,
+    weeklySpeaking: ctx.weeklySpeaking,
+    showPlacementInvite: ctx.showPlacementInvite,
+    selectedUnitId,
+    unitSnapshots,
+    overallProgressPct,
   };
 }
 
