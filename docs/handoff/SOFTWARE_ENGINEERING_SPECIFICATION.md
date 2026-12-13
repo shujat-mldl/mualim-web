@@ -4,9 +4,9 @@
 **Audience:** Principal Engineers & Carbon 4 Development Environment  
 **Official Product Name:** SpeakUp by Mualim *(repo slug: `mualim-web`)*  
 **Primary Repository:** `https://github.com/shujat-mldl/mualim-web`  
-**Status Date:** December 2026  
+**Status Date:** December 2026 *(Synced to `origin/main` commit `53a3edd`)*  
 
-> **Verification Scope:** Architecture, schema (`0001`–`0003`), API routes (Milestone 4 set), TypeScript types, rate limiter, Groq client, and tests are directly verified from `mualim-web-review.zip`. The 20-unit / 100-lesson curriculum is directly verified from `curriculum-review.zip`. Post-Milestone 4 additions (`0004`–`0005`, `POST /api/speech/tts`, `POST /api/practice/generate-drill`, `POST /api/auth/register`, `mastery-rules.ts`, `student-identifier.ts`, `gpt-oss-120b` failover) are verified from CLI build/test logs. Late-session prompts (`vercel.json` `bom1`, `React.cache()`, NAT rate-limit bump) are marked **Proposed / Unverified on live `main`**.
+> **Verification Scope:** Architecture, schema (`0001`–`0007`), all API route handlers (including `/api/placement/evaluate` and `/api/placement/skip`), teacher analytics (`src/lib/teacher/*`), placement evaluator (`src/lib/placement/evaluator.ts`), TypeScript types, distributed rate limiter, Groq client failover, 20-unit / 100-lesson curriculum, 12 Node unit test suites (`111/111`), and 7 Playwright Chromium E2E journeys are directly verified on live `main` at commit `53a3edd`.
 
 ---
 
@@ -27,7 +27,7 @@ Verified directly from `package.json`, `tsconfig.json`, and `next.config.ts`:
 | **Rate Limiting** | Upstash Redis REST (`fetch` pipeline) + In-Memory Sliding Window Failover | Custom (`src/lib/rate-limit.ts`) |
 | **Linting & Formatting** | ESLint + `eslint-config-next` + Prettier | `eslint@^9`, `eslint-config-next@16.4.6`, `prettier@^3.10.1` |
 | **Hosting** | Vercel (Hobby / Serverless Node.js Runtime) | Production live under `shujat-mldl/mualim-web` |
-| **Unit Testing** | Node native test runner (`node --test` + `tsx`) | `tests/domain.test.ts`, `tests/speaking.test.ts`, `tests/hardening.test.ts` (+ post-M4 suites, 82 tests passing as of `4aea0a8`) |
+| **Unit & E2E Testing** | Node native test runner (`node --test`) + Playwright Chromium (`@playwright/test@^1.66.0`) | 12 unit/contract suites (**111 tests passing**, incl. `teacher-analytics.test.ts` & `placement.test.ts`) + **7 Playwright E2E journeys** (`e2e/school-lab-smoke.spec.ts`) |
 
 ---
 
@@ -40,63 +40,72 @@ mualim-web/
 │   ├── schema.ts                       # Strict Zod validation for rich LessonContent & Unit schemas
 │   ├── load-units.ts                   # Loader/validator for u1.json–u20.json
 │   └── units/u1.json ... u20.json      # 20 unit JSON files (5 lessons & 11–12 vocab each)
-├── docs/                               # Architecture, runbook, milestone prompts, reference HTML
-├── public/                             # Static assets (ADD: public/brand/speakup-by-mualim-logo.*)
-├── scripts/                            # CLI tooling (Milestones 6B–9B: generate-curriculum, compile-seed, push-seed-supabase)
+├── docs/                               # Architecture, runbook, handoff specs (4 docs)
+├── e2e/
+│   └── school-lab-smoke.spec.ts        # 7-journey hermetic Playwright Chromium smoke suite
+├── public/brand/                       # Official SpeakUp by Mualim lockup, mark & master logo
+├── scripts/                            # CLI tooling (generate-curriculum, compile-seed, push-seed-supabase)
 ├── src/
 │   ├── proxy.ts                        # Next.js 16 middleware proxy -> Supabase session refresh & fail-closed auth
 │   ├── app/
 │   │   ├── layout.tsx                  # Root layout, Google Fonts (4 families), Metadata, ToastProvider
 │   │   ├── globals.css                 # Production CSS tokens, Tailwind @theme, component & responsive rules
-│   │   ├── page.tsx                    # Root redirect -> /dashboard or /login
+│   │   ├── page.tsx                    # Role-aware root redirect -> /teacher, /dashboard, or /login
 │   │   ├── error.tsx / not-found.tsx   # Global error boundary & 404 screen
 │   │   ├── (auth)/login/page.tsx       # School-code verification, Sign In | Create Account, Shared Lab Mode
 │   │   ├── (student)/
-│   │   │   ├── layout.tsx              # Authenticated student shell loader -> <AppShell>
+│   │   │   ├── layout.tsx              # Authenticated shell loader -> <AppShell> (adapts chrome for teacher role)
+│   │   │   ├── loading.tsx             # Streaming workspace skeleton
 │   │   │   ├── error.tsx               # Student workspace error boundary
-│   │   │   ├── dashboard/page.tsx      # Daily goal ring, hero lesson, chart, retries, competencies
-│   │   │   ├── learning-path/page.tsx  # 4-stage 20-unit learning path explorer
+│   │   │   ├── dashboard/page.tsx      # PlacementInviteBanner, daily goal ring, hero lesson, chart, retries, competencies
+│   │   │   ├── learning-path/page.tsx  # 4-stage 20-unit learning path explorer (placedStage-aware)
 │   │   │   ├── units/[unitId]/page.tsx # Unit overview, objectives, vocab preview, 5-lesson list
 │   │   │   ├── lessons/[lessonId]/page.tsx # 5-step lesson workspace
 │   │   │   ├── speaking-studio/page.tsx    # Full-bleed AI voice conversation studio
 │   │   │   ├── feedback/[sessionId]/page.tsx # 6-dimension rubric + 4-step Coaching Retry cards
 │   │   │   ├── practice/writing-grammar/page.tsx # Standalone Writing & AI Grammar Drill lab
 │   │   │   ├── practice/vocabulary/page.tsx      # Standalone Vocabulary + Mic Pronunciation lab
-│   │   │   └── progress/page.tsx       # XP, PKT streak, speaking time, per-unit progress
+│   │   │   ├── progress/page.tsx       # XP, PKT streak, speaking time, per-unit progress
+│   │   │   ├── placement/page.tsx      # Adaptive 3-Minute Spoken Placement Diagnostic
+│   │   │   └── teacher/page.tsx        # School-scoped Teacher & Lab Coordinator Analytics Portal
 │   │   └── api/
 │   │       ├── health/route.ts         # GET boolean readiness probe (200 / 503)
-│   │       ├── auth/verify-school/route.ts # POST pre-auth school code lookup (service_role)
-│   │       ├── auth/register/route.ts  # POST school-gated self-signup [Verified CLI commit 4aea0a8]
+│   │       ├── auth/verify-school/route.ts # POST pre-auth school code lookup (250/15m per IP)
+│   │       ├── auth/register/route.ts  # POST school-gated self-signup (150/15m per IP)
+│   │       ├── placement/evaluate/route.ts # POST hybrid LLM + speech-floor evaluator + complete_spoken_placement RPC
+│   │       ├── placement/skip/route.ts # POST skip placement straight to Foundation Unit 1 (0 bonus XP)
 │   │       ├── speaking/session/route.ts   # POST create speaking session + opening AI turn
 │   │       ├── speaking/transcribe/route.ts # POST audio -> Groq Whisper transcript + verified sec
 │   │       ├── speaking/turn/route.ts      # POST student turn -> Groq LLM coach reply + XP RPC
 │   │       ├── speaking/feedback/route.ts  # POST finalize session -> 6-dim rubric + coaching cards
 │   │       ├── speaking/retry/route.ts     # POST coaching retry -> mark retried + bonus XP RPC
-│   │       ├── speech/tts/route.ts     # POST neural TTS via Groq Orpheus [Verified CLI commit 02bf55a]
+│   │       ├── speech/tts/route.ts     # POST neural TTS via Groq Orpheus
 │   │       ├── writing/evaluate/route.ts   # POST AI writing feedback + persist submission
-│   │       └── practice/generate-drill/route.ts # POST AI grammar drill [Verified CLI commit 436cbcb]
+│   │       └── practice/generate-drill/route.ts # POST AI grammar/writing drill
 │   ├── components/
 │   │   ├── layout/                     # AppShell, Sidebar, Topbar, SharedLabGuard
-│   │   ├── ui/                         # BrandLogo, Modal, Toast, UrduGloss, MilestonePlaceholder
-│   │   └── features/                   # dashboard/, learning-path/, lesson/, speaking/, practice/, progress/
+│   │   ├── ui/                         # BrandLogo, Modal, Toast, UrduGloss
+│   │   └── features/                   # dashboard/, learning-path/, lesson/, placement/, speaking/, practice/, progress/, teacher/
 │   ├── lib/
 │   │   ├── audio/                      # recorder.ts (MediaRecorder + cleanup), speaker-test.ts
-│   │   ├── auth/                       # student-identifier.ts [Verified CLI commit 4aea0a8]
-│   │   ├── curriculum/                 # queries.ts, progress-logic.ts, fallback-data.ts, mastery-rules.ts [M8A]
-│   │   ├── dashboard/                  # loader.ts
+│   │   ├── auth/                       # student-identifier.ts
+│   │   ├── curriculum/                 # queries.ts, progress-logic.ts (placedStage unlock bridge), fallback-data.ts, mastery-rules.ts
+│   │   ├── dashboard/                  # loader.ts, metrics.ts (buildDynamicStages, PKT weekly speaking, competencies)
 │   │   ├── events/                     # student-events.ts (CustomEvent bus for XP & signout)
 │   │   ├── groq/                       # client.ts, prompts.ts, schemas.ts
-│   │   ├── progress/                   # actions.ts (Server Actions), queries.ts
+│   │   ├── placement/                  # evaluator.ts (3 graduated prompts, 60/40 hybrid evaluator & speech floors)
+│   │   ├── progress/                   # actions.ts (Server Actions), queries.ts, streak.ts
 │   │   ├── speaking/                   # api-auth.ts, helpers.ts, loader.ts
 │   │   ├── speech/                     # tts.ts (Orpheus client LRU cache + Web Speech fallback)
 │   │   ├── supabase/                   # client.ts, server.ts, middleware.ts
+│   │   ├── teacher/                    # analytics.ts (KPIs, focus areas, CWE-1236 CSV), loader.ts (RLS-scoped)
 │   │   ├── health.ts                   # Pure boolean health evaluator
 │   │   └── rate-limit.ts               # Upstash Redis REST pipeline + in-memory sliding-window failover
-│   └── types/                          # database.ts (Supabase row types), domain.ts (UI/domain models)
+│   └── types/                          # database.ts (Supabase row & RPC types), domain.ts (UI/domain models)
 ├── supabase/
-│   ├── migrations/                     # 0001_initial_schema.sql .. 0005_daily_streak_rpc.sql
+│   ├── migrations/                     # 0001_initial_schema.sql .. 0007_spoken_placement_diagnostic.sql
 │   └── seed.sql                        # Compiled SQL seed for schools, units, lessons
-└── tests/                              # domain.test.ts, speaking.test.ts, hardening.test.ts (+ M5–M9B suites)
+└── tests/                              # 12 Node test suites (111 tests, incl. teacher-analytics.test.ts & placement.test.ts)
 ```
 
 ---
@@ -233,9 +242,12 @@ classDiagram
     class Profile {
         +uuid id
         +uuid school_id
+        +string role
         +string full_name
         +string cohort_label
         +string current_stage
+        +string placed_stage
+        +timestamptz placement_completed_at
         +int fluency_xp
         +int streak_days
         +date last_active_date_pkt
@@ -330,7 +342,9 @@ erDiagram
 | `0002_rls_policies.sql` | Enables RLS on all 10 tables; scopes `schools` to member students, `units`/`lessons` to authenticated read-only, and all progress/speaking/writing/vocab tables strictly to `auth.uid() = user_id` (and parent session ownership for turns & coaching cards). | Directly verified in repo zip |
 | `0003_triggers_rpcs_indexes.sql` | `handle_new_user()` profile auto-provision trigger on `auth.users`; server-only `award_fluency_xp(p_user_id, p_amount, p_reason)` (`REVOKE` from `PUBLIC, anon, authenticated`, `GRANT` to `service_role`); `protect_profile_sensitive_columns()` trigger blocking direct client tampering on `fluency_xp`, `streak_days`, `school_id`, `current_stage`; 4 high-scale partial/composite indexes. | Directly verified in repo zip |
 | `0004_role_grants.sql` | Explicit schema/table/sequence grants for `service_role` and `authenticated` roles for clean deployments. | Verified via CLI logs |
-| `0005_daily_streak_rpc.sql` | Adds `last_active_date_pkt date` to `profiles` and server-only `record_daily_streak(p_user_id uuid)` computing consecutive active days strictly in `Asia/Karachi` (PKT, UTC+5). | Verified via CLI logs (commit `02bf55a`) |
+| `0005_daily_streak_rpc.sql` | Adds `last_active_date_pkt date` to `profiles` and server-only `record_daily_streak(p_user_id uuid)` computing consecutive active days strictly in `Asia/Karachi` (PKT, UTC+5). | Verified on `main` (`02bf55a`) |
+| `0006_teacher_role_and_school_analytics.sql` | Adds `profiles.role` (`'student'\|'teacher'\|'coordinator'`), composite index `idx_profiles_school_role_cohort`, guards `role` inside `protect_profile_sensitive_columns()`, creates non-recursive `SECURITY DEFINER` `get_my_teacher_school_id()` helper, and adds same-school `FOR SELECT` RLS policies on 6 analytics tables (intentionally excluding `speaking_turns`). | Verified on `main` (`479dd26`) |
+| `0007_spoken_placement_diagnostic.sql` | Adds `profiles.placed_stage` (`'foundation'\|'developing'\|'intermediate'`) and `profiles.placement_completed_at`, guards all 8 sensitive profile columns in `protect_profile_sensitive_columns()`, and creates server-only idempotent monotonic `complete_spoken_placement(p_user_id, p_recommended_stage, p_xp_bonus)` RPC (`service_role` only). | Verified on `main` (`53a3edd`) |
 
 ---
 
@@ -342,7 +356,9 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 | :--- | :--- | :--- | :--- | :--- |
 | `/api/health` | `GET` | Public | None | Returns boolean readiness (`supabaseConfigured`, `serviceRoleConfigured`, `groqConfigured`, `distributedRateLimitConfigured`). `200` OK or `503` degraded in prod. |
 | `/api/auth/verify-school` | `POST` | Public | `250 / 15 min` per IP (`MAX_SCHOOL_LOOKUPS_PER_WINDOW`, verified in `b6e09a0`) | Resolves `schoolCode` via `service_role`. Returns `{ id, code, name, sharedLabTimeoutSec }`. `200`, `400`, `404`, `429`, `503`. |
-| `/api/auth/register` | `POST` | Public (School-Gated) | `150 / 15 min` per IP (`MAX_REGISTRATIONS_PER_WINDOW`, verified in `b6e09a0`) | Self-registers student under verified school code using `email_confirm: true` and normalized Roll ID / email. *[Verified CLI commit `4aea0a8`]* |
+| `/api/auth/register` | `POST` | Public (School-Gated) | `150 / 15 min` per IP (`MAX_REGISTRATIONS_PER_WINDOW`, verified in `b6e09a0`) | Self-registers student under verified school code using `email_confirm: true` and normalized Roll ID / email. |
+| `/api/placement/evaluate` | `POST` | Authenticated | `10 / hour` per user | Evaluates 1–3 spoken placement transcripts via optional Groq LLM (`withGroqLlmFailover`) blended 60/40 with hard deterministic speech-output floors (`computePlacementRecommendation`), persists via `service_role` RPC `complete_spoken_placement(userId, stage, 30)` + `record_daily_streak`, returns unlocked unit (`u1`/`u2`/`u4`) & skill bars. `200`, `400`, `401`, `429`, `500`, `503`. |
+| `/api/placement/skip` | `POST` | Authenticated | `20 / hour` per user | Skips placement straight to `'foundation'` (`u1`) with `0` bonus XP via `complete_spoken_placement(userId, 'foundation', 0)`. `200`, `401`, `429`, `500`, `503`. |
 | `/api/speaking/session` | `POST` | Authenticated | `30 / hour` per user | Creates `speaking_sessions` row (`status: 'in_progress'`) + turn `0` AI opening prompt + `initialHints`. Returns `201`. |
 | `/api/speaking/transcribe` | `POST` | Authenticated | `60 / hour` per user | Accepts `multipart/form-data` (`audio`), validates MIME/size, runs Groq `whisper-large-v3-turbo`, filters silence via `no_speech_prob`. Returns `{ transcript, verifiedDurationSec }`. `200`, `400`, `429`, `502`, `503`. |
 | `/api/speaking/turn` | `POST` | Authenticated | `60 / hour` per user | Validates session ownership (`in_progress`), calls Groq LLM (`gpt-oss-120b` → `20b`), inserts student + AI turns, increments `active_speaking_sec`, calls `award_fluency_xp` & `record_daily_streak`. Returns `{ coachReply, inlineTip, nextHints, shouldWrapUp, activeSpeakingSec, xpAwarded, newTotalXp }`. `200`, `400`, `404`, `409`, `429`, `503`. |
@@ -350,7 +366,9 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 | `/api/speaking/retry` | `POST` | Authenticated | `60 / hour` per user | Marks a `coaching_cards` row `retried = true`, awards bonus Fluency XP via server RPC, returns `{ cardId, retried, xpAwarded, allRetriesMastered, newTotalXp }`. `200`, `400`, `404`, `429`. |
 | `/api/speech/tts` | `POST` | Authenticated | Per-user RL | Synthesizes natural English speech via Groq `canopylabs/orpheus-v1-english` (`audio/wav`); client caches up to 40 blobs in LRU map with automatic Web Speech fallback. *[Verified CLI commit `02bf55a`]* |
 | `/api/writing/evaluate` | `POST` | Authenticated | `20 / 15 min` per user | Evaluates student writing draft (`sourceType: 'lesson' \| 'extra_hub'`), returns `{ wordCount, targetRange, tenseConsistency, vocabularyUsed, encouragingFeedback }`, persists to `writing_submissions`. `200`, `400`, `401`, `429`, `503`. |
-| `/api/practice/generate-drill` | `POST` | Authenticated | Per-user RL | Generates fresh unit-aligned grammar practice items on demand in the Extra Writing & Grammar Lab. *[Verified CLI commit `436cbcb`]* |
+| `/api/practice/generate-drill` | `POST` | Authenticated | Per-user RL | Generates fresh unit-aligned grammar/writing practice items on demand in the Extra Writing & Grammar Lab. |
+
+> **Teacher Cohort CSV Export Note:** Cohort CSV export on `/teacher` is generated client-side from the already-filtered school-scoped roster via `buildTeacherCohortCsv()` in `src/lib/teacher/analytics.ts` (RFC-4180 quoting + OWASP CWE-1236 formula-injection neutralization for leading `=`, `+`, `-`, `@`, `\t`, `\r`) — avoiding any extra server endpoint or raw transcript exposure.
 
 ---
 
@@ -386,8 +404,8 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 | Control | Implementation | Audit Status |
 | :--- | :--- | :--- |
 | **HTTP Security Headers** | `next.config.ts`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=()`, prod-only HSTS (`max-age=63072000; includeSubDomains; preload`). | **Verified Strong** |
-| **Row Level Security** | Enabled on all 10 tables; child tables (`speaking_turns`, `coaching_cards`) verify parent `speaking_sessions.user_id = auth.uid()`. | **Verified Strong** |
-| **Anti-Tamper XP/Streak** | `award_fluency_xp` & `record_daily_streak` revoked from `authenticated`/`anon`; `protect_profile_sensitive_columns()` blocks direct column writes. | **Verified Strong** |
+| **Row Level Security** | Enabled on all 10 tables; child tables (`speaking_turns`, `coaching_cards`) verify parent `speaking_sessions.user_id = auth.uid()`; same-school teacher/coordinator `FOR SELECT` policies use non-recursive `get_my_teacher_school_id()` with **zero** policy on `speaking_turns`. | **Verified Strong** |
+| **Anti-Tamper Profile RPCs** | `award_fluency_xp`, `record_daily_streak`, and `complete_spoken_placement` revoked from `PUBLIC, anon, authenticated` (`service_role` only); `protect_profile_sensitive_columns()` blocks direct client writes to all 8 sensitive columns (`fluency_xp`, `streak_days`, `last_active_date_pkt`, `school_id`, `current_stage`, `role`, `placed_stage`, `placement_completed_at`). | **Verified Strong** |
 | **Audio Privacy** | Raw student audio blobs are never stored in Supabase Storage or disk; transcribed in-flight via Groq Whisper and revoked in browser memory on unmount/signout. | **Verified Strong** |
 | **Shared-Lab NAT Rate Limits** | `250 / 15 min` on `/api/auth/verify-school` and `150 / 15 min` on `/api/auth/register`, paired with client `shouldSkipBlurSchoolVerify` and single-flight `inFlightVerifyRef` deduplication (`b6e09a0`). | **Verified Strong** |
 | **Upstash Redis Provisioning** | In-memory fallback resets per Vercel serverless cold start. | **Verify Env Vars in Vercel** |
@@ -396,12 +414,17 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 
 ## K. Testing & QA
 
-- **Verified Test Suites:**
-  - `tests/domain.test.ts` — Proficiency stage logic, speaking ratio math, unit/lesson progression rules.
-  - `tests/speaking.test.ts` — Audio upload validation, Whisper verified speech seconds calculation, Zod schema guards.
-  - `tests/hardening.test.ts` — Health check evaluation, rate limiter window/failover, Groq error redaction.
-  - Post-M4 suites (verified via CLI logs, **82/82 tests passing** at commit `4aea0a8`): `mastery-rules.ts` evaluators, `matchSpokenVocabularyWord`, `normalizeStudentLoginEmail`, and curriculum quality audit (0 forbidden terms, balanced MCQ distribution).
-- **Commands:** `npm test`, `npm run lint`, `npm run build`, `npm run db:seed`.
+- **Verified Unit & Contract Test Suites (12 Suites, 111 Passing Tests via `npm test`):**
+  - `tests/domain.test.ts` (13) — Proficiency stage logic, speaking ratio math, unit/lesson progression rules, zero-start dashboard metrics, PKT weekly speaking.
+  - `tests/speaking.test.ts` (12) — Audio upload validation, Whisper verified speech seconds calculation, Zod schema guards.
+  - `tests/hardening.test.ts` (6) — Health check evaluation, rate limiter window/failover, Groq error redaction.
+  - `tests/milestone5.test.ts` (9) through `tests/milestone9a.test.ts` (7) — Mastery rules, spoken vocab matching, Orpheus TTS, curriculum quality audit (0 forbidden terms, balanced MCQs), zero-start dashboard honesty.
+  - `tests/auth-register.test.ts` (16) — Roll-ID normalization, school-code gating, NAT rate-limit constants, single-flight lookup deduplication.
+  - `tests/teacher-analytics.test.ts` (10) — Cohort KPIs, 7-day PKT at-risk detection, top focus areas, OWASP CWE-1236 formula-safe CSV export, migration `0006` RLS & zero-`speaking_turns` contracts.
+  - `tests/placement.test.ts` (12) — `placedStage` unlock bridge (`deriveUnitStatuses` & `buildDynamicStages`), anti-overplacement speech-floor caps, `dev_preview` state, migration `0007` & Cobalt-only contracts.
+- **Verified Playwright E2E Suite (`npm run test:e2e`, 7 Journeys Passing):**
+  - `e2e/school-lab-smoke.spec.ts` — (1) Brand assets, lookup dedupe & Roll-ID signup; (2) Midnight Navy responsive sidebar & mobile drawer; (3) 5-step lesson mastery & Topbar XP sync; (4) Speaking Studio & 6-dimension feedback; (5) Shared Lab Mode warning & sign-out wipe; (6) Teacher Analytics portal, filtering & CSV export; (7) Adaptive 3-minute spoken placement & Intermediate (`u4`) unlock.
+- **Commands:** `npm run typecheck`, `npm test`, `npm run lint`, `npm run curriculum:validate`, `npm run build`, `npm run test:e2e`, `npm run db:seed -- --strict-20`.
 
 ---
 
@@ -423,17 +446,16 @@ UPSTASH_REDIS_REST_TOKEN="<upstash-rest-token>"
 ```
 
 ### Local & Production Setup Steps
-1. Install dependencies: `npm install`
-2. Apply Supabase migrations in order (`0001` through `0005`) via Supabase CLI or SQL Editor.
-3. Seed partner school & 20-unit/100-lesson curriculum: `npm run db:seed`.
-4. Verify locally: `npm test && npm run build && npm run dev`.
+1. Install dependencies: `npm ci`
+2. Apply Supabase migrations in strict order (`0001_initial_schema.sql` through `0007_spoken_placement_diagnostic.sql`) via Supabase SQL Editor or CLI.
+3. Seed partner school & 20-unit/100-lesson curriculum: paste `supabase/seed.sql` or run `npm run db:seed -- --strict-20`.
+4. Verify locally: `npx tsc --noEmit && npm test && npm run lint && npm run build && npm run test:e2e`.
 5. Deploy to Vercel with the environment variables above configured for Production & Preview; verify `GET /api/health` returns HTTP `200` with `"status": "ok"`.
 
 ---
 
-## M. Engineering Recommendations for Carbon 4
+## M. Operational Next Steps
 
-1. **Immediate Audit of Live `main`:** Confirm merge status of `vercel.json` (`bom1` Mumbai region to co-locate with Supabase `ap-south-1`), `React.cache()` request deduplication, and the school-lab NAT rate-limit increase (`verify-school` 250/15m, `register` 150/15m).
-2. **Complete Rebranding Pass:** Update all user-facing `Mualim` strings and `BrandLogo.tsx` to **SpeakUp by Mualim** (exact file list in `DESIGN_SYSTEM_AND_BRANDING.md`), while keeping internal keys (`mualim:rl:*`, `mualim:signout`) backwards-compatible until a dedicated refactor sprint.
-3. **Add Playwright E2E Coverage:** Automate the critical lab path (School Code → Self-Signup → Step 1–4 Mastery → Speaking Studio → Sign Out cleanup) before onboarding additional partner schools.
-4. **Provision Upstash Redis:** Enable distributed rate limiting in production Vercel env vars so multi-instance lab traffic is throttled consistently.
+1. **Apply Migrations `0006` & `0007` in Production Supabase:** Execute both SQL migrations in strict order and promote initial school teacher/coordinator accounts via service-role SQL (`UPDATE public.profiles SET role = 'teacher' WHERE id = '<auth-user-uuid>';`).
+2. **Verify Upstash Redis in Production Vercel:** Confirm `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are active so distributed rate limits persist across serverless instances (`GET /api/health` reports `distributedRateLimitConfigured: true`).
+3. **Preserve Non-Negotiable Invariants:** Maintain zero exam-board/grade labels, Cobalt strictly for active mic recording & `:focus-visible`, server-only sensitive profile RPCs, and zero raw transcript exposure to teacher roles.

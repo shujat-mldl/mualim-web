@@ -3,7 +3,7 @@
 **Document Path (Target Repository Location):** `docs/handoff/DESIGN_SYSTEM_AND_BRANDING.md`  
 **Audience:** Product Designers, Frontend Engineers & Carbon 4  
 **Official Brand Name:** **SpeakUp by Mualim** *(primary product: **SpeakUp**; parent attribution: **by Mualim**)*  
-**Status Date:** December 2026  
+**Status Date:** December 2026 *(Completed in commit `fd0a9f8`; synced through `53a3edd`)*  
 
 ---
 
@@ -64,25 +64,25 @@ The existing application uses `--teal-700: #0D5C56`, `--teal-600: #0F766E`, `--t
 
 ---
 
-## 3. Complete Rebranding Touchpoint Checklist (Verified from Codebase Grep)
+## 3. Historical Rebranding Touchpoint Checklist (Completed in Commit `fd0a9f8`)
 
-All user-facing locations across the repository have been updated to **SpeakUp by Mualim** (shipped in commit `fd0a9f8`, including `.brand-surface-pill` / `.brand-surface-mark` dark-surface containers, `src/app/icon.png`, `(student)/loading.tsx`, all 5 Groq prompts, and Unit 20 capstone copy):
+All user-facing locations across the repository were updated to **SpeakUp by Mualim** in commit `fd0a9f8` (including `.brand-surface-pill` / `.brand-surface-mark` dark-surface containers, `public/brand/*` assets, `src/app/icon.png`, `(student)/loading.tsx`, all Groq prompts, `recorder.ts`, `globals.css` tokens, and Unit 20 capstone copy). The table below is preserved as a verified completion audit so engineers do not mistake legacy items for open bugs:
 
-| Priority | File Path | Current Legacy Content | Required SpeakUp by Mualim Update |
+| Priority | File Path | Status | Verified SpeakUp by Mualim Implementation (`fd0a9f8`) |
 | :--- | :--- | :--- | :--- |
-| **P0** | `src/components/ui/BrandLogo.tsx` | 32×32 teal rounded-square SVG (`#0F766E`) | Replace with official **SpeakUp by Mualim** lockup (`variant="lockup"`) and emblem-only mark (`variant="mark"`) using the supplied asset. |
-| **P0** | `src/app/layout.tsx` (line 40) | `title: 'Mualim — Speaking-First English Learning Platform'` | Update to `'SpeakUp by Mualim — Speaking-First English Learning Platform'` and update `description` + OpenGraph/icons metadata. |
-| **P0** | `src/app/favicon.ico` | Default Next.js / legacy favicon | Generate multi-size `.ico` and `icon.png` from the official SpeakUp megaphone-speaker emblem. |
-| **P0** | `src/components/layout/Sidebar.tsx` (line 136) | `<BrandLogo size={30} />` + `<span className="brand-name">Mualim</span>` | Render official horizontal lockup when expanded (`240px`) and emblem-only mark when collapsed (`64px`), with `aria-label="SpeakUp by Mualim"`. |
-| **P0** | `src/app/(auth)/login/page.tsx` (lines 209, 319) | `Mualim` brand heading; `Sign in to Mualim` | Display official **SpeakUp by Mualim** horizontal lockup prominently above the auth card; update CTA/headings to `Sign in to SpeakUp by Mualim` / `Create your SpeakUp account`. |
-| **P1** | `src/app/error.tsx` (line 51) & `src/app/not-found.tsx` (line 36) | `<span className="brand-name">Mualim</span>` | Update to **SpeakUp by Mualim** lockup. |
-| **P1** | `src/components/features/speaking/TranscriptFeed.tsx` (lines 57, 66, 170) | `'Mualim AI Coach'`, `'Mualim Coach is preparing...'` | Update to `'SpeakUp AI Coach'` / `'SpeakUp Coach is preparing...'`. |
-| **P1** | `src/components/features/speaking/RecordingDock.tsx` (lines 91, 95) | `'Connecting to Mualim Coach…'`, `'Mualim Coach is preparing...'` | Update to `'Connecting to SpeakUp Coach…'` / `'SpeakUp Coach is preparing...'`. |
-| **P1** | `src/components/features/speaking/SpeakingStudioClient.tsx` (line 286) | `'Could not reach Mualim Coach right now...'` | Update to `'Could not reach SpeakUp Coach right now...'`. |
-| **P1** | `src/components/features/speaking/SpeakingFeedbackClient.tsx` (line 235) | `'Mualim focuses on clear pronunciation...'` | Update to `'SpeakUp by Mualim focuses on clear pronunciation...'`. |
-| **P1** | `src/lib/groq/prompts.ts` (lines 8, 22, 35) | `'You are Mualim, a warm, encouraging academic English speaking coach...'` | Update persona self-reference to `'You are SpeakUp by Mualim, a warm, encouraging academic English speaking coach...'`. |
-| **P1** | `src/lib/audio/recorder.ts` (line 97) | `'...Ask your lab teacher to open Mualim in Chrome or Edge.'` | Update to `'...Ask your lab teacher to open SpeakUp by Mualim in Chrome or Edge.'`. |
-| **P2 (Internal — Keep Backwards-Compatible First)** | `globals.css` (`.mualim-card`, `mualimPulseRing`), `student-events.ts` (`mualim:signout`, `mualim:fluency-xp-update`), `rate-limit.ts` (`mualim:rl:*`), `localStorage` (`mualim_draft_lesson_*`, `mualim_extra_draft_*`), `package.json` (`"name": "mualim-web"`) | Internal CSS classes, DOM events, Redis/storage prefixes, npm package name | **Do not rush-rename** in the same PR as user-facing branding; migrate cleanly in a dedicated refactor with test coverage so active user drafts and rate-limit keys are unaffected. |
+| **P0** | `src/components/ui/BrandLogo.tsx` | **Completed (`fd0a9f8`)** | Official **SpeakUp by Mualim** horizontal lockup (`variant="lockup"`) and emblem-only mark (`variant="mark"`) using `public/brand/*` assets. |
+| **P0** | `src/app/layout.tsx` | **Completed (`fd0a9f8`)** | Metadata title `'SpeakUp by Mualim — Speaking-First English Learning Platform'`, description, and brand icons updated. |
+| **P0** | `src/app/favicon.ico` & `src/app/icon.png` | **Completed (`fd0a9f8`)** | Generated from the official SpeakUp megaphone-speaker emblem. |
+| **P0** | `src/components/layout/Sidebar.tsx` | **Completed (`fd0a9f8`)** | Renders official horizontal lockup on `.brand-surface-pill` when expanded (`240px`) and emblem-only mark on `.brand-surface-mark` when collapsed (`64px`). |
+| **P0** | `src/app/(auth)/login/page.tsx` | **Completed (`fd0a9f8`)** | Displays official **SpeakUp by Mualim** lockup on hero & auth card; headings updated to `Sign in to SpeakUp by Mualim` / `Create your SpeakUp account`. |
+| **P1** | `src/app/error.tsx` & `src/app/not-found.tsx` | **Completed (`fd0a9f8`)** | Branded **SpeakUp by Mualim** lockup and calm recovery links. |
+| **P1** | `src/components/features/speaking/TranscriptFeed.tsx` | **Completed (`fd0a9f8`)** | Updated to `'SpeakUp AI Coach'` / `'SpeakUp Coach is preparing...'`. |
+| **P1** | `src/components/features/speaking/RecordingDock.tsx` | **Completed (`fd0a9f8`)** | Updated to `'Connecting to SpeakUp Coach…'` / `'SpeakUp Coach is preparing...'`. |
+| **P1** | `src/components/features/speaking/SpeakingStudioClient.tsx` | **Completed (`fd0a9f8`)** | Updated to `'Could not reach SpeakUp Coach right now...'`. |
+| **P1** | `src/components/features/speaking/SpeakingFeedbackClient.tsx` | **Completed (`fd0a9f8`)** | Updated to `'SpeakUp by Mualim focuses on clear pronunciation...'`. |
+| **P1** | `src/lib/groq/prompts.ts` | **Completed (`fd0a9f8`, extended `53a3edd`)** | All Groq system prompts (including `buildSpokenPlacementSystemPrompt`) use `'You are SpeakUp by Mualim...'` with zero exam-board or grade-level labels. |
+| **P1** | `src/lib/audio/recorder.ts` | **Completed (`fd0a9f8`)** | Updated browser support message to `'...Ask your lab teacher to open SpeakUp by Mualim in Chrome or Edge.'`. |
+| **P2 (Backwards-Compatible Internal Keys)** | `globals.css` (`.mualim-card`, `mualimPulseRing`), `student-events.ts` (`mualim:signout`, `mualim:fluency-xp-update`), `rate-limit.ts` (`mualim:rl:*`), `localStorage` (`mualim_draft_lesson_*`, `mualim_extra_draft_*`), `package.json` (`"name": "mualim-web"`) | **Preserved Intentionally** | Kept backwards-compatible so active student drafts, DOM events, and Upstash Redis rate-limit keys remain uninterrupted. |
 
 ---
 

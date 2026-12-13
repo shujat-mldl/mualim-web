@@ -20,7 +20,7 @@ mualim-web/
 │   ├── ARCHITECTURE_AND_SETUP.md
 │   └── DEPLOYMENT_RUNBOOK.md
 ├── e2e/
-│   └── school-lab-smoke.spec.ts            # Hermetic 5-journey Playwright Chromium suite
+│   └── school-lab-smoke.spec.ts            # Hermetic 7-journey Playwright Chromium smoke suite
 ├── public/brand/                           # Official SpeakUp by Mualim lockup, mark & master logo
 ├── supabase/
 │   ├── migrations/
@@ -28,14 +28,21 @@ mualim-web/
 │   │   ├── 0002_rls_policies.sql
 │   │   ├── 0003_triggers_rpcs_indexes.sql
 │   │   ├── 0004_role_grants.sql
-│   │   └── 0005_daily_streak_rpc.sql
+│   │   ├── 0005_daily_streak_rpc.sql
+│   │   ├── 0006_teacher_role_and_school_analytics.sql
+│   │   └── 0007_spoken_placement_diagnostic.sql
 │   └── seed.sql                            # Compiled 20 units (u1–u20, 100 lessons) + LHR-094
+├── tests/
+│   ├── domain.test.ts                      # Core progression, zero-start dashboard & schema tests
+│   ├── teacher-analytics.test.ts           # Cohort KPIs, CSV formula-safety & migration 0006 contracts
+│   ├── placement.test.ts                   # Stage-unlock bridge, speech-floor guard & migration 0007 contracts
+│   └── ...                                 # 12 total Node test suites (111 passing tests)
 ├── src/
 │   ├── app/
 │   │   ├── (auth)/
 │   │   │   └── login/page.tsx
 │   │   ├── (student)/
-│   │   │   ├── layout.tsx                  # Persistent Sidebar (240px/64px) + 56px Topbar + SharedLabGuard
+│   │   │   ├── layout.tsx                  # Persistent Sidebar (240px/64px) + 56px Topbar + SharedLabGuard (adapts for teacher role)
 │   │   │   ├── dashboard/page.tsx
 │   │   │   ├── learning-path/page.tsx
 │   │   │   ├── units/[unitId]/page.tsx
@@ -45,12 +52,17 @@ mualim-web/
 │   │   │   │   ├── writing-grammar/page.tsx
 │   │   │   │   └── vocabulary/page.tsx
 │   │   │   ├── feedback/[sessionId]/page.tsx
-│   │   │   └── progress/page.tsx
+│   │   │   ├── progress/page.tsx
+│   │   │   ├── placement/page.tsx          # Adaptive 3-Minute Spoken Placement Diagnostic
+│   │   │   └── teacher/page.tsx            # School-scoped Teacher & Lab Coordinator Analytics Portal
 │   │   ├── api/
 │   │   │   ├── auth/
 │   │   │   │   ├── verify-school/route.ts  # School code lookup (250/15m shared-lab NAT limit)
 │   │   │   │   └── register/route.ts       # Roll-ID/email signup (150/15m shared-lab NAT limit)
 │   │   │   ├── health/route.ts             # Production readiness check
+│   │   │   ├── placement/
+│   │   │   │   ├── evaluate/route.ts       # Hybrid LLM + speech-floor placement evaluation + complete_spoken_placement RPC
+│   │   │   │   └── skip/route.ts           # Skip placement straight to Foundation Unit 1 (0 bonus XP)
 │   │   │   ├── practice/
 │   │   │   │   └── generate-drill/route.ts # GPT-OSS extra grammar/writing drill generator
 │   │   │   ├── speaking/
@@ -65,19 +77,26 @@ mualim-web/
 │   │   │       └── evaluate/route.ts       # Groq GPT-OSS rubric feedback
 │   │   ├── globals.css                     # SpeakUp by Mualim design tokens + Tailwind v4 theme
 │   │   ├── layout.tsx                      # next/font (Plus Jakarta Sans, IBM Plex Sans/Mono, Noto Nastaliq Urdu)
-│   │   └── page.tsx                        # Redirects to /dashboard or /login
+│   │   └── page.tsx                        # Role-aware redirect -> /teacher, /dashboard, or /login
 │   ├── components/
 │   │   ├── ui/                             # BrandLogo, Modal, Toast, UrduGloss, etc.
 │   │   ├── layout/                         # AppShell, Sidebar, Topbar, SharedLabGuard
 │   │   └── features/
 │   │       ├── dashboard/                  # HeroLessonCard, SpeakingGoalRing, StageProgressBar, WeeklySpeakingChart
-│   │       ├── learning-path/              # VisualPathView, StructuredStudyView
-│   │       ├── lesson/                     # FiveStepStepper, QuickWarmUp, GuidedSpeaking, GrammarWritingTabs
+│   │       ├── learning-path/              # LearningPathClient, UnitOverviewClient
+│   │       ├── lesson/                     # FiveStepStepper, QuickWarmUp, GuidedCountdown, GrammarWritingTabs
+│   │       ├── placement/                  # PlacementInviteBanner, PlacementDiagnosticClient
 │   │       ├── speaking/                   # RecordingDock, MicCheckModal, TranscriptFeed, SpeakingFeedbackClient
-│   │       └── practice/                   # WritingGrammarLabClient, VocabularyLabClient
+│   │       ├── practice/                   # WritingGrammarLabClient, VocabularyLabClient
+│   │       └── teacher/                    # TeacherAnalyticsClient (KPIs, filters, formula-safe CSV export)
 │   ├── lib/
 │   │   ├── auth/
 │   │   │   └── student-identifier.ts       # Roll-ID normalization + shared-lab NAT rate-limit constants
+│   │   ├── placement/
+│   │   │   └── evaluator.ts                # 3 graduated prompts + hybrid 60/40 evaluator & anti-overplacement floors
+│   │   ├── teacher/
+│   │   │   ├── analytics.ts                # Pure cohort KPIs, focus areas, stage distribution & CWE-1236 CSV builder
+│   │   │   └── loader.ts                   # RLS-scoped server loader (excludes speaking_turns; dev_preview fixture)
 │   │   ├── supabase/
 │   │   │   ├── client.ts                   # Browser client (@supabase/ssr createBrowserClient)
 │   │   │   ├── server.ts                   # Server Component & Route Handler client
@@ -113,13 +132,20 @@ mualim-web/
    - Stores `shared_lab_mode` flag in `sessionStorage` (default `true` on school PCs).
    - Tracks idle time silently; at **8 minutes idle (2 minutes left)** opens the accessible warning modal (**Stay Signed In** / **Sign Out Now**).
    - On sign-out or timeout: calls `supabase.auth.signOut()`, wipes `localStorage` and `sessionStorage`, resets React state, and hard-navigates to `/login`.
+4. **Role-Aware Routing Boundary (`middleware.ts`, `src/app/page.tsx`, `(student)/teacher/page.tsx`):**
+   - `src/lib/supabase/middleware.ts` protects all student, placement, and teacher routes (`/dashboard`, `/learning-path`, `/units`, `/lessons`, `/speaking-studio`, `/practice`, `/feedback`, `/progress`, `/placement`, `/teacher`) behind fail-closed session verification.
+   - Root `/` (`src/app/page.tsx`) and `/login` route `teacher` and `coordinator` profiles directly to `/teacher` and `student` profiles to `/dashboard`.
+   - `src/app/(student)/teacher/page.tsx` enforces a server-side role guard redirecting non-staff (`role === 'student'`) back to `/dashboard`; `Sidebar.tsx` and `Topbar.tsx` switch cleanly into read-only `Cohort Analytics` / `School Analytics · Read-Only` chrome for staff while sharing the same `AppShell` and `SharedLabGuard`.
+5. **Spoken Placement Unlock Bridge (`deriveUnitStatuses` & `buildDynamicStages`):**
+   - Server-verified `profiles.placed_stage` (`'foundation' | 'developing' | 'intermediate'`, clamped at rank `2` so `Advanced` is always earned) flows from `loadStudentShellProfile()` into all 5 `deriveUnitStatuses` entry points (`/dashboard`, `/learning-path`, `/units/[unitId]`, `/practice/writing-grammar`, `/practice/vocabulary`).
+   - Earlier-stage units below `placedStage` receive `'unlocked'` (or `'completed'` if finished) for optional review without consuming the single `'active'` slot, and `buildDynamicStages` renders neutral clickable `${stage} (Unlocked)` pills so strictly one stage pill is `.active`.
 
-### 2.2 Core PostgreSQL Tables (`supabase/migrations/0001_initial_schema.sql`)
+### 2.2 Core PostgreSQL Tables (`0001_initial_schema.sql` through `0007_spoken_placement_diagnostic.sql`)
 
 | Table | Key Columns | Purpose |
 | :--- | :--- | :--- |
 | `schools` | `id (uuid PK)`, `code (text unique)`, `name`, `city`, `shared_lab_timeout_sec (int default 600)` | Multi-school tenancy & lab timeout config |
-| `profiles` | `id (uuid PK FK auth.users)`, `school_id`, `full_name`, `cohort_label`, `current_stage`, `fluency_xp (int)`, `streak_days (int)`, `daily_speaking_goal_min (int default 30)`, `urdu_support (bool)`, `mic_mode (text)`, `space_shortcut (bool)` | Student profile, preferences & gamification |
+| `profiles` | `id (uuid PK FK auth.users)`, `school_id`, `role ('student'\|'teacher'\|'coordinator')`, `full_name`, `cohort_label`, `current_stage`, `placed_stage ('foundation'\|'developing'\|'intermediate' nullable)`, `placement_completed_at (timestamptz)`, `fluency_xp (int)`, `streak_days (int)`, `last_active_date_pkt (date)`, `daily_speaking_goal_min (int default 30)`, `urdu_support (bool)`, `mic_mode (text)`, `space_shortcut (bool)` | Student/staff profile, placement state, preferences & gamification |
 | `units` | `id (text PK)`, `order_index`, `stage`, `title`, `focus_skills`, `summary`, `why_it_matters`, `speaking_target_min`, `objectives (jsonb)`, `vocab_json (jsonb)`, `requires_checkpoint (bool)` | 20 unified proficiency curriculum units (`u1`–`u20`, 100 lessons) |
 | `lessons` | `id (text PK)`, `unit_id (FK units)`, `order_index`, `title`, `lesson_type`, `total_min`, `speaking_min`, `content_json (jsonb)` | Distinct 5-step lesson content per `lesson_id` |
 | `lesson_progress` | `id (uuid PK)`, `user_id (FK auth.users)`, `lesson_id (FK lessons)`, `completed_steps (int[])`, `warmup_done`, `guided_speaking_done`, `grammar_answers (jsonb)`, `grammar_checked`, `grammar_score`, `writing_draft`, `writing_evaluated`, `writing_feedback`, `milestone_awarded`, `updated_at` — **UNIQUE `(user_id, lesson_id)`** | Per-lesson progress (never collides across sibling lessons) |
@@ -129,7 +155,7 @@ mualim-web/
 | `vocab_progress` | `user_id`, `unit_id`, `word`, `practiced (bool)`, `pronunciation_verified (bool)`, `updated_at` — **PK `(user_id, unit_id, word)`** | Vocabulary mastery & Say Aloud tracking |
 | `writing_submissions` | `id (uuid PK)`, `user_id`, `unit_id`, `lesson_id (nullable)`, `source_type ('lesson'\|'extra_hub')`, `draft_text`, `word_count`, `feedback_json (jsonb)`, `updated_at` | Keeps Extra Skill Practice isolated from Lesson Step 4 |
 
-### 2.3 Row Level Security (RLS) Policies (`0002_rls_policies.sql`)
+### 2.3 Row Level Security (RLS) Policies (`0002_rls_policies.sql` & `0006_teacher_role_and_school_analytics.sql`)
 Enable RLS on **every** table (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY;`):
 - **Curriculum tables (`units`, `lessons`):** `SELECT` allowed for all authenticated users; `INSERT/UPDATE/DELETE` restricted to service role only.
 - **User-owned tables (`profiles`, `lesson_progress`, `speaking_sessions`, `vocab_progress`, `writing_submissions`):**
@@ -141,7 +167,9 @@ Enable RLS on **every** table (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY;`):
   WITH CHECK (auth.uid() = user_id);
   ```
 - **Child tables (`speaking_turns`, `coaching_cards`):** Scope via parent ownership (`EXISTS (SELECT 1 FROM speaking_sessions s WHERE s.id = session_id AND s.user_id = auth.uid())`).
-- **Storage (`audio-clips` bucket, optional):** Public read for pre-synthesized model audio; private user-folder (`{user_id}/*`) policy for any temporary student recordings, with lifecycle auto-expiry for privacy.
+- **Same-School Teacher & Coordinator Analytics (`0006`):** Non-recursive `SECURITY DEFINER` helper `get_my_teacher_school_id()` grants strictly `FOR SELECT TO authenticated` access on same-school `profiles`, `lesson_progress`, `speaking_sessions`, `coaching_cards`, `vocab_progress`, and `writing_submissions`. `speaking_turns` intentionally has **zero** teacher policy so raw student conversation transcripts remain private.
+- **Server-Only Profile Mutations (`0003`, `0005`, `0006`, `0007`):** `protect_profile_sensitive_columns()` guards all 8 sensitive columns (`fluency_xp`, `streak_days`, `last_active_date_pkt`, `school_id`, `current_stage`, `role`, `placed_stage`, `placement_completed_at`) against direct authenticated client writes; `award_fluency_xp`, `record_daily_streak`, and `complete_spoken_placement` are executable strictly by `service_role`.
+- **Storage (`audio-clips` bucket, optional):** Public read for pre-synthesized model audio; raw student audio is never persisted to disk or cloud storage (transcribed in-flight via Whisper and revoked in browser memory on unmount/sign-out).
 
 ---
 
@@ -170,6 +198,9 @@ All Groq API calls run exclusively inside **Next.js Route Handlers (`src/app/api
    - Evaluates `draftText` against the unit/lesson rubric (`wordCount`, `targetRange`, `score`, `passed`, `tenseConsistency`, `vocabularyUsed`, `encouragingFeedback`, `revisionSteps`) without rewriting the student's work, and generates extra grammar/writing practice drills with `openai/gpt-oss-120b` → `openai/gpt-oss-20b` failover.
 5. **`POST /api/speech/tts` (Groq Orpheus Neural TTS):**
    - Synthesizes natural English model & coach speech via `canopylabs/orpheus-v1-english` (`wav` stream), backed by a client-side LRU cache and instant automatic fallback to browser `window.speechSynthesis`.
+6. **`POST /api/placement/evaluate` & `POST /api/placement/skip` (Adaptive Spoken Placement):**
+   - `evaluate` (`10 / hr` per user): Calls Groq (`withGroqLlmFailover`) when `GROQ_API_KEY` is present, blends 60% LLM + 40% deterministic speech-output subscores inside `computePlacementRecommendation`, enforces hard verified-duration/word-count/vocabulary floors (anti-overplacement), persists via `service_role` RPC `complete_spoken_placement(userId, stage, 30)` + `record_daily_streak`, and unlocks `u1`, `u2`, or `u4`.
+   - `skip` (`20 / hr` per user): Marks placement completed at `'foundation'` with `0` bonus XP via `complete_spoken_placement(userId, 'foundation', 0)`.
 
 ### 3.3 Resilience for Pakistani School-Lab Internet
 - Wrap every Groq request in an `AbortController` timeout (`12s` for Whisper, `15s` for GPT-OSS LLM) with automatic primary→fallback (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`) failover on transient `429`/`5xx`/timeout errors.

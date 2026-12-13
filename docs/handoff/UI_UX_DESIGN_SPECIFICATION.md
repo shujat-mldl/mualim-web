@@ -3,7 +3,7 @@
 **Document Path (Target Repository Location):** `docs/handoff/UI_UX_DESIGN_SPECIFICATION.md`  
 **Audience:** Product Designers, Frontend Engineers & QA Automation  
 **Official Product Name:** **SpeakUp by Mualim**  
-**Status Date:** December 2026 (Post-Rebrand `fd0a9f8` & Shared-Lab Auth Hardening `b6e09a0`)
+**Status Date:** December 2026 *(Synced to `origin/main` commit `53a3edd` — Rebrand, NAT Hardening, E2E Suite, Teacher Portal & Spoken Placement Diagnostic)*
 
 ---
 
@@ -86,3 +86,18 @@
 - **Writing & Grammar Lab (`/practice/writing-grammar`):** Unit-scoped writing drafts (`mualim_extra_draft_${unitId}`, isolated from lesson drafts) and on-demand 3-question AI grammar drills (`POST /api/practice/generate-drill`).
 - **Vocabulary Lab (`/practice/vocabulary`):** Unit word cards with IPA, Nastaliq Urdu, neural TTS playback, and Whisper-verified spoken pronunciation (`matchSpokenVocabularyWord`).
 - **My Progress (`/progress`) & Utility States:** 4 summary KPI cards (`Fluency XP`, `Daily Streak` in PKT, `Lessons Mastered`, `Verified Speaking Time`), per-unit mastery list, streaming `(student)/loading.tsx` skeleton (`prefers-reduced-motion` safe), and branded `error.tsx` / `not-found.tsx` recovery cards.
+
+### 3.7 Teacher & Lab Coordinator Analytics Portal (`/teacher`)
+- **Role-Adapted Chrome (`Sidebar.tsx`, `Topbar.tsx`):** Reuses the shared `AppShell` and `SharedLabGuard` while switching the navigation rail to `Cohort Analytics` and replacing student XP/speaking pills in the Topbar with a calm `School Analytics · Read-Only` teal badge.
+- **4-KPI Summary Strip (`TeacherAnalyticsClient.tsx`):** `Active Learners (7d PKT)` (with at-risk count pill), `Verified Lab Speaking` (total & average minutes), `Lessons Mastered`, and `Avg Speaking Rubric`.
+- **Analytics Insights Row:** Two side-by-side cards displaying **Top Coaching Focus Areas** (aggregated focus tags, affected student counts, retry completion rates — zero raw student transcripts) and **Proficiency Stage Distribution** (`Foundation`, `Developing`, `Intermediate`, `Advanced` skill-bar rows).
+- **Cohort, Search & At-Risk Filter Bar:** Cohort selector (`All Cohorts` / per-section), student name search input, `Needs Attention (0 min / 7d)` toggle pill, conditional `Reset Filters` button, and **`Export Cohort CSV`** CTA triggering an OWASP CWE-1236 formula-safe RFC-4180 CSV download (`speakup-{schoolCode}-cohort-{date}.csv`).
+- **School Cohort Roster Table:** Accessible table (`School cohort learner progress`) excluding staff profiles and displaying per-student cohort, proficiency stage badge, 7-day/total verified speaking minutes, lessons mastered, average rubric score, PKT streak, pending retries, and activity status.
+
+### 3.8 Adaptive 3-Minute Spoken Placement Diagnostic (`PlacementInviteBanner` & `/placement`)
+- **Dashboard First-Login Invite (`PlacementInviteBanner.tsx`):** Renders above Band 1 on `/dashboard` ONLY for fresh students who have neither completed nor skipped placement. Styled with Brand Teal/Emerald tokens (zero Cobalt), offering primary CTA `Take 3-Min Spoken Check (+30 XP)` (`/placement`) and secondary escape hatch `Start at Foundation Unit 1` (`POST /api/placement/skip` + toast).
+- **3-Prompt Spoken Diagnostic Studio (`/placement`, `PlacementDiagnosticClient.tsx`):**
+  - **Step Progress Pills:** `Prompt 1 · Everyday Routine`, `Prompt 2 · Past Event`, `Prompt 3 · Clear Opinion`, plus an already-completed summary guard card if the student revisits `/placement` after finishing or skipping.
+  - **Active Prompt Card & Recording Dock:** Displays target duration badge, `Listen to Prompt` TTS button, sentence-starter frame, verified transcript review with `Play My Voice` & `Record Again`, 16-bar live `AnalyserNode` meter, and `Skip Check & Start at Unit 1` footer escape hatch.
+  - **Strict Cobalt Active-Mic Rule:** Cobalt (`#1D4ED8` / `--cobalt-*`) activates **strictly** while `isRecording === true` (`.recording-dock.is-recording`, `.studio-mic-btn.recording`, `.studio-meter-seg.recording-lit`, and `.recording-status-pill`). Unmount and `mualim:signout` deterministically stop mic tracks, cancel TTS, and revoke all `URL.createObjectURL` blobs.
+  - **Instant Stage-Unlock Result Card:** Displays recommended stage badge (`Foundation`, `Developing`, or `Intermediate` — `Advanced` remains earned), `+30 XP` emerald badge (synced immediately to the Topbar), verified speech seconds & word count, 3 skill bars (*Fluency & Pacing*, *Grammar & Tense Control*, *Vocabulary Range*), *Strength* & *Next Focus* cards, primary CTA `Start {Stage} Stage ({UnlockedUnitTitle}) →`, and secondary `View Full Learning Path` link.

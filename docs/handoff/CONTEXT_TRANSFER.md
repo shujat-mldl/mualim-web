@@ -4,9 +4,9 @@
 **Receiving Environment:** Carbon 4  
 **Official Product Name:** SpeakUp by Mualim *(formally renamed from Mualim)*  
 **Primary Repository:** `https://github.com/shujat-mldl/mualim-web`  
-**Status Date:** December 2026  
+**Status Date:** December 2026 *(Synced to `origin/main` commit `53a3edd`)*  
 
-> **Source-of-Truth & Provenance Notice:** Every technical claim in this document is grounded in direct inspection of two repository snapshots—`mualim-web-review.zip` (Milestone 4 application codebase) and `curriculum-review.zip` (post-Milestone 9B 20-unit / 100-lesson curriculum)—supplemented by verified build/test execution logs from Milestones 5 through 9B and Student Self-Signup. Items issued as late-session engineering prompts whose final merge status could not be re-verified against a newer zip are explicitly labeled **Proposed / Unverified on live `main`**. No secrets, API keys, or live credentials appear anywhere in this document.
+> **Source-of-Truth & Provenance Notice:** Every technical claim in this document is grounded in direct inspection of live `main` at commit `53a3edd` (including `fd0a9f8` Rebrand, `b6e09a0` Shared-Lab NAT Hardening, `5fd9600` Playwright E2E Suite, `479dd26` Priority 2A Teacher & Lab Coordinator Analytics Portal, and `53a3edd` Priority 2B Adaptive 3-Minute Spoken Placement Diagnostic), verified by passing `tsc --noEmit`, 12 Node unit test suites (`111/111`), ESLint, `next build`, and 7 Playwright Chromium E2E journeys. No secrets, API keys, or live credentials appear anywhere in this document.
 
 ---
 
@@ -37,7 +37,7 @@ The application has been officially renamed from **Mualim** to **SpeakUp by Mual
 
 ### 5. Target Audience & Learning Philosophy
 - **Primary Users:** Pakistani school students (typically ages 13–18) practicing in supervised school computer labs or on home/school browsers.
-- **Secondary Stakeholders (Planned):** School teachers and lab administrators managing school codes, cohorts, and progress exports.
+- **Secondary Stakeholders (Implemented):** School teachers and computer-lab coordinators monitoring same-school cohort speaking minutes, 7-day PKT activity, top coaching focus areas, stage distribution, and formula-safe CSV exports via `/teacher`.
 - **Guiding Principles:**
   1. **Active Production Over Passive Consumption:** Every lesson requires real spoken production before completion.
   2. **Mastery Gates with Honest Visual Feedback:** Unmet criteria or failed scores show crisp **Crimson Red** (`#991B1B` / `#B91C1C`) with clear recovery actions (*Retry Missed Questions*, *Try Again*) rather than falsely greenwashing partial work.
@@ -67,11 +67,14 @@ The application has been officially renamed from **Mualim** to **SpeakUp by Mual
 | **Milestone 8A + Polish** | `src/lib/curriculum/mastery-rules.ts` (7 pure evaluators), `MasteryCriteriaBar`, strict mastery gates across Steps 1–4, zero-start Dashboard honesty, strict Crimson Red failed states, stage-scoped Learning Path Unit Strip. | **Implemented** (verified via CLI logs, commits `7070971`, `0142006`) |
 | **Milestone 9A–9B** | Full 20-unit / 100-lesson / 221-vocab curriculum (`u1.json`–`u20.json`) + quality audit polish (500 balanced MCQs, 500 dialogue turns, 200 unique L1 traps, 300 IPA items, 0 forbidden terms) + `scripts/push-seed-supabase.ts`. | **Implemented** (verified in `curriculum-review.zip` + CLI logs, commit `dfffeaf`) |
 | **Student Self-Signup** | `src/lib/auth/student-identifier.ts` (`normalizeStudentLoginEmail`), `POST /api/auth/register` (school-code-gated, `email_confirm: true`), `Sign In \| Create Account` tabs on `/login`, Roll ID + email login (82/82 tests passing). | **Implemented** (verified via CLI logs, commit `4aea0a8`) |
-| **Late-Session & Priority 0 Hardening** | (1) Vercel Mumbai `bom1` `vercel.json` + `React.cache()` + `(student)/loading.tsx`; (2) Midnight Navy Chrome UI Facelift (`#0B1220` sidebar + crisp `#FFFFFF` brand containers); (3) Full **SpeakUp by Mualim** Rebrand (`fd0a9f8`); (4) Shared School-Lab NAT rate-limit increase (`verify-school` 250/15m, `register` 150/15m + single-flight/`onBlur` dedupe, `b6e09a0`). | **Implemented** (verified on `main`, 89/89 unit tests passing) |
+| **Priority 0 — Rebrand & NAT Hardening** | Vercel Mumbai `bom1` + `React.cache()` + `(student)/loading.tsx`; Midnight Navy Chrome UI Facelift (`#0B1220` sidebar + `#FFFFFF` brand containers); full **SpeakUp by Mualim** Rebrand (`fd0a9f8`); Shared School-Lab NAT rate-limit increase (`verify-school` 250/15m, `register` 150/15m + single-flight/`onBlur` dedupe, `b6e09a0`). | **Implemented** (verified on `main`, commits `fd0a9f8`, `b6e09a0`) |
+| **Priority 1 — Playwright E2E Smoke Suite** | Hermetic Playwright Chromium E2E suite (`e2e/school-lab-smoke.spec.ts`), mobile topbar drawer fix, and synced handoff docs. | **Implemented** (verified on `main`, commit `5fd9600`) |
+| **Priority 2A — Teacher & Lab Coordinator Portal** | Migration `0006_teacher_role_and_school_analytics.sql` (`profiles.role`, `get_my_teacher_school_id()` non-recursive RLS, zero `speaking_turns` access), `/teacher` portal (`TeacherAnalyticsClient.tsx`), pure cohort analytics & OWASP CWE-1236 formula-safe CSV export (`src/lib/teacher/analytics.ts`), role-aware routing, `tests/teacher-analytics.test.ts`, and E2E Journey 6. | **Implemented** (verified on `main`, commit `479dd26`) |
+| **Priority 2B — Adaptive 3-Min Spoken Placement** | Migration `0007_spoken_placement_diagnostic.sql` (`placed_stage`, `placement_completed_at`, 8-column sensitive trigger guard, idempotent monotonic `complete_spoken_placement` RPC), hybrid 60% LLM + 40% deterministic speech-floor evaluator (`src/lib/placement/evaluator.ts`), `POST /api/placement/evaluate` & `/api/placement/skip`, Dashboard `PlacementInviteBanner`, `/placement` 3-prompt voice studio, `placedStage` unlock bridge across `deriveUnitStatuses` & `buildDynamicStages`, `tests/placement.test.ts`, and E2E Journey 7 (111/111 unit tests, 7/7 E2E passing). | **Implemented** (verified on `main`, commit `53a3edd`) |
 
 ### 3. Abandoned or Explicitly Forbidden Concepts
-- **No Exam-Board or Grade Labels:** Never reintroduce `NCP`, `IGCSE`, `CEFR`, `Grade 9`, `Grade 10`, or `Matric` anywhere in UI copy, curriculum JSON, prompts, or metadata.
-- **No Client-Side XP or Streak Mutation:** Early prototype patterns that updated XP directly from client state are permanently replaced by server-only `SECURITY DEFINER` RPCs (`award_fluency_xp`, `record_daily_streak`) plus the `protect_profile_sensitive_columns()` database trigger.
+- **Zero Exam-Board or Grade-Level Labels:** Never introduce exam-board acronyms, external framework codes, or school grade numbers anywhere in UI copy, curriculum JSON, prompts, SQL comments, tests, or metadata.
+- **No Client-Side Sensitive Profile Mutation:** Early prototype patterns that updated XP or stage directly from client state are permanently replaced by server-only `SECURITY DEFINER` RPCs (`award_fluency_xp`, `record_daily_streak`, `complete_spoken_placement`) plus the `protect_profile_sensitive_columns()` database trigger guarding all 8 sensitive columns.
 - **No `llama-3.3-70b-versatile` Default:** Deprecated due to Groq Enterprise-tier gating; use `openai/gpt-oss-120b` with automatic failover to `openai/gpt-oss-20b`.
 - **No Unverified "Mualim" Primary Branding:** Legacy `Mualim` text strings and the old 32×32 teal SVG icon in `BrandLogo.tsx` must be replaced with **SpeakUp by Mualim** and the supplied official logo.
 
@@ -85,8 +88,7 @@ The application has been officially renamed from **Mualim** to **SpeakUp by Mual
 - **UI Components:** `src/app/(auth)/login/page.tsx`, `src/components/layout/SharedLabGuard.tsx`.
 - **Backend Dependencies:** Supabase Auth, `schools` table, `profiles` auto-provisioning trigger (`handle_new_user`), `/api/auth/verify-school`, `/api/auth/register`, `src/proxy.ts`.
 - **Validation & Error Handling:** Zod validation on school code & signup payload; IP-based rate limiting; crisp inline error banners.
-- **Status:** **Implemented** (Sign-In & school lookup verified in repo zip; Self-Signup & Roll ID auth verified in commit `4aea0a8`).
-- **Known Limitations:** Live school-lab testing revealed a **NAT rate-limit bottleneck** when many students share one school IP (`verify-school` 30 req/15 min). A fix (250 req/15 min + `onBlur` deduplication) was proposed late in the session and must be verified on live `main`.
+- **Status:** **Implemented** (Sign-In, Self-Signup, Roll-ID auth, and Shared-Lab NAT rate-limit hardening `250/15m` verify-school & `150/15m` register + single-flight `onBlur` dedupe all verified on `main` in commits `4aea0a8` and `b6e09a0`).
 
 ### 2. Student Dashboard (`/dashboard`)
 - **Purpose:** Daily command center showing active unit/lesson continuation, speaking goal progress, weekly speaking chart, competencies, and pending coaching retries.
@@ -133,10 +135,23 @@ The application has been officially renamed from **Mualim** to **SpeakUp by Mual
 - **Purpose:** Student-facing summary of Fluency XP, PKT daily streak, completed lessons, active speaking minutes, and per-unit completion breakdown (`ProgressUnitList.tsx`).
 - **Status:** **Implemented**.
 
-### 9. Planned / Not Yet Built Features
-- **Teacher / School Admin Portal:** **Planned** (no teacher role or admin UI exists yet; school codes are managed via SQL/seed).
-- **Audio Persistence / Teacher Playback:** **Planned** (student voice recordings are currently in-memory `Blob` URLs revoked on unmount/signout for privacy and zero storage cost).
-- **Automated Placement Test:** **Planned** (students currently start at `foundation` stage by default).
+### 9. Teacher & Lab Coordinator Analytics Portal (`/teacher`)
+- **Purpose:** Gives verified school English teachers and computer-lab coordinators a read-only, school-scoped view of student speaking minutes (7-day PKT & total), active learner rates, at-risk learners (`0 min` in 7 days), top coaching focus areas, proficiency stage distribution, cohort/search filtering, and OWASP CWE-1236 formula-safe RFC-4180 CSV export.
+- **Privacy & Security Invariants:** Enforced via `0006_teacher_role_and_school_analytics.sql` (`profiles.role`, non-recursive `get_my_teacher_school_id()` `FOR SELECT` RLS policies). `speaking_turns` intentionally has **zero** teacher SELECT policy so raw student conversation transcripts remain private.
+- **UI & Server Modules:** `src/app/(student)/teacher/page.tsx`, `src/components/features/teacher/TeacherAnalyticsClient.tsx`, `src/lib/teacher/analytics.ts`, `src/lib/teacher/loader.ts`.
+- **Status:** **Implemented** (commit `479dd26`).
+
+### 10. Adaptive 3-Minute Spoken Placement Diagnostic (`/placement`)
+- **Purpose:** Optional first-login 3-prompt voice check (`+30 Fluency XP`) allowing confident learners to place directly into **Developing** (`u2`, Unit 6) or **Intermediate** (`u4`, Unit 11) while keeping **Advanced** earned through Intermediate mastery and allowing hesitant or silent-PC learners to skip straight to **Foundation** Unit 1 (`u1`).
+- **Hybrid Anti-Overplacement Evaluator:** `src/lib/placement/evaluator.ts` blends 60% Groq LLM subscores (`withGroqLlmFailover`) with 40% deterministic speech-output subscores and enforces hard verified-duration, word-count, unique-vocabulary, and prompt-completion floors before persisting via server-only idempotent monotonic RPC `complete_spoken_placement` (`0007_spoken_placement_diagnostic.sql`).
+- **UI & API Modules:** `PlacementInviteBanner.tsx` (Dashboard), `src/app/(student)/placement/page.tsx`, `PlacementDiagnosticClient.tsx`, `POST /api/placement/evaluate`, `POST /api/placement/skip`.
+- **Status:** **Implemented** (commit `53a3edd`).
+
+### 11. Planned / Intentionally Excluded Features
+- **Teacher / Lab Coordinator Analytics Portal:** **Implemented on `main`** (`479dd26`).
+- **Automated Spoken Placement Diagnostic:** **Implemented on `main`** (`53a3edd`).
+- **Persistent Cloud Audio Storage / Teacher Audio Playback:** **Intentionally Excluded** — student voice recordings remain in-memory `Blob` URLs revoked on unmount/sign-out for student privacy and zero storage cost.
+- **Multi-School District Super-Admin Tooling:** **Planned / Future** — school onboarding and teacher role promotion currently run via Supabase SQL Editor (`UPDATE public.profiles SET role = 'teacher' ...`).
 
 ---
 
@@ -146,8 +161,8 @@ The application has been officially renamed from **Mualim** to **SpeakUp by Mual
 | :--- | :--- | :--- |
 | **Unauthenticated Visitor** | **Implemented** | Can access `/login`, `POST /api/auth/verify-school`, `POST /api/auth/register`, and `GET /api/health`. All `(student)/*` routes redirect to `/login` via `src/proxy.ts`. |
 | **Authenticated Student** | **Implemented** | Full read access to `units` and `lessons`; read access to own `schools` row; read/write access strictly to own `profiles` (UI prefs only—protected columns blocked by trigger), `lesson_progress`, `speaking_sessions`, `speaking_turns`, `coaching_cards`, `vocab_progress`, `writing_submissions`. Cannot invoke `award_fluency_xp` or `record_daily_streak` directly from browser. |
-| **Server / Service Role** | **Implemented** | Server-only Next.js Route Handlers & Server Actions using `SUPABASE_SERVICE_ROLE_KEY`. Authorized to execute `verify-school`, `register`, `award_fluency_xp`, and `record_daily_streak`. |
-| **Teacher / Lab Admin** | **Planned** | Not yet implemented in schema or UI. Requires future `role` column on `profiles` and school-scoped read RLS policies. |
+| **Server / Service Role** | **Implemented** | Server-only Next.js Route Handlers & Server Actions using `SUPABASE_SERVICE_ROLE_KEY`. Authorized to execute `verify-school`, `register`, `award_fluency_xp`, `record_daily_streak`, and `complete_spoken_placement`. |
+| **Teacher / Lab Coordinator** | **Implemented** | Promoted via service-role SQL (`profiles.role IN ('teacher', 'coordinator')`). Automatically routed to `/teacher`; read-only `FOR SELECT` RLS access scoped strictly to own `school_id` via `get_my_teacher_school_id()` across `profiles`, `lesson_progress`, `speaking_sessions`, `coaching_cards`, `vocab_progress`, and `writing_submissions`. Zero access to `speaking_turns` and zero write privileges on student records. |
 
 ---
 
@@ -204,23 +219,25 @@ flowchart TD
 | Area | Status | Evidence & Notes |
 | :--- | :--- | :--- |
 | **Core Web App (Next.js 16 + React 19)** | **Implemented** | Verified live on Vercel + Milestone 4 repo zip + Milestones 5–9B CLI logs. |
-| **Database Schema, RLS, Triggers, RPCs** | **Implemented** | Migrations `0001`–`0003` verified in repo zip; `0004_role_grants.sql` & `0005_daily_streak_rpc.sql` verified via CLI logs. |
-| **20-Unit / 100-Lesson Curriculum** | **Implemented** | All 20 JSON files (`u1.json`–`u20.json`) verified directly in `curriculum-review.zip`. |
-| **AI Pipeline (Whisper, GPT-OSS, Orpheus TTS)** | **Implemented** | Whisper & LLM verified in repo zip; `openai/gpt-oss-120b` → `20b` failover & Orpheus TTS verified via CLI logs. |
-| **Student Self-Signup & Roll ID Auth** | **Implemented** | Verified via CLI logs (commit `4aea0a8`, 82/82 tests passing). |
-| **Rebrand to SpeakUp by Mualim** | **Implemented** | Completed in commit `fd0a9f8`: official assets in `public/brand/` & `src/app/`, `BrandLogo.tsx`, `layout.tsx`, `Sidebar.tsx`, `/login`, error/loading pages, Speaking Studio, all 5 Groq prompts, `recorder.ts`, Unit 20 capstone, and WCAG AA brand tokens. |
+| **Database Schema, RLS, Triggers, RPCs** | **Implemented** | Migrations `0001`–`0007` verified on `main` (including `0006` teacher role/RLS & `0007` spoken placement columns, 8-column sensitive trigger, and `complete_spoken_placement` RPC). |
+| **20-Unit / 100-Lesson Curriculum** | **Implemented** | All 20 JSON files (`u1.json`–`u20.json`) validated with `0` schema errors and `0` forbidden terms. |
+| **AI Pipeline (Whisper, GPT-OSS, Orpheus TTS)** | **Implemented** | Whisper STT, `openai/gpt-oss-120b` → `20b` failover (incl. `/api/placement/evaluate`), and Orpheus TTS verified on `main`. |
+| **Student Self-Signup & Roll ID Auth** | **Implemented** | Verified on `main` (`4aea0a8`). |
+| **Rebrand to SpeakUp by Mualim** | **Implemented** | Completed in commit `fd0a9f8`: official assets in `public/brand/` & `src/app/`, `BrandLogo.tsx`, `layout.tsx`, `Sidebar.tsx`, `/login`, error/loading pages, Speaking Studio, all Groq prompts, `recorder.ts`, Unit 20 capstone, and WCAG AA brand tokens. |
 | **Shared-Lab NAT Rate-Limit Fix** | **Implemented** | Completed in commit `b6e09a0`: `verify-school` 250/15m, `register` 150/15m, `shouldSkipBlurSchoolVerify`, and single-flight `inFlightVerifyRef` promise sharing on `/login`. |
 | **Vercel `bom1` Region & `React.cache()` Perf** | **Implemented** | Verified in `vercel.json` (`bom1`), `React.cache()` across auth/curriculum/progress/dashboard loaders, and `src/app/(student)/loading.tsx`. |
 | **Midnight Navy Chrome UI Facelift** | **Implemented** | Verified in `globals.css` (`--navy-950: #0B1220`) harmonized with `.brand-surface-pill` / `.brand-surface-mark` `#FFFFFF` containers (`fd0a9f8`). |
-| **Teacher Portal & Cohort Analytics** | **Planned** | Not yet designed or implemented. |
+| **Playwright Chromium E2E Smoke Suite** | **Implemented** | 7 hermetic school-lab E2E journeys in `e2e/school-lab-smoke.spec.ts` (`5fd9600`, extended in `479dd26` & `53a3edd`). |
+| **Teacher & Lab Coordinator Portal** | **Implemented** | Completed in commit `479dd26` (`/teacher`, school-scoped read-only RLS, CWE-1236 formula-safe CSV export, `tests/teacher-analytics.test.ts`). |
+| **Adaptive 3-Min Spoken Placement** | **Implemented** | Completed in commit `53a3edd` (`/placement`, `/api/placement/evaluate` & `skip`, hybrid speech-floor evaluator, `placedStage` unlock bridge, `tests/placement.test.ts`). |
 
 ---
 
 ## G. Development Decisions and Non-Negotiable Constraints
 
-1. **Zero Exam-Board / Grade Terminology:** Never expose `NCP`, `IGCSE`, `CEFR`, `Grade 9`, `Grade 10`, or `Matric` anywhere in UI, prompts, or curriculum.
-2. **Strict Semantic Color Discipline:** Cobalt (`#1D4ED8`) is **exclusively** reserved for active microphone recording states and keyboard `:focus-visible` outlines. Failed/unmet mastery states must strictly use Crimson Red (`#991B1B` / `#B91C1C`).
-3. **Server-Only Sensitive Mutations:** `fluency_xp`, `streak_days`, `school_id`, and `current_stage` are protected by PostgreSQL triggers and updated strictly via `service_role` RPCs.
+1. **Zero Exam-Board / Grade Terminology:** Never expose exam-board acronyms, external framework codes, or school grade numbers anywhere in UI, prompts, SQL comments, tests, or curriculum.
+2. **Strict Semantic Color Discipline:** Cobalt (`#1D4ED8`) is **exclusively** reserved for active microphone recording states and keyboard `:focus-visible` outlines. Failed/unmet mastery states must strictly use Crimson Red (`#991B1B` / `#B91C1C`). Never place white body/button text directly on `#20A854`.
+3. **Server-Only Sensitive Mutations:** All 8 sensitive `profiles` columns (`fluency_xp`, `streak_days`, `last_active_date_pkt`, `school_id`, `current_stage`, `role`, `placed_stage`, `placement_completed_at`) are protected by `protect_profile_sensitive_columns()` and updated strictly via `service_role` RPCs (`award_fluency_xp`, `record_daily_streak`, `complete_spoken_placement`).
 4. **Fail-Closed Production Auth:** If Supabase env vars are missing in `production`, middleware and API routes fail closed (never falling back to dev-preview mode).
 5. **Deterministic Hardware & Memory Cleanup:** Every mic stream, `AudioContext`, Web Speech utterance, and `URL.createObjectURL` audio blob must be deterministically released on component unmount and on the sign-out event.
 6. **PKT Timezone for Streaks:** Daily streaks are computed strictly in Pakistan Standard Time (`Asia/Karachi`, UTC+5) inside PostgreSQL (`record_daily_streak`).
@@ -228,23 +245,18 @@ flowchart TD
 
 ---
 
-## H. Immediate Priorities and Roadmap
+## H. Completed Milestones & Remaining Operational Priorities
 
-### Priority 0 — Immediate Verification & Rebrand (First Sprint in Carbon 4)
-1. **Sync Live `main` Baseline:** Inspect live `https://github.com/shujat-mldl/mualim-web` to verify whether the 3 late-session prompts (NAT rate-limit fix, `bom1` region + `React.cache()`, Midnight Navy sidebar) are merged on `main`.
-2. **Verify School-Lab NAT Rate-Limit Fix:** Confirm `/api/auth/verify-school` allows `≥250` lookups/15 min per IP and `/api/auth/register` allows `≥150`/15 min per IP, with `onBlur` deduplication, so 40-seat school labs never hit HTTP 429.
-3. **Execute Complete Rebrand to SpeakUp by Mualim:**
-   - Add official logo asset (`public/brand/speakup-by-mualim-logo.jpeg` + transparent SVG/PNG lockup & icon-only mark for collapsed 64px sidebar and favicon).
-   - Update all user-facing branding touchpoints enumerated in `DESIGN_SYSTEM_AND_BRANDING.md` (`layout.tsx`, `BrandLogo.tsx`, `Sidebar.tsx`, `login/page.tsx`, `error.tsx`, `not-found.tsx`, `TranscriptFeed.tsx`, `RecordingDock.tsx`, `SpeakingStudioClient.tsx`, `SpeakingFeedbackClient.tsx`, `groq/prompts.ts`, `audio/recorder.ts`).
-   - Harmonize primary UI brand accents with the logo's **Deep Forest Teal (`#04483C`)** and **Vibrant SpeakUp Emerald (`#20A854`)** without violating Cobalt mic-only or Crimson error rules.
+### Completed on `origin/main` (Commits `fd0a9f8` → `53a3edd`)
+1. **Complete Rebrand to SpeakUp by Mualim (`fd0a9f8`):** Official logo assets, WCAG AA brand tokens, Midnight Navy chrome with crisp white logo containers, and updated UI/AI prompts.
+2. **Shared School-Lab NAT Rate-Limit & Lookup Deduplication (`b6e09a0`):** Raised limits (`250/15m` verify-school, `150/15m` register) with `shouldSkipBlurSchoolVerify` and single-flight promise sharing.
+3. **Hermetic Playwright E2E Smoke Suite (`5fd9600`, extended in `479dd26` & `53a3edd`):** 7 automated Chromium journeys covering auth/signup, responsive shell, 5-step lesson mastery, Speaking Studio + Feedback, Shared Lab sign-out wipe, Teacher Analytics + CSV export, and Spoken Placement + Intermediate unlock.
+4. **Teacher & Lab Coordinator Analytics Portal (`479dd26`):** School-scoped read-only cohort KPIs, focus areas, stage distribution, filtering, and CWE-1236 formula-safe CSV export.
+5. **Adaptive 3-Minute Spoken Placement Diagnostic (`53a3edd`):** Optional 3-prompt voice check with hybrid LLM + deterministic speech-floor anti-overplacement protection and `placedStage` unlock bridge.
 
-### Priority 1 — Stabilization & Production Observability
-4. **Configure Upstash Redis in Production:** Ensure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are active in Vercel so rate limiting is truly distributed across serverless instances.
-5. **End-to-End Smoke Suite (Playwright):** Add automated browser tests covering school code verification, self-signup, 5-step lesson progression, Speaking Studio mock mic flow, and Shared Lab sign-out cleanup.
-
-### Priority 2 — Product Expansion
-6. **Teacher & Lab Coordinator Dashboard:** School-scoped read-only cohort view (active speaking minutes, completed lessons, struggling L1 traps, CSV export).
-7. **Adaptive Placement Check:** Optional 3-minute spoken diagnostic at signup to recommend starting stage (`foundation` vs `developing` vs `intermediate`).
+### Remaining Production Operations & Future Roadmap
+6. **Apply Migrations `0006` & `0007` + Verify Upstash Redis in Production:** Run `0006_teacher_role_and_school_analytics.sql` and `0007_spoken_placement_diagnostic.sql` against production Supabase, promote initial school teacher accounts via SQL Editor, and confirm Upstash Redis env vars are active in Vercel.
+7. **Future Multi-School District Super-Admin Tooling:** Self-service school onboarding and teacher role management UI (currently handled cleanly via service-role SQL).
 
 ---
 
