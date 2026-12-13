@@ -37,9 +37,9 @@ export function SpeakingGoalRing({
           gap: '8px',
         }}
       >
-        <h3 className="kpi-eyebrow" style={{ margin: 0 }}>
+        <h2 className="kpi-eyebrow" style={{ margin: 0 }}>
           Today’s Speaking Goal
-        </h3>
+        </h2>
         <span className="mono" style={{ fontSize: '12px', fontWeight: 700, color: '#0F766E' }}>
           {clampedPct}%
         </span>
@@ -67,7 +67,7 @@ export function SpeakingGoalRing({
             cy="55"
             r={radius}
             fill="none"
-            stroke={clampedPct >= 100 ? '#047857' : '#0D9488'}
+            stroke={clampedPct >= 100 ? '#047857' : '#0F766E'}
             strokeWidth="9"
             strokeLinecap="round"
             strokeDasharray={circumference.toFixed(1)}

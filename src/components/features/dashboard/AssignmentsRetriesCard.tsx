@@ -21,7 +21,7 @@ export function AssignmentsRetriesCard({
     <section className="mualim-card card-equal col-6">
       <div>
         <div className="card-header">
-          <h3 className="card-title">Assignments &amp; Retries</h3>
+          <h2 className="card-title">Assignments &amp; Retries</h2>
           <span className="badge badge-neutral">
             {assignments.length} Up Next
           </span>

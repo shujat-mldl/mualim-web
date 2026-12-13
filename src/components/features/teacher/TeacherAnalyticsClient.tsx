@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   AlertCircle,
   Award,
@@ -24,9 +25,9 @@ import type {
   TeacherDashboardViewModel,
 } from '@/types/domain';
 
-type StageFilter = 'ALL' | ProficiencyStage;
-type ActivityFilter = 'all' | 'needs_attention';
-type SortOption =
+export type StageFilter = 'ALL' | ProficiencyStage;
+export type ActivityFilter = 'all' | 'needs_attention';
+export type SortOption =
   | 'speaking_7d'
   | 'speaking_total'
   | 'lessons_mastered'
@@ -102,16 +103,86 @@ function sortStudentRows(
 
 interface TeacherAnalyticsClientProps {
   data: TeacherDashboardViewModel;
+  initialCohort?: string;
+  initialStage?: StageFilter;
+  initialActivityFilter?: ActivityFilter;
+  initialSortBy?: SortOption;
 }
 
-export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
+export function TeacherAnalyticsClient({
+  data,
+  initialCohort = 'ALL',
+  initialStage = 'ALL',
+  initialActivityFilter = 'all',
+  initialSortBy = 'speaking_7d',
+}: TeacherAnalyticsClientProps) {
+  const router = useRouter();
   const { showToast } = useToast();
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCohort, setSelectedCohort] = useState<string>('ALL');
-  const [selectedStage, setSelectedStage] = useState<StageFilter>('ALL');
-  const [activityFilter, setActivityFilter] = useState<ActivityFilter>('all');
-  const [sortBy, setSortBy] = useState<SortOption>('speaking_7d');
+  const [selectedCohort, setSelectedCohort] = useState<string>(initialCohort);
+  const [selectedStage, setSelectedStage] = useState<StageFilter>(initialStage);
+  const [activityFilter, setActivityFilter] = useState<ActivityFilter>(
+    initialActivityFilter
+  );
+  const [sortBy, setSortBy] = useState<SortOption>(initialSortBy);
+
+  function syncTeacherUrl(next: {
+    cohort: string;
+    stage: StageFilter;
+    status: ActivityFilter;
+    sort: SortOption;
+  }) {
+    const params = new URLSearchParams();
+    if (next.cohort !== 'ALL') params.set('cohort', next.cohort);
+    if (next.stage !== 'ALL') params.set('stage', next.stage);
+    if (next.status !== 'all') params.set('status', next.status);
+    if (next.sort !== 'speaking_7d') params.set('sort', next.sort);
+    const query = params.toString();
+    router.replace(query ? `/teacher?${query}` : '/teacher', {
+      scroll: false,
+    });
+  }
+
+  function handleCohortChange(nextCohort: string) {
+    setSelectedCohort(nextCohort);
+    syncTeacherUrl({
+      cohort: nextCohort,
+      stage: selectedStage,
+      status: activityFilter,
+      sort: sortBy,
+    });
+  }
+
+  function handleStageChange(nextStage: StageFilter) {
+    setSelectedStage(nextStage);
+    syncTeacherUrl({
+      cohort: selectedCohort,
+      stage: nextStage,
+      status: activityFilter,
+      sort: sortBy,
+    });
+  }
+
+  function handleActivityChange(nextStatus: ActivityFilter) {
+    setActivityFilter(nextStatus);
+    syncTeacherUrl({
+      cohort: selectedCohort,
+      stage: selectedStage,
+      status: nextStatus,
+      sort: sortBy,
+    });
+  }
+
+  function handleSortChange(nextSort: SortOption) {
+    setSortBy(nextSort);
+    syncTeacherUrl({
+      cohort: selectedCohort,
+      stage: selectedStage,
+      status: activityFilter,
+      sort: nextSort,
+    });
+  }
 
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
@@ -152,6 +223,7 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
     setSelectedStage('ALL');
     setActivityFilter('all');
     setSortBy('speaking_7d');
+    router.replace('/teacher', { scroll: false });
   }
 
   function handleExportCsv() {
@@ -457,7 +529,7 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
               aria-label="Filter by cohort"
               className="form-select"
               value={selectedCohort}
-              onChange={(event) => setSelectedCohort(event.target.value)}
+              onChange={(event) => handleCohortChange(event.target.value)}
               style={{
                 width: 'auto',
                 minWidth: '148px',
@@ -477,7 +549,9 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
               aria-label="Sort students"
               className="form-select"
               value={sortBy}
-              onChange={(event) => setSortBy(event.target.value as SortOption)}
+              onChange={(event) =>
+                handleSortChange(event.target.value as SortOption)
+              }
               style={{
                 width: 'auto',
                 minWidth: '172px',
@@ -503,7 +577,7 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
               type="button"
               className={`segmented-btn ${activityFilter === 'all' ? 'active' : ''}`}
               aria-pressed={activityFilter === 'all'}
-              onClick={() => setActivityFilter('all')}
+              onClick={() => handleActivityChange('all')}
             >
               All Learners ({data.students.length})
             </button>
@@ -511,7 +585,7 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
               type="button"
               className={`segmented-btn ${activityFilter === 'needs_attention' ? 'active' : ''}`}
               aria-pressed={activityFilter === 'needs_attention'}
-              onClick={() => setActivityFilter('needs_attention')}
+              onClick={() => handleActivityChange('needs_attention')}
             >
               Needs Attention ({data.kpis.atRiskStudentsCount})
             </button>
@@ -544,7 +618,7 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
                   type="button"
                   className={`btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}`}
                   aria-pressed={active}
-                  onClick={() => setSelectedStage(stage)}
+                  onClick={() => handleStageChange(stage)}
                 >
                   {stage === 'ALL' ? 'All Stages' : stage}
                 </button>
@@ -643,7 +717,12 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
               </button>
             </div>
           ) : (
-            <div style={{ overflowX: 'auto' }}>
+            <div
+              style={{
+                overflowX: 'auto',
+                WebkitOverflowScrolling: 'touch',
+              }}
+            >
               <table
                 aria-label="School cohort learner progress"
                 style={{
@@ -723,7 +802,10 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
                                 color: 'var(--ink-500)',
                               }}
                             >
-                              {student.cohortLabel} · {student.fluencyXp} XP
+                              {student.cohortLabel} ·{' '}
+                              <span className="mono">
+                                {student.fluencyXp} XP
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -760,6 +842,7 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
                           {student.lessonsMasteredCount} mastered
                         </div>
                         <div
+                          className="mono"
                           style={{ fontSize: '11.5px', color: 'var(--ink-500)' }}
                         >
                           {student.lessonsInProgressCount} in progress
@@ -923,6 +1006,11 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
                     </div>
                     <div
                       className="progress-track"
+                      role="progressbar"
+                      aria-label={`${focus.focusArea} spoken retry mastery`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.min(100, Math.max(0, focus.retryRatePct))}
                       style={{ marginBottom: '8px' }}
                     >
                       <div
@@ -1001,7 +1089,14 @@ export function TeacherAnalyticsClient({ data }: TeacherAnalyticsClientProps) {
                       {item.count === 1 ? 'student' : 'students'} ({item.pct}%)
                     </span>
                   </div>
-                  <div className="progress-track">
+                  <div
+                    className="progress-track"
+                    role="progressbar"
+                    aria-label={`${item.stage} stage learner share`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.min(100, Math.max(0, item.pct))}
+                  >
                     <div
                       className="progress-fill"
                       style={{ width: `${Math.min(100, Math.max(0, item.pct))}%` }}

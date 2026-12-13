@@ -59,11 +59,11 @@ export default async function DashboardPage() {
         >
           <span className="badge badge-amber">
             <Flame size={14} aria-hidden="true" />
-            <span>{student.streakDays}-Day Streak</span>
+            <span className="mono">{student.streakDays}-Day Streak</span>
           </span>
           <span className="badge badge-teal">
             <Sparkles size={14} aria-hidden="true" />
-            <span>{student.fluencyXp} XP</span>
+            <span className="mono">{student.fluencyXp} XP</span>
           </span>
         </div>
       </div>

@@ -9,6 +9,7 @@ import { getStudentLessonProgressMap } from '@/lib/progress/queries';
 import type { ProficiencyStage } from '@/types/domain';
 
 type StageFilter = 'All' | ProficiencyStage;
+type ViewMode = 'roadmap' | 'structured';
 
 function parseStageParam(raw: string | string[] | undefined): StageFilter {
   const value = Array.isArray(raw) ? raw[0] : raw;
@@ -23,10 +24,18 @@ function parseStageParam(raw: string | string[] | undefined): StageFilter {
   return 'All';
 }
 
+function parseViewParam(raw: string | string[] | undefined): ViewMode {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return value === 'structured' ? 'structured' : 'roadmap';
+}
+
 export default async function LearningPathPage({
   searchParams,
 }: {
-  searchParams: Promise<{ stage?: string | string[] }>;
+  searchParams: Promise<{
+    stage?: string | string[];
+    view?: string | string[];
+  }>;
 }) {
   const [params, units, progressByLessonId, student] = await Promise.all([
     searchParams,
@@ -52,6 +61,7 @@ export default async function LearningPathPage({
       currentStage={currentStage}
       activeUnitId={activeUnit?.id ?? 'u1'}
       initialStageFilter={parseStageParam(params.stage)}
+      initialViewMode={parseViewParam(params.view)}
     />
   );
 }

@@ -83,6 +83,11 @@ export function HeroLessonCard({ lesson }: HeroLessonCardProps) {
           </div>
 
           <div
+            role="progressbar"
+            aria-label="Recommended lesson step completion"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.min(100, Math.max(0, stepProgress))}
             style={{
               background: 'rgba(255, 255, 255, 0.14)',
               height: '8px',

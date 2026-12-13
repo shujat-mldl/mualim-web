@@ -15,37 +15,51 @@ export function StageProgressBar({ stages }: StageProgressBarProps) {
 
   return (
     <>
-      <div className="path-strip" aria-label="Proficiency Stage Progress">
-        {stages.map((item, index) => (
-          <Fragment key={item.stage}>
-            {index > 0 ? (
-              <span className="path-strip-arrow" aria-hidden="true">
-                →
-              </span>
-            ) : null}
+      <nav className="path-strip" aria-label="Proficiency Stage Progress">
+        {stages.map((item, index) => {
+          const statusLabel =
+            item.status === 'completed'
+              ? 'Completed'
+              : item.status === 'active'
+                ? 'Current'
+                : item.status === 'locked'
+                  ? 'Locked'
+                  : 'Unlocked';
 
-            {item.status === 'locked' ? (
-              <button
-                type="button"
-                className="path-strip-item locked"
-                onClick={() => setLockedStage(item.stage)}
-              >
-                <Lock size={13} aria-hidden="true" />
-                <span>{item.label}</span>
-              </button>
-            ) : (
-              <Link
-                href={item.href}
-                className={`path-strip-item ${item.status}`}
-              >
-                <span aria-hidden="true">
-                  {item.status === 'completed' ? '✓' : '●'}
+          return (
+            <Fragment key={item.stage}>
+              {index > 0 ? (
+                <span className="path-strip-arrow" aria-hidden="true">
+                  →
                 </span>
-                <span>{item.label}</span>
-              </Link>
-            )}
-          </Fragment>
-        ))}
+              ) : null}
+
+              {item.status === 'locked' ? (
+                <button
+                  type="button"
+                  className="path-strip-item locked"
+                  onClick={() => setLockedStage(item.stage)}
+                >
+                  <Lock size={13} aria-hidden="true" />
+                  <span>{item.label}</span>
+                  <span className="sr-only"> ({statusLabel})</span>
+                </button>
+              ) : (
+                <Link
+                  href={item.href}
+                  className={`path-strip-item ${item.status}`}
+                  aria-current={item.status === 'active' ? 'step' : undefined}
+                >
+                  <span aria-hidden="true">
+                    {item.status === 'completed' ? '✓' : '●'}
+                  </span>
+                  <span>{item.label}</span>
+                  <span className="sr-only"> ({statusLabel})</span>
+                </Link>
+              )}
+            </Fragment>
+          );
+        })}
 
         <Link
           href="/learning-path"
@@ -54,7 +68,7 @@ export function StageProgressBar({ stages }: StageProgressBarProps) {
         >
           View Full Path →
         </Link>
-      </div>
+      </nav>
 
       <Modal
         open={Boolean(lockedStage)}

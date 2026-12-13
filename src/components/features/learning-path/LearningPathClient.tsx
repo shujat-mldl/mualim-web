@@ -34,6 +34,7 @@ interface LearningPathClientProps {
   currentStage: ProficiencyStage;
   activeUnitId: string;
   initialStageFilter: StageFilter;
+  initialViewMode?: ViewMode;
 }
 
 export function LearningPathClient({
@@ -43,11 +44,12 @@ export function LearningPathClient({
   currentStage,
   activeUnitId,
   initialStageFilter,
+  initialViewMode = 'roadmap',
 }: LearningPathClientProps) {
   const router = useRouter();
   const [stageFilter, setStageFilter] =
     useState<StageFilter>(initialStageFilter);
-  const [viewMode, setViewMode] = useState<ViewMode>('roadmap');
+  const [viewMode, setViewMode] = useState<ViewMode>(initialViewMode);
   const [lockedUnitTitle, setLockedUnitTitle] = useState<string | null>(null);
 
   const visibleUnits = useMemo(() => {
@@ -77,16 +79,28 @@ export function LearningPathClient({
     );
   }, [units, progressByLessonId]);
 
-  function handleStageFilterChange(nextStage: StageFilter) {
-    setStageFilter(nextStage);
+  function syncPathUrl(nextStage: StageFilter, nextView: ViewMode) {
     const params = new URLSearchParams();
     if (nextStage !== 'All') {
       params.set('stage', nextStage);
+    }
+    if (nextView === 'structured') {
+      params.set('view', 'structured');
     }
     const query = params.toString();
     router.replace(query ? `/learning-path?${query}` : '/learning-path', {
       scroll: false,
     });
+  }
+
+  function handleStageFilterChange(nextStage: StageFilter) {
+    setStageFilter(nextStage);
+    syncPathUrl(nextStage, viewMode);
+  }
+
+  function handleViewModeChange(nextView: ViewMode) {
+    setViewMode(nextView);
+    syncPathUrl(stageFilter, nextView);
   }
 
   return (
@@ -124,7 +138,7 @@ export function LearningPathClient({
             type="button"
             className={`segmented-btn ${viewMode === 'roadmap' ? 'active' : ''}`}
             aria-pressed={viewMode === 'roadmap'}
-            onClick={() => setViewMode('roadmap')}
+            onClick={() => handleViewModeChange('roadmap')}
           >
             Visual Path
           </button>
@@ -132,7 +146,7 @@ export function LearningPathClient({
             type="button"
             className={`segmented-btn ${viewMode === 'structured' ? 'active' : ''}`}
             aria-pressed={viewMode === 'structured'}
-            onClick={() => setViewMode('structured')}
+            onClick={() => handleViewModeChange('structured')}
           >
             Structured Study
           </button>
@@ -221,9 +235,9 @@ export function LearningPathClient({
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: '16.5px', fontWeight: 700 }}>
+                    <h2 style={{ fontSize: '16.5px', fontWeight: 700 }}>
                       {unit.title}
-                    </h3>
+                    </h2>
                     <p
                       style={{
                         fontSize: '13.5px',
@@ -256,7 +270,15 @@ export function LearningPathClient({
                           maxWidth: '340px',
                         }}
                       >
-                        <div className="progress-track" style={{ flex: 1 }}>
+                        <div
+                          className="progress-track"
+                          role="progressbar"
+                          aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-valuenow={progressPct}
+                          style={{ flex: 1 }}
+                        >
                           <div
                             className={`progress-fill ${isDone ? 'emerald' : ''}`}
                             style={{ width: `${progressPct}%` }}
@@ -422,7 +444,11 @@ export function LearningPathClient({
                 style={{
                   padding: '20px',
                   ...(isLocked
-                    ? { opacity: 0.74, background: 'var(--surface-muted)' }
+                    ? {
+                        background: 'var(--surface-muted)',
+                        borderStyle: 'dashed',
+                        borderColor: 'var(--border)',
+                      }
                     : {}),
                 }}
               >
@@ -465,9 +491,9 @@ export function LearningPathClient({
                         speaking
                       </span>
                     </div>
-                    <h3 style={{ fontSize: '17px', fontWeight: 800 }}>
+                    <h2 style={{ fontSize: '17px', fontWeight: 800 }}>
                       {unit.title}
-                    </h3>
+                    </h2>
                   </div>
 
                   <div
@@ -491,7 +517,14 @@ export function LearningPathClient({
                         </span>
                         <strong className="mono">{progressPct}%</strong>
                       </div>
-                      <div className="progress-track">
+                      <div
+                        className="progress-track"
+                        role="progressbar"
+                        aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={progressPct}
+                      >
                         <div
                           className={`progress-fill ${progressPct === 100 ? 'emerald' : ''}`}
                           style={{ width: `${progressPct}%` }}

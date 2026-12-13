@@ -26,7 +26,7 @@ export function SpeakingWarmUpCard({ topics }: SpeakingWarmUpCardProps) {
     <section className="mualim-card card-equal col-6">
       <div>
         <div className="card-header">
-          <h3 className="card-title">5-Minute Speaking Warm-Up</h3>
+          <h2 className="card-title">5-Minute Speaking Warm-Up</h2>
           <span className="badge badge-teal">+20 XP / turn</span>
         </div>
 

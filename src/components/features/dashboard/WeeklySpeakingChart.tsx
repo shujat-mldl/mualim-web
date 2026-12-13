@@ -28,7 +28,7 @@ export function WeeklySpeakingChart({
           <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
             7-Day Activity
           </div>
-          <h3 className="card-title">Weekly Active Speaking</h3>
+          <h2 className="card-title">Weekly Active Speaking</h2>
         </div>
         {rightMeta ? (
           <span style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
@@ -52,6 +52,17 @@ export function WeeklySpeakingChart({
         role="img"
         aria-label={`Weekly active speaking minutes chart with ${goalMinutes} minute daily speaking goal`}
       >
+        <text
+          x="29"
+          y="14"
+          textAnchor="end"
+          fontSize="9.5"
+          fill="#64748B"
+          fontWeight="600"
+        >
+          min
+        </text>
+
         {[0, 15, 30, 45].map((value) => {
           const y = yFor(value);
           return (
@@ -97,7 +108,17 @@ export function WeeklySpeakingChart({
                   fill={hitGoal ? '#0D5C56' : '#0F766E'}
                   aria-label={barLabel}
                 />
-              ) : null}
+              ) : (
+                <rect
+                  x={cx - 12}
+                  y={(baseY - 2).toFixed(1)}
+                  width="24"
+                  height="2"
+                  rx="1"
+                  fill="#CBD5E1"
+                  aria-label={barLabel}
+                />
+              )}
 
               <text
                 x={cx}
@@ -121,7 +142,18 @@ export function WeeklySpeakingChart({
                 >
                   {point.minutes}m
                 </text>
-              ) : null}
+              ) : (
+                <text
+                  x={cx}
+                  y={(baseY - 7).toFixed(1)}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fill="#64748B"
+                  fontWeight="600"
+                >
+                  0m
+                </text>
+              )}
             </g>
           );
         })}
@@ -157,6 +189,15 @@ export function WeeklySpeakingChart({
           {goalMinutes}m goal
         </text>
       </svg>
+
+      <ul className="sr-only">
+        {data.map((point) => (
+          <li key={point.day}>
+            {point.day}: {point.minutes} minutes active speaking
+            {point.minutes >= goalMinutes ? ` (${goalMinutes}m goal met)` : ''}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

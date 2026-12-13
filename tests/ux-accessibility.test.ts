@@ -147,3 +147,93 @@ describe('Wave 1 — UX Accessibility & Design Token Contracts', () => {
     }
   });
 });
+
+describe('Wave 2 — Auth, Dashboard Data Viz, URL State & Progressbar Contracts', () => {
+  it('login/page.tsx renders .skip-link, Show/Hide password aria-label, studentIdHint wiring, and zero cobalt strings', () => {
+    const login = readRepoFile('src/app/(auth)/login/page.tsx');
+
+    assert.match(
+      login,
+      /<a\s+href="#login-form-panel"\s+className="skip-link">\s*Skip to sign-in form\s*<\/a>/
+    );
+    assert.match(login, /id="login-form-panel"/);
+    assert.match(
+      login,
+      /aria-label=\{showPassword \? 'Hide password' : 'Show password'\}/
+    );
+    assert.match(login, /aria-describedby="studentIdHint"/);
+    assert.match(login, /id="studentIdHint"/);
+    assert.match(login, /id="loginFormError"/);
+    assert.doesNotMatch(login, /#1D4ED8|--cobalt-|\bcobalt\b/i);
+  });
+
+  it('Dashboard cards use semantic h2 headings (zero skipped h3 headings) and #0F766E ring contrast', () => {
+    const ring = readRepoFile(
+      'src/components/features/dashboard/SpeakingGoalRing.tsx'
+    );
+    const assignments = readRepoFile(
+      'src/components/features/dashboard/AssignmentsRetriesCard.tsx'
+    );
+    const warmup = readRepoFile(
+      'src/components/features/dashboard/SpeakingWarmUpCard.tsx'
+    );
+    const competencies = readRepoFile(
+      'src/components/features/dashboard/CompetenciesCard.tsx'
+    );
+    const weekly = readRepoFile(
+      'src/components/features/dashboard/WeeklySpeakingChart.tsx'
+    );
+
+    for (const [label, source] of [
+      ['SpeakingGoalRing', ring],
+      ['AssignmentsRetriesCard', assignments],
+      ['SpeakingWarmUpCard', warmup],
+      ['CompetenciesCard', competencies],
+      ['WeeklySpeakingChart', weekly],
+    ] as const) {
+      assert.match(source, /<h2\b/, `${label} must use semantic <h2>`);
+      assert.doesNotMatch(
+        source,
+        /<h3\b/,
+        `${label} must not skip heading levels with <h3>`
+      );
+    }
+
+    assert.match(ring, /'#0F766E'/);
+    assert.doesNotMatch(ring, /'#0D9488'/);
+    assert.match(competencies, /role="progressbar"/);
+  });
+
+  it('WeeklySpeakingChart includes .sr-only 7-day summary list and 0m zero-day marker', () => {
+    const weekly = readRepoFile(
+      'src/components/features/dashboard/WeeklySpeakingChart.tsx'
+    );
+
+    assert.match(weekly, /<ul className="sr-only">/);
+    assert.match(weekly, />\s*0m\s*<\/text>/);
+    assert.match(weekly, />\s*min\s*<\/text>/);
+  });
+
+  it('LearningPathClient syncs viewMode (?view=structured) and uses h2 unit headings without opacity: 0.74', () => {
+    const lp = readRepoFile(
+      'src/components/features/learning-path/LearningPathClient.tsx'
+    );
+
+    assert.match(lp, /params\.set\('view', 'structured'\)/);
+    assert.match(lp, /router\.replace\(/);
+    assert.match(lp, /<h2\b/);
+    assert.doesNotMatch(lp, /<h3\b/);
+    assert.doesNotMatch(lp, /opacity:\s*0\.74/);
+    assert.match(lp, /role="progressbar"/);
+  });
+
+  it('TeacherAnalyticsClient syncs URL filter params via router.replace and contains zero cobalt strings', () => {
+    const teacher = readRepoFile(
+      'src/components/features/teacher/TeacherAnalyticsClient.tsx'
+    );
+
+    assert.match(teacher, /router\.replace\(/);
+    assert.match(teacher, /WebkitOverflowScrolling:\s*'touch'/);
+    assert.doesNotMatch(teacher, /#1D4ED8|--cobalt-|\bcobalt\b/i);
+  });
+});

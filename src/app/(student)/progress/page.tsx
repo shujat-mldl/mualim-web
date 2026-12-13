@@ -42,11 +42,11 @@ export default async function ProgressPage() {
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <span className="badge badge-amber">
             <Flame size={14} aria-hidden="true" />
-            <span>{student.streakDays}-Day Streak</span>
+            <span className="mono">{student.streakDays}-Day Streak</span>
           </span>
           <span className="badge badge-teal">
             <Sparkles size={14} aria-hidden="true" />
-            <span>{student.fluencyXp} Fluency XP</span>
+            <span className="mono">{student.fluencyXp} Fluency XP</span>
           </span>
         </div>
       </div>
@@ -91,6 +91,7 @@ export default async function ProgressPage() {
             {data.weeklySpeakingTotalMin} min
           </div>
           <div
+            className="mono"
             style={{
               fontSize: '12px',
               color: ratioPct >= 50 ? 'var(--emerald-700)' : 'var(--ink-500)',
@@ -195,7 +196,14 @@ export default async function ProgressPage() {
                     {item.score}%
                   </span>
                 </div>
-                <div className="progress-track">
+                <div
+                  className="progress-track"
+                  role="progressbar"
+                  aria-label={`${item.name} mastery`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.min(100, Math.max(0, item.score))}
+                >
                   <div
                     className={`progress-fill ${item.tone === 'amber' ? 'amber' : ''}`}
                     style={{

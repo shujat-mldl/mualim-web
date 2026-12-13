@@ -1,14 +1,29 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useSyncExternalStore, useTransition } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Check, Lock, Mic, Play, Volume2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  Check,
+  Loader2,
+  Lock,
+  Mic,
+  Play,
+  Square,
+  Volume2,
+} from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import { evaluateUnitVocabMastery } from '@/lib/curriculum/mastery-rules';
 import { getLessonStatus } from '@/lib/curriculum/progress-logic';
 import { updateUrduSupportAction } from '@/lib/progress/actions';
-import { speakEnglishText } from '@/lib/speech/tts';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
 import type {
   CurriculumUnitMetadata,
   LessonProgressRecord,
@@ -33,6 +48,15 @@ interface UnitOverviewClientProps {
   initialUrduSupport: boolean;
 }
 
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
+
 export function UnitOverviewClient({
   unit,
   allUnits,
@@ -48,6 +72,11 @@ export function UnitOverviewClient({
   const { showToast } = useToast();
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [, startTransition] = useTransition();
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
 
   const recommendedLesson =
     unit.lessons.find(
@@ -75,6 +104,10 @@ export function UnitOverviewClient({
   }
 
   function handleSpeakWord(word: string) {
+    if (ttsSnapshot.activeText === word && ttsSnapshot.phase !== 'idle') {
+      stopSpeechPlayback();
+      return;
+    }
     const spoken = speakEnglishText(word);
     if (!spoken) {
       showToast(
@@ -176,13 +209,14 @@ export function UnitOverviewClient({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '5px',
+                    minHeight: '36px',
                     padding: '4px 10px',
                     borderRadius: '999px',
                     fontSize: '12px',
                     fontWeight: 600,
                     background: 'var(--surface-muted)',
-                    border: '1px solid var(--border-subtle)',
-                    color: 'var(--ink-400)',
+                    border: '1px dashed var(--border)',
+                    color: 'var(--ink-500)',
                     cursor: 'pointer',
                   }}
                 >
@@ -202,6 +236,7 @@ export function UnitOverviewClient({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '5px',
+                  minHeight: '36px',
                   padding: '4px 10px',
                   borderRadius: '999px',
                   fontSize: '12px',
@@ -334,7 +369,14 @@ export function UnitOverviewClient({
               <span>Unit Progress</span>
               <span className="mono">{unitProgressPct}%</span>
             </div>
-            <div className="progress-track">
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-label={`Unit ${unit.orderIndex} progress`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.min(100, Math.max(0, unitProgressPct))}
+            >
               <div
                 className={`progress-fill ${unitProgressPct === 100 ? 'emerald' : ''}`}
                 style={{ width: `${unitProgressPct}%` }}
@@ -545,62 +587,99 @@ export function UnitOverviewClient({
               <div
                 style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}
               >
-                {unit.vocab.slice(0, 4).map((item) => (
-                  <div
-                    key={item.word}
-                    style={{
-                      padding: '10px 12px',
-                      border: '1px solid var(--border-subtle)',
-                      borderRadius: '10px',
-                      background: 'var(--surface-muted)',
-                    }}
-                  >
+                {unit.vocab.slice(0, 4).map((item) => {
+                  const isWordLoading =
+                    ttsSnapshot.phase === 'loading' &&
+                    ttsSnapshot.activeText === item.word;
+                  const isWordPlaying =
+                    ttsSnapshot.phase === 'playing' &&
+                    ttsSnapshot.activeText === item.word;
+                  const isWordActive = isWordLoading || isWordPlaying;
+
+                  return (
                     <div
+                      key={item.word}
                       style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
+                        padding: '10px 12px',
+                        border: '1px solid var(--border-subtle)',
+                        borderRadius: '10px',
+                        background: 'var(--surface-muted)',
                       }}
                     >
-                      <div>
-                        <strong style={{ fontSize: '14.5px' }}>
-                          {item.word}
-                        </strong>
-                        <span
-                          className="mono"
-                          style={{
-                            fontSize: '12px',
-                            color: 'var(--ink-500)',
-                            marginLeft: '6px',
-                          }}
-                        >
-                          {item.ipa}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-sm"
-                        style={{ padding: '4px 8px' }}
-                        aria-label={`Listen to ${item.word}`}
-                        onClick={() => handleSpeakWord(item.word)}
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          gap: '8px',
+                        }}
                       >
-                        <Volume2 size={15} aria-hidden="true" />
-                      </button>
-                    </div>
+                        <div>
+                          <strong style={{ fontSize: '14.5px' }}>
+                            {item.word}
+                          </strong>
+                          <span
+                            className="mono"
+                            style={{
+                              fontSize: '12px',
+                              color: 'var(--ink-500)',
+                              marginLeft: '6px',
+                            }}
+                          >
+                            {item.ipa}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className={`btn ${isWordActive ? 'btn-outline-teal' : 'btn-ghost'} btn-sm`}
+                          style={{
+                            padding: '4px 10px',
+                            minWidth: '36px',
+                            minHeight: '36px',
+                          }}
+                          aria-label={
+                            isWordPlaying
+                              ? `Stop playing ${item.word}`
+                              : isWordLoading
+                                ? `Loading audio for ${item.word}`
+                                : `Listen to ${item.word}`
+                          }
+                          aria-pressed={isWordActive}
+                          onClick={() => handleSpeakWord(item.word)}
+                        >
+                          {isWordLoading ? (
+                            <Loader2
+                              size={15}
+                              className="animate-spin"
+                              aria-hidden="true"
+                            />
+                          ) : isWordPlaying ? (
+                            <Square size={13} aria-hidden="true" />
+                          ) : (
+                            <Volume2 size={15} aria-hidden="true" />
+                          )}
+                          {isWordLoading ? (
+                            <span>Loading…</span>
+                          ) : isWordPlaying ? (
+                            <span>Playing</span>
+                          ) : null}
+                        </button>
+                      </div>
 
-                    {urduSupport ? <UrduGloss text={item.urdu} /> : null}
+                      {urduSupport ? <UrduGloss text={item.urdu} /> : null}
 
-                    <div
-                      style={{
-                        fontSize: '13px',
-                        color: 'var(--ink-700)',
-                        marginTop: '6px',
-                      }}
-                    >
-                      &ldquo;{item.ex}&rdquo;
+                      <div
+                        style={{
+                          fontSize: '13px',
+                          color: 'var(--ink-700)',
+                          marginTop: '6px',
+                        }}
+                      >
+                        &ldquo;{item.ex}&rdquo;
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </section>

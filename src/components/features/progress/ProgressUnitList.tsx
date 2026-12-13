@@ -70,7 +70,15 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
                       maxWidth: '340px',
                     }}
                   >
-                    <div className="progress-track" style={{ flex: 1 }}>
+                    <div
+                      className="progress-track"
+                      role="progressbar"
+                      aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.min(100, Math.max(0, unit.progressPct))}
+                      style={{ flex: 1 }}
+                    >
                       <div
                         className={`progress-fill ${unit.progressPct === 100 ? 'emerald' : ''}`}
                         style={{ width: `${unit.progressPct}%` }}

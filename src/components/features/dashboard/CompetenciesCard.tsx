@@ -6,6 +6,9 @@ interface CompetenciesCardProps {
 }
 
 export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
+  const allZero =
+    competencies.length > 0 && competencies.every((c) => c.score === 0);
+
   return (
     <section className="mualim-card col-6">
       <div className="card-header">
@@ -13,7 +16,7 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
           <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
             Live Mastery
           </div>
-          <h3 className="card-title">Five English Competencies</h3>
+          <h2 className="card-title">Five English Competencies</h2>
         </div>
         <Link
           href="/progress"
@@ -24,7 +27,21 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
         </Link>
       </div>
 
+      {allZero ? (
+        <p
+          style={{
+            fontSize: '12.5px',
+            color: 'var(--ink-500)',
+            marginBottom: '12px',
+          }}
+        >
+          Scores populate automatically as you complete lesson steps and
+          Speaking Studio turns.
+        </p>
+      ) : null}
+
       {competencies.map((item) => {
+        const clampedScore = Math.min(100, Math.max(0, item.score));
         const dotTone =
           item.score >= 75 ? 'emerald' : item.score > 0 ? 'amber' : 'slate';
 
@@ -55,10 +72,17 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
                 {item.score}%
               </span>
             </div>
-            <div className="progress-track">
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-label={`${item.name} mastery`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={clampedScore}
+            >
               <div
                 className={`progress-fill ${item.tone === 'amber' ? 'amber' : ''}`}
-                style={{ width: `${Math.min(100, Math.max(0, item.score))}%` }}
+                style={{ width: `${clampedScore}%` }}
               />
             </div>
           </div>

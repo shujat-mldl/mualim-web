@@ -2,7 +2,14 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, CheckCircle2, Loader2, UserPlus } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Loader2,
+  UserPlus,
+} from 'lucide-react';
 import { SHARED_LAB_STORAGE_KEY } from '@/components/layout/SharedLabGuard';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useToast } from '@/components/ui/Toast';
@@ -17,6 +24,34 @@ import {
 import type { SchoolSummary } from '@/types/domain';
 
 type AuthMode = 'signin' | 'signup';
+
+function resolvePostAuthRedirect(isSchoolStaff: boolean): string {
+  const fallback = isSchoolStaff ? '/teacher' : '/dashboard';
+  if (typeof window === 'undefined') {
+    return fallback;
+  }
+  const rawNext = new URLSearchParams(window.location.search).get('next');
+  if (!rawNext) {
+    return fallback;
+  }
+  const candidate = rawNext.trim();
+  if (
+    !candidate.startsWith('/') ||
+    candidate.startsWith('//') ||
+    candidate === '/login' ||
+    candidate.startsWith('/login?') ||
+    candidate.startsWith('/login/')
+  ) {
+    return fallback;
+  }
+  if (
+    !isSchoolStaff &&
+    (candidate === '/teacher' || candidate.startsWith('/teacher/'))
+  ) {
+    return fallback;
+  }
+  return candidate;
+}
 
 export default function LoginPage() {
   const router = useRouter();
@@ -43,6 +78,8 @@ export default function LoginPage() {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [sharedLabMode, setSharedLabMode] = useState(true);
 
   const [formError, setFormError] = useState<string | null>(null);
@@ -55,6 +92,8 @@ export default function LoginPage() {
     setFormError(null);
     setShowSignInShortcut(false);
     setConfirmPassword('');
+    setShowPassword(false);
+    setShowConfirmPassword(false);
   }
 
   function persistSharedLabPreference() {
@@ -186,7 +225,9 @@ export default function LoginPage() {
           `Signed in to ${activeSchool.name} (local development preview)`,
           'success'
         );
-        router.push('/dashboard');
+        setShowPassword(false);
+        setShowConfirmPassword(false);
+        router.push(resolvePostAuthRedirect(false));
         return;
       }
 
@@ -245,7 +286,9 @@ export default function LoginPage() {
       const isSchoolStaff =
         profile.role === 'teacher' || profile.role === 'coordinator';
       showToast(`Welcome back to ${activeSchool.name}`, 'success');
-      router.push(isSchoolStaff ? '/teacher' : '/dashboard');
+      setShowPassword(false);
+      setShowConfirmPassword(false);
+      router.push(resolvePostAuthRedirect(isSchoolStaff));
       router.refresh();
     } catch {
       setFormError('Unable to sign in right now. Please try again.');
@@ -340,7 +383,9 @@ export default function LoginPage() {
           `Account ready for ${activeSchool.name} (local development preview)`,
           'success'
         );
-        router.push('/dashboard');
+        setShowPassword(false);
+        setShowConfirmPassword(false);
+        router.push(resolvePostAuthRedirect(false));
         return;
       }
 
@@ -363,7 +408,9 @@ export default function LoginPage() {
         `Welcome to ${activeSchool.name}, ${trimmedName}!`,
         'success'
       );
-      router.push('/dashboard');
+      setShowPassword(false);
+      setShowConfirmPassword(false);
+      router.push(resolvePostAuthRedirect(false));
       router.refresh();
     } catch {
       setFormError(
@@ -398,6 +445,10 @@ export default function LoginPage() {
 
   return (
     <div className="login-layout">
+      <a href="#login-form-panel" className="skip-link">
+        Skip to sign-in form
+      </a>
+
       <section className="login-hero">
         <svg
           className="login-hero-pattern"
@@ -535,7 +586,11 @@ export default function LoginPage() {
         </div>
       </section>
 
-      <section className="login-form-side">
+      <section
+        id="login-form-panel"
+        tabIndex={-1}
+        className="login-form-side"
+      >
         <div className="login-card">
           <div
             style={{
@@ -653,6 +708,14 @@ export default function LoginPage() {
                     }
                   }}
                   autoComplete={sharedLabMode ? 'off' : 'organization'}
+                  aria-invalid={Boolean(schoolError)}
+                  aria-describedby={
+                    schoolError
+                      ? 'schoolCodeError'
+                      : verifiedSchool
+                        ? 'verifiedSchoolStatus'
+                        : undefined
+                  }
                   required
                 />
                 <button
@@ -671,6 +734,8 @@ export default function LoginPage() {
 
               {verifiedSchool ? (
                 <div
+                  id="verifiedSchoolStatus"
+                  aria-live="polite"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -688,6 +753,7 @@ export default function LoginPage() {
 
               {schoolError ? (
                 <div
+                  id="schoolCodeError"
                   role="alert"
                   style={{
                     background: 'var(--crimson-50)',
@@ -763,10 +829,12 @@ export default function LoginPage() {
                 value={identifier}
                 onChange={(event) => setIdentifier(event.target.value)}
                 autoComplete={sharedLabMode ? 'off' : 'username'}
+                aria-describedby="studentIdHint"
                 maxLength={120}
                 required
               />
               <div
+                id="studentIdHint"
                 style={{
                   fontSize: '11.5px',
                   color: 'var(--ink-500)',
@@ -781,28 +849,53 @@ export default function LoginPage() {
               <label className="form-label" htmlFor="passwordInput">
                 Password
               </label>
-              <input
-                id="passwordInput"
-                className="form-input"
-                type="password"
-                placeholder={
-                  authMode === 'signin'
-                    ? 'Enter your password'
-                    : 'At least 8 characters'
-                }
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                autoComplete={
-                  sharedLabMode
-                    ? 'off'
-                    : authMode === 'signin'
-                      ? 'current-password'
-                      : 'new-password'
-                }
-                minLength={authMode === 'signup' ? 8 : undefined}
-                maxLength={72}
-                required
-              />
+              <div style={{ position: 'relative' }}>
+                <input
+                  id="passwordInput"
+                  className="form-input"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder={
+                    authMode === 'signin'
+                      ? 'Enter your password'
+                      : 'At least 8 characters'
+                  }
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  autoComplete={
+                    sharedLabMode
+                      ? 'off'
+                      : authMode === 'signin'
+                        ? 'current-password'
+                        : 'new-password'
+                  }
+                  minLength={authMode === 'signup' ? 8 : undefined}
+                  maxLength={72}
+                  style={{ paddingRight: '46px' }}
+                  required
+                />
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  style={{
+                    position: 'absolute',
+                    right: '4px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    padding: '6px',
+                    minWidth: '36px',
+                    minHeight: '36px',
+                  }}
+                >
+                  {showPassword ? (
+                    <EyeOff size={16} aria-hidden="true" />
+                  ) : (
+                    <Eye size={16} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
               {authMode === 'signin' ? (
                 <div
                   style={{
@@ -821,18 +914,47 @@ export default function LoginPage() {
                 <label className="form-label" htmlFor="confirmPasswordInput">
                   Confirm Password
                 </label>
-                <input
-                  id="confirmPasswordInput"
-                  className="form-input"
-                  type="password"
-                  placeholder="Re-enter your password"
-                  value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
-                  autoComplete={sharedLabMode ? 'off' : 'new-password'}
-                  minLength={8}
-                  maxLength={72}
-                  required
-                />
+                <div style={{ position: 'relative' }}>
+                  <input
+                    id="confirmPasswordInput"
+                    className="form-input"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    placeholder="Re-enter your password"
+                    value={confirmPassword}
+                    onChange={(event) => setConfirmPassword(event.target.value)}
+                    autoComplete={sharedLabMode ? 'off' : 'new-password'}
+                    minLength={8}
+                    maxLength={72}
+                    style={{ paddingRight: '46px' }}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    aria-label={
+                      showConfirmPassword
+                        ? 'Hide confirm password'
+                        : 'Show confirm password'
+                    }
+                    aria-pressed={showConfirmPassword}
+                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                    style={{
+                      position: 'absolute',
+                      right: '4px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      padding: '6px',
+                      minWidth: '36px',
+                      minHeight: '36px',
+                    }}
+                  >
+                    {showConfirmPassword ? (
+                      <EyeOff size={16} aria-hidden="true" />
+                    ) : (
+                      <Eye size={16} aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
             ) : null}
 
@@ -862,6 +984,7 @@ export default function LoginPage() {
 
             {formError ? (
               <div
+                id="loginFormError"
                 role="alert"
                 style={{
                   background: 'var(--crimson-50)',
