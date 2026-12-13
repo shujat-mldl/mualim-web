@@ -9,6 +9,7 @@ import {
   Layers,
   Map,
   Mic,
+  PanelLeftOpen,
   PenLine,
   Sparkles,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ interface SidebarProps {
   mobileOpen: boolean;
   student: StudentShellProfile;
   onNavigate?: () => void;
+  onExpandRail?: () => void;
 }
 
 interface NavItemConfig {
@@ -43,6 +45,7 @@ export function Sidebar({
   mobileOpen,
   student,
   onNavigate,
+  onExpandRail,
 }: SidebarProps) {
   const isStaff =
     student.role === 'teacher' || student.role === 'coordinator';
@@ -179,6 +182,7 @@ export function Sidebar({
                   className={`nav-item ${active ? 'active' : ''}`}
                   data-tooltip={item.tooltip}
                   title={showCompactMark ? item.tooltip : undefined}
+                  aria-label={showCompactMark ? item.tooltip : undefined}
                   aria-current={active ? 'page' : undefined}
                 >
                   <Icon size={18} aria-hidden="true" />
@@ -194,6 +198,19 @@ export function Sidebar({
       </nav>
 
       <div className="sidebar-footer">
+        {showCompactMark && onExpandRail ? (
+          <button
+            type="button"
+            className="nav-item"
+            onClick={onExpandRail}
+            aria-label="Expand navigation labels"
+            data-tooltip="Expand navigation labels"
+            style={{ marginBottom: '8px' }}
+          >
+            <PanelLeftOpen size={18} aria-hidden="true" />
+          </button>
+        ) : null}
+
         <div className="sidebar-student-card">
           <div className="avatar-circle" aria-hidden="true">
             {student.initials}

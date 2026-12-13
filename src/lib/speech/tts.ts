@@ -1,7 +1,51 @@
 'use client';
 
-import { LAB_SIGNOUT_EVENT } from '@/lib/events/student-events';
-import type { TtsVoice } from '@/lib/groq/schemas';
+import { LAB_SIGNOUT_EVENT } from '../events/student-events.ts';
+import type { TtsVoice } from '../groq/schemas.ts';
+
+export type TtsPlaybackPhase = 'idle' | 'loading' | 'playing';
+
+export interface TtsPlaybackSnapshot {
+  phase: TtsPlaybackPhase;
+  activeText: string | null;
+}
+
+const playbackListeners = new Set<() => void>();
+let playbackSnapshot: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function setTtsPlaybackState(
+  phase: TtsPlaybackPhase,
+  activeText: string | null
+): void {
+  if (
+    playbackSnapshot.phase === phase &&
+    playbackSnapshot.activeText === activeText
+  ) {
+    return;
+  }
+  playbackSnapshot = { phase, activeText };
+  for (const listener of playbackListeners) {
+    try {
+      listener();
+    } catch {
+      // Ignore subscriber errors so playback state updates remain resilient.
+    }
+  }
+}
+
+export function getTtsPlaybackSnapshot(): TtsPlaybackSnapshot {
+  return playbackSnapshot;
+}
+
+export function subscribeTtsPlayback(listener: () => void): () => void {
+  playbackListeners.add(listener);
+  return () => {
+    playbackListeners.delete(listener);
+  };
+}
 
 const TTS_CACHE_MAX_ENTRIES = 40;
 const TTS_FETCH_TIMEOUT_MS = 4500;
@@ -148,6 +192,8 @@ export function stopSpeechPlayback(): void {
       // Ignore synthesis cancellation errors.
     }
   }
+
+  setTtsPlaybackState('idle', null);
 }
 
 function speakWithBrowserSynthesis(
@@ -163,6 +209,8 @@ function speakWithBrowserSynthesis(
     return false;
   }
 
+  const token = activePlaybackToken;
+
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
@@ -171,21 +219,31 @@ function speakWithBrowserSynthesis(
     if (options?.pitch !== undefined) {
       utterance.pitch = options.pitch;
     }
-    if (options?.onEnd) {
-      utterance.onend = options.onEnd;
-    }
-    if (options?.onError) {
-      utterance.onerror = (event) => {
-        const errCode = 'error' in event ? String(event.error) : '';
-        if (errCode === 'canceled' || errCode === 'interrupted') {
-          return;
-        }
-        options.onError?.();
-      };
-    }
+    utterance.onend = () => {
+      if (token === activePlaybackToken) {
+        setTtsPlaybackState('idle', null);
+        options?.onEnd?.();
+      }
+    };
+    utterance.onerror = (event) => {
+      if (token === activePlaybackToken) {
+        setTtsPlaybackState('idle', null);
+      }
+      const errCode = 'error' in event ? String(event.error) : '';
+      if (errCode === 'canceled' || errCode === 'interrupted') {
+        return;
+      }
+      if (token === activePlaybackToken) {
+        options?.onError?.();
+      }
+    };
+    setTtsPlaybackState('playing', text);
     window.speechSynthesis.speak(utterance);
     return true;
   } catch {
+    if (token === activePlaybackToken) {
+      setTtsPlaybackState('idle', null);
+    }
     return false;
   }
 }
@@ -254,7 +312,8 @@ function playBlobUrlWithHtmlAudio(
   callbacks?: {
     onEnded?: () => void;
     onPlaybackError?: () => void;
-  }
+  },
+  activeText?: string
 ): Promise<boolean> {
   return new Promise((resolve) => {
     if (typeof Audio === 'undefined' || token !== activePlaybackToken) {
@@ -279,6 +338,7 @@ function playBlobUrlWithHtmlAudio(
         activeAudio = null;
       }
       if (token === activePlaybackToken) {
+        setTtsPlaybackState('idle', null);
         callbacks?.onEnded?.();
       }
     };
@@ -286,6 +346,9 @@ function playBlobUrlWithHtmlAudio(
     audio.onerror = () => {
       if (activeAudio === audio) {
         activeAudio = null;
+      }
+      if (token === activePlaybackToken) {
+        setTtsPlaybackState('idle', null);
       }
       if (!settled) {
         settle(false);
@@ -312,11 +375,18 @@ function playBlobUrlWithHtmlAudio(
           return;
         }
         audio.playbackRate = clampedRate;
+        setTtsPlaybackState(
+          'playing',
+          activeText ?? playbackSnapshot.activeText
+        );
         settle(true);
       })
       .catch(() => {
         if (activeAudio === audio) {
           activeAudio = null;
+        }
+        if (token === activePlaybackToken) {
+          setTtsPlaybackState('idle', null);
         }
         settle(false);
       });
@@ -357,20 +427,30 @@ export function speakEnglishText(
   }
 
   void (async () => {
+    setTtsPlaybackState('loading', trimmed);
     const blobUrl = await fetchOrpheusAudioUrl(trimmed, voice, token);
     if (token !== activePlaybackToken) {
       return;
     }
 
     if (blobUrl) {
-      const started = await playBlobUrlWithHtmlAudio(blobUrl, rate, token);
+      const started = await playBlobUrlWithHtmlAudio(
+        blobUrl,
+        rate,
+        token,
+        undefined,
+        trimmed
+      );
       if (started || token !== activePlaybackToken) {
         return;
       }
     }
 
     if (token === activePlaybackToken) {
-      speakWithBrowserSynthesis(trimmed, rate);
+      const fallbackStarted = speakWithBrowserSynthesis(trimmed, rate);
+      if (!fallbackStarted && token === activePlaybackToken) {
+        setTtsPlaybackState('idle', null);
+      }
     }
   })();
 
@@ -430,6 +510,7 @@ export function playDialogueSequence(
     if (!isActive()) return;
     cancelled = true;
     clearPendingTimer();
+    setTtsPlaybackState('idle', null);
     options.onError?.();
   };
 
@@ -438,6 +519,7 @@ export function playDialogueSequence(
 
     const line = lines[index];
     if (line === undefined) {
+      setTtsPlaybackState('idle', null);
       options.onComplete?.();
       return;
     }
@@ -445,6 +527,7 @@ export function playDialogueSequence(
     const advanceToNext = () => {
       if (!isActive()) return;
       if (index + 1 >= lines.length) {
+        setTtsPlaybackState('idle', null);
         options.onComplete?.();
         return;
       }
@@ -466,6 +549,7 @@ export function playDialogueSequence(
       index % 2 === 0 ? DEFAULT_TTS_VOICE : ALTERNATE_DIALOGUE_VOICE;
 
     if (canUseHtmlAudio && trimmed.length <= 500) {
+      setTtsPlaybackState('loading', trimmed);
       const blobUrl = await fetchOrpheusAudioUrl(trimmed, voice, seqToken);
       if (!isActive()) return;
 
@@ -477,7 +561,8 @@ export function playDialogueSequence(
           {
             onEnded: advanceToNext,
             onPlaybackError: failSequence,
-          }
+          },
+          trimmed
         );
         if (started || !isActive()) {
           return;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   SharedLabGuard,
@@ -65,6 +65,9 @@ export function AppShell({ student, children }: AppShellProps) {
     });
   }, [student.fluencyXp]);
 
+  const sidebarToggleRef = useRef<HTMLButtonElement | null>(null);
+  const restoreFocusOnCloseRef = useRef(false);
+
   const sidebarCollapsed =
     collapseOverride?.pathname === pathname
       ? collapseOverride.collapsed
@@ -73,18 +76,62 @@ export function AppShell({ student, children }: AppShellProps) {
   const mobileSidebarOpen =
     mobileOverride?.pathname === pathname ? mobileOverride.open : false;
 
-  // Close mobile drawer on Escape
+  // Mobile drawer: body scroll lock, focus trap inside #mainSidebar, Escape close & focus restore
   useEffect(() => {
     if (!mobileSidebarOpen) return;
 
+    const toggleButton = sidebarToggleRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const sidebarEl = document.getElementById('mainSidebar');
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    if (sidebarEl) {
+      const firstLink = sidebarEl.querySelector<HTMLElement>('a[href]');
+      const firstFocusable =
+        firstLink ?? sidebarEl.querySelector<HTMLElement>(focusableSelector);
+      firstFocusable?.focus();
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
+        event.preventDefault();
+        restoreFocusOnCloseRef.current = true;
         setMobileOverride({ pathname, open: false });
+        return;
+      }
+
+      if (event.key === 'Tab' && sidebarEl) {
+        const focusable = Array.from(
+          sidebarEl.querySelectorAll<HTMLElement>(focusableSelector)
+        ).filter((el) => el.offsetParent !== null);
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
 
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (restoreFocusOnCloseRef.current) {
+        restoreFocusOnCloseRef.current = false;
+        toggleButton?.focus();
+      }
+    };
   }, [mobileSidebarOpen, pathname]);
 
   const handleToggleSidebar = useCallback(() => {
@@ -95,7 +142,16 @@ export function AppShell({ student, children }: AppShellProps) {
     }
   }, [mobileSidebarOpen, pathname, sidebarCollapsed]);
 
+  const handleExpandRail = useCallback(() => {
+    setCollapseOverride({ pathname, collapsed: false });
+  }, [pathname]);
+
   const handleCloseMobileSidebar = useCallback(() => {
+    setMobileOverride({ pathname, open: false });
+  }, [pathname]);
+
+  const handleScrimCloseMobileSidebar = useCallback(() => {
+    restoreFocusOnCloseRef.current = true;
     setMobileOverride({ pathname, open: false });
   }, [pathname]);
 
@@ -111,9 +167,13 @@ export function AppShell({ student, children }: AppShellProps) {
 
   return (
     <div className="app-shell">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <div
         className={`mobile-drawer-scrim ${mobileSidebarOpen ? 'open' : ''}`}
-        onClick={handleCloseMobileSidebar}
+        onClick={handleScrimCloseMobileSidebar}
         aria-hidden="true"
       />
 
@@ -123,12 +183,15 @@ export function AppShell({ student, children }: AppShellProps) {
         mobileOpen={mobileSidebarOpen}
         student={student}
         onNavigate={handleCloseMobileSidebar}
+        onExpandRail={handleExpandRail}
       />
 
       <div className="main-col">
         <Topbar
           pathname={pathname}
           sidebarCollapsed={sidebarCollapsed}
+          mobileSidebarOpen={mobileSidebarOpen}
+          sidebarToggleRef={sidebarToggleRef}
           onToggleSidebar={handleToggleSidebar}
           student={student}
           fluencyXp={displayedFluencyXp}
@@ -137,7 +200,11 @@ export function AppShell({ student, children }: AppShellProps) {
           onSignOut={handleSignOut}
         />
 
-        <main className={`workspace-content ${fullBleed ? 'full-bleed' : ''}`}>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className={`workspace-content ${fullBleed ? 'full-bleed' : ''}`}
+        >
           {children}
         </main>
       </div>

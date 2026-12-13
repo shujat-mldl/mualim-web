@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -21,11 +21,15 @@ export function Modal({
   children,
   footer,
 }: ModalProps) {
+  const titleId = useId();
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     previousFocusRef.current =
       document.activeElement instanceof HTMLElement
@@ -72,6 +76,7 @@ export function Modal({
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
       if (previousFocusRef.current) {
         previousFocusRef.current.focus();
         previousFocusRef.current = null;
@@ -92,7 +97,7 @@ export function Modal({
         className="modal-card"
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
       >
@@ -104,13 +109,15 @@ export function Modal({
             marginBottom: '12px',
           }}
         >
-          <h3 style={{ fontSize: '17px', fontWeight: 700 }}>{title}</h3>
+          <h2 id={titleId} style={{ fontSize: '18px', fontWeight: 700 }}>
+            {title}
+          </h2>
           <button
             type="button"
             className="btn btn-ghost btn-sm"
             onClick={onClose}
             aria-label="Close modal"
-            style={{ padding: '6px' }}
+            style={{ padding: '6px', minWidth: '36px', minHeight: '36px' }}
           >
             <X size={16} aria-hidden="true" />
           </button>

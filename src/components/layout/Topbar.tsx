@@ -1,5 +1,6 @@
 'use client';
 
+import type { RefObject } from 'react';
 import Link from 'next/link';
 import { Lock, LogOut, PanelLeft, Sparkles } from 'lucide-react';
 import { getSpeakingRatioPct, type StudentShellProfile } from '@/types/domain';
@@ -12,6 +13,8 @@ export interface BreadcrumbItem {
 interface TopbarProps {
   pathname: string;
   sidebarCollapsed: boolean;
+  mobileSidebarOpen?: boolean;
+  sidebarToggleRef?: RefObject<HTMLButtonElement | null>;
   onToggleSidebar: () => void;
   student: StudentShellProfile;
   fluencyXp: number;
@@ -93,6 +96,8 @@ function getBreadcrumbs(
 export function Topbar({
   pathname,
   sidebarCollapsed,
+  mobileSidebarOpen = false,
+  sidebarToggleRef,
   onToggleSidebar,
   student,
   fluencyXp,
@@ -116,12 +121,15 @@ export function Topbar({
     <header className="topbar">
       <div className="topbar-left">
         <button
+          ref={sidebarToggleRef}
           type="button"
           className="btn btn-ghost btn-sm"
           onClick={onToggleSidebar}
           title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          style={{ padding: '6px 8px' }}
+          aria-controls="mainSidebar"
+          aria-expanded={mobileSidebarOpen ? true : !sidebarCollapsed}
+          style={{ padding: '6px 8px', minWidth: '36px', minHeight: '36px' }}
         >
           <PanelLeft size={16} aria-hidden="true" />
         </button>
