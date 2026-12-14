@@ -13,10 +13,10 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ClipboardList,
   Eye,
   EyeOff,
-  LayoutGrid,
-  List,
+  GalleryHorizontalEnd,
   Loader2,
   RotateCcw,
   Sparkles,
@@ -37,6 +37,7 @@ import {
   saveWritingDraftAction,
   submitLessonGrammarAction,
 } from '@/lib/progress/actions';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CurriculumLesson,
   CurriculumUnit,
@@ -622,6 +623,7 @@ export function GrammarWritingTabs({
 
   const answeredCount = lc.grammarQs.filter((q) => Boolean(answers[q.id])).length;
   const wordGaugePct = Math.min(100, Math.round((wordCount / 80) * 100));
+  const wordGaugeTone = getProgressTone(wordGaugePct);
 
   function renderQuestionCard(question: GrammarQuestion, displayIdx: number) {
     const chosen = answers[question.id];
@@ -708,14 +710,15 @@ export function GrammarWritingTabs({
         {grammarSubmitted && question.explanation ? (
           <div
             style={{
-              marginTop: '10px',
-              padding: '9px 12px',
-              borderRadius: '9px',
-              fontSize: '12.5px',
+              marginTop: '12px',
+              padding: '11px 14px',
+              borderRadius: '10px',
+              fontSize: '15px',
+              lineHeight: 1.55,
               background: isCorrectChoice
                 ? 'var(--emerald-50)'
                 : 'var(--crimson-50)',
-              border: `1px solid ${
+              border: `1.5px solid ${
                 isCorrectChoice
                   ? 'var(--emerald-100)'
                   : 'var(--crimson-200)'
@@ -738,17 +741,24 @@ export function GrammarWritingTabs({
         style={{
           display: 'flex',
           justifyContent: 'space-between',
-          alignItems: 'center',
+          alignItems: 'flex-start',
           flexWrap: 'wrap',
-          gap: '12px',
+          gap: '14px',
           marginBottom: '14px',
         }}
       >
-        <div>
-          <h2 style={{ fontSize: '20px', fontWeight: 800 }}>
-            Grammar &amp; Writing Practice
-          </h2>
-          <div style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
+        <div className="stage-step-eyebrow-row">
+          <span className="badge badge-teal">
+            Step 4 · Grammar &amp; Writing Practice
+          </span>
+          <h2>Grammar &amp; Writing Practice</h2>
+          <div
+            style={{
+              fontSize: '15px',
+              color: '#334155',
+              lineHeight: 1.5,
+            }}
+          >
             Master {lc.grammarQs.length} grammar items (≥ 80%) and a 40–120 word
             paragraph (≥ 70%) to complete Step 4.
           </div>
@@ -847,26 +857,26 @@ export function GrammarWritingTabs({
             </div>
 
             <div
-              className="segmented"
+              className="deck-view-switcher"
               role="group"
               aria-label="Grammar layout mode"
             >
               <button
                 type="button"
-                className={`segmented-btn ${grammarViewMode === 'deck' ? 'active' : ''}`}
+                className={`deck-view-btn ${grammarViewMode === 'deck' ? 'active' : ''}`}
                 aria-pressed={grammarViewMode === 'deck'}
                 onClick={() => setGrammarViewMode('deck')}
               >
-                <LayoutGrid size={13} aria-hidden="true" style={{ display: 'inline', marginRight: '5px' }} />
+                <GalleryHorizontalEnd size={17} aria-hidden="true" />
                 <span>Card Deck</span>
               </button>
               <button
                 type="button"
-                className={`segmented-btn ${grammarViewMode === 'sheet' ? 'active' : ''}`}
+                className={`deck-view-btn ${grammarViewMode === 'sheet' ? 'active' : ''}`}
                 aria-pressed={grammarViewMode === 'sheet'}
                 onClick={() => setGrammarViewMode('sheet')}
               >
-                <List size={13} aria-hidden="true" style={{ display: 'inline', marginRight: '5px' }} />
+                <ClipboardList size={17} aria-hidden="true" />
                 <span>Full Sheet</span>
               </button>
             </div>
@@ -897,8 +907,11 @@ export function GrammarWritingTabs({
                 <ArrowLeft size={14} aria-hidden="true" />
                 <span>Previous Question</span>
               </button>
-              <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
-                {answeredCount} / {lc.grammarQs.length} answered
+              <span
+                className="mono"
+                style={{ fontSize: '14px', fontWeight: 700, color: '#334155' }}
+              >
+                {answeredCount} of {lc.grammarQs.length} answered
               </span>
               <button
                 type="button"
@@ -927,8 +940,8 @@ export function GrammarWritingTabs({
                 background: 'var(--crimson-50)',
                 border: '1px solid var(--crimson-200)',
                 color: 'var(--crimson-700)',
-                fontSize: '13px',
-                fontWeight: 600,
+                fontSize: '14.5px',
+                fontWeight: 700,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -1018,18 +1031,36 @@ export function GrammarWritingTabs({
             {/* LEFT COLUMN: Prompt, Live Word Gauge, Live Keyword Radar & Checklist */}
             <div className="writing-studio-sidebar">
               <div className="mission-ticket-card">
-                <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '6px' }}>
+                <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '8px' }}>
                   Writing Prompt — Unit {unit.orderIndex}
                 </div>
-                <p style={{ fontSize: '14px', color: 'var(--ink-900)', lineHeight: 1.55 }}>
+                <p
+                  style={{
+                    fontSize: '16.5px',
+                    fontWeight: 600,
+                    color: '#09111E',
+                    lineHeight: 1.6,
+                  }}
+                >
                   {lc.writingPrompt}
                 </p>
 
                 {/* Live 40–120 Word Gauge Bar */}
                 <div className="word-gauge-card">
                   <div className="word-gauge-head">
-                    <span>Word Gauge</span>
-                    <span className="mono">{wordCount} / 40–120w</span>
+                    <span style={{ fontSize: '14px', fontWeight: 700, color: '#0F172A' }}>
+                      Word Gauge
+                    </span>
+                    <span
+                      className="mono"
+                      style={{
+                        fontSize: '14.5px',
+                        fontWeight: 800,
+                        color: wordGaugeTone.textHex,
+                      }}
+                    >
+                      {wordCount} / 40–120w
+                    </span>
                   </div>
                   <div
                     className="progress-track"
@@ -1040,14 +1071,8 @@ export function GrammarWritingTabs({
                     aria-valuenow={wordGaugePct}
                   >
                     <div
-                      className={`progress-fill ${
-                        wcMeta.status === 'in_range'
-                          ? 'emerald'
-                          : wcMeta.status === 'above'
-                            ? 'amber'
-                            : ''
-                      }`}
-                      style={{ width: `${wordGaugePct}%` }}
+                      className={wordGaugeTone.fillClass}
+                      style={{ width: wordGaugeTone.barWidthCss }}
                     />
                   </div>
                 </div>
@@ -1123,7 +1148,7 @@ export function GrammarWritingTabs({
                       flexWrap: 'wrap',
                     }}
                   >
-                    <strong style={{ fontSize: '12.5px', color: 'var(--teal-700)' }}>
+                    <strong style={{ fontSize: '14.5px', color: 'var(--teal-700)' }}>
                       Before You Submit Checklist
                     </strong>
                     <span
@@ -1151,9 +1176,10 @@ export function GrammarWritingTabs({
                         style={{
                           display: 'flex',
                           alignItems: 'flex-start',
-                          gap: '9px',
-                          fontSize: '13px',
-                          color: 'var(--ink-700)',
+                          gap: '10px',
+                          fontSize: '15px',
+                          lineHeight: 1.5,
+                          color: '#1E293B',
                           cursor: 'pointer',
                         }}
                       >
@@ -1233,9 +1259,9 @@ export function GrammarWritingTabs({
                   </span>
                   <span
                     style={{
-                      fontSize: '12px',
+                      fontSize: '14px',
                       color: 'var(--teal-700)',
-                      fontWeight: 500,
+                      fontWeight: 600,
                     }}
                   >
                     {saveStatus}
@@ -1343,11 +1369,12 @@ export function GrammarWritingTabs({
 
                   <p
                     style={{
-                      fontSize: '13.5px',
+                      fontSize: '15.5px',
+                      lineHeight: 1.55,
                       color: feedback.passed
-                        ? 'var(--ink-700)'
+                        ? '#1E293B'
                         : 'var(--crimson-700)',
-                      marginTop: '6px',
+                      marginTop: '8px',
                     }}
                   >
                     {feedback.encouragingFeedback}
@@ -1358,19 +1385,19 @@ export function GrammarWritingTabs({
                   feedback.revisionSteps.length > 0 ? (
                     <div
                       style={{
-                        marginTop: '10px',
-                        padding: '9px 12px',
-                        borderRadius: '8px',
+                        marginTop: '12px',
+                        padding: '11px 14px',
+                        borderRadius: '10px',
                         background: '#FFFFFF',
-                        border: '1px solid var(--crimson-200)',
+                        border: '1.5px solid var(--crimson-200)',
                       }}
                     >
                       <div
                         style={{
-                          fontSize: '12px',
-                          fontWeight: 700,
+                          fontSize: '14px',
+                          fontWeight: 800,
                           color: 'var(--crimson-700)',
-                          marginBottom: '4px',
+                          marginBottom: '6px',
                         }}
                       >
                         Quick Revision Steps:
@@ -1378,12 +1405,13 @@ export function GrammarWritingTabs({
                       <ul
                         style={{
                           margin: 0,
-                          paddingLeft: '18px',
-                          fontSize: '12.5px',
-                          color: 'var(--ink-700)',
+                          paddingLeft: '20px',
+                          fontSize: '14.5px',
+                          lineHeight: 1.55,
+                          color: '#1E293B',
                           display: 'flex',
                           flexDirection: 'column',
-                          gap: '4px',
+                          gap: '5px',
                         }}
                       >
                         {feedback.revisionSteps.map((step) => (
@@ -1396,9 +1424,10 @@ export function GrammarWritingTabs({
                   {feedback.tenseConsistency ? (
                     <p
                       style={{
-                        fontSize: '12.5px',
-                        color: 'var(--ink-500)',
-                        marginTop: '8px',
+                        fontSize: '14.5px',
+                        lineHeight: 1.55,
+                        color: '#334155',
+                        marginTop: '10px',
                       }}
                     >
                       <strong>Tense &amp; Grammar Note:</strong>{' '}

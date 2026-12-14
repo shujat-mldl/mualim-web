@@ -2,6 +2,7 @@
 
 import { useRef, type CSSProperties, type KeyboardEvent } from 'react';
 import { Check } from 'lucide-react';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 
 export interface LessonStepMeta {
   index: number;
@@ -66,6 +67,7 @@ export function FiveStepStepper({
   const progressPct = Math.round(
     (progressAnchor / Math.max(1, LESSON_STEP_DEFS.length - 1)) * 100
   );
+  const stepperTone = getProgressTone(progressPct);
 
   return (
     <div
@@ -75,6 +77,7 @@ export function FiveStepStepper({
       style={
         {
           '--stepper-progress': `${progressPct}%`,
+          '--stepper-fill-color': stepperTone.ringStrokeHex,
         } as CSSProperties
       }
     >
@@ -126,7 +129,7 @@ export function FiveStepStepper({
                 }`}
                 aria-hidden="true"
               >
-                {isMastered ? <Check size={13} /> : step.index + 1}
+                {isMastered ? <Check size={16} aria-hidden="true" /> : step.index + 1}
               </span>
               <span className="step-num">{statusText}</span>
             </div>

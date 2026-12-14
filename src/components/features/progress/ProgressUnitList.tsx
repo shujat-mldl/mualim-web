@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { ProficiencyStage, ProgressUnitSummary } from '@/types/domain';
 
 type PassportStageFilter = 'All' | ProficiencyStage;
@@ -13,6 +14,32 @@ const PASSPORT_STAGES: PassportStageFilter[] = [
   'Intermediate',
   'Advanced',
 ];
+
+const STAGE_JEWEL_STYLES: Record<
+  ProficiencyStage,
+  { heading: string; badgeBg: string; badgeBorder: string }
+> = {
+  Foundation: {
+    heading: '#065F46',
+    badgeBg: '#ECFDF5',
+    badgeBorder: '#6EE7B7',
+  },
+  Developing: {
+    heading: '#115E59',
+    badgeBg: '#F0FDFA',
+    badgeBorder: '#5EEAD4',
+  },
+  Intermediate: {
+    heading: '#9A3412',
+    badgeBg: '#FFF7ED',
+    badgeBorder: '#FDBA74',
+  },
+  Advanced: {
+    heading: '#831843',
+    badgeBg: '#FDF2F8',
+    badgeBorder: '#F9A8D4',
+  },
+};
 
 interface ProgressUnitListProps {
   unitSummaries: ProgressUnitSummary[];
@@ -26,7 +53,7 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
     return unitSummaries.filter((u) => u.stage === stageFilter);
   }, [stageFilter, unitSummaries]);
 
-  const miniR = 17;
+  const miniR = 19;
   const miniCirc = 2 * Math.PI * miniR;
 
   return (
@@ -39,7 +66,12 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
           <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
             20-Unit Mastery Passport
           </div>
-          <h2 className="card-title">Per-Unit Completion Summary</h2>
+          <h2
+            className="card-title"
+            style={{ fontSize: '21px', fontWeight: 800, color: '#064E3B' }}
+          >
+            Per-Unit Completion Summary
+          </h2>
         </div>
 
         <div
@@ -85,7 +117,9 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
           const isDone = unit.progressPct >= 100;
           const isActive = effectiveStatus === 'active';
           const pct = Math.min(100, Math.max(0, unit.progressPct));
-          const offset = miniCirc - (pct / 100) * miniCirc;
+          const unitTone = getProgressTone(pct);
+          const stageStyle = STAGE_JEWEL_STYLES[unit.stage];
+          const offset = miniCirc - (unitTone.ringEffectivePct / 100) * miniCirc;
 
           return (
             <article
@@ -94,40 +128,40 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
             >
               <div className="passport-unit-top">
                 <svg
-                  width="44"
-                  height="44"
-                  viewBox="0 0 42 42"
+                  width="48"
+                  height="48"
+                  viewBox="0 0 48 48"
                   aria-hidden="true"
                   style={{ flexShrink: 0 }}
                 >
                   <circle
-                    cx="21"
-                    cy="21"
+                    cx="24"
+                    cy="24"
                     r={miniR}
-                    fill="none"
-                    stroke="#E2E8F0"
-                    strokeWidth="4"
+                    fill={unitTone.pillBgHex}
+                    stroke={unitTone.ringTrackHex}
+                    strokeWidth="4.5"
                   />
                   <circle
-                    cx="21"
-                    cy="21"
+                    cx="24"
+                    cy="24"
                     r={miniR}
                     fill="none"
-                    stroke={isDone ? '#149868' : '#0F766E'}
-                    strokeWidth="4"
+                    stroke={unitTone.ringStrokeHex}
+                    strokeWidth="4.5"
                     strokeLinecap="round"
                     strokeDasharray={miniCirc.toFixed(1)}
                     strokeDashoffset={offset.toFixed(1)}
-                    transform="rotate(-90 21 21)"
+                    transform="rotate(-90 24 24)"
                   />
                   <text
-                    x="21"
-                    y="25"
+                    x="24"
+                    y="28"
                     textAnchor="middle"
                     fontFamily="var(--font-ibm-plex-mono), monospace"
-                    fontSize="10.5"
+                    fontSize="12"
                     fontWeight="800"
-                    fill="#09111E"
+                    fill={unitTone.textHex}
                   >
                     {isDone ? '✓' : `${pct}%`}
                   </text>
@@ -140,26 +174,27 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
                       alignItems: 'center',
                       gap: '6px',
                       flexWrap: 'wrap',
-                      marginBottom: '4px',
+                      marginBottom: '5px',
                     }}
                   >
                     <span
-                      className={`badge ${
-                        isDone
-                          ? 'badge-emerald'
-                          : isActive
-                            ? 'badge-teal'
-                            : 'badge-neutral'
-                      }`}
+                      className="badge"
+                      style={{
+                        fontSize: '12.5px',
+                        fontWeight: 800,
+                        background: stageStyle.badgeBg,
+                        border: `1.5px solid ${stageStyle.badgeBorder}`,
+                        color: stageStyle.heading,
+                      }}
                     >
                       Unit {unit.orderIndex} · {unit.stage}
                     </span>
                   </div>
                   <div
                     style={{
-                      fontSize: '15.5px',
+                      fontSize: '16px',
                       fontWeight: 800,
-                      color: 'var(--ink-900)',
+                      color: stageStyle.heading,
                       lineHeight: 1.32,
                     }}
                   >
@@ -177,8 +212,8 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
                 aria-valuenow={pct}
               >
                 <div
-                  className={`progress-fill ${isDone ? 'emerald' : ''}`}
-                  style={{ width: `${pct}%` }}
+                  className={unitTone.fillClass}
+                  style={{ width: unitTone.barWidthCss }}
                 />
               </div>
 

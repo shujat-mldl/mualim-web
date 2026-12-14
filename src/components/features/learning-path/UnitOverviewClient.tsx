@@ -30,6 +30,7 @@ import {
   normalizeCompletedSteps,
 } from '@/lib/curriculum/progress-logic';
 import { subscribeUrduSupportUpdate } from '@/lib/events/student-events';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -77,6 +78,16 @@ function getLessonTypeLabel(
   if (lessonType === 'roleplay') return 'Roleplay';
   return 'Standard';
 }
+
+const STAGE_HEADING_STYLES: Record<
+  ProficiencyStage,
+  { heading: string; bar: string }
+> = {
+  Foundation: { heading: '#065F46', bar: '#10B981' },
+  Developing: { heading: '#115E59', bar: '#0D9488' },
+  Intermediate: { heading: '#9A3412', bar: '#EA580C' },
+  Advanced: { heading: '#831843', bar: '#BE185D' },
+};
 
 export function UnitOverviewClient({
   unit,
@@ -160,9 +171,19 @@ export function UnitOverviewClient({
   }, [showAllVocab, unit.vocab, vocabFilter]);
 
   const clampedPct = Math.min(100, Math.max(0, unitProgressPct));
+  const unitTone = getProgressTone(clampedPct);
+  const stagePalette = STAGE_HEADING_STYLES[unit.stage];
+  const completedLessonsCount = unit.lessons.filter(
+    (lesson) =>
+      getLessonStatus(
+        lesson,
+        progressByLessonId[lesson.id]?.completedSteps ?? []
+      ) === 'completed'
+  ).length;
   const heroRingRadius = 34;
   const heroRingCirc = 2 * Math.PI * heroRingRadius;
-  const heroRingOffset = heroRingCirc * (1 - clampedPct / 100);
+  const heroRingOffset =
+    heroRingCirc * (1 - unitTone.ringEffectivePct / 100);
 
   return (
     <>
@@ -207,9 +228,9 @@ export function UnitOverviewClient({
         />
 
         <span
-          className="badge badge-teal"
+          className="badge badge-current-stage"
           style={{
-            fontSize: '11.5px',
+            fontSize: '13px',
             flexShrink: 0,
           }}
         >
@@ -290,30 +311,43 @@ export function UnitOverviewClient({
                   display: 'flex',
                   gap: '8px',
                   flexWrap: 'wrap',
-                  marginBottom: '6px',
+                  marginBottom: '8px',
                 }}
               >
-                <span className="badge badge-teal">
+                <span className="badge badge-current-stage">
                   Unit {unit.orderIndex} · {unit.stage} Stage
                 </span>
-                <span className="badge badge-neutral">{unit.focusSkills}</span>
+                <span className="badge badge-neutral" style={{ fontSize: '13.5px' }}>
+                  {unit.focusSkills}
+                </span>
               </div>
-              <h1 style={{ fontSize: '24px', fontWeight: 800 }}>
+              <h1
+                style={{
+                  fontSize: '26px',
+                  fontWeight: 800,
+                  color: stagePalette.heading,
+                  paddingLeft: '12px',
+                  borderLeft: `4px solid ${stagePalette.bar}`,
+                  lineHeight: 1.24,
+                }}
+              >
                 {unit.title}
               </h1>
               <p
                 style={{
-                  fontSize: '14.5px',
-                  color: 'var(--ink-700)',
-                  marginTop: '6px',
+                  fontSize: '15.5px',
+                  color: '#1E293B',
+                  lineHeight: 1.58,
+                  marginTop: '8px',
                 }}
               >
                 {unit.summary}
               </p>
               <p
                 style={{
-                  fontSize: '13px',
+                  fontSize: '14.5px',
                   color: 'var(--teal-700)',
+                  lineHeight: 1.55,
                   marginTop: '6px',
                 }}
               >
@@ -324,45 +358,51 @@ export function UnitOverviewClient({
 
           <div className="unit-quest-ring-panel">
             <svg
-              width="84"
-              height="84"
-              viewBox="0 0 84 84"
+              width="90"
+              height="90"
+              viewBox="0 0 90 90"
               role="img"
               aria-label={`Unit ${unit.orderIndex} progress ${clampedPct}%`}
             >
               <circle
-                cx="42"
-                cy="42"
+                cx="45"
+                cy="45"
                 r={heroRingRadius}
                 fill="none"
-                stroke="#E2E8F0"
-                strokeWidth="7"
+                stroke={unitTone.ringTrackHex}
+                strokeWidth="7.5"
               />
               <circle
-                cx="42"
-                cy="42"
+                cx="45"
+                cy="45"
                 r={heroRingRadius}
                 fill="none"
-                stroke={clampedPct >= 100 ? '#047857' : '#0F766E'}
-                strokeWidth="7"
+                stroke={unitTone.ringStrokeHex}
+                strokeWidth="7.5"
                 strokeLinecap="round"
                 strokeDasharray={heroRingCirc.toFixed(1)}
                 strokeDashoffset={heroRingOffset.toFixed(1)}
-                transform="rotate(-90 42 42)"
+                transform="rotate(-90 45 45)"
               />
               <text
-                x="42"
-                y="46"
+                x="45"
+                y="50"
                 textAnchor="middle"
                 fontFamily="var(--font-plus-jakarta-sans), sans-serif"
-                fontSize="16"
+                fontSize="17"
                 fontWeight="800"
-                fill="#0F172A"
+                fill={unitTone.textHex}
               >
                 {clampedPct}%
               </text>
             </svg>
-            <div style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--teal-700)' }}>
+            <div
+              style={{
+                fontSize: '13px',
+                fontWeight: 800,
+                color: unitTone.textHex,
+              }}
+            >
               Unit Mastery
             </div>
           </div>
@@ -407,17 +447,17 @@ export function UnitOverviewClient({
               aria-valuenow={clampedPct}
             >
               <div
-                className={`progress-fill ${clampedPct === 100 ? 'emerald' : ''}`}
-                style={{ width: `${clampedPct}%` }}
+                className={unitTone.fillClass}
+                style={{ width: unitTone.barWidthCss }}
               />
             </div>
           </div>
           <div
             className="meta-inline"
             style={{
-              fontSize: '12.5px',
+              fontSize: '14px',
               color: 'var(--teal-700)',
-              fontWeight: 600,
+              fontWeight: 700,
             }}
           >
             <Mic size={14} aria-hidden="true" />
@@ -429,12 +469,19 @@ export function UnitOverviewClient({
       <div className="grid-12">
         {/* Connected 5-Node Lesson Quest Path */}
         <section className="mualim-card col-7">
-          <div className="card-header">
+          <div className="card-header" style={{ flexWrap: 'wrap', gap: '10px' }}>
             <div>
               <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
                 Connected Quest Path
               </div>
-              <h2 className="card-title">
+              <h2
+                className="card-title"
+                style={{
+                  color: stagePalette.heading,
+                  fontSize: '21px',
+                  fontWeight: 800,
+                }}
+              >
                 5-Node Unit {unit.orderIndex} Lesson Arc
               </h2>
               <div className="card-subtitle">
@@ -442,10 +489,23 @@ export function UnitOverviewClient({
                 checkpoint
               </div>
             </div>
+            <span
+              className="badge"
+              style={{
+                fontSize: '13.5px',
+                fontWeight: 800,
+                padding: '5px 12px',
+                background: unitTone.pillBgHex,
+                border: `1.5px solid ${unitTone.pillBorderHex}`,
+                color: unitTone.textHex,
+              }}
+            >
+              {completedLessonsCount} of {unit.lessons.length} Lessons Completed
+            </span>
           </div>
 
           {unit.lessons.length === 0 ? (
-            <p style={{ fontSize: '14.5px', color: 'var(--ink-500)' }}>
+            <p style={{ fontSize: '15px', color: 'var(--ink-500)' }}>
               Lessons for this unit are being prepared.
             </p>
           ) : (
@@ -455,10 +515,12 @@ export function UnitOverviewClient({
                   progressByLessonId[lesson.id]?.completedSteps ?? []
                 );
                 const status = getLessonStatus(lesson, completedSteps);
-                const stepRatio = completedSteps.length / 5;
-                const nodeRingR = 16;
+                const lessonPct = Math.round((completedSteps.length / 5) * 100);
+                const lessonTone = getProgressTone(lessonPct);
+                const nodeRingR = 20;
                 const nodeRingCirc = 2 * Math.PI * nodeRingR;
-                const nodeRingOff = nodeRingCirc * (1 - stepRatio);
+                const nodeRingOff =
+                  nodeRingCirc * (1 - lessonTone.ringEffectivePct / 100);
 
                 return (
                   <article
@@ -467,57 +529,39 @@ export function UnitOverviewClient({
                   >
                     <div className="unit-quest-node-orb-col">
                       <svg
-                        width="42"
-                        height="42"
-                        viewBox="0 0 42 42"
+                        width="52"
+                        height="52"
+                        viewBox="0 0 52 52"
                         aria-hidden="true"
                       >
                         <circle
-                          cx="21"
-                          cy="21"
+                          cx="26"
+                          cy="26"
                           r={nodeRingR}
-                          fill={
-                            status === 'completed'
-                              ? '#ECFDF5'
-                              : status === 'active'
-                                ? '#F0FDFA'
-                                : '#F8FAFC'
-                          }
-                          stroke="#E2E8F0"
-                          strokeWidth="3.5"
+                          fill={lessonTone.pillBgHex}
+                          stroke={lessonTone.ringTrackHex}
+                          strokeWidth="4.5"
                         />
                         <circle
-                          cx="21"
-                          cy="21"
+                          cx="26"
+                          cy="26"
                           r={nodeRingR}
                           fill="none"
-                          stroke={
-                            status === 'completed'
-                              ? '#047857'
-                              : status === 'active'
-                                ? '#0F766E'
-                                : '#94A3B8'
-                          }
-                          strokeWidth="3.5"
+                          stroke={lessonTone.ringStrokeHex}
+                          strokeWidth="4.5"
                           strokeLinecap="round"
                           strokeDasharray={nodeRingCirc.toFixed(1)}
                           strokeDashoffset={nodeRingOff.toFixed(1)}
-                          transform="rotate(-90 21 21)"
+                          transform="rotate(-90 26 26)"
                         />
                         <text
-                          x="21"
-                          y="25"
+                          x="26"
+                          y="31"
                           textAnchor="middle"
                           fontFamily="var(--font-ibm-plex-mono), monospace"
-                          fontSize="11"
+                          fontSize="14"
                           fontWeight="800"
-                          fill={
-                            status === 'completed'
-                              ? '#065F46'
-                              : status === 'active'
-                                ? '#04483C'
-                                : '#334155'
-                          }
+                          fill={lessonTone.textHex}
                         >
                           {status === 'completed' ? '✓' : `L${idx + 1}`}
                         </text>
@@ -537,8 +581,17 @@ export function UnitOverviewClient({
                         >
                           {getLessonTypeLabel(lesson.lessonType)}
                         </span>
-                        <span className="badge badge-neutral mono">
-                          {completedSteps.length}/5 steps
+                        <span
+                          className="badge"
+                          style={{
+                            fontSize: '13px',
+                            fontWeight: 800,
+                            background: lessonTone.pillBgHex,
+                            border: `1.5px solid ${lessonTone.pillBorderHex}`,
+                            color: lessonTone.textHex,
+                          }}
+                        >
+                          {completedSteps.length} of 5 Steps Completed
                         </span>
                       </div>
                       <div className="unit-quest-node-title">
@@ -602,18 +655,27 @@ export function UnitOverviewClient({
           style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
         >
           <section className="mualim-card">
-            <h2 className="card-title" style={{ marginBottom: '10px' }}>
+            <h2
+              className="card-title"
+              style={{
+                marginBottom: '12px',
+                color: stagePalette.heading,
+                fontSize: '20px',
+                fontWeight: 800,
+              }}
+            >
               What You Will Be Able to Do
             </h2>
             <ul
               style={{
                 margin: 0,
-                paddingLeft: '18px',
-                color: 'var(--ink-700)',
-                fontSize: '13.5px',
+                paddingLeft: '20px',
+                color: '#1E293B',
+                fontSize: '15.5px',
+                lineHeight: 1.58,
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '8px',
+                gap: '9px',
               }}
             >
               {unit.objectives.map((objective) => (
@@ -635,7 +697,14 @@ export function UnitOverviewClient({
                   flexWrap: 'wrap',
                 }}
               >
-                <h2 className="card-title">
+                <h2
+                  className="card-title"
+                  style={{
+                    color: stagePalette.heading,
+                    fontSize: '20px',
+                    fontWeight: 800,
+                  }}
+                >
                   Vocabulary Preview ({unit.vocab.length})
                 </h2>
                 {unit.vocab.length > 0 ? (
@@ -692,15 +761,15 @@ export function UnitOverviewClient({
                         }}
                       >
                         <div>
-                          <strong style={{ fontSize: '14.5px' }}>
+                          <strong style={{ fontSize: '16px', color: '#09111E' }}>
                             {item.word}
                           </strong>
                           <span
                             className="mono"
                             style={{
-                              fontSize: '12px',
-                              color: 'var(--ink-500)',
-                              marginLeft: '6px',
+                              fontSize: '13.5px',
+                              color: '#475569',
+                              marginLeft: '7px',
                             }}
                           >
                             {item.ipa}
@@ -744,9 +813,10 @@ export function UnitOverviewClient({
 
                       <div
                         style={{
-                          fontSize: '12.5px',
-                          color: 'var(--ink-700)',
-                          marginTop: '6px',
+                          fontSize: '14.5px',
+                          color: '#1E293B',
+                          lineHeight: 1.52,
+                          marginTop: '7px',
                         }}
                       >
                         &ldquo;{item.ex}&rdquo;

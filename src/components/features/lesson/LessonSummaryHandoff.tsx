@@ -47,6 +47,13 @@ export function LessonSummaryHandoff({
 
   return (
     <div className="summary-launchpad">
+      <div className="stage-step-eyebrow-row" style={{ marginBottom: '14px' }}>
+        <span className="badge badge-teal">
+          Step 5 · Summary &amp; Speaking Studio Handoff
+        </span>
+        <h2>{lesson.title}</h2>
+      </div>
+
       {milestoneReached ? (
         <div className="milestone-banner summary-celebration-hero">
           <div className="summary-celebration-left">
@@ -54,25 +61,26 @@ export function LessonSummaryHandoff({
             <div>
               <span
                 className="badge badge-emerald"
-                style={{ marginBottom: '6px' }}
+                style={{ marginBottom: '6px', fontSize: '13.5px' }}
               >
-                <Award size={14} aria-hidden="true" />
+                <Award size={15} aria-hidden="true" />
                 <span>Lesson Milestone Reached · +50 Fluency XP</span>
               </span>
-              <h2
+              <h3
                 style={{
-                  fontSize: '21px',
+                  fontSize: '22px',
                   fontWeight: 800,
                   color: 'var(--emerald-700)',
                 }}
               >
                 Unit {unit.orderIndex} Lesson Mastered!
-              </h2>
+              </h3>
               <p
                 style={{
-                  fontSize: '13.5px',
-                  color: 'var(--ink-700)',
-                  marginTop: '3px',
+                  fontSize: '15.5px',
+                  color: '#1E293B',
+                  lineHeight: 1.55,
+                  marginTop: '4px',
                 }}
               >
                 Your Fluency XP ({fluencyXp} XP) and unit progress have been
@@ -83,7 +91,7 @@ export function LessonSummaryHandoff({
 
           <span
             className="badge badge-teal mono"
-            style={{ fontSize: '13.5px', padding: '7px 14px' }}
+            style={{ fontSize: '14.5px', fontWeight: 800, padding: '8px 15px' }}
           >
             {fluencyXp} XP
           </span>
@@ -102,22 +110,29 @@ export function LessonSummaryHandoff({
               display: 'flex',
               alignItems: 'center',
               gap: '14px',
-              marginBottom: '12px',
+              marginBottom: '14px',
               flexWrap: 'wrap',
             }}
           >
             <SpeakUpCoachAvatar variant="celebrating" size={72} />
             <div>
-              <h2
+              <h3
                 style={{
-                  fontSize: '17px',
+                  fontSize: '19px',
                   fontWeight: 800,
                   color: 'var(--amber-700)',
                 }}
               >
                 Almost there — finish these steps to unlock +50 Fluency XP
-              </h2>
-              <p style={{ fontSize: '13px', color: 'var(--ink-700)' }}>
+              </h3>
+              <p
+                style={{
+                  fontSize: '15.5px',
+                  color: '#1E293B',
+                  lineHeight: 1.55,
+                  marginTop: '3px',
+                }}
+              >
                 Jump straight back to any remaining step below, then return for
                 your live Speaking Studio chat.
               </p>
@@ -137,16 +152,16 @@ export function LessonSummaryHandoff({
                     alignItems: 'center',
                     gap: '10px',
                     background: '#FFFFFF',
-                    padding: '8px 12px',
-                    borderRadius: '10px',
-                    border: '1px solid var(--amber-200)',
+                    padding: '10px 14px',
+                    borderRadius: '12px',
+                    border: '1.5px solid var(--amber-200)',
                   }}
                 >
                   <span
                     style={{
-                      fontSize: '13px',
-                      fontWeight: 600,
-                      color: 'var(--ink-900)',
+                      fontSize: '15.5px',
+                      fontWeight: 700,
+                      color: '#09111E',
                     }}
                   >
                     {def.short}
@@ -168,13 +183,21 @@ export function LessonSummaryHandoff({
       {/* Primary Speaking Studio Handoff Card */}
       <div className="summary-studio-handoff">
         <div>
-          <h3 style={{ fontSize: '19px', fontWeight: 800, marginBottom: '6px' }}>
+          <h3
+            style={{
+              fontSize: '20px',
+              fontWeight: 800,
+              color: '#064E3B',
+              marginBottom: '6px',
+            }}
+          >
             Ready to put it into live conversation?
           </h3>
           <p
             style={{
-              fontSize: '14.5px',
-              color: 'var(--ink-700)',
+              fontSize: '16px',
+              color: '#1E293B',
+              lineHeight: 1.6,
               maxWidth: '640px',
             }}
           >

@@ -13,6 +13,7 @@ import {
 import { ProgressUnitList } from '@/components/features/progress/ProgressUnitList';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { loadProgressViewModel } from '@/lib/dashboard/loader';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 
 function getPentagonPoint(
   index: number,
@@ -46,9 +47,10 @@ export default async function ProgressPage() {
       ?.score ?? 0;
 
   const overallPct = Math.min(100, Math.max(0, data.overallProgressPct));
+  const overallTone = getProgressTone(overallPct);
   const ringR = 36;
   const ringCirc = 2 * Math.PI * ringR;
-  const ringOffset = ringCirc - (overallPct / 100) * ringCirc;
+  const ringOffset = ringCirc - (overallTone.ringEffectivePct / 100) * ringCirc;
 
   // 5 Deterministic Fluency Milestone Badges
   const milestoneBadges = [
@@ -151,7 +153,7 @@ export default async function ProgressPage() {
                 cy="45"
                 r={ringR}
                 fill="none"
-                stroke="rgba(255, 255, 255, 0.16)"
+                stroke="rgba(255, 255, 255, 0.2)"
                 strokeWidth="7.5"
               />
               <circle
@@ -159,7 +161,7 @@ export default async function ProgressPage() {
                 cy="45"
                 r={ringR}
                 fill="none"
-                stroke="#34D399"
+                stroke={overallTone.ringStrokeHex}
                 strokeWidth="7.5"
                 strokeLinecap="round"
                 strokeDasharray={ringCirc.toFixed(1)}
@@ -371,7 +373,12 @@ export default async function ProgressPage() {
             <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
               Passport Stamps
             </div>
-            <h2 className="card-title">Earned Fluency Milestones</h2>
+            <h2
+              className="card-title"
+              style={{ fontSize: '21px', fontWeight: 800, color: '#064E3B' }}
+            >
+              Earned Fluency Milestones
+            </h2>
           </div>
           <span className="badge badge-emerald mono">
             {earnedBadgesCount} / {milestoneBadges.length} unlocked
@@ -416,7 +423,12 @@ export default async function ProgressPage() {
             <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
               Live Mastery
             </div>
-            <h2 className="card-title">Five English Competencies</h2>
+            <h2
+              className="card-title"
+              style={{ fontSize: '21px', fontWeight: 800, color: '#064E3B' }}
+            >
+              Five English Competencies
+            </h2>
           </div>
           <span className="badge badge-teal">Pentagon Profile</span>
         </div>
@@ -533,6 +545,7 @@ export default async function ProgressPage() {
 
           <div className="col-7">
             {data.competencies.map((item) => {
+              const compTone = getProgressTone(item.score);
               const dotTone =
                 item.score >= 75
                   ? 'emerald'
@@ -547,8 +560,9 @@ export default async function ProgressPage() {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '8px',
+                        fontSize: '15px',
                         fontWeight: 700,
-                        color: 'var(--ink-900)',
+                        color: '#09111E',
                       }}
                     >
                       <span
@@ -560,12 +574,9 @@ export default async function ProgressPage() {
                     <span
                       className="mono"
                       style={{
-                        fontSize: '14px',
+                        fontSize: '14.5px',
                         fontWeight: 800,
-                        color:
-                          item.score >= 75
-                            ? 'var(--teal-700)'
-                            : 'var(--ink-700)',
+                        color: compTone.textHex,
                       }}
                     >
                       {item.score}%
@@ -577,12 +588,12 @@ export default async function ProgressPage() {
                     aria-label={`${item.name} mastery`}
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-valuenow={Math.min(100, Math.max(0, item.score))}
+                    aria-valuenow={compTone.clampedPct}
                   >
                     <div
-                      className={`progress-fill ${item.tone === 'amber' ? 'amber' : ''}`}
+                      className={compTone.fillClass}
                       style={{
-                        width: `${Math.min(100, Math.max(0, item.score))}%`,
+                        width: compTone.barWidthCss,
                       }}
                     />
                   </div>

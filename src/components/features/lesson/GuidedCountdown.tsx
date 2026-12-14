@@ -451,9 +451,7 @@ export function GuidedCountdown({
         <span className="badge badge-teal">
           Step 3 · Guided Speaking (30-Second Rehearsal)
         </span>
-        <h2 style={{ fontSize: '21px', fontWeight: 800 }}>
-          Practice Saying It Aloud
-        </h2>
+        <h2>Practice Saying It Aloud</h2>
       </div>
 
       <MasteryCriteriaBar
@@ -508,21 +506,34 @@ export function GuidedCountdown({
                     className={`btn btn-sm ${
                       starterPreviewActive ? 'btn-outline-teal' : 'btn-secondary'
                     }`}
-                    style={{ padding: '3px 9px', minHeight: '30px' }}
+                    style={{
+                      padding: '6px 14px',
+                      minHeight: '40px',
+                      fontSize: '14.5px',
+                      fontWeight: 800,
+                    }}
                     disabled={isRecording}
                     onClick={() =>
                       handleListenCueText(content.speakStarter, coachRate)
                     }
                   >
                     {starterPreviewActive ? (
-                      <Square size={12} aria-hidden="true" />
+                      <Square size={14} aria-hidden="true" />
                     ) : (
-                      <Volume2 size={13} aria-hidden="true" />
+                      <Volume2 size={15} aria-hidden="true" />
                     )}
                     <span>{starterPreviewActive ? 'Stop' : 'Hear Starter'}</span>
                   </button>
                 </div>
-                <p style={{ fontSize: '13.5px', color: 'var(--ink-900)', marginTop: '4px' }}>
+                <p
+                  style={{
+                    fontSize: '16px',
+                    fontWeight: 600,
+                    color: '#0F172A',
+                    lineHeight: 1.6,
+                    marginTop: '6px',
+                  }}
+                >
                   {content.speakStarter}
                 </p>
               </div>
@@ -613,12 +624,16 @@ export function GuidedCountdown({
                         <button
                           type="button"
                           className="btn btn-ghost btn-sm"
-                          style={{ padding: '4px 8px', minHeight: '32px' }}
+                          style={{
+                            padding: '6px 12px',
+                            minHeight: '38px',
+                            fontSize: '14px',
+                          }}
                           disabled={isRecording}
                           aria-label={`Listen slowly to echo line ${index + 1}`}
                           onClick={() => handleListenCueText(line, 0.85)}
                         >
-                          <Volume2 size={13} aria-hidden="true" />
+                          <Volume2 size={14} aria-hidden="true" />
                           <span>0.85x</span>
                         </button>
                         <button
@@ -628,7 +643,11 @@ export function GuidedCountdown({
                               ? 'btn-outline-teal'
                               : 'btn-secondary'
                           } btn-sm`}
-                          style={{ padding: '4px 10px', minHeight: '32px' }}
+                          style={{
+                            padding: '6px 12px',
+                            minHeight: '38px',
+                            fontSize: '14px',
+                          }}
                           disabled={isRecording}
                           aria-label={`Listen to echo model line ${index + 1}`}
                           aria-pressed={isLineLoading || isLinePlaying}
@@ -669,7 +688,7 @@ export function GuidedCountdown({
           }`}
         >
           <div className="voice-coach-stage-top">
-            <strong style={{ fontSize: '13.5px', color: 'var(--teal-700)' }}>
+            <strong style={{ fontSize: '15.5px', color: 'var(--teal-700)' }}>
               30-Second Voice Rehearsal
             </strong>
             {guidedSpeakingDone ? (
@@ -763,7 +782,7 @@ export function GuidedCountdown({
                     }}
                   >
                     <strong
-                      style={{ fontSize: '12.5px', color: 'var(--cobalt-700)' }}
+                      style={{ fontSize: '14.5px', color: 'var(--cobalt-700)' }}
                     >
                       Recording Guided Rehearsal
                     </strong>
@@ -776,9 +795,10 @@ export function GuidedCountdown({
                   </div>
                   <div
                     style={{
-                      fontSize: '12.5px',
-                      color: 'var(--ink-700)',
-                      marginTop: '3px',
+                      fontSize: '14.5px',
+                      color: '#1E293B',
+                      lineHeight: 1.5,
+                      marginTop: '4px',
                     }}
                   >
                     Speak 2–3 clear sentences at a steady pace. Click
@@ -824,7 +844,8 @@ export function GuidedCountdown({
                 background: 'var(--crimson-50)',
                 border: '1px solid var(--crimson-200)',
                 color: 'var(--crimson-700)',
-                fontSize: '13px',
+                fontSize: '14.5px',
+                lineHeight: 1.5,
               }}
             >
               {silenceNotice}
@@ -840,7 +861,8 @@ export function GuidedCountdown({
                 background: 'var(--crimson-50)',
                 border: '1px solid var(--crimson-200)',
                 color: 'var(--crimson-700)',
-                fontSize: '13px',
+                fontSize: '14.5px',
+                lineHeight: 1.5,
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -954,10 +976,10 @@ export function GuidedCountdown({
             >
               <div
                 style={{
-                  fontSize: '12.5px',
-                  fontWeight: 700,
+                  fontSize: '14.5px',
+                  fontWeight: 800,
                   color: 'var(--crimson-700)',
-                  marginBottom: '4px',
+                  marginBottom: '5px',
                 }}
               >
                 Not Mastered Yet — Your Rehearsal Transcript (
@@ -967,16 +989,23 @@ export function GuidedCountdown({
               {transcriptPreview ? (
                 <p
                   style={{
-                    fontSize: '13px',
-                    color: 'var(--ink-900)',
+                    fontSize: '15px',
+                    color: '#09111E',
                     fontStyle: 'italic',
-                    marginBottom: '5px',
+                    lineHeight: 1.55,
+                    marginBottom: '6px',
                   }}
                 >
                   &ldquo;{transcriptPreview}&rdquo;
                 </p>
               ) : null}
-              <p style={{ fontSize: '12px', color: 'var(--crimson-700)' }}>
+              <p
+                style={{
+                  fontSize: '14px',
+                  color: 'var(--crimson-700)',
+                  lineHeight: 1.5,
+                }}
+              >
                 Tap <strong>Start 30-Second Rehearsal</strong> above whenever
                 you are ready for another try.
               </p>
@@ -998,10 +1027,10 @@ export function GuidedCountdown({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  fontSize: '13.5px',
+                  fontSize: '15.5px',
                 }}
               >
-                <Check size={15} aria-hidden="true" />
+                <Check size={16} aria-hidden="true" />
                 <span>
                   {verifiedSummary
                     ? `${verifiedSummary.verifiedDurationSec}s of clear speech verified (+20 Fluency XP)`
@@ -1012,9 +1041,10 @@ export function GuidedCountdown({
               {transcriptPreview ? (
                 <p
                   style={{
-                    fontSize: '13px',
-                    color: 'var(--ink-900)',
-                    marginTop: '6px',
+                    fontSize: '15px',
+                    color: '#09111E',
+                    lineHeight: 1.55,
+                    marginTop: '7px',
                     fontStyle: 'italic',
                   }}
                 >
@@ -1024,9 +1054,10 @@ export function GuidedCountdown({
 
               <p
                 style={{
-                  fontSize: '12.5px',
-                  color: 'var(--ink-700)',
-                  marginTop: '4px',
+                  fontSize: '14.5px',
+                  color: '#1E293B',
+                  lineHeight: 1.55,
+                  marginTop: '5px',
                 }}
               >
                 Great pacing and clarity! Click Continue for your quick Grammar

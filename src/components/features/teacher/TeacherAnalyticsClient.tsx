@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { buildTeacherCohortCsv } from '@/lib/teacher/analytics';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   ProficiencyStage,
   TeacherCohortStudentRow,
@@ -61,9 +62,7 @@ function getStageBadgeClass(stage: ProficiencyStage): string {
 
 function getScoreColor(score: number | null): string {
   if (score === null) return 'var(--ink-400)';
-  if (score >= 80) return 'var(--emerald-700)';
-  if (score >= 65) return 'var(--teal-700)';
-  return 'var(--crimson-700)';
+  return getProgressTone(score).textHex;
 }
 
 function sortStudentRows(
@@ -341,7 +340,7 @@ export function TeacherAnalyticsClient({
             ) : null}
           </div>
 
-          <h1 style={{ fontSize: '23px', fontWeight: 800 }}>
+          <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#064E3B' }}>
             {data.schoolName} — Cohort &amp; Lab Analytics
           </h1>
           <p
@@ -704,10 +703,12 @@ export function TeacherAnalyticsClient({
             }}
           >
             <div>
-              <h2 style={{ fontSize: '17px', fontWeight: 800 }}>
+              <h2
+                style={{ fontSize: '20px', fontWeight: 800, color: '#064E3B' }}
+              >
                 School Cohort Roster
               </h2>
-              <p style={{ fontSize: '12.5px', color: 'var(--ink-500)' }}>
+              <p style={{ fontSize: '14px', color: '#334155' }}>
                 Verified speaking time reflects real Whisper-transcribed lab
                 speech only.
               </p>
@@ -891,17 +892,57 @@ export function TeacherAnalyticsClient({
                       </td>
 
                       <td style={{ padding: '11px 10px' }}>
-                        <span
-                          className="mono"
-                          style={{
-                            fontWeight: 700,
-                            color: getScoreColor(student.avgSpeakingScore),
-                          }}
-                        >
-                          {student.avgSpeakingScore !== null
-                            ? `${student.avgSpeakingScore}%`
-                            : '—'}
-                        </span>
+                        {student.avgSpeakingScore !== null ? (
+                          (() => {
+                            const scoreTone = getProgressTone(
+                              student.avgSpeakingScore
+                            );
+                            return (
+                              <div
+                                style={{
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '5px',
+                                  minWidth: '84px',
+                                }}
+                              >
+                                <span
+                                  className="mono"
+                                  style={{
+                                    fontWeight: 800,
+                                    color: scoreTone.textHex,
+                                  }}
+                                >
+                                  {student.avgSpeakingScore}%
+                                </span>
+                                <div
+                                  className="progress-track"
+                                  role="progressbar"
+                                  aria-label={`${student.fullName} average speaking rubric`}
+                                  aria-valuemin={0}
+                                  aria-valuemax={100}
+                                  aria-valuenow={scoreTone.clampedPct}
+                                  style={{ height: '7px' }}
+                                >
+                                  <div
+                                    className={scoreTone.fillClass}
+                                    style={{ width: scoreTone.barWidthCss }}
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })()
+                        ) : (
+                          <span
+                            className="mono"
+                            style={{
+                              fontWeight: 700,
+                              color: 'var(--ink-400)',
+                            }}
+                          >
+                            —
+                          </span>
+                        )}
                       </td>
 
                       <td style={{ padding: '11px 10px' }}>
@@ -961,7 +1002,9 @@ export function TeacherAnalyticsClient({
                 style={{ color: 'var(--teal-700)' }}
                 aria-hidden="true"
               />
-              <h2 style={{ fontSize: '16px', fontWeight: 800 }}>
+              <h2
+                style={{ fontSize: '19px', fontWeight: 800, color: '#064E3B' }}
+              >
                 Top Coaching Focus Areas
               </h2>
             </div>
@@ -994,120 +1037,130 @@ export function TeacherAnalyticsClient({
               <div
                 style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
               >
-                {data.topFocusAreas.map((focus) => (
-                  <div
-                    key={focus.focusArea}
-                    style={{
-                      padding: '12px',
-                      borderRadius: '11px',
-                      background: 'var(--surface-muted)',
-                      border: '1px solid var(--border-subtle)',
-                    }}
-                  >
+                {data.topFocusAreas.map((focus) => {
+                  const focusTone = getProgressTone(focus.retryRatePct);
+                  return (
                     <div
+                      key={focus.focusArea}
                       style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'flex-start',
-                        gap: '8px',
-                        marginBottom: '6px',
+                        padding: '12px',
+                        borderRadius: '11px',
+                        background: 'var(--surface-muted)',
+                        border: '1px solid var(--border-subtle)',
                       }}
                     >
-                      <strong
-                        style={{ fontSize: '13.5px', color: 'var(--ink-900)' }}
-                      >
-                        {focus.focusArea}
-                      </strong>
-                      <span className="badge badge-teal mono">
-                        {focus.totalOccurrences}× ·{' '}
-                        {focus.affectedStudentsCount}{' '}
-                        {focus.affectedStudentsCount === 1
-                          ? 'student'
-                          : 'students'}
-                      </span>
-                    </div>
-
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        fontSize: '11.5px',
-                        color: 'var(--ink-500)',
-                        marginBottom: '4px',
-                      }}
-                    >
-                      <span>Spoken Retry Mastery</span>
-                      <span
-                        className="mono"
-                        style={{ fontWeight: 700, color: 'var(--teal-700)' }}
-                      >
-                        {focus.retryRatePct}% ({focus.retriedCount}/
-                        {focus.totalOccurrences})
-                      </span>
-                    </div>
-                    <div
-                      className="progress-track"
-                      role="progressbar"
-                      aria-label={`${focus.focusArea} spoken retry mastery`}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={Math.min(100, Math.max(0, focus.retryRatePct))}
-                      style={{ marginBottom: '8px' }}
-                    >
-                      <div
-                        className="progress-fill"
-                        style={{
-                          width: `${Math.min(100, Math.max(0, focus.retryRatePct))}%`,
-                        }}
-                      />
-                    </div>
-
-                    {focus.sampleMistakeSummary ? (
                       <div
                         style={{
-                          fontSize: '12px',
-                          color: 'var(--ink-700)',
-                          marginBottom: '4px',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'flex-start',
+                          gap: '8px',
+                          marginBottom: '6px',
                         }}
                       >
-                        <strong style={{ color: 'var(--amber-700)' }}>
-                          Slip:
-                        </strong>{' '}
-                        {focus.sampleMistakeSummary}
+                        <strong
+                          style={{ fontSize: '14.5px', color: '#09111E' }}
+                        >
+                          {focus.focusArea}
+                        </strong>
+                        <span className="badge badge-teal mono">
+                          {focus.totalOccurrences}× ·{' '}
+                          {focus.affectedStudentsCount}{' '}
+                          {focus.affectedStudentsCount === 1
+                            ? 'student'
+                            : 'students'}
+                        </span>
                       </div>
-                    ) : null}
 
-                    {focus.sampleImprovedText ? (
                       <div
                         style={{
-                          fontSize: '12px',
-                          color: 'var(--emerald-700)',
-                          background: 'var(--emerald-50)',
-                          border: '1px solid var(--emerald-100)',
-                          borderRadius: '8px',
-                          padding: '6px 9px',
-                          marginTop: '4px',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          fontSize: '13px',
+                          color: '#334155',
+                          marginBottom: '5px',
                         }}
                       >
-                        <strong>Target:</strong> &ldquo;
-                        {focus.sampleImprovedText}&rdquo;
+                        <span>Spoken Retry Mastery</span>
+                        <span
+                          className="mono"
+                          style={{ fontWeight: 800, color: focusTone.textHex }}
+                        >
+                          {focus.retryRatePct}% ({focus.retriedCount}/
+                          {focus.totalOccurrences})
+                        </span>
                       </div>
-                    ) : null}
-                  </div>
-                ))}
+                      <div
+                        className="progress-track"
+                        role="progressbar"
+                        aria-label={`${focus.focusArea} spoken retry mastery`}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={focusTone.clampedPct}
+                        style={{ marginBottom: '8px' }}
+                      >
+                        <div
+                          className={focusTone.fillClass}
+                          style={{
+                            width: focusTone.barWidthCss,
+                          }}
+                        />
+                      </div>
+
+                      {focus.sampleMistakeSummary ? (
+                        <div
+                          style={{
+                            fontSize: '13px',
+                            color: '#1E293B',
+                            marginBottom: '5px',
+                          }}
+                        >
+                          <strong style={{ color: 'var(--amber-700)' }}>
+                            Slip:
+                          </strong>{' '}
+                          {focus.sampleMistakeSummary}
+                        </div>
+                      ) : null}
+
+                      {focus.sampleImprovedText ? (
+                        <div
+                          style={{
+                            fontSize: '13px',
+                            color: 'var(--emerald-700)',
+                            background: 'var(--emerald-50)',
+                            border: '1px solid var(--emerald-100)',
+                            borderRadius: '8px',
+                            padding: '7px 10px',
+                            marginTop: '4px',
+                          }}
+                        >
+                          <strong>Target:</strong> &ldquo;
+                          {focus.sampleImprovedText}&rdquo;
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
             )}
           </section>
 
           {/* Card 2: Proficiency Stage Distribution */}
           <section className="mualim-card" style={{ padding: '20px' }}>
-            <h2 style={{ fontSize: '16px', fontWeight: 800, marginBottom: '6px' }}>
+            <h2
+              style={{
+                fontSize: '19px',
+                fontWeight: 800,
+                color: '#064E3B',
+                marginBottom: '6px',
+              }}
+            >
               Proficiency Stage Distribution
             </h2>
             <p
               style={{
-                fontSize: '12.5px',
-                color: 'var(--ink-500)',
+                fontSize: '13.5px',
+                color: '#334155',
                 marginBottom: '14px',
               }}
             >
@@ -1116,35 +1169,47 @@ export function TeacherAnalyticsClient({
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {data.stageDistribution.map((item) => (
-                <div key={item.stage} className="skill-row" style={{ marginBottom: 0 }}>
-                  <div className="skill-row-top">
-                    <span style={{ fontWeight: 600, color: 'var(--ink-900)' }}>
-                      {item.stage}
-                    </span>
-                    <span
-                      className="mono"
-                      style={{ fontSize: '12px', fontWeight: 700, color: 'var(--teal-700)' }}
-                    >
-                      {item.count}{' '}
-                      {item.count === 1 ? 'student' : 'students'} ({item.pct}%)
-                    </span>
-                  </div>
+              {data.stageDistribution.map((item) => {
+                const stageTone = getProgressTone(item.pct);
+                return (
                   <div
-                    className="progress-track"
-                    role="progressbar"
-                    aria-label={`${item.stage} stage learner share`}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={Math.min(100, Math.max(0, item.pct))}
+                    key={item.stage}
+                    className="skill-row"
+                    style={{ marginBottom: 0 }}
                   >
+                    <div className="skill-row-top">
+                      <span style={{ fontWeight: 700, color: '#09111E' }}>
+                        {item.stage}
+                      </span>
+                      <span
+                        className="mono"
+                        style={{
+                          fontSize: '13px',
+                          fontWeight: 800,
+                          color: stageTone.textHex,
+                        }}
+                      >
+                        {item.count}{' '}
+                        {item.count === 1 ? 'student' : 'students'} ({item.pct}
+                        %)
+                      </span>
+                    </div>
                     <div
-                      className="progress-fill"
-                      style={{ width: `${Math.min(100, Math.max(0, item.pct))}%` }}
-                    />
+                      className="progress-track"
+                      role="progressbar"
+                      aria-label={`${item.stage} stage learner share`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={stageTone.clampedPct}
+                    >
+                      <div
+                        className={stageTone.fillClass}
+                        style={{ width: stageTone.barWidthCss }}
+                      />
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         </div>

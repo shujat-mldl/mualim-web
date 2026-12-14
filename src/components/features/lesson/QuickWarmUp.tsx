@@ -448,7 +448,7 @@ export function QuickWarmUp({
         <span className="badge badge-teal">
           Step 1 · Goal &amp; 15-Second Spoken Warm-Up
         </span>
-        <h2 style={{ fontSize: '21px', fontWeight: 800 }}>{lesson.title}</h2>
+        <h2>{lesson.title}</h2>
       </div>
 
       <MasteryCriteriaBar
@@ -486,14 +486,21 @@ export function QuickWarmUp({
 
             {showWhyMatters ? (
               <div className="mission-why-drawer">
-                <p style={{ fontSize: '13.5px', color: 'var(--ink-700)' }}>
+                <p
+                  style={{
+                    fontSize: '15.5px',
+                    color: '#1E293B',
+                    lineHeight: 1.6,
+                  }}
+                >
                   {lc.whyMatters}
                 </p>
                 <p
                   style={{
-                    fontSize: '12.5px',
-                    color: 'var(--ink-500)',
-                    marginTop: '6px',
+                    fontSize: '14.5px',
+                    color: '#334155',
+                    marginTop: '8px',
+                    lineHeight: 1.55,
                   }}
                 >
                   Unit focus: {unit.summary}
@@ -548,7 +555,7 @@ export function QuickWarmUp({
                     style={{ color: 'var(--amber-700)' }}
                     aria-hidden="true"
                   />
-                  <strong style={{ fontSize: '13.5px', color: 'var(--amber-700)' }}>
+                  <strong style={{ fontSize: '15.5px', color: 'var(--amber-700)' }}>
                     Spot the Slip
                   </strong>
                   {slipRevealedEver ? (
@@ -581,9 +588,10 @@ export function QuickWarmUp({
 
               <p
                 style={{
-                  fontSize: '13px',
-                  color: 'var(--ink-700)',
-                  marginBottom: '8px',
+                  fontSize: '15.5px',
+                  color: '#1E293B',
+                  lineHeight: 1.55,
+                  marginBottom: '10px',
                 }}
               >
                 {lc.spotTheSlip.prompt}
@@ -603,7 +611,12 @@ export function QuickWarmUp({
                       className={`btn btn-sm ${
                         isSlipFixPlaying ? 'btn-outline-teal' : 'btn-secondary'
                       }`}
-                      style={{ padding: '4px 10px', minHeight: '32px' }}
+                      style={{
+                        padding: '6px 13px',
+                        minHeight: '38px',
+                        fontSize: '14px',
+                        fontWeight: 700,
+                      }}
                       disabled={isRecording}
                       onClick={() =>
                         handleHearNaturalFix(lc.spotTheSlip!.correctedSentence)
@@ -624,9 +637,10 @@ export function QuickWarmUp({
                   </div>
                   <p
                     style={{
-                      fontSize: '12.5px',
-                      color: 'var(--ink-700)',
-                      marginTop: '6px',
+                      fontSize: '15px',
+                      color: '#1E293B',
+                      lineHeight: 1.55,
+                      marginTop: '8px',
                     }}
                   >
                     <strong>Why it works:</strong> {lc.spotTheSlip.why}
@@ -644,7 +658,7 @@ export function QuickWarmUp({
           }`}
         >
           <div className="voice-coach-stage-top">
-            <strong style={{ fontSize: '13.5px', color: 'var(--teal-700)' }}>
+            <strong style={{ fontSize: '15.5px', color: 'var(--teal-700)' }}>
               Quick 15-Second Spoken Warm-Up
             </strong>
             {warmupDone ? (
@@ -714,7 +728,7 @@ export function QuickWarmUp({
                     aria-hidden="true"
                   />
                   <strong
-                    style={{ fontSize: '12.5px', color: 'var(--cobalt-700)' }}
+                    style={{ fontSize: '14.5px', color: 'var(--cobalt-700)' }}
                   >
                     Listening to your 15-second warm-up…
                   </strong>
@@ -764,7 +778,8 @@ export function QuickWarmUp({
                 background: 'var(--crimson-50)',
                 border: '1px solid var(--crimson-200)',
                 color: 'var(--crimson-700)',
-                fontSize: '12.5px',
+                fontSize: '14.5px',
+                lineHeight: 1.5,
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -874,11 +889,12 @@ export function QuickWarmUp({
                     ? 'var(--crimson-200)'
                     : 'var(--border-subtle)'
                 }`,
-                fontSize: '12.5px',
+                fontSize: '14.5px',
+                lineHeight: 1.55,
                 color:
                   !warmupDone && !effectiveEvaluation.passed
                     ? 'var(--crimson-700)'
-                    : 'var(--ink-700)',
+                    : '#1E293B',
               }}
             >
               <strong>

@@ -2,13 +2,22 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Award, Compass, Mic, RefreshCw } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Compass,
+  Layers,
+  Mic,
+  RefreshCw,
+  RotateCcw,
+} from 'lucide-react';
 import { CoachingRetryCard } from '@/components/features/speaking/CoachingRetryCard';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
 import type { PersistedCoachingCard } from '@/lib/groq/schemas';
 import { formatDurationMMSS, getRubricBand } from '@/lib/speaking/helpers';
 import type { SpeakingFeedbackSessionData } from '@/lib/speaking/loader';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 
 interface SpeakingFeedbackClientProps {
   data: SpeakingFeedbackSessionData;
@@ -55,10 +64,11 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
     cardFilter === 'pending' ? cards.filter((c) => !c.retried) : cards;
 
   const scorePct = Math.min(100, Math.max(0, data.overallScore));
+  const scoreTone = getProgressTone(scorePct);
   const ringRadius = 38;
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset =
-    ringCircumference - (scorePct / 100) * ringCircumference;
+    ringCircumference - (scoreTone.ringEffectivePct / 100) * ringCircumference;
 
   const sortedDimensions = [...data.dimensions].sort((a, b) => b.score - a.score);
   const strongestDim = sortedDimensions[0] ?? null;
@@ -150,7 +160,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                   cy="49"
                   r={ringRadius}
                   fill="none"
-                  stroke="#34D399"
+                  stroke={scoreTone.ringStrokeHex}
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference.toFixed(1)}
@@ -260,7 +270,16 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
               <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
                 Session Rubric
               </div>
-              <h2 className="card-title">How You Did</h2>
+              <h2
+                className="card-title"
+                style={{
+                  fontSize: '22px',
+                  fontWeight: 800,
+                  color: '#064E3B',
+                }}
+              >
+                How You Did
+              </h2>
               <div className="card-subtitle">
                 Six key areas of clear spoken English
               </div>
@@ -504,10 +523,17 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
 
           {data.dimensions.map((dim) => {
             const band = getRubricBand(dim.score);
+            const dimTone = getProgressTone(dim.score);
             return (
               <div key={dim.key} className="skill-row">
                 <div className="skill-row-top">
-                  <span style={{ fontWeight: 600, color: 'var(--ink-900)' }}>
+                  <span
+                    style={{
+                      fontSize: '15px',
+                      fontWeight: 700,
+                      color: '#09111E',
+                    }}
+                  >
                     {dim.key}
                   </span>
                   <div
@@ -519,13 +545,21 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                   >
                     <span
                       className={`badge ${band.badgeClass}`}
-                      style={{ fontSize: '10.5px', padding: '1px 7px' }}
+                      style={{
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                        padding: '3px 9px',
+                      }}
                     >
                       {band.label}
                     </span>
                     <span
                       className="mono"
-                      style={{ fontWeight: 700, color: 'var(--teal-700)' }}
+                      style={{
+                        fontSize: '14.5px',
+                        fontWeight: 800,
+                        color: dimTone.textHex,
+                      }}
                     >
                       {dim.score}%
                     </span>
@@ -537,12 +571,12 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                   aria-label={`${dim.key}: ${dim.score}%, ${band.label}`}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-valuenow={Math.min(100, Math.max(0, dim.score))}
+                  aria-valuenow={dimTone.clampedPct}
                 >
                   <div
-                    className={`progress-fill ${band.barClass}`}
+                    className={dimTone.fillClass}
                     style={{
-                      width: `${Math.min(100, Math.max(0, dim.score))}%`,
+                      width: dimTone.barWidthCss,
                     }}
                   />
                 </div>
@@ -613,10 +647,16 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
               <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
                 Voice-Duel Guided Coaching
               </div>
-              <h2 style={{ fontSize: '18px', fontWeight: 800 }}>
+              <h2
+                style={{
+                  fontSize: '22px',
+                  fontWeight: 800,
+                  color: '#064E3B',
+                }}
+              >
                 Sentences to Practice Again
               </h2>
-              <p style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
+              <p style={{ fontSize: '14.5px', color: '#334155', lineHeight: 1.5 }}>
                 Compare slow and natural coach audio, then speak each sentence
                 aloud to earn Fluency XP.
               </p>
@@ -624,25 +664,27 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
 
             {cards.length > 0 ? (
               <div
-                className="feedback-deck-filter-row"
+                className="deck-view-switcher"
                 role="group"
                 aria-label="Filter coaching retry cards"
               >
                 <button
                   type="button"
-                  className={`studio-pill-btn ${cardFilter === 'all' ? 'active' : ''}`}
+                  className={`deck-view-btn ${cardFilter === 'all' ? 'active' : ''}`}
                   aria-pressed={cardFilter === 'all'}
                   onClick={() => setCardFilter('all')}
                 >
-                  All Cards ({cards.length})
+                  <Layers size={16} aria-hidden="true" />
+                  <span>All Cards ({cards.length})</span>
                 </button>
                 <button
                   type="button"
-                  className={`studio-pill-btn ${cardFilter === 'pending' ? 'active' : ''}`}
+                  className={`deck-view-btn ${cardFilter === 'pending' ? 'active' : ''}`}
                   aria-pressed={cardFilter === 'pending'}
                   onClick={() => setCardFilter('pending')}
                 >
-                  Needs Retry ({pendingCount})
+                  <RotateCcw size={16} aria-hidden="true" />
+                  <span>Needs Retry ({pendingCount})</span>
                 </button>
               </div>
             ) : null}

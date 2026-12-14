@@ -15,6 +15,7 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
+  GalleryHorizontalEnd,
   Layers,
   LayoutGrid,
   Loader2,
@@ -43,6 +44,7 @@ import {
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
 import { toggleVocabProgressAction } from '@/lib/progress/actions';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import { matchSpokenVocabularyWord } from '@/lib/speaking/helpers';
 import {
   getTtsPlaybackSnapshot,
@@ -359,9 +361,10 @@ export function VocabularyLabClient({
     allCards.length > 0
       ? Math.round((practicedCount / allCards.length) * 100)
       : 0;
+  const vocabTone = getProgressTone(progressPct);
   const ringR = 24;
   const ringCirc = 2 * Math.PI * ringR;
-  const ringOffset = ringCirc - (progressPct / 100) * ringCirc;
+  const ringOffset = ringCirc - (vocabTone.ringEffectivePct / 100) * ringCirc;
 
   const syncUrl = useCallback(
     (nextUnit: string, nextView: VocabViewMode, nextQuery: string) => {
@@ -822,7 +825,7 @@ export function VocabularyLabClient({
                 cy="29"
                 r={ringR}
                 fill="none"
-                stroke="rgba(255, 255, 255, 0.16)"
+                stroke="rgba(255, 255, 255, 0.2)"
                 strokeWidth="5.5"
               />
               <circle
@@ -830,7 +833,7 @@ export function VocabularyLabClient({
                 cy="29"
                 r={ringR}
                 fill="none"
-                stroke="#34D399"
+                stroke={vocabTone.ringStrokeHex}
                 strokeWidth="5.5"
                 strokeLinecap="round"
                 strokeDasharray={ringCirc.toFixed(1)}
@@ -842,48 +845,48 @@ export function VocabularyLabClient({
                 y="33"
                 textAnchor="middle"
                 fontFamily="var(--font-ibm-plex-mono), monospace"
-                fontSize="11.5"
-                fontWeight="700"
+                fontSize="12"
+                fontWeight="800"
                 fill="#FFFFFF"
               >
                 {progressPct}%
               </text>
             </svg>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
               <span
                 className="mono"
-                style={{ fontSize: '13px', fontWeight: 700, color: '#FFFFFF' }}
+                style={{ fontSize: '14px', fontWeight: 800, color: '#FFFFFF' }}
               >
-                {verifiedCount} verified · {practicedCount}/{allCards.length}
+                {verifiedCount} verified · {practicedCount} of {allCards.length}
               </span>
-              <span style={{ fontSize: '11.5px', color: '#A7F3D0' }}>
-                Unlocked vocabulary words
+              <span style={{ fontSize: '13px', fontWeight: 600, color: '#A7F3D0' }}>
+                Words practiced aloud
               </span>
             </div>
           </div>
 
           <div className="vocab-hero-controls">
             <div
-              className="segmented"
+              className="deck-view-switcher"
               role="group"
               aria-label="Vocabulary view mode"
             >
               <button
                 type="button"
-                className={`segmented-btn ${viewMode === 'deck' ? 'active' : ''}`}
+                className={`deck-view-btn ${viewMode === 'deck' ? 'active' : ''}`}
                 aria-pressed={viewMode === 'deck'}
                 onClick={() => handleViewModeChange('deck')}
               >
-                <Layers size={13} aria-hidden="true" />
+                <GalleryHorizontalEnd size={17} aria-hidden="true" />
                 <span>Flashcard Deck</span>
               </button>
               <button
                 type="button"
-                className={`segmented-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                className={`deck-view-btn ${viewMode === 'grid' ? 'active' : ''}`}
                 aria-pressed={viewMode === 'grid'}
                 onClick={() => handleViewModeChange('grid')}
               >
-                <LayoutGrid size={13} aria-hidden="true" />
+                <LayoutGrid size={17} aria-hidden="true" />
                 <span>All Cards Grid</span>
               </button>
             </div>
@@ -1172,10 +1175,10 @@ export function VocabularyLabClient({
                       flexWrap: 'wrap',
                     }}
                   >
-                    <span className="badge badge-teal">
+                    <span className="badge badge-teal" style={{ fontSize: '13.5px' }}>
                       Unit {card.unitNumber} · {card.stage}
                     </span>
-                    <span style={{ fontSize: '12.5px', color: 'var(--ink-500)' }}>
+                    <span style={{ fontSize: '14.5px', fontWeight: 600, color: '#334155' }}>
                       {card.unitTitle}
                     </span>
                   </div>
@@ -1189,13 +1192,15 @@ export function VocabularyLabClient({
                     }}
                   >
                     {isVerified ? (
-                      <span className="badge badge-emerald">
-                        <Check size={12} aria-hidden="true" />
+                      <span className="badge badge-emerald" style={{ fontSize: '13.5px' }}>
+                        <Check size={13} aria-hidden="true" />
                         <span>Spoken Verified</span>
                       </span>
                     ) : null}
                     {isMastered && !isVerified ? (
-                      <span className="badge badge-neutral">Practiced</span>
+                      <span className="badge badge-neutral" style={{ fontSize: '13.5px' }}>
+                        Practiced
+                      </span>
                     ) : null}
                   </div>
                 </div>
@@ -1324,9 +1329,10 @@ export function VocabularyLabClient({
                       <div className="kpi-eyebrow">Spoken Pronunciation Check</div>
                       <p
                         style={{
-                          fontSize: '13px',
-                          color: 'var(--ink-700)',
-                          marginTop: '2px',
+                          fontSize: '15px',
+                          color: '#1E293B',
+                          lineHeight: 1.55,
+                          marginTop: '4px',
                         }}
                       >
                         {isVerified
@@ -1717,7 +1723,9 @@ export function VocabularyLabClient({
                   <div style={{ marginTop: '8px' }}>
                     <strong
                       style={{
-                        fontSize: '18px',
+                        fontSize: '20px',
+                        fontWeight: 800,
+                        color: '#09111E',
                         fontFamily: 'var(--font-plus-jakarta-sans), sans-serif',
                       }}
                     >
@@ -1726,8 +1734,9 @@ export function VocabularyLabClient({
                     <span
                       className="mono"
                       style={{
-                        fontSize: '12.5px',
-                        color: 'var(--ink-500)',
+                        fontSize: '14.5px',
+                        fontWeight: 700,
+                        color: '#0F766E',
                         marginLeft: '8px',
                       }}
                     >
@@ -1839,8 +1848,9 @@ export function VocabularyLabClient({
 
                   <p
                     style={{
-                      fontSize: '13.5px',
-                      color: 'var(--ink-700)',
+                      fontSize: '15.5px',
+                      lineHeight: 1.55,
+                      color: '#1E293B',
                       marginTop: '10px',
                     }}
                   >

@@ -47,6 +47,7 @@ import {
   subscribeTtsPlayback,
   type TtsPlaybackSnapshot,
 } from '@/lib/speech/tts';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { ProficiencyStage } from '@/types/domain';
 
 interface PlacementDiagnosticClientProps {
@@ -577,7 +578,7 @@ export function PlacementDiagnosticClient({
           <span className="badge badge-teal">{resolvedStage} Stage</span>
         </div>
 
-        <h1 style={{ fontSize: '23px', fontWeight: 800 }}>
+        <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#064E3B' }}>
           Your starting stage is already set to {resolvedStage} Stage
         </h1>
         <p
@@ -663,7 +664,7 @@ export function PlacementDiagnosticClient({
           </span>
         </div>
 
-        <h1 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--ink-900)' }}>
+        <h1 style={{ fontSize: '26px', fontWeight: 800, color: '#064E3B' }}>
           {result.stageDisplayLabel} Stage Unlocked
         </h1>
         <p
@@ -692,34 +693,47 @@ export function PlacementDiagnosticClient({
             marginBottom: '18px',
           }}
         >
-          {skillBars.map((bar) => (
-            <div key={bar.label} className="skill-row">
-              <div className="skill-row-top">
-                <span style={{ fontWeight: 600, color: 'var(--ink-900)' }}>
-                  {bar.label}
-                </span>
-                <span
-                  className="mono"
-                  style={{ fontWeight: 700, color: 'var(--teal-700)' }}
-                >
-                  {bar.score}%
-                </span>
-              </div>
-              <div
-                className="progress-track"
-                role="progressbar"
-                aria-label={`${bar.label}: ${bar.score}%`}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.min(100, Math.max(0, bar.score))}
-              >
+          {skillBars.map((bar) => {
+            const barTone = getProgressTone(bar.score);
+            return (
+              <div key={bar.label} className="skill-row">
+                <div className="skill-row-top">
+                  <span
+                    style={{
+                      fontSize: '15px',
+                      fontWeight: 700,
+                      color: '#09111E',
+                    }}
+                  >
+                    {bar.label}
+                  </span>
+                  <span
+                    className="mono"
+                    style={{
+                      fontSize: '14.5px',
+                      fontWeight: 800,
+                      color: barTone.textHex,
+                    }}
+                  >
+                    {bar.score}%
+                  </span>
+                </div>
                 <div
-                  className="progress-fill"
-                  style={{ width: `${Math.min(100, Math.max(0, bar.score))}%` }}
-                />
+                  className="progress-track"
+                  role="progressbar"
+                  aria-label={`${bar.label}: ${bar.score}%`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={barTone.clampedPct}
+                >
+                  <div
+                    className={barTone.fillClass}
+                    style={{ width: barTone.barWidthCss }}
+                  />
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Strength & Next Focus */}
@@ -831,7 +845,7 @@ export function PlacementDiagnosticClient({
           <span className="badge badge-emerald">+30 Fluency XP</span>
         </div>
 
-        <h1 style={{ fontSize: '23px', fontWeight: 800 }}>
+        <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#064E3B' }}>
           Adaptive Spoken Placement Check
         </h1>
         <p
@@ -955,9 +969,9 @@ export function PlacementDiagnosticClient({
 
           <h2
             style={{
-              fontSize: '18px',
+              fontSize: '20px',
               fontWeight: 800,
-              color: 'var(--ink-900)',
+              color: '#064E3B',
               marginBottom: '8px',
             }}
           >

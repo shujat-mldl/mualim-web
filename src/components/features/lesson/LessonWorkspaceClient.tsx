@@ -33,6 +33,7 @@ import {
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
 import { recordLessonStepAction } from '@/lib/progress/actions';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CurriculumLesson,
   CurriculumUnit,
@@ -341,8 +342,10 @@ export function LessonWorkspaceClient({
     }
   }
 
+  const stepTone = getProgressTone((completedSteps.length / 5) * 100);
+
   return (
-    <div className="lesson-stage-wrapper">
+    <div className="lesson-stage-wrapper" data-stage={unit.stage}>
       {/* Guided Lesson Stage Header — strictly NO premature Speaking Studio detour */}
       <header className="lesson-stage-header">
         <div className="lesson-stage-top-links">
@@ -380,7 +383,7 @@ export function LessonWorkspaceClient({
 
         <div className="lesson-stage-title-row">
           <div>
-            <h1 style={{ fontSize: '22px', fontWeight: 800 }}>
+            <h1 className="lesson-stage-heading">
               Unit {unit.orderIndex} · {lesson.title}
             </h1>
             <div className="lesson-stage-meta">
@@ -393,12 +396,21 @@ export function LessonWorkspaceClient({
 
           <div className="lesson-stage-right-pills">
             <span
-              className={`badge mono ${
-                completedSteps.length >= 5 ? 'badge-emerald' : 'badge-teal'
-              }`}
+              className="badge"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                fontSize: '14px',
+                fontWeight: 800,
+                background: stepTone.pillBgHex,
+                border: `1.5px solid ${stepTone.pillBorderHex}`,
+                color: stepTone.textHex,
+              }}
             >
-              <CheckCircle2 size={13} aria-hidden="true" />
-              <span>{completedSteps.length}/5 Mastered</span>
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>{completedSteps.length} of 5 Steps Completed</span>
             </span>
           </div>
         </div>

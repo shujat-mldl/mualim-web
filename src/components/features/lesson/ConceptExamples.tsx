@@ -292,9 +292,7 @@ export function ConceptExamples({
         <span className="badge badge-teal">
           Step 2 · Key Concept &amp; Model Examples
         </span>
-        <h2 style={{ fontSize: '21px', fontWeight: 800 }}>
-          {content.conceptTitle}
-        </h2>
+        <h2>{content.conceptTitle}</h2>
       </div>
 
       <MasteryCriteriaBar
@@ -333,9 +331,10 @@ export function ConceptExamples({
         <div className="beat-deck-panel">
           <p
             style={{
-              fontSize: '15px',
-              color: 'var(--ink-700)',
-              marginBottom: '10px',
+              fontSize: '16.5px',
+              color: '#1E293B',
+              lineHeight: 1.6,
+              marginBottom: '12px',
             }}
           >
             {content.conceptLead}
@@ -358,7 +357,12 @@ export function ConceptExamples({
                   className={`btn btn-sm ${
                     goodExampleActive ? 'btn-outline-teal' : 'btn-secondary'
                   }`}
-                  style={{ padding: '4px 10px', minHeight: '32px' }}
+                  style={{
+                    padding: '6px 13px',
+                    minHeight: '38px',
+                    fontSize: '14px',
+                    fontWeight: 700,
+                  }}
                   aria-label="Listen to natural English phrasing"
                   aria-pressed={goodExampleActive}
                   onClick={() => handleHearModel(content.goodExample, coachRate)}
@@ -395,7 +399,13 @@ export function ConceptExamples({
                 ))}
               </div>
               <div className="rule-pill-detail">
-                <p style={{ fontSize: '13.5px', color: 'var(--ink-700)' }}>
+                <p
+                  style={{
+                    fontSize: '15.5px',
+                    color: '#1E293B',
+                    lineHeight: 1.6,
+                  }}
+                >
                   {selectedRule.rule}
                 </p>
                 <div className="rule-pill-example">
@@ -407,10 +417,10 @@ export function ConceptExamples({
 
           {/* Interactive Model Voice Cards (Immediately visible on Beat 1) */}
           <div className="model-voices-header">
-            <h3 style={{ fontSize: '15.5px', fontWeight: 700 }}>
+            <h3 style={{ fontSize: '17.5px', fontWeight: 800, color: '#064E3B' }}>
               Model Voices (Listen &amp; Repeat)
             </h3>
-            <span className="badge badge-teal mono">
+            <span className="badge badge-teal mono" style={{ fontSize: '13.5px' }}>
               {Math.min(2, effectiveListens)} / 2 listens
             </span>
           </div>
@@ -435,7 +445,14 @@ export function ConceptExamples({
                   } ${wasListened ? 'is-listened' : ''}`}
                 >
                   <div className="model-voice-top">
-                    <div style={{ fontSize: '14.5px', color: 'var(--ink-900)', fontWeight: 600 }}>
+                    <div
+                      style={{
+                        fontSize: '16px',
+                        color: '#09111E',
+                        fontWeight: 700,
+                        lineHeight: 1.5,
+                      }}
+                    >
                       {example.sentence}
                     </div>
                     <button
@@ -528,7 +545,7 @@ export function ConceptExamples({
               style={{ color: 'var(--amber-700)' }}
               aria-hidden="true"
             />
-            <h3 style={{ fontSize: '16px', fontWeight: 700 }}>
+            <h3 style={{ fontSize: '17.5px', fontWeight: 800 }}>
               Common Speaking Slips (Tap to Flip)
             </h3>
           </div>
@@ -595,7 +612,12 @@ export function ConceptExamples({
                               ? 'btn-outline-teal'
                               : 'btn-secondary'
                           }`}
-                          style={{ padding: '4px 10px', minHeight: '32px' }}
+                          style={{
+                    padding: '6px 13px',
+                    minHeight: '38px',
+                    fontSize: '14px',
+                    fontWeight: 700,
+                  }}
                           onClick={() =>
                             handleHearModel(trap.naturalEnglish, coachRate)
                           }
@@ -615,9 +637,10 @@ export function ConceptExamples({
 
                       <p
                         style={{
-                          fontSize: '12.5px',
-                          color: 'var(--ink-700)',
-                          marginTop: '6px',
+                          fontSize: '15.5px',
+                          color: '#1E293B',
+                          lineHeight: 1.55,
+                          marginTop: '8px',
                         }}
                       >
                         {trap.explanation}
@@ -646,10 +669,10 @@ export function ConceptExamples({
                 aria-hidden="true"
               />
               <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 700 }}>
+                <h3 style={{ fontSize: '17.5px', fontWeight: 800 }}>
                   Karaoke Dialogue
                 </h3>
-                <div style={{ fontSize: '12.5px', color: 'var(--ink-500)' }}>
+                <div style={{ fontSize: '14.5px', color: '#334155' }}>
                   Follow the highlighted turns as each speaker talks aloud.
                 </div>
               </div>
@@ -734,7 +757,7 @@ export function ConceptExamples({
                           ? 'btn-outline-teal'
                           : 'btn-ghost'
                       } btn-sm`}
-                      style={{ padding: '3px 8px', fontSize: '12px' }}
+                      style={{ padding: '5px 11px', fontSize: '13.5px' }}
                       aria-label={`Listen to ${turn.speaker} turn ${idx + 1}`}
                       onClick={() => handleHearModel(turn.line, coachRate)}
                     >
@@ -759,7 +782,13 @@ export function ConceptExamples({
                     </button>
                   </div>
 
-                  <div style={{ fontSize: '14.5px', color: 'var(--ink-900)' }}>
+                  <div
+                    style={{
+                      fontSize: '16px',
+                      color: '#09111E',
+                      lineHeight: 1.55,
+                    }}
+                  >
                     {renderHighlightedLine(turn.line, turn.highlight)}
                   </div>
 
@@ -780,8 +809,8 @@ export function ConceptExamples({
         <div className="beat-deck-panel">
           <h3
             style={{
-              fontSize: '16px',
-              fontWeight: 700,
+              fontSize: '17.5px',
+              fontWeight: 800,
               marginBottom: '12px',
             }}
           >
@@ -806,7 +835,13 @@ export function ConceptExamples({
                     {item.stressGuide}
                   </div>
 
-                  <p style={{ fontSize: '13px', color: 'var(--ink-700)' }}>
+                  <p
+                    style={{
+                      fontSize: '15.5px',
+                      color: '#1E293B',
+                      lineHeight: 1.55,
+                    }}
+                  >
                     {item.tip}
                   </p>
 
@@ -855,7 +890,10 @@ export function ConceptExamples({
             <span>Previous Beat</span>
           </button>
 
-          <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
+          <span
+            className="mono"
+            style={{ fontSize: '14px', fontWeight: 700, color: '#334155' }}
+          >
             Beat {currentBeatIdx + 1} of {availableBeats.length}
           </span>
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { CompetencyMetric } from '@/types/domain';
 
 interface CompetenciesCardProps {
@@ -16,7 +17,12 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
           <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
             Live Mastery
           </div>
-          <h2 className="card-title">Five English Competencies</h2>
+          <h2
+            className="card-title"
+            style={{ fontSize: '20px', fontWeight: 800, color: '#064E3B' }}
+          >
+            Five English Competencies
+          </h2>
         </div>
         <Link
           href="/progress"
@@ -42,6 +48,7 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
 
       {competencies.map((item) => {
         const clampedScore = Math.min(100, Math.max(0, item.score));
+        const tone = getProgressTone(clampedScore);
         const dotTone =
           item.score >= 75 ? 'emerald' : item.score > 0 ? 'amber' : 'slate';
 
@@ -53,8 +60,9 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                  fontWeight: 600,
-                  color: 'var(--ink-900)',
+                  fontSize: '15px',
+                  fontWeight: 700,
+                  color: '#09111E',
                 }}
               >
                 <span className={`status-dot ${dotTone}`} aria-hidden="true" />
@@ -63,10 +71,9 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
               <span
                 className="mono"
                 style={{
-                  fontSize: '13px',
-                  fontWeight: 700,
-                  color:
-                    item.score >= 75 ? 'var(--teal-700)' : 'var(--ink-700)',
+                  fontSize: '14.5px',
+                  fontWeight: 800,
+                  color: tone.textHex,
                 }}
               >
                 {item.score}%
@@ -81,8 +88,8 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
               aria-valuenow={clampedScore}
             >
               <div
-                className={`progress-fill ${item.tone === 'amber' ? 'amber' : ''}`}
-                style={{ width: `${clampedScore}%` }}
+                className={tone.fillClass}
+                style={{ width: tone.barWidthCss }}
               />
             </div>
           </div>
