@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Languages, Loader2, Sparkles, Square, Volume2 } from 'lucide-react';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
@@ -12,6 +12,7 @@ import {
   subscribeTtsPlayback,
   type TtsPlaybackSnapshot,
 } from '@/lib/speech/tts';
+import { getActiveOverlayCount } from '@/lib/ui/overlay-stack';
 import type { CurriculumLesson } from '@/types/domain';
 
 export type CoachRate = 0.85 | 1.0 | 1.15;
@@ -19,10 +20,8 @@ export type CoachRate = 0.85 | 1.0 | 1.15;
 interface LessonCoachDockProps {
   activeStep: number;
   lesson: CurriculumLesson;
-  urduSupport: boolean;
   coachRate: CoachRate;
   onChangeCoachRate: (rate: CoachRate) => void;
-  onToggleUrdu: () => void;
 }
 
 const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
@@ -95,13 +94,24 @@ function getStepCoachCopy(
 export function LessonCoachDock({
   activeStep,
   lesson,
-  urduSupport,
   coachRate,
   onChangeCoachRate,
-  onToggleUrdu,
 }: LessonCoachDockProps) {
   const { showToast } = useToast();
-  const [showHintPopover, setShowHintPopover] = useState(false);
+  const [hintOpenStep, setHintOpenStep] = useState<number | null>(null);
+  const showHintPopover = hintOpenStep === activeStep;
+
+  useEffect(() => {
+    if (!showHintPopover) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && getActiveOverlayCount() === 0) {
+        event.preventDefault();
+        setHintOpenStep(null);
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [showHintPopover]);
 
   const ttsSnapshot = useSyncExternalStore(
     subscribeTtsPlayback,
@@ -147,25 +157,16 @@ export function LessonCoachDock({
       aria-label="SpeakUp Coach assistant"
     >
       {showHintPopover ? (
-        <div className="coach-dock-hint-popover" role="status">
+        <div
+          id="coach-urdu-hint-popover"
+          className="coach-dock-hint-popover"
+          role="status"
+        >
           <div className="coach-dock-hint-head">
             <span className="coach-dock-hint-title">
               <Sparkles size={13} aria-hidden="true" />
               <span>SpeakUp Urdu Coach Hint · Step {activeStep + 1}</span>
             </span>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              style={{
-                padding: '2px 8px',
-                minHeight: '28px',
-                fontSize: '11.5px',
-                color: 'var(--teal-700)',
-              }}
-              onClick={onToggleUrdu}
-            >
-              Global Urdu: {urduSupport ? 'ON' : 'OFF'}
-            </button>
           </div>
           <UrduGloss text={coachCopy.urduHint} />
         </div>
@@ -235,7 +236,10 @@ export function LessonCoachDock({
               showHintPopover ? 'btn-outline-teal' : 'btn-secondary'
             }`}
             aria-expanded={showHintPopover}
-            onClick={() => setShowHintPopover((prev) => !prev)}
+            aria-controls="coach-urdu-hint-popover"
+            onClick={() =>
+              setHintOpenStep((prev) => (prev === activeStep ? null : activeStep))
+            }
           >
             <Languages size={14} aria-hidden="true" />
             <span>

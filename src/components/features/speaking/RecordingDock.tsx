@@ -271,11 +271,21 @@ export function RecordingDock({
               <span>Cancel</span>
             </button>
           ) : (
-            <span style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
-              {micMode === 'hold'
-                ? 'Hold ≥2s in noisy labs'
-                : 'Speak 2–3 clear sentences'}
-            </span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <span style={{ fontSize: '12px', color: 'var(--ink-500)' }}>
+                {micMode === 'hold'
+                  ? 'Hold ≥2s in noisy labs'
+                  : 'Speak 2–3 clear sentences'}
+              </span>
+              {spaceShortcut && !isBusy ? (
+                <span
+                  className="badge badge-neutral mono"
+                  style={{ fontSize: '11px', alignSelf: 'flex-start' }}
+                >
+                  [Space] shortcut active
+                </span>
+              ) : null}
+            </div>
           )}
         </div>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   AlertCircle,
@@ -34,6 +34,15 @@ export type SortOption =
   | 'avg_score'
   | 'streak'
   | 'name_asc';
+
+const VALID_SORT_OPTIONS: readonly SortOption[] = [
+  'speaking_7d',
+  'speaking_total',
+  'lessons_mastered',
+  'avg_score',
+  'streak',
+  'name_asc',
+];
 
 const STAGE_FILTERS: readonly StageFilter[] = [
   'ALL',
@@ -126,6 +135,38 @@ export function TeacherAnalyticsClient({
     initialActivityFilter
   );
   const [sortBy, setSortBy] = useState<SortOption>(initialSortBy);
+
+  // Sync cohort, stage, activity status, and sort on Browser Back/Forward
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const rawCohort = params.get('cohort');
+      const nextCohort =
+        rawCohort && data.cohorts.includes(rawCohort) ? rawCohort : 'ALL';
+      const rawStage = params.get('stage');
+      const nextStage: StageFilter = STAGE_FILTERS.includes(
+        rawStage as StageFilter
+      )
+        ? (rawStage as StageFilter)
+        : 'ALL';
+      const nextStatus: ActivityFilter =
+        params.get('status') === 'needs_attention' ? 'needs_attention' : 'all';
+      const rawSort = params.get('sort');
+      const nextSort: SortOption = VALID_SORT_OPTIONS.includes(
+        rawSort as SortOption
+      )
+        ? (rawSort as SortOption)
+        : 'speaking_7d';
+
+      setSelectedCohort(nextCohort);
+      setSelectedStage(nextStage);
+      setActivityFilter(nextStatus);
+      setSortBy(nextSort);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [data.cohorts]);
 
   function syncTeacherUrl(next: {
     cohort: string;

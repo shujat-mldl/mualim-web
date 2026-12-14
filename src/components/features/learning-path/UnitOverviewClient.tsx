@@ -5,7 +5,6 @@ import {
   useMemo,
   useState,
   useSyncExternalStore,
-  useTransition,
 } from 'react';
 import Link from 'next/link';
 import {
@@ -31,11 +30,7 @@ import {
   getLessonStatus,
   normalizeCompletedSteps,
 } from '@/lib/curriculum/progress-logic';
-import {
-  dispatchUrduSupportUpdate,
-  subscribeUrduSupportUpdate,
-} from '@/lib/events/student-events';
-import { updateUrduSupportAction } from '@/lib/progress/actions';
+import { subscribeUrduSupportUpdate } from '@/lib/events/student-events';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -100,7 +95,6 @@ export function UnitOverviewClient({
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [vocabFilter, setVocabFilter] = useState('');
   const [showAllVocab, setShowAllVocab] = useState(false);
-  const [, startTransition] = useTransition();
 
   const ttsSnapshot = useSyncExternalStore(
     subscribeTtsPlayback,
@@ -130,15 +124,6 @@ export function UnitOverviewClient({
         ) === 'upcoming'
     ) ??
     unit.lessons[0];
-
-  function handleToggleUrdu() {
-    const next = !urduSupport;
-    setUrduSupport(next);
-    dispatchUrduSupportUpdate(next);
-    startTransition(async () => {
-      await updateUrduSupportAction({ enabled: next });
-    });
-  }
 
   function handleSpeakWord(word: string) {
     if (ttsSnapshot.activeText === word && ttsSnapshot.phase !== 'idle') {
@@ -444,16 +429,6 @@ export function UnitOverviewClient({
             <Mic size={15} aria-hidden="true" />
             <span>Unit Speaking Studio</span>
           </Link>
-
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            style={{ marginLeft: 'auto' }}
-            onClick={handleToggleUrdu}
-            aria-pressed={urduSupport}
-          >
-            Urdu Support: <strong>{urduSupport ? 'ON' : 'OFF'}</strong>
-          </button>
         </div>
 
         <div className="unit-quest-progress-strip">

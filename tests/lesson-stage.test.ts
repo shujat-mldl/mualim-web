@@ -33,7 +33,7 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
 
     assert.match(workspace, /<LessonCoachDock\b/);
     assert.match(workspace, /subscribeUrduSupportUpdate/);
-    assert.match(workspace, /dispatchUrduSupportUpdate/);
+    assert.doesNotMatch(workspace, /Urdu Support:\s*<strong>/);
     assert.match(workspace, /\/dashboard\?unit=/);
     assert.match(workspace, /lesson-stage-shell/);
     assert.match(workspace, /coachRate/);
@@ -107,7 +107,7 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     assert.ok(unitClient.includes('{unit.stage} Stage'));
     assert.match(unitClient, /SpeakUpCoachAvatar/);
     assert.match(unitClient, /subscribeUrduSupportUpdate/);
-    assert.match(unitClient, /dispatchUrduSupportUpdate/);
+    assert.doesNotMatch(unitClient, /Urdu Support:\s*<strong>/);
     assert.match(unitClient, /\/dashboard\?unit=/);
     assert.match(unitClient, /unit-quest-track/);
   });

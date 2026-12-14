@@ -21,7 +21,10 @@ import {
   Volume2,
 } from 'lucide-react';
 import { MicCheckModal } from '@/components/features/speaking/MicCheckModal';
-import { PartnerTurnStage } from '@/components/features/speaking/PartnerTurnStage';
+import {
+  PartnerTurnStage,
+  type PartnerLabPersistedState,
+} from '@/components/features/speaking/PartnerTurnStage';
 import { RecordingDock } from '@/components/features/speaking/RecordingDock';
 import { StudioContextRail } from '@/components/features/speaking/StudioContextRail';
 import {
@@ -38,6 +41,7 @@ import {
 } from '@/lib/audio/recorder';
 import {
   dispatchFluencyXpUpdate,
+  dispatchSpeakingMinutesUpdate,
   subscribeLabSignOut,
 } from '@/lib/events/student-events';
 import { updateSpeakingPreferencesAction } from '@/lib/progress/actions';
@@ -58,6 +62,7 @@ import {
   subscribeTtsPlayback,
   type TtsPlaybackSnapshot,
 } from '@/lib/speech/tts';
+import { getActiveOverlayCount } from '@/lib/ui/overlay-stack';
 import type { MicModeDb } from '@/types/database';
 
 interface SpeakingStudioClientProps {
@@ -93,6 +98,9 @@ export function SpeakingStudioClient({
   const [studioMode, setStudioMode] = useState<'coach' | 'partner'>(
     initialStudioMode
   );
+  const [partnerStateByTopicId, setPartnerStateByTopicId] = useState<
+    Record<string, PartnerLabPersistedState>
+  >({});
   const [selectedTopic, setSelectedTopic] = useState<CuratedSpeakingTopic>(
     context.initialTopic
   );
@@ -217,6 +225,7 @@ export function SpeakingStudioClient({
       setMeterBars(EMPTY_BARS);
       setRecordingElapsedSec(0);
       setMicCheckOpen(false);
+      setPartnerStateByTopicId({});
     });
 
     return () => {
@@ -528,6 +537,10 @@ export function SpeakingStudioClient({
         setHasRecoverableBlob(false);
         setStudioState('idle');
 
+        if (clampedDuration > 0) {
+          dispatchSpeakingMinutesUpdate({ addedSeconds: clampedDuration });
+        }
+
         if (xp > 0 || typeof payload.newTotalXp === 'number') {
           dispatchFluencyXpUpdate({
             delta: xp > 0 ? xp : undefined,
@@ -753,7 +766,7 @@ export function SpeakingStudioClient({
 
       const allowed = canTriggerSpacebarShortcut({
         spaceShortcutEnabled: spaceShortcut,
-        modalOpen: micCheckOpen,
+        modalOpen: micCheckOpen || getActiveOverlayCount() > 0,
         activeTagName,
         isContentEditable,
         isRepeat: event.repeat,
@@ -1031,7 +1044,6 @@ export function SpeakingStudioClient({
                 type="button"
                 className={`segmented-btn ${playbackRate === sp.rate ? 'active' : ''}`}
                 aria-pressed={playbackRate === sp.rate}
-                style={{ padding: '3px 8px', fontSize: '11.5px' }}
                 onClick={() => setPlaybackRate(sp.rate)}
               >
                 {sp.label}
@@ -1064,10 +1076,18 @@ export function SpeakingStudioClient({
 
       {studioMode === 'partner' ? (
         <PartnerTurnStage
+          key={selectedTopic.id}
           topic={selectedTopic}
           studentFirstName={context.studentFirstName}
           playbackRate={playbackRate}
           hints={hints}
+          persistedState={partnerStateByTopicId[selectedTopic.id]}
+          onPersistedStateChange={(next) =>
+            setPartnerStateByTopicId((prev) => ({
+              ...prev,
+              [selectedTopic.id]: next,
+            }))
+          }
           onSwitchToAiCoach={() => handleSwitchStudioMode('coach')}
         />
       ) : (

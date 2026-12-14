@@ -29,7 +29,10 @@ import {
   type AudioRecorderController,
   type RecordedAudioResult,
 } from '@/lib/audio/recorder';
-import { subscribeLabSignOut } from '@/lib/events/student-events';
+import {
+  dispatchSpeakingMinutesUpdate,
+  subscribeLabSignOut,
+} from '@/lib/events/student-events';
 import type { CuratedSpeakingTopic } from '@/lib/speaking/loader';
 import {
   getTtsPlaybackSnapshot,
@@ -50,7 +53,7 @@ interface PartnerRoundDef {
   starterExample: string;
 }
 
-interface PartnerTurnResult {
+export interface PartnerTurnResult {
   roundNumber: number;
   speaker: PartnerSide;
   speakerName: string;
@@ -58,11 +61,20 @@ interface PartnerTurnResult {
   verifiedDurationSec: number;
 }
 
+export interface PartnerLabPersistedState {
+  partnerAName: string;
+  partnerBName: string;
+  activeRoundIdx: number;
+  completedTurns: Record<number, PartnerTurnResult>;
+}
+
 interface PartnerTurnStageProps {
   topic: CuratedSpeakingTopic;
   studentFirstName: string;
   playbackRate: number;
   hints: string[];
+  persistedState?: PartnerLabPersistedState;
+  onPersistedStateChange?: (next: PartnerLabPersistedState) => void;
   onSwitchToAiCoach: () => void;
 }
 
@@ -82,14 +94,20 @@ export function PartnerTurnStage({
   studentFirstName,
   playbackRate,
   hints,
+  persistedState,
+  onPersistedStateChange,
   onSwitchToAiCoach,
 }: PartnerTurnStageProps) {
   const { showToast } = useToast();
   const [partnerAName, setPartnerAName] = useState(
-    studentFirstName || 'Partner A'
+    persistedState?.partnerAName ?? (studentFirstName || 'Partner A')
   );
-  const [partnerBName, setPartnerBName] = useState('Classmate Partner');
-  const [activeRoundIdx, setActiveRoundIdx] = useState(0);
+  const [partnerBName, setPartnerBName] = useState(
+    persistedState?.partnerBName ?? 'Classmate Partner'
+  );
+  const [activeRoundIdx, setActiveRoundIdx] = useState(
+    persistedState?.activeRoundIdx ?? 0
+  );
   const [micState, setMicState] = useState<PartnerMicState>('idle');
   const [meterBars, setMeterBars] = useState<number[]>(EMPTY_BARS);
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -97,7 +115,25 @@ export function PartnerTurnStage({
   const [hasRecoverableBlob, setHasRecoverableBlob] = useState(false);
   const [completedTurns, setCompletedTurns] = useState<
     Record<number, PartnerTurnResult>
-  >({});
+  >(persistedState?.completedTurns ?? {});
+
+  const persistSnapshot = useCallback(
+    (patch: Partial<PartnerLabPersistedState>) => {
+      onPersistedStateChange?.({
+        partnerAName: patch.partnerAName ?? partnerAName,
+        partnerBName: patch.partnerBName ?? partnerBName,
+        activeRoundIdx: patch.activeRoundIdx ?? activeRoundIdx,
+        completedTurns: patch.completedTurns ?? completedTurns,
+      });
+    },
+    [
+      activeRoundIdx,
+      completedTurns,
+      onPersistedStateChange,
+      partnerAName,
+      partnerBName,
+    ]
+  );
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -281,8 +317,8 @@ export function PartnerTurnStage({
             ? partnerAName.trim() || 'Partner A'
             : partnerBName.trim() || 'Classmate Partner';
 
-        setCompletedTurns((prev) => ({
-          ...prev,
+        const nextCompletedTurns: Record<number, PartnerTurnResult> = {
+          ...completedTurns,
           [round.roundNumber]: {
             roundNumber: round.roundNumber,
             speaker: round.speaker,
@@ -290,7 +326,10 @@ export function PartnerTurnStage({
             transcript,
             verifiedDurationSec,
           },
-        }));
+        };
+        setCompletedTurns(nextCompletedTurns);
+        persistSnapshot({ completedTurns: nextCompletedTurns });
+        dispatchSpeakingMinutesUpdate({ addedSeconds: verifiedDurationSec });
         setMicState('idle');
 
         showToast(
@@ -305,7 +344,7 @@ export function PartnerTurnStage({
         setMicState('upload_error');
       }
     },
-    [partnerAName, partnerBName, showToast]
+    [completedTurns, partnerAName, partnerBName, persistSnapshot, showToast]
   );
 
   async function handleStartTurnRecording() {
@@ -380,7 +419,9 @@ export function PartnerTurnStage({
     if (micState === 'recording' || micState === 'transcribing') return;
     stopSpeechPlayback();
     setErrorMsg(null);
-    setActiveRoundIdx((prev) => (prev + 1) % rounds.length);
+    const nextIdx = (activeRoundIdx + 1) % rounds.length;
+    setActiveRoundIdx(nextIdx);
+    persistSnapshot({ activeRoundIdx: nextIdx });
   }
 
   function handleHearStarterExample(text: string) {
@@ -442,7 +483,11 @@ export function PartnerTurnStage({
             <input
               type="text"
               value={partnerAName}
-              onChange={(event) => setPartnerAName(event.target.value)}
+              onChange={(event) => {
+                const next = event.target.value;
+                setPartnerAName(next);
+                persistSnapshot({ partnerAName: next });
+              }}
               autoComplete="off"
               aria-label="Partner A name"
               className="partner-name-input"
@@ -453,7 +498,11 @@ export function PartnerTurnStage({
             <input
               type="text"
               value={partnerBName}
-              onChange={(event) => setPartnerBName(event.target.value)}
+              onChange={(event) => {
+                const next = event.target.value;
+                setPartnerBName(next);
+                persistSnapshot({ partnerBName: next });
+              }}
               autoComplete="off"
               aria-label="Partner B name"
               className="partner-name-input"
@@ -480,7 +529,10 @@ export function PartnerTurnStage({
                 done ? 'is-done' : ''
               }`}
               aria-pressed={isCurrent}
-              onClick={() => setActiveRoundIdx(idx)}
+              onClick={() => {
+                setActiveRoundIdx(idx);
+                persistSnapshot({ activeRoundIdx: idx });
+              }}
             >
               <span className="mono">R{round.roundNumber}</span>
               <span>
@@ -787,6 +839,7 @@ export function PartnerTurnStage({
             setCompletedTurns({});
             setActiveRoundIdx(0);
             setErrorMsg(null);
+            persistSnapshot({ completedTurns: {}, activeRoundIdx: 0 });
             showToast('Partner rounds reset — ready for another pair!', 'success');
           }}
         >

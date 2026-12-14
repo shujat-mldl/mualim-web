@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Award, Compass, Lock, Map, ListTree } from 'lucide-react';
@@ -76,6 +76,26 @@ export function LearningPathClient({
     useState<StageFilter>(initialStageFilter);
   const [viewMode, setViewMode] = useState<ViewMode>(initialViewMode);
   const [lockedUnitTitle, setLockedUnitTitle] = useState<string | null>(null);
+
+  // Sync stage filter & display mode on Browser Back/Forward navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const rawStage = params.get('stage');
+      const nextStage: StageFilter = CANONICAL_STAGES.includes(
+        rawStage as ProficiencyStage
+      )
+        ? (rawStage as ProficiencyStage)
+        : 'All';
+      const nextView: ViewMode =
+        params.get('view') === 'structured' ? 'structured' : 'roadmap';
+      setStageFilter(nextStage);
+      setViewMode(nextView);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const visibleUnits = useMemo(() => {
     if (stageFilter === 'All') return units;

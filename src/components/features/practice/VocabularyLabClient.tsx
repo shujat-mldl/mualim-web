@@ -7,15 +7,12 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  useTransition,
 } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Eye,
   EyeOff,
   Layers,
@@ -30,6 +27,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { PracticeSubNav } from '@/components/features/practice/PracticeSubNav';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
@@ -41,14 +39,11 @@ import {
 } from '@/lib/audio/recorder';
 import {
   dispatchFluencyXpUpdate,
-  dispatchUrduSupportUpdate,
+  dispatchSpeakingMinutesUpdate,
   subscribeLabSignOut,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
-import {
-  toggleVocabProgressAction,
-  updateUrduSupportAction,
-} from '@/lib/progress/actions';
+import { toggleVocabProgressAction } from '@/lib/progress/actions';
 import { matchSpokenVocabularyWord } from '@/lib/speaking/helpers';
 import {
   getTtsPlaybackSnapshot,
@@ -135,7 +130,6 @@ export function VocabularyLabClient({
 }: VocabularyLabClientProps) {
   const router = useRouter();
   const { showToast } = useToast();
-  const [, startTransition] = useTransition();
 
   const [filterUnitId, setFilterUnitId] = useState(initialFilterUnitId);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
@@ -200,12 +194,36 @@ export function VocabularyLabClient({
     pronunciationMapRef.current = pronunciationMap;
   }, [pronunciationMap]);
 
-  // Live HUD Urdu sync
+  // Live Topbar Urdu sync
   useEffect(() => {
     return subscribeUrduSupportUpdate((enabled) => {
       setUrduSupport(enabled);
     });
   }, []);
+
+  // Sync unit filter, query, and view mode on Browser Back/Forward navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const rawUnit = params.get('unit');
+      const nextUnit =
+        rawUnit && unlockedUnits.some((unit) => unit.id === rawUnit)
+          ? rawUnit
+          : 'all';
+      const nextQuery = params.get('q') ?? '';
+      const nextView: VocabViewMode =
+        params.get('view') === 'grid' ? 'grid' : 'deck';
+
+      setFilterUnitId(nextUnit);
+      setSearchQuery(nextQuery);
+      setViewMode(nextView);
+      setDeckIndex(0);
+      setIsFlipped(false);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [unlockedUnits]);
 
   const getRecorder = useCallback((): AudioRecorderController => {
     if (!recorderRef.current) {
@@ -419,15 +437,6 @@ export function VocabularyLabClient({
     syncUrl(filterUnitId, nextMode, searchQuery);
   }
 
-  function handleToggleUrdu() {
-    const next = !urduSupport;
-    setUrduSupport(next);
-    dispatchUrduSupportUpdate(next);
-    startTransition(async () => {
-      await updateUrduSupportAction({ enabled: next });
-    });
-  }
-
   function handleShuffleDeck() {
     if (visibleCards.length <= 1) return;
     if (micPhase === 'recording') {
@@ -560,6 +569,8 @@ export function VocabularyLabClient({
           }));
           return;
         }
+
+        dispatchSpeakingMinutesUpdate({ addedSeconds: verifiedDurationSec });
 
         const matchResult = matchSpokenVocabularyWord(card.word, transcript);
         if (!matchResult.matched) {
@@ -735,7 +746,7 @@ export function VocabularyLabClient({
     }
   }
 
-  const campusHref =
+  const todayHref =
     filterUnitId !== 'all'
       ? `/dashboard?unit=${encodeURIComponent(filterUnitId)}`
       : '/dashboard';
@@ -752,14 +763,15 @@ export function VocabularyLabClient({
 
   return (
     <div className="vocab-studio-shell">
+      <PracticeSubNav
+        activeStudio="vocabulary"
+        unitId={filterUnitId !== 'all' ? filterUnitId : undefined}
+        todayHref={todayHref}
+      />
+
       {/* Vocabulary Flashcard Studio Hero */}
       <section className="vocab-studio-hero">
         <div className="vocab-hero-left">
-          <Link href={campusHref} className="lesson-node-link">
-            <Compass size={14} aria-hidden="true" />
-            <span>{"← Today's Studio"}</span>
-          </Link>
-
           <div className="vocab-hero-identity">
             <SpeakUpCoachAvatar
               size={64}
@@ -871,15 +883,6 @@ export function VocabularyLabClient({
                 <span>All Cards Grid</span>
               </button>
             </div>
-
-            <button
-              type="button"
-              className="btn btn-outline-white btn-sm"
-              aria-pressed={urduSupport}
-              onClick={handleToggleUrdu}
-            >
-              Urdu Support: <strong>{urduSupport ? 'ON' : 'OFF'}</strong>
-            </button>
           </div>
         </div>
       </section>

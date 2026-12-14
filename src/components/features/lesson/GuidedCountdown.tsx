@@ -32,7 +32,10 @@ import {
   evaluateGuidedSpeakingMastery,
   type GuidedSpeakingMasteryEvaluation,
 } from '@/lib/curriculum/mastery-rules';
-import { subscribeLabSignOut } from '@/lib/events/student-events';
+import {
+  dispatchSpeakingMinutesUpdate,
+  subscribeLabSignOut,
+} from '@/lib/events/student-events';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -241,6 +244,10 @@ export function GuidedCountdown({
           );
           setRehearsalState('idle');
           return;
+        }
+
+        if (verifiedDurationSec > 0) {
+          dispatchSpeakingMinutesUpdate({ addedSeconds: verifiedDurationSec });
         }
 
         setVerifiedSummary({ transcript, verifiedDurationSec, evaluation });

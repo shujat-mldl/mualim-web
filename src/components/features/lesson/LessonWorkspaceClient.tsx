@@ -1,13 +1,8 @@
 'use client';
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useTransition,
-} from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
@@ -35,13 +30,9 @@ import {
 } from '@/lib/curriculum/progress-logic';
 import {
   dispatchFluencyXpUpdate,
-  dispatchUrduSupportUpdate,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
-import {
-  recordLessonStepAction,
-  updateUrduSupportAction,
-} from '@/lib/progress/actions';
+import { recordLessonStepAction } from '@/lib/progress/actions';
 import type {
   CurriculumLesson,
   CurriculumUnit,
@@ -55,6 +46,24 @@ interface LessonWorkspaceClientProps {
   initialUrduSupport: boolean;
   initialFluencyXp: number;
   speakingTodayMin: number;
+  initialStepIndex?: number;
+}
+
+function resolveInitialLessonStep(
+  initialStepIndex: number | undefined,
+  completedSteps: number[]
+): number {
+  if (
+    typeof initialStepIndex === 'number' &&
+    initialStepIndex >= 0 &&
+    initialStepIndex <= 4
+  ) {
+    return initialStepIndex;
+  }
+  const firstUnmastered = [0, 1, 2, 3, 4].find(
+    (idx) => !completedSteps.includes(idx)
+  );
+  return firstUnmastered ?? 4;
 }
 
 export function LessonWorkspaceClient({
@@ -64,12 +73,18 @@ export function LessonWorkspaceClient({
   initialUrduSupport,
   initialFluencyXp,
   speakingTodayMin,
+  initialStepIndex,
 }: LessonWorkspaceClientProps) {
+  const router = useRouter();
   const { showToast } = useToast();
-  const [, startTransition] = useTransition();
   const stepPanelRef = useRef<HTMLElement | null>(null);
 
-  const [activeStep, setActiveStep] = useState(0);
+  const [activeStep, setActiveStep] = useState<number>(() =>
+    resolveInitialLessonStep(
+      initialStepIndex,
+      normalizeCompletedSteps(initialProgress.completedSteps)
+    )
+  );
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [coachRate, setCoachRate] = useState<CoachRate>(1.0);
   const [fluencyXp, setFluencyXp] = useState(initialFluencyXp);
@@ -111,6 +126,30 @@ export function LessonWorkspaceClient({
       setUrduSupport(enabled);
     });
   }, []);
+
+  // Sync activeStep on Browser Back/Forward navigation (?step=1..5)
+  useEffect(() => {
+    const handlePopState = () => {
+      const rawStep = new URLSearchParams(window.location.search).get('step');
+      if (!rawStep) return;
+      const parsed = Number.parseInt(rawStep, 10);
+      if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 5) {
+        setActiveStep(parsed - 1);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const syncStepUrl = useCallback(
+    (stepIndex: number) => {
+      router.replace(`/lessons/${lesson.id}?step=${stepIndex + 1}`, {
+        scroll: false,
+      });
+    },
+    [lesson.id, router]
+  );
 
   const studioHref = `/speaking-studio?unit=${encodeURIComponent(unit.id)}&lesson=${encodeURIComponent(lesson.id)}&topic=${encodeURIComponent(lesson.title)}`;
 
@@ -233,6 +272,7 @@ export function LessonWorkspaceClient({
     options?: { preserveTabFocus?: boolean }
   ) {
     setActiveStep(nextStep);
+    syncStepUrl(nextStep);
     if (!options?.preserveTabFocus) {
       focusStepPanel();
     }
@@ -293,20 +333,12 @@ export function LessonWorkspaceClient({
 
     const nextIdx = Math.min(4, activeStep + 1);
     setActiveStep(nextIdx);
+    syncStepUrl(nextIdx);
     focusStepPanel();
 
     if (nextIdx === 4) {
       await triggerStep5MilestoneIfReady(nextCompleted);
     }
-  }
-
-  function handleToggleUrdu() {
-    const next = !urduSupport;
-    setUrduSupport(next);
-    dispatchUrduSupportUpdate(next);
-    startTransition(async () => {
-      await updateUrduSupportAction({ enabled: next });
-    });
   }
 
   return (
@@ -368,15 +400,6 @@ export function LessonWorkspaceClient({
               <CheckCircle2 size={13} aria-hidden="true" />
               <span>{completedSteps.length}/5 Mastered</span>
             </span>
-
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              aria-pressed={urduSupport}
-              onClick={handleToggleUrdu}
-            >
-              Urdu Support: <strong>{urduSupport ? 'ON' : 'OFF'}</strong>
-            </button>
           </div>
         </div>
       </header>
@@ -505,10 +528,8 @@ export function LessonWorkspaceClient({
       <LessonCoachDock
         activeStep={activeStep}
         lesson={lesson}
-        urduSupport={urduSupport}
         coachRate={coachRate}
         onChangeCoachRate={setCoachRate}
-        onToggleUrdu={handleToggleUrdu}
       />
 
       {/* Crisp Stage Transport Bar */}

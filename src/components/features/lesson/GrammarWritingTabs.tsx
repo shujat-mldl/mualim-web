@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from 'react';
 import {
@@ -138,6 +139,27 @@ export function GrammarWritingTabs({
   const { showToast } = useToast();
   const lc = lesson.content;
   const [activeTab, setActiveTab] = useState<'grammar' | 'writing'>('grammar');
+  const grammarTabRef = useRef<HTMLButtonElement | null>(null);
+  const writingTabRef = useRef<HTMLButtonElement | null>(null);
+
+  function handleModeTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
+    let nextTab: 'grammar' | 'writing' | null = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      nextTab = activeTab === 'grammar' ? 'writing' : 'grammar';
+    } else if (event.key === 'Home') {
+      nextTab = 'grammar';
+    } else if (event.key === 'End') {
+      nextTab = 'writing';
+    }
+    if (!nextTab) return;
+    event.preventDefault();
+    setActiveTab(nextTab);
+    if (nextTab === 'grammar') {
+      grammarTabRef.current?.focus();
+    } else {
+      writingTabRef.current?.focus();
+    }
+  }
 
   // Grammar Card Deck & state
   const [grammarViewMode, setGrammarViewMode] = useState<'deck' | 'sheet'>(
@@ -738,20 +760,26 @@ export function GrammarWritingTabs({
           aria-label="Grammar or Writing Tab"
         >
           <button
+            ref={grammarTabRef}
             type="button"
             role="tab"
             aria-selected={activeTab === 'grammar'}
+            tabIndex={activeTab === 'grammar' ? 0 : -1}
             className={`segmented-btn ${activeTab === 'grammar' ? 'active' : ''}`}
             onClick={() => setActiveTab('grammar')}
+            onKeyDown={handleModeTabKeyDown}
           >
             Grammar {grammarPassed ? '✓' : `(${lc.grammarQs.length} Qs)`}
           </button>
           <button
+            ref={writingTabRef}
             type="button"
             role="tab"
             aria-selected={activeTab === 'writing'}
+            tabIndex={activeTab === 'writing' ? 0 : -1}
             className={`segmented-btn ${activeTab === 'writing' ? 'active' : ''}`}
             onClick={() => setActiveTab('writing')}
+            onKeyDown={handleModeTabKeyDown}
           >
             Writing {writingPassed ? '✓' : '(40–120w)'}
           </button>

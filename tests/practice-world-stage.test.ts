@@ -29,7 +29,8 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
     assert.match(client, /1\.0x Natural/);
     assert.match(client, /Hear Sentence/);
     assert.match(client, /subscribeUrduSupportUpdate/);
-    assert.match(client, /dispatchUrduSupportUpdate/);
+    assert.doesNotMatch(client, /Urdu Support:\s*<strong>/);
+    assert.match(client, /PracticeSubNav/);
     assert.match(client, /subscribeLabSignOut/);
     assert.match(client, /\/dashboard/);
     assert.match(client, /ArrowRight/);
@@ -42,6 +43,7 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
     );
 
     assert.match(gym, /SpeakUpCoachAvatar/);
+    assert.match(gym, /PracticeSubNav/);
     assert.match(gym, /variant=\{isCurrentUnitAced \? 'celebrating' : 'gym'\}/);
     assert.match(gym, /puzzle-slot/);
     assert.match(gym, /window\.location\.hash === '#writing'/);

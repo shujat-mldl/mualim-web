@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -8,7 +14,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Eye,
   EyeOff,
   Layers,
@@ -19,6 +24,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
+import { PracticeSubNav } from '@/components/features/practice/PracticeSubNav';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { getExtraPracticeContentForUnit } from '@/lib/curriculum/fallback-data';
@@ -139,6 +145,8 @@ export function WritingGrammarLabClient({
   const [evaluating, setEvaluating] = useState(false);
   const [evalError, setEvalError] = useState<string | null>(null);
   const autosaveTimerRef = useRef<number | null>(null);
+  const grammarTabRef = useRef<HTMLButtonElement | null>(null);
+  const writingTabRef = useRef<HTMLButtonElement | null>(null);
 
   const selectedUnit = useMemo(
     () =>
@@ -146,20 +154,37 @@ export function WritingGrammarLabClient({
     [selectedUnitId, unlockedUnits]
   );
 
-  // Honor #writing deep-link hash from Today's Studio and lessons
+  // Honor #writing deep-link hash & Browser Back/Forward URL changes
   useEffect(() => {
     const syncHashTab = () => {
       if (typeof window !== 'undefined' && window.location.hash === '#writing') {
         setActiveTab('writing');
       }
     };
+    const handlePopState = () => {
+      if (typeof window === 'undefined') return;
+      const params = new URLSearchParams(window.location.search);
+      const rawUnit = params.get('unit');
+      if (rawUnit && unlockedUnits.some((unit) => unit.id === rawUnit)) {
+        setSelectedUnitId(rawUnit);
+      }
+      const rawTab = params.get('tab');
+      if (rawTab === 'writing' || window.location.hash === '#writing') {
+        setActiveTab('writing');
+      } else if (rawTab === 'grammar' || !window.location.hash) {
+        setActiveTab('grammar');
+      }
+    };
+
     const frameId = window.requestAnimationFrame(syncHashTab);
     window.addEventListener('hashchange', syncHashTab);
+    window.addEventListener('popstate', handlePopState);
     return () => {
       window.cancelAnimationFrame(frameId);
       window.removeEventListener('hashchange', syncHashTab);
+      window.removeEventListener('popstate', handlePopState);
     };
-  }, []);
+  }, [unlockedUnits]);
 
   useEffect(() => {
     return () => {
@@ -248,6 +273,25 @@ export function WritingGrammarLabClient({
     setActiveTab(nextTab);
     setEvalError(null);
     syncUrl(uid, nextTab);
+  }
+
+  function handleModeTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
+    let nextTab: 'grammar' | 'writing' | null = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      nextTab = activeTab === 'grammar' ? 'writing' : 'grammar';
+    } else if (event.key === 'Home') {
+      nextTab = 'grammar';
+    } else if (event.key === 'End') {
+      nextTab = 'writing';
+    }
+    if (!nextTab) return;
+    event.preventDefault();
+    handleSelectTab(nextTab);
+    if (nextTab === 'grammar') {
+      grammarTabRef.current?.focus();
+    } else {
+      writingTabRef.current?.focus();
+    }
   }
 
   function handleSelectGrammarOption(
@@ -761,19 +805,20 @@ export function WritingGrammarLabClient({
     );
   }
 
+  const todayHref = `/dashboard?unit=${encodeURIComponent(selectedUnit.id)}`;
+
   return (
     <div className="skill-gym-shell">
+      <PracticeSubNav
+        activeStudio="skill-gym"
+        unitId={selectedUnit.id}
+        todayHref={todayHref}
+      />
+
       {/* Sweatband Coach Skill Gym Hero Banner */}
       <section className="skill-gym-hero">
         <div className="skill-gym-hero-top">
           <div className="skill-gym-links">
-            <Link
-              href={`/dashboard?unit=${encodeURIComponent(selectedUnit.id)}`}
-              className="lesson-node-link"
-            >
-              <Compass size={14} aria-hidden="true" />
-              <span>{"← Today's Studio"}</span>
-            </Link>
             <Link
               href={`/units/${selectedUnit.id}`}
               className="lesson-node-link"
@@ -868,24 +913,30 @@ export function WritingGrammarLabClient({
               aria-label="Skill Gym practice mode"
             >
               <button
+                ref={grammarTabRef}
                 type="button"
                 role="tab"
                 id="gym-tab-grammar"
                 aria-selected={activeTab === 'grammar'}
                 aria-controls="gym-panel-grammar"
+                tabIndex={activeTab === 'grammar' ? 0 : -1}
                 className={`segmented-btn ${activeTab === 'grammar' ? 'active' : ''}`}
                 onClick={() => handleSelectTab('grammar')}
+                onKeyDown={handleModeTabKeyDown}
               >
                 Grammar Pattern Gym
               </button>
               <button
+                ref={writingTabRef}
                 type="button"
                 role="tab"
                 id="gym-tab-writing"
                 aria-selected={activeTab === 'writing'}
                 aria-controls="gym-panel-writing"
+                tabIndex={activeTab === 'writing' ? 0 : -1}
                 className={`segmented-btn ${activeTab === 'writing' ? 'active' : ''}`}
                 onClick={() => handleSelectTab('writing')}
+                onKeyDown={handleModeTabKeyDown}
               >
                 Guided Writing Studio
               </button>
