@@ -962,7 +962,7 @@ export function SpeakingStudioClient({
           ? 'Connecting Coach…'
           : 'Your Turn to Speak';
 
-  const constellationHref = selectedTopic.unitId
+  const todayStudioHref = selectedTopic.unitId
     ? `/dashboard?unit=${encodeURIComponent(selectedTopic.unitId)}`
     : '/dashboard';
 
@@ -974,12 +974,12 @@ export function SpeakingStudioClient({
 
   return (
     <div className="studio-shell-stack">
-      {/* Connected Constellation Top Studio Bar */}
+      {/* Top Studio Mode & Playback Bar */}
       <div className="studio-top-hud">
         <div className="studio-top-hud-left">
-          <Link href={constellationHref} className="lesson-node-link">
+          <Link href={todayStudioHref} className="lesson-node-link">
             <Compass size={13} aria-hidden="true" />
-            <span>← Spider-Web Campus</span>
+            <span>{"← Today's Studio"}</span>
           </Link>
 
           <span className="badge badge-teal">{context.stageLabel} Stage</span>

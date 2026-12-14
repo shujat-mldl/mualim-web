@@ -62,7 +62,7 @@ export function AppShell({ student, children }: AppShellProps) {
     });
   }, [student.fluencyXp]);
 
-  // Keep global Urdu support pill synchronized across HUD and workspace toggles
+  // Keep global Urdu support pill synchronized across Topbar and workspace toggles
   useEffect(() => {
     return subscribeUrduSupportUpdate((enabled) => {
       setUrduSupport(enabled);
@@ -75,7 +75,7 @@ export function AppShell({ student, children }: AppShellProps) {
   const drawerOpen =
     drawerOverride?.pathname === pathname ? drawerOverride.open : false;
 
-  // Universal slide-over Quick-Map drawer: body scroll lock, focus trap inside #mainSidebar, Escape close & focus restore
+  // Universal slide-over Menu drawer: body scroll lock, focus trap inside #mainSidebar, Escape close & focus restore
   useEffect(() => {
     if (!drawerOpen) return;
 
@@ -174,23 +174,18 @@ export function AppShell({ student, children }: AppShellProps) {
     setSignOutSignal((prev) => prev + 1);
   }, []);
 
-  const isDashboardCanvas = pathname === '/dashboard';
   const isTeacherRoute = pathname.startsWith('/teacher');
   const fullBleed = pathname.startsWith('/speaking-studio');
 
-  const mainClassName = isDashboardCanvas
-    ? 'page-content page-content-canvas'
-    : fullBleed
-      ? 'workspace-content full-bleed'
-      : isTeacherRoute
-        ? 'workspace-content teacher-daylight-content'
-        : 'workspace-content';
+  const mainClassName = fullBleed
+    ? 'workspace-content full-bleed'
+    : isTeacherRoute
+      ? 'workspace-content teacher-daylight-content'
+      : 'workspace-content';
 
   return (
     <div
-      className={`app-shell ${isDashboardCanvas ? 'is-canvas-route' : ''} ${
-        isTeacherRoute ? 'is-teacher-route' : ''
-      }`.trim()}
+      className={`app-shell ${isTeacherRoute ? 'is-teacher-route' : ''}`.trim()}
     >
       <a href="#main-content" className="skip-link">
         Skip to main content

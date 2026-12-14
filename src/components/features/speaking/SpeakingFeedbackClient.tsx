@@ -226,7 +226,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link href={campusHref} className="btn btn-outline-white">
               <Compass size={15} aria-hidden="true" />
-              <span>← Spider-Web Campus</span>
+              <span>{"← Today's Studio"}</span>
             </Link>
 
             {data.lessonId ? (

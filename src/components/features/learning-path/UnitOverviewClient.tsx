@@ -434,7 +434,7 @@ export function UnitOverviewClient({
             className="btn btn-outline-teal"
           >
             <Compass size={15} aria-hidden="true" />
-            <span>Explore on Spider-Web Campus</span>
+            <span>{"← Today's Studio"}</span>
           </Link>
 
           <Link

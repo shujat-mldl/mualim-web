@@ -69,7 +69,7 @@ export function FiveStepStepper({
 
   return (
     <div
-      className="stepper stepper-constellation"
+      className="stepper stepper-connected"
       role="tablist"
       aria-label="Lesson Steps"
       style={

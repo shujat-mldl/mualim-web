@@ -210,7 +210,7 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
                         className="btn btn-ghost btn-sm"
                         style={{ color: 'var(--teal-700)' }}
                       >
-                        Spider-Web ↗
+                        Focus Today ↗
                       </Link>
                     </>
                   )}

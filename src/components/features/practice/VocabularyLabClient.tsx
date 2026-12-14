@@ -752,12 +752,12 @@ export function VocabularyLabClient({
 
   return (
     <div className="vocab-studio-shell">
-      {/* Connected Constellation Vocabulary Studio Hero */}
+      {/* Vocabulary Flashcard Studio Hero */}
       <section className="vocab-studio-hero">
         <div className="vocab-hero-left">
           <Link href={campusHref} className="lesson-node-link">
             <Compass size={14} aria-hidden="true" />
-            <span>← Spider-Web Campus</span>
+            <span>{"← Today's Studio"}</span>
           </Link>
 
           <div className="vocab-hero-identity">

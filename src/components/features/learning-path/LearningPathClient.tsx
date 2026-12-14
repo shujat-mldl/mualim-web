@@ -160,7 +160,7 @@ export function LearningPathClient({
             className="lesson-node-link"
           >
             <Compass size={14} aria-hidden="true" />
-            <span>← Spider-Web Campus</span>
+            <span>{"← Today's Studio"}</span>
           </Link>
 
           <div
@@ -204,8 +204,7 @@ export function LearningPathClient({
                 }}
               >
                 One continuous English progression from Foundation to Advanced —
-                jump into any unlocked unit or inspect it on your Spider-Web
-                Campus.
+                jump into any unlocked unit or focus it in Today&apos;s Studio.
               </p>
             </div>
           </div>
@@ -329,7 +328,7 @@ export function LearningPathClient({
                     </span>
                   </div>
 
-                  {/* 2-Column Winding Constellation Quest Grid */}
+                  {/* 2-Column Winding Quest Grid */}
                   <div className="quest-winding-grid">
                     {group.units.map((unit) => {
                       const status = unitStatuses[unit.id] ?? 'unlocked';
@@ -562,7 +561,7 @@ export function LearningPathClient({
                                   className="btn btn-ghost btn-sm"
                                   style={{ color: 'var(--teal-700)' }}
                                 >
-                                  Spider-Web ↗
+                                  Focus Today ↗
                                 </Link>
                               </>
                             )}
@@ -803,7 +802,7 @@ export function LearningPathClient({
                           className="btn btn-ghost btn-sm"
                           style={{ color: 'var(--teal-700)' }}
                         >
-                          Spider-Web ↗
+                          Focus Today ↗
                         </Link>
                       </>
                     )}

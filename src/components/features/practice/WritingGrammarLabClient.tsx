@@ -146,7 +146,7 @@ export function WritingGrammarLabClient({
     [selectedUnitId, unlockedUnits]
   );
 
-  // Honor #writing deep-link hash from the Spider-Web Constellation
+  // Honor #writing deep-link hash from Today's Studio and lessons
   useEffect(() => {
     const syncHashTab = () => {
       if (typeof window !== 'undefined' && window.location.hash === '#writing') {
@@ -772,7 +772,7 @@ export function WritingGrammarLabClient({
               className="lesson-node-link"
             >
               <Compass size={14} aria-hidden="true" />
-              <span>← Spider-Web Campus</span>
+              <span>{"← Today's Studio"}</span>
             </Link>
             <Link
               href={`/units/${selectedUnit.id}`}

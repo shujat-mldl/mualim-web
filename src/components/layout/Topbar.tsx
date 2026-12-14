@@ -4,10 +4,10 @@ import type { RefObject } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
-  Compass,
   Languages,
   Lock,
   LogOut,
+  Menu,
   Sparkles,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -17,6 +17,43 @@ export interface BreadcrumbItem {
   label: string;
   href?: string;
 }
+
+interface PrimaryNavItem {
+  label: string;
+  href: string;
+  isActive: (pathname: string) => boolean;
+}
+
+const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
+  {
+    label: 'Today',
+    href: '/dashboard',
+    isActive: (pathname) => pathname === '/dashboard',
+  },
+  {
+    label: 'Learning Path',
+    href: '/learning-path',
+    isActive: (pathname) =>
+      pathname.startsWith('/learning-path') || pathname.startsWith('/units/'),
+  },
+  {
+    label: 'Speaking Studio',
+    href: '/speaking-studio',
+    isActive: (pathname) =>
+      pathname.startsWith('/speaking-studio') ||
+      pathname.startsWith('/feedback'),
+  },
+  {
+    label: 'Practice',
+    href: '/practice/vocabulary',
+    isActive: (pathname) => pathname.startsWith('/practice/'),
+  },
+  {
+    label: 'Progress',
+    href: '/progress',
+    isActive: (pathname) => pathname.startsWith('/progress'),
+  },
+];
 
 interface TopbarProps {
   pathname: string;
@@ -34,7 +71,7 @@ interface TopbarProps {
 }
 
 function getCurrentRouteLabel(pathname: string): string {
-  if (pathname === '/dashboard') return 'Campus Constellation';
+  if (pathname === '/dashboard') return "Today's Studio";
   if (pathname.startsWith('/learning-path')) return '20-Unit Learning Path';
   if (pathname.startsWith('/units/')) return 'Unit Classroom';
   if (pathname.startsWith('/lessons/')) return '5-Step Lesson';
@@ -46,7 +83,7 @@ function getCurrentRouteLabel(pathname: string): string {
   if (pathname.startsWith('/progress')) return 'My Progress';
   if (pathname.startsWith('/placement')) return 'Spoken Placement Check';
   if (pathname.startsWith('/teacher')) return 'Cohort Analytics';
-  return 'SpeakUp Campus';
+  return 'SpeakUp by Mualim';
 }
 
 export function Topbar({
@@ -77,11 +114,9 @@ export function Topbar({
     student.listeningTodayMin
   );
 
-  const headerClassName = isDashboard
-    ? 'topbar topbar-floating'
-    : isTeacherRoute
-      ? 'topbar topbar-elevated topbar-teacher'
-      : 'topbar topbar-elevated';
+  const headerClassName = isTeacherRoute
+    ? 'topbar topbar-elevated topbar-teacher'
+    : 'topbar topbar-elevated';
 
   return (
     <header className={headerClassName}>
@@ -91,43 +126,57 @@ export function Topbar({
           type="button"
           className="hud-map-trigger"
           onClick={onToggleSidebar}
-          title={drawerOpen ? 'Close quick-jump map' : 'Open quick-jump map'}
+          title={drawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-label={drawerOpen ? 'Collapse sidebar' : 'Expand sidebar'}
           aria-controls="mainSidebar"
           aria-expanded={drawerOpen}
         >
-          <Compass size={16} aria-hidden="true" />
-          <span className="hud-map-label">Map</span>
+          <Menu size={16} aria-hidden="true" />
+          <span className="hud-map-label">Menu</span>
         </button>
 
         <Link
           href="/dashboard"
           className="hud-brand-link"
-          aria-label="SpeakUp by Mualim — Campus Constellation"
+          aria-label="SpeakUp by Mualim — Today's Studio"
         >
-          <BrandLogo
-            variant="lockup"
-            size={24}
-            surface={isDashboard ? 'on-dark' : 'light'}
-            priority
-          />
+          <BrandLogo variant="lockup" size={24} surface="light" priority />
         </Link>
 
-        {!isDashboard && !isTeacherRoute ? (
-          <nav className="hud-route-nav" aria-label="Breadcrumb">
-            <Link href="/dashboard" className="hud-back-constellation-pill">
-              <ArrowLeft size={13} aria-hidden="true" />
-              <span>Constellation</span>
-            </Link>
-            <span className="hud-route-crumb breadcrumb-current">
-              {routeLabel}
-            </span>
-          </nav>
-        ) : isTeacherRoute ? (
+        {!isTeacherRoute ? (
+          <>
+            <nav className="topbar-primary-nav" aria-label="Primary">
+              {PRIMARY_NAV_ITEMS.map((item) => {
+                const active = item.isActive(pathname);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`topbar-nav-pill ${active ? 'active' : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {!isDashboard ? (
+              <Link
+                href="/dashboard"
+                className="hud-back-today-pill"
+                aria-label="Back to Today"
+              >
+                <ArrowLeft size={13} aria-hidden="true" />
+                <span>Today</span>
+              </Link>
+            ) : null}
+          </>
+        ) : (
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <span className="breadcrumb-current">{routeLabel}</span>
           </nav>
-        ) : null}
+        )}
       </div>
 
       <div className="topbar-right">

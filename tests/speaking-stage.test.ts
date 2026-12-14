@@ -92,7 +92,7 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     );
     assert.match(feedback, /All Cards \(\{cards\.length\}\)/);
     assert.match(feedback, /Needs Retry \(\{pendingCount\}\)/);
-    assert.match(feedback, /Spider-Web Campus/);
+    assert.match(feedback, /Today's Studio/);
 
     assert.match(retry, /1\. What You Said/);
     assert.match(retry, /2\. Try Saying It Like This/);

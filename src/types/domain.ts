@@ -272,33 +272,7 @@ export interface DashboardViewModel {
   showPlacementInvite?: boolean;
 }
 
-export type ConstellationBranchId =
-  | 'hub'
-  | 'speaking'
-  | 'classroom'
-  | 'vocabulary'
-  | 'gym'
-  | 'mastery';
-
-export type ConstellationNodeVisualKind =
-  | 'hub'
-  | 'coach'
-  | 'speed_calm'
-  | 'speed_natural'
-  | 'speed_fast'
-  | 'partner_lab'
-  | 'unit_hub'
-  | 'lesson'
-  | 'vocab_hub'
-  | 'vocab_word'
-  | 'gym_hub'
-  | 'gym_grammar'
-  | 'gym_writing'
-  | 'world_map'
-  | 'retries'
-  | 'pulse';
-
-export interface ConstellationUnitOption {
+export interface TodayUnitOption {
   id: string;
   orderIndex: number;
   stage: ProficiencyStage;
@@ -314,7 +288,7 @@ export interface ConstellationUnitOption {
   totalVocabCount: number;
 }
 
-export interface ConstellationLessonSnap {
+export interface TodayLessonSnap {
   id: string;
   unitId: string;
   orderIndex: number;
@@ -326,7 +300,7 @@ export interface ConstellationLessonSnap {
   status: LessonStatus;
 }
 
-export interface ConstellationVocabSnap {
+export interface TodayVocabSnap {
   word: string;
   ipa: string;
   urdu: string;
@@ -335,15 +309,15 @@ export interface ConstellationVocabSnap {
   pronunciationVerified: boolean;
 }
 
-export interface ConstellationUnitSnapshot {
-  unit: ConstellationUnitOption;
-  lessons: ConstellationLessonSnap[];
-  vocab: ConstellationVocabSnap[];
+export interface TodayUnitSnapshot {
+  unit: TodayUnitOption;
+  lessons: TodayLessonSnap[];
+  vocab: TodayVocabSnap[];
 }
 
-export interface ConstellationDashboardViewModel extends DashboardViewModel {
+export interface TodayStudioViewModel extends DashboardViewModel {
   selectedUnitId: string;
-  unitSnapshots: ConstellationUnitSnapshot[];
+  unitSnapshots: TodayUnitSnapshot[];
   overallProgressPct: number;
 }
 

@@ -105,7 +105,7 @@ export function LessonWorkspaceClient({
     initialProgress.milestoneAwarded
   );
 
-  // Sync live Urdu support toggle with Floating SpeakUp HUD
+  // Sync live Urdu support toggle with Daylight SpeakUp Topbar
   useEffect(() => {
     return subscribeUrduSupportUpdate((enabled) => {
       setUrduSupport(enabled);
@@ -311,7 +311,7 @@ export function LessonWorkspaceClient({
 
   return (
     <div className="lesson-stage-wrapper">
-      {/* Connected Constellation Stage Header — strictly NO premature Speaking Studio detour */}
+      {/* Guided Lesson Stage Header — strictly NO premature Speaking Studio detour */}
       <header className="lesson-stage-header">
         <div className="lesson-stage-top-links">
           <div className="lesson-stage-node-pills">
@@ -320,7 +320,7 @@ export function LessonWorkspaceClient({
               className="lesson-node-link"
             >
               <Compass size={13} aria-hidden="true" />
-              <span>← Unit {unit.orderIndex} Constellation</span>
+              <span>{"← Today's Studio"}</span>
             </Link>
             <Link href={`/units/${unit.id}`} className="lesson-node-link">
               <Map size={13} aria-hidden="true" />
@@ -381,7 +381,7 @@ export function LessonWorkspaceClient({
         </div>
       </header>
 
-      {/* Connected 5-Node Constellation Track */}
+      {/* Connected 5-Step Lesson Track */}
       <FiveStepStepper
         activeStep={activeStep}
         completedSteps={completedSteps}

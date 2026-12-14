@@ -75,8 +75,8 @@ export function LessonSummaryHandoff({
                   marginTop: '3px',
                 }}
               >
-                Your Fluency XP ({fluencyXp} XP) and unit constellation progress
-                have been updated.
+                Your Fluency XP ({fluencyXp} XP) and unit progress have been
+                updated.
               </p>
             </div>
           </div>
@@ -239,12 +239,12 @@ export function LessonSummaryHandoff({
         </div>
       </div>
 
-      {/* Connected Constellation Nodes Launch Strip */}
-      <div className="summary-constellation-strip">
+      {/* Continue Your Learning Launch Strip */}
+      <div className="summary-next-steps-strip">
         <div className="kpi-eyebrow" style={{ marginBottom: '10px' }}>
-          Connected Constellation Nodes
+          Continue Your Learning
         </div>
-        <div className="summary-constellation-grid">
+        <div className="summary-next-steps-grid">
           {nextLesson ? (
             <Link
               href={`/lessons/${nextLesson.id}`}
@@ -305,10 +305,10 @@ export function LessonSummaryHandoff({
             <Compass size={16} aria-hidden="true" />
             <div>
               <div className="summary-node-title">
-                ← Return to Spider-Web Campus
+                {"← Back to Today's Studio"}
               </div>
               <div className="summary-node-sub">
-                Explore Unit {unit.orderIndex} on the map
+                Focus Unit {unit.orderIndex} on Today&apos;s Studio
               </div>
             </div>
           </Link>

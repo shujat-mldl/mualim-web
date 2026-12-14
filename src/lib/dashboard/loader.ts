@@ -32,16 +32,16 @@ import {
   getInitials,
   toDisplayStage,
   type CompetencyMetric,
-  type ConstellationDashboardViewModel,
-  type ConstellationLessonSnap,
-  type ConstellationUnitSnapshot,
-  type ConstellationVocabSnap,
   type CurriculumUnitMetadata,
   type DashboardViewModel,
   type LessonProgressRecord,
   type ProficiencyStage,
   type ProgressViewModel,
   type StudentShellProfile,
+  type TodayLessonSnap,
+  type TodayStudioViewModel,
+  type TodayUnitSnapshot,
+  type TodayVocabSnap,
   type UnitUnlockStatus,
   type VocabProgressItem,
   type WeeklySpeakingPoint,
@@ -477,9 +477,9 @@ export async function loadDashboardViewModel(): Promise<DashboardViewModel> {
   };
 }
 
-export async function loadConstellationDashboardViewModel(
+export async function loadTodayStudioViewModel(
   requestedUnitId?: string
-): Promise<ConstellationDashboardViewModel> {
+): Promise<TodayStudioViewModel> {
   const ctx = await loadAggregatedStudentContext();
   const recommendedLesson = pickRecommendedLesson(
     ctx.units,
@@ -501,12 +501,12 @@ export async function loadConstellationDashboardViewModel(
     (a, b) => a.orderIndex - b.orderIndex
   );
 
-  const unitSnapshots: ConstellationUnitSnapshot[] = sortedUnits.map((unit) => {
+  const unitSnapshots: TodayUnitSnapshot[] = sortedUnits.map((unit) => {
     const sortedLessons = [...unit.lessons].sort(
       (a, b) => a.orderIndex - b.orderIndex
     );
 
-    const lessons: ConstellationLessonSnap[] = sortedLessons.map((lesson) => {
+    const lessons: TodayLessonSnap[] = sortedLessons.map((lesson) => {
       const completedSteps = normalizeCompletedSteps(
         ctx.progressByLessonId[lesson.id]?.completedSteps ?? []
       );
@@ -527,7 +527,7 @@ export async function loadConstellationDashboardViewModel(
       (l) => l.status === 'completed'
     ).length;
 
-    const vocab: ConstellationVocabSnap[] = unit.vocab.map((entry) => {
+    const vocab: TodayVocabSnap[] = unit.vocab.map((entry) => {
       const record = vocabProgressLookup.get(
         `${unit.id}::${entry.word.toLowerCase()}`
       );

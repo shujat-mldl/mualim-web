@@ -122,11 +122,10 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.getByRole('heading', { name: 'Today’s Speaking Goal' })
     ).toBeVisible();
     await expect(page.getByText(/Foundation/i).first()).toBeVisible();
-    await expect(page.locator('.constellation-dock')).toBeVisible();
-    await expect(page.getByLabel('Explore unit constellation')).toBeVisible();
+    await expect(page.getByLabel('Select study unit')).toBeVisible();
   });
 
-  test('2. Floating SpeakUp HUD, Spatial Spider-Web Constellation & Universal Slide-Over Quick-Map Drawer', async ({
+  test('2. Unified Daylight Navigation Header, Guided Today Studio & Universal Slide-Over Menu Drawer', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -135,39 +134,28 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     const sidebar = page.locator('#mainSidebar');
     await expect(sidebar).not.toHaveClass(/\bmobile-open\b/);
 
-    const stage = page.locator('.constellation-stage');
-    const dock = page.locator('.constellation-dock');
-    await expect(stage).toBeVisible();
-    await expect(dock).toBeVisible();
+    const missionHero = page.locator('.today-mission-hero');
+    const lessonSpine = page.locator('.today-lesson-spine-card');
+    await expect(missionHero).toBeVisible();
+    await expect(lessonSpine).toBeVisible();
 
-    // Focus the active Unit Classroom branch hub, then switch to Unit 1 via the Unit Switcher and step into Lesson 1
-    const unitHubNode = page.locator('button[data-node-id="unit-hub"]');
-    await unitHubNode.click();
-    await expect(unitHubNode).toHaveAttribute('aria-pressed', 'true');
-    await expect(dock).toContainText(/Unit \d+:/);
+    // Switch to Unit 1 via the grouped 20-unit selector and open Lesson 1 from the Guided Unit Spine
+    await page.getByLabel('Select study unit').selectOption('u1');
+    await expect(lessonSpine).toContainText(/Unit 1:/);
 
-    await page.getByLabel('Explore unit constellation').selectOption('u1');
-    await expect(dock).toContainText(/Unit 1:/);
-
-    const lessonNode = page.locator('button[data-node-id="lesson-u1-l1"]');
-    await lessonNode.click();
-    await expect(lessonNode).toHaveAttribute('aria-pressed', 'true');
-    await expect(dock).toContainText(/Lesson 1/);
-
-    const dockCta = dock.locator('a[href="/lessons/u1-l1"]');
-    await expect(dockCta).toBeVisible();
-    await dockCta.click();
+    const lessonLink = lessonSpine.locator('a[href="/lessons/u1-l1"]');
+    await expect(lessonLink).toBeVisible();
+    await lessonLink.click();
     await page.waitForURL('**/lessons/u1-l1');
 
-    // Floating HUD shows 1-click Constellation return pill on inner student routes
-    const backToConstellation = page.getByRole('link', {
-      name: 'Constellation',
-      exact: true,
-    });
-    await expect(backToConstellation).toBeVisible();
-    await expect(backToConstellation).toHaveAttribute('href', '/dashboard');
+    // Unified Daylight Navigation Header provides a visible 1-click return link to /dashboard (Today)
+    const backToToday = page
+      .locator('header')
+      .getByRole('link', { name: 'Today', exact: true });
+    await expect(backToToday).toBeVisible();
+    await expect(backToToday).toHaveAttribute('href', '/dashboard');
 
-    // Universal Slide-Over Quick-Map Drawer on desktop (1280x800) + Escape close
+    // Universal Slide-Over Menu Drawer on desktop (1280x800) + Escape close
     const drawerToggle = page.getByRole('button', {
       name: /Expand sidebar|Collapse sidebar/,
     });
@@ -189,7 +177,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.keyboard.press('Escape');
     await expect(sidebar).not.toHaveClass(/\bmobile-open\b/);
 
-    // Switch to mobile viewport (390x844) and verify slide-over Quick-Map Drawer
+    // Switch to mobile viewport (390x844) and verify slide-over Menu Drawer
     await page.setViewportSize({ width: 390, height: 844 });
     await drawerToggle.click();
 

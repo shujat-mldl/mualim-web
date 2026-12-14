@@ -1,9 +1,8 @@
-import { ConstellationExplorerClient } from '@/components/features/constellation/ConstellationExplorerClient';
-import { loadConstellationDashboardViewModel } from '@/lib/dashboard/loader';
+import { TodayStudioClient } from '@/components/features/today/TodayStudioClient';
+import { loadTodayStudioViewModel } from '@/lib/dashboard/loader';
 
 interface DashboardSearchParams {
   unit?: string | string[];
-  view?: string | string[];
 }
 
 function firstParam(raw: string | string[] | undefined): string | undefined {
@@ -17,14 +16,8 @@ export default async function DashboardPage({
 }) {
   const resolvedParams = searchParams ? await searchParams : {};
   const requestedUnit = firstParam(resolvedParams.unit);
-  const requestedView = firstParam(resolvedParams.view);
 
-  const data = await loadConstellationDashboardViewModel(requestedUnit);
+  const data = await loadTodayStudioViewModel(requestedUnit);
 
-  return (
-    <ConstellationExplorerClient
-      data={data}
-      initialViewMode={requestedView === 'list' ? 'list' : 'map'}
-    />
-  );
+  return <TodayStudioClient data={data} />;
 }

@@ -57,8 +57,8 @@ export function subscribeLabSignOut(handler: () => void): () => void {
 }
 
 /**
- * Broadcasts an immediate global Urdu support toggle across the Floating HUD,
- * Constellation Canvas, and workspace views so Nastaliq glosses update live.
+ * Broadcasts an immediate global Urdu support toggle across the Daylight topbar,
+ * Today's Studio, and workspace views so Nastaliq glosses update live.
  */
 export function dispatchUrduSupportUpdate(enabled: boolean): void {
   if (typeof window === 'undefined') return;

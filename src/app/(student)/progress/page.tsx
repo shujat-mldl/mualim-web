@@ -252,7 +252,7 @@ export default async function ProgressPage() {
           <div className="passport-hero-actions">
             <Link href="/dashboard" className="btn btn-outline-white btn-sm">
               <Compass size={14} aria-hidden="true" />
-              <span>← Spider-Web Campus</span>
+              <span>{"← Today's Studio"}</span>
             </Link>
             <Link href="/learning-path" className="btn btn-outline-white btn-sm">
               <Map size={14} aria-hidden="true" />
