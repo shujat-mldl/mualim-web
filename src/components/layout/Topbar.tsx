@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
-import { getSpeakingRatioPct, type StudentShellProfile } from '@/types/domain';
+import type { StudentShellProfile } from '@/types/domain';
 
 export interface BreadcrumbItem {
   label: string;
@@ -108,11 +108,6 @@ export function Topbar({
     student.role === 'coordinator';
 
   const routeLabel = getCurrentRouteLabel(pathname);
-  const ratio = getSpeakingRatioPct(
-    student.speakingTodayMin,
-    student.writingTodayMin,
-    student.listeningTodayMin
-  );
 
   const headerClassName = isTeacherRoute
     ? 'topbar topbar-elevated topbar-teacher'
@@ -131,7 +126,7 @@ export function Topbar({
           aria-controls="mainSidebar"
           aria-expanded={drawerOpen}
         >
-          <Menu size={16} aria-hidden="true" />
+          <Menu size={18} aria-hidden="true" />
           <span className="hud-map-label">Menu</span>
         </button>
 
@@ -140,7 +135,7 @@ export function Topbar({
           className="hud-brand-link"
           aria-label="SpeakUp by Mualim — Today's Studio"
         >
-          <BrandLogo variant="lockup" size={24} surface="light" priority />
+          <BrandLogo variant="lockup" size={28} surface="light" priority />
         </Link>
 
         {!isTeacherRoute ? (
@@ -167,7 +162,7 @@ export function Topbar({
                 className="hud-back-today-pill"
                 aria-label="Back to Today"
               >
-                <ArrowLeft size={13} aria-hidden="true" />
+                <ArrowLeft size={15} aria-hidden="true" />
                 <span>Today</span>
               </Link>
             ) : null}
@@ -187,22 +182,11 @@ export function Topbar({
         ) : (
           <>
             <span
-              className="speaking-pill-top"
-              title={`Daily speaking goal (${student.speakingTodayMin}/${student.dailySpeakingGoalMin} min) and active speaking share (${ratio}%, goal 50%+). Only active student speech counts.`}
-            >
-              <span className="speaking-dot" aria-hidden="true" />
-              <span>
-                {student.speakingTodayMin}/{student.dailySpeakingGoalMin}m ·{' '}
-                {ratio}% speaking
-              </span>
-            </span>
-
-            <span
               className="xp-pill-top mono"
               title="Total Fluency XP earned from speaking turns, lessons, and coaching retries"
               aria-live="polite"
             >
-              <Sparkles size={13} aria-hidden="true" />
+              <Sparkles size={15} aria-hidden="true" />
               <span>{fluencyXp.toLocaleString()} XP</span>
             </span>
 
@@ -214,7 +198,7 @@ export function Topbar({
               onClick={onToggleUrduSupport}
               title="Toggle Nastaliq Urdu glosses across the app"
             >
-              <Languages size={13} aria-hidden="true" />
+              <Languages size={15} aria-hidden="true" />
               <span>{urduSupport ? 'Urdu: ON' : 'Urdu: OFF'}</span>
             </button>
           </>
@@ -228,18 +212,10 @@ export function Topbar({
             aria-label="Shared Lab Mode"
             title="Shared Lab Mode active: clears drafts and transcripts on sign-out and warns after 8 minutes of inactivity"
           >
-            <Lock size={13} aria-hidden="true" />
+            <Lock size={15} aria-hidden="true" />
             <span>Shared Lab Mode</span>
           </button>
         ) : null}
-
-        <span
-          className="hud-avatar-chip"
-          aria-hidden="true"
-          title={`${student.fullName} · ${student.currentStage} Stage`}
-        >
-          {student.initials}
-        </span>
 
         <button
           type="button"
@@ -248,7 +224,7 @@ export function Topbar({
           aria-label="Sign Out"
           title="Sign out"
         >
-          <LogOut size={14} aria-hidden="true" />
+          <LogOut size={16} aria-hidden="true" />
           <span>Sign Out</span>
         </button>
       </div>

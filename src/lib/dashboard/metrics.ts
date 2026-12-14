@@ -3,7 +3,6 @@ import {
   getOverallPathProgressPct,
   normalizeCompletedSteps,
 } from '../curriculum/progress-logic.ts';
-import { getTodayDatePkt } from '../progress/streak.ts';
 import type {
   CompetencyMetric,
   CurriculumLessonMetadata,
@@ -16,10 +15,8 @@ import type {
   StageStepItem,
   UnitUnlockStatus,
   VocabProgressItem,
-  WeeklySpeakingPoint,
 } from '../../types/domain.ts';
 
-const MS_PER_DAY = 86_400_000;
 const DEFAULT_LESSON_GRAMMAR_QUESTION_COUNT = 5;
 
 export type CompetencyLessonInput = CurriculumLessonMetadata & {
@@ -29,16 +26,6 @@ export type CompetencyLessonInput = CurriculumLessonMetadata & {
 export type CompetencyUnitInput = Omit<CurriculumUnitMetadata, 'lessons'> & {
   lessons: readonly CompetencyLessonInput[];
 };
-
-export const WEEK_DAYS: readonly WeeklySpeakingPoint['day'][] = [
-  'Mon',
-  'Tue',
-  'Wed',
-  'Thu',
-  'Fri',
-  'Sat',
-  'Sun',
-];
 
 function clampPct(value: number): number {
   if (!Number.isFinite(value)) return 0;
@@ -54,121 +41,6 @@ export function secondsToDisplayMinutes(seconds: number): number {
     return 0;
   }
   return Math.max(1, Math.round(seconds / 60));
-}
-
-/**
- * Returns the short weekday label ('Mon'..'Sun') for a Date in Asia/Karachi (PKT).
- */
-export function getWeekdayPkt(date: Date): WeeklySpeakingPoint['day'] {
-  const formatted = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Karachi',
-    weekday: 'short',
-  }).format(date);
-
-  if (
-    formatted === 'Mon' ||
-    formatted === 'Tue' ||
-    formatted === 'Wed' ||
-    formatted === 'Thu' ||
-    formatted === 'Fri' ||
-    formatted === 'Sat' ||
-    formatted === 'Sun'
-  ) {
-    return formatted;
-  }
-
-  return 'Mon';
-}
-
-function parseIsoDateToUtcDayNum(isoDate: string): number {
-  const [yStr, mStr, dStr] = isoDate.split('-');
-  const year = Number(yStr ?? 1970);
-  const month = Number(mStr ?? 1);
-  const day = Number(dStr ?? 1);
-  return Math.floor(Date.UTC(year, month - 1, day) / MS_PER_DAY);
-}
-
-function utcDayNumToIsoDate(dayNum: number): string {
-  return new Date(dayNum * MS_PER_DAY).toISOString().slice(0, 10);
-}
-
-export interface SpeakingSessionSummaryInput {
-  startedAt: string;
-  activeSpeakingSec: number;
-}
-
-export interface PktWeeklySpeakingResult {
-  todayDatePkt: string;
-  todayWeekdayPkt: WeeklySpeakingPoint['day'];
-  todaySpeakingSec: number;
-  todaySpeakingMin: number;
-  secByDay: Record<WeeklySpeakingPoint['day'], number>;
-  weeklySpeaking: WeeklySpeakingPoint[];
-}
-
-/**
- * Computes today's speaking totals and the 7-day rolling Mon–Sun weekly
- * speaking chart strictly in Asia/Karachi (PKT) calendar boundaries.
- */
-export function computePktWeeklySpeaking(
-  sessions: readonly SpeakingSessionSummaryInput[],
-  now: Date = new Date()
-): PktWeeklySpeakingResult {
-  const todayDatePkt = getTodayDatePkt(now);
-  const todayWeekdayPkt = getWeekdayPkt(now);
-  const todayDayNum = parseIsoDateToUtcDayNum(todayDatePkt);
-
-  const rollingWindowDates = new Set<string>();
-  for (let offset = 0; offset < 7; offset += 1) {
-    rollingWindowDates.add(utcDayNumToIsoDate(todayDayNum - offset));
-  }
-
-  const secByDay: Record<WeeklySpeakingPoint['day'], number> = {
-    Mon: 0,
-    Tue: 0,
-    Wed: 0,
-    Thu: 0,
-    Fri: 0,
-    Sat: 0,
-    Sun: 0,
-  };
-
-  let todaySpeakingSec = 0;
-
-  for (const session of sessions) {
-    const sec = Number.isFinite(session.activeSpeakingSec)
-      ? Math.max(0, session.activeSpeakingSec)
-      : 0;
-    if (sec <= 0) continue;
-
-    const started = new Date(session.startedAt);
-    if (Number.isNaN(started.getTime())) continue;
-
-    const sessionDatePkt = getTodayDatePkt(started);
-    if (rollingWindowDates.has(sessionDatePkt)) {
-      const dayLabel = getWeekdayPkt(started);
-      secByDay[dayLabel] = (secByDay[dayLabel] ?? 0) + sec;
-    }
-
-    if (sessionDatePkt === todayDatePkt) {
-      todaySpeakingSec += sec;
-    }
-  }
-
-  const weeklySpeaking: WeeklySpeakingPoint[] = WEEK_DAYS.map((day) => ({
-    day,
-    minutes: secondsToDisplayMinutes(secByDay[day] ?? 0),
-    isToday: day === todayWeekdayPkt,
-  }));
-
-  return {
-    todayDatePkt,
-    todayWeekdayPkt,
-    todaySpeakingSec,
-    todaySpeakingMin: secondsToDisplayMinutes(todaySpeakingSec),
-    secByDay,
-    weeklySpeaking,
-  };
 }
 
 export interface ComputeCompetenciesInput {
@@ -284,12 +156,12 @@ export function computeCompetencies(
   }
 
   // 3. Listening & Comprehension
-  // Derived from completed Step 2 (Concept & Model Dialogue, step index 1) lessons
-  // plus verified student speaking turns (responding to AI Coach prompts).
-  const unlockedUnits = units.filter((u) => unitStatuses[u.id] !== 'locked');
-  const unlockedLessonsCount = Math.max(
+  // Open-access curriculum: all units are unlocked, so every Step 2 dialogue
+  // completed and every verified student speaking turn contributes directly.
+  const openUnits = units.filter((u) => unitStatuses[u.id] !== 'locked');
+  const openLessonsCount = Math.max(
     1,
-    unlockedUnits.reduce((sum, u) => sum + u.lessons.length, 0)
+    openUnits.reduce((sum, u) => sum + u.lessons.length, 0)
   );
   const step2CompletedCount = progressRecords.filter((p) =>
     normalizeCompletedSteps(p.completedSteps).includes(1)
@@ -300,31 +172,31 @@ export function computeCompetencies(
   if (step2CompletedCount > 0 || safeTurnsCount > 0) {
     const dialogueShare = Math.min(
       60,
-      (step2CompletedCount / unlockedLessonsCount) * 60
+      (step2CompletedCount / openLessonsCount) * 60
     );
     const turnsShare = Math.min(40, safeTurnsCount * 8);
     listeningScore = clampPct(dialogueShare + turnsShare);
   }
 
   // 4. Vocabulary Development
-  // Exact ratio of practiced or pronunciation-verified words across unlocked units.
-  const unlockedUnitIds = new Set(unlockedUnits.map((u) => u.id));
-  const totalUnlockedVocabCount = unlockedUnits.reduce(
+  // Exact ratio of practiced or pronunciation-verified words across all open units.
+  const openUnitIds = new Set(openUnits.map((u) => u.id));
+  const totalOpenVocabCount = openUnits.reduce(
     (sum, u) => sum + u.vocab.length,
     0
   );
   const masteredVocabKeys = new Set<string>();
   for (const item of vocabProgress) {
     if (
-      unlockedUnitIds.has(item.unitId) &&
+      openUnitIds.has(item.unitId) &&
       (item.practiced || item.pronunciationVerified)
     ) {
       masteredVocabKeys.add(`${item.unitId}::${item.word.toLowerCase()}`);
     }
   }
   const vocabScore =
-    totalUnlockedVocabCount > 0 && masteredVocabKeys.size > 0
-      ? clampPct((masteredVocabKeys.size / totalUnlockedVocabCount) * 100)
+    totalOpenVocabCount > 0 && masteredVocabKeys.size > 0
+      ? clampPct((masteredVocabKeys.size / totalOpenVocabCount) * 100)
       : 0;
 
   // 5. Reading & Understanding
@@ -359,9 +231,6 @@ export function buildDynamicStages(
     const allComplete =
       stageUnits.length > 0 &&
       stageUnits.every((u) => unitStatuses[u.id] === 'completed');
-    const allLocked =
-      stageUnits.length > 0 &&
-      stageUnits.every((u) => unitStatuses[u.id] === 'locked');
 
     if (activeUnit) {
       return {
@@ -377,15 +246,6 @@ export function buildDynamicStages(
         stage,
         status: 'completed',
         label: stage,
-        href: `/learning-path?stage=${stage}`,
-      };
-    }
-
-    if (allLocked) {
-      return {
-        stage,
-        status: 'locked',
-        label: `${stage} (Locked)`,
         href: `/learning-path?stage=${stage}`,
       };
     }

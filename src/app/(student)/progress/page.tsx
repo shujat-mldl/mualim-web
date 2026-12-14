@@ -4,17 +4,15 @@ import {
   BookOpen,
   Check,
   Compass,
-  Flame,
   Map,
   Mic,
   Sparkles,
   Trophy,
+  Zap,
 } from 'lucide-react';
-import { WeeklySpeakingChart } from '@/components/features/dashboard/WeeklySpeakingChart';
 import { ProgressUnitList } from '@/components/features/progress/ProgressUnitList';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { loadProgressViewModel } from '@/lib/dashboard/loader';
-import { getSpeakingRatioPct } from '@/types/domain';
 
 function getPentagonPoint(
   index: number,
@@ -43,11 +41,9 @@ function getShortCompetencyLabel(name: string): string {
 export default async function ProgressPage() {
   const data = await loadProgressViewModel();
   const { student } = data;
-  const ratioPct = getSpeakingRatioPct(
-    student.speakingTodayMin,
-    student.writingTodayMin,
-    student.listeningTodayMin
-  );
+  const speakingScore =
+    data.competencies.find((c) => c.name === 'Speaking & Communication')
+      ?.score ?? 0;
 
   const overallPct = Math.min(100, Math.max(0, data.overallProgressPct));
   const ringR = 36;
@@ -57,23 +53,23 @@ export default async function ProgressPage() {
   // 5 Deterministic Fluency Milestone Badges
   const milestoneBadges = [
     {
-      id: 'streak',
-      title: 'Active Streak',
-      earned: student.streakDays >= 3,
+      id: 'xp-climber',
+      title: 'Fluency XP Climber',
+      earned: student.fluencyXp >= 100,
       detail:
-        student.streakDays >= 3
-          ? `${student.streakDays}-day PKT learning streak active`
-          : `${student.streakDays} / 3 consecutive days`,
-      icon: Flame,
+        student.fluencyXp >= 100
+          ? `${student.fluencyXp.toLocaleString()} Fluency XP earned`
+          : `${student.fluencyXp} / 100 Fluency XP`,
+      icon: Zap,
     },
     {
-      id: 'speaking-ratio',
-      title: 'Speaking-First Ratio',
-      earned: ratioPct >= 50,
+      id: 'active-speaker',
+      title: 'Confident Speaker',
+      earned: speakingScore >= 50,
       detail:
-        ratioPct >= 50
-          ? `${ratioPct}% active speaking today (50%+ goal met)`
-          : `${ratioPct}% / 50% active speaking today`,
+        speakingScore >= 50
+          ? `Speaking mastery at ${speakingScore}%`
+          : `${speakingScore}% / 50% speaking mastery`,
       icon: Mic,
     },
     {
@@ -237,13 +233,13 @@ export default async function ProgressPage() {
                   marginTop: '10px',
                 }}
               >
-                <span className="badge badge-amber">
-                  <Flame size={14} aria-hidden="true" />
-                  <span className="mono">{student.streakDays}-Day Streak</span>
-                </span>
                 <span className="badge badge-teal">
                   <Sparkles size={14} aria-hidden="true" />
-                  <span className="mono">{student.fluencyXp} Fluency XP</span>
+                  <span className="mono">{student.fluencyXp.toLocaleString()} Fluency XP</span>
+                </span>
+                <span className="badge badge-emerald">
+                  <Trophy size={14} aria-hidden="true" />
+                  <span className="mono">All {data.totalUnitsCount} Units Open</span>
                 </span>
               </div>
             </div>
@@ -297,24 +293,27 @@ export default async function ProgressPage() {
         <div className="mualim-card col-3">
           <div className="micro-tile-header">
             <span
-              className={`status-dot ${ratioPct >= 50 ? 'emerald' : data.weeklySpeakingTotalMin > 0 ? 'amber' : 'slate'}`}
+              className={`status-dot ${student.fluencyXp > 0 ? 'emerald' : 'amber'}`}
               aria-hidden="true"
             />
-            <span className="kpi-eyebrow">Speaking This Week</span>
+            <span className="kpi-eyebrow">Fluency XP Earned</span>
           </div>
-          <div className="kpi-value" style={{ marginTop: '8px' }}>
-            {data.weeklySpeakingTotalMin} min
+          <div
+            className="kpi-value"
+            style={{ color: 'var(--amber-700)', marginTop: '8px' }}
+          >
+            {student.fluencyXp.toLocaleString()} XP
           </div>
           <div
             className="mono"
             style={{
-              fontSize: '12px',
-              color: ratioPct >= 50 ? 'var(--emerald-700)' : 'var(--ink-500)',
+              fontSize: '13px',
+              color: 'var(--ink-500)',
               marginTop: '6px',
               fontWeight: 600,
             }}
           >
-            {ratioPct}% active speaking today
+            All {data.totalUnitsCount} units unlocked
           </div>
         </div>
 
@@ -360,7 +359,7 @@ export default async function ProgressPage() {
               marginTop: '6px',
             }}
           >
-            Across unlocked units
+            Across all {data.totalUnitsCount} open units
           </div>
         </div>
       </div>
@@ -410,21 +409,21 @@ export default async function ProgressPage() {
         </div>
       </section>
 
-      {/* Middle Row: 5-Competency Pentagon + Bars + Weekly Active Speaking */}
-      <div className="grid-12">
-        <section className="mualim-card col-6">
-          <div className="card-header">
-            <div>
-              <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
-                Live Mastery
-              </div>
-              <h2 className="card-title">Five English Competencies</h2>
+      {/* Middle Row: 5-Competency Pentagon + Bars */}
+      <section className="mualim-card">
+        <div className="card-header">
+          <div>
+            <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
+              Live Mastery
             </div>
-            <span className="badge badge-teal">Pentagon Profile</span>
+            <h2 className="card-title">Five English Competencies</h2>
           </div>
+          <span className="badge badge-teal">Pentagon Profile</span>
+        </div>
 
+        <div className="grid-12" style={{ alignItems: 'center' }}>
           {pentDims.length >= 3 ? (
-            <div className="fluency-radar-wrap" style={{ marginBottom: '16px' }}>
+            <div className="fluency-radar-wrap col-5">
               <svg
                 width="260"
                 height="220"
@@ -522,7 +521,7 @@ export default async function ProgressPage() {
                       fontFamily="var(--font-plus-jakarta-sans), sans-serif"
                       fontSize="10.5"
                       fontWeight="700"
-                      fill="#334155"
+                      fill="#1E293B"
                     >
                       {getShortCompetencyLabel(item.name)}
                     </text>
@@ -532,65 +531,67 @@ export default async function ProgressPage() {
             </div>
           ) : null}
 
-          {data.competencies.map((item) => {
-            const dotTone =
-              item.score >= 75 ? 'emerald' : item.score > 0 ? 'amber' : 'slate';
-            return (
-              <div key={item.name} className="skill-row">
-                <div className="skill-row-top">
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      fontWeight: 600,
-                      color: 'var(--ink-900)',
-                    }}
-                  >
+          <div className="col-7">
+            {data.competencies.map((item) => {
+              const dotTone =
+                item.score >= 75
+                  ? 'emerald'
+                  : item.score > 0
+                    ? 'amber'
+                    : 'slate';
+              return (
+                <div key={item.name} className="skill-row">
+                  <div className="skill-row-top">
                     <span
-                      className={`status-dot ${dotTone}`}
-                      aria-hidden="true"
-                    />
-                    <span>{item.name}</span>
-                  </span>
-                  <span
-                    className="mono"
-                    style={{
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      color:
-                        item.score >= 75 ? 'var(--teal-700)' : 'var(--ink-700)',
-                    }}
-                  >
-                    {item.score}%
-                  </span>
-                </div>
-                <div
-                  className="progress-track"
-                  role="progressbar"
-                  aria-label={`${item.name} mastery`}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={Math.min(100, Math.max(0, item.score))}
-                >
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        fontWeight: 700,
+                        color: 'var(--ink-900)',
+                      }}
+                    >
+                      <span
+                        className={`status-dot ${dotTone}`}
+                        aria-hidden="true"
+                      />
+                      <span>{item.name}</span>
+                    </span>
+                    <span
+                      className="mono"
+                      style={{
+                        fontSize: '14px',
+                        fontWeight: 800,
+                        color:
+                          item.score >= 75
+                            ? 'var(--teal-700)'
+                            : 'var(--ink-700)',
+                      }}
+                    >
+                      {item.score}%
+                    </span>
+                  </div>
                   <div
-                    className={`progress-fill ${item.tone === 'amber' ? 'amber' : ''}`}
-                    style={{
-                      width: `${Math.min(100, Math.max(0, item.score))}%`,
-                    }}
-                  />
+                    className="progress-track"
+                    role="progressbar"
+                    aria-label={`${item.name} mastery`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.min(100, Math.max(0, item.score))}
+                  >
+                    <div
+                      className={`progress-fill ${item.tone === 'amber' ? 'amber' : ''}`}
+                      style={{
+                        width: `${Math.min(100, Math.max(0, item.score))}%`,
+                      }}
+                    />
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </section>
-
-        <WeeklySpeakingChart
-          data={data.weeklySpeaking}
-          goalMinutes={student.dailySpeakingGoalMin}
-          rightMeta={`Today: ${student.speakingTodayMin}m speaking · ${student.writingTodayMin}m writing · ${student.listeningTodayMin}m listening`}
-        />
-      </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Stage-Filterable 20-Unit Passport Grid */}
       <ProgressUnitList unitSummaries={data.unitSummaries} />

@@ -29,9 +29,7 @@ export default async function WritingGrammarPracticePage({
     progressByLessonId,
     student.placedStage
   );
-  const unlockedUnits = units.filter(
-    (unit) => unitStatuses[unit.id] !== 'locked' && unit.lessons.length > 0
-  );
+  const unlockedUnits = units.filter((unit) => unit.lessons.length > 0);
 
   const unitParam = Array.isArray(params.unit) ? params.unit[0] : params.unit;
   const tabParam = Array.isArray(params.tab) ? params.tab[0] : params.tab;

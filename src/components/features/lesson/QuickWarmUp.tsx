@@ -36,10 +36,7 @@ import {
   type RecordedAudioResult,
 } from '@/lib/audio/recorder';
 import { evaluateWarmUpMastery } from '@/lib/curriculum/mastery-rules';
-import {
-  dispatchSpeakingMinutesUpdate,
-  subscribeLabSignOut,
-} from '@/lib/events/student-events';
+import { subscribeLabSignOut } from '@/lib/events/student-events';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -230,10 +227,6 @@ export function QuickWarmUp({
 
         recorderRef.current?.clearLastBlob();
         setHasRecoverableBlob(false);
-
-        if (verifiedDurationSec > 0 && transcript.length > 0) {
-          dispatchSpeakingMinutesUpdate({ addedSeconds: verifiedDurationSec });
-        }
 
         const attempt: WarmUpAttempt = { transcript, verifiedDurationSec };
         setLastAttempt(attempt);

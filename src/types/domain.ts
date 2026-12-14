@@ -31,10 +31,7 @@ export interface StudentShellProfile {
   placementCompleted?: boolean;
   fluencyXp: number;
   streakDays: number;
-  dailySpeakingGoalMin: number;
   speakingTodayMin: number;
-  writingTodayMin: number;
-  listeningTodayMin: number;
   activeUnitId: string;
   sharedLabTimeoutSec: number;
   urduSupport: boolean;
@@ -252,12 +249,6 @@ export interface CompetencyMetric {
   tone?: 'teal' | 'amber';
 }
 
-export interface WeeklySpeakingPoint {
-  day: 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';
-  minutes: number;
-  isToday?: boolean;
-}
-
 export interface DashboardViewModel {
   student: StudentShellProfile;
   recommendedLesson: RecommendedLessonSummary;
@@ -268,7 +259,6 @@ export interface DashboardViewModel {
   latestFeedbackSessionId: string;
   warmUpTopics: string[];
   competencies: CompetencyMetric[];
-  weeklySpeaking: WeeklySpeakingPoint[];
   showPlacementInvite?: boolean;
 }
 
@@ -333,14 +323,12 @@ export interface ProgressUnitSummary {
 export interface ProgressViewModel {
   student: StudentShellProfile;
   overallProgressPct: number;
-  weeklySpeakingTotalMin: number;
   completedUnitsCount: number;
   totalUnitsCount: number;
   checkpoint1Passed: boolean;
   practicedVocabCount: number;
   totalUnlockedVocabCount: number;
   competencies: CompetencyMetric[];
-  weeklySpeaking: WeeklySpeakingPoint[];
   unitSummaries: ProgressUnitSummary[];
 }
 
@@ -404,16 +392,6 @@ export interface TeacherDashboardViewModel {
   topFocusAreas: TeacherFocusAreaInsight[];
   students: TeacherCohortStudentRow[];
   isDevPreview: boolean;
-}
-
-export function getSpeakingRatioPct(
-  speakingMin: number,
-  writingMin: number,
-  listeningMin: number
-): number {
-  const total = speakingMin + writingMin + listeningMin;
-  if (total <= 0) return 0;
-  return Math.round((speakingMin / total) * 100);
 }
 
 export function toDisplayStage(stage: string): ProficiencyStage {

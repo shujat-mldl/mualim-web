@@ -65,7 +65,7 @@ function completeUnitsInProgress(
 describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', () => {
   const units = toBlueprintUnitMetadata();
 
-  it('preserves strict sequential unlocking for null and Foundation placement', () => {
+  it('activates u1 and keeps all 20 units unlocked (zero locked) for null and Foundation placement', () => {
     for (const placedStage of [undefined, null, 'Foundation'] as const) {
       const statuses = deriveUnitStatuses(units, {}, placedStage);
       assert.equal(statuses.u1, 'active');
@@ -73,8 +73,8 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
         if (unit.orderIndex > 1) {
           assert.equal(
             statuses[unit.id],
-            'locked',
-            `Expected ${unit.id} to stay locked for placedStage=${String(placedStage)}`
+            'unlocked',
+            `Expected ${unit.id} to be unlocked for placedStage=${String(placedStage)}`
           );
         }
       }
@@ -82,7 +82,7 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
     }
   });
 
-  it('unlocks Foundation (u1, u9..u12) and activates u2 (Unit 6) when placed at Developing', () => {
+  it('activates u2 (Unit 6) when placed at Developing while keeping all earlier and later units unlocked', () => {
     const statuses = deriveUnitStatuses(units, {}, 'Developing');
 
     for (const foundationId of ['u1', 'u9', 'u10', 'u11', 'u12']) {
@@ -94,8 +94,8 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
       if (unit.orderIndex >= 7) {
         assert.equal(
           statuses[unit.id],
-          'locked',
-          `Expected ${unit.id} (orderIndex ${unit.orderIndex}) to remain locked`
+          'unlocked',
+          `Expected ${unit.id} (orderIndex ${unit.orderIndex}) to remain unlocked`
         );
       }
     }
@@ -113,25 +113,19 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
     assert.equal(statusesWithU1Done.u2, 'active');
   });
 
-  it('unlocks orderIndex 1..10, activates u4 (Unit 11), and clamps Advanced placement to Intermediate', () => {
+  it('activates u4 (Unit 11) for Intermediate/Advanced placement while keeping all other units unlocked', () => {
     for (const placedStage of ['Intermediate', 'Advanced'] as const) {
       const statuses = deriveUnitStatuses(units, {}, placedStage);
 
       for (const unit of units) {
-        if (unit.orderIndex <= 10) {
-          assert.equal(
-            statuses[unit.id],
-            'unlocked',
-            `Expected ${unit.id} (orderIndex ${unit.orderIndex}) unlocked for ${placedStage}`
-          );
-        } else if (unit.orderIndex === 11) {
+        if (unit.orderIndex === 11) {
           assert.equal(unit.id, 'u4');
           assert.equal(statuses[unit.id], 'active');
         } else {
           assert.equal(
             statuses[unit.id],
-            'locked',
-            `Expected ${unit.id} (orderIndex ${unit.orderIndex}) locked for ${placedStage}`
+            'unlocked',
+            `Expected ${unit.id} (orderIndex ${unit.orderIndex}) unlocked for ${placedStage}`
           );
         }
       }
@@ -153,7 +147,7 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
     assert.equal(deriveStudentStage(units, statuses), 'Advanced');
   });
 
-  it('builds unlocked neutral stage pills for pre-placement stages and strictly one active pill in buildDynamicStages', () => {
+  it('builds unlocked neutral stage pills across all non-active stages and strictly one active pill in buildDynamicStages', () => {
     const statuses = deriveUnitStatuses(units, {}, 'Intermediate');
     const stages = buildDynamicStages(units, statuses);
 
@@ -178,8 +172,8 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
       },
       {
         stage: 'Advanced',
-        status: 'locked',
-        label: 'Advanced (Locked)',
+        status: 'unlocked',
+        label: 'Advanced (Unlocked)',
         href: '/learning-path?stage=Advanced',
       },
     ]);

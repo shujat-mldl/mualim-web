@@ -29,10 +29,7 @@ import {
   type AudioRecorderController,
   type RecordedAudioResult,
 } from '@/lib/audio/recorder';
-import {
-  dispatchSpeakingMinutesUpdate,
-  subscribeLabSignOut,
-} from '@/lib/events/student-events';
+import { subscribeLabSignOut } from '@/lib/events/student-events';
 import type { CuratedSpeakingTopic } from '@/lib/speaking/loader';
 import {
   getTtsPlaybackSnapshot,
@@ -329,7 +326,6 @@ export function PartnerTurnStage({
         };
         setCompletedTurns(nextCompletedTurns);
         persistSnapshot({ completedTurns: nextCompletedTurns });
-        dispatchSpeakingMinutesUpdate({ addedSeconds: verifiedDurationSec });
         setMicState('idle');
 
         showToast(

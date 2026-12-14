@@ -39,7 +39,6 @@ import {
 } from '@/lib/audio/recorder';
 import {
   dispatchFluencyXpUpdate,
-  dispatchSpeakingMinutesUpdate,
   subscribeLabSignOut,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
@@ -569,8 +568,6 @@ export function VocabularyLabClient({
           }));
           return;
         }
-
-        dispatchSpeakingMinutesUpdate({ addedSeconds: verifiedDurationSec });
 
         const matchResult = matchSpokenVocabularyWord(card.word, transcript);
         if (!matchResult.matched) {

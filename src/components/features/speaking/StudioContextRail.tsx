@@ -24,8 +24,6 @@ interface StudioContextRailProps {
   canChangeTopic: boolean;
   onSelectTopic: (topicId: string) => void;
   activeSpeakingSec: number;
-  todaySpeakingSec: number;
-  dailySpeakingGoalMin: number;
   studentTurnCount: number;
   studioState: StudioMachineState;
   micMode: MicModeDb;
@@ -58,8 +56,6 @@ export function StudioContextRail({
   canChangeTopic,
   onSelectTopic,
   activeSpeakingSec,
-  todaySpeakingSec,
-  dailySpeakingGoalMin,
   studentTurnCount,
   studioState,
   micMode,
@@ -79,17 +75,6 @@ export function StudioContextRail({
   const [hintsExpanded, setHintsExpanded] = useState(true);
   const [revealedCount, setRevealedCount] = useState(3);
   const [selectedHint, setSelectedHint] = useState<string | null>(null);
-
-  const todayTotalMin = Math.round(
-    (todaySpeakingSec + activeSpeakingSec) / 60
-  );
-  const goalPct =
-    dailySpeakingGoalMin > 0
-      ? Math.min(100, Math.round((todayTotalMin / dailySpeakingGoalMin) * 100))
-      : 0;
-  const ringR = 20;
-  const ringCirc = 2 * Math.PI * ringR;
-  const ringOffset = ringCirc * (1 - goalPct / 100);
 
   const visibleHints = hints.slice(0, Math.min(hints.length, revealedCount));
 
@@ -159,59 +144,37 @@ export function StudioContextRail({
         ) : null}
       </div>
 
-      {/* Daily Speaking Goal Mini Ring */}
+      {/* Active Session Time Card */}
       <div className="studio-goal-mini-card">
-        <svg
-          width="52"
-          height="52"
-          viewBox="0 0 52 52"
-          role="img"
-          aria-label={`Daily speaking goal ${goalPct}% complete`}
-          style={{ flexShrink: 0 }}
+        <div
+          aria-hidden="true"
+          style={{
+            width: '46px',
+            height: '46px',
+            borderRadius: '14px',
+            background: 'linear-gradient(135deg, #0F766E 0%, #04483C 100%)',
+            color: '#FFFFFF',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            boxShadow: '0 3px 0 #022C22',
+          }}
         >
-          <circle
-            cx="26"
-            cy="26"
-            r={ringR}
-            fill="none"
-            stroke="#E2E8F0"
-            strokeWidth="5"
-          />
-          <circle
-            cx="26"
-            cy="26"
-            r={ringR}
-            fill="none"
-            stroke={goalPct >= 100 ? '#047857' : '#0F766E'}
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeDasharray={ringCirc.toFixed(1)}
-            strokeDashoffset={ringOffset.toFixed(1)}
-            transform="rotate(-90 26 26)"
-          />
-          <text
-            x="26"
-            y="30"
-            textAnchor="middle"
-            fontFamily="var(--font-ibm-plex-mono), monospace"
-            fontSize="11"
-            fontWeight="700"
-            fill="#0F172A"
-          >
-            {goalPct}%
-          </text>
-        </svg>
+          <Mic size={20} />
+        </div>
 
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div className="kpi-eyebrow">Active Speaking</div>
+          <div className="kpi-eyebrow">Active Session Time</div>
           <div
             className="mono"
-            style={{ fontSize: '15px', fontWeight: 800, color: 'var(--teal-700)' }}
+            style={{ fontSize: '16px', fontWeight: 800, color: 'var(--teal-700)' }}
           >
-            {formatDurationMMSS(activeSpeakingSec)} this chat
+            {formatDurationMMSS(activeSpeakingSec)}
           </div>
-          <div style={{ fontSize: '11.5px', color: 'var(--ink-500)' }}>
-            Today: {todayTotalMin} / {dailySpeakingGoalMin} min goal
+          <div style={{ fontSize: '12.5px', color: 'var(--ink-500)', fontWeight: 600 }}>
+            {studentTurnCount}{' '}
+            {studentTurnCount === 1 ? 'spoken turn' : 'spoken turns'} completed
           </div>
         </div>
       </div>

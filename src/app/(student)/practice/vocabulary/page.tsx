@@ -1,11 +1,7 @@
 import { VocabularyLabClient } from '@/components/features/practice/VocabularyLabClient';
-import { deriveUnitStatuses } from '@/lib/curriculum/progress-logic';
 import { getAllUnitsMetadata } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
-import {
-  getStudentLessonProgressMap,
-  getStudentVocabProgress,
-} from '@/lib/progress/queries';
+import { getStudentVocabProgress } from '@/lib/progress/queries';
 
 export default async function VocabularyPracticePage({
   searchParams,
@@ -16,23 +12,14 @@ export default async function VocabularyPracticePage({
     view?: string | string[];
   }>;
 }) {
-  const [params, units, progressByLessonId, vocabProgress, student] =
-    await Promise.all([
-      searchParams,
-      getAllUnitsMetadata(),
-      getStudentLessonProgressMap(),
-      getStudentVocabProgress(),
-      loadStudentShellProfile(),
-    ]);
+  const [params, units, vocabProgress, student] = await Promise.all([
+    searchParams,
+    getAllUnitsMetadata(),
+    getStudentVocabProgress(),
+    loadStudentShellProfile(),
+  ]);
 
-  const unitStatuses = deriveUnitStatuses(
-    units,
-    progressByLessonId,
-    student.placedStage
-  );
-  const unlockedUnits = units.filter(
-    (unit) => unitStatuses[unit.id] !== 'locked' && unit.vocab.length > 0
-  );
+  const unlockedUnits = units.filter((unit) => unit.vocab.length > 0);
 
   const unitParam = Array.isArray(params.unit) ? params.unit[0] : params.unit;
   const initialFilterUnitId =

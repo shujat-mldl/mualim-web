@@ -29,7 +29,6 @@ export interface SpeakingStudioContext {
   stageDb: ProficiencyStageDb;
   stageLabel: ProficiencyStage;
   fluencyXp: number;
-  dailySpeakingGoalMin: number;
   todaySpeakingSec: number;
   initialMicMode: MicModeDb;
   initialSpaceShortcut: boolean;
@@ -174,7 +173,6 @@ export async function loadSpeakingStudioContext(searchParams: {
   let studentFirstName = 'Learner';
   let stageDb: ProficiencyStageDb = 'intermediate';
   let fluencyXp = 420;
-  let dailySpeakingGoalMin = 30;
   let todaySpeakingSec = 18 * 60;
   let initialMicMode: MicModeDb = 'click';
   let initialSpaceShortcut = false;
@@ -201,7 +199,7 @@ export async function loadSpeakingStudioContext(searchParams: {
       supabase
         .from('profiles')
         .select(
-          'full_name, current_stage, fluency_xp, daily_speaking_goal_min, mic_mode, space_shortcut, urdu_support'
+          'full_name, current_stage, fluency_xp, mic_mode, space_shortcut, urdu_support'
         )
         .eq('id', user.id)
         .maybeSingle(),
@@ -218,7 +216,6 @@ export async function loadSpeakingStudioContext(searchParams: {
         profile.full_name.trim().split(/\s+/)[0] ?? profile.full_name;
       stageDb = profile.current_stage;
       fluencyXp = profile.fluency_xp;
-      dailySpeakingGoalMin = profile.daily_speaking_goal_min;
       initialMicMode = profile.mic_mode;
       initialSpaceShortcut = profile.space_shortcut;
       urduSupport = profile.urdu_support;
@@ -291,7 +288,6 @@ export async function loadSpeakingStudioContext(searchParams: {
     stageDb,
     stageLabel,
     fluencyXp,
-    dailySpeakingGoalMin,
     todaySpeakingSec,
     initialMicMode,
     initialSpaceShortcut,

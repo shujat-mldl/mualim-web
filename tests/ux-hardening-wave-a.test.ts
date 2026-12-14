@@ -5,10 +5,7 @@ import { describe, it } from 'node:test';
 import {
   ACTIVE_MEDIA_PING_EVENT,
   dispatchActiveMediaPing,
-  dispatchSpeakingMinutesUpdate,
-  SPEAKING_MINUTES_UPDATE_EVENT,
   subscribeActiveMediaPing,
-  subscribeSpeakingMinutesUpdate,
 } from '../src/lib/events/student-events.ts';
 import {
   getActiveOverlayCount,
@@ -61,16 +58,13 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     assert.equal(isTopmostOverlay('lab-warning-modal'), false);
   });
 
-  it('student-events.ts exports live speaking-minutes and active-media ping event contracts', () => {
-    assert.equal(SPEAKING_MINUTES_UPDATE_EVENT, 'mualim:speaking-minutes-update');
+  it('student-events.ts exports active-media ping event contracts', () => {
     assert.equal(ACTIVE_MEDIA_PING_EVENT, 'mualim:active-media-ping');
-    assert.equal(typeof dispatchSpeakingMinutesUpdate, 'function');
-    assert.equal(typeof subscribeSpeakingMinutesUpdate, 'function');
     assert.equal(typeof dispatchActiveMediaPing, 'function');
     assert.equal(typeof subscribeActiveMediaPing, 'function');
   });
 
-  it('AppShell, Modal, SharedLabGuard, recorder, tts, Sidebar, and Toast enforce F2, F4, F7, F10, and F15', () => {
+  it('AppShell, Modal, SharedLabGuard, recorder, tts, Sidebar, and Toast enforce F2, F4, F7, and F15', () => {
     const appShell = readRepoFile('src/components/layout/AppShell.tsx');
     const modal = readRepoFile('src/components/ui/Modal.tsx');
     const guard = readRepoFile('src/components/layout/SharedLabGuard.tsx');
@@ -83,7 +77,6 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     assert.match(appShell, /pushOverlay\(drawerOverlayId\)/);
     assert.match(appShell, /'app-shell-drawer'/);
     assert.match(appShell, /isTopmostOverlay\(drawerOverlayId\)/);
-    assert.match(appShell, /subscribeSpeakingMinutesUpdate/);
 
     assert.match(modal, /pushOverlay\(overlayId\)/);
     assert.match(modal, /isTopmostOverlay\(overlayId\)/);
@@ -107,7 +100,7 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     assert.match(toast, /minHeight:\s*'36px'/);
   });
 
-  it('TodayStudioClient implements focus trap, overlay-stack, BiDi bdi isolation, live speaking sync, removes duplicate SpeakingGoalRing, and has zero Cobalt', () => {
+  it('TodayStudioClient implements focus trap, overlay-stack, BiDi bdi isolation, removes SpeakingGoalRing/WeeklySpeakingChart, and has zero Cobalt', () => {
     const today = readRepoFile(
       'src/components/features/today/TodayStudioClient.tsx'
     );
@@ -118,8 +111,8 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     assert.match(today, /analyticsDialogRef/);
     assert.match(today, /analyticsTriggerRef/);
     assert.match(today, /<bdi className="urdu-gloss-text">\{item\.urdu\}<\/bdi>/);
-    assert.match(today, /subscribeSpeakingMinutesUpdate/);
     assert.doesNotMatch(today, /<SpeakingGoalRing\b/);
+    assert.doesNotMatch(today, /<WeeklySpeakingChart\b/);
 
     const cobaltPattern = /#1D4ED8|--cobalt-|\bcobalt\b/i;
     assert.doesNotMatch(
@@ -155,7 +148,6 @@ describe('UX Hardening Wave A — Overlay Stack, Media/Speaking Event Bus & Shel
     assert.doesNotMatch(banner, cobaltPattern);
 
     assert.match(placement, /AbortController/);
-    assert.match(placement, /dispatchSpeakingMinutesUpdate/);
 
     assert.match(loading, /today-studio-shell/);
     assert.match(loading, /today-band-1/);

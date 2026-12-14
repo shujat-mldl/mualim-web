@@ -41,7 +41,6 @@ import {
 } from '@/lib/audio/recorder';
 import {
   dispatchFluencyXpUpdate,
-  dispatchSpeakingMinutesUpdate,
   subscribeLabSignOut,
 } from '@/lib/events/student-events';
 import { updateSpeakingPreferencesAction } from '@/lib/progress/actions';
@@ -536,10 +535,6 @@ export function SpeakingStudioClient({
         recorderRef.current?.clearLastBlob();
         setHasRecoverableBlob(false);
         setStudioState('idle');
-
-        if (clampedDuration > 0) {
-          dispatchSpeakingMinutesUpdate({ addedSeconds: clampedDuration });
-        }
 
         if (xp > 0 || typeof payload.newTotalXp === 'number') {
           dispatchFluencyXpUpdate({
@@ -1099,8 +1094,6 @@ export function SpeakingStudioClient({
             canChangeTopic={studentTurnCount === 0}
             onSelectTopic={handleSelectTopic}
             activeSpeakingSec={activeSpeakingSec}
-            todaySpeakingSec={context.todaySpeakingSec}
-            dailySpeakingGoalMin={context.dailySpeakingGoalMin}
             studentTurnCount={studentTurnCount}
             studioState={studioState}
             micMode={micMode}

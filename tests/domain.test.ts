@@ -15,7 +15,6 @@ import {
   buildDynamicStages,
   buildRetriesSummary,
   computeCompetencies,
-  computePktWeeklySpeaking,
   pickRecommendedLesson,
 } from '../src/lib/dashboard/metrics.ts';
 import {
@@ -218,50 +217,50 @@ describe('Mualim Domain Progress Logic', () => {
     assert.equal(countWords('   '), 0);
   });
 
-  it('deriveUnitStatuses starts a brand-new student with only u1 active and u2-u8 locked, unlocking sequentially', () => {
+  it('deriveUnitStatuses unlocks all units open-access with u1 active and zero locked units', () => {
     const units = makeMockCurriculumUnits();
 
-    // (a) Brand-new student with 0 completed lessons: only u1 is active/unlocked
+    // (a) Brand-new student with 0 completed lessons: u1 is active, u2-u8 are unlocked (never locked)
     const freshStatuses = deriveUnitStatuses(units, {});
     assert.equal(freshStatuses.u1, 'active');
-    for (const lockedId of ['u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8']) {
+    for (const openId of ['u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8']) {
       assert.equal(
-        freshStatuses[lockedId],
-        'locked',
-        `Expected ${lockedId} to be locked for a brand-new student`
+        freshStatuses[openId],
+        'unlocked',
+        `Expected ${openId} to be unlocked for open-access education`
       );
     }
 
-    // StageProgressBar shows Foundation (Unit 1 · Active) and Developing/Intermediate/Advanced (Locked)
+    // StageProgressBar shows Foundation (Unit 1 · Active) and Developing/Intermediate/Advanced (Unlocked)
     const freshStages = buildDynamicStages(units, freshStatuses);
     assert.deepEqual(
       freshStages.map((s) => ({ stage: s.stage, status: s.status, label: s.label })),
       [
         { stage: 'Foundation', status: 'active', label: 'Foundation (Unit 1 · Active)' },
-        { stage: 'Developing', status: 'locked', label: 'Developing (Locked)' },
-        { stage: 'Intermediate', status: 'locked', label: 'Intermediate (Locked)' },
-        { stage: 'Advanced', status: 'locked', label: 'Advanced (Locked)' },
+        { stage: 'Developing', status: 'unlocked', label: 'Developing (Unlocked)' },
+        { stage: 'Intermediate', status: 'unlocked', label: 'Intermediate (Unlocked)' },
+        { stage: 'Advanced', status: 'unlocked', label: 'Advanced (Unlocked)' },
       ]
     );
 
-    // Partial progress in u1 keeps u2 locked
+    // Partial progress in u1 keeps u1 active and u2 unlocked
     const partialU1Statuses = deriveUnitStatuses(units, {
       'u1-l1': { completedSteps: [0, 1, 2, 3, 4] },
     });
     assert.equal(partialU1Statuses.u1, 'active');
-    assert.equal(partialU1Statuses.u2, 'locked');
+    assert.equal(partialU1Statuses.u2, 'unlocked');
 
-    // (b) Completing all lessons in u1 unlocks u2 while keeping u3-u8 locked
+    // (b) Completing all lessons in u1 marks u1 completed, activates u2, and keeps u3-u8 unlocked
     const afterU1Statuses = deriveUnitStatuses(units, {
       'u1-l1': { completedSteps: [0, 1, 2, 3, 4] },
       'u1-l2': { completedSteps: [0, 1, 2, 3, 4] },
     });
     assert.equal(afterU1Statuses.u1, 'completed');
     assert.equal(afterU1Statuses.u2, 'active');
-    assert.equal(afterU1Statuses.u3, 'locked');
-    assert.equal(afterU1Statuses.u7, 'locked');
+    assert.equal(afterU1Statuses.u3, 'unlocked');
+    assert.equal(afterU1Statuses.u7, 'unlocked');
 
-    // Completing u1 + u2 completes Foundation and activates Developing (Unit 3)
+    // Completing u1 + u2 completes Foundation and activates Developing (Unit 3) while keeping Intermediate/Advanced unlocked
     const afterFoundationStatuses = deriveUnitStatuses(units, {
       'u1-l1': { completedSteps: [0, 1, 2, 3, 4] },
       'u1-l2': { completedSteps: [0, 1, 2, 3, 4] },
@@ -271,13 +270,13 @@ describe('Mualim Domain Progress Logic', () => {
     assert.equal(afterFoundationStatuses.u1, 'completed');
     assert.equal(afterFoundationStatuses.u2, 'completed');
     assert.equal(afterFoundationStatuses.u3, 'active');
-    assert.equal(afterFoundationStatuses.u4, 'locked');
+    assert.equal(afterFoundationStatuses.u4, 'unlocked');
 
     const stagesAfterFoundation = buildDynamicStages(units, afterFoundationStatuses);
     assert.equal(stagesAfterFoundation[0]?.status, 'completed');
     assert.equal(stagesAfterFoundation[1]?.label, 'Developing (Unit 3 · Active)');
-    assert.equal(stagesAfterFoundation[2]?.status, 'locked');
-    assert.equal(stagesAfterFoundation[3]?.status, 'locked');
+    assert.equal(stagesAfterFoundation[2]?.status, 'unlocked');
+    assert.equal(stagesAfterFoundation[3]?.status, 'unlocked');
   });
 });
 
@@ -351,7 +350,7 @@ describe('Real-Time Zero-Start Dashboard Metrics & PKT Speaking', () => {
       vocabProgress: [
         { unitId: 'u1', word: 'u1-word1', practiced: true, pronunciationVerified: false },
         { unitId: 'u1', word: 'u1-word2', practiced: false, pronunciationVerified: true },
-        // Locked unit vocab must not inflate Unit 1 mastery
+        // Open-access: u2 is also unlocked, so u2 vocab counts toward total open vocab
         { unitId: 'u2', word: 'u2-word1', practiced: true, pronunciationVerified: true },
       ],
       completedSpeakingScores: [],
@@ -365,10 +364,10 @@ describe('Real-Time Zero-Start Dashboard Metrics & PKT Speaking', () => {
     assert.equal(preMap['Speaking & Communication'], 25);
     // Writing & Grammar: (2/4 = 50%) * 0.7 + 30 (1 evaluated writing / 1 grammar checked) = 65%
     assert.equal(preMap['Writing & Grammar'], 65);
-    // Listening: (1/2 unlocked lessons completed Step 2 * 60 = 30) + (3 turns * 8 = 24) = 54%
-    assert.equal(preMap['Listening & Comprehension'], 54);
-    // Vocabulary: 2 practiced/verified of 4 unlocked vocab words in u1 = 50%
-    assert.equal(preMap['Vocabulary Development'], 50);
+    // Listening: (1/16 open lessons completed Step 2 * 60 = 3.75) + (3 turns * 8 = 24) = 28%
+    assert.equal(preMap['Listening & Comprehension'], 28);
+    // Vocabulary: 3 practiced/verified of 32 open vocab words across u1-u8 = 9%
+    assert.equal(preMap['Vocabulary Development'], 9);
     // Reading: equals overall path progress pct
     assert.equal(
       preMap['Reading & Understanding'],
@@ -458,37 +457,6 @@ describe('Real-Time Zero-Start Dashboard Metrics & PKT Speaking', () => {
     const writingGrammar = metrics.find((m) => m.name === 'Writing & Grammar');
     // (4/5 = 80%) * 0.7 = 56 + 30 writing blend = 86%
     assert.equal(writingGrammar?.score, 86);
-  });
-
-  it('computes PKT (Asia/Karachi) weekly speaking buckets and rounds short active sessions up to at least 1 min', () => {
-    // 2026-11-29 01:00 PKT = 2026-11-28 20:00 UTC (Sunday in PKT, Saturday in UTC!)
-    const nowPktSundayEarlyMorning = new Date('2026-11-28T20:00:00.000Z');
-
-    const result = computePktWeeklySpeaking(
-      [
-        // 20 seconds at 00:30 PKT on Sunday Nov 29 (19:30 UTC Saturday Nov 28) -> must count as Today (Sun) = 1 min
-        { startedAt: '2026-11-28T19:30:00.000Z', activeSpeakingSec: 20 },
-        // 125 seconds at 14:00 PKT on Friday Nov 27 -> Fri = 2 min
-        { startedAt: '2026-11-27T09:00:00.000Z', activeSpeakingSec: 125 },
-        // Old session from 10 days ago -> must NOT appear in the 7-day rolling window
-        { startedAt: '2026-11-18T09:00:00.000Z', activeSpeakingSec: 600 },
-      ],
-      nowPktSundayEarlyMorning
-    );
-
-    assert.equal(result.todayDatePkt, '2026-11-29');
-    assert.equal(result.todayWeekdayPkt, 'Sun');
-    assert.equal(result.todaySpeakingSec, 20);
-    assert.equal(result.todaySpeakingMin, 1);
-
-    const byDay = Object.fromEntries(
-      result.weeklySpeaking.map((pt) => [pt.day, pt])
-    );
-    assert.equal(byDay.Sun?.isToday, true);
-    assert.equal(byDay.Sun?.minutes, 1);
-    assert.equal(byDay.Fri?.minutes, 2);
-    assert.equal(byDay.Sat?.minutes, 0);
-    assert.equal(byDay.Wed?.minutes, 0);
   });
 });
 

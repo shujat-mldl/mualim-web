@@ -24,7 +24,7 @@ describe('UX Hardening Wave B — PracticeSubNav, Lesson Step URL, Partner Persi
     assert.doesNotMatch(subnav, /#1D4ED8|--cobalt-|\bcobalt\b/i);
   });
 
-  it('Lesson page, LessonWorkspaceClient, LessonCoachDock, QuickWarmUp, and GuidedCountdown enforce F6, F8, F10, and F17', () => {
+  it('Lesson page, LessonWorkspaceClient, and LessonCoachDock enforce F6, F8, and F17', () => {
     const lessonPage = readRepoFile(
       'src/app/(student)/lessons/[lessonId]/page.tsx'
     );
@@ -33,12 +33,6 @@ describe('UX Hardening Wave B — PracticeSubNav, Lesson Step URL, Partner Persi
     );
     const coachDock = readRepoFile(
       'src/components/features/lesson/LessonCoachDock.tsx'
-    );
-    const warmUp = readRepoFile(
-      'src/components/features/lesson/QuickWarmUp.tsx'
-    );
-    const rehearsal = readRepoFile(
-      'src/components/features/lesson/GuidedCountdown.tsx'
     );
 
     assert.match(lessonPage, /searchParams\?:/);
@@ -55,12 +49,9 @@ describe('UX Hardening Wave B — PracticeSubNav, Lesson Step URL, Partner Persi
     assert.match(coachDock, /id="coach-urdu-hint-popover"/);
     assert.match(coachDock, /getActiveOverlayCount/);
     assert.doesNotMatch(coachDock, /Global Urdu:/);
-
-    assert.match(warmUp, /dispatchSpeakingMinutesUpdate/);
-    assert.match(rehearsal, /dispatchSpeakingMinutesUpdate/);
   });
 
-  it('SpeakingStudioClient, PartnerTurnStage, and RecordingDock enforce F9, F10, F15, and F18', () => {
+  it('SpeakingStudioClient, PartnerTurnStage, and RecordingDock enforce F9, F15, and F18', () => {
     const studio = readRepoFile(
       'src/components/features/speaking/SpeakingStudioClient.tsx'
     );
@@ -75,12 +66,10 @@ describe('UX Hardening Wave B — PracticeSubNav, Lesson Step URL, Partner Persi
     assert.match(partner, /export interface PartnerLabPersistedState/);
     assert.match(partner, /persistedState\?:/);
     assert.match(partner, /onPersistedStateChange\?:/);
-    assert.match(partner, /dispatchSpeakingMinutesUpdate/);
 
     assert.match(studio, /PartnerLabPersistedState/);
     assert.match(studio, /partnerStateByTopicId/);
     assert.match(studio, /setPartnerStateByTopicId\(\{\}\)/);
-    assert.match(studio, /dispatchSpeakingMinutesUpdate/);
     assert.match(studio, /getActiveOverlayCount\(\) > 0/);
     assert.doesNotMatch(studio, /padding:\s*'3px 8px'/);
 
@@ -128,7 +117,6 @@ describe('UX Hardening Wave B — PracticeSubNav, Lesson Step URL, Partner Persi
       'src/components/features/teacher/TeacherAnalyticsClient.tsx'
     );
 
-    assert.match(vocab, /dispatchSpeakingMinutesUpdate/);
     for (const [label, source] of [
       ['LearningPathClient.tsx', lp],
       ['VocabularyLabClient.tsx', vocab],

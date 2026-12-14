@@ -32,7 +32,6 @@ import {
 import { countWords } from '@/lib/curriculum/progress-logic';
 import {
   dispatchFluencyXpUpdate,
-  dispatchSpeakingMinutesUpdate,
   subscribeLabSignOut,
 } from '@/lib/events/student-events';
 import type { PlacementEvaluateResponse } from '@/lib/groq/schemas';
@@ -370,7 +369,6 @@ export function PlacementDiagnosticClient({
         );
       } else {
         setShortNotice(null);
-        dispatchSpeakingMinutesUpdate({ addedSeconds: verifiedDurationSec });
       }
     } catch (error) {
       const isAbort =

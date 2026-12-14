@@ -16,13 +16,13 @@ function readRepoFile(relativePath: string): string {
 }
 
 describe('Wave 1 — UX Accessibility & Design Token Contracts', () => {
-  it('globals.css enforces 15px base typography, Guardrail Crimson AAA tokens, contrast fixes, skip link, keyboard tooltips, BiDi isolation, and reduced motion', () => {
+  it('globals.css enforces 17px readable base typography, Guardrail Crimson AAA tokens, contrast fixes, skip link, keyboard tooltips, BiDi isolation, and reduced motion', () => {
     const css = readRepoFile('src/app/globals.css');
 
-    // 15px base typography with 1.55 line-height
+    // 17px readable high-contrast base typography with 1.6 line-height
     assert.match(
       css,
-      /html,\s*body\s*\{[^}]*font-size:\s*15px;[^}]*line-height:\s*1\.55;/
+      /html,\s*body\s*\{[^}]*font-size:\s*17px;[^}]*line-height:\s*1\.6;/
     );
 
     // True high-contrast Guardrail Crimson Red tokens
@@ -167,10 +167,7 @@ describe('Wave 2 — Auth, Dashboard Data Viz, URL State & Progressbar Contracts
     assert.doesNotMatch(login, /#1D4ED8|--cobalt-|\bcobalt\b/i);
   });
 
-  it('Dashboard cards use semantic h2 headings (zero skipped h3 headings) and #0F766E ring contrast', () => {
-    const ring = readRepoFile(
-      'src/components/features/dashboard/SpeakingGoalRing.tsx'
-    );
+  it('Dashboard cards use semantic h2 headings (zero skipped h3 headings) and progressbar semantics', () => {
     const assignments = readRepoFile(
       'src/components/features/dashboard/AssignmentsRetriesCard.tsx'
     );
@@ -180,16 +177,11 @@ describe('Wave 2 — Auth, Dashboard Data Viz, URL State & Progressbar Contracts
     const competencies = readRepoFile(
       'src/components/features/dashboard/CompetenciesCard.tsx'
     );
-    const weekly = readRepoFile(
-      'src/components/features/dashboard/WeeklySpeakingChart.tsx'
-    );
 
     for (const [label, source] of [
-      ['SpeakingGoalRing', ring],
       ['AssignmentsRetriesCard', assignments],
       ['SpeakingWarmUpCard', warmup],
       ['CompetenciesCard', competencies],
-      ['WeeklySpeakingChart', weekly],
     ] as const) {
       assert.match(source, /<h2\b/, `${label} must use semantic <h2>`);
       assert.doesNotMatch(
@@ -199,19 +191,7 @@ describe('Wave 2 — Auth, Dashboard Data Viz, URL State & Progressbar Contracts
       );
     }
 
-    assert.match(ring, /'#0F766E'/);
-    assert.doesNotMatch(ring, /'#0D9488'/);
     assert.match(competencies, /role="progressbar"/);
-  });
-
-  it('WeeklySpeakingChart includes .sr-only 7-day summary list and 0m zero-day marker', () => {
-    const weekly = readRepoFile(
-      'src/components/features/dashboard/WeeklySpeakingChart.tsx'
-    );
-
-    assert.match(weekly, /<ul className="sr-only">/);
-    assert.match(weekly, />\s*0m\s*<\/text>/);
-    assert.match(weekly, />\s*min\s*<\/text>/);
   });
 
   it('LearningPathClient syncs viewMode (?view=structured) and uses h2 unit headings without opacity: 0.74', () => {

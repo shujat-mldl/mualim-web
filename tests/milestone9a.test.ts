@@ -226,12 +226,12 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     );
   });
 
-  it('unlocks all 20 units strictly by orderIndex in deriveUnitStatuses', () => {
+  it('activates recommended units by orderIndex while keeping all 20 units unlocked in deriveUnitStatuses', () => {
     const units = toStubCurriculumUnits();
     // Pass units in reversed order to prove sorting relies strictly on orderIndex
     const shuffledUnits = [...units].reverse();
 
-    // 1. Brand-new student: only orderIndex 1 (u1) active; orderIndex 2..20 locked
+    // 1. Brand-new student: orderIndex 1 (u1) active; orderIndex 2..20 unlocked (zero locked)
     const emptyProgress: Record<
       string,
       Pick<LessonProgressRecord, 'completedSteps'>
@@ -242,13 +242,13 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       if (unit.orderIndex > 1) {
         assert.equal(
           initialStatuses[unit.id],
-          'locked',
-          `Expected ${unit.id} (orderIndex ${unit.orderIndex}) to start locked`
+          'unlocked',
+          `Expected ${unit.id} (orderIndex ${unit.orderIndex}) to start unlocked`
         );
       }
     }
 
-    // 2. Completing u1 (orderIndex 1) unlocks u9 (orderIndex 2), NOT u2 (orderIndex 6)
+    // 2. Completing u1 (orderIndex 1) activates u9 (orderIndex 2), NOT u2 (orderIndex 6), while keeping others unlocked
     const afterU1: Record<
       string,
       Pick<LessonProgressRecord, 'completedSteps'>
@@ -257,10 +257,10 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     const statusesAfterU1 = deriveUnitStatuses(shuffledUnits, afterU1);
     assert.equal(statusesAfterU1.u1, 'completed');
     assert.equal(statusesAfterU1.u9, 'active');
-    assert.equal(statusesAfterU1.u2, 'locked');
-    assert.equal(statusesAfterU1.u10, 'locked');
+    assert.equal(statusesAfterU1.u2, 'unlocked');
+    assert.equal(statusesAfterU1.u10, 'unlocked');
 
-    // 3. Completing all Foundation units (orderIndex 1..5) unlocks u2 (orderIndex 6)
+    // 3. Completing all Foundation units (orderIndex 1..5) activates u2 (orderIndex 6)
     const afterFoundation = { ...afterU1 };
     for (const id of ['u9', 'u10', 'u11', 'u12']) {
       markUnitComplete(afterFoundation, id);
@@ -273,7 +273,7 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       assert.equal(statusesAfterFoundation[id], 'completed');
     }
     assert.equal(statusesAfterFoundation.u2, 'active');
-    assert.equal(statusesAfterFoundation.u3, 'locked');
+    assert.equal(statusesAfterFoundation.u3, 'unlocked');
 
     // 4. Completing all 20 units marks every unit completed
     const allComplete: Record<

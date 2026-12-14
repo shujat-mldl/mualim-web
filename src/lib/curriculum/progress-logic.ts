@@ -140,14 +140,13 @@ const STAGE_ORDER_RANK: Record<ProficiencyStage, number> = {
 };
 
 /**
- * Computes each unit's unlock status dynamically from per-lesson progress
- * using strict sequential progression ordered by `orderIndex` (Coursera/Udemy style),
- * optionally shifted forward by a server-verified `placedStage` floor:
- * - A brand-new student without placement starts with ONLY `orderIndex: 1` active.
- * - If a student placed into `Developing` or `Intermediate`, earlier-stage units are
- *   marked `'unlocked'` (or `'completed'` if finished) for optional review, while the
- *   first unit of the placed stage becomes `'active'` and subsequent units stay `'locked'`.
- * - Placement caps at `Intermediate` (`floorRank <= 2`) so `Advanced` is always earned.
+ * Computes each unit's status dynamically from per-lesson progress under
+ * 100% open-access education:
+ * - Zero units are ever `'locked'` — every unit across all 4 stages is immediately
+ *   accessible (`'completed'`, `'active'`, or `'unlocked'`).
+ * - An optional server-verified `placedStage` floor (`Foundation`, `Developing`,
+ *   or `Intermediate`, capped at `Intermediate`) still picks the student's
+ *   recommended `'active'` starting unit while keeping every other unit `'unlocked'`.
  */
 export function deriveUnitStatuses(
   units: readonly CurriculumUnitMetadata[],
@@ -167,23 +166,18 @@ export function deriveUnitStatuses(
     const pct = getUnitProgressPct(unit, progressByLessonId);
     const unitRank = STAGE_ORDER_RANK[unit.stage] ?? 0;
 
-    if (unitRank < floorRank) {
-      statuses[unit.id] =
-        unit.lessons.length > 0 && pct >= 100 ? 'completed' : 'unlocked';
+    if (unit.lessons.length > 0 && pct >= 100) {
+      statuses[unit.id] = 'completed';
       continue;
     }
 
-    if (!activeAssigned) {
-      if (unit.lessons.length > 0 && pct >= 100) {
-        statuses[unit.id] = 'completed';
-      } else {
-        statuses[unit.id] = 'active';
-        activeAssigned = true;
-      }
+    if (!activeAssigned && unitRank >= floorRank) {
+      statuses[unit.id] = 'active';
+      activeAssigned = true;
       continue;
     }
 
-    statuses[unit.id] = 'locked';
+    statuses[unit.id] = 'unlocked';
   }
 
   return statuses;

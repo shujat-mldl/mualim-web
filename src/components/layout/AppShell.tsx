@@ -3,7 +3,6 @@
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -18,7 +17,6 @@ import { Topbar } from '@/components/layout/Topbar';
 import {
   dispatchUrduSupportUpdate,
   subscribeFluencyXpUpdate,
-  subscribeSpeakingMinutesUpdate,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
 import { updateUrduSupportAction } from '@/lib/progress/actions';
@@ -50,11 +48,6 @@ export function AppShell({ student, children }: AppShellProps) {
     baseXp: number;
     value: number;
   } | null>(null);
-  const [speakingOverride, setSpeakingOverride] = useState<{
-    baseMin: number;
-    addedSec: number;
-    explicitMin: number | null;
-  } | null>(null);
   const [urduSupport, setUrduSupport] = useState<boolean>(student.urduSupport);
   const [urduUpdating, setUrduUpdating] = useState(false);
 
@@ -63,52 +56,10 @@ export function AppShell({ student, children }: AppShellProps) {
       ? xpOverride.value
       : student.fluencyXp;
 
-  const displayedSpeakingTodayMin =
-    speakingOverride && speakingOverride.baseMin === student.speakingTodayMin
-      ? speakingOverride.explicitMin !== null
-        ? speakingOverride.explicitMin
-        : student.speakingTodayMin + Math.floor(speakingOverride.addedSec / 60)
-      : student.speakingTodayMin;
-
-  const liveStudent = useMemo(
-    () =>
-      displayedSpeakingTodayMin === student.speakingTodayMin
-        ? student
-        : { ...student, speakingTodayMin: displayedSpeakingTodayMin },
-    [displayedSpeakingTodayMin, student]
-  );
-
   // Silence any playing Orpheus/browser speech immediately on route navigation
   useEffect(() => {
     stopSpeechPlayback();
   }, [pathname]);
-
-  // Live Topbar speaking minutes updates from verified speech across routes
-  useEffect(() => {
-    return subscribeSpeakingMinutesUpdate((detail) => {
-      setSpeakingOverride((prev) => {
-        const prevAdded =
-          prev && prev.baseMin === student.speakingTodayMin ? prev.addedSec : 0;
-        if (typeof detail.newTodayMin === 'number') {
-          return {
-            baseMin: student.speakingTodayMin,
-            addedSec: 0,
-            explicitMin: Math.max(0, Math.round(detail.newTodayMin)),
-          };
-        }
-        const added =
-          typeof detail.addedSeconds === 'number' && detail.addedSeconds > 0
-            ? detail.addedSeconds
-            : 0;
-        if (added <= 0) return prev;
-        return {
-          baseMin: student.speakingTodayMin,
-          addedSec: prevAdded + added,
-          explicitMin: null,
-        };
-      });
-    });
-  }, [student.speakingTodayMin]);
 
   // Live Topbar Fluency XP updates from Speaking Studio turns and Coaching Retries
   useEffect(() => {
@@ -274,7 +225,7 @@ export function AppShell({ student, children }: AppShellProps) {
         pathname={pathname}
         collapsed={false}
         mobileOpen={drawerOpen}
-        student={liveStudent}
+        student={student}
         onNavigate={handleCloseDrawer}
         onClose={handleScrimCloseDrawer}
       />
@@ -285,7 +236,7 @@ export function AppShell({ student, children }: AppShellProps) {
           drawerOpen={drawerOpen}
           sidebarToggleRef={sidebarToggleRef}
           onToggleSidebar={handleToggleSidebar}
-          student={liveStudent}
+          student={student}
           fluencyXp={displayedFluencyXp}
           urduSupport={urduSupport}
           urduUpdating={urduUpdating}

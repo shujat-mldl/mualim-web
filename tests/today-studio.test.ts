@@ -18,12 +18,14 @@ describe('Guided Today Learning Studio & Unified Daylight Navigation Contracts',
     assert.doesNotMatch(page, /Constellation/i);
   });
 
-  it('TodayStudioClient.tsx delivers Guided Mission Hero, Speaking Goal, 20-unit selector, 5-lesson spine, Vocab audio, Skill Gym, and zero Cobalt or forbidden terms', () => {
+  it('TodayStudioClient.tsx delivers Guided Mission Hero, Illustrated 2-Up Classmate Partner Arena, 20-unit selector, 5-lesson spine, Vocab audio, Skill Gym, and zero Speaking Goal, Streak, Cobalt, or forbidden terms', () => {
     const studio = readRepoFile(
       'src/components/features/today/TodayStudioClient.tsx'
     );
+    const mascot = readRepoFile('src/components/ui/SpeakUpCoachAvatar.tsx');
 
-    assert.match(studio, /Today’s Speaking Goal/);
+    assert.match(studio, /2-Up Classmate Partner/);
+    assert.match(studio, /\/illustrations\/partner-duo\.webp/);
     assert.match(studio, /SpeakUpCoachAvatar/);
     assert.match(studio, /PlacementInviteBanner/);
     assert.match(studio, /aria-label="Select study unit"/);
@@ -35,6 +37,12 @@ describe('Guided Today Learning Studio & Unified Daylight Navigation Contracts',
     assert.match(studio, /subscribeUrduSupportUpdate/);
     assert.match(studio, /subscribeFluencyXpUpdate/);
     assert.match(studio, /subscribeTtsPlayback/);
+    assert.doesNotMatch(studio, /Today[’']s Speaking Goal/);
+    assert.doesNotMatch(studio, /Day Streak/);
+
+    assert.match(mascot, /\/illustrations\/coach-mascot\.webp/);
+    assert.match(mascot, /\/illustrations\/coach-gym\.webp/);
+    assert.match(mascot, /\/illustrations\/coach-celebrating\.webp/);
 
     const cobaltPattern = /#1D4ED8|--cobalt-|\bcobalt\b/i;
     assert.doesNotMatch(
@@ -71,6 +79,8 @@ describe('Guided Today Learning Studio & Unified Daylight Navigation Contracts',
     assert.match(topbar, /surface="light"/);
     assert.match(topbar, /hud-back-today-pill/);
     assert.doesNotMatch(topbar, /topbar-floating/);
+    assert.doesNotMatch(topbar, /speaking-pill-top/);
+    assert.doesNotMatch(topbar, /hud-avatar-chip/);
   });
 
   it('enforces zero mind-map jargon across all updated student UI files', () => {

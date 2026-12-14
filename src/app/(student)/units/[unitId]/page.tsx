@@ -46,7 +46,7 @@ export default async function UnitOverviewPage({
       orderIndex: item.orderIndex,
       title: item.title,
       stage: item.stage,
-      status: unitStatuses[item.id] ?? 'locked',
+      status: unitStatuses[item.id] ?? 'unlocked',
     }));
 
   const unitProgressPct = getUnitProgressPct(unit, progressByLessonId);

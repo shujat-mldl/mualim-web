@@ -13,8 +13,8 @@ import {
   buildDynamicStages,
   buildRetriesSummary,
   computeCompetencies,
-  computePktWeeklySpeaking,
   pickRecommendedLesson,
+  secondsToDisplayMinutes,
   type UnretriedCoachingCardSummary,
 } from '@/lib/dashboard/metrics';
 import { getDevPreviewPlacementState } from '@/lib/placement/evaluator';
@@ -44,7 +44,6 @@ import {
   type TodayVocabSnap,
   type UnitUnlockStatus,
   type VocabProgressItem,
-  type WeeklySpeakingPoint,
 } from '@/types/domain';
 
 function isMissingColumnError(
@@ -108,10 +107,7 @@ function buildDevPreviewProfile(
     placementCompleted,
     fluencyXp,
     streakDays: 0,
-    dailySpeakingGoalMin: 30,
     speakingTodayMin: 0,
-    writingTodayMin: 0,
-    listeningTodayMin: 0,
     activeUnitId,
     sharedLabTimeoutSec: 600,
     urduSupport: true,
@@ -125,7 +121,6 @@ interface AggregatedStudentContext {
   progressByLessonId: Record<string, LessonProgressRecord>;
   unitStatuses: Record<string, UnitUnlockStatus>;
   vocabProgress: VocabProgressItem[];
-  weeklySpeaking: WeeklySpeakingPoint[];
   competencies: CompetencyMetric[];
   pendingRetriesCount: number;
   retriesSummary: string;
@@ -165,7 +160,6 @@ const loadAggregatedStudentContext = cache(
         devPlacement.completed,
         devPlacement.xpBonusAwarded
       );
-      const weekly = computePktWeeklySpeaking([]);
       const competencies = computeCompetencies({
         units,
         unitStatuses,
@@ -189,7 +183,6 @@ const loadAggregatedStudentContext = cache(
         progressByLessonId,
         unitStatuses,
         vocabProgress,
-        weeklySpeaking: weekly.weeklySpeaking,
         competencies,
         pendingRetriesCount: retries.pendingRetriesCount,
         retriesSummary: retries.retriesSummary,
@@ -316,27 +309,19 @@ const loadAggregatedStudentContext = cache(
       ? (rawSchool[0] ?? null)
       : rawSchool;
     const now = new Date();
-    const weeklyMetrics = computePktWeeklySpeaking(
-      sessions.map((s) => ({
-        startedAt: s.started_at,
-        activeSpeakingSec: s.active_speaking_sec ?? 0,
-      })),
-      now
-    );
+    const todayDatePkt = getTodayDatePkt(now);
+    const todaySpeakingSec = sessions.reduce((sum, s) => {
+      const started = new Date(s.started_at);
+      if (Number.isNaN(started.getTime())) return sum;
+      if (getTodayDatePkt(started) !== todayDatePkt) return sum;
+      return sum + Math.max(0, s.active_speaking_sec ?? 0);
+    }, 0);
+    const speakingTodayMin = secondsToDisplayMinutes(todaySpeakingSec);
 
     const writingSubs = writingSubsRes.data ?? [];
-    let writingTodayCount = 0;
     let evaluatedWritingCount = 0;
 
     for (const sub of writingSubs) {
-      const updated = new Date(sub.updated_at);
-      if (
-        !Number.isNaN(updated.getTime()) &&
-        getTodayDatePkt(updated) === weeklyMetrics.todayDatePkt
-      ) {
-        writingTodayCount += 1;
-      }
-
       const fb = sub.feedback_json;
       if (
         fb &&
@@ -347,11 +332,6 @@ const loadAggregatedStudentContext = cache(
         evaluatedWritingCount += 1;
       }
     }
-
-    const speakingTodayMin = weeklyMetrics.todaySpeakingMin;
-    const writingTodayMin = Math.min(25, writingTodayCount * 5);
-    const listeningTodayMin =
-      speakingTodayMin > 0 ? Math.max(1, Math.round(speakingTodayMin * 0.2)) : 0;
 
     const completedSpeakingScores = completedSessions
       .map((s) => s.overall_score)
@@ -415,10 +395,7 @@ const loadAggregatedStudentContext = cache(
       placementCompleted,
       fluencyXp: profile.fluency_xp,
       streakDays: profile.streak_days,
-      dailySpeakingGoalMin: profile.daily_speaking_goal_min,
       speakingTodayMin,
-      writingTodayMin,
-      listeningTodayMin,
       activeUnitId,
       sharedLabTimeoutSec: school?.shared_lab_timeout_sec ?? 600,
       urduSupport: profile.urdu_support,
@@ -437,7 +414,6 @@ const loadAggregatedStudentContext = cache(
       progressByLessonId,
       unitStatuses,
       vocabProgress,
-      weeklySpeaking: weeklyMetrics.weeklySpeaking,
       competencies,
       pendingRetriesCount: retries.pendingRetriesCount,
       retriesSummary: retries.retriesSummary,
@@ -472,7 +448,6 @@ export async function loadDashboardViewModel(): Promise<DashboardViewModel> {
     latestFeedbackSessionId: ctx.latestFeedbackSessionId,
     warmUpTopics: DEFAULT_WARM_UP_TOPICS,
     competencies: ctx.competencies,
-    weeklySpeaking: ctx.weeklySpeaking,
     showPlacementInvite: ctx.showPlacementInvite,
   };
 }
@@ -554,7 +529,7 @@ export async function loadTodayStudioViewModel(
         summary: unit.summary,
         focusSkills: unit.focusSkills,
         speakingTargetMin: unit.speakingTargetMin,
-        status: ctx.unitStatuses[unit.id] ?? 'locked',
+        status: ctx.unitStatuses[unit.id] ?? 'unlocked',
         progressPct: getUnitProgressPct(unit, ctx.progressByLessonId),
         lessonsCompleted,
         totalLessons: lessons.length,
@@ -591,7 +566,6 @@ export async function loadTodayStudioViewModel(
     latestFeedbackSessionId: ctx.latestFeedbackSessionId,
     warmUpTopics: DEFAULT_WARM_UP_TOPICS,
     competencies: ctx.competencies,
-    weeklySpeaking: ctx.weeklySpeaking,
     showPlacementInvite: ctx.showPlacementInvite,
     selectedUnitId,
     unitSnapshots,
@@ -608,7 +582,7 @@ export async function loadProgressViewModel(): Promise<ProgressViewModel> {
     stage: unit.stage,
     title: unit.title,
     progressPct: getUnitProgressPct(unit, ctx.progressByLessonId),
-    status: ctx.unitStatuses[unit.id] ?? 'locked',
+    status: ctx.unitStatuses[unit.id] ?? 'unlocked',
   }));
 
   const completedUnitsCount = unitSummaries.filter(
@@ -618,29 +592,17 @@ export async function loadProgressViewModel(): Promise<ProgressViewModel> {
     .filter((u) => u.stage === 'Foundation' || u.stage === 'Developing')
     .every((u) => u.progressPct >= 100);
 
-  const unlockedUnits = ctx.units.filter(
-    (u) => ctx.unitStatuses[u.id] !== 'locked'
-  );
-  const unlockedUnitIds = new Set(unlockedUnits.map((u) => u.id));
-  const totalUnlockedVocabCount = unlockedUnits.reduce(
+  const totalUnlockedVocabCount = ctx.units.reduce(
     (sum, u) => sum + u.vocab.length,
     0
   );
   const masteredVocabKeys = new Set<string>();
   for (const item of ctx.vocabProgress) {
-    if (
-      unlockedUnitIds.has(item.unitId) &&
-      (item.practiced || item.pronunciationVerified)
-    ) {
+    if (item.practiced || item.pronunciationVerified) {
       masteredVocabKeys.add(`${item.unitId}::${item.word.toLowerCase()}`);
     }
   }
   const practicedVocabCount = masteredVocabKeys.size;
-
-  const weeklySpeakingTotalMin = ctx.weeklySpeaking.reduce(
-    (sum, item) => sum + item.minutes,
-    0
-  );
 
   return {
     student: ctx.student,
@@ -648,14 +610,12 @@ export async function loadProgressViewModel(): Promise<ProgressViewModel> {
       ctx.units,
       ctx.progressByLessonId
     ),
-    weeklySpeakingTotalMin,
     completedUnitsCount,
     totalUnitsCount: ctx.units.length,
     checkpoint1Passed,
     practicedVocabCount,
     totalUnlockedVocabCount,
     competencies: ctx.competencies,
-    weeklySpeaking: ctx.weeklySpeaking,
     unitSummaries,
   };
 }

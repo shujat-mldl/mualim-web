@@ -119,7 +119,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     expect(registerStatus).toBe(201);
 
     await expect(
-      page.getByRole('heading', { name: 'Today’s Speaking Goal' })
+      page.getByRole('heading', { name: '2-Up Classmate Partner' })
     ).toBeVisible();
     await expect(page.getByText(/Foundation/i).first()).toBeVisible();
     await expect(page.getByLabel('Select study unit')).toBeVisible();
@@ -761,7 +761,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       activeNode.getByRole('link', { name: 'Continue Unit →' })
     ).toHaveAttribute('href', '/units/u4');
 
-    // Foundation (u1) and Developing (u2) units are open (unlocked/completed) and NOT locked
+    // Foundation (u1), Developing (u2), AND Advanced units are all open-access (zero locked units)
     await expect(
       page.locator('.roadmap-node:not(.locked) a[href="/units/u1"]')
     ).toBeVisible();
@@ -769,9 +769,11 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.locator('.roadmap-node:not(.locked) a[href="/units/u2"]')
     ).toBeVisible();
 
-    // Advanced units remain earned (locked) after placement
     const lockedNodes = page.locator('.roadmap-node.locked');
-    await expect(lockedNodes.last()).toContainText('Advanced');
+    await expect(lockedNodes).toHaveCount(0);
+    await expect(
+      page.locator('.roadmap-node:not(.locked)', { hasText: 'Advanced' }).first()
+    ).toBeVisible();
 
     // 5. Returning to /dashboard hides the placement invite banner (persisted dev_preview state)
     await page.goto('/dashboard');
