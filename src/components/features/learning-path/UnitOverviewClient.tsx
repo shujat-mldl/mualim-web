@@ -15,7 +15,6 @@ import {
   Dumbbell,
   Layers,
   Loader2,
-  Lock,
   Mic,
   Play,
   Search,
@@ -230,41 +229,7 @@ export function UnitOverviewClient({
             const isCurrent = item.id === unit.id;
             const isCompleted = item.status === 'completed';
             const isActivePathUnit = item.status === 'active';
-            const isLocked = item.status === 'locked';
             const pillTitle = `Unit ${item.orderIndex}: ${item.title} (${item.stage})`;
-
-            if (isLocked && !isCurrent) {
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  title={`${pillTitle} — Locked`}
-                  onClick={() =>
-                    showToast(
-                      `Complete Unit ${Math.max(1, item.orderIndex - 1)} to unlock Unit ${item.orderIndex}: ${item.title}`,
-                      'warn'
-                    )
-                  }
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    minHeight: '36px',
-                    padding: '4px 10px',
-                    borderRadius: '999px',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    background: 'var(--surface-muted)',
-                    border: '1px dashed var(--border)',
-                    color: 'var(--ink-500)',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <Lock size={11} aria-hidden="true" />
-                  <span>Unit {item.orderIndex}</span>
-                </button>
-              );
-            }
 
             return (
               <Link
@@ -276,11 +241,11 @@ export function UnitOverviewClient({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '5px',
-                  minHeight: '36px',
-                  padding: '4px 10px',
+                  minHeight: '38px',
+                  padding: '5px 12px',
                   borderRadius: '999px',
-                  fontSize: '12px',
-                  fontWeight: isCurrent || isActivePathUnit ? 700 : 600,
+                  fontSize: '13px',
+                  fontWeight: isCurrent || isActivePathUnit ? 800 : 700,
                   textDecoration: 'none',
                   transition: 'all 0.15s ease',
                   background: isCurrent
@@ -288,11 +253,11 @@ export function UnitOverviewClient({
                     : isCompleted
                       ? 'var(--emerald-50)'
                       : 'var(--teal-50)',
-                  border: `1px solid ${
+                  border: `2px solid ${
                     isCurrent
-                      ? 'var(--teal-600)'
+                      ? 'var(--teal-700)'
                       : isCompleted
-                        ? 'var(--emerald-100)'
+                        ? 'var(--emerald-600)'
                         : 'var(--teal-100)'
                   }`,
                   color: isCurrent
@@ -302,7 +267,7 @@ export function UnitOverviewClient({
                       : 'var(--teal-700)',
                 }}
               >
-                {isCompleted ? <Check size={12} aria-hidden="true" /> : null}
+                {isCompleted ? <Check size={13} aria-hidden="true" /> : null}
                 <span>Unit {item.orderIndex}</span>
               </Link>
             );
@@ -480,9 +445,8 @@ export function UnitOverviewClient({
           </div>
 
           {unit.lessons.length === 0 ? (
-            <p style={{ fontSize: '13.5px', color: 'var(--ink-500)' }}>
-              Lessons for this Advanced stage unit unlock after Milestone
-              Checkpoint 2.
+            <p style={{ fontSize: '14.5px', color: 'var(--ink-500)' }}>
+              Lessons for this unit are being prepared.
             </p>
           ) : (
             <div className="unit-quest-track">
@@ -703,8 +667,8 @@ export function UnitOverviewClient({
             ) : null}
 
             {unit.vocab.length === 0 ? (
-              <p style={{ fontSize: '13px', color: 'var(--ink-500)' }}>
-                Vocabulary cards will appear once this unit unlocks.
+              <p style={{ fontSize: '14px', color: 'var(--ink-500)' }}>
+                Vocabulary cards for this unit will appear here.
               </p>
             ) : (
               <div className="unit-vocab-preview-grid">

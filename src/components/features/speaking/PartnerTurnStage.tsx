@@ -17,6 +17,7 @@ import {
   RotateCcw,
   Sparkles,
   Square,
+  Trophy,
   Users,
   Volume2,
   X,
@@ -453,29 +454,88 @@ export function PartnerTurnStage({
       className="partner-stage-shell"
       aria-label="2-Up Shared-PC Classmate Partner Lab"
     >
-      {/* Top Partner Mission Header */}
-      <div className="partner-stage-header">
-        <div className="partner-stage-title-block">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span className="badge badge-teal">
+      {/* Illustrated 2-Player Co-Op Game Arena Banner */}
+      <div className="partner-arena-banner">
+        <div className="partner-arena-banner-left">
+          <div className="partner-arena-art-frame">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/illustrations/partner-duo.webp"
+              alt="Two classmates practicing spoken English together at one computer"
+              width={320}
+              height={180}
+              decoding="async"
+              className="partner-arena-art"
+            />
+            <span className="partner-arena-art-pill">
               <Users size={12} aria-hidden="true" />
-              <span>2-Up Shared-PC Partner Lab</span>
-            </span>
-            <span className="badge badge-neutral mono">
-              {completedCount} / {rounds.length} rounds verified
+              <span>2-UP CO-OP</span>
             </span>
           </div>
-          <h1 style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px' }}>
-            {topic.topicTitle}
-          </h1>
-          <p style={{ fontSize: '13.5px', color: 'var(--ink-700)', marginTop: '3px' }}>
-            {topic.taskPrompt}
-          </p>
+
+          <div className="partner-stage-title-block">
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <SpeakUpCoachAvatar
+                size={56}
+                variant={allRoundsCompleted ? 'celebrating' : 'natural'}
+                isSpeaking={starterPlaying}
+                isRecording={isRecording}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <span className="badge badge-amber mono">
+                    CO-OP ROUND {currentRound.roundNumber} OF {rounds.length}
+                  </span>
+                  <span className="badge badge-teal">
+                    <Users size={12} aria-hidden="true" />
+                    <span>2-Up Classmate Partner</span>
+                  </span>
+                  <span className="badge badge-emerald mono">
+                    {completedCount} / {rounds.length} verified
+                  </span>
+                </div>
+                <h1
+                  style={{
+                    fontSize: '24px',
+                    fontWeight: 800,
+                    color: '#FFFFFF',
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {topic.topicTitle}
+                </h1>
+              </div>
+            </div>
+            <p
+              style={{
+                fontSize: '15.5px',
+                color: '#ECFDF5',
+                marginTop: '8px',
+                lineHeight: 1.5,
+              }}
+            >
+              {topic.taskPrompt}
+            </p>
+          </div>
         </div>
 
         <div className="partner-name-pills">
           <label className="partner-name-field">
-            <span className="partner-name-tag">Partner A</span>
+            <span className="partner-name-tag">Player 1</span>
             <input
               type="text"
               value={partnerAName}
@@ -490,7 +550,7 @@ export function PartnerTurnStage({
             />
           </label>
           <label className="partner-name-field">
-            <span className="partner-name-tag">Partner B</span>
+            <span className="partner-name-tag">Player 2</span>
             <input
               type="text"
               value={partnerBName}
@@ -506,6 +566,40 @@ export function PartnerTurnStage({
           </label>
         </div>
       </div>
+
+      {/* Celebratory 4/4 Round Co-Op Trophy Banner */}
+      {allRoundsCompleted ? (
+        <div className="partner-trophy-banner" role="status" aria-live="polite">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span className="partner-trophy-crest" aria-hidden="true">
+              <Trophy size={22} />
+            </span>
+            <div>
+              <div
+                style={{
+                  fontSize: '17px',
+                  fontWeight: 800,
+                  color: '#04483C',
+                }}
+              >
+                4/4 Co-Op Trophy Unlocked — Great Teamwork!
+              </div>
+              <div style={{ fontSize: '14.5px', color: '#1E293B' }}>
+                Both classmates completed every speaking round. Continue into
+                1-on-1 AI Coach for your individual rubric!
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={onSwitchToAiCoach}
+          >
+            <span>Continue with 1-on-1 AI Coach</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
 
       {/* 4-Round Baton Progress Strip */}
       <div
@@ -600,7 +694,10 @@ export function PartnerTurnStage({
                   <span className="badge badge-teal">
                     {currentRound.roleBadge}
                   </span>
-                  <p className="partner-prompt-text">
+                  <p
+                    className="partner-prompt-text"
+                    style={{ fontSize: '17.5px', fontWeight: 700, lineHeight: 1.5 }}
+                  >
                     {currentRound.instruction}
                   </p>
                   <div className="partner-starter-box">
@@ -611,30 +708,30 @@ export function PartnerTurnStage({
                         className={`btn btn-sm ${
                           starterPlaying ? 'btn-outline-teal' : 'btn-secondary'
                         }`}
-                        style={{ padding: '3px 9px', minHeight: '30px' }}
+                        style={{ padding: '5px 12px', minHeight: '38px' }}
                         disabled={isRecording}
                         onClick={() =>
                           handleHearStarterExample(currentRound.starterExample)
                         }
                       >
                         {starterPlaying ? (
-                          <Square size={12} aria-hidden="true" />
+                          <Square size={13} aria-hidden="true" />
                         ) : (
-                          <Volume2 size={13} aria-hidden="true" />
+                          <Volume2 size={14} aria-hidden="true" />
                         )}
                         <span>
                           {starterPlaying ? 'Stop' : 'Hear Starter Example'}
                         </span>
                       </button>
                     </div>
-                    <p style={{ fontSize: '13.5px', color: 'var(--ink-900)', marginTop: '4px' }}>
+                    <p style={{ fontSize: '15.5px', color: 'var(--ink-900)', marginTop: '6px', fontWeight: 600 }}>
                       &ldquo;{currentRound.starterExample}&rdquo;
                     </p>
                   </div>
                 </div>
               ) : (
                 <div className="partner-waiting-box">
-                  <p style={{ fontSize: '13.5px', color: 'var(--ink-700)' }}>
+                  <p style={{ fontSize: '15.5px', color: 'var(--ink-700)', lineHeight: 1.55 }}>
                     Listen closely to{' '}
                     <strong>{activeSpeakerName}</strong>! Notice one key idea so
                     you can build on it when the mic passes to you.
@@ -745,6 +842,7 @@ export function PartnerTurnStage({
                           background: 'var(--cobalt-600)',
                           color: '#FFFFFF',
                           flex: '1 1 170px',
+                          minHeight: '46px',
                         }}
                         onClick={() => void handleFinishTurnRecording()}
                       >
@@ -765,7 +863,7 @@ export function PartnerTurnStage({
                       <button
                         type="button"
                         className="btn btn-primary"
-                        style={{ flex: '1 1 170px' }}
+                        style={{ flex: '1 1 170px', minHeight: '46px' }}
                         disabled={isTranscribing}
                         onClick={() => void handleStartTurnRecording()}
                       >
@@ -793,6 +891,7 @@ export function PartnerTurnStage({
                       <button
                         type="button"
                         className="btn btn-secondary"
+                        style={{ minHeight: '46px' }}
                         disabled={isTranscribing}
                         onClick={handlePassBaton}
                       >

@@ -41,7 +41,18 @@ import {
   saveWritingDraftAction,
   submitExtraGrammarAction,
 } from '@/lib/progress/actions';
-import type { CurriculumUnit, ExtraWritingRecord } from '@/types/domain';
+import type {
+  CurriculumUnit,
+  ExtraWritingRecord,
+  ProficiencyStage,
+} from '@/types/domain';
+
+const CANONICAL_STAGES: ProficiencyStage[] = [
+  'Foundation',
+  'Developing',
+  'Intermediate',
+  'Advanced',
+];
 
 interface WritingGrammarLabClientProps {
   unlockedUnits: CurriculumUnit[];
@@ -887,23 +898,32 @@ export function WritingGrammarLabClient({
           </div>
 
           <div className="skill-gym-controls">
-            <div>
+            <div className="game-unit-select-wrap">
               <label htmlFor="skillGymUnitSelect" className="sr-only">
                 Select Skill Gym unit
               </label>
               <select
                 id="skillGymUnitSelect"
-                className="form-select"
+                className="form-select game-unit-select"
                 aria-label="Select Skill Gym unit"
                 value={uid}
                 onChange={(event) => handleSelectUnit(event.target.value)}
-                style={{ minWidth: '220px' }}
               >
-                {unlockedUnits.map((unit) => (
-                  <option key={unit.id} value={unit.id}>
-                    Unit {unit.orderIndex}: {unit.title}
-                  </option>
-                ))}
+                {CANONICAL_STAGES.map((stage) => {
+                  const stageItems = [...unlockedUnits]
+                    .filter((unit) => unit.stage === stage)
+                    .sort((a, b) => a.orderIndex - b.orderIndex);
+                  if (stageItems.length === 0) return null;
+                  return (
+                    <optgroup key={stage} label={`${stage} Stage`}>
+                      {stageItems.map((unit) => (
+                        <option key={unit.id} value={unit.id}>
+                          Unit {unit.orderIndex}: {unit.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                  );
+                })}
               </select>
             </div>
 

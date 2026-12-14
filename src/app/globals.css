@@ -6547,6 +6547,239 @@ button {
   border-color: var(--teal-600);
 }
 
+/* ==========================================================================
+   GAME OVERHAUL STAGE 2 — STAGE-GROUPED UNIT DROPDOWNS, 2-UP CO-OP ARENA,
+   AND TACTILE GAME-CARD KEYCAP POLISH
+   ========================================================================== */
+.game-unit-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.game-unit-select {
+  min-height: 50px;
+  min-width: 360px;
+  max-width: 480px;
+  padding: 10px 38px 10px 14px;
+  border-radius: 14px;
+  border: 2.5px solid #0F766E;
+  background-color: #FFFFFF;
+  color: #09111E;
+  font-size: 15.5px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.game-unit-select:hover {
+  border-color: #04483C;
+  box-shadow: 0 3px 0 rgba(4, 72, 60, 0.28);
+}
+
+/* Illustrated 2-Player Co-Op Game Arena Banner */
+.partner-arena-banner {
+  border-radius: 22px;
+  padding: 20px 22px;
+  background:
+    radial-gradient(circle at 84% 18%, rgba(251, 191, 36, 0.22) 0%, transparent 45%),
+    linear-gradient(135deg, #04483C 0%, #095D52 55%, #0F766E 100%);
+  border: 2px solid #10B981;
+  box-shadow: 0 6px 0 #033027, 0 14px 28px rgba(4, 72, 60, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.partner-arena-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1 1 500px;
+  min-width: 0;
+}
+
+.partner-arena-art-frame {
+  position: relative;
+  width: 210px;
+  height: 126px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid #FBBF24;
+  box-shadow: 0 4px 0 rgba(9, 17, 30, 0.35);
+  flex-shrink: 0;
+  background: #033027;
+}
+
+.partner-arena-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.partner-arena-art-pill {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(9, 17, 30, 0.88);
+  border: 1px solid #FBBF24;
+  color: #FEF3C7;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.partner-arena-banner .partner-name-field {
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #A7F3D0;
+  border-radius: 14px;
+  padding: 6px 10px;
+}
+
+.partner-arena-banner .partner-name-tag {
+  color: #04483C;
+  font-weight: 800;
+}
+
+.partner-arena-banner .partner-name-input {
+  color: #09111E;
+  font-weight: 800;
+  font-size: 14.5px;
+}
+
+.partner-trophy-banner {
+  border-radius: 18px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #FEF3C7 0%, #ECFDF5 100%);
+  border: 2.5px solid #F59E0B;
+  box-shadow: 0 4px 0 rgba(217, 119, 6, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.partner-trophy-crest {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+  color: #09111E;
+  border: 2px solid #92400E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 0 #92400E;
+}
+
+.partner-baton-card {
+  border: 2px solid #CBD5E1;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+}
+
+.partner-baton-card.has-baton {
+  border-color: #0F766E;
+  box-shadow: 0 5px 0 rgba(15, 118, 110, 0.22);
+}
+
+/* Tactile 3D Game Polish across World Map, Flashcards & Skill Gym */
+.roadmap-node.quest-unit-node {
+  border: 2px solid #CBD5E1;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.08);
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.roadmap-node.quest-unit-node:hover {
+  border-color: #0F766E;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(15, 118, 110, 0.18);
+}
+
+.roadmap-node.quest-unit-node.active {
+  border-color: #0F766E;
+  box-shadow: 0 5px 0 rgba(15, 118, 110, 0.24);
+}
+
+.roadmap-node.quest-unit-node.completed {
+  border-color: #149868;
+  box-shadow: 0 4px 0 rgba(20, 152, 104, 0.22);
+}
+
+.vocab-flashcard {
+  border: 2.5px solid #CBD5E1;
+  border-radius: 22px;
+  box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08), 0 14px 30px rgba(15, 23, 42, 0.06);
+}
+
+.gym-puzzle-sentence {
+  font-size: 18px;
+  font-weight: 800;
+  color: #09111E;
+}
+
+.puzzle-opt-btn,
+.gym-tile-option {
+  border: 2px solid #94A3B8;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #09111E;
+  box-shadow: 0 3px 0 #CBD5E1;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.puzzle-opt-btn:hover:not(:disabled),
+.gym-tile-option:hover:not(:disabled) {
+  border-color: #0F766E;
+  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.24);
+}
+
+.puzzle-opt-btn:active:not(:disabled),
+.gym-tile-option:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+@media (max-width: 720px) {
+  .game-unit-select-wrap {
+    width: 100%;
+  }
+  .game-unit-select {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .partner-arena-banner-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .partner-arena-art-frame {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-node.quest-unit-node:hover,
+  .puzzle-opt-btn:active:not(:disabled),
+  .gym-tile-option:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
 /* F14: Clean A4 Daylight Print Architecture */
 @media print {
   @page {
@@ -6584,6 +6817,7 @@ button {
   }
 
   .today-mission-hero,
+  .partner-arena-banner,
   .vocab-studio-hero,
   .skill-gym-hero,
   .world-map-hero,
@@ -6597,6 +6831,7 @@ button {
 
   :is(
       .today-mission-hero,
+      .partner-arena-banner,
       .vocab-studio-hero,
       .skill-gym-hero,
       .world-map-hero,

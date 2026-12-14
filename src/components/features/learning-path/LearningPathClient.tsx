@@ -3,8 +3,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Award, Compass, Lock, Map, ListTree } from 'lucide-react';
-import { Modal } from '@/components/ui/Modal';
+import { Award, Compass, ListTree, Map, Trophy } from 'lucide-react';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import {
   getLessonStatus,
@@ -75,7 +74,6 @@ export function LearningPathClient({
   const [stageFilter, setStageFilter] =
     useState<StageFilter>(initialStageFilter);
   const [viewMode, setViewMode] = useState<ViewMode>(initialViewMode);
-  const [lockedUnitTitle, setLockedUnitTitle] = useState<string | null>(null);
 
   // Sync stage filter & display mode on Browser Back/Forward navigation
   useEffect(() => {
@@ -218,13 +216,14 @@ export function LearningPathClient({
               </h1>
               <p
                 style={{
-                  fontSize: '13.5px',
-                  color: '#CBD5E1',
-                  marginTop: '4px',
+                  fontSize: '15.5px',
+                  color: '#ECFDF5',
+                  marginTop: '5px',
                 }}
               >
-                One continuous English progression from Foundation to Advanced —
-                jump into any unlocked unit or focus it in Today&apos;s Studio.
+                All 20 units across Foundation, Developing, Intermediate, and
+                Advanced are open — play any unit quest or focus it in
+                Today&apos;s Studio.
               </p>
             </div>
           </div>
@@ -351,8 +350,9 @@ export function LearningPathClient({
                   {/* 2-Column Winding Quest Grid */}
                   <div className="quest-winding-grid">
                     {group.units.map((unit) => {
-                      const status = unitStatuses[unit.id] ?? 'unlocked';
-                      const isLocked = status === 'locked';
+                      const rawStatus = unitStatuses[unit.id] ?? 'unlocked';
+                      const status =
+                        rawStatus === 'locked' ? 'unlocked' : rawStatus;
                       const isActive = status === 'active';
                       const isDone = status === 'completed';
                       const progressPct = getUnitProgressPct(
@@ -370,8 +370,8 @@ export function LearningPathClient({
                           <div className="quest-node-top">
                             {/* Circular SVG Unit Mastery Ring */}
                             <svg
-                              width="46"
-                              height="46"
+                              width="50"
+                              height="50"
                               viewBox="0 0 46 46"
                               aria-hidden="true"
                               style={{ flexShrink: 0 }}
@@ -381,31 +381,29 @@ export function LearningPathClient({
                                 cy="23"
                                 r={miniRingR}
                                 fill="none"
-                                stroke={isLocked ? '#CBD5E1' : '#E2E8F0'}
+                                stroke="#E2E8F0"
                                 strokeWidth="4.5"
                               />
-                              {!isLocked ? (
-                                <circle
-                                  cx="23"
-                                  cy="23"
-                                  r={miniRingR}
-                                  fill="none"
-                                  stroke={isDone ? '#149868' : '#0F766E'}
-                                  strokeWidth="4.5"
-                                  strokeLinecap="round"
-                                  strokeDasharray={miniRingCirc.toFixed(1)}
-                                  strokeDashoffset={ringOffset.toFixed(1)}
-                                  transform="rotate(-90 23 23)"
-                                />
-                              ) : null}
+                              <circle
+                                cx="23"
+                                cy="23"
+                                r={miniRingR}
+                                fill="none"
+                                stroke={isDone ? '#149868' : '#0F766E'}
+                                strokeWidth="4.5"
+                                strokeLinecap="round"
+                                strokeDasharray={miniRingCirc.toFixed(1)}
+                                strokeDashoffset={ringOffset.toFixed(1)}
+                                transform="rotate(-90 23 23)"
+                              />
                               <text
                                 x="23"
                                 y="27"
                                 textAnchor="middle"
                                 fontFamily="var(--font-ibm-plex-mono), monospace"
-                                fontSize="11"
-                                fontWeight="700"
-                                fill={isLocked ? '#475569' : '#0F172A'}
+                                fontSize="11.5"
+                                fontWeight="800"
+                                fill="#09111E"
                               >
                                 {isDone ? '✓' : `U${unit.orderIndex}`}
                               </text>
@@ -430,25 +428,24 @@ export function LearningPathClient({
                                       ? 'badge-amber'
                                       : isDone
                                         ? 'badge-emerald'
-                                        : 'badge-neutral'
+                                        : 'badge-teal'
                                   }`}
                                 >
                                   {isDone
-                                    ? 'Completed'
+                                    ? 'Completed ★'
                                     : isActive
                                       ? 'Current Quest'
-                                      : isLocked
-                                        ? 'Locked'
-                                        : 'Open'}
+                                      : 'Open Quest'}
                                 </span>
                               </div>
 
                               <h2
                                 style={{
-                                  fontSize: '16px',
+                                  fontSize: '19px',
                                   fontWeight: 800,
                                   color: 'var(--ink-900)',
                                   marginTop: '6px',
+                                  lineHeight: 1.25,
                                 }}
                               >
                                 {unit.title}
@@ -458,10 +455,10 @@ export function LearningPathClient({
 
                           <p
                             style={{
-                              fontSize: '13px',
-                              color: 'var(--ink-600)',
+                              fontSize: '15px',
+                              color: '#1E293B',
                               margin: 0,
-                              lineHeight: 1.48,
+                              lineHeight: 1.52,
                             }}
                           >
                             {unit.summary}
@@ -469,9 +466,9 @@ export function LearningPathClient({
 
                           <div
                             style={{
-                              fontSize: '12px',
-                              color: 'var(--ink-500)',
-                              fontWeight: 500,
+                              fontSize: '13.5px',
+                              color: '#334155',
+                              fontWeight: 600,
                             }}
                           >
                             {unit.focusSkills} · {unit.speakingTargetMin} min
@@ -487,15 +484,14 @@ export function LearningPathClient({
                               const completedSteps =
                                 progressByLessonId[lesson.id]?.completedSteps ??
                                 [];
-                              const lessonStatus = isLocked
-                                ? 'upcoming'
-                                : getLessonStatus(lesson, completedSteps);
+                              const lessonStatus = getLessonStatus(
+                                lesson,
+                                completedSteps
+                              );
                               return (
                                 <span
                                   key={lesson.id}
-                                  className={`quest-lesson-orb ${lessonStatus} ${
-                                    isLocked ? 'locked' : ''
-                                  }`}
+                                  className={`quest-lesson-orb ${lessonStatus}`}
                                   title={`Lesson ${idx + 1}: ${lesson.title}`}
                                 >
                                   {lessonStatus === 'completed'
@@ -506,85 +502,57 @@ export function LearningPathClient({
                             })}
                           </div>
 
-                          {isLocked ? (
+                          <div
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '10px',
+                            }}
+                          >
                             <div
-                              style={{
-                                fontSize: '12px',
-                                color: '#475569',
-                                background: '#F8FAFC',
-                                border: '1px solid #CBD5E1',
-                                borderRadius: '9px',
-                                padding: '8px 10px',
-                                fontWeight: 500,
-                              }}
-                            >
-                              Complete earlier units to unlock this{' '}
-                              {unit.stage} quest.
-                            </div>
-                          ) : (
-                            <div
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '10px',
-                              }}
+                              className="progress-track"
+                              role="progressbar"
+                              aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
+                              aria-valuemin={0}
+                              aria-valuemax={100}
+                              aria-valuenow={progressPct}
+                              style={{ flex: 1 }}
                             >
                               <div
-                                className="progress-track"
-                                role="progressbar"
-                                aria-label={`Unit ${unit.orderIndex}: ${unit.title} completion`}
-                                aria-valuemin={0}
-                                aria-valuemax={100}
-                                aria-valuenow={progressPct}
-                                style={{ flex: 1 }}
-                              >
-                                <div
-                                  className={`progress-fill ${isDone ? 'emerald' : ''}`}
-                                  style={{ width: `${progressPct}%` }}
-                                />
-                              </div>
-                              <span
-                                className="mono"
-                                style={{
-                                  fontSize: '12px',
-                                  fontWeight: 700,
-                                  color: 'var(--ink-700)',
-                                }}
-                              >
-                                {progressPct}%
-                              </span>
+                                className={`progress-fill ${isDone ? 'emerald' : ''}`}
+                                style={{ width: `${progressPct}%` }}
+                              />
                             </div>
-                          )}
+                            <span
+                              className="mono"
+                              style={{
+                                fontSize: '13px',
+                                fontWeight: 800,
+                                color: 'var(--ink-900)',
+                              }}
+                            >
+                              {progressPct}%
+                            </span>
+                          </div>
 
                           <div className="quest-node-actions">
-                            {isLocked ? (
-                              <button
-                                type="button"
-                                className="btn btn-secondary btn-sm"
-                                onClick={() => setLockedUnitTitle(unit.title)}
-                              >
-                                <Lock size={14} aria-hidden="true" />
-                                <span>Locked</span>
-                              </button>
-                            ) : (
-                              <>
-                                <Link
-                                  href={`/units/${unit.id}`}
-                                  className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-                                >
-                                  {isActive
-                                    ? 'Continue Unit →'
-                                    : 'Open Unit Quest →'}
-                                </Link>
-                                <Link
-                                  href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
-                                  className="btn btn-ghost btn-sm"
-                                  style={{ color: 'var(--teal-700)' }}
-                                >
-                                  Focus Today ↗
-                                </Link>
-                              </>
-                            )}
+                            <Link
+                              href={`/units/${unit.id}`}
+                              className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                            >
+                              {isActive
+                                ? 'Continue Unit →'
+                                : isDone
+                                  ? 'Review Unit ★'
+                                  : 'Play Unit Quest →'}
+                            </Link>
+                            <Link
+                              href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
+                              className="btn btn-ghost btn-sm"
+                              style={{ color: 'var(--teal-700)' }}
+                            >
+                              Focus Today ↗
+                            </Link>
                           </div>
                         </article>
                       );
@@ -592,7 +560,7 @@ export function LearningPathClient({
                   </div>
                 </section>
 
-                {/* Stage Checkpoint 1 after Developing Stage */}
+                {/* Stage Checkpoint 1 Mastery Trophy Milestone */}
                 {stageFilter === 'All' && group.stage === 'Developing' ? (
                   <div
                     className={`checkpoint-banner ${checkpoint1Passed ? 'passed' : ''}`}
@@ -606,42 +574,42 @@ export function LearningPathClient({
                       }}
                     >
                       <span
-                        className={`badge ${checkpoint1Passed ? 'badge-emerald' : 'badge-teal'}`}
+                        className={`badge ${checkpoint1Passed ? 'badge-emerald' : 'badge-amber'}`}
                       >
-                        <Award size={14} aria-hidden="true" />
+                        <Trophy size={14} aria-hidden="true" />
                         <span>
-                          Stage Checkpoint 1 ·{' '}
-                          {checkpoint1Passed ? 'Passed' : 'Upcoming'}
+                          Stage Checkpoint 1 Trophy ·{' '}
+                          {checkpoint1Passed ? 'Earned ★' : 'Milestone'}
                         </span>
                       </span>
                       <span
                         style={{
-                          fontSize: '13px',
+                          fontSize: '15px',
                           color: checkpoint1Passed
                             ? 'var(--emerald-700)'
-                            : 'var(--ink-700)',
-                          fontWeight: 500,
+                            : 'var(--ink-900)',
+                          fontWeight: 600,
                         }}
                       >
                         {checkpoint1Passed
-                          ? 'Foundation & Developing Stages Complete — Unlocked Intermediate Quests'
-                          : 'Complete Foundation & Developing units to cross Stage Checkpoint 1 smoothly.'}
+                          ? 'Foundation & Developing Stages Mastered — Stage Checkpoint 1 Trophy Earned!'
+                          : 'Master all Foundation & Developing units to earn the Stage Checkpoint 1 Trophy!'}
                       </span>
                     </div>
                     <Link
                       href={
                         checkpoint1Passed
-                          ? '/feedback/latest'
+                          ? '/progress'
                           : `/units/${activeUnitId}`
                       }
                       className="btn btn-secondary btn-sm"
                     >
-                      {checkpoint1Passed ? 'View Summary' : 'Go to Active Unit'}
+                      {checkpoint1Passed ? 'View Trophy Passport' : 'Go to Active Unit'}
                     </Link>
                   </div>
                 ) : null}
 
-                {/* Stage Checkpoint 2 after Intermediate Stage */}
+                {/* Stage Checkpoint 2 Mastery Trophy Milestone */}
                 {stageFilter === 'All' && group.stage === 'Intermediate' ? (
                   <div
                     className={`checkpoint-banner ${checkpoint2Passed ? 'passed' : ''}`}
@@ -655,31 +623,26 @@ export function LearningPathClient({
                       }}
                     >
                       <span
-                        className={`badge ${checkpoint2Passed ? 'badge-emerald' : 'badge-neutral'}`}
+                        className={`badge ${checkpoint2Passed ? 'badge-emerald' : 'badge-amber'}`}
                       >
-                        {checkpoint2Passed ? (
-                          <Award size={14} aria-hidden="true" />
-                        ) : (
-                          <Lock size={14} aria-hidden="true" />
-                        )}
+                        <Award size={14} aria-hidden="true" />
                         <span>
-                          Stage Checkpoint 2 ·{' '}
-                          {checkpoint2Passed
-                            ? 'Passed'
-                            : 'Unlocks Advanced Stage'}
+                          Stage Checkpoint 2 Trophy ·{' '}
+                          {checkpoint2Passed ? 'Earned ★' : 'Milestone'}
                         </span>
                       </span>
                       <span
                         style={{
-                          fontSize: '13px',
+                          fontSize: '15px',
                           color: checkpoint2Passed
                             ? 'var(--emerald-700)'
-                            : 'var(--ink-700)',
+                            : 'var(--ink-900)',
+                          fontWeight: 600,
                         }}
                       >
                         {checkpoint2Passed
-                          ? 'Intermediate Stage Complete — Advanced Quests Unlocked'
-                          : 'Finish Intermediate units to unlock Analytical Reading & Debate quests.'}
+                          ? 'Intermediate Stage Mastered — Stage Checkpoint 2 Trophy Earned!'
+                          : 'Master all Intermediate units to earn the Stage Checkpoint 2 Trophy!'}
                       </span>
                     </div>
                     <Link
@@ -698,8 +661,8 @@ export function LearningPathClient({
         /* Structured Index Syllabus View */
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {visibleUnits.map((unit) => {
-            const status = unitStatuses[unit.id] ?? 'unlocked';
-            const isLocked = status === 'locked';
+            const rawStatus = unitStatuses[unit.id] ?? 'unlocked';
+            const status = rawStatus === 'locked' ? 'unlocked' : rawStatus;
             const isActive = status === 'active';
             const isDone = status === 'completed';
             const progressPct = getUnitProgressPct(unit, progressByLessonId);
@@ -708,16 +671,7 @@ export function LearningPathClient({
               <article
                 key={unit.id}
                 className="mualim-card"
-                style={{
-                  padding: '20px',
-                  ...(isLocked
-                    ? {
-                        background: '#F8FAFC',
-                        borderStyle: 'dashed',
-                        borderColor: '#CBD5E1',
-                      }
-                    : {}),
-                }}
+                style={{ padding: '22px' }}
               >
                 <div
                   style={{
@@ -727,7 +681,7 @@ export function LearningPathClient({
                     gap: '16px',
                     flexWrap: 'wrap',
                     paddingBottom: '14px',
-                    borderBottom: '1px solid var(--border-subtle)',
+                    borderBottom: '2px solid var(--border-subtle)',
                   }}
                 >
                   <div>
@@ -737,7 +691,7 @@ export function LearningPathClient({
                         alignItems: 'center',
                         gap: '8px',
                         flexWrap: 'wrap',
-                        marginBottom: '5px',
+                        marginBottom: '6px',
                       }}
                     >
                       <span
@@ -752,13 +706,17 @@ export function LearningPathClient({
                         Unit {unit.orderIndex} · {unit.stage}
                       </span>
                       <span
-                        style={{ fontSize: '12.5px', color: 'var(--ink-500)' }}
+                        style={{
+                          fontSize: '13.5px',
+                          color: 'var(--ink-500)',
+                          fontWeight: 600,
+                        }}
                       >
                         {unit.focusSkills} · {unit.speakingTargetMin} min
                         speaking
                       </span>
                     </div>
-                    <h2 style={{ fontSize: '17px', fontWeight: 800 }}>
+                    <h2 style={{ fontSize: '19px', fontWeight: 800 }}>
                       {unit.title}
                     </h2>
                   </div>
@@ -771,12 +729,12 @@ export function LearningPathClient({
                       flexWrap: 'wrap',
                     }}
                   >
-                    <div style={{ width: '110px' }}>
+                    <div style={{ width: '120px' }}>
                       <div
                         style={{
                           display: 'flex',
                           justifyContent: 'space-between',
-                          fontSize: '11.5px',
+                          fontSize: '12.5px',
                           marginBottom: '4px',
                         }}
                       >
@@ -800,201 +758,168 @@ export function LearningPathClient({
                       </div>
                     </div>
 
-                    {isLocked ? (
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => setLockedUnitTitle(unit.title)}
-                      >
-                        <Lock size={14} aria-hidden="true" />
-                        <span>Locked</span>
-                      </button>
-                    ) : (
-                      <>
-                        <Link
-                          href={`/units/${unit.id}`}
-                          className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-                        >
-                          {isActive ? 'Continue Unit →' : 'Open Unit'}
-                        </Link>
-                        <Link
-                          href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
-                          className="btn btn-ghost btn-sm"
-                          style={{ color: 'var(--teal-700)' }}
-                        >
-                          Focus Today ↗
-                        </Link>
-                      </>
-                    )}
+                    <Link
+                      href={`/units/${unit.id}`}
+                      className={`btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                    >
+                      {isActive
+                        ? 'Continue Unit →'
+                        : isDone
+                          ? 'Review Unit ★'
+                          : 'Play Unit Quest →'}
+                    </Link>
+                    <Link
+                      href={`/dashboard?unit=${encodeURIComponent(unit.id)}`}
+                      className="btn btn-ghost btn-sm"
+                      style={{ color: 'var(--teal-700)' }}
+                    >
+                      Focus Today ↗
+                    </Link>
                   </div>
                 </div>
 
-                {isLocked ? (
-                  <p
-                    style={{
-                      fontSize: '13px',
-                      color: '#475569',
-                      marginTop: '12px',
-                      fontWeight: 500,
-                    }}
-                  >
-                    Complete preceding units and pass the Stage Checkpoint to
-                    unlock this unit’s objectives and lessons.
-                  </p>
-                ) : (
-                  <div
-                    className="grid-12"
-                    style={{ marginTop: '14px', gap: '18px' }}
-                  >
-                    <div className="col-5">
-                      <div
-                        style={{
-                          fontSize: '12px',
-                          fontWeight: 700,
-                          color: 'var(--teal-700)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.04em',
-                          marginBottom: '8px',
-                        }}
-                      >
-                        Learning Objectives
-                      </div>
-                      <ul
-                        style={{
-                          margin: 0,
-                          paddingLeft: '18px',
-                          fontSize: '13px',
-                          color: 'var(--ink-700)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '6px',
-                        }}
-                      >
-                        {unit.objectives.map((objective) => (
-                          <li key={objective}>{objective}</li>
-                        ))}
-                      </ul>
+                <div
+                  className="grid-12"
+                  style={{ marginTop: '14px', gap: '18px' }}
+                >
+                  <div className="col-5">
+                    <div
+                      style={{
+                        fontSize: '12.5px',
+                        fontWeight: 800,
+                        color: 'var(--teal-700)',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.04em',
+                        marginBottom: '8px',
+                      }}
+                    >
+                      Learning Objectives
                     </div>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: '18px',
+                        fontSize: '14.5px',
+                        color: 'var(--ink-700)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '6px',
+                      }}
+                    >
+                      {unit.objectives.map((objective) => (
+                        <li key={objective}>{objective}</li>
+                      ))}
+                    </ul>
+                  </div>
 
-                    <div className="col-7">
-                      <div
-                        style={{
-                          fontSize: '12px',
-                          fontWeight: 700,
-                          color: 'var(--ink-500)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.04em',
-                          marginBottom: '8px',
-                        }}
-                      >
-                        Lessons ({unit.lessons.length})
-                      </div>
-                      <div
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '8px',
-                        }}
-                      >
-                        {unit.lessons.map((lesson, idx) => {
-                          const completedSteps =
-                            progressByLessonId[lesson.id]?.completedSteps ?? [];
-                          const lessonStatus = getLessonStatus(
-                            lesson,
-                            completedSteps
-                          );
-                          return (
+                  <div className="col-7">
+                    <div
+                      style={{
+                        fontSize: '12.5px',
+                        fontWeight: 800,
+                        color: 'var(--ink-500)',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.04em',
+                        marginBottom: '8px',
+                      }}
+                    >
+                      Lessons ({unit.lessons.length})
+                    </div>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px',
+                      }}
+                    >
+                      {unit.lessons.map((lesson, idx) => {
+                        const completedSteps =
+                          progressByLessonId[lesson.id]?.completedSteps ?? [];
+                        const lessonStatus = getLessonStatus(
+                          lesson,
+                          completedSteps
+                        );
+                        return (
+                          <div
+                            key={lesson.id}
+                            className="list-item-row"
+                            style={{
+                              marginBottom: 0,
+                              padding: '10px 14px',
+                            }}
+                          >
                             <div
-                              key={lesson.id}
-                              className="list-item-row"
                               style={{
-                                marginBottom: 0,
-                                padding: '9px 12px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '10px',
+                                minWidth: 0,
                               }}
                             >
-                              <div
+                              <span
                                 style={{
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '10px',
-                                  minWidth: 0,
+                                  fontSize: '13px',
+                                  fontWeight: 800,
+                                  color:
+                                    lessonStatus === 'completed'
+                                      ? 'var(--emerald-700)'
+                                      : lessonStatus === 'active'
+                                        ? 'var(--teal-700)'
+                                        : 'var(--ink-500)',
                                 }}
                               >
-                                <span
+                                {lessonStatus === 'completed'
+                                  ? '✓'
+                                  : lessonStatus === 'active'
+                                    ? '●'
+                                    : `${idx + 1}.`}
+                              </span>
+                              <div style={{ minWidth: 0 }}>
+                                <div
                                   style={{
-                                    fontSize: '12px',
                                     fontWeight: 700,
-                                    color:
-                                      lessonStatus === 'completed'
-                                        ? 'var(--emerald-700)'
-                                        : lessonStatus === 'active'
-                                          ? 'var(--teal-700)'
-                                          : 'var(--ink-400)',
+                                    fontSize: '14.5px',
+                                    color: 'var(--ink-900)',
+                                    whiteSpace: 'nowrap',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
                                   }}
                                 >
-                                  {lessonStatus === 'completed'
-                                    ? '✓'
-                                    : lessonStatus === 'active'
-                                      ? '●'
-                                      : `${idx + 1}.`}
-                                </span>
-                                <div style={{ minWidth: 0 }}>
-                                  <div
-                                    style={{
-                                      fontWeight: 600,
-                                      fontSize: '13px',
-                                      whiteSpace: 'nowrap',
-                                      overflow: 'hidden',
-                                      textOverflow: 'ellipsis',
-                                    }}
-                                  >
-                                    {lesson.title}
-                                  </div>
-                                  <div
-                                    style={{
-                                      fontSize: '11.5px',
-                                      color: 'var(--ink-500)',
-                                    }}
-                                  >
-                                    {lesson.speakingMin} min speaking ·{' '}
-                                    {lesson.totalMin} min total
-                                  </div>
+                                  {lesson.title}
+                                </div>
+                                <div
+                                  style={{
+                                    fontSize: '12.5px',
+                                    color: 'var(--ink-500)',
+                                  }}
+                                >
+                                  {lesson.speakingMin} min speaking ·{' '}
+                                  {lesson.totalMin} min total
                                 </div>
                               </div>
-
-                              <Link
-                                href={`/lessons/${lesson.id}`}
-                                className="btn btn-secondary btn-sm"
-                              >
-                                {lessonStatus === 'completed'
-                                  ? '✓ Review'
-                                  : lessonStatus === 'active'
-                                    ? '● Continue'
-                                    : 'Start'}
-                              </Link>
                             </div>
-                          );
-                        })}
-                      </div>
+
+                            <Link
+                              href={`/lessons/${lesson.id}`}
+                              className="btn btn-secondary btn-sm"
+                            >
+                              {lessonStatus === 'completed'
+                                ? '✓ Review'
+                                : lessonStatus === 'active'
+                                  ? '● Continue'
+                                  : 'Start →'}
+                            </Link>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
-                )}
+                </div>
               </article>
             );
           })}
         </div>
       )}
-
-      <Modal
-        open={Boolean(lockedUnitTitle)}
-        title="How to Unlock This Unit"
-        onClose={() => setLockedUnitTitle(null)}
-      >
-        <p>
-          <strong>{lockedUnitTitle}</strong> unlocks automatically once you
-          complete all lessons in the preceding unit along your Learning Path.
-        </p>
-      </Modal>
     </div>
   );
 }

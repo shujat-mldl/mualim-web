@@ -58,6 +58,13 @@ import type {
   VocabProgressItem,
 } from '@/types/domain';
 
+const CANONICAL_STAGES: ProficiencyStage[] = [
+  'Foundation',
+  'Developing',
+  'Intermediate',
+  'Advanced',
+];
+
 interface EnrichedVocabCard extends VocabItem {
   unitId: string;
   unitNumber: number;
@@ -887,25 +894,35 @@ export function VocabularyLabClient({
       {/* Filter & Search Toolbar */}
       <section className="vocab-toolbar-card">
         <div className="vocab-toolbar-left">
-          <div style={{ minWidth: '210px', flex: '0 1 240px' }}>
+          <div className="game-unit-select-wrap">
             <label htmlFor="vocabUnitSelect" className="sr-only">
               Filter vocabulary by unit
             </label>
             <select
               id="vocabUnitSelect"
-              className="form-select"
+              className="form-select game-unit-select"
               aria-label="Filter vocabulary by unit"
               value={filterUnitId}
               onChange={(event) => handleFilterChange(event.target.value)}
             >
               <option value="all">
-                All Unlocked Units ({allCards.length} words)
+                All {unlockedUnits.length} Units ({allCards.length} words)
               </option>
-              {unlockedUnits.map((unit) => (
-                <option key={unit.id} value={unit.id}>
-                  Unit {unit.orderIndex}: {unit.title} ({unit.vocab.length})
-                </option>
-              ))}
+              {CANONICAL_STAGES.map((stage) => {
+                const stageItems = [...unlockedUnits]
+                  .filter((unit) => unit.stage === stage)
+                  .sort((a, b) => a.orderIndex - b.orderIndex);
+                if (stageItems.length === 0) return null;
+                return (
+                  <optgroup key={stage} label={`${stage} Stage`}>
+                    {stageItems.map((unit) => (
+                      <option key={unit.id} value={unit.id}>
+                        Unit {unit.orderIndex}: {unit.title} ({unit.vocab.length})
+                      </option>
+                    ))}
+                  </optgroup>
+                );
+              })}
             </select>
           </div>
 
