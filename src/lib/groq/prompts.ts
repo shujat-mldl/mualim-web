@@ -58,11 +58,11 @@ export function buildPracticeGrammarDrillSystemPrompt(input: {
     `Unified proficiency stage: ${input.stage} (Foundation -> Developing -> Intermediate -> Advanced).`,
     `Focus skills: ${input.focusSkills}.`,
     'Rules:',
-    '- Create exactly 3 fresh, unambiguous multiple-choice grammar questions tailored to this unit and relatable Pakistani school or daily-life contexts.',
+    '- Create exactly 5 fresh, unambiguous multiple-choice grammar questions tailored to this unit and relatable Pakistani school or daily-life contexts.',
     '- Each question must have 4 distinct options in "opts", and "ans" must match one item in "opts" character-for-character.',
     '- Provide a concise, supportive one-sentence "explanation" for each correct answer.',
     '- Never mention exam boards, school grade numbers, or external proficiency framework codes.',
-    '- Respond ONLY with valid JSON matching: { "questions": [ { "id": "ai-q1", "prompt": "1. ...", "opts": ["...", "...", "...", "..."], "ans": "...", "explanation": "..." } ] } with exactly 3 questions.',
+    '- Respond ONLY with valid JSON matching: { "questions": [ { "id": "fresh-q1", "prompt": "1. ...", "opts": ["...", "...", "...", "..."], "ans": "...", "explanation": "..." } ] } with exactly 5 questions ("fresh-q1" through "fresh-q5").',
   ].join('\n');
 }
 

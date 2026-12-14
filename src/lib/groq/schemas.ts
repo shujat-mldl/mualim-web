@@ -214,7 +214,7 @@ export const practiceGrammarDrillQuestionSchema = z
   });
 
 export const practiceGrammarDrillResponseSchema = z.object({
-  questions: z.array(practiceGrammarDrillQuestionSchema).length(3),
+  questions: z.array(practiceGrammarDrillQuestionSchema).length(5),
 });
 
 export const practiceWritingDrillResponseSchema = z.object({

@@ -30,7 +30,7 @@ function buildFallbackGrammarDrill(
   return practiceGrammarDrillResponseSchema.parse({
     questions: [
       {
-        id: `ai-${req.unitId}-q1`,
+        id: `fresh-${req.unitId}-q1`,
         prompt: `1. During yesterday's class discussion on "${shortTopic}", our group ______ two clear examples.`,
         opts: ['shared', 'share', 'sharing', 'have sharing'],
         ans: 'shared',
@@ -38,7 +38,7 @@ function buildFallbackGrammarDrill(
           'Use the past simple verb "shared" with a finished time expression like "yesterday".',
       },
       {
-        id: `ai-${req.unitId}-q2`,
+        id: `fresh-${req.unitId}-q2`,
         prompt:
           '2. Choose the clearest way to connect a reason to your main point:',
         opts: [
@@ -52,7 +52,7 @@ function buildFallbackGrammarDrill(
           '"Because" introduces a complete clause explaining the reason clearly.',
       },
       {
-        id: `ai-${req.unitId}-q3`,
+        id: `fresh-${req.unitId}-q3`,
         prompt:
           '3. Which sentence uses polite, well-structured academic English?',
         opts: [
@@ -64,6 +64,29 @@ function buildFallbackGrammarDrill(
         ans: 'Could you clarify how we should organize the second section?',
         explanation:
           '"Could you clarify..." is a polite modal request followed by standard indirect question word order.',
+      },
+      {
+        id: `fresh-${req.unitId}-q4`,
+        prompt:
+          '4. After reviewing our notes together, each student ______ ready to speak clearly.',
+        opts: ['felt', 'feeling', 'were feel', 'are feeling yesterday'],
+        ans: 'felt',
+        explanation:
+          'Keep past-tense storytelling consistent by choosing the past simple verb "felt".',
+      },
+      {
+        id: `fresh-${req.unitId}-q5`,
+        prompt:
+          '5. Choose the sentence that uses articles and prepositions naturally:',
+        opts: [
+          'We prepared an outline for the final group presentation.',
+          'We prepared a outline for final group presentation.',
+          'We prepared an outline on a whole final group presentation.',
+          'We prepared outline for the final group presentation.',
+        ],
+        ans: 'We prepared an outline for the final group presentation.',
+        explanation:
+          'Use "an" before the vowel sound in "outline" and "the" before the specific presentation.',
       },
     ],
   });
@@ -136,7 +159,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'Fresh drill AI service is not configured. Please use the unit practice drill or contact your lab teacher.',
+            'Fresh drill service is not configured. Please use the unit practice drill or contact your lab teacher.',
         },
         { status: 503 }
       );
@@ -168,7 +191,7 @@ export async function POST(request: Request) {
     const variationSeed = Date.now().toString(36).slice(-5);
     const userPrompt =
       drillReq.mode === 'grammar'
-        ? `Generate 3 brand-new multiple-choice grammar questions for unit "${drillReq.unitId}" (${drillReq.unitTitle}), focusing on ${drillReq.focusSkills}. Variation seed: ${variationSeed}.`
+        ? `Generate 5 brand-new multiple-choice grammar questions for unit "${drillReq.unitId}" (${drillReq.unitTitle}), focusing on ${drillReq.focusSkills}. Variation seed: ${variationSeed}.`
         : `Generate 1 fresh 40-120 word guided writing prompt for unit "${drillReq.unitId}" (${drillReq.unitTitle}), focusing on ${drillReq.focusSkills}. Variation seed: ${variationSeed}.`;
 
     const { result: completion } = await withGroqLlmFailover(
@@ -201,7 +224,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            'Received an unexpected drill format from the AI coach. Click Generate Fresh Drill to try again.',
+            'Received an unexpected drill format from the practice service. Click Generate Fresh Drill to try again.',
         },
         { status: 502 }
       );
@@ -237,7 +260,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          'Could not reach the AI coach right now (school Wi-Fi or timeout). You can keep practicing the unit drill or retry in a moment.',
+          'Could not generate a fresh drill right now (school Wi-Fi or timeout). You can keep practicing the unit drill or retry in a moment.',
       },
       { status: 503 }
     );

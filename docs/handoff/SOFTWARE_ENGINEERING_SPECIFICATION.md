@@ -377,7 +377,7 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 1. **Session Handling (`src/proxy.ts` + `src/lib/supabase/middleware.ts`):** Every non-static request passes through `proxy(request)` → `updateSession(request)`, refreshing Supabase SSR cookies. Unauthenticated requests to `(student)/*` routes redirect to `/login`.
 2. **Fail-Closed Production Guard:** When `NODE_ENV === 'production'`, missing Supabase credentials never fall back to dev-preview mode; routes return `503` or redirect to `/login`.
 3. **Roll ID Normalization (`src/lib/auth/student-identifier.ts`):** Students without personal emails can sign up and sign in with a school Roll ID (e.g., `2026-041`), deterministically mapped to a school-scoped synthetic email via `normalizeStudentLoginEmail()`.
-4. **Shared Lab Mode (`SharedLabGuard.tsx`):** Enabled by default on lab PCs. Tracks pointer/keyboard/recording activity, displays a warning modal 120 seconds before `shared_lab_timeout_sec` (default 600s = 10 min), and upon timeout or manual Sign Out broadcasts `LAB_SIGNOUT_EVENT` (`mualim:signout`) so every audio recorder, TTS player, and storage cache wipes itself before `supabase.auth.signOut()`.
+4. **Shared Lab Mode (`SharedLabGuard.tsx`):** Enabled by default on lab PCs. Tracks pointer/keyboard/recording activity, displays a warning modal 120 seconds before `shared_lab_timeout_sec` (default 600s = 10 min), and upon timeout or manual Sign Out broadcasts `LAB_SIGNOUT_EVENT` (`mualim:signout`) so every audio recorder, TTS audio engine, and storage cache wipes itself before `supabase.auth.signOut()`.
 
 ---
 

@@ -14,15 +14,15 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   Eye,
   EyeOff,
-  Layers,
-  ListChecks,
+  GalleryHorizontalEnd,
   Loader2,
   MapPin,
   RotateCcw,
-  Sparkles,
   Star,
+  WandSparkles,
 } from 'lucide-react';
 import { PracticeSubNav } from '@/components/features/practice/PracticeSubNav';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
@@ -41,6 +41,7 @@ import {
   saveWritingDraftAction,
   submitExtraGrammarAction,
 } from '@/lib/progress/actions';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CurriculumUnit,
   ExtraWritingRecord,
@@ -400,7 +401,7 @@ export function WritingGrammarLabClient({
       }
 
       if (mode === 'grammar') {
-        if (!payload?.questions || payload.questions.length !== 3) {
+        if (!payload?.questions || payload.questions.length !== 5) {
           showToast(
             'Received an incomplete grammar drill. Please try generating again.',
             'warn'
@@ -415,7 +416,7 @@ export function WritingGrammarLabClient({
         setCheckedByUnit((prev) => ({ ...prev, [uid]: false }));
         setScoreByUnit((prev) => ({ ...prev, [uid]: 0 }));
         setActiveQuestionIndex(0);
-        showToast('Fresh 3-question AI drill ready!', 'success');
+        showToast('Fresh 5-question drill ready!', 'success');
         return;
       }
 
@@ -724,7 +725,10 @@ export function WritingGrammarLabClient({
     return (
       <article key={question.id} className="gym-question-card">
         <div className="gym-question-head">
-          <span className="badge badge-teal mono">
+          <span
+            className="badge badge-teal mono"
+            style={{ fontSize: '14px', fontWeight: 800, padding: '5px 13px' }}
+          >
             Challenge {index + 1} of {activeGrammarQuestions.length}
           </span>
           {isGrammarChecked ? (
@@ -732,13 +736,29 @@ export function WritingGrammarLabClient({
               className={`badge ${
                 isCorrectChoice ? 'badge-emerald' : 'badge-crimson'
               }`}
+              style={{ fontSize: '14px', fontWeight: 800, padding: '5px 13px' }}
             >
               {isCorrectChoice ? '✓ Snapped Cleanly' : 'Needs Review'}
             </span>
           ) : chosen ? (
-            <span className="badge badge-neutral">Tile Placed</span>
+            <span
+              className="badge badge-emerald"
+              style={{ fontSize: '14px', fontWeight: 800, padding: '5px 13px' }}
+            >
+              Tile Placed
+            </span>
           ) : (
-            <span className="badge badge-neutral">Tap a word tile below</span>
+            <span
+              className="badge badge-neutral"
+              style={{
+                fontSize: '14px',
+                fontWeight: 700,
+                padding: '5px 13px',
+                color: '#334155',
+              }}
+            >
+              Tap a word tile below
+            </span>
           )}
         </div>
 
@@ -817,6 +837,9 @@ export function WritingGrammarLabClient({
   }
 
   const todayHref = `/dashboard?unit=${encodeURIComponent(selectedUnit.id)}`;
+  const wordTargetTone = getProgressTone(
+    Math.min(100, Math.round((wordCount / 40) * 100))
+  );
 
   return (
     <div className="skill-gym-shell">
@@ -994,32 +1017,41 @@ export function WritingGrammarLabClient({
                     Unit {selectedUnit.orderIndex}: {selectedUnit.title}
                   </div>
                   {activeAiGrammar ? (
-                    <span className="badge badge-teal">AI Fresh Drill</span>
+                    <span className="badge badge-amber">
+                      Fresh 5-Question Set
+                    </span>
                   ) : null}
                 </div>
 
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    flexWrap: 'wrap',
+                  }}
+                >
                   <div
-                    className="feedback-deck-filter-row"
+                    className="deck-view-switcher"
                     role="group"
                     aria-label="Grammar layout mode"
                   >
                     <button
                       type="button"
-                      className={`studio-pill-btn ${grammarViewMode === 'deck' ? 'active' : ''}`}
+                      className={`deck-view-btn ${grammarViewMode === 'deck' ? 'active' : ''}`}
                       aria-pressed={grammarViewMode === 'deck'}
                       onClick={() => setGrammarViewMode('deck')}
                     >
-                      <Layers size={12} aria-hidden="true" />{' '}
+                      <GalleryHorizontalEnd size={17} aria-hidden="true" />
                       <span>Card Deck</span>
                     </button>
                     <button
                       type="button"
-                      className={`studio-pill-btn ${grammarViewMode === 'sheet' ? 'active' : ''}`}
+                      className={`deck-view-btn ${grammarViewMode === 'sheet' ? 'active' : ''}`}
                       aria-pressed={grammarViewMode === 'sheet'}
                       onClick={() => setGrammarViewMode('sheet')}
                     >
-                      <ListChecks size={12} aria-hidden="true" />{' '}
+                      <ClipboardList size={17} aria-hidden="true" />
                       <span>Full Sheet</span>
                     </button>
                   </div>
@@ -1027,25 +1059,25 @@ export function WritingGrammarLabClient({
                   {activeAiGrammar ? (
                     <button
                       type="button"
-                      className="btn btn-ghost btn-sm"
+                      className="btn btn-secondary btn-sm"
                       disabled={generatingMode !== null}
                       onClick={handleResetDefaultGrammar}
                     >
-                      <RotateCcw size={13} aria-hidden="true" />
+                      <RotateCcw size={14} aria-hidden="true" />
                       <span>Unit Default</span>
                     </button>
                   ) : null}
 
                   <button
                     type="button"
-                    className="btn btn-secondary btn-sm"
+                    className="btn btn-feature-gold"
                     disabled={generatingMode !== null}
                     onClick={() => void handleGenerateFreshDrill('grammar')}
                   >
                     {generatingMode === 'grammar' ? (
                       <>
                         <Loader2
-                          size={14}
+                          size={17}
                           className="animate-spin"
                           aria-hidden="true"
                         />
@@ -1053,8 +1085,8 @@ export function WritingGrammarLabClient({
                       </>
                     ) : (
                       <>
-                        <Sparkles size={14} aria-hidden="true" />
-                        <span>Generate Fresh AI Drill</span>
+                        <WandSparkles size={18} aria-hidden="true" />
+                        <span>Generate Fresh Drill</span>
                       </>
                     )}
                   </button>
@@ -1062,7 +1094,7 @@ export function WritingGrammarLabClient({
               </div>
               <div className="instruction-strip-text">
                 {activeAiGrammar
-                  ? `Fresh AI-generated drill targeting ${selectedUnit.focusSkills} (${selectedUnit.stage} Stage).`
+                  ? `Fresh 5-question practice drill targeting ${selectedUnit.focusSkills} (${selectedUnit.stage} Stage).`
                   : extra.grammarLead}
               </div>
             </div>
@@ -1225,13 +1257,19 @@ export function WritingGrammarLabClient({
                 ) : null}
               </div>
 
-              <span style={{ fontSize: '12.5px', color: 'var(--ink-500)' }}>
+              <span
+                style={{
+                  fontSize: '15px',
+                  fontWeight: 800,
+                  color: '#334155',
+                }}
+              >
                 {
                   activeGrammarQuestions.filter((q) =>
                     Boolean(currentAnswers[q.id])
                   ).length
                 }{' '}
-                of {activeGrammarQuestions.length} answered
+                of {activeGrammarQuestions.length} Questions Answered
               </span>
             </div>
           </div>
@@ -1258,7 +1296,9 @@ export function WritingGrammarLabClient({
                       Unit {selectedUnit.orderIndex} Writing Mission
                     </div>
                     {activeAiWriting ? (
-                      <span className="badge badge-teal">AI Fresh Prompt</span>
+                      <span className="badge badge-amber">
+                        Fresh Writing Prompt
+                      </span>
                     ) : null}
                   </div>
                   <div className="instruction-strip-text">
@@ -1267,21 +1307,21 @@ export function WritingGrammarLabClient({
                   <div
                     style={{
                       display: 'flex',
-                      gap: '8px',
+                      gap: '10px',
                       flexWrap: 'wrap',
-                      marginTop: '10px',
+                      marginTop: '12px',
                     }}
                   >
                     <button
                       type="button"
-                      className="btn btn-secondary btn-sm"
+                      className="btn btn-feature-gold"
                       disabled={generatingMode !== null}
                       onClick={() => void handleGenerateFreshDrill('writing')}
                     >
                       {generatingMode === 'writing' ? (
                         <>
                           <Loader2
-                            size={14}
+                            size={17}
                             className="animate-spin"
                             aria-hidden="true"
                           />
@@ -1289,19 +1329,19 @@ export function WritingGrammarLabClient({
                         </>
                       ) : (
                         <>
-                          <Sparkles size={14} aria-hidden="true" />
-                          <span>Generate Fresh AI Writing Prompt</span>
+                          <WandSparkles size={18} aria-hidden="true" />
+                          <span>Generate Fresh Writing Prompt</span>
                         </>
                       )}
                     </button>
                     {activeAiWriting ? (
                       <button
                         type="button"
-                        className="btn btn-ghost btn-sm"
+                        className="btn btn-secondary btn-sm"
                         disabled={generatingMode !== null}
                         onClick={handleResetDefaultWriting}
                       >
-                        <RotateCcw size={13} aria-hidden="true" />
+                        <RotateCcw size={14} aria-hidden="true" />
                         <span>Unit Default</span>
                       </button>
                     ) : null}
@@ -1315,11 +1355,18 @@ export function WritingGrammarLabClient({
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      marginBottom: '6px',
+                      marginBottom: '8px',
                     }}
                   >
                     <span className="kpi-eyebrow">40–80 Word Target Gauge</span>
-                    <span className="mono" style={{ fontSize: '12px', fontWeight: 700 }}>
+                    <span
+                      className="mono"
+                      style={{
+                        fontSize: '14px',
+                        fontWeight: 800,
+                        color: wordTargetTone.textHex,
+                      }}
+                    >
                       {wordCount} words
                     </span>
                   </div>
@@ -1332,15 +1379,16 @@ export function WritingGrammarLabClient({
                     aria-valuenow={wordGaugePct}
                   >
                     <div
-                      className={`progress-fill ${wordCount >= 40 ? 'emerald' : 'amber'}`}
-                      style={{ width: `${wordGaugePct}%` }}
+                      className={wordTargetTone.fillClass}
+                      style={{ width: wordTargetTone.barWidthCss }}
                     />
                   </div>
                   <div
                     style={{
-                      fontSize: '12px',
-                      color: 'var(--ink-500)',
-                      marginTop: '6px',
+                      fontSize: '13.5px',
+                      color: '#334155',
+                      fontWeight: 600,
+                      marginTop: '7px',
                     }}
                   >
                     {wcMeta.label}

@@ -454,7 +454,7 @@ export function PartnerTurnStage({
       className="partner-stage-shell"
       aria-label="2-Up Shared-PC Classmate Partner Lab"
     >
-      {/* Illustrated 2-Player Co-Op Game Arena Banner */}
+      {/* Illustrated 2-Student Co-Op Game Arena Banner */}
       <div className="partner-arena-banner">
         <div className="partner-arena-banner-left">
           <div className="partner-arena-art-frame">
@@ -535,7 +535,7 @@ export function PartnerTurnStage({
 
         <div className="partner-name-pills">
           <label className="partner-name-field">
-            <span className="partner-name-tag">Player 1</span>
+            <span className="partner-name-tag">Student 1</span>
             <input
               type="text"
               value={partnerAName}
@@ -550,7 +550,7 @@ export function PartnerTurnStage({
             />
           </label>
           <label className="partner-name-field">
-            <span className="partner-name-tag">Player 2</span>
+            <span className="partner-name-tag">Student 2</span>
             <input
               type="text"
               value={partnerBName}

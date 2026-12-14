@@ -54,6 +54,7 @@ import {
   pushOverlay,
   removeOverlay,
 } from '@/lib/ui/overlay-stack';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   ProficiencyStage,
   TodayLessonSnap,
@@ -96,10 +97,10 @@ const LESSON_READINESS_STEPS = [
 ];
 
 const PARTNER_BATON_ROUNDS = [
-  '1. P1 Opens',
-  '2. P2 Asks',
-  '3. P1 Example',
-  '4. P2 Wrap-Up',
+  '1. Student 1 Opens',
+  '2. Student 2 Asks',
+  '3. Student 1 Example',
+  '4. Student 2 Wrap-Up',
 ];
 
 function getLessonTypeLabel(
@@ -325,6 +326,8 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
   const completedStepsCount = focusLesson
     ? Math.min(5, Math.max(0, focusLesson.completedStepsCount))
     : 0;
+  const readinessTone = getProgressTone((completedStepsCount / 5) * 100);
+  const overallMasteryTone = getProgressTone(data.overallProgressPct);
   const isRecommendedMatch =
     focusLesson !== null && focusLesson.id === data.recommendedLesson.lessonId;
   const missionSummary = isRecommendedMatch
@@ -387,7 +390,14 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         </div>
 
         <div className="today-welcome-controls">
-          <span className="badge badge-emerald today-stat-pill">
+          <span
+            className="badge today-stat-pill"
+            style={{
+              background: overallMasteryTone.pillBgHex,
+              borderColor: overallMasteryTone.pillBorderHex,
+              color: overallMasteryTone.textHex,
+            }}
+          >
             <Trophy size={16} aria-hidden="true" />
             <span className="mono">{data.overallProgressPct}% Mastery</span>
           </span>
@@ -512,8 +522,8 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                   aria-valuenow={completedStepsCount}
                 >
                   <div
-                    className="today-readiness-bar-fill"
-                    style={{ width: `${(completedStepsCount / 5) * 100}%` }}
+                    className={`${readinessTone.fillClass} today-readiness-bar-fill`}
+                    style={{ width: readinessTone.barWidthCss }}
                   />
                 </div>
 
@@ -611,7 +621,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             />
             <span className="today-partner-banner-badge">
               <Users size={14} aria-hidden="true" />
-              <span>CO-OP LAB MODE · 2 PLAYERS · 1 PC</span>
+              <span>CO-OP LAB MODE · 2 STUDENTS · 1 PC</span>
             </span>
           </div>
 

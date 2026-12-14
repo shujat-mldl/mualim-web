@@ -10,6 +10,7 @@ import {
   getOverallPathProgressPct,
   getUnitProgressPct,
 } from '@/lib/curriculum/progress-logic';
+import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CurriculumUnitMetadata,
   LessonProgressRecord,
@@ -31,23 +32,27 @@ const STAGE_FILTERS: StageFilter[] = ['All', ...CANONICAL_STAGES];
 
 const STAGE_WORLD_META: Record<
   ProficiencyStage,
-  { subtitle: string; themeClass: string }
+  { subtitle: string; themeClass: string; headingColor: string }
 > = {
   Foundation: {
     subtitle: 'Everyday greetings, routines, and clear spoken sentence patterns',
     themeClass: 'stage-world-foundation',
+    headingColor: '#065F46',
   },
   Developing: {
     subtitle: 'Stories, describing events, and confident school discussions',
     themeClass: 'stage-world-developing',
+    headingColor: '#115E59',
   },
   Intermediate: {
     subtitle: 'Explaining processes, viewpoints, and structured group presentations',
     themeClass: 'stage-world-intermediate',
+    headingColor: '#9A3412',
   },
   Advanced: {
     subtitle: 'Persuasive debate, analytical discussion, and fluent delivery',
     themeClass: 'stage-world-advanced',
+    headingColor: '#831843',
   },
 };
 
@@ -167,6 +172,7 @@ export function LearningPathClient({
 
   const miniRingR = 18;
   const miniRingCirc = 2 * Math.PI * miniRingR;
+  const overallTone = getProgressTone(overallPct);
 
   return (
     <div className="world-map-shell">
@@ -263,11 +269,14 @@ export function LearningPathClient({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={overallPct}
-              style={{ background: 'rgba(255, 255, 255, 0.16)' }}
+              style={{
+                background: 'rgba(255, 255, 255, 0.2)',
+                borderColor: 'rgba(255, 255, 255, 0.28)',
+              }}
             >
               <div
-                className="progress-fill emerald"
-                style={{ width: `${overallPct}%` }}
+                className={overallTone.fillClass}
+                style={{ width: overallTone.barWidthCss }}
               />
             </div>
           </div>
@@ -314,36 +323,49 @@ export function LearningPathClient({
                         style={{
                           display: 'flex',
                           alignItems: 'center',
-                          gap: '8px',
+                          gap: '12px',
                           flexWrap: 'wrap',
                         }}
                       >
                         <h2
                           style={{
-                            fontSize: '18px',
+                            fontSize: '24px',
                             fontWeight: 800,
-                            color: 'var(--ink-900)',
+                            color: meta.headingColor,
+                            letterSpacing: '-0.02em',
                           }}
                         >
                           {group.stage} Stage
                         </h2>
                         {group.stage === currentStage ? (
-                          <span className="badge badge-teal">Current Stage</span>
+                          <span className="badge badge-current-stage">
+                            Current Stage
+                          </span>
                         ) : null}
                       </div>
                       <p
                         style={{
-                          fontSize: '13px',
-                          color: 'var(--ink-600)',
-                          marginTop: '2px',
+                          fontSize: '15.5px',
+                          color: '#334155',
+                          fontWeight: 500,
+                          marginTop: '4px',
                         }}
                       >
                         {meta.subtitle}
                       </p>
                     </div>
 
-                    <span className="badge badge-neutral mono">
-                      {stageMasteredCount} / {group.units.length} mastered
+                    <span
+                      className="badge badge-neutral mono"
+                      style={{
+                        fontSize: '14px',
+                        fontWeight: 800,
+                        padding: '6px 14px',
+                        color: '#0F172A',
+                        borderWidth: '1.5px',
+                      }}
+                    >
+                      {stageMasteredCount} of {group.units.length} Units Completed
                     </span>
                   </div>
 
@@ -359,8 +381,10 @@ export function LearningPathClient({
                         unit,
                         progressByLessonId
                       );
+                      const unitTone = getProgressTone(progressPct);
                       const ringOffset =
-                        miniRingCirc - (progressPct / 100) * miniRingCirc;
+                        miniRingCirc -
+                        (unitTone.ringEffectivePct / 100) * miniRingCirc;
 
                       return (
                         <article
@@ -370,8 +394,8 @@ export function LearningPathClient({
                           <div className="quest-node-top">
                             {/* Circular SVG Unit Mastery Ring */}
                             <svg
-                              width="50"
-                              height="50"
+                              width="54"
+                              height="54"
                               viewBox="0 0 46 46"
                               aria-hidden="true"
                               style={{ flexShrink: 0 }}
@@ -381,16 +405,16 @@ export function LearningPathClient({
                                 cy="23"
                                 r={miniRingR}
                                 fill="none"
-                                stroke="#E2E8F0"
-                                strokeWidth="4.5"
+                                stroke={unitTone.ringTrackHex}
+                                strokeWidth="5"
                               />
                               <circle
                                 cx="23"
                                 cy="23"
                                 r={miniRingR}
                                 fill="none"
-                                stroke={isDone ? '#149868' : '#0F766E'}
-                                strokeWidth="4.5"
+                                stroke={unitTone.ringStrokeHex}
+                                strokeWidth="5"
                                 strokeLinecap="round"
                                 strokeDasharray={miniRingCirc.toFixed(1)}
                                 strokeDashoffset={ringOffset.toFixed(1)}
@@ -403,7 +427,7 @@ export function LearningPathClient({
                                 fontFamily="var(--font-ibm-plex-mono), monospace"
                                 fontSize="11.5"
                                 fontWeight="800"
-                                fill="#09111E"
+                                fill={unitTone.textHex}
                               >
                                 {isDone ? '✓' : `U${unit.orderIndex}`}
                               </text>
@@ -425,7 +449,7 @@ export function LearningPathClient({
                                 <span
                                   className={`badge ${
                                     isActive
-                                      ? 'badge-amber'
+                                      ? 'badge-current-quest'
                                       : isDone
                                         ? 'badge-emerald'
                                         : 'badge-teal'
@@ -441,11 +465,11 @@ export function LearningPathClient({
 
                               <h2
                                 style={{
-                                  fontSize: '19px',
+                                  fontSize: '21px',
                                   fontWeight: 800,
-                                  color: 'var(--ink-900)',
-                                  marginTop: '6px',
-                                  lineHeight: 1.25,
+                                  color: '#09111E',
+                                  marginTop: '7px',
+                                  lineHeight: 1.24,
                                 }}
                               >
                                 {unit.title}
@@ -455,10 +479,10 @@ export function LearningPathClient({
 
                           <p
                             style={{
-                              fontSize: '15px',
+                              fontSize: '15.5px',
                               color: '#1E293B',
                               margin: 0,
-                              lineHeight: 1.52,
+                              lineHeight: 1.54,
                             }}
                           >
                             {unit.summary}
@@ -466,7 +490,7 @@ export function LearningPathClient({
 
                           <div
                             style={{
-                              fontSize: '13.5px',
+                              fontSize: '14px',
                               color: '#334155',
                               fontWeight: 600,
                             }}
@@ -475,7 +499,7 @@ export function LearningPathClient({
                             speaking
                           </div>
 
-                          {/* 5 Connected Lesson Mini-Orbs (L1..L5) */}
+                          {/* 5 Connected Lesson Orbs (L1..L5) */}
                           <div
                             className="quest-lesson-orbs"
                             aria-label={`Lessons in Unit ${unit.orderIndex}`}
@@ -488,15 +512,19 @@ export function LearningPathClient({
                                 lesson,
                                 completedSteps
                               );
+                              const orbTitle =
+                                lessonStatus === 'completed'
+                                  ? `Lesson ${idx + 1} Completed: ${lesson.title}`
+                                  : lessonStatus === 'active'
+                                    ? `Lesson ${idx + 1} In Progress: ${lesson.title}`
+                                    : `Lesson ${idx + 1}: ${lesson.title}`;
                               return (
                                 <span
                                   key={lesson.id}
                                   className={`quest-lesson-orb ${lessonStatus}`}
-                                  title={`Lesson ${idx + 1}: ${lesson.title}`}
+                                  title={orbTitle}
                                 >
-                                  {lessonStatus === 'completed'
-                                    ? '✓'
-                                    : `L${idx + 1}`}
+                                  {`L${idx + 1}`}
                                 </span>
                               );
                             })}
@@ -506,7 +534,7 @@ export function LearningPathClient({
                             style={{
                               display: 'flex',
                               alignItems: 'center',
-                              gap: '10px',
+                              gap: '12px',
                             }}
                           >
                             <div
@@ -519,16 +547,18 @@ export function LearningPathClient({
                               style={{ flex: 1 }}
                             >
                               <div
-                                className={`progress-fill ${isDone ? 'emerald' : ''}`}
-                                style={{ width: `${progressPct}%` }}
+                                className={unitTone.fillClass}
+                                style={{ width: unitTone.barWidthCss }}
                               />
                             </div>
                             <span
                               className="mono"
                               style={{
-                                fontSize: '13px',
+                                fontSize: '14.5px',
                                 fontWeight: 800,
-                                color: 'var(--ink-900)',
+                                color: unitTone.textHex,
+                                minWidth: '40px',
+                                textAlign: 'right',
                               }}
                             >
                               {progressPct}%
@@ -666,6 +696,7 @@ export function LearningPathClient({
             const isActive = status === 'active';
             const isDone = status === 'completed';
             const progressPct = getUnitProgressPct(unit, progressByLessonId);
+            const unitTone = getProgressTone(progressPct);
 
             return (
               <article
@@ -729,19 +760,24 @@ export function LearningPathClient({
                       flexWrap: 'wrap',
                     }}
                   >
-                    <div style={{ width: '120px' }}>
+                    <div style={{ width: '136px' }}>
                       <div
                         style={{
                           display: 'flex',
                           justifyContent: 'space-between',
-                          fontSize: '12.5px',
-                          marginBottom: '4px',
+                          fontSize: '13px',
+                          marginBottom: '5px',
                         }}
                       >
-                        <span style={{ color: 'var(--ink-500)' }}>
+                        <span style={{ color: 'var(--ink-500)', fontWeight: 600 }}>
                           Progress
                         </span>
-                        <strong className="mono">{progressPct}%</strong>
+                        <strong
+                          className="mono"
+                          style={{ color: unitTone.textHex }}
+                        >
+                          {progressPct}%
+                        </strong>
                       </div>
                       <div
                         className="progress-track"
@@ -752,8 +788,8 @@ export function LearningPathClient({
                         aria-valuenow={progressPct}
                       >
                         <div
-                          className={`progress-fill ${progressPct === 100 ? 'emerald' : ''}`}
-                          style={{ width: `${progressPct}%` }}
+                          className={unitTone.fillClass}
+                          style={{ width: unitTone.barWidthCss }}
                         />
                       </div>
                     </div>

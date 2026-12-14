@@ -1828,6 +1828,20 @@ const EXTRA_PRACTICE_BY_UNIT_ID: Record<string, ExtraPracticeContent> = {
         opts: ['active listening', 'rushing', 'interrupting'],
         ans: 'active listening',
       },
+      {
+        id: 'xq4',
+        prompt:
+          '4. Could we ______ the main points together before the bell rings?',
+        opts: ['review', 'reviewing', 'reviewed'],
+        ans: 'review',
+      },
+      {
+        id: 'xq5',
+        prompt:
+          '5. When two classmates disagree politely, they say: "I see your point, ______ could we test both ideas?"',
+        opts: ['however', 'because of', 'unless'],
+        ans: 'however',
+      },
     ],
     writingPrompt:
       'Extra Practice: Write 40–100 words describing one teamwork habit that helps your cohort finish lab projects smoothly.',
@@ -1864,6 +1878,20 @@ const EXTRA_PRACTICE_BY_UNIT_ID: Record<string, ExtraPracticeContent> = {
           'We entered the old gate and saw a carved inscription of whole city.',
         ],
         ans: 'We entered an old gate and saw the carved inscription.',
+      },
+      {
+        id: 'xq4',
+        prompt:
+          '4. While we were walking across the marble courtyard, our teacher ______ (point) to the mosaic wall.',
+        opts: ['pointed', 'point', 'pointing'],
+        ans: 'pointed',
+      },
+      {
+        id: 'xq5',
+        prompt:
+          '5. By the end of the afternoon, everyone ______ (write) down three vivid details.',
+        opts: ['had written', 'writing', 'write'],
+        ans: 'had written',
       },
     ],
     writingPrompt:
@@ -1909,6 +1937,24 @@ const EXTRA_PRACTICE_BY_UNIT_ID: Record<string, ExtraPracticeContent> = {
         opts: ['sustainable', 'sustain', 'sustained'],
         ans: 'sustainable',
       },
+      {
+        id: 'xq4',
+        prompt:
+          '4. Our student committee ______ be grateful if you could review this short proposal.',
+        opts: ['would', 'did', 'having'],
+        ans: 'would',
+      },
+      {
+        id: 'xq5',
+        prompt:
+          '5. Choose the most respectful closing line for a formal school message:',
+        opts: [
+          'Thank you for your time and guidance. Sincerely, Cohort A.',
+          'Reply fast please. Bye.',
+          'You must accept this today.',
+        ],
+        ans: 'Thank you for your time and guidance. Sincerely, Cohort A.',
+      },
     ],
     writingPrompt:
       'Extra Practice: Draft a 40–120 word formal message to your school coordinator proposing a quiet reading corner or computer lab recycling bin.',
@@ -1928,9 +1974,39 @@ export function getExtraPracticeContentForUnit(
 
   const firstLesson = unit.lessons[0];
   if (firstLesson) {
+    const pooled: ExtraPracticeContent['grammarQs'] = [];
+    const seenPrompts = new Set<string>();
+
+    const pushUniqueQuestion = (q: ExtraPracticeContent['grammarQs'][number]) => {
+      if (pooled.length >= 5) return;
+      const stripped = q.prompt.replace(/^\s*\d+\.\s*/, '').trim();
+      const key = stripped.toLowerCase();
+      if (!stripped || seenPrompts.has(key)) return;
+      seenPrompts.add(key);
+      const nextIndex = pooled.length + 1;
+      pooled.push({
+        ...q,
+        id: `xq${nextIndex}`,
+        prompt: `${nextIndex}. ${stripped}`,
+      });
+    };
+
+    for (const lesson of unit.lessons) {
+      for (const q of lesson.content.grammarQs) {
+        pushUniqueQuestion(q);
+      }
+      if (pooled.length >= 5) break;
+    }
+
+    if (pooled.length < 5) {
+      for (const fallbackQ of EXTRA_PRACTICE_BY_UNIT_ID.u4!.grammarQs) {
+        pushUniqueQuestion(fallbackQ);
+      }
+    }
+
     return {
       grammarLead: `Extra reinforcement for Unit ${unit.orderIndex}: ${firstLesson.content.conceptLead}`,
-      grammarQs: firstLesson.content.grammarQs,
+      grammarQs: pooled,
       writingPrompt: `Extra Practice (Unit ${unit.orderIndex}): ${firstLesson.content.writingPrompt}`,
       writingPlaceholder: firstLesson.content.writingPlaceholder,
       writingSample: firstLesson.content.writingSample,

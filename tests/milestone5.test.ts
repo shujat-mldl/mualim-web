@@ -223,25 +223,25 @@ describe('Milestone 5 Fresh Practice Drill Zod Schemas', () => {
     );
   });
 
-  it('validates practiceGrammarDrillResponseSchema and enforces ans membership in opts', () => {
+  it('validates practiceGrammarDrillResponseSchema (5 questions) and enforces ans membership in opts', () => {
     const validGrammarPayload = {
       questions: [
         {
-          id: 'ai-q1',
+          id: 'fresh-q1',
           prompt: '1. Yesterday our class ______ Lahore Fort together.',
           opts: ['visited', 'visit', 'visiting', 'will visited'],
           ans: 'visited',
           explanation: 'Use past simple "visited" after "Yesterday".',
         },
         {
-          id: 'ai-q2',
+          id: 'fresh-q2',
           prompt: '2. She spoke calmly ______ everyone understood.',
           opts: ['so that', 'although', 'unless', 'during'],
           ans: 'so that',
           explanation: '"So that" clearly links an action to its purpose.',
         },
         {
-          id: 'ai-q3',
+          id: 'fresh-q3',
           prompt: '3. Which sentence uses articles accurately?',
           opts: [
             'We saw an old inscription above the main gate.',
@@ -251,6 +251,25 @@ describe('Milestone 5 Fresh Practice Drill Zod Schemas', () => {
           ],
           ans: 'We saw an old inscription above the main gate.',
           explanation: 'Use "an" before a vowel sound and "the" for a specific gate.',
+        },
+        {
+          id: 'fresh-q4',
+          prompt: '4. Our guide ______ us how the courtyard stayed cool.',
+          opts: ['told', 'telled', 'telling', 'have tell'],
+          ans: 'told',
+          explanation: 'Use the irregular past simple verb "told".',
+        },
+        {
+          id: 'fresh-q5',
+          prompt: '5. Choose the clearest polite request for group work:',
+          opts: [
+            'Could you share your diagram with our table?',
+            'Give diagram to our table now.',
+            'You sharing diagram with our table.',
+            'How you giving diagram right now?',
+          ],
+          ans: 'Could you share your diagram with our table?',
+          explanation: '"Could you share..." is polite and grammatically complete.',
         },
       ],
     };
@@ -267,8 +286,7 @@ describe('Milestone 5 Fresh Practice Drill Zod Schemas', () => {
           ...validGrammarPayload.questions[0],
           ans: 'have visited',
         },
-        validGrammarPayload.questions[1],
-        validGrammarPayload.questions[2],
+        ...validGrammarPayload.questions.slice(1),
       ],
     };
     assert.equal(
@@ -283,8 +301,7 @@ describe('Milestone 5 Fresh Practice Drill Zod Schemas', () => {
           ...validGrammarPayload.questions[0],
           opts: ['visited', 'visit', 'visiting'],
         },
-        validGrammarPayload.questions[1],
-        validGrammarPayload.questions[2],
+        ...validGrammarPayload.questions.slice(1),
       ],
     };
     assert.equal(
@@ -298,8 +315,7 @@ describe('Milestone 5 Fresh Practice Drill Zod Schemas', () => {
           ...validGrammarPayload.questions[0],
           opts: ['visited', 'visited', 'visit', 'visiting'],
         },
-        validGrammarPayload.questions[1],
-        validGrammarPayload.questions[2],
+        ...validGrammarPayload.questions.slice(1),
       ],
     };
     assert.equal(
@@ -307,10 +323,10 @@ describe('Milestone 5 Fresh Practice Drill Zod Schemas', () => {
       false
     );
 
-    // Must fail if questions length !== 3
+    // Must fail if questions length !== 5
     assert.equal(
       practiceGrammarDrillResponseSchema.safeParse({
-        questions: validGrammarPayload.questions.slice(0, 2),
+        questions: validGrammarPayload.questions.slice(0, 3),
       }).success,
       false
     );
