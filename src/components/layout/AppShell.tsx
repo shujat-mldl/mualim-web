@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { usePathname } from 'next/navigation';
+import { ContextualTourOverlay } from '@/components/features/onboarding/ContextualTourOverlay';
 import {
   SharedLabGuard,
   useSharedLabMode,
@@ -15,6 +16,7 @@ import {
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
 import {
+  dispatchOpenContextualGuide,
   dispatchUrduSupportUpdate,
   subscribeFluencyXpUpdate,
   subscribeUrduSupportUpdate,
@@ -241,6 +243,7 @@ export function AppShell({ student, children }: AppShellProps) {
           urduSupport={urduSupport}
           urduUpdating={urduUpdating}
           onToggleUrduSupport={() => void handleToggleUrduSupport()}
+          onOpenGuide={() => dispatchOpenContextualGuide({ restart: true })}
           sharedLabMode={sharedLabMode}
           onOpenLabInfo={() => setLabInfoOpen(true)}
           onSignOut={handleSignOut}
@@ -256,6 +259,13 @@ export function AppShell({ student, children }: AppShellProps) {
         infoOpen={labInfoOpen}
         onCloseInfo={handleCloseLabInfo}
         signOutSignal={signOutSignal}
+      />
+
+      <ContextualTourOverlay
+        pathname={pathname}
+        student={student}
+        urduSupport={urduSupport}
+        liveFluencyXp={displayedFluencyXp}
       />
     </div>
   );

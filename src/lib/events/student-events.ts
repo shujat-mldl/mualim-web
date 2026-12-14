@@ -2,6 +2,7 @@ export const FLUENCY_XP_UPDATE_EVENT = 'mualim:fluency-xp-update';
 export const LAB_SIGNOUT_EVENT = 'mualim:signout';
 export const URDU_SUPPORT_UPDATE_EVENT = 'mualim:urdu-support-update';
 export const ACTIVE_MEDIA_PING_EVENT = 'mualim:active-media-ping';
+export const OPEN_CONTEXTUAL_GUIDE_EVENT = 'mualim:open-contextual-guide';
 
 export interface FluencyXpUpdateDetail {
   delta?: number;
@@ -10,6 +11,11 @@ export interface FluencyXpUpdateDetail {
 
 export interface UrduSupportUpdateDetail {
   enabled: boolean;
+}
+
+export interface OpenContextualGuideDetail {
+  routeKey?: string;
+  restart?: boolean;
 }
 
 /**
@@ -100,4 +106,36 @@ export function subscribeActiveMediaPing(handler: () => void): () => void {
 
   window.addEventListener(ACTIVE_MEDIA_PING_EVENT, handler);
   return () => window.removeEventListener(ACTIVE_MEDIA_PING_EVENT, handler);
+}
+
+/**
+ * Broadcasts an explicit student request to open or restart the interactive
+ * contextual spotlight tour for the current screen (or a specific route key).
+ */
+export function dispatchOpenContextualGuide(
+  detail: OpenContextualGuideDetail = {}
+): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(
+    new CustomEvent<OpenContextualGuideDetail>(OPEN_CONTEXTUAL_GUIDE_EVENT, {
+      detail,
+    })
+  );
+}
+
+export function subscribeOpenContextualGuide(
+  handler: (detail: OpenContextualGuideDetail) => void
+): () => void {
+  if (typeof window === 'undefined') return () => {};
+
+  const listener = (event: Event) => {
+    const customEvent = event as CustomEvent<
+      OpenContextualGuideDetail | undefined
+    >;
+    handler(customEvent.detail ?? {});
+  };
+
+  window.addEventListener(OPEN_CONTEXTUAL_GUIDE_EVENT, listener);
+  return () =>
+    window.removeEventListener(OPEN_CONTEXTUAL_GUIDE_EVENT, listener);
 }

@@ -132,7 +132,7 @@ export default async function ProgressPage() {
   return (
     <div className="passport-shell">
       {/* Deep-Forest/Teal SpeakUp Mastery Passport Hero */}
-      <section className="passport-hero">
+      <section className="passport-hero" data-tour="progress-summary">
         <div className="passport-hero-main">
           <div className="passport-hero-identity">
             <SpeakUpCoachAvatar
@@ -417,7 +417,7 @@ export default async function ProgressPage() {
       </section>
 
       {/* Middle Row: 5-Competency Pentagon + Bars */}
-      <section className="mualim-card">
+      <section className="mualim-card" data-tour="progress-competencies">
         <div className="card-header">
           <div>
             <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>

@@ -297,7 +297,7 @@ export function UnitOverviewClient({
       </nav>
 
       {/* Connected Unit Quest Hero Banner */}
-      <section className="mualim-card unit-quest-hero">
+      <section className="mualim-card unit-quest-hero" data-tour="unit-hero">
         <div className="unit-quest-hero-main">
           <div className="unit-quest-hero-identity">
             <SpeakUpCoachAvatar
@@ -468,7 +468,7 @@ export function UnitOverviewClient({
 
       <div className="grid-12">
         {/* Connected 5-Node Lesson Quest Path */}
-        <section className="mualim-card col-7">
+        <section className="mualim-card col-7" data-tour="unit-lessons-list">
           <div className="card-header" style={{ flexWrap: 'wrap', gap: '10px' }}>
             <div>
               <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
@@ -844,7 +844,10 @@ export function UnitOverviewClient({
               </button>
             ) : null}
 
-            <div className="unit-practice-launch-row">
+            <div
+              className="unit-practice-launch-row"
+              data-tour="unit-practice-shortcuts"
+            >
               <Link
                 href={`/practice/vocabulary?unit=${encodeURIComponent(unit.id)}`}
                 className="btn btn-primary btn-sm"

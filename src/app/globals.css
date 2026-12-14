@@ -790,6 +790,39 @@ button {
   border-color: var(--amber-600);
 }
 
+.guide-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 2px solid #0F766E;
+  background: #ECFDF5;
+  color: #064E3B;
+  box-shadow: 0 2px 0 rgba(4, 72, 60, 0.22);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.guide-hud-pill:hover:not(:disabled) {
+  background: #D1FAE5;
+  border-color: #04483C;
+  color: #04483C;
+}
+
+.guide-hud-pill:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.guide-hud-pill:focus-visible {
+  outline: 3px solid #F59E0B;
+  outline-offset: 2px;
+}
+
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -2395,6 +2428,7 @@ select.form-select:not(.game-unit-select) {
   }
   .xp-pill-top,
   .urdu-hud-pill,
+  .guide-hud-pill,
   .lab-neutral-pill,
   .signout-pill-top {
     padding: 8px 12px;
@@ -2529,6 +2563,7 @@ select.form-select:not(.game-unit-select) {
     min-height: 44px;
   }
   .lab-neutral-pill,
+  .guide-hud-pill,
   .signout-pill-top {
     padding: 6px 10px;
     min-width: 44px;
@@ -2536,6 +2571,7 @@ select.form-select:not(.game-unit-select) {
     justify-content: center;
   }
   .lab-neutral-pill span,
+  .guide-hud-pill span,
   .signout-pill-top span {
     display: none;
   }
@@ -7122,8 +7158,509 @@ select.form-select:not(.game-unit-select) {
   .roadmap-node.quest-unit-node:hover,
   .puzzle-opt-btn:active:not(:disabled),
   .gym-tile-option:active:not(:disabled),
-  .btn-feature-gold:active:not(:disabled) {
+  .btn-feature-gold:active:not(:disabled),
+  .first-steps-win-tile:hover,
+  .contextual-tour-primary-btn:active:not(:disabled) {
     transform: none !important;
+  }
+  .tour-spotlight-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Contextual Onboarding, Non-Blocking Spotlight Ring & First-Steps Starter Quest
+   ========================================================================== */
+
+@keyframes tourSpotlightPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px rgba(16, 185, 129, 0.34),
+      0 0 0 9px rgba(245, 158, 11, 0.22),
+      0 10px 26px rgba(4, 72, 60, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px rgba(16, 185, 129, 0.44),
+      0 0 0 12px rgba(245, 158, 11, 0.28),
+      0 12px 30px rgba(4, 72, 60, 0.22);
+  }
+}
+
+.tour-spotlight-ring {
+  position: fixed;
+  z-index: 78;
+  pointer-events: none;
+  border-radius: 18px;
+  border: 3px solid #F59E0B;
+  box-shadow:
+    0 0 0 4px rgba(16, 185, 129, 0.34),
+    0 0 0 9px rgba(245, 158, 11, 0.22),
+    0 10px 26px rgba(4, 72, 60, 0.16);
+  transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+  animation: tourSpotlightPulse 2.4s ease-in-out infinite;
+}
+
+.contextual-tour-dock {
+  position: fixed;
+  z-index: 79;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  pointer-events: auto;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF8 100%);
+  border: 2.5px solid #0F766E;
+  box-shadow:
+    0 18px 42px rgba(4, 72, 60, 0.24),
+    0 4px 0 #04483C;
+  padding: 16px 18px 14px;
+  color: #0F172A;
+}
+
+.contextual-tour-dock.dock-bottom-right {
+  right: 20px;
+  bottom: 20px;
+}
+
+.contextual-tour-dock.dock-bottom-left {
+  left: 20px;
+  bottom: 20px;
+}
+
+.contextual-tour-dock.dock-top-right {
+  right: 16px;
+  top: 78px;
+}
+
+.contextual-tour-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contextual-tour-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.contextual-tour-badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.contextual-tour-gold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1.5px solid #F59E0B;
+  color: #92400E;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.contextual-tour-title {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #064E3B;
+  line-height: 1.25;
+  margin: 5px 0 0;
+}
+
+.contextual-tour-close-btn {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.contextual-tour-close-btn:hover {
+  background: #F1F5F9;
+  border-color: #64748B;
+  color: #0F172A;
+}
+
+.contextual-tour-progress-track {
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin: 12px 0 11px;
+}
+
+.contextual-tour-body-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contextual-tour-eyebrow {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0F766E;
+}
+
+.contextual-tour-body {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #0F172A;
+  margin: 0;
+}
+
+.contextual-tour-try-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #FFFBEB 0%, #ECFDF5 100%);
+  border: 1.5px solid #F59E0B;
+  font-size: 13.5px;
+  line-height: 1.44;
+  color: #064E3B;
+  font-weight: 600;
+}
+
+.contextual-tour-try-label {
+  font-weight: 800;
+  color: #92400E;
+}
+
+.contextual-tour-urdu-wrap {
+  margin-top: 2px;
+}
+
+.contextual-tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1.5px solid #E2E8F0;
+}
+
+.contextual-tour-footer-left,
+.contextual-tour-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.contextual-tour-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1.5px solid #0F766E;
+  background: #F0FDFA;
+  color: #064E3B;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.contextual-tour-audio-btn:hover {
+  background: #CCFBF1;
+}
+
+.contextual-tour-audio-btn.is-active {
+  background: #0F766E;
+  color: #FFFFFF;
+}
+
+.contextual-tour-skip-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 8px;
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contextual-tour-skip-btn:hover {
+  color: #0F172A;
+}
+
+.contextual-tour-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contextual-tour-back-btn:hover {
+  background: #F8FAFC;
+  border-color: #64748B;
+}
+
+.contextual-tour-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 12px;
+  border: 2px solid #04483C;
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #04483C;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.12s ease;
+}
+
+.contextual-tour-primary-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.contextual-tour-primary-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #04483C;
+}
+
+.contextual-tour-close-btn:focus-visible,
+.contextual-tour-audio-btn:focus-visible,
+.contextual-tour-skip-btn:focus-visible,
+.contextual-tour-back-btn:focus-visible,
+.contextual-tour-primary-btn:focus-visible,
+.first-steps-dismiss-btn:focus-visible,
+.first-steps-win-tile:focus-visible {
+  outline: 3px solid #F59E0B;
+  outline-offset: 2px;
+}
+
+/* Zero-Progress "Your First 3 Wins" Starter Quest Card */
+.first-steps-quest-card {
+  background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 54%, #FFFBEB 100%);
+  border: 2px solid #10B981;
+  border-radius: 22px;
+  padding: 20px 22px;
+  box-shadow:
+    0 8px 24px rgba(4, 72, 60, 0.08),
+    0 3px 0 rgba(16, 185, 129, 0.28);
+}
+
+.first-steps-quest-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.first-steps-quest-heading-wrap {
+  min-width: 0;
+  flex: 1 1 300px;
+}
+
+.first-steps-gold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1.5px solid #F59E0B;
+  color: #92400E;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.first-steps-quest-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #064E3B;
+  line-height: 1.25;
+  margin: 8px 0 0;
+}
+
+.first-steps-quest-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.first-steps-dismiss-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.first-steps-dismiss-btn:hover {
+  background: #F1F5F9;
+  border-color: #64748B;
+  color: #0F172A;
+}
+
+.first-steps-urdu-wrap {
+  margin-top: 12px;
+}
+
+.first-steps-win-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.first-steps-win-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 2px solid #A7F3D0;
+  box-shadow: 0 3px 0 rgba(4, 72, 60, 0.12);
+  text-decoration: none;
+  color: #0F172A;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.first-steps-win-tile:hover {
+  border-color: #10B981;
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 16px rgba(4, 72, 60, 0.12),
+    0 3px 0 #10B981;
+}
+
+.first-steps-win-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.first-steps-win-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.first-steps-win-icon.is-emerald {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.first-steps-win-icon.is-gold {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.first-steps-win-icon.is-teal {
+  background: #CCFBF1;
+  color: #0F766E;
+}
+
+.first-steps-win-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #064E3B;
+  line-height: 1.3;
+}
+
+.first-steps-win-copy {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #334155;
+  margin: 0;
+}
+
+.first-steps-win-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F766E;
+  margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+  .first-steps-win-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .contextual-tour-dock.dock-bottom-right,
+  .contextual-tour-dock.dock-bottom-left {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: 62vh;
+  }
+  .contextual-tour-dock.dock-top-right {
+    left: 12px;
+    right: 12px;
+    top: 70px;
+    bottom: auto;
+    width: auto;
+    max-height: 55vh;
+  }
+  .first-steps-quest-card {
+    padding: 16px;
+  }
+  .first-steps-quest-title {
+    font-size: 19px;
   }
 }
 
@@ -7150,7 +7687,11 @@ select.form-select:not(.game-unit-select) {
   .toast-stack,
   .today-analytics-backdrop,
   .modal-backdrop,
-  .studio-mic-btn {
+  .studio-mic-btn,
+  .tour-spotlight-ring,
+  .contextual-tour-dock,
+  .first-steps-quest-card,
+  .guide-hud-pill {
     display: none !important;
   }
 

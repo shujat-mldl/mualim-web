@@ -408,3 +408,34 @@ export function buildRetriesSummary(
     targetSessionId,
   };
 }
+
+export interface ZeroLearningProgressInput {
+  role?: 'student' | 'teacher' | 'coordinator';
+  hasLessonProgress: boolean;
+  practicedVocabCount: number;
+  completedSpeakingSessionsCount: number;
+  totalVerifiedSpeakingSec: number;
+  verifiedSpeakingTurnsCount: number;
+  evaluatedWritingCount: number;
+}
+
+/**
+ * Pure server-verified predicate identifying students with zero actual learning
+ * progress across lessons, vocabulary, speaking sessions/turns, and evaluated writing.
+ * Intentionally ignores account age, login count, and placement completion so
+ * returning zero-progress students always receive contextual guided onboarding.
+ */
+export function computeHasZeroLearningProgress(
+  params: ZeroLearningProgressInput
+): boolean {
+  return (
+    params.role !== 'teacher' &&
+    params.role !== 'coordinator' &&
+    params.hasLessonProgress === false &&
+    params.practicedVocabCount === 0 &&
+    params.completedSpeakingSessionsCount === 0 &&
+    params.totalVerifiedSpeakingSec === 0 &&
+    params.verifiedSpeakingTurnsCount === 0 &&
+    params.evaluatedWritingCount === 0
+  );
+}

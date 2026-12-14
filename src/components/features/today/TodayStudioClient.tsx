@@ -34,6 +34,7 @@ import {
 import { AssignmentsRetriesCard } from '@/components/features/dashboard/AssignmentsRetriesCard';
 import { CompetenciesCard } from '@/components/features/dashboard/CompetenciesCard';
 import { StageProgressBar } from '@/components/features/dashboard/StageProgressBar';
+import { FirstStepsQuestCard } from '@/components/features/onboarding/FirstStepsQuestCard';
 import { PlacementInviteBanner } from '@/components/features/placement/PlacementInviteBanner';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
@@ -403,7 +404,10 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             <span className="mono">{data.overallProgressPct}% Mastery</span>
           </span>
 
-          <label className="today-unit-selector-wrap">
+          <label
+            className="today-unit-selector-wrap"
+            data-tour="today-unit-selector"
+          >
             <span className="today-unit-selector-tag" aria-hidden="true">
               <Compass size={16} />
               <span>UNIT</span>
@@ -442,6 +446,15 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         </div>
       </header>
 
+      {/* Zero-Progress "Your First 3 Wins" Guided Starter Quest */}
+      <FirstStepsQuestCard
+        student={student}
+        firstLessonId={focusLesson?.id ?? data.recommendedLesson.lessonId}
+        showPlacementInvite={Boolean(data.showPlacementInvite)}
+        urduSupport={urduSupport}
+        liveFluencyXp={displayedFluencyXp}
+      />
+
       {/* Optional 3-Minute Spoken Placement Invite Banner */}
       <PlacementInviteBanner
         initialVisible={Boolean(data.showPlacementInvite)}
@@ -452,6 +465,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         {/* Left (7 cols): Today's Guided Lesson Quest */}
         <section
           className="today-mission-hero"
+          data-tour="today-mission-hero"
           aria-label="Today’s Guided Mission"
         >
           <div className="today-mission-top">
@@ -611,6 +625,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         {/* Right (5 cols): Prominent Illustrated 2-Up Classmate Partner Co-Op Arena */}
         <section
           className="mualim-card today-partner-arena-card"
+          data-tour="today-partner-arena"
           aria-label="2-Up Classmate Partner Co-Op Speaking Arena"
         >
           <div className="today-partner-banner">

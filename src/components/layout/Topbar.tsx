@@ -4,6 +4,7 @@ import type { RefObject } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  HelpCircle,
   Languages,
   Lock,
   LogOut,
@@ -65,6 +66,7 @@ interface TopbarProps {
   urduSupport: boolean;
   urduUpdating?: boolean;
   onToggleUrduSupport: () => void;
+  onOpenGuide?: () => void;
   sharedLabMode: boolean;
   onOpenLabInfo: () => void;
   onSignOut: () => void;
@@ -96,6 +98,7 @@ export function Topbar({
   urduSupport,
   urduUpdating = false,
   onToggleUrduSupport,
+  onOpenGuide,
   sharedLabMode,
   onOpenLabInfo,
   onSignOut,
@@ -193,6 +196,7 @@ export function Topbar({
             <button
               type="button"
               className={`urdu-hud-pill ${urduSupport ? 'is-on' : 'is-off'}`}
+              data-tour="topbar-urdu-xp"
               aria-pressed={urduSupport}
               disabled={urduUpdating}
               onClick={onToggleUrduSupport}
@@ -200,6 +204,17 @@ export function Topbar({
             >
               <Languages size={15} aria-hidden="true" />
               <span>{urduSupport ? 'Urdu: ON' : 'Urdu: OFF'}</span>
+            </button>
+
+            <button
+              type="button"
+              className="guide-hud-pill"
+              onClick={onOpenGuide}
+              aria-label="Open page guide"
+              title="Open interactive step-by-step guide for this screen"
+            >
+              <HelpCircle size={15} aria-hidden="true" />
+              <span>Guide</span>
             </button>
           </>
         )}

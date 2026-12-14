@@ -13,10 +13,13 @@ import {
   buildDynamicStages,
   buildRetriesSummary,
   computeCompetencies,
+  computeHasZeroLearningProgress,
   pickRecommendedLesson,
   secondsToDisplayMinutes,
   type UnretriedCoachingCardSummary,
 } from '@/lib/dashboard/metrics';
+
+export { computeHasZeroLearningProgress };
 import { getDevPreviewPlacementState } from '@/lib/placement/evaluator';
 import {
   getStudentLessonProgressMap,
@@ -90,7 +93,8 @@ function buildDevPreviewProfile(
   stage: ProficiencyStage,
   placedStage: ProficiencyStage | null,
   placementCompleted: boolean,
-  fluencyXp: number
+  fluencyXp: number,
+  hasZeroProgress: boolean
 ): StudentShellProfile {
   const fullName = 'Student Learner';
   return {
@@ -111,6 +115,7 @@ function buildDevPreviewProfile(
     activeUnitId,
     sharedLabTimeoutSec: 600,
     urduSupport: true,
+    hasZeroProgress,
   };
 }
 
@@ -153,12 +158,26 @@ const loadAggregatedStudentContext = cache(
         units.find((u) => unitStatuses[u.id] === 'active') ?? units[0];
       const activeUnitId = activeUnit?.id ?? 'u1';
 
+      const devPracticedVocabCount = vocabProgress.filter(
+        (v) => v.practiced || v.pronunciationVerified
+      ).length;
+      const devHasZeroProgress = computeHasZeroLearningProgress({
+        role: 'student',
+        hasLessonProgress: hasAnyLessonProgress(progressByLessonId),
+        practicedVocabCount: devPracticedVocabCount,
+        completedSpeakingSessionsCount: 0,
+        totalVerifiedSpeakingSec: 0,
+        verifiedSpeakingTurnsCount: 0,
+        evaluatedWritingCount: 0,
+      });
+
       const previewStudent = buildDevPreviewProfile(
         activeUnitId,
         derivedStage,
         placedStageLabel,
         devPlacement.completed,
-        devPlacement.xpBonusAwarded
+        devPlacement.xpBonusAwarded,
+        devHasZeroProgress
       );
       const competencies = computeCompetencies({
         units,
@@ -381,6 +400,19 @@ const loadAggregatedStudentContext = cache(
         ? profile.role
         : 'student';
 
+    const practicedVocabCount = vocabProgress.filter(
+      (v) => v.practiced || v.pronunciationVerified
+    ).length;
+    const hasZeroProgress = computeHasZeroLearningProgress({
+      role: resolvedRole,
+      hasLessonProgress: hasAnyLessonProgress(progressByLessonId),
+      practicedVocabCount,
+      completedSpeakingSessionsCount: completedSessions.length,
+      totalVerifiedSpeakingSec,
+      verifiedSpeakingTurnsCount,
+      evaluatedWritingCount,
+    });
+
     const student: StudentShellProfile = {
       id: profile.id,
       role: resolvedRole,
@@ -399,6 +431,7 @@ const loadAggregatedStudentContext = cache(
       activeUnitId,
       sharedLabTimeoutSec: school?.shared_lab_timeout_sec ?? 600,
       urduSupport: profile.urdu_support,
+      hasZeroProgress,
     };
 
     const showPlacementInvite =

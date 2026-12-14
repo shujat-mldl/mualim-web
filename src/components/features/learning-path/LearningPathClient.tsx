@@ -191,6 +191,7 @@ export function LearningPathClient({
             className="segmented"
             role="group"
             aria-label="Learning Path Display Mode"
+            data-tour="world-view-toggle"
           >
             <button
               type="button"
@@ -285,6 +286,7 @@ export function LearningPathClient({
         {/* Stage Filter Pill Bar synced with ?stage= */}
         <div
           className="world-map-stage-filters"
+          data-tour="world-stage-filters"
           role="group"
           aria-label="Filter by Proficiency Stage"
         >
@@ -390,6 +392,9 @@ export function LearningPathClient({
                         <article
                           key={unit.id}
                           className={`roadmap-node quest-unit-node ${status}`}
+                          data-tour={
+                            isActive ? 'world-active-quest' : undefined
+                          }
                         >
                           <div className="quest-node-top">
                             {/* Circular SVG Unit Mastery Ring */}

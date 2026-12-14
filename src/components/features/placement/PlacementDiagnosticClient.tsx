@@ -822,6 +822,7 @@ export function PlacementDiagnosticClient({
       {/* Header Banner */}
       <section
         className="mualim-card"
+        data-tour="placement-hero"
         style={{
           marginBottom: '18px',
           background:
@@ -1117,6 +1118,7 @@ export function PlacementDiagnosticClient({
         {/* Recording Dock (Cobalt strictly while isRecording === true) */}
         <div
           className={`recording-dock ${isRecording ? 'is-recording' : ''}`}
+          data-tour="placement-recorder"
           style={{
             padding: '18px 22px',
             borderTop: '1px solid var(--border-subtle)',
@@ -1320,6 +1322,7 @@ export function PlacementDiagnosticClient({
 
       {/* Footer Escape Hatch */}
       <div
+        data-tour="placement-skip"
         style={{
           display: 'flex',
           justifyContent: 'space-between',

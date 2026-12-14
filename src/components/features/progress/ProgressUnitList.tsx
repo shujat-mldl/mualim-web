@@ -57,7 +57,7 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
   const miniCirc = 2 * Math.PI * miniR;
 
   return (
-    <section className="mualim-card">
+    <section className="mualim-card" data-tour="progress-units">
       <div
         className="card-header"
         style={{ flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}

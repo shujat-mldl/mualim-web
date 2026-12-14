@@ -35,6 +35,7 @@ export interface StudentShellProfile {
   activeUnitId: string;
   sharedLabTimeoutSec: number;
   urduSupport: boolean;
+  hasZeroProgress?: boolean;
 }
 
 export interface VocabItem {

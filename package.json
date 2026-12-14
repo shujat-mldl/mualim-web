@@ -34,8 +34,9 @@
     "test:game-overhaul": "node --test tests/game-overhaul.test.ts",
     "test:progress-drill": "node --test tests/progress-and-drill.test.ts",
     "test:visual-polish": "node --test tests/visual-polish-system.test.ts",
+    "test:onboarding": "node --experimental-strip-types --test tests/contextual-onboarding.test.ts",
     "test": "npm run test:all",
-    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register && npm run test:teacher && npm run test:placement && npm run test:ux-a11y && npm run test:today-studio && npm run test:lesson-stage && npm run test:speaking-stage && npm run test:practice-world && npm run test:hardening-a && npm run test:hardening-b && npm run test:game-overhaul && npm run test:progress-drill && npm run test:visual-polish",
+    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register && npm run test:teacher && npm run test:placement && npm run test:ux-a11y && npm run test:today-studio && npm run test:lesson-stage && npm run test:speaking-stage && npm run test:practice-world && npm run test:hardening-a && npm run test:hardening-b && npm run test:game-overhaul && npm run test:progress-drill && npm run test:visual-polish && npm run test:onboarding",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },
