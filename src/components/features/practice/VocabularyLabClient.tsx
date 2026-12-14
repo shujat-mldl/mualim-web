@@ -11,8 +11,10 @@ import {
 import { useRouter } from 'next/navigation';
 import {
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Compass,
   Eye,
   EyeOff,
   GalleryHorizontalEnd,
@@ -898,6 +900,10 @@ export function VocabularyLabClient({
       <section className="vocab-toolbar-card">
         <div className="vocab-toolbar-left">
           <div className="game-unit-select-wrap">
+            <span className="game-unit-selector-tag" aria-hidden="true">
+              <Compass size={15} />
+              <span>UNIT</span>
+            </span>
             <label htmlFor="vocabUnitSelect" className="sr-only">
               Filter vocabulary by unit
             </label>
@@ -927,6 +933,9 @@ export function VocabularyLabClient({
                 );
               })}
             </select>
+            <span className="select-chevron-badge" aria-hidden="true">
+              <ChevronDown size={19} strokeWidth={2.6} />
+            </span>
           </div>
 
           <div

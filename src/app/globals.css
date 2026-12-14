@@ -65,7 +65,7 @@
 
   /* Layout Dimensions */
   --topbar-h: 76px;
-  --sidebar-w: 240px;
+  --sidebar-w: 304px;
   --sidebar-rail-w: 64px;
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -220,12 +220,12 @@ button {
 }
 
 .sidebar {
-  width: 272px;
+  width: var(--sidebar-w);
+  max-width: calc(100vw - 20px);
   flex-shrink: 0;
-  background: linear-gradient(180deg, rgba(11, 18, 32, 0.97) 0%, rgba(15, 23, 42, 0.97) 100%);
-  backdrop-filter: blur(18px);
-  border-right: 1px solid rgba(112, 188, 160, 0.18);
-  color: #CBD5E1;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F6FCF9 56%, #ECFDF5 100%);
+  border-right: 2px solid #A7F3D0;
+  color: #0F172A;
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -246,7 +246,7 @@ button {
   transform: translateX(0);
   visibility: visible;
   pointer-events: auto;
-  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+  box-shadow: 0 24px 60px rgba(4, 72, 60, 0.24), 4px 0 0 rgba(15, 118, 110, 0.08);
 }
 
 .sidebar.collapsed:not(.mobile-open) {
@@ -257,20 +257,21 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #E2E8F0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.08);
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   flex-shrink: 0;
 }
 
 .sidebar-close-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(112, 188, 160, 0.4);
-  color: #FFFFFF;
+  background: #ECFDF5;
+  border-color: #0F766E;
+  color: #04483C;
 }
 
 .sidebar-brand {
@@ -278,8 +279,9 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--navy-border);
+  padding: 0 16px;
+  background: #FFFFFF;
+  border-bottom: 1.5px solid #D1FAE5;
   gap: 10px;
 }
 
@@ -308,6 +310,14 @@ button {
   border-radius: 10px;
   padding: 5px;
   box-shadow: 0 1px 3px rgba(2, 6, 23, 0.22);
+}
+
+.sidebar .brand-surface-pill,
+.sidebar .brand-surface-mark {
+  background: transparent;
+  box-shadow: none;
+  padding: 2px 0;
+  border-radius: 0;
 }
 
 .brand-lockup {
@@ -343,17 +353,18 @@ button {
 
 .sidebar .brand-lockup,
 .sidebar .brand-name {
-  color: #FFFFFF;
+  color: #09111E;
 }
 
 .sidebar .brand-sub {
-  color: #34D399;
+  color: #065F46;
 }
 
 .sidebar.collapsed:not(.mobile-open) .brand-text,
 .sidebar.collapsed:not(.mobile-open) .nav-label,
 .sidebar.collapsed:not(.mobile-open) .nav-section-title,
 .sidebar.collapsed:not(.mobile-open) .nav-badge,
+.sidebar.collapsed:not(.mobile-open) .nav-item-arrow,
 .sidebar.collapsed:not(.mobile-open) .sidebar-footer-text {
   display: none;
 }
@@ -362,10 +373,10 @@ button {
   flex: 1;
   overflow-y: auto;
   overflow-x: visible;
-  padding: 14px 10px;
+  padding: 14px 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
 .sidebar.collapsed:not(.mobile-open) .sidebar-nav {
@@ -373,31 +384,31 @@ button {
 }
 
 .nav-section-title {
-  font-size: 11px;
-  font-weight: 700;
-  color: #94A3B8;
+  font-size: 12px;
+  font-weight: 800;
+  color: #065F46;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  padding: 10px 10px 5px;
+  padding: 10px 10px 6px;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 9px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  gap: 12px;
+  min-height: 50px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
   background: transparent;
-  color: #CBD5E1;
-  font-size: 14px;
-  font-weight: 500;
+  color: #0F172A;
+  font-size: 15.5px;
+  font-weight: 700;
   text-align: left;
   text-decoration: none;
   width: 100%;
-  margin-bottom: 2px;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  margin-bottom: 4px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
   position: relative;
 }
 
@@ -407,62 +418,118 @@ button {
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #F8FAFC;
+  background: #FFFFFF;
+  border-color: #6EE7B7;
+  color: #04483C;
+  box-shadow: 0 2px 0 rgba(15, 118, 110, 0.14);
 }
 
 .nav-item.active {
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #34D399;
-  font-weight: 600;
-  box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.12);
+  background: linear-gradient(135deg, #04483C 0%, #0F766E 100%);
+  border: 2px solid #10B981;
+  color: #FFFFFF;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #033027, 0 8px 18px rgba(4, 72, 60, 0.18);
 }
 
 .nav-item.active::before {
-  content: "";
-  position: absolute;
-  left: -1px;
-  top: 7px;
-  bottom: 7px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: #10B981;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+  display: none;
 }
 
-.nav-item svg {
+.nav-item > svg {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+}
+
+.nav-icon-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-icon-tile.tone-emerald {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #047857;
+}
+
+.nav-icon-tile.tone-teal {
+  background: #F0FDFA;
+  border-color: #99F6E4;
+  color: #0F766E;
+}
+
+.nav-icon-tile.tone-gold {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #B45309;
+}
+
+.nav-icon-tile.tone-mint {
+  background: #DCFCE7;
+  border-color: #86EFAC;
+  color: #15803D;
+}
+
+.nav-icon-tile.tone-amber {
+  background: #FFEDD5;
+  border-color: #FDBA74;
+  color: #C2410C;
+}
+
+.nav-icon-tile.tone-berry {
+  background: #FCE7F3;
+  border-color: #F9A8D4;
+  color: #9D174D;
+}
+
+.nav-item.active .nav-icon-tile {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #FFFFFF;
+}
+
+.nav-item-arrow {
+  margin-left: auto;
+  width: 16px;
+  height: 16px;
   color: #94A3B8;
-  transition: color 0.15s ease;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
 }
 
-.nav-item:hover svg {
-  color: #F8FAFC;
+.nav-item:hover .nav-item-arrow {
+  color: #0F766E;
+  transform: translateX(2px);
 }
 
-.nav-item.active svg {
-  color: #34D399;
+.nav-item.active .nav-item-arrow {
+  color: #A7F3D0;
 }
 
 .nav-badge {
   margin-left: auto;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 800;
   letter-spacing: 0.03em;
-  padding: 2px 7px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34D399;
+  background: #FEF3C7;
+  border: 1.5px solid #F59E0B;
+  color: #78350F;
 }
 
 .nav-item.active .nav-badge {
-  background: rgba(16, 185, 129, 0.24);
-  border-color: rgba(52, 211, 153, 0.45);
-  color: #A7F3D0;
+  background: #FEF3C7;
+  border-color: #FBBF24;
+  color: #78350F;
 }
 
 /* Collapsed icon rail tooltips */
@@ -486,19 +553,20 @@ button {
 }
 
 .sidebar-footer {
-  padding: 12px;
-  border-top: 1px solid var(--navy-border);
-  background: transparent;
+  padding: 14px;
+  border-top: 1.5px solid #D1FAE5;
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .sidebar-student-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--navy-border);
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 2px solid #A7F3D0;
+  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.14);
 }
 
 .sidebar.collapsed:not(.mobile-open) .sidebar-student-card {
@@ -506,20 +574,22 @@ button {
   padding: 6px;
   background: transparent;
   border-color: transparent;
+  box-shadow: none;
 }
 
 .sidebar-student-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  color: #09111E;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .sidebar-student-meta {
-  font-size: 11.5px;
-  color: #94A3B8;
+  font-size: 13px;
+  font-weight: 700;
+  color: #065F46;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1168,6 +1238,21 @@ button {
 .form-input,
 .form-select {
   min-height: 40px;
+}
+
+select.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+select.form-select:not(.game-unit-select) {
+  padding-right: 44px !important;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  background-size: 28px 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none'%3E%3Crect x='1' y='1' width='26' height='26' rx='8' fill='%23ECFDF5' stroke='%236EE7B7' stroke-width='1.5'/%3E%3Cpath d='M10 12.5L14 16.5L18 12.5' stroke='%2304483C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .form-textarea {
@@ -2617,10 +2702,14 @@ button {
   min-height: 52px;
   min-width: 420px;
   max-width: 540px;
-  padding: 10px 36px 10px 14px;
+  padding: 10px 56px 10px 14px;
   border: none;
   border-radius: 0;
   background-color: #FFFFFF;
+  background-image: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   color: #09111E;
   font-size: 16px;
   font-weight: 800;
@@ -2634,6 +2723,32 @@ button {
 .today-unit-selector-wrap:has(.today-unit-select:focus-visible) {
   outline: 2px solid var(--cobalt-600);
   outline-offset: 2px;
+}
+
+.select-chevron-badge {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #ECFDF5;
+  border: 1.5px solid #6EE7B7;
+  color: #04483C;
+  box-shadow: 0 2px 0 rgba(15, 118, 110, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.today-unit-selector-wrap:hover .select-chevron-badge,
+.game-unit-select-wrap:hover .select-chevron-badge {
+  background: #D1FAE5;
+  border-color: #0F766E;
+  color: #04483C;
 }
 
 /* Band 1: 7-col Main Quest Hero + 5-col Illustrated 2-Up Classmate Partner Arena */
@@ -6659,28 +6774,65 @@ button {
 .game-unit-select-wrap {
   display: inline-flex;
   align-items: center;
+  gap: 0;
+  position: relative;
   min-width: 0;
+  border-radius: 16px;
+  border: 2.5px solid #0F766E;
+  background: #FFFFFF;
+  box-shadow: 0 4px 0 rgba(15, 118, 110, 0.22);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.game-unit-select-wrap:hover {
+  border-color: #04483C;
+  box-shadow: 0 4px 0 rgba(4, 72, 60, 0.28);
+}
+
+.game-unit-selector-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 13px;
+  align-self: stretch;
+  background: linear-gradient(180deg, #0F766E 0%, #04483C 100%);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
 }
 
 .game-unit-select {
   min-height: 50px;
-  min-width: 360px;
-  max-width: 480px;
-  padding: 10px 38px 10px 14px;
-  border-radius: 14px;
-  border: 2.5px solid #0F766E;
+  min-width: 340px;
+  max-width: 460px;
+  padding: 10px 56px 10px 14px;
+  border: none;
+  border-radius: 0;
   background-color: #FFFFFF;
+  background-image: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
   color: #09111E;
   font-size: 15.5px;
   font-weight: 800;
-  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.2);
+  box-shadow: none;
   cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.game-unit-select:hover {
-  border-color: #04483C;
-  box-shadow: 0 3px 0 rgba(4, 72, 60, 0.28);
+.game-unit-select:focus,
+.game-unit-select:focus-visible {
+  outline: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.game-unit-select-wrap:has(.game-unit-select:focus-visible) {
+  outline: 2px solid var(--cobalt-600);
+  outline-offset: 2px;
 }
 
 /* Illustrated 2-Student Co-Op Game Arena Banner */

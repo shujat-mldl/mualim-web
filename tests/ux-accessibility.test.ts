@@ -32,10 +32,20 @@ describe('Wave 1 — UX Accessibility & Design Token Contracts', () => {
     assert.match(css, /--crimson-50:\s*#FEF2F2;/);
     assert.match(css, /\.btn-danger\s*\{[^}]*color:\s*var\(--crimson-700\);/);
 
-    // High-contrast .nav-section-title on Midnight Navy sidebar
+    // High-contrast .nav-section-title on Daylight Game-Studio drawer
     assert.match(
       css,
-      /\.nav-section-title\s*\{[^}]*font-size:\s*11px;[^}]*color:\s*#94A3B8;/
+      /\.nav-section-title\s*\{[^}]*font-size:\s*12px;[^}]*color:\s*#065F46;/
+    );
+
+    // Tactile custom dropdown icon badge strips native browser select arrows and stays non-blocking
+    assert.match(
+      css,
+      /\.select-chevron-badge\s*\{[^}]*pointer-events:\s*none;/
+    );
+    assert.match(
+      css,
+      /select\.form-select\s*\{[^}]*appearance:\s*none;/
     );
 
     // .skip-link visible on keyboard focus
@@ -89,7 +99,7 @@ describe('Wave 1 — UX Accessibility & Design Token Contracts', () => {
     assert.match(appShell, /document\.body\.style\.overflow\s*=\s*'hidden'/);
   });
 
-  it('Sidebar.tsx exposes aria-label on collapsed rail links while keeping .nav-label intact', () => {
+  it('Sidebar.tsx exposes aria-label on collapsed rail links, renders Daylight nav-icon-tile & SpeakUpCoachAvatar, and removes avatar-circle initials', () => {
     const sidebar = readRepoFile('src/components/layout/Sidebar.tsx');
 
     assert.match(
@@ -98,6 +108,32 @@ describe('Wave 1 — UX Accessibility & Design Token Contracts', () => {
     );
     assert.match(sidebar, /<span className="nav-label">\{item\.label\}<\/span>/);
     assert.match(sidebar, /aria-label="Expand navigation labels"/);
+    assert.match(sidebar, /nav-icon-tile/);
+    assert.match(sidebar, /SpeakUpCoachAvatar/);
+    assert.doesNotMatch(sidebar, /student\.initials/);
+    assert.doesNotMatch(sidebar, /avatar-circle/);
+  });
+
+  it('TodayStudioClient, VocabularyLabClient, and WritingGrammarLabClient render tactile .select-chevron-badge with ChevronDown', () => {
+    const files = [
+      'src/components/features/today/TodayStudioClient.tsx',
+      'src/components/features/practice/VocabularyLabClient.tsx',
+      'src/components/features/practice/WritingGrammarLabClient.tsx',
+    ];
+
+    for (const file of files) {
+      const source = readRepoFile(file);
+      assert.match(
+        source,
+        /select-chevron-badge/,
+        `${file} must render .select-chevron-badge`
+      );
+      assert.match(
+        source,
+        /<ChevronDown\b/,
+        `${file} must render <ChevronDown /> inside .select-chevron-badge`
+      );
+    }
   });
 
   it('Modal.tsx links dialog via aria-labelledby to an h2 heading and locks body scroll', () => {

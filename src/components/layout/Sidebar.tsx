@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {
   BarChart3,
   BookOpen,
+  ChevronRight,
   GraduationCap,
   Home,
   Layers,
@@ -15,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
+import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import type { StudentShellProfile } from '@/types/domain';
 
 interface SidebarProps {
@@ -27,12 +29,15 @@ interface SidebarProps {
   onExpandRail?: () => void;
 }
 
+type NavTone = 'emerald' | 'teal' | 'gold' | 'mint' | 'amber' | 'berry';
+
 interface NavItemConfig {
   label: string;
   tooltip: string;
   href: string;
   isActive: (pathname: string) => boolean;
   icon: typeof Home;
+  tone: NavTone;
   badge?: string;
 }
 
@@ -65,6 +70,7 @@ export function Sidebar({
                 href: '/teacher',
                 isActive: (path: string) => path.startsWith('/teacher'),
                 icon: GraduationCap,
+                tone: 'teal' as const,
                 badge: 'Staff',
               },
             ],
@@ -80,6 +86,7 @@ export function Sidebar({
           href: '/dashboard',
           isActive: (path) => path === '/dashboard',
           icon: Home,
+          tone: 'emerald',
         },
         {
           label: 'Learning Path',
@@ -87,6 +94,7 @@ export function Sidebar({
           href: '/learning-path',
           isActive: (path) => path.startsWith('/learning-path'),
           icon: Map,
+          tone: 'teal',
         },
         {
           label: 'Current Unit',
@@ -95,6 +103,7 @@ export function Sidebar({
           isActive: (path) =>
             path.startsWith('/units') || path.startsWith('/lessons'),
           icon: BookOpen,
+          tone: 'gold',
         },
       ],
     },
@@ -107,6 +116,7 @@ export function Sidebar({
           href: '/speaking-studio',
           isActive: (path) => path.startsWith('/speaking-studio'),
           icon: Mic,
+          tone: 'mint',
           badge: 'Studio',
         },
         {
@@ -115,6 +125,7 @@ export function Sidebar({
           href: '/practice/writing-grammar',
           isActive: (path) => path.startsWith('/practice/writing-grammar'),
           icon: PenLine,
+          tone: 'amber',
         },
         {
           label: 'Vocabulary Deck',
@@ -122,6 +133,7 @@ export function Sidebar({
           href: '/practice/vocabulary',
           isActive: (path) => path.startsWith('/practice/vocabulary'),
           icon: Layers,
+          tone: 'berry',
         },
       ],
     },
@@ -134,6 +146,7 @@ export function Sidebar({
           href: '/feedback/latest',
           isActive: (path) => path.startsWith('/feedback'),
           icon: Sparkles,
+          tone: 'gold',
         },
         {
           label: 'My Progress',
@@ -141,6 +154,7 @@ export function Sidebar({
           href: '/progress',
           isActive: (path) => path.startsWith('/progress'),
           icon: BarChart3,
+          tone: 'teal',
         },
       ],
     },
@@ -200,10 +214,21 @@ export function Sidebar({
                   aria-label={showCompactMark ? item.tooltip : undefined}
                   aria-current={active ? 'page' : undefined}
                 >
-                  <Icon size={18} aria-hidden="true" />
+                  <span
+                    className={`nav-icon-tile tone-${item.tone}`}
+                    aria-hidden="true"
+                  >
+                    <Icon size={18} strokeWidth={2.3} aria-hidden="true" />
+                  </span>
                   <span className="nav-label">{item.label}</span>
                   {item.badge ? (
                     <span className="nav-badge">{item.badge}</span>
+                  ) : !showCompactMark ? (
+                    <ChevronRight
+                      size={16}
+                      className="nav-item-arrow"
+                      aria-hidden="true"
+                    />
                   ) : null}
                 </Link>
               );
@@ -227,9 +252,17 @@ export function Sidebar({
         ) : null}
 
         <div className="sidebar-student-card">
-          <div className="avatar-circle" aria-hidden="true">
-            {student.initials}
-          </div>
+          {isStaff ? (
+            <span
+              className="nav-icon-tile tone-teal"
+              style={{ width: '40px', height: '40px' }}
+              aria-hidden="true"
+            >
+              <GraduationCap size={20} aria-hidden="true" />
+            </span>
+          ) : (
+            <SpeakUpCoachAvatar size={42} variant="natural" />
+          )}
           <div className="sidebar-footer-text" style={{ minWidth: 0, flex: 1 }}>
             <div className="sidebar-student-name">{student.fullName}</div>
             <div className="sidebar-student-meta">

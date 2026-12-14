@@ -12,9 +12,11 @@ import { useRouter } from 'next/navigation';
 import {
   BookOpen,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  Compass,
   Eye,
   EyeOff,
   GalleryHorizontalEnd,
@@ -922,6 +924,10 @@ export function WritingGrammarLabClient({
 
           <div className="skill-gym-controls">
             <div className="game-unit-select-wrap">
+              <span className="game-unit-selector-tag" aria-hidden="true">
+                <Compass size={15} />
+                <span>UNIT</span>
+              </span>
               <label htmlFor="skillGymUnitSelect" className="sr-only">
                 Select Skill Gym unit
               </label>
@@ -948,6 +954,9 @@ export function WritingGrammarLabClient({
                   );
                 })}
               </select>
+              <span className="select-chevron-badge" aria-hidden="true">
+                <ChevronDown size={19} strokeWidth={2.6} />
+              </span>
             </div>
 
             <div

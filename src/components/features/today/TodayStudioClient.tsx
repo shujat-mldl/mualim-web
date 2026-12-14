@@ -15,6 +15,7 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  ChevronDown,
   Compass,
   Dumbbell,
   Gauge,
@@ -434,6 +435,9 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                 </optgroup>
               ))}
             </select>
+            <span className="select-chevron-badge" aria-hidden="true">
+              <ChevronDown size={19} strokeWidth={2.6} />
+            </span>
           </label>
         </div>
       </header>
