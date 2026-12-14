@@ -39,7 +39,7 @@ export default async function SpeakingFeedbackPage({
             <span>Open AI Speaking Studio</span>
           </Link>
           <Link href="/dashboard" className="btn btn-secondary btn-sm">
-            Back to Dashboard
+            Back to Today
           </Link>
         </div>
       </section>

@@ -2,6 +2,12 @@
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import {
+  getActiveOverlayCount,
+  isTopmostOverlay,
+  pushOverlay,
+  removeOverlay,
+} from '@/lib/ui/overlay-stack';
 
 interface ModalProps {
   open: boolean;
@@ -28,7 +34,8 @@ export function Modal({
   useEffect(() => {
     if (!open) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const overlayId = `modal-${titleId}`;
+    pushOverlay(overlayId);
     document.body.style.overflow = 'hidden';
 
     previousFocusRef.current =
@@ -47,8 +54,11 @@ export function Modal({
     }
 
     function handleKeyDown(event: KeyboardEvent) {
+      if (!isTopmostOverlay(overlayId)) return;
+
       if (event.key === 'Escape') {
         event.preventDefault();
+        event.stopImmediatePropagation();
         onClose();
         return;
       }
@@ -76,13 +86,15 @@ export function Modal({
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      removeOverlay(overlayId);
+      document.body.style.overflow =
+        getActiveOverlayCount() === 0 ? '' : 'hidden';
       if (previousFocusRef.current) {
         previousFocusRef.current.focus();
         previousFocusRef.current = null;
       }
     };
-  }, [open, onClose]);
+  }, [open, onClose, titleId]);
 
   if (!open) return null;
 

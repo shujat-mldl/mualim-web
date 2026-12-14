@@ -84,7 +84,7 @@ export default function NotFound() {
         >
           <Link href="/dashboard" className="btn btn-primary">
             <Home size={16} aria-hidden="true" />
-            <span>Back to Dashboard</span>
+            <span>Back to Today</span>
           </Link>
           <Link href="/learning-path" className="btn btn-secondary">
             <Map size={16} aria-hidden="true" />

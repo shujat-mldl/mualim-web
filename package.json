@@ -29,8 +29,9 @@
     "test:lesson-stage": "node --test tests/lesson-stage.test.ts",
     "test:speaking-stage": "node --test tests/speaking-stage.test.ts",
     "test:practice-world": "node --test tests/practice-world-stage.test.ts",
+    "test:hardening-a": "node --test tests/ux-hardening-wave-a.test.ts",
     "test": "npm run test:all",
-    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register && npm run test:teacher && npm run test:placement && npm run test:ux-a11y && npm run test:today-studio && npm run test:lesson-stage && npm run test:speaking-stage && npm run test:practice-world",
+    "test:all": "npm run test:domain && npm run test:speaking && npm run test:hardening && npm run test:milestone5 && npm run test:milestone6a && npm run test:milestone6b && npm run test:milestone7a && npm run test:milestone8a && npm run test:milestone9a && npm run test:auth-register && npm run test:teacher && npm run test:placement && npm run test:ux-a11y && npm run test:today-studio && npm run test:lesson-stage && npm run test:speaking-stage && npm run test:practice-world && npm run test:hardening-a",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },

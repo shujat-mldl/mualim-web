@@ -64,8 +64,8 @@ export default function StudentRouteError({ error, reset }: StudentErrorProps) {
           marginBottom: '22px',
         }}
       >
-        You can reload this activity right away, or use the sidebar or links
-        below to jump to another part of your course.
+        You can reload this activity right away, or use the top navigation menu
+        or links below to jump to another part of your course.
       </p>
 
       <div
@@ -86,7 +86,7 @@ export default function StudentRouteError({ error, reset }: StudentErrorProps) {
         </button>
         <Link href="/dashboard" className="btn btn-secondary">
           <Home size={16} aria-hidden="true" />
-          <span>Back to Dashboard</span>
+          <span>Back to Today</span>
         </Link>
         <Link href="/learning-path" className="btn btn-ghost">
           <Map size={16} aria-hidden="true" />

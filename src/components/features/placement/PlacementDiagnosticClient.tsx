@@ -32,6 +32,7 @@ import {
 import { countWords } from '@/lib/curriculum/progress-logic';
 import {
   dispatchFluencyXpUpdate,
+  dispatchSpeakingMinutesUpdate,
   subscribeLabSignOut,
 } from '@/lib/events/student-events';
 import type { PlacementEvaluateResponse } from '@/lib/groq/schemas';
@@ -369,6 +370,7 @@ export function PlacementDiagnosticClient({
         );
       } else {
         setShortNotice(null);
+        dispatchSpeakingMinutesUpdate({ addedSeconds: verifiedDurationSec });
       }
     } catch (error) {
       const isAbort =
@@ -431,9 +433,18 @@ export function PlacementDiagnosticClient({
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/placement/skip', {
-        method: 'POST',
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 12_000);
+      let response: Response;
+      try {
+        response = await fetch('/api/placement/skip', {
+          method: 'POST',
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+
       if (!response.ok) {
         const data = (await response.json().catch(() => ({}))) as {
           error?: string;
@@ -448,8 +459,13 @@ export function PlacementDiagnosticClient({
       showToast('Starting at Foundation Stage — Unit 1 ready!', 'success');
       router.push('/dashboard');
       router.refresh();
-    } catch {
-      setErrorMessage('Network issue — please retry in a moment.');
+    } catch (error) {
+      const isAbort = error instanceof Error && error.name === 'AbortError';
+      setErrorMessage(
+        isAbort
+          ? 'School network took too long to respond. Please check Wi-Fi and try again.'
+          : 'Network issue — please retry in a moment.'
+      );
       setUiState('idle');
     }
   };
@@ -595,7 +611,7 @@ export function PlacementDiagnosticClient({
             View Full Learning Path
           </Link>
           <Link href="/dashboard" className="btn btn-ghost">
-            Back to Dashboard
+            Back to Today
           </Link>
         </div>
       </section>

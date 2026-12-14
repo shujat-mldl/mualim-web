@@ -1,5 +1,7 @@
 'use client';
 
+import { dispatchActiveMediaPing } from '@/lib/events/student-events';
+
 export interface MicLevelFrame {
   /** Normalized overall microphone volume in [0, 1]. */
   volume: number;
@@ -39,6 +41,7 @@ const PREFERRED_MIME_TYPES = [
 const TARGET_AUDIO_BITS_PER_SECOND = 24_000;
 const SEGMENT_COUNT = 16;
 const FRAME_INTERVAL_MS = 55; // ~18fps, gentle on shared school-lab CPUs
+const ACTIVE_MEDIA_PING_INTERVAL_MS = 5_000;
 
 type WindowWithWebkitAudio = Window & {
   webkitAudioContext?: typeof AudioContext;
@@ -239,6 +242,16 @@ export function createAudioRecorder(): AudioRecorderController {
   let activeMimeType = '';
   let lastRecording: RecordedAudioResult | null = null;
   let recording = false;
+  let lastMediaPingMs = 0;
+
+  const emitThrottledMediaPing = () => {
+    if (!mediaRecorder || mediaRecorder.state !== 'recording') return;
+    const now = Date.now();
+    if (now - lastMediaPingMs >= ACTIVE_MEDIA_PING_INTERVAL_MS) {
+      lastMediaPingMs = now;
+      dispatchActiveMediaPing();
+    }
+  };
 
   const cleanupResources = () => {
     recording = false;
@@ -315,6 +328,7 @@ export function createAudioRecorder(): AudioRecorderController {
           if (event.data && event.data.size > 0) {
             chunks.push(event.data);
           }
+          emitThrottledMediaPing();
         };
 
         recorder.onerror = () => {
@@ -322,10 +336,16 @@ export function createAudioRecorder(): AudioRecorderController {
         };
 
         if (options?.onLevels) {
-          levelMonitor = createMicLevelMonitor(stream, options.onLevels);
+          const onLevels = options.onLevels;
+          levelMonitor = createMicLevelMonitor(stream, (frame) => {
+            emitThrottledMediaPing();
+            onLevels(frame);
+          });
         }
 
         recorder.start(250);
+        lastMediaPingMs = Date.now();
+        dispatchActiveMediaPing();
       } catch (error) {
         cleanupResources();
         throw error;

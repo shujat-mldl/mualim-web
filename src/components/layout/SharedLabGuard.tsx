@@ -9,7 +9,10 @@ import {
 } from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
-import { dispatchLabSignOut } from '@/lib/events/student-events';
+import {
+  dispatchLabSignOut,
+  subscribeActiveMediaPing,
+} from '@/lib/events/student-events';
 import { clearTtsAudioCache, stopSpeechPlayback } from '@/lib/speech/tts';
 import {
   createSupabaseBrowserClient,
@@ -145,6 +148,7 @@ export function SharedLabGuard({
     activityEvents.forEach((evt) =>
       window.addEventListener(evt, resetIdleTimer, { passive: true })
     );
+    const unsubscribeMediaPing = subscribeActiveMediaPing(resetIdleTimer);
 
     const interval = window.setInterval(() => {
       secondsLeftRef.current -= 1;
@@ -165,6 +169,7 @@ export function SharedLabGuard({
 
     return () => {
       window.clearInterval(interval);
+      unsubscribeMediaPing();
       activityEvents.forEach((evt) =>
         window.removeEventListener(evt, resetIdleTimer)
       );

@@ -1,6 +1,11 @@
 'use client';
 
-import { useRef, useState, type FormEvent } from 'react';
+import {
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
@@ -24,6 +29,24 @@ import {
 import type { SchoolSummary } from '@/types/domain';
 
 type AuthMode = 'signin' | 'signup';
+
+const AUTH_FETCH_TIMEOUT_MS = 15_000;
+const AUTH_TIMEOUT_MESSAGE =
+  'School network took too long to respond. Please check Wi-Fi and try again.';
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs = AUTH_FETCH_TIMEOUT_MS
+): Promise<Response> {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
 
 function resolvePostAuthRedirect(isSchoolStaff: boolean): string {
   const fallback = isSchoolStaff ? '/teacher' : '/dashboard';
@@ -86,6 +109,9 @@ export default function LoginPage() {
   const [showSignInShortcut, setShowSignInShortcut] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  const signInTabRef = useRef<HTMLButtonElement | null>(null);
+  const signUpTabRef = useRef<HTMLButtonElement | null>(null);
+
   function handleModeChange(nextMode: AuthMode) {
     if (nextMode === authMode) return;
     setAuthMode(nextMode);
@@ -94,6 +120,25 @@ export default function LoginPage() {
     setConfirmPassword('');
     setShowPassword(false);
     setShowConfirmPassword(false);
+  }
+
+  function handleAuthTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
+    let nextMode: AuthMode | null = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      nextMode = authMode === 'signin' ? 'signup' : 'signin';
+    } else if (event.key === 'Home') {
+      nextMode = 'signin';
+    } else if (event.key === 'End') {
+      nextMode = 'signup';
+    }
+    if (!nextMode) return;
+    event.preventDefault();
+    handleModeChange(nextMode);
+    if (nextMode === 'signin') {
+      signInTabRef.current?.focus();
+    } else {
+      signUpTabRef.current?.focus();
+    }
   }
 
   function persistSharedLabPreference() {
@@ -142,7 +187,7 @@ export default function LoginPage() {
       setSchoolError(null);
 
       try {
-        const response = await fetch('/api/auth/verify-school', {
+        const response = await fetchWithTimeout('/api/auth/verify-school', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ schoolCode: trimmed }),
@@ -172,10 +217,14 @@ export default function LoginPage() {
         setSchoolError(null);
         setLastFailedSchoolCode(null);
         return payload;
-      } catch {
+      } catch (error) {
+        const isAbort =
+          error instanceof Error && error.name === 'AbortError';
         setVerifiedSchool(null);
         setSchoolError(
-          'Network issue while verifying school code. Please retry.'
+          isAbort
+            ? AUTH_TIMEOUT_MESSAGE
+            : 'Network issue while verifying school code. Please retry.'
         );
         setLastFailedSchoolCode(null);
         return null;
@@ -342,7 +391,7 @@ export default function LoginPage() {
     try {
       persistSharedLabPreference();
 
-      const registerResponse = await fetch('/api/auth/register', {
+      const registerResponse = await fetchWithTimeout('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -412,9 +461,12 @@ export default function LoginPage() {
       setShowConfirmPassword(false);
       router.push(resolvePostAuthRedirect(false));
       router.refresh();
-    } catch {
+    } catch (error) {
+      const isAbort = error instanceof Error && error.name === 'AbortError';
       setFormError(
-        'Network issue while creating your account. Please try again.'
+        isAbort
+          ? AUTH_TIMEOUT_MESSAGE
+          : 'Network issue while creating your account. Please try again.'
       );
     } finally {
       setSubmitting(false);
@@ -614,9 +666,11 @@ export default function LoginPage() {
             }}
           >
             <button
+              ref={signInTabRef}
               type="button"
               role="tab"
               aria-selected={authMode === 'signin'}
+              tabIndex={authMode === 'signin' ? 0 : -1}
               className={`segmented-btn${authMode === 'signin' ? ' active' : ''}`}
               style={{
                 padding: '8px 12px',
@@ -624,13 +678,16 @@ export default function LoginPage() {
                 color: authMode === 'signin' ? 'var(--teal-700)' : undefined,
               }}
               onClick={() => handleModeChange('signin')}
+              onKeyDown={handleAuthTabKeyDown}
             >
               Sign In
             </button>
             <button
+              ref={signUpTabRef}
               type="button"
               role="tab"
               aria-selected={authMode === 'signup'}
+              tabIndex={authMode === 'signup' ? 0 : -1}
               className={`segmented-btn${authMode === 'signup' ? ' active' : ''}`}
               style={{
                 padding: '8px 12px',
@@ -638,6 +695,7 @@ export default function LoginPage() {
                 color: authMode === 'signup' ? 'var(--teal-700)' : undefined,
               }}
               onClick={() => handleModeChange('signup')}
+              onKeyDown={handleAuthTabKeyDown}
             >
               Create Account
             </button>

@@ -6325,3 +6325,156 @@ button {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   UX HARDENING WAVE A — DARK FOCUS CONTRAST, DARK-GLASS SEGMENTED,
+   >= 36PX SCHOOL-LAB HIT TARGETS, NASTALIQ LINE-HEIGHT & @MEDIA PRINT
+   ========================================================================== */
+
+/* F16: Nastaliq vertical breathing room in Today's Studio vocab previews */
+.today-vocab-urdu {
+  line-height: 2.15;
+}
+
+/* F5: High-contrast 12:1+ dual-ring focus indicator on dark surfaces */
+:is(
+    .today-mission-hero,
+    .vocab-studio-hero,
+    .skill-gym-hero,
+    .world-map-hero,
+    .passport-hero,
+    .feedback-hero-banner,
+    .studio-coach-spotlight,
+    .sidebar
+  )
+  :focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--cobalt-600);
+}
+
+/* F12: Dark-glass .segmented control inside dark hero banners */
+.vocab-studio-hero .segmented,
+.skill-gym-hero .segmented,
+.world-map-hero .segmented {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.vocab-studio-hero .segmented .segmented-btn,
+.skill-gym-hero .segmented .segmented-btn,
+.world-map-hero .segmented .segmented-btn {
+  color: #E2E8F0;
+}
+
+.vocab-studio-hero .segmented .segmented-btn:hover,
+.skill-gym-hero .segmented .segmented-btn:hover,
+.world-map-hero .segmented .segmented-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.vocab-studio-hero .segmented .segmented-btn.active,
+.skill-gym-hero .segmented .segmented-btn.active,
+.world-map-hero .segmented .segmented-btn.active {
+  background: #FFFFFF;
+  color: #04483C;
+  font-weight: 700;
+}
+
+/* F15: >= 36px minimum hit-target floor for school-lab mice & touchscreens */
+.topbar-nav-pill,
+.today-shuffle-btn,
+.coach-pace-pill {
+  min-height: 36px;
+}
+
+.today-vocab-open-link {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+/* F14: Clean A4 Daylight Print Architecture */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    overflow: visible !important;
+  }
+
+  .topbar,
+  .sidebar,
+  .sidebar-backdrop,
+  .skip-link,
+  .coach-dock,
+  .toast-stack,
+  .today-analytics-backdrop,
+  .modal-backdrop,
+  .studio-mic-btn {
+    display: none !important;
+  }
+
+  .workspace-content,
+  .workspace-content.full-bleed {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .today-mission-hero,
+  .vocab-studio-hero,
+  .skill-gym-hero,
+  .world-map-hero,
+  .passport-hero,
+  .feedback-hero-banner {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 2px solid #0F172A !important;
+    box-shadow: none !important;
+  }
+
+  :is(
+      .today-mission-hero,
+      .vocab-studio-hero,
+      .skill-gym-hero,
+      .world-map-hero,
+      .passport-hero,
+      .feedback-hero-banner
+    )
+    :is(h1, h2, h3, p, span, strong, a, button) {
+    color: #0F172A !important;
+  }
+
+  :is(
+      .today-mission-hero,
+      .vocab-studio-hero,
+      .skill-gym-hero,
+      .world-map-hero,
+      .passport-hero,
+      .feedback-hero-banner
+    )
+    svg text {
+    fill: #0F172A !important;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+  }
+
+  .mualim-card,
+  .coaching-card,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

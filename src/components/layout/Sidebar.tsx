@@ -75,8 +75,8 @@ export function Sidebar({
       title: 'My Learning',
       items: [
         {
-          label: 'Dashboard',
-          tooltip: 'Dashboard',
+          label: 'Today',
+          tooltip: "Today's Studio",
           href: '/dashboard',
           isActive: (path) => path === '/dashboard',
           icon: Home,
@@ -102,7 +102,7 @@ export function Sidebar({
       title: 'Practice',
       items: [
         {
-          label: 'Speaking',
+          label: 'Speaking Studio',
           tooltip: 'Speaking Studio',
           href: '/speaking-studio',
           isActive: (path) => path.startsWith('/speaking-studio'),
@@ -110,15 +110,15 @@ export function Sidebar({
           badge: 'Studio',
         },
         {
-          label: 'Writing & Grammar',
-          tooltip: 'Writing & Grammar',
+          label: 'Skill Gym',
+          tooltip: 'Skill Gym · Writing & Grammar',
           href: '/practice/writing-grammar',
           isActive: (path) => path.startsWith('/practice/writing-grammar'),
           icon: PenLine,
         },
         {
-          label: 'Vocabulary',
-          tooltip: 'Vocabulary',
+          label: 'Vocabulary Deck',
+          tooltip: 'Vocabulary Flashcard Studio',
           href: '/practice/vocabulary',
           isActive: (path) => path.startsWith('/practice/vocabulary'),
           icon: Layers,

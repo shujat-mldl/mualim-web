@@ -1,6 +1,8 @@
 export const FLUENCY_XP_UPDATE_EVENT = 'mualim:fluency-xp-update';
 export const LAB_SIGNOUT_EVENT = 'mualim:signout';
 export const URDU_SUPPORT_UPDATE_EVENT = 'mualim:urdu-support-update';
+export const SPEAKING_MINUTES_UPDATE_EVENT = 'mualim:speaking-minutes-update';
+export const ACTIVE_MEDIA_PING_EVENT = 'mualim:active-media-ping';
 
 export interface FluencyXpUpdateDetail {
   delta?: number;
@@ -9,6 +11,11 @@ export interface FluencyXpUpdateDetail {
 
 export interface UrduSupportUpdateDetail {
   enabled: boolean;
+}
+
+export interface SpeakingMinutesUpdateDetail {
+  addedSeconds?: number;
+  newTodayMin?: number;
 }
 
 /**
@@ -83,4 +90,53 @@ export function subscribeUrduSupportUpdate(
 
   window.addEventListener(URDU_SUPPORT_UPDATE_EVENT, listener);
   return () => window.removeEventListener(URDU_SUPPORT_UPDATE_EVENT, listener);
+}
+
+/**
+ * Broadcasts newly verified active speaking time so the Topbar speaking pill
+ * and Today's Speaking Goal ring update live without waiting for a server reload.
+ */
+export function dispatchSpeakingMinutesUpdate(
+  detail: SpeakingMinutesUpdateDetail
+): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(
+    new CustomEvent<SpeakingMinutesUpdateDetail>(
+      SPEAKING_MINUTES_UPDATE_EVENT,
+      { detail }
+    )
+  );
+}
+
+export function subscribeSpeakingMinutesUpdate(
+  handler: (detail: SpeakingMinutesUpdateDetail) => void
+): () => void {
+  if (typeof window === 'undefined') return () => {};
+
+  const listener = (event: Event) => {
+    const customEvent = event as CustomEvent<SpeakingMinutesUpdateDetail>;
+    if (customEvent.detail) {
+      handler(customEvent.detail);
+    }
+  };
+
+  window.addEventListener(SPEAKING_MINUTES_UPDATE_EVENT, listener);
+  return () =>
+    window.removeEventListener(SPEAKING_MINUTES_UPDATE_EVENT, listener);
+}
+
+/**
+ * Signals active voice recording or coach TTS playback so Shared Lab Mode
+ * resets the inactivity timer while a student is actively speaking or listening.
+ */
+export function dispatchActiveMediaPing(): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent(ACTIVE_MEDIA_PING_EVENT));
+}
+
+export function subscribeActiveMediaPing(handler: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+
+  window.addEventListener(ACTIVE_MEDIA_PING_EVENT, handler);
+  return () => window.removeEventListener(ACTIVE_MEDIA_PING_EVENT, handler);
 }

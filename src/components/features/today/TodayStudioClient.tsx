@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
 } from 'react';
@@ -33,7 +34,6 @@ import {
 } from 'lucide-react';
 import { AssignmentsRetriesCard } from '@/components/features/dashboard/AssignmentsRetriesCard';
 import { CompetenciesCard } from '@/components/features/dashboard/CompetenciesCard';
-import { SpeakingGoalRing } from '@/components/features/dashboard/SpeakingGoalRing';
 import { StageProgressBar } from '@/components/features/dashboard/StageProgressBar';
 import { WeeklySpeakingChart } from '@/components/features/dashboard/WeeklySpeakingChart';
 import { PlacementInviteBanner } from '@/components/features/placement/PlacementInviteBanner';
@@ -42,6 +42,7 @@ import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
   subscribeFluencyXpUpdate,
+  subscribeSpeakingMinutesUpdate,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
 import {
@@ -51,6 +52,12 @@ import {
   subscribeTtsPlayback,
   type TtsPlaybackSnapshot,
 } from '@/lib/speech/tts';
+import {
+  getActiveOverlayCount,
+  isTopmostOverlay,
+  pushOverlay,
+  removeOverlay,
+} from '@/lib/ui/overlay-stack';
 import {
   getSpeakingRatioPct,
   type ProficiencyStage,
@@ -134,6 +141,22 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     baseXp: number;
     value: number;
   } | null>(null);
+  const [speakingOverride, setSpeakingOverride] = useState<{
+    baseMin: number;
+    addedSec: number;
+    explicitMin: number | null;
+  } | null>(null);
+
+  const analyticsDialogRef = useRef<HTMLElement | null>(null);
+  const analyticsTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const openAnalyticsSheet = useCallback(() => {
+    analyticsTriggerRef.current =
+      document.activeElement instanceof HTMLButtonElement
+        ? document.activeElement
+        : null;
+    setAnalyticsOpen(true);
+  }, []);
 
   const isHydrated = useSyncExternalStore(
     subscribeHydration,
@@ -145,6 +168,13 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     xpOverride && xpOverride.baseXp === student.fluencyXp
       ? xpOverride.value
       : student.fluencyXp;
+
+  const displayedSpeakingTodayMin =
+    speakingOverride && speakingOverride.baseMin === student.speakingTodayMin
+      ? speakingOverride.explicitMin !== null
+        ? speakingOverride.explicitMin
+        : student.speakingTodayMin + Math.floor(speakingOverride.addedSec / 60)
+      : student.speakingTodayMin;
 
   const ttsSnapshot = useSyncExternalStore(
     subscribeTtsPlayback,
@@ -178,23 +208,95 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
     });
   }, [student.fluencyXp]);
 
-  // Body scroll lock & Escape dismissal for the 7-Day Pulse & Analytics sheet
+  // Sync live verified speaking minutes into Today's Speaking Goal ring
+  useEffect(() => {
+    return subscribeSpeakingMinutesUpdate((detail) => {
+      setSpeakingOverride((prev) => {
+        const prevAdded =
+          prev && prev.baseMin === student.speakingTodayMin ? prev.addedSec : 0;
+        if (typeof detail.newTodayMin === 'number') {
+          return {
+            baseMin: student.speakingTodayMin,
+            addedSec: 0,
+            explicitMin: Math.max(0, Math.round(detail.newTodayMin)),
+          };
+        }
+        const added =
+          typeof detail.addedSeconds === 'number' && detail.addedSeconds > 0
+            ? detail.addedSeconds
+            : 0;
+        if (added <= 0) return prev;
+        return {
+          baseMin: student.speakingTodayMin,
+          addedSec: prevAdded + added,
+          explicitMin: null,
+        };
+      });
+    });
+  }, [student.speakingTodayMin]);
+
+  // Stack-coordinated focus trap, scroll lock & Escape dismissal for the 7-Day Pulse & Analytics sheet
   useEffect(() => {
     if (!analyticsOpen) return;
-    const previousOverflow = document.body.style.overflow;
+
+    const overlayId = 'today-analytics-sheet';
+    pushOverlay(overlayId);
     document.body.style.overflow = 'hidden';
 
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    const dialogEl = analyticsDialogRef.current;
+    if (dialogEl) {
+      const closeButton = dialogEl.querySelector<HTMLElement>(
+        'button[aria-label="Close analytics panel"]'
+      );
+      if (closeButton) {
+        closeButton.focus();
+      } else {
+        dialogEl.focus();
+      }
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
+      if (!isTopmostOverlay(overlayId)) return;
+
       if (event.key === 'Escape') {
         event.preventDefault();
+        event.stopImmediatePropagation();
         setAnalyticsOpen(false);
+        return;
+      }
+
+      if (event.key === 'Tab' && analyticsDialogRef.current) {
+        const focusable = Array.from(
+          analyticsDialogRef.current.querySelectorAll<HTMLElement>(
+            focusableSelector
+          )
+        ).filter((el) => el.offsetParent !== null);
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
 
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      removeOverlay(overlayId);
+      document.body.style.overflow =
+        getActiveOverlayCount() === 0 ? '' : 'hidden';
+      analyticsTriggerRef.current?.focus();
     };
   }, [analyticsOpen]);
 
@@ -292,14 +394,14 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
 
   // Daily speaking goal ring geometry
   const ratioPct = getSpeakingRatioPct(
-    student.speakingTodayMin,
+    displayedSpeakingTodayMin,
     student.writingTodayMin,
     student.listeningTodayMin
   );
   const goalPct =
     student.dailySpeakingGoalMin > 0
       ? Math.round(
-          (student.speakingTodayMin / student.dailySpeakingGoalMin) * 100
+          (displayedSpeakingTodayMin / student.dailySpeakingGoalMin) * 100
         )
       : 0;
   const clampedGoalPct = Math.min(100, Math.max(0, goalPct));
@@ -617,7 +719,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               type="button"
               className="btn btn-ghost btn-sm"
               style={{ color: 'var(--teal-700)' }}
-              onClick={() => setAnalyticsOpen(true)}
+              onClick={openAnalyticsSheet}
             >
               <BarChart3 size={14} aria-hidden="true" />
               <span>7-Day Pulse</span>
@@ -630,7 +732,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               height="98"
               viewBox="0 0 98 98"
               role="img"
-              aria-label={`${clampedGoalPct}% of daily speaking goal (${student.speakingTodayMin} of ${student.dailySpeakingGoalMin} minutes)`}
+              aria-label={`${clampedGoalPct}% of daily speaking goal (${displayedSpeakingTodayMin} of ${student.dailySpeakingGoalMin} minutes)`}
               style={{ flexShrink: 0 }}
             >
               <circle
@@ -662,7 +764,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                 fontWeight="800"
                 fill="#0F172A"
               >
-                {student.speakingTodayMin}m
+                {displayedSpeakingTodayMin}m
               </text>
               <text
                 x="49"
@@ -996,7 +1098,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                         </div>
                         {urduSupport && item.urdu ? (
                           <div className="today-vocab-urdu" lang="ur" dir="rtl">
-                            {item.urdu}
+                            <bdi className="urdu-gloss-text">{item.urdu}</bdi>
                           </div>
                         ) : null}
                       </div>
@@ -1090,7 +1192,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               <button
                 type="button"
                 className="btn btn-outline-teal btn-sm"
-                onClick={() => setAnalyticsOpen(true)}
+                onClick={openAnalyticsSheet}
               >
                 <Activity size={14} aria-hidden="true" />
                 <span>5-Skill Breakdown</span>
@@ -1108,10 +1210,12 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
           onClick={() => setAnalyticsOpen(false)}
         >
           <aside
+            ref={analyticsDialogRef}
             className="today-analytics-sheet"
             role="dialog"
             aria-modal="true"
             aria-labelledby="today-analytics-title"
+            tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
           >
             <div className="today-analytics-header">
@@ -1144,11 +1248,6 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
 
             <div className="today-analytics-body">
               <div className="pulse-drawer-stack">
-                <SpeakingGoalRing
-                  speakingTodayMin={student.speakingTodayMin}
-                  speakingTargetMin={student.dailySpeakingGoalMin}
-                  activeSpeakingRatioPct={ratioPct}
-                />
                 <StageProgressBar stages={data.stages} />
                 <CompetenciesCard competencies={data.competencies} />
                 <WeeklySpeakingChart

@@ -26,9 +26,18 @@ export function PlacementInviteBanner({
     if (skipping) return;
     setSkipping(true);
     try {
-      const response = await fetch('/api/placement/skip', {
-        method: 'POST',
-      });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 12_000);
+      let response: Response;
+      try {
+        response = await fetch('/api/placement/skip', {
+          method: 'POST',
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+
       if (!response.ok) {
         const data = (await response.json().catch(() => ({}))) as {
           error?: string;
@@ -43,8 +52,14 @@ export function PlacementInviteBanner({
       setVisible(false);
       router.refresh();
       showToast('Starting at Foundation Stage — Unit 1 ready!', 'success');
-    } catch {
-      showToast('Network issue — please try again in a moment.', 'warn');
+    } catch (error) {
+      const isAbort = error instanceof Error && error.name === 'AbortError';
+      showToast(
+        isAbort
+          ? 'School network took too long to respond. Please check Wi-Fi and try again.'
+          : 'Network issue — please try again in a moment.',
+        'warn'
+      );
     } finally {
       setSkipping(false);
     }

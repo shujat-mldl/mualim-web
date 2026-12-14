@@ -1,6 +1,9 @@
 'use client';
 
-import { LAB_SIGNOUT_EVENT } from '../events/student-events.ts';
+import {
+  dispatchActiveMediaPing,
+  LAB_SIGNOUT_EVENT,
+} from '../events/student-events.ts';
 import type { TtsVoice } from '../groq/schemas.ts';
 
 export type TtsPlaybackPhase = 'idle' | 'loading' | 'playing';
@@ -27,6 +30,9 @@ function setTtsPlaybackState(
     return;
   }
   playbackSnapshot = { phase, activeText };
+  if (phase === 'loading' || phase === 'playing') {
+    dispatchActiveMediaPing();
+  }
   for (const listener of playbackListeners) {
     try {
       listener();
