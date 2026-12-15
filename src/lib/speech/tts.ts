@@ -5,6 +5,11 @@ import {
   LAB_SIGNOUT_EVENT,
 } from '../events/student-events.ts';
 import type { TtsVoice } from '../groq/schemas.ts';
+import {
+  DEFAULT_COACH_VOICE,
+  normalizeTextForNaturalSpeech,
+  resolveDialogueVoicesForTurns,
+} from './normalize-tts.ts';
 
 export type TtsPlaybackPhase = 'idle' | 'loading' | 'playing';
 
@@ -54,9 +59,10 @@ export function subscribeTtsPlayback(listener: () => void): () => void {
 }
 
 const TTS_CACHE_MAX_ENTRIES = 40;
-const TTS_FETCH_TIMEOUT_MS = 4500;
-const DEFAULT_TTS_VOICE: TtsVoice = 'diana';
-const ALTERNATE_DIALOGUE_VOICE: TtsVoice = 'daniel';
+const TTS_FETCH_TIMEOUT_MS = 8000;
+const MAX_TTS_INPUT_CHARS = 600;
+const DEFAULT_TTS_VOICE: TtsVoice = DEFAULT_COACH_VOICE;
+const ALTERNATE_DIALOGUE_VOICE: TtsVoice = 'diana';
 
 /**
  * In-memory client LRU cache mapping `${voice}::${text}` -> `blob:` URL.
@@ -203,9 +209,10 @@ export function stopSpeechPlayback(): void {
 }
 
 function speakWithBrowserSynthesis(
-  text: string,
+  spokenText: string,
   rate: number,
   options?: {
+    activeText?: string;
     pitch?: number;
     onEnd?: () => void;
     onError?: () => void;
@@ -219,7 +226,7 @@ function speakWithBrowserSynthesis(
 
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(spokenText);
     utterance.lang = 'en-GB';
     utterance.rate = clampPlaybackRate(rate);
     if (options?.pitch !== undefined) {
@@ -243,7 +250,7 @@ function speakWithBrowserSynthesis(
         options?.onError?.();
       }
     };
-    setTtsPlaybackState('playing', text);
+    setTtsPlaybackState('playing', options?.activeText ?? spokenText);
     window.speechSynthesis.speak(utterance);
     return true;
   } catch {
@@ -255,7 +262,7 @@ function speakWithBrowserSynthesis(
 }
 
 async function fetchOrpheusAudioUrl(
-  text: string,
+  spokenText: string,
   voice: TtsVoice,
   token: number
 ): Promise<string | null> {
@@ -263,8 +270,8 @@ async function fetchOrpheusAudioUrl(
     return null;
   }
 
-  const trimmed = text.trim();
-  if (!trimmed || trimmed.length > 500) {
+  const trimmed = spokenText.trim();
+  if (!trimmed || trimmed.length > MAX_TTS_INPUT_CHARS) {
     return null;
   }
 
@@ -418,6 +425,11 @@ export function speakEnglishText(
     return false;
   }
 
+  const spokenText = normalizeTextForNaturalSpeech(trimmed);
+  if (!spokenText) {
+    return false;
+  }
+
   const canUseHtmlAudio = isHtmlAudioPlaybackAvailable();
   const canUseSynthesis = isSpeechSynthesisAvailable();
   if (!canUseHtmlAudio && !canUseSynthesis) {
@@ -428,13 +440,13 @@ export function speakEnglishText(
   stopSpeechPlayback();
   const token = activePlaybackToken;
 
-  if (!canUseHtmlAudio || trimmed.length > 500) {
-    return speakWithBrowserSynthesis(trimmed, rate);
+  if (!canUseHtmlAudio || spokenText.length > MAX_TTS_INPUT_CHARS) {
+    return speakWithBrowserSynthesis(spokenText, rate, { activeText: trimmed });
   }
 
   void (async () => {
     setTtsPlaybackState('loading', trimmed);
-    const blobUrl = await fetchOrpheusAudioUrl(trimmed, voice, token);
+    const blobUrl = await fetchOrpheusAudioUrl(spokenText, voice, token);
     if (token !== activePlaybackToken) {
       return;
     }
@@ -453,7 +465,9 @@ export function speakEnglishText(
     }
 
     if (token === activePlaybackToken) {
-      const fallbackStarted = speakWithBrowserSynthesis(trimmed, rate);
+      const fallbackStarted = speakWithBrowserSynthesis(spokenText, rate, {
+        activeText: trimmed,
+      });
       if (!fallbackStarted && token === activePlaybackToken) {
         setTtsPlaybackState('idle', null);
       }
@@ -470,6 +484,8 @@ export interface DialogueSequenceController {
 export interface DialogueSequenceOptions {
   rate?: number;
   pauseMs?: number;
+  speakers?: readonly string[];
+  voices?: readonly TtsVoice[];
   onLineStart?: (index: number) => void;
   onComplete?: () => void;
   onError?: () => void;
@@ -477,8 +493,8 @@ export interface DialogueSequenceOptions {
 
 /**
  * Plays a sequence of English dialogue lines one by one using Groq Orpheus TTS
- * (alternating natural voices across speakers with LRU caching) and seamless
- * per-line browser SpeechSynthesis fallback, with deterministic cancellation.
+ * (character-matched natural voices across speakers with LRU caching) and
+ * seamless per-line browser SpeechSynthesis fallback, with deterministic cancellation.
  */
 export function playDialogueSequence(
   lines: readonly string[],
@@ -500,6 +516,12 @@ export function playDialogueSequence(
   const seqToken = activePlaybackToken;
   const rate = options.rate ?? 0.93;
   const pauseMs = options.pauseMs ?? 280;
+  const resolvedVoices =
+    options.voices && options.voices.length === lines.length
+      ? options.voices
+      : options.speakers && options.speakers.length === lines.length
+        ? resolveDialogueVoicesForTurns(options.speakers)
+        : null;
   let cancelled = false;
   let nextTimer: number | null = null;
 
@@ -551,12 +573,19 @@ export function playDialogueSequence(
       return;
     }
 
-    const voice: TtsVoice =
-      index % 2 === 0 ? DEFAULT_TTS_VOICE : ALTERNATE_DIALOGUE_VOICE;
+    const spokenLine = normalizeTextForNaturalSpeech(trimmed);
+    if (!spokenLine) {
+      advanceToNext();
+      return;
+    }
 
-    if (canUseHtmlAudio && trimmed.length <= 500) {
+    const voice: TtsVoice =
+      resolvedVoices?.[index] ??
+      (index % 2 === 0 ? DEFAULT_TTS_VOICE : ALTERNATE_DIALOGUE_VOICE);
+
+    if (canUseHtmlAudio && spokenLine.length <= MAX_TTS_INPUT_CHARS) {
       setTtsPlaybackState('loading', trimmed);
-      const blobUrl = await fetchOrpheusAudioUrl(trimmed, voice, seqToken);
+      const blobUrl = await fetchOrpheusAudioUrl(spokenLine, voice, seqToken);
       if (!isActive()) return;
 
       if (blobUrl) {
@@ -578,8 +607,12 @@ export function playDialogueSequence(
 
     if (!isActive()) return;
 
-    const fallbackStarted = speakWithBrowserSynthesis(trimmed, rate, {
-      pitch: index % 2 === 0 ? 1.0 : 1.06,
+    const fallbackStarted = speakWithBrowserSynthesis(spokenLine, rate, {
+      activeText: trimmed,
+      pitch:
+        voice === 'diana' || voice === 'hannah' || voice === 'autumn'
+          ? 1.06
+          : 0.98,
       onEnd: advanceToNext,
       onError: failSequence,
     });

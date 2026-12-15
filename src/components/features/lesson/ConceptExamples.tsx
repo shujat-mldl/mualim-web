@@ -28,6 +28,8 @@ import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import { evaluateConceptMastery } from '@/lib/curriculum/mastery-rules';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
+import type { TtsVoice } from '@/lib/groq/schemas';
+import { resolveDialogueVoicesForTurns } from '@/lib/speech/normalize-tts';
 import {
   getTtsPlaybackSnapshot,
   playDialogueSequence,
@@ -194,10 +196,19 @@ export function ConceptExamples({
     };
   }, [stopDialoguePlayback]);
 
+  const dialogueTurnVoices = useMemo(
+    () =>
+      resolveDialogueVoicesForTurns(
+        (content.modelDialogue ?? []).map((turn) => turn.speaker)
+      ),
+    [content.modelDialogue]
+  );
+
   function handleHearModel(
     text: string,
     rate: number = coachRate,
-    exampleIndex?: number
+    exampleIndex?: number,
+    voice?: TtsVoice
   ) {
     const trimmed = text.trim();
     if (
@@ -210,7 +221,9 @@ export function ConceptExamples({
     }
 
     stopDialoguePlayback();
-    const spoken = speakEnglishText(text, rate);
+    const spoken = voice
+      ? speakEnglishText(text, rate, voice)
+      : speakEnglishText(text, rate);
     const nextListens = listenedCount + 1;
     setListenedCount(nextListens);
     if (exampleIndex !== undefined) {
@@ -239,6 +252,8 @@ export function ConceptExamples({
       turns.map((turn) => turn.line),
       {
         rate: coachRate,
+        speakers: turns.map((turn) => turn.speaker),
+        voices: dialogueTurnVoices,
         onLineStart: (idx) => setPlayingTurnIndex(idx),
         onComplete: () => {
           dialogueControllerRef.current = null;
@@ -770,7 +785,14 @@ export function ConceptExamples({
                       } btn-sm`}
                       style={{ padding: '5px 11px', fontSize: '13.5px' }}
                       aria-label={`Listen to ${turn.speaker} turn ${idx + 1}`}
-                      onClick={() => handleHearModel(turn.line, coachRate)}
+                      onClick={() =>
+                        handleHearModel(
+                          turn.line,
+                          coachRate,
+                          undefined,
+                          dialogueTurnVoices[idx]
+                        )
+                      }
                     >
                       {isTurnAudioLoading ? (
                         <Loader2

@@ -244,8 +244,8 @@ export const ttsRequestSchema = z.object({
     .string()
     .trim()
     .min(1, 'Text is required for speech synthesis.')
-    .max(500, 'Text must be 500 characters or fewer.'),
-  voice: ttsVoiceSchema.optional().default('diana'),
+    .max(600, 'Text must be 600 characters or fewer.'),
+  voice: ttsVoiceSchema.optional().default('troy'),
 });
 
 // ============================================================================

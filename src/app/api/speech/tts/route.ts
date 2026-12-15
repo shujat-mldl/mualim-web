@@ -9,6 +9,12 @@ import {
 import { ttsRequestSchema } from '@/lib/groq/schemas';
 import { checkDistributedRateLimit } from '@/lib/rate-limit';
 import { authenticateSpeakingApi } from '@/lib/speaking/api-auth';
+import {
+  concatenatePcmWavBuffers,
+  formatChunkForOrpheusPrompt,
+  normalizeTextForNaturalSpeech,
+  splitTextIntoOrpheusChunks,
+} from '@/lib/speech/normalize-tts';
 
 const MAX_TTS_PER_HOUR = 120;
 const HOUR_MS = 60 * 60 * 1000;
@@ -65,27 +71,43 @@ export async function POST(request: Request) {
   }
 
   const { text, voice } = parsed.data;
+  const normalized = normalizeTextForNaturalSpeech(text);
+  const chunks = splitTextIntoOrpheusChunks(normalized);
+  if (chunks.length === 0) {
+    return NextResponse.json(
+      { error: 'Text contains no speakable words.' },
+      { status: 400 }
+    );
+  }
 
   try {
     const groq = getGroqClient();
-    const arrayBuffer = await withGroqResilience(async (signal) => {
-      const speechResponse = await groq.audio.speech.create(
-        {
-          model: GROQ_MODELS.tts,
-          input: text,
-          voice,
-          response_format: 'wav',
-        },
-        { signal }
-      );
-      const buffer = await speechResponse.arrayBuffer();
-      if (buffer.byteLength === 0) {
-        throw new Error('Empty audio buffer returned by Groq Orpheus TTS.');
-      }
-      return buffer;
-    }, GROQ_TIMEOUTS_MS.tts);
+    const chunkBuffers: ArrayBuffer[] = [];
 
-    return new Response(arrayBuffer, {
+    for (const chunk of chunks) {
+      const chunkBuffer = await withGroqResilience(async (signal) => {
+        const speechResponse = await groq.audio.speech.create(
+          {
+            model: GROQ_MODELS.tts,
+            input: formatChunkForOrpheusPrompt(chunk),
+            voice,
+            response_format: 'wav',
+          },
+          { signal }
+        );
+        const buffer = await speechResponse.arrayBuffer();
+        if (buffer.byteLength === 0) {
+          throw new Error('Empty audio buffer returned by Groq Orpheus TTS.');
+        }
+        return buffer;
+      }, GROQ_TIMEOUTS_MS.tts);
+
+      chunkBuffers.push(chunkBuffer);
+    }
+
+    const wavArrayBuffer = concatenatePcmWavBuffers(chunkBuffers, 130);
+
+    return new Response(wavArrayBuffer, {
       status: 200,
       headers: {
         'Content-Type': 'audio/wav',
