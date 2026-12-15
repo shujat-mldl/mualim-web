@@ -121,7 +121,7 @@ export function FirstStepsQuestCard({
   const isStudentRole =
     student.role !== 'teacher' && student.role !== 'coordinator';
   const isZeroProgressEligible =
-    (Boolean(student.hasZeroProgress) && liveFluencyXp === 0) ||
+    (Boolean(student.hasZeroProgress) && liveFluencyXp <= student.fluencyXp) ||
     forceOnboardingPreview;
   const dismissedInSession =
     localDismissed ||

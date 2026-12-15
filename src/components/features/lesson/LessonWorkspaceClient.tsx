@@ -22,6 +22,7 @@ import {
 } from '@/components/features/lesson/LessonCoachDock';
 import { LessonSummaryHandoff } from '@/components/features/lesson/LessonSummaryHandoff';
 import { QuickWarmUp } from '@/components/features/lesson/QuickWarmUp';
+import { LessonStepProgressiveGuide } from '@/components/features/onboarding/LessonStepProgressiveGuide';
 import { useToast } from '@/components/ui/Toast';
 import {
   isLessonMilestoneEligible,
@@ -30,6 +31,7 @@ import {
 } from '@/lib/curriculum/progress-logic';
 import {
   dispatchFluencyXpUpdate,
+  dispatchOpenContextualGuide,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
 import { recordLessonStepAction } from '@/lib/progress/actions';
@@ -41,6 +43,8 @@ import type {
 } from '@/types/domain';
 
 interface LessonWorkspaceClientProps {
+  studentId: string;
+  hasZeroProgress?: boolean;
   unit: CurriculumUnit;
   lesson: CurriculumLesson;
   initialProgress: LessonProgressRecord;
@@ -68,6 +72,8 @@ function resolveInitialLessonStep(
 }
 
 export function LessonWorkspaceClient({
+  studentId,
+  hasZeroProgress = false,
   unit,
   lesson,
   initialProgress,
@@ -80,6 +86,9 @@ export function LessonWorkspaceClient({
   const { showToast } = useToast();
   const stepPanelRef = useRef<HTMLElement | null>(null);
 
+  const [lessonInitiallyUntouched] = useState(
+    () => normalizeCompletedSteps(initialProgress.completedSteps).length === 0
+  );
   const [activeStep, setActiveStep] = useState<number>(() =>
     resolveInitialLessonStep(
       initialStepIndex,
@@ -145,7 +154,11 @@ export function LessonWorkspaceClient({
 
   const syncStepUrl = useCallback(
     (stepIndex: number) => {
-      router.replace(`/lessons/${lesson.id}?step=${stepIndex + 1}`, {
+      const params = new URLSearchParams(
+        typeof window !== 'undefined' ? window.location.search : ''
+      );
+      params.set('step', String(stepIndex + 1));
+      router.replace(`/lessons/${lesson.id}?${params.toString()}`, {
         scroll: false,
       });
     },
@@ -417,18 +430,39 @@ export function LessonWorkspaceClient({
       </header>
 
       {/* Connected 5-Step Lesson Track */}
-      <FiveStepStepper
+      <div data-tour="lesson-stepper">
+        <FiveStepStepper
+          activeStep={activeStep}
+          completedSteps={completedSteps}
+          grammarChecked={grammarChecked}
+          writingEvaluated={writingEvaluated}
+          onSelectStep={handleSelectStep}
+        />
+      </div>
+
+      {/* Sub-Beat Progressive Disclosure Coach */}
+      <LessonStepProgressiveGuide
+        studentId={studentId}
+        hasZeroProgress={hasZeroProgress}
+        lessonInitiallyUntouched={lessonInitiallyUntouched}
         activeStep={activeStep}
-        completedSteps={completedSteps}
+        warmupDone={warmupDone}
+        conceptMastered={conceptMastered}
+        guidedSpeakingDone={guidedSpeakingDone}
         grammarChecked={grammarChecked}
         writingEvaluated={writingEvaluated}
-        onSelectStep={handleSelectStep}
+        milestoneAwarded={milestoneAwarded}
+        urduSupport={urduSupport}
+        onOpenFullTour={() =>
+          dispatchOpenContextualGuide({ routeKey: 'lesson', restart: true })
+        }
       />
 
       {/* Focused One-Beat-at-a-Time Stage Card */}
       <section
         ref={stepPanelRef}
         className="mualim-card lesson-stage-shell"
+        data-tour="lesson-stage-shell"
         role="tabpanel"
         id={`lesson-panel-${activeStep}`}
         aria-labelledby={`lesson-tab-${activeStep}`}
@@ -545,7 +579,7 @@ export function LessonWorkspaceClient({
       />
 
       {/* Crisp Stage Transport Bar */}
-      <div className="lesson-stage-transport">
+      <div className="lesson-stage-transport" data-tour="lesson-transport">
         <button
           type="button"
           className="btn btn-secondary"

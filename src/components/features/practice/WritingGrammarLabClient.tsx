@@ -26,6 +26,7 @@ import {
   Star,
   WandSparkles,
 } from 'lucide-react';
+import { PracticeLabProgressiveGuide } from '@/components/features/onboarding/PracticeLabProgressiveGuide';
 import { PracticeSubNav } from '@/components/features/practice/PracticeSubNav';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
@@ -34,7 +35,11 @@ import {
   countWords,
   getWordCountMeta,
 } from '@/lib/curriculum/progress-logic';
-import { dispatchFluencyXpUpdate } from '@/lib/events/student-events';
+import {
+  dispatchFluencyXpUpdate,
+  dispatchOpenContextualGuide,
+  subscribeUrduSupportUpdate,
+} from '@/lib/events/student-events';
 import type {
   PracticeGrammarDrillQuestion,
   PracticeWritingDrillResponse,
@@ -58,6 +63,9 @@ const CANONICAL_STAGES: ProficiencyStage[] = [
 ];
 
 interface WritingGrammarLabClientProps {
+  studentId?: string;
+  hasZeroProgress?: boolean;
+  initialUrduSupport?: boolean;
   unlockedUnits: CurriculumUnit[];
   initialUnitId: string;
   initialTab: 'grammar' | 'writing';
@@ -89,6 +97,9 @@ function draftIncludesKeyword(draft: string, keyword: string): boolean {
 }
 
 export function WritingGrammarLabClient({
+  studentId = 'student',
+  hasZeroProgress = false,
+  initialUrduSupport = true,
   unlockedUnits,
   initialUnitId,
   initialTab,
@@ -97,6 +108,10 @@ export function WritingGrammarLabClient({
   const router = useRouter();
   const { showToast } = useToast();
 
+  const [labInitiallyUntouched] = useState(() =>
+    Object.values(initialExtraWritingByUnit).every((rec) => !rec.feedbackText)
+  );
+  const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
   const [activeTab, setActiveTab] = useState<'grammar' | 'writing'>(initialTab);
   const [grammarViewMode, setGrammarViewMode] = useState<'deck' | 'sheet'>(
@@ -167,6 +182,13 @@ export function WritingGrammarLabClient({
       unlockedUnits.find((u) => u.id === selectedUnitId) ?? unlockedUnits[0],
     [selectedUnitId, unlockedUnits]
   );
+
+  // Sync live Topbar Urdu toggle for Skill Gym coaching tips
+  useEffect(() => {
+    return subscribeUrduSupportUpdate((enabled) => {
+      setUrduSupport(enabled);
+    });
+  }, []);
 
   // Honor #writing deep-link hash & Browser Back/Forward URL changes
   useEffect(() => {
@@ -265,6 +287,12 @@ export function WritingGrammarLabClient({
 
   function syncUrl(nextUnitId: string, nextTab: 'grammar' | 'writing') {
     const params = new URLSearchParams({ unit: nextUnitId, tab: nextTab });
+    if (
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('onboarding') === '1'
+    ) {
+      params.set('onboarding', '1');
+    }
     router.replace(`/practice/writing-grammar?${params.toString()}`, {
       scroll: false,
     });
@@ -923,7 +951,7 @@ export function WritingGrammarLabClient({
           </div>
 
           <div className="skill-gym-controls">
-            <div className="game-unit-select-wrap">
+            <div className="game-unit-select-wrap" data-tour="gym-unit-filter">
               <span className="game-unit-selector-tag" aria-hidden="true">
                 <Compass size={15} />
                 <span>UNIT</span>
@@ -963,6 +991,7 @@ export function WritingGrammarLabClient({
               className="segmented"
               role="tablist"
               aria-label="Skill Gym practice mode"
+              data-tour="gym-mode-tabs"
             >
               <button
                 ref={grammarTabRef}
@@ -996,6 +1025,24 @@ export function WritingGrammarLabClient({
           </div>
         </div>
       </section>
+
+      {/* Mode-Aware Progressive Disclosure Strip for Skill Gym */}
+      <PracticeLabProgressiveGuide
+        variant="skill-gym"
+        studentId={studentId}
+        hasZeroProgress={hasZeroProgress}
+        labInitiallyUntouched={labInitiallyUntouched}
+        activeTab={activeTab}
+        drillChecked={isGrammarChecked}
+        writingEvaluated={Boolean(currentFeedback)}
+        urduSupport={urduSupport}
+        onOpenFullTour={() =>
+          dispatchOpenContextualGuide({
+            routeKey: 'skill-gym',
+            restart: true,
+          })
+        }
+      />
 
       <section className="mualim-card" style={{ padding: '24px' }}>
         {activeTab === 'grammar' ? (
@@ -1044,6 +1091,7 @@ export function WritingGrammarLabClient({
                     className="deck-view-switcher"
                     role="group"
                     aria-label="Grammar layout mode"
+                    data-tour="gym-view-switcher"
                   >
                     <button
                       type="button"
@@ -1080,6 +1128,7 @@ export function WritingGrammarLabClient({
                   <button
                     type="button"
                     className="btn btn-feature-gold"
+                    data-tour="gym-fresh-drill"
                     disabled={generatingMode !== null}
                     onClick={() => void handleGenerateFreshDrill('grammar')}
                   >
@@ -1324,6 +1373,7 @@ export function WritingGrammarLabClient({
                     <button
                       type="button"
                       className="btn btn-feature-gold"
+                      data-tour="gym-fresh-drill"
                       disabled={generatingMode !== null}
                       onClick={() => void handleGenerateFreshDrill('writing')}
                     >

@@ -35,6 +35,8 @@ export default async function VocabularyPracticePage({
 
   return (
     <VocabularyLabClient
+      studentId={student.id}
+      hasZeroProgress={Boolean(student.hasZeroProgress)}
       unlockedUnits={unlockedUnits}
       initialFilterUnitId={initialFilterUnitId}
       initialVocabProgress={vocabProgress}

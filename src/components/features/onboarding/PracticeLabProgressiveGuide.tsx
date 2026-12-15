@@ -1,0 +1,330 @@
+'use client';
+
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import {
+  CheckCircle2,
+  Compass,
+  Loader2,
+  Sparkles,
+  Square,
+  Volume2,
+  X,
+} from 'lucide-react';
+import { UrduGloss } from '@/components/ui/UrduGloss';
+import { subscribeLabSignOut } from '@/lib/events/student-events';
+import {
+  dismissSubGuideForSession,
+  getOnboardingRevision,
+  getServerOnboardingRevision,
+  isOnboardingPreviewQueryActive,
+  isSubGuideDismissedInSession,
+  subscribeOnboardingState,
+} from '@/lib/onboarding/onboarding-state';
+import {
+  getTtsPlaybackSnapshot,
+  speakEnglishText,
+  stopSpeechPlayback,
+  subscribeTtsPlayback,
+  type TtsPlaybackSnapshot,
+} from '@/lib/speech/tts';
+
+interface BasePracticeGuideProps {
+  studentId: string;
+  hasZeroProgress: boolean;
+  labInitiallyUntouched: boolean;
+  urduSupport: boolean;
+  onOpenFullTour: () => void;
+}
+
+interface VocabularyPracticeGuideProps extends BasePracticeGuideProps {
+  variant: 'vocabulary';
+  practicedCount: number;
+  totalCount: number;
+  viewMode: 'deck' | 'grid';
+}
+
+interface SkillGymPracticeGuideProps extends BasePracticeGuideProps {
+  variant: 'skill-gym';
+  activeTab: 'grammar' | 'writing';
+  drillChecked: boolean;
+  writingEvaluated: boolean;
+}
+
+type PracticeLabProgressiveGuideProps =
+  | VocabularyPracticeGuideProps
+  | SkillGymPracticeGuideProps;
+
+interface PracticeSubBeat {
+  badge: string;
+  title: string;
+  body: string;
+  urduBody: string;
+  isMastered: boolean;
+}
+
+const SERVER_TTS_SNAPSHOT: TtsPlaybackSnapshot = {
+  phase: 'idle',
+  activeText: null,
+};
+
+function getServerTtsSnapshot(): TtsPlaybackSnapshot {
+  return SERVER_TTS_SNAPSHOT;
+}
+
+const subscribeHydration = () => () => {};
+
+function getClientHydratedSnapshot(): boolean {
+  return true;
+}
+
+function getServerHydratedSnapshot(): boolean {
+  return false;
+}
+
+function subscribePreviewQuery(callback: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener('popstate', callback);
+  return () => window.removeEventListener('popstate', callback);
+}
+
+function getClientPreviewQuerySnapshot(): boolean {
+  return isOnboardingPreviewQueryActive();
+}
+
+function getServerPreviewQuerySnapshot(): boolean {
+  return false;
+}
+
+function buildPracticeSubBeat(
+  props: PracticeLabProgressiveGuideProps
+): PracticeSubBeat {
+  if (props.variant === 'vocabulary') {
+    if (props.practicedCount > 0) {
+      return {
+        badge: `VOCAB STUDIO · ${props.practicedCount} OF ${props.totalCount} ACTIVE`,
+        title: `First Word Practiced! ${props.practicedCount} of ${props.totalCount} words active`,
+        body:
+          props.viewMode === 'deck'
+            ? 'Great start! Try Grid View to scan all words at once or filter any of the 20 units above — practicing here never changes your active lesson.'
+            : 'Great start! Switch back to Flashcard Deck anytime for focused 3-beat pronunciation drills, or filter any of the 20 units without affecting your active lesson.',
+        urduBody:
+          'بہت خوب! آپ Grid View میں تمام الفاظ ایک ساتھ دیکھ سکتے ہیں یا کسی بھی یونٹ کی مشق کر سکتے ہیں، اس سے آپ کا فعال سبق متاثر نہیں ہوگا۔',
+        isMastered: true,
+      };
+    }
+
+    return {
+      badge: 'VOCAB STUDIO GUIDE · 3-BEAT LOOP',
+      title: '3-Beat Flashcard Loop: Listen, Flip & Say It Aloud',
+      body: '1. Tap Listen for model audio -> 2. Flip the card for IPA & Nastaliq Urdu -> 3. Tap Say It Aloud to verify pronunciation and earn +5 Fluency XP.',
+      urduBody:
+        '1۔ پہلے لفظ کی ماڈل آواز سنیں -> 2۔ کارڈ پلٹ کر IPA اور اردو معنی دیکھیں -> 3۔ بول کر تلفظ کی تصدیق کریں اور +5 XP حاصل کریں۔',
+      isMastered: false,
+    };
+  }
+
+  // variant === 'skill-gym'
+  if (props.activeTab === 'writing') {
+    if (props.writingEvaluated) {
+      return {
+        badge: 'SKILL GYM · WRITING CHECKED',
+        title: 'Writing Feedback Ready — Polish or Try a Fresh Prompt!',
+        body: 'Review your coaching notes below, polish your paragraph safely without disturbing your active unit lesson, or tap Generate Fresh Writing Prompt for a new challenge.',
+        urduBody:
+          'شاباش! نیچے کوچ کے مشورے دیکھیں، اپنا پیراگراف مزید بہتر بنائیں یا نیا موضوع حاصل کرنے کے لیے Generate Fresh Writing Prompt دبائیں۔',
+        isMastered: true,
+      };
+    }
+
+    return {
+      badge: 'SKILL GYM · GUIDED WRITING GUIDE',
+      title: 'Watch Target-Keyword Chips Light Up Green Live',
+      body: 'Type your paragraph and watch the target-keyword chips light up green live as you weave them in — check your writing safely here without disturbing your active unit lesson.',
+      urduBody:
+        'اپنا پیراگراف لکھیں اور ہدف الفاظ کے چپس کو براہِ راست سبز ہوتے دیکھیں — یہاں کی مشق سے آپ کا فعال سبق محفوظ رہتا ہے۔',
+      isMastered: false,
+    };
+  }
+
+  if (props.drillChecked) {
+    return {
+      badge: 'SKILL GYM · GRAMMAR DRILL CHECKED',
+      title: 'Grammar Drill Checked — Ready for a Fresh 5-Question Round!',
+      body: 'Review any highlighted tips below, tap Generate Fresh Drill for endless 5-question rounds, or switch to the Guided Writing Studio tab.',
+      urduBody:
+        'نیچے وضاحتیں پڑھیں، نئے 5 سوالات کے لیے Generate Fresh Drill دبائیں یا Guided Writing Studio ٹیب پر جائیں۔',
+      isMastered: true,
+    };
+  }
+
+  return {
+    badge: 'SKILL GYM · GRAMMAR DRILL GUIDE',
+    title: 'Snap Word Tiles into Blanks Across Card Deck or Full Sheet',
+    body: 'Tap word tiles to fill each sentence blank across Card Deck or Full Sheet, check your score, and tap Generate Fresh Drill anytime for endless 5-question rounds.',
+    urduBody:
+      'Card Deck یا Full Sheet میں درست الفاظ کے ٹائل چن کر جملے مکمل کریں، اپنا اسکور چیک کریں، اور نئے 5 سوالات کے لیے Generate Fresh Drill دبائیں۔',
+    isMastered: false,
+  };
+}
+
+export function PracticeLabProgressiveGuide(
+  props: PracticeLabProgressiveGuideProps
+) {
+  const {
+    studentId,
+    hasZeroProgress,
+    labInitiallyUntouched,
+    urduSupport,
+    onOpenFullTour,
+    variant,
+  } = props;
+
+  const isHydrated = useSyncExternalStore(
+    subscribeHydration,
+    getClientHydratedSnapshot,
+    getServerHydratedSnapshot
+  );
+
+  const onboardingRevision = useSyncExternalStore(
+    subscribeOnboardingState,
+    getOnboardingRevision,
+    getServerOnboardingRevision
+  );
+
+  const forcePreview = useSyncExternalStore(
+    subscribePreviewQuery,
+    getClientPreviewQuerySnapshot,
+    getServerPreviewQuerySnapshot
+  );
+
+  const ttsSnapshot = useSyncExternalStore(
+    subscribeTtsPlayback,
+    getTtsPlaybackSnapshot,
+    getServerTtsSnapshot
+  );
+
+  const [localDismissed, setLocalDismissed] = useState(false);
+
+  useEffect(() => {
+    return subscribeLabSignOut(() => {
+      setLocalDismissed(false);
+    });
+  }, []);
+
+  const guideKey =
+    variant === 'vocabulary' ? 'practice-vocabulary' : 'practice-skill-gym';
+  const isEligible =
+    hasZeroProgress || labInitiallyUntouched || (isHydrated && forcePreview);
+  const dismissedInSession =
+    localDismissed ||
+    (isHydrated && onboardingRevision >= 0
+      ? isSubGuideDismissedInSession(studentId, guideKey)
+      : false);
+
+  if (!isEligible || dismissedInSession) {
+    return null;
+  }
+
+  const beat = buildPracticeSubBeat(props);
+  const speechText = `${beat.title}. ${beat.body}`.trim();
+  const isAudioLoading =
+    ttsSnapshot.phase === 'loading' && ttsSnapshot.activeText === speechText;
+  const isAudioPlaying =
+    ttsSnapshot.phase === 'playing' && ttsSnapshot.activeText === speechText;
+  const isAudioActive = isAudioLoading || isAudioPlaying;
+
+  const handleToggleAudio = () => {
+    if (isAudioActive) {
+      stopSpeechPlayback();
+      return;
+    }
+    speakEnglishText(speechText, 0.95);
+  };
+
+  const handleDismiss = () => {
+    stopSpeechPlayback();
+    setLocalDismissed(true);
+    dismissSubGuideForSession(studentId, guideKey);
+  };
+
+  return (
+    <section
+      className={`progressive-subguide-strip ${beat.isMastered ? 'is-mastered' : ''}`}
+      aria-label={
+        variant === 'vocabulary'
+          ? 'Vocabulary studio progressive guide'
+          : 'Skill gym progressive guide'
+      }
+    >
+      <div className="progressive-subguide-main">
+        <div className="progressive-subguide-head">
+          <span
+            className={`progressive-subguide-badge ${beat.isMastered ? 'is-mastered' : ''}`}
+          >
+            {beat.isMastered ? (
+              <CheckCircle2 size={13} aria-hidden="true" />
+            ) : (
+              <Sparkles size={13} aria-hidden="true" />
+            )}
+            <span>{beat.badge}</span>
+          </span>
+        </div>
+
+        <h2 className="progressive-subguide-title">{beat.title}</h2>
+        <p className="progressive-subguide-body">{beat.body}</p>
+
+        {urduSupport ? (
+          <div className="progressive-subguide-urdu">
+            <UrduGloss text={beat.urduBody} />
+          </div>
+        ) : null}
+      </div>
+
+      <div className="progressive-subguide-actions">
+        <button
+          type="button"
+          className={`progressive-subguide-audio-btn ${isAudioActive ? 'is-active' : ''}`}
+          aria-pressed={isAudioActive}
+          onClick={handleToggleAudio}
+        >
+          {isAudioLoading ? (
+            <>
+              <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+              <span>Loading…</span>
+            </>
+          ) : isAudioPlaying ? (
+            <>
+              <Square size={13} aria-hidden="true" />
+              <span>Stop Audio</span>
+            </>
+          ) : (
+            <>
+              <Volume2 size={14} aria-hidden="true" />
+              <span>Hear Tip</span>
+            </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          className="progressive-subguide-tour-btn"
+          onClick={onOpenFullTour}
+        >
+          <Compass size={14} aria-hidden="true" />
+          <span>Full Tour</span>
+        </button>
+
+        <button
+          type="button"
+          className="progressive-subguide-close-btn"
+          aria-label="Hide practice lab guide"
+          title="Hide practice tips for this session"
+          onClick={handleDismiss}
+        >
+          <X size={15} aria-hidden="true" />
+          <span className="sr-only">Hide Practice Tips</span>
+        </button>
+      </div>
+    </section>
+  );
+}

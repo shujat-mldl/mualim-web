@@ -1,4 +1,5 @@
 import { SpeakingStudioClient } from '@/components/features/speaking/SpeakingStudioClient';
+import { loadStudentShellProfile } from '@/lib/dashboard/loader';
 import { loadSpeakingStudioContext } from '@/lib/speaking/loader';
 
 function firstParam(raw: string | string[] | undefined): string | undefined {
@@ -27,12 +28,17 @@ export default async function SpeakingStudioPage({
   }>;
 }) {
   const params = await searchParams;
-  const context = await loadSpeakingStudioContext(params);
+  const [context, student] = await Promise.all([
+    loadSpeakingStudioContext(params),
+    loadStudentShellProfile(),
+  ]);
   const initialPlaybackRate = parsePlaybackRate(firstParam(params.speed));
   const initialStudioMode = parseStudioMode(firstParam(params.mode));
 
   return (
     <SpeakingStudioClient
+      studentId={student.id}
+      hasZeroProgress={Boolean(student.hasZeroProgress)}
       context={context}
       initialPlaybackRate={initialPlaybackRate}
       initialStudioMode={initialStudioMode}

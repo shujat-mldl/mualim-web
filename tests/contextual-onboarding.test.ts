@@ -7,11 +7,14 @@ import {
   clearAllOnboardingSessionState,
   dismissRouteTourForSession,
   dismissStarterQuestForSession,
+  dismissSubGuideForSession,
   getOnboardingRevision,
   isRouteTourDismissedInSession,
   isStarterQuestDismissedInSession,
+  isSubGuideDismissedInSession,
   resetRouteTourInSession,
   SESSION_QUEST_DISMISSED_PREFIX,
+  SESSION_SUBGUIDE_PREFIX,
   SESSION_TOUR_PREFIX,
   shouldAutoOpenContextualTour,
   subscribeOnboardingState,
@@ -396,6 +399,9 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'src/lib/onboarding/tour-registry.ts',
       'src/components/features/onboarding/ContextualTourOverlay.tsx',
       'src/components/features/onboarding/FirstStepsQuestCard.tsx',
+      'src/components/features/onboarding/LessonStepProgressiveGuide.tsx',
+      'src/components/features/onboarding/SpeakingStudioProgressiveGuide.tsx',
+      'src/components/features/onboarding/PracticeLabProgressiveGuide.tsx',
       'src/components/layout/Topbar.tsx',
     ];
 
@@ -484,8 +490,174 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
     assert.match(
       cssSource,
-      /@media\s+print\s*\{[\s\S]*\.tour-spotlight-ring,[\s\S]*\.contextual-tour-dock,[\s\S]*\.first-steps-quest-card,[\s\S]*\.guide-hud-pill\s*\{[\s\S]*display:\s*none !important;/,
-      'Onboarding chrome must be hidden in @media print'
+      /@media\s+print\s*\{[\s\S]*\.progressive-subguide-strip,[\s\S]*\.tour-spotlight-ring,[\s\S]*\.contextual-tour-dock,[\s\S]*\.first-steps-quest-card,[\s\S]*\.guide-hud-pill\s*\{[\s\S]*display:\s*none !important;/,
+      'Onboarding chrome and progressive sub-guides must be hidden in @media print'
     );
+  });
+
+  it('Phase 2: preserves zero-progress onboarding after +30 XP placement bonus, enforces session-only sub-guide dismissals, and audits all 3 progressive sub-guides', () => {
+    // 1. Placement-XP edge case regression check: must compare liveFluencyXp <= student.fluencyXp (not === 0)
+    const overlaySource = readRepoFile(
+      'src/components/features/onboarding/ContextualTourOverlay.tsx'
+    );
+    const starterCardSource = readRepoFile(
+      'src/components/features/onboarding/FirstStepsQuestCard.tsx'
+    );
+
+    assert.match(
+      overlaySource,
+      /Boolean\(student\.hasZeroProgress\)\s*&&\s*liveFluencyXp\s*<=\s*student\.fluencyXp/,
+      'ContextualTourOverlay must keep onboarding active when a zero-progress student has placement bonus XP'
+    );
+    assert.doesNotMatch(
+      overlaySource,
+      /liveFluencyXp\s*===\s*0/,
+      'ContextualTourOverlay must not drop zero-progress onboarding at placement XP > 0'
+    );
+
+    assert.match(
+      starterCardSource,
+      /Boolean\(student\.hasZeroProgress\)\s*&&\s*liveFluencyXp\s*<=\s*student\.fluencyXp/,
+      'FirstStepsQuestCard must keep starter quest visible when a zero-progress student has placement bonus XP'
+    );
+    assert.doesNotMatch(
+      starterCardSource,
+      /liveFluencyXp\s*===\s*0/,
+      'FirstStepsQuestCard must not drop zero-progress starter quest at placement XP > 0'
+    );
+
+    // 2. Session-only sub-guide dismissal lifecycle (zero localStorage calls)
+    const originalWindow = globalThis.window;
+    const mockSessionStorage = createMockSessionStorage();
+    let localStorageAccessed = false;
+    const trappingLocalStorage = new Proxy(
+      {},
+      {
+        get() {
+          localStorageAccessed = true;
+          throw new Error('localStorage must never be accessed by onboarding-state');
+        },
+      }
+    );
+
+    Object.defineProperty(globalThis, 'window', {
+      value: {
+        sessionStorage: mockSessionStorage,
+        localStorage: trappingLocalStorage,
+      },
+      configurable: true,
+      writable: true,
+    });
+
+    try {
+      assert.equal(isSubGuideDismissedInSession('stu-2', 'lesson-steps'), false);
+      assert.equal(
+        isSubGuideDismissedInSession('stu-2', 'speaking-studio-live'),
+        false
+      );
+
+      dismissSubGuideForSession('stu-2', 'lesson-steps');
+      dismissSubGuideForSession('stu-2', 'speaking-studio-live');
+      assert.equal(isSubGuideDismissedInSession('stu-2', 'lesson-steps'), true);
+      assert.equal(
+        isSubGuideDismissedInSession('stu-2', 'speaking-studio-live'),
+        true
+      );
+      assert.equal(
+        mockSessionStorage.getItem(`${SESSION_SUBGUIDE_PREFIX}stu-2:lesson-steps`),
+        '1'
+      );
+
+      clearAllOnboardingSessionState();
+      assert.equal(isSubGuideDismissedInSession('stu-2', 'lesson-steps'), false);
+      assert.equal(
+        isSubGuideDismissedInSession('stu-2', 'speaking-studio-live'),
+        false
+      );
+      assert.equal(localStorageAccessed, false);
+    } finally {
+      if (originalWindow === undefined) {
+        delete (globalThis as { window?: Window }).window;
+      } else {
+        Object.defineProperty(globalThis, 'window', {
+          value: originalWindow,
+          configurable: true,
+          writable: true,
+        });
+      }
+    }
+
+    // 3. Audit all 3 Phase 2 progressive sub-guides for semantic h2, UrduGloss, TTS, non-modal & hygiene contracts
+    const subGuideFiles = [
+      'src/components/features/onboarding/LessonStepProgressiveGuide.tsx',
+      'src/components/features/onboarding/SpeakingStudioProgressiveGuide.tsx',
+      'src/components/features/onboarding/PracticeLabProgressiveGuide.tsx',
+    ];
+
+    for (const file of subGuideFiles) {
+      const source = readRepoFile(file);
+      assert.match(source, /<h2\b/, `${file} must use semantic <h2> headings`);
+      assert.doesNotMatch(
+        source,
+        /<h3\b/,
+        `${file} must not render orphan <h3> headings`
+      );
+      assert.match(
+        source,
+        /<UrduGloss\b/,
+        `${file} must wire Nastaliq <UrduGloss /> support`
+      );
+      assert.match(
+        source,
+        /speakEnglishText\(/,
+        `${file} must wire TTS speakEnglishText() support`
+      );
+      assert.match(
+        source,
+        /dismissSubGuideForSession/,
+        `${file} must dismiss strictly via sessionStorage sub-guide helpers`
+      );
+      assert.match(
+        source,
+        /isSubGuideDismissedInSession/,
+        `${file} must read sessionStorage sub-guide dismissal state`
+      );
+      assert.match(
+        source,
+        /subscribeLabSignOut/,
+        `${file} must reset local state on mualim:signout`
+      );
+      assert.doesNotMatch(
+        source,
+        /pushOverlay|document\.body\.style\.overflow|localStorage/,
+        `${file} must stay non-modal, non-scroll-locking, and zero-localStorage`
+      );
+    }
+
+    // 4. Verify rock-solid [data-tour="..."] selectors across lesson, studio, practice & feedback tours
+    const registrySource = readRepoFile('src/lib/onboarding/tour-registry.ts');
+    for (const dataTour of [
+      'lesson-stepper',
+      'lesson-stage-shell',
+      'lesson-transport',
+      'studio-mode-switch',
+      'studio-audio-controls',
+      'studio-stage',
+      'vocab-unit-filter',
+      'vocab-view-switcher',
+      'vocab-stage',
+      'gym-unit-filter',
+      'gym-mode-tabs',
+      'gym-view-switcher',
+      'gym-fresh-drill',
+      'feedback-rubric',
+      'feedback-filter',
+      'feedback-coaching-card',
+    ]) {
+      assert.ok(
+        registrySource.includes(`[data-tour="${dataTour}"]`),
+        `tour-registry.ts must reference [data-tour="${dataTour}"]`
+      );
+    }
   });
 });

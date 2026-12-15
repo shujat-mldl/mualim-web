@@ -45,6 +45,8 @@ export default async function LessonWorkspacePage({
 
   return (
     <LessonWorkspaceClient
+      studentId={student.id}
+      hasZeroProgress={Boolean(student.hasZeroProgress)}
       unit={bundle.unit}
       lesson={bundle.lesson}
       initialProgress={progress}

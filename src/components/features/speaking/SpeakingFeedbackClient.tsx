@@ -264,7 +264,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
 
       <div className="grid-12">
         {/* 6-Dimension Speaking Rubric + 6-Axis Radar — Pure-White Elevated Card */}
-        <section className="mualim-card col-5">
+        <section className="mualim-card col-5" data-tour="feedback-rubric">
           <div className="card-header">
             <div>
               <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
@@ -667,6 +667,7 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
                 className="deck-view-switcher"
                 role="group"
                 aria-label="Filter coaching retry cards"
+                data-tour="feedback-filter"
               >
                 <button
                   type="button"
@@ -714,44 +715,50 @@ export function SpeakingFeedbackClient({ data }: SpeakingFeedbackClientProps) {
               </button>
             </div>
           ) : (
-            visibleCards.map((card) => (
-              <CoachingRetryCard
+            visibleCards.map((card, cardIdx) => (
+              <div
                 key={card.id}
-                sessionId={data.sessionId}
-                card={card}
-                micMode={data.initialMicMode}
-                isAnotherCardRecording={
-                  activeRecordingCardId !== null &&
-                  activeRecordingCardId !== card.id
+                data-tour={
+                  cardIdx === 0 ? 'feedback-coaching-card' : undefined
                 }
-                onRecordingStateChange={(isRecording) => {
-                  setActiveRecordingCardId(isRecording ? card.id : null);
-                }}
-                onMastered={({ cardId, xpAwarded, newTotalXp }) => {
-                  setCards((prev) =>
-                    prev.map((item) =>
-                      item.id === cardId
-                        ? {
-                            ...item,
-                            retried: true,
-                            retriedAt: new Date().toISOString(),
-                          }
-                        : item
-                    )
-                  );
-                  if (typeof newTotalXp === 'number') {
-                    setFluencyXp(newTotalXp);
-                  } else if (xpAwarded > 0) {
-                    setFluencyXp((prev) => prev + xpAwarded);
+              >
+                <CoachingRetryCard
+                  sessionId={data.sessionId}
+                  card={card}
+                  micMode={data.initialMicMode}
+                  isAnotherCardRecording={
+                    activeRecordingCardId !== null &&
+                    activeRecordingCardId !== card.id
                   }
-                  if (xpAwarded > 0 || typeof newTotalXp === 'number') {
-                    dispatchFluencyXpUpdate({
-                      delta: xpAwarded > 0 ? xpAwarded : undefined,
-                      newTotalXp,
-                    });
-                  }
-                }}
-              />
+                  onRecordingStateChange={(isRecording) => {
+                    setActiveRecordingCardId(isRecording ? card.id : null);
+                  }}
+                  onMastered={({ cardId, xpAwarded, newTotalXp }) => {
+                    setCards((prev) =>
+                      prev.map((item) =>
+                        item.id === cardId
+                          ? {
+                              ...item,
+                              retried: true,
+                              retriedAt: new Date().toISOString(),
+                            }
+                          : item
+                      )
+                    );
+                    if (typeof newTotalXp === 'number') {
+                      setFluencyXp(newTotalXp);
+                    } else if (xpAwarded > 0) {
+                      setFluencyXp((prev) => prev + xpAwarded);
+                    }
+                    if (xpAwarded > 0 || typeof newTotalXp === 'number') {
+                      dispatchFluencyXpUpdate({
+                        delta: xpAwarded > 0 ? xpAwarded : undefined,
+                        newTotalXp,
+                      });
+                    }
+                  }}
+                />
+              </div>
             ))
           )}
         </section>

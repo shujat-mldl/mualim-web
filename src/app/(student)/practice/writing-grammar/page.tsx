@@ -41,6 +41,9 @@ export default async function WritingGrammarPracticePage({
 
   return (
     <WritingGrammarLabClient
+      studentId={student.id}
+      hasZeroProgress={Boolean(student.hasZeroProgress)}
+      initialUrduSupport={student.urduSupport}
       unlockedUnits={unlockedUnits}
       initialUnitId={defaultUnit?.id ?? 'u1'}
       initialTab={tabParam === 'writing' ? 'writing' : 'grammar'}

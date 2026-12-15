@@ -259,8 +259,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'ہر سبق پانچ آسان حصوں میں بٹا ہوا ہے تاکہ آپ سن کر، بول کر، اور مشق کر کے مکمل اعتماد حاصل کریں۔',
         tryItHint:
           'You can click any step tab in this stepper to preview upcoming activities anytime.',
-        targetSelector: '.stepper-connected',
-        fallbackSelector: '.stepper',
+        targetSelector: '[data-tour="lesson-stepper"]',
+        fallbackSelector: '.stepper-connected',
       },
       {
         id: 'lesson-criteria',
@@ -272,7 +272,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         tryItHint:
           'Check the goal chips here before tapping Record or Check My Answers.',
         targetSelector: '[role="region"][aria-label="Step mastery criteria"]',
-        fallbackSelector: '.lesson-stage-shell',
+        fallbackSelector: '[data-tour="lesson-stage-shell"]',
       },
       {
         id: 'lesson-coach',
@@ -284,7 +284,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         tryItHint:
           'Try tapping 0.85x Calm on the Coach Dock if you prefer slower, crystal-clear English.',
         targetSelector: '.coach-dock, .lesson-coach-dock',
-        fallbackSelector: '.lesson-stage-transport',
+        fallbackSelector: '[data-tour="lesson-transport"]',
       },
       {
         id: 'lesson-transport',
@@ -295,8 +295,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'مرحلہ مکمل ہوتے ہی آپ کی پیشرفت محفوظ ہو جاتی ہے اور Continue بٹن فعال ہو جاتا ہے۔ آپ کسی بھی وقت پچھلے مرحلے پر جا کر دہرائی کر سکتے ہیں۔',
         tryItHint:
           'Complete the current step activity, then click Continue here to move forward.',
-        targetSelector: '.lesson-stage-transport',
-        fallbackSelector: '.lesson-stage-shell',
+        targetSelector: '[data-tour="lesson-transport"]',
+        fallbackSelector: '.lesson-stage-transport',
       },
     ],
   },
@@ -315,8 +315,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'اکیلے گفتگو کے لیے 1-on-1 اے آئی کوچ چنیں، یا ایک کمپیوٹر پر ساتھی کے ساتھ باری باری بولنے کے لیے 2-Up پارٹنر لیب منتخب کریں۔',
         tryItHint:
           'Switch modes here anytime — your topic stays loaded and ready.',
-        targetSelector: '[aria-label="Speaking Studio Mode"]',
-        fallbackSelector: '.studio-top-hud',
+        targetSelector: '[data-tour="studio-mode-switch"]',
+        fallbackSelector: '[aria-label="Speaking Studio Mode"]',
       },
       {
         id: 'studio-audio',
@@ -327,8 +327,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'اسکول لیب میں بولنے سے پہلے Mic & Speakers چیک کریں اور اگر آواز آہستہ سننی ہو تو 0.85x رفتار منتخب کریں۔',
         tryItHint:
           'Click Mic & Speakers Check right here if this is your first turn at this workstation.',
-        targetSelector: '.studio-top-hud-right',
-        fallbackSelector: '.studio-top-hud',
+        targetSelector: '[data-tour="studio-audio-controls"]',
+        fallbackSelector: '.studio-top-hud-right',
       },
       {
         id: 'studio-mic',
@@ -351,8 +351,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'صرف ایک باری بولنے کے بعد ہی آپ View Feedback دبا کر اپنی چھ مہارتوں کی تفصیلی رپورٹ اور بہتری کے مشورے دیکھ سکتے ہیں۔',
         tryItHint:
           'After finishing at least one spoken turn, tap View Feedback in the top bar.',
-        targetSelector: '.studio-shell-stack',
-        fallbackSelector: '.studio-top-hud',
+        targetSelector: '[data-tour="studio-stage"]',
+        fallbackSelector: '.studio-shell-stack',
       },
     ],
   },
@@ -371,8 +371,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'یہاں آپ تمام 20 یونٹس کے 221 اہم الفاظ کی مشق کر سکتے ہیں، اور اس سے آپ کا فعال سبق تبدیل نہیں ہوتا۔',
         tryItHint:
           'Choose any unit from the dropdown to focus on its exact target vocabulary.',
-        targetSelector: '.game-unit-select-wrap',
-        fallbackSelector: '.vocab-toolbar-card',
+        targetSelector: '[data-tour="vocab-unit-filter"]',
+        fallbackSelector: '.game-unit-select-wrap',
       },
       {
         id: 'vocab-view',
@@ -383,8 +383,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'ایک ایک لفظ پر توجہ دینے کے لیے Card Deck استعمال کریں، یا تمام الفاظ ایک ساتھ دیکھنے کے لیے Grid View کھولیں۔',
         tryItHint:
           'Switch between Card Deck and Grid View here to pick your favorite study style.',
-        targetSelector: '.deck-view-switcher',
-        fallbackSelector: '.vocab-toolbar-card',
+        targetSelector: '[data-tour="vocab-view-switcher"]',
+        fallbackSelector: '.deck-view-switcher',
       },
       {
         id: 'vocab-deck',
@@ -395,8 +395,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'پہلے لفظ کا تلفظ سنیں، کارڈ پلٹ کر اردو معنی اور مثال دیکھیں، اور پھر مائیک دبا کر خود بول کر تصدیق کریں۔',
         tryItHint:
           'Tap Listen to hear the word, click the card to flip it, then try Say It Aloud.',
-        targetSelector: '.vocab-deck-stage',
-        fallbackSelector: '.vocab-toolbar-card',
+        targetSelector: '[data-tour="vocab-stage"]',
+        fallbackSelector: '.vocab-deck-stage',
       },
     ],
   },
@@ -415,8 +415,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'اسکل جم آپ کی آزاد مشق کی جگہ ہے؛ یہاں کسی بھی یونٹ کی گرامر یا لکھائی کی مشق کریں، آپ کا مرکزی سبق محفوظ رہے گا۔',
         tryItHint:
           'Pick the unit you want to drill from the Unit selector above.',
-        targetSelector: '#skillGymUnitSelect',
-        fallbackSelector: '.game-unit-select-wrap',
+        targetSelector: '[data-tour="gym-unit-filter"]',
+        fallbackSelector: '#skillGymUnitSelect',
       },
       {
         id: 'gym-mode',
@@ -427,8 +427,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'گرامر موڈ میں درست الفاظ کے ٹائل چن کر جملے مکمل کریں، اور رائٹنگ موڈ میں اہم الفاظ استعمال کر کے پیراگراف کی لائٹس سبز کریں۔',
         tryItHint:
           'Use these mode tabs to switch between Grammar Drills and Guided Writing.',
-        targetSelector: '[aria-label="Skill Gym practice mode"]',
-        fallbackSelector: '.mualim-card',
+        targetSelector: '[data-tour="gym-mode-tabs"]',
+        fallbackSelector: '[aria-label="Skill Gym practice mode"]',
       },
       {
         id: 'gym-layout',
@@ -439,8 +439,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'ایک وقت میں ایک سوال حل کرنے کے لیے Card Deck یا پانچوں سوالات ایک ساتھ دیکھنے کے لیے Full Sheet منتخب کریں۔',
         tryItHint:
           'Try switching between Card Deck and Full Sheet to find what feels clearest.',
-        targetSelector: '.deck-view-switcher',
-        fallbackSelector: '.btn-feature-gold',
+        targetSelector: '[data-tour="gym-view-switcher"]',
+        fallbackSelector: '.deck-view-switcher',
       },
       {
         id: 'gym-drill',
@@ -451,8 +451,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'مشق مکمل ہونے کے بعد Generate Fresh Drill دبا کر اسی یونٹ کے پانچ نئے سوالات فوراً حاصل کریں۔',
         tryItHint:
           'Click Generate Fresh Drill whenever you want a new set of practice items.',
-        targetSelector: '.btn-feature-gold',
-        fallbackSelector: '.mualim-card',
+        targetSelector: '[data-tour="gym-fresh-drill"]',
+        fallbackSelector: '.btn-feature-gold',
       },
     ],
   },
@@ -471,8 +471,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'SpeakUp آپ کے لہجے کے بجائے واضح تلفظ، گرامر، اور روانی کو پرکھتا ہے۔ سب سے کم اسکور والی مہارت پر پہلے توجہ دیں۔',
         tryItHint:
           'Review each of the 6 skill rows here to spot your strongest skill and next focus.',
-        targetSelector: '.skill-row',
-        fallbackSelector: '.mualim-card',
+        targetSelector: '[data-tour="feedback-rubric"]',
+        fallbackSelector: '.skill-row',
       },
       {
         id: 'feedback-filter',
@@ -483,8 +483,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Needs Retry فلٹر کی مدد سے صرف ان جملوں پر توجہ دیں جن کی آواز میں دہرائی ابھی باقی ہے۔',
         tryItHint:
           'Tap Needs Retry to isolate the quickest bonus-XP speaking upgrades.',
-        targetSelector: '.deck-view-switcher',
-        fallbackSelector: '.coaching-card',
+        targetSelector: '[data-tour="feedback-filter"]',
+        fallbackSelector: '.deck-view-switcher',
       },
       {
         id: 'feedback-retry',
@@ -495,8 +495,8 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'اپنے کہے ہوئے جملے کا بہتر جملے سے موازنہ کریں، ماڈل آواز سنیں، اور کارڈ کے اندر دوبارہ بول کر اضافی Fluency XP حاصل کریں۔',
         tryItHint:
           'Tap Listen to Better Version, then click Record Retry to lock in the upgrade.',
-        targetSelector: '.coaching-card',
-        fallbackSelector: '.mualim-card',
+        targetSelector: '[data-tour="feedback-coaching-card"]',
+        fallbackSelector: '.coaching-card',
       },
     ],
   },

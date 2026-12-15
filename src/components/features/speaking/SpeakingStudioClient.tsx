@@ -20,6 +20,7 @@ import {
   Users,
   Volume2,
 } from 'lucide-react';
+import { SpeakingStudioProgressiveGuide } from '@/components/features/onboarding/SpeakingStudioProgressiveGuide';
 import { MicCheckModal } from '@/components/features/speaking/MicCheckModal';
 import {
   PartnerTurnStage,
@@ -41,7 +42,9 @@ import {
 } from '@/lib/audio/recorder';
 import {
   dispatchFluencyXpUpdate,
+  dispatchOpenContextualGuide,
   subscribeLabSignOut,
+  subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
 import { updateSpeakingPreferencesAction } from '@/lib/progress/actions';
 import {
@@ -65,6 +68,8 @@ import { getActiveOverlayCount } from '@/lib/ui/overlay-stack';
 import type { MicModeDb } from '@/types/database';
 
 interface SpeakingStudioClientProps {
+  studentId?: string;
+  hasZeroProgress?: boolean;
   context: SpeakingStudioContext;
   initialPlaybackRate?: 0.85 | 1.0 | 1.15;
   initialStudioMode?: 'coach' | 'partner';
@@ -87,6 +92,8 @@ function getServerTtsSnapshot(): TtsPlaybackSnapshot {
 }
 
 export function SpeakingStudioClient({
+  studentId = 'student',
+  hasZeroProgress = false,
   context,
   initialPlaybackRate = 1.0,
   initialStudioMode = 'coach',
@@ -94,6 +101,10 @@ export function SpeakingStudioClient({
   const router = useRouter();
   const { showToast } = useToast();
 
+  const [studioInitiallyUntouched] = useState(
+    () => context.todaySpeakingSec === 0
+  );
+  const [urduSupport, setUrduSupport] = useState<boolean>(context.urduSupport);
   const [studioMode, setStudioMode] = useState<'coach' | 'partner'>(
     initialStudioMode
   );
@@ -203,6 +214,13 @@ export function SpeakingStudioClient({
     }
     createdAudioUrlsRef.current.clear();
   }, [stopStudentAudioPlayback]);
+
+  // Live Topbar Urdu support sync for contextual studio tips
+  useEffect(() => {
+    return subscribeUrduSupportUpdate((enabled) => {
+      setUrduSupport(enabled);
+    });
+  }, []);
 
   // Guarantee hardware & in-memory blob URL cleanup on unmount and Shared Lab sign-out
   useEffect(() => {
@@ -981,7 +999,7 @@ export function SpeakingStudioClient({
   );
 
   return (
-    <div className="studio-shell-stack">
+    <div className="studio-shell-stack" data-tour="studio-stage">
       {/* Top Studio Mode & Playback Bar */}
       <div className="studio-top-hud">
         <div className="studio-top-hud-left">
@@ -996,6 +1014,7 @@ export function SpeakingStudioClient({
             className="segmented"
             role="group"
             aria-label="Speaking Studio Mode"
+            data-tour="studio-mode-switch"
           >
             <button
               type="button"
@@ -1026,7 +1045,7 @@ export function SpeakingStudioClient({
           </div>
         </div>
 
-        <div className="studio-top-hud-right">
+        <div className="studio-top-hud-right" data-tour="studio-audio-controls">
           <div
             className="segmented"
             role="group"
@@ -1068,6 +1087,24 @@ export function SpeakingStudioClient({
           </span>
         </div>
       </div>
+
+      {/* Turn- & Mode-Aware Progressive Disclosure Guide */}
+      <SpeakingStudioProgressiveGuide
+        studentId={studentId}
+        hasZeroProgress={hasZeroProgress}
+        studioInitiallyUntouched={studioInitiallyUntouched}
+        studioMode={studioMode}
+        studentTurnCount={studentTurnCount}
+        micChecked={micChecked}
+        urduSupport={urduSupport}
+        onOpenMicCheck={handleOpenMicCheck}
+        onOpenFullTour={() =>
+          dispatchOpenContextualGuide({
+            routeKey: 'speaking-studio',
+            restart: true,
+          })
+        }
+      />
 
       {studioMode === 'partner' ? (
         <PartnerTurnStage

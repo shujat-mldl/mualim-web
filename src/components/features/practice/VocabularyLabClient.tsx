@@ -30,6 +30,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { PracticeLabProgressiveGuide } from '@/components/features/onboarding/PracticeLabProgressiveGuide';
 import { PracticeSubNav } from '@/components/features/practice/PracticeSubNav';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
@@ -42,6 +43,7 @@ import {
 } from '@/lib/audio/recorder';
 import {
   dispatchFluencyXpUpdate,
+  dispatchOpenContextualGuide,
   subscribeLabSignOut,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
@@ -77,6 +79,8 @@ interface EnrichedVocabCard extends VocabItem {
 }
 
 interface VocabularyLabClientProps {
+  studentId?: string;
+  hasZeroProgress?: boolean;
   unlockedUnits: CurriculumUnitMetadata[];
   initialFilterUnitId: string;
   initialVocabProgress: VocabProgressItem[];
@@ -131,6 +135,8 @@ function renderHighlightedSentence(sentence: string, word: string) {
 }
 
 export function VocabularyLabClient({
+  studentId = 'student',
+  hasZeroProgress = false,
   unlockedUnits,
   initialFilterUnitId,
   initialVocabProgress,
@@ -141,6 +147,9 @@ export function VocabularyLabClient({
   const router = useRouter();
   const { showToast } = useToast();
 
+  const [labInitiallyUntouched] = useState(() =>
+    initialVocabProgress.every((item) => !item.practiced)
+  );
   const [filterUnitId, setFilterUnitId] = useState(initialFilterUnitId);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [statusFilter, setStatusFilter] = useState<VocabStatusFilter>('all');
@@ -374,6 +383,12 @@ export function VocabularyLabClient({
       if (nextUnit !== 'all') params.set('unit', nextUnit);
       if (nextQuery.trim()) params.set('q', nextQuery.trim());
       if (nextView === 'grid') params.set('view', 'grid');
+      if (
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('onboarding') === '1'
+      ) {
+        params.set('onboarding', '1');
+      }
       const query = params.toString();
       router.replace(
         query ? `/practice/vocabulary?${query}` : '/practice/vocabulary',
@@ -872,6 +887,7 @@ export function VocabularyLabClient({
               className="deck-view-switcher"
               role="group"
               aria-label="Vocabulary view mode"
+              data-tour="vocab-view-switcher"
             >
               <button
                 type="button"
@@ -896,10 +912,28 @@ export function VocabularyLabClient({
         </div>
       </section>
 
+      {/* Progressive Coaching Strip for Flashcard Studio */}
+      <PracticeLabProgressiveGuide
+        variant="vocabulary"
+        studentId={studentId}
+        hasZeroProgress={hasZeroProgress}
+        labInitiallyUntouched={labInitiallyUntouched}
+        practicedCount={practicedCount}
+        totalCount={allCards.length}
+        viewMode={viewMode}
+        urduSupport={urduSupport}
+        onOpenFullTour={() =>
+          dispatchOpenContextualGuide({
+            routeKey: 'vocabulary',
+            restart: true,
+          })
+        }
+      />
+
       {/* Filter & Search Toolbar */}
       <section className="vocab-toolbar-card">
         <div className="vocab-toolbar-left">
-          <div className="game-unit-select-wrap">
+          <div className="game-unit-select-wrap" data-tour="vocab-unit-filter">
             <span className="game-unit-selector-tag" aria-hidden="true">
               <Compass size={15} />
               <span>UNIT</span>
@@ -1104,6 +1138,7 @@ export function VocabularyLabClient({
           return (
             <section
               className="vocab-deck-stage"
+              data-tour="vocab-stage"
               aria-label="Vocabulary flashcard deck"
             >
               {/* Deck Mode & Order Controls */}
@@ -1596,7 +1631,7 @@ export function VocabularyLabClient({
         })()
       ) : (
         /* All Cards Grid Mode */
-        <div className="vocab-grid">
+        <div className="vocab-grid" data-tour="vocab-stage">
           {orderedCards.map((card, cardIdx) => {
             const key = vocabKey(card.unitId, card.word);
             const isMastered = Boolean(practicedMap[key]);

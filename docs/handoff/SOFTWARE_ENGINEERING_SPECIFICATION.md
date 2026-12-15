@@ -27,7 +27,7 @@ Verified directly from `package.json`, `tsconfig.json`, and `next.config.ts`:
 | **Rate Limiting** | Upstash Redis REST (`fetch` pipeline) + In-Memory Sliding Window Failover | Custom (`src/lib/rate-limit.ts`) |
 | **Linting & Formatting** | ESLint + `eslint-config-next` + Prettier | `eslint@^9`, `eslint-config-next@16.4.6`, `prettier@^3.10.1` |
 | **Hosting** | Vercel (Hobby / Serverless Node.js Runtime) | Production live under `shujat-mldl/mualim-web` |
-| **Unit & E2E Testing** | Node native test runner (`node --test`) + Playwright Chromium (`@playwright/test@^1.66.0`) | 12 unit/contract suites (**111 tests passing**, incl. `teacher-analytics.test.ts` & `placement.test.ts`) + **7 Playwright E2E journeys** (`e2e/school-lab-smoke.spec.ts`) |
+| **Unit & E2E Testing** | Node native test runner (`node --test`) + Playwright Chromium (`@playwright/test@^1.66.0`) | 23 unit/contract suites (incl. `contextual-onboarding.test.ts`, `teacher-analytics.test.ts` & `placement.test.ts`) + **8 Playwright E2E journeys** (`e2e/school-lab-smoke.spec.ts`) |
 
 ---
 
@@ -83,16 +83,17 @@ mualim-web/
 │   │       ├── writing/evaluate/route.ts   # POST AI writing feedback + persist submission
 │   │       └── practice/generate-drill/route.ts # POST AI grammar/writing drill
 │   ├── components/
-│   │   ├── layout/                     # AppShell, Sidebar, Topbar, SharedLabGuard
-│   │   ├── ui/                         # BrandLogo, Modal, Toast, UrduGloss
-│   │   └── features/                   # dashboard/, learning-path/, lesson/, placement/, speaking/, practice/, progress/, teacher/
+│   │   ├── layout/                     # AppShell, Sidebar, Topbar (incl. Guide launcher), SharedLabGuard
+│   │   ├── ui/                         # BrandLogo, Modal, Toast, UrduGloss, SpeakUpCoachAvatar
+│   │   └── features/                   # dashboard/, learning-path/, lesson/, onboarding/, placement/, speaking/, practice/, progress/, teacher/, today/
 │   ├── lib/
 │   │   ├── audio/                      # recorder.ts (MediaRecorder + cleanup), speaker-test.ts
 │   │   ├── auth/                       # student-identifier.ts
 │   │   ├── curriculum/                 # queries.ts, progress-logic.ts (placedStage unlock bridge), fallback-data.ts, mastery-rules.ts
-│   │   ├── dashboard/                  # loader.ts, metrics.ts (buildDynamicStages, PKT weekly speaking, competencies)
-│   │   ├── events/                     # student-events.ts (CustomEvent bus for XP & signout)
+│   │   ├── dashboard/                  # loader.ts, metrics.ts (buildDynamicStages, computeHasZeroLearningProgress, PKT metrics)
+│   │   ├── events/                     # student-events.ts (CustomEvent bus for XP, Urdu, media ping, guide replay & signout)
 │   │   ├── groq/                       # client.ts, prompts.ts, schemas.ts
+│   │   ├── onboarding/                 # onboarding-state.ts (sessionStorage-only store), tour-registry.ts (10-route [data-tour] tours)
 │   │   ├── placement/                  # evaluator.ts (3 graduated prompts, 60/40 hybrid evaluator & speech floors)
 │   │   ├── progress/                   # actions.ts (Server Actions), queries.ts, streak.ts
 │   │   ├── speaking/                   # api-auth.ts, helpers.ts, loader.ts
@@ -384,7 +385,12 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 ## H. Frontend Architecture
 
 - **Server Components by Default:** All `(student)/*/page.tsx` routes fetch data server-side via Supabase SSR clients (`src/lib/dashboard/loader.ts`, `src/lib/curriculum/queries.ts`, `src/lib/speaking/loader.ts`, `src/lib/progress/queries.ts`) and pass typed props into `*Client.tsx` interactive components.
-- **Global Shell (`AppShell.tsx`):** Manages desktop sidebar collapse (auto-collapsed to 64px rail on immersive `/lessons/*` and `/speaking-studio` routes), mobile drawer state (`<= 960px`), live Fluency XP subscription (`FLUENCY_XP_UPDATE_EVENT`), and `SharedLabGuard`.
+- **Global Shell (`AppShell.tsx`):** Manages desktop sidebar collapse (auto-collapsed to 64px rail on immersive `/lessons/*` and `/speaking-studio` routes), mobile drawer state (`<= 960px`), live Fluency XP subscription (`FLUENCY_XP_UPDATE_EVENT`), live Urdu toggle (`URDU_SUPPORT_UPDATE_EVENT`), `ContextualTourOverlay`, and `SharedLabGuard`.
+- **3-Layer Contextual Onboarding & Progressive Disclosure (`src/lib/onboarding/*`, `src/components/features/onboarding/*`):**
+  - `computeHasZeroLearningProgress()` (`src/lib/dashboard/metrics.ts`) computes `student.hasZeroProgress` from real learning progress (lessons, vocab, speaking sessions/turns, writing) and stays active across repeat logins and post-placement `+30 XP` states (`liveFluencyXp <= student.fluencyXp`) until new learning XP is earned.
+  - `src/lib/onboarding/onboarding-state.ts` persists route tour (`mualim_tour_session_v1:*`), starter quest (`mualim_first_steps_session_v1:*`), and inline sub-guide (`mualim_subguide_session_v1:*`) dismissals strictly in `sessionStorage` (zero `localStorage` writes), clearing all markers on `LAB_SIGNOUT_EVENT` (`mualim:signout`) and supporting deterministic `?onboarding=1` preview latching on the active pathname.
+  - `ContextualTourOverlay.tsx` mounts once inside `AppShell.tsx`, resolves 10 student routes via `tour-registry.ts` targeting `[data-tour="..."]` attributes with fallback selectors, renders a `pointer-events: none` spotlight ring without calling `pushOverlay` or locking body scroll, and replays on demand via `OPEN_CONTEXTUAL_GUIDE_EVENT` (`mualim:open-contextual-guide`) from the Topbar `Guide` pill.
+  - `FirstStepsQuestCard.tsx` (`/dashboard`), `LessonStepProgressiveGuide.tsx` (`/lessons/[lessonId]`), `SpeakingStudioProgressiveGuide.tsx` (`/speaking-studio`), and `PracticeLabProgressiveGuide.tsx` (`/practice/vocabulary`, `/practice/writing-grammar`) deliver inline, bilingual (`<UrduGloss />`), Orpheus TTS-enabled progressive disclosure that flips live to Emerald mastery states as sub-beats complete.
 - **Audio & Speech Layer:**
   - `src/lib/audio/recorder.ts`: Wraps `MediaRecorder` with MIME negotiation (`audio/webm;codecs=opus` fallback), real-time duration tracking, and guaranteed `track.stop()` cleanup.
   - `src/lib/speech/tts.ts`: Calls `POST /api/speech/tts` (Orpheus) with a 40-entry LRU blob cache, `playDialogueSequence` for multi-speaker Step 2 dialogues, deterministic `URL.revokeObjectURL` cleanup, and automatic `window.speechSynthesis` fallback.
@@ -422,8 +428,9 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
   - `tests/auth-register.test.ts` (16) — Roll-ID normalization, school-code gating, NAT rate-limit constants, single-flight lookup deduplication.
   - `tests/teacher-analytics.test.ts` (10) — Cohort KPIs, 7-day PKT at-risk detection, top focus areas, OWASP CWE-1236 formula-safe CSV export, migration `0006` RLS & zero-`speaking_turns` contracts.
   - `tests/placement.test.ts` (12) — `placedStage` unlock bridge (`deriveUnitStatuses` & `buildDynamicStages`), anti-overplacement speech-floor caps, `dev_preview` state, migration `0007` & Cobalt-only contracts.
-- **Verified Playwright E2E Suite (`npm run test:e2e`, 7 Journeys Passing):**
-  - `e2e/school-lab-smoke.spec.ts` — (1) Brand assets, lookup dedupe & Roll-ID signup; (2) Midnight Navy responsive sidebar & mobile drawer; (3) 5-step lesson mastery & Topbar XP sync; (4) Speaking Studio & 6-dimension feedback; (5) Shared Lab Mode warning & sign-out wipe; (6) Teacher Analytics portal, filtering & CSV export; (7) Adaptive 3-minute spoken placement & Intermediate (`u4`) unlock.
+  - `tests/contextual-onboarding.test.ts` — `computeHasZeroLearningProgress` zero-progress truth, placement-XP regression guard (`liveFluencyXp <= student.fluencyXp`), `sessionStorage`-only tour/quest/sub-guide lifecycle, 10-route `[data-tour]` registry, non-modal spotlight, and hygiene contracts across all onboarding components.
+- **Verified Playwright E2E Suite (`npm run test:e2e`, 8 Journeys Passing):**
+  - `e2e/school-lab-smoke.spec.ts` — (1) Brand assets, lookup dedupe & Roll-ID signup; (2) Daylight navigation header & universal slide-over drawer; (3) 5-step lesson mastery & Topbar XP sync; (4) Speaking Studio & 6-dimension feedback; (5) Shared Lab Mode warning & sign-out wipe; (6) Teacher Analytics portal, filtering & CSV export; (7) Adaptive 3-minute spoken placement & Intermediate (`u4`) unlock; (8) Zero-progress contextual onboarding, non-blocking spotlight tour, sub-beat progressive disclosure & sign-out session-reset guarantee.
 - **Commands:** `npm run typecheck`, `npm test`, `npm run lint`, `npm run curriculum:validate`, `npm run build`, `npm run test:e2e`, `npm run db:seed -- --strict-20`.
 
 ---

@@ -144,6 +144,7 @@ export function ContextualTourOverlay({
   const [spotlightState, setSpotlightState] =
     useState<SpotlightSnapshot | null>(null);
   const shouldScrollTargetRef = useRef(false);
+  const dockRef = useRef<HTMLElement | null>(null);
 
   const isTeacherRoute = pathname.startsWith('/teacher');
   const currentRouteKey = resolveOnboardingRouteKey(pathname);
@@ -151,9 +152,10 @@ export function ContextualTourOverlay({
     ? getOnboardingTourForRoute(currentRouteKey)
     : null;
 
-  // Auto-open for zero-progress students until they earn live XP or dismiss for this sitting
+  // Auto-open for zero-progress students until they earn new learning XP beyond their
+  // starting XP (preserving onboarding even after a +30 XP placement bonus) or dismiss for this sitting
   const effectiveHasZeroProgress =
-    Boolean(student.hasZeroProgress) && liveFluencyXp === 0;
+    Boolean(student.hasZeroProgress) && liveFluencyXp <= student.fluencyXp;
 
   // Reading onboardingRevision keeps sessionStorage dismissal reactive
   const dismissedInSession =
@@ -330,6 +332,43 @@ export function ContextualTourOverlay({
         }
       }
 
+      const dockHeight = (dockRef.current?.offsetHeight ?? 430) + 32;
+      const dockWidth = (dockRef.current?.offsetWidth ?? 380) + 40;
+
+      const resolveDockPlacement = (
+        targetBounds: DOMRect | null
+      ): DockPlacement => {
+        if (vw < 720) {
+          if (targetBounds && targetBounds.bottom > vh - dockHeight) {
+            return 'top-right';
+          }
+          return 'bottom-right';
+        }
+        if (
+          targetBounds &&
+          targetBounds.bottom > vh - dockHeight &&
+          targetBounds.right > vw - dockWidth
+        ) {
+          return 'bottom-left';
+        }
+        const transportEl = document.querySelector(
+          '[data-tour="lesson-transport"]'
+        );
+        if (transportEl) {
+          const tb = transportEl.getBoundingClientRect();
+          const overlapsBottomRight =
+            tb.width > 0 &&
+            tb.height > 0 &&
+            tb.top < vh - 12 &&
+            tb.bottom > vh - dockHeight &&
+            tb.right > vw - dockWidth;
+          if (overlapsBottomRight) {
+            return 'bottom-left';
+          }
+        }
+        return 'bottom-right';
+      };
+
       const isVisible =
         bounds.width > 0 &&
         bounds.height > 0 &&
@@ -342,7 +381,7 @@ export function ContextualTourOverlay({
         setSpotlightState({
           stepKey: currentStepKey,
           rect: null,
-          dockPlacement: 'bottom-right',
+          dockPlacement: resolveDockPlacement(null),
         });
         return;
       }
@@ -355,14 +394,7 @@ export function ContextualTourOverlay({
       const width = Math.max(24, right - left);
       const height = Math.max(24, bottom - top);
 
-      let dockPlacement: DockPlacement = 'bottom-right';
-      if (vw < 720) {
-        if (bounds.bottom > vh - 320) {
-          dockPlacement = 'top-right';
-        }
-      } else if (bounds.bottom > vh - 290 && bounds.right > vw - 440) {
-        dockPlacement = 'bottom-left';
-      }
+      const dockPlacement = resolveDockPlacement(bounds);
 
       setSpotlightState({
         stepKey: currentStepKey,
@@ -461,6 +493,7 @@ export function ContextualTourOverlay({
       ) : null}
 
       <aside
+        ref={dockRef}
         role="region"
         aria-label="Interactive page guide"
         className={`contextual-tour-dock dock-${dockPlacement}`}

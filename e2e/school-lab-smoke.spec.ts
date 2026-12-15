@@ -781,4 +781,90 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.getByRole('link', { name: /Take 3-Min Spoken Check \(\+30 XP\)/ })
     ).toBeHidden();
   });
+
+  test('8. Zero-progress contextual onboarding, non-blocking spotlight tour, sub-beat progressive disclosure & session-reset guarantee', async ({
+    page,
+  }) => {
+    await stubTts(page);
+
+    // 1. Open Today's Studio in deterministic zero-progress preview (?onboarding=1)
+    await page.goto('/dashboard?onboarding=1');
+
+    const starterQuestHeading = page.getByRole('heading', {
+      name: 'Welcome to SpeakUp! Here Are Your First 3 Wins',
+    });
+    const tourDock = page.getByRole('region', {
+      name: 'Interactive page guide',
+    });
+
+    await expect(starterQuestHeading).toBeVisible();
+    await expect(tourDock).toBeVisible();
+    await expect(tourDock).toContainText('Step 1 of 4');
+
+    // 2. Non-blocking Learn-by-Doing proof: interact directly with unit selector while tour is open
+    const lessonSpine = page.locator('.today-lesson-spine-card');
+    await page.getByLabel('Select study unit').selectOption('u2');
+    await expect(lessonSpine).toContainText(/Unit 2:/);
+    await expect(tourDock).toBeVisible();
+
+    // 3. Step through all 4 steps and finish the tour for the current sitting
+    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
+    await expect(tourDock).toContainText('Step 2 of 4');
+    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
+    await expect(tourDock).toContainText('Step 3 of 4');
+    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
+    await expect(tourDock).toContainText('Step 4 of 4');
+    await tourDock.getByRole('button', { name: 'Finish Guide ✓' }).click();
+    await expect(tourDock).toBeHidden();
+
+    // 4. Topbar Guide launcher replays the page tour cleanly from Step 1 of 4
+    await page.getByRole('button', { name: 'Open page guide' }).click();
+    await expect(tourDock).toBeVisible();
+    await expect(tourDock).toContainText('Step 1 of 4');
+
+    // 5. Dismiss both tour and starter quest, then verify sign-out session reset brings both back automatically
+    await tourDock.getByRole('button', { name: 'Skip Guide' }).click();
+    await expect(tourDock).toBeHidden();
+    await page
+      .getByRole('button', { name: 'Hide for This Session' })
+      .click();
+    await expect(starterQuestHeading).toBeHidden();
+
+    await page.evaluate(() => {
+      window.dispatchEvent(new CustomEvent('mualim:signout'));
+    });
+    await page.goto('/dashboard?onboarding=1');
+    await expect(starterQuestHeading).toBeVisible();
+    await expect(tourDock).toBeVisible();
+    await expect(tourDock).toContainText('Step 1 of 4');
+
+    // 6. Deep Lesson Sub-Beat Progressive Disclosure (/lessons/u5-l1?onboarding=1)
+    await page.goto('/lessons/u5-l1?onboarding=1');
+    const lessonGuide = page.getByRole('region', {
+      name: 'Lesson step progressive guide',
+    });
+    await expect(lessonGuide).toBeVisible();
+    await expect(lessonGuide).toContainText('15-Sec Voice Warm-Up');
+
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(lessonGuide).toContainText('Step 2');
+    await expect(lessonGuide).toContainText('2 model examples');
+
+    await page.getByRole('tab', { name: /Grammar & Writing/ }).click();
+    await expect(lessonGuide).toContainText('Step 4');
+    await expect(lessonGuide).toContainText('two quick parts');
+
+    // 7. Turn- & Mode-Aware Speaking Studio Progressive Disclosure (/speaking-studio?onboarding=1)
+    await page.goto('/speaking-studio?onboarding=1');
+    const studioGuide = page.getByRole('region', {
+      name: 'Speaking studio progressive guide',
+    });
+    await expect(studioGuide).toBeVisible();
+    await expect(studioGuide).toContainText('Before Your First Turn');
+
+    await page.getByRole('button', { name: '2-Up Partner Lab' }).click();
+    await expect(studioGuide).toContainText(
+      '2-Up Classmate Partner Co-Op Guide'
+    );
+  });
 });
