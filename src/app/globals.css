@@ -8086,6 +8086,462 @@ select.form-select:not(.game-unit-select) {
   }
 }
 
+/* ============================================================================
+   Wave 1: Inline Listen-and-Repeat Row & Diagnostic Spoken Feedback Modal
+   ============================================================================ */
+
+.listen-repeat-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  max-width: 100%;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.listen-repeat-row.is-compact {
+  padding: 5px 8px;
+  gap: 6px;
+  border-radius: 10px;
+}
+
+.listen-repeat-row.is-recording {
+  background: var(--cobalt-50);
+  border-color: var(--cobalt-600);
+}
+
+.listen-repeat-btn,
+.listen-repeat-mic-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.listen-repeat-row.is-compact .listen-repeat-btn,
+.listen-repeat-row.is-compact .listen-repeat-mic-btn {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.listen-repeat-mic-btn.is-recording {
+  background: var(--cobalt-600);
+  border-color: var(--cobalt-700);
+  color: #FFFFFF;
+}
+
+.listen-repeat-mic-btn.is-recording:hover {
+  background: var(--cobalt-700);
+}
+
+.listen-repeat-recording-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.listen-repeat-live-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--cobalt-100);
+}
+
+.listen-repeat-meter-bar {
+  width: 3px;
+  height: 16px;
+  border-radius: 999px;
+  background: #94A3B8;
+  transform-origin: center;
+  transition: transform 75ms ease, background-color 75ms ease;
+}
+
+.listen-repeat-row.is-recording .listen-repeat-meter-bar.is-lit {
+  background: var(--cobalt-600);
+}
+
+.listen-repeat-timer {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cobalt-700);
+}
+
+.listen-repeat-verified-badge {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Diagnostic Spoken Feedback Modal */
+.modal-card:has(.spoken-feedback-modal) {
+  max-width: 620px;
+  width: calc(100vw - 24px);
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+}
+
+.spoken-feedback-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.spoken-feedback-banner {
+  padding: 13px 15px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.spoken-feedback-banner.is-needs-polish {
+  background: #FFFBEB;
+  border: 1.5px solid #FDE68A;
+  color: #92400E;
+}
+
+.spoken-feedback-banner.is-good {
+  background: #ECFDF5;
+  border: 1.5px solid #A7F3D0;
+  color: #065F46;
+}
+
+.spoken-feedback-banner-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.spoken-feedback-headline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.spoken-feedback-score-pill {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.spoken-feedback-subtext {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #1E293B;
+}
+
+.spoken-diff-stage {
+  padding: 14px;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.spoken-diff-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spoken-diff-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.spoken-legend-item {
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.spoken-legend-item.is-matched {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.spoken-legend-item.is-close {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.spoken-legend-item.is-missed {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.spoken-diff-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+.spoken-diff-token {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.spoken-diff-token.is-matched {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.spoken-diff-token.is-close {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  text-decoration: underline dotted 2px #D97706;
+  text-underline-offset: 3px;
+}
+
+.spoken-diff-token.is-missed {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+  text-decoration: underline dashed 2px #DC2626;
+  text-underline-offset: 3px;
+}
+
+.spoken-heard-strip {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spoken-heard-label {
+  font-weight: 800;
+  color: #334155;
+}
+
+.spoken-heard-text {
+  color: #0F172A;
+  font-style: italic;
+}
+
+.spoken-tips-card {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #F0FDFA 0%, #F8FAFC 100%);
+  border: 1.5px solid #99F6E4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spoken-tips-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--teal-700);
+}
+
+.spoken-tips-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.spoken-tip-item {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #CCFBF1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spoken-tip-word-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spoken-tip-word {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #09111E;
+}
+
+.spoken-tip-cue {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #CCFBF1;
+  color: #0F766E;
+}
+
+.spoken-tip-body {
+  margin: 0;
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.spoken-feedback-audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spoken-feedback-retry-stage {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spoken-feedback-retry-stage.is-recording {
+  background: var(--cobalt-50);
+  border-color: var(--cobalt-600);
+}
+
+.spoken-feedback-retry-idle,
+.spoken-feedback-recording-live {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.spoken-feedback-retry-hint {
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.45;
+  flex: 1 1 200px;
+}
+
+.spoken-feedback-retry-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.spoken-feedback-mic-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.spoken-feedback-mic-btn.is-recording {
+  background: var(--cobalt-600);
+  border-color: var(--cobalt-700);
+  color: #FFFFFF;
+}
+
+.spoken-feedback-mic-btn.is-recording:hover {
+  background: var(--cobalt-700);
+}
+
+.spoken-feedback-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--cobalt-100);
+}
+
+.spoken-feedback-meter-seg {
+  width: 4px;
+  height: 20px;
+  border-radius: 999px;
+  background: #94A3B8;
+  transform-origin: center;
+  transition: transform 75ms ease, background-color 75ms ease;
+}
+
+.spoken-feedback-retry-stage.is-recording .spoken-feedback-meter-seg.is-lit {
+  background: var(--cobalt-600);
+}
+
+.spoken-feedback-error {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .spoken-feedback-retry-idle,
+  .spoken-feedback-recording-live {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .spoken-feedback-mic-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* F14: Clean A4 Daylight Print Architecture */
 @media print {
   @page {

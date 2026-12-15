@@ -90,8 +90,11 @@ export async function POST(request: Request) {
       );
     }
 
+    const rawPreviewTarget = formData.get('previewTargetText');
     const previewTranscript =
-      'Last winter our cohort visited Lahore Fort and walked across the main courtyard to admire the preserved Mughal arches.';
+      typeof rawPreviewTarget === 'string' && rawPreviewTarget.trim().length > 0
+        ? rawPreviewTarget.trim().slice(0, 400)
+        : 'Last winter our cohort visited Lahore Fort and walked across the main courtyard to admire the preserved Mughal arches.';
     const verifiedDurationSec = computeVerifiedSpeechSec(
       undefined,
       previewTranscript,
