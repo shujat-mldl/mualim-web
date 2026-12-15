@@ -138,7 +138,7 @@ export function Topbar({
           className="hud-brand-link"
           aria-label="SpeakUp by Mualim — Today's Studio"
         >
-          <BrandLogo variant="lockup" size={28} surface="light" priority />
+          <BrandLogo variant="lockup" size={42} surface="light" priority />
         </Link>
 
         {!isTeacherRoute ? (

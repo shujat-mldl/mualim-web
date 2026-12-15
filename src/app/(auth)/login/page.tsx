@@ -543,7 +543,7 @@ export default function LoginPage() {
               gap: '10px',
             }}
           >
-            <BrandLogo variant="lockup" size={44} surface="on-dark" priority />
+            <BrandLogo variant="lockup" size={52} surface="on-dark" priority />
             <div
               style={{
                 fontSize: '11px',
@@ -651,7 +651,7 @@ export default function LoginPage() {
               marginBottom: '18px',
             }}
           >
-            <BrandLogo variant="lockup" size={42} surface="light" priority />
+            <BrandLogo variant="lockup" size={46} surface="light" priority />
           </div>
 
           <div

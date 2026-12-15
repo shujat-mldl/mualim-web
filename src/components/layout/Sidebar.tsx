@@ -177,7 +177,7 @@ export function Sidebar({
         >
           <BrandLogo
             variant={showCompactMark ? 'mark' : 'lockup'}
-            size={showCompactMark ? 28 : 30}
+            size={showCompactMark ? 32 : 38}
             surface="on-dark"
             priority
           />

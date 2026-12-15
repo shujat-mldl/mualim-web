@@ -64,7 +64,7 @@
   --emerald-50: #ECFDF5;
 
   /* Layout Dimensions */
-  --topbar-h: 76px;
+  --topbar-h: 82px;
   --sidebar-w: 304px;
   --sidebar-rail-w: 64px;
   --radius-sm: 6px;
@@ -622,7 +622,7 @@ button {
 }
 
 .topbar {
-  min-height: 76px;
+  min-height: 82px;
   background: #FFFFFF;
   border-bottom: 2px solid #CBD5E1;
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
@@ -637,7 +637,7 @@ button {
 }
 
 .topbar-elevated {
-  min-height: 76px;
+  min-height: 82px;
   background: #FFFFFF;
   border-bottom: 2px solid #CBD5E1;
 }
@@ -680,8 +680,22 @@ button {
 .hud-brand-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+  border: 2px solid #A7F3D0;
+  box-shadow: 0 3px 0 rgba(15, 118, 110, 0.14);
   text-decoration: none;
   flex-shrink: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.hud-brand-link:hover {
+  border-color: #0F766E;
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCFCE7 100%);
+  box-shadow: 0 3px 0 rgba(4, 72, 60, 0.22);
 }
 
 .hud-brand-link .brand-surface-pill {
@@ -2412,7 +2426,7 @@ select.form-select:not(.game-unit-select) {
     gap: 10px;
   }
   .topbar-left {
-    gap: 8px;
+    gap: 10px;
   }
   .topbar-right {
     gap: 7px;
@@ -2422,8 +2436,8 @@ select.form-select:not(.game-unit-select) {
     font-size: 13.5px;
   }
   .topbar-nav-pill {
-    padding: 7px 11px;
-    font-size: 13.5px;
+    padding: 8px 12px;
+    font-size: 14px;
     min-height: 40px;
   }
   .xp-pill-top,
@@ -2462,7 +2476,7 @@ select.form-select:not(.game-unit-select) {
   }
 }
 
-@media (max-width: 1079px) {
+@media (max-width: 1199px) {
   .topbar-primary-nav {
     display: none;
   }

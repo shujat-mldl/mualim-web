@@ -42,7 +42,7 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
 
     assert.doesNotMatch(topbar, /hud-avatar-chip/);
     assert.doesNotMatch(topbar, /speaking-pill-top/);
-    assert.match(topbar, /size=\{28\}/);
+    assert.match(topbar, /size=\{42\}/);
     assert.match(topbar, /xp-pill-top/);
   });
 
