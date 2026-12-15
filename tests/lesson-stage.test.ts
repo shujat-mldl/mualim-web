@@ -60,6 +60,11 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     assert.match(guided, /Recording Guided Rehearsal/);
     assert.match(guided, /Finish &amp; Verify Rehearsal/);
     assert.match(guided, /keyword-chip-live/);
+    assert.match(guided, /Play My Rehearsal/);
+    assert.match(guided, /Compare \(Coach → Me\)/);
+    assert.match(guided, /URL\.createObjectURL/);
+    assert.match(guided, /URL\.revokeObjectURL/);
+    assert.match(guided, /subscribeLabSignOut/);
 
     assert.match(summary, /SpeakUpCoachAvatar/);
     assert.match(summary, /variant="celebrating"/);

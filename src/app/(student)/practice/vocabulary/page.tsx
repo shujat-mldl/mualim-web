@@ -31,7 +31,12 @@ export default async function VocabularyPracticePage({
   const initialSearchQuery = typeof rawQ === 'string' ? rawQ.trim() : '';
 
   const rawView = Array.isArray(params.view) ? params.view[0] : params.view;
-  const initialViewMode: 'deck' | 'grid' = rawView === 'grid' ? 'grid' : 'deck';
+  const initialViewMode: 'deck' | 'grid' | 'workout' =
+    rawView === 'grid'
+      ? 'grid'
+      : rawView === 'workout'
+        ? 'workout'
+        : 'deck';
 
   return (
     <VocabularyLabClient

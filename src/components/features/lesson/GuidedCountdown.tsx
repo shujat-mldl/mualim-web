@@ -9,9 +9,11 @@ import {
   useSyncExternalStore,
 } from 'react';
 import {
+  AudioLines,
   Check,
   Loader2,
   Mic,
+  Play,
   RefreshCw,
   Sparkles,
   Square,
@@ -32,7 +34,10 @@ import {
   evaluateGuidedSpeakingMastery,
   type GuidedSpeakingMasteryEvaluation,
 } from '@/lib/curriculum/mastery-rules';
-import { subscribeLabSignOut } from '@/lib/events/student-events';
+import {
+  dispatchActiveMediaPing,
+  subscribeLabSignOut,
+} from '@/lib/events/student-events';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -91,6 +96,19 @@ export function GuidedCountdown({
     useState<VerifiedRehearsalSummary | null>(null);
   const [hasAttempted, setHasAttempted] = useState(false);
 
+  // Zero-storage in-memory rehearsal voice self-comparison state
+  const [rehearsalAudioUrl, setRehearsalAudioUrl] = useState<string | null>(
+    null
+  );
+  const [isPlayingRehearsal, setIsPlayingRehearsal] = useState(false);
+  const [isComparingRehearsal, setIsComparingRehearsal] = useState(false);
+  const createdRehearsalUrlsRef = useRef<Set<string>>(new Set());
+  const comparePhaseRef = useRef<
+    'idle' | 'waiting_tts_start' | 'waiting_tts_end' | 'playing_student'
+  >('idle');
+  const rehearsalAudioRef = useRef<HTMLAudioElement | null>(null);
+  const compareTimerRef = useRef<number | null>(null);
+
   const ttsSnapshot = useSyncExternalStore(
     subscribeTtsPlayback,
     getTtsPlaybackSnapshot,
@@ -134,13 +152,160 @@ export function GuidedCountdown({
     }
   }, []);
 
+  const stopRehearsalPlayback = useCallback(() => {
+    if (compareTimerRef.current !== null) {
+      window.clearTimeout(compareTimerRef.current);
+      compareTimerRef.current = null;
+    }
+    comparePhaseRef.current = 'idle';
+    if (rehearsalAudioRef.current) {
+      const audio = rehearsalAudioRef.current;
+      rehearsalAudioRef.current = null;
+      audio.onended = null;
+      audio.onerror = null;
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch {
+        // Ignore audio reset errors.
+      }
+    }
+    setIsPlayingRehearsal(false);
+    setIsComparingRehearsal(false);
+  }, []);
+
+  const revokeAllRehearsalUrls = useCallback(() => {
+    stopRehearsalPlayback();
+    if (
+      typeof URL !== 'undefined' &&
+      typeof URL.revokeObjectURL === 'function'
+    ) {
+      for (const url of createdRehearsalUrlsRef.current) {
+        try {
+          URL.revokeObjectURL(url);
+        } catch {
+          // Ignore already-revoked object URLs.
+        }
+      }
+    }
+    createdRehearsalUrlsRef.current.clear();
+    setRehearsalAudioUrl(null);
+  }, [stopRehearsalPlayback]);
+
+  const storeRehearsalAudioUrl = useCallback(
+    (blob: Blob) => {
+      if (
+        blob.size <= 0 ||
+        typeof URL === 'undefined' ||
+        typeof URL.createObjectURL !== 'function'
+      ) {
+        return;
+      }
+      revokeAllRehearsalUrls();
+      const nextUrl = URL.createObjectURL(blob);
+      createdRehearsalUrlsRef.current.add(nextUrl);
+      setRehearsalAudioUrl(nextUrl);
+    },
+    [revokeAllRehearsalUrls]
+  );
+
+  const playRehearsalBlob = useCallback(
+    (blobUrl: string, onDone?: () => void) => {
+      if (typeof Audio === 'undefined') {
+        onDone?.();
+        return;
+      }
+
+      if (rehearsalAudioRef.current) {
+        const existing = rehearsalAudioRef.current;
+        rehearsalAudioRef.current = null;
+        existing.onended = null;
+        existing.onerror = null;
+        try {
+          existing.pause();
+        } catch {
+          // Ignore pause errors.
+        }
+      }
+
+      const audio = new Audio(blobUrl);
+      rehearsalAudioRef.current = audio;
+      setIsPlayingRehearsal(true);
+      dispatchActiveMediaPing();
+
+      const cleanup = () => {
+        if (rehearsalAudioRef.current === audio) {
+          rehearsalAudioRef.current = null;
+        }
+        setIsPlayingRehearsal(false);
+        onDone?.();
+      };
+
+      audio.onended = cleanup;
+      audio.onerror = cleanup;
+      audio.play().catch(cleanup);
+    },
+    []
+  );
+
+  // Chain Coach Starter TTS -> 220ms pause -> in-memory Student Rehearsal playback
+  useEffect(() => {
+    if (!isComparingRehearsal || !rehearsalAudioUrl) return;
+
+    if (comparePhaseRef.current === 'waiting_tts_start') {
+      if (ttsSnapshot.phase !== 'idle') {
+        comparePhaseRef.current = 'waiting_tts_end';
+        return;
+      }
+
+      const fallbackId = window.setTimeout(() => {
+        if (comparePhaseRef.current !== 'waiting_tts_start') return;
+        comparePhaseRef.current = 'playing_student';
+        playRehearsalBlob(rehearsalAudioUrl, () => {
+          comparePhaseRef.current = 'idle';
+          setIsComparingRehearsal(false);
+        });
+      }, 450);
+
+      return () => window.clearTimeout(fallbackId);
+    }
+
+    if (
+      comparePhaseRef.current === 'waiting_tts_end' &&
+      ttsSnapshot.phase === 'idle'
+    ) {
+      compareTimerRef.current = window.setTimeout(() => {
+        compareTimerRef.current = null;
+        if (comparePhaseRef.current !== 'waiting_tts_end') return;
+        comparePhaseRef.current = 'playing_student';
+        playRehearsalBlob(rehearsalAudioUrl, () => {
+          comparePhaseRef.current = 'idle';
+          setIsComparingRehearsal(false);
+        });
+      }, 220);
+
+      return () => {
+        if (compareTimerRef.current !== null) {
+          window.clearTimeout(compareTimerRef.current);
+          compareTimerRef.current = null;
+        }
+      };
+    }
+  }, [
+    isComparingRehearsal,
+    playRehearsalBlob,
+    rehearsalAudioUrl,
+    ttsSnapshot.phase,
+  ]);
+
   const releaseMediaAndTimer = useCallback(() => {
     clearCountdownTimer();
     stoppingRef.current = false;
     recorderRef.current?.cancel();
     recorderRef.current?.clearLastBlob();
     stopSpeechPlayback();
-  }, [clearCountdownTimer]);
+    revokeAllRehearsalUrls();
+  }, [clearCountdownTimer, revokeAllRehearsalUrls]);
 
   // Deterministic hardware cleanup on unmount and immediate Shared Lab sign-out
   useEffect(() => {
@@ -278,6 +443,7 @@ export function GuidedCountdown({
 
     try {
       const recording = await recorder.stop();
+      storeRehearsalAudioUrl(recording.blob);
       setHasRecoverableBlob(true);
       await uploadAndVerifyRehearsal(recording);
     } catch (error) {
@@ -287,7 +453,7 @@ export function GuidedCountdown({
     } finally {
       stoppingRef.current = false;
     }
-  }, [clearCountdownTimer, uploadAndVerifyRehearsal]);
+  }, [clearCountdownTimer, storeRehearsalAudioUrl, uploadAndVerifyRehearsal]);
 
   const finishRehearsalRef = useRef(handleFinishRehearsal);
   useEffect(() => {
@@ -321,6 +487,7 @@ export function GuidedCountdown({
     }
 
     stopSpeechPlayback();
+    revokeAllRehearsalUrls();
     const recorder = getRecorder();
     recorder.clearLastBlob();
     setHasRecoverableBlob(false);
@@ -414,6 +581,7 @@ export function GuidedCountdown({
 
   function handleListenCueText(text: string, rate: number = coachRate) {
     if (isRecording) return;
+    stopRehearsalPlayback();
     const trimmed = text.trim();
     if (ttsSnapshot.phase !== 'idle' && ttsSnapshot.activeText === trimmed) {
       stopSpeechPlayback();
@@ -426,6 +594,38 @@ export function GuidedCountdown({
         'warn'
       );
     }
+  }
+
+  function handleTogglePlayRehearsal() {
+    if (!rehearsalAudioUrl || isRecording || isVerifying) return;
+    if (isPlayingRehearsal && !isComparingRehearsal) {
+      stopRehearsalPlayback();
+      return;
+    }
+    stopSpeechPlayback();
+    stopRehearsalPlayback();
+    playRehearsalBlob(rehearsalAudioUrl);
+  }
+
+  function handleToggleCompareRehearsal() {
+    if (!rehearsalAudioUrl || isRecording || isVerifying) return;
+    if (isComparingRehearsal) {
+      stopSpeechPlayback();
+      stopRehearsalPlayback();
+      return;
+    }
+    stopRehearsalPlayback();
+    stopSpeechPlayback();
+
+    const trimmedStarter = content.speakStarter.trim();
+    const spoken = speakEnglishText(trimmedStarter, coachRate);
+    if (!spoken) {
+      playRehearsalBlob(rehearsalAudioUrl);
+      return;
+    }
+
+    comparePhaseRef.current = 'waiting_tts_start';
+    setIsComparingRehearsal(true);
   }
 
   const coachVariant = guidedSpeakingDone
@@ -1037,6 +1237,120 @@ export function GuidedCountdown({
               </button>
             )}
           </div>
+
+          {/* Zero-Storage In-Memory Voice Self-Comparison Strip */}
+          {rehearsalAudioUrl && !isRecording && !isVerifying ? (
+            <div
+              role="group"
+              aria-label="Compare coach starter and your rehearsal recording"
+              style={{
+                padding: '11px 13px',
+                borderRadius: '11px',
+                background:
+                  'linear-gradient(180deg, #F0FDFA 0%, #F8FAFC 100%)',
+                border: '1.5px solid #99F6E4',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: '12.5px',
+                    fontWeight: 800,
+                    color: 'var(--teal-700)',
+                    letterSpacing: '0.02em',
+                  }}
+                >
+                  {isComparingRehearsal
+                    ? isPlayingRehearsal
+                      ? 'Comparing · Playing Your Rehearsal…'
+                      : 'Comparing · Playing Coach Starter First…'
+                    : 'Compare Your Voice With Coach'}
+                </span>
+                <span style={{ fontSize: '12px', color: '#475569' }}>
+                  In-memory only · auto-cleared on sign-out
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', gap: '7px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${
+                    starterPreviewActive && !isComparingRehearsal
+                      ? 'btn-outline-teal'
+                      : 'btn-secondary'
+                  }`}
+                  aria-pressed={starterPreviewActive && !isComparingRehearsal}
+                  onClick={() =>
+                    handleListenCueText(content.speakStarter, coachRate)
+                  }
+                >
+                  {starterPreviewActive && !isComparingRehearsal ? (
+                    <Square size={12} aria-hidden="true" />
+                  ) : (
+                    <Volume2 size={14} aria-hidden="true" />
+                  )}
+                  <span>
+                    {starterPreviewActive && !isComparingRehearsal
+                      ? 'Stop Coach Starter'
+                      : 'Hear Coach Starter'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`btn btn-sm ${
+                    isPlayingRehearsal && !isComparingRehearsal
+                      ? 'btn-outline-teal'
+                      : 'btn-secondary'
+                  }`}
+                  aria-pressed={isPlayingRehearsal && !isComparingRehearsal}
+                  onClick={handleTogglePlayRehearsal}
+                >
+                  {isPlayingRehearsal && !isComparingRehearsal ? (
+                    <Square size={12} aria-hidden="true" />
+                  ) : (
+                    <Play size={13} aria-hidden="true" />
+                  )}
+                  <span>
+                    {isPlayingRehearsal && !isComparingRehearsal
+                      ? 'Stop My Rehearsal'
+                      : 'Play My Rehearsal'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`btn btn-sm ${
+                    isComparingRehearsal ? 'btn-outline-teal' : 'btn-primary'
+                  }`}
+                  aria-pressed={isComparingRehearsal}
+                  onClick={handleToggleCompareRehearsal}
+                >
+                  {isComparingRehearsal ? (
+                    <Square size={12} aria-hidden="true" />
+                  ) : (
+                    <AudioLines size={13} aria-hidden="true" />
+                  )}
+                  <span>
+                    {isComparingRehearsal
+                      ? 'Stop Compare'
+                      : 'Compare (Coach → Me)'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          ) : null}
 
           {!guidedSpeakingDone &&
           verifiedSummary &&

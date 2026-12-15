@@ -2,6 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
+import { loadAndValidateAuthoredUnits } from '../curriculum/load-units.ts';
+import {
+  deriveSyllableStressChallenge,
+  MINIMAL_PAIR_FAMILIES,
+  PAKISTANI_MINIMAL_PAIR_DRILLS,
+  verifyMinimalPairTranscript,
+} from '../src/lib/speech/pronunciation-workout.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
@@ -125,5 +132,139 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
         `${file} must not contain forbidden exam/grade terms`
       );
     }
+  });
+
+  it('Phase 3 — Sound & Stress Gym: validates 12 Pakistani minimal pairs, 251 curriculum syllable-stress challenges, relative imports, and in-memory voice self-comparison', () => {
+    const workoutSource = readRepoFile(
+      'src/lib/speech/pronunciation-workout.ts'
+    );
+    assert.doesNotMatch(
+      workoutSource,
+      /from\s+['"]@\//,
+      'pronunciation-workout.ts must use relative .ts imports only'
+    );
+    assert.doesNotMatch(
+      workoutSource,
+      /#1D4ED8|--cobalt-|\bcobalt\b/i,
+      'pronunciation-workout.ts must remain 100% Cobalt-free'
+    );
+
+    assert.equal(MINIMAL_PAIR_FAMILIES.length, 4);
+    assert.equal(PAKISTANI_MINIMAL_PAIR_DRILLS.length, 12);
+
+    const familyCounts = new Map<string, number>();
+    const inappropriatePattern = /\b(wine|beer|vodka|whiskey|alcohol|bar)\b/i;
+    for (const drill of PAKISTANI_MINIMAL_PAIR_DRILLS) {
+      familyCounts.set(
+        drill.familyId,
+        (familyCounts.get(drill.familyId) ?? 0) + 1
+      );
+      assert.match(drill.ipaA, /^\/.+\/$/, `${drill.id} ipaA must be /.../`);
+      assert.match(drill.ipaB, /^\/.+\/$/, `${drill.id} ipaB must be /.../`);
+      assert.match(
+        drill.urduTip,
+        /[\u0600-\u06FF]/,
+        `${drill.id} must include authentic Nastaliq Urdu articulatory coaching`
+      );
+      assert.doesNotMatch(
+        `${drill.wordA} ${drill.wordB} ${drill.contrastSentence}`,
+        inappropriatePattern,
+        `${drill.id} must keep culturally appropriate school vocabulary`
+      );
+
+      const verifyFull = verifyMinimalPairTranscript(
+        drill,
+        drill.contrastSentence
+      );
+      assert.equal(
+        verifyFull.bothMatched,
+        true,
+        `${drill.id} contrastSentence must match both "${drill.wordA}" and "${drill.wordB}"`
+      );
+      assert.equal(
+        verifyMinimalPairTranscript(drill, drill.wordA).matchedA,
+        true
+      );
+      assert.equal(
+        verifyMinimalPairTranscript(drill, drill.wordB).matchedB,
+        true
+      );
+    }
+
+    for (const family of MINIMAL_PAIR_FAMILIES) {
+      assert.equal(
+        familyCounts.get(family.id),
+        3,
+        `Expected 3 minimal-pair drills in family ${family.id}`
+      );
+    }
+
+    // Full 24-unit / 360-word syllable-stress derivation check
+    const unitsDir = resolve(ROOT, 'curriculum', 'units');
+    const loaded = loadAndValidateAuthoredUnits({ unitsDir, strictAll: true });
+    assert.equal(loaded.units.length, 24);
+
+    let totalVocab = 0;
+    let validStressChallenges = 0;
+    const stageLabels = {
+      foundation: 'Foundation',
+      developing: 'Developing',
+      intermediate: 'Intermediate',
+      advanced: 'Advanced',
+    } as const;
+    for (const unit of loaded.units) {
+      for (const item of unit.vocab) {
+        totalVocab += 1;
+        const challenge = deriveSyllableStressChallenge({
+          ...item,
+          unitId: unit.id,
+          unitNumber: unit.orderIndex,
+          unitTitle: unit.title,
+          stage: stageLabels[unit.stage],
+        });
+        if (!challenge) continue;
+        validStressChallenges += 1;
+
+        assert.equal(
+          challenge.orthographicSyllables.join(''),
+          item.word.trim(),
+          `Orthographic syllables must reconstruct "${item.word}" verbatim`
+        );
+        assert.equal(
+          challenge.orthographicSyllables.length,
+          challenge.ipaSyllables.length,
+          `Syllable tile count must match IPA syllable count for "${item.word}"`
+        );
+        assert.ok(
+          challenge.orthographicSyllables.length >= 2,
+          `Expected >=2 syllables for "${item.word}"`
+        );
+        assert.ok(
+          challenge.stressedIndex >= 0 &&
+            challenge.stressedIndex < challenge.orthographicSyllables.length,
+          `stressedIndex out of bounds for "${item.word}"`
+        );
+      }
+    }
+
+    assert.equal(totalVocab, 360);
+    assert.ok(
+      validStressChallenges >= 250,
+      `Expected >=250 valid syllable-stress challenges across 24 units, got ${validStressChallenges}`
+    );
+
+    // Route & UI wiring checks
+    const vocabPage = readRepoFile(
+      'src/app/(student)/practice/vocabulary/page.tsx'
+    );
+    const vocabClient = readRepoFile(
+      'src/components/features/practice/VocabularyLabClient.tsx'
+    );
+    assert.match(vocabPage, /'workout'/);
+    assert.match(vocabClient, /Sound &amp; Stress Gym/);
+    assert.match(vocabClient, /Play My Voice/);
+    assert.match(vocabClient, /Compare \(Coach → Me\)/);
+    assert.match(vocabClient, /URL\.createObjectURL/);
+    assert.match(vocabClient, /URL\.revokeObjectURL/);
   });
 });

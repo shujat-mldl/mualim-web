@@ -156,18 +156,18 @@ function buildLessonSubBeat(props: {
       return {
         badge: 'STEP 3 COMPLETE · +20 FLUENCY XP',
         title: 'Step 3 Rehearsal Mastered (+20 XP)!',
-        body: 'Great spoken fluency! Click Continue below to lock in Step 4: Grammar (Full Sheet) & Guided Writing.',
+        body: 'Great spoken fluency! Replay Play My Rehearsal or Compare (Coach → Me) anytime to notice your pacing, then click Continue below for Step 4: Grammar (Full Sheet) & Guided Writing.',
         urduBody:
-          'بہترین روانی! اب نیچے Continue دبا کر گرامر اور لکھائی کی مشق مکمل کریں۔',
+          'بہترین روانی! اپنی رفتار سننے کے لیے Play My Rehearsal یا Compare (Coach → Me) چلائیں، پھر نیچے Continue دبا کر گرامر اور لکھائی کی مشق مکمل کریں۔',
         isMastered: true,
       };
     }
     return {
       badge: 'STEP 3 OF 5 · 30-SEC GUIDED REHEARSAL',
       title: 'Use Hear Starter, 3-Step Frame & Live Target Words (+20 XP)',
-      body: 'Tap Hear Starter (or warm up in Echo & Shadow Lines), pick 1–2 Target Words that light up emerald green when heard, and record 2–3 calm sentences (≥ 12s & ≥ 20 words) on the right.',
+      body: 'Tap Hear Starter (or warm up in Echo & Shadow Lines), pick 1–2 Target Words that light up emerald green when heard, record 2–3 calm sentences (≥ 12s & ≥ 20 words), then replay Play My Rehearsal & Compare (Coach → Me) to fine-tune your delivery.',
       urduBody:
-        'بائیں طرف Hear Starter سنیں (یا Echo & Shadow Lines دہرائیں)، 1 تا 2 ہدف الفاظ چنیں جو بولنے پر سبز ہوں گے، اور دائیں طرف 2 سے 3 واضح جملے (کم از کم 12 سیکنڈ) ریکارڈ کریں (+20 XP)۔',
+        'بائیں طرف Hear Starter سنیں (یا Echo & Shadow Lines دہرائیں)، 1 تا 2 ہدف الفاظ چنیں، دائیں طرف 2 سے 3 واضح جملے (کم از کم 12 سیکنڈ) ریکارڈ کریں (+20 XP)، اور پھر Play My Rehearsal اور Compare (Coach → Me) سے اپنی آواز کا موازنہ کریں۔',
       isMastered: false,
     };
   }

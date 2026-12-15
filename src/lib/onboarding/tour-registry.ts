@@ -1029,17 +1029,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 's3-stage',
         eyebrow: '30-Second Rehearsal Mic',
-        title: '30-Second Voice Rehearsal (00:30 Ring & +20 XP)',
-        body: 'Press record, follow the 3-step frame for 2–3 calm sentences, and click Finish & Verify Rehearsal — you do not need to fill all 30 seconds (12s+ is plenty!).',
+        title: '30-Second Voice Rehearsal, Self-Compare & +20 XP',
+        body: 'Press record, follow the 3-step frame for 2–3 calm sentences, and click Finish & Verify Rehearsal — then tap Play My Rehearsal or Compare (Coach → Me) to hear your voice side-by-side with the Coach starter.',
         highlights: [
-          '00:30 Circular Countdown Ring: shows gentle remaining time while you speak',
-          'Finish Early Anytime: click Finish & Verify Rehearsal as soon as you finish 2–3 clear sentences',
+          '00:30 Circular Countdown Ring: finish early anytime once you speak 2–3 clear sentences (12s+ is plenty)',
+          'Play My Rehearsal & Compare (Coach → Me): hear your in-memory recording right beside the Coach starter (auto-cleared on sign-out)',
           'Verified Transcript & Unlimited Retries: check what was heard, earn +20 XP, and retry freely',
         ],
         urduBody:
-          'Start 30-Second Rehearsal دبا کر 2 سے 3 پراعتماد جملے بولیں (12 سیکنڈ کافی ہیں)، پھر Finish & Verify Rehearsal پر کلک کر کے +20 XP کمائیں۔',
+          'Start 30-Second Rehearsal دبا کر 2 سے 3 پراعتماد جملے بولیں، Finish & Verify Rehearsal پر کلک کر کے +20 XP کمائیں، اور Play My Rehearsal یا Compare (Coach → Me) سے اپنی آواز کا کوچ سے موازنہ کریں۔',
         tryItHint:
-          'Click Start 30-Second Rehearsal when ready and glance at your 3-step frame on the left.',
+          'Click Start 30-Second Rehearsal when ready, then try Play My Rehearsal or Compare (Coach → Me) after verifying.',
         targetSelector: '[data-tour="step3-rehearsal-stage"]',
         fallbackSelector: '.voice-coach-stage',
       },
@@ -1501,35 +1501,52 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'vocab-view',
-        eyebrow: 'Card Deck or Full Grid',
-        title: 'Study One Card at a Time or Scan the Grid',
-        body: 'Choose between an interactive single-card flashcard stage or a full scannable grid depending on how you prefer to study.',
+        eyebrow: '3 Interactive Study Modes',
+        title: 'Switch Between Flashcard Deck, All Cards Grid & Sound & Stress Gym',
+        body: 'Choose focused 1-card flashcards, a scannable unit grid, or the dedicated Sound & Stress Gym depending on what you want to train today.',
         highlights: [
           'Flashcard Deck: focused 1-card view with Recall Flip Challenge & ← / → keyboard navigation',
           'All Cards Grid: skim meanings, IPA guides, and Nastaliq Urdu translations side-by-side',
-          'Shuffle Deck: randomize card order anytime to test true spoken recall',
+          'Sound & Stress Gym: drill 12 Pakistani minimal pairs and interactive unit syllable-stress beats',
         ],
         urduBody:
-          'ایک ایک لفظ پر توجہ دینے کے لیے Flashcard Deck استعمال کریں، یا تمام الفاظ ایک ساتھ دیکھنے کے لیے All Cards Grid کھولیں۔',
+          'ایک ایک لفظ کے لیے Flashcard Deck، تمام الفاظ ایک ساتھ دیکھنے کے لیے All Cards Grid، یا آوازوں اور تال کی مشق کے لیے Sound & Stress Gym منتخب کریں۔',
         tryItHint:
-          'Switch between Flashcard Deck and All Cards Grid here to pick your favorite study style.',
+          'Switch between Flashcard Deck, All Cards Grid, and Sound & Stress Gym here anytime.',
         targetSelector: '[data-tour="vocab-view-switcher"]',
         fallbackSelector: '.deck-view-switcher',
       },
       {
         id: 'vocab-deck',
-        eyebrow: 'Hear, Flip & Say It Aloud',
-        title: 'Flip for Urdu & IPA, Then Verify Your Pronunciation',
-        body: 'Follow the 3-beat vocabulary loop on every card to turn passive words into confident spoken vocabulary.',
+        eyebrow: 'Hear, Flip, Say & Self-Compare',
+        title: 'Flip for Urdu & IPA, Verify Speech & Compare Coach vs. Your Voice',
+        body: 'Follow the vocabulary loop on every card and use Play Coach vs. Play My Voice right after recording to hear your own pronunciation clearly.',
         highlights: [
           'Dual-Speed Audio: listen at 0.85x Slow, 1.0x Natural, or hear the full example sentence',
-          'IPA + Nastaliq Urdu: reveal phonetic guidance and natural Urdu meaning on every card',
           'Say It Aloud (+5 XP): verify your spoken pronunciation with the microphone',
+          'Play Coach vs. Play My Voice: instant in-memory voice self-comparison (auto-wiped on sign-out)',
         ],
         urduBody:
-          'پہلے لفظ کا تلفظ سنیں، کارڈ پلٹ کر اردو معنی اور مثال دیکھیں، اور پھر مائیک دبا کر خود بول کر تصدیق کریں۔',
+          'پہلے لفظ کا تلفظ سنیں، کارڈ پلٹ کر اردو معنی دیکھیں، بول کر تصدیق (+5 XP) کریں، اور Play Coach و Play My Voice سے اپنی آواز کا موازنہ کریں۔',
         tryItHint:
-          'Tap Listen to hear the word, flip the card if in Recall mode, then try Say It Aloud.',
+          'Tap Listen to hear the word, then Say Aloud and try Compare (Coach → Me).',
+        targetSelector: '[data-tour="vocab-stage"]',
+        fallbackSelector: '.vocab-deck-stage',
+      },
+      {
+        id: 'vocab-workout',
+        eyebrow: 'Sound & Stress Gym',
+        title: 'Pakistani Minimal-Pair Ear Checks & Unit Syllable-Stress Tapping',
+        body: 'Open Sound & Stress Gym to sharpen tricky English sound contrasts and train natural word-stress rhythm across all 24 units.',
+        highlights: [
+          'Minimal-Pair Ear & Voice (12): test your ear on /v/ vs. /w/, /p/ vs. /f/, Past -ed, and /θ/ vs. /t/ with Nastaliq mouth tips',
+          'Unit Syllable-Stress Tapper: tap the strongest syllable beat on multi-syllable curriculum words and speak them aloud (+5 XP)',
+          'Side-by-Side Voice Check: compare your contrast sentence or stressed word directly against the Coach voice',
+        ],
+        urduBody:
+          'Sound & Stress Gym میں /v/ بمقابلہ /w/، /p/ بمقابلہ /f/، اور Past -ed کی آوازوں کا فرق سن کر پہچانیں اور الفاظ کے زور والے حصے پر ٹیپ کر کے بولنے کی مشق کریں۔',
+        tryItHint:
+          'Open Sound & Stress Gym above and try one Mystery Ear Check or Syllable-Stress Tap.',
         targetSelector: '[data-tour="vocab-stage"]',
         fallbackSelector: '.vocab-deck-stage',
       },

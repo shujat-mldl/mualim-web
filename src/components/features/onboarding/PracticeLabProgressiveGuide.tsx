@@ -40,7 +40,7 @@ interface VocabularyPracticeGuideProps extends BasePracticeGuideProps {
   variant: 'vocabulary';
   practicedCount: number;
   totalCount: number;
-  viewMode: 'deck' | 'grid';
+  viewMode: 'deck' | 'grid' | 'workout';
 }
 
 interface SkillGymPracticeGuideProps extends BasePracticeGuideProps {
@@ -99,16 +99,28 @@ function buildPracticeSubBeat(
   props: PracticeLabProgressiveGuideProps
 ): PracticeSubBeat {
   if (props.variant === 'vocabulary') {
+    if (props.viewMode === 'workout') {
+      return {
+        badge: 'VOCAB STUDIO · SOUND & STRESS GYM',
+        title:
+          'Train Pakistani Minimal Pairs, Syllable Beats & Coach-vs-You Audio',
+        body: 'Test your ear on 12 tricky sound pairs (/v/ vs. /w/, /p/ vs. /f/, Past -ed, and /θ/ vs. /t/), tap the stressed syllable on unit words, and use Play My Voice or Compare to hear Coach right beside your own voice.',
+        urduBody:
+          '12 اہم آوازوں کے جوڑوں کی شناخت کریں، یونٹ کے الفاظ میں زور والے حصے پر ٹیپ کریں، اور Play My Voice یا Compare کے ذریعے کوچ کی آواز کا اپنی آواز سے موازنہ کریں۔',
+        isMastered: props.practicedCount > 0,
+      };
+    }
+
     if (props.practicedCount > 0) {
       return {
         badge: `VOCAB STUDIO · ${props.practicedCount} OF ${props.totalCount} ACTIVE`,
         title: `First Word Practiced! ${props.practicedCount} of ${props.totalCount} words active`,
         body:
           props.viewMode === 'deck'
-            ? 'Great start! Try Grid View to scan all words at once or filter any unit across all 4 stages above — practicing here never changes your active lesson.'
-            : 'Great start! Switch back to Flashcard Deck anytime for focused 3-beat pronunciation drills, or filter any unit across all 4 stages without affecting your active lesson.',
+            ? 'Great start! Replay Play My Voice after recording, open Sound & Stress Gym for minimal-pair and syllable workouts, or switch to All Cards Grid without changing your active lesson.'
+            : 'Great start! Replay Play My Voice on recorded cards, jump into Sound & Stress Gym for minimal pairs and syllable beats, or return to Flashcard Deck without affecting your active lesson.',
         urduBody:
-          'بہت خوب! آپ Grid View میں تمام الفاظ ایک ساتھ دیکھ سکتے ہیں یا کسی بھی یونٹ کی مشق کر سکتے ہیں، اس سے آپ کا فعال سبق متاثر نہیں ہوگا۔',
+          'بہت خوب! ریکارڈنگ کے بعد Play My Voice سنیں، آوازوں اور تال کی مشق کے لیے Sound & Stress Gym کھولیں یا All Cards Grid میں تمام الفاظ دیکھیں؛ اس سے آپ کا فعال سبق متاثر نہیں ہوگا۔',
         isMastered: true,
       };
     }
@@ -116,9 +128,9 @@ function buildPracticeSubBeat(
     return {
       badge: 'VOCAB STUDIO GUIDE · 3-BEAT LOOP',
       title: '3-Beat Flashcard Loop: Listen, Flip & Say It Aloud',
-      body: '1. Tap Listen for model audio -> 2. Flip the card for IPA & Nastaliq Urdu -> 3. Tap Say It Aloud to verify pronunciation and earn +5 Fluency XP.',
+      body: '1. Tap Listen for model audio. 2. Flip the card for IPA & Nastaliq Urdu. 3. Tap Say Aloud to earn +5 Fluency XP, replay Play My Voice, or explore Sound & Stress Gym above.',
       urduBody:
-        '1۔ پہلے لفظ کی ماڈل آواز سنیں -> 2۔ کارڈ پلٹ کر IPA اور اردو معنی دیکھیں -> 3۔ بول کر تلفظ کی تصدیق کریں اور +5 XP حاصل کریں۔',
+        '1۔ پہلے لفظ کی ماڈل آواز سنیں۔ 2۔ کارڈ پلٹ کر IPA اور اردو معنی دیکھیں۔ 3۔ بول کر تلفظ کی تصدیق (+5 XP) کریں، Play My Voice سنیں یا Sound & Stress Gym آزمائیں۔',
       isMastered: false,
     };
   }
