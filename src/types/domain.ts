@@ -54,7 +54,9 @@ export type GrammarQuestionCategory =
   | 'error_spot'
   | 'connector'
   | 'tense'
-  | 'structure';
+  | 'structure'
+  | 'collocation'
+  | 'register';
 
 export interface GrammarQuestion {
   id: string;
@@ -105,6 +107,25 @@ export interface LessonPronunciationItem {
   tip: string;
 }
 
+export interface LessonSpiralReview {
+  fromUnitId: string;
+  prompt: string;
+  answerHint: string;
+}
+
+export interface LessonConnectedSpeechItem {
+  phrase: string;
+  linkingGuide: string;
+  ipa?: string;
+  tip: string;
+}
+
+export interface LessonConversationalRepair {
+  situation: string;
+  phrases: string[];
+  urduTip?: string;
+}
+
 export interface LessonContent {
   whatToDo: string;
   whyMatters: string;
@@ -132,6 +153,10 @@ export interface LessonContent {
   shadowLines?: string[];
   speakingFrame?: string[];
   writingChecklist?: string[];
+  // Curriculum v2 optional SLA lesson fields (100% backwards-compatible)
+  spiralReview?: LessonSpiralReview;
+  connectedSpeech?: LessonConnectedSpeechItem[];
+  conversationalRepair?: LessonConversationalRepair;
 }
 
 export interface CurriculumLessonMetadata {

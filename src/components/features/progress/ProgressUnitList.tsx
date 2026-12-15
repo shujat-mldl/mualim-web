@@ -64,7 +64,7 @@ export function ProgressUnitList({ unitSummaries }: ProgressUnitListProps) {
       >
         <div>
           <div className="kpi-eyebrow" style={{ marginBottom: '3px' }}>
-            20-Unit Mastery Passport
+            {unitSummaries.length}-Unit Mastery Passport
           </div>
           <h2
             className="card-title"

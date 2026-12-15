@@ -740,9 +740,9 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         </section>
       </div>
 
-      {/* BAND 2 — Guided 5-Lesson Unit Spine (7 cols) + Practice & Coaching Stack (5 cols) */}
+      {/* BAND 2 — Guided Lesson Unit Spine (7 cols) + Practice & Coaching Stack (5 cols) */}
       <div className="today-band-2">
-        {/* Left (7 cols): Guided 5-Lesson Unit Spine (100% Open Access) */}
+        {/* Left (7 cols): Guided Lesson Unit Spine (100% Open Access) */}
         <section
           className="mualim-card today-lesson-spine-card"
           data-tour="today-lesson-spine"
@@ -769,7 +769,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               className="btn btn-secondary btn-sm"
               style={{ flexShrink: 0 }}
             >
-              All 20 Units →
+              All {data.unitSnapshots.length} Units →
             </Link>
           </div>
 

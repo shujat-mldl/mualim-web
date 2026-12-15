@@ -134,14 +134,22 @@ export function ConceptExamples({
         label: `${beats.length + 1}. Karaoke Dialogue`,
       });
     }
-    if (content.pronunciationFocus && content.pronunciationFocus.length > 0) {
+    if (
+      (content.pronunciationFocus && content.pronunciationFocus.length > 0) ||
+      (content.connectedSpeech && content.connectedSpeech.length > 0)
+    ) {
       beats.push({
         id: 'stress',
         label: `${beats.length + 1}. Stress & Pronunciation`,
       });
     }
     return beats;
-  }, [content.l1Traps, content.modelDialogue, content.pronunciationFocus]);
+  }, [
+    content.connectedSpeech,
+    content.l1Traps,
+    content.modelDialogue,
+    content.pronunciationFocus,
+  ]);
 
   const currentBeatIdx = Math.max(
     0,
@@ -807,73 +815,164 @@ export function ConceptExamples({
 
       {/* BEAT 4: Stress & Pronunciation Spotlight */}
       {resolvedBeatId === 'stress' &&
-      content.pronunciationFocus &&
-      content.pronunciationFocus.length > 0 ? (
+      ((content.pronunciationFocus && content.pronunciationFocus.length > 0) ||
+        (content.connectedSpeech && content.connectedSpeech.length > 0)) ? (
         <div className="beat-deck-panel">
-          <h3
-            style={{
-              fontSize: '17.5px',
-              fontWeight: 800,
-              marginBottom: '12px',
-            }}
-          >
-            Stress &amp; Pronunciation Spotlight
-          </h3>
+          {content.pronunciationFocus &&
+          content.pronunciationFocus.length > 0 ? (
+            <>
+              <h3
+                style={{
+                  fontSize: '17.5px',
+                  fontWeight: 800,
+                  marginBottom: '12px',
+                }}
+              >
+                Stress &amp; Pronunciation Spotlight
+              </h3>
 
-          <div className="stress-spotlight-grid">
-            {content.pronunciationFocus.map((item) => {
-              const isWordActive =
-                playingTurnIndex === null &&
-                ttsSnapshot.activeText === item.word.trim() &&
-                ttsSnapshot.phase !== 'idle';
+              <div className="stress-spotlight-grid">
+                {content.pronunciationFocus.map((item) => {
+                  const isWordActive =
+                    playingTurnIndex === null &&
+                    ttsSnapshot.activeText === item.word.trim() &&
+                    ttsSnapshot.phase !== 'idle';
 
-              return (
-                <div key={item.word} className="stress-spotlight-card">
-                  <div className="stress-word-row">
-                    <strong className="stress-word-title">{item.word}</strong>
-                    <span className="mono stress-ipa">{item.ipa}</span>
-                  </div>
+                  return (
+                    <div key={item.word} className="stress-spotlight-card">
+                      <div className="stress-word-row">
+                        <strong className="stress-word-title">
+                          {item.word}
+                        </strong>
+                        <span className="mono stress-ipa">{item.ipa}</span>
+                      </div>
 
-                  <div className="stress-guide-banner mono">
-                    {item.stressGuide}
-                  </div>
+                      <div className="stress-guide-banner mono">
+                        {item.stressGuide}
+                      </div>
 
-                  <p
-                    style={{
-                      fontSize: '15.5px',
-                      color: '#1E293B',
-                      lineHeight: 1.55,
-                    }}
-                  >
-                    {item.tip}
-                  </p>
+                      <p
+                        style={{
+                          fontSize: '15.5px',
+                          color: '#1E293B',
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        {item.tip}
+                      </p>
 
-                  <div className="stress-audio-actions">
-                    <button
-                      type="button"
-                      className={`btn btn-sm ${
-                        isWordActive ? 'btn-outline-teal' : 'btn-secondary'
-                      }`}
-                      aria-label={`Listen to ${item.word} slowly at 0.85x`}
-                      onClick={() => handleHearModel(item.word, 0.85)}
-                    >
-                      <Volume2 size={13} aria-hidden="true" />
-                      <span>0.85x Slow</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-primary btn-sm"
-                      aria-label={`Listen to ${item.word} at natural speed`}
-                      onClick={() => handleHearModel(item.word, 1.0)}
-                    >
-                      <Volume2 size={13} aria-hidden="true" />
-                      <span>1.0x Natural</span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                      <div className="stress-audio-actions">
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${
+                            isWordActive ? 'btn-outline-teal' : 'btn-secondary'
+                          }`}
+                          aria-label={`Listen to ${item.word} slowly at 0.85x`}
+                          onClick={() => handleHearModel(item.word, 0.85)}
+                        >
+                          <Volume2 size={13} aria-hidden="true" />
+                          <span>0.85x Slow</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          aria-label={`Listen to ${item.word} at natural speed`}
+                          onClick={() => handleHearModel(item.word, 1.0)}
+                        >
+                          <Volume2 size={13} aria-hidden="true" />
+                          <span>1.0x Natural</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          ) : null}
+
+          {content.connectedSpeech && content.connectedSpeech.length > 0 ? (
+            <div
+              style={{
+                marginTop:
+                  content.pronunciationFocus &&
+                  content.pronunciationFocus.length > 0
+                    ? '20px'
+                    : '0',
+              }}
+            >
+              <h3
+                style={{
+                  fontSize: '17.5px',
+                  fontWeight: 800,
+                  marginBottom: '12px',
+                  color: '#064E3B',
+                }}
+              >
+                Connected Speech &amp; Natural Rhythm
+              </h3>
+
+              <div className="stress-spotlight-grid">
+                {content.connectedSpeech.map((item) => {
+                  const isPhraseActive =
+                    playingTurnIndex === null &&
+                    ttsSnapshot.activeText === item.phrase.trim() &&
+                    ttsSnapshot.phase !== 'idle';
+
+                  return (
+                    <div key={item.phrase} className="stress-spotlight-card">
+                      <div className="stress-word-row">
+                        <strong className="stress-word-title">
+                          {item.phrase}
+                        </strong>
+                        {item.ipa ? (
+                          <span className="mono stress-ipa">{item.ipa}</span>
+                        ) : null}
+                      </div>
+
+                      <div className="stress-guide-banner mono">
+                        {item.linkingGuide}
+                      </div>
+
+                      <p
+                        style={{
+                          fontSize: '15.5px',
+                          color: '#1E293B',
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        {item.tip}
+                      </p>
+
+                      <div className="stress-audio-actions">
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${
+                            isPhraseActive
+                              ? 'btn-outline-teal'
+                              : 'btn-secondary'
+                          }`}
+                          aria-label={`Listen to ${item.phrase} slowly at 0.85x`}
+                          onClick={() => handleHearModel(item.phrase, 0.85)}
+                        >
+                          <Volume2 size={13} aria-hidden="true" />
+                          <span>0.85x Slow</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          aria-label={`Listen to ${item.phrase} at natural speed`}
+                          onClick={() => handleHearModel(item.phrase, 1.0)}
+                        >
+                          <Volume2 size={13} aria-hidden="true" />
+                          <span>1.0x Natural</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
 

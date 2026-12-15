@@ -3,7 +3,7 @@
 **Document Path (Target Repository Location):** `docs/handoff/UI_UX_DESIGN_SPECIFICATION.md`  
 **Audience:** Product Designers, Frontend Engineers & QA Automation  
 **Official Product Name:** **SpeakUp by Mualim**  
-**Status Date:** December 2026 *(Synced to Game-Style Daylight Overhaul, Open-Access 20-Unit Unlocking, 3D Illustrations, 2-Up Co-Op Partner Arena & 3-Layer Contextual Onboarding)*
+**Status Date:** December 2026 *(Synced to Curriculum Architecture v2, SLA Lesson Extensions, Daylight Topbar Brand Crest, Open-Access Dynamic Unit/Lesson UI, 3D Illustrations, 2-Up Co-Op Partner Arena & 3-Layer Contextual Onboarding)*
 
 ---
 
@@ -31,8 +31,8 @@
 ## 2. Prominent Daylight Primary Navigation Header & Slide-Over Drawer (`AppShell.tsx`, `Topbar.tsx`, `Sidebar.tsx`)
 
 - **Enlarged Daylight Primary Navigation Header (`Topbar.tsx`):**
-  - Renders a crisp `76px` Daylight white header (`.topbar.topbar-elevated`) with `<BrandLogo variant="lockup" size={28} surface="light" />` and tactile `44px`-tall, `2px`-bordered buttons across all student routes inside a centered `1320px` Daylight `.workspace-content` container (full-bleed only on `/speaking-studio`).
-  - **Left & Primary Navigation Cluster:** Universal Slide-Over Menu Drawer button (`Menu`, `aria-controls="mainSidebar"`), official `<BrandLogo variant="lockup" />` home link to `/dashboard`, Desktop Primary Navigation Pill Bar (`Today`, `Learning Path`, `Speaking Studio`, `Practice`, `Progress`, visible at `>= 1080px`), and a compact **`← Today`** back-pill (`.hud-back-today-pill`) on inner routes below `1080px`.
+  - Renders a crisp `82px` Daylight white header (`.topbar.topbar-elevated`) with `<BrandLogo variant="lockup" size={42} surface="light" />` inside a Daylight Brand Crest (`.hud-brand-link`) and tactile `44px`-tall, `2px`-bordered buttons across all student routes inside a centered `1320px` Daylight `.workspace-content` container (full-bleed only on `/speaking-studio`).
+  - **Left & Primary Navigation Cluster:** Universal Slide-Over Menu Drawer button (`Menu`, `aria-controls="mainSidebar"`), official `<BrandLogo variant="lockup" size={42} />` home link to `/dashboard`, Desktop Primary Navigation Pill Bar (`Today`, `Learning Path`, `Speaking Studio`, `Practice`, `Progress`, visible at `>= 1200px`), and a compact **`← Today`** back-pill (`.hud-back-today-pill`) on inner routes below `1200px`.
   - **Right Cluster (De-cluttered, High-Contrast):** Golden Fluency XP pill (`.xp-pill-top`, live `mualim:fluency-xp-update`), single-source-of-truth **`Urdu: ON / Urdu: OFF`** persistence toggle (`mualim:urdu-support-update`), on-demand **`Guide`** replay pill (`.guide-hud-pill`, `aria-label="Open page guide"`), `Shared Lab Mode` modal trigger, and `Sign Out` button. Legacy `SK` initials chips (`.hud-avatar-chip`) and daily speaking-goal quota pills (`.speaking-pill-top`) are intentionally removed.
 - **Universal Slide-Over Menu Drawer (`Sidebar.tsx` `#mainSidebar`):**
   - Stack-coordinated (`overlay-stack.ts`) slide-over drawer with body scroll lock, keyboard `Tab` focus trap, `Escape` dismissal, focus restoration, route-change TTS stop (`stopSpeechPlayback()`), and unified labels (`Today`, `Learning Path`, `Speaking Studio`, `Skill Gym`, `Vocabulary Deck`, `My Progress`).
@@ -59,11 +59,14 @@
 - **Unit Quest Hub (`UnitOverviewClient.tsx`):** Stage-scoped horizontal `.path-strip` with all sibling stage units directly clickable + `All Units (20)` link, `<SpeakUpCoachAvatar>` progress hero with `/dashboard?unit=uX` link, Connected 5-Node Lesson Quest Path (`L1`..`L5 Checkpoint`), and searchable Interactive Vocabulary Preview Deck with Orpheus playback.
 - **5-Step Interactive Stage Workspace (`LessonWorkspaceClient.tsx`, `FiveStepStepper.tsx`, `LessonCoachDock.tsx`):**
   - Persists active step in `?step=1..5` with `popstate` Back/Forward sync, connected 5-step track stepper (`.stepper-connected`), and persistent bottom **`LessonCoachDock`** (`Hear Coach Tip`, `0.85x Calm / 1.0x Natural / 1.15x Fast` pace switcher, and step-scoped accessible Nastaliq Urdu Coach Hint popover).
-  - **Step 1 (`QuickWarmUp.tsx`):** Split Mission Ticket + tap-to-flip `Spot the Slip` ear check alongside a face-to-face `<SpeakUpCoachAvatar>` 15-second Whisper voice stage.
-  - **Step 2 (`ConceptExamples.tsx`):** 4-beat Stage Switcher (`Rule & Model Voices` → `Common Speaking Slips` flip cards → `Karaoke Dialogue` → `Stress & Pronunciation` spotlight).
-  - **Step 3 (`GuidedCountdown.tsx`):** 2-tab Cue Deck (`Speaking Frame & Target Words` + `Echo & Shadow Lines`) beside the 30-second rehearsal stage.
-  - **Step 4 (`GrammarWritingTabs.tsx`):** WAI-ARIA roving-tabindex `role="tablist"` switching between 1-Card-at-a-Time tactile `.puzzle-slot` Grammar Card Deck and Live-Keyword Writing Studio (`#lessonWritingInput`, 40–120 word gauge).
+  - **Step 1 (`QuickWarmUp.tsx`):** Split Mission Ticket + optional additive `Quick Recall from Earlier Unit` (`spiralReview`, toggleable hint) + tap-to-flip `Spot the Slip` ear check alongside a face-to-face `<SpeakUpCoachAvatar>` 15-second Whisper voice stage.
+  - **Step 2 (`ConceptExamples.tsx`):** 4-beat Stage Switcher (`Rule & Model Voices` → `Common Speaking Slips` flip cards → `Karaoke Dialogue` → `Stress & Pronunciation` spotlight with optional `Connected Speech & Natural Rhythm` linking/rhythm cards featuring `0.85x Slow` / `1.0x Natural` audio).
+  - **Step 3 (`GuidedCountdown.tsx`):** 2-tab Cue Deck (`Speaking Frame & Target Words` + `Echo & Shadow Lines`) with an optional `"If You Need Thinking Time or Clarification"` (`conversationalRepair`) clickable audio phrase card and real-headword target keyword chips powered by the derivational morphology matcher beside the 30-second rehearsal stage.
+  - **Step 4 (`GrammarWritingTabs.tsx`):** WAI-ARIA roving-tabindex `role="tablist"` switching between tactile `.puzzle-slot` Grammar Card Deck / Full Sheet (`6` grammar categories: `Spot the Error`, `Connector`, `Verb Tense`, `Sentence Structure`, `Natural Collocation`, `Polite & Formal Tone`) and Live-Keyword Writing Studio (`#lessonWritingInput`, 40–120 word gauge with derivational headword matching).
   - **Step 5 (`LessonSummaryHandoff.tsx`):** Celebrating 3D coach milestone launchpad (`+50 Fluency XP`) with connected links to Speaking Studio, Unit Quest Hub, Vocab Deck, Skill Gym, and Today's Studio.
+
+### 3.3.1 Dynamic Unit & Lesson Scaling (Curriculum Architecture v2)
+- All primary workspace headings, progress labels, unit-overview lesson arcs (`{unit.lessons.length}-Node Unit {unit.orderIndex} Lesson Arc`), World Map headers (`{units.length}-Unit Quest World Map`), Mastery Passport labels, and contextual onboarding tour copy compute counts dynamically or use count-agnostic phrasing so the UI scales seamlessly from `5` to `7` lessons per unit and `20` to `24` total units without stale hardcoded counts.
 
 ### 3.4 Face-to-Face AI Speaking Studio, Illustrated 2-Up Co-Op Arena & Voice-Duel Feedback (`/speaking-studio`, `/feedback/[sessionId]`)
 - **Connected Studio HUD & Coach Spotlight (`SpeakingStudioClient.tsx`, `StudioContextRail.tsx`, `TranscriptFeed.tsx`, `RecordingDock.tsx`):**

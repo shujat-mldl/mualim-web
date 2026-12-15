@@ -121,7 +121,9 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(
       page.getByRole('heading', { name: '2-Up Classmate Partner' })
     ).toBeVisible();
-    await expect(page.getByText(/Foundation/i).first()).toBeVisible();
+    await expect(
+      page.locator('main').getByText(/Foundation/i).first()
+    ).toBeVisible();
     await expect(page.getByLabel('Select study unit')).toBeVisible();
   });
 
@@ -253,14 +255,21 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.goto('/lessons/u4-l3');
     await expect(
       page.getByRole('heading', {
-        name: /Unit 4 · Describing How Things Were Built/,
+        name: /Unit 11 · Describing How Things Were Built/,
       })
     ).toBeVisible();
 
     const xpPill = page.locator('.xp-pill-top');
     const initialXp = parseXpCount(await xpPill.textContent());
 
-    // --- Step 1: 15-Second Spoken Warm-Up (active Cobalt recording + XP increment) ---
+    // --- Step 1: Spot the Slip + 15-Second Spoken Warm-Up (active Cobalt recording + XP increment) ---
+    const revealSlipBtn = page.getByRole('button', {
+      name: /Reveal Natural Fix|Reveal Natural English/,
+    });
+    if (await revealSlipBtn.isVisible()) {
+      await revealSlipBtn.click();
+    }
+
     await page.getByRole('button', { name: 'Record 15-Sec Warm-Up' }).click();
     await expect(
       page.getByText('Listening to your 15-second warm-up…')
@@ -316,13 +325,15 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.getByRole('heading', { name: 'Grammar & Writing Practice' })
     ).toBeVisible();
 
-    // Submit intentionally wrong answers (< 80%) to verify honest Crimson failure
-    for (const wrongOpt of [
-      'were constructed',
-      'was set',
-      'This tiled wall was paint 400 years ago.',
+    // Submit 3 intentionally wrong + 2 correct answers (40% < 80%) on canonical 5-question u4-l3 Full Sheet
+    for (const opt of [
+      'The tower was building in 1590 and still stands.',
+      'The arches was carved by artisans.',
+      'Moreover, the walls were preserved.',
+      'The gate was build in 1673.',
+      'The fort was constructed by artisans.',
     ]) {
-      await page.getByRole('button', { name: wrongOpt, exact: true }).click();
+      await page.getByRole('button', { name: opt, exact: true }).click();
     }
     await page.getByRole('button', { name: 'Check My Answers' }).click();
 
@@ -332,19 +343,19 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     });
     await expect(retryMissedBtn).toBeVisible();
 
-    // Retry missed questions with correct answers for u4-l3
+    // Retry the 3 missed questions with correct answers for u4-l3
     await retryMissedBtn.click();
     for (const correctOpt of [
-      'was constructed',
-      'were set',
-      'This tiled wall was painted over 400 years ago.',
+      'The tower was built in 1590 and still stands.',
+      'The arches were carved by artisans.',
+      'The gate was built in 1673.',
     ]) {
       await page.getByRole('button', { name: correctOpt, exact: true }).click();
     }
     await page
       .getByRole('button', { name: /^(Check My Answers|Re-Check Answers)$/ })
       .click();
-    await expect(page.getByText(/Score: 3 \/ 3 \(100%\)/)).toBeVisible();
+    await expect(page.getByText(/Score: 5 \/ 5 \(100%\)/)).toBeVisible();
 
     // Switch to Writing tab and pass deterministic rubric evaluation (>= 40 words, >= 2 keywords)
     await page.getByRole('tab', { name: /^Writing/ }).click();
@@ -833,11 +844,11 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
 
     // 2. Non-blocking Learn-by-Doing proof: interact directly with unit selector while tour + SVG arrow are open
     const lessonSpine = page.locator('.today-lesson-spine-card');
-    await page.getByLabel('Select study unit').selectOption('u2');
+    await page.getByLabel('Select study unit').selectOption('u9');
     await expect(lessonSpine).toContainText(/Unit 2:/);
     await expect(tourDock).toBeVisible();
 
-    // 3. Step through all 7 detailed steps (verifying 2-Up Partner & Inside-Unit 5-Lesson Spine steps) and finish
+    // 3. Step through all 7 detailed steps (verifying 2-Up Partner & Inside-Unit Guided Lesson Spine steps) and finish
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
     await expect(tourDock).toContainText('Step 2 of 7');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
@@ -845,7 +856,9 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(tourDock).toContainText('2-Up Classmate Partner Co-Op Arena');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
     await expect(tourDock).toContainText('Step 4 of 7');
-    await expect(tourDock).toContainText('Inside Your Unit: The 5-Lesson Spine');
+    await expect(tourDock).toContainText(
+      'Inside Your Unit: The Guided Lesson Spine'
+    );
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
     await expect(tourDock).toContainText('Step 5 of 7');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();

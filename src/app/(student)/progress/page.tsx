@@ -254,7 +254,7 @@ export default async function ProgressPage() {
             </Link>
             <Link href="/learning-path" className="btn btn-outline-white btn-sm">
               <Map size={14} aria-hidden="true" />
-              <span>20-Unit World Map</span>
+              <span>{data.totalUnitsCount}-Unit World Map</span>
             </Link>
             <Link href="/speaking-studio" className="btn btn-white btn-sm">
               <Mic size={14} aria-hidden="true" />
@@ -604,7 +604,7 @@ export default async function ProgressPage() {
         </div>
       </section>
 
-      {/* Stage-Filterable 20-Unit Passport Grid */}
+      {/* Stage-Filterable Unit Passport Grid */}
       <ProgressUnitList unitSummaries={data.unitSummaries} />
     </div>
   );

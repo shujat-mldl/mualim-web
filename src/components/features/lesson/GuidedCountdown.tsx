@@ -545,7 +545,7 @@ export function GuidedCountdown({
               {content.speakingFrame && content.speakingFrame.length > 0 ? (
                 <div className="speaking-frame-box">
                   <div className="kpi-eyebrow" style={{ marginBottom: '6px' }}>
-                    3-Step Speaking Frame
+                    {content.speakingFrame.length}-Step Speaking Frame
                   </div>
                   <ol className="speaking-frame-list">
                     {content.speakingFrame.map((frameLine, idx) => (
@@ -554,6 +554,80 @@ export function GuidedCountdown({
                       </li>
                     ))}
                   </ol>
+                </div>
+              ) : null}
+
+              {/* Optional Conversational Repair & Thinking-Time Helper */}
+              {content.conversationalRepair ? (
+                <div
+                  style={{
+                    marginTop: '12px',
+                    padding: '13px 15px',
+                    borderRadius: '14px',
+                    background: 'linear-gradient(180deg, #F8FAFC 0%, #F0FDF4 100%)',
+                    border: '1.5px solid #A7F3D0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                  }}
+                >
+                  <div
+                    className="kpi-eyebrow"
+                    style={{ color: 'var(--teal-700)' }}
+                  >
+                    If You Need Thinking Time or Clarification
+                  </div>
+                  <p
+                    style={{
+                      fontSize: '14.5px',
+                      color: '#334155',
+                      lineHeight: 1.5,
+                      margin: 0,
+                    }}
+                  >
+                    {content.conversationalRepair.situation}
+                  </p>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '8px',
+                    }}
+                  >
+                    {content.conversationalRepair.phrases.map((phrase) => {
+                      const isPhrasePlaying =
+                        ttsSnapshot.phase !== 'idle' &&
+                        ttsSnapshot.activeText === phrase.trim();
+                      return (
+                        <button
+                          key={phrase}
+                          type="button"
+                          className={`btn btn-sm ${
+                            isPhrasePlaying
+                              ? 'btn-outline-teal'
+                              : 'btn-secondary'
+                          }`}
+                          style={{
+                            padding: '6px 12px',
+                            minHeight: '38px',
+                            fontSize: '14px',
+                            fontWeight: 700,
+                            textAlign: 'left',
+                          }}
+                          disabled={isRecording}
+                          aria-pressed={isPhrasePlaying}
+                          onClick={() => handleListenCueText(phrase, coachRate)}
+                        >
+                          {isPhrasePlaying ? (
+                            <Square size={12} aria-hidden="true" />
+                          ) : (
+                            <Volume2 size={14} aria-hidden="true" />
+                          )}
+                          <span>&ldquo;{phrase}&rdquo;</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               ) : null}
 

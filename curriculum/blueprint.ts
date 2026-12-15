@@ -36,13 +36,7 @@ export interface UnitBlueprint {
   objectives: string[];
   vocab: VocabItem[];
   requiresCheckpoint: boolean;
-  lessons: [
-    LessonBlueprint,
-    LessonBlueprint,
-    LessonBlueprint,
-    LessonBlueprint,
-    LessonBlueprint,
-  ];
+  lessons: LessonBlueprint[];
 }
 
 export const PARTNER_SCHOOL_SEED = {

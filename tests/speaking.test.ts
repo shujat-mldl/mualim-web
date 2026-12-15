@@ -19,6 +19,7 @@ import {
   computeVerifiedSpeechSec,
   formatDurationMMSS,
   getRubricBand,
+  matchSpokenVocabularyWord,
   MAX_AUDIO_UPLOAD_BYTES,
   MAX_SINGLE_TURN_SEC,
   parseSpeakingQueryParams,
@@ -411,5 +412,44 @@ describe('Milestone 3B Speaking Studio & Feedback UI Helpers', () => {
     assert.equal(formatDurationMMSS(0), '00:00');
     assert.equal(formatDurationMMSS(65), '01:05');
     assert.equal(formatDurationMMSS(-5), '00:00');
+  });
+
+  it('matchSpokenVocabularyWord matches derivational word families while rejecting unrelated words and empty transcripts', () => {
+    const derivationalPairs: Array<[string, string]> = [
+      ['collaborate', 'Our science team values strong collaboration during lab builds.'],
+      ['collaboration', 'Students collaborate smoothly when roles are clear.'],
+      ['preserve', 'National heritage preservation protects historic monuments.'],
+      ['sustainable', 'Our campus club promotes water sustainability every week.'],
+      ['architecture', 'The courtyard features remarkable Mughal architectural details.'],
+      ['summary', 'I am summarizing the two main claims from the article.'],
+      ['clarify', 'Thank you for that helpful clarification on step two.'],
+      ['persuade', 'She gave a persuasive presentation about solar classrooms.'],
+      ['polite', 'We always greet visitors politely at the school gate.'],
+      ['accomplish', 'Finishing the science model was a proud accomplishment.'],
+    ];
+
+    for (const [target, transcript] of derivationalPairs) {
+      assert.equal(
+        matchSpokenVocabularyWord(target, transcript).matched,
+        true,
+        `Expected "${target}" to match derivational transcript: "${transcript}"`
+      );
+    }
+
+    // Strictly reject unrelated words and empty/whitespace transcripts
+    assert.equal(
+      matchSpokenVocabularyWord('architecture', 'I read an interesting article today.').matched,
+      false
+    );
+    assert.equal(
+      matchSpokenVocabularyWord('preserve', 'Everyone was present at assembly.').matched,
+      false
+    );
+    assert.equal(
+      matchSpokenVocabularyWord('summary', 'Last summer was very warm in Lahore.').matched,
+      false
+    );
+    assert.equal(matchSpokenVocabularyWord('collaborate', '').matched, false);
+    assert.equal(matchSpokenVocabularyWord('collaborate', '   \n\t ').matched, false);
   });
 });

@@ -468,7 +468,7 @@ export function UnitOverviewClient({
       </section>
 
       <div className="grid-12">
-        {/* Connected 5-Node Lesson Quest Path */}
+        {/* Connected Lesson Quest Path */}
         <section className="mualim-card col-7" data-tour="unit-lessons-list">
           <div className="card-header" style={{ flexWrap: 'wrap', gap: '10px' }}>
             <div>
@@ -483,7 +483,7 @@ export function UnitOverviewClient({
                   fontWeight: 800,
                 }}
               >
-                5-Node Unit {unit.orderIndex} Lesson Arc
+                {unit.lessons.length}-Node Unit {unit.orderIndex} Lesson Arc
               </h2>
               <div className="card-subtitle">
                 Complete each node in sequence to master the unit speaking

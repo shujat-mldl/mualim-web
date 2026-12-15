@@ -376,55 +376,294 @@ function levenshteinDistance(a: string, b: string): number {
   return prev[b.length] ?? Math.max(a.length, b.length);
 }
 
+function addDerivationalVariants(base: string, forms: Set<string>): void {
+  if (base.length < 4) {
+    return;
+  }
+
+  // Forward inflections (plurals, past tense, gerunds)
+  forms.add(`${base}s`);
+  forms.add(`${base}es`);
+  forms.add(`${base}ed`);
+  forms.add(`${base}ing`);
+
+  // Forward derivations (-tion/-ation/-ition, -able/-ability, -al/-ial, -ive/-ative, -ment, -ly)
+  forms.add(`${base}ly`);
+  forms.add(`${base}ment`);
+  forms.add(`${base}able`);
+  forms.add(`${base}ability`);
+  forms.add(`${base}ation`);
+  forms.add(`${base}ive`);
+  forms.add(`${base}ative`);
+  if (base.length >= 5) {
+    forms.add(`${base}al`);
+    forms.add(`${base}ial`);
+    forms.add(`${base}tion`);
+    forms.add(`${base}ition`);
+  }
+
+  if (base.endsWith('e')) {
+    const baseWithoutE = base.slice(0, -1);
+    forms.add(`${base}d`);
+    if (baseWithoutE.length >= 3) {
+      forms.add(`${baseWithoutE}ing`);
+      forms.add(`${baseWithoutE}ed`);
+    }
+    if (baseWithoutE.length >= 4) {
+      forms.add(`${baseWithoutE}ion`);
+      forms.add(`${baseWithoutE}ation`);
+      forms.add(`${baseWithoutE}ition`);
+      forms.add(`${baseWithoutE}able`);
+      forms.add(`${baseWithoutE}ability`);
+      forms.add(`${baseWithoutE}al`);
+      forms.add(`${baseWithoutE}ial`);
+      forms.add(`${baseWithoutE}ive`);
+      forms.add(`${baseWithoutE}ative`);
+    }
+    if (base.endsWith('le') && base.length >= 6) {
+      forms.add(`${base.slice(0, -1)}y`);
+    }
+    if (base.endsWith('de') && base.length >= 6) {
+      const stemBeforeDe = base.slice(0, -2);
+      forms.add(`${stemBeforeDe}sive`);
+      forms.add(`${stemBeforeDe}sion`);
+    }
+    if ((base.endsWith('ize') || base.endsWith('ise')) && base.length >= 7) {
+      const stem = base.slice(0, -3);
+      forms.add(`${stem}y`);
+      forms.add(`${stem}ies`);
+      forms.add(`${stem}ied`);
+      forms.add(`${base.slice(0, -1)}ation`);
+    }
+  }
+
+  if (base.endsWith('y') && base.length >= 4) {
+    const baseWithoutY = base.slice(0, -1);
+    forms.add(`${baseWithoutY}ies`);
+    forms.add(`${baseWithoutY}ied`);
+    if (baseWithoutY.length >= 4) {
+      forms.add(`${baseWithoutY}ily`);
+      forms.add(`${baseWithoutY}ial`);
+      forms.add(`${baseWithoutY}ic`);
+      forms.add(`${baseWithoutY}ical`);
+      forms.add(`${baseWithoutY}ize`);
+      forms.add(`${baseWithoutY}ise`);
+      forms.add(`${baseWithoutY}izing`);
+      forms.add(`${baseWithoutY}ising`);
+      forms.add(`${baseWithoutY}ized`);
+      forms.add(`${baseWithoutY}ised`);
+    }
+    if (baseWithoutY.length >= 5) {
+      forms.add(`${baseWithoutY}etic`);
+    }
+    if (base.endsWith('ify') && base.length >= 5) {
+      const ifyStem = base.slice(0, -1);
+      forms.add(`${ifyStem}ication`);
+    }
+  }
+
+  // Stem normalization for already-inflected target words (e.g., "preserved")
+  if (base.endsWith('ies') && base.length >= 5) {
+    forms.add(`${base.slice(0, -3)}y`);
+  }
+  if (base.endsWith('ied') && base.length >= 5) {
+    forms.add(`${base.slice(0, -3)}y`);
+  }
+  if (base.endsWith('ing') && base.length >= 6) {
+    const stem = base.slice(0, -3);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    if ((base.endsWith('izing') || base.endsWith('ising')) && base.length >= 9) {
+      const yStem = base.slice(0, -5);
+      forms.add(`${yStem}y`);
+      forms.add(`${yStem}ize`);
+      forms.add(`${yStem}ise`);
+    }
+  }
+  if (base.endsWith('ed') && base.length >= 5) {
+    forms.add(base.slice(0, -2));
+    forms.add(base.slice(0, -1));
+    if ((base.endsWith('ized') || base.endsWith('ised')) && base.length >= 8) {
+      const yStem = base.slice(0, -4);
+      forms.add(`${yStem}y`);
+      forms.add(`${yStem}ize`);
+      forms.add(`${yStem}ise`);
+    }
+  }
+  if (base.endsWith('es') && base.length >= 5) {
+    forms.add(base.slice(0, -2));
+    forms.add(base.slice(0, -1));
+  }
+  if (base.endsWith('s') && base.length >= 5) {
+    forms.add(base.slice(0, -1));
+  }
+
+  // Reverse derivations: -ication / -ation / -ition / -tion / -ion
+  if (base.endsWith('ication') && base.length >= 10) {
+    const stem = base.slice(0, -7);
+    forms.add(`${stem}y`);
+    forms.add(`${stem}ies`);
+    forms.add(`${stem}ied`);
+    forms.add(`${stem}ying`);
+  }
+  if (base.endsWith('ation') && base.length >= 9) {
+    const stem = base.slice(0, -5);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    forms.add(`${stem}ate`);
+  }
+  if (base.endsWith('ition') && base.length >= 9) {
+    const stem = base.slice(0, -5);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+  }
+  if (base.endsWith('tion') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    forms.add(`${stem}t`);
+    forms.add(`${stem}te`);
+  }
+  if (base.endsWith('ion') && base.length >= 7) {
+    const stem = base.slice(0, -3);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+  }
+
+  // Reverse derivations: -ability / -ibility / -able / -ible
+  if (base.endsWith('ability') && base.length >= 11) {
+    const stem = base.slice(0, -7);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    forms.add(`${stem}able`);
+  }
+  if (base.endsWith('ibility') && base.length >= 11) {
+    const stem = base.slice(0, -7);
+    forms.add(`${stem}ible`);
+    forms.add(`${stem}ibly`);
+  }
+  if (base.endsWith('able') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    forms.add(`${stem}ability`);
+    forms.add(`${stem}ably`);
+  }
+  if (base.endsWith('ible') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(`${stem}ibility`);
+    forms.add(`${stem}ibly`);
+  }
+
+  // Reverse derivations: -sive / -sion / -ative / -ive
+  if (base.endsWith('sive') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(`${stem}de`);
+    forms.add(`${stem}sion`);
+  }
+  if (base.endsWith('sion') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(`${stem}de`);
+    forms.add(`${stem}sive`);
+  }
+  if (base.endsWith('ative') && base.length >= 9) {
+    const stem = base.slice(0, -5);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    forms.add(`${stem}ate`);
+  }
+  if (base.endsWith('ive') && base.length >= 7) {
+    const stem = base.slice(0, -3);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+  }
+
+  // Reverse derivations: -ally / -ical / -ial / -al / -ic / -etic
+  if (base.endsWith('ally') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(stem);
+    forms.add(`${stem}al`);
+    forms.add(`${stem}e`);
+    forms.add(`${stem}ic`);
+  }
+  if (base.endsWith('ical') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(`${stem}ic`);
+    forms.add(`${stem}y`);
+  }
+  if (base.endsWith('ial') && base.length >= 7) {
+    const stem = base.slice(0, -3);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    forms.add(`${stem}y`);
+  }
+  if (base.endsWith('al') && base.length >= 7) {
+    const stem = base.slice(0, -2);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    if (stem.length >= 5 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      forms.add(stem.slice(0, -1));
+    }
+  }
+  if (base.endsWith('ic') && base.length >= 6) {
+    const stem = base.slice(0, -2);
+    forms.add(`${stem}y`);
+    forms.add(`${stem}ical`);
+  }
+  if (base.endsWith('etic') && base.length >= 9) {
+    const stem = base.slice(0, -4);
+    forms.add(`${stem}y`);
+  }
+
+  // Reverse derivations: -ment, -ence/-ent, -ance/-ant
+  if (base.endsWith('ment') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+  }
+  if (base.endsWith('ence') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(`${stem}ent`);
+    forms.add(`${stem}ently`);
+  }
+  if (base.endsWith('ent') && base.length >= 7) {
+    const stem = base.slice(0, -3);
+    forms.add(`${stem}ence`);
+  }
+  if (base.endsWith('ance') && base.length >= 8) {
+    const stem = base.slice(0, -4);
+    forms.add(`${stem}ant`);
+  }
+  if (base.endsWith('ant') && base.length >= 7) {
+    const stem = base.slice(0, -3);
+    forms.add(`${stem}ance`);
+  }
+
+  // Reverse derivations: -ily / -ly
+  if (base.endsWith('ily') && base.length >= 7) {
+    forms.add(`${base.slice(0, -3)}y`);
+  }
+  if (base.endsWith('ly') && base.length >= 6) {
+    const stem = base.slice(0, -2);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    if (base.endsWith('bly') && base.length >= 7) {
+      forms.add(`${base.slice(0, -1)}e`);
+    }
+  }
+}
+
 function buildInflectionVariants(word: string): Set<string> {
   const forms = new Set<string>([word]);
   if (word.length < 4) {
     return forms;
   }
 
-  // Forward inflections (plurals, past tense, gerunds)
-  forms.add(`${word}s`);
-  forms.add(`${word}es`);
-  forms.add(`${word}ed`);
-  forms.add(`${word}ing`);
+  addDerivationalVariants(word, forms);
 
-  if (word.endsWith('e')) {
-    const baseWithoutE = word.slice(0, -1);
-    forms.add(`${word}d`);
-    if (baseWithoutE.length >= 3) {
-      forms.add(`${baseWithoutE}ing`);
-      forms.add(`${baseWithoutE}ed`);
-    }
-  }
-
-  if (word.endsWith('y') && word.length >= 4) {
-    const baseWithoutY = word.slice(0, -1);
-    forms.add(`${baseWithoutY}ies`);
-    forms.add(`${baseWithoutY}ied`);
-  }
-
-  // Stem normalization for already-inflected target words (e.g., "preserved")
-  if (word.endsWith('ies') && word.length >= 5) {
-    forms.add(`${word.slice(0, -3)}y`);
-  }
-  if (word.endsWith('ied') && word.length >= 5) {
-    forms.add(`${word.slice(0, -3)}y`);
-  }
-  if (word.endsWith('ing') && word.length >= 6) {
-    const stem = word.slice(0, -3);
-    forms.add(stem);
-    forms.add(`${stem}e`);
-  }
-  if (word.endsWith('ed') && word.length >= 5) {
-    forms.add(word.slice(0, -2));
-    forms.add(word.slice(0, -1));
-  }
-  if (word.endsWith('es') && word.length >= 5) {
-    forms.add(word.slice(0, -2));
-    forms.add(word.slice(0, -1));
-  }
-  if (word.endsWith('s') && word.length >= 5) {
-    forms.add(word.slice(0, -1));
+  // Also normalize pluralized derived nouns (e.g., "collaborations" -> "collaboration" -> "collaborate")
+  if (word.endsWith('s') && !word.endsWith('ss') && word.length >= 6) {
+    addDerivationalVariants(word.slice(0, -1), forms);
   }
 
   return forms;

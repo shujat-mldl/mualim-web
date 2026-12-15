@@ -219,7 +219,7 @@ export function LearningPathClient({
             <SpeakUpCoachAvatar size={72} variant="natural" />
             <div>
               <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#FFFFFF' }}>
-                20-Unit Quest World Map
+                {units.length}-Unit Quest World Map
               </h1>
               <p
                 style={{
@@ -228,7 +228,7 @@ export function LearningPathClient({
                   marginTop: '5px',
                 }}
               >
-                All 20 units across Foundation, Developing, Intermediate, and
+                All {units.length} units across Foundation, Developing, Intermediate, and
                 Advanced are open — play any unit quest or focus it in
                 Today&apos;s Studio.
               </p>
@@ -266,7 +266,7 @@ export function LearningPathClient({
             <div
               className="progress-track"
               role="progressbar"
-              aria-label="Overall 20-unit learning path mastery"
+              aria-label={`Overall ${units.length}-unit learning path mastery`}
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={overallPct}

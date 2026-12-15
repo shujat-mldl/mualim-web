@@ -55,7 +55,100 @@ describe('Milestone 6A Backwards-Compatible LessonContent Schema', () => {
         );
       }
     }
-    assert.ok(totalLessonsChecked >= 10);
+    assert.equal(
+      FALLBACK_CURRICULUM_UNITS.length,
+      20,
+      'Canonical FALLBACK_CURRICULUM_UNITS must contain all 20 units'
+    );
+    assert.ok(
+      totalLessonsChecked >= 100,
+      `Expected >= 100 canonical fallback lessons (found ${totalLessonsChecked})`
+    );
+  });
+
+  it('validates v2 collocation/register grammar categories and optional SLA lesson fields (spiralReview, connectedSpeech, conversationalRepair)', () => {
+    const validV2Payload = {
+      ...minimalLegacyPayload,
+      grammarQs: [
+        {
+          id: 'q1',
+          prompt: '1. Choose the natural collocation:',
+          opts: ['make a decision', 'do a decision', 'take a decision'],
+          ans: 'make a decision',
+          category: 'collocation' as const,
+          explanation: 'We say "make a decision" in natural English.',
+        },
+        {
+          id: 'q2',
+          prompt: '2. Choose the polite formal request:',
+          opts: [
+            'Could you please review our proposal?',
+            'Check this fast!',
+            'You must read this now.',
+          ],
+          ans: 'Could you please review our proposal?',
+          category: 'register' as const,
+          explanation: '"Could you please..." uses respectful formal register.',
+        },
+      ],
+      spiralReview: {
+        fromUnitId: 'u1',
+        prompt: 'Recall how to paraphrase a partner politely before adding your idea.',
+        answerHint: 'Start with "So you suggest..." and bridge with "could we also..."',
+      },
+      connectedSpeech: [
+        {
+          phrase: 'could you clarify',
+          linkingGuide: 'could-joo CLAIR-uh-fy',
+          ipa: '/kʊdʒuː ˈklær.ɪ.faɪ/',
+          tip: 'Blend "could" + "you" smoothly without pausing hard between words.',
+        },
+      ],
+      conversationalRepair: {
+        situation: 'When you need a moment to organize your thought mid-sentence:',
+        phrases: [
+          'Let me put that another way...',
+          'Give me a second to think about that.',
+        ],
+        urduTip: 'اگر بولتے وقت لفظ ذہن میں نہ آئے تو شائستہ وقفہ لیں۔',
+      },
+    };
+
+    assert.equal(lessonContentSchema.safeParse(validV2Payload).success, true);
+
+    // Reject malformed spiralReview (empty answerHint)
+    assert.equal(
+      lessonContentSchema.safeParse({
+        ...validV2Payload,
+        spiralReview: {
+          fromUnitId: 'u1',
+          prompt: 'Recall Unit 1',
+          answerHint: '   ',
+        },
+      }).success,
+      false
+    );
+
+    // Reject malformed connectedSpeech (empty array)
+    assert.equal(
+      lessonContentSchema.safeParse({
+        ...validV2Payload,
+        connectedSpeech: [],
+      }).success,
+      false
+    );
+
+    // Reject malformed conversationalRepair (< 2 phrases)
+    assert.equal(
+      lessonContentSchema.safeParse({
+        ...validV2Payload,
+        conversationalRepair: {
+          situation: 'When you need thinking time',
+          phrases: ['Only one phrase'],
+        },
+      }).success,
+      false
+    );
   });
 
   it('catches malformed rich Milestone 6A fields cleanly via Zod', () => {

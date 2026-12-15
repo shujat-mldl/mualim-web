@@ -403,15 +403,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'today-units',
         eyebrow: 'Open-Access Curriculum',
-        title: 'Stage-Grouped 20-Unit Picker (100% Unlocked)',
+        title: 'Stage-Grouped Unit Picker (100% Unlocked)',
         body: 'Every unit across all four proficiency stages is unlocked from Day 1. Switch topics anytime to match your school lesson or explore ahead.',
         highlights: [
           '4 Stages Open Day 1: Foundation, Developing, Intermediate & Advanced',
           'Status Markers: ★ Current marks your recommended quest and ✓ marks mastered units',
-          'Live Workspace Sync: switching units updates the 5-Lesson Spine, Vocab & Skill Gym below',
+          'Live Workspace Sync: switching units updates the Guided Lesson Spine, Vocab & Skill Gym below',
         ],
         urduBody:
-          'فاؤنڈیشن سے ایڈوانسڈ تک تمام 20 یونٹس پہلے ہی دن سے کھلے ہیں۔ یونٹ تبدیل کرتے ہی نیچے اسباق، الفاظ اور اسکل جم فوراً اپڈیٹ ہو جاتے ہیں۔',
+          'فاؤنڈیشن سے ایڈوانسڈ تک تمام یونٹس پہلے ہی دن سے کھلے ہیں۔ یونٹ تبدیل کرتے ہی نیچے اسباق، الفاظ اور اسکل جم فوراً اپڈیٹ ہو جاتے ہیں۔',
         tryItHint:
           'Open the Unit menu right now to preview another unit — nothing is locked!',
         targetSelector: '[data-tour="today-unit-selector"]',
@@ -436,16 +436,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'today-spine',
-        eyebrow: 'Inside Your Unit · L1–L5',
-        title: 'Inside Your Unit: The 5-Lesson Spine (L1–L5)',
-        body: 'Every unit unfolds through five connected lessons so you grow from everyday phrases to confident classroom roleplays and a speaking checkpoint.',
+        eyebrow: 'Inside Your Unit · Lesson Arc',
+        title: 'Inside Your Unit: The Guided Lesson Spine',
+        body: 'Every unit unfolds through a connected lesson arc from L1 foundational speaking patterns to classroom roleplays and a unit speaking checkpoint.',
         highlights: [
-          'L1–L3 Standard Lessons: build core speaking patterns, fix common Urdu-to-English slips & practice grammar/writing',
-          'L4 Roleplay & L5 Speaking Checkpoint: rehearse real school dialogues and complete the unit capstone',
-          '5-Dot Step Tracker: see exact step completion (0/5 to 5/5) and speaking minutes on every lesson',
+          'Core Lessons (starting at L1): build speaking patterns, fix common Urdu-to-English slips & practice grammar/writing',
+          'Roleplay & Speaking Checkpoint: rehearse real school dialogues and complete the unit capstone',
+          '5-Dot Step Tracker: see exact inner-step completion (0/5 to 5/5) and speaking minutes on every lesson',
         ],
         urduBody:
-          'ہر یونٹ کے اندر پانچ جڑے ہوئے اسباق ہوتے ہیں: پہلے تین بنیادی مہارتیں سکھاتے ہیں، چوتھا رول پلے اور پانچواں اسپیکنگ چیک پوائنٹ ہوتا ہے۔',
+          'ہر یونٹ کے اندر جڑے ہوئے اسباق ہوتے ہیں جو آپ کو L1 کی بنیادی مہارتوں سے رول پلے اور اسپیکنگ چیک پوائنٹ تک لے جاتے ہیں۔',
         tryItHint:
           'Click Start → or Continue → on any lesson row here to open its 5-step interactive stage.',
         targetSelector: '[data-tour="today-lesson-spine"]',
@@ -507,38 +507,38 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
 
   'learning-path': {
     routeKey: 'learning-path',
-    tourTitle: '20-Unit Quest World Map Guide',
+    tourTitle: 'Quest World Map Guide',
     tourBadge: 'World Map',
     steps: [
       {
         id: 'world-stages',
         eyebrow: '4 Proficiency Stages',
         title: 'Filter Across 4 Jewel-Toned Stages',
-        body: 'Your 20 speaking units progress cleanly through Foundation, Developing, Intermediate, and Advanced — all open from Day 1.',
+        body: 'All open units across Foundation, Developing, Intermediate, and Advanced progress cleanly from everyday confidence to fluent academic speaking — open from Day 1.',
         highlights: [
-          'Color-Coded Stage Bands: Foundation, Developing, Intermediate & Advanced each group 5 connected units',
-          'One-Click Filtering: focus on a single stage or view all 20 units together without losing your spot',
+          'Color-Coded Stage Bands: Foundation, Developing, Intermediate & Advanced group connected speaking units',
+          'One-Click Filtering: focus on a single stage or view all open units together without losing your spot',
           'Royal Gold Current Badge: highlights your recommended active stage at a glance',
         ],
         urduBody:
-          'آپ کے 20 یونٹس چار واضح مراحل میں تقسیم ہیں۔ کسی بھی مرحلے پر کلک کر کے اپنے لیول کے اسباق فوراً دیکھیں۔',
+          'آپ کے تمام یونٹس چار واضح مراحل میں تقسیم ہیں۔ کسی بھی مرحلے پر کلک کر کے اپنے لیول کے اسباق فوراً دیکھیں۔',
         tryItHint:
-          'Tap any stage pill above to focus on just those 5 units without losing your place.',
+          'Tap any stage pill above to focus on just that stage’s units without losing your place.',
         targetSelector: '[data-tour="world-stage-filters"]',
         fallbackSelector: '.world-map-stage-filters',
       },
       {
         id: 'world-quest',
         eyebrow: 'Direct Lesson Access',
-        title: 'Track L1–L5 Orbs & Jump Right In',
-        body: 'Each unit card previews its 5 lesson orbs and live color-graded mastery ring so you know exactly how much of the unit is complete.',
+        title: 'Track Unit Lesson Orbs & Jump Right In',
+        body: 'Each unit card previews every lesson orb in the unit and a live color-graded mastery ring so you know exactly how much of the unit is complete.',
         highlights: [
-          'L1–L5 Progress Orbs: see completed, active, and upcoming lessons inside each unit',
+          'Unit Lesson Orbs: see completed, active, and upcoming lessons inside each unit at a glance',
           '4-Band Mastery Ring: shifts smoothly from Red -> Orange -> Light Green -> Dark Green',
           'Play Unit Quest or Focus Today: enter the Unit Classroom directly or pin the unit onto Today’s Studio',
         ],
         urduBody:
-          'ہر یونٹ کارڈ پر پانچ اسباق کے نشانات اور مہارت کا دائرہ دکھائی دیتا ہے۔ فوراً سبق کھولیں یا Focus Today سے اسے آج کے اسٹوڈیو میں منتخب کریں۔',
+          'ہر یونٹ کارڈ پر تمام اسباق کے نشانات اور مہارت کا دائرہ دکھائی دیتا ہے۔ فوراً سبق کھولیں یا Focus Today سے اسے آج کے اسٹوڈیو میں منتخب کریں۔',
         tryItHint:
           'Click Continue Unit or Focus Today on any unit card to set your study target.',
         targetSelector: '[data-tour="world-active-quest"]',
@@ -551,7 +551,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Switch layouts anytime depending on whether you want a visual quest map or a compact lesson-by-lesson syllabus list.',
         highlights: [
           'Quest World Map: rich visual cards with mastery rings and stage checkpoints',
-          'Structured Index: scan all 100 lesson titles quickly and open any specific lesson in one click',
+          'Structured Index: scan every lesson title across all 4 stages quickly and open any lesson in one click',
           'Browser History Sync: Back/Forward remembers your selected view cleanly',
         ],
         urduBody:
@@ -572,15 +572,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'unit-stage-strip',
         eyebrow: 'Stage Navigation Strip',
-        title: 'Stage Unit Switcher (Unit 1–Unit 5)',
-        body: 'Move smoothly across sibling units inside the same proficiency stage or hop back out to the full 20-unit World Map.',
+        title: 'Stage Unit Switcher',
+        body: 'Move smoothly across sibling units inside the same proficiency stage or hop back out to all open units across 4 stages on the World Map.',
         highlights: [
-          'Jump instantly between all 5 units in this Proficiency Stage',
+          'Jump instantly between all sibling units in this Proficiency Stage',
           'Green ✓ pills mark completed units in the stage',
-          'Tap All Units (20) to return to the full World Map',
+          'Tap All Units to return to the full World Map',
         ],
         urduBody:
-          'اس پٹی سے اسی مرحلے کے تمام پانچ یونٹس کے درمیان فوراً سوئچ کریں یا All Units دبا کر مکمل نقشے پر واپس جائیں۔',
+          'اس پٹی سے اسی مرحلے کے تمام یونٹس کے درمیان فوراً سوئچ کریں یا All Units دبا کر مکمل نقشے پر واپس جائیں۔',
         tryItHint:
           'Click any sibling Unit pill here to inspect its lessons and vocabulary.',
         targetSelector: '[data-tour="unit-stage-strip"]',
@@ -605,16 +605,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'unit-lessons',
-        eyebrow: 'Inside the Unit · L1–L5',
-        title: 'Inside the 5-Node Lesson Arc (L1–L5)',
-        body: 'Follow the connected 5-lesson progression inside this unit, from foundational phrases to classroom roleplays and capstone fluency.',
+        eyebrow: 'Inside the Unit · Connected Arc',
+        title: 'Inside the Connected Unit Lesson Arc',
+        body: 'Follow the connected unit lesson arc from foundational phrases through classroom roleplays and capstone speaking fluency.',
         highlights: [
           'Each lesson orb tracks its 5 inner beats (15s Warm-Up, Concept, 30s Rehearsal, Grammar/Writing & Milestone)',
           'Badges distinguish Standard lessons, Roleplay dialogues, and the final Checkpoint',
           'Step Inside any lesson in any order — nothing is locked',
         ],
         urduBody:
-          'ہر یونٹ میں پانچ اسباق ترتیب سے آپ کو بنیادی جملوں سے رول پلے اور اسپیکنگ چیک پوائنٹ تک لے جاتے ہیں، اور ہر سبق 5 مراحل پر مشتمل ہے۔',
+          'ہر یونٹ کے جڑے ہوئے اسباق ترتیب سے آپ کو بنیادی جملوں سے رول پلے اور اسپیکنگ چیک پوائنٹ تک لے جاتے ہیں، اور ہر سبق 5 مراحل پر مشتمل ہے۔',
         tryItHint:
           'Click Step Inside or Continue on Lesson 1 to enter the 5-step lesson stage.',
         targetSelector: '[data-tour="unit-lessons-list"]',
@@ -628,7 +628,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         highlights: [
           'Synthesize the whole unit in a 2-minute spoken conversation with your AI Coach',
           'Receives a full 6-Skill Fluency Radar score and sentence upgrade cards',
-          'Can be practiced before or after finishing L1–L5',
+          'Can be practiced before or after finishing every lesson in the unit arc',
         ],
         urduBody:
           'اس 2 منٹ کے اسپیکنگ چیک پوائنٹ میں یونٹ کی تمام سیکھی ہوئی مہارتیں اے آئی کوچ کے ساتھ براہِ راست گفتگو میں آزمائیں۔',
@@ -1277,7 +1277,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Continue Your Learning Hub (Next Lesson, Vocab Deck, Skill Gym, Today)',
         body: 'Choose how to build on this lesson right from this four-tile launch strip — move directly to the next lesson or reinforce unit vocabulary and drills.',
         highlights: [
-          'Next Lesson (L2–L5) or Unit Quest Hub: advance smoothly along the unit’s 5-lesson arc',
+          'Next Lesson or Unit Quest Hub: advance smoothly along the connected unit lesson arc',
           'Unit Vocabulary Deck & Unit Skill Gym: drill 3D pronunciation cards or extra 5-question grammar puzzles',
           'Back to Today’s Studio: return to your daily dashboard with this unit still focused',
         ],
@@ -1484,16 +1484,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
     steps: [
       {
         id: 'vocab-unit',
-        eyebrow: '221 Spoken Curriculum Words',
-        title: 'Filter Across All 20 Units Without Losing Your Lesson',
-        body: 'Explore all 221 high-impact spoken words across every stage without changing your active unit on Today’s Studio.',
+        eyebrow: 'Spoken Curriculum Words',
+        title: 'Filter Across All Open Units Without Losing Your Lesson',
+        body: 'Explore high-impact spoken words across all open units across 4 stages without changing your active unit on Today’s Studio.',
         highlights: [
-          'Stage-Grouped Unit Picker: focus on one unit’s vocabulary or browse all 20 units at once',
+          'Stage-Grouped Unit Picker: focus on one unit’s vocabulary or browse all open units across 4 stages at once',
           'Live Search & Status Filters: filter by All, Needs Practice, or Verified pronunciation',
           'Zero Disruption: drilling words here never resets your active lesson progress',
         ],
         urduBody:
-          'یہاں آپ تمام 20 یونٹس کے 221 اہم الفاظ کی مشق کر سکتے ہیں، اور اس سے آپ کا فعال سبق تبدیل نہیں ہوتا۔',
+          'یہاں آپ تمام چاروں مراحل کے یونٹس کے اہم الفاظ کی مشق کر سکتے ہیں، اور اس سے آپ کا فعال سبق تبدیل نہیں ہوتا۔',
         tryItHint:
           'Choose any unit from the dropdown to focus on its exact target vocabulary.',
         targetSelector: '[data-tour="vocab-unit-filter"]',
@@ -1545,9 +1545,9 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'gym-unit',
         eyebrow: 'Independent Practice Lab',
         title: 'Train Any Unit Without Disturbing Your Active Lesson',
-        body: 'Skill Gym is your zero-penalty workout room: pick any of the 20 units here to sharpen grammar patterns or paragraph writing.',
+        body: 'Skill Gym is your zero-penalty workout room: pick any unit across all open units across 4 stages here to sharpen grammar patterns or paragraph writing.',
         highlights: [
-          'All 20 Units Open: choose any unit from Foundation through Advanced to drill right away',
+          'All Open Units Ready: choose any unit from Foundation through Advanced to drill right away',
           'Zero-Penalty Star Streak: build accuracy momentum without risking lesson locks',
           'Safe Sandbox: your Today’s Studio active lesson stays completely untouched',
         ],
@@ -1679,14 +1679,14 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'progress-summary',
         eyebrow: 'Your Speaking Passport',
         title: 'Track Overall Mastery & Printable Reports',
-        body: 'Your Mastery Passport gathers overall path mastery, Fluency XP, and earned milestone badges across all 20 units in one clean overview.',
+        body: 'Your Mastery Passport gathers overall path mastery, Fluency XP, and earned milestone badges across all open units across 4 stages in one clean overview.',
         highlights: [
           'Live Overall Mastery Ring & KPI Strip: tracks total progress, XP, and open units',
           '5 Milestone Badges: unlock deterministic fluency badges as you complete lessons and speaking sessions',
           'Clean A4 Print Report: press Ctrl+P anytime for a crisp teacher/parent progress sheet',
         ],
         urduBody:
-          'یہ آپ کا مہارت پاسپورٹ ہے جہاں تمام 20 یونٹس کی مجموعی پیشرفت اور اعزازات جمع ہوتے ہیں۔ آپ Ctrl+P سے صاف رپورٹ پرنٹ بھی کر سکتے ہیں۔',
+          'یہ آپ کا مہارت پاسپورٹ ہے جہاں تمام چاروں مراحل کے یونٹس کی مجموعی پیشرفت اور اعزازات جمع ہوتے ہیں۔ آپ Ctrl+P سے صاف رپورٹ پرنٹ بھی کر سکتے ہیں۔',
         tryItHint:
           'Review your mastery ring and KPI strip here, or press Ctrl+P for an A4 print preview.',
         targetSelector: '[data-tour="progress-summary"]',
@@ -1712,10 +1712,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'progress-units',
         eyebrow: 'Per-Unit Passport Grid',
-        title: 'Filter All 20 Units & Jump Back to Any Stage',
+        title: 'Filter All Open Units & Jump Back to Any Stage',
         body: 'Inspect every unit’s completion percentage across all four stages and jump straight back into any unit.',
         highlights: [
-          'Stage Filter Pills: view all 20 units or narrow down to Foundation, Developing, Intermediate, or Advanced',
+          'Stage Filter Pills: view all open units across 4 stages or narrow down to Foundation, Developing, Intermediate, or Advanced',
           '1-Click Unit Return: open any unit classroom or pin it onto Today’s Studio with Focus Today',
         ],
         urduBody:
@@ -1737,14 +1737,14 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'placement-hero',
         eyebrow: 'Stress-Free Starting Recommendation',
         title: '3 Short Voice Prompts (+30 Fluency XP)',
-        body: 'Answer three relaxed everyday questions aloud so SpeakUp can recommend your ideal starting stage — while keeping all 20 units open.',
+        body: 'Answer three relaxed everyday questions aloud so SpeakUp can recommend your ideal starting stage — while keeping all open units across 4 stages unlocked.',
         highlights: [
           '3 Graduated Prompts: takes about 3 minutes and awards +30 bonus Fluency XP',
           'Personalized Stage Recommendation: highlights Foundation, Developing, or Intermediate as your active start',
-          '100% Open Access: all 20 units remain unlocked regardless of your recommendation',
+          '100% Open Access: all open units across 4 stages remain unlocked regardless of your recommendation',
         ],
         urduBody:
-          'تین مختصر سوالات کے جواب آواز میں دیں تاکہ SpeakUp آپ کے لیے بہترین آغاز تجویز کرے اور آپ کو +30 XP ملے۔ تمام 20 یونٹس ہر حال میں کھلے رہیں گے۔',
+          'تین مختصر سوالات کے جواب آواز میں دیں تاکہ SpeakUp آپ کے لیے بہترین آغاز تجویز کرے اور آپ کو +30 XP ملے۔ تمام یونٹس ہر حال میں کھلے رہیں گے۔',
         tryItHint:
           'Tap Listen to Prompt to hear the question clearly before you record.',
         targetSelector: '[data-tour="placement-hero"]',
@@ -1774,7 +1774,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'No headset available right now, or prefer starting right at Unit 1? Skip smoothly with zero penalty.',
         highlights: [
           'Skip Check & Start at Unit 1 returns you immediately to Today’s Studio',
-          'All 20 units and every guided walkthrough remain 100% available',
+          'All open units across 4 stages and every guided walkthrough remain 100% available',
         ],
         urduBody:
           'اگر آج ہیڈسیٹ دستیاب نہ ہو یا آپ سیدھا یونٹ 1 سے شروع کرنا چاہیں تو یہاں سے یہ چیک اسکیپ کر سکتے ہیں۔',

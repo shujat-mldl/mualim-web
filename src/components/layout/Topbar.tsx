@@ -74,7 +74,7 @@ interface TopbarProps {
 
 function getCurrentRouteLabel(pathname: string): string {
   if (pathname === '/dashboard') return "Today's Studio";
-  if (pathname.startsWith('/learning-path')) return '20-Unit Learning Path';
+  if (pathname.startsWith('/learning-path')) return 'Quest Learning Path';
   if (pathname.startsWith('/units/')) return 'Unit Classroom';
   if (pathname.startsWith('/lessons/')) return '5-Step Lesson';
   if (pathname.startsWith('/speaking-studio')) return 'AI Speaking Studio';

@@ -499,7 +499,7 @@
         "writingPlaceholder": "Example: My friend was nervous about the debate, so I said ...",
         "writingSample": "Before our Islamabad oral presentation, my classmate felt anxious about forgetting her key points. Using empathetic language, I paused to validate her worry calmly: \"It makes complete sense to feel nervous before speaking to a large hall.\" Next, I softened my advice with a polite modal and suggested taking a short breather, reviewing three bullet cues, and sleeping early. By morning, she felt calm, reassured, and ready to present.",
         "rubricKeywords": [
-          "empath",
+          "empathy",
           "validate",
           "suggest",
           "calm",
@@ -717,7 +717,7 @@
         "rubricKeywords": [
           "acknowledge",
           "respect",
-          "rebutt",
+          "rebuttal",
           "balance",
           "debate",
           "tablet"
@@ -1147,9 +1147,9 @@
         "writingPlaceholder": "Example: I opened the debate by saying that student counseling should be mandatory. My opponent argued that the budget was too tight, but I responded that a small investment can yield large benefits. I closed by inviting everyone to support the program together.",
         "writingSample": "I opened the debate by saying that student counseling should be mandatory in all schools. My opponent argued that the budget was too tight, but I responded that a small investment can yield large benefits. I closed by inviting everyone to support the program together, emphasizing that we all share the responsibility of creating a supportive environment.",
         "rubricKeywords": [
-          "perspect",
-          "counterarg",
-          "empathet",
+          "perspective",
+          "counterargument",
+          "empathetic",
           "argue",
           "debate",
           "support"

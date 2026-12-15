@@ -1,12 +1,15 @@
 import { z } from 'zod';
 import {
   grammarQuestionCategorySchema,
+  lessonConnectedSpeechItemSchema,
   lessonContentSchema,
+  lessonConversationalRepairSchema,
   lessonDialogueTurnSchema,
   lessonKeyRuleSchema,
   lessonL1TrapSchema,
   lessonPronunciationItemSchema,
   lessonScenarioSchema,
+  lessonSpiralReviewSchema,
   lessonSpotTheSlipSchema,
   vocabItemSchema,
 } from '../src/lib/curriculum/schemas.ts';
@@ -66,7 +69,7 @@ export const richLessonContentSchema = z
     conceptTitle: z.string().trim().min(4),
     conceptLead: z.string().trim().min(10),
     urduConcept: z.string().trim().min(5),
-    keyRules: z.array(lessonKeyRuleSchema).min(2).max(3),
+    keyRules: z.array(lessonKeyRuleSchema).min(2).max(4),
     badExample: z.string().trim().min(4),
     goodExample: z.string().trim().min(4),
     examples: z
@@ -77,20 +80,27 @@ export const richLessonContentSchema = z
         })
       )
       .min(2)
-      .max(4),
-    l1Traps: z.array(lessonL1TrapSchema).length(2),
-    modelDialogue: z.array(richDialogueTurnSchema).min(4).max(6),
-    pronunciationFocus: z.array(lessonPronunciationItemSchema).min(2).max(3),
-    shadowLines: z.array(z.string().trim().min(8)).length(2),
+      .max(5),
+    l1Traps: z.array(lessonL1TrapSchema).min(2).max(3),
+    modelDialogue: z.array(richDialogueTurnSchema).min(4).max(8),
+    pronunciationFocus: z.array(lessonPronunciationItemSchema).min(2).max(4),
+    shadowLines: z.array(z.string().trim().min(8)).min(2).max(4),
     speakPrompt: z.string().trim().min(10),
     speakStarter: z.string().trim().min(8),
-    speakingFrame: z.array(z.string().trim().min(8)).length(3),
-    grammarQs: z.array(richGrammarQuestionSchema).length(5),
+    speakingFrame: z.array(z.string().trim().min(8)).min(3).max(4),
+    grammarQs: z.array(richGrammarQuestionSchema).min(5).max(6),
     writingPrompt: z.string().trim().min(10),
     writingPlaceholder: z.string().trim().min(8),
     writingSample: z.string().trim().min(30),
     rubricKeywords: z.array(z.string().trim().min(2)).min(4).max(10),
-    writingChecklist: z.array(z.string().trim().min(8)).length(3),
+    writingChecklist: z.array(z.string().trim().min(8)).min(3).max(4),
+    spiralReview: lessonSpiralReviewSchema.optional(),
+    connectedSpeech: z
+      .array(lessonConnectedSpeechItemSchema)
+      .min(1)
+      .max(3)
+      .optional(),
+    conversationalRepair: lessonConversationalRepairSchema.optional(),
   })
   .superRefine((content, ctx) => {
     const baseCheck = lessonContentSchema.safeParse(content);
@@ -138,7 +148,7 @@ export type RichLessonContent = z.infer<typeof richLessonContentSchema>;
 export const curriculumLessonFileSchema = z.object({
   id: z.string().trim().min(1),
   unitId: z.string().trim().min(1),
-  orderIndex: z.number().int().min(1).max(5),
+  orderIndex: z.number().int().min(1).max(7),
   title: z.string().trim().min(1),
   lessonType: z.enum(['standard', 'roleplay', 'checkpoint']),
   totalMin: z.number().int().min(8).max(30),
@@ -152,7 +162,7 @@ export type CurriculumLessonFileEntry = z.infer<
 
 export const curriculumUnitFileSchema = z.object({
   id: z.string().trim().min(1),
-  orderIndex: z.number().int().min(1).max(20),
+  orderIndex: z.number().int().min(1).max(24),
   stage: z.enum(['foundation', 'developing', 'intermediate', 'advanced']),
   title: z.string().trim().min(1),
   focusSkills: z.string().trim().min(1),
@@ -162,7 +172,7 @@ export const curriculumUnitFileSchema = z.object({
   objectives: z.array(z.string().trim().min(1)).min(1),
   vocab: z.array(vocabItemSchema),
   requiresCheckpoint: z.boolean(),
-  lessons: z.array(curriculumLessonFileSchema),
+  lessons: z.array(curriculumLessonFileSchema).min(5).max(7),
 });
 
 export type CurriculumUnitFile = z.infer<typeof curriculumUnitFileSchema>;

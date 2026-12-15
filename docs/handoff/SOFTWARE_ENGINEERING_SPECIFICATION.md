@@ -401,7 +401,12 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 
 - **Groq Resilience (`src/lib/groq/client.ts`):** Strictly server-only (`typeof window !== 'undefined'` guard). Uses `AbortController` timeouts (`12s` Whisper, `15s` LLM) with automatic 1-retry on HTTP 429/5xx or timeout, plus `withGroqLlmFailover` (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`). All logged errors redact `gsk_*` and `Bearer *` tokens.
 - **Distributed Rate Limiting (`src/lib/rate-limit.ts`):** Uses Upstash Redis REST `/pipeline` (`INCR` + `PTTL`, then `PEXPIRE` on first hit) with a 2-second abort timeout. If Upstash env vars are absent or unreachable, automatically fails over to a bounded in-memory sliding-window `Map` (pruned above 5,000 keys).
-- **Curriculum Pipeline (`curriculum/` + `scripts/`):** Canonical curriculum lives in `curriculum/units/u1.json`–`u20.json`, validated by `curriculum/schema.ts`, compiled to `supabase/seed.sql`, and idempotently pushed to live Supabase via `npm run db:seed` (`scripts/push-seed-supabase.ts`).
+- **Curriculum Pipeline v2 (`curriculum/` + `scripts/` + `src/lib/curriculum/`):**
+  - Canonical curriculum lives in `curriculum/units/u1.json`–`uN.json` (20 authored units / 100 rich lessons today; schema supports flexible `5–7` lessons per unit and up to `24` units via `curriculum/schema.ts`, `curriculum/blueprint.ts`, and `curriculum/load-units.ts`).
+  - `LessonContent` (`src/types/domain.ts`, `src/lib/curriculum/schemas.ts`, `curriculum/schema.ts`) supports the 6-category grammar taxonomy (`error_spot`, `connector`, `tense`, `structure`, `collocation`, `register`) and three backwards-compatible optional SLA extensions (`spiralReview`, `connectedSpeech`, `conversationalRepair`).
+  - `scripts/compile-seed.ts` (`npm run curriculum:compile`, accepting `--strict-all` and `--strict-20`) deterministically generates both `supabase/seed.sql` and the canonical runtime fallback module `src/lib/curriculum/generated-units.ts` re-exported by `src/lib/curriculum/fallback-data.ts`, guaranteeing 100% parity between DB seeds and local/fallback builds. `npm run curriculum:validate` audits JSON schemas, forbidden terms, `supabase/seed.sql`, and `generated-units.ts` unit/lesson counts.
+  - `src/lib/speaking/helpers.ts` (`buildInflectionVariants` + `matchSpokenVocabularyWord`) performs derivational morphology matching (`-tion`/`-ation`/`-ition`, `-able`/`-ible`/`-ability`, `-al`/`-ial`, `-ive`/`-ative`, `-ment`, `-ly`, `-y`/`-ies`/`-ied`/`-ize`/`-izing`) so clean English headword `rubricKeywords` match inflected and derived forms across spoken rehearsal and writing mastery checks.
+  - Seed pushes to live Supabase run idempotently via `npm run db:seed` (`scripts/push-seed-supabase.ts`).
 
 ---
 

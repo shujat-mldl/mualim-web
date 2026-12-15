@@ -78,7 +78,7 @@ function getServerPreviewQuerySnapshot(): boolean {
 }
 
 const WELCOME_URDU_SUMMARY =
-  'SpeakUp میں خوش آمدید! پہلے 15 سیکنڈ کے وارم اپ سے آغاز کریں، پھر کوچ یا ہم جماعت کے ساتھ گفتگو کریں — تمام 20 یونٹس پہلے ہی دن سے کھلے ہیں۔';
+  'SpeakUp میں خوش آمدید! پہلے 15 سیکنڈ کے وارم اپ سے آغاز کریں، پھر کوچ یا ہم جماعت کے ساتھ گفتگو کریں — تمام یونٹس پہلے ہی دن سے کھلے ہیں۔';
 
 export function FirstStepsQuestCard({
   student,
@@ -134,7 +134,7 @@ export function FirstStepsQuestCard({
     return null;
   }
 
-  const welcomeAudioText = `Welcome to SpeakUp, ${student.firstName}! Here are your first three wins. First, jump into Lesson 1 for a friendly 15-second spoken warm-up to earn 10 Fluency XP. Second, chat one-on-one with your AI Coach or practice side-by-side with a classmate in Partner mode. Third, explore all 20 unlocked units anytime or take the optional 3-minute voice check for 30 bonus XP.`;
+  const welcomeAudioText = `Welcome to SpeakUp, ${student.firstName}! Here are your first three wins. First, jump into Lesson 1 for a friendly 15-second spoken warm-up to earn 10 Fluency XP. Second, chat one-on-one with your AI Coach or practice side-by-side with a classmate in Partner mode. Third, explore all open units anytime or take the optional 3-minute voice check for 30 bonus XP.`;
 
   const isAudioLoading =
     ttsSnapshot.phase === 'loading' &&
@@ -162,7 +162,7 @@ export function FirstStepsQuestCard({
   const thirdWinHref = showPlacementInvite ? '/placement' : '/learning-path';
   const thirdWinCta = showPlacementInvite
     ? 'Take 3-Min Voice Check (+30 XP)'
-    : 'Explore All 20 Units';
+    : 'Explore All Open Units';
 
   return (
     <section
@@ -284,7 +284,7 @@ export function FirstStepsQuestCard({
               <Compass size={17} />
             </span>
             <span className="first-steps-win-title">
-              3. All 20 Units Are Unlocked
+              3. Every Unit &amp; Stage Is Unlocked
             </span>
           </div>
           <p className="first-steps-win-copy">

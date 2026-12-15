@@ -93,6 +93,7 @@ export function QuickWarmUp({
   const [slipExpanded, setSlipExpanded] = useState(false);
   const [slipRevealedEver, setSlipRevealedEver] = useState(warmupDone);
   const [showWhyMatters, setShowWhyMatters] = useState(false);
+  const [showSpiralHint, setShowSpiralHint] = useState(false);
   const [lastAttempt, setLastAttempt] = useState<WarmUpAttempt | null>(null);
   const [hasAttempted, setHasAttempted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -544,6 +545,88 @@ export function QuickWarmUp({
               </div>
             ) : null}
           </div>
+
+          {/* Optional Spiral Recall Booster Card (additive — never blocks Step 1 pass) */}
+          {lc.spiralReview ? (
+            <div
+              style={{
+                padding: '14px 16px',
+                borderRadius: '14px',
+                background: 'linear-gradient(180deg, #F0FDF4 0%, #ECFDF5 100%)',
+                border: '1.5px solid #A7F3D0',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                  <Sparkles
+                    size={15}
+                    style={{ color: 'var(--emerald-700)' }}
+                    aria-hidden="true"
+                  />
+                  <strong
+                    style={{ fontSize: '14.5px', color: 'var(--emerald-700)' }}
+                  >
+                    Quick Recall from Earlier Unit
+                  </strong>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  aria-expanded={showSpiralHint}
+                  onClick={() => setShowSpiralHint((prev) => !prev)}
+                >
+                  {showSpiralHint ? (
+                    <>
+                      <EyeOff size={13} aria-hidden="true" />
+                      <span>Hide Hint</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye size={13} aria-hidden="true" />
+                      <span>Show Hint</span>
+                    </>
+                  )}
+                </button>
+              </div>
+              <p
+                style={{
+                  fontSize: '15px',
+                  color: '#0F172A',
+                  lineHeight: 1.55,
+                  margin: 0,
+                }}
+              >
+                {lc.spiralReview.prompt}
+              </p>
+              {showSpiralHint ? (
+                <div
+                  role="status"
+                  style={{
+                    padding: '9px 12px',
+                    borderRadius: '10px',
+                    background: '#FFFFFF',
+                    border: '1px solid #A7F3D0',
+                    color: '#065F46',
+                    fontSize: '14.5px',
+                    lineHeight: 1.5,
+                  }}
+                >
+                  <strong>Recall hint:</strong> {lc.spiralReview.answerHint}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
 
           {/* Tap-to-Flip Spot the Slip Challenge Card */}
           {lc.spotTheSlip ? (

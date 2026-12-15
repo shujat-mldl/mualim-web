@@ -105,8 +105,8 @@ function buildPracticeSubBeat(
         title: `First Word Practiced! ${props.practicedCount} of ${props.totalCount} words active`,
         body:
           props.viewMode === 'deck'
-            ? 'Great start! Try Grid View to scan all words at once or filter any of the 20 units above — practicing here never changes your active lesson.'
-            : 'Great start! Switch back to Flashcard Deck anytime for focused 3-beat pronunciation drills, or filter any of the 20 units without affecting your active lesson.',
+            ? 'Great start! Try Grid View to scan all words at once or filter any unit across all 4 stages above — practicing here never changes your active lesson.'
+            : 'Great start! Switch back to Flashcard Deck anytime for focused 3-beat pronunciation drills, or filter any unit across all 4 stages without affecting your active lesson.',
         urduBody:
           'بہت خوب! آپ Grid View میں تمام الفاظ ایک ساتھ دیکھ سکتے ہیں یا کسی بھی یونٹ کی مشق کر سکتے ہیں، اس سے آپ کا فعال سبق متاثر نہیں ہوگا۔',
         isMastered: true,

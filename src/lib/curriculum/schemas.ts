@@ -13,6 +13,8 @@ export const grammarQuestionCategorySchema = z.enum([
   'connector',
   'tense',
   'structure',
+  'collocation',
+  'register',
 ]);
 
 export const lessonScenarioSchema = z.object({
@@ -53,6 +55,25 @@ export const lessonPronunciationItemSchema = z.object({
   stressGuide: z.string().trim().min(1),
   ipa: z.string().trim().min(1),
   tip: z.string().trim().min(1),
+});
+
+export const lessonSpiralReviewSchema = z.object({
+  fromUnitId: z.string().trim().min(1),
+  prompt: z.string().trim().min(1),
+  answerHint: z.string().trim().min(1),
+});
+
+export const lessonConnectedSpeechItemSchema = z.object({
+  phrase: z.string().trim().min(1),
+  linkingGuide: z.string().trim().min(1),
+  ipa: z.string().trim().min(1).optional(),
+  tip: z.string().trim().min(1),
+});
+
+export const lessonConversationalRepairSchema = z.object({
+  situation: z.string().trim().min(1),
+  phrases: z.array(z.string().trim().min(1)).min(2).max(4),
+  urduTip: z.string().trim().min(1).optional(),
 });
 
 export const lessonGrammarQuestionSchema = z.object({
@@ -100,4 +121,7 @@ export const lessonContentSchema = z.object({
   shadowLines: z.array(z.string().trim().min(1)).min(1).optional(),
   speakingFrame: z.array(z.string().trim().min(1)).min(1).optional(),
   writingChecklist: z.array(z.string().trim().min(1)).min(1).optional(),
+  spiralReview: lessonSpiralReviewSchema.optional(),
+  connectedSpeech: z.array(lessonConnectedSpeechItemSchema).min(1).max(3).optional(),
+  conversationalRepair: lessonConversationalRepairSchema.optional(),
 }) satisfies z.ZodType<LessonContent>;

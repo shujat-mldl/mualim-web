@@ -48,12 +48,23 @@ import {
   saveWritingDraftAction,
   submitExtraGrammarAction,
 } from '@/lib/progress/actions';
+import { matchSpokenVocabularyWord } from '@/lib/speaking/helpers';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   CurriculumUnit,
   ExtraWritingRecord,
+  GrammarQuestionCategory,
   ProficiencyStage,
 } from '@/types/domain';
+
+const GRAMMAR_CATEGORY_LABELS: Record<GrammarQuestionCategory, string> = {
+  error_spot: 'Spot the Error',
+  connector: 'Connector',
+  tense: 'Verb Tense',
+  structure: 'Sentence Structure',
+  collocation: 'Natural Collocation',
+  register: 'Polite & Formal Tone',
+};
 
 const CANONICAL_STAGES: ProficiencyStage[] = [
   'Foundation',
@@ -85,15 +96,9 @@ interface ExtraFeedback {
   revisionSteps?: string[];
 }
 
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 function draftIncludesKeyword(draft: string, keyword: string): boolean {
-  const cleaned = keyword.trim().toLowerCase();
-  if (!cleaned || !draft.trim()) return false;
-  const pattern = new RegExp(`\\b${escapeRegExp(cleaned)}`, 'i');
-  return pattern.test(draft);
+  if (!keyword.trim() || !draft.trim()) return false;
+  return matchSpokenVocabularyWord(keyword, draft).matched;
 }
 
 export function WritingGrammarLabClient({
@@ -250,6 +255,7 @@ export function WritingGrammarLabClient({
     opts: string[];
     ans: string;
     explanation?: string;
+    category?: GrammarQuestionCategory;
   }> = activeAiGrammar ?? extra.grammarQs;
 
   const activeAiWriting = aiWritingByUnit[uid] ?? null;
@@ -734,6 +740,7 @@ export function WritingGrammarLabClient({
       opts: string[];
       ans: string;
       explanation?: string;
+      category?: GrammarQuestionCategory;
     },
     index: number
   ) {
@@ -755,12 +762,22 @@ export function WritingGrammarLabClient({
     return (
       <article key={question.id} className="gym-question-card">
         <div className="gym-question-head">
-          <span
-            className="badge badge-teal mono"
-            style={{ fontSize: '14px', fontWeight: 800, padding: '5px 13px' }}
-          >
-            Challenge {index + 1} of {activeGrammarQuestions.length}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span
+              className="badge badge-teal mono"
+              style={{ fontSize: '14px', fontWeight: 800, padding: '5px 13px' }}
+            >
+              Challenge {index + 1} of {activeGrammarQuestions.length}
+            </span>
+            {question.category ? (
+              <span
+                className="badge badge-neutral"
+                style={{ fontSize: '13px', fontWeight: 700, padding: '5px 11px' }}
+              >
+                {GRAMMAR_CATEGORY_LABELS[question.category]}
+              </span>
+            ) : null}
+          </div>
           {isGrammarChecked ? (
             <span
               className={`badge ${

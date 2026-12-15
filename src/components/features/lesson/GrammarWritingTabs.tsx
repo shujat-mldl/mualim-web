@@ -52,6 +52,8 @@ const GRAMMAR_CATEGORY_LABELS: Record<GrammarQuestionCategory, string> = {
   connector: 'Connector',
   tense: 'Verb Tense',
   structure: 'Sentence Structure',
+  collocation: 'Natural Collocation',
+  register: 'Polite & Formal Tone',
 };
 
 interface WritingFeedbackData {

@@ -13,9 +13,17 @@ import {
 import { FALLBACK_CURRICULUM_UNITS } from '../src/lib/curriculum/fallback-data.ts';
 import { lessonContentSchema } from '../src/lib/curriculum/schemas.ts';
 
-describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled Seed', () => {
-  it('has all 20 unit JSON files (u1.json..u20.json) with exactly 5 lessons each (100 lessons total)', () => {
-    assert.equal(CURRICULUM_BLUEPRINT.length, 20);
+describe('Milestone 6B/9B — Canonical Rich Curriculum Pipeline & Compiled Seed', () => {
+  const blueprintLessonCount = CURRICULUM_BLUEPRINT.reduce(
+    (sum, unit) => sum + unit.lessons.length,
+    0
+  );
+
+  it('has all blueprint unit JSON files with 5-7 valid rich lessons each matching the blueprint', () => {
+    assert.ok(
+      CURRICULUM_BLUEPRINT.length >= 20 && CURRICULUM_BLUEPRINT.length <= 24,
+      `Expected 20-24 blueprint units (found ${CURRICULUM_BLUEPRINT.length})`
+    );
 
     const seenLessonIds = new Set<string>();
     let totalLessons = 0;
@@ -50,8 +58,12 @@ describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled See
       assert.equal(parsedUnit.data.id, blueprintUnit.id);
       assert.equal(
         parsedUnit.data.lessons.length,
-        5,
-        `${blueprintUnit.id}.json must contain exactly 5 lessons`
+        blueprintUnit.lessons.length,
+        `${blueprintUnit.id}.json must contain ${blueprintUnit.lessons.length} blueprint lessons`
+      );
+      assert.ok(
+        parsedUnit.data.lessons.length >= 5 && parsedUnit.data.lessons.length <= 7,
+        `${blueprintUnit.id}.json must contain 5-7 lessons (found ${parsedUnit.data.lessons.length})`
       );
 
       for (const lesson of parsedUnit.data.lessons) {
@@ -79,7 +91,7 @@ describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled See
           `Lesson ${lesson.id} must pass richLessonContentSchema`
         );
 
-        // 3. Explicit Milestone 6A rich field checks
+        // 3. Explicit v2 rich field checks
         const c = lesson.content;
         assert.ok(c.scenario.setting && c.scenario.role && c.scenario.goal);
         assert.ok(
@@ -89,17 +101,16 @@ describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled See
             c.spotTheSlip.why
         );
         assert.ok(
-          c.keyRules.length >= 2 && c.keyRules.length <= 3,
-          `${lesson.id} must have 2-3 keyRules`
-        );
-        assert.equal(
-          c.l1Traps.length,
-          2,
-          `${lesson.id} must have 2 l1Traps`
+          c.keyRules.length >= 2 && c.keyRules.length <= 4,
+          `${lesson.id} must have 2-4 keyRules`
         );
         assert.ok(
-          c.modelDialogue.length >= 4 && c.modelDialogue.length <= 6,
-          `${lesson.id} must have 4-6 modelDialogue turns`
+          c.l1Traps.length >= 2 && c.l1Traps.length <= 3,
+          `${lesson.id} must have 2-3 l1Traps`
+        );
+        assert.ok(
+          c.modelDialogue.length >= 4 && c.modelDialogue.length <= 8,
+          `${lesson.id} must have 4-8 modelDialogue turns`
         );
         for (const turn of c.modelDialogue) {
           assert.ok(
@@ -108,23 +119,20 @@ describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled See
           );
         }
         assert.ok(
-          c.pronunciationFocus.length >= 2 && c.pronunciationFocus.length <= 3,
-          `${lesson.id} must have 2-3 pronunciationFocus items`
+          c.pronunciationFocus.length >= 2 && c.pronunciationFocus.length <= 4,
+          `${lesson.id} must have 2-4 pronunciationFocus items`
         );
-        assert.equal(
-          c.shadowLines.length,
-          2,
-          `${lesson.id} must have 2 shadowLines`
+        assert.ok(
+          c.shadowLines.length >= 2 && c.shadowLines.length <= 4,
+          `${lesson.id} must have 2-4 shadowLines`
         );
-        assert.equal(
-          c.speakingFrame.length,
-          3,
-          `${lesson.id} must have 3 speakingFrame steps`
+        assert.ok(
+          c.speakingFrame.length >= 3 && c.speakingFrame.length <= 4,
+          `${lesson.id} must have 3-4 speakingFrame steps`
         );
-        assert.equal(
-          c.grammarQs.length,
-          5,
-          `${lesson.id} must have 5 grammarQs`
+        assert.ok(
+          c.grammarQs.length >= 5 && c.grammarQs.length <= 6,
+          `${lesson.id} must have 5-6 grammarQs`
         );
         for (const q of c.grammarQs) {
           assert.ok(
@@ -136,10 +144,9 @@ describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled See
             `${lesson.id} grammar question ${q.id} must have an explanation`
           );
         }
-        assert.equal(
-          c.writingChecklist.length,
-          3,
-          `${lesson.id} must have 3 writingChecklist items`
+        assert.ok(
+          c.writingChecklist.length >= 3 && c.writingChecklist.length <= 4,
+          `${lesson.id} must have 3-4 writingChecklist items`
         );
         assert.deepEqual(
           findForbiddenTerms(c),
@@ -149,7 +156,11 @@ describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled See
       }
     }
 
-    assert.equal(totalLessons, 100, 'Expected exactly 100 rich lessons total');
+    assert.equal(
+      totalLessons,
+      blueprintLessonCount,
+      `Expected exactly ${blueprintLessonCount} rich lessons matching blueprint`
+    );
   });
 
   it('preserves the verified flagship u1-l1 lesson verbatim in curriculum/units/u1.json', () => {
@@ -211,8 +222,8 @@ describe('Milestone 6B/9B — 100-Lesson Rich Curriculum Pipeline & Compiled See
     );
     assert.equal(
       jsonbMatches.length,
-      100,
-      'Expected 100 parseable lesson content_json literals in supabase/seed.sql'
+      blueprintLessonCount,
+      `Expected ${blueprintLessonCount} parseable lesson content_json literals in supabase/seed.sql`
     );
 
     for (const match of jsonbMatches) {

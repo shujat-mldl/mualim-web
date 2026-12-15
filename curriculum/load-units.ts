@@ -12,6 +12,7 @@ import { lessonContentSchema } from '../src/lib/curriculum/schemas.ts';
 export interface LoadAuthoredCurriculumOptions {
   unitsDir: string;
   strict20?: boolean;
+  strictAll?: boolean;
 }
 
 export interface LoadedCurriculumResult {
@@ -36,7 +37,9 @@ export interface LoadedCurriculumResult {
 export function loadAndValidateAuthoredUnits({
   unitsDir,
   strict20 = false,
+  strictAll = false,
 }: LoadAuthoredCurriculumOptions): LoadedCurriculumResult {
+  const enforceStrictAll = strict20 || strictAll;
   const errors: string[] = [];
   const loadedUnits: CurriculumUnitFile[] = [];
   const missingUnitIds: string[] = [];
@@ -53,7 +56,7 @@ export function loadAndValidateAuthoredUnits({
     const filePath = resolve(unitsDir, `${blueprintUnit.id}.json`);
     if (!existsSync(filePath)) {
       missingUnitIds.push(blueprintUnit.id);
-      if (strict20) {
+      if (enforceStrictAll) {
         errors.push(
           `Missing unit file: curriculum/units/${blueprintUnit.id}.json`
         );
@@ -201,15 +204,15 @@ export function loadAndValidateAuthoredUnits({
     errors.push('No authored unit JSON files found in curriculum/units/.');
   }
 
-  if (strict20) {
+  if (enforceStrictAll) {
     if (loadedUnits.length !== CURRICULUM_BLUEPRINT.length) {
       errors.push(
-        `Strict 20-unit check failed: expected ${CURRICULUM_BLUEPRINT.length} valid units, found ${loadedUnits.length}`
+        `Strict curriculum check failed: expected ${CURRICULUM_BLUEPRINT.length} valid units, found ${loadedUnits.length}`
       );
     }
     if (seenLessonIds.size !== blueprintLessonCount) {
       errors.push(
-        `Strict 20-unit check failed: expected ${blueprintLessonCount} unique lessons, found ${seenLessonIds.size}`
+        `Strict curriculum check failed: expected ${blueprintLessonCount} unique lessons, found ${seenLessonIds.size}`
       );
     }
   }

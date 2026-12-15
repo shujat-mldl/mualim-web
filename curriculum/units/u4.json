@@ -284,9 +284,9 @@
         "writingPlaceholder": "Example: Last weekend I visited the Lahore Fort ...",
         "writingSample": "Last weekend our class visited Lahore Fort and admired Pakistan’s rich cultural heritage up close. The main courtyard looked truly magnificent, and the Mughal architectural arches glowed warmly in the afternoon sun. I studied a carved marble inscription that told a vivid story of past artisans and royal builders. Every architectural detail helped me feel deeply proud of our shared history.",
         "rubricKeywords": [
-          "heritag",
-          "architectur",
-          "magnific",
+          "heritage",
+          "architecture",
+          "magnificent",
           "past",
           "detail",
           "story"
@@ -500,11 +500,11 @@
         "writingPlaceholder": "Example: Last summer I visited the historic Lahore Fort. The magnificent courtyard was bustling with tourists, and a guide showed us a preserved inscription on the gate...",
         "writingSample": "Last summer I visited the historic Lahore Fort. The magnificent courtyard was bustling with tourists, and a guide showed us a preserved inscription on the gate that narrated the fort’s Mughal origins. I admired the architectural arches and felt proud of our heritage as we walked through the ancient walls.",
         "rubricKeywords": [
-          "heritag",
-          "architectur",
-          "preserv",
+          "heritage",
+          "architecture",
+          "preserve",
           "courtyard",
-          "magnific",
+          "magnificent",
           "detail"
         ],
         "writingChecklist": [
@@ -716,12 +716,12 @@
         "writingPlaceholder": "Example: I visited the old library where the marble columns were built in the 1800s and the original books were preserved carefully...",
         "writingSample": "Last summer I visited Rohtas Fort near Rawalpindi to describe its vivid architectural details in past tense and passive voice. The massive stone gate was built in the sixteenth century, and intricate inscriptions were carved by skilled artisans. Today, this proud heritage monument is carefully preserved so visiting students can admire how strong limestone walls were constructed without modern machinery.",
         "rubricKeywords": [
+          "built",
+          "constructed",
+          "preserved",
+          "heritage",
           "past",
-          "passiv",
-          "detail",
-          "heritag",
-          "describe",
-          "vivid"
+          "detail"
         ],
         "writingChecklist": [
           "Include at least two passive-voice sentences (was/were + past participle).",
@@ -932,12 +932,12 @@
         "writingPlaceholder": "Example: Last weekend I visited the Lahore Fort ...",
         "writingSample": "Last weekend I visited the Lahore Fort with my class. We entered the courtyard, and on my right I saw a magnificent marble inscription that highlighted the fort’s heritage. The architectural details were preserved beautifully, and above the archway a small garden once held fragrant jasmine. I felt proud to walk through such a historic space.",
         "rubricKeywords": [
-          "heritag",
+          "heritage",
           "courtyard",
-          "inscript",
-          "architectur",
-          "preserv",
-          "magnific"
+          "inscription",
+          "architecture",
+          "preserve",
+          "magnificent"
         ],
         "writingChecklist": [
           "Begin with a clear time and place (when and where you visited).",
@@ -1148,11 +1148,11 @@
         "writingPlaceholder": "Example: Last weekend I visited the historic Lahore Fort, ...",
         "writingSample": "Last weekend I visited the historic Lahore Fort and was amazed by its magnificent courtyard. The preserved architectural arches framed the ancient inscription on the gate, reminding me of our rich heritage. Walking through the stone pathways, I felt a deep pride in the stories that have survived for centuries.",
         "rubricKeywords": [
-          "heritag",
-          "architectur",
-          "preserv",
+          "heritage",
+          "architecture",
+          "preserve",
           "courtyard",
-          "magnific",
+          "magnificent",
           "story"
         ],
         "writingChecklist": [

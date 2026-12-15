@@ -8,6 +8,7 @@ import {
 } from '../curriculum/blueprint.ts';
 import { loadAndValidateAuthoredUnits } from '../curriculum/load-units.ts';
 import { findForbiddenTerms } from '../curriculum/schema.ts';
+import { findMatchedTargetKeywords } from '../src/lib/curriculum/mastery-rules.ts';
 import { deriveUnitStatuses } from '../src/lib/curriculum/progress-logic.ts';
 import type {
   CurriculumUnit,
@@ -145,11 +146,18 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       Advanced: 5,
     });
 
-    // Exactly 100 unique lessons with uX-l1..uX-l5 IDs
-    assert.equal(ALL_BLUEPRINT_LESSONS.length, 100);
+    // Every unit has 5-7 unique lessons matching blueprint IDs uX-l1..uX-lN
+    const blueprintLessonCount = CURRICULUM_BLUEPRINT.reduce(
+      (sum, unit) => sum + unit.lessons.length,
+      0
+    );
+    assert.equal(ALL_BLUEPRINT_LESSONS.length, blueprintLessonCount);
     const lessonIds = new Set<string>();
     for (const unit of CURRICULUM_BLUEPRINT) {
-      assert.equal(unit.lessons.length, 5);
+      assert.ok(
+        unit.lessons.length >= 5 && unit.lessons.length <= 7,
+        `${unit.id} must define 5-7 lessons (found ${unit.lessons.length})`
+      );
       unit.lessons.forEach((lesson, idx) => {
         const expectedLessonId = `${unit.id}-l${idx + 1}`;
         assert.equal(lesson.id, expectedLessonId);
@@ -163,7 +171,7 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
         lessonIds.add(lesson.id);
       });
     }
-    assert.equal(lessonIds.size, 100);
+    assert.equal(lessonIds.size, blueprintLessonCount);
   });
 
   it('gives every unit (u1..u20) 10-12 rich vocab items and the 5-lesson arc on u9..u20', () => {
@@ -298,11 +306,15 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       strict20: true,
     });
 
-    assert.equal(full.units.length, 20);
-    assert.equal(full.totalLessons, 100);
+    const blueprintLessonCount = CURRICULUM_BLUEPRINT.reduce(
+      (sum, unit) => sum + unit.lessons.length,
+      0
+    );
+    assert.equal(full.units.length, CURRICULUM_BLUEPRINT.length);
+    assert.equal(full.totalLessons, blueprintLessonCount);
     assert.equal(full.missingUnitIds.length, 0);
-    assert.equal(full.blueprintUnitCount, 20);
-    assert.equal(full.blueprintLessonCount, 100);
+    assert.equal(full.blueprintUnitCount, CURRICULUM_BLUEPRINT.length);
+    assert.equal(full.blueprintLessonCount, blueprintLessonCount);
     assert.deepEqual(
       full.units.map((u) => [u.id, u.orderIndex]),
       [
@@ -478,9 +490,9 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
           `${lesson.id} writingSample must be within polished 45-110 word target (found ${wordCount})`
         );
 
-        const lowerSample = trimmedSample.toLowerCase();
-        const matchedKeywords = lesson.content.rubricKeywords.filter((kw) =>
-          lowerSample.includes(kw.toLowerCase())
+        const matchedKeywords = findMatchedTargetKeywords(
+          trimmedSample,
+          lesson.content.rubricKeywords
         );
         assert.ok(
           matchedKeywords.length >= 2,
@@ -493,8 +505,15 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       }
     }
 
-    assert.equal(totalLessons, 100);
-    assert.equal(totalQuestions, 500);
+    const blueprintLessonCount = CURRICULUM_BLUEPRINT.reduce(
+      (sum, unit) => sum + unit.lessons.length,
+      0
+    );
+    assert.equal(totalLessons, blueprintLessonCount);
+    assert.ok(
+      totalQuestions >= blueprintLessonCount * 5,
+      `Expected >= ${blueprintLessonCount * 5} grammar questions (found ${totalQuestions})`
+    );
 
     for (let idx = 0; idx < 3; idx += 1) {
       const sharePct = ((answerIndexCounts[idx] ?? 0) / totalQuestions) * 100;
@@ -514,5 +533,68 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       optionCSharePct >= 25,
       `Option C holds ${optionCSharePct.toFixed(1)}% of answers (must be >= 25%)`
     );
+  });
+
+  it('contains zero truncated stem tokens in rubricKeywords across all authored unit JSON files', () => {
+    const FORBIDDEN_TRUNCATED_STEMS = new Set([
+      'collaborat',
+      'contribut',
+      'clarif',
+      'paraphras',
+      'etiquett',
+      'credibl',
+      'sequenc',
+      'stud',
+      'heritag',
+      'architectur',
+      'magnific',
+      'preserv',
+      'passiv',
+      'inscript',
+      'sustain',
+      'conserv',
+      'recycl',
+      'persuas',
+      'initiativ',
+      'evidenc',
+      'evid',
+      'summari',
+      'accur',
+      'econom',
+      'empath',
+      'rebutt',
+      'perspect',
+      'counterarg',
+      'empathet',
+    ]);
+
+    for (const bp of CURRICULUM_BLUEPRINT) {
+      const unit = JSON.parse(
+        readFileSync(
+          new URL(`../curriculum/units/${bp.id}.json`, import.meta.url),
+          'utf8'
+        )
+      ) as {
+        lessons: Array<{ id: string; content: { rubricKeywords: string[] } }>;
+      };
+
+      for (const lesson of unit.lessons) {
+        const seen = new Set<string>();
+        for (const kw of lesson.content.rubricKeywords) {
+          const normalized = kw.trim().toLowerCase();
+          assert.equal(
+            FORBIDDEN_TRUNCATED_STEMS.has(normalized),
+            false,
+            `${lesson.id} contains truncated stem token "${kw}" in rubricKeywords`
+          );
+          assert.equal(
+            seen.has(normalized),
+            false,
+            `${lesson.id} contains duplicate rubricKeyword "${kw}"`
+          );
+          seen.add(normalized);
+        }
+      }
+    }
   });
 });
