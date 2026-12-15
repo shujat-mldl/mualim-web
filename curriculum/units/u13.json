@@ -1,6 +1,6 @@
 {
   "id": "u13",
-  "orderIndex": 8,
+  "orderIndex": 9,
   "stage": "developing",
   "title": "Comparing Choices, Health & Healthy Habits",
   "focusSkills": "Speaking, Comparisons & Reasoning",
@@ -322,7 +322,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u3",
-          "prompt": "Bridge from Unit 7: contrast a healthy daily habit (present simple) with what you ate or drank yesterday (past simple) before comparing two canteen choices.",
+          "prompt": "Bridge from Unit 8: contrast a healthy daily habit (present simple) with what you ate or drank yesterday (past simple) before comparing two canteen choices.",
           "answerHint": "Try \"Usually I drink plain water; yesterday I chose lemon water, which is far healthier than fizzy soda.\""
         },
         "connectedSpeech": [
@@ -1555,7 +1555,7 @@
       "id": "u13-l7",
       "unitId": "u13",
       "orderIndex": 7,
-      "title": "Unit 8 Comparisons & Healthy Habits Checkpoint",
+      "title": "Unit 9 Comparisons & Healthy Habits Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 17,
       "speakingMin": 11,
@@ -1566,7 +1566,7 @@
         "scenario": {
           "setting": "School Wellness Awareness Showcase — Assembly Courtyard, Multan",
           "role": "Student wellness ambassador giving a 2-minute comparison talk recommending one realistic healthy habit",
-          "goal": "Weigh two everyday habits clearly using Unit 8 vocabulary while avoiding \"the most easiest\" and \"compared than\"."
+          "goal": "Weigh two everyday habits clearly using Unit 9 vocabulary while avoiding \"the most easiest\" and \"compared than\"."
         },
         "spotTheSlip": {
           "prompt": "Spot the doubled superlative and wrong preposition after \"compared\", then reveal the polished English sentence:",
@@ -1575,7 +1575,7 @@
           "why": "Say \"Compared to\" (or \"Compared with\", never \"Compared than\"), and use \"the easiest\" without adding \"most\"."
         },
         "conceptTitle": "Checkpoint Polish: Clean Superlatives & \"Compared To\"",
-        "conceptLead": "Before delivering your 2-minute wellness comparison, master two final high-value checks alongside your balanced Unit 8 vocabulary:",
+        "conceptLead": "Before delivering your 2-minute wellness comparison, master two final high-value checks alongside your balanced Unit 9 vocabulary:",
         "urduConcept": "چیک پوائنٹ تقریر سے پہلے دو اہم اصول پکے کر لیں: \"easiest\" سے پہلے \"most\" کبھی نہ لگائیں، اور \"Compared\" کے ساتھ \"than\" نہیں بلکہ \"to\" یا \"with\" استعمال کریں۔",
         "keyRules": [
           {
@@ -1607,7 +1607,7 @@
           },
           {
             "sentence": "Nutritious meals and steady hydration are clearly preferable to skipping breakfast before school.",
-            "tip": "Polished Unit 8 vocabulary in a clear closing claim."
+            "tip": "Polished Unit 9 vocabulary in a clear closing claim."
           }
         ],
         "l1Traps": [
@@ -1767,7 +1767,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u3",
-          "prompt": "Bridge from Unit 7: describe one habit you changed recently (past / present perfect) and compare how much more alert and well-rested you feel now.",
+          "prompt": "Bridge from Unit 8: describe one habit you changed recently (past / present perfect) and compare how much more alert and well-rested you feel now.",
           "answerHint": "Try \"Recently I have switched from fizzy soda to cool lemon water; compared to last term, I feel far more alert and consistent.\""
         },
         "connectedSpeech": [
@@ -1785,7 +1785,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 2-minute Unit 8 Wellness Showcase talk if you want to correct a comparison or clarify a habit:",
+          "situation": "During your 2-minute Unit 9 Wellness Showcase talk if you want to correct a comparison or clarify a habit:",
           "phrases": [
             "Sorry — carrying a water bottle is the easiest habit to start, not \"the most easiest\".",
             "Compared to last term, let me explain why consistent sleep proved far more beneficial.",

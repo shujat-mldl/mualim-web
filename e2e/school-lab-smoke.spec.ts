@@ -166,7 +166,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await urduToggle.click();
     await expect(urduToggle).toContainText('Urdu: ON');
 
-    // Switch to Unit 1 via the grouped 20-unit selector and open Lesson 1 from the Guided Unit Spine
+    // Switch to Unit 1 via the grouped 24-unit selector and open Lesson 1 from the Guided Unit Spine
     await page.getByLabel('Select study unit').selectOption('u1');
     await expect(lessonSpine).toContainText(/Unit 1:/);
 
@@ -255,7 +255,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.goto('/lessons/u4-l3');
     await expect(
       page.getByRole('heading', {
-        name: /Unit 11 · Describing How Things Were Built/,
+        name: /Unit 13 · Describing How Things Were Built/,
       })
     ).toBeVisible();
 

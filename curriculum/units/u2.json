@@ -1,6 +1,6 @@
 {
   "id": "u2",
-  "orderIndex": 6,
+  "orderIndex": 7,
   "stage": "developing",
   "title": "Smart Digital Communication",
   "focusSkills": "Speaking, Reading & Critical Thinking",
@@ -321,7 +321,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u12",
-          "prompt": "Bridge from Foundation Unit 5: recall how to share a brief past incident cleanly before stating your opinion about online rumours.",
+          "prompt": "Bridge from Foundation Unit 6: recall how to share a brief past incident cleanly before stating your opinion about online rumours.",
           "answerHint": "Try \"Last week an unexpected holiday rumour spread in our chat; in my view, we should always verify official notices first.\""
         },
         "connectedSpeech": [
@@ -1554,7 +1554,7 @@
       "id": "u2-l7",
       "unitId": "u2",
       "orderIndex": 7,
-      "title": "Unit 6 Digital Communication & Fact-Checking Checkpoint",
+      "title": "Unit 7 Digital Communication & Fact-Checking Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 17,
       "speakingMin": 11,
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u12",
-          "prompt": "Bridge from Foundation Unit 5: tell a 20-second past-tense story about a time fact-checking saved your class from confusion, then close with your digital-etiquette stance.",
+          "prompt": "Bridge from Foundation Unit 6: tell a 20-second past-tense story about a time fact-checking saved your class from confusion, then close with your digital-etiquette stance.",
           "answerHint": "Try \"Last week an unexpected rumour spread in our group; however, we double-checked the official portal and felt relieved in the end.\""
         },
         "connectedSpeech": [
@@ -1784,7 +1784,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 2-minute Unit 6 Cyber-Safety Talk if you want to clarify a point or correct a phrasing slip:",
+          "situation": "During your 2-minute Unit 7 Cyber-Safety Talk if you want to clarify a point or correct a phrasing slip:",
           "phrases": [
             "Let me clarify that second point with a real example from our school chat.",
             "Actually, I meant \"my cousin sent that link\", not \"cousin brother\".",

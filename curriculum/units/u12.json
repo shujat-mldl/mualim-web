@@ -1,6 +1,6 @@
 {
   "id": "u12",
-  "orderIndex": 5,
+  "orderIndex": 6,
   "stage": "foundation",
   "title": "Clear Storytelling: Simple Past & Everyday Events",
   "focusSkills": "Speaking, Narrative Flow & Past Tense",
@@ -158,11 +158,11 @@
           },
           {
             "sentence": "We went early to set up banners and cheer on our house sprinters.",
-            "tip": "Clean past verb \"went\" plus Unit 5 collocation \"cheer on\"."
+            "tip": "Clean past verb \"went\" plus Unit 6 collocation \"cheer on\"."
           },
           {
             "sentence": "Even though we felt nervous at first, we stayed afterward to celebrate a memorable morning.",
-            "tip": "Weaves feeling words and Unit 5 vocabulary naturally."
+            "tip": "Weaves feeling words and Unit 6 vocabulary naturally."
           }
         ],
         "l1Traps": [
@@ -321,9 +321,9 @@
           "Include When, Who, Where, and at least one feeling word (excited, nervous, proud)."
         ],
         "spiralReview": {
-          "fromUnitId": "u11",
-          "prompt": "Quick recall from Unit 4: how do you set a clear campus location when opening a past story?",
-          "answerHint": "Try \"Last Friday morning our class gathered on the sports ground opposite the main pavilion.\""
+          "fromUnitId": "u21",
+          "prompt": "Bridge from Unit 5: recall how you described a sports-field injury or clinic visit calmly in simple past before telling a full school-day story.",
+          "answerHint": "Try \"Last Friday during relay practice, a teammate twisted his ankle, so we stayed calm, fetched first aid, and felt relieved when the nurse cleared him.\""
         },
         "connectedSpeech": [
           {
@@ -880,7 +880,7 @@
           },
           {
             "sentence": "The turning point arrived when an unexpected wind knocked over our chart board.",
-            "tip": "Introduces the middle challenge clearly using Unit 5 vocabulary."
+            "tip": "Introduces the middle challenge clearly using Unit 6 vocabulary."
           },
           {
             "sentence": "In the end we felt very proud, and our biggest lesson learned was to bring tape as a backup.",
@@ -1555,7 +1555,7 @@
       "id": "u12-l7",
       "unitId": "u12",
       "orderIndex": 7,
-      "title": "Unit 5 Foundation Stage Storytelling & Oracy Checkpoint",
+      "title": "Unit 6 Foundation Stage Storytelling & Oracy Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 11,
@@ -1607,7 +1607,7 @@
           },
           {
             "sentence": "In the end, that afternoon became the most memorable lesson learned of our Foundation term.",
-            "tip": "Polished capstone closing connecting Unit 5 vocabulary."
+            "tip": "Polished capstone closing connecting Unit 6 vocabulary."
           }
         ],
         "l1Traps": [
@@ -1766,9 +1766,9 @@
           "Include a clear beginning, unexpected turning point, and closing lesson learned."
         ],
         "spiralReview": {
-          "fromUnitId": "u11",
-          "prompt": "Bridge from Unit 4: how can you combine a clear campus landmark with a past-tense story and a listener follow-up question?",
-          "answerHint": "Try \"Last Friday we met opposite the science block, overcame a sudden rainstorm, and felt relieved — what about your most memorable day?\""
+          "fromUnitId": "u21",
+          "prompt": "Bridge from Unit 5: weave calm past-tense reporting from everyday health and first-aid events into a memorable 2-minute Foundation Stage story with a listener follow-up question.",
+          "answerHint": "Try \"Last Friday an unexpected rainstorm hit our sports ground, a teammate slipped, we stayed calm and brought first aid, and we felt relieved in the end — what about your most memorable day?\""
         },
         "connectedSpeech": [
           {

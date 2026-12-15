@@ -1,6 +1,6 @@
 {
   "id": "u7",
-  "orderIndex": 16,
+  "orderIndex": 19,
   "stage": "advanced",
   "title": "Analytical Reading & Concise Summaries",
   "focusSkills": "Reading, Writing & Vocabulary",
@@ -321,7 +321,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u17",
-          "prompt": "Bridge from Intermediate Unit 15: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on Lahore’s urban tree canopy.",
+          "prompt": "Bridge from Intermediate Unit 18: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on Lahore’s urban tree canopy.",
           "answerHint": "Try \"The author argues that expanding urban tree canopy lowers summer heat, and strong evidence from Lahore street thermometers supports that claim.\""
         },
         "connectedSpeech": [
@@ -1554,7 +1554,7 @@
       "id": "u7-l7",
       "unitId": "u7",
       "orderIndex": 7,
-      "title": "Unit 16 Analytical Reading & Synthesis Checkpoint",
+      "title": "Unit 19 Analytical Reading & Synthesis Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 12,
@@ -1745,7 +1745,7 @@
             ],
             "ans": "By distinguishing verified evidence from differing policy implications, concise synthesis empowers students to evaluate complex debates objectively.",
             "category": "register",
-            "explanation": "Elevated precision and concise synthesis conclude Unit 16 at full Advanced mastery."
+            "explanation": "Elevated precision and concise synthesis conclude Unit 19 at full Advanced mastery."
           }
         ],
         "writingPrompt": "Write a 45-70 word spoken-style paragraph summarizing the article’s main claim and two pieces of evidence, using your own words.",
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u17",
-          "prompt": "Bridge from Intermediate Unit 15: bring your objective newsroom fact-checking mindset into Quetta’s Academic Reading Colloquium to synthesize two credible claims cleanly.",
+          "prompt": "Bridge from Intermediate Unit 18: bring your objective newsroom fact-checking mindset into Quetta’s Academic Reading Colloquium to synthesize two credible claims cleanly.",
           "answerHint": "Try \"One of the main reasons this synthesis holds credibility is that both objective studies verify local rainfall evidence before drawing practical implications.\""
         },
         "connectedSpeech": [
@@ -1784,7 +1784,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 2-minute Unit 16 Academic Reading Checkpoint if you spot a plural or stative-verb slip:",
+          "situation": "During your 2-minute Unit 19 Academic Reading Checkpoint if you spot a plural or stative-verb slip:",
           "phrases": [
             "Sorry — one of the main reasons recharge varies is geology, keeping \"reasons\" plural.",
             "Let me phrase that concisely: long-term storage depends on local rainfall, not \"is depending on\".",

@@ -1,6 +1,6 @@
 {
   "id": "u8",
-  "orderIndex": 17,
+  "orderIndex": 20,
   "stage": "advanced",
   "title": "Wellbeing, Expressions & Class Debate",
   "focusSkills": "Speaking, Vocabulary & Critical Thinking",
@@ -321,7 +321,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u7",
-          "prompt": "Bridge from Unit 16: notice how academic reading relies on concise evidence, whereas supportive peer conversation blends natural everyday expressions (\"take a breather\", \"step by step\") with calm tone.",
+          "prompt": "Bridge from Unit 19: notice how academic reading relies on concise evidence, whereas supportive peer conversation blends natural everyday expressions (\"take a breather\", \"step by step\") with calm tone.",
           "answerHint": "Try \"Even though we must work hard before finals, let us take a breather on the courtyard bench and plan our revision step by step.\""
         },
         "connectedSpeech": [
@@ -1554,7 +1554,7 @@
       "id": "u8-l7",
       "unitId": "u8",
       "orderIndex": 7,
-      "title": "Unit 17 Structured Debate & Empathetic Oracy Checkpoint",
+      "title": "Unit 20 Structured Debate & Empathetic Oracy Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 12,
@@ -1745,7 +1745,7 @@
             ],
             "ans": "In my opinion, as we discuss wellbeing together, finding principled middle ground honours both high academic standards and healthy student rest.",
             "category": "register",
-            "explanation": "Clean idioms, zero preposition traps, and statesmanlike synthesis crown Unit 17."
+            "explanation": "Clean idioms, zero preposition traps, and statesmanlike synthesis crown Unit 20."
           }
         ],
         "writingPrompt": "Write 3–4 sentences summarizing a debate you participated in, including your opening statement, a counter-argument you addressed, and an empathetic closing.",
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u7",
-          "prompt": "Bridge from Unit 16: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute Lahore debate speech on student wellbeing.",
+          "prompt": "Bridge from Unit 19: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute Lahore debate speech on student wellbeing.",
           "answerHint": "Try \"In my opinion, let us discuss wellbeing honestly: credible research shows balanced rest prevents burnout, and although I concede exam pressure is real, middle ground serves everyone.\""
         },
         "connectedSpeech": [
@@ -1784,7 +1784,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 3-minute Unit 17 Debate Showcase in Lahore if you catch an opener or preposition slip:",
+          "situation": "During your 3-minute Unit 20 Debate Showcase in Lahore if you catch an opener or preposition slip:",
           "phrases": [
             "Sorry — in my opinion (not \"according to my opinion\"), both study ambition and evening rest belong together.",
             "Let me phrase that directly: as we discuss student wellbeing (without \"on\"), let us respect every perspective.",

@@ -1,6 +1,6 @@
 {
   "id": "u6",
-  "orderIndex": 13,
+  "orderIndex": 15,
   "stage": "intermediate",
   "title": "Youth Leadership & Structured Presentations",
   "focusSkills": "Speaking & Presentation Skills",
@@ -321,7 +321,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u5",
-          "prompt": "Bridge from Unit 12: recall how you framed a feasible campus sustainability proposal before turning a student reading initiative into a structured 3-minute assembly talk.",
+          "prompt": "Bridge from Unit 14: recall how you framed a feasible campus sustainability proposal before turning a student reading initiative into a structured 3-minute assembly talk.",
           "answerHint": "Try \"Good morning — my name is Hamza, and today I would like to talk about our feasible fifteen-minute reading initiative.\""
         },
         "connectedSpeech": [
@@ -800,7 +800,7 @@
         "writingChecklist": [
           "Start with a clear hook that mentions a student need.",
           "Include two distinct benefits using \"First\" and \"Second\" signposts.",
-          "End with a concise call-to-action and use at least one Unit 6 vocabulary word."
+          "End with a concise call-to-action and use at least one Unit 15 vocabulary word."
         ],
         "connectedSpeech": [
           {
@@ -1554,7 +1554,7 @@
       "id": "u6-l7",
       "unitId": "u6",
       "orderIndex": 7,
-      "title": "Unit 13 Youth Leadership & Presentation Checkpoint",
+      "title": "Unit 15 Youth Leadership & Presentation Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 11,
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u5",
-          "prompt": "Bridge from Unit 12: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation in Sialkot.",
+          "prompt": "Bridge from Unit 14: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation in Sialkot.",
           "answerHint": "Try \"Good morning everyone — today I am pitching a feasible student initiative backed by concise survey evidence so every student can join.\""
         },
         "connectedSpeech": [
@@ -1784,7 +1784,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 3-minute Unit 13 Youth Voices Checkpoint if you catch a singular/preposition slip:",
+          "situation": "During your 3-minute Unit 15 Youth Voices Checkpoint if you catch a singular/preposition slip:",
           "phrases": [
             "Sorry — every student can join our Saturday workshop, keeping \"student\" singular after \"every\".",
             "To sum up my talk clearly before Q&A, clear signposts and real campus data make youth ideas persuasive.",

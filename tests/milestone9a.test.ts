@@ -73,33 +73,33 @@ function markUnitComplete(
   }
 }
 
-describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder', () => {
-  it('defines 20 units (u1..u20), sequential orderIndex 1..20, 5 units per stage, and 100 unique lessons', () => {
+describe('Milestone 9A & Phase 6 — 24-Unit Blueprint, Stage-Scoped Unit Strip & Full Curriculum Parity', () => {
+  it('defines 24 units (u1..u24), sequential orderIndex 1..24, 6 units per stage, and 168 unique lessons', () => {
     assert.equal(
       CURRICULUM_BLUEPRINT.length,
-      20,
-      'Expected exactly 20 blueprint units'
+      24,
+      'Expected exactly 24 blueprint units'
     );
 
     const expectedIds = new Set(
-      Array.from({ length: 20 }, (_, i) => `u${i + 1}`)
+      Array.from({ length: 24 }, (_, i) => `u${i + 1}`)
     );
     const actualIds = CURRICULUM_BLUEPRINT.map((u) => u.id);
     assert.equal(
       new Set(actualIds).size,
-      20,
-      'All 20 blueprint unit IDs must be unique'
+      24,
+      'All 24 blueprint unit IDs must be unique'
     );
     assert.deepEqual(new Set(actualIds), expectedIds);
 
     const orderIndices = CURRICULUM_BLUEPRINT.map((u) => u.orderIndex);
     assert.deepEqual(
       orderIndices,
-      Array.from({ length: 20 }, (_, i) => i + 1),
-      'Blueprint units must be ordered sequentially 1..20'
+      Array.from({ length: 24 }, (_, i) => i + 1),
+      'Blueprint units must be ordered sequentially 1..24'
     );
 
-    // Verify existing u1..u8 preserve their IDs at their aligned 20-unit orderIndex positions
+    // Verify all 24 units map to their canonical sequential orderIndex positions
     const orderById = new Map(
       CURRICULUM_BLUEPRINT.map((u) => [u.id, u.orderIndex])
     );
@@ -107,24 +107,28 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     assert.equal(orderById.get('u9'), 2);
     assert.equal(orderById.get('u10'), 3);
     assert.equal(orderById.get('u11'), 4);
-    assert.equal(orderById.get('u12'), 5);
-    assert.equal(orderById.get('u2'), 6);
-    assert.equal(orderById.get('u3'), 7);
-    assert.equal(orderById.get('u13'), 8);
-    assert.equal(orderById.get('u14'), 9);
-    assert.equal(orderById.get('u15'), 10);
-    assert.equal(orderById.get('u4'), 11);
-    assert.equal(orderById.get('u5'), 12);
-    assert.equal(orderById.get('u6'), 13);
-    assert.equal(orderById.get('u16'), 14);
-    assert.equal(orderById.get('u17'), 15);
-    assert.equal(orderById.get('u7'), 16);
-    assert.equal(orderById.get('u8'), 17);
-    assert.equal(orderById.get('u18'), 18);
-    assert.equal(orderById.get('u19'), 19);
-    assert.equal(orderById.get('u20'), 20);
+    assert.equal(orderById.get('u21'), 5);
+    assert.equal(orderById.get('u12'), 6);
+    assert.equal(orderById.get('u2'), 7);
+    assert.equal(orderById.get('u3'), 8);
+    assert.equal(orderById.get('u13'), 9);
+    assert.equal(orderById.get('u14'), 10);
+    assert.equal(orderById.get('u22'), 11);
+    assert.equal(orderById.get('u15'), 12);
+    assert.equal(orderById.get('u4'), 13);
+    assert.equal(orderById.get('u5'), 14);
+    assert.equal(orderById.get('u6'), 15);
+    assert.equal(orderById.get('u16'), 16);
+    assert.equal(orderById.get('u23'), 17);
+    assert.equal(orderById.get('u17'), 18);
+    assert.equal(orderById.get('u7'), 19);
+    assert.equal(orderById.get('u8'), 20);
+    assert.equal(orderById.get('u18'), 21);
+    assert.equal(orderById.get('u19'), 22);
+    assert.equal(orderById.get('u24'), 23);
+    assert.equal(orderById.get('u20'), 24);
 
-    // Exactly 5 units per proficiency stage
+    // Exactly 6 units per proficiency stage
     const stageCounts: Record<ProficiencyStage, number> = {
       Foundation: 0,
       Developing: 0,
@@ -140,10 +144,10 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       );
     }
     assert.deepEqual(stageCounts, {
-      Foundation: 5,
-      Developing: 5,
-      Intermediate: 5,
-      Advanced: 5,
+      Foundation: 6,
+      Developing: 6,
+      Intermediate: 6,
+      Advanced: 6,
     });
 
     // Every unit has 5-7 unique lessons matching blueprint IDs uX-l1..uX-lN
@@ -174,12 +178,12 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     assert.equal(lessonIds.size, blueprintLessonCount);
   });
 
-  it('gives every unit (u1..u20) exactly 15 rich vocab items (300 total) and canonical 7-lesson arcs (140 total lessons)', () => {
-    assert.equal(CURRICULUM_BLUEPRINT.length, 20);
-    const foundationUnitIds = new Set(['u1', 'u9', 'u10', 'u11', 'u12']);
-    const developingUnitIds = new Set(['u2', 'u3', 'u13', 'u14', 'u15']);
-    const intermediateUnitIds = new Set(['u4', 'u5', 'u6', 'u16', 'u17']);
-    const advancedUnitIds = new Set(['u7', 'u8', 'u18', 'u19', 'u20']);
+  it('gives every unit (u1..u24) exactly 15 rich vocab items (360 total) and canonical 7-lesson arcs (168 total lessons)', () => {
+    assert.equal(CURRICULUM_BLUEPRINT.length, 24);
+    const foundationUnitIds = new Set(['u1', 'u9', 'u10', 'u11', 'u21', 'u12']);
+    const developingUnitIds = new Set(['u2', 'u3', 'u13', 'u14', 'u22', 'u15']);
+    const intermediateUnitIds = new Set(['u4', 'u5', 'u6', 'u16', 'u23', 'u17']);
+    const advancedUnitIds = new Set(['u7', 'u8', 'u18', 'u19', 'u24', 'u20']);
 
     let foundationLessonsCount = 0;
     let developingLessonsCount = 0;
@@ -253,33 +257,33 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
 
     assert.equal(
       totalVocabCount,
-      300,
-      'Expected 300 total vocabulary items across all 20 units (20 x 15)'
+      360,
+      'Expected 360 total vocabulary items across all 24 units (24 x 15)'
     );
     assert.equal(
       foundationLessonsCount,
-      35,
-      'Expected 35 Foundation lessons across u1, u9, u10, u11, u12'
+      42,
+      'Expected 42 Foundation lessons across u1, u9, u10, u11, u21, u12'
     );
     assert.equal(
       developingLessonsCount,
-      35,
-      'Expected 35 Developing lessons across u2, u3, u13, u14, u15'
+      42,
+      'Expected 42 Developing lessons across u2, u3, u13, u14, u22, u15'
     );
     assert.equal(
       intermediateLessonsCount,
-      35,
-      'Expected 35 Intermediate lessons across u4, u5, u6, u16, u17'
+      42,
+      'Expected 42 Intermediate lessons across u4, u5, u6, u16, u23, u17'
     );
     assert.equal(
       advancedLessonsCount,
-      35,
-      'Expected 35 Advanced lessons across u7, u8, u18, u19, u20'
+      42,
+      'Expected 42 Advanced lessons across u7, u8, u18, u19, u24, u20'
     );
     assert.equal(
       ALL_BLUEPRINT_LESSONS.length,
-      140,
-      'Expected 140 total curriculum lessons upon completing Stage A (20 x 7)'
+      168,
+      'Expected 168 total curriculum lessons upon completing Stage B (24 x 7)'
     );
   });
 
@@ -297,12 +301,12 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     );
   });
 
-  it('activates recommended units by orderIndex while keeping all 20 units unlocked in deriveUnitStatuses', () => {
+  it('activates recommended units by orderIndex while keeping all 24 units unlocked in deriveUnitStatuses', () => {
     const units = toStubCurriculumUnits();
     // Pass units in reversed order to prove sorting relies strictly on orderIndex
     const shuffledUnits = [...units].reverse();
 
-    // 1. Brand-new student: orderIndex 1 (u1) active; orderIndex 2..20 unlocked (zero locked)
+    // 1. Brand-new student: orderIndex 1 (u1) active; orderIndex 2..24 unlocked (zero locked)
     const emptyProgress: Record<
       string,
       Pick<LessonProgressRecord, 'completedSteps'>
@@ -319,7 +323,7 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       }
     }
 
-    // 2. Completing u1 (orderIndex 1) activates u9 (orderIndex 2), NOT u2 (orderIndex 6), while keeping others unlocked
+    // 2. Completing u1 (orderIndex 1) activates u9 (orderIndex 2), NOT u2 (orderIndex 7), while keeping others unlocked
     const afterU1: Record<
       string,
       Pick<LessonProgressRecord, 'completedSteps'>
@@ -331,22 +335,22 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     assert.equal(statusesAfterU1.u2, 'unlocked');
     assert.equal(statusesAfterU1.u10, 'unlocked');
 
-    // 3. Completing all Foundation units (orderIndex 1..5) activates u2 (orderIndex 6)
+    // 3. Completing all 6 Foundation units (orderIndex 1..6) activates u2 (orderIndex 7)
     const afterFoundation = { ...afterU1 };
-    for (const id of ['u9', 'u10', 'u11', 'u12']) {
+    for (const id of ['u9', 'u10', 'u11', 'u21', 'u12']) {
       markUnitComplete(afterFoundation, id);
     }
     const statusesAfterFoundation = deriveUnitStatuses(
       shuffledUnits,
       afterFoundation
     );
-    for (const id of ['u1', 'u9', 'u10', 'u11', 'u12']) {
+    for (const id of ['u1', 'u9', 'u10', 'u11', 'u21', 'u12']) {
       assert.equal(statusesAfterFoundation[id], 'completed');
     }
     assert.equal(statusesAfterFoundation.u2, 'active');
     assert.equal(statusesAfterFoundation.u3, 'unlocked');
 
-    // 4. Completing all 20 units marks every unit completed
+    // 4. Completing all 24 units marks every unit completed
     const allComplete: Record<
       string,
       Pick<LessonProgressRecord, 'completedSteps'>
@@ -360,13 +364,13 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     }
   });
 
-  it('validates all 20/20 authored units and 100/100 rich lessons in --strict-20 mode with aligned orderIndex', () => {
+  it('validates all 24/24 authored units and 168/168 rich lessons in --strict-all mode with aligned orderIndex', () => {
     const unitsDir = fileURLToPath(
       new URL('../curriculum/units', import.meta.url)
     );
     const full = loadAndValidateAuthoredUnits({
       unitsDir,
-      strict20: true,
+      strictAll: true,
     });
 
     const blueprintLessonCount = CURRICULUM_BLUEPRINT.reduce(
@@ -385,29 +389,33 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
         ['u9', 2],
         ['u10', 3],
         ['u11', 4],
-        ['u12', 5],
-        ['u2', 6],
-        ['u3', 7],
-        ['u13', 8],
-        ['u14', 9],
-        ['u15', 10],
-        ['u4', 11],
-        ['u5', 12],
-        ['u6', 13],
-        ['u16', 14],
-        ['u17', 15],
-        ['u7', 16],
-        ['u8', 17],
-        ['u18', 18],
-        ['u19', 19],
-        ['u20', 20],
+        ['u21', 5],
+        ['u12', 6],
+        ['u2', 7],
+        ['u3', 8],
+        ['u13', 9],
+        ['u14', 10],
+        ['u22', 11],
+        ['u15', 12],
+        ['u4', 13],
+        ['u5', 14],
+        ['u6', 15],
+        ['u16', 16],
+        ['u23', 17],
+        ['u17', 18],
+        ['u7', 19],
+        ['u8', 20],
+        ['u18', 21],
+        ['u19', 22],
+        ['u24', 23],
+        ['u20', 24],
       ]
     );
 
-    // Verify quality invariants on all 12 new authored units (u9..u20, 60 lessons)
+    // Verify quality invariants on all expanded authored units (u9..u24)
     const l1JargonRegex = /\bL1\b/;
     const newUnitIds = new Set(
-      Array.from({ length: 12 }, (_, i) => `u${i + 9}`)
+      Array.from({ length: 16 }, (_, i) => `u${i + 9}`)
     );
     for (const unit of full.units.filter((u) => newUnitIds.has(u.id))) {
       for (const lesson of unit.lessons) {
@@ -473,7 +481,7 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     );
   });
 
-  it('balances all 500 grammar MCQ answer positions, aligns disk orderIndex/vocab, and verifies all 100 writingSamples pass mastery gates', () => {
+  it('balances all 840 grammar MCQ answer positions (32%-35% per index), aligns disk orderIndex/vocab, and verifies all 168 writingSamples pass mastery gates', () => {
     const answerIndexCounts = [0, 0, 0];
     const seenDiskOrderIndices = new Set<number>();
     let totalQuestions = 0;
@@ -582,15 +590,13 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       `Expected >= ${blueprintLessonCount * 5} grammar questions (found ${totalQuestions})`
     );
 
+    assert.equal(totalQuestions, 840, `Expected exactly 840 grammar MCQs across 168 lessons (found ${totalQuestions})`);
+
     for (let idx = 0; idx < 3; idx += 1) {
       const sharePct = ((answerIndexCounts[idx] ?? 0) / totalQuestions) * 100;
       assert.ok(
-        sharePct <= 45,
-        `Option index ${idx} holds ${sharePct.toFixed(1)}% of answers (must be <= 45%)`
-      );
-      assert.ok(
-        sharePct >= 30 && sharePct <= 37,
-        `Option index ${idx} holds ${sharePct.toFixed(1)}% of answers (expected 30-37%)`
+        sharePct >= 32 && sharePct <= 35,
+        `Option index ${idx} holds ${sharePct.toFixed(1)}% of answers (expected 32-35%)`
       );
     }
 
@@ -665,13 +671,14 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     }
   });
 
-  it('Phase 2 Foundation Pedagogical Depth: enforces connectedSpeech, conversationalRepair, spiralReview, 15+ distinct pron words, 6-category grammar & puzzle blanks across all 35 Foundation lessons', () => {
+  it('Phase 2 Foundation Pedagogical Depth: enforces connectedSpeech, conversationalRepair, spiralReview, 15+ distinct pron words, 6-category grammar & puzzle blanks across all 42 Foundation lessons', () => {
     const FOUNDATION_UNITS = [
       { id: 'u1', spiralFrom: null },
       { id: 'u9', spiralFrom: 'u1' },
       { id: 'u10', spiralFrom: 'u9' },
       { id: 'u11', spiralFrom: 'u10' },
-      { id: 'u12', spiralFrom: 'u11' },
+      { id: 'u21', spiralFrom: 'u11' },
+      { id: 'u12', spiralFrom: 'u21' },
     ] as const;
 
     const REQUIRED_CATEGORIES = [
@@ -792,16 +799,17 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       );
     }
 
-    assert.equal(totalFoundationLessons, 35);
+    assert.equal(totalFoundationLessons, 42);
   });
 
-  it('Phase 3 Developing Pedagogical Depth: enforces connectedSpeech, conversationalRepair, spiralReview, 16+ distinct pron words, 6-category grammar, puzzle blanks, 68-106w writingSamples & zero player/L1 leaks across all 35 Developing lessons', () => {
+  it('Phase 3 Developing Pedagogical Depth: enforces connectedSpeech, conversationalRepair, spiralReview, 16+ distinct pron words, 6-category grammar, puzzle blanks, 68-106w writingSamples & zero player/L1 leaks across all 42 Developing lessons', () => {
     const DEVELOPING_UNITS = [
       { id: 'u2', spiralFrom: 'u12' },
       { id: 'u3', spiralFrom: 'u2' },
       { id: 'u13', spiralFrom: 'u3' },
       { id: 'u14', spiralFrom: 'u13' },
-      { id: 'u15', spiralFrom: 'u14' },
+      { id: 'u22', spiralFrom: 'u14' },
+      { id: 'u15', spiralFrom: 'u22' },
     ] as const;
 
     const REQUIRED_CATEGORIES = [
@@ -949,16 +957,17 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       );
     }
 
-    assert.equal(totalDevelopingLessons, 35);
+    assert.equal(totalDevelopingLessons, 42);
   });
 
-  it('Phase 4 Intermediate Pedagogical Depth: enforces connectedSpeech, conversationalRepair, spiralReview, 16+ distinct pron words, 6-category grammar, puzzle blanks, 76-108w writingSamples & zero player/L1 leaks across all 35 Intermediate lessons', () => {
+  it('Phase 4 Intermediate Pedagogical Depth: enforces connectedSpeech, conversationalRepair, spiralReview, 16+ distinct pron words, 6-category grammar, puzzle blanks, 76-108w writingSamples & zero player/L1 leaks across all 42 Intermediate lessons', () => {
     const INTERMEDIATE_UNITS = [
       { id: 'u4', spiralFrom: 'u15' },
       { id: 'u5', spiralFrom: 'u4' },
       { id: 'u6', spiralFrom: 'u5' },
       { id: 'u16', spiralFrom: 'u6' },
-      { id: 'u17', spiralFrom: 'u16' },
+      { id: 'u23', spiralFrom: 'u16' },
+      { id: 'u17', spiralFrom: 'u23' },
     ] as const;
 
     const REQUIRED_CATEGORIES = [
@@ -1101,16 +1110,17 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       );
     }
 
-    assert.equal(totalIntermediateLessons, 35);
+    assert.equal(totalIntermediateLessons, 42);
   });
 
-  it('Phase 5 Advanced Pedagogical Depth & Full 140-Lesson Stage-A Parity: enforces Advanced SLA depth across u7, u8, u18, u19, u20 and zero L1/player leaks across all 20 unit JSON files', () => {
+  it('Phase 5 Advanced Pedagogical Depth & Full 24-Unit Parity: enforces Advanced SLA depth across u7, u8, u18, u19, u24, u20 and zero L1/player leaks across all 24 unit JSON files', () => {
     const ADVANCED_UNITS = [
       { id: 'u7', spiralFrom: 'u17' },
       { id: 'u8', spiralFrom: 'u7' },
       { id: 'u18', spiralFrom: 'u8' },
       { id: 'u19', spiralFrom: 'u18' },
-      { id: 'u20', spiralFrom: 'u19' },
+      { id: 'u24', spiralFrom: 'u19' },
+      { id: 'u20', spiralFrom: 'u24' },
     ] as const;
 
     const REQUIRED_CATEGORIES = [
@@ -1261,6 +1271,179 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       );
     }
 
-    assert.equal(totalAdvancedLessons, 35);
+    assert.equal(totalAdvancedLessons, 42);
+  });
+
+  it('Phase 6 Stage-B 24-Unit / 168-Lesson Full Curriculum Audit: verifies u21-u24 pedagogical invariants and contiguous 24-unit spiralReview chain from u9 through u20', () => {
+    const STAGE_B_NEW_UNITS = [
+      { id: 'u21', orderIndex: 5, stage: 'foundation', minWords: 54, maxWords: 92, spiralFrom: 'u11' },
+      { id: 'u22', orderIndex: 11, stage: 'developing', minWords: 70, maxWords: 104, spiralFrom: 'u14' },
+      { id: 'u23', orderIndex: 17, stage: 'intermediate', minWords: 78, maxWords: 106, spiralFrom: 'u16' },
+      { id: 'u24', orderIndex: 23, stage: 'advanced', minWords: 88, maxWords: 108, spiralFrom: 'u19' },
+    ] as const;
+
+    const REQUIRED_CATEGORIES = [
+      'structure',
+      'tense',
+      'connector',
+      'error_spot',
+      'collocation',
+      'register',
+    ] as const;
+
+    // 1. Deep audit of the 4 brand-new Stage-B units (u21, u22, u23, u24 = 28 new lessons)
+    let newLessonsAudited = 0;
+    for (const spec of STAGE_B_NEW_UNITS) {
+      const rawText = readFileSync(
+        new URL(`../curriculum/units/${spec.id}.json`, import.meta.url),
+        'utf8'
+      );
+      assert.equal(/\bplayers?\b/i.test(rawText), false, `${spec.id} must have zero player/players`);
+      assert.equal(/\bL1\b/.test(rawText), false, `${spec.id} must have zero uppercase L1 jargon`);
+      assert.deepEqual(findForbiddenTerms(rawText), [], `${spec.id} must have zero forbidden terms`);
+
+      const unit = JSON.parse(rawText) as {
+        id: string;
+        orderIndex: number;
+        stage: string;
+        vocab: unknown[];
+        lessons: Array<{
+          id: string;
+          orderIndex: number;
+          title: string;
+          lessonType: string;
+          content: {
+            speakStarter: string;
+            writingSample: string;
+            rubricKeywords: string[];
+            modelDialogue: Array<{ speaker: string; line: string; highlight: string; urduGloss: string }>;
+            connectedSpeech?: Array<{ phrase: string; linkingGuide: string; tip: string }>;
+            conversationalRepair?: { situation: string; phrases: string[]; urduTip?: string };
+            spiralReview?: { fromUnitId: string; prompt: string; answerHint: string };
+            pronunciationFocus: Array<{ word: string }>;
+            grammarQs: Array<{ id: string; prompt: string; opts: string[]; ans: string; category?: string }>;
+          };
+        }>;
+      };
+
+      assert.equal(unit.id, spec.id);
+      assert.equal(unit.orderIndex, spec.orderIndex);
+      assert.equal(unit.stage, spec.stage);
+      assert.equal(unit.vocab.length, 15);
+      assert.equal(unit.lessons.length, 7);
+      assert.deepEqual(
+        unit.lessons.map((l) => l.lessonType),
+        ['standard', 'standard', 'roleplay', 'standard', 'standard', 'roleplay', 'checkpoint']
+      );
+
+      const distinctPronL1L6 = new Set<string>();
+      const categoryCounts = new Map<string, number>();
+
+      for (const lesson of unit.lessons) {
+        newLessonsAudited += 1;
+        const c = lesson.content;
+
+        // Dialogue turns: 5-6 strictly alternating, exact case-sensitive highlight, Nastaliq urduGloss
+        assert.ok(c.modelDialogue.length >= 5 && c.modelDialogue.length <= 6);
+        for (let i = 0; i < c.modelDialogue.length; i += 1) {
+          const turn = c.modelDialogue[i]!;
+          if (i > 0) assert.notEqual(turn.speaker, c.modelDialogue[i - 1]!.speaker);
+          assert.ok(turn.line.includes(turn.highlight), `${lesson.id} turn ${i} highlight must match verbatim`);
+          assert.ok(URDU_SCRIPT_REGEX.test(turn.urduGloss), `${lesson.id} turn ${i} urduGloss must be Nastaliq`);
+        }
+
+        // Connected speech (2 cards) & conversationalRepair (3 phrases + Nastaliq urduTip)
+        assert.equal(c.connectedSpeech?.length, 2, `${lesson.id} must define exactly 2 connectedSpeech items`);
+        assert.equal(c.conversationalRepair?.phrases.length, 3, `${lesson.id} must define 3 conversationalRepair phrases`);
+        assert.ok(
+          c.conversationalRepair?.urduTip && URDU_SCRIPT_REGEX.test(c.conversationalRepair.urduTip),
+          `${lesson.id} conversationalRepair must include Nastaliq urduTip`
+        );
+
+        // Spiral review on L1 & L7
+        if (lesson.orderIndex === 1 || lesson.orderIndex === 7) {
+          assert.equal(c.spiralReview?.fromUnitId, spec.spiralFrom);
+        }
+
+        // Pronunciation words across L1-L6
+        if (lesson.orderIndex >= 1 && lesson.orderIndex <= 6) {
+          for (const item of c.pronunciationFocus) {
+            distinctPronL1L6.add(item.word.trim().toLowerCase());
+          }
+        }
+
+        // Grammar blanks (>= 3) & speakStarter blank & categories
+        let blanks = 0;
+        assert.equal(c.grammarQs.length, 5);
+        for (const q of c.grammarQs) {
+          assert.equal(q.opts.length, 3);
+          assert.equal(new Set(q.opts).size, 3);
+          if (q.category) categoryCounts.set(q.category, (categoryCounts.get(q.category) ?? 0) + 1);
+          if (/_{4,}/.test(q.prompt)) blanks += 1;
+        }
+        assert.ok(blanks >= 3, `${lesson.id} must have >= 3 contextual ____+ blanks (found ${blanks})`);
+        assert.ok(/_{4,}/.test(c.speakStarter), `${lesson.id} speakStarter must include ____+ slot`);
+
+        // Stage-calibrated writingSample length & >= 4 clean rubricKeywords
+        const wordCount = c.writingSample.trim().split(/\s+/).length;
+        assert.ok(
+          wordCount >= spec.minWords && wordCount <= spec.maxWords,
+          `${lesson.id} writingSample (${wordCount}w) outside [${spec.minWords}, ${spec.maxWords}]`
+        );
+        const matched = findMatchedTargetKeywords(c.writingSample, c.rubricKeywords);
+        assert.ok(matched.length >= 4, `${lesson.id} matched only ${matched.length} rubricKeywords`);
+      }
+
+      assert.equal(
+        distinctPronL1L6.size,
+        18,
+        `${spec.id} L1-L6 must feature 18/18 distinct pronunciationFocus words (found ${distinctPronL1L6.size})`
+      );
+      for (const cat of REQUIRED_CATEGORIES) {
+        assert.ok((categoryCounts.get(cat) ?? 0) >= 1, `${spec.id} missing category ${cat}`);
+      }
+      assert.ok((categoryCounts.get('collocation') ?? 0) >= 4);
+      assert.ok((categoryCounts.get('register') ?? 0) >= 4);
+    }
+    assert.equal(newLessonsAudited, 28);
+
+    // 2. Verify contiguous 24-unit spiralReview chain & L7 checkpoint titles from orderIndex 2 (u9) through 24 (u20)
+    const sortedBlueprint = [...CURRICULUM_BLUEPRINT].sort((a, b) => a.orderIndex - b.orderIndex);
+    assert.equal(sortedBlueprint.length, 24);
+    for (let i = 0; i < sortedBlueprint.length; i += 1) {
+      const bp = sortedBlueprint[i]!;
+      const diskUnit = JSON.parse(
+        readFileSync(new URL(`../curriculum/units/${bp.id}.json`, import.meta.url), 'utf8')
+      ) as {
+        orderIndex: number;
+        lessons: Array<{
+          orderIndex: number;
+          title: string;
+          content: { spiralReview?: { fromUnitId: string } };
+        }>;
+      };
+
+      assert.equal(diskUnit.orderIndex, i + 1);
+      const l1 = diskUnit.lessons.find((l) => l.orderIndex === 1)!;
+      const l7 = diskUnit.lessons.find((l) => l.orderIndex === 7)!;
+      assert.ok(
+        l7.title.startsWith(`Unit ${i + 1} `),
+        `${bp.id}-l7 title "${l7.title}" must start with "Unit ${i + 1} "`
+      );
+
+      if (i > 0) {
+        const prevUnitId = sortedBlueprint[i - 1]!.id;
+        assert.equal(
+          l1.content.spiralReview?.fromUnitId,
+          prevUnitId,
+          `${bp.id}-l1 spiralReview must link to ${prevUnitId}`
+        );
+        assert.equal(
+          l7.content.spiralReview?.fromUnitId,
+          prevUnitId,
+          `${bp.id}-l7 spiralReview must link to ${prevUnitId}`
+        );
+      }
+    }
   });
 });

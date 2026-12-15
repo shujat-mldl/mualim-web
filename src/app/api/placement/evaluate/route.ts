@@ -231,9 +231,9 @@ export async function POST(request: Request) {
   const unlockedUnitTitle = unlockedUnit
     ? `Unit ${unlockedUnit.orderIndex} · ${unlockedUnit.title}`
     : unlockedUnitId === 'u4'
-      ? 'Unit 11 · Intermediate'
+      ? 'Unit 13 · Intermediate'
       : unlockedUnitId === 'u2'
-        ? 'Unit 6 · Developing'
+        ? 'Unit 7 · Developing'
         : 'Unit 1 · Foundation';
 
   const payload = placementEvaluateResponseSchema.parse({

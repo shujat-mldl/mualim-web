@@ -1,6 +1,6 @@
 {
   "id": "u3",
-  "orderIndex": 7,
+  "orderIndex": 8,
   "stage": "developing",
   "title": "Clear Explanations & Everyday Tenses",
   "focusSkills": "Writing, Grammar & Speaking",
@@ -321,7 +321,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u2",
-          "prompt": "Bridge from Unit 6: contrast a regular digital habit (present simple) with one time you verified a rumour yesterday (past simple).",
+          "prompt": "Bridge from Unit 7: contrast a regular digital habit (present simple) with one time you verified a rumour yesterday (past simple).",
           "answerHint": "Try \"Every day I check official school notices; yesterday I verified a timetable alert before anyone forwarded it.\""
         },
         "connectedSpeech": [
@@ -1554,7 +1554,7 @@
       "id": "u3-l7",
       "unitId": "u3",
       "orderIndex": 7,
-      "title": "Unit 7 Clear Explanations & Everyday Tenses Checkpoint",
+      "title": "Unit 8 Clear Explanations & Everyday Tenses Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 17,
       "speakingMin": 11,
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u2",
-          "prompt": "Bridge from Unit 6: explain one digital fact-checking habit you follow every week (present) and one rumour you verified recently (past / present perfect).",
+          "prompt": "Bridge from Unit 7: explain one digital fact-checking habit you follow every week (present) and one rumour you verified recently (past / present perfect).",
           "answerHint": "Try \"Every week I check official portals; last Friday I verified an alert, and recently our class has gradually stopped forwarding rumours.\""
         },
         "connectedSpeech": [
@@ -1784,7 +1784,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 2-minute Unit 7 Explanation Checkpoint if you want to tighten a tense transition:",
+          "situation": "During your 2-minute Unit 8 Explanation Checkpoint if you want to tighten a tense transition:",
           "phrases": [
             "Let me shift from yesterday’s lab to our recent progress this week.",
             "Sorry — he does not skip steps, not \"he don’t\".",

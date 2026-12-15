@@ -1,6 +1,6 @@
 {
   "id": "u14",
-  "orderIndex": 9,
+  "orderIndex": 10,
   "stage": "developing",
   "title": "Explaining How Things Work (Science & Everyday Tech)",
   "focusSkills": "Speaking, Process Explanations & Precision",
@@ -162,7 +162,7 @@
           },
           {
             "sentence": "Finally, rechargeable cells store energy during midday so the lamp stays battery-powered after sunset.",
-            "tip": "Weaves Unit 9 vocabulary smoothly into the closing step."
+            "tip": "Weaves Unit 10 vocabulary smoothly into the closing step."
           }
         ],
         "l1Traps": [
@@ -322,7 +322,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u13",
-          "prompt": "Bridge from Unit 8: compare why a solar-powered fan is quieter and more beneficial in the long run before explaining step by step how its circuit works.",
+          "prompt": "Bridge from Unit 9: compare why a solar-powered fan is quieter and more beneficial in the long run before explaining step by step how its circuit works.",
           "answerHint": "Try \"A solar fan is quieter and cleaner than a fuel generator; first, the rooftop panel converts sunlight into direct electric current.\""
         },
         "connectedSpeech": [
@@ -645,7 +645,7 @@
           },
           {
             "sentence": "Notice how each component connects neatly along the board so judges can trace the circuit.",
-            "tip": "Polished exhibition cue using Unit 9 vocabulary."
+            "tip": "Polished exhibition cue using Unit 10 vocabulary."
           }
         ],
         "l1Traps": [
@@ -801,7 +801,7 @@
         "writingChecklist": [
           "Write \"Let me show you [device]\" cleanly without adding \"to\" before \"you\".",
           "Use \"when the battery runs out\" (not \"when the battery finish\").",
-          "Include \"Notice how...\" and at least three Unit 9 vocabulary terms."
+          "Include \"Notice how...\" and at least three Unit 10 vocabulary terms."
         ],
         "connectedSpeech": [
           {
@@ -1040,7 +1040,7 @@
         "writingChecklist": [
           "Check singular devices with \"has\" (\"This device has...\") and crisp present simple (\"First, we turn on...\").",
           "Organize cleanly into Overview -> Step-by-Step Operation -> Practical Benefit (\"As a result...\").",
-          "Use at least three Unit 9 vocabulary words naturally."
+          "Use at least three Unit 10 vocabulary words naturally."
         ],
         "connectedSpeech": [
           {
@@ -1555,7 +1555,7 @@
       "id": "u14-l7",
       "unitId": "u14",
       "orderIndex": 7,
-      "title": "Unit 9 Science & Everyday Tech Explainer Checkpoint",
+      "title": "Unit 10 Science & Everyday Tech Explainer Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 17,
       "speakingMin": 11,
@@ -1575,7 +1575,7 @@
           "why": "Change \"carry\" to \"carries\" after singular subject \"The copper wire\", and say \"very useful\" (never \"very much useful\")."
         },
         "conceptTitle": "Checkpoint Mastery: \"-ies\" Agreement & Crisp Technical Clarity",
-        "conceptLead": "Before delivering your 2-minute technical demonstration, polish two final checks alongside your Unit 9 process toolkit:",
+        "conceptLead": "Before delivering your 2-minute technical demonstration, polish two final checks alongside your Unit 10 process toolkit:",
         "urduConcept": "عملی مظاہرے سے پہلے دو آخری نکات یاد رکھیں: واحد فاعل کے ساتھ carry کی شکل carries (اور supply کی supplies) بنتی ہے، اور useful سے پہلے صرف very لگائیں۔",
         "keyRules": [
           {
@@ -1607,7 +1607,7 @@
           },
           {
             "sentence": "Step by step, every component works in harmony so that clean energy powers everyday learning.",
-            "tip": "Strong checkpoint closing weaving Unit 9 vocabulary."
+            "tip": "Strong checkpoint closing weaving Unit 10 vocabulary."
           }
         ],
         "l1Traps": [
@@ -1767,7 +1767,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u13",
-          "prompt": "Bridge from Unit 8: explain why a clean solar study kit is quieter and healthier than kerosene lamps before walking through how your mechanism works step by step.",
+          "prompt": "Bridge from Unit 9: explain why a clean solar study kit is quieter and healthier than kerosene lamps before walking through how your mechanism works step by step.",
           "answerHint": "Try \"Solar LED lamps are much healthier and cleaner than fuel lamps; first, the solar strip converts sunlight into stored energy.\""
         },
         "connectedSpeech": [
@@ -1785,7 +1785,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 2-minute Unit 9 Tech Demo Checkpoint if you catch a singular-verb slip or want to add an analogy:",
+          "situation": "During your 2-minute Unit 10 Tech Demo Checkpoint if you catch a singular-verb slip or want to add an analogy:",
           "phrases": [
             "Sorry — the insulated copper wire carries electric current, with \"-ies\" for singular \"wire\".",
             "To picture that easily, think of the solar battery like a water tank that stores energy for cloudy hours.",

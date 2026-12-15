@@ -57,12 +57,13 @@ describe('Milestone 6A Backwards-Compatible LessonContent Schema', () => {
     }
     assert.equal(
       FALLBACK_CURRICULUM_UNITS.length,
-      20,
-      'Canonical FALLBACK_CURRICULUM_UNITS must contain all 20 units'
+      24,
+      'Canonical FALLBACK_CURRICULUM_UNITS must contain all 24 units'
     );
-    assert.ok(
-      totalLessonsChecked >= 100,
-      `Expected >= 100 canonical fallback lessons (found ${totalLessonsChecked})`
+    assert.equal(
+      totalLessonsChecked,
+      168,
+      `Expected 168 canonical fallback lessons (found ${totalLessonsChecked})`
     );
   });
 

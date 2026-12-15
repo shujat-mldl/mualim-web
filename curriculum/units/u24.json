@@ -1,0 +1,1835 @@
+{
+  "id": "u24",
+  "orderIndex": 23,
+  "stage": "advanced",
+  "title": "Modern Workplace, University & Digital Professional Oracy",
+  "focusSkills": "Professional Standups, Feedback & Leadership",
+  "summary": "Lead crisp 90-second standups, exchange constructive peer feedback, flag timeline risks transparently, write executive action-item recaps, and chair focused hybrid meetings.",
+  "whyItMatters": "University labs, internships, and modern Pakistani tech and global workplaces reward speakers who stay concise, transparent, and solution-oriented on live and hybrid calls.",
+  "speakingTargetMin": 68,
+  "objectives": [
+    "Deliver concise 90-second progress standups naming deliverables, milestones, and blockers without rambling.",
+    "Give and receive constructive feedback, escalate timeline risks early, and navigate hybrid call audio lag gracefully.",
+    "Chair a timed decision meeting and write an executive recap with clear owners, action items, and alignment."
+  ],
+  "vocab": [
+    {
+      "word": "agenda",
+      "ipa": "/əˈdʒen.də/",
+      "urdu": "ایجنڈا / کارروائی کی فہرست",
+      "ex": "Sharing a three-point agenda before the call keeps every speaker focused."
+    },
+    {
+      "word": "blocker",
+      "ipa": "/ˈblɒk.ər/",
+      "urdu": "رکاوٹ / کام روکنے والا مسئلہ",
+      "ex": "Our main blocker today is waiting for sensor calibration data from the lab."
+    },
+    {
+      "word": "deliverable",
+      "ipa": "/dɪˈlɪv.ər.ə.bəl/",
+      "urdu": "طے شدہ حتمی کام",
+      "ex": "Each intern owns one measurable deliverable before Friday’s demo review."
+    },
+    {
+      "word": "milestone",
+      "ipa": "/ˈmaɪl.stəʊn/",
+      "urdu": "اہم سنگِ میل",
+      "ex": "Completing user testing in Islamabad marked our second major project milestone."
+    },
+    {
+      "word": "constructive",
+      "ipa": "/kənˈstrʌk.tɪv/",
+      "urdu": "تعمیری",
+      "ex": "Constructive feedback focuses on specific evidence and clear next steps rather than personal criticism."
+    },
+    {
+      "word": "transparent",
+      "ipa": "/trænˈspær.ənt/",
+      "urdu": "شفاف / کھلا اور واضح",
+      "ex": "Being transparent about a schedule risk early gives mentors time to adjust scope."
+    },
+    {
+      "word": "concise",
+      "ipa": "/kənˈsaɪs/",
+      "urdu": "مختصر اور جامع",
+      "ex": "A concise ninety-second briefing respects everyone’s time while highlighting key risks."
+    },
+    {
+      "word": "escalate",
+      "ipa": "/ˈes.kə.leɪt/",
+      "urdu": "بالا سطح پر آگاہ کرنا",
+      "ex": "If the server outage continues past noon, we will escalate the issue to the lead engineer."
+    },
+    {
+      "word": "align",
+      "ipa": "/əˈlaɪn/",
+      "urdu": "ہم آہنگ ہونا / متفق ہونا",
+      "ex": "Let us align on top priorities before assigning individual research tasks."
+    },
+    {
+      "word": "bandwidth",
+      "ipa": "/ˈbænd.wɪdθ/",
+      "urdu": "کام کی گنجائش / دستیاب وقت",
+      "ex": "Right now our design team does not have the bandwidth to add two extra screens before launch."
+    },
+    {
+      "word": "action item",
+      "ipa": "/ˈæk.ʃən ˌaɪ.təm/",
+      "urdu": "عملی ذمہ داری / طے شدہ قدم",
+      "ex": "Every action item in our recap includes one clear owner and a firm due date."
+    },
+    {
+      "word": "circle back",
+      "ipa": "/ˈsɜː.kəl bæk/",
+      "urdu": "دوبارہ رابطہ یا رجوع کرنا",
+      "ex": "Let me check the budget figures and circle back to you by four o’clock."
+    },
+    {
+      "word": "walk through",
+      "ipa": "/wɔːk θruː/",
+      "urdu": "مرحلہ وار وضاحت کرنا",
+      "ex": "Zain will walk through the prototype dashboard in three minutes before we vote."
+    },
+    {
+      "word": "keep in the loop",
+      "ipa": "/kiːp ɪn ðə luːp/",
+      "urdu": "باخبر رکھنا",
+      "ex": "Please keep our Karachi coordinator in the loop whenever delivery dates shift."
+    },
+    {
+      "word": "wrap up",
+      "ipa": "/ræp ʌp/",
+      "urdu": "مختصر خلاصے کے ساتھ ختم کرنا",
+      "ex": "To wrap up on schedule, let us confirm all three owners and next Tuesday’s checkpoint."
+    }
+  ],
+  "requiresCheckpoint": true,
+  "lessons": [
+    {
+      "id": "u24-l1",
+      "unitId": "u24",
+      "orderIndex": 1,
+      "title": "Running a Crisp 90-Second Standup: Progress, Plans & Blockers",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Deliver a sharp, high-signal 90-second project standup aloud covering completed work, today’s concrete deliverable, and any blocker with a specific ask.",
+        "whyMatters": "University labs, startups, and global remote teams begin each morning with quick standups — concise, action-oriented updates immediately build professional credibility.",
+        "urduIntro": "اس سبق میں آپ یونیورسٹی لیب یا پروفیشنل ٹیم کے لیے 90 سیکنڈ کا مختصر اور جامع اسٹینڈ اپ اپ ڈیٹ (مکمل کام، آج کا ہدف اور واضح رکاوٹ یا blocker) بیان کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "University Innovation Lab, Islamabad",
+          "role": "Student software and research intern giving a 90-second morning standup update to your lab lead and four peers",
+          "goal": "Summarize yesterday’s completed task in past simple, name today’s measurable deliverable, and surface one blocker with a clear, modern request."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the rambling past-continuous phrasing and outdated office cliché, then reveal the crisp modern standup update:",
+          "slipSentence": "Yesterday I was doing work on slides and today also I am doing same — kindly do the needful for our data.",
+          "correctedSentence": "Yesterday I finalized our survey slides; today my deliverable is testing the dashboard prototype, and my one blocker is lab CSV access — could you share the verified file by two o’clock?",
+          "why": "Modern professional English replaces vague \"was doing work\" and stiff \"kindly do the needful\" with concrete verbs (\"finalized\"), clear deliverables, and a timed ask."
+        },
+        "conceptTitle": "Done (Past Simple) -> Next Deliverable -> Blocker & Specific Ask",
+        "conceptLead": "Structure every daily standup into three concise, high-impact beats that finish cleanly under ninety seconds:",
+        "urduConcept": "مختصر اور مؤثر اسٹینڈ اپ اپ ڈیٹ کے تین واضح حصے ہیں: 1) کل مکمل کیا گیا کام (سادہ ماضی)، 2) آج کا طے شدہ کام (deliverable)، 3) کسی رکاوٹ (blocker) اور مطلوبہ مدد کی شفاف وضاحت۔",
+        "keyRules": [
+          {
+            "title": "Use Crisp Past Simple for Completed Milestones",
+            "rule": "Swap vague \"I was doing work on...\" for measurable verbs: \"Yesterday I finalized...\", \"I verified...\", or \"I resolved...\".",
+            "example": "Yesterday I finalized the Islamabad sensor dataset and uploaded our cleaned summary table."
+          },
+          {
+            "title": "Name One Concrete Deliverable for Today",
+            "rule": "Tell teammates exactly what will exist by the end of the day so everyone stays aligned without follow-up guesswork.",
+            "example": "Today my main deliverable is completing a three-minute walk-through of the interactive energy dashboard."
+          },
+          {
+            "title": "Surface Blockers Transparently With a Timed Ask",
+            "rule": "Replace stiff \"kindly do the needful\" with a polite, specific request naming who and when.",
+            "example": "My only blocker is missing Wi-Fi credentials on the test tablet — could Tariq share access by noon so we stay on track?"
+          }
+        ],
+        "badExample": "\"Yesterday I was working on slides and today also same thing; kindly do the needful on our CSV file soon.\"",
+        "goodExample": "\"To keep this concise: yesterday I finalized the survey slides; today my deliverable is testing the prototype dashboard; my one blocker is lab CSV access — could you share that file by two o’clock?\"",
+        "examples": [
+          {
+            "sentence": "Yesterday I completed our pilot test log, and today my core deliverable is drafting the two-page evaluation summary.",
+            "tip": "Crisp tense contrast + concrete \"deliverable\"."
+          },
+          {
+            "sentence": "To stay transparent, my single blocker is waiting on lab router approval before our afternoon demo.",
+            "tip": "Surfaces a \"blocker\" early with calm executive clarity."
+          },
+          {
+            "sentence": "Once I receive the dataset at noon, I will circle back in the group channel to keep everyone in the loop.",
+            "tip": "Modern workplace phrasal verbs \"circle back\" and \"keep in the loop\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Yesterday I was doing work on slides and today also I am doing same.",
+            "naturalEnglish": "Yesterday I finalized the survey slides; today I am testing the prototype, and my one blocker is lab Wi-Fi access.",
+            "urduHint": "\"was doing work\" اور \"doing same\" سے اصل پیش رفت واضح نہیں ہوتی؛ ٹھوس افعال (finalized, tested) اور آج کا واضح ہدف (deliverable) بیان کریں۔",
+            "explanation": "Use crisp past-simple accomplishment verbs plus a clear current deliverable."
+          },
+          {
+            "commonSlip": "Kindly do the needful for our lab data as soon as possible.",
+            "naturalEnglish": "Could you share the verified CSV file by two o’clock so we stay on track?",
+            "urduHint": "\"kindly do the needful\" پرانا اور مبہم دفتری جملہ ہے؛ جدید پروفیشنل انگریزی میں واضح عمل اور وقت (share the file by two o'clock) بیان کریں۔",
+            "explanation": "Replace archaic \"do the needful\" with a polite, specific, time-bound request."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Lab Lead Dr. Amna",
+            "line": "Good morning, Islamabad Innovation Lab! Let us keep our standup concise at ninety seconds each — Hamza, would you like to kick us off?",
+            "highlight": "keep our standup concise",
+            "urduGloss": "صبح بخیر، اسلام آباد انوویشن لیب! آئیں اپنا اسٹینڈ اپ فی کس نوے سیکنڈ میں مختصر رکھیں — حمزہ، کیا آپ آغاز کرنا چاہیں گے؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Gladly! Yesterday I finalized our solar-meter calibration script and logged all forty campus readings cleanly.",
+            "highlight": "finalized our solar-meter calibration script",
+            "urduGloss": "خوشی سے! کل میں نے ہمارا سولر میٹر کیلیبریشن اسکرپٹ مکمل کر لیا اور کیمپس کی تمام چالیس ریڈنگز درست درج کر دیں۔"
+          },
+          {
+            "speaker": "Dr. Amna",
+            "line": "Great progress — what is your primary deliverable before tomorrow’s milestone review?",
+            "highlight": "primary deliverable before tomorrow’s milestone review",
+            "urduGloss": "عمدہ پیش رفت — کل کے سنگِ میل جائزے سے پہلے آپ کا بنیادی حتمی کام (deliverable) کیا ہے؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Today my main deliverable is wiring the dashboard alert panel so we can walk through live figures during Friday’s demo.",
+            "highlight": "walk through live figures",
+            "urduGloss": "آج میرا بنیادی کام ڈیش بورڈ الرٹ پینل کو جوڑنا ہے تاکہ جمعے کے ڈیمو میں ہم لائیو اعدادوشمار کی مرحلہ وار وضاحت کر سکیں۔"
+          },
+          {
+            "speaker": "Dr. Amna",
+            "line": "Clear target! Are you facing any blocker that we should clear right after this standup?",
+            "highlight": "facing any blocker",
+            "urduGloss": "واضح ہدف! کیا آپ کو کسی ایسی رکاوٹ (blocker) کا سامنا ہے جسے ہمیں اس اسٹینڈ اپ کے فوراً بعد دور کرنا چاہیے؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Yes, one small blocker: I need read access to the verified CSV folder — could Bilal share that link by noon? I will circle back once tests pass to keep everyone in the loop.",
+            "highlight": "keep everyone in the loop",
+            "urduGloss": "جی، ایک چھوٹی سی رکاوٹ ہے: مجھے تصدیق شدہ CSV فولڈر تک رسائی چاہیے — کیا بلال دوپہر بارہ بجے تک لنک شیئر کر سکتے ہیں؟ ٹیسٹ مکمل ہوتے ہی میں سب کو باخبر رکھنے کے لیے دوبارہ اطلاع دوں گا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "blocker",
+            "stressGuide": "BLOK-er",
+            "ipa": "/ˈblɒk.ər/",
+            "tip": "Stress BLOK sharply at the start with a crisp /bl/ blend."
+          },
+          {
+            "word": "deliverable",
+            "stressGuide": "di-LIV-er-uh-bul",
+            "ipa": "/dɪˈlɪv.ər.ə.bəl/",
+            "tip": "Stress LIV clearly with a clean /v/ and keep the trailing syllables light."
+          },
+          {
+            "word": "concise",
+            "stressGuide": "kun-SYS",
+            "ipa": "/kənˈsaɪs/",
+            "tip": "Keep \"kun\" quick and lift clearly onto SYS with a sharp /s/ ending."
+          }
+        ],
+        "shadowLines": [
+          "Yesterday I finalized our dataset; today my main deliverable is testing the alert dashboard before Friday’s milestone.",
+          "My only blocker is folder access — could you share that link by noon so we stay aligned?"
+        ],
+        "speakPrompt": "Deliver a crisp 60–90 second morning standup at Islamabad’s University Innovation Lab. State what you completed yesterday, name today’s measurable deliverable, and raise one blocker with a clear, modern timed ask.",
+        "speakStarter": "\"To keep my update concise: yesterday I finalized ______. Today my core deliverable is ______, and my one blocker is ______ — could ______ share ______ by ______?\"",
+        "speakingFrame": [
+          "1. Completed work: \"Yesterday I completed / finalized ______ for our ______ milestone.\"",
+          "2. Today’s deliverable: \"Today my main deliverable is ______ so we can walk through it tomorrow.\"",
+          "3. Blocker & timed ask: \"My single blocker is ______ — could ______ help by ______, and I will circle back to keep everyone in the loop.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Could you ______ by two o’clock so our Islamabad lab team stays on track for Friday’s demo?",
+            "opts": [
+              "share the verified CSV file",
+              "kindly do the needful",
+              "do needful CSV urgently"
+            ],
+            "ans": "share the verified CSV file",
+            "category": "error_spot",
+            "explanation": "Modern professional English names the exact action and deadline instead of \"kindly do the needful\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Each university intern owns one measurable ______ before Thursday’s milestone review.",
+            "opts": [
+              "blocking",
+              "concise",
+              "deliverable"
+            ],
+            "ans": "deliverable",
+            "category": "collocation",
+            "explanation": "\"Owns one measurable deliverable\" is standard modern project and workplace usage."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Yesterday afternoon Hamza ______ the solar calibration script and logged forty clean readings.",
+            "opts": [
+              "was doing work on",
+              "finalized",
+              "finalizing"
+            ],
+            "ans": "finalized",
+            "category": "tense",
+            "explanation": "Completed past standup achievements use crisp simple past verbs (\"finalized\")."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Our hardware sensor is still waiting for lab approval; ______, I am finishing the documentation today so no time is wasted.",
+            "opts": [
+              "consequently",
+              "unless",
+              "although"
+            ],
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" shows a proactive, solution-oriented pivot around a blocker."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which 90-second standup update communicates highest clarity and executive polish?",
+            "opts": [
+              "Yesterday I was doing work on slides and today also I am doing same, kindly do the needful.",
+              "Everything is fine, no updates except I am busy with lab files.",
+              "Yesterday I finalized the survey slides; today my deliverable is testing the prototype, and my single blocker is CSV access — could Bilal share the link by noon?"
+            ],
+            "ans": "Yesterday I finalized the survey slides; today my deliverable is testing the prototype, and my single blocker is CSV access — could Bilal share the link by noon?",
+            "category": "register",
+            "explanation": "Concrete past win + clear deliverable + transparent blocker + timed ask defines world-class standups."
+          }
+        ],
+        "writingPrompt": "Write a 90–105 word concise written standup update for your Islamabad University Innovation Lab channel covering yesterday’s milestone, today’s deliverable, one clear blocker with a timed ask, and how you will keep teammates in the loop.",
+        "writingPlaceholder": "Example: Morning team — here is my concise Tuesday standup update from our Islamabad Innovation Lab...",
+        "writingSample": "Morning team — here is my concise Tuesday standup update from our Islamabad Innovation Lab. Yesterday I finalized the solar-meter calibration script and uploaded forty verified readings toward our second milestone. Today my primary deliverable is connecting the dashboard alert panel so we can walk through live trends during Friday’s review. To stay transparent, my single blocker right now is missing read access to the shared CSV folder; could Bilal share that link by noon? Once tests pass this afternoon, I will circle back in the group channel immediately to keep everyone in the loop.",
+        "rubricKeywords": [
+          "concise",
+          "milestone",
+          "deliverable",
+          "transparent",
+          "blocker",
+          "keep in the loop"
+        ],
+        "writingChecklist": [
+          "Follow Done -> Today’s Deliverable -> Blocker & Timed Ask clearly.",
+          "Replace vague \"was doing work\" and \"kindly do the needful\" with concrete verbs.",
+          "Aim for 90–105 polished executive words."
+        ],
+        "spiralReview": {
+          "fromUnitId": "u19",
+          "prompt": "Bridge from Unit 22: carry the objective, evidence-first discipline you built when presenting data charts into a concise 90-second university lab standup.",
+          "answerHint": "Try \"Yesterday I verified forty calibrated readings from our Islamabad survey chart; today my deliverable is wiring the dashboard, and my one blocker is shared CSV access.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "keep in the loop",
+            "linkingGuide": "kee-PIN thuh LOOP",
+            "ipa": "/kiːp ɪn ðə luːp/",
+            "tip": "Link \"keep\" + \"in\" smoothly while stressing PIN and LOOP with crisp pacing."
+          },
+          {
+            "phrase": "circle back once",
+            "linkingGuide": "SER-kul BAK wuns",
+            "ipa": "/ˈsɜː.kəl bæk wʌns/",
+            "tip": "Stress SER and BAK cleanly to sound confident and reliable on team calls."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a morning standup when you notice your update is getting slightly too detailed:",
+          "phrases": [
+            "To keep my update concise for the whole lab, let me summarize the headline blocker and walk through the details offline.",
+            "Actually, let me state today’s deliverable in one sentence: a tested alert panel ready by five.",
+            "I will circle back right after standup with Bilal so we do not hold up the rest of the team."
+          ],
+          "urduTip": "اسٹینڈ اپ میٹنگ میں تفصیل لمبی ہونے لگے تو فوراً خلاصہ پیش کر کے تکنیکی بات میٹنگ کے بعد کے لیے رکھنا پیشہ ورانہ مہارت ہے۔"
+        }
+      }
+    },
+    {
+      "id": "u24-l2",
+      "unitId": "u24",
+      "orderIndex": 2,
+      "title": "Giving & Receiving Constructive Peer Feedback Without Ego",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice delivering evidence-based constructive peer feedback (Strength -> Specific Observation -> Concrete Suggestion) and receiving critique calmly with curiosity instead of ego.",
+        "whyMatters": "Strong university seminars and modern engineering or design teams improve work rapidly because members critique the artifact, never the person.",
+        "urduIntro": "اس سبق میں آپ تحقیق اور ڈیزائن سیمینار میں شواہد پر مبنی تعمیری رائے (constructive feedback) دینا اور انا (ego) کے بغیر دوسروں کی تنقید سے سیکھنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Research & Design Seminar, Lahore",
+          "role": "Seminar peer reviewing a classmate’s research poster and responding openly when a mentor critiques your own chart legend",
+          "goal": "Name one genuine strength first, offer one specific improvement grounded in evidence, and respond to feedback on your own work with gratitude and curiosity."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the harsh personal critique and defensive ego response, then reveal the constructive seminar exchange:",
+          "slipSentence": "Your chart is totally confusing and weak! Actually you didn’t understand my concept at all.",
+          "correctedSentence": "Your headline insight is clear and compelling, and simplifying the color legend would make the chart much faster to scan. — Thank you for flagging that; let me walk through how we can make that visual clearer.",
+          "why": "Vague insults (\"totally confusing and weak\") shut people down, while ego-driven replies stall growth; specific artifact-focused feedback invites immediate collaboration."
+        },
+        "conceptTitle": "Strength -> Specific Artifact Observation -> Actionable Upgrade",
+        "conceptLead": "Keep every seminar or workplace design review sharp, kind, and genuinely useful with three balanced moves:",
+        "urduConcept": "تعمیری رائے (constructive feedback) کے تین سنہری اصول: 1) کام کی حقیقی خوبی نمایاں کریں، 2) شخص کے بجائے مخصوص حصے کی نشاندہی کریں، 3) قابلِ عمل بہتری تجویز کریں — اور اپنی تنقید پر شکریہ کے ساتھ غور کریں۔",
+        "keyRules": [
+          {
+            "title": "Critique the Artifact, Never the Person",
+            "rule": "Focus on specific slides, charts, or sentences (\"Simplifying the legend would help viewers scan...\") rather than labeling work \"weak\".",
+            "example": "Your Lahore transit survey insight is strong, and tightening the axis labels would make the trend unmistakable."
+          },
+          {
+            "title": "Pair Every Observation With a Concrete Next Step",
+            "rule": "Replace empty criticism with a practical test or edit so the author knows exactly how to raise quality.",
+            "example": "One constructive tweak: grouping the four minor categories into \"Other\" will highlight the top two drivers immediately."
+          },
+          {
+            "title": "Receive Critique With Curiosity, Not Defensiveness",
+            "rule": "Thank the reviewer (\"Thank you for flagging that\"), ask one clarifying question, and confirm what you will refine.",
+            "example": "That is genuinely helpful feedback — let me walk through a cleaner color scale and circle back before Friday."
+          }
+        ],
+        "badExample": "\"Your poster is totally weak and confusing! — Actually you just didn’t understand my research!\"",
+        "goodExample": "\"Your core research question is crisp, and simplifying the color legend would make the data faster to scan. — Thank you for that constructive note; let me walk through a cleaner layout tonight.\"",
+        "examples": [
+          {
+            "sentence": "Your seminar opening hooks the audience immediately, and adding one clear legend label would strengthen Slide 4.",
+            "tip": "Models Strength -> Specific Artifact Upgrade cleanly."
+          },
+          {
+            "sentence": "Constructive peer feedback works best when both reviewer and author focus transparently on improving the deliverable.",
+            "tip": "Pairs \"constructive\", \"transparently\", and \"deliverable\"."
+          },
+          {
+            "sentence": "Thank you for flagging that gap — could you walk through which bar felt hardest to read so I can refine it?",
+            "tip": "Curious, ego-free reception of peer feedback."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Your chart is totally confusing and weak.",
+            "naturalEnglish": "Your headline insight is clear, and simplifying the color legend would make the chart faster to scan.",
+            "urduHint": "\"totally confusing and weak\" ذاتی تنقید لگتی ہے؛ تعمیری رائے میں پہلے مضبوط پہلو بتائیں اور پھر قابلِ عمل بہتری تجویز کریں۔",
+            "explanation": "Anchor feedback in one strength plus a concrete, actionable visual improvement."
+          },
+          {
+            "commonSlip": "Actually you didn’t understand my concept.",
+            "naturalEnglish": "Thank you for flagging that — let me walk through how we can make that chart clearer.",
+            "urduHint": "اگر سامع کو چارٹ سمجھ نہ آئے تو اسے الزام دینے کے بجائے شکر گزاری کے ساتھ وضاحت اور بہتری کا موقع سمجھیں۔",
+            "explanation": "Treat reviewer confusion as valuable signal for clarity rather than defending your ego."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zara",
+            "line": "Salman, thanks for letting me review your Lahore design-seminar poster ahead of tomorrow’s showcase — may I share two quick constructive notes?",
+            "highlight": "share two quick constructive notes",
+            "urduGloss": "سلمان، کل کی نمائش سے پہلے اپنا لاہور ڈیزائن سیمینار پوسٹر دکھانے کا شکریہ — کیا میں دو مختصر تعمیری نکات شیئر کر سکتی ہوں؟"
+          },
+          {
+            "speaker": "Salman",
+            "line": "Please do, Zara — transparent peer feedback always catches blind spots I miss on my own.",
+            "highlight": "transparent peer feedback",
+            "urduGloss": "ضرور زارا — شفاف ہم جماعت رائے ہمیشہ وہ خامیاں پکڑ لیتی ہے جو مجھ سے اکیلے رہ جاتی ہیں۔"
+          },
+          {
+            "speaker": "Zara",
+            "line": "First, your research headline and field-interview summary are crisp and persuasive. On the bottom bar chart, though, six similar shades make the legend slow to scan.",
+            "highlight": "six similar shades make the legend slow to scan",
+            "urduGloss": "پہلا، آپ کی تحقیقی سرخی اور فیلڈ انٹرویو خلاصہ واضح اور مؤثر ہے۔ تاہم نیچے والے بار چارٹ میں چھ ملتے جلتے رنگوں سے لیجنڈ جلدی سمجھ نہیں آتا۔"
+          },
+          {
+            "speaker": "Salman",
+            "line": "Thank you for flagging that without hesitation! If I switch to two high-contrast colors and bold the peak bar, would that resolve the clutter?",
+            "highlight": "Thank you for flagging that",
+            "urduGloss": "بلا جھجھک نشاندہی کرنے کا شکریہ! اگر میں دو نمایاں رنگ استعمال کروں اور سب سے اونچے بار کو بولڈ کر دوں، تو کیا الجھن دور ہو جائے گی؟"
+          },
+          {
+            "speaker": "Zara",
+            "line": "Yes — that single change would let judges grasp your core finding in three seconds! Let me also walk through one small typo in the footnote.",
+            "highlight": "walk through one small typo",
+            "urduGloss": "جی — اس ایک تبدیلی سے جج تین سیکنڈ میں آپ کا بنیادی نتیجہ سمجھ لیں گے! میں فٹ نوٹ کی ایک چھوٹی سی ٹائپو کی بھی نشاندہی کر دوں۔"
+          },
+          {
+            "speaker": "Salman",
+            "line": "I truly appreciate how constructive and specific your review is — I will refine both items tonight and circle back with the clean print proof.",
+            "highlight": "refine both items tonight",
+            "urduGloss": "میں واقعی آپ کے تعمیری اور واضح جائزے کی قدر کرتا ہوں — میں آج رات دونوں چیزیں بہتر کر کے صاف پرنٹ پروف دوبارہ دکھاؤں گا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "constructive",
+            "stressGuide": "kun-STRUK-tiv",
+            "ipa": "/kənˈstrʌk.tɪv/",
+            "tip": "Stress STRUK strongly in the middle and keep the /str/ blend crisp."
+          },
+          {
+            "word": "transparent",
+            "stressGuide": "trans-PAIR-unt",
+            "ipa": "/trænˈspær.ənt/",
+            "tip": "Lift your voice clearly onto PAIR in the second syllable."
+          },
+          {
+            "word": "feedback",
+            "stressGuide": "FEED-bak",
+            "ipa": "/ˈfiːd.bæk/",
+            "tip": "Stress FEED firmly at the start and treat \"feedback\" as uncountable (never \"feedbacks\")."
+          }
+        ],
+        "shadowLines": [
+          "Your headline insight is compelling, and simplifying the color legend would make the chart much faster to scan.",
+          "Thank you for that constructive feedback — let me refine the layout tonight and circle back with the updated draft."
+        ],
+        "speakPrompt": "Deliver a 60-second peer review at a Lahore research seminar: praise one specific strength in a classmate’s poster, give one concrete artifact-focused suggestion, and then model a calm, ego-free reply receiving feedback on your own work.",
+        "speakStarter": "\"First, your ______ is concise and clear; one constructive tweak would be ______. And on my own draft, thank you for flagging ______ — I will ______.\"",
+        "speakingFrame": [
+          "1. Genuine strength: \"Your core insight on ______ is crisp and well supported by evidence.\"",
+          "2. Specific upgrade: \"One constructive improvement would be simplifying ______ so viewers grasp ______ faster.\"",
+          "3. Ego-free reception: \"Thank you for flagging that on my chart — let me walk through a cleaner version and circle back tomorrow.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Transparent peer ______ helps seminar presenters catch blind spots before final submission.",
+            "opts": [
+              "feedbacks",
+              "feedback",
+              "a feedback"
+            ],
+            "ans": "feedback",
+            "category": "error_spot",
+            "explanation": "\"Feedback\" is an uncountable noun in standard English — never write \"feedbacks\" or \"a feedback\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Simplifying the color legend ______ make the Lahore survey bar chart much faster for judges to scan.",
+            "opts": [
+              "would",
+              "will be",
+              "had"
+            ],
+            "ans": "would",
+            "category": "structure",
+            "explanation": "Softening suggestions with modal \"would + base verb\" keeps peer feedback diplomatic and constructive."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Focusing on specific evidence rather than personal labels keeps every review calm and ______.",
+            "opts": [
+              "defensive",
+              "vague",
+              "constructive"
+            ],
+            "ans": "constructive",
+            "category": "collocation",
+            "explanation": "\"Constructive feedback / review\" focuses on actionable improvements."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Your headline argument is already strong; ______, tightening the six-color legend will make the trend unmistakable.",
+            "opts": [
+              "because",
+              "moreover",
+              "unless"
+            ],
+            "ans": "moreover",
+            "category": "connector",
+            "explanation": "\"Moreover\" builds smoothly from an acknowledged strength to a helpful visual upgrade."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which response models the highest professional maturity when a peer critiques your slide layout?",
+            "opts": [
+              "Thank you for flagging that — simplifying the color legend is a constructive suggestion, and I will circle back with a cleaner version tonight.",
+              "Actually you didn’t understand my concept because you read too fast.",
+              "Your own chart is totally weak too, so let us move on."
+            ],
+            "ans": "Thank you for flagging that — simplifying the color legend is a constructive suggestion, and I will circle back with a cleaner version tonight.",
+            "category": "register",
+            "explanation": "Gratitude + curiosity + clear action separates ego from the artifact."
+          }
+        ],
+        "writingPrompt": "Write a 90–105 word constructive peer-review memo for a Lahore research seminar highlighting one concrete strength in a classmate’s poster, offering two actionable chart refinements, and inviting a quick follow-up.",
+        "writingPlaceholder": "Example: Hi Salman, thank you for sharing your Lahore design-seminar poster ahead of tomorrow’s review...",
+        "writingSample": "Hi Salman, thank you for sharing your Lahore research-seminar poster ahead of tomorrow’s showcase. First, your central headline and field-interview summary are concise, well evidenced, and easy to follow. To make the final deliverable even stronger, I have two constructive suggestions. First, reducing the bottom chart from six similar shades to two high-contrast colors would make the key trend immediately scannable. Second, aligning the footnote labels will polish the bottom margin. Please let me know if you would like to walk through these refinements together this afternoon; I am happy to circle back before you send the print proof.",
+        "rubricKeywords": [
+          "concise",
+          "deliverable",
+          "constructive",
+          "align",
+          "walk through",
+          "circle back"
+        ],
+        "writingChecklist": [
+          "Lead with a genuine strength before naming artifact-specific upgrades.",
+          "Treat \"feedback\" as uncountable and soften suggestions with \"would\".",
+          "Keep the memo tight at 90–105 words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "thank you for flagging",
+            "linkingGuide": "THANK-yoo fer FLAG-ing",
+            "ipa": "/ˈθæŋk juː fɔː ˈflæɡ.ɪŋ/",
+            "tip": "Keep \"for\" light (\"fer\") and deliver THANK and FLAG with warm openness."
+          },
+          {
+            "phrase": "walk through a cleaner",
+            "linkingGuide": "wawk THROO-wuh KLEE-ner",
+            "ipa": "/wɔːk θruː ə ˈkliː.nər/",
+            "tip": "Silent \"l\" in \"walk\", then glide smoothly from \"through\" into \"a\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a seminar critique when you want to clarify that your suggestion is about the slide, not the presenter:",
+          "phrases": [
+            "To be transparent, your underlying research is strong — my suggestion is purely about making the chart easier to scan from row ten.",
+            "Let me phrase that more constructively: switching to two contrast colors would highlight your strongest finding right away.",
+            "How does that tweak land with your vision for the poster?"
+          ],
+          "urduTip": "تنقید کرتے وقت یہ واضح کرنا کہ رائے صرف چارٹ یا سلائیڈ کی بہتری کے لیے ہے، ہم جماعت کو فوری اعتماد دیتا ہے۔"
+        }
+      }
+    },
+    {
+      "id": "u24-l3",
+      "unitId": "u24",
+      "orderIndex": 3,
+      "title": "Role-Play: Flagging a Timeline Risk Early & Negotiating Scope",
+      "lessonType": "roleplay",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Act out a high-stakes hybrid internship video call in Karachi: escalate a milestone delay transparently early, explain bandwidth honestly, and propose a smart scope trade-off protecting the core deliverable.",
+        "whyMatters": "Hiding schedule risks until the night before launch destroys trust; managers and professors deeply respect interns who escalate risks early alongside practical options.",
+        "urduIntro": "اس رول پلے میں آپ ہائبرڈ انٹرن شپ ویڈیو کال کے دوران ڈیڈ لائن کے خطرے (timeline risk) کی بروقت اور شفاف اطلاع دینا اور بنیادی ہدف بچانے کے لیے دائرہ کار (scope) پر مذاکرات کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Hybrid Internship Video Call, Karachi",
+          "role": "Student product intern escalating a three-day API blocker to your Karachi engineering mentor before Friday’s demo milestone",
+          "goal": "State the blocker transparently using accurate duration tense, explain team bandwidth realistically, and recommend protecting the core deliverable while deferring one bonus screen."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the risky \"everything is fine\" evasion and \"since three days\" tense error, then reveal the transparent scope proposal:",
+          "slipSentence": "Everything is fine, we will try somehow even though we are stuck since three days!",
+          "correctedSentence": "To be transparent, we have been blocked on API access for three days, and our current bandwidth puts the bonus dashboard at risk — I recommend shipping the core deliverable Friday and moving analytics to Tuesday.",
+          "why": "Use present perfect \"have been blocked for three days\" (never \"are stuck since three days\"), and bring a concrete trade-off option when escalating a risk."
+        },
+        "conceptTitle": "Transparent Risk -> Accurate Bandwidth -> Clear Scope Options",
+        "conceptLead": "Escalate any project timeline risk like a seasoned teammate using three calm, solution-first moves:",
+        "urduConcept": "شیڈول کے خطرے کی بروقت اطلاع (escalate) تین پروفیشنل مراحل میں دیں: 1) شفاف حقائق اور درست مدت (for three days)، 2) دستیاب گنجائش (bandwidth) کا دیانت دارانہ جائزہ، 3) بنیادی کام بچانے کا قابلِ عمل متبادل۔",
+        "keyRules": [
+          {
+            "title": "Flag Risks Early — Never Hide Behind \"We Will Try Somehow\"",
+            "rule": "Open cleanly with \"To be transparent, I want to escalate a timeline risk early while we still have options.\"",
+            "example": "To be transparent, I want to flag a risk to Friday’s milestone so we can align on scope today."
+          },
+          {
+            "title": "Use Present Perfect + \"For\" for Duration (Never \"Since Three Days\")",
+            "rule": "Always say \"We have been blocked for three days\" (duration length = \"for\"; starting point = \"since Monday\").",
+            "example": "Our Karachi backend pair has been waiting on sandbox credentials for three days."
+          },
+          {
+            "title": "Bring Two Options & Recommend Protecting Core Scope",
+            "rule": "Pair every escalation with a smart recommendation: protect the core deliverable on Friday and defer stretch features cleanly.",
+            "example": "Given our bandwidth, I recommend shipping the core login and upload flow Friday and moving the bonus analytics chart to Tuesday."
+          }
+        ],
+        "badExample": "\"Everything is fine sir, we will manage somehow, though we are stuck since three days.\"",
+        "goodExample": "\"To be transparent, we have been blocked on API access for three days. Given our bandwidth, I recommend protecting Friday’s core deliverable and deferring the bonus chart to Tuesday — how does that align with your priorities?\"",
+        "examples": [
+          {
+            "sentence": "Because we have been waiting on external API keys for three days, I wanted to escalate this milestone risk early.",
+            "tip": "Accurate \"have been waiting ... for three days\" + \"escalate\"."
+          },
+          {
+            "sentence": "Being transparent about team bandwidth lets us align on a realistic scope before demo day.",
+            "tip": "Pairs \"transparent\", \"bandwidth\", and \"align\" smoothly."
+          },
+          {
+            "sentence": "If we protect the core deliverable for Friday and shift stretch analytics to Tuesday, quality stays uncompromised.",
+            "tip": "Solution-oriented scope negotiation."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Everything is fine, we will try somehow before Friday.",
+            "naturalEnglish": "To be transparent, our current bandwidth puts the bonus dashboard at risk — I recommend shipping the core deliverable Friday and moving analytics to Tuesday.",
+            "urduHint": "تاخیر چھپانے کے لیے \"Everything is fine\" کہنا نقصان دہ ہے؛ شفاف انداز میں خطرہ اور بنیادی ہدف بچانے کی تجویز پیش کریں۔",
+            "explanation": "Early transparency paired with a clear recommendation earns far greater executive trust than false reassurance."
+          },
+          {
+            "commonSlip": "We are stuck on API access since three days.",
+            "naturalEnglish": "We have been blocked on API access for three days, so I want to escalate this early.",
+            "urduHint": "تین دن کی مدت کے لیے \"since\" نہیں بلکہ \"for three days\" اور present perfect \"have been blocked\" استعمال ہوتا ہے۔",
+            "explanation": "Use \"have been blocked for [duration]\" and \"since [specific start point]\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mentor Kamran",
+            "line": "Thanks for jumping on our Karachi hybrid call, Ayesha — how are we tracking toward Friday’s milestone?",
+            "highlight": "tracking toward Friday’s milestone",
+            "urduGloss": "ہماری کراچی ہائبرڈ کال میں شامل ہونے کا شکریہ عائشہ — جمعے کے سنگِ میل کی طرف ہماری پیش رفت کیسی چل رہی ہے؟"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "Thanks, Kamran. To be completely transparent, I want to escalate a timeline risk early while we still have room to adjust scope.",
+            "highlight": "escalate a timeline risk early",
+            "urduGloss": "شکریہ کامران۔ مکمل شفافیت کے ساتھ میں وقت کے خطرے کی بروقت اطلاع دینا چاہتی ہوں جب تک ہمارے پاس دائرہ کار ایڈجسٹ کرنے کی گنجائش ہے۔"
+          },
+          {
+            "speaker": "Mentor Kamran",
+            "line": "I always appreciate early heads-ups — walk me through what is blocking the team.",
+            "highlight": "walk me through what is blocking the team",
+            "urduGloss": "میں ہمیشہ بروقت اطلاع کی قدر کرتا ہوں — مجھے مرحلہ وار بتائیں کہ ٹیم کے سامنے کیا رکاوٹ ہے۔"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "We have been blocked on payment-sandbox keys for three days. Even if access arrives tonight, our two-intern bandwidth is not enough to polish both the core submission flow and the bonus analytics panel by Friday.",
+            "highlight": "have been blocked on payment-sandbox keys for three days",
+            "urduGloss": "ہم تین دن سے پیمنٹ سینڈ باکس کیز کے انتظار میں رکے ہوئے ہیں۔ اگر آج رات بھی رسائی مل جائے تو دو انٹرنز کی دستیاب گنجائش میں جمعے تک بنیادی فلو اور بونس اینالیٹکس دونوں مکمل کرنا مشکل ہوگا۔"
+          },
+          {
+            "speaker": "Mentor Kamran",
+            "line": "Good catch. What scope trade-off do you recommend so our client demo still lands cleanly?",
+            "highlight": "scope trade-off do you recommend",
+            "urduGloss": "عمدہ نشاندہی۔ آپ دائرہ کار میں کیا توازن تجویز کرتی ہیں تاکہ ہمارا کلائنٹ ڈیمو کامیاب رہے؟"
+          },
+          {
+            "speaker": "Ayesha",
+            "line": "I recommend protecting our core deliverable for Friday at full quality and shifting the bonus analytics chart to Tuesday’s sprint. If we align on that, I will keep the entire Karachi team in the loop today.",
+            "highlight": "protecting our core deliverable",
+            "urduGloss": "میری تجویز ہے کہ ہم جمعے کے لیے اپنا بنیادی کام مکمل معیار کے ساتھ بچائیں اور بونس اینالیٹکس چارٹ منگل کے اسپرنٹ پر منتقل کر دیں۔ اگر ہم اس پر متفق ہو جائیں تو میں آج ہی پوری کراچی ٹیم کو باخبر کر دوں گی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "milestone",
+            "stressGuide": "MYL-stohn",
+            "ipa": "/ˈmaɪl.stəʊn/",
+            "tip": "Stress MYL cleanly at the start and finish on a clear long O in \"stohn\"."
+          },
+          {
+            "word": "escalate",
+            "stressGuide": "ES-kuh-layt",
+            "ipa": "/ˈes.kə.leɪt/",
+            "tip": "Stress ES strongly at the front and glide smoothly into -layt."
+          },
+          {
+            "word": "bandwidth",
+            "stressGuide": "BAND-with",
+            "ipa": "/ˈbænd.wɪdθ/",
+            "tip": "Keep BAND clear and let the \"d\" soften gently into \"with\" for natural speed."
+          }
+        ],
+        "shadowLines": [
+          "To be transparent, we have been blocked on sandbox credentials for three days and want to escalate early.",
+          "Given our bandwidth, I recommend protecting Friday’s core deliverable and moving the bonus analytics chart to Tuesday."
+        ],
+        "speakPrompt": "Role-play a Karachi hybrid internship video call with your engineering mentor. Escalate a three-day API blocker transparently, state your team’s bandwidth realistically, and negotiate scope to protect Friday’s core deliverable.",
+        "speakStarter": "\"To be transparent, I want to escalate a risk to Friday’s ______. We have been blocked for ______, and given our ______, I recommend ______.\"",
+        "speakingFrame": [
+          "1. Early transparent flag: \"To be transparent, I want to escalate a risk to ______ while we still have options.\"",
+          "2. Duration & bandwidth: \"We have been blocked on ______ for three days, so our current bandwidth cannot cover both features.\"",
+          "3. Smart recommendation: \"I recommend protecting the core deliverable on Friday and moving ______ to Tuesday — does that align with your priorities?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Our Karachi engineering interns ______ on sandbox API credentials for three days.",
+            "opts": [
+              "are blocked",
+              "are blocking",
+              "have been blocked"
+            ],
+            "ans": "have been blocked",
+            "category": "tense",
+            "explanation": "A state lasting up to now (\"for three days\") requires present perfect \"have been blocked\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. We have been waiting for vendor server keys ______ three full business days.",
+            "opts": [
+              "since",
+              "for",
+              "from"
+            ],
+            "ans": "for",
+            "category": "error_spot",
+            "explanation": "Use \"for\" with a duration length (\"for three days\"), not \"since\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Because our two-person team lacks the ______ for stretch features, let us protect the core deliverable first.",
+            "opts": [
+              "bandwidth",
+              "platform",
+              "receipt"
+            ],
+            "ans": "bandwidth",
+            "category": "collocation",
+            "explanation": "\"Lacks the bandwidth\" is natural workplace English for limited time and team capacity."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Escalating a risk early feels uncomfortable at first; ______, it builds far stronger mentor trust than a last-minute surprise.",
+            "opts": [
+              "therefore",
+              "because",
+              "however"
+            ],
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" contrasts initial discomfort with the major long-term trust benefit."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which update handles a hybrid internship schedule risk with true Advanced professionalism?",
+            "opts": [
+              "Everything is totally fine, we will manage somehow by Friday night!",
+              "To be transparent, we have been blocked for three days; given our bandwidth, I recommend shipping the core deliverable Friday and shifting bonus analytics to Tuesday.",
+              "We are stuck since three days, so please cancel our milestone demo."
+            ],
+            "ans": "To be transparent, we have been blocked for three days; given our bandwidth, I recommend shipping the core deliverable Friday and shifting bonus analytics to Tuesday.",
+            "category": "register",
+            "explanation": "Transparency + accurate duration + clear scope recommendation exemplifies workplace leadership."
+          }
+        ],
+        "writingPrompt": "Write a 90–105 word transparent risk-escalation update to your Karachi internship mentor explaining a three-day API blocker, realistic team bandwidth, and a recommended scope trade-off protecting Friday’s milestone.",
+        "writingPlaceholder": "Example: Hi Kamran, to stay transparent ahead of Friday’s milestone review, I am writing to escalate...",
+        "writingSample": "Hi Kamran, to stay transparent ahead of Friday’s Karachi milestone review, I am writing to escalate a timeline risk early while we still have clear options. Our backend pair has been blocked on external sandbox credentials for three days. Even if access arrives tonight, our current bandwidth will not allow us to polish both the core user flow and the bonus analytics dashboard without sacrificing quality. I recommend aligning on a focused scope: shipping the core deliverable cleanly on Friday and shifting bonus analytics to Tuesday. I will circle back immediately once vendor keys arrive and keep everyone in the loop.",
+        "rubricKeywords": [
+          "transparent",
+          "milestone",
+          "escalate",
+          "bandwidth",
+          "deliverable",
+          "align"
+        ],
+        "writingChecklist": [
+          "Use \"have been blocked for three days\" accurately (never \"since three days\").",
+          "Pair the risk with a clear scope recommendation protecting the core deliverable.",
+          "Stay concise and executive at 90–105 words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "to be transparent",
+            "linkingGuide": "tuh bee trans-PAIR-unt",
+            "ipa": "/tə biː trænˈspær.ənt/",
+            "tip": "Keep \"to be\" light and steady so PAIR lands with calm credibility."
+          },
+          {
+            "phrase": "align on scope",
+            "linkingGuide": "uh-LY-non SKOHP",
+            "ipa": "/əˈlaɪn ɒn skəʊp/",
+            "tip": "Link the /n/ of \"align\" cleanly into \"on\" before stressing SKOHP."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "On a live internship call when a mentor asks for firmer numbers behind your scope recommendation:",
+          "phrases": [
+            "Great question — let me walk through the exact hours remaining so our scope trade-off is grounded in data.",
+            "To clarify, our core submission flow is already ninety percent tested; only the stretch analytics chart is at risk.",
+            "If Tuesday works for the bonus feature, I will confirm the revised milestone in writing right after this call."
+          ],
+          "urduTip": "مینٹر کے مزید سوال پر گھبرانے کے بجائے واضح اوقات اور فیصد کے ساتھ اپنا متبادل منصوبہ بیان کریں۔"
+        }
+      }
+    },
+    {
+      "id": "u24-l4",
+      "unitId": "u24",
+      "orderIndex": 4,
+      "title": "Writing & Presenting Executive Meeting Recaps With Action Items",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Transform messy meeting notes into a crisp executive recap — both spoken in a 60-second wrap-up and written cleanly with Decisions, Action Items (Owner + Due Date), and Open Questions.",
+        "whyMatters": "Great meetings fail when nobody writes down who owns what; sending crisp action-item recaps makes you the person every professor and team lead relies on.",
+        "urduIntro": "اس سبق میں آپ بکھرے ہوئے میٹنگ نوٹس کو مختصر ایگزیکٹو خلاصے (executive recap) اور واضح عملی ذمہ داریوں (action items) میں بدل کر بولنا اور لکھنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Symposium Committee, Multan",
+          "role": "Committee secretary closing a planning meeting with a 60-second spoken recap and sending a concise follow-up summary",
+          "goal": "Summarize two key decisions, assign named owners and firm deadlines to every action item, and eliminate archaic bureaucratic phrases."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the outdated bureaucratic boilerplate and ownerless action item, then reveal the crisp executive recap:",
+          "slipSentence": "Please find attached herewith the minutes of meeting for your kind perusal; someone should confirm the venue soon.",
+          "correctedSentence": "Here is a concise recap of today’s decisions and action items: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
+          "why": "Modern executive writing drops stiff filler (\"attached herewith for your kind perusal\") and pairs every action item with ONE named owner and ONE exact deadline."
+        },
+        "conceptTitle": "Decisions Made -> Action Items (Owner + Date) -> Next Checkpoint",
+        "conceptLead": "Close every committee or university project meeting with three unmistakable blocks so zero tasks slip through the cracks:",
+        "urduConcept": "ہر پروفیشنل میٹنگ کا خلاصہ تین واضح حصوں میں پیش کریں: 1) حتمی فیصلے، 2) عملی ذمہ داریاں (action items) جن میں فرد کا نام اور مقررہ تاریخ ہو، 3) اگلی میٹنگ کا ایجنڈا یا چیک پوائنٹ۔",
+        "keyRules": [
+          {
+            "title": "Drop Archaic Clichés (\"Herewith\", \"Kind Perusal\")",
+            "rule": "Open modern recaps directly and warmly: \"Here is a concise recap of today’s Multan symposium call and our next action items.\"",
+            "example": "Here is a concise summary of the decisions we aligned on today and each owner’s due date."
+          },
+          {
+            "title": "Give Every Action Item One Named Owner & Firm Date",
+            "rule": "Never write \"Someone should confirm the venue soon\" — write \"Action item: Hina will confirm the venue by Wednesday at 3 PM.\"",
+            "example": "Action item: Bilal will circulate the finalized speaker agenda by Thursday noon."
+          },
+          {
+            "title": "Wrap Up Aloud in Under 60 Seconds Before Ending",
+            "rule": "Read the action items aloud before everyone disconnects so owners confirm their deadlines live.",
+            "example": "To wrap up on schedule, let me confirm all three action items and circle back on any missing dates."
+          }
+        ],
+        "badExample": "\"Please find attached herewith the minutes for your kind perusal. Someone should book the hall and call speakers soon.\"",
+        "goodExample": "\"Here is a concise recap of today’s symposium decisions. Action items: Hina will confirm the Multan auditorium by Wednesday at 3 PM, and Bilal will share the finalized agenda by Thursday noon.\"",
+        "examples": [
+          {
+            "sentence": "To wrap up our Multan committee call, we aligned on Saturday’s symposium agenda and two keynote panels.",
+            "tip": "Crisp spoken wrap-up using \"wrap up\", \"align\", and \"agenda\"."
+          },
+          {
+            "sentence": "Every action item in our recap names one accountable owner and a firm due date so nothing gets overlooked.",
+            "tip": "Clear executive accountability rule."
+          },
+          {
+            "sentence": "Please reply by five o’clock if any summary detail needs adjustment, and I will keep our faculty advisor in the loop.",
+            "tip": "Polite verification closing."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Please find attached herewith the minutes of meeting for your kind perusal.",
+            "naturalEnglish": "Here is a concise recap of today’s decisions and action items with owners and due dates.",
+            "urduHint": "\"attached herewith for your kind perusal\" فرسودہ دفتری زبان ہے؛ جدید پروفیشنل ای میل میں مختصر، واضح اور براہِ راست انداز (Here is a concise recap...) اپنائیں۔",
+            "explanation": "Modern global business English values direct clarity over Victorian boilerplate."
+          },
+          {
+            "commonSlip": "Someone should confirm the auditorium soon.",
+            "naturalEnglish": "Action item: Hina will confirm the auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
+            "urduHint": "\"someone\" اور \"soon\" سے کام التوا میں پڑ جاتا ہے؛ ہر عملی قدم (action item) کے ساتھ مخصوص فرد کا نام اور تاریخ لکھیں۔",
+            "explanation": "Assign one specific owner and exact due date/time to every action item."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Chair Dr. Tariq",
+            "line": "We have two minutes left in our Multan Symposium Committee meeting — Sana, could you walk through a quick wrap-up so everyone leaves aligned?",
+            "highlight": "walk through a quick wrap-up",
+            "urduGloss": "ہماری ملتان سمپوزیم کمیٹی میٹنگ میں دو منٹ باقی ہیں — ثنا، کیا آپ مختصر خلاصہ دہرا سکتی ہیں تاکہ سب متفق ہو کر اٹھیں؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Certainly! First, on decisions: we aligned on holding two student panels next Saturday and finalized our three-point morning agenda.",
+            "highlight": "aligned on holding two student panels",
+            "urduGloss": "ضرور! پہلا، فیصلوں کے حوالے سے: ہم اگلے ہفتے دو اسٹوڈنٹ پینلز منعقد کرنے پر متفق ہو گئے اور صبح کا تین نکاتی ایجنڈا حتمی کر لیا۔"
+          },
+          {
+            "speaker": "Chair Dr. Tariq",
+            "line": "Crisp summary! And who owns our two top action items before Thursday?",
+            "highlight": "two top action items",
+            "urduGloss": "واضح خلاصہ! اور جمعرات سے پہلے ہماری دو اہم عملی ذمہ داریاں کس کے پاس ہیں؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Action item one: Hina will confirm the main auditorium audio setup by Wednesday at three o’clock. Action item two: Usman will send speaker bios by Thursday noon.",
+            "highlight": "confirm the main auditorium audio setup by Wednesday",
+            "urduGloss": "پہلی عملی ذمہ داری: حنا بدھ تین بجے تک مین آڈیٹوریم کا آڈیو سیٹ اپ کنفرم کریں گی۔ دوسری ذمہ داری: عثمان جمعرات دوپہر تک مقررین کا تعارف بھیجیں گے۔"
+          },
+          {
+            "speaker": "Hina",
+            "line": "Confirmed on my end — I will keep the entire committee in the loop as soon as the venue office replies.",
+            "highlight": "Confirmed on my end",
+            "urduGloss": "میری طرف سے تصدیق ہے — جیسے ہی ہال آفس کا جواب آئے گا میں پوری کمیٹی کو باخبر رکھوں گی۔"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Wonderful! I will email this concise recap within thirty minutes and circle back on our budget quote before our Friday checkpoint.",
+            "highlight": "email this concise recap within thirty minutes",
+            "urduGloss": "بہت خوب! میں تیس منٹ کے اندر یہ مختصر خلاصہ ای میل کر دوں گی اور جمعے کے چیک پوائنٹ سے پہلے بجٹ تخمینے پر دوبارہ رابطہ کروں گی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "agenda",
+            "stressGuide": "uh-JEN-duh",
+            "ipa": "/əˈdʒen.də/",
+            "tip": "Stress JEN clearly in the middle and keep both \"uh\" vowels light."
+          },
+          {
+            "word": "align",
+            "stressGuide": "uh-LYN",
+            "ipa": "/əˈlaɪn/",
+            "tip": "The \"g\" in \"align\" is completely silent — stress LYN cleanly."
+          },
+          {
+            "word": "summary",
+            "stressGuide": "SUM-uh-ree",
+            "ipa": "/ˈsʌm.ər.i/",
+            "tip": "Stress SUM strongly at the front and glide smoothly through uh-ree."
+          }
+        ],
+        "shadowLines": [
+          "To wrap up on schedule, we aligned on Saturday’s agenda and confirmed clear owners for every action item.",
+          "I will send a concise recap within thirty minutes and keep our faculty advisor in the loop."
+        ],
+        "speakPrompt": "Deliver a 60-second spoken executive wrap-up closing a Multan Symposium Committee meeting. Summarize two decisions cleanly, name one owner and due date for two action items, and note when you will send the written recap.",
+        "speakStarter": "\"To wrap up on time, here is our concise summary: first, we aligned on ______. On action items, ______ will complete ______ by ______, and I will send the recap by ______.\"",
+        "speakingFrame": [
+          "1. Decisions aligned: \"To wrap up our agenda, we aligned on two core decisions: ______ and ______.\"",
+          "2. Named action items: \"Action item one: ______ will confirm ______ by ______; action item two: ______ will deliver ______ by ______.\"",
+          "3. Follow-up loop: \"I will share this concise recap within thirty minutes and keep everyone in the loop before our next milestone.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. ______ of today’s Multan committee decisions and action items with named owners and deadlines.",
+            "opts": [
+              "Here is a concise recap",
+              "Please find attached herewith kind perusal",
+              "Kindly do needful minutes"
+            ],
+            "ans": "Here is a concise recap",
+            "category": "error_spot",
+            "explanation": "Modern executive prose opens directly and cleanly without stiff \"attached herewith\" boilerplate."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Every well-written ______ in a meeting summary names one clear owner and one exact due date.",
+            "opts": [
+              "agenda item soon",
+              "someone task",
+              "action item"
+            ],
+            "ans": "action item",
+            "category": "collocation",
+            "explanation": "\"Action item\" is the standard workplace term for a concrete assigned follow-up step."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Before ending our forty-minute planning call, Sana ______ on both panel themes and confirmed each deadline.",
+            "opts": [
+              "aligning",
+              "aligned",
+              "aligns"
+            ],
+            "ans": "aligned",
+            "category": "tense",
+            "explanation": "Parallel past verbs (\"aligned ... and confirmed\") keep meeting recaps crisp and accurate."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Sharing a three-point ______ twenty-four hours beforehand lets every committee member prepare concise remarks.",
+            "opts": [
+              "agenda",
+              "blocker",
+              "bandwidth"
+            ],
+            "ans": "agenda",
+            "category": "structure",
+            "explanation": "An \"agenda\" outlines the structured topics ahead of a meeting."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which action item inside an executive email recap guarantees clear follow-through?",
+            "opts": [
+              "Someone should book the auditorium soon if possible.",
+              "Please do the needful regarding auditorium booking for our kind perusal.",
+              "Action item: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop."
+            ],
+            "ans": "Action item: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
+            "category": "register",
+            "explanation": "Named owner + concrete task + exact deadline + communication loop defines executive clarity."
+          }
+        ],
+        "writingPrompt": "Write a 90–105 word executive meeting recap email for the Multan Symposium Committee summarizing two aligned decisions, two named action items with exact due dates, and the next milestone check-in.",
+        "writingPlaceholder": "Example: Hi Committee, here is a concise recap of today’s Multan Symposium planning meeting...",
+        "writingSample": "Hi Committee, here is a concise recap of today’s Multan Symposium planning call so we stay aligned ahead of Saturday’s milestone. Decisions: first, we finalized our three-point morning agenda featuring two student panels; second, we approved the printed program deliverable. Action items: Hina will confirm the main auditorium audio setup by Wednesday at 3 PM, and Usman will circulate verified speaker bios by Thursday noon. Our only open blocker is the catering quote, and I will circle back once the vendor replies. Please flag any correction by five o’clock so I can keep our faculty advisor in the loop.",
+        "rubricKeywords": [
+          "concise",
+          "align",
+          "agenda",
+          "deliverable",
+          "action item",
+          "keep in the loop"
+        ],
+        "writingChecklist": [
+          "Eliminate archaic phrases like \"attached herewith\" or \"kind perusal\".",
+          "Pair every action item with one named owner and one exact date/time.",
+          "Keep the executive recap tight at 90–105 words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "wrap up on schedule",
+            "linkingGuide": "ra-PUP on SHED-yool",
+            "ipa": "/ræp ʌp ɒn ˈʃed.juːl/",
+            "tip": "Link \"wrap\" + \"up\" smoothly and keep \"on\" light before stressing SHED."
+          },
+          {
+            "phrase": "confirmed on my end",
+            "linkingGuide": "kun-FURMD on MY END",
+            "ipa": "/kənˈfɜːmd ɒn maɪ end/",
+            "tip": "Pronounce the final /d/ clearly in \"confirmed\" for confident executive tone."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "While reading out action items at the end of a call when an owner asks to adjust a deadline:",
+          "phrases": [
+            "Good catch — let me update that action item from Wednesday noon to Thursday at 10 AM so it fits your bandwidth.",
+            "Before I send out the written recap, did I capture every decision and owner accurately?",
+            "I will circle back right away if our advisor adds one more agenda point before Friday."
+          ],
+          "urduTip": "میٹنگ کے اختتام پر ذمہ داریاں اور تاریخیں بلند آواز میں دہرانے سے ہر رکن بروقت تصحیح کر سکتا ہے۔"
+        }
+      }
+    },
+    {
+      "id": "u24-l5",
+      "unitId": "u24",
+      "orderIndex": 5,
+      "title": "Remote & Hybrid Call Etiquette: Audio-Lag Recovery & Clarity",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice polished remote and hybrid video-call etiquette: recover calmly from frozen Wi-Fi or audio lag, yield the floor gracefully when two people speak at once, and signpost screen shares cleanly.",
+        "whyMatters": "Cross-city Pakistani university projects and global remote teams run on video calls — handling audio lag and turn-taking with poise keeps every call productive.",
+        "urduIntro": "اس سبق میں آپ آن لائن اور ہائبرڈ ویڈیو کالز کے آداب — جیسے انٹرنیٹ یا آواز کٹنے پر شائستہ بحالی، باری دینا اور اسکرین شیئرنگ کی واضح رہنمائی — سیکھیں گے۔",
+        "scenario": {
+          "setting": "Cross-City University Project Call, Peshawar",
+          "role": "Student team coordinator running a hybrid call connecting peers in Peshawar, Lahore, and Karachi over uneven campus Wi-Fi",
+          "goal": "Recover smoothly when audio breaks up, navigate accidental speaker overlap politely, and check screen visibility concisely without shouting."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the noisy \"Hello? Am I audible?\" shouting and blunt interruption, then reveal the poised remote-call phrasing:",
+          "slipSentence": "Hello? Hello? Am I audible or not? Voice is cutting — wait, let me speak first!",
+          "correctedSentence": "Apologies — your audio broke up for a moment on that last milestone; could you repeat the timeline? And go ahead, Bilal — I will jump in right after you finish your point.",
+          "why": "Calm, specific audio recovery (\"your audio broke up on that last milestone\") and courteous turn-yielding (\"Go ahead, Bilal\") replace frantic shouting on remote calls."
+        },
+        "conceptTitle": "Pinpoint Audio Drop -> Yield Overlap Gracefully -> Signpost Screen Shares",
+        "conceptLead": "Run calm, professional hybrid calls even over patchy internet by mastering three crisp micro-habits:",
+        "urduConcept": "آن لائن کال میں پُرسکون پروفیشنل انداز کے تین اصول: 1) آواز کٹنے پر واضح بتائیں کہ کون سا جملہ مس ہوا، 2) دو افراد کے ایک ساتھ بولنے پر شائستگی سے باری دیں، 3) اسکرین شیئر کرتے وقت مختصر رہنمائی کریں۔",
+        "keyRules": [
+          {
+            "title": "Pinpoint Exactly Where Audio Broke Up",
+            "rule": "Instead of yelling \"Voice is cutting!\", say \"Apologies — your audio broke up right after Tuesday’s milestone; could you repeat that last sentence?\"",
+            "example": "Sorry to jump in, Zain — your connection froze right after the budget figure; could you clarify the total?"
+          },
+          {
+            "title": "Yield Accidental Overlap Warmly",
+            "rule": "Because video lag causes accidental interruptions, resolve them effortlessly: \"Go ahead, Bilal — I will add my note right after you.\"",
+            "example": "Oops, audio lag — please go ahead, Sana, and I will circle back with my question once you finish."
+          },
+          {
+            "title": "Signpost Screen Shares & Mute Checks Concisely",
+            "rule": "Give one quick orientation sentence (\"I am sharing our Peshawar survey table — can everyone see Slide 3?\") rather than awkward silence.",
+            "example": "I am walking through Slide 3 now; if the connection slows down, I will switch off video to keep audio clear."
+          }
+        ],
+        "badExample": "\"Hello?! Hello?! Am I audible? Voice cutting! Wait, mute yourself, let me speak first!\"",
+        "goodExample": "\"Apologies — your audio broke up right after that milestone; could you repeat the date? Also, go ahead Bilal, I will jump in right after you, and let me know when Slide 3 appears on screen.\"",
+        "examples": [
+          {
+            "sentence": "Apologies for the audio lag — your connection broke up right after \"Friday deliverable\"; could you repeat the last line?",
+            "tip": "Pinpoints the exact missing word so the speaker does not repeat everything."
+          },
+          {
+            "sentence": "Go ahead, Hina — I will mute my microphone until you finish walking through the Peshawar results.",
+            "tip": "Warm turn-yielding with clear \"microphone\" etiquette."
+          },
+          {
+            "sentence": "I am sharing our agenda slide now; if my connection dips, please drop a note in chat and I will turn off my camera.",
+            "tip": "Proactive low-bandwidth contingency plan."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Hello? Hello? Am I audible or not? Voice is cutting!",
+            "naturalEnglish": "Apologies — your audio broke up for a moment on that last milestone; could you repeat the timeline?",
+            "urduHint": "\"Voice is cutting\" اور بار بار \"Am I audible?\" چیخنے کے بجائے پُرسکون انداز میں بتائیں: \"Your audio broke up on that last milestone; could you repeat...?\"۔",
+            "explanation": "Use natural phrases like \"your audio broke up\" or \"the connection froze\" and specify exactly what you missed."
+          },
+          {
+            "commonSlip": "Wait, stop, let me speak first!",
+            "naturalEnglish": "Go ahead, Bilal — I will jump in right after you finish your point.",
+            "urduHint": "ویڈیو کال کی تاخیر میں دو لوگ ایک ساتھ بول پڑیں تو شائستہ انداز میں کہیں: \"Go ahead — I will jump in right after you\"۔",
+            "explanation": "Polite turn-yielding prevents frustration and keeps hybrid calls smooth."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mariam (Peshawar)",
+            "line": "Good afternoon, everyone in Peshawar, Lahore, and Karachi! Before we walk through our prototype agenda, can everyone hear my microphone clearly?",
+            "highlight": "hear my microphone clearly",
+            "urduGloss": "دوپہر بخیر پشاور، لاہور اور کراچی کے تمام ساتھیو! ایجنڈے پر بات شروع کرنے سے پہلے کیا سب کو میرے مائیکروفون کی آواز صاف آ رہی ہے؟"
+          },
+          {
+            "speaker": "Bilal (Lahore)",
+            "line": "Loud and clear, Mariam! Let me share Slide 3 showing our energy-sensor milestone — oh, apologies, I think our audio overlapped.",
+            "highlight": "our audio overlapped",
+            "urduGloss": "بالکل صاف آ رہی ہے مریم! میں انرجی سینسر سنگِ میل کی سلائیڈ 3 شیئر کرتا ہوں — اوہ معذرت، لگتا ہے ہماری آواز ایک ساتھ آ گئی۔"
+          },
+          {
+            "speaker": "Mariam (Peshawar)",
+            "line": "No problem at all — go ahead, Bilal, and I will jump in right after you finish walking through Slide 3.",
+            "highlight": "go ahead, Bilal",
+            "urduGloss": "کوئی مسئلہ نہیں — بلال آپ جاری رکھیں، آپ کی سلائیڈ 3 کی وضاحت مکمل ہوتے ہی میں اپنا نکتہ رکھوں گی۔"
+          },
+          {
+            "speaker": "Bilal (Lahore)",
+            "line": "Thanks! So our Lahore lab completed calibration yesterday, and the Karachi upload script will be ready by... [brief Wi-Fi freeze].",
+            "highlight": "completed calibration yesterday",
+            "urduGloss": "شکریہ! تو ہماری لاہور لیب نے کل کیلیبریشن مکمل کر لی، اور کراچی اپ لوڈ اسکرپٹ تیار ہو جائے گا... [عارضی وائی فائی تعطل]۔"
+          },
+          {
+            "speaker": "Mariam (Peshawar)",
+            "line": "Apologies, Bilal — your connection broke up right after \"ready by\". Could you repeat the exact day so I can clarify our action item?",
+            "highlight": "connection broke up right after",
+            "urduGloss": "معذرت بلال — \"ready by\" کے فوراً بعد آپ کا کنکشن کٹ گیا۔ کیا آپ درست دن دہرا سکتے ہیں تاکہ میں اپنی عملی ذمہ داری واضح کر لوں؟"
+          },
+          {
+            "speaker": "Bilal (Lahore)",
+            "line": "Good catch! I will turn off my camera to save bandwidth — the upload script will be ready by Thursday at noon, and I just posted that date in chat too.",
+            "highlight": "turn off my camera to save bandwidth",
+            "urduGloss": "عمدہ نشاندہی! بینڈوڈتھ بچانے کے لیے میں اپنا کیمرا بند کر دیتا ہوں — اپ لوڈ اسکرپٹ جمعرات دوپہر تک تیار ہوگا، اور میں نے تاریخ چیٹ میں بھی لکھ دی ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "microphone",
+            "stressGuide": "MY-kruh-fohn",
+            "ipa": "/ˈmaɪ.krə.fəʊn/",
+            "tip": "Stress MY firmly at the front and end on a clear long O in \"fohn\"."
+          },
+          {
+            "word": "connection",
+            "stressGuide": "kuh-NEK-shun",
+            "ipa": "/kəˈnek.ʃən/",
+            "tip": "Keep \"kuh\" light and stress NEK sharply in the middle."
+          },
+          {
+            "word": "clarify",
+            "stressGuide": "KLAR-i-fy",
+            "ipa": "/ˈklær.ɪ.faɪ/",
+            "tip": "Stress KLAR clearly at the start with a crisp /kl/ blend."
+          }
+        ],
+        "shadowLines": [
+          "Apologies — your connection broke up right after that milestone; could you clarify the exact due date?",
+          "Go ahead, Bilal — I will mute my microphone and jump in right after you walk through Slide 3."
+        ],
+        "speakPrompt": "Lead a 60-second segment of a cross-city hybrid call from Peshawar. Check microphone clarity politely, yield smoothly during an audio overlap, and recover cleanly from a brief Wi-Fi freeze by naming the exact phrase you missed.",
+        "speakStarter": "\"Before we walk through our ______, can everyone hear my ______ clearly? Go ahead, ______ — apologies, your connection broke up right after ______, could you clarify ______?\"",
+        "speakingFrame": [
+          "1. Crisp mic & share check: \"Can everyone hear my microphone clearly and see Slide ______ on screen?\"",
+          "2. Courteous overlap recovery: \"Apologies for the lag — go ahead, ______, and I will jump in right after you.\"",
+          "3. Pinpoint audio drop: \"Your connection broke up right after ______; could you repeat that last timeline and drop it in chat?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Apologies, Bilal — your audio ______ for two seconds right after you named the Thursday milestone.",
+            "opts": [
+              "was cutting down",
+              "broke up",
+              "cutted off"
+            ],
+            "ans": "broke up",
+            "category": "error_spot",
+            "explanation": "Natural remote-call English says \"your audio broke up\" (not \"voice is cutting\" or \"cutted off\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Switching off video when campus Wi-Fi slows down helps protect audio ______ for the whole call.",
+            "opts": [
+              "clarity",
+              "clearly",
+              "clarify"
+            ],
+            "ans": "clarity",
+            "category": "structure",
+            "explanation": "The object of \"protect\" requires the noun \"clarity\" (\"audio clarity\")."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. When two speakers talk at once due to internet lag, polite teammates say, \"Go ahead — I will ______ right after you.\"",
+            "opts": [
+              "stop you",
+              "talk over",
+              "jump in"
+            ],
+            "ans": "jump in",
+            "category": "collocation",
+            "explanation": "\"Jump in right after you\" is warm, idiomatic professional meeting language."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Our Peshawar connection dipped briefly; ______, dropping the confirmed deadline into chat kept everyone aligned.",
+            "opts": [
+              "unless",
+              "nevertheless",
+              "because"
+            ],
+            "ans": "nevertheless",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" shows the call stayed aligned despite the brief Wi-Fi dip."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which phrase recovers most professionally from a brief video-call freeze?",
+            "opts": [
+              "Apologies — your connection broke up right after 'ready by'; could you repeat the due date so I capture our action item accurately?",
+              "Hello?! Hello?! Am I audible? Voice is cutting very badly!",
+              "Wait, stop talking — your internet is terrible!"
+            ],
+            "ans": "Apologies — your connection broke up right after 'ready by'; could you repeat the due date so I capture our action item accurately?",
+            "category": "register",
+            "explanation": "Pinpointing the exact cut-off word saves time and preserves calm professionalism."
+          }
+        ],
+        "writingPrompt": "Write a 90–105 word hybrid-call etiquette guide for your cross-city university project team (Peshawar, Lahore, Karachi) covering microphone checks, polite overlap recovery, pinpointing audio drops, and low-bandwidth backup habits.",
+        "writingPlaceholder": "Example: Strong remote etiquette keeps our cross-city project calls between Peshawar, Lahore, and Karachi productive...",
+        "writingSample": "Strong remote etiquette keeps our cross-city project calls between Peshawar, Lahore, and Karachi calm and productive even on patchy campus Wi-Fi. First, confirm microphone clarity concisely at the start and mute when others walk through slides. Second, because internet lag causes accidental overlaps, yield gracefully by saying \"Go ahead — I will jump in right after you.\" Third, if someone’s connection breaks up, name the exact last phrase you heard so they can clarify one detail instead of repeating everything. Finally, switch off video to preserve bandwidth and post every confirmed action item in chat to keep everyone aligned.",
+        "rubricKeywords": [
+          "microphone",
+          "concise",
+          "walk through",
+          "connection",
+          "clarify",
+          "bandwidth"
+        ],
+        "writingChecklist": [
+          "Cover mic checks, overlap yielding, pinpointing audio drops, and chat/video backups.",
+          "Avoid \"voice is cutting\" and \"am I audible\" shouting.",
+          "Keep the guide tight at 90–105 words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "broke up right after",
+            "linkingGuide": "broh-KUP ry-TAF-ter",
+            "ipa": "/brəʊk ʌp raɪt ˈɑːf.tər/",
+            "tip": "Link \"broke + up\" and \"right + after\" smoothly for natural remote-call rhythm."
+          },
+          {
+            "phrase": "go ahead I will",
+            "linkingGuide": "goh-wuh-HED ayl",
+            "ipa": "/ɡəʊ əˈhed aɪl/",
+            "tip": "Glide gently from \"go\" into \"ahead\" with a warm, welcoming pitch."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "On a hybrid call when you realize you have been speaking while muted:",
+          "phrases": [
+            "Apologies — classic mute slip! Let me start that concise update from the top.",
+            "Can everyone hear my microphone clearly now before I walk through Slide 3?",
+            "If my audio breaks up at any point, feel free to wave or drop a quick note in chat."
+          ],
+          "urduTip": "اگر مائیکروفون میوٹ رہ جائے تو مسکرا کر مختصر معذرت کریں اور پُراعتماد انداز میں دوبارہ آغاز کریں۔"
+        }
+      }
+    },
+    {
+      "id": "u24-l6",
+      "unitId": "u24",
+      "orderIndex": 6,
+      "title": "Role-Play: Chairing a 5-Minute Decision Meeting Under Pressure",
+      "lessonType": "roleplay",
+      "totalMin": 16,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Complete an Advanced Strand-4 fluency sprint chairing a timed 5-minute hackathon decision huddle in Lahore: open with the agenda, park tangents politely (\"circle back\"), build consensus, and wrap up with assigned action items.",
+        "whyMatters": "Under deadline pressure at hackathons, university committees, or product launches, the chair who keeps discussions focused and decisive earns immediate leadership trust.",
+        "urduIntro": "اس روانی رول پلے میں آپ وقت کے دباؤ میں پانچ منٹ کی فیصلہ ساز میٹنگ کی صدارت کرنا — ایجنڈا طے کرنا، غیر متعلقہ بات کو شائستگی سے مؤخر کرنا (circle back)، اتفاقِ رائے بنانا اور عملی ذمہ داریوں کے ساتھ اختتام کرنا — سیکھیں گے۔",
+        "scenario": {
+          "setting": "National Hackathon Briefing Room, Lahore",
+          "role": "Team lead chairing a 5-minute go/no-go decision meeting two hours before final judging to pick between shipping a live voice feature or a polished offline demo",
+          "goal": "State the single decision on the agenda, park a design tangent diplomatically, align all voices on one priority, and wrap up with crisp action items."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the brusque tangent cut-off and abrupt meeting ending, then reveal the poised executive chairing style:",
+          "slipSentence": "Stop talking off-topic, time is finishing! Okay meeting is over, bye.",
+          "correctedSentence": "Great point on the logo colors — let us park that for after judging and circle back so we align on today’s core priority. To wrap up on schedule, we have consensus on Option 2, every owner has an action item, and I will keep our mentor in the loop.",
+          "why": "Respectful parking (\"park that and circle back\") protects relationships while defending the clock, and a crisp wrap-up locks in shared consensus."
+        },
+        "conceptTitle": "Frame 1 Decision -> Park Tangents -> Lock Consensus & Wrap Up",
+        "conceptLead": "Chair any high-pressure five-minute decision huddle cleanly in three crisp executive beats:",
+        "urduConcept": "وقت کے دباؤ میں فیصلہ ساز میٹنگ کی صدارت تین واضح مرحلوں میں کریں: 1) ایجنڈے پر ایک واضح فیصلہ رکھیں، 2) ذیلی بحث کو شائستگی سے \"circle back\" کریں، 3) اتفاقِ رائے (consensus) اور ذمہ داریوں کے ساتھ اختتام (wrap up) کریں۔",
+        "keyRules": [
+          {
+            "title": "Open With the Exact Decision & Time Box",
+            "rule": "Tell the room in fifteen seconds what single decision you must align on before the clock runs out.",
+            "example": "Our five-minute agenda has one decision: whether we ship live audio upload or our verified offline fallback for judging."
+          },
+          {
+            "title": "Park Tangents Diplomatically With \"Circle Back\"",
+            "rule": "Validate good side ideas briefly, then protect the clock cleanly (\"Let us park that and circle back right after demo\").",
+            "example": "That logo tweak is a smart idea — let us park it on our list and circle back once we lock our core priority."
+          },
+          {
+            "title": "Test Consensus & Wrap Up With Named Owners",
+            "rule": "Ask \"Are we aligned on Option 2?\" before closing with a twenty-second wrap-up of action items.",
+            "example": "To wrap up with consensus: we are shipping Option 2, Zain owns slide polish, Hina runs QA, and I will keep our mentor in the loop."
+          }
+        ],
+        "badExample": "\"Stop talking off-topic, time is finishing! Just pick Option 2 fast — okay meeting over, bye!\"",
+        "goodExample": "\"Great point — let us park logo edits and circle back after judging so we align on our core priority. Are we at consensus on Option 2? To wrap up, every owner has their action item, and I will keep our mentor in the loop.\"",
+        "examples": [
+          {
+            "sentence": "To respect our five-minute window, our sole agenda item is aligning on which demo flow maximizes reliability.",
+            "tip": "Time-boxed executive opening using \"agenda\" and \"align\"."
+          },
+          {
+            "sentence": "Let us park that stretch idea for Round 2 and circle back so our engineering bandwidth stays focused on priority one.",
+            "tip": "Diplomatic tangent parking pairing \"circle back\", \"bandwidth\", and \"priority\"."
+          },
+          {
+            "sentence": "To wrap up with clear consensus, every teammate owns one testable action item before we present to the Lahore judges.",
+            "tip": "Crisp decision-meeting close."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Stop talking off-topic, time is finishing!",
+            "naturalEnglish": "Great point — let us park that for after the demo and circle back so we align on today’s core priority.",
+            "urduHint": "\"Stop talking off-topic\" سخت اور ناگوار لگتا ہے؛ نکتے کی مختصر قدر کر کے \"let us park that and circle back\" کہنا بہترین صدارت ہے۔",
+            "explanation": "Acknowledge the side point briefly before redirecting calmly back to the core decision."
+          },
+          {
+            "commonSlip": "Okay meeting is over, bye.",
+            "naturalEnglish": "To wrap up, we are aligned on Option 2; every owner has their action item, and I will keep our mentor in the loop.",
+            "urduHint": "میٹنگ کو اچانک \"bye\" کہہ کر ختم نہ کریں؛ ہمیشہ \"To wrap up...\" کے ساتھ حتمی فیصلے اور ذمہ داریوں کی تصدیق کریں۔",
+            "explanation": "Close decision meetings with a concise recap of the agreed decision and next owners."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Chair Usman",
+            "line": "Thanks for huddling in the Lahore hackathon briefing room! We have five minutes and one agenda decision: live Wi-Fi audio or our pre-tested offline fallback for final judging?",
+            "highlight": "one agenda decision",
+            "urduGloss": "لاہور ہیکاتھون بریفنگ روم میں جمع ہونے کا شکریہ! ہمارے پاس پانچ منٹ اور ایجنڈے پر ایک فیصلہ ہے: فائنل ججنگ کے لیے لائیو وائی فائی آڈیو یا ہمارا ٹیسٹ شدہ آف لائن متبادل؟"
+          },
+          {
+            "speaker": "Zoya",
+            "line": "Our core deliverable runs smoothly offline, whereas auditorium Wi-Fi just dropped twice — I strongly recommend Option 2 as top priority.",
+            "highlight": "strongly recommend Option 2 as top priority",
+            "urduGloss": "ہمارا بنیادی فیچر آف لائن بالکل رواں چلتا ہے، جبکہ آڈیٹوریم کا وائی فائی ابھی دو بار بند ہوا — میں اولین ترجیح کے طور پر آپشن 2 کی پرزور سفارش کرتی ہوں۔"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Also, what if we redesign our team logo banner and switch the footer font before judging?",
+            "highlight": "redesign our team logo banner",
+            "urduGloss": "نیز، کیا ہم ججنگ سے پہلے اپنی ٹیم کا لوگو بینر دوبارہ ڈیزائن کر کے فوٹر فونٹ بدل لیں؟"
+          },
+          {
+            "speaker": "Chair Usman",
+            "line": "Smart eye for detail, Tariq — mindful of our tight bandwidth, let us park logo edits for after judging and circle back so we align on demo reliability first.",
+            "highlight": "park logo edits for after judging and circle back",
+            "urduGloss": "عمدہ باریک بینی ہے طارق — اپنی محدود گنجائش کو دیکھتے ہوئے آئیں لوگو ایڈٹس کو ججنگ کے بعد کے لیے مؤخر کر کے دوبارہ دیکھیں تاکہ پہلے ڈیمو کے اعتبار پر متفق ہوں۔"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Fair point — reliability beats extra styling right now. I am aligned on Option 2.",
+            "highlight": "aligned on Option 2",
+            "urduGloss": "درست بات ہے — اس وقت اضافی سجاوٹ سے زیادہ اعتبار ضروری ہے۔ میں آپشن 2 پر متفق ہوں۔"
+          },
+          {
+            "speaker": "Chair Usman",
+            "line": "Excellent — we have full consensus! To wrap up on time: Zoya owns final offline QA by 3:30, Tariq polishes our two-minute script, and I will keep our mentor in the loop.",
+            "highlight": "we have full consensus",
+            "urduGloss": "شاندار — ہمارا مکمل اتفاقِ رائے ہو گیا! وقت پر اختتام کے لیے: زویا ساڑھے تین تک فائنل آف لائن ٹیسٹنگ کریں گی، طارق دو منٹ کا اسکرپٹ سنواریں گے، اور میں اپنے مینٹر کو باخبر رکھوں گا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "decision",
+            "stressGuide": "di-SIZH-un",
+            "ipa": "/dɪˈsɪʒ.ən/",
+            "tip": "Stress SIZH cleanly in the middle with a soft /ʒ/ sound (as in \"measure\")."
+          },
+          {
+            "word": "priority",
+            "stressGuide": "pry-OR-i-tee",
+            "ipa": "/praɪˈɒr.ə.ti/",
+            "tip": "Lift your voice onto OR in the second syllable with crisp /pr/ start."
+          },
+          {
+            "word": "consensus",
+            "stressGuide": "kun-SEN-sus",
+            "ipa": "/kənˈsen.səs/",
+            "tip": "Keep \"kun\" light and stress SEN firmly in the middle."
+          }
+        ],
+        "shadowLines": [
+          "Great point — let us park that idea and circle back after judging so we align on our core priority.",
+          "To wrap up with full consensus, every owner has one clear action item, and I will keep our mentor in the loop."
+        ],
+        "speakPrompt": "Fluency sprint in Lahore: chair a timed 60-second hackathon decision meeting. Frame the single choice on the agenda, park an off-topic logo suggestion diplomatically with \"circle back\", confirm consensus, and wrap up with two action items.",
+        "speakStarter": "\"We have five minutes and one decision on the agenda: ______. Great point — let us park ______ and circle back so we align on ______. To wrap up with consensus, ______.\"",
+        "speakingFrame": [
+          "1. Time-boxed agenda: \"Our five-minute agenda has one priority decision: ______ versus ______.\"",
+          "2. Diplomatic parking: \"Smart thought — given our bandwidth, let us park ______ and circle back after judging.\"",
+          "3. Consensus wrap-up: \"We have full consensus on ______; to wrap up, ______ owns ______, ______ owns ______, and I will keep our mentor in the loop.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Smart suggestion — let us park logo edits for later and ______ once we lock our core demo priority.",
+            "opts": [
+              "throw back",
+              "revert away",
+              "circle back"
+            ],
+            "ans": "circle back",
+            "category": "collocation",
+            "explanation": "\"Circle back\" is natural, respectful executive English for revisiting a parked topic later."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Reaching genuine ______ before closing ensures every teammate stands behind the chosen hackathon plan.",
+            "opts": [
+              "consensual",
+              "consensus",
+              "consents"
+            ],
+            "ans": "consensus",
+            "category": "structure",
+            "explanation": "The noun \"consensus\" names shared team agreement on a decision."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. To ______ on schedule, let me restate our decision and verify each teammate’s action item.",
+            "opts": [
+              "wrap up",
+              "finish off bye",
+              "end away"
+            ],
+            "ans": "wrap up",
+            "category": "error_spot",
+            "explanation": "\"To wrap up on schedule\" is the crisp, polished meeting-closing phrase."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Last weekend in Lahore, our hackathon chair ______ a tense five-minute huddle and helped the team win Best Demo.",
+            "opts": [
+              "chairs",
+              "chairing",
+              "chaired"
+            ],
+            "ans": "chaired",
+            "category": "tense",
+            "explanation": "\"Last weekend\" requires simple past \"chaired\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which intervention keeps a timed decision meeting both respectful and decisively on track?",
+            "opts": [
+              "Stop talking off-topic, time is finishing — okay meeting over, bye!",
+              "Great eye for detail — let us park logo styling and circle back after judging so we align on our core priority and confirm each action item.",
+              "Let us debate fonts for twenty minutes even if we miss the demo."
+            ],
+            "ans": "Great eye for detail — let us park logo styling and circle back after judging so we align on our core priority and confirm each action item.",
+            "category": "register",
+            "explanation": "Validates the speaker + parks tangent cleanly + locks priority and action items."
+          }
+        ],
+        "writingPrompt": "Write a 90–105 word reflection on chairing a timed five-minute hackathon decision meeting in Lahore, explaining how you framed the agenda, parked a tangent diplomatically, achieved consensus, and wrapped up with clear action items.",
+        "writingPlaceholder": "Example: Two hours before final judging at our Lahore hackathon, I chaired a five-minute decision huddle...",
+        "writingSample": "Two hours before final judging at our Lahore hackathon, I chaired a five-minute decision huddle to align our team on demo reliability. I opened with one crisp agenda choice: risking unstable hall Wi-Fi or showcasing our tested offline deliverable. When a teammate suggested redesigning our logo banner, I acknowledged the eye for detail yet respectfully parked the idea to circle back after judging so our limited bandwidth stayed on priority one. Within four minutes we reached full consensus on the offline fallback. To wrap up cleanly, I assigned two timed action items and kept our mentor in the loop.",
+        "rubricKeywords": [
+          "align",
+          "agenda",
+          "deliverable",
+          "circle back",
+          "bandwidth",
+          "wrap up"
+        ],
+        "writingChecklist": [
+          "Show time-boxed agenda framing, diplomatic tangent parking, and consensus.",
+          "Include crisp wrap-up action items without abrupt phrasing.",
+          "Stay tightly crafted within 90–105 words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "align on priority",
+            "linkingGuide": "uh-LY-non pry-OR-i-tee",
+            "ipa": "/əˈlaɪn ɒn praɪˈɒr.ə.ti/",
+            "tip": "Link \"align + on\" smoothly and emphasize OR for crisp authority."
+          },
+          {
+            "phrase": "mindful of our time",
+            "linkingGuide": "MYND-ful-uv-owr TYM",
+            "ipa": "/ˈmaɪnd.fəl əv aʊər taɪm/",
+            "tip": "Deliver \"mindful of our time\" calmly to redirect any room without sounding harsh."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When chairing under time pressure and one voice has not yet weighed in on the decision:",
+          "phrases": [
+            "Before we call full consensus, I want to make sure we hear from everyone — Hina, does Option 2 work with your testing bandwidth?",
+            "Mindful of our remaining ninety seconds, let us capture that open question and circle back right after demo.",
+            "To wrap up concisely, are we all aligned on our two action items and 3:30 checkpoint?"
+          ],
+          "urduTip": "تیز رفتار فیصلہ ساز میٹنگ میں بھی خاموش رکن کی رائے پوچھ کر اتفاقِ رائے مکمل کرنا سچی قیادت کی علامت ہے۔"
+        }
+      }
+    },
+    {
+      "id": "u24-l7",
+      "unitId": "u24",
+      "orderIndex": 7,
+      "title": "Unit 23 Professional, University & Digital Oracy Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 18,
+      "speakingMin": 12,
+      "content": {
+        "whatToDo": "Deliver a poised 3-minute executive briefing at Islamabad’s University & Internship Readiness Forum uniting concise standups, constructive peer feedback, transparent risk escalation, crisp action-item recaps, and poised hybrid-call chairing.",
+        "whyMatters": "Mastering modern university and digital workplace oracy prepares you to excel on global internships, campus research panels, and Pakistani tech teams from day one.",
+        "urduIntro": "یہ یونٹ 23 کا چیک پوائنٹ ہے۔ اس میں آپ 90 سیکنڈ اسٹینڈ اپ، تعمیری فیڈبیک، خطرے کی شفاف اطلاع، ایگزیکٹو ری کیپ اور ہائبرڈ میٹنگ کی صدارت کی تمام اعلیٰ مہارتوں کو تین منٹ کی باوقار بریفنگ میں یکجا کریں گے۔",
+        "scenario": {
+          "setting": "National University & Internship Readiness Forum, Islamabad",
+          "role": "Senior student fellow delivering a 3-minute executive playbook on communicating with clarity across university labs and modern hybrid workplaces",
+          "goal": "Demonstrate crisp standups, ego-free constructive feedback, early risk escalation, executive recaps, and calm hybrid leadership using Unit 23 vocabulary accurately."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two stubborn workplace clichés and redundant prepositions, then reveal the polished Advanced executive briefing:",
+          "slipSentence": "We have discussed about the deliverables and will revert back soon — kindly do the needful before deadline!",
+          "correctedSentence": "We aligned on all three deliverables and will circle back with verified test metrics by Thursday — please review the attached draft by noon so we stay aligned for our Friday milestone.",
+          "why": "Drop \"discuss about\", \"revert back\", and \"kindly do the needful\"; modern global English uses crisp verbs (\"aligned on\", \"circle back\", \"review by noon\")."
+        },
+        "conceptTitle": "Unit 23 Checkpoint: Concise, Transparent & Solution-Oriented Oracy",
+        "conceptLead": "Before delivering your 3-minute Islamabad Readiness Forum briefing, lock in three hallmark workplace precision rules alongside your Unit 23 vocabulary:",
+        "urduConcept": "چیک پوائنٹ بریفنگ سے پہلے تین اعلیٰ پروفیشنل اصول دہرا لیں: 1) پرانے دفتری جملوں (revert back, do the needful) کے بجائے مختصر اور واضح عمل بیان کریں، 2) خطرات اور رکاوٹوں (blockers) کی بروقت شفاف اطلاع دیں، 3) ہر میٹنگ کو نامزد ذمہ داریوں (action items) پر ختم کریں۔",
+        "keyRules": [
+          {
+            "title": "Eliminate \"Discuss About\", \"Revert Back\" & \"Do the Needful\"",
+            "rule": "Use crisp modern equivalents: \"discussed / aligned on the deliverables\", \"circle back by Thursday\", and \"please review by noon\".",
+            "example": "We aligned on every milestone deliverable and will circle back with verified metrics before Thursday noon."
+          },
+          {
+            "title": "Pair Early Transparency With Actionable Options",
+            "rule": "Surface blockers and bandwidth limits early, critique artifacts constructively without ego, and propose smart scope trade-offs.",
+            "example": "Escalating a three-day blocker transparently with a focused scope option protects both team quality and mentor trust."
+          },
+          {
+            "title": "Anchor Every Call & Meeting With Agenda, Poise & Action Items",
+            "rule": "Pinpoint hybrid audio drops calmly, park tangents respectfully, confirm consensus, and wrap up with named owners and due dates.",
+            "example": "Starting with a crisp agenda and wrapping up with verified action items keeps hybrid teams aligned across cities."
+          }
+        ],
+        "badExample": "\"We discussed about deliverables, will revert back soon, and kindly do the needful on our hybrid call.\"",
+        "goodExample": "\"We aligned on all three deliverables, escalated our single bandwidth blocker transparently, exchanged constructive feedback without ego, and wrapped up with named action items to keep everyone in the loop.\"",
+        "examples": [
+          {
+            "sentence": "First, concise ninety-second standups name yesterday’s completed work, today’s measurable deliverable, and any blocker with a timed ask.",
+            "tip": "Strong checkpoint recap of Lesson 1."
+          },
+          {
+            "sentence": "Second, giving constructive feedback on the artifact—not the person—and escalating timeline risks transparently builds immediate trust.",
+            "tip": "Synthesizes Lessons 2 and 3 cleanly."
+          },
+          {
+            "sentence": "Finally, navigating hybrid audio lag calmly, parking tangents to circle back, and wrapping up with named action items mark true executive readiness.",
+            "tip": "Crowning Unit 23 checkpoint closing."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "We have discussed about the deliverables and will revert back soon.",
+            "naturalEnglish": "We aligned on all three deliverables and will circle back with verified test metrics by Thursday.",
+            "urduHint": "\"discussed about\" اور \"revert back\" دونوں غلط ہیں؛ درست جدید انگریزی میں \"discussed / aligned on\" اور \"circle back by [time]\" استعمال کریں۔",
+            "explanation": "\"Discuss\" takes a direct object (no \"about\"), and \"revert\" never pairs with \"back\" — use \"reply\" or \"circle back\"."
+          },
+          {
+            "commonSlip": "Kindly do the needful before Friday deadline.",
+            "naturalEnglish": "Please review the attached draft by noon so we stay aligned for our Friday milestone.",
+            "urduHint": "\"kindly do the needful\" مبہم ہے؛ واضح درخواست، ذمہ داری اور وقت بیان کریں۔",
+            "explanation": "Name the exact action, owner, and deadline so nothing is left ambiguous."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Forum Moderator",
+            "line": "Welcome to Islamabad’s National University & Internship Readiness Forum! Amina, what separates good student speakers from genuinely workplace-ready communicators?",
+            "highlight": "genuinely workplace-ready communicators",
+            "urduGloss": "اسلام آباد کے نیشنل یونیورسٹی اینڈ انٹرن شپ ریڈینیس فورم میں خوش آمدید! آمنہ، اچھے طلبہ مقررین اور واقعی پیشہ ورانہ طور پر تیار مقررین میں کیا فرق ہوتا ہے؟"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Three habits stand out immediately. First, conciseness and transparency: in a ninety-second standup, name what you completed, today’s core deliverable, and any blocker with a specific ask.",
+            "highlight": "conciseness and transparency",
+            "urduGloss": "تین عادات فوراً نمایاں ہوتی ہیں۔ پہلی، اختصار اور شفافیت: نوے سیکنڈ کے اسٹینڈ اپ میں مکمل کام، آج کا بنیادی ہدف اور کسی رکاوٹ کی واضح درخواست بیان کریں۔"
+          },
+          {
+            "speaker": "Forum Moderator",
+            "line": "Strong start! How should young professionals handle peer critique and tough schedule slips?",
+            "highlight": "handle peer critique and tough schedule slips",
+            "urduGloss": "مضبوط آغاز! نوجوان پروفیشنلز کو ہم جماعت تنقید اور مشکل شیڈول تاخیر سے کیسے نمٹنا چاہیے؟"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Keep feedback constructive by focusing on evidence and artifacts rather than ego, and escalate milestone risks early alongside a realistic scope trade-off that respects team bandwidth.",
+            "highlight": "escalate milestone risks early",
+            "urduGloss": "انا کے بجائے شواہد اور کام پر توجہ دے کر رائے تعمیری رکھیں، اور سنگِ میل کے خطرات کی بروقت اطلاع ٹیم کی گنجائش کے مطابق قابلِ عمل متبادل کے ساتھ دیں۔"
+          },
+          {
+            "speaker": "Forum Moderator",
+            "line": "And what makes remote and hybrid meetings across Pakistani cities run smoothly?",
+            "highlight": "remote and hybrid meetings",
+            "urduGloss": "اور پاکستانی شہروں کے درمیان آن لائن اور ہائبرڈ میٹنگز کو کون سی چیز خوش اسلوبی سے چلاتی ہے؟"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Open with a crisp agenda, recover from audio drops calmly without shouting, park tangents to circle back later, and wrap up with named action items so everyone stays aligned and in the loop!",
+            "highlight": "wrap up with named action items",
+            "urduGloss": "واضح ایجنڈے سے آغاز کریں، آواز کٹنے پر گھبرائے بغیر بحالی کریں، ذیلی نکات کو بعد کے لیے مؤخر کریں اور نامزد عملی ذمہ داریوں پر اختتام کریں تاکہ سب متفق اور باخبر رہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "deliverable",
+            "stressGuide": "di-LIV-er-uh-bul",
+            "ipa": "/dɪˈlɪv.ər.ə.bəl/",
+            "tip": "Checkpoint review: clear stress on LIV with a crisp /v/."
+          },
+          {
+            "word": "constructive",
+            "stressGuide": "kun-STRUK-tiv",
+            "ipa": "/kənˈstrʌk.tɪv/",
+            "tip": "Checkpoint review: firm middle stress on STRUK."
+          },
+          {
+            "word": "transparent",
+            "stressGuide": "trans-PAIR-unt",
+            "ipa": "/trænˈspær.ənt/",
+            "tip": "Checkpoint review: strong stress on PAIR."
+          }
+        ],
+        "shadowLines": [
+          "We aligned on all three deliverables, escalated our bandwidth risk transparently, and confirmed every action item before wrapping up.",
+          "Replacing stiff clichés with concise, constructive, solution-oriented English earns trust in any university lab or hybrid workplace."
+        ],
+        "speakPrompt": "Deliver a 3-minute executive briefing at Islamabad’s University & Internship Readiness Forum uniting all Unit 23 skills: crisp 90-second standups, ego-free constructive feedback, early risk escalation, hybrid-call poise, and executive action-item recaps.",
+        "speakStarter": "\"Good afternoon everyone! Modern university labs and workplaces reward three executive habits: first, concise ______; second, transparent ______; and third, wrapping up every agenda with ______...\"",
+        "speakingFrame": [
+          "1. Standups & constructive feedback: \"First, keep standups concise with clear deliverables and blockers, and exchange constructive feedback without ego.\"",
+          "2. Early risk escalation & hybrid poise: \"Second, escalate milestone risks early with realistic bandwidth options, and recover from hybrid audio lag calmly.\"",
+          "3. Agenda alignment & action items: \"Finally, chair meetings around one clear decision, park tangents to circle back, and wrap up with named action items that keep everyone in the loop.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Yesterday our Islamabad fellowship team ______ all three deliverables and confirmed Thursday’s demo metrics.",
+            "opts": [
+              "aligned on",
+              "discussed about",
+              "aligned about"
+            ],
+            "ans": "aligned on",
+            "category": "error_spot",
+            "explanation": "Use \"aligned on\" or \"discussed\" (never \"discussed about\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Once the lab coordinator confirms budget approval, I will ______ to the entire group by four o’clock.",
+            "opts": [
+              "revert back",
+              "return back",
+              "circle back"
+            ],
+            "ans": "circle back",
+            "category": "collocation",
+            "explanation": "\"Circle back\" replaces redundant \"revert back\" with crisp modern workplace style."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Please review the attached draft by noon ______ we stay fully aligned ahead of Friday’s milestone.",
+            "opts": [
+              "although",
+              "so that",
+              "unless"
+            ],
+            "ans": "so that",
+            "category": "connector",
+            "explanation": "\"So that\" connects the clear noon review request directly to Friday's milestone alignment."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Being ______ about a three-day API blocker early gives mentors enough time to adjust scope without panic.",
+            "opts": [
+              "transparent",
+              "transparency",
+              "transparently"
+            ],
+            "ans": "transparent",
+            "category": "structure",
+            "explanation": "The linking verb \"being\" takes the adjective \"transparent\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing statement best embodies Unit 23’s Advanced workplace and university oracy standard?",
+            "opts": [
+              "We discussed about deliverables and will revert back soon; kindly do the needful.",
+              "Keep your camera on even when Wi-Fi freezes and hide delays until Friday.",
+              "Stay concise in standups, exchange constructive feedback without ego, escalate risks transparently with scope options, and wrap up every agenda with named action items."
+            ],
+            "ans": "Stay concise in standups, exchange constructive feedback without ego, escalate risks transparently with scope options, and wrap up every agenda with named action items.",
+            "category": "register",
+            "explanation": "Encapsulates every modern executive communication habit cleanly and concisely."
+          }
+        ],
+        "writingPrompt": "Write a 90–105 word executive summary for Islamabad’s University & Internship Readiness Forum explaining how concise standups, constructive feedback, transparent risk escalation, hybrid-call poise, and named action items build workplace readiness.",
+        "writingPlaceholder": "Example: Thriving in modern university labs and hybrid Pakistani workplaces requires concise, transparent, solution-oriented communication...",
+        "writingSample": "Thriving in modern university labs and hybrid workplaces requires concise, transparent, solution-oriented English. First, sharp ninety-second standups state completed milestones, daily deliverables, and clear blockers without vague filler. Second, constructive peer feedback critiques specific evidence rather than personal ego, while early risk escalation protects core scope within realistic team bandwidth. Third, poised hybrid etiquette pinpoints audio drops calmly and parks off-topic tangents to circle back later. Finally, replacing stiff clichés with executive recaps that assign every action item one named owner and firm due date keeps every stakeholder aligned and in the loop—preparing us seamlessly for our Unit 24 Capstone.",
+        "rubricKeywords": [
+          "concise",
+          "transparent",
+          "deliverable",
+          "constructive",
+          "bandwidth",
+          "action item"
+        ],
+        "writingChecklist": [
+          "Synthesize all six lessons of Unit 23 cleanly without workplace clichés.",
+          "Include at least five Unit 23 vocabulary items accurately.",
+          "Stay within 90–105 polished words."
+        ],
+        "spiralReview": {
+          "fromUnitId": "u19",
+          "prompt": "Bridge from Unit 22: unite your objective data-hedging and limitation-reporting skills with Unit 23’s transparent risk escalation and executive action-item recaps.",
+          "answerHint": "Try \"Just as our data briefing transparently noted one sample limitation, our hybrid standup escalated our three-day blocker early and wrapped up with verified action items.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "aligned on all three",
+            "linkingGuide": "uh-LYND on AWL THREE",
+            "ipa": "/əˈlaɪnd ɒn ɔːl θriː/",
+            "tip": "Release the /d/ cleanly into \"on\" and keep your tone calm and authoritative."
+          },
+          {
+            "phrase": "circle back with verified",
+            "linkingGuide": "SER-kul BAK with VER-i-fyd",
+            "ipa": "/ˈsɜː.kəl bæk wɪð ˈver.ɪ.faɪd/",
+            "tip": "Stress SER, BAK, and VER steadily to project executive reliability."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 3-minute Unit 23 Readiness Forum briefing if you catch an old office cliché or want to tighten a point:",
+          "phrases": [
+            "Let me modernize that phrase cleanly: instead of 'revert back', I will circle back with verified test metrics by Thursday.",
+            "To stay concise and transparent, let me highlight our top deliverable and single bandwidth constraint first.",
+            "And to wrap up clearly, every decision we align on leaves the room with one named owner and one firm deadline."
+          ],
+          "urduTip": "اعلیٰ پروفیشنل بریفنگ میں پرانے مبہم جملوں کو فوراً واضح، مختصر اور عملی زبان میں ڈھالنا پختہ قیادت کی علامت ہے۔"
+        }
+      }
+    }
+  ]
+}

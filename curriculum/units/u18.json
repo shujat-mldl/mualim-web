@@ -1,6 +1,6 @@
 {
   "id": "u18",
-  "orderIndex": 18,
+  "orderIndex": 21,
   "stage": "advanced",
   "title": "Persuasive Pitching, Community Entrepreneurship & Impact",
   "focusSkills": "Speaking, Persuasive Structure & Social Impact",
@@ -322,7 +322,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u8",
-          "prompt": "Bridge from Unit 17: carry the empathetic clarity of respectful debate into a crisp one-sentence social-venture value proposition for Karachi’s Innovation Lab.",
+          "prompt": "Bridge from Unit 20: carry the empathetic clarity of respectful debate into a crisp one-sentence social-venture value proposition for Karachi’s Innovation Lab.",
           "answerHint": "Try \"Our social venture helps Karachi families save on textbooks by coordinating a peer-led campus swap prototype that scales easily.\""
         },
         "connectedSpeech": [
@@ -884,7 +884,7 @@
           },
           {
             "sentence": "With a modest seed grant, our Lahore pilot expects to break even and prove long-term viability by November.",
-            "tip": "Concise executive call to action using Unit 18 vocabulary."
+            "tip": "Concise executive call to action using Unit 21 vocabulary."
           }
         ],
         "l1Traps": [
@@ -1561,7 +1561,7 @@
       "id": "u18-l7",
       "unitId": "u18",
       "orderIndex": 7,
-      "title": "Unit 18 Persuasive Pitching & Impact Checkpoint",
+      "title": "Unit 21 Persuasive Pitching & Impact Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 12,
@@ -1581,7 +1581,7 @@
           "why": "Follow \"aim\" with \"to + base verb\" (\"aim to scale\"), and use the natural collocation \"has a meaningful impact on [group]\" (never \"gives a big impact to\")."
         },
         "conceptTitle": "Demo Day Polish: \"Aim to Scale\" & \"Impact On\"",
-        "conceptLead": "Before delivering your end-to-end Unit 18 pitch, lock in two high-value collocations alongside your complete 4-part persuasive arc:",
+        "conceptLead": "Before delivering your end-to-end Unit 21 pitch, lock in two high-value collocations alongside your complete 4-part persuasive arc:",
         "urduConcept": "ڈیمو ڈے پِچ سے پہلے دو اہم تراکیب پکی کر لیں: مقصد بیان کرنے کے لیے \"aim to + پہلی شکل\" (aim to scale) لگائیں، اور اثر بیان کرنے کے لیے ہمیشہ \"has a meaningful impact on [لوگ]\" استعمال کریں۔",
         "keyRules": [
           {
@@ -1752,7 +1752,7 @@
             ],
             "ans": "We aim to scale this resourceful venture responsibly across Sialkot — with transparent accountability, your partnership will have a lasting impact on student families.",
             "category": "register",
-            "explanation": "Clean collocations, realistic governance, and inspiring vision close Unit 18 seamlessly."
+            "explanation": "Clean collocations, realistic governance, and inspiring vision close Unit 21 seamlessly."
           }
         ],
         "writingPrompt": "Write a polished 85–120 word Demo Day closing pitch summarizing your community venture in Sialkot: problem hook, prototype viability, measurable impact (\"has a meaningful impact on\"), scaling goal (\"aim to scale\"), and exact call to action.",
@@ -1773,7 +1773,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u8",
-          "prompt": "Bridge from Unit 17: bring principled concession and empathetic poise from parliamentary debate into your 3-minute Sialkot Changemakers Demo Day venture pitch.",
+          "prompt": "Bridge from Unit 20: bring principled concession and empathetic poise from parliamentary debate into your 3-minute Sialkot Changemakers Demo Day venture pitch.",
           "answerHint": "Try \"We openly concede that early supply planning requires discipline; next year we aim to scale this clean-energy venture responsibly so it has a meaningful impact on local families.\""
         },
         "connectedSpeech": [

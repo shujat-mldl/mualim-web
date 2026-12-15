@@ -1,6 +1,6 @@
 {
   "id": "u4",
-  "orderIndex": 11,
+  "orderIndex": 13,
   "stage": "intermediate",
   "title": "Telling Stories About Heritage & Places",
   "focusSkills": "Speaking, Storytelling & Descriptive Writing",
@@ -322,7 +322,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u15",
-          "prompt": "Bridge from Developing Unit 10: recall how your team organized a practical school trip backup plan before introducing a historic Pakistani landmark with clear multi-syllable stress.",
+          "prompt": "Bridge from Developing Unit 12: recall how your team organized a practical school trip backup plan before introducing a historic Pakistani landmark with clear multi-syllable stress.",
           "answerHint": "Try \"Once our committee finalized a feasible field-trip schedule, we visited Lahore Fort — a truly magnificent symbol of Mughal architectural heritage.\""
         },
         "connectedSpeech": [
@@ -1561,7 +1561,7 @@
       "id": "u4-l7",
       "unitId": "u4",
       "orderIndex": 7,
-      "title": "Unit 11 Heritage Storytelling & Descriptive Oracy Checkpoint",
+      "title": "Unit 13 Heritage Storytelling & Descriptive Oracy Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 11,
@@ -1773,7 +1773,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u15",
-          "prompt": "Bridge from Developing Unit 10: mention one practical backup step your heritage club planned before delivering your 2-minute mini-documentary narration on Lahore Fort or Mohenjo-daro.",
+          "prompt": "Bridge from Developing Unit 12: mention one practical backup step your heritage club planned before delivering your 2-minute mini-documentary narration on Lahore Fort or Mohenjo-daro.",
           "answerHint": "Try \"If rain interrupts our outdoor sketch walk, our backup plan moves the tour inside the museum gallery, where one of Pakistan’s oldest landmarks is preserved.\""
         },
         "connectedSpeech": [
@@ -1791,7 +1791,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 2-minute Unit 11 Mini-Documentary Checkpoint if you spot a plural or time-phrase slip:",
+          "situation": "During your 2-minute Unit 13 Mini-Documentary Checkpoint if you spot a plural or time-phrase slip:",
           "phrases": [
             "Sorry — Lahore Fort is one of the oldest forts in South Asia, keeping \"forts\" plural after \"one of the\".",
             "Let me state that date formally: Alamgiri Gate was completed over three hundred years ago, not \"years back\".",

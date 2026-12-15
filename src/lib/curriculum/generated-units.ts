@@ -7219,8 +7219,1838 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     ]
   },
   {
-    "id": "u12",
+    "id": "u21",
     "orderIndex": 5,
+    "stage": "Foundation",
+    "title": "Health, Clinic Visits & Everyday Emergencies",
+    "focusSkills": "Everyday Health & Functional Speaking",
+    "summary": "Describe symptoms clearly at a school clinic or family doctor, check pharmacy dosage instructions, and report minor injuries calmly.",
+    "whyItMatters": "Clear health and safety English helps you explain how you feel, understand instructions accurately, and help classmates stay calm during everyday emergencies.",
+    "speakingTargetMin": 56,
+    "objectives": [
+      "Describe common symptoms and how long they have lasted using accurate present simple and present perfect (\"I have a headache\", \"since last night\").",
+      "Ask clear pharmacy, clinic-reception, and first-aid questions using polite modals (\"Could you confirm...\", \"Should I take...\").",
+      "Speak clearly and calmly for 2 minutes to report an injury, write a polite sick-leave note, or check in on an unwell classmate."
+    ],
+    "vocab": [
+      {
+        "word": "symptom",
+        "ipa": "/ˈsɪmp.təm/",
+        "urdu": "علامت",
+        "ex": "Please tell the school nurse every symptom you noticed this morning."
+      },
+      {
+        "word": "appointment",
+        "ipa": "/əˈpɔɪnt.mənt/",
+        "urdu": "طے شدہ ملاقات / وقت",
+        "ex": "My mother booked an afternoon clinic appointment in Islamabad for Thursday."
+      },
+      {
+        "word": "prescription",
+        "ipa": "/prɪˈskrɪp.ʃən/",
+        "urdu": "ڈاکٹر کا نسخہ",
+        "ex": "Bring the doctor’s written prescription when you visit the neighbourhood pharmacy."
+      },
+      {
+        "word": "pharmacy",
+        "ipa": "/ˈfɑː.mə.si/",
+        "urdu": "دواخانہ / میڈیکل اسٹور",
+        "ex": "The pharmacist at our Rawalpindi pharmacy explained when to take each syrup spoon."
+      },
+      {
+        "word": "dizzy",
+        "ipa": "/ˈdɪz.i/",
+        "urdu": "چکر آنا",
+        "ex": "Sit in the shade and drink water right away if you feel dizzy after assembly."
+      },
+      {
+        "word": "fever",
+        "ipa": "/ˈfiː.vər/",
+        "urdu": "بخار",
+        "ex": "Bilal has had a mild fever since last night, so he rested at home today."
+      },
+      {
+        "word": "recover",
+        "ipa": "/rɪˈkʌv.ər/",
+        "urdu": "صحت یاب ہونا",
+        "ex": "Drinking warm fluids and sleeping early will help you recover quickly."
+      },
+      {
+        "word": "first aid",
+        "ipa": "/ˌfɜːst ˈeɪd/",
+        "urdu": "ابتدائی طبی امداد",
+        "ex": "Every house captain knows where the campus first aid kit is stored."
+      },
+      {
+        "word": "sore throat",
+        "ipa": "/ˌsɔː ˈθrəʊt/",
+        "urdu": "گلا خراب ہونا",
+        "ex": "Ayesha spoke softly in class because she woke up with a sore throat."
+      },
+      {
+        "word": "rest up",
+        "ipa": "/rest ʌp/",
+        "urdu": "مکمل آرام کرنا",
+        "ex": "The clinic nurse advised Usman to rest up at home for two full days."
+      },
+      {
+        "word": "check in on",
+        "ipa": "/tʃek ɪn ɒn/",
+        "urdu": "خیریت دریافت کرنا",
+        "ex": "Our group called after school to check in on Sara and share today’s notes."
+      },
+      {
+        "word": "bandage",
+        "ipa": "/ˈbæn.dɪdʒ/",
+        "urdu": "پٹی",
+        "ex": "The sports coach cleaned the scraped knee gently and wrapped a clean bandage around it."
+      },
+      {
+        "word": "allergic",
+        "ipa": "/əˈlɜː.dʒɪk/",
+        "urdu": "حساس / الرجی ہونا",
+        "ex": "Always inform the doctor if you are allergic to dust or any medicine."
+      },
+      {
+        "word": "dosage",
+        "ipa": "/ˈdəʊ.sɪdʒ/",
+        "urdu": "دوا کی خوراک / مقدار",
+        "ex": "Read the printed label twice so you follow the exact dosage safely."
+      },
+      {
+        "word": "stay calm",
+        "ipa": "/steɪ kɑːm/",
+        "urdu": "پُرسکون رہنا",
+        "ex": "When someone trips in the corridor, the first rule is to stay calm and call a teacher."
+      }
+    ],
+    "requiresCheckpoint": false,
+    "lessons": [
+      {
+        "id": "u21-l1",
+        "unitId": "u21",
+        "orderIndex": 1,
+        "title": "Describing Common Symptoms Clearly at the School Clinic",
+        "lessonType": "standard",
+        "totalMin": 13,
+        "speakingMin": 7,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Explain common health symptoms and how long they have lasted aloud at a school dispensary using natural present simple and present perfect phrases.",
+          "whyMatters": "When you feel unwell at school or home, describing each symptom clearly helps a nurse or doctor understand and help you faster.",
+          "urduIntro": "اس سبق میں آپ اسکول کلینک میں اپنی علامات (جیسے سر درد، بخار یا چکر آنا) کو قدرتی انگریزی میں واضح طور پر بیان کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "School Dispensary, Lahore",
+            "role": "Student describing a mild fever, headache, and dizziness to the school nurse after morning assembly",
+            "goal": "State two clear symptoms, tell the nurse when they started using \"since\" or \"for\", and ask politely what you should do next."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two literal Urdu-to-English symptom slips, then reveal the natural clinic phrasing:",
+            "slipSentence": "Miss, pain is happening in my head and I am having fever from night.",
+            "correctedSentence": "Miss, I have a headache and I have had a fever since last night.",
+            "why": "Natural English uses \"I have a headache\" (never \"pain is happening\") and \"I have had a fever since last night\" (never \"am having ... from night\")."
+          },
+          "conceptTitle": "I Have a [Symptom] + I Feel [Adjective] + Since / For",
+          "conceptLead": "Use three crisp patterns at any clinic or dispensary so every nurse or doctor understands you on the first try:",
+          "urduConcept": "علامات بتاتے وقت \"I have a...\" (مثلاً headache, sore throat)، \"I feel...\" (مثلاً dizzy, tired) اور وقت کے لیے \"since last night\" یا \"for two days\" استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Use \"I Have a...\" for Pains & Common Illnesses",
+              "rule": "Say \"I have a headache\", \"I have a sore throat\", and \"I have a mild fever\" instead of translating \"pain is happening\" word for word.",
+              "example": "I have a headache and a sore throat this morning."
+            },
+            {
+              "title": "Use \"I Feel...\" With Symptom Adjectives",
+              "rule": "Pair \"feel\" directly with adjectives like \"dizzy\", \"weak\", \"chilly\", or \"nauseous\" without adding \"am feeling a\".",
+              "example": "I started to feel dizzy while standing in the sunny courtyard."
+            },
+            {
+              "title": "Use \"Have Had ... Since / For\" for Duration",
+              "rule": "Use \"since\" with a starting point (\"since last night\", \"since Monday\") and \"for\" with a length of time (\"for two days\").",
+              "example": "I have had a mild fever since last night, and I have felt weak for two days."
+            }
+          ],
+          "badExample": "\"Pain is happening in my head, fever is coming from night, and I am having dizzy.\"",
+          "goodExample": "\"I have a headache, I have had a mild fever since last night, and I feel a little dizzy after assembly.\"",
+          "examples": [
+            {
+              "sentence": "Excuse me, Nurse — I have a bad headache and a sore throat today.",
+              "tip": "Clean \"have a\" structure for both countable symptoms."
+            },
+            {
+              "sentence": "I have had a mild fever since last night, so I drank warm water before school.",
+              "tip": "Uses \"have had ... since\" accurately for a starting time."
+            },
+            {
+              "sentence": "I feel dizzy after walking upstairs; could I sit in the clinic for a few minutes?",
+              "tip": "Pairs \"feel + adjective\" with a polite modal request."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Pain is happening in my head since morning.",
+              "naturalEnglish": "I have had a headache since this morning.",
+              "urduHint": "اردو کے \"میرے سر میں درد ہو رہا ہے\" کا لفظی ترجمہ \"Pain is happening\" نہ کریں؛ قدرتی انگریزی میں \"I have a headache\" یا \"I have had a headache since this morning\" کہیں۔",
+              "explanation": "English uses \"have a headache / stomachache / earache\" rather than \"pain is happening in...\"."
+            },
+            {
+              "commonSlip": "I am having fever from night.",
+              "naturalEnglish": "I have had a fever since last night.",
+              "urduHint": "جاری بیماری کی مدت بتانے کے لیے \"am having ... from\" کے بجائے \"have had ... since last night\" استعمال کریں۔",
+              "explanation": "Use present perfect \"have had\" plus \"since\" for an ongoing symptom that began at a past point."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Nurse Farida",
+              "line": "Good morning, Hamza. Please sit down here in the Lahore dispensary and tell me every symptom you noticed.",
+              "highlight": "every symptom you noticed",
+              "urduGloss": "صبح بخیر حمزہ۔ براہِ کرم یہاں لاہور ڈسپنسری میں بیٹھ جائیں اور ہر وہ علامت بتائیں جو آپ نے محسوس کی۔"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Thank you, Nurse. I have a headache, and I have had a mild fever since last night.",
+              "highlight": "I have had a mild fever since last night",
+              "urduGloss": "شکریہ نرس۔ میرے سر میں درد ہے، اور مجھے کل رات سے ہلکا بخار ہے۔"
+            },
+            {
+              "speaker": "Nurse Farida",
+              "line": "I see. Do you also have a sore throat, or do you feel dizzy when you stand up?",
+              "highlight": "feel dizzy when you stand up",
+              "urduGloss": "سمجھ گئی۔ کیا آپ کا گلا بھی خراب ہے، یا کھڑے ہوتے وقت چکر آتے ہیں؟"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Yes, my throat feels scratchy, and I felt dizzy right after morning assembly in the sun.",
+              "highlight": "felt dizzy right after morning assembly",
+              "urduGloss": "جی، میرا گلا خراب لگ رہا ہے، اور دھوپ میں صبح کی اسمبلی کے فوراً بعد مجھے چکر آئے۔"
+            },
+            {
+              "speaker": "Nurse Farida",
+              "line": "Let me check your temperature first. Please drink this cool water and rest up until we call your parents.",
+              "highlight": "rest up until we call your parents",
+              "urduGloss": "پہلے مجھے آپ کا بخار چیک کرنے دیں۔ براہِ کرم یہ ٹھنڈا پانی پیئیں اور آرام کریں جب تک ہم آپ کے والدین کو اطلاع دیں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "symptom",
+              "stressGuide": "SIMP-tum",
+              "ipa": "/ˈsɪmp.təm/",
+              "tip": "Stress SIMP cleanly at the start and keep the second vowel light."
+            },
+            {
+              "word": "fever",
+              "stressGuide": "FEE-ver",
+              "ipa": "/ˈfiː.vər/",
+              "tip": "Use a crisp /f/ and clear /v/ (not /w/) in FEE-ver."
+            },
+            {
+              "word": "dizzy",
+              "stressGuide": "DIZ-ee",
+              "ipa": "/ˈdɪz.i/",
+              "tip": "Buzz the /z/ clearly in the middle and stress DIZ."
+            }
+          ],
+          "shadowLines": [
+            "Excuse me, Nurse — I have a headache and I have had a mild fever since last night.",
+            "I also have a sore throat and feel slightly dizzy after standing in assembly."
+          ],
+          "speakPrompt": "You are visiting the school dispensary in Lahore after assembly. Tell the nurse two clear symptoms you have, how long they have lasted, and ask politely what you should do next.",
+          "speakStarter": "\"Excuse me, Nurse — I have a ______, and I have had a ______ since ______. I also feel ______, so should I ______?\"",
+          "speakingFrame": [
+            "1. Main symptom: \"Excuse me, Nurse — I have a ______ and a ______.\"",
+            "2. Duration clearly: \"I have had this symptom since ______ / for ______.\"",
+            "3. Polite next step: \"I also feel ______, so could I rest here or call home?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Excuse me, Nurse — ______ and I need to sit down for a minute.",
+              "opts": [
+                "I have a headache",
+                "Pain is happening in my head",
+                "I am doing headache"
+              ],
+              "ans": "I have a headache",
+              "category": "error_spot",
+              "explanation": "Natural English always says \"I have a headache\", never \"pain is happening in my head\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Bilal ______ a mild fever since last night, so his mother kept him home.",
+              "opts": [
+                "is having",
+                "has had",
+                "having"
+              ],
+              "ans": "has had",
+              "category": "tense",
+              "explanation": "Use present perfect \"has had\" with \"since last night\" for a symptom that started earlier and continues now."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Ayesha spoke softly in class because she woke up with a ______.",
+              "opts": [
+                "broken throat",
+                "pain throat",
+                "sore throat"
+              ],
+              "ans": "sore throat",
+              "category": "collocation",
+              "explanation": "\"Sore throat\" is the natural everyday English collocation."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. I felt dizzy in the courtyard, ______ I walked straight to the shaded school dispensary.",
+              "opts": [
+                "so",
+                "unless",
+                "although"
+              ],
+              "ans": "so",
+              "category": "connector",
+              "explanation": "\"So\" clearly links the symptom (feeling dizzy) to the sensible action (walking to the clinic)."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which opening is clearest and most polite when speaking to the school nurse?",
+              "opts": [
+                "Give me medicine now, fever is coming!",
+                "My head is bad, check fast.",
+                "Excuse me, Nurse — I have had a mild fever since last night and feel a bit dizzy."
+              ],
+              "ans": "Excuse me, Nurse — I have had a mild fever since last night and feel a bit dizzy.",
+              "category": "register",
+              "explanation": "Polite greeting + accurate symptom duration helps the nurse immediately."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words describing a short visit to the school dispensary in Lahore. Name at least two symptoms, say how long they lasted using \"since\" or \"for\", and explain how the nurse helped you.",
+          "writingPlaceholder": "Example: This morning after assembly, I visited our Lahore school dispensary because I had a headache...",
+          "writingSample": "This morning after assembly, I walked to our Lahore school dispensary because I felt dizzy in the courtyard. I told the nurse that I have a headache and a sore throat, and I have had a mild fever since last night. She spoke warmly, checked my temperature, and handed me cool drinking water. After asking about each symptom, she advised me to rest up at home so I can recover quickly before Friday.",
+          "rubricKeywords": [
+            "symptom",
+            "headache",
+            "fever",
+            "dizzy",
+            "sore throat",
+            "recover"
+          ],
+          "writingChecklist": [
+            "Use \"I have a...\" and \"I feel...\" instead of \"pain is happening\".",
+            "State duration accurately with \"since\" or \"for\".",
+            "Include at least three health words from the lesson naturally."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u11",
+            "prompt": "Bridge from Unit 4: recall how to ask a clear campus direction question before describing your symptoms at the school dispensary.",
+            "answerHint": "Try \"Excuse me, where is the school dispensary? I feel dizzy and have had a mild fever since last night.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "have a headache",
+              "linkingGuide": "hav-uh HED-ayk",
+              "ipa": "/ˈhæv ə ˈhed.eɪk/",
+              "tip": "Link the /v/ of \"have\" smoothly into the light \"uh\" sound before HED-ayk."
+            },
+            {
+              "phrase": "since last night",
+              "linkingGuide": "sins las-NYT",
+              "ipa": "/sɪns lɑːst naɪt/",
+              "tip": "Let the final /t/ of \"last\" blend gently into \"night\" for smooth everyday rhythm."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At the school clinic when you want to describe a symptom more clearly:",
+            "phrases": [
+              "Sorry — let me say that more clearly: I have had a headache since last night.",
+              "What I mean is my throat hurts when I swallow, and I feel a little dizzy.",
+              "Could I sit down for a moment while I explain how I feel?"
+            ],
+            "urduTip": "اگر علامت بیان کرتے وقت صحیح لفظ فوراً ذہن میں نہ آئے تو پُرسکون ہو کر سادہ الفاظ میں وضاحت کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u21-l2",
+        "unitId": "u21",
+        "orderIndex": 2,
+        "title": "Understanding Dosage Instructions & Asking Pharmacy Questions",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice checking written prescriptions, confirming exact dosage frequency, and asking safe questions at a neighbourhood pharmacy aloud.",
+          "whyMatters": "Understanding dosage timings and checking allergies prevents dangerous mix-ups whenever you or your family pick up medicine.",
+          "urduIntro": "اس سبق میں آپ میڈیکل اسٹور یا فارمیسی پر ڈاکٹر کا نسخہ دکھا کر دوا کی درست خوراک (dosage) اور اوقات پوچھنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Neighbourhood Pharmacy, Rawalpindi",
+            "role": "Student picking up fever syrup and lozenges with a family prescription and confirming the dosage",
+            "goal": "Hand over the prescription politely, confirm how many times a day to take the medicine, and check whether to take it after meals."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the repeated-number slip and literal \"eat medicine\" error, then reveal the natural pharmacy sentence:",
+            "slipSentence": "Should my brother eat two-two tablets every time, or one spoon before food?",
+            "correctedSentence": "Should my brother take two tablets twice a day after meals, or one spoon before breakfast?",
+            "why": "In English we \"take\" medicine (never \"eat\" tablets) and express frequency clearly with \"twice a day\" or \"every eight hours\" instead of \"two-two\"."
+          },
+          "conceptTitle": "Take [Amount] + [Frequency] + Before / After Meals",
+          "conceptLead": "Always confirm three safety facts at the pharmacy counter: exact amount, exact frequency, and meal or allergy notes:",
+          "urduConcept": "دوا کے لیے ہمیشہ \"take medicine\" استعمال کریں (eat نہیں) اور مقدار کے لیے \"twice a day after meals\" جیسے واضح الفاظ استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Say \"Take Medicine\", Never \"Eat Medicine\"",
+              "rule": "Use \"take\" for tablets, capsules, and syrups (\"take one tablet\", \"take two teaspoons of syrup\").",
+              "example": "Please take one tablet twice a day after meals."
+            },
+            {
+              "title": "Use Crisp Frequency Phrases",
+              "rule": "Replace \"two-two\" or \"one-one\" with \"once a day\", \"twice a day\", \"three times a day\", or \"every eight hours\".",
+              "example": "The pharmacist confirmed that the dosage is one spoon every eight hours."
+            },
+            {
+              "title": "Confirm Meal Timing & Allergies Politely",
+              "rule": "Ask \"Should I take this before or after meals?\" and mention any allergy with \"allergic to...\".",
+              "example": "Could you confirm whether this prescription is safe for someone allergic to penicillin?"
+            }
+          ],
+          "badExample": "\"Give this prescription fast. How much tablets I must eat two-two times?\"",
+          "goodExample": "\"Excuse me, could you fill this prescription and confirm the exact dosage? Should we take it twice a day after meals?\"",
+          "examples": [
+            {
+              "sentence": "Excuse me, could you please check this prescription from our family doctor?",
+              "tip": "Polite opening with Unit 5 vocabulary \"prescription\"."
+            },
+            {
+              "sentence": "Should I take two tablets twice a day after meals, or only before sleep?",
+              "tip": "Clean frequency phrase \"twice a day after meals\"."
+            },
+            {
+              "sentence": "My younger sister is allergic to penicillin, so could you double-check the label?",
+              "tip": "Accurate \"allergic to\" structure for safety."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "The doctor said to eat two-two tablets.",
+              "naturalEnglish": "The doctor advised taking two tablets twice a day after meals.",
+              "urduHint": "اردو میں \"دوا کھانا\" اور \"دو دو گولیاں\" کہا جاتا ہے، مگر انگریزی میں \"take two tablets twice a day\" درست اور واضح انداز ہے۔",
+              "explanation": "Use \"take\" with medicine and state frequency clearly (\"once / twice / three times a day\") instead of repeating numbers."
+            },
+            {
+              "commonSlip": "How much dose I should eat?",
+              "naturalEnglish": "What is the right dosage, and should I take it after meals?",
+              "urduHint": "سوال بناتے وقت امدادی فعل \"should\" فاعل سے پہلے لائیں اور \"dosage\" کے ساتھ \"take\" استعمال کریں۔",
+              "explanation": "Invert the auxiliary in direct questions (\"should I take\") and ask \"What is the right dosage?\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Sana",
+              "line": "Good afternoon! Could you please fill this doctor’s prescription for my younger brother?",
+              "highlight": "fill this doctor’s prescription",
+              "urduGloss": "دوپہر بخیر! کیا آپ براہِ کرم میرے چھوٹے بھائی کے لیے ڈاکٹر کا یہ نسخہ دیکھ کر دوا دے سکتے ہیں؟"
+            },
+            {
+              "speaker": "Pharmacist Tariq",
+              "line": "Of course. Here is the fever syrup and throat medicine from our Rawalpindi pharmacy.",
+              "highlight": "fever syrup and throat medicine",
+              "urduGloss": "بالکل۔ یہ ہمارے راولپنڈی میڈیکل اسٹور سے بخار کا شربت اور گلے کی دوا ہے۔"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Thank you! Could you confirm the exact dosage so I do not make any mistake at home?",
+              "highlight": "confirm the exact dosage",
+              "urduGloss": "شکریہ! کیا آپ درست خوراک کی تصدیق کر سکتے ہیں تاکہ گھر پر کوئی غلطی نہ ہو؟"
+            },
+            {
+              "speaker": "Pharmacist Tariq",
+              "line": "Certainly — he should take one teaspoon twice a day after meals, once in the morning and once at night.",
+              "highlight": "take one teaspoon twice a day after meals",
+              "urduGloss": "ضرور — اسے کھانے کے بعد دن میں دو مرتبہ ایک چمچ لینا ہے، ایک صبح اور ایک رات کو۔"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Got it: one teaspoon twice a day after meals. Also, is it safe if he is allergic to dust?",
+              "highlight": "is it safe if he is allergic to dust",
+              "urduGloss": "سمجھ گئی: کھانے کے بعد دن میں دو بار ایک چمچ۔ مزید یہ کہ اگر اسے گرد سے الرجی ہو تو کیا یہ محفوظ ہے؟"
+            },
+            {
+              "speaker": "Pharmacist Tariq",
+              "line": "Yes, this syrup is completely safe for dust allergies. I wrote the schedule clearly on the box for you.",
+              "highlight": "wrote the schedule clearly on the box",
+              "urduGloss": "جی ہاں، یہ شربت گرد کی الرجی کے لیے بالکل محفوظ ہے۔ میں نے ڈبے پر اوقات واضح لکھ دیے ہیں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "pharmacy",
+              "stressGuide": "FAR-muh-see",
+              "ipa": "/ˈfɑː.mə.si/",
+              "tip": "Stress FAR firmly at the beginning and keep the middle syllable soft."
+            },
+            {
+              "word": "prescription",
+              "stressGuide": "pri-SKRIP-shun",
+              "ipa": "/prɪˈskrɪp.ʃən/",
+              "tip": "Lift your voice onto SKRIP and finish smoothly with -shun."
+            },
+            {
+              "word": "dosage",
+              "stressGuide": "DOH-sij",
+              "ipa": "/ˈdəʊ.sɪdʒ/",
+              "tip": "Start with a clear long O in DOH and end lightly on -sij."
+            }
+          ],
+          "shadowLines": [
+            "Excuse me, could you fill this prescription and confirm the exact dosage?",
+            "Should we take one teaspoon twice a day after meals, and should we store it in a cool place?"
+          ],
+          "speakPrompt": "You are at a neighbourhood pharmacy in Rawalpindi with a family prescription. Ask the pharmacist three clear questions: confirm the dosage, ask about meal timing, and repeat the schedule back to be sure.",
+          "speakStarter": "\"Excuse me, could you fill this ______? Could you confirm the ______ — should we take it ______ after meals, and ______?\"",
+          "speakingFrame": [
+            "1. Hand over prescription: \"Excuse me, could you please fill this prescription for ______?\"",
+            "2. Confirm dosage & timing: \"What is the exact dosage, and should we take it before or after meals?\"",
+            "3. Repeat back to confirm: \"So that is ______ twice a day after meals — thank you for writing it on the label!\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. The doctor told my brother to ______ two tablets twice a day after meals.",
+              "opts": [
+                "eat",
+                "take",
+                "chew up"
+              ],
+              "ans": "take",
+              "category": "error_spot",
+              "explanation": "We always \"take\" medicine, tablets, and syrup in natural English — never \"eat\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Excuse me, how many teaspoons ______ my sister take before bedtime?",
+              "opts": [
+                "my sister should",
+                "is my sister",
+                "should"
+              ],
+              "ans": "should",
+              "category": "structure",
+              "explanation": "Direct questions place the modal \"should\" before the subject (\"should my sister take\")."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Please read the printed label carefully so you follow the exact ______.",
+              "opts": [
+                "dosage",
+                "eating time",
+                "tablet-tablet"
+              ],
+              "ans": "dosage",
+              "category": "collocation",
+              "explanation": "\"Follow the exact dosage\" is the accurate health and pharmacy collocation."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Yesterday the pharmacist ______ the morning and evening timings on the medicine box.",
+              "opts": [
+                "writes",
+                "wrote",
+                "writing"
+              ],
+              "ans": "wrote",
+              "category": "tense",
+              "explanation": "Completed past event (\"Yesterday\") requires simple past \"wrote\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which question sounds clearest and most courteous at a Rawalpindi pharmacy counter?",
+              "opts": [
+                "Could you please confirm whether we should take this syrup twice a day after meals?",
+                "Tell fast how many spoons to eat!",
+                "Write two-two timing on box now."
+              ],
+              "ans": "Could you please confirm whether we should take this syrup twice a day after meals?",
+              "category": "register",
+              "explanation": "\"Could you please confirm...\" is polite, clear, and avoids literal slips."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words explaining how to check a doctor’s prescription safely at a neighbourhood pharmacy in Rawalpindi, including dosage, meal timing, and repeating the schedule back.",
+          "writingPlaceholder": "Example: Whenever my family visits our neighbourhood pharmacy in Rawalpindi, we always hand over the written prescription...",
+          "writingSample": "Whenever my family visits our neighbourhood pharmacy in Rawalpindi, we always hand over the doctor’s written prescription first. Before leaving the counter, I politely ask the pharmacist to confirm the exact dosage and tell me whether to take the medicine before or after meals. I also mention if anyone at home is allergic to a medicine. Repeating \"one teaspoon twice a day after meals\" aloud helps us avoid any mistake and recover safely.",
+          "rubricKeywords": [
+            "pharmacy",
+            "prescription",
+            "dosage",
+            "allergic",
+            "take",
+            "recover"
+          ],
+          "writingChecklist": [
+            "Use \"take medicine\" and clear frequency phrases like \"twice a day\".",
+            "Mention checking meal timing or allergies at the pharmacy.",
+            "Write 55–90 clear words with accurate punctuation."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "twice a day",
+              "linkingGuide": "TWY-suh DAY",
+              "ipa": "/ˈtwaɪs ə deɪ/",
+              "tip": "Link the /s/ of \"twice\" smoothly into \"uh\" so it flows in one natural beat."
+            },
+            {
+              "phrase": "after meals",
+              "linkingGuide": "AF-ter MEELZ",
+              "ipa": "/ˈɑːf.tər miːlz/",
+              "tip": "Stress AF and MEELZ evenly and finish with a soft /z/ sound."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At the pharmacy counter when you want the pharmacist to repeat a dosage instruction:",
+            "phrases": [
+              "Sorry, could you repeat the dosage once more so I can note it down?",
+              "Just to make sure I heard clearly — is that one spoon twice a day after meals?",
+              "Could you please write the morning and evening timings on the box?"
+            ],
+            "urduTip": "دوا کی خوراک کے بارے میں ذرا سا بھی شک ہو تو دوبارہ دہرانے کی شائستہ درخواست کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u21-l3",
+        "unitId": "u21",
+        "orderIndex": 3,
+        "title": "Role-Play: Explaining an Injury & Getting First Aid on the Field",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Act out a real sports-field first-aid exchange: explain what happened in crisp past simple, describe where it hurts, and ask politely for ice or a clean bandage.",
+          "whyMatters": "During sports practice or PE, explaining an injury clearly helps coaches and first-aid volunteers treat a sprain or scrape calmly right away.",
+          "urduIntro": "اس رول پلے سبق میں آپ کھیل کے میدان میں معمولی چوٹ لگنے پر سادہ ماضی میں واقعہ بتانا اور فرسٹ ایڈ یا پٹی کے لیے شائستہ درخواست کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "School Sports Ground & First-Aid Room, Faisalabad",
+            "role": "Student runner helping an injured teammate speak with the sports coach and first-aid attendant",
+            "goal": "Explain clearly what happened on the track, name the injured spot, and follow the coach’s first-aid instructions calmly."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the literal \"leg got bend\" slip and blunt command, then reveal the natural sports first-aid phrasing:",
+            "slipSentence": "Sir, my leg got bend during running — put one bandage on my ankle fast!",
+            "correctedSentence": "Sir, I twisted my ankle while running — could you please check it and wrap a clean bandage?",
+            "why": "Use accurate verbs (\"twisted my ankle\", \"scraped my knee\") with \"while running\", and soften commands into polite \"Could you please...?\"."
+          },
+          "conceptTitle": "What Happened (Simple Past) + Where It Hurts + First-Aid Request",
+          "conceptLead": "Follow three calm steps when getting first aid on the sports ground so the coach knows immediately how to help:",
+          "urduConcept": "چوٹ کے بارے میں تین واضح باتیں بتائیں: کیا ہوا (I slipped / twisted my ankle)، کہاں درد ہے (My right ankle hurts)، اور کیا مدد چاہیے (Could we get an ice pack / clean bandage?)۔",
+          "keyRules": [
+            {
+              "title": "Use Exact Past-Simple Action Verbs",
+              "rule": "Describe minor sports mishaps with clear verbs: \"slipped on wet grass\", \"tripped over the line\", \"twisted my ankle\", or \"scraped my knee\".",
+              "example": "Tariq slipped on the damp track and scraped his left knee."
+            },
+            {
+              "title": "Pair \"While + -ing\" With a Past Event",
+              "rule": "Use \"while running\" or \"while fielding\" (never \"during running\") to show the activity in progress when the injury happened.",
+              "example": "I twisted my right ankle while sprinting toward the finish line."
+            },
+            {
+              "title": "Request First Aid Calmly & Respectfully",
+              "rule": "Ask \"Could you please check...\", \"Could we get an ice pack?\", or \"Should we clean and wrap a bandage around it?\"",
+              "example": "Could you please bring the first aid kit and an ice pack from the pavilion?"
+            }
+          ],
+          "badExample": "\"My leg got bend during running! Put bandage fast and give ice!\"",
+          "goodExample": "\"Coach, my teammate twisted his ankle while running on the track. Could you please check it and help us get an ice pack from the first aid room?\"",
+          "examples": [
+            {
+              "sentence": "Zain slipped on the wet grass while sprinting and twisted his left ankle.",
+              "tip": "Accurate \"while sprinting\" + natural verb \"twisted\"."
+            },
+            {
+              "sentence": "He scraped his knee lightly, so we cleaned it gently and wrapped a clean bandage around it.",
+              "tip": "Clean sequence of first-aid actions in simple past."
+            },
+            {
+              "sentence": "Let us stay calm, help him sit on the shaded bench, and ask the coach for first aid.",
+              "tip": "Calm teamwork using Unit 5 expressions."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "My leg got bend during running on the ground.",
+              "naturalEnglish": "I twisted my ankle while running on the track.",
+              "urduHint": "ٹخنے یا پاؤں مڑنے کے لیے \"got bend\" نہیں بلکہ \"twisted my ankle\" اور کام کے دوران کے لیے \"while running\" استعمال ہوتا ہے۔",
+              "explanation": "Use \"twisted my ankle / sprained my wrist\" and pair \"while\" (not \"during\") with an \"-ing\" verb."
+            },
+            {
+              "commonSlip": "Put one bandage on my knee fast.",
+              "naturalEnglish": "Could you please clean my knee and wrap a clean bandage around it?",
+              "urduHint": "پٹی باندھنے کے لیے شائستہ انداز میں \"wrap a clean bandage around it\" کہیں۔",
+              "explanation": "We \"wrap a bandage around\" or \"put a bandage on\" politely using \"Could you please...?\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Coach Kamran",
+              "line": "Easy there, everyone — stay calm and give Bilal room to breathe. What happened on the Faisalabad track?",
+              "highlight": "stay calm and give Bilal room",
+              "urduGloss": "آرام سے سب لوگ — پُرسکون رہیں اور بلال کو سانس لینے کے لیے جگہ دیں۔ فیصل آباد ٹریک پر کیا ہوا؟"
+            },
+            {
+              "speaker": "Ali",
+              "line": "Coach, Bilal tripped near the corner while running our relay race and twisted his right ankle.",
+              "highlight": "twisted his right ankle",
+              "urduGloss": "کوچ، بلال ریلے دوڑ لگاتے ہوئے کونے کے قریب لڑکھڑا گیا اور اس کا دایاں ٹخنہ مڑ گیا۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "It stings a little when I move my foot, and I also scraped my elbow on the gravel.",
+              "highlight": "scraped my elbow on the gravel",
+              "urduGloss": "پاؤں ہلانے پر تھوڑا درد ہوتا ہے، اور میری کہنی بھی بجری پر چھل گئی ہے۔"
+            },
+            {
+              "speaker": "Coach Kamran",
+              "line": "Do not put weight on that ankle yet. Let us help you to the first-aid room so we can check for a sprain.",
+              "highlight": "check for a sprain",
+              "urduGloss": "ابھی اس ٹخنے پر وزن مت ڈالو۔ آئیں آپ کو فرسٹ ایڈ روم لے چلیں تاکہ موچ کی جانچ کر سکیں۔"
+            },
+            {
+              "speaker": "Ali",
+              "line": "Could I fetch an ice pack and a clean bandage from the first aid kit while you examine his elbow?",
+              "highlight": "fetch an ice pack and a clean bandage",
+              "urduGloss": "جب تک آپ اس کی کہنی دیکھ رہے ہیں، کیا میں فرسٹ ایڈ کٹ سے آئس پیک اور صاف پٹی لے آؤں؟"
+            },
+            {
+              "speaker": "Coach Kamran",
+              "line": "Yes, please do — thank you for staying calm and explaining the injury so clearly.",
+              "highlight": "explaining the injury so clearly",
+              "urduGloss": "جی ضرور لے آئیں — پُرسکون رہنے اور چوٹ کی اتنی واضح وضاحت کرنے کا شکریہ۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "bandage",
+              "stressGuide": "BAN-dij",
+              "ipa": "/ˈbæn.dɪdʒ/",
+              "tip": "Stress BAN clearly and finish lightly on -dij."
+            },
+            {
+              "word": "injury",
+              "stressGuide": "IN-juh-ree",
+              "ipa": "/ˈɪn.dʒər.i/",
+              "tip": "Keep IN strong at the front and glide smoothly through juh-ree."
+            },
+            {
+              "word": "sprain",
+              "stressGuide": "SPRAYN",
+              "ipa": "/spreɪn/",
+              "tip": "Blend the initial /spr/ cluster smoothly without adding an extra \"i\" before \"s\"."
+            }
+          ],
+          "shadowLines": [
+            "Coach, my teammate tripped while running our relay and twisted his right ankle.",
+            "Could we get an ice pack and wrap a clean bandage around his scraped knee?"
+          ],
+          "speakPrompt": "Role-play speaking to the sports coach in Faisalabad after a teammate slips during relay practice. Explain what happened, say where it hurts, and offer to fetch first aid calmly.",
+          "speakStarter": "\"Coach, please stay calm — my teammate slipped while ______ and ______ his ______. Could we get ______ from the first aid room?\"",
+          "speakingFrame": [
+            "1. Explain what happened: \"Coach, my teammate tripped while ______ and twisted / scraped ______.\"",
+            "2. Describe the pain spot: \"He says his ______ hurts when he moves it.\"",
+            "3. Request first aid politely: \"Could I bring an ice pack and a clean bandage from the first aid kit?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Yesterday during relay practice, Bilal slipped on wet grass and ______ his right ankle.",
+              "opts": [
+                "twisting",
+                "twists",
+                "twisted"
+              ],
+              "ans": "twisted",
+              "category": "tense",
+              "explanation": "Completed past action (\"Yesterday ... slipped and...\") requires simple past \"twisted\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. I scraped my elbow ______ toward the finish line during sports period.",
+              "opts": [
+                "while running",
+                "during running",
+                "while ran"
+              ],
+              "ans": "while running",
+              "category": "structure",
+              "explanation": "Pair \"while\" with a verb + \"-ing\" (\"while running\"), not \"during running\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. The nurse cleaned the scrape gently and wrapped a clean ______ around my knee.",
+              "opts": [
+                "cloth paper",
+                "bandage",
+                "plaster rope"
+              ],
+              "ans": "bandage",
+              "category": "collocation",
+              "explanation": "\"Wrap a clean bandage around\" is the exact natural first-aid collocation."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Bilal could not walk easily, ______ two classmates helped him reach the shaded bench.",
+              "opts": [
+                "because",
+                "although",
+                "so"
+              ],
+              "ans": "so",
+              "category": "connector",
+              "explanation": "\"So\" connects the injury limitation cleanly to the teammates' helpful action."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which request sounds calmest and most helpful in the school first-aid room?",
+              "opts": [
+                "Put bandage now fast!",
+                "Could you please check his ankle for a sprain while I bring an ice pack from the first aid kit?",
+                "His leg is bend, fix quickly!"
+              ],
+              "ans": "Could you please check his ankle for a sprain while I bring an ice pack from the first aid kit?",
+              "category": "register",
+              "explanation": "Polite modal phrasing plus clear facts keeps everyone calm and focused."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words recounting a minor sports-ground injury in Faisalabad. Explain what happened in simple past, what first aid the coach provided, and how the teammate stayed calm.",
+          "writingPlaceholder": "Example: During yesterday’s relay practice on our Faisalabad sports ground, my teammate slipped while running...",
+          "writingSample": "During yesterday’s relay practice on our Faisalabad sports ground, my teammate Bilal tripped on damp grass while running and twisted his ankle. We told everyone to stay calm and helped him sit on the shaded bench. When Coach Kamran arrived, I explained the injury clearly and fetched an ice pack from the first aid room. The nurse cleaned his scraped elbow, wrapped a clean bandage around it, and advised him to rest up for two days.",
+          "rubricKeywords": [
+            "injury",
+            "stay calm",
+            "first aid",
+            "bandage",
+            "twisted",
+            "rest up"
+          ],
+          "writingChecklist": [
+            "Use simple past verbs (\"tripped\", \"twisted\", \"cleaned\", \"wrapped\").",
+            "Use \"while + -ing\" accurately (\"while running\").",
+            "Include at least three first-aid words from this lesson."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "first aid kit",
+              "linkingGuide": "furst-AYD kit",
+              "ipa": "/ˌfɜːst ˈeɪd kɪt/",
+              "tip": "Link the /t/ of \"first\" smoothly into \"aid\" so \"first aid\" sounds like one natural unit."
+            },
+            {
+              "phrase": "wrap a bandage",
+              "linkingGuide": "rap-uh BAN-dij",
+              "ipa": "/ræp ə ˈbæn.dɪdʒ/",
+              "tip": "Join the /p/ of \"wrap\" cleanly to \"uh\" before stressing BAN."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "On the sports field when you need to slow down and give the coach clear injury facts:",
+            "phrases": [
+              "Sorry, let me pause and explain clearly: he twisted his right ankle near the track corner.",
+              "To be exact, it hurts on the outside of his foot, and he also scraped his elbow.",
+              "Should we bring the ice pack first, or help him sit on the bench?"
+            ],
+            "urduTip": "گھبراہٹ میں تیز بولنے کے بجائے رک کر واضح بتائیں کہ چوٹ کہاں اور کیسے لگی۔"
+          }
+        }
+      },
+      {
+        "id": "u21-l4",
+        "unitId": "u21",
+        "orderIndex": 4,
+        "title": "Writing a Polite Sick-Leave Note & Checking In on a Classmate",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Draft a clear, modern sick-leave message to your teacher and practice a warm phone call to check in on an unwell classmate and share homework notes.",
+          "whyMatters": "Writing concise, polite sick-leave notes and checking in on absent friends builds both respectful school communication and genuine kindness.",
+          "urduIntro": "اس سبق میں آپ استاد کو بیماری کی شائستہ درخواست لکھنا اور بیمار ہم جماعت کی خیریت دریافت کر کے کلاس کے نوٹس شیئر کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Classroom & Evening Phone Call, Multan",
+            "role": "Student writing a short sick-leave note for a homeroom teacher and calling a classmate who stayed home with a sore throat",
+            "goal": "State the reason and exact dates politely in a sick-leave note, then offer warm encouragement and class notes over the phone."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the outdated, wordy phrasing and unnatural adverb, then reveal the crisp modern English version:",
+            "slipSentence": "Most respectfully, I am suffering from sore throat since yesterday; kindly grant leave and get well fastly!",
+            "correctedSentence": "I have had a sore throat since yesterday, so may I request one day of sick leave? Please rest up and recover soon!",
+            "why": "Modern school English is polite yet concise (\"may I request one day of sick leave?\"), and we say \"recover soon / quickly\", never \"fastly\"."
+          },
+          "conceptTitle": "Polite Leave Request + Warm Check-In Call",
+          "conceptLead": "Keep a sick-leave note brief and respectful (Greeting -> Reason -> Date -> Catch-Up Plan), and keep classmate calls warm and supportive:",
+          "urduConcept": "چھٹی کی درخواست مختصر اور شائستہ رکھیں (وجہ، تاریخ، اور کام پورا کرنے کی یقین دہانی)، اور دوست کو فون کرتے وقت \"check in on\" اور \"rest up\" جیسے پُرخلوص الفاظ استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Keep Sick-Leave Notes Clear & Modern",
+              "rule": "Use \"Dear Miss / Sir\", state your symptom and exact date cleanly, and promise to catch up on missed classwork.",
+              "example": "I have had a mild fever since last night, so may I request sick leave for Tuesday, 16 December?"
+            },
+            {
+              "title": "Use \"Check In On\" for Caring Calls",
+              "rule": "Say \"I called to check in on you\" (not \"check you\") when asking how a friend is feeling.",
+              "example": "I am calling to check in on you and see how your sore throat feels today."
+            },
+            {
+              "title": "Wish Recovery Naturally (Never \"Fastly\")",
+              "rule": "Say \"Please rest up and recover soon\" or \"I hope you feel much better tomorrow\" — never \"get well fastly\".",
+              "example": "Please rest up tonight, and I will send photos of today’s science notes so you can recover without stress."
+            }
+          ],
+          "badExample": "\"I am suffering from heavy fever since morning so grant leave. Also friend get well fastly and come school tomorrow.\"",
+          "goodExample": "\"Dear Miss Nadia, I have had a fever since last night and cannot attend class today. I will catch up on notes once I recover. Hi Sara — I called to check in on you; please rest up!\"",
+          "examples": [
+            {
+              "sentence": "Dear Sir, I have had a sore throat and mild fever since yesterday, so I will be absent today.",
+              "tip": "Clear, respectful sick-leave opening without stiff clichés."
+            },
+            {
+              "sentence": "I called after school to check in on Hina and share our Multan lab homework.",
+              "tip": "Natural phrasal verb \"check in on\"."
+            },
+            {
+              "sentence": "Please rest up tonight so you recover well before next week’s quiz.",
+              "tip": "Warm closing pairing \"rest up\" and \"recover\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "I am suffering from sore throat since yesterday, kindly grant leave.",
+              "naturalEnglish": "I have had a sore throat since yesterday, so may I request one day of sick leave?",
+              "urduHint": "پرانے اور بوجھل جملوں کے بجائے سادہ اور شائستہ جدید انگریزی استعمال کریں: \"I have had a sore throat since yesterday, so may I request...\"۔",
+              "explanation": "Use present perfect \"have had\" with \"since\" and a polite modern request (\"may I request...\")."
+            },
+            {
+              "commonSlip": "Get well fastly and come school tomorrow.",
+              "naturalEnglish": "Please rest up and recover soon — I will share today’s class notes with you.",
+              "urduHint": "انگریزی میں \"fastly\" کوئی لفظ نہیں ہے؛ صحت یابی کی دعا کے لیے \"recover soon\" یا \"get well soon\" کہیں۔",
+              "explanation": "\"Fastly\" is not a standard English word; say \"recover soon\" or \"get well soon\" and \"come to school\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Amina",
+              "line": "Assalam-o-Alaikum, Sara! I noticed you were absent from our Multan class today, so I called to check in on you.",
+              "highlight": "called to check in on you",
+              "urduGloss": "السلام علیکم سارا! میں نے دیکھا کہ آج آپ ہماری ملتان کلاس میں غیر حاضر تھیں، تو میں نے آپ کی خیریت دریافت کرنے کے لیے فون کیا۔"
+            },
+            {
+              "speaker": "Sara",
+              "line": "Wa-Alaikum-Assalam, Amina! That is so kind of you. I have had a sore throat and mild fever since yesterday evening.",
+              "highlight": "have had a sore throat and mild fever",
+              "urduGloss": "وعلیکم السلام آمنہ! آپ کی بہت مہربانی۔ کل شام سے میرا گلا خراب ہے اور ہلکا بخار ہے۔"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Oh, I am sorry to hear that! Did your mother send a sick-leave note to Miss Rabia this morning?",
+              "highlight": "send a sick-leave note",
+              "urduGloss": "اوہ، یہ سن کر افسوس ہوا! کیا آپ کی امی نے آج صبح مس رابعہ کو بیماری کی درخواست بھیج دی تھی؟"
+            },
+            {
+              "speaker": "Sara",
+              "line": "Yes, we wrote a short message asking for one day of sick leave and promised I would catch up once I recover.",
+              "highlight": "catch up once I recover",
+              "urduGloss": "جی، ہم نے ایک دن کی چھٹی کا مختصر پیغام لکھا اور یقین دلایا کہ صحت یاب ہوتے ہی کام پورا کر لوں گی۔"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Do not worry about the notes at all — I will send clear photos of our science summary tonight. Please rest up and get well soon!",
+              "highlight": "Please rest up and get well soon!",
+              "urduGloss": "نوٹس کی بالکل فکر نہ کریں — میں آج رات سائنس کے خلاصے کی صاف تصاویر بھیج دوں گی۔ براہِ کرم مکمل آرام کریں اور جلد صحت یاب ہوں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "recover",
+              "stressGuide": "ri-KUV-er",
+              "ipa": "/rɪˈkʌv.ər/",
+              "tip": "Keep \"ri\" quick and lift your voice onto KUV with a clear /v/ sound."
+            },
+            {
+              "word": "absent",
+              "stressGuide": "AB-sunt",
+              "ipa": "/ˈæb.sənt/",
+              "tip": "Stress AB strongly at the start when used as an adjective (\"absent from class\")."
+            },
+            {
+              "word": "throat",
+              "stressGuide": "THROHT",
+              "ipa": "/θrəʊt/",
+              "tip": "Place your tongue gently between your teeth for /θ/ before gliding into ROHT."
+            }
+          ],
+          "shadowLines": [
+            "Dear Miss Rabia, I have had a sore throat since yesterday, so may I request one day of sick leave?",
+            "I called after school to check in on you — please rest up and recover soon!"
+          ],
+          "speakPrompt": "Speak a short two-part message from Multan: first say a polite 2-sentence sick-leave request for your teacher, then record a warm 2-sentence phone check-in offering class notes to an absent friend.",
+          "speakStarter": "\"Dear Miss, I have had a ______ since ______, so may I request ______? Hi friend, I called to check in on you — please ______ and I will share ______.\"",
+          "speakingFrame": [
+            "1. Teacher note: \"Dear Sir/Miss, I have had a ______ since ______ and cannot attend today.\"",
+            "2. Catch-up promise: \"I will review today’s class notes as soon as I recover.\"",
+            "3. Warm classmate call: \"I called to check in on you — please rest up, and I will share today’s homework.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Please rest up tonight so you ______ before Friday’s science showcase.",
+              "opts": [
+                "recover soon",
+                "recover fastly",
+                "get well fastly"
+              ],
+              "ans": "recover soon",
+              "category": "error_spot",
+              "explanation": "\"Fastly\" is not an English word; use \"recover soon\" or \"recover quickly\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Sara ______ absent from our Multan English class yesterday because of a mild fever.",
+              "opts": [
+                "is",
+                "were",
+                "was"
+              ],
+              "ans": "was",
+              "category": "tense",
+              "explanation": "Singular subject \"Sara\" with \"yesterday\" takes simple past \"was\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Our study group called after school to ______ our sick classmate and share today’s notes.",
+              "opts": [
+                "check over",
+                "check in on",
+                "check into"
+              ],
+              "ans": "check in on",
+              "category": "collocation",
+              "explanation": "\"Check in on someone\" means to contact them warmly to see how they are doing."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. I have had a sore throat since yesterday, ______ I will rest at home and complete my reading tonight.",
+              "opts": [
+                "so",
+                "unless",
+                "despite"
+              ],
+              "ans": "so",
+              "category": "connector",
+              "explanation": "\"So\" clearly links the health reason to the student's resting and catch-up plan."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sick-leave message uses polite, natural modern school English?",
+              "opts": [
+                "I am not coming because throat problem, give leave.",
+                "Kindly grant me leave urgently as I suffer heavy throat.",
+                "Dear Miss Rabia, I have had a sore throat since yesterday, so may I request sick leave for today? I will catch up on notes once I recover."
+              ],
+              "ans": "Dear Miss Rabia, I have had a sore throat since yesterday, so may I request sick leave for today? I will catch up on notes once I recover.",
+              "category": "register",
+              "explanation": "Polite, clear, accurate present perfect, and includes a responsible catch-up plan."
+            }
+          ],
+          "writingPrompt": "Write a 55–90 word polite sick-leave note to your homeroom teacher in Multan explaining your symptom, the date you will be absent, and how you will catch up on missed work.",
+          "writingPlaceholder": "Example: Dear Miss Rabia, I am writing to let you know that I have had a sore throat and mild fever since yesterday...",
+          "writingSample": "Dear Miss Rabia, I am writing to let you know that I have had a sore throat and mild fever since yesterday evening. Because the doctor advised me to rest up, may I request one day of sick leave for Wednesday? My classmate Amina kindly called to check in on me and promised to send photos of today’s science notes. I will review every page carefully at home and catch up as soon as I recover. Respectfully, Sara.",
+          "rubricKeywords": [
+            "sore throat",
+            "fever",
+            "rest up",
+            "check in on",
+            "recover",
+            "sick leave"
+          ],
+          "writingChecklist": [
+            "Include a polite greeting, exact symptom duration, and the leave day.",
+            "Explain clearly how you will catch up on missed class notes.",
+            "Avoid \"fastly\" or overly stiff phrases."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "check in on you",
+              "linkingGuide": "chek-IN-on yoo",
+              "ipa": "/tʃek ɪn ɒn juː/",
+              "tip": "Link \"check + in + on\" smoothly together in one warm phrase."
+            },
+            {
+              "phrase": "get well soon",
+              "linkingGuide": "get WEL SOON",
+              "ipa": "/ɡet wel suːn/",
+              "tip": "Keep \"get\" light and give warm, clear emphasis to WEL and SOON."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "On a phone call when checking in on an absent friend and clarifying homework details:",
+            "phrases": [
+              "Sorry, let me double-check the exact page number before I tell you.",
+              "No rush at all — please rest up first, and I will send the notes in two minutes.",
+              "Did I explain the science homework clearly, or should I text the checklist too?"
+            ],
+            "urduTip": "بیمار دوست کو فون پر تسلی دیں اور ہوم ورک کی تفصیل واضح اور آرام دہ لہجے میں بتائیں۔"
+          }
+        }
+      },
+      {
+        "id": "u21-l5",
+        "unitId": "u21",
+        "orderIndex": 5,
+        "title": "Booking or Rescheduling a Family Clinic Appointment Politely",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice booking, confirming, or politely rescheduling a family doctor’s appointment by phone while mentioning any known allergies clearly.",
+          "whyMatters": "Polite telephone scheduling helps you assist parents and grandparents confidently when booking clinic visits or updating timings.",
+          "urduIntro": "اس سبق میں آپ کلینک ریسپشن پر فون کر کے ڈاکٹر کا وقت (appointment) شائستگی سے طے کرنا، تبدیل کرنا اور الرجی کی اطلاع دینا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Family Clinic Reception, Islamabad",
+            "role": "Student calling a family clinic reception desk to book or move an afternoon doctor’s appointment",
+            "goal": "Ask politely for an available slot, confirm the day and time, mention a pollen or medicine allergy clearly, and thank the receptionist."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the blunt booking phrasing and wrong allergy preposition, then reveal the polite clinic-call sentence:",
+            "slipSentence": "Give me Dr. Malik time at five, and note that my sister has allergy from pollen.",
+            "correctedSentence": "Could I book an appointment with Dr. Malik around five o’clock? Also, my sister is allergic to pollen.",
+            "why": "Say \"book an appointment with [Doctor]\" (never \"give me doctor time\") and always pair \"allergic\" with \"to\" (\"allergic to pollen\")."
+          },
+          "conceptTitle": "Could I Book / Reschedule an Appointment + Allergic To",
+          "conceptLead": "Use calm telephone signposts so clinic receptionists can check openings and confirm your slot smoothly:",
+          "urduConcept": "کلینک کا وقت طے یا تبدیل کرنے کے لیے \"Could I book / reschedule an appointment...?\" اور الرجی کے لیے ہمیشہ \"allergic to\" (from نہیں) استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Use \"Book\" or \"Reschedule an Appointment\"",
+              "rule": "Say \"Could I book an appointment with Dr. Malik for Thursday afternoon?\" or \"Could we reschedule our 4 PM slot to 5:30 PM?\"",
+              "example": "Could I reschedule my father’s appointment from Tuesday to Thursday at five o’clock?"
+            },
+            {
+              "title": "Always Pair \"Allergic\" With \"To\"",
+              "rule": "Say \"allergic to dust / pollen / peanuts / penicillin\" — never \"allergic from\" or \"allergy from\".",
+              "example": "Please note on the form that I am allergic to spring pollen."
+            },
+            {
+              "title": "Confirm Exact Day, Time & Doctor Name",
+              "rule": "Repeat the confirmed slot back aloud before ending the call so there is zero confusion.",
+              "example": "Thank you — so that is Thursday at 5:15 PM with Dr. Malik at the F-7 clinic."
+            }
+          ],
+          "badExample": "\"Give me five o’clock time today. Change yesterday booking because allergy from dust.\"",
+          "goodExample": "\"Good afternoon, could I reschedule our clinic appointment to Thursday at five o’clock? Also, please note that my brother is allergic to dust.\"",
+          "examples": [
+            {
+              "sentence": "Good afternoon, could I book an appointment with Dr. Malik for Thursday afternoon?",
+              "tip": "Polite telephone modal + exact collocation \"book an appointment\"."
+            },
+            {
+              "sentence": "Could we reschedule our four o’clock slot to half past five because of school transport?",
+              "tip": "Clear, respectful rescheduling request with brief reason."
+            },
+            {
+              "sentence": "Before we finish, I wanted to mention that my younger sister is allergic to pollen.",
+              "tip": "Accurate \"allergic to\" safety note."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Give me doctor time at five o’clock.",
+              "naturalEnglish": "Could I book an appointment with Dr. Malik around five o’clock?",
+              "urduHint": "ڈاکٹر کا وقت لینے کے لیے \"give me doctor time\" کے بجائے شائستہ جملہ \"Could I book an appointment with Dr. Malik...?\" استعمال کریں۔",
+              "explanation": "Use the collocation \"book / schedule an appointment with [doctor]\" with a polite modal."
+            },
+            {
+              "commonSlip": "My brother has allergy from dust and pollen.",
+              "naturalEnglish": "My brother is allergic to dust and pollen.",
+              "urduHint": "انگریزی میں الرجی کے ساتھ ہمیشہ \"to\" آتا ہے (from نہیں): \"allergic to dust\" یا \"an allergy to dust\"۔",
+              "explanation": "Both \"allergic to\" and \"an allergy to\" require the preposition \"to\", never \"from\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Receptionist",
+              "line": "Good afternoon, Margalla Family Clinic in Islamabad. How may I help you today?",
+              "highlight": "How may I help you today?",
+              "urduGloss": "دوپہر بخیر، مارگلہ فیملی کلینک اسلام آباد۔ آج میں آپ کی کیا مدد کر سکتی ہوں؟"
+            },
+            {
+              "speaker": "Usman",
+              "line": "Good afternoon! Could I please reschedule my sister’s appointment with Dr. Malik from today to Thursday afternoon?",
+              "highlight": "reschedule my sister’s appointment",
+              "urduGloss": "دوپہر بخیر! کیا میں براہِ کرم ڈاکٹر ملک کے ساتھ اپنی بہن کا وقت آج کے بجائے جمعرات کی دوپہر پر تبدیل کروا سکتا ہوں؟"
+            },
+            {
+              "speaker": "Receptionist",
+              "line": "Let me check Thursday’s list. Dr. Malik has an opening at five fifteen — would that time work for your family?",
+              "highlight": "has an opening at five fifteen",
+              "urduGloss": "مجھے جمعرات کی فہرست دیکھنے دیں۔ ڈاکٹر ملک کے پاس سوا پانچ بجے وقت خالی ہے — کیا یہ وقت آپ کے خاندان کے لیے مناسب ہے؟"
+            },
+            {
+              "speaker": "Usman",
+              "line": "Five fifteen on Thursday works very well, thank you. Should we bring her earlier prescription too?",
+              "highlight": "bring her earlier prescription",
+              "urduGloss": "جمعرات کو سوا پانچ بجے بالکل مناسب ہے، شکریہ۔ کیا ہمیں اس کا پچھلا نسخہ بھی ساتھ لانا چاہیے؟"
+            },
+            {
+              "speaker": "Receptionist",
+              "line": "Yes, please bring the prescription and let us know if she is allergic to any medicine.",
+              "highlight": "allergic to any medicine",
+              "urduGloss": "جی، براہِ کرم نسخہ ساتھ لائیں اور ہمیں بتائیں کہ آیا اسے کسی دوا سے الرجی تو نہیں۔"
+            },
+            {
+              "speaker": "Usman",
+              "line": "She is allergic to spring pollen, not medicine. So we are confirmed for Thursday at five fifteen with Dr. Malik — thank you!",
+              "highlight": "confirmed for Thursday at five fifteen",
+              "urduGloss": "اسے بہار کے پولن سے الرجی ہے، دوا سے نہیں۔ تو جمعرات سوا پانچ بجے ڈاکٹر ملک کے ساتھ ہمارا وقت طے ہو گیا — شکریہ!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "appointment",
+              "stressGuide": "uh-POYNT-munt",
+              "ipa": "/əˈpɔɪnt.mənt/",
+              "tip": "Keep the first syllable light and stress POYNT clearly in the middle."
+            },
+            {
+              "word": "allergic",
+              "stressGuide": "uh-LER-jik",
+              "ipa": "/əˈlɜː.dʒɪk/",
+              "tip": "Stress LER strongly in the middle and end crisply on -jik."
+            },
+            {
+              "word": "clinic",
+              "stressGuide": "KLIN-ik",
+              "ipa": "/ˈklɪn.ɪk/",
+              "tip": "Stress KLIN cleanly with a short /ɪ/ vowel in both syllables."
+            }
+          ],
+          "shadowLines": [
+            "Good afternoon, could I book or reschedule an appointment with Dr. Malik for Thursday at five fifteen?",
+            "Please note that my sister is allergic to spring pollen, and we will bring her earlier prescription."
+          ],
+          "speakPrompt": "Call the family clinic reception desk in Islamabad. Politely ask to book or move an appointment for a family member, mention one allergy using \"allergic to\", and repeat the confirmed time clearly.",
+          "speakStarter": "\"Good afternoon! Could I please ______ an appointment with ______ for ______? Also, please note that ______ is allergic to ______.\"",
+          "speakingFrame": [
+            "1. Polite opening & request: \"Good afternoon, could I book / reschedule an appointment with Dr. ______ for ______?\"",
+            "2. Allergy & prescription note: \"Please note that ______ is allergic to ______, and we will bring the prescription.\"",
+            "3. Confirm & thank: \"Thank you — so that is confirmed for ______ at ______.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Please write on the clinic intake form that my sister is allergic ______ spring pollen.",
+              "opts": [
+                "from",
+                "to",
+                "with"
+              ],
+              "ans": "to",
+              "category": "error_spot",
+              "explanation": "Always say \"allergic to [something]\", never \"allergic from\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. ______ an appointment with Dr. Malik for Thursday afternoon at five o’clock?",
+              "opts": [
+                "Could I book",
+                "I could book",
+                "Could book I"
+              ],
+              "ans": "Could I book",
+              "category": "structure",
+              "explanation": "Polite request questions put \"Could\" directly before the subject \"I\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Because of a school van delay, my mother called early to ______ our four o’clock slot.",
+              "opts": [
+                "throw back",
+                "make again",
+                "reschedule"
+              ],
+              "ans": "reschedule",
+              "category": "collocation",
+              "explanation": "\"Reschedule a slot / appointment\" is the exact natural scheduling verb."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last week our family ______ the clinic receptionist twenty-four hours in advance.",
+              "opts": [
+                "calls",
+                "called",
+                "calling"
+              ],
+              "ans": "called",
+              "category": "tense",
+              "explanation": "\"Last week\" signals a finished past action, so use simple past \"called\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which telephone request sounds most polite and clear when calling a clinic reception desk?",
+              "opts": [
+                "Good afternoon, could I reschedule our appointment with Dr. Malik to Thursday at 5:15 PM?",
+                "Give me doctor time at five right now!",
+                "Change my sister slot fast because busy."
+              ],
+              "ans": "Good afternoon, could I reschedule our appointment with Dr. Malik to Thursday at 5:15 PM?",
+              "category": "register",
+              "explanation": "A courteous greeting + \"Could I reschedule...\" + exact day and time is ideal clinic etiquette."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words summarizing a polite phone call to book or reschedule a family clinic appointment in Islamabad, including the doctor’s name, confirmed time, prescription, and an allergy note.",
+          "writingPlaceholder": "Example: This afternoon I called our family clinic in Islamabad to reschedule my sister’s appointment...",
+          "writingSample": "This afternoon I called Margalla Family Clinic in Islamabad to reschedule my sister’s appointment with Dr. Malik. I greeted the receptionist politely and asked if an opening was available on Thursday afternoon. She offered a slot at five fifteen, which worked well after school. I asked whether to bring our earlier prescription and noted that my sister is allergic to spring pollen. Repeating the confirmed day and time aloud kept our family schedule completely clear.",
+          "rubricKeywords": [
+            "appointment",
+            "clinic",
+            "prescription",
+            "allergic",
+            "reschedule",
+            "confirm"
+          ],
+          "writingChecklist": [
+            "Use \"book / reschedule an appointment\" and \"allergic to\" accurately.",
+            "Include the confirmed day and time.",
+            "Keep the tone warm and polite throughout."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "book an appointment",
+              "linkingGuide": "buk-un uh-POYNT-munt",
+              "ipa": "/bʊk ən əˈpɔɪnt.mənt/",
+              "tip": "Link \"book\" + \"an\" smoothly together so the phrase flows naturally."
+            },
+            {
+              "phrase": "allergic to pollen",
+              "linkingGuide": "uh-LER-jik tuh POL-un",
+              "ipa": "/əˈlɜː.dʒɪk tə ˈpɒl.ən/",
+              "tip": "Keep \"to\" short (\"tuh\") and stress LER and POL clearly."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "On a clinic phone call when you want to verify a time or spell a name clearly:",
+            "phrases": [
+              "Sorry, the line was slightly faint — did you say five fifteen or five fifty?",
+              "Just to confirm our appointment, that is Thursday with Dr. Malik, right?",
+              "Let me spell my sister’s name slowly so it is clear on the register."
+            ],
+            "urduTip": "فون پر وقت یا نام میں ابہام ہو تو شائستگی سے دوبارہ تصدیق کر لیں۔"
+          }
+        }
+      },
+      {
+        "id": "u21-l6",
+        "unitId": "u21",
+        "orderIndex": 6,
+        "title": "Role-Play: Reporting an Everyday Campus Emergency Calmly",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Complete a fast-paced fluency sprint role-play reporting an everyday campus emergency calmly: state the exact location, clear facts, and help needed without panicking.",
+          "whyMatters": "In a sudden school emergency — such as a fainting classmate or a lab spill — calm, structured English saves crucial seconds.",
+          "urduIntro": "اس روانی رول پلے میں آپ اسکول میں کسی ہنگامی صورتِ حال (جیسے کسی طالب علم کو چکر آنا) کی اطلاع گھبرائے بغیر درست مقام اور واضح حقائق کے ساتھ دینا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Science Block Corridor, Peshawar",
+            "role": "Student reporting a classmate who suddenly feels dizzy and faint near the second-floor stairs to the duty teacher and nurse",
+            "goal": "Give the exact campus location first, state what happened in one clear sentence, and coordinate immediate help while keeping peers calm."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the vague panic phrasing and missing location details, then reveal the calm emergency report:",
+            "slipSentence": "Teacher come quick, big problem happened outside! Don’t panic everyone, crowd near him!",
+            "correctedSentence": "Teacher, please come to the Science Block second-floor corridor — a student feels dizzy and needs first aid. Everyone, please stay calm and give him air!",
+            "why": "Helpful emergency reports put exact location first, name the specific symptom or risk, and direct bystanders clearly to stay calm and give space."
+          },
+          "conceptTitle": "Location First -> Clear Fact -> Immediate Help Needed",
+          "conceptLead": "When reporting any urgent school situation, speak slightly slower than usual and follow the 3-beat safety checklist:",
+          "urduConcept": "کسی بھی ہنگامی اطلاع میں تین باتیں ترتیب سے اور پُرسکون ہو کر بتائیں: 1) درست مقام، 2) واضح واقعہ یا علامت، 3) فوری مطلوبہ مدد۔",
+          "keyRules": [
+            {
+              "title": "State the Exact Campus Location First",
+              "rule": "Never just say \"outside\" or \"there\" — name the building, floor, and nearest landmark immediately.",
+              "example": "Please come to the Science Block corridor opposite Chemistry Lab 2."
+            },
+            {
+              "title": "Give One Clear Fact About the Person",
+              "rule": "Say calmly whether the student is conscious, dizzy, injured, or breathing normally so the nurse brings the right kit.",
+              "example": "A student sat down because he feels very dizzy in the heat, and he is awake and talking."
+            },
+            {
+              "title": "Keep Classmates Calm & Clear the Space",
+              "rule": "Use steady, helpful instructions: \"Please stay calm\", \"Step back to give him fresh air\", and \"Could someone bring cool water?\"",
+              "example": "Let us stay calm, clear the corridor for the nurse, and fetch cool water from the cooler."
+            }
+          ],
+          "badExample": "\"Come fast, something happened near stairs! Everybody stand around him!\"",
+          "goodExample": "\"Sir, please come to the Science Block corridor opposite Room 12 — a student feels dizzy in the heat and needs first aid. Everyone, please stay calm and step back.\"",
+          "examples": [
+            {
+              "sentence": "Please come to the Science Block corridor — a student feels dizzy and needs first aid right away.",
+              "tip": "Exact location + clear symptom + immediate help requested."
+            },
+            {
+              "sentence": "He is awake and sitting on the bench, so let us stay calm and give him plenty of fresh air.",
+              "tip": "Gives reassuring status facts and calms bystanders."
+            },
+            {
+              "sentence": "Could someone alert the school nurse and check if we need a wheelchair or stretcher?",
+              "tip": "Clear team coordination under pressure."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Come quick, problem happened outside!",
+              "naturalEnglish": "Please come to the Science Block corridor — a student feels dizzy and needs first aid.",
+              "urduHint": "صرف \"problem happened outside\" کہنے سے وقت ضائع ہوتا ہے؛ ہمیشہ عمارت کا نام، علامت اور مطلوبہ مدد واضح بتائیں۔",
+              "explanation": "Always specify the exact room or corridor, what happened, and what help is needed."
+            },
+            {
+              "commonSlip": "Don’t take tension, everyone stand here.",
+              "naturalEnglish": "Please stay calm, step back to give him space, and bring cool water.",
+              "urduHint": "\"Don’t take tension\" کے بجائے قدرتی انگریزی میں \"Please stay calm\" اور واضح حفاظتی ہدایت دیں۔",
+              "explanation": "Use \"stay calm\" (not \"don't take tension\") followed by a concrete helpful action."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Hamid",
+              "line": "Sir, please come to the Science Block second-floor corridor in Peshawar — a student feels very dizzy after lab.",
+              "highlight": "Science Block second-floor corridor",
+              "urduGloss": "سر، براہِ کرم پشاور سائنس بلاک کی دوسری منزل کی راہداری میں تشریف لائیں — لیب کے بعد ایک طالب علم کو شدید چکر آ رہے ہیں۔"
+            },
+            {
+              "speaker": "Duty Teacher",
+              "line": "Thank you for telling me clearly, Hamid. Is he awake and sitting safely away from the stairs?",
+              "highlight": "awake and sitting safely",
+              "urduGloss": "واضح بتانے کا شکریہ حامد۔ کیا وہ ہوش میں ہے اور سیڑھیوں سے دور محفوظ جگہ بیٹھا ہے؟"
+            },
+            {
+              "speaker": "Hamid",
+              "line": "Yes, Sir — he is awake and talking, and two classmates helped him sit on the shaded bench.",
+              "highlight": "awake and talking",
+              "urduGloss": "جی سر — وہ ہوش میں ہے اور بات کر رہا ہے، اور دو ہم جماعتوں نے اسے سایہ دار بینچ پر بٹھایا ہے۔"
+            },
+            {
+              "speaker": "Duty Teacher",
+              "line": "Good work. Please ask the corridor crowd to stay calm and step back while I call the school nurse.",
+              "highlight": "stay calm and step back",
+              "urduGloss": "شاباش۔ جب تک میں اسکول نرس کو بلاتا ہوں، براہِ کرم راہداری میں موجود طلبہ سے کہیں کہ پُرسکون رہیں اور پیچھے ہٹ جائیں۔"
+            },
+            {
+              "speaker": "Hamid",
+              "line": "Right away, Sir! Should I also bring cool water and keep the corridor clear in case the nurse brings a stretcher?",
+              "highlight": "keep the corridor clear",
+              "urduGloss": "ابھی کرتا ہوں سر! کیا میں ٹھنڈا پانی بھی لے آؤں اور راہداری کھلی رکھوں اگر نرس اسٹریچر لائیں؟"
+            },
+            {
+              "speaker": "Duty Teacher",
+              "line": "Yes, cool water and clear space are perfect — your calm reporting saved us valuable minutes.",
+              "highlight": "calm reporting saved us valuable minutes",
+              "urduGloss": "جی، ٹھنڈا پانی اور کھلی جگہ بہترین ہے — آپ کی پُرسکون اطلاع نے ہمارے قیمتی منٹ بچا لیے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "emergency",
+              "stressGuide": "i-MER-jun-see",
+              "ipa": "/ɪˈmɜː.dʒən.si/",
+              "tip": "Stress MER strongly on the second syllable and keep the ending smooth."
+            },
+            {
+              "word": "stretcher",
+              "stressGuide": "STRECH-er",
+              "ipa": "/ˈstretʃ.ər/",
+              "tip": "Keep /str/ crisp at the start with no extra vowel before \"s\"."
+            },
+            {
+              "word": "calm",
+              "stressGuide": "KAHM",
+              "ipa": "/kɑːm/",
+              "tip": "The \"l\" in \"calm\" is silent — pronounce it cleanly as KAHM."
+            }
+          ],
+          "shadowLines": [
+            "Sir, please come to the Science Block corridor — a student feels dizzy and needs first aid.",
+            "Everyone, please stay calm, step back for fresh air, and keep the pathway clear for the nurse."
+          ],
+          "speakPrompt": "Fluency sprint in Peshawar: report a classmate who suddenly feels dizzy near the Science Block stairs to your duty teacher in 45 seconds. Give the exact location first, confirm they are awake, and direct classmates to stay calm.",
+          "speakStarter": "\"Sir, please come to ______ — a student feels ______ and needs ______. He is awake, so let us ______ and ______.\"",
+          "speakingFrame": [
+            "1. Exact location first: \"Sir/Miss, please come to the ______ corridor opposite ______.\"",
+            "2. Clear status fact: \"A student feels dizzy / hurt his ankle; he is awake and sitting safely.\"",
+            "3. Calm coordination: \"Everyone, please stay calm, step back for air, and keep the corridor clear.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Please come to the Science Block corridor — a student needs ______ right away.",
+              "opts": [
+                "fast helping",
+                "one medicine",
+                "first aid"
+              ],
+              "ans": "first aid",
+              "category": "structure",
+              "explanation": "\"Needs first aid\" is the exact concise phrase for immediate school health help."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. When a classmate feels dizzy in warm weather, the first step is to ______ and give them air.",
+              "opts": [
+                "don’t take tension",
+                "stay calm",
+                "shout loudly"
+              ],
+              "ans": "stay calm",
+              "category": "error_spot",
+              "explanation": "Use natural English \"stay calm\" instead of \"don't take tension\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Two classmates helped the dizzy student sit on a shaded bench to ______ the corridor.",
+              "opts": [
+                "keep clear",
+                "crowd up",
+                "block off"
+              ],
+              "ans": "keep clear",
+              "category": "collocation",
+              "explanation": "\"Keep the corridor clear\" ensures the nurse can reach the student immediately."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. The student was awake and talking, ______ we still called the school nurse immediately.",
+              "opts": [
+                "because",
+                "so",
+                "yet"
+              ],
+              "ans": "yet",
+              "category": "connector",
+              "explanation": "\"Yet\" contrasts his reassuring alertness with the smart decision to still call the nurse."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which emergency report gives a duty teacher the clearest, calmest information?",
+              "opts": [
+                "Come fast, big problem happened outside somewhere!",
+                "Sir, please come to the Science Block second-floor corridor — a student feels dizzy after lab, is awake on the bench, and needs first aid.",
+                "Don’t take tension, just run upstairs!"
+              ],
+              "ans": "Sir, please come to the Science Block second-floor corridor — a student feels dizzy after lab, is awake on the bench, and needs first aid.",
+              "category": "register",
+              "explanation": "Location + clear symptom + alert status + help needed is the gold standard of emergency reporting."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words explaining how students in Peshawar handled a sudden midday dizziness emergency in the Science Block corridor calmly and clearly.",
+          "writingPlaceholder": "Example: During a warm afternoon in Peshawar, a classmate suddenly felt dizzy in the Science Block corridor...",
+          "writingSample": "During a warm afternoon in Peshawar, a classmate suddenly felt dizzy in the Science Block corridor. Instead of crowding around him, we reminded everyone to stay calm and helped him sit on a shaded bench. I ran to the duty teacher and gave the exact location, explained each symptom clearly, and confirmed that our friend was awake. We kept the pathway open for the nurse and first aid kit so he could rest up and recover safely.",
+          "rubricKeywords": [
+            "dizzy",
+            "stay calm",
+            "symptom",
+            "first aid",
+            "rest up",
+            "recover"
+          ],
+          "writingChecklist": [
+            "Put the exact location and clear facts first.",
+            "Include \"stay calm\" and \"first aid\" naturally.",
+            "Check every past-simple verb for accuracy."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "step back please",
+              "linkingGuide": "step BAK PLEEZ",
+              "ipa": "/step bæk pliːz/",
+              "tip": "Keep your voice steady and clear with firm stress on BAK and PLEEZ."
+            },
+            {
+              "phrase": "keep it clear",
+              "linkingGuide": "kee-pit KLEER",
+              "ipa": "/kiːp ɪt klɪər/",
+              "tip": "Link \"keep\" + \"it\" smoothly while emphasizing KLEER for instant understanding."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a tense campus moment when you need to slow down so the teacher hears the exact location:",
+            "phrases": [
+              "Let me repeat the exact location slowly: Science Block, second floor, opposite Room 12.",
+              "To clarify, he is awake and breathing normally, just very dizzy from the heat.",
+              "Everyone, please step back two paces so the nurse has clear space."
+            ],
+            "urduTip": "ہنگامی وقت میں آہستہ اور واضح بولیں تاکہ استاد کو عمارت اور کمرے کی درست جگہ فوراً سمجھ آ جائے۔"
+          }
+        }
+      },
+      {
+        "id": "u21-l7",
+        "unitId": "u21",
+        "orderIndex": 7,
+        "title": "Unit 5 Health, Clinic Visits & First-Aid Oracy Checkpoint",
+        "lessonType": "checkpoint",
+        "totalMin": 17,
+        "speakingMin": 11,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Deliver a clear 2-minute spoken health and safety guide uniting accurate symptom descriptions, pharmacy dosage checks, polite appointment scheduling, and calm campus first-aid steps.",
+          "whyMatters": "Mastering practical health English gives you real confidence at school clinics, pharmacies, and family appointments across Pakistan.",
+          "urduIntro": "یہ یونٹ 5 کا چیک پوائنٹ ہے۔ اس میں آپ علامات بیان کرنے، دوا کی خوراک کی تصدیق، کلینک اپائنٹمنٹ اور پُرسکون فرسٹ ایڈ کی تمام مہارتوں کو دو منٹ کے خطاب میں یکجا کریں گے۔",
+          "scenario": {
+            "setting": "School Health & Safety Awareness Corner, Lahore",
+            "role": "Student health ambassador sharing a 2-minute practical health and safety walkthrough with younger classmates",
+            "goal": "Cover symptom reporting, pharmacy dosage checks, polite clinic booking, and calm first-aid habits accurately using Unit 5 vocabulary."
+          },
+          "spotTheSlip": {
+            "prompt": "Catch two classic Unit 5 slips in this student briefing draft, then reveal the polished checkpoint version:",
+            "slipSentence": "If fever is coming to you since Monday, eat two-two tablets without reading the dosage label.",
+            "correctedSentence": "If you have had a fever since Monday, visit a clinic and read the dosage label carefully before taking any medicine.",
+            "why": "Use \"have had a fever since Monday\" (not \"fever is coming\") and \"take medicine\" after checking the exact dosage label."
+          },
+          "conceptTitle": "Unit 5 Checkpoint: Clear Symptoms, Safe Dosage & Calm Action",
+          "conceptLead": "Before delivering your 2-minute Health & Safety Corner briefing, lock in three final accuracy checks alongside your Unit 5 vocabulary:",
+          "urduConcept": "چیک پوائنٹ خطاب سے پہلے تین سنہری اصول دہرا لیں: علامات کے لیے \"I have a / have had ... since\"، دوا کے لیے \"take ... twice a day\"، اور ہنگامی وقت میں \"stay calm\" کے ساتھ درست مقام بتائیں۔",
+          "keyRules": [
+            {
+              "title": "Describe Symptoms & Duration Accurately",
+              "rule": "Use \"I have a headache / sore throat\", \"I feel dizzy\", and \"I have had a fever since...\" clearly.",
+              "example": "Tell the school nurse every symptom clearly, such as having had a mild fever since Monday."
+            },
+            {
+              "title": "Verify Prescriptions, Dosages & Allergies",
+              "rule": "Always \"take\" medicine according to the printed dosage and state \"allergic to...\" clearly.",
+              "example": "At the pharmacy, confirm the exact dosage twice a day after meals and mention if you are allergic to anything."
+            },
+            {
+              "title": "Report Injuries & Emergencies With Location First",
+              "rule": "Lead with exact campus location, stay calm, fetch first aid or a clean bandage, and check in on recovering peers.",
+              "example": "If a teammate twists an ankle, stay calm, report the exact field location, and fetch the first aid kit."
+            }
+          ],
+          "badExample": "\"When fever is coming from Monday, eat two-two pills and shout outside if someone gets hurt.\"",
+          "goodExample": "\"If you have had a fever since Monday, describe each symptom clearly at the clinic, confirm your prescription dosage at the pharmacy, and always stay calm when reporting a campus injury.\"",
+          "examples": [
+            {
+              "sentence": "First, describe every symptom accurately: say \"I have a sore throat\" or \"I have had a fever since last night.\"",
+              "tip": "Clean checkpoint summary of Lesson 1 symptom accuracy."
+            },
+            {
+              "sentence": "Second, when picking up a prescription at the pharmacy, confirm the exact dosage and whether anyone is allergic to the medicine.",
+              "tip": "Weaves prescription, pharmacy, dosage, and allergic naturally."
+            },
+            {
+              "sentence": "Finally, if a classmate needs first aid, stay calm, give the exact location, and check in on them while they rest up to recover.",
+              "tip": "Polished Unit 5 checkpoint closing combining four key expressions."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Fever is coming to me since Monday.",
+              "naturalEnglish": "I have had a fever since Monday.",
+              "urduHint": "\"Fever is coming\" کے بجائے ہمیشہ \"I have a fever\" یا مدت کے ساتھ \"I have had a fever since Monday\" استعمال کریں۔",
+              "explanation": "Use present perfect \"have had a fever since...\" to describe an ongoing fever."
+            },
+            {
+              "commonSlip": "Read carefully the medicine timing before eating pills.",
+              "naturalEnglish": "Read the dosage label carefully before taking any medicine.",
+              "urduHint": "فعل کے فوراً بعد مفعول (the dosage label) اور پھر carefully رکھیں، اور دوا کے لیے \"taking\" استعمال کریں۔",
+              "explanation": "Keep verb + object together (\"read the dosage label carefully\") and use \"taking\" with medicine."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Teacher",
+              "line": "Welcome to our Lahore Health & Safety Corner! Zara, could you walk younger students through our three key health habits?",
+              "highlight": "three key health habits",
+              "urduGloss": "ہمارے لاہور ہیلتھ اینڈ سیفٹی کارنر میں خوش آمدید! زارا، کیا آپ چھوٹے طلبہ کو صحت کی تین اہم عادات سمجھا سکتی ہیں؟"
+            },
+            {
+              "speaker": "Zara",
+              "line": "Gladly! First, at the school clinic, describe each symptom clearly — for example, \"I have a sore throat and have had a fever since Monday.\"",
+              "highlight": "describe each symptom clearly",
+              "urduGloss": "خوشی سے! پہلا، اسکول کلینک میں ہر علامت واضح بتائیں — مثلاً، میرا گلا خراب ہے اور پیر سے بخار ہے۔"
+            },
+            {
+              "speaker": "Teacher",
+              "line": "Very clear! What should families check when visiting a neighbourhood pharmacy or booking a clinic appointment?",
+              "highlight": "booking a clinic appointment",
+              "urduGloss": "بہت واضح! محلے کی فارمیسی جاتے یا کلینک اپائنٹمنٹ لیتے وقت خاندانوں کو کیا چیک کرنا چاہیے؟"
+            },
+            {
+              "speaker": "Zara",
+              "line": "Always hand over the doctor’s prescription, confirm the exact dosage twice a day after meals, and state clearly if you are allergic to anything.",
+              "highlight": "confirm the exact dosage",
+              "urduGloss": "ہمیشہ ڈاکٹر کا نسخہ دکھائیں، کھانے کے بعد دن میں دو بار کی درست خوراک کی تصدیق کریں، اور واضح بتائیں کہ آیا کسی چیز سے الرجی ہے۔"
+            },
+            {
+              "speaker": "Teacher",
+              "line": "And finally, what is our golden rule if a classmate twists an ankle or feels dizzy on campus?",
+              "highlight": "feels dizzy on campus",
+              "urduGloss": "اور آخر میں، اگر کیمپس میں کسی ہم جماعت کا ٹخنہ مڑ جائے یا چکر آئیں تو ہمارا سنہری اصول کیا ہے؟"
+            },
+            {
+              "speaker": "Zara",
+              "line": "Stay calm, give the duty teacher the exact location, fetch first aid or a clean bandage, and check in on your friend while they rest up to recover!",
+              "highlight": "check in on your friend while they rest up",
+              "urduGloss": "پُرسکون رہیں، ڈیوٹی ٹیچر کو درست مقام بتائیں، فرسٹ ایڈ یا صاف پٹی لائیں، اور دوست کی خیریت دریافت کریں جب تک وہ آرام کر کے صحت یاب ہو!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "symptom",
+              "stressGuide": "SIMP-tum",
+              "ipa": "/ˈsɪmp.təm/",
+              "tip": "Checkpoint review: crisp first-syllable stress on SIMP."
+            },
+            {
+              "word": "prescription",
+              "stressGuide": "pri-SKRIP-shun",
+              "ipa": "/prɪˈskrɪp.ʃən/",
+              "tip": "Checkpoint review: clear middle stress on SKRIP."
+            },
+            {
+              "word": "appointment",
+              "stressGuide": "uh-POYNT-munt",
+              "ipa": "/əˈpɔɪnt.mənt/",
+              "tip": "Checkpoint review: strong POYNT in the middle syllable."
+            }
+          ],
+          "shadowLines": [
+            "First, describe every symptom clearly, confirm your prescription dosage at the pharmacy, and note any allergies.",
+            "Second, if an injury happens on campus, stay calm, report the exact location, and fetch first aid right away."
+          ],
+          "speakPrompt": "Deliver a 2-minute Health & Safety Awareness talk for your school in Lahore. Cover: (1) describing symptoms accurately, (2) checking pharmacy dosage and appointments politely, and (3) staying calm during campus first aid.",
+          "speakStarter": "\"Good morning everyone! First, if you feel unwell, describe each ______ clearly and say how long you have had it since ______. Second, at the pharmacy always confirm the ______...\"",
+          "speakingFrame": [
+            "1. Clinic symptoms: \"First, describe every symptom accurately: say 'I have a ______' and 'since ______'.\"",
+            "2. Pharmacy & appointments: \"Second, confirm the exact dosage on your prescription and mention if you are allergic to ______.\"",
+            "3. First aid & care: \"Finally, stay calm during campus injuries, give the exact location, and check in on classmates so they recover well.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Tell the doctor calmly: \"I ______ a mild fever since Monday evening.\"",
+              "opts": [
+                "have had",
+                "am having",
+                "have coming"
+              ],
+              "ans": "have had",
+              "category": "error_spot",
+              "explanation": "Ongoing symptoms with \"since Monday\" require present perfect \"have had\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Last Friday, our house captain ______ the sports coach and fetched the first aid kit immediately.",
+              "opts": [
+                "alerts",
+                "alerted",
+                "alerting"
+              ],
+              "ans": "alerted",
+              "category": "tense",
+              "explanation": "\"Last Friday\" calls for simple past \"alerted\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Read the printed ______ before taking any tablets or fever syrup at home.",
+              "opts": [
+                "carefully label dosage",
+                "label carefully dosage",
+                "dosage label carefully"
+              ],
+              "ans": "dosage label carefully",
+              "category": "structure",
+              "explanation": "Keep object + adverb order clean: \"Read the dosage label carefully\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Bilal rested at home for two days; ______, he recovered completely before our science fair.",
+              "opts": [
+                "as a result",
+                "unless",
+                "although"
+              ],
+              "ans": "as a result",
+              "category": "connector",
+              "explanation": "\"As a result\" connects resting properly to a full recovery cleanly."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which closing statement best summarizes Unit 5’s health and first-aid communication habits?",
+              "opts": [
+                "Eat two-two pills fast and shout outside when dizzy.",
+                "Always tell fever is coming and don't take tension.",
+                "Describe every symptom accurately, verify your prescription dosage politely, and stay calm with exact locations during campus first aid."
+              ],
+              "ans": "Describe every symptom accurately, verify your prescription dosage politely, and stay calm with exact locations during campus first aid.",
+              "category": "register",
+              "explanation": "Concise, accurate, courteous, and covers all core Unit 5 skills."
+            }
+          ],
+          "writingPrompt": "Write a 60–90 word Health & Safety Corner guide for your school in Lahore covering clinic symptom checks, pharmacy dosage verification, polite appointments, and calm campus first aid.",
+          "writingPlaceholder": "Example: Clear health English helps every student stay safe at school and at home...",
+          "writingSample": "Clear health English helps every student stay safe at school and at home. At the clinic, describe each symptom clearly, such as saying you have a sore throat or have had a fever since Monday. When filling a prescription at the pharmacy, always confirm the exact dosage and note if you are allergic to any medicine. During a campus injury, stay calm, report the exact location for first aid, and check in on classmates while they rest up to recover.",
+          "rubricKeywords": [
+            "symptom",
+            "prescription",
+            "pharmacy",
+            "dosage",
+            "allergic",
+            "first aid"
+          ],
+          "writingChecklist": [
+            "Cover clinic symptoms, pharmacy dosage, and calm first aid in clear sequence.",
+            "Include at least five Unit 5 vocabulary terms accurately.",
+            "Check present perfect (\"have had ... since\") and \"allergic to\" carefully."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u11",
+            "prompt": "Bridge from Unit 4: combine accurate campus direction landmarks with calm Unit 5 health and first-aid reporting.",
+            "answerHint": "Try \"Please come to the Science Block corridor opposite the library — a student feels dizzy, is awake, and needs first aid.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "check in on classmates",
+              "linkingGuide": "chek-IN-on KLAS-mayts",
+              "ipa": "/tʃek ɪn ɒn ˈklɑːs.meɪts/",
+              "tip": "Blend \"check in on\" warmly into one smooth phrase."
+            },
+            {
+              "phrase": "stay calm and clear",
+              "linkingGuide": "stay KAHM-un KLEER",
+              "ipa": "/steɪ kɑːm ənd klɪər/",
+              "tip": "Keep the \"l\" silent in KAHM and soften \"and\" to \"un\" for natural cadence."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 5 Health & Safety Checkpoint talk if you want to tighten a health phrase:",
+            "phrases": [
+              "Let me rephrase that accurately: I have had a mild fever since Monday.",
+              "To be completely clear on safety, always read the dosage label carefully before taking any medicine.",
+              "And if someone feels dizzy, give the exact campus location first so first aid arrives without delay."
+            ],
+            "urduTip": "چیک پوائنٹ گفتگو کے دوران اگر کسی جملے کو زیادہ واضح کرنا ہو تو پُرسکون ہو کر دوبارہ دہرانا خود اعتمادی کی نشانی ہے۔"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "u12",
+    "orderIndex": 6,
     "stage": "Foundation",
     "title": "Clear Storytelling: Simple Past & Everyday Events",
     "focusSkills": "Speaking, Narrative Flow & Past Tense",
@@ -7379,11 +9209,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "We went early to set up banners and cheer on our house sprinters.",
-              "tip": "Clean past verb \"went\" plus Unit 5 collocation \"cheer on\"."
+              "tip": "Clean past verb \"went\" plus Unit 6 collocation \"cheer on\"."
             },
             {
               "sentence": "Even though we felt nervous at first, we stayed afterward to celebrate a memorable morning.",
-              "tip": "Weaves feeling words and Unit 5 vocabulary naturally."
+              "tip": "Weaves feeling words and Unit 6 vocabulary naturally."
             }
           ],
           "l1Traps": [
@@ -7542,9 +9372,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include When, Who, Where, and at least one feeling word (excited, nervous, proud)."
           ],
           "spiralReview": {
-            "fromUnitId": "u11",
-            "prompt": "Quick recall from Unit 4: how do you set a clear campus location when opening a past story?",
-            "answerHint": "Try \"Last Friday morning our class gathered on the sports ground opposite the main pavilion.\""
+            "fromUnitId": "u21",
+            "prompt": "Bridge from Unit 5: recall how you described a sports-field injury or clinic visit calmly in simple past before telling a full school-day story.",
+            "answerHint": "Try \"Last Friday during relay practice, a teammate twisted his ankle, so we stayed calm, fetched first aid, and felt relieved when the nurse cleared him.\""
           },
           "connectedSpeech": [
             {
@@ -8104,7 +9934,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "The turning point arrived when an unexpected wind knocked over our chart board.",
-              "tip": "Introduces the middle challenge clearly using Unit 5 vocabulary."
+              "tip": "Introduces the middle challenge clearly using Unit 6 vocabulary."
             },
             {
               "sentence": "In the end we felt very proud, and our biggest lesson learned was to bring tape as a backup.",
@@ -8781,7 +10611,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u12-l7",
         "unitId": "u12",
         "orderIndex": 7,
-        "title": "Unit 5 Foundation Stage Storytelling & Oracy Checkpoint",
+        "title": "Unit 6 Foundation Stage Storytelling & Oracy Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 11,
@@ -8834,7 +10664,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "In the end, that afternoon became the most memorable lesson learned of our Foundation term.",
-              "tip": "Polished capstone closing connecting Unit 5 vocabulary."
+              "tip": "Polished capstone closing connecting Unit 6 vocabulary."
             }
           ],
           "l1Traps": [
@@ -8993,9 +10823,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include a clear beginning, unexpected turning point, and closing lesson learned."
           ],
           "spiralReview": {
-            "fromUnitId": "u11",
-            "prompt": "Bridge from Unit 4: how can you combine a clear campus landmark with a past-tense story and a listener follow-up question?",
-            "answerHint": "Try \"Last Friday we met opposite the science block, overcame a sudden rainstorm, and felt relieved — what about your most memorable day?\""
+            "fromUnitId": "u21",
+            "prompt": "Bridge from Unit 5: weave calm past-tense reporting from everyday health and first-aid events into a memorable 2-minute Foundation Stage story with a listener follow-up question.",
+            "answerHint": "Try \"Last Friday an unexpected rainstorm hit our sports ground, a teammate slipped, we stayed calm and brought first aid, and we felt relieved in the end — what about your most memorable day?\""
           },
           "connectedSpeech": [
             {
@@ -9026,7 +10856,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u2",
-    "orderIndex": 6,
+    "orderIndex": 7,
     "stage": "Developing",
     "title": "Smart Digital Communication",
     "focusSkills": "Speaking, Reading & Critical Thinking",
@@ -9348,7 +11178,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u12",
-            "prompt": "Bridge from Foundation Unit 5: recall how to share a brief past incident cleanly before stating your opinion about online rumours.",
+            "prompt": "Bridge from Foundation Unit 6: recall how to share a brief past incident cleanly before stating your opinion about online rumours.",
             "answerHint": "Try \"Last week an unexpected holiday rumour spread in our chat; in my view, we should always verify official notices first.\""
           },
           "connectedSpeech": [
@@ -10586,7 +12416,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u2-l7",
         "unitId": "u2",
         "orderIndex": 7,
-        "title": "Unit 6 Digital Communication & Fact-Checking Checkpoint",
+        "title": "Unit 7 Digital Communication & Fact-Checking Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 17,
         "speakingMin": 11,
@@ -10799,7 +12629,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u12",
-            "prompt": "Bridge from Foundation Unit 5: tell a 20-second past-tense story about a time fact-checking saved your class from confusion, then close with your digital-etiquette stance.",
+            "prompt": "Bridge from Foundation Unit 6: tell a 20-second past-tense story about a time fact-checking saved your class from confusion, then close with your digital-etiquette stance.",
             "answerHint": "Try \"Last week an unexpected rumour spread in our group; however, we double-checked the official portal and felt relieved in the end.\""
           },
           "connectedSpeech": [
@@ -10817,7 +12647,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 6 Cyber-Safety Talk if you want to clarify a point or correct a phrasing slip:",
+            "situation": "During your 2-minute Unit 7 Cyber-Safety Talk if you want to clarify a point or correct a phrasing slip:",
             "phrases": [
               "Let me clarify that second point with a real example from our school chat.",
               "Actually, I meant \"my cousin sent that link\", not \"cousin brother\".",
@@ -10831,7 +12661,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u3",
-    "orderIndex": 7,
+    "orderIndex": 8,
     "stage": "Developing",
     "title": "Clear Explanations & Everyday Tenses",
     "focusSkills": "Writing, Grammar & Speaking",
@@ -11153,7 +12983,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u2",
-            "prompt": "Bridge from Unit 6: contrast a regular digital habit (present simple) with one time you verified a rumour yesterday (past simple).",
+            "prompt": "Bridge from Unit 7: contrast a regular digital habit (present simple) with one time you verified a rumour yesterday (past simple).",
             "answerHint": "Try \"Every day I check official school notices; yesterday I verified a timetable alert before anyone forwarded it.\""
           },
           "connectedSpeech": [
@@ -12391,7 +14221,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u3-l7",
         "unitId": "u3",
         "orderIndex": 7,
-        "title": "Unit 7 Clear Explanations & Everyday Tenses Checkpoint",
+        "title": "Unit 8 Clear Explanations & Everyday Tenses Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 17,
         "speakingMin": 11,
@@ -12604,7 +14434,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u2",
-            "prompt": "Bridge from Unit 6: explain one digital fact-checking habit you follow every week (present) and one rumour you verified recently (past / present perfect).",
+            "prompt": "Bridge from Unit 7: explain one digital fact-checking habit you follow every week (present) and one rumour you verified recently (past / present perfect).",
             "answerHint": "Try \"Every week I check official portals; last Friday I verified an alert, and recently our class has gradually stopped forwarding rumours.\""
           },
           "connectedSpeech": [
@@ -12622,7 +14452,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 7 Explanation Checkpoint if you want to tighten a tense transition:",
+            "situation": "During your 2-minute Unit 8 Explanation Checkpoint if you want to tighten a tense transition:",
             "phrases": [
               "Let me shift from yesterday’s lab to our recent progress this week.",
               "Sorry — he does not skip steps, not \"he don’t\".",
@@ -12636,7 +14466,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u13",
-    "orderIndex": 8,
+    "orderIndex": 9,
     "stage": "Developing",
     "title": "Comparing Choices, Health & Healthy Habits",
     "focusSkills": "Speaking, Comparisons & Reasoning",
@@ -12959,7 +14789,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u3",
-            "prompt": "Bridge from Unit 7: contrast a healthy daily habit (present simple) with what you ate or drank yesterday (past simple) before comparing two canteen choices.",
+            "prompt": "Bridge from Unit 8: contrast a healthy daily habit (present simple) with what you ate or drank yesterday (past simple) before comparing two canteen choices.",
             "answerHint": "Try \"Usually I drink plain water; yesterday I chose lemon water, which is far healthier than fizzy soda.\""
           },
           "connectedSpeech": [
@@ -14197,7 +16027,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u13-l7",
         "unitId": "u13",
         "orderIndex": 7,
-        "title": "Unit 8 Comparisons & Healthy Habits Checkpoint",
+        "title": "Unit 9 Comparisons & Healthy Habits Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 17,
         "speakingMin": 11,
@@ -14209,7 +16039,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "scenario": {
             "setting": "School Wellness Awareness Showcase — Assembly Courtyard, Multan",
             "role": "Student wellness ambassador giving a 2-minute comparison talk recommending one realistic healthy habit",
-            "goal": "Weigh two everyday habits clearly using Unit 8 vocabulary while avoiding \"the most easiest\" and \"compared than\"."
+            "goal": "Weigh two everyday habits clearly using Unit 9 vocabulary while avoiding \"the most easiest\" and \"compared than\"."
           },
           "spotTheSlip": {
             "prompt": "Spot the doubled superlative and wrong preposition after \"compared\", then reveal the polished English sentence:",
@@ -14218,7 +16048,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Say \"Compared to\" (or \"Compared with\", never \"Compared than\"), and use \"the easiest\" without adding \"most\"."
           },
           "conceptTitle": "Checkpoint Polish: Clean Superlatives & \"Compared To\"",
-          "conceptLead": "Before delivering your 2-minute wellness comparison, master two final high-value checks alongside your balanced Unit 8 vocabulary:",
+          "conceptLead": "Before delivering your 2-minute wellness comparison, master two final high-value checks alongside your balanced Unit 9 vocabulary:",
           "urduConcept": "چیک پوائنٹ تقریر سے پہلے دو اہم اصول پکے کر لیں: \"easiest\" سے پہلے \"most\" کبھی نہ لگائیں، اور \"Compared\" کے ساتھ \"than\" نہیں بلکہ \"to\" یا \"with\" استعمال کریں۔",
           "keyRules": [
             {
@@ -14250,7 +16080,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Nutritious meals and steady hydration are clearly preferable to skipping breakfast before school.",
-              "tip": "Polished Unit 8 vocabulary in a clear closing claim."
+              "tip": "Polished Unit 9 vocabulary in a clear closing claim."
             }
           ],
           "l1Traps": [
@@ -14410,7 +16240,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u3",
-            "prompt": "Bridge from Unit 7: describe one habit you changed recently (past / present perfect) and compare how much more alert and well-rested you feel now.",
+            "prompt": "Bridge from Unit 8: describe one habit you changed recently (past / present perfect) and compare how much more alert and well-rested you feel now.",
             "answerHint": "Try \"Recently I have switched from fizzy soda to cool lemon water; compared to last term, I feel far more alert and consistent.\""
           },
           "connectedSpeech": [
@@ -14428,7 +16258,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 8 Wellness Showcase talk if you want to correct a comparison or clarify a habit:",
+            "situation": "During your 2-minute Unit 9 Wellness Showcase talk if you want to correct a comparison or clarify a habit:",
             "phrases": [
               "Sorry — carrying a water bottle is the easiest habit to start, not \"the most easiest\".",
               "Compared to last term, let me explain why consistent sleep proved far more beneficial.",
@@ -14442,7 +16272,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u14",
-    "orderIndex": 9,
+    "orderIndex": 10,
     "stage": "Developing",
     "title": "Explaining How Things Work (Science & Everyday Tech)",
     "focusSkills": "Speaking, Process Explanations & Precision",
@@ -14605,7 +16435,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Finally, rechargeable cells store energy during midday so the lamp stays battery-powered after sunset.",
-              "tip": "Weaves Unit 9 vocabulary smoothly into the closing step."
+              "tip": "Weaves Unit 10 vocabulary smoothly into the closing step."
             }
           ],
           "l1Traps": [
@@ -14765,7 +16595,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u13",
-            "prompt": "Bridge from Unit 8: compare why a solar-powered fan is quieter and more beneficial in the long run before explaining step by step how its circuit works.",
+            "prompt": "Bridge from Unit 9: compare why a solar-powered fan is quieter and more beneficial in the long run before explaining step by step how its circuit works.",
             "answerHint": "Try \"A solar fan is quieter and cleaner than a fuel generator; first, the rooftop panel converts sunlight into direct electric current.\""
           },
           "connectedSpeech": [
@@ -15090,7 +16920,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Notice how each component connects neatly along the board so judges can trace the circuit.",
-              "tip": "Polished exhibition cue using Unit 9 vocabulary."
+              "tip": "Polished exhibition cue using Unit 10 vocabulary."
             }
           ],
           "l1Traps": [
@@ -15246,7 +17076,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Write \"Let me show you [device]\" cleanly without adding \"to\" before \"you\".",
             "Use \"when the battery runs out\" (not \"when the battery finish\").",
-            "Include \"Notice how...\" and at least three Unit 9 vocabulary terms."
+            "Include \"Notice how...\" and at least three Unit 10 vocabulary terms."
           ],
           "connectedSpeech": [
             {
@@ -15486,7 +17316,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Check singular devices with \"has\" (\"This device has...\") and crisp present simple (\"First, we turn on...\").",
             "Organize cleanly into Overview -> Step-by-Step Operation -> Practical Benefit (\"As a result...\").",
-            "Use at least three Unit 9 vocabulary words naturally."
+            "Use at least three Unit 10 vocabulary words naturally."
           ],
           "connectedSpeech": [
             {
@@ -16003,7 +17833,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u14-l7",
         "unitId": "u14",
         "orderIndex": 7,
-        "title": "Unit 9 Science & Everyday Tech Explainer Checkpoint",
+        "title": "Unit 10 Science & Everyday Tech Explainer Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 17,
         "speakingMin": 11,
@@ -16024,7 +17854,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Change \"carry\" to \"carries\" after singular subject \"The copper wire\", and say \"very useful\" (never \"very much useful\")."
           },
           "conceptTitle": "Checkpoint Mastery: \"-ies\" Agreement & Crisp Technical Clarity",
-          "conceptLead": "Before delivering your 2-minute technical demonstration, polish two final checks alongside your Unit 9 process toolkit:",
+          "conceptLead": "Before delivering your 2-minute technical demonstration, polish two final checks alongside your Unit 10 process toolkit:",
           "urduConcept": "عملی مظاہرے سے پہلے دو آخری نکات یاد رکھیں: واحد فاعل کے ساتھ carry کی شکل carries (اور supply کی supplies) بنتی ہے، اور useful سے پہلے صرف very لگائیں۔",
           "keyRules": [
             {
@@ -16056,7 +17886,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Step by step, every component works in harmony so that clean energy powers everyday learning.",
-              "tip": "Strong checkpoint closing weaving Unit 9 vocabulary."
+              "tip": "Strong checkpoint closing weaving Unit 10 vocabulary."
             }
           ],
           "l1Traps": [
@@ -16216,7 +18046,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u13",
-            "prompt": "Bridge from Unit 8: explain why a clean solar study kit is quieter and healthier than kerosene lamps before walking through how your mechanism works step by step.",
+            "prompt": "Bridge from Unit 9: explain why a clean solar study kit is quieter and healthier than kerosene lamps before walking through how your mechanism works step by step.",
             "answerHint": "Try \"Solar LED lamps are much healthier and cleaner than fuel lamps; first, the solar strip converts sunlight into stored energy.\""
           },
           "connectedSpeech": [
@@ -16234,7 +18064,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 9 Tech Demo Checkpoint if you catch a singular-verb slip or want to add an analogy:",
+            "situation": "During your 2-minute Unit 10 Tech Demo Checkpoint if you catch a singular-verb slip or want to add an analogy:",
             "phrases": [
               "Sorry — the insulated copper wire carries electric current, with \"-ies\" for singular \"wire\".",
               "To picture that easily, think of the solar battery like a water tank that stores energy for cloudy hours.",
@@ -16247,8 +18077,1844 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     ]
   },
   {
+    "id": "u22",
+    "orderIndex": 11,
+    "stage": "Developing",
+    "title": "Everyday Transactions, Transport & Local Services",
+    "focusSkills": "Practical Transactions & Clear Inquiries",
+    "summary": "Compare prices and warranty terms, request polite exchanges with a receipt, navigate metro bus transfers, and confirm repair estimates or school orders clearly.",
+    "whyItMatters": "Handling everyday shops, transport desks, and service calls in polite, accurate English turns classroom language into real-world independence.",
+    "speakingTargetMin": 58,
+    "objectives": [
+      "Compare options, prices, warranties, and repair estimates accurately using natural question forms and polite modals.",
+      "Request an exchange, check transport departures and transfers, or resolve a mixed-up delivery calmly without sounding blunt.",
+      "Deliver a clear 2-minute consumer or commuter walkthrough combining exact practical details and polite follow-up questions."
+    ],
+    "vocab": [
+      {
+        "word": "receipt",
+        "ipa": "/rɪˈsiːt/",
+        "urdu": "رسید",
+        "ex": "Please keep your printed receipt in case you need to exchange the lab headset."
+      },
+      {
+        "word": "exchange",
+        "ipa": "/ɪksˈtʃeɪndʒ/",
+        "urdu": "تبدیل کرنا / بدلوانا",
+        "ex": "Could I exchange this cracked geometry box for an undamaged one?"
+      },
+      {
+        "word": "defective",
+        "ipa": "/dɪˈfek.tɪv/",
+        "urdu": "ناقص / خراب",
+        "ex": "The left earbud turned out to be defective right after we opened the box."
+      },
+      {
+        "word": "fare",
+        "ipa": "/feər/",
+        "urdu": "کرایہ",
+        "ex": "The single metro bus fare from Saddar to Faizabad is affordable for students."
+      },
+      {
+        "word": "departure",
+        "ipa": "/dɪˈpɑː.tʃər/",
+        "urdu": "روانگی",
+        "ex": "Let us check the digital screen to confirm our exact departure time."
+      },
+      {
+        "word": "platform",
+        "ipa": "/ˈplæt.fɔːm/",
+        "urdu": "پلیٹ فارم",
+        "ex": "Excuse me, which platform serves the northbound express bus toward Secretariat?"
+      },
+      {
+        "word": "warranty",
+        "ipa": "/ˈwɒr.ən.ti/",
+        "urdu": "وارنٹی / ضمانت",
+        "ex": "Does this scientific calculator include a one-year replacement warranty?"
+      },
+      {
+        "word": "estimate",
+        "ipa": "/ˈes.tɪ.mət/",
+        "urdu": "تخمینہ / اندازہ",
+        "ex": "Before opening the laptop, could you share a written repair cost estimate?"
+      },
+      {
+        "word": "affordable",
+        "ipa": "/əˈfɔː.də.bəl/",
+        "urdu": "مناسب قیمت / قابلِ استطاعت",
+        "ex": "Our science club compared three shops to find an affordable set of notebooks."
+      },
+      {
+        "word": "convenient",
+        "ipa": "/kənˈviː.ni.ənt/",
+        "urdu": "سہولت بخش / آسان",
+        "ex": "Paying with a prepaid travel card is much more convenient during morning rush hour."
+      },
+      {
+        "word": "transfer",
+        "ipa": "/ˈtræns.fɜːr/",
+        "urdu": "سواری بدلنا / منتقلی",
+        "ex": "Passengers make a quick transfer at the interchange station to reach the university."
+      },
+      {
+        "word": "running behind",
+        "ipa": "/ˈrʌn.ɪŋ bɪˈhaɪnd/",
+        "urdu": "تاخیر کا شکار ہونا",
+        "ex": "The evening shuttle is running behind by ten minutes because of roadwork."
+      },
+      {
+        "word": "out of stock",
+        "ipa": "/ˌaʊt əv ˈstɒk/",
+        "urdu": "دستیاب نہ ہونا / ختم ہو جانا",
+        "ex": "That dictionary edition is currently out of stock, so the clerk checked the next branch."
+      },
+      {
+        "word": "make sure",
+        "ipa": "/meɪk ʃɔːr/",
+        "urdu": "تسلی کرنا / یقینی بنانا",
+        "ex": "Please make sure the printer spells our school name accurately on every certificate."
+      },
+      {
+        "word": "on behalf of",
+        "ipa": "/ɒn bɪˈhɑːf əv/",
+        "urdu": "کی جانب سے",
+        "ex": "I am calling on behalf of our Multan robotics club to confirm tomorrow’s order."
+      }
+    ],
+    "requiresCheckpoint": false,
+    "lessons": [
+      {
+        "id": "u22-l1",
+        "unitId": "u22",
+        "orderIndex": 1,
+        "title": "Comparing Options, Prices & Warranty Terms at a Bookshop",
+        "lessonType": "standard",
+        "totalMin": 13,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Ask natural price, stock, and warranty questions aloud while comparing dictionaries, calculators, and study supplies at a busy Lahore bookshop.",
+          "whyMatters": "Comparing features, prices, and warranties in clear English helps you make smart purchases and avoid costly surprises.",
+          "urduIntro": "اس سبق میں آپ بک شاپ پر قیمت، اسٹاک کی دستیابی اور وارنٹی کے بارے میں درست اور شائستہ سوالات پوچھ کر بہتر انتخاب کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Urdu Bazaar Bookshop, Lahore",
+            "role": "Student buying an English learner’s dictionary and scientific calculator for the new term",
+            "goal": "Ask the price accurately, check whether a preferred edition is in stock, compare an affordable alternative, and confirm the warranty terms."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two literal shop-counter slips, then reveal the natural English inquiry:",
+            "slipSentence": "Brother, how much price of this dictionary, and why the paperback edition is finish?",
+            "correctedSentence": "Excuse me, how much does this dictionary cost, and is the paperback edition currently out of stock?",
+            "why": "Use \"How much does [item] cost?\" (never \"how much price of\") and \"out of stock\" (never \"is finish\")."
+          },
+          "conceptTitle": "How Much Does It Cost? + Compare Features + Warranty Check",
+          "conceptLead": "Follow three crisp consumer questions whenever you compare school supplies or electronics:",
+          "urduConcept": "خریداری کے وقت تین واضح سوال پوچھیں: قیمت کے لیے \"How much does this cost?\"، دستیابی کے لیے \"Is it in stock or out of stock?\"، اور ضمانت کے لیے \"Does it come with a warranty?\"۔",
+          "keyRules": [
+            {
+              "title": "Ask Prices With \"Does ... Cost?\" or \"How Much Is...?\"",
+              "rule": "Use \"How much does this dictionary cost?\" or \"How much is this calculator?\" — never \"How much price of this?\".",
+              "example": "Excuse me, how much does this bilingual learner’s dictionary cost?"
+            },
+            {
+              "title": "Use \"In Stock\" & \"Out of Stock\"",
+              "rule": "Say an item is \"currently out of stock\" and ask \"When do you expect new copies?\" or \"Do you have an affordable alternative?\"",
+              "example": "Since the pocket edition is out of stock, could I compare it with the standard paperback?"
+            },
+            {
+              "title": "Confirm Warranty Terms Before Paying",
+              "rule": "Ask \"Does this come with a one-year warranty?\" and \"What does the warranty cover?\" so you know your rights clearly.",
+              "example": "Does this scientific calculator include a one-year replacement warranty if the screen fails?"
+            }
+          ],
+          "badExample": "\"How much price of calculator? Pocket book finish? Give discount warranty fast.\"",
+          "goodExample": "\"Excuse me, how much does this scientific calculator cost? Also, is the pocket dictionary out of stock, and does the calculator come with a warranty?\"",
+          "examples": [
+            {
+              "sentence": "Excuse me, how much does this learner’s dictionary cost compared to the paperback edition?",
+              "tip": "Accurate \"how much does ... cost\" + smooth comparison."
+            },
+            {
+              "sentence": "If that edition is out of stock today, could you show me an affordable alternative?",
+              "tip": "Weaves \"out of stock\" and \"affordable\" naturally."
+            },
+            {
+              "sentence": "Before I decide, could you confirm whether this calculator includes a one-year warranty?",
+              "tip": "Polite warranty check before paying."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "How much price of this dictionary?",
+              "naturalEnglish": "How much does this dictionary cost?",
+              "urduHint": "\"اس کی قیمت کتنی ہے\" کے لیے \"how much price of\" کے بجائے قدرتی انگریزی میں \"How much does this dictionary cost?\" یا \"How much is this dictionary?\" کہیں۔",
+              "explanation": "English uses the verb \"cost\" with \"do/does\" or \"is/are\", not \"how much price of\"."
+            },
+            {
+              "commonSlip": "This paperback book is finish in shop.",
+              "naturalEnglish": "This paperback edition is currently out of stock.",
+              "urduHint": "دکان میں کسی چیز کے ختم ہونے کے لیے \"is finish\" کے بجائے \"is out of stock\" استعمال کریں۔",
+              "explanation": "Retail English describes unavailable goods as \"out of stock\" rather than \"finish\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Bilal",
+              "line": "Assalam-o-Alaikum! Excuse me, how much does this English learner’s dictionary cost at your Urdu Bazaar counter?",
+              "highlight": "how much does this English learner’s dictionary cost",
+              "urduGloss": "السلام علیکم! معاف کیجیے، آپ کے اردو بازار کاؤنٹر پر اس انگلش لرنرز ڈکشنری کی قیمت کیا ہے؟"
+            },
+            {
+              "speaker": "Bookshop Clerk",
+              "line": "Wa-Alaikum-Assalam! The hardcover is twelve hundred rupees, while the pocket paperback is currently out of stock.",
+              "highlight": "currently out of stock",
+              "urduGloss": "وعلیکم السلام! ہارڈ کور بارہ سو روپے کی ہے، جبکہ پاکٹ پیپر بیک اس وقت دستیاب نہیں ہے۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "I see — could I compare the hardcover with a slightly more affordable paperback edition that includes pronunciation guides?",
+              "highlight": "more affordable paperback edition",
+              "urduGloss": "سمجھ گیا — کیا میں ہارڈ کور کا موازنہ کسی نسبتاً کم قیمت پیپر بیک ایڈیشن سے کر سکتا ہوں جس میں تلفظ کی رہنمائی ہو؟"
+            },
+            {
+              "speaker": "Bookshop Clerk",
+              "line": "Yes, this student edition costs eight hundred rupees and has full IPA pronunciation notes inside.",
+              "highlight": "costs eight hundred rupees",
+              "urduGloss": "جی، یہ اسٹوڈنٹ ایڈیشن آٹھ سو روپے کا ہے اور اس کے اندر مکمل تلفظ کے نوٹس موجود ہیں۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "That is convenient and clear! Also, does this scientific calculator come with a one-year warranty?",
+              "highlight": "come with a one-year warranty",
+              "urduGloss": "یہ آسان اور واضح ہے! نیز، کیا اس سائنسی کیلکولیٹر کے ساتھ ایک سال کی وارنٹی ملتی ہے؟"
+            },
+            {
+              "speaker": "Bookshop Clerk",
+              "line": "Yes, it carries a one-year replacement warranty — just make sure you keep the stamped receipt safely.",
+              "highlight": "make sure you keep the stamped receipt",
+              "urduGloss": "جی ہاں، اس پر ایک سال کی تبدیلی کی وارنٹی ہے — بس تسلی کر لیں کہ مہر لگی رسید سنبھال کر رکھیں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "warranty",
+              "stressGuide": "WOR-un-tee",
+              "ipa": "/ˈwɒr.ən.ti/",
+              "tip": "Stress WOR clearly at the front and keep the final two syllables crisp."
+            },
+            {
+              "word": "affordable",
+              "stressGuide": "uh-FOR-duh-bul",
+              "ipa": "/əˈfɔː.də.bəl/",
+              "tip": "Lift your voice clearly onto FOR in the second syllable."
+            },
+            {
+              "word": "compare",
+              "stressGuide": "kum-PAIR",
+              "ipa": "/kəmˈpeər/",
+              "tip": "Keep \"kum\" light and stress PAIR smoothly on the second syllable."
+            }
+          ],
+          "shadowLines": [
+            "Excuse me, how much does this dictionary cost, and is the pocket edition currently out of stock?",
+            "Before I decide, could I compare an affordable option and confirm whether the calculator includes a warranty?"
+          ],
+          "speakPrompt": "You are shopping at an Urdu Bazaar bookshop in Lahore for a dictionary and a scientific calculator. Ask about price, stock, an affordable comparison, and warranty coverage politely.",
+          "speakStarter": "\"Excuse me, how much does this ______ cost? Since the ______ is out of stock, could I compare an affordable ______ and check the ______?\"",
+          "speakingFrame": [
+            "1. Ask price accurately: \"Excuse me, how much does this ______ cost?\"",
+            "2. Check stock & compare: \"Is the ______ currently out of stock, or do you have a more affordable option?\"",
+            "3. Confirm warranty: \"Does this model come with a one-year warranty, and should I keep the receipt?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Excuse me, ______ at your Urdu Bazaar counter today?",
+              "opts": [
+                "how much does this dictionary cost",
+                "how much price of this dictionary",
+                "how much costing this dictionary"
+              ],
+              "ans": "how much does this dictionary cost",
+              "category": "error_spot",
+              "explanation": "Use \"how much does [item] cost?\" instead of literal \"how much price of\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. The clerk explained that the pocket edition was temporarily ______ until next Monday.",
+              "opts": [
+                "finished off",
+                "out of stock",
+                "empty gone"
+              ],
+              "ans": "out of stock",
+              "category": "collocation",
+              "explanation": "\"Out of stock\" is the standard retail phrase when items are sold out."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. The student paperback costs less than the hardcover, ______ it still includes full pronunciation guides.",
+              "opts": [
+                "because",
+                "unless",
+                "yet"
+              ],
+              "ans": "yet",
+              "category": "connector",
+              "explanation": "\"Yet\" highlights the pleasant contrast between lower cost and full features."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Does this scientific calculator ______ a one-year replacement warranty from the distributor?",
+              "opts": [
+                "come with",
+                "coming with",
+                "came with"
+              ],
+              "ans": "come with",
+              "category": "structure",
+              "explanation": "After auxiliary \"Does\", always keep the main verb in base form (\"come with\")."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which bookshop question sounds most polite and clear when comparing two study items?",
+              "opts": [
+                "Tell fast price and give cheap one!",
+                "Excuse me, could I compare this hardcover with a more affordable edition and check the warranty terms?",
+                "How much price and why book finish?"
+              ],
+              "ans": "Excuse me, could I compare this hardcover with a more affordable edition and check the warranty terms?",
+              "category": "register",
+              "explanation": "Courteous phrasing + accurate comparison vocabulary makes any shop conversation smooth."
+            }
+          ],
+          "writingPrompt": "Write 75–95 words describing how you compared two study items at a Lahore bookshop, explaining how you checked prices, stock availability, affordability, and warranty terms before paying.",
+          "writingPlaceholder": "Example: Last Saturday I visited an Urdu Bazaar bookshop in Lahore to buy a learner’s dictionary and calculator...",
+          "writingSample": "Last Saturday I visited an Urdu Bazaar bookshop in Lahore to buy a dictionary and a scientific calculator for our science club. When I asked how much the pocket dictionary cost, the clerk explained that it was currently out of stock. Instead of rushing, I asked to compare a more affordable paperback edition that still included clear pronunciation notes. Before paying for the calculator, I politely confirmed whether it came with a one-year replacement warranty and made sure to keep the stamped receipt safely inside my bag.",
+          "rubricKeywords": [
+            "out of stock",
+            "affordable",
+            "compare",
+            "warranty",
+            "receipt",
+            "make sure"
+          ],
+          "writingChecklist": [
+            "Use natural price and stock phrases (\"cost\", \"out of stock\", \"affordable\").",
+            "Mention confirming warranty terms and keeping the receipt.",
+            "Aim for 75–95 clear, well-connected words."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u14",
+            "prompt": "Bridge from Unit 10: apply the clear step-by-step tech thinking from explaining gadgets to comparing specifications and warranty terms at a Lahore bookshop.",
+            "answerHint": "Try \"Because this calculator runs on dual solar power, it is more convenient — how much does it cost, and does it include a one-year warranty?\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "out of stock",
+              "linkingGuide": "ow-tuv STOK",
+              "ipa": "/ˌaʊt əv ˈstɒk/",
+              "tip": "Blend \"out\" + \"of\" smoothly into \"ow-tuv\" before stressing STOK."
+            },
+            {
+              "phrase": "how much does it",
+              "linkingGuide": "how MUCH duz-it",
+              "ipa": "/haʊ mʌtʃ dʌz ɪt/",
+              "tip": "Link \"does\" + \"it\" smoothly while stressing MUCH and COST."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At a busy Urdu Bazaar counter when you want to verify a price or warranty detail:",
+            "phrases": [
+              "Sorry, the counter is a bit noisy — did you say eight hundred or nine hundred rupees?",
+              "Just to make sure I understood clearly, does the one-year warranty cover battery or screen defects?",
+              "Could I look at both editions side by side for a second before deciding?"
+            ],
+            "urduTip": "مصروف دکان میں قیمت یا وارنٹی کی شرائط پر ذرا سا شبہ ہو تو شائستگی سے دوبارہ تصدیق کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u22-l2",
+        "unitId": "u22",
+        "orderIndex": 2,
+        "title": "Politely Requesting an Exchange or Refund With a Receipt",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Explain a product defect calmly, show your printed receipt, and ask politely for an exchange or refund without sounding angry or redundant.",
+          "whyMatters": "Staying factual and polite at a shop counter solves problems far faster than arguing or repeating redundant phrases like \"return back\".",
+          "urduIntro": "اس سبق میں آپ خراب یا ناقص چیز کی رسید دکھا کر غصے کے بغیر شائستہ انداز میں تبدیلی (exchange) یا رقم واپسی (refund) کی درخواست کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Lab-Supply & Electronics Shop, Karachi",
+            "role": "Student returning a newly bought computer-lab headset whose left speaker does not work",
+            "goal": "State when you bought the headset, describe the defect factually, show the printed receipt, and ask politely for an exchange."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the redundant \"return back\" slip and continuous-tense error, then reveal the polite customer phrasing:",
+            "slipSentence": "This headset is not working since yesterday — return back my money right now!",
+            "correctedSentence": "This headset has been defective since I bought it yesterday — could I exchange it for a working one with my receipt?",
+            "why": "\"Return\" already means \"give back\" (never \"return back\"), and a fault continuing from yesterday uses present perfect \"has been defective since...\"."
+          },
+          "conceptTitle": "Purchase Detail + Factual Defect + Receipt + Polite Request",
+          "conceptLead": "Keep every return or exchange calm and productive by stating four clean facts in order:",
+          "urduConcept": "ناقص چیز بدلوانے کے لیے چار واضح نکات ترتیب سے بیان کریں: خریداری کی تاریخ، اصل خرابی (defective)، رسید (receipt)، اور شائستہ درخواست (Could I exchange...?)۔",
+          "keyRules": [
+            {
+              "title": "Never Say \"Return Back\" or \"Refund Back\"",
+              "rule": "Use \"return an item\", \"exchange it for a working unit\", or \"request a refund\" — never add \"back\".",
+              "example": "Could I exchange this defective headset for a working pair under warranty?"
+            },
+            {
+              "title": "Describe the Defect Factually With Present Perfect",
+              "rule": "Use \"has been defective since...\" or \"has not worked since we opened the box\" instead of \"is not working since\".",
+              "example": "The left speaker has not worked since we tested it in the Karachi computer lab yesterday."
+            },
+            {
+              "title": "Present Your Receipt & Check the Replacement Together",
+              "rule": "Offer your receipt immediately and ask politely to test the replacement before leaving the counter.",
+              "example": "I have the printed receipt right here — could we test the replacement headset before I leave?"
+            }
+          ],
+          "badExample": "\"Return back my money! This headset is bad since yesterday and not working!\"",
+          "goodExample": "\"Excuse me, I bought this headset here yesterday and brought my receipt. The left earpiece has been defective since we opened it — could I exchange it for a working unit?\"",
+          "examples": [
+            {
+              "sentence": "I purchased this lab headset here yesterday, and I have brought the original printed receipt.",
+              "tip": "Calm factual opening with clear proof of purchase."
+            },
+            {
+              "sentence": "The microphone has been defective since I unpacked it, so could I exchange it under warranty?",
+              "tip": "Accurate present perfect + clean \"exchange ... under warranty\"."
+            },
+            {
+              "sentence": "If that model is out of stock, would a full refund or store credit be possible?",
+              "tip": "Polite fallback option without raising tension."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Return back my money right now.",
+              "naturalEnglish": "Could I exchange this defective headset or request a refund with my receipt?",
+              "urduHint": "\"return\" اور \"refund\" میں واپسی کا مفہوم پہلے سے شامل ہے، اس لیے ان کے ساتھ \"back\" نہ لگائیں اور شائستہ سوالیہ انداز اپنائیں۔",
+              "explanation": "Drop redundant \"back\" after \"return\" or \"refund\" and frame requests with \"Could I...?\"."
+            },
+            {
+              "commonSlip": "This headset is not working since yesterday.",
+              "naturalEnglish": "This headset has been defective since I bought it yesterday.",
+              "urduHint": "کل سے جاری خرابی کے لیے \"is not working since\" کے بجائے \"has not worked since\" یا \"has been defective since\" استعمال کریں۔",
+              "explanation": "Duration starting in the past and continuing now requires present perfect (\"has been\" / \"has not worked\")."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Areeba",
+              "line": "Good afternoon! I bought this computer-lab headset at your Karachi store yesterday, and I brought my printed receipt.",
+              "highlight": "brought my printed receipt",
+              "urduGloss": "دوپہر بخیر! میں نے کل آپ کی کراچی دکان سے یہ کمپیوٹر لیب ہیڈسیٹ خریدا تھا، اور میں اپنی پرنٹ شدہ رسید ساتھ لائی ہوں۔"
+            },
+            {
+              "speaker": "Shop Manager",
+              "line": "Good afternoon! Let me take a look at the receipt. What issue did you notice with the headset?",
+              "highlight": "What issue did you notice",
+              "urduGloss": "دوپہر بخیر! مجھے رسید دیکھنے دیں۔ آپ نے ہیڈسیٹ میں کیا مسئلہ محسوس کیا؟"
+            },
+            {
+              "speaker": "Areeba",
+              "line": "The left earpiece has been defective since we tested it this morning — no audio comes through that side.",
+              "highlight": "has been defective since we tested it",
+              "urduGloss": "آج صبح ٹیسٹ کرنے کے وقت سے بایاں ایئر پیس خراب ہے — اس طرف سے کوئی آواز نہیں آتی۔"
+            },
+            {
+              "speaker": "Shop Manager",
+              "line": "I am sorry for the inconvenience. Since it is within seven days and covered by warranty, would you prefer an exchange or a refund?",
+              "highlight": "an exchange or a refund",
+              "urduGloss": "زحمت کے لیے معذرت۔ چونکہ یہ سات دن کے اندر اور وارنٹی میں ہے، کیا آپ تبدیلی پسند کریں گی یا رقم کی واپسی؟"
+            },
+            {
+              "speaker": "Areeba",
+              "line": "I would gladly exchange it for a working pair! Could we test the new headset at the counter to make sure both sides work?",
+              "highlight": "make sure both sides work",
+              "urduGloss": "میں خوشی سے اسے درست جوڑی سے تبدیل کروا لوں گی! کیا ہم کاؤنٹر پر نیا ہیڈسیٹ ٹیسٹ کر سکتے ہیں تاکہ تسلی ہو جائے کہ دونوں طرف سے آواز آتی ہے؟"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "receipt",
+              "stressGuide": "ri-SEET",
+              "ipa": "/rɪˈsiːt/",
+              "tip": "The \"p\" in \"receipt\" is completely silent — stress SEET clearly."
+            },
+            {
+              "word": "exchange",
+              "stressGuide": "iks-CHAYNJ",
+              "ipa": "/ɪksˈtʃeɪndʒ/",
+              "tip": "Stress CHAYNJ strongly on the second syllable with a clear /tʃ/ sound."
+            },
+            {
+              "word": "defective",
+              "stressGuide": "di-FEK-tiv",
+              "ipa": "/dɪˈfek.tɪv/",
+              "tip": "Lift your voice onto FEK and end crisply on /v/ (not /w/)."
+            }
+          ],
+          "shadowLines": [
+            "Excuse me, I bought this headset yesterday and brought my receipt — the left side has been defective since unboxing.",
+            "Could I exchange it for a working unit and test it at the counter to make sure it works?"
+          ],
+          "speakPrompt": "You are back at an electronics shop in Karachi with a defective lab headset and your printed receipt. Calmly explain when you bought it, describe the fault, and request an exchange politely.",
+          "speakStarter": "\"Good afternoon, I bought this ______ yesterday and have my ______. It has been ______ since ______, so could I ______?\"",
+          "speakingFrame": [
+            "1. Purchase + receipt: \"Good afternoon, I bought this ______ here yesterday and brought my printed receipt.\"",
+            "2. Factual fault: \"Unfortunately, the ______ has been defective since we tested it.\"",
+            "3. Polite exchange & test: \"Could I exchange it for a working one and make sure it works before leaving?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Could I ______ this defective headset under its seven-day replacement policy?",
+              "opts": [
+                "return back",
+                "refund back",
+                "exchange"
+              ],
+              "ans": "exchange",
+              "category": "error_spot",
+              "explanation": "Never say \"return back\" or \"refund back\"; \"exchange\" (or \"return\") is clean and accurate."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. The USB cable ______ since I opened the sealed box at school yesterday.",
+              "opts": [
+                "has been defective",
+                "is defective",
+                "was being defective"
+              ],
+              "ans": "has been defective",
+              "category": "tense",
+              "explanation": "An issue continuing from a past point (\"since I opened...\") uses present perfect \"has been defective\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Before leaving the shop counter, let us test the replacement to ______ both speakers work.",
+              "opts": [
+                "do sure",
+                "make sure",
+                "keep sure"
+              ],
+              "ans": "make sure",
+              "category": "collocation",
+              "explanation": "\"Make sure\" is the natural everyday collocation for double-checking something."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. ______ I kept the printed receipt safely, the Karachi store manager approved my exchange in two minutes.",
+              "opts": [
+                "Although",
+                "Unless",
+                "Because"
+              ],
+              "ans": "Because",
+              "category": "connector",
+              "explanation": "\"Because\" links keeping the receipt directly to the smooth exchange approval."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which customer request is calmest and most effective when returning a faulty gadget?",
+              "opts": [
+                "Good afternoon, I have my receipt — the left earpiece has been defective since yesterday, so could I exchange it for a working unit?",
+                "Return back my money fast, you sold broken stuff!",
+                "Change this defective box now because I am angry."
+              ],
+              "ans": "Good afternoon, I have my receipt — the left earpiece has been defective since yesterday, so could I exchange it for a working unit?",
+              "category": "register",
+              "explanation": "Polite tone + receipt + factual defect gets fast, cooperative customer service."
+            }
+          ],
+          "writingPrompt": "Write 75–95 words describing how you calmly returned a defective lab headset at a Karachi electronics store using your printed receipt and verified the replacement unit.",
+          "writingPlaceholder": "Example: Yesterday I returned to the Karachi electronics shop after discovering that my new lab headset was defective...",
+          "writingSample": "Yesterday I returned to our Karachi electronics store after discovering that a new lab headset had a defective left speaker. Instead of getting upset, I handed over my printed receipt and explained calmly that the earpiece had not worked since we first tested it. The store manager apologized for the trouble and offered either a full refund or an immediate exchange under warranty. I chose to exchange it, and we tested the replacement together at the counter to make sure both channels sounded clear.",
+          "rubricKeywords": [
+            "defective",
+            "receipt",
+            "exchange",
+            "warranty",
+            "make sure",
+            "refund"
+          ],
+          "writingChecklist": [
+            "Avoid \"return back\" and \"is not working since\".",
+            "Include \"receipt\", \"defective\", \"exchange\", and \"make sure\".",
+            "Keep your explanation factual, polite, and 75–95 words long."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "exchange it for",
+              "linkingGuide": "iks-CHAYN-jit fer",
+              "ipa": "/ɪksˈtʃeɪndʒ ɪt fɔːr/",
+              "tip": "Link the /dʒ/ of \"exchange\" right into \"it\" and keep \"for\" light (\"fer\")."
+            },
+            {
+              "phrase": "make sure it works",
+              "linkingGuide": "mayk SHOR-it WURKS",
+              "ipa": "/meɪk ʃɔːr ɪt wɜːks/",
+              "tip": "Link \"sure\" + \"it\" smoothly while emphasizing SHOR and WURKS."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At a customer service desk when you want to clarify your preference politely:",
+            "phrases": [
+              "Just to clarify, I would prefer an exchange if the same model is in stock.",
+              "I completely understand store policy — here is the stamped receipt and warranty card.",
+              "Could we test the replacement quickly so neither of us has to make a second trip?"
+            ],
+            "urduTip": "کاؤنٹر پر نرمی اور واضح الفاظ میں اپنی ترجیح (تبدیلی یا رقم واپسی) بیان کرنے سے مسئلہ جلدی حل ہوتا ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u22-l3",
+        "unitId": "u22",
+        "orderIndex": 3,
+        "title": "Role-Play: Navigating Metro Bus Transfers, Fares & Timings",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Act out a lively Islamabad–Rawalpindi Metro Bus station dialogue: ask about single fares, correct platforms, departure timings, transfers, and minor delays clearly.",
+          "whyMatters": "Navigating city bus stations, interchanges, and timetables accurately lets you commute independently to inter-school contests, libraries, and universities.",
+          "urduIntro": "اس رول پلے میں آپ میٹرو بس اسٹیشن ڈیسک پر کرایہ (fare)، پلیٹ فارم، روانگی کے اوقات (departure) اور سواری بدلنے (transfer) کے بارے میں واضح سوالات پوچھنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Metro Bus Station Desk, Islamabad/Rawalpindi",
+            "role": "Student commuting with a classmate from Saddar toward an Islamabad science expo and checking transfer steps",
+            "goal": "Confirm the student fare, identify the right platform and next departure, check where to transfer, and ask if the bus is running behind."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the missing verb agreement and literal delay phrasing, then reveal the crisp commuter English:",
+            "slipSentence": "Which platform bus go to Secretariat, and why the shuttle is late ten minutes?",
+            "correctedSentence": "Excuse me, which platform serves the bus to Secretariat, and is the next departure running behind by ten minutes?",
+            "why": "Use accurate question order and phrasing (\"which platform serves...\", \"is the next departure running behind by ten minutes?\")."
+          },
+          "conceptTitle": "Fare -> Platform -> Departure Time -> Transfer Point",
+          "conceptLead": "Check four practical transit details cleanly so you never board the wrong bus or miss an interchange:",
+          "urduConcept": "سفر کے دوران چار بنیادی معلومات واضح انداز میں پوچھیں: کرایہ (fare)، درست پلیٹ فارم (platform)، اگلی روانگی (next departure) اور سواری بدلنے کا اسٹیشن (transfer)۔",
+          "keyRules": [
+            {
+              "title": "Ask Platform & Direction Questions Clearly",
+              "rule": "Use \"Which platform serves the northbound bus toward...?\" or \"Which platform do I take for...?\"",
+              "example": "Excuse me, which platform serves the express bus toward Faizabad?"
+            },
+            {
+              "title": "Use \"Running Behind\" for Transit Delays",
+              "rule": "Say \"The 9:15 departure is running behind by ten minutes\" instead of \"bus is late ten minutes\".",
+              "example": "The digital screen shows that the airport feeder bus is running behind by eight minutes."
+            },
+            {
+              "title": "Confirm Transfers & Exact Fares Politely",
+              "rule": "Ask \"Where do I make the transfer?\" and \"What is the single fare to...?\" so your travel card has enough balance.",
+              "example": "What is the single fare to Kashmir Highway, and do we need to transfer at Faizabad?"
+            }
+          ],
+          "badExample": "\"How much ticket money? Which bus go Secretariat? Bus late ten minutes!\"",
+          "goodExample": "\"Excuse me, what is the single fare to Secretariat, which platform should we use, and do we need to make a transfer at Faizabad?\"",
+          "examples": [
+            {
+              "sentence": "Excuse me, what is the single metro bus fare from Saddar to Ibn-e-Sina Station?",
+              "tip": "Clean transit question using Unit 11 vocabulary \"fare\"."
+            },
+            {
+              "sentence": "Which platform serves the northbound bus, and when is the next departure?",
+              "tip": "Pairs \"platform\" and \"departure\" accurately."
+            },
+            {
+              "sentence": "The feeder bus is running behind by ten minutes, so let us plan our transfer calmly.",
+              "tip": "Natural commuter idiom \"running behind by [time]\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Which platform bus go to Saddar?",
+              "naturalEnglish": "Which platform serves the bus to Saddar?",
+              "urduHint": "پلیٹ فارم پوچھتے وقت فعل کے ساتھ درست ترتیب رکھیں: \"Which platform serves the bus to Saddar?\" یا \"Which platform do I use for Saddar?\"۔",
+              "explanation": "Include a clear verb agreeing with \"platform\" (\"serves\") or use \"do I take for...\"."
+            },
+            {
+              "commonSlip": "The evening shuttle is late ten minutes.",
+              "naturalEnglish": "The evening shuttle is running behind by ten minutes.",
+              "urduHint": "تاخیر کی مدت بتاتے وقت \"by\" لگائیں: \"running behind by ten minutes\" یا \"ten minutes late\"۔",
+              "explanation": "Say \"running behind by ten minutes\" or \"ten minutes late\", never \"late ten minutes\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Daniyal",
+              "line": "Excuse me! My classmate and I are heading to the Islamabad science fair — what is the single fare from Saddar to Centaurus?",
+              "highlight": "what is the single fare",
+              "urduGloss": "معاف کیجیے! میں اور میرا ہم جماعت اسلام آباد سائنس میلے جا رہے ہیں — صدر سے سینٹورس تک یک طرفہ کرایہ کتنا ہے؟"
+            },
+            {
+              "speaker": "Station Attendant",
+              "line": "Welcome! A single token fare is very affordable — just fifty rupees each, or you can tap a prepaid card for convenient boarding.",
+              "highlight": "tap a prepaid card for convenient boarding",
+              "urduGloss": "خوش آمدید! یک طرفہ ٹوکن کرایہ بہت مناسب ہے — فی کس پچاس روپے، یا سہولت سے سوار ہونے کے لیے پری پیڈ کارڈ ٹیپ کر سکتے ہیں۔"
+            },
+            {
+              "speaker": "Daniyal",
+              "line": "Thank you! Which platform serves the northbound bus toward Islamabad, and when is the next departure?",
+              "highlight": "when is the next departure",
+              "urduGloss": "شکریہ! اسلام آباد جانے والی بس کس پلیٹ فارم سے ملتی ہے، اور اگلی روانگی کب ہے؟"
+            },
+            {
+              "speaker": "Station Attendant",
+              "line": "Take Platform 2 right past the escalator. The nine-fifteen bus is running behind by five minutes due to rain, so it arrives at nine-twenty.",
+              "highlight": "running behind by five minutes",
+              "urduGloss": "ایسکیلیٹر کے فوراً بعد پلیٹ فارم 2 پر جائیں۔ بارش کی وجہ سے سوا نو والی بس پانچ منٹ تاخیر سے چل رہی ہے، تو نو بیس پر آئے گی۔"
+            },
+            {
+              "speaker": "Daniyal",
+              "line": "Do we stay on that bus all the way, or do we need to make a transfer at Faizabad Interchange?",
+              "highlight": "make a transfer at Faizabad Interchange",
+              "urduGloss": "کیا ہمیں پورے راستے اسی بس میں رہنا ہے، یا فیض آباد انٹرچینج پر سواری بدلنی ہوگی؟"
+            },
+            {
+              "speaker": "Station Attendant",
+              "line": "No transfer needed for Centaurus — stay aboard past Faizabad and exit two stops later. Have a smooth trip!",
+              "highlight": "No transfer needed for Centaurus",
+              "urduGloss": "سینٹورس کے لیے سواری بدلنے کی ضرورت نہیں — فیض آباد سے آگے بیٹھے رہیں اور دو اسٹاپ بعد اتر جائیں۔ سفر بخیر!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "departure",
+              "stressGuide": "di-PAR-cher",
+              "ipa": "/dɪˈpɑː.tʃər/",
+              "tip": "Stress PAR clearly in the middle and blend \"ture\" smoothly into \"cher\"."
+            },
+            {
+              "word": "platform",
+              "stressGuide": "PLAT-form",
+              "ipa": "/ˈplæt.fɔːm/",
+              "tip": "Put main stress on PLAT and keep both syllables crisp."
+            },
+            {
+              "word": "transfer",
+              "stressGuide": "TRANS-fer",
+              "ipa": "/ˈtræns.fɜːr/",
+              "tip": "As a noun (\"make a transfer\"), stress TRANS firmly at the start."
+            }
+          ],
+          "shadowLines": [
+            "Excuse me, what is the single fare, and which platform serves the northbound bus to Islamabad?",
+            "The next departure is running behind by five minutes, and we do not need to make a transfer at Faizabad."
+          ],
+          "speakPrompt": "Role-play asking a Metro Bus station attendant in Islamabad/Rawalpindi about your route to a school event. Confirm the fare, right platform, next departure time, and whether a transfer is needed.",
+          "speakStarter": "\"Excuse me, what is the single ______ to ______? Which ______ should we use, and do we need to make a ______?\"",
+          "speakingFrame": [
+            "1. Fare inquiry: \"Excuse me, what is the single fare from ______ to ______?\"",
+            "2. Platform & departure: \"Which platform serves the ______ bus, and is the next departure on time?\"",
+            "3. Transfer check: \"Do we stay on board or make a transfer at ______?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Excuse me, which platform ______ the northbound express bus toward Secretariat?",
+              "opts": [
+                "serve",
+                "serves",
+                "serving"
+              ],
+              "ans": "serves",
+              "category": "structure",
+              "explanation": "Singular question subject \"which platform\" takes singular verb \"serves\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. According to the digital board, the nine-fifteen departure is ______ by eight minutes.",
+              "opts": [
+                "late running",
+                "behind run",
+                "running behind"
+              ],
+              "ans": "running behind",
+              "category": "collocation",
+              "explanation": "\"Running behind by [time]\" is the natural everyday transit delay phrase."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Commuters heading to the university campus must make a quick ______ at Faizabad Interchange.",
+              "opts": [
+                "transfer",
+                "receipt",
+                "warranty"
+              ],
+              "ans": "transfer",
+              "category": "collocation",
+              "explanation": "Switching from one transit line to another is called a \"transfer\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. The morning shuttle was delayed by rain; ______, we still reached the science expo ten minutes early.",
+              "opts": [
+                "because",
+                "nevertheless",
+                "unless"
+              ],
+              "ans": "nevertheless",
+              "category": "connector",
+              "explanation": "\"Nevertheless\" introduces a surprising positive outcome despite the weather delay."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which question sounds clearest and most courteous at a Metro Bus information desk?",
+              "opts": [
+                "Tell fast which bus go Saddar!",
+                "Bus late why? Give ticket money info!",
+                "Excuse me, which platform serves the bus to Saddar, and when is the next departure?"
+              ],
+              "ans": "Excuse me, which platform serves the bus to Saddar, and when is the next departure?",
+              "category": "register",
+              "explanation": "Polite opener + exact transit vocabulary (\"platform\", \"departure\") gets an instant, clear answer."
+            }
+          ],
+          "writingPrompt": "Write 75–95 words explaining how you and a classmate navigated the Islamabad–Rawalpindi Metro Bus to attend a school event, including fare, platform, departure timing, and transfer details.",
+          "writingPlaceholder": "Example: Last Tuesday my classmate and I took the Metro Bus from Rawalpindi to attend an Islamabad science fair...",
+          "writingSample": "Last Tuesday my classmate and I took the Metro Bus from Saddar to attend an Islamabad science expo. At the information desk, I politely asked about the single fare and learned that tapping a prepaid travel card is both affordable and convenient. The attendant directed us to Platform 2 and let us know that the next departure was running behind by five minutes because of rain. I also checked whether we needed a transfer at Faizabad, so we stayed calm and arrived right on time.",
+          "rubricKeywords": [
+            "fare",
+            "affordable",
+            "convenient",
+            "platform",
+            "departure",
+            "transfer"
+          ],
+          "writingChecklist": [
+            "Include \"fare\", \"platform\", \"departure\", and \"running behind\" or \"transfer\".",
+            "Keep past-tense narrative verbs consistent.",
+            "Aim for 75–95 clear words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "next departure is",
+              "linkingGuide": "neks di-PAR-cher-iz",
+              "ipa": "/nekst dɪˈpɑː.tʃər ɪz/",
+              "tip": "Let the final /t/ of \"next\" soften before \"d\" and link \"departure\" + \"is\" smoothly."
+            },
+            {
+              "phrase": "running behind by",
+              "linkingGuide": "RUN-ing bi-HYND by",
+              "ipa": "/ˈrʌn.ɪŋ bɪˈhaɪnd baɪ/",
+              "tip": "Stress RUN and HYND evenly so your delay update sounds crisp and natural."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At a crowded bus station when you want to double-check a stop or platform number:",
+            "phrases": [
+              "Sorry, I missed the platform number over the announcement — was it Platform 2?",
+              "Just to double-check, we do not need to transfer at Faizabad for Centaurus, correct?",
+              "Could you tell me how many stops it is after the interchange?"
+            ],
+            "urduTip": "بس اسٹیشن کے شور میں پلیٹ فارم یا اسٹاپ کا نام دوبارہ پوچھ کر تسلی کر لینا دانشمندی ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u22-l4",
+        "unitId": "u22",
+        "orderIndex": 4,
+        "title": "Explaining a Repair Issue & Asking for a Cost Estimate",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Describe a laptop or lab-device repair problem accurately, ask a technician for a written cost estimate before work starts, and write a clear repair intake note.",
+          "whyMatters": "Asking for an estimate and turnaround time before approving a repair protects your budget and prevents misunderstandings with local technicians.",
+          "urduIntro": "اس سبق میں آپ کمپیوٹر یا آلے کی خرابی کو درست الفاظ میں بیان کرنا، مرمت شروع ہونے سے پہلے لاگت کا تخمینہ (cost estimate) پوچھنا اور تحریری نوٹ لکھنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Computer Repair Counter, Faisalabad",
+            "role": "Student bringing a school-club laptop with a loose hinge and weak battery to a local repair counter",
+            "goal": "Describe both symptoms factually, ask for a written cost estimate and pickup day before repairs begin, and confirm whether replaced parts carry a warranty."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the blunt demand and reflexive \"broke itself\" slip, then reveal the accurate repair-counter phrasing:",
+            "slipSentence": "My laptop hinge broke itself — tell me exact money before repairing!",
+            "correctedSentence": "The laptop hinge came loose and does not close smoothly — could you give me a cost estimate before starting the repair?",
+            "why": "Describe mechanical issues factually (\"came loose\", \"drains quickly\") and ask politely for a \"cost estimate before starting the repair\"."
+          },
+          "conceptTitle": "Specific Symptom + Written Cost Estimate + Pickup Timeline",
+          "conceptLead": "Smart customers always confirm three facts at any repair counter before handing over a device:",
+          "urduConcept": "مرمت کے کاؤنٹر پر تین واضح باتیں طے کریں: اصل خرابی کیا ہے، مرمت شروع کرنے سے پہلے لاگت کا تخمینہ (cost estimate) کتنا ہوگا، اور واپسی کا وقت (pickup time) کیا ہے۔",
+          "keyRules": [
+            {
+              "title": "Describe the Fault Precisely (Not \"Broke Itself\")",
+              "rule": "Use concrete descriptions: \"The hinge came loose\", \"The charging port disconnects\", or \"The battery drains within twenty minutes.\"",
+              "example": "The left screen hinge came loose last week, and the battery drains within thirty minutes."
+            },
+            {
+              "title": "Request a Cost Estimate Before Approving Work",
+              "rule": "Ask \"Could you give me a written cost estimate before starting the repair?\" so there are no surprise charges.",
+              "example": "Could you call our teacher with the final cost estimate before replacing any expensive parts?"
+            },
+            {
+              "title": "Confirm Turnaround Time & Service Warranty",
+              "rule": "Ask \"When will it be ready for pickup?\" and \"Do replacement parts include a short warranty?\"",
+              "example": "Would Thursday afternoon be convenient for pickup, and does the new battery include a warranty?"
+            }
+          ],
+          "badExample": "\"Laptop broke itself yesterday. Fix fast and tell exact money!\"",
+          "goodExample": "\"Excuse me, the laptop hinge came loose and the battery drains quickly. Could you share a written cost estimate before starting the repair, and let us know when pickup will be ready?\"",
+          "examples": [
+            {
+              "sentence": "The left laptop hinge came loose, so the lid does not close evenly anymore.",
+              "tip": "Clear, objective hardware description."
+            },
+            {
+              "sentence": "Could you please provide a cost estimate before ordering any replacement parts?",
+              "tip": "Polite budget safeguard using \"cost estimate\"."
+            },
+            {
+              "sentence": "Once we approve the estimate, please make sure our data files stay untouched during the repair.",
+              "tip": "Smart precaution pairing \"estimate\" and \"make sure\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Tell me exact money before repairing.",
+              "naturalEnglish": "Could you give me a cost estimate before starting the repair?",
+              "urduHint": "\"exact money\" کہنے کے بجائے مرمت کے اندازے کے لیے \"cost estimate\" اور شائستہ سوالیہ انداز \"Could you give me...?\" استعمال کریں۔",
+              "explanation": "Use \"cost estimate\" (or \"repair quote\") paired with \"before starting the repair\"."
+            },
+            {
+              "commonSlip": "My laptop hinge broke itself yesterday.",
+              "naturalEnglish": "The laptop hinge came loose yesterday and no longer closes smoothly.",
+              "urduHint": "چیزیں خود کو نہیں توڑتیں؛ \"broke itself\" کے بجائے \"came loose\" یا \"cracked\" کہیں۔",
+              "explanation": "Avoid reflexive \"itself\" with inanimate objects; use \"came loose\", \"cracked\", or \"stopped charging\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Technician Naveed",
+              "line": "Good afternoon! Welcome to Faisalabad Tech Care. What seems to be the issue with your school laptop?",
+              "highlight": "What seems to be the issue",
+              "urduGloss": "دوپہر بخیر! فیصل آباد ٹیک کیئر میں خوش آمدید۔ آپ کے اسکول لیپ ٹاپ میں کیا مسئلہ لگ رہا ہے؟"
+            },
+            {
+              "speaker": "Mariam",
+              "line": "Good afternoon! The left screen hinge came loose last week, and the battery drains within twenty minutes even at full charge.",
+              "highlight": "hinge came loose",
+              "urduGloss": "دوپہر بخیر! پچھلے ہفتے اسکرین کا بایاں قبضہ ڈھیلا ہو گیا تھا، اور مکمل چارج پر بھی بیٹری بیس منٹ میں ختم ہو جاتی ہے۔"
+            },
+            {
+              "speaker": "Technician Naveed",
+              "line": "I see — tightening the bracket is straightforward, though the battery cell may be defective and need replacement.",
+              "highlight": "battery cell may be defective",
+              "urduGloss": "سمجھ گیا — بریکٹ کسنا آسان ہے، تاہم بیٹری سیل خراب ہو سکتا ہے اور اسے بدلنا پڑے گا۔"
+            },
+            {
+              "speaker": "Mariam",
+              "line": "Before starting the repair, could you give us a written cost estimate so our lab teacher can approve an affordable option?",
+              "highlight": "written cost estimate",
+              "urduGloss": "مرمت شروع کرنے سے پہلے کیا آپ ہمیں لاگت کا تحریری تخمینہ دے سکتے ہیں تاکہ ہمارے لیب ٹیچر مناسب انتخاب کی منظوری دے سکیں؟"
+            },
+            {
+              "speaker": "Technician Naveed",
+              "line": "Certainly — I will run a quick diagnostic and share the exact estimate on your intake receipt within an hour.",
+              "highlight": "share the exact estimate on your intake receipt",
+              "urduGloss": "ضرور — میں جلدی معائنہ کر کے ایک گھنٹے کے اندر آپ کی رسید پر درست تخمینہ لکھ دوں گا۔"
+            },
+            {
+              "speaker": "Mariam",
+              "line": "Thank you! Could you also confirm whether a replacement battery comes with a warranty, and when pickup would be convenient?",
+              "highlight": "when pickup would be convenient",
+              "urduGloss": "شکریہ! کیا آپ یہ بھی بتا سکتے ہیں کہ نئی بیٹری پر وارنٹی ملتی ہے یا نہیں، اور لیپ ٹاپ واپس لینے کا مناسب وقت کیا ہوگا؟"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "estimate",
+              "stressGuide": "ES-ti-mut",
+              "ipa": "/ˈes.tɪ.mət/",
+              "tip": "As a noun (\"cost estimate\"), stress ES and end softly on \"-mut\"."
+            },
+            {
+              "word": "repair",
+              "stressGuide": "ri-PAIR",
+              "ipa": "/rɪˈpeər/",
+              "tip": "Keep \"ri\" light and emphasize PAIR clearly on the second syllable."
+            },
+            {
+              "word": "technician",
+              "stressGuide": "tek-NISH-un",
+              "ipa": "/tekˈnɪʃ.ən/",
+              "tip": "Pronounce \"ch\" as a crisp /k/ and stress NISH in the middle."
+            }
+          ],
+          "shadowLines": [
+            "The left laptop hinge came loose, and could you give us a written cost estimate before starting the repair?",
+            "Does the replacement battery include a warranty, and what pickup time would be most convenient?"
+          ],
+          "speakPrompt": "Speak to a computer repair technician in Faisalabad on behalf of your school club. Describe two concrete device issues, ask for a written cost estimate before repairs start, and confirm pickup timing and warranty.",
+          "speakStarter": "\"Good afternoon, the ______ on our club laptop ______. Before starting the repair, could you share a ______ and confirm ______?\"",
+          "speakingFrame": [
+            "1. Specific fault: \"Good afternoon — the ______ came loose, and the ______ stops working after twenty minutes.\"",
+            "2. Budget safeguard: \"Could you share a written cost estimate before starting the repair so we can approve it?\"",
+            "3. Warranty & pickup: \"Also, does the replacement part include a warranty, and when would pickup be convenient?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Before opening the laptop, could you please share a written ______?",
+              "opts": [
+                "cost estimate",
+                "exact money guess",
+                "repairing price"
+              ],
+              "ans": "cost estimate",
+              "category": "collocation",
+              "explanation": "\"Written cost estimate\" is the standard, clear service-counter phrase."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. The left laptop hinge ______ last week, so the screen lid no longer closes evenly.",
+              "opts": [
+                "broke itself",
+                "came loose",
+                "loosening itself"
+              ],
+              "ans": "came loose",
+              "category": "error_spot",
+              "explanation": "Avoid \"broke itself\"; say \"came loose\" or \"cracked\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Yesterday our Faisalabad technician ______ the faulty battery and printed a clean intake receipt.",
+              "opts": [
+                "tests",
+                "testing",
+                "tested"
+              ],
+              "ans": "tested",
+              "category": "tense",
+              "explanation": "\"Yesterday\" calls for simple past \"tested\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Please call our lab coordinator ______ ordering any replacement battery pack.",
+              "opts": [
+                "before",
+                "while",
+                "despite"
+              ],
+              "ans": "before",
+              "category": "structure",
+              "explanation": "\"Before + -ing\" cleanly sets the approval step ahead of ordering parts."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which intake request is clearest and most professional at a computer repair shop?",
+              "opts": [
+                "Fix this fast and don't charge much!",
+                "Could you give us a written cost estimate before starting the repair and let us know if the new battery carries a warranty?",
+                "Laptop broke itself, tell exact money!"
+              ],
+              "ans": "Could you give us a written cost estimate before starting the repair and let us know if the new battery carries a warranty?",
+              "category": "register",
+              "explanation": "Polite, clear, and protects both budget and service quality."
+            }
+          ],
+          "writingPrompt": "Write a 75–95 word repair intake note for a Faisalabad computer counter explaining your club laptop’s symptoms, asking for a written cost estimate before work starts, and requesting pickup and warranty confirmation.",
+          "writingPlaceholder": "Example: Hello Faisalabad Tech Care team, I am submitting our school club laptop for a diagnostic check...",
+          "writingSample": "Hello Faisalabad Tech Care team, I am dropping off our school club laptop on behalf of our computer lab for a quick check. Last week the left screen hinge came loose, and the battery appears defective because it drains within twenty minutes. Before starting any repair, please share a written cost estimate so our teacher can approve an affordable option. Please also make sure our student folders stay untouched, confirm whether replacement parts include a warranty, and text us when pickup is convenient. Thank you!",
+          "rubricKeywords": [
+            "on behalf of",
+            "defective",
+            "estimate",
+            "affordable",
+            "warranty",
+            "convenient"
+          ],
+          "writingChecklist": [
+            "State the exact hardware symptoms clearly without saying \"broke itself\".",
+            "Ask for a written cost estimate before work begins.",
+            "Mention warranty or convenient pickup timing in 75–95 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "cost estimate",
+              "linkingGuide": "kos-TES-ti-mut",
+              "ipa": "/kɒst ˈes.tɪ.mət/",
+              "tip": "Link the /t/ of \"cost\" smoothly straight into ES so it flows naturally."
+            },
+            {
+              "phrase": "before starting the",
+              "linkingGuide": "bi-FOR STAR-ting thuh",
+              "ipa": "/bɪˈfɔː ˈstɑː.tɪŋ ðə/",
+              "tip": "Stress FOR and STAR clearly and keep \"the\" soft."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At a repair counter when a technician uses unfamiliar hardware terms:",
+            "phrases": [
+              "Sorry, could you explain in plain words whether the hinge bracket or the whole lid needs repair?",
+              "Just to make sure our teacher understands, could you write the parts cost and labor cost separately on the estimate?",
+              "If the repair turns out to cost more than the estimate, please call us before continuing."
+            ],
+            "urduTip": "اگر ٹیکنیشن کوئی مشکل تکنیکی لفظ بولے تو سادہ وضاحت اور تحریری تخمینہ مانگنے میں ہچکچاہٹ نہ کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u22-l5",
+        "unitId": "u22",
+        "orderIndex": 5,
+        "title": "Confirming Club Orders & Bookings on Behalf of Your Team",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Make a clear, professional phone call to a local printing shop on behalf of your school club to confirm quantities, exact spellings, and pickup timing.",
+          "whyMatters": "Students often coordinate certificates, banners, and event bookings — calling clearly on behalf of a group prevents costly printing or timing errors.",
+          "urduIntro": "اس سبق میں آپ اپنے اسکول کلب کی جانب سے (on behalf of) پرنٹنگ شاپ پر فون کر کے آرڈر کی تعداد، درست ہجے اور وصولی کے وقت کی تصدیق (make sure) کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Printing Shop Call, Multan",
+            "role": "Club secretary calling a local print shop to confirm thirty debate certificates and two welcome banners before tomorrow’s showcase",
+            "goal": "Introduce yourself cleanly with \"on behalf of\", verify exact spelling and quantity, confirm pickup timing, and request a printed receipt."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the literal \"from my club side\" and \"do confirmation\" slips, then reveal the polished service call:",
+            "slipSentence": "Hello, I am calling from my club side to do confirmation of thirty certificates — make ready before noon!",
+            "correctedSentence": "Good morning, I am calling on behalf of our Multan debate club to confirm our order of thirty certificates — will they be ready for pickup by noon?",
+            "why": "Use \"on behalf of [group]\" (never \"from my club side\") and the direct verb \"confirm\" (never \"do confirmation\")."
+          },
+          "conceptTitle": "On Behalf Of + Confirm Details + Make Sure + Pickup Time",
+          "conceptLead": "Structure every club service call in three crisp beats so nothing gets missed:",
+          "urduConcept": "کلب یا ٹیم کی جانب سے فون کرتے وقت تین واضح مراحل اپنائیں: 1) \"I am calling on behalf of...\" سے تعارف، 2) تعداد اور ہجے کی تصدیق (confirm / make sure)، 3) وصولی کا وقت اور رسید۔",
+          "keyRules": [
+            {
+              "title": "Open With \"I Am Calling on Behalf Of...\"",
+              "rule": "Introduce yourself and your group clearly right at the start (\"on behalf of our school debate club\") instead of \"from my club side\".",
+              "example": "Good morning, my name is Hina, and I am calling on behalf of our Multan school science club."
+            },
+            {
+              "title": "Use Direct Action Verbs (\"Confirm\", Not \"Do Confirmation\")",
+              "rule": "Say \"confirm our order\", \"verify the spelling\", and \"make sure the quantity is thirty\" cleanly.",
+              "example": "I wanted to confirm our order of thirty certificates and make sure our school name is spelled accurately."
+            },
+            {
+              "title": "Close With Pickup Time & Receipt Check",
+              "rule": "Agree on a convenient pickup window and ask for an itemized printed receipt for school club records.",
+              "example": "Would eleven-thirty tomorrow be convenient for pickup, and could you prepare a printed receipt for our teacher?"
+            }
+          ],
+          "badExample": "\"Hello, I call from club side to do confirmation. Don’t do spelling mistake and keep ready fast!\"",
+          "goodExample": "\"Good morning, I am calling on behalf of our school science club to confirm our order of thirty certificates. Could we double-check the spelling and confirm whether noon is convenient for pickup?\"",
+          "examples": [
+            {
+              "sentence": "Good morning, I am calling on behalf of our Multan debating society to confirm Order #204.",
+              "tip": "Clean professional call opener with \"on behalf of\"."
+            },
+            {
+              "sentence": "Could we quickly make sure that both banners spell \"Inter-School Oracy Showcase\" accurately?",
+              "tip": "Uses \"make sure\" smoothly to prevent print errors."
+            },
+            {
+              "sentence": "Eleven-thirty tomorrow is very convenient for pickup — could you also prepare a printed receipt for our coordinator?",
+              "tip": "Polite closing tying together \"convenient\" and \"receipt\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "I am calling from my club side about banners.",
+              "naturalEnglish": "I am calling on behalf of our school club regarding our banner order.",
+              "urduHint": "\"اپنے کلب کی طرف سے\" کے لیے \"from my club side\" کے بجائے معیاری انگریزی میں \"on behalf of our school club\" استعمال کریں۔",
+              "explanation": "Representing a group requires the fixed expression \"on behalf of\"."
+            },
+            {
+              "commonSlip": "I want to do confirmation of thirty badges.",
+              "naturalEnglish": "I would like to confirm our order of thirty badges.",
+              "urduHint": "\"do confirmation\" کے بجائے براہِ راست فعل \"confirm\" استعمال کریں: \"I would like to confirm our order\"۔",
+              "explanation": "Use the concise verb \"confirm\" rather than wordy \"do confirmation\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Print Shop Owner",
+              "line": "Good morning, Chenab Print House in Multan. How may I assist you?",
+              "highlight": "How may I assist you?",
+              "urduGloss": "صبح بخیر، چناب پرنٹ ہاؤس ملتان۔ میں آپ کی کیا مدد کر سکتا ہوں؟"
+            },
+            {
+              "speaker": "Hina",
+              "line": "Good morning! My name is Hina, and I am calling on behalf of our school science club to confirm Order #204 for tomorrow’s showcase.",
+              "highlight": "calling on behalf of our school science club",
+              "urduGloss": "صبح بخیر! میرا نام حنا ہے، اور میں کل کی نمائش کے لیے آرڈر نمبر 204 کی تصدیق کے لیے اپنے اسکول سائنس کلب کی جانب سے فون کر رہی ہوں۔"
+            },
+            {
+              "speaker": "Print Shop Owner",
+              "line": "Yes, Hina — I have Order #204 right here: thirty student certificates and two stage banners.",
+              "highlight": "thirty student certificates and two stage banners",
+              "urduGloss": "جی حنا — آرڈر نمبر 204 میرے سامنے ہے: تیس طلبہ کے سرٹیفکیٹ اور دو اسٹیج بینر۔"
+            },
+            {
+              "speaker": "Hina",
+              "line": "Wonderful! Before you print the final batch, could we make sure the school name and date are spelled accurately?",
+              "highlight": "make sure the school name and date are spelled accurately",
+              "urduGloss": "بہت خوب! حتمی پرنٹ سے پہلے کیا ہم تسلی کر سکتے ہیں کہ اسکول کا نام اور تاریخ درست ہجوں کے ساتھ لکھی ہے؟"
+            },
+            {
+              "speaker": "Print Shop Owner",
+              "line": "Great habit — I just sent a quick proof photo to your coordinator’s number so you can double-check it.",
+              "highlight": "sent a quick proof photo",
+              "urduGloss": "بہترین عادت ہے — میں نے ابھی آپ کے کوآرڈینیٹر کے نمبر پر پروف کی تصویر بھیجی ہے تاکہ آپ دوبارہ چیک کر سکیں۔"
+            },
+            {
+              "speaker": "Hina",
+              "line": "Thank you so much! Would eleven-thirty tomorrow be convenient for pickup, and could you prepare a printed receipt for our school records?",
+              "highlight": "convenient for pickup",
+              "urduGloss": "بہت شکریہ! کیا کل ساڑھے گیارہ بجے آرڈر لینا مناسب رہے گا، اور کیا آپ ہمارے اسکول ریکارڈ کے لیے پرنٹ شدہ رسید تیار رکھ سکتے ہیں؟"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "convenient",
+              "stressGuide": "kun-VEE-nyunt",
+              "ipa": "/kənˈviː.ni.ənt/",
+              "tip": "Stress VEE strongly with a crisp /v/ and keep the ending smooth."
+            },
+            {
+              "word": "confirm",
+              "stressGuide": "kun-FURM",
+              "ipa": "/kənˈfɜːm/",
+              "tip": "Keep \"kun\" quick and lift clearly onto FURM."
+            },
+            {
+              "word": "behalf",
+              "stressGuide": "bi-HAF",
+              "ipa": "/bɪˈhɑːf/",
+              "tip": "The \"l\" in \"behalf\" is silent — stress HAF cleanly."
+            }
+          ],
+          "shadowLines": [
+            "Good morning, I am calling on behalf of our Multan science club to confirm our certificate order.",
+            "Could we make sure the spelling is accurate, and would eleven-thirty be convenient for pickup?"
+          ],
+          "speakPrompt": "Make a 45–60 second phone call to a printing shop in Multan on behalf of your school club. Confirm the quantity of certificates, ask to check a proof for spelling, and confirm pickup timing and a printed receipt.",
+          "speakStarter": "\"Good morning, I am calling on behalf of ______ to confirm ______. Could we make sure ______ before printing, and would ______ be convenient for pickup?\"",
+          "speakingFrame": [
+            "1. Introduce on behalf of group: \"Good morning, my name is ______, calling on behalf of ______.\"",
+            "2. Confirm count & spelling: \"I would like to confirm our order of ______ and make sure the spelling is accurate.\"",
+            "3. Pickup & receipt: \"Would ______ be convenient for pickup, and could you prepare a printed receipt?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Good morning, I am calling ______ our Multan school debating society to confirm our banner order.",
+              "opts": [
+                "from side of",
+                "in behalf for",
+                "on behalf of"
+              ],
+              "ans": "on behalf of",
+              "category": "collocation",
+              "explanation": "\"On behalf of\" is the exact fixed phrase for representing a team or school."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. I would like to ______ our order of thirty certificates before the final print run starts.",
+              "opts": [
+                "confirm",
+                "do confirmation",
+                "make confirmation of"
+              ],
+              "ans": "confirm",
+              "category": "error_spot",
+              "explanation": "Use the crisp verb \"confirm\" instead of wordy \"do confirmation\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Please ______ our school’s name and showcase date are spelled accurately on every banner.",
+              "opts": [
+                "made sure",
+                "make sure",
+                "making sure"
+              ],
+              "ans": "make sure",
+              "category": "structure",
+              "explanation": "Polite imperative \"Please + base verb\" takes \"make sure\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Eleven-thirty works well for the print shop; ______, our club treasurer can collect the order right after recess.",
+              "opts": [
+                "however",
+                "unless",
+                "therefore"
+              ],
+              "ans": "therefore",
+              "category": "connector",
+              "explanation": "\"Therefore\" logically connects the convenient pickup time to the treasurer's schedule."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which telephone closing sounds most polite and organized when booking on behalf of a school club?",
+              "opts": [
+                "Would eleven-thirty tomorrow be convenient for pickup, and could you prepare a printed receipt for our club records?",
+                "Keep ready fast before noon and don't forget bill!",
+                "Do confirmation now and send photo quickly!"
+              ],
+              "ans": "Would eleven-thirty tomorrow be convenient for pickup, and could you prepare a printed receipt for our club records?",
+              "category": "register",
+              "explanation": "\"Would ... be convenient\" + \"could you prepare a printed receipt\" models courteous service register."
+            }
+          ],
+          "writingPrompt": "Write a 75–95 word confirmation message to a Multan print shop on behalf of your school club summarizing your certificate order, spelling check, convenient pickup time, and receipt request.",
+          "writingPlaceholder": "Example: Dear Chenab Print House team, I am writing on behalf of our Multan school science club to confirm...",
+          "writingSample": "Dear Chenab Print House team, I am writing on behalf of our Multan school science club to confirm Order #204 for tomorrow’s showcase. We have reviewed your proof photo carefully to make sure our school name and date are spelled accurately on all thirty certificates and two stage banners. Thank you for offering such an affordable student rate. Eleven-thirty tomorrow morning is very convenient for pickup, and we would appreciate a printed receipt for our teacher’s records. Warm regards, Hina.",
+          "rubricKeywords": [
+            "on behalf of",
+            "confirm",
+            "make sure",
+            "affordable",
+            "convenient",
+            "receipt"
+          ],
+          "writingChecklist": [
+            "Use \"on behalf of\" and \"confirm\" (not \"from my club side\" or \"do confirmation\").",
+            "Confirm exact counts, spelling review, pickup time, and printed receipt.",
+            "Keep the message concise at 75–95 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "on behalf of our",
+              "linkingGuide": "on bi-HAF-uv-owr",
+              "ipa": "/ɒn bɪˈhɑːf əv aʊər/",
+              "tip": "Link \"behalf + of + our\" smoothly while keeping the \"l\" in \"behalf\" silent."
+            },
+            {
+              "phrase": "would eleven-thirty be",
+              "linkingGuide": "wud i-LEV-un-THUR-tee bee",
+              "ipa": "/wʊd ɪˈlev.ən ˈθɜː.ti biː/",
+              "tip": "Keep \"would\" soft and give crisp clarity to the numbers so there is zero confusion."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "On a booking call when spelling out a school name or checking an order number:",
+            "phrases": [
+              "Let me spell our club name slowly letter by letter so we make sure there are no typos.",
+              "Sorry, did I say twenty or thirty? To confirm, our final order is thirty certificates.",
+              "Could you send a quick photo of the proof before printing the entire batch?"
+            ],
+            "urduTip": "آرڈر کی تعداد یا ہجے فون پر واضح کرنے کے لیے اہم لفظ آہستہ دہرائیں یا پروف کی تصویر مانگ لیں۔"
+          }
+        }
+      },
+      {
+        "id": "u22-l6",
+        "unitId": "u22",
+        "orderIndex": 6,
+        "title": "Role-Play: Resolving a Mixed-Up Supply Delivery Calmly",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Complete a fast-paced fluency sprint role-play at your school reception desk: compare delivered cartons against the invoice, spot missing or swapped items calmly, and arrange a replacement delivery without blaming.",
+          "whyMatters": "Supply mix-ups happen at every school event and workplace — resolving them calmly with clear invoice numbers gets faster cooperation than shouting.",
+          "urduIntro": "اس روانی رول پلے میں آپ اسکول ریسپشن پر موصول ہونے والے سامان کا بل (invoice) سے موازنہ کر کے غلطی یا کمی کو غصے کے بغیر پُرسکون انداز میں حل کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "School Main Reception, Gujranwala",
+            "role": "Student event coordinator checking a stationery delivery against Invoice #412 and calling the supplier calmly",
+            "goal": "State the invoice number, explain neutrally which two packs are missing or swapped, and agree on a prompt replacement delivery before 2 PM."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the blaming tone and repeated-word slip, then reveal the calm, professional resolution:",
+            "slipSentence": "You sent wrong-wrong notebooks! Send correct box right now only!",
+            "correctedSentence": "There seems to be a mix-up on Invoice #412 — we received lined notebooks instead of graph pads, and two marker packs are missing. Could you arrange a replacement delivery before two o’clock?",
+            "why": "Softening with \"There seems to be a mix-up on Invoice #...\" keeps the conversation factual, avoids \"wrong-wrong\" / \"right now only\", and invites quick action."
+          },
+          "conceptTitle": "Neutral Notice + Exact Invoice Facts + Practical Fix",
+          "conceptLead": "Resolve any delivery mix-up smoothly in three calm beats so the supplier fixes it immediately:",
+          "urduConcept": "ڈیلیوری میں غلطی نکلنے پر تین پُرسکون مراحل اپنائیں: 1) غیر جانبدار اطلاع (There seems to be a mix-up...)، 2) انوائس کے درست اعدادوشمار، 3) عملی حل اور وقت کا تعین۔",
+          "keyRules": [
+            {
+              "title": "Use Neutral Framing (\"There Seems to Be a Mix-Up\")",
+              "rule": "Avoid personal attacks (\"You always send wrong items!\"); say \"There seems to be a mix-up on Invoice #412.\"",
+              "example": "Good morning, there seems to be a mix-up on our Gujranwala school delivery under Invoice #412."
+            },
+            {
+              "title": "State What Arrived vs. What Is Missing Clearly",
+              "rule": "Give exact counts from the printed invoice so the warehouse team knows immediately what to pack.",
+              "example": "We ordered five packs of graph pads, yet only three arrived and two whiteboard marker sets are missing."
+            },
+            {
+              "title": "Agree on a Clear Replacement Window",
+              "rule": "Ask politely \"Could you arrange a replacement delivery before two o’clock?\" and confirm you will return the extra carton.",
+              "example": "Could your rider drop off the missing packs before two o’clock and collect the swapped carton at reception?"
+            }
+          ],
+          "badExample": "\"You sent wrong-wrong items! Two boxes missing, send right now only!\"",
+          "goodExample": "\"Good morning, I am calling on behalf of our Gujranwala campus about Invoice #412. There seems to be a mix-up — two marker packs are missing. Could we arrange a replacement delivery before two o’clock?\"",
+          "examples": [
+            {
+              "sentence": "There seems to be a small mix-up on Invoice #412 that just arrived at our reception desk.",
+              "tip": "Calm, non-blaming opening that earns immediate cooperation."
+            },
+            {
+              "sentence": "The printed receipt lists five graph-pad packs, whereas only three were inside the carton.",
+              "tip": "Exact factual comparison using \"whereas\"."
+            },
+            {
+              "sentence": "If your rider is running behind in traffic, please text reception so we can wait at the gate.",
+              "tip": "Practical follow-through using Unit 11 vocabulary."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "You sent wrong-wrong notebooks in our box!",
+              "naturalEnglish": "There seems to be a mix-up on our invoice — we received lined notebooks instead of graph pads.",
+              "urduHint": "\"wrong-wrong\" کہنے کے بجائے پُرسکون انداز میں \"There seems to be a mix-up on our invoice\" کہہ کر درست فرق بتائیں۔",
+              "explanation": "Avoid repeating adjectives (\"wrong-wrong\"); describe the mismatch neutrally with \"mix-up\" and \"instead of\"."
+            },
+            {
+              "commonSlip": "Send the correct box right now only!",
+              "naturalEnglish": "Could you arrange the replacement delivery before two o’clock?",
+              "urduHint": "\"right now only\" سخت لہجہ لگتا ہے؛ واضح وقت کے ساتھ شائستہ درخواست \"Could you arrange ... before two o'clock?\" کریں۔",
+              "explanation": "Replace emphatic \"only\" demands with a polite modal and a concrete deadline."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Zain",
+              "line": "Good morning! I am calling on behalf of Model School reception in Gujranwala regarding Invoice #412 that just arrived.",
+              "highlight": "regarding Invoice #412",
+              "urduGloss": "صبح بخیر! میں گوجرانوالہ کے ماڈل اسکول ریسپشن کی جانب سے انوائس نمبر 412 کے بارے میں فون کر رہا ہوں جو ابھی موصول ہوا ہے۔"
+            },
+            {
+              "speaker": "Supplier",
+              "line": "Good morning, Zain! Did the science-fair stationery delivery reach your reception safely?",
+              "highlight": "reach your reception safely",
+              "urduGloss": "صبح بخیر زین! کیا سائنس میلے کی اسٹیشنری کی ڈیلیوری آپ کے ریسپشن پر بحفاظت پہنچ گئی؟"
+            },
+            {
+              "speaker": "Zain",
+              "line": "The driver arrived on time, though there seems to be a small mix-up — we received lined notebooks instead of graph pads, and two marker packs are missing.",
+              "highlight": "two marker packs are missing",
+              "urduGloss": "ڈرائیور وقت پر پہنچ گیا، تاہم ایک چھوٹی سی غلط فہمی لگتی ہے — ہمیں گراف پیڈز کے بجائے لکیر دار کاپیاں ملی ہیں، اور مارکر کے دو پیکٹ کم ہیں۔"
+            },
+            {
+              "speaker": "Supplier",
+              "line": "Thank you for checking the invoice right away! Let me look up packing slip #412 — yes, our desk swapped two cartons.",
+              "highlight": "checking the invoice right away",
+              "urduGloss": "انوائس فوراً چیک کرنے کا شکریہ! مجھے پیکنگ سلپ 412 دیکھنے دیں — جی، ہمارے ڈیسک پر دو کارٹن آپس میں بدل گئے۔"
+            },
+            {
+              "speaker": "Zain",
+              "line": "No problem at all — we kept the sealed carton ready to exchange. Could you arrange a replacement delivery before two o’clock?",
+              "highlight": "arrange a replacement delivery",
+              "urduGloss": "کوئی مسئلہ نہیں — ہم نے سیل بند کارٹن تبدیلی کے لیے تیار رکھا ہے۔ کیا آپ دو بجے سے پہلے متبادل ڈیلیوری کا بندوبست کر سکتے ہیں؟"
+            },
+            {
+              "speaker": "Supplier",
+              "line": "Absolutely — our rider leaves in twenty minutes and will exchange the carton plus bring the two missing marker packs. I will call if he is running behind.",
+              "highlight": "exchange the carton",
+              "urduGloss": "بالکل — ہمارا رائیڈر بیس منٹ میں نکل رہا ہے، وہ کارٹن تبدیل کر کے دونوں کم مارکر پیکٹ بھی دے جائے گا۔ اگر تاخیر ہوئی تو میں فون کروں گا۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "delivery",
+              "stressGuide": "di-LIV-uh-ree",
+              "ipa": "/dɪˈlɪv.ər.i/",
+              "tip": "Stress LIV clearly with a crisp /v/ in the second syllable."
+            },
+            {
+              "word": "invoice",
+              "stressGuide": "IN-voys",
+              "ipa": "/ˈɪn.vɔɪs/",
+              "tip": "Stress IN strongly at the front and finish cleanly on \"voys\"."
+            },
+            {
+              "word": "missing",
+              "stressGuide": "MIS-ing",
+              "ipa": "/ˈmɪs.ɪŋ/",
+              "tip": "Stress MIS clearly and finish softly on /ŋ/ without a hard /g/."
+            }
+          ],
+          "shadowLines": [
+            "There seems to be a mix-up on Invoice #412 — two marker packs are missing from our delivery.",
+            "We kept the sealed carton ready to exchange; could you arrange a replacement delivery before two o’clock?"
+          ],
+          "speakPrompt": "Fluency sprint at school reception in Gujranwala: call the stationery supplier calmly after noticing missing marker packs and swapped notebooks on Invoice #412. Stay neutral, state exact counts, and confirm the replacement time.",
+          "speakStarter": "\"Good morning, I am calling on behalf of ______ about Invoice ______. There seems to be a mix-up — ______ are missing, so could you ______?\"",
+          "speakingFrame": [
+            "1. Neutral opening: \"Good morning, I am calling on behalf of ______ regarding Invoice #______.\"",
+            "2. Exact mismatch: \"There seems to be a mix-up: we received ______ instead of ______, and ______ are missing.\"",
+            "3. Calm fix & time: \"We kept the carton sealed to exchange — could you arrange a replacement delivery before ______?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Excuse me, there ______ a small mix-up on Invoice #412 that arrived at school reception.",
+              "opts": [
+                "seem to be",
+                "seems to be",
+                "seeming to be"
+              ],
+              "ans": "seems to be",
+              "category": "structure",
+              "explanation": "Singular noun phrase \"a small mix-up\" agrees with singular \"seems to be\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. We received lined notebooks ______ the graph pads listed on our printed invoice.",
+              "opts": [
+                "wrong-wrong",
+                "without of",
+                "instead of"
+              ],
+              "ans": "instead of",
+              "category": "error_spot",
+              "explanation": "Use \"instead of\" cleanly to contrast what arrived with what was ordered."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Our Gujranwala coordinator called promptly to ______ a replacement delivery before two o’clock.",
+              "opts": [
+                "arrange",
+                "force",
+                "throw"
+              ],
+              "ans": "arrange",
+              "category": "collocation",
+              "explanation": "\"Arrange a replacement delivery\" is the polite, natural logistics collocation."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last Thursday the supplier ______ the swapped carton within forty minutes and apologized politely.",
+              "opts": [
+                "exchanges",
+                "exchanged",
+                "exchanging"
+              ],
+              "ans": "exchanged",
+              "category": "tense",
+              "explanation": "\"Last Thursday\" calls for simple past \"exchanged\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which phone call response best resolves a school supply mix-up calmly?",
+              "opts": [
+                "You sent wrong-wrong stuff — fix right now only!",
+                "Your shop never checks orders properly!",
+                "There seems to be a mix-up on Invoice #412 — two packs are missing, and we have the sealed carton ready to exchange before two o’clock."
+              ],
+              "ans": "There seems to be a mix-up on Invoice #412 — two packs are missing, and we have the sealed carton ready to exchange before two o’clock.",
+              "category": "register",
+              "explanation": "Neutral framing + invoice number + constructive exchange plan resolves issues fast."
+            }
+          ],
+          "writingPrompt": "Write 75–95 words describing how you calmly resolved a mixed-up stationery delivery at your Gujranwala school reception using the printed invoice, clear counts, and a polite replacement schedule.",
+          "writingPlaceholder": "Example: This morning our Gujranwala school reception received a stationery delivery for the science fair...",
+          "writingSample": "This morning our Gujranwala school reception received a stationery delivery for the annual science fair. While checking the boxes against the printed invoice and receipt, I noticed a mix-up: we had received lined notebooks instead of graph pads, and two marker packs were missing. I called the supplier calmly on behalf of our school and explained the exact difference without blaming anyone. Because we kept the extra carton sealed for an easy exchange, the supplier arranged a replacement delivery before two o’clock to make sure our booths opened smoothly.",
+          "rubricKeywords": [
+            "delivery",
+            "invoice",
+            "receipt",
+            "on behalf of",
+            "exchange",
+            "make sure"
+          ],
+          "writingChecklist": [
+            "Use calm, non-blaming phrasing (\"a mix-up\", \"instead of\").",
+            "Include exact invoice verification and replacement agreement.",
+            "Aim for 75–95 clear words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "seems to be a",
+              "linkingGuide": "SEEMZ tuh bee-uh",
+              "ipa": "/siːmz tə biː ə/",
+              "tip": "Soften \"to\" to \"tuh\" and link \"be + a\" gently for calm, polite tone."
+            },
+            {
+              "phrase": "instead of graph",
+              "linkingGuide": "in-STED-uv GRAF",
+              "ipa": "/ɪnˈsted əv ɡrɑːf/",
+              "tip": "Link \"instead\" + \"of\" smoothly while emphasizing STED and GRAF."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At reception when clarifying an invoice count without sounding impatient:",
+            "phrases": [
+              "Just to make sure we are looking at the same page, this is Invoice #412 dated Tuesday.",
+              "To clarify, three packs of graph pads arrived in good shape, and two marker sets are missing.",
+              "No rush at all — anytime before two o’clock is completely convenient for our reception desk."
+            ],
+            "urduTip": "ڈیلیوری کی غلطی پر انوائس نمبر اور تعداد سکون سے دہرانے سے سپلائر فوری تعاون کرتا ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u22-l7",
+        "unitId": "u22",
+        "orderIndex": 7,
+        "title": "Unit 11 Everyday Transactions & Transport Oracy Checkpoint",
+        "lessonType": "checkpoint",
+        "totalMin": 17,
+        "speakingMin": 11,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Deliver a poised 2-minute practical life-skills walkthrough uniting bookshop price/warranty comparisons, polite receipt exchanges, Metro Bus transfers, repair estimates, and calm club deliveries.",
+          "whyMatters": "Communicating clearly in shops, repair counters, and city transit stations builds everyday confidence across every Pakistani city.",
+          "urduIntro": "یہ یونٹ 11 کا چیک پوائنٹ ہے۔ اس میں آپ خریداری، رسید کے ساتھ تبدیلی، میٹرو بس کے سفر، مرمت کے تخمینے اور کلب آرڈر کی تصدیق کی تمام عملی مہارتوں کو دو منٹ کے واضح خطاب میں یکجا کریں گے۔",
+          "scenario": {
+            "setting": "Student Life-Skills & Commuter Fair, Lahore",
+            "role": "Student guide presenting a 2-minute practical checklist for smart shopping, repairs, and public transport across Pakistani cities",
+            "goal": "Demonstrate accurate prices, warranties, receipt exchanges, transit departures/transfers, and polite service calls using Unit 11 vocabulary."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic Unit 11 slips in this student checklist draft, then reveal the polished checkpoint version:",
+            "slipSentence": "Always ask receipt back from cashier, and change this broken speaker fast if price finish!",
+            "correctedSentence": "Always ask for a printed receipt and check the warranty terms, and politely ask to exchange a defective speaker if needed.",
+            "why": "Say \"ask for a printed receipt\" (never \"ask receipt back\") and use polite \"exchange a defective item\" rather than blunt \"change broken\"."
+          },
+          "conceptTitle": "Unit 11 Checkpoint: Smart Inquiries, Polite Exchanges & Smooth Transit",
+          "conceptLead": "Before delivering your 2-minute Student Life-Skills Fair walkthrough, lock in three final precision habits alongside your Unit 11 toolkit:",
+          "urduConcept": "چیک پوائنٹ سے پہلے تین عملی اصول یاد رکھیں: 1) قیمت، وارنٹی اور تحریری تخمینہ (estimate) پہلے چیک کریں، 2) رسید کے ساتھ شائستگی سے تبدیلی (exchange) مانگیں، 3) سفر میں پلیٹ فارم، روانگی اور ٹرانسفر واضح پوچھیں۔",
+          "keyRules": [
+            {
+              "title": "Compare Value, Warranty & Written Estimates First",
+              "rule": "Ask \"How much does this cost?\", confirm \"out of stock\" alternatives, check one-year warranties, and request written repair estimates.",
+              "example": "Comparing an affordable option and checking its warranty terms takes one minute and prevents surprises."
+            },
+            {
+              "title": "Resolve Defects & Delivery Mix-Ups Calmly With Receipts",
+              "rule": "Use \"on behalf of\", \"There seems to be a mix-up\", \"has been defective since...\", and \"exchange\" (never \"return back\").",
+              "example": "Bring your printed receipt and ask politely to exchange any defective item or arrange a replacement delivery."
+            },
+            {
+              "title": "Navigate Transit With Crisp Platform & Timing Questions",
+              "rule": "Confirm the single fare, correct platform, next departure, transfers, and whether a shuttle is running behind.",
+              "example": "Checking the fare, platform, and transfer point keeps every Metro Bus trip stress-free."
+            }
+          ],
+          "badExample": "\"Ask receipt back, shout if wrong-wrong box arrives, and ask which bus go Saddar.\"",
+          "goodExample": "\"Always ask for a printed receipt and warranty terms, call calmly on behalf of your club if a delivery mix-up occurs, and check the exact fare, platform, and departure time at the station.\"",
+          "examples": [
+            {
+              "sentence": "First, compare affordable options politely, check if an item is out of stock, and confirm its warranty terms before paying.",
+              "tip": "Clean recap of smart shopping habits."
+            },
+            {
+              "sentence": "Second, keep every printed receipt so you can politely exchange a defective item or verify a written repair cost estimate.",
+              "tip": "Combines receipt, exchange, defective, and estimate naturally."
+            },
+            {
+              "sentence": "Finally, whether confirming a club order on behalf of your team or checking a Metro Bus departure and transfer, clear questions make every errand convenient.",
+              "tip": "Polished Unit 11 capstone closing."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Ask receipt back from the cashier.",
+              "naturalEnglish": "Always ask for a printed receipt and check the warranty terms.",
+              "urduHint": "دکاندار سے رسید مانگنے کے لیے \"ask receipt back\" کے بجائے \"ask for a printed receipt\" کہیں۔",
+              "explanation": "Use \"ask for a receipt\" (not \"ask receipt back\") because the cashier issues it to you."
+            },
+            {
+              "commonSlip": "Change this broken speaker for me right now.",
+              "naturalEnglish": "Could I exchange this defective speaker with my receipt, please?",
+              "urduHint": "دکان پر ناقص چیز بدلوانے کے لیے \"change\" کے بجائے \"exchange\" اور \"defective\" استعمال کریں۔",
+              "explanation": "\"Exchange\" + \"defective\" + polite modal is accurate retail English."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Host",
+              "line": "Welcome to our Lahore Student Life-Skills Fair! Tariq, what are your top three English habits for handling shops, repairs, and transport smoothly?",
+              "highlight": "handling shops, repairs, and transport smoothly",
+              "urduGloss": "ہمارے لاہور اسٹوڈنٹ لائف اسکلز میلے میں خوش آمدید! طارق، دکانوں، مرمت اور ٹرانسپورٹ کے معاملات خوش اسلوبی سے نمٹانے کے لیے آپ کی تین اہم انگریزی عادات کیا ہیں؟"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "First, when buying supplies, ask how much an item costs, compare an affordable option if one is out of stock, and always check the warranty and receipt.",
+              "highlight": "always check the warranty and receipt",
+              "urduGloss": "پہلا، سامان خریدتے وقت قیمت پوچھیں، کوئی چیز ختم ہو تو مناسب متبادل دیکھیں، اور ہمیشہ وارنٹی اور رسید چیک کریں۔"
+            },
+            {
+              "speaker": "Host",
+              "line": "Great advice! What if an item turns out to be defective, or a laptop needs repair?",
+              "highlight": "turns out to be defective",
+              "urduGloss": "شاندار مشورہ! اگر کوئی چیز خراب نکلے، یا لیپ ٹاپ کو مرمت کی ضرورت ہو تو کیا کریں؟"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "Bring your printed receipt and ask politely to exchange the defective item — and at a repair counter, always request a written cost estimate before work starts.",
+              "highlight": "request a written cost estimate",
+              "urduGloss": "اپنی پرنٹ شدہ رسید لائیں اور شائستگی سے ناقص چیز تبدیل کرنے کی درخواست کریں — اور مرمت کے کاؤنٹر پر کام شروع ہونے سے پہلے ہمیشہ تحریری تخمینہ مانگیں۔"
+            },
+            {
+              "speaker": "Host",
+              "line": "And how do you stay organized during Metro Bus trips or school club orders?",
+              "highlight": "Metro Bus trips or school club orders",
+              "urduGloss": "اور میٹرو بس کے سفر یا اسکول کلب آرڈرز کے دوران آپ منظم کیسے رہتے ہیں؟"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "At stations I confirm the single fare, platform, departure time, and transfer; for clubs I call on behalf of our team to make sure every spelling and delivery time is convenient and accurate!",
+              "highlight": "confirm the single fare, platform, departure time, and transfer",
+              "urduGloss": "اسٹیشن پر میں کرایہ، پلیٹ فارم، روانگی کا وقت اور ٹرانسفر چیک کرتا ہوں؛ کلب کے لیے ٹیم کی جانب سے فون کر کے تسلی کرتا ہوں کہ ہر ہجے اور ڈیلیوری کا وقت مناسب اور درست ہو!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "receipt",
+              "stressGuide": "ri-SEET",
+              "ipa": "/rɪˈsiːt/",
+              "tip": "Checkpoint review: silent \"p\" with crisp stress on SEET."
+            },
+            {
+              "word": "warranty",
+              "stressGuide": "WOR-un-tee",
+              "ipa": "/ˈwɒr.ən.ti/",
+              "tip": "Checkpoint review: firm first-syllable stress on WOR."
+            },
+            {
+              "word": "departure",
+              "stressGuide": "di-PAR-cher",
+              "ipa": "/dɪˈpɑː.tʃər/",
+              "tip": "Checkpoint review: clear middle stress on PAR."
+            }
+          ],
+          "shadowLines": [
+            "Always ask for a printed receipt, confirm warranty terms, and request a written cost estimate before repairs start.",
+            "Whether checking a Metro Bus departure and transfer or calling on behalf of your club, clear polite questions save time."
+          ],
+          "speakPrompt": "Deliver a 2-minute Life-Skills & Commuter Fair talk in Lahore covering smart bookshop comparisons, polite exchanges with a receipt, repair cost estimates, Metro Bus navigation, and calm club order confirmations.",
+          "speakStarter": "\"Welcome everyone! First, before buying study gear, ask how much it costs and check the ______ and ______. Second, when riding the Metro Bus, confirm the ______, ______, and ______...\"",
+          "speakingFrame": [
+            "1. Smart shopping & repairs: \"First, compare affordable options, check warranty terms, and ask for a written cost estimate before repairs.\"",
+            "2. Receipts & club orders: \"Second, keep your printed receipt to exchange defective items calmly or confirm orders on behalf of your club.\"",
+            "3. Confident transit: \"Finally, verify your fare, platform, next departure, and transfer point so every journey runs smoothly.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Always ask ______ a printed receipt at the counter in case you need a warranty exchange later.",
+              "opts": [
+                "for",
+                "back",
+                "from"
+              ],
+              "ans": "for",
+              "category": "error_spot",
+              "explanation": "Say \"ask for a printed receipt\", never \"ask receipt back\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. When the left speaker turned out to be defective, I politely asked to ______ it with my receipt.",
+              "opts": [
+                "return back",
+                "exchange",
+                "change back"
+              ],
+              "ans": "exchange",
+              "category": "collocation",
+              "explanation": "\"Exchange a defective item with a receipt\" is exact retail English."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which platform ______ the northbound Metro Bus, and is the next departure on schedule?",
+              "opts": [
+                "serve",
+                "serving",
+                "serves"
+              ],
+              "ans": "serves",
+              "category": "structure",
+              "explanation": "Singular \"which platform\" takes singular verb \"serves\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last week our coordinator ______ the print shop on behalf of our club and prevented a banner typo.",
+              "opts": [
+                "called",
+                "calls",
+                "calling"
+              ],
+              "ans": "called",
+              "category": "tense",
+              "explanation": "\"Last week\" requires simple past \"called\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which closing advice best summarizes Unit 11’s practical transaction and commuter habits?",
+              "opts": [
+                "Shout at shops when wrong-wrong items arrive and skip receipts.",
+                "Compare affordable options, confirm warranties and written estimates, keep printed receipts, and verify transit platforms politely.",
+                "Tell cashiers to return back money immediately without showing proof."
+              ],
+              "ans": "Compare affordable options, confirm warranties and written estimates, keep printed receipts, and verify transit platforms politely.",
+              "category": "register",
+              "explanation": "Practical, polite, accurate, and covers all key Unit 11 competencies."
+            }
+          ],
+          "writingPrompt": "Write a 75–95 word practical guide for students in Lahore covering smart shopping comparisons, polite receipt exchanges, repair cost estimates, Metro Bus transfers, and confirming club orders.",
+          "writingPlaceholder": "Example: Practical English helps students handle everyday errands across Pakistani cities with calm confidence...",
+          "writingSample": "Practical English helps students handle everyday errands across Pakistani cities with calm confidence. At bookshops, ask how much items cost, compare affordable alternatives if an edition is out of stock, and check warranty terms. Always keep your printed receipt so you can politely exchange a defective item or request a written repair estimate. When taking the Metro Bus, confirm the single fare, platform, next departure, and transfer point. Finally, calling calmly on behalf of your club helps make sure every order arrives on time.",
+          "rubricKeywords": [
+            "affordable",
+            "warranty",
+            "receipt",
+            "defective",
+            "estimate",
+            "departure"
+          ],
+          "writingChecklist": [
+            "Cover shopping, exchanges/estimates, transit, and club orders concisely.",
+            "Include at least five Unit 11 vocabulary items accurately.",
+            "Stay within 75–95 polished words."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u14",
+            "prompt": "Bridge from Unit 10: combine your clear step-by-step tech troubleshooting vocabulary with Unit 11’s repair estimate and warranty checks.",
+            "answerHint": "Try \"After troubleshooting the laptop battery step by step, I brought it to the counter, asked for a written cost estimate, and confirmed the replacement warranty.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "ask for a receipt",
+              "linkingGuide": "ask fer-uh ri-SEET",
+              "ipa": "/ɑːsk fɔːr ə rɪˈsiːt/",
+              "tip": "Keep \"for a\" smooth (\"fer-uh\") and remember the silent \"p\" in ri-SEET."
+            },
+            {
+              "phrase": "make sure every",
+              "linkingGuide": "mayk SHOR EV-ree",
+              "ipa": "/meɪk ʃɔːr ˈev.ri/",
+              "tip": "Blend \"sure\" smoothly into EV-ree with steady Developing-stage cadence."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 11 Life-Skills Fair Checkpoint if you want to tighten a consumer or transit detail:",
+            "phrases": [
+              "Let me phrase that cleanly: always ask for a printed receipt and confirm the warranty before paying.",
+              "To clarify on transit delays, we say the next departure is running behind by five minutes.",
+              "And whenever a club delivery gets mixed up, starting with the invoice number keeps the whole call calm and quick."
+            ],
+            "urduTip": "عملی گفتگو کے دوران انوائس، رسید یا پلیٹ فارم کا درست لفظ دہرا کر واضح کرنا پختہ اعتماد کی علامت ہے۔"
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "u15",
-    "orderIndex": 10,
+    "orderIndex": 12,
     "stage": "Developing",
     "title": "Giving Advice, Solving Problems & Making Plans",
     "focusSkills": "Speaking, Problem-Solving & Modals",
@@ -16411,7 +20077,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Why don't we talk it through together and set two clear priorities before Thursday's quiz?",
-              "tip": "Warm collaborative suggestion using Unit 10 vocabulary."
+              "tip": "Warm collaborative suggestion using Unit 12 vocabulary."
             }
           ],
           "l1Traps": [
@@ -16570,9 +20236,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Keep your tone encouraging and give at least two realistic steps."
           ],
           "spiralReview": {
-            "fromUnitId": "u14",
-            "prompt": "Bridge from Unit 9: recall how we troubleshoot a circuit calmly step by step before offering practical study advice with modals (\"should\", \"could try\").",
-            "answerHint": "Try \"Just as we troubleshoot a circuit one component at a time, you should pick one priority chapter each evening and try summarizing it aloud.\""
+            "fromUnitId": "u22",
+            "prompt": "Bridge from Unit 11: carry the calm problem-solving tone you used when comparing repair estimates and resolving delivery mix-ups into giving practical peer advice with modals (\"should\", \"could try\").",
+            "answerHint": "Try \"Just as we resolve a delivery mix-up calmly step by step, you should pick one priority chapter each evening and try summarizing it aloud.\""
           },
           "connectedSpeech": [
             {
@@ -16896,7 +20562,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "If we coordinate our stage setup together, we will work out a solution that respects both priorities.",
-              "tip": "Blends first conditional with Unit 10 collocations."
+              "tip": "Blends first conditional with Unit 12 collocations."
             }
           ],
           "l1Traps": [
@@ -17292,7 +20958,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Check \"discuss [topic]\" with zero \"about\" and single necessity verbs (\"needs to\", no \"must have to\").",
             "Organize cleanly into First -> Second -> Third -> Backup Plan.",
-            "Use at least four Unit 10 vocabulary words naturally."
+            "Use at least four Unit 12 vocabulary words naturally."
           ],
           "connectedSpeech": [
             {
@@ -17809,7 +21475,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u15-l7",
         "unitId": "u15",
         "orderIndex": 7,
-        "title": "Unit 10 Developing Stage Problem-Solving & Oracy Checkpoint",
+        "title": "Unit 12 Developing Stage Problem-Solving & Oracy Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 11,
@@ -17830,7 +21496,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Say \"solve this problem\" (or \"work out a solution\", never \"solve out\"), and put present simple after \"if\" with \"will\" in the result (\"If we divide..., it will be...\")."
           },
           "conceptTitle": "Developing Capstone: Clean Conditionals & \"Solve\" vs. \"Work Out\"",
-          "conceptLead": "Before pitching your Developing Stage capstone plan, lock in two final polish points alongside your complete Unit 10 problem-solving toolkit:",
+          "conceptLead": "Before pitching your Developing Stage capstone plan, lock in two final polish points alongside your complete Unit 12 problem-solving toolkit:",
           "urduConcept": "ڈیولپنگ چیک پوائنٹ پیش کرنے سے پہلے دو آخری اصول یاد رکھیں: \"If\" کے ساتھ سادہ حال اور نتیجے میں \"will\" رکھیں، اور \"solve out\" کے بجائے \"solve this problem\" یا \"work out a solution\" استعمال کریں۔",
           "keyRules": [
             {
@@ -17862,7 +21528,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Unless we confirm our backup generator early, an unexpected outage will interrupt the closing talk.",
-              "tip": "Strong capstone backup warning using Unit 10 vocabulary."
+              "tip": "Strong capstone backup warning using Unit 12 vocabulary."
             }
           ],
           "l1Traps": [
@@ -18021,9 +21687,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Present a clear priority, realistic task split, and feasible backup plan."
           ],
           "spiralReview": {
-            "fromUnitId": "u14",
-            "prompt": "Bridge from Unit 9: recall how we troubleshoot a circuit one component at a time before presenting a calm compromise and rainy-day backup plan for a school event.",
-            "answerHint": "Try \"Just as we troubleshoot a lab circuit step by step, our committee talked through the clash, reached a compromise, and prepared a feasible backup plan.\""
+            "fromUnitId": "u22",
+            "prompt": "Bridge from Unit 11: unite your practical consumer and commuter planning habits with a calm compromise and rainy-day backup plan for a school event.",
+            "answerHint": "Try \"Just as we double-check receipts, estimates, and Metro Bus transfers in advance, our committee talked through the clash, reached a compromise, and prepared a feasible backup plan.\""
           },
           "connectedSpeech": [
             {
@@ -18054,7 +21720,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u4",
-    "orderIndex": 11,
+    "orderIndex": 13,
     "stage": "Intermediate",
     "title": "Telling Stories About Heritage & Places",
     "focusSkills": "Speaking, Storytelling & Descriptive Writing",
@@ -18377,7 +22043,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u15",
-            "prompt": "Bridge from Developing Unit 10: recall how your team organized a practical school trip backup plan before introducing a historic Pakistani landmark with clear multi-syllable stress.",
+            "prompt": "Bridge from Developing Unit 12: recall how your team organized a practical school trip backup plan before introducing a historic Pakistani landmark with clear multi-syllable stress.",
             "answerHint": "Try \"Once our committee finalized a feasible field-trip schedule, we visited Lahore Fort — a truly magnificent symbol of Mughal architectural heritage.\""
           },
           "connectedSpeech": [
@@ -19621,7 +23287,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u4-l7",
         "unitId": "u4",
         "orderIndex": 7,
-        "title": "Unit 11 Heritage Storytelling & Descriptive Oracy Checkpoint",
+        "title": "Unit 13 Heritage Storytelling & Descriptive Oracy Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 11,
@@ -19834,7 +23500,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u15",
-            "prompt": "Bridge from Developing Unit 10: mention one practical backup step your heritage club planned before delivering your 2-minute mini-documentary narration on Lahore Fort or Mohenjo-daro.",
+            "prompt": "Bridge from Developing Unit 12: mention one practical backup step your heritage club planned before delivering your 2-minute mini-documentary narration on Lahore Fort or Mohenjo-daro.",
             "answerHint": "Try \"If rain interrupts our outdoor sketch walk, our backup plan moves the tour inside the museum gallery, where one of Pakistan’s oldest landmarks is preserved.\""
           },
           "connectedSpeech": [
@@ -19852,7 +23518,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 11 Mini-Documentary Checkpoint if you spot a plural or time-phrase slip:",
+            "situation": "During your 2-minute Unit 13 Mini-Documentary Checkpoint if you spot a plural or time-phrase slip:",
             "phrases": [
               "Sorry — Lahore Fort is one of the oldest forts in South Asia, keeping \"forts\" plural after \"one of the\".",
               "Let me state that date formally: Alamgiri Gate was completed over three hundred years ago, not \"years back\".",
@@ -19866,7 +23532,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u5",
-    "orderIndex": 12,
+    "orderIndex": 14,
     "stage": "Intermediate",
     "title": "Real-World Problems & Formal Writing",
     "focusSkills": "Speaking, Reading & Formal Writing",
@@ -20183,12 +23849,12 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingChecklist": [
             "State the problem with a specific fact (e.g., water loss amount).",
-            "Include at least one Unit 5 vocabulary word (sustainable, conservation, proposal) and use a polite modal (could, should, would).",
+            "Include at least one Unit 14 vocabulary word (sustainable, conservation, proposal) and use a polite modal (could, should, would).",
             "End with a clear benefit and a courteous closing."
           ],
           "spiralReview": {
             "fromUnitId": "u4",
-            "prompt": "Bridge from Unit 11: recall how heritage conservation teams protect historic monuments before proposing a practical water-conservation plan for your school campus.",
+            "prompt": "Bridge from Unit 13: recall how heritage conservation teams protect historic monuments before proposing a practical water-conservation plan for your school campus.",
             "answerHint": "Try \"Just as conservation teams preserve historic courtyards carefully, our student council could install low-cost tap aerators to save campus water.\""
           },
           "connectedSpeech": [
@@ -20908,7 +24574,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingChecklist": [
             "Include a clear subject line and greeting.",
-            "State the problem, solution and specific benefit using at least two Unit 5 vocabulary words.",
+            "State the problem, solution and specific benefit using at least two Unit 14 vocabulary words.",
             "End with a polite request for a meeting and a proper closing."
           ],
           "connectedSpeech": [
@@ -21426,7 +25092,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u5-l7",
         "unitId": "u5",
         "orderIndex": 7,
-        "title": "Unit 12 Formal Proposals & Problem-Solving Checkpoint",
+        "title": "Unit 14 Formal Proposals & Problem-Solving Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 11,
@@ -21639,7 +25305,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u4",
-            "prompt": "Bridge from Unit 11: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your Peshawar school assembly.",
+            "prompt": "Bridge from Unit 13: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your Peshawar school assembly.",
             "answerHint": "Try \"Just as historic courtyards remain preserved through regular maintenance, our committee puts forward a feasible proposal to cut down on campus water waste.\""
           },
           "connectedSpeech": [
@@ -21657,7 +25323,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 12 Sustainability Council Pitch if you catch a closing-grammar slip:",
+            "situation": "During your 2-minute Unit 14 Sustainability Council Pitch if you catch a closing-grammar slip:",
             "phrases": [
               "Sorry — we look forward to hearing from the committee, using \"-ing\" after \"look forward to\".",
               "Let me phrase that politely: we would appreciate it if you could approve a four-week pilot.",
@@ -21671,7 +25337,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u6",
-    "orderIndex": 13,
+    "orderIndex": 15,
     "stage": "Intermediate",
     "title": "Youth Leadership & Structured Presentations",
     "focusSkills": "Speaking & Presentation Skills",
@@ -21993,7 +25659,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u5",
-            "prompt": "Bridge from Unit 12: recall how you framed a feasible campus sustainability proposal before turning a student reading initiative into a structured 3-minute assembly talk.",
+            "prompt": "Bridge from Unit 14: recall how you framed a feasible campus sustainability proposal before turning a student reading initiative into a structured 3-minute assembly talk.",
             "answerHint": "Try \"Good morning — my name is Hamza, and today I would like to talk about our feasible fifteen-minute reading initiative.\""
           },
           "connectedSpeech": [
@@ -22474,7 +26140,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Start with a clear hook that mentions a student need.",
             "Include two distinct benefits using \"First\" and \"Second\" signposts.",
-            "End with a concise call-to-action and use at least one Unit 6 vocabulary word."
+            "End with a concise call-to-action and use at least one Unit 15 vocabulary word."
           ],
           "connectedSpeech": [
             {
@@ -23231,7 +26897,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u6-l7",
         "unitId": "u6",
         "orderIndex": 7,
-        "title": "Unit 13 Youth Leadership & Presentation Checkpoint",
+        "title": "Unit 15 Youth Leadership & Presentation Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 11,
@@ -23444,7 +27110,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u5",
-            "prompt": "Bridge from Unit 12: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation in Sialkot.",
+            "prompt": "Bridge from Unit 14: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation in Sialkot.",
             "answerHint": "Try \"Good morning everyone — today I am pitching a feasible student initiative backed by concise survey evidence so every student can join.\""
           },
           "connectedSpeech": [
@@ -23462,7 +27128,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 3-minute Unit 13 Youth Voices Checkpoint if you catch a singular/preposition slip:",
+            "situation": "During your 3-minute Unit 15 Youth Voices Checkpoint if you catch a singular/preposition slip:",
             "phrases": [
               "Sorry — every student can join our Saturday workshop, keeping \"student\" singular after \"every\".",
               "To sum up my talk clearly before Q&A, clear signposts and real campus data make youth ideas persuasive.",
@@ -23476,7 +27142,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u16",
-    "orderIndex": 14,
+    "orderIndex": 16,
     "stage": "Intermediate",
     "title": "Interview Skills, Career Goals & Self-Introduction",
     "focusSkills": "Speaking, Professional Introductions & Reflection",
@@ -23635,7 +27301,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "I have a strong interest in renewable energy, which is my main motivation for applying to this fellowship.",
-              "tip": "Clean \"I have a strong interest\" + Unit 14 vocabulary."
+              "tip": "Clean \"I have a strong interest\" + Unit 16 vocabulary."
             },
             {
               "sentence": "Sharing one concrete school project helps your 60-second introduction stand out to interviewers.",
@@ -23799,7 +27465,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u6",
-            "prompt": "Bridge from Unit 13: apply the crisp opening hook and concise signposting of a 3-minute talk to introduce yourself naturally in 60 seconds at an interview.",
+            "prompt": "Bridge from Unit 15: apply the crisp opening hook and concise signposting of a 3-minute talk to introduce yourself naturally in 60 seconds at an interview.",
             "answerHint": "Try \"Good afternoon — my name is Usman, and I am from Karachi. I have a strong interest in robotics, and my aspiration is to build clean-energy tools.\""
           },
           "connectedSpeech": [
@@ -23884,7 +27550,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Every qualification on the council notice reflects skills I have built by taking responsibility early.",
-              "tip": "Weaves Unit 14 vocabulary naturally into an interview answer."
+              "tip": "Weaves Unit 16 vocabulary naturally into an interview answer."
             }
           ],
           "l1Traps": [
@@ -24364,7 +28030,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Connecting a real school accomplishment directly to the internship's mission helps your statement stand out.",
-              "tip": "Uses Unit 14 vocabulary cleanly."
+              "tip": "Uses Unit 16 vocabulary cleanly."
             }
           ],
           "l1Traps": [
@@ -25037,7 +28703,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u16-l7",
         "unitId": "u16",
         "orderIndex": 7,
-        "title": "Unit 14 Interview & Career Readiness Checkpoint",
+        "title": "Unit 16 Interview & Career Readiness Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 11,
@@ -25058,7 +28724,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Pair a length of time (\"two terms\") with present perfect + \"for\" (\"have worked for two terms\"), and close warmly with \"Thank you for the opportunity\" instead of \"golden chance\"."
           },
           "conceptTitle": "Checkpoint Poise: \"Have Worked For\" & Natural Closing Thanks",
-          "conceptLead": "Before stepping into your Multan mock interview, lock in two final polish habits alongside your Unit 14 toolkit:",
+          "conceptLead": "Before stepping into your Multan mock interview, lock in two final polish habits alongside your Unit 16 toolkit:",
           "urduConcept": "ماک انٹرویو سے پہلے دو آخری نکات پکے کر لیں: ماضی سے جاری مدت (two terms, three years) کے لیے \"have worked for\" استعمال کریں، اور اختتام پر \"golden chance\" کے بجائے شائستہ \"Thank you for the opportunity\" کہیں۔",
           "keyRules": [
             {
@@ -25250,7 +28916,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u6",
-            "prompt": "Bridge from Unit 13: bring the calm Q&A poise and concise storytelling of youth presentations into your 2-minute Multan Mock Interview Day checkpoint.",
+            "prompt": "Bridge from Unit 15: bring the calm Q&A poise and concise storytelling of youth presentations into your 2-minute Multan Mock Interview Day checkpoint.",
             "answerHint": "Try \"Thank you for the opportunity to speak with you today; I have worked in our robotics lab for two terms and stayed resilient when solving circuit setbacks.\""
           },
           "connectedSpeech": [
@@ -25268,7 +28934,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 14 Mock Interview Checkpoint if you catch a \"since/for\" or phrasing slip:",
+            "situation": "During your 2-minute Unit 16 Mock Interview Checkpoint if you catch a \"since/for\" or phrasing slip:",
             "phrases": [
               "Sorry — I have worked in our Multan lab for two terms, using \"for\" with a length of time.",
               "Let me phrase that naturally: thank you for the opportunity to speak with you today.",
@@ -25281,8 +28947,1850 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     ]
   },
   {
+    "id": "u23",
+    "orderIndex": 17,
+    "stage": "Intermediate",
+    "title": "Interpersonal Empathy, Apologies & Conflict Resolution",
+    "focusSkills": "Diplomatic Oracy & Conflict Repair",
+    "summary": "Deliver sincere accountable apologies, replace blaming language with calm \"I\" statements, set respectful boundaries, and mediate team friction constructively.",
+    "whyItMatters": "Real fluency shines brightest in tense moments — diplomatic English preserves trust, resolves miscommunication calmly, and prepares you for team leadership.",
+    "speakingTargetMin": 62,
+    "objectives": [
+      "Deliver a three-part accountable apology (acknowledge impact -> own responsibility -> offer concrete amends) without defensive excuses.",
+      "Reframe blaming accusations into calm \"I\" statements and respectful boundary-setting phrases.",
+      "Mediate a team disagreement and negotiate fair ground rules during a poised 2-minute diplomatic reflection."
+    ],
+    "vocab": [
+      {
+        "word": "miscommunication",
+        "ipa": "/ˌmɪs.kəˌmjuː.nɪˈkeɪ.ʃən/",
+        "urdu": "غلط فہمی / ابلاغ کی کمی",
+        "ex": "Our deadline clash began with a simple miscommunication about who would edit the slides."
+      },
+      {
+        "word": "accountable",
+        "ipa": "/əˈkaʊn.tə.bəl/",
+        "urdu": "ذمہ دار / جواب دہ",
+        "ex": "Staying accountable for a missed step earns far more respect than making excuses."
+      },
+      {
+        "word": "acknowledge",
+        "ipa": "/əkˈnɒl.ɪdʒ/",
+        "urdu": "تسلیم کرنا / اعتراف کرنا",
+        "ex": "First acknowledge how the delay affected your partner before proposing a fix."
+      },
+      {
+        "word": "defensive",
+        "ipa": "/dɪˈfen.sɪv/",
+        "urdu": "دفاعی رویہ اختیار کرنے والا",
+        "ex": "Becoming defensive shuts down listening when a teammate raises a valid concern."
+      },
+      {
+        "word": "de-escalate",
+        "ipa": "/ˌdiːˈes.kə.leɪt/",
+        "urdu": "کشیدگی کم کرنا",
+        "ex": "Lowering your voice and summarizing both sides helps de-escalate a tense argument."
+      },
+      {
+        "word": "intention",
+        "ipa": "/ɪnˈten.ʃən/",
+        "urdu": "نیت / ارادہ",
+        "ex": "Even when our intention is positive, we should check how our words actually landed."
+      },
+      {
+        "word": "boundary",
+        "ipa": "/ˈbaʊn.dər.i/",
+        "urdu": "حد / دائرہ کار",
+        "ex": "Setting a polite boundary protects your study focus without sounding unhelpful."
+      },
+      {
+        "word": "frustration",
+        "ipa": "/frʌsˈtreɪ.ʃən/",
+        "urdu": "جھنجھلاہٹ / مایوسی",
+        "ex": "Naming your frustration calmly is much more productive than snapping at classmates."
+      },
+      {
+        "word": "reconcile",
+        "ipa": "/ˈrek.ən.saɪl/",
+        "urdu": "صلح کرنا / ہم آہنگ کرنا",
+        "ex": "A brief honest conversation helped both debate partners reconcile before Friday’s round."
+      },
+      {
+        "word": "overlook",
+        "ipa": "/ˌəʊ.vəˈlʊk/",
+        "urdu": "نظر انداز ہو جانا / چوک جانا",
+        "ex": "I accidentally overlooked your revised spreadsheet when compiling our final notes."
+      },
+      {
+        "word": "clear the air",
+        "ipa": "/klɪər ði eər/",
+        "urdu": "غلط فہمی دور کرنا",
+        "ex": "Let us meet for five minutes after class to clear the air and move forward."
+      },
+      {
+        "word": "own up to",
+        "ipa": "/əʊn ʌp tuː/",
+        "urdu": "اپنی غلطی تسلیم کرنا",
+        "ex": "Strong teammates own up to their mistakes quickly instead of shifting blame."
+      },
+      {
+        "word": "put yourself in someone's shoes",
+        "ipa": "/pʊt jɔːˈself ɪn ˈsʌm.wʌnz ʃuːz/",
+        "urdu": "دوسرے کی جگہ خود کو رکھ کر سوچنا",
+        "ex": "Try to put yourself in someone's shoes before reacting to a hurried message."
+      },
+      {
+        "word": "make amends",
+        "ipa": "/meɪk əˈmendz/",
+        "urdu": "تلافی کرنا",
+        "ex": "Tariq offered to format the entire handout tonight to make amends for missing rehearsal."
+      },
+      {
+        "word": "meet halfway",
+        "ipa": "/miːt ˌhɑːfˈweɪ/",
+        "urdu": "درمیانی راستہ نکالنا",
+        "ex": "Both committees agreed to meet halfway so every club gets fair stage time."
+      }
+    ],
+    "requiresCheckpoint": false,
+    "lessons": [
+      {
+        "id": "u23-l1",
+        "unitId": "u23",
+        "orderIndex": 1,
+        "title": "Delivering a Sincere Apology Without Defensive Excuses",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice delivering a clear three-part accountable apology aloud without slipping into defensive excuses or conditional \"sorry if you felt\" deflections.",
+          "whyMatters": "A genuine, accountable apology repairs team trust in seconds, whereas defensive excuses deepen resentment and stall collaboration.",
+          "urduIntro": "اس سبق میں آپ دفاعی بہانوں کے بجائے خلوص اور ذمہ داری کے ساتھ تین حصوں پر مشتمل معذرت (اثر تسلیم کرنا، غلطی ماننا، اور عملی تلافی کرنا) بیان کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "School Magazine Room, Lahore",
+            "role": "Layout editor who overlooked a classmate’s revised article draft before sending the school magazine proof",
+            "goal": "Acknowledge the impact on your teammate, own up to overlooking the email without becoming defensive, and offer concrete amends tonight."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the defensive non-apology and wordy phrasing, then reveal the sincere accountable apology:",
+            "slipSentence": "I am saying sorry if you felt bad, actually I was very busy and your email was confusing.",
+            "correctedSentence": "I owe you a sincere apology — I overlooked your revised draft before sending the proof, and I will update the layout tonight to make amends.",
+            "why": "\"Sorry if you felt bad\" + \"actually I was busy\" shifts blame onto the listener; accountable English owns the action directly and states a concrete repair."
+          },
+          "conceptTitle": "Acknowledge Impact -> Own Responsibility -> Make Amends",
+          "conceptLead": "Replace defensive apologies with three calm, accountable beats that rebuild trust immediately:",
+          "urduConcept": "پختہ اور مخلص معذرت تین مراحل پر مشتمل ہوتی ہے: 1) دوسرے پر پڑنے والا اثر تسلیم کریں (acknowledge)، 2) بلا بہانہ اپنی غلطی مانیں (own up to)، 3) عملی تلافی (make amends) پیش کریں۔",
+          "keyRules": [
+            {
+              "title": "Own the Action Directly (Drop \"Sorry If...\")",
+              "rule": "Say \"I apologize for overlooking your edits\" or \"I owe you an apology for missing the deadline\" instead of conditional \"Sorry if you got upset\".",
+              "example": "I apologize for overlooking your revised Lahore science column before sending the proof."
+            },
+            {
+              "title": "Acknowledge the Real Impact Without Excuses",
+              "rule": "Avoid defensive \"but I was busy\" or \"actually you should have...\"; show that you understand the extra stress you caused.",
+              "example": "I acknowledge that seeing an older draft in print must have been genuinely frustrating after all your editing."
+            },
+            {
+              "title": "Offer Concrete Amends & Prevention",
+              "rule": "Pair every apology with one practical action (\"make amends\") and a small system to stay accountable next time.",
+              "example": "To make amends, I will update the proof before five o’clock and double-check our shared folder checklist every issue."
+            }
+          ],
+          "badExample": "\"Sorry if you felt bad, actually I was busy and didn’t see your mail anyway.\"",
+          "goodExample": "\"I apologize for overlooking your revised draft — I acknowledge how frustrating that was after your hard work, and I will update the layout tonight to make amends.\"",
+          "examples": [
+            {
+              "sentence": "I own up to overlooking your message yesterday, and I want to stay fully accountable for fixing the proof.",
+              "tip": "Direct ownership pairing \"own up to\" and \"accountable\"."
+            },
+            {
+              "sentence": "Instead of getting defensive, I acknowledge that my delay created unnecessary stress for our magazine team.",
+              "tip": "Models mature emotional poise with \"defensive\" and \"acknowledge\"."
+            },
+            {
+              "sentence": "To make amends cleanly, I will upload the corrected pages by seven o’clock and notify the printer right away.",
+              "tip": "Concrete repair action using \"make amends\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Sorry if you felt bad, actually I was busy with exams.",
+              "naturalEnglish": "I apologize for missing the proof deadline — I overlooked the reminder and will fix it tonight.",
+              "urduHint": "\"Sorry if you felt bad\" معذرت نہیں بلکہ الزام منتقل کرنا لگتا ہے؛ واضح اور ذمہ دارانہ انداز میں \"I apologize for...\" اور عملی تلافی بتائیں۔",
+              "explanation": "Conditional \"if you felt\" plus excuses sounds defensive; take clean ownership of the specific mistake."
+            },
+            {
+              "commonSlip": "I am saying sorry for my mistake to you.",
+              "naturalEnglish": "I owe you a sincere apology for overlooking your edits.",
+              "urduHint": "\"saying sorry ... to you\" کے بجائے قدرتی اور پختہ انگریزی میں \"I owe you an apology for...\" یا \"I apologize for...\" استعمال کریں۔",
+              "explanation": "Use \"I apologize for + -ing\" or \"I owe you an apology for + -ing\" rather than \"saying sorry to you\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Zoya",
+              "line": "Farhan, do you have a minute here in the Lahore magazine room? I noticed my older science article draft went into the printer proof.",
+              "highlight": "older science article draft",
+              "urduGloss": "فرحان، کیا آپ کے پاس یہاں لاہور میگزین روم میں ایک منٹ ہے؟ میں نے دیکھا کہ پرنٹر پروف میں میرے سائنس مضمون کا پرانا مسودہ چلا گیا ہے۔"
+            },
+            {
+              "speaker": "Farhan",
+              "line": "Zoya, thank you for telling me right away. I owe you a sincere apology — I accidentally overlooked your revised file before exporting the proof.",
+              "highlight": "owe you a sincere apology",
+              "urduGloss": "زویا، فوراً بتانے کا شکریہ۔ میں آپ سے دلی معذرت خواہ ہوں — پروف ایکسپورٹ کرنے سے پہلے مجھ سے آپ کی ترمیم شدہ فائل نظر انداز ہو گئی۔"
+            },
+            {
+              "speaker": "Zoya",
+              "line": "I appreciate you not getting defensive about it — I spent two evenings polishing those interview quotes.",
+              "highlight": "not getting defensive",
+              "urduGloss": "میں قدر کرتی ہوں کہ آپ نے دفاعی رویہ نہیں اپنایا — میں نے ان انٹرویو اقتباسات کو سنوارنے میں دو شامیں لگائی تھیں۔"
+            },
+            {
+              "speaker": "Farhan",
+              "line": "I completely acknowledge how frustrating that must feel. Staying accountable matters to me, and I own up to skipping our final folder check.",
+              "highlight": "Staying accountable matters to me",
+              "urduGloss": "میں مکمل طور پر تسلیم کرتا ہوں کہ یہ کتنا مایوس کن لگا ہوگا۔ میرے نزدیک ذمہ داری نبھانا اہم ہے، اور میں فائنل فولڈر چیک چھوڑ دینے کی غلطی مانتا ہوں۔"
+            },
+            {
+              "speaker": "Zoya",
+              "line": "Can we still swap the pages before tomorrow’s print run?",
+              "highlight": "swap the pages before tomorrow’s print run",
+              "urduGloss": "کیا ہم کل کی پرنٹنگ سے پہلے صفحات ابھی تبدیل کر سکتے ہیں؟"
+            },
+            {
+              "speaker": "Farhan",
+              "line": "Yes — to make amends, I will place your revised article right now, send you the updated PDF by six, and alert the printer before closing.",
+              "highlight": "to make amends",
+              "urduGloss": "جی — تلافی کے طور پر میں ابھی آپ کا ترمیم شدہ مضمون شامل کروں گا، چھ بجے تک نیا پی ڈی ایف بھیج دوں گا، اور دکان بند ہونے سے پہلے پرنٹر کو اطلاع دے دوں گا۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "accountable",
+              "stressGuide": "uh-KOWN-tuh-bul",
+              "ipa": "/əˈkaʊn.tə.bəl/",
+              "tip": "Stress KOWN strongly in the second syllable and keep the ending light."
+            },
+            {
+              "word": "acknowledge",
+              "stressGuide": "uk-NOL-ij",
+              "ipa": "/əkˈnɒl.ɪdʒ/",
+              "tip": "Keep \"k\" silent before \"n\" — stress NOL clearly in the middle."
+            },
+            {
+              "word": "defensive",
+              "stressGuide": "di-FEN-siv",
+              "ipa": "/dɪˈfen.sɪv/",
+              "tip": "Lift your voice onto FEN and close crisply on /v/ (not /w/)."
+            }
+          ],
+          "shadowLines": [
+            "I owe you a sincere apology — I overlooked your revised draft and acknowledge how frustrating that was.",
+            "Instead of making defensive excuses, I want to stay accountable and update the layout tonight to make amends."
+          ],
+          "speakPrompt": "You are in the Lahore school magazine room after accidentally omitting a teammate’s revised article from the printer proof. Deliver a 60-second accountable apology: acknowledge the impact, own up without excuses, and state your concrete amends.",
+          "speakStarter": "\"I owe you a sincere apology for ______. I acknowledge how ______ that was, and to make amends I will ______.\"",
+          "speakingFrame": [
+            "1. Direct apology & ownership: \"I owe you an apology — I overlooked ______ and own up to missing ______.\"",
+            "2. Empathy without excuses: \"I acknowledge how frustrating it felt after you spent time on ______.\"",
+            "3. Concrete amends & prevention: \"To make amends, I will ______ tonight and set up ______ so it does not happen again.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. I owe you a sincere apology ______ overlooking your revised draft before sending the proof.",
+              "opts": [
+                "to",
+                "for",
+                "about of"
+              ],
+              "ans": "for",
+              "category": "error_spot",
+              "explanation": "Always pair \"apologize / owe an apology\" with \"for + -ing\" (\"apologize for overlooking\")."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Strong teammates quickly ______ their mistakes instead of blaming a busy week.",
+              "opts": [
+                "defend up",
+                "blame on",
+                "own up to"
+              ],
+              "ans": "own up to",
+              "category": "collocation",
+              "explanation": "\"Own up to a mistake\" is the natural intermediate phrasal verb for honest accountability."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. ______ Farhan acknowledged his oversight immediately, the magazine team fixed the proof in one hour.",
+              "opts": [
+                "Because",
+                "Although",
+                "Unless"
+              ],
+              "ans": "Because",
+              "category": "connector",
+              "explanation": "\"Because\" links Farhan's prompt accountability directly to the quick team fix."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Becoming ______ when a teammate raises a valid concern only delays solving the problem.",
+              "opts": [
+                "defend",
+                "defensive",
+                "defensively"
+              ],
+              "ans": "defensive",
+              "category": "structure",
+              "explanation": "The linking verb \"becoming\" takes the adjective \"defensive\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which apology repairs trust most sincerely in a school editorial team?",
+              "opts": [
+                "Sorry if you felt upset, actually everyone is busy.",
+                "I am saying sorry to you, though your file name was confusing.",
+                "I apologize for overlooking your revised draft — I acknowledge the extra work you put in, and I will update the proof tonight to make amends."
+              ],
+              "ans": "I apologize for overlooking your revised draft — I acknowledge the extra work you put in, and I will update the proof tonight to make amends.",
+              "category": "register",
+              "explanation": "Direct ownership + impact acknowledgement + concrete amends defines mature diplomatic register."
+            }
+          ],
+          "writingPrompt": "Write an 80–100 word sincere, accountable apology message to a magazine teammate in Lahore after accidentally sending an older draft to the printer, avoiding defensive excuses and naming concrete amends.",
+          "writingPlaceholder": "Example: Dear Zoya, I owe you a sincere apology for overlooking your revised science article...",
+          "writingSample": "Dear Zoya, I owe you a sincere apology for overlooking your revised science article when I exported our Lahore magazine proof yesterday. I acknowledge how frustrating it must have been to see an earlier version after you spent two evenings polishing every quote. Rather than making defensive excuses, I want to stay accountable and own up to skipping our final shared-folder check. To make amends, I have already placed your updated draft into the layout, sent the revised PDF for your review, and alerted the print shop before tomorrow’s run. Best, Farhan.",
+          "rubricKeywords": [
+            "overlook",
+            "acknowledge",
+            "defensive",
+            "accountable",
+            "own up to",
+            "make amends"
+          ],
+          "writingChecklist": [
+            "Avoid conditional \"sorry if you felt\" and defensive excuses.",
+            "Include all three beats: acknowledge impact, own up directly, and offer concrete amends.",
+            "Aim for 80–100 polished words."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u16",
+            "prompt": "Bridge from Unit 16: carry the calm self-awareness you practiced when discussing setbacks in mock interviews into delivering an accountable apology without excuses.",
+            "answerHint": "Try \"I own up to overlooking the revised file — just as strong interviewees stay accountable for setbacks, I acknowledge the impact and will update the proof tonight to make amends.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "own up to it",
+              "linkingGuide": "oh-NUP too-wit",
+              "ipa": "/əʊn ʌp tuː ɪt/",
+              "tip": "Link \"own + up\" smoothly and glide gently from \"to\" into \"it\"."
+            },
+            {
+              "phrase": "owe you an apology",
+              "linkingGuide": "OH-yoo un uh-POL-uh-jee",
+              "ipa": "/əʊ juː ən əˈpɒl.ə.dʒi/",
+              "tip": "Keep \"an\" light and stress OH and POL for warm, sincere delivery."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you catch yourself starting to make a defensive excuse during an apology:",
+            "phrases": [
+              "Wait — let me stop making excuses and own up to my mistake cleanly.",
+              "What I really want to say is I acknowledge how much extra stress my delay caused you.",
+              "Let us focus on how I can make amends right now so the final proof is accurate."
+            ],
+            "urduTip": "اگر معذرت کرتے ہوئے اچانک کوئی بہانہ زبان پر آ جائے تو فوراً رک کر خلوص سے اپنی ذمہ داری قبول کر لینا بہترین اعتماد ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u23-l2",
+        "unitId": "u23",
+        "orderIndex": 2,
+        "title": "Using Calm 'I' Statements Instead of Blaming Language",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Transform sharp blaming accusations (\"You never...\", \"You always...\") into calm, objective \"I\" statements that describe events, impact, and desired next steps.",
+          "whyMatters": "Blaming language puts classmates instantly on the defensive; calm \"I\" statements invite honest dialogue and keep technical and group projects moving forward.",
+          "urduIntro": "اس سبق میں آپ الزام تراشی (\"You always / You never\") کے بجائے پُرسکون \"I\" بیانات استعمال کر کے اپنا نقطہ نظر اور مسئلے کا حل بیان کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Robotics Workshop, Islamabad",
+            "role": "Team member addressing a partner who rewired the prototype sensor without checking in first",
+            "goal": "Describe what happened neutrally, express your frustration calmly using an \"I\" statement, separate intention from impact, and propose a quick check-in habit."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the blaming generalization and missing auxiliary verb, then reveal the calm \"I\" statement:",
+            "slipSentence": "You never listen anyone and always spoil our robot — why you did not inform me?",
+            "correctedSentence": "When the sensor wiring changed without a quick check-in, I felt frustrated because we lost test time — could we confirm changes together before rewiring next time?",
+            "why": "Replacing \"You never / always\" + \"why you did not\" with \"When [fact], I felt [impact], could we [next step]?\" removes accusation and keeps English question order clean."
+          },
+          "conceptTitle": "When [Neutral Fact] -> I Felt [Impact] -> Could We [Next Step]?",
+          "conceptLead": "Use the three-step \"I\" statement formula to voice frustration honestly without triggering a defensive argument:",
+          "urduConcept": "پُرسکون \"I\" بیان کے تین واضح اجزا ہیں: 1) غیر جانبدار واقعہ (When the wiring changed...)، 2) ذاتی احساس اور اثر (I felt frustrated because...)، 3) مثبت تجویز (Could we check in briefly next time?)۔",
+          "keyRules": [
+            {
+              "title": "Describe the Specific Event, Never Global \"Always / Never\"",
+              "rule": "Swap character attacks (\"You never communicate\") for neutral observations (\"When the wiring changed before testing...\").",
+              "example": "When the sensor pins were moved without a note, our test script failed unexpectedly."
+            },
+            {
+              "title": "Name Your Feeling & Separate Intention From Impact",
+              "rule": "Say \"I know your intention was to help, yet I felt frustrated because we had to re-run calibration.\"",
+              "example": "I know your intention was to speed up our Islamabad prototype, yet I felt anxious when we lost twenty minutes of lab time."
+            },
+            {
+              "title": "Close With a Forward-Looking \"Could We...\" Request",
+              "rule": "Invite collaboration on the next step instead of interrogating with \"Why you did not...?\"",
+              "example": "Could we post a two-line note in our lab notebook whenever either of us adjusts a circuit?"
+            }
+          ],
+          "badExample": "\"You always spoil our code and never inform anyone! Why you changed the sensor?\"",
+          "goodExample": "\"I know your intention was to improve accuracy, yet when the sensor wiring changed without a quick check-in, I felt frustrated because our test stalled. Could we note changes together next time?\"",
+          "examples": [
+            {
+              "sentence": "When key files move without a quick heads-up, I feel frustrated because it takes longer to troubleshoot.",
+              "tip": "Clean \"When [fact], I feel [impact]\" structure."
+            },
+            {
+              "sentence": "I trust your intention was helpful, and I want to make sure we do not overlook any wiring changes before demo day.",
+              "tip": "Separates positive \"intention\" from practical impact."
+            },
+            {
+              "sentence": "Rather than assigning blame, could we agree on a quick five-minute check-in before altering shared hardware?",
+              "tip": "Constructive, future-focused request."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "You never listen anyone and always spoil the work.",
+              "naturalEnglish": "When changes happen without a quick check-in, I feel frustrated because we lose test time.",
+              "urduHint": "\"listen anyone\" میں \"to\" کی کمی ہے اور \"You never / always\" لڑائی بڑھاتے ہیں؛ اس کے بجائے \"When..., I feel frustrated because...\" استعمال کریں۔",
+              "explanation": "Use \"listen to\" when needed, and replace blaming \"You never\" with a calm observation + \"I\" statement."
+            },
+            {
+              "commonSlip": "Why you did not inform me before changing the wire?",
+              "naturalEnglish": "Could we check in briefly before changing the circuit layout next time?",
+              "urduHint": "سوال میں امدادی فعل \"did\" فاعل سے پہلے آتا ہے (Why did you not...)، اور اختلافی موقع پر \"Could we...?\" زیادہ مؤثر رہتا ہے۔",
+              "explanation": "Direct \"why\" questions invert \"did\" before \"you\" — and constructive \"Could we...?\" prevents defensiveness."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Ahsan",
+              "line": "Salman, could we chat for two minutes before we pack up the Islamabad robotics workbench?",
+              "highlight": "chat for two minutes",
+              "urduGloss": "سلمان، کیا ہم اسلام آباد روبوٹکس ورک بینچ سمیٹنے سے پہلے دو منٹ بات کر سکتے ہیں؟"
+            },
+            {
+              "speaker": "Salman",
+              "line": "Sure, Ahsan — what is on your mind?",
+              "highlight": "what is on your mind",
+              "urduGloss": "ضرور احسن — کیا بات ہے؟"
+            },
+            {
+              "speaker": "Ahsan",
+              "line": "I know your intention was to improve our line-follower speed, yet when the sensor pins changed without a note, I felt frustrated because our test code stopped working.",
+              "highlight": "I felt frustrated because our test code stopped working",
+              "urduGloss": "میں جانتا ہوں کہ آپ کی نیت ہمارے لائن فالوور کی رفتار بہتر بنانا تھی، تاہم جب بغیر نوٹ کے سینسر پنز بدل گئیں تو مجھے جھنجھلاہٹ ہوئی کیونکہ ہمارا ٹیسٹ کوڈ رک گیا۔"
+            },
+            {
+              "speaker": "Salman",
+              "line": "Oh — putting myself in your shoes, I can see why that threw off your testing! I overlooked writing the change in our lab log.",
+              "highlight": "overlooked writing the change in our lab log",
+              "urduGloss": "اوہ — خود کو آپ کی جگہ رکھ کر دیکھوں تو سمجھ آتا ہے کہ آپ کا ٹیسٹ کیوں رکا! مجھ سے لیب لاگ میں تبدیلی لکھنا رہ گیا۔"
+            },
+            {
+              "speaker": "Ahsan",
+              "line": "Thank you for hearing me out calmly. Could we check in or jot a quick note on our whiteboard before rewiring next time?",
+              "highlight": "jot a quick note on our whiteboard",
+              "urduGloss": "میری بات سکون سے سننے کا شکریہ۔ کیا ہم اگلی بار وائرنگ بدلنے سے پہلے آپس میں بات کر لیں یا وائٹ بورڈ پر مختصر نوٹ لکھ دیں؟"
+            },
+            {
+              "speaker": "Salman",
+              "line": "Definitely — I will update the whiteboard right now so neither of us loses test time tomorrow.",
+              "highlight": "neither of us loses test time",
+              "urduGloss": "بالکل — میں ابھی وائٹ بورڈ اپ ڈیٹ کر دیتا ہوں تاکہ کل ہم میں سے کسی کا ٹیسٹ وقت ضائع نہ ہو۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "frustration",
+              "stressGuide": "frus-TRAY-shun",
+              "ipa": "/frʌsˈtreɪ.ʃən/",
+              "tip": "Stress TRAY strongly in the middle and keep the initial /fr/ cluster crisp."
+            },
+            {
+              "word": "intention",
+              "stressGuide": "in-TEN-shun",
+              "ipa": "/ɪnˈten.ʃən/",
+              "tip": "Lift your voice onto TEN and finish smoothly with -shun."
+            },
+            {
+              "word": "overlook",
+              "stressGuide": "oh-ver-LUK",
+              "ipa": "/ˌəʊ.vəˈlʊk/",
+              "tip": "Put main stress on LUK at the end with a crisp /v/ in the middle."
+            }
+          ],
+          "shadowLines": [
+            "I know your intention was helpful, yet when the wiring changed without a note, I felt frustrated because we lost test time.",
+            "Rather than blaming each other, could we check in briefly before altering our shared circuit next time?"
+          ],
+          "speakPrompt": "Speak calmly to your robotics partner in Islamabad after discovering the sensor pins were rewired without a note. Use an \"I\" statement acknowledging positive intention, naming your frustration neutrally, and proposing a simple check-in habit.",
+          "speakStarter": "\"I know your intention was ______, yet when ______ happened without a note, I felt ______ because ______. Could we ______ next time?\"",
+          "speakingFrame": [
+            "1. Acknowledge good intention: \"I know your intention was to help with ______, ...\"",
+            "2. Neutral fact + \"I\" impact: \"...yet when ______ changed without a check-in, I felt frustrated because ______.\"",
+            "3. Constructive next step: \"Could we jot a quick update on ______ before making changes next time?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. When our circuit changed without a note, I felt frustrated ______ we had to re-run calibration.",
+              "opts": [
+                "because",
+                "unless",
+                "although"
+              ],
+              "ans": "because",
+              "category": "connector",
+              "explanation": "\"Because\" explains the clear, objective impact behind your feeling."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Even when a teammate’s ______ is positive, an unannounced change can still create confusion.",
+              "opts": [
+                "intend",
+                "intention",
+                "intending"
+              ],
+              "ans": "intention",
+              "category": "structure",
+              "explanation": "After the possessive \"a teammate’s\", use the noun \"intention\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Yesterday Salman accidentally ______ logging the new sensor pin number in our robotics notebook.",
+              "opts": [
+                "overlooks",
+                "overlooking",
+                "overlooked"
+              ],
+              "ans": "overlooked",
+              "category": "tense",
+              "explanation": "\"Yesterday\" calls for simple past \"overlooked\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Replacing harsh accusations with calm \"I\" statements helps teammates ______ one another instead of arguing.",
+              "opts": [
+                "listen to",
+                "listen",
+                "listening at"
+              ],
+              "ans": "listen to",
+              "category": "error_spot",
+              "explanation": "Always include the preposition \"to\" before a listener: \"listen to one another\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which response reframes frustration most constructively in a robotics workshop?",
+              "opts": [
+                "You never listen anyone and always spoil our circuit!",
+                "I know your intention was to improve speed, yet when the wiring changed without a note, I felt frustrated — could we check in briefly next time?",
+                "Why you did not tell me before touching my wires?"
+              ],
+              "ans": "I know your intention was to improve speed, yet when the wiring changed without a note, I felt frustrated — could we check in briefly next time?",
+              "category": "register",
+              "explanation": "Separating intention from impact inside an \"I\" statement preserves teamwork."
+            }
+          ],
+          "writingPrompt": "Write an 80–100 word reflection from an Islamabad robotics workshop showing how replacing blaming language with a calm \"I\" statement resolved frustration over an unannounced wiring change.",
+          "writingPlaceholder": "Example: During our Islamabad robotics workshop this week, I noticed our sensor wiring had changed...",
+          "writingSample": "During our Islamabad robotics workshop this week, I discovered our sensor pins had been rewired right before testing. Instead of snapping with blaming language, I paused and used a calm \"I\" statement with my partner. I said that I knew his intention was to improve our prototype, yet I felt frustrated because we lost twenty minutes troubleshooting a change I had overlooked. Putting himself in my shoes, he listened without becoming defensive and agreed to note every circuit adjustment on our whiteboard so we stay fully aligned before competition day.",
+          "rubricKeywords": [
+            "intention",
+            "frustration",
+            "overlook",
+            "defensive",
+            "put yourself in someone's shoes",
+            "calm"
+          ],
+          "writingChecklist": [
+            "Contrast blaming language with a clear \"When..., I felt..., could we...\" statement.",
+            "Include \"intention\", \"frustrated/frustration\", and \"overlook\" or \"defensive\".",
+            "Stay within 80–100 clear words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "hear me out",
+              "linkingGuide": "HEER mee OWT",
+              "ipa": "/hɪər miː aʊt/",
+              "tip": "Stress HEER and OWT gently so the invitation sounds warm and calm."
+            },
+            {
+              "phrase": "without a note",
+              "linkingGuide": "with-OW-tuh NOHT",
+              "ipa": "/wɪðˈaʊt ə nəʊt/",
+              "tip": "Link the /t/ of \"without\" smoothly into \"uh\" for natural spoken flow."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "Mid-conversation when you realize your tone sounded sharper or more blaming than you meant:",
+            "phrases": [
+              "Sorry, that came out sounding blaming — let me reframe it using how the delay affected our test.",
+              "I know your intention was to help our robot run faster, not to slow me down.",
+              "What I am really hoping for is a quick whiteboard note whenever either of us moves a wire."
+            ],
+            "urduTip": "اگر بات کرتے وقت لہجہ سخت محسوس ہو تو فوراً رک کر نرم انداز میں اپنا اصل مقصد بیان کر دیں۔"
+          }
+        }
+      },
+      {
+        "id": "u23-l3",
+        "unitId": "u23",
+        "orderIndex": 3,
+        "title": "Role-Play: Clearing the Air After a Missed Team Deadline",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 10,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Act out a realistic Karachi library study-pod conversation to clear the air after a missed presentation deadline: listen empathetically, own up to any miscommunication, and reconcile with a shared recovery plan.",
+          "whyMatters": "Unspoken tension after a missed deadline breaks groups apart; clearing the air honestly restores trust and saves the project.",
+          "urduIntro": "اس رول پلے میں آپ کسی ٹیم ڈیڈ لائن کے چھوٹ جانے کے بعد غلط فہمی دور کرنا (clear the air)، دوسرے کی جگہ خود کو رکھ کر سوچنا، اور باہمی اتفاق سے کام بحال کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Library Study Pod, Karachi",
+            "role": "Two teammates meeting after a slide-deck deadline slipped because each thought the other was handling the final charts",
+            "goal": "Put yourself in your partner’s shoes, clear the air about the miscommunication, own up to your share, and reconcile with a clear recovery plan."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the dismissive brushing-off and blame-shifting slips, then reveal the empathetic conflict-repair phrasing:",
+            "slipSentence": "Forget it now, don’t make big issue — it was only miscommunication, not my fault!",
+            "correctedSentence": "I appreciate you sharing how stressed that missed deadline made you — let us clear the air, own up to our miscommunication, and divide tonight’s checklist fairly.",
+            "why": "Dismissing feelings (\"don't make big issue\") escalates tension; validating stress + owning your part helps both teammates reconcile quickly."
+          },
+          "conceptTitle": "Validate Feelings -> Own Your Share -> Reconcile & Split Next Steps",
+          "conceptLead": "Clear the air productively in three balanced steps so both partners walk out feeling respected and energized:",
+          "urduConcept": "غلط فہمی دور کرنے (clear the air) کے تین مؤثر قدم: 1) ساتھی کے احساس کی قدر کریں، 2) غلط فہمی میں اپنا حصہ قبول کریں (own up to)، 3) مل کر صلح (reconcile) اور عملی شیڈول طے کریں۔",
+          "keyRules": [
+            {
+              "title": "Never Brush Off a Teammate’s Stress",
+              "rule": "Avoid \"don't make a big issue\" or \"forget it\"; instead say \"Putting myself in your shoes, I understand why you felt stressed.\"",
+              "example": "Putting myself in your shoes, I can see why waiting all evening for the slides felt exhausting."
+            },
+            {
+              "title": "Own Your Piece of the Miscommunication",
+              "rule": "Even when both sides misunderstood, naming your own gap first (\"I own up to not confirming...\") immediately lowers tension.",
+              "example": "Even though my intention was not to hold us up, I own up to never confirming who owned the final two charts."
+            },
+            {
+              "title": "Reconcile With Clear Ownership & Make Amends",
+              "rule": "Turn goodwill into concrete recovery tasks so both partners leave the pod confident and reconciled.",
+              "example": "To make amends and get us back on track, I will finish both charts by eight while you review the speaking notes."
+            }
+          ],
+          "badExample": "\"Forget it, don’t make big issue! It was miscommunication, not my fault at all.\"",
+          "goodExample": "\"Thank you for meeting to clear the air — putting myself in your shoes, I see why last night was stressful. I own up to not confirming the chart handover, and I will format them tonight to make amends.\"",
+          "examples": [
+            {
+              "sentence": "Thanks for sitting down in the study pod to clear the air after yesterday’s miscommunication.",
+              "tip": "Warm opener combining \"clear the air\" and \"miscommunication\"."
+            },
+            {
+              "sentence": "When I put myself in your shoes, I realize how stressful it felt waiting for slides before morning assembly.",
+              "tip": "Natural empathetic idiom \"put yourself in someone's shoes\"."
+            },
+            {
+              "sentence": "Now that we have reconciled, let us divide tonight’s recovery checklist so we finish ahead of schedule.",
+              "tip": "Moves smoothly from \"reconcile\" to concrete teamwork."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Forget it now, don’t make big issue out of small thing.",
+              "naturalEnglish": "I appreciate you sharing how stressed that made you — let us clear the air and solve tonight’s checklist together.",
+              "urduHint": "\"don’t make big issue\" ساتھی کے احساسات کی نفی کرتا ہے؛ اس کے بجائے ہمدردی دکھا کر \"clear the air\" اور عملی حل کی طرف بڑھیں۔",
+              "explanation": "Validating feelings first calms the room far faster than telling someone to forget an issue."
+            },
+            {
+              "commonSlip": "It was only miscommunication, not my fault.",
+              "naturalEnglish": "Even though my intention was not to delay us, I own up to not confirming the deadline.",
+              "urduHint": "\"not my fault\" دفاعی رویہ پیدا کرتا ہے؛ اپنی نیت کے ساتھ اپنی کوتاہی ماننا (own up to) اعتماد بحال کرتا ہے۔",
+              "explanation": "Conceding your own share of a miscommunication encourages your partner to meet you halfway."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Maham",
+              "line": "Thanks for meeting in the Karachi library pod, Saad — I really wanted us to clear the air before tomorrow’s science showcase.",
+              "highlight": "clear the air",
+              "urduGloss": "کراچی لائبریری پوڈ میں ملنے کا شکریہ سعد — میں واقعی چاہتی تھی کہ کل کی سائنس نمائش سے پہلے ہم غلط فہمی دور کر لیں۔"
+            },
+            {
+              "speaker": "Saad",
+              "line": "I am glad we are talking, Maham. Honestly, when our final charts missed the eight o’clock deadline last night, I felt overwhelmed.",
+              "highlight": "missed the eight o’clock deadline",
+              "urduGloss": "مجھے خوشی ہے کہ ہم بات کر رہے ہیں ماہم۔ سچ کہوں تو جب کل رات ہمارے حتمی چارٹ آٹھ بجے کی ڈیڈ لائن سے رہ گئے تو میں پریشان ہو گیا۔"
+            },
+            {
+              "speaker": "Maham",
+              "line": "Putting myself in your shoes, I completely understand why you felt stressed. Even though my intention was not to leave you waiting, I own up to not confirming who was building those two graphs.",
+              "highlight": "Putting myself in your shoes",
+              "urduGloss": "خود کو آپ کی جگہ رکھ کر دیکھوں تو میں پوری طرح سمجھتی ہوں کہ آپ کیوں دباؤ میں تھے۔ اگرچہ میرا ارادہ آپ کو انتظار کروانے کا نہیں تھا، مگر میں اس بات کی کوتاہی مانتی ہوں کہ میں نے تصدیق نہیں کی۔"
+            },
+            {
+              "speaker": "Saad",
+              "line": "I appreciate your honesty — and to stay accountable myself, I could have sent a quick check-in message around six instead of assuming.",
+              "highlight": "stay accountable myself",
+              "urduGloss": "میں آپ کی دیانت داری کی قدر کرتا ہوں — اور خود بھی ذمہ داری لیتے ہوئے میں کہوں گا کہ مجھے اندازہ لگانے کے بجائے چھ بجے مختصر پیغام بھیج دینا چاہیے تھا۔"
+            },
+            {
+              "speaker": "Maham",
+              "line": "It really was a miscommunication on both sides, and I am glad we can reconcile calmly. To make amends, I will design both graphs this afternoon.",
+              "highlight": "reconcile calmly",
+              "urduGloss": "یہ واقعی دونوں طرف سے غلط فہمی تھی، اور مجھے خوشی ہے کہ ہم سکون سے معاملہ سلجھا رہے ہیں۔ تلافی کے طور پر میں آج دوپہر دونوں گراف تیار کر لوں گی۔"
+            },
+            {
+              "speaker": "Saad",
+              "line": "Thank you! I will polish our speaking cues at the same time, and let us meet halfway at seven to run one full rehearsal together.",
+              "highlight": "meet halfway at seven",
+              "urduGloss": "شکریہ! میں اسی دوران ہمارے بولنے کے نکات سنوار لوں گا، اور آئیں سات بجے مل کر ایک مکمل ریہرسل کر لیں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "miscommunication",
+              "stressGuide": "mis-kuh-myoo-ni-KAY-shun",
+              "ipa": "/ˌmɪs.kəˌmjuː.nɪˈkeɪ.ʃən/",
+              "tip": "Place primary stress firmly on KAY while keeping the earlier syllables steady."
+            },
+            {
+              "word": "reconcile",
+              "stressGuide": "REK-un-syl",
+              "ipa": "/ˈrek.ən.saɪl/",
+              "tip": "Stress REK clearly at the start and finish cleanly on \"syl\"."
+            },
+            {
+              "word": "amends",
+              "stressGuide": "uh-MENDZ",
+              "ipa": "/əˈmendz/",
+              "tip": "Keep the first syllable light and stress MENDZ clearly at the end."
+            }
+          ],
+          "shadowLines": [
+            "Putting myself in your shoes, I understand why last night felt stressful — I own up to our miscommunication.",
+            "Now that we have cleared the air and reconciled, let me finish both graphs tonight to make amends."
+          ],
+          "speakPrompt": "Role-play clearing the air in a Karachi library study pod after a missed team deadline. Validate your partner’s stress, own up to your part in the miscommunication, and offer concrete amends to reconcile.",
+          "speakStarter": "\"Thanks for meeting to clear the air — putting myself in your shoes, I see why ______. I own up to ______, and to make amends I will ______.\"",
+          "speakingFrame": [
+            "1. Empathy opener: \"Thanks for meeting to clear the air — putting myself in your shoes, I see why ______ felt stressful.\"",
+            "2. Honest ownership: \"Even though my intention was ______, I own up to our miscommunication about ______.\"",
+            "3. Reconcile & repair: \"To make amends and reconcile cleanly, I will finish ______ by ______ while we check in at ______.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Let us meet for five minutes after class to ______ and get our project back on track.",
+              "opts": [
+                "throw the air",
+                "wash the air",
+                "clear the air"
+              ],
+              "ans": "clear the air",
+              "category": "collocation",
+              "explanation": "\"Clear the air\" means talking openly to remove tension or misunderstanding."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. ______ my intention was not to hold up our slides, I own up to never confirming the handover.",
+              "opts": [
+                "Even though",
+                "Because",
+                "Therefore"
+              ],
+              "ans": "Even though",
+              "category": "connector",
+              "explanation": "\"Even though\" balances positive intention against accountable responsibility cleanly."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Putting yourself in someone’s ______ helps you understand why a missed deadline feels so stressful.",
+              "opts": [
+                "foot",
+                "shoes",
+                "boots"
+              ],
+              "ans": "shoes",
+              "category": "error_spot",
+              "explanation": "The fixed empathetic English idiom is \"put yourself in someone's shoes\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. After both teammates listened calmly in the Karachi library pod, they ______ and split the remaining slides.",
+              "opts": [
+                "reconciling",
+                "reconciles",
+                "reconciled"
+              ],
+              "ans": "reconciled",
+              "category": "tense",
+              "explanation": "Past narrative sequence (\"listened ... and split\") requires simple past \"reconciled\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which response best helps two teammates clear the air after a missed deadline?",
+              "opts": [
+                "Putting myself in your shoes, I see why waiting felt stressful; I own up to our miscommunication and will finish the charts tonight to make amends.",
+                "Forget it now, don't make big issue over two slides!",
+                "It was only miscommunication, not my fault at all."
+              ],
+              "ans": "Putting myself in your shoes, I see why waiting felt stressful; I own up to our miscommunication and will finish the charts tonight to make amends.",
+              "category": "register",
+              "explanation": "Empathy + honest ownership + concrete amends rebuilds team momentum."
+            }
+          ],
+          "writingPrompt": "Write an 80–100 word journal reflection describing how you and a classmate cleared the air in a Karachi library pod after a missed deadline and reconciled with a fair recovery plan.",
+          "writingPlaceholder": "Example: Earlier today my partner and I met in our Karachi library study pod to clear the air...",
+          "writingSample": "Earlier today my partner and I met in our Karachi library study pod to clear the air after a missed slide deadline. Instead of brushing off the tension, I put myself in his shoes and acknowledged how stressful waiting all evening had felt. Although our delay began as a simple miscommunication rather than bad intention, I owned up to never confirming who would finish the charts. Because neither of us got defensive, we reconciled within minutes, agreed to make amends by splitting tonight’s work, and scheduled a seven o’clock check-in together.",
+          "rubricKeywords": [
+            "clear the air",
+            "miscommunication",
+            "intention",
+            "own up to",
+            "reconcile",
+            "make amends"
+          ],
+          "writingChecklist": [
+            "Show empathy (\"put myself in his shoes\") and clear accountability.",
+            "Include \"clear the air\", \"miscommunication\", \"reconcile\", and \"make amends\".",
+            "Keep the reflection well-paced at 80–100 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "clear the air",
+              "linkingGuide": "KLEER thee-YAIR",
+              "ipa": "/klɪər ði eər/",
+              "tip": "Pronounce \"the\" as \"thee\" before the vowel in \"air\" and link smoothly."
+            },
+            {
+              "phrase": "make amends",
+              "linkingGuide": "may-kuh-MENDZ",
+              "ipa": "/meɪk əˈmendz/",
+              "tip": "Join the /k/ of \"make\" gently to \"uh\" before stressing MENDZ."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a tense catch-up when you want to pause and make sure both sides feel heard:",
+            "phrases": [
+              "Before we jump to solutions, I want to make sure I heard your side completely — did I miss anything?",
+              "To be clear, I am not trying to shift blame; I fully own up to my part of the miscommunication.",
+              "Let us take a fresh breath and agree on one simple plan that feels fair to both of us."
+            ],
+            "urduTip": "معاملہ سلجھاتے وقت حل پر آنے سے پہلے تسلی کر لیں کہ دوسرے ساتھی کو اپنی بات مکمل کہنے کا موقع مل گیا ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u23-l4",
+        "unitId": "u23",
+        "orderIndex": 4,
+        "title": "Setting Polite Boundaries & Declining Extra Tasks Gracefully",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice saying no respectfully when your schedule is full by pairing appreciation, an honest boundary, and a realistic alternative — both aloud and in a short written message.",
+          "whyMatters": "Overcommitting leads to burnout and broken promises; setting polite boundaries lets you stay reliable, respectful, and focused on your existing commitments.",
+          "urduIntro": "اس سبق میں آپ مصروفیت کے وقت شائستگی سے اضافی کام سے معذرت کرنا، واضح حد (boundary) طے کرنا اور قابلِ عمل متبادل پیش کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Student Council Desk, Peshawar",
+            "role": "Busy student council volunteer asked to design three extra event posters two days before a major debate round",
+            "goal": "Thank the organizer warmly, decline the extra task honestly without sounding blunt or guilty, and offer one smaller way you can help."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the blunt refusal and continuous-tense \"am having\" error, then reveal the diplomatic boundary:",
+            "slipSentence": "No, I cannot do posters — I am having too much workload right now, ask someone else!",
+            "correctedSentence": "Thank you for thinking of me, though my schedule is at full capacity before Friday’s debate — I cannot design the posters this week, yet I could gladly proofread the text tomorrow.",
+            "why": "Softening a refusal with Appreciate -> Honest Boundary -> Constructive Alternative protects friendships while keeping your commitments realistic."
+          },
+          "conceptTitle": "Appreciate -> Clear Boundary -> Helpful Alternative",
+          "conceptLead": "Decline extra requests gracefully without over-apologizing or snapping by using three poised sentences:",
+          "urduConcept": "شائستگی سے انکار (boundary) کے تین متوازن جملے: 1) اعتماد کی قدر کریں (Thank you for asking...)، 2) اپنی مصروفیت صاف بتائیں (My schedule is at full capacity...)، 3) کوئی مختصر متبادل مدد پیش کریں۔",
+          "keyRules": [
+            {
+              "title": "Open With Genuine Appreciation",
+              "rule": "Acknowledge the trust behind the request (\"Thank you for thinking of me...\", \"I appreciate you asking...\") before declining.",
+              "example": "Thank you for thinking of me for the Peshawar culture-day posters!"
+            },
+            {
+              "title": "State Your Boundary Clearly & Honestly (Not \"Am Having Workload\")",
+              "rule": "Say \"My schedule is at full capacity this week\" or \"I need to protect my study focus so I do not overlook my debate duties.\"",
+              "example": "To stay accountable for Friday’s debate showcase, I need to set a clear boundary and decline extra design work this week."
+            },
+            {
+              "title": "Offer One Realistic Alternative (If Possible)",
+              "rule": "Suggest a smaller helpful contribution or a later date so you remain a supportive teammate.",
+              "example": "While I cannot build all three posters, I can gladly review the final slogans for twenty minutes tomorrow afternoon."
+            }
+          ],
+          "badExample": "\"No, I am having too much workload! Don’t give me extra work, tell someone else!\"",
+          "goodExample": "\"Thank you for thinking of me! My schedule is at full capacity before Friday’s debate, so I have to decline designing the posters; however, I can gladly proofread the final text tomorrow.\"",
+          "examples": [
+            {
+              "sentence": "Setting an honest boundary early is far kinder than agreeing and missing a deadline later.",
+              "tip": "Clear rationale using \"boundary\"."
+            },
+            {
+              "sentence": "I appreciate the invitation, though my schedule is already at full capacity until Thursday afternoon.",
+              "tip": "Polite, natural phrasing replacing \"I am having too much workload\"."
+            },
+            {
+              "sentence": "Although I need to decline leading the booth setup, I can meet halfway by sharing our layout template tonight.",
+              "tip": "Graceful decline paired with a helpful alternative."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "No, I cannot do, ask someone else!",
+              "naturalEnglish": "Thank you for asking, though I cannot take on poster design this week; I can help review the script tomorrow.",
+              "urduHint": "براہِ راست سخت انکار کے بجائے پہلے شکریہ ادا کریں، پھر واضح معذرت کریں اور ممکن ہو تو چھوٹا متبادل تعاون پیش کریں۔",
+              "explanation": "Polite refusals cushion the \"no\" with appreciation and a clear, calm reason."
+            },
+            {
+              "commonSlip": "I am having too much workload right now.",
+              "naturalEnglish": "My schedule is already at full capacity this week.",
+              "urduHint": "حالت بیان کرنے کے لیے \"am having\" کے بجائے \"I have a heavy schedule\" یا \"My schedule is at full capacity\" استعمال کریں۔",
+              "explanation": "Use simple present \"I have\" or \"My schedule is at full capacity\" rather than continuous \"am having\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Bilal",
+              "line": "Sana, our Peshawar student council needs three extra welcome posters by Thursday — could you design them for us?",
+              "highlight": "three extra welcome posters by Thursday",
+              "urduGloss": "ثنا، ہماری پشاور اسٹوڈنٹ کونسل کو جمعرات تک تین اضافی استقبالیہ پوسٹرز درکار ہیں — کیا آپ ہمارے لیے وہ ڈیزائن کر سکتی ہیں؟"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Thank you so much for thinking of me, Bilal! I really value our council showcase, though I need to set an honest boundary this week.",
+              "highlight": "set an honest boundary",
+              "urduGloss": "مجھے یاد رکھنے کا بہت شکریہ بلال! میں واقعی ہماری کونسل نمائش کی قدر کرتی ہوں، تاہم اس ہفتے مجھے ایک واضح حد طے کرنی ہوگی۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "Of course — is your schedule packed with Friday’s inter-school debate prep?",
+              "highlight": "schedule packed with Friday’s inter-school debate prep",
+              "urduGloss": "بالکل — کیا جمعے کے بین الاسکول مباحثے کی تیاری کی وجہ سے آپ کا شیڈول مصروف ہے؟"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Yes, my schedule is at full capacity until Friday afternoon, and I do not want to overcommit and overlook my debate team’s work.",
+              "highlight": "my schedule is at full capacity",
+              "urduGloss": "جی، جمعے کی دوپہر تک میرا شیڈول پوری طرح بھرا ہوا ہے، اور میں اضافی ذمہ داری لے کر اپنی ڈیبیٹ ٹیم کے کام میں کوتاہی نہیں کرنا چاہتی۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "I respect how accountable you are — telling me early helps us plan much better.",
+              "highlight": "telling me early helps us plan",
+              "urduGloss": "میں آپ کی ذمہ داری کی قدر کرتا ہوں — پہلے سے بتانے سے ہمیں بہتر منصوبہ بندی میں مدد ملتی ہے۔"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Even though I have to decline designing the full posters, I can gladly share my Canva template and proofread the headings tomorrow for fifteen minutes.",
+              "highlight": "decline designing the full posters",
+              "urduGloss": "اگرچہ مجھے مکمل پوسٹر ڈیزائن کرنے سے معذرت کرنی پڑ رہی ہے، مگر میں خوشی سے اپنا ٹیمپلیٹ شیئر کر سکتی ہوں اور کل پندرہ منٹ میں سرخیاں چیک کر دوں گی۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "boundary",
+              "stressGuide": "BOWN-duh-ree",
+              "ipa": "/ˈbaʊn.dər.i/",
+              "tip": "Stress BOWN firmly at the front and glide cleanly through duh-ree."
+            },
+            {
+              "word": "capacity",
+              "stressGuide": "kuh-PAS-i-tee",
+              "ipa": "/kəˈpæs.ə.ti/",
+              "tip": "Lift your voice clearly onto PAS in the second syllable."
+            },
+            {
+              "word": "decline",
+              "stressGuide": "di-KLYN",
+              "ipa": "/dɪˈklaɪn/",
+              "tip": "Keep \"di\" light and stress KLYN smoothly on the second syllable."
+            }
+          ],
+          "shadowLines": [
+            "Thank you for thinking of me, though my schedule is at full capacity before Friday’s debate showcase.",
+            "While I need to decline designing all three posters, I can gladly share my template and proofread the text tomorrow."
+          ],
+          "speakPrompt": "A student council lead in Peshawar asks you to design three extra posters during a busy exam/debate week. Politely set a boundary in 45–60 seconds: appreciate the request, decline honestly, and offer one small alternative.",
+          "speakStarter": "\"Thank you for thinking of me! Because my schedule is ______, I need to decline ______ this week; however, I can gladly ______.\"",
+          "speakingFrame": [
+            "1. Warm appreciation: \"Thank you for thinking of me for ______ — I really appreciate the trust.\"",
+            "2. Honest boundary: \"My schedule is at full capacity until ______, so I need to decline ______ to stay accountable.\"",
+            "3. Constructive alternative: \"What I can gladly do instead is ______ for fifteen minutes tomorrow.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Setting a clear ______ early protects your study focus and prevents broken promises.",
+              "opts": [
+                "excuse",
+                "boundary",
+                "argument"
+              ],
+              "ans": "boundary",
+              "category": "collocation",
+              "explanation": "\"Set a clear boundary\" is the precise interpersonal communication collocation."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Right now my weekly schedule ______ at full capacity before Friday’s debate competition.",
+              "opts": [
+                "is having",
+                "being",
+                "is"
+              ],
+              "ans": "is",
+              "category": "error_spot",
+              "explanation": "State schedule limits cleanly with \"is at full capacity\", never \"is having\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. ______ I need to decline designing the full posters, I can gladly review the headings tomorrow.",
+              "opts": [
+                "Although",
+                "Because",
+                "Therefore"
+              ],
+              "ans": "Although",
+              "category": "connector",
+              "explanation": "\"Although\" pairs a polite refusal smoothly with a supportive alternative."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Polite teammates appreciate when you decline extra work early rather than ______ a deadline later.",
+              "opts": [
+                "miss",
+                "missing",
+                "missed"
+              ],
+              "ans": "missing",
+              "category": "structure",
+              "explanation": "Parallel \"-ing\" or \"rather than + -ing\" pairs smoothly with the contrast."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which message declines an extra student-council task most gracefully?",
+              "opts": [
+                "No, I cannot do it — ask someone else!",
+                "I am having too much workload right now, leave me alone.",
+                "Thank you for thinking of me! My schedule is at full capacity before Friday, so I need to decline the posters, yet I can gladly share my template tonight."
+              ],
+              "ans": "Thank you for thinking of me! My schedule is at full capacity before Friday, so I need to decline the posters, yet I can gladly share my template tonight.",
+              "category": "register",
+              "explanation": "Appreciation + honest boundary + helpful alternative preserves goodwill and reliability."
+            }
+          ],
+          "writingPrompt": "Write an 80–100 word polite boundary message to your Peshawar student council lead declining an extra poster design task this week while remaining supportive and offering a smaller alternative.",
+          "writingPlaceholder": "Example: Hi Bilal, thank you so much for thinking of me for our Peshawar council welcome posters...",
+          "writingSample": "Hi Bilal, thank you so much for thinking of me for our Peshawar council welcome posters. I really care about making Thursday’s event look inviting, yet I need to set an honest boundary this week. My schedule is already at full capacity preparing for Friday’s inter-school debate, and I want to stay accountable without overlooking existing team commitments. Although I must decline designing all three posters from scratch, I can meet halfway by sharing my layout template tonight and proofreading the final slogans for fifteen minutes tomorrow. Warm regards, Sana.",
+          "rubricKeywords": [
+            "boundary",
+            "capacity",
+            "accountable",
+            "overlook",
+            "decline",
+            "meet halfway"
+          ],
+          "writingChecklist": [
+            "Follow Appreciate -> Honest Boundary -> Realistic Alternative clearly.",
+            "Avoid \"am having too much workload\" and blunt refusals.",
+            "Write 80–100 poised words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "at full capacity",
+              "linkingGuide": "ut FUL kuh-PAS-i-tee",
+              "ipa": "/æt fʊl kəˈpæs.ə.ti/",
+              "tip": "Keep \"at\" light and give clear, calm emphasis to FUL and PAS."
+            },
+            {
+              "phrase": "thank you for thinking",
+              "linkingGuide": "THANK-yoo fer THING-king",
+              "ipa": "/ˈθæŋk juː fɔː ˈθɪŋ.kɪŋ/",
+              "tip": "Keep \"for\" light (\"fer\") and pronounce both /θ/ sounds softly and clearly."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When a friend pushes back after you politely decline an extra task:",
+            "phrases": [
+              "I hear how tight Thursday’s timeline is, and I truly wish I had the capacity to take it all on.",
+              "Being honest about my boundary now ensures I do not let either team down later.",
+              "Let me send over the template right away — that should cut the design work in half for whoever steps in."
+            ],
+            "urduTip": "اگر کوئی دوست اصرار کرے تو نرمی اور ثابت قدمی سے اپنی حد پر قائم رہتے ہوئے متبادل مدد کا یقین دلائیں۔"
+          }
+        }
+      },
+      {
+        "id": "u23-l5",
+        "unitId": "u23",
+        "orderIndex": 5,
+        "title": "Mediating Calmly Between Two Frustrated Teammates",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice neutral peer-mediation language: de-escalate rising voices, paraphrase both perspectives fairly without taking sides, and guide teammates to meet halfway.",
+          "whyMatters": "Stepping in calmly as a neutral mediator turns noisy club arguments into focused problem-solving — a hallmark of respected student leadership.",
+          "urduIntro": "اس سبق میں آپ دو ناراض ہم جماعتوں کے درمیان غیر جانبدار ثالثی (mediation) کرنا، کشیدگی کم کرنا (de-escalate)، دونوں کا نقطہ نظر دہرانا اور درمیانی راستہ (meet halfway) نکالنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Debate Prep Room, Faisalabad",
+            "role": "Club captain mediating between one teammate who wants more statistics slides and another who wants stronger personal stories",
+            "goal": "De-escalate the argument warmly, paraphrase each speaker’s perspective accurately, name their shared goal, and invite them to meet halfway."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the bossy command and vague \"right and wrong\" brush-off, then reveal the neutral mediation phrasing:",
+            "slipSentence": "Stop fighting both of you right now! You both are right and wrong, just finish it!",
+            "correctedSentence": "Let us pause for a moment to de-escalate — I hear that both of you want our Faisalabad speech to shine, one through strong data and one through human stories; how can we meet halfway?",
+            "why": "Ordering peers to \"stop fighting\" raises defensiveness; neutral paraphrasing + naming a shared goal cools emotions and unlocks creative compromise."
+          },
+          "conceptTitle": "Pause & De-Escalate -> Paraphrase Both Sides -> Name Shared Goal",
+          "conceptLead": "Guide any tense team discussion smoothly using three neutral mediation moves:",
+          "urduConcept": "غیر جانبدار ثالثی کے تین اصول: 1) نرمی سے وقفہ لے کر کشیدگی کم کریں (de-escalate)، 2) دونوں کا نقطہ نظر انصاف سے دہرائیں، 3) مشترکہ مقصد بتا کر درمیانی راستہ (meet halfway) پوچھیں۔",
+          "keyRules": [
+            {
+              "title": "De-Escalate With a Calm Pause (Never Bark Orders)",
+              "rule": "Lower your volume slightly and invite turn-taking: \"Let us pause for a second so each person can share without interruption.\"",
+              "example": "Let us take a quick breath to de-escalate and hear both perspectives fairly."
+            },
+            {
+              "title": "Paraphrase Both Perspectives Neutrally",
+              "rule": "Show fairness by summarizing each side accurately (\"Tariq values crisp evidence, while Hina wants the audience emotionally engaged.\").",
+              "example": "So Tariq wants verified statistics to anchor credibility, whereas Hina wants a local story to open memorably."
+            },
+            {
+              "title": "Bridge With Shared Goals & \"Meet Halfway\"",
+              "rule": "Highlight what both teammates already agree on, then ask an open question inviting compromise.",
+              "example": "Both of you care deeply about winning this debate — where can we meet halfway so our talk blends both strengths?"
+            }
+          ],
+          "badExample": "\"Stop fighting both of you! Nobody is listening, just agree now!\"",
+          "goodExample": "\"Let us pause to de-escalate and hear both sides cleanly. I hear that both of you want a winning speech — one anchored in data and one anchored in human stories. How can we meet halfway?\"",
+          "examples": [
+            {
+              "sentence": "Lowering our voices and summarizing each viewpoint helps de-escalate frustration in seconds.",
+              "tip": "Clear mediation principle using \"de-escalate\" and \"frustration\"."
+            },
+            {
+              "sentence": "From Tariq’s perspective, verified statistics strengthen our rebuttal, whereas Hina feels a real community story hooks the judges.",
+              "tip": "Balanced neutral paraphrasing using \"whereas\"."
+            },
+            {
+              "sentence": "Since both of you share the same goal, could we meet halfway by opening with a thirty-second story and backing it with two crisp charts?",
+              "tip": "Concrete bridge using \"meet halfway\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Stop fighting both of you right now!",
+              "naturalEnglish": "Let us pause for a moment so each of you can share your perspective without interruption.",
+              "urduHint": "\"Stop fighting\" کہنے سے کشیدگی مزید بڑھتی ہے؛ ثالث کی حیثیت سے نرم اور منصفانہ دعوت دیں کہ دونوں باری باری اپنا نقطہ نظر بیان کریں۔",
+              "explanation": "Calm mediators invite structured turn-taking rather than scolding peers."
+            },
+            {
+              "commonSlip": "You both are right and wrong, settle fast.",
+              "naturalEnglish": "I hear that both of you care deeply about our speech succeeding — where can we meet halfway?",
+              "urduHint": "\"right and wrong\" مبہم ہے؛ دونوں کے مشترکہ مقصد کی نشاندہی کریں اور \"meet halfway\" کے ذریعے حل نکالیں۔",
+              "explanation": "Naming the shared underlying goal validates both speakers and prompts constructive compromise."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Mediator Nadia",
+              "line": "Hold on, friends — let us pause for ten seconds to de-escalate so we can think clearly here in the Faisalabad prep room.",
+              "highlight": "pause for ten seconds to de-escalate",
+              "urduGloss": "ذرا رکیں دوستو — آئیں کشیدگی کم کرنے کے لیے دس سیکنڈ توقف کریں تاکہ یہاں فیصل آباد پریپ روم میں سکون سے سوچ سکیں۔"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "I am just frustrated because without solid statistics, judges may think our speech lacks proof!",
+              "highlight": "without solid statistics",
+              "urduGloss": "مجھے بس اس بات پر جھنجھلاہٹ ہے کہ مضبوط اعدادوشمار کے بغیر جج سمجھ سکتے ہیں کہ ہماری تقریر میں ثبوت کم ہیں!"
+            },
+            {
+              "speaker": "Hina",
+              "line": "And from my perspective, reading ten numbers in a row puts the audience to sleep if we cut our student story!",
+              "highlight": "from my perspective",
+              "urduGloss": "اور میرے نقطہ نظر سے، اگر ہم اپنے طالب علم کی کہانی نکال دیں تو لگاتار دس اعداد پڑھنے سے سامعین اُکتا جائیں گے!"
+            },
+            {
+              "speaker": "Mediator Nadia",
+              "line": "Thank you both for sharing honestly. Let me paraphrase to make sure I heard fairly: Tariq wants rock-solid evidence for credibility, whereas Hina wants a human story that keeps judges engaged.",
+              "highlight": "make sure I heard fairly",
+              "urduGloss": "دیانت داری سے بات رکھنے کا شکریہ۔ مجھے دونوں باتیں دہرانے دیں تاکہ تسلی ہو کہ میں نے منصفانہ سنا: طارق اعتبار کے لیے پختہ ثبوت چاہتے ہیں، جبکہ حنا انسانی کہانی چاہتی ہیں جو ججوں کی توجہ برقرار رکھے۔"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "Yes, that captures my concern accurately — I definitely want the audience engaged too.",
+              "highlight": "captures my concern accurately",
+              "urduGloss": "جی، اس سے میری فکر درست بیان ہوئی — میں بھی یقیناً سامعین کی دلچسپی چاہتا ہوں۔"
+            },
+            {
+              "speaker": "Mediator Nadia",
+              "line": "Notice you both share the exact same goal! Could we meet halfway by opening with Hina’s thirty-second story and immediately backing it up with Tariq’s two strongest survey charts?",
+              "highlight": "share the exact same goal",
+              "urduGloss": "دیکھیں آپ دونوں کا مقصد بالکل ایک ہے! کیا ہم درمیانی راستہ نکال کر حنا کی تیس سیکنڈ کی کہانی سے آغاز کریں اور فوراً بعد طارق کے دو مضبوط سروے چارٹ پیش کریں؟"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "de-escalate",
+              "stressGuide": "dee-ES-kuh-layt",
+              "ipa": "/ˌdiːˈes.kə.leɪt/",
+              "tip": "Give a clear secondary lift on \"dee\" and main stress on ES."
+            },
+            {
+              "word": "mediate",
+              "stressGuide": "MEE-dee-ayt",
+              "ipa": "/ˈmiː.di.eɪt/",
+              "tip": "Stress MEE strongly at the start and glide smoothly through dee-ayt."
+            },
+            {
+              "word": "perspective",
+              "stressGuide": "per-SPEK-tiv",
+              "ipa": "/pəˈspek.tɪv/",
+              "tip": "Lift your voice onto SPEK and finish crisply on /v/."
+            }
+          ],
+          "shadowLines": [
+            "Let us pause for a moment to de-escalate so each of you can share your perspective without interruption.",
+            "Both of you share the same goal — how can we meet halfway by blending human stories with verified evidence?"
+          ],
+          "speakPrompt": "Act as a neutral peer mediator in a Faisalabad debate prep room where one teammate pushes for pure statistics and another pushes for personal stories. De-escalate calmly, paraphrase both perspectives fairly, and suggest how to meet halfway.",
+          "speakStarter": "\"Let us pause to de-escalate so we can hear both sides fairly. I hear that ______ wants ______, whereas ______ wants ______. Since both of you share ______, could we meet halfway by ______?\"",
+          "speakingFrame": [
+            "1. Calm pause: \"Let us pause for a moment to de-escalate and hear each perspective without interruption.\"",
+            "2. Fair paraphrase: \"So ______ values ______, whereas ______ wants ______.\"",
+            "3. Shared goal & bridge: \"Both of you want ______ — could we meet halfway by combining ______ and ______?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Lowering your voice and paraphrasing both views fairly helps ______ a heated debate-room clash.",
+              "opts": [
+                "de-escalate",
+                "multiply",
+                "defensive"
+              ],
+              "ans": "de-escalate",
+              "category": "collocation",
+              "explanation": "\"De-escalate\" means reducing tension and bringing a heated conversation back to calm."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Tariq wants verified statistics to prove credibility, ______ Hina wants a local story to hook listeners.",
+              "opts": [
+                "because",
+                "whereas",
+                "therefore"
+              ],
+              "ans": "whereas",
+              "category": "connector",
+              "explanation": "\"Whereas\" contrasts two valid perspectives neutrally without favoring either side."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Both teammates realized they shared the same goal and agreed to ______ on the speech outline.",
+              "opts": [
+                "meet sideway",
+                "meet middle",
+                "meet halfway"
+              ],
+              "ans": "meet halfway",
+              "category": "error_spot",
+              "explanation": "The natural English idiom for mutual compromise is \"meet halfway\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last Friday our club captain ______ calmly between two frustrated speakers until they agreed on a balanced draft.",
+              "opts": [
+                "mediated",
+                "mediates",
+                "mediating"
+              ],
+              "ans": "mediated",
+              "category": "tense",
+              "explanation": "\"Last Friday\" calls for simple past \"mediated\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which intervention best models neutral, empathetic peer mediation?",
+              "opts": [
+                "Stop fighting both of you and just pick one!",
+                "Let us pause to de-escalate — I hear you both want a persuasive talk, one via data and one via story; how can we meet halfway?",
+                "You both are right and wrong, finish quickly!"
+              ],
+              "ans": "Let us pause to de-escalate — I hear you both want a persuasive talk, one via data and one via story; how can we meet halfway?",
+              "category": "register",
+              "explanation": "Calm pause + fair paraphrase + shared goal + open bridge defines diplomatic mediation."
+            }
+          ],
+          "writingPrompt": "Write an 80–100 word account of mediating a disagreement in a Faisalabad debate prep room, showing how you de-escalated frustration, paraphrased both perspectives fairly, and helped teammates meet halfway.",
+          "writingPlaceholder": "Example: During our Faisalabad debate rehearsal, two teammates grew frustrated over whether to emphasize data or stories...",
+          "writingSample": "During our Faisalabad debate rehearsal, two teammates grew frustrated while arguing over statistics versus personal stories. Stepping in to mediate, I invited a brief pause to de-escalate rising voices and asked each person to share their perspective without interruption. Next, I paraphrased both sides neutrally so everyone felt heard, noting that both cared deeply about persuading the judges. Once they put themselves in each other’s shoes, they reconciled quickly and agreed to meet halfway by opening with a short local story backed immediately by two verified survey charts.",
+          "rubricKeywords": [
+            "frustration",
+            "mediate",
+            "de-escalate",
+            "perspective",
+            "reconcile",
+            "meet halfway"
+          ],
+          "writingChecklist": [
+            "Show neutral paraphrasing without taking sides.",
+            "Include \"de-escalate\", \"perspective\", \"reconcile\", and \"meet halfway\".",
+            "Keep the account focused at 80–100 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "hear both sides",
+              "linkingGuide": "HEER BOHTH SYDZ",
+              "ipa": "/hɪər bəʊθ saɪdz/",
+              "tip": "Keep your pace unhurried with even, reassuring stress on all three words."
+            },
+            {
+              "phrase": "share the same goal",
+              "linkingGuide": "SHAIR thuh SAYM GOHL",
+              "ipa": "/ʃeər ðə seɪm ɡəʊl/",
+              "tip": "Soften \"the\" and stress SHAIR, SAYM, and GOHL warmly to unite listeners."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "While mediating when one teammate feels you summarized their point slightly inaccurately:",
+            "phrases": [
+              "Thank you for correcting me — let me rephrase your perspective so it captures exactly what matters to you.",
+              "I want to stay completely neutral here; tell me if I missed any piece of your concern.",
+              "Now that both perspectives are clear on the table, what feels like a fair way to meet halfway?"
+            ],
+            "urduTip": "ثالثی کے دوران اگر کوئی ساتھی اپنے نکتے کی تصحیح کرے تو خندہ پیشانی سے قبول کریں تاکہ غیر جانبداری برقرار رہے۔"
+          }
+        }
+      },
+      {
+        "id": "u23-l6",
+        "unitId": "u23",
+        "orderIndex": 6,
+        "title": "Role-Play: Repairing Trust & Setting Fair Team Ground Rules",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 10,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Complete a lively fluency sprint role-play in Quetta turning a resolved team clash into three clear, written group ground rules that prevent future miscommunication and keep everyone accountable.",
+          "whyMatters": "Apologies heal today’s tension, while clear team agreements prevent the exact same conflict from repeating next week.",
+          "urduIntro": "اس روانی رول پلے میں آپ صلح کے بعد اعتماد بحال کرنے اور آئندہ غلط فہمیوں سے بچنے کے لیے منصفانہ ٹیم اصول (ground rules) اور تحریری ذمہ داریاں طے کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Science Courtyard, Quetta",
+            "role": "Four-student science-fair group finalizing fair check-in norms and shared commitments after resolving an earlier deadline clash",
+            "goal": "Propose three concrete team ground rules (24-hour check-in, honest boundary notice, neutral feedback), invite every voice, and confirm shared agreement."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the vague \"manage somehow\" and \"do mistake\" slips, then reveal the concrete ground-rules proposal:",
+            "slipSentence": "Next time nobody should do mistake — we will manage somehow later without rules.",
+            "correctedSentence": "To prevent future miscommunication, let us agree on a twenty-four-hour check-in rule and write down each commitment clearly so we all stay accountable.",
+            "why": "Vague promises (\"manage somehow\") fail under stress; concrete check-in agreements + \"make a mistake\" / \"stay accountable\" build lasting trust."
+          },
+          "conceptTitle": "Learn From Friction -> Set 3 Clear Norms -> Confirm Mutual Agreement",
+          "conceptLead": "Lock in long-term team trust in three crisp, practical beats:",
+          "urduConcept": "پائیدار اعتماد کے لیے تین عملی اصول طے کریں: 1) پرانی غلط فہمی سے سبق، 2) واضح چیک اِن اور باؤنڈری کے اصول، 3) سب کی باہمی رضامندی (agreement) اور تحریری ذمہ داری۔",
+          "keyRules": [
+            {
+              "title": "Turn Past Friction Into Clear Positive Norms",
+              "rule": "Focus on what the team WILL do (\"Flag delays 24 hours early\") instead of blaming warnings (\"Nobody should mess up\").",
+              "example": "Let us agree to flag any schedule crunch twenty-four hours early so teammates can meet halfway."
+            },
+            {
+              "title": "Write Down Specific Commitments & Check-In Times",
+              "rule": "Never leave roles vague (\"we will manage somehow\"); name one owner and one review time per task.",
+              "example": "Writing every commitment on our shared checklist ensures no single slide gets overlooked."
+            },
+            {
+              "title": "Confirm Genuine Agreement From Every Member",
+              "rule": "Ask \"Does this agreement feel fair to everyone?\" so quieter teammates can voice boundaries right away.",
+              "example": "Before we wrap up in the courtyard, does every ground rule feel realistic and fair to everyone?"
+            }
+          ],
+          "badExample": "\"Next time nobody do mistake, okay? We will manage somehow before Friday.\"",
+          "goodExample": "\"To keep our trust strong, let us write down three fair ground rules: a twenty-four-hour check-in, honest boundary updates, and calm feedback — does this agreement work for everyone?\"",
+          "examples": [
+            {
+              "sentence": "Turning yesterday’s miscommunication into a clear check-in agreement protects our whole team.",
+              "tip": "Positive forward framing using \"miscommunication\" and \"agreement\"."
+            },
+            {
+              "sentence": "Every commitment on our sheet has one clear owner and a realistic boundary for study evenings.",
+              "tip": "Pairs \"commitment\" and \"boundary\" practically."
+            },
+            {
+              "sentence": "If anyone feels overwhelmed, speaking up early lets the rest of us meet halfway before frustration builds.",
+              "tip": "Weaves \"meet halfway\" and \"frustration\" smoothly."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Next time nobody should do mistake in our group.",
+              "naturalEnglish": "Let us agree on a twenty-four-hour check-in rule so no update gets overlooked.",
+              "urduHint": "انگریزی میں \"do mistake\" نہیں بلکہ \"make a mistake\" ہوتا ہے، اور خوف دلانے کے بجائے مثبت ٹیم اصول (check-in rule) طے کرنا بہتر ہے۔",
+              "explanation": "Use \"make a mistake\" (never \"do mistake\") and state norms positively."
+            },
+            {
+              "commonSlip": "We will manage somehow before the science fair.",
+              "naturalEnglish": "Let us write down each commitment clearly so we all stay accountable.",
+              "urduHint": "\"manage somehow\" غیر واضح وعدہ ہے؛ پختہ ٹیم ورک میں ہر رکن کی واضح ذمہ داری (commitment) اور وقت لکھا جاتا ہے۔",
+              "explanation": "Replace vague \"manage somehow\" with concrete written commitments and review times."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Amina",
+              "line": "Now that we have cleared the air here in our Quetta science courtyard, let us turn that lesson into three simple ground rules.",
+              "highlight": "three simple ground rules",
+              "urduGloss": "اب جب ہم نے یہاں کوئٹہ سائنس صحن میں غلط فہمی دور کر لی ہے، تو آئیں اس سبق کو تین سادہ ٹیم اصولوں میں بدلیں۔"
+            },
+            {
+              "speaker": "Kashif",
+              "line": "Great idea! Rule one: whenever anyone sees a tight deadline coming, we flag it twenty-four hours early instead of staying silent.",
+              "highlight": "flag it twenty-four hours early",
+              "urduGloss": "شاندار خیال ہے! پہلا اصول: جب بھی کسی کو لگے کہ ڈیڈ لائن تنگ ہو رہی ہے تو خاموش رہنے کے بجائے چوبیس گھنٹے پہلے اطلاع دے۔"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Love that — rule two could be respecting honest boundaries so nobody takes on more than their capacity and gets burned out.",
+              "highlight": "respecting honest boundaries",
+              "urduGloss": "بہت خوب — دوسرا اصول دیانت دارانہ حدود (boundaries) کا احترام ہو سکتا ہے تاکہ کوئی اپنی گنجائش سے زیادہ بوجھ لے کر تھکن کا شکار نہ ہو۔"
+            },
+            {
+              "speaker": "Kashif",
+              "line": "And for rule three: if friction ever returns, we use calm \"I\" statements rather than blaming language so we de-escalate right away.",
+              "highlight": "de-escalate right away",
+              "urduGloss": "اور تیسرے اصول کے لیے: اگر کبھی اختلاف پیدا ہو تو ہم الزام تراشی کے بجائے پُرسکون \"I\" بیانات استعمال کریں تاکہ کشیدگی فوراً کم ہو۔"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Let us write down each commitment and check-in time on our shared chart so nothing gets overlooked. Does this agreement feel fair to everyone?",
+              "highlight": "Does this agreement feel fair",
+              "urduGloss": "آئیں اپنے مشترکہ چارٹ پر ہر ذمہ داری اور چیک اِن کا وقت لکھ دیں تاکہ کوئی چیز رہ نہ جائے۔ کیا یہ معاہدہ سب کو منصفانہ لگتا ہے؟"
+            },
+            {
+              "speaker": "Kashif",
+              "line": "Completely fair — we have met halfway, repaired our trust, and now we are ready to stay accountable all week!",
+              "highlight": "repaired our trust",
+              "urduGloss": "بالکل منصفانہ — ہم درمیانی راستے پر متفق ہو گئے، ہمارا اعتماد بحال ہو گیا، اور اب ہم پورا ہفتہ ذمہ داری نبھانے کے لیے تیار ہیں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "commitment",
+              "stressGuide": "kuh-MIT-munt",
+              "ipa": "/kəˈmɪt.mənt/",
+              "tip": "Stress MIT strongly in the middle and keep the first and last syllables light."
+            },
+            {
+              "word": "agreement",
+              "stressGuide": "uh-GREE-munt",
+              "ipa": "/əˈɡriː.mənt/",
+              "tip": "Lift clearly onto GREE with a crisp /ɡr/ blend."
+            },
+            {
+              "word": "halfway",
+              "stressGuide": "haf-WAY",
+              "ipa": "/ˌhɑːfˈweɪ/",
+              "tip": "The \"l\" in \"halfway\" is silent — stress WAY cleanly at the end."
+            }
+          ],
+          "shadowLines": [
+            "Let us write down each commitment and check-in time so no update gets overlooked before Friday.",
+            "Before we wrap up, does this agreement feel fair and realistic to everyone on our team?"
+          ],
+          "speakPrompt": "Fluency sprint in Quetta: lead a 60-second ground-rules huddle after your science group resolved an earlier clash. Propose three concrete norms (early alerts, honest boundaries, calm \"I\" statements) and confirm mutual agreement.",
+          "speakStarter": "\"Now that we have cleared the air, let us set three fair ground rules: first, ______; second, ______; and third, ______. Does this agreement feel ______?\"",
+          "speakingFrame": [
+            "1. Bridge from repair: \"Now that we have reconciled, let us write down three ground rules to protect our trust.\"",
+            "2. Concrete norms: \"First, flag delays twenty-four hours early; second, respect honest boundaries; third, use calm 'I' statements.\"",
+            "3. Confirm shared agreement: \"With every commitment written clearly, does this agreement feel fair to everyone?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Clear check-in norms help teams avoid ______ avoidable mistakes before showcase week.",
+              "opts": [
+                "doing",
+                "do",
+                "making"
+              ],
+              "ans": "making",
+              "category": "error_spot",
+              "explanation": "Always pair \"avoid + -ing\" with the natural collocation \"making mistakes\" (never \"doing mistakes\")."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Writing down every task ______ ensures that no team member’s work gets overlooked.",
+              "opts": [
+                "commitment",
+                "committed",
+                "committing"
+              ],
+              "ans": "commitment",
+              "category": "structure",
+              "explanation": "The noun phrase \"every task commitment\" functions cleanly as the subject."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Before closing our Quetta huddle, we asked whether the new ground rules felt like a fair ______.",
+              "opts": [
+                "defensive",
+                "agreement",
+                "frustration"
+              ],
+              "ans": "agreement",
+              "category": "collocation",
+              "explanation": "\"A fair agreement\" accurately describes mutually accepted team ground rules."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last term our science group ______ three clear check-in norms and finished two days ahead of schedule.",
+              "opts": [
+                "adopts",
+                "adopting",
+                "adopted"
+              ],
+              "ans": "adopted",
+              "category": "tense",
+              "explanation": "\"Last term\" calls for simple past \"adopted\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which closing best locks in lasting team accountability after resolving a disagreement?",
+              "opts": [
+                "Let us write down each commitment and twenty-four-hour check-in clearly — does this agreement feel fair to everyone?",
+                "Nobody do mistake again, we will manage somehow!",
+                "Forget rules, just try harder next time."
+              ],
+              "ans": "Let us write down each commitment and twenty-four-hour check-in clearly — does this agreement feel fair to everyone?",
+              "category": "register",
+              "explanation": "Concrete written commitments + inclusive consent check sustain trust."
+            }
+          ],
+          "writingPrompt": "Write an 80–100 word team ground-rules charter drafted in Quetta after resolving a deadline clash, setting three clear commitments on early alerts, honest boundaries, and calm feedback.",
+          "writingPlaceholder": "Example: Following our courtyard huddle in Quetta, our science team drafted three clear ground rules...",
+          "writingSample": "Following our courtyard huddle in Quetta, our science team turned an earlier miscommunication into a clear written agreement. First, every member commits to flagging schedule crunches twenty-four hours early so teammates can meet halfway without panic. Second, we honor polite boundaries whenever someone’s week reaches full capacity so no task is quietly overlooked. Third, if frustration ever surfaces, we pause to de-escalate and use calm \"I\" statements instead of defensive blame. Writing every commitment beside one clear owner repaired our trust and keeps our whole group accountable through showcase day.",
+          "rubricKeywords": [
+            "miscommunication",
+            "agreement",
+            "commitment",
+            "boundary",
+            "de-escalate",
+            "accountable"
+          ],
+          "writingChecklist": [
+            "Set three specific, positively framed ground rules.",
+            "Include \"agreement\", \"commitment\", \"boundary\", and \"accountable\".",
+            "Aim for 80–100 crisp words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "write down each",
+              "linkingGuide": "ryt DOWN eech",
+              "ipa": "/raɪt daʊn iːtʃ/",
+              "tip": "Soften the /t/ in \"write\" before \"down\" and keep rhythm steady."
+            },
+            {
+              "phrase": "fair to everyone",
+              "linkingGuide": "FAIR tuh EV-ree-wun",
+              "ipa": "/feər tə ˈev.ri.wʌn/",
+              "tip": "Keep \"to\" short (\"tuh\") and give warm emphasis to FAIR and EV."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a ground-rules chat when a quieter teammate looks hesitant about a proposed norm:",
+            "phrases": [
+              "Before we finalize this agreement, I want to make sure every voice is heard — how does that check-in time fit your week?",
+              "If twenty-four hours feels tight on exam days, we can gladly meet halfway on a realistic boundary.",
+              "Remember, these commitments exist to support everyone, never to pressure anyone."
+            ],
+            "urduTip": "ٹیم کے اصول حتمی کرنے سے پہلے خاموش ساتھیوں کی رائے ضرور پوچھیں تاکہ ہر کوئی معاہدے میں شامل محسوس کرے۔"
+          }
+        }
+      },
+      {
+        "id": "u23-l7",
+        "unitId": "u23",
+        "orderIndex": 7,
+        "title": "Unit 17 Empathy, Apologies & Conflict-Resolution Checkpoint",
+        "lessonType": "checkpoint",
+        "totalMin": 18,
+        "speakingMin": 11,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Deliver a poised 2-minute diplomatic leadership reflection uniting accountable apologies, calm \"I\" statements, respectful boundaries, neutral peer mediation, and fair team ground rules.",
+          "whyMatters": "Communicating with empathy and accountability during difficult moments marks genuine Intermediate maturity across school clubs, universities, and workplaces.",
+          "urduIntro": "یہ یونٹ 17 کا چیک پوائنٹ ہے۔ اس میں آپ ذمہ دارانہ معذرت، پُرسکون \"I\" بیانات، شائستہ حدود (boundaries)، غیر جانبدار ثالثی اور ٹیم اصولوں کی تمام مہارتوں کو دو منٹ کے باوقار خطاب میں یکجا کریں گے۔",
+          "scenario": {
+            "setting": "Inter-Campus Peer Mediation Circle, Lahore",
+            "role": "Student peer mediator delivering a 2-minute showcase reflection on resolving team friction with empathy and accountability",
+            "goal": "Demonstrate sincere apology phrasing, calm \"I\" statements, graceful boundary-setting, and neutral de-escalation using Unit 17 vocabulary accurately."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two subtle non-empathic slips in this checkpoint draft, then reveal the diplomatic Intermediate version:",
+            "slipSentence": "I apologize that you misunderstood me — do not take it personally, please.",
+            "correctedSentence": "I acknowledge that my message was unclear — putting myself in your shoes, I can see why that felt frustrating, and I want to make amends cleanly.",
+            "why": "\"Apologize that you misunderstood\" shifts blame, and \"don't take it personally\" dismisses feelings; accountable empathy owns the gap and validates impact."
+          },
+          "conceptTitle": "Unit 17 Checkpoint: Accountability, Empathy & Diplomatic Repair",
+          "conceptLead": "Before delivering your 2-minute Peer Mediation Circle reflection, anchor three timeless diplomatic habits alongside your Unit 17 vocabulary:",
+          "urduConcept": "چیک پوائنٹ خطاب سے پہلے تین پختہ اصول ذہن میں رکھیں: 1) بلا بہانہ اپنی کوتاہی تسلیم کریں (accountable / own up to)، 2) دوسرے کی جگہ خود کو رکھ کر سنیں، 3) پُرسکون ثالثی اور تحریری معاہدے سے اعتماد مضبوط کریں۔",
+          "keyRules": [
+            {
+              "title": "Own Impact Cleanly Without Defensive \"If\" Clauses",
+              "rule": "Use \"I owe you an apology for...\", \"I acknowledge...\", \"I own up to...\", and \"make amends\" without shifting blame.",
+              "example": "I acknowledge my message caused a miscommunication, and I want to stay accountable by making amends tonight."
+            },
+            {
+              "title": "Pair Empathy With Honest Boundaries",
+              "rule": "Use calm \"I\" statements, separate positive intention from real impact, and decline overload gracefully when at full capacity.",
+              "example": "Putting myself in your shoes, I see why the delay felt frustrating; at the same time, honest boundaries keep our commitments realistic."
+            },
+            {
+              "title": "De-Escalate, Mediate & Lock In Fair Ground Rules",
+              "rule": "Paraphrase opposing views neutrally, highlight shared goals, help teammates meet halfway, and confirm written agreements.",
+              "example": "By pausing to de-escalate and summarizing both perspectives, we reconciled quickly and agreed on fair ground rules."
+            }
+          ],
+          "badExample": "\"Sorry that you misunderstood me; don’t take it personally and stop arguing so we manage somehow.\"",
+          "goodExample": "\"I acknowledge my message was unclear and own up to our miscommunication. Putting myself in your shoes, I understand your frustration — let us de-escalate, meet halfway, and confirm a fair written agreement.\"",
+          "examples": [
+            {
+              "sentence": "First, genuine leadership replaces defensive excuses with an accountable apology that acknowledges impact and offers concrete amends.",
+              "tip": "Strong opening uniting defensive, accountable, acknowledge, and amends."
+            },
+            {
+              "sentence": "Second, calm \"I\" statements and polite boundaries prevent small miscommunications from growing into lasting frustration.",
+              "tip": "Clean synthesis of Lessons 2 and 4."
+            },
+            {
+              "sentence": "Finally, pausing to de-escalate, putting ourselves in each other’s shoes, and meeting halfway turns team friction into deeper trust.",
+              "tip": "Memorable Unit 17 checkpoint closing."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "I apologize that you misunderstood my message.",
+              "naturalEnglish": "I acknowledge my message was unclear, and I want to make amends cleanly.",
+              "urduHint": "\"apologize that you misunderstood\" الزام دوسرے پر ڈالتا ہے؛ اپنی وضاحت کی کمی تسلیم کر کے \"make amends\" کی طرف بڑھیں۔",
+              "explanation": "Never blame the listener inside an apology; own the unclear phrasing directly."
+            },
+            {
+              "commonSlip": "Do not take it personally, please.",
+              "naturalEnglish": "Putting myself in your shoes, I can see why that felt frustrating.",
+              "urduHint": "\"Do not take it personally\" جذبات کو نظر انداز کرتا لگتا ہے؛ ہمدردی کے ساتھ \"Putting myself in your shoes...\" کہیں۔",
+              "explanation": "Empathetic validation cools frustration far more effectively than telling someone not to feel hurt."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Circle Chair",
+              "line": "Welcome to our Lahore Inter-Campus Peer Mediation Circle! Hamza, what three communication habits resolve team conflict best?",
+              "highlight": "resolve team conflict best",
+              "urduGloss": "ہمارے لاہور انٹر کیمپس پیئر میڈیشن سرکل میں خوش آمدید! حمزہ، کون سی تین ابلاغی عادات ٹیم کے اختلافات کو بہترین انداز میں حل کرتی ہیں؟"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "First, whenever a miscommunication happens, deliver a sincere accountable apology: acknowledge the impact, own up to your part without defensive excuses, and make amends.",
+              "highlight": "deliver a sincere accountable apology",
+              "urduGloss": "پہلا، جب بھی کوئی غلط فہمی ہو تو مخلص اور ذمہ دارانہ معذرت کریں: اثر تسلیم کریں، دفاعی بہانوں کے بغیر اپنا حصہ مانیں اور تلافی کریں۔"
+            },
+            {
+              "speaker": "Circle Chair",
+              "line": "Well said! How do we voice frustration or say no to extra work without sparking fresh friction?",
+              "highlight": "voice frustration or say no",
+              "urduGloss": "بہت عمدہ! ہم نئی کشیدگی پیدا کیے بغیر اپنی جھنجھلاہٹ کیسے بیان کریں یا اضافی کام سے معذرت کیسے کریں؟"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Use calm \"I\" statements that separate positive intention from real impact, and set honest boundaries gracefully whenever your week is at full capacity.",
+              "highlight": "separate positive intention from real impact",
+              "urduGloss": "پُرسکون \"I\" بیانات استعمال کریں جو نیک نیتی اور عملی اثر میں فرق واضح کریں، اور جب شیڈول بھرا ہو تو شائستگی سے واضح حدود طے کریں۔"
+            },
+            {
+              "speaker": "Circle Chair",
+              "line": "And if two teammates are already upset, how does a student mediator help them reconcile?",
+              "highlight": "help them reconcile",
+              "urduGloss": "اور اگر دو ساتھی پہلے ہی ناراض ہوں تو ایک طالب علم ثالث ان کی صلح میں کیسے مدد کرتا ہے؟"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Pause to de-escalate, paraphrase both perspectives neutrally, invite everyone to put themselves in each other’s shoes, meet halfway, and lock in clear written ground rules!",
+              "highlight": "paraphrase both perspectives neutrally",
+              "urduGloss": "کشیدگی کم کرنے کے لیے توقف کریں، دونوں کے نقطہ نظر کو غیر جانبداری سے دہرائیں، سب کو ایک دوسرے کی جگہ سوچنے کی دعوت دیں، درمیانی راستہ نکالیں اور واضح تحریری اصول طے کر لیں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "miscommunication",
+              "stressGuide": "mis-kuh-myoo-ni-KAY-shun",
+              "ipa": "/ˌmɪs.kəˌmjuː.nɪˈkeɪ.ʃən/",
+              "tip": "Checkpoint review: crisp main stress on KAY."
+            },
+            {
+              "word": "accountable",
+              "stressGuide": "uh-KOWN-tuh-bul",
+              "ipa": "/əˈkaʊn.tə.bəl/",
+              "tip": "Checkpoint review: firm middle stress on KOWN."
+            },
+            {
+              "word": "de-escalate",
+              "stressGuide": "dee-ES-kuh-layt",
+              "ipa": "/ˌdiːˈes.kə.leɪt/",
+              "tip": "Checkpoint review: strong stress on ES."
+            }
+          ],
+          "shadowLines": [
+            "Genuine leadership replaces defensive excuses with an accountable apology, calm \"I\" statements, and honest boundaries.",
+            "Pausing to de-escalate and paraphrasing both perspectives fairly helps frustrated teammates reconcile and meet halfway."
+          ],
+          "speakPrompt": "Deliver a 2-minute reflection at Lahore’s Inter-Campus Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, polite boundaries, and neutral mediation turn team conflict into lasting trust.",
+          "speakStarter": "\"Good afternoon everyone! Whenever miscommunication tests a team, three diplomatic habits help us reconcile: first, staying ______; second, setting ______; and third, pausing to ______...\"",
+          "speakingFrame": [
+            "1. Accountable apologies: \"First, acknowledge impact, own up to mistakes without defensive excuses, and make amends.\"",
+            "2. Calm expression & boundaries: \"Second, use 'I' statements that honor intention and set polite boundaries before overload builds.\"",
+            "3. Neutral mediation & norms: \"Finally, pause to de-escalate, put yourself in each other's shoes, meet halfway, and confirm clear ground rules.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Staying ______ when a deadline slips earns far more respect than blaming busy schedules.",
+              "opts": [
+                "account",
+                "accountable",
+                "defensive"
+              ],
+              "ans": "accountable",
+              "category": "structure",
+              "explanation": "The linking verb \"staying\" takes the adjective \"accountable\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Instead of blaming a listener with \"sorry you misunderstood\", ______ that your message was unclear.",
+              "opts": [
+                "dismiss",
+                "ignore",
+                "acknowledge"
+              ],
+              "ans": "acknowledge",
+              "category": "error_spot",
+              "explanation": "\"Acknowledge that my message was unclear\" takes direct, non-defensive ownership."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Pausing briefly to ______ rising voices gives both frustrated teammates room to listen again.",
+              "opts": [
+                "de-escalate",
+                "multiply",
+                "overlook"
+              ],
+              "ans": "de-escalate",
+              "category": "collocation",
+              "explanation": "\"De-escalate rising voices / tension\" is the exact mediation collocation."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. ______ both students held strong opinions, neutral paraphrasing helped them recognize their shared goal and meet halfway.",
+              "opts": [
+                "Therefore",
+                "Although",
+                "Because"
+              ],
+              "ans": "Although",
+              "category": "connector",
+              "explanation": "\"Although\" frames the initial contrast before highlighting the constructive breakthrough."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which statement best crowns Unit 17’s empathy and conflict-resolution mastery?",
+              "opts": [
+                "Tell upset teammates not to take things personally and move on fast.",
+                "Apologize only when proven wrong and protect your ego first.",
+                "Own mistakes without defensive excuses, separate intention from impact with calm 'I' statements, honor polite boundaries, and mediate neutrally to meet halfway."
+              ],
+              "ans": "Own mistakes without defensive excuses, separate intention from impact with calm 'I' statements, honor polite boundaries, and mediate neutrally to meet halfway.",
+              "category": "register",
+              "explanation": "Unites every Unit 17 principle with poised Intermediate diplomacy."
+            }
+          ],
+          "writingPrompt": "Write an 85–100 word synthesis for Lahore’s Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, respectful boundaries, and neutral mediation transform team conflict into lasting collaboration.",
+          "writingPlaceholder": "Example: Real communication maturity shows up most clearly when a team faces miscommunication or tension...",
+          "writingSample": "Real communication maturity shows up most clearly when a team faces miscommunication or deadline tension. First, staying accountable means acknowledging real impact, owning up to mistakes without defensive excuses, and offering concrete amends. Second, calm \"I\" statements separate positive intention from frustration, while polite boundaries prevent quiet overload before commitments get overlooked. Finally, when two teammates clash, pausing to de-escalate, putting ourselves in each other’s shoes, and paraphrasing both perspectives neutrally helps everyone reconcile, meet halfway, and lock in fair written ground rules that protect team trust.",
+          "rubricKeywords": [
+            "miscommunication",
+            "accountable",
+            "defensive",
+            "boundary",
+            "de-escalate",
+            "reconcile"
+          ],
+          "writingChecklist": [
+            "Synthesize apologies, 'I' statements, boundaries, and mediation cleanly.",
+            "Include at least five Unit 17 vocabulary items accurately.",
+            "Keep the synthesis tightly crafted within 85–100 words."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u16",
+            "prompt": "Bridge from Unit 16: explain how the calm self-reflection you practiced for STAR interview challenges equips you to clear the air and mediate team friction with poise.",
+            "answerHint": "Try \"Just as strong interview answers own a challenge honestly and highlight what we fixed, clear team mediation owns miscommunication without defensiveness and locks in fair ground rules.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "own up to mistakes",
+              "linkingGuide": "oh-NUP tuh mi-STAYKS",
+              "ipa": "/əʊn ʌp tə mɪˈsteɪks/",
+              "tip": "Link \"own + up\" smoothly and reduce \"to\" to \"tuh\" for confident natural cadence."
+            },
+            {
+              "phrase": "put ourselves in their",
+              "linkingGuide": "put owr-SELVZ in thair",
+              "ipa": "/pʊt aʊəˈselvz ɪn ðeər/",
+              "tip": "Give warm emphasis to SELVZ and SHOOZ when modeling empathy aloud."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 17 Peer Mediation Checkpoint if you want to refine a diplomatic phrase:",
+            "phrases": [
+              "Let me express that with greater empathy: putting myself in your shoes, I see why that delay felt frustrating.",
+              "To be crystal clear on accountability, an effective apology owns the oversight without conditional 'if' clauses.",
+              "And whenever friction persists, naming our shared goal first invites both sides to meet halfway."
+            ],
+            "urduTip": "سفارتی یا ہمدردانہ گفتگو میں الفاظ کو مزید نرم اور واضح بنانا قیادت اور ذہنی پختگی کی علامت ہے۔"
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "u17",
-    "orderIndex": 15,
+    "orderIndex": 18,
     "stage": "Intermediate",
     "title": "Media Literacy, Evaluating Claims & Summarizing News",
     "focusSkills": "Reading, Critical Listening & Spoken Summaries",
@@ -25604,9 +31112,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include all three media checks (source, evidence, objective tone) clearly."
           ],
           "spiralReview": {
-            "fromUnitId": "u16",
-            "prompt": "Bridge from Unit 14: recall how you verified every scholarship qualification carefully before evaluating whether a viral news headline is verified or sensational.",
-            "answerHint": "Try \"Just as we verify every qualification before applying, responsible readers check official sources before trusting a sensational headline.\""
+            "fromUnitId": "u23",
+            "prompt": "Bridge from Unit 17: carry the calm, non-defensive neutrality you practiced during peer mediation into evaluating whether a viral news headline is verified or sensational.",
+            "answerHint": "Try \"Just as good mediators separate emotional frustration from objective facts, careful readers verify original sources before trusting a sensational headline.\""
           },
           "connectedSpeech": [
             {
@@ -25690,7 +31198,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Citing both official data and commuter voices keeps our summary objective and free of bias.",
-              "tip": "Weaves Unit 15 vocabulary naturally."
+              "tip": "Weaves Unit 18 vocabulary naturally."
             }
           ],
           "l1Traps": [
@@ -25930,7 +31438,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Because misleading claims spread easily on the internet, our desk verifies every health tip with a doctor or nurse.",
-              "tip": "Includes \"on the internet\" and Unit 15 vocabulary naturally."
+              "tip": "Includes \"on the internet\" and Unit 18 vocabulary naturally."
             }
           ],
           "l1Traps": [
@@ -26170,7 +31678,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Writing an objective headline and concise 5W lead keeps student journalism trustworthy.",
-              "tip": "Applies Unit 15 principles directly."
+              "tip": "Applies Unit 18 principles directly."
             }
           ],
           "l1Traps": [
@@ -26843,7 +32351,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u17-l7",
         "unitId": "u17",
         "orderIndex": 7,
-        "title": "Unit 15 Intermediate Stage Media Literacy & Oracy Checkpoint",
+        "title": "Unit 18 Intermediate Stage Media Literacy & Oracy Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 11,
@@ -26864,7 +32372,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Drop \"about\" directly after \"verify\" (\"verify the source\"), and use \"very / highly misleading\" (never \"too much misleading\") before an adjective."
           },
           "conceptTitle": "Intermediate Capstone: \"Verify [Source]\" & Crisp Objective Tone",
-          "conceptLead": "Before presenting your Intermediate Stage capstone brief, lock in two final polish checks alongside your complete Unit 15 media-literacy toolkit:",
+          "conceptLead": "Before presenting your Intermediate Stage capstone brief, lock in two final polish checks alongside your complete Unit 18 media-literacy toolkit:",
           "urduConcept": "انٹرمیڈیٹ چیک پوائنٹ سے پہلے دو آخری اصول یاد رکھیں: verify کے فوراً بعد موضوع یا ماخذ لگائیں (verify the source — بغیر about کے)، اور misleading سے پہلے \"too much\" کے بجائے \"very\" یا \"highly\" استعمال کریں۔",
           "keyRules": [
             {
@@ -26896,7 +32404,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "According to two independent outlets in Quetta, objective reporting reduces bias and builds public trust.",
-              "tip": "Polished capstone closing weaving Unit 15 vocabulary."
+              "tip": "Polished capstone closing weaving Unit 18 vocabulary."
             }
           ],
           "l1Traps": [
@@ -27055,9 +32563,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Balance objective 5W reporting with a clear bias critique and practical verification step."
           ],
           "spiralReview": {
-            "fromUnitId": "u16",
-            "prompt": "Bridge from Unit 14: combine poised interview composure with objective journalistic reporting as you deliver your 2-minute Quetta Media Literacy Colloquium brief.",
-            "answerHint": "Try \"Good afternoon Quetta Colloquium — before trusting a very misleading headline, responsible readers verify the source and check whether quotes were taken out of context.\""
+            "fromUnitId": "u23",
+            "prompt": "Bridge from Unit 17: pair empathetic, non-blaming poise from conflict resolution with objective journalistic reporting as you deliver your 2-minute Quetta Media Literacy Colloquium brief.",
+            "answerHint": "Try \"Good afternoon Quetta Colloquium — just as we de-escalate misunderstandings by checking facts first, responsible readers verify original sources before repeating dramatic headlines.\""
           },
           "connectedSpeech": [
             {
@@ -27074,7 +32582,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 15 Intermediate Stage Checkpoint if you catch a preposition or intensifier slip:",
+            "situation": "During your 2-minute Unit 18 Intermediate Stage Checkpoint if you catch a preposition or intensifier slip:",
             "phrases": [
               "Sorry — responsible readers always verify the source directly, without \"about\".",
               "Let me tighten that critique: that cropped headline is very misleading (not \"too much misleading\") because it takes one line out of context.",
@@ -27088,7 +32596,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u7",
-    "orderIndex": 16,
+    "orderIndex": 19,
     "stage": "Advanced",
     "title": "Analytical Reading & Concise Summaries",
     "focusSkills": "Reading, Writing & Vocabulary",
@@ -27410,7 +32918,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u17",
-            "prompt": "Bridge from Intermediate Unit 15: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on Lahore’s urban tree canopy.",
+            "prompt": "Bridge from Intermediate Unit 18: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on Lahore’s urban tree canopy.",
             "answerHint": "Try \"The author argues that expanding urban tree canopy lowers summer heat, and strong evidence from Lahore street thermometers supports that claim.\""
           },
           "connectedSpeech": [
@@ -28648,7 +34156,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u7-l7",
         "unitId": "u7",
         "orderIndex": 7,
-        "title": "Unit 16 Analytical Reading & Synthesis Checkpoint",
+        "title": "Unit 19 Analytical Reading & Synthesis Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 12,
@@ -28840,7 +34348,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "By distinguishing verified evidence from differing policy implications, concise synthesis empowers students to evaluate complex debates objectively.",
               "category": "register",
-              "explanation": "Elevated precision and concise synthesis conclude Unit 16 at full Advanced mastery."
+              "explanation": "Elevated precision and concise synthesis conclude Unit 19 at full Advanced mastery."
             }
           ],
           "writingPrompt": "Write a 45-70 word spoken-style paragraph summarizing the article’s main claim and two pieces of evidence, using your own words.",
@@ -28861,7 +34369,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u17",
-            "prompt": "Bridge from Intermediate Unit 15: bring your objective newsroom fact-checking mindset into Quetta’s Academic Reading Colloquium to synthesize two credible claims cleanly.",
+            "prompt": "Bridge from Intermediate Unit 18: bring your objective newsroom fact-checking mindset into Quetta’s Academic Reading Colloquium to synthesize two credible claims cleanly.",
             "answerHint": "Try \"One of the main reasons this synthesis holds credibility is that both objective studies verify local rainfall evidence before drawing practical implications.\""
           },
           "connectedSpeech": [
@@ -28879,7 +34387,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 2-minute Unit 16 Academic Reading Checkpoint if you spot a plural or stative-verb slip:",
+            "situation": "During your 2-minute Unit 19 Academic Reading Checkpoint if you spot a plural or stative-verb slip:",
             "phrases": [
               "Sorry — one of the main reasons recharge varies is geology, keeping \"reasons\" plural.",
               "Let me phrase that concisely: long-term storage depends on local rainfall, not \"is depending on\".",
@@ -28893,7 +34401,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u8",
-    "orderIndex": 17,
+    "orderIndex": 20,
     "stage": "Advanced",
     "title": "Wellbeing, Expressions & Class Debate",
     "focusSkills": "Speaking, Vocabulary & Critical Thinking",
@@ -29215,7 +34723,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u7",
-            "prompt": "Bridge from Unit 16: notice how academic reading relies on concise evidence, whereas supportive peer conversation blends natural everyday expressions (\"take a breather\", \"step by step\") with calm tone.",
+            "prompt": "Bridge from Unit 19: notice how academic reading relies on concise evidence, whereas supportive peer conversation blends natural everyday expressions (\"take a breather\", \"step by step\") with calm tone.",
             "answerHint": "Try \"Even though we must work hard before finals, let us take a breather on the courtyard bench and plan our revision step by step.\""
           },
           "connectedSpeech": [
@@ -30453,7 +35961,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u8-l7",
         "unitId": "u8",
         "orderIndex": 7,
-        "title": "Unit 17 Structured Debate & Empathetic Oracy Checkpoint",
+        "title": "Unit 20 Structured Debate & Empathetic Oracy Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 12,
@@ -30645,7 +36153,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "In my opinion, as we discuss wellbeing together, finding principled middle ground honours both high academic standards and healthy student rest.",
               "category": "register",
-              "explanation": "Clean idioms, zero preposition traps, and statesmanlike synthesis crown Unit 17."
+              "explanation": "Clean idioms, zero preposition traps, and statesmanlike synthesis crown Unit 20."
             }
           ],
           "writingPrompt": "Write 3–4 sentences summarizing a debate you participated in, including your opening statement, a counter-argument you addressed, and an empathetic closing.",
@@ -30666,7 +36174,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u7",
-            "prompt": "Bridge from Unit 16: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute Lahore debate speech on student wellbeing.",
+            "prompt": "Bridge from Unit 19: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute Lahore debate speech on student wellbeing.",
             "answerHint": "Try \"In my opinion, let us discuss wellbeing honestly: credible research shows balanced rest prevents burnout, and although I concede exam pressure is real, middle ground serves everyone.\""
           },
           "connectedSpeech": [
@@ -30684,7 +36192,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 3-minute Unit 17 Debate Showcase in Lahore if you catch an opener or preposition slip:",
+            "situation": "During your 3-minute Unit 20 Debate Showcase in Lahore if you catch an opener or preposition slip:",
             "phrases": [
               "Sorry — in my opinion (not \"according to my opinion\"), both study ambition and evening rest belong together.",
               "Let me phrase that directly: as we discuss student wellbeing (without \"on\"), let us respect every perspective.",
@@ -30698,7 +36206,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u18",
-    "orderIndex": 18,
+    "orderIndex": 21,
     "stage": "Advanced",
     "title": "Persuasive Pitching, Community Entrepreneurship & Impact",
     "focusSkills": "Speaking, Persuasive Structure & Social Impact",
@@ -31021,7 +36529,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u8",
-            "prompt": "Bridge from Unit 17: carry the empathetic clarity of respectful debate into a crisp one-sentence social-venture value proposition for Karachi’s Innovation Lab.",
+            "prompt": "Bridge from Unit 20: carry the empathetic clarity of respectful debate into a crisp one-sentence social-venture value proposition for Karachi’s Innovation Lab.",
             "answerHint": "Try \"Our social venture helps Karachi families save on textbooks by coordinating a peer-led campus swap prototype that scales easily.\""
           },
           "connectedSpeech": [
@@ -31586,7 +37094,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "With a modest seed grant, our Lahore pilot expects to break even and prove long-term viability by November.",
-              "tip": "Concise executive call to action using Unit 18 vocabulary."
+              "tip": "Concise executive call to action using Unit 21 vocabulary."
             }
           ],
           "l1Traps": [
@@ -32265,7 +37773,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u18-l7",
         "unitId": "u18",
         "orderIndex": 7,
-        "title": "Unit 18 Persuasive Pitching & Impact Checkpoint",
+        "title": "Unit 21 Persuasive Pitching & Impact Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 12,
@@ -32286,7 +37794,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Follow \"aim\" with \"to + base verb\" (\"aim to scale\"), and use the natural collocation \"has a meaningful impact on [group]\" (never \"gives a big impact to\")."
           },
           "conceptTitle": "Demo Day Polish: \"Aim to Scale\" & \"Impact On\"",
-          "conceptLead": "Before delivering your end-to-end Unit 18 pitch, lock in two high-value collocations alongside your complete 4-part persuasive arc:",
+          "conceptLead": "Before delivering your end-to-end Unit 21 pitch, lock in two high-value collocations alongside your complete 4-part persuasive arc:",
           "urduConcept": "ڈیمو ڈے پِچ سے پہلے دو اہم تراکیب پکی کر لیں: مقصد بیان کرنے کے لیے \"aim to + پہلی شکل\" (aim to scale) لگائیں، اور اثر بیان کرنے کے لیے ہمیشہ \"has a meaningful impact on [لوگ]\" استعمال کریں۔",
           "keyRules": [
             {
@@ -32457,7 +37965,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "We aim to scale this resourceful venture responsibly across Sialkot — with transparent accountability, your partnership will have a lasting impact on student families.",
               "category": "register",
-              "explanation": "Clean collocations, realistic governance, and inspiring vision close Unit 18 seamlessly."
+              "explanation": "Clean collocations, realistic governance, and inspiring vision close Unit 21 seamlessly."
             }
           ],
           "writingPrompt": "Write a polished 85–120 word Demo Day closing pitch summarizing your community venture in Sialkot: problem hook, prototype viability, measurable impact (\"has a meaningful impact on\"), scaling goal (\"aim to scale\"), and exact call to action.",
@@ -32478,7 +37986,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u8",
-            "prompt": "Bridge from Unit 17: bring principled concession and empathetic poise from parliamentary debate into your 3-minute Sialkot Changemakers Demo Day venture pitch.",
+            "prompt": "Bridge from Unit 20: bring principled concession and empathetic poise from parliamentary debate into your 3-minute Sialkot Changemakers Demo Day venture pitch.",
             "answerHint": "Try \"We openly concede that early supply planning requires discipline; next year we aim to scale this clean-energy venture responsibly so it has a meaningful impact on local families.\""
           },
           "connectedSpeech": [
@@ -32510,7 +38018,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
   },
   {
     "id": "u19",
-    "orderIndex": 19,
+    "orderIndex": 22,
     "stage": "Advanced",
     "title": "Academic Discussion, Interpreting Data & Cause-Effect",
     "focusSkills": "Speaking, Analytical Reasoning & Academic Precision",
@@ -32669,7 +38177,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Cooling fans and lab computers account for nearly sixty percent of daytime electricity consumption.",
-              "tip": "Uses Unit 19 phrasal verb \"account for\" accurately."
+              "tip": "Uses Unit 22 phrasal verb \"account for\" accurately."
             },
             {
               "sentence": "Although monthly figures fluctuate during exams, the data indicates a significant correlation with quieter study spaces.",
@@ -32833,7 +38341,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u18",
-            "prompt": "Bridge from Unit 18: take the measured pilot metrics from your entrepreneurship pitch and interpret multi-term chart trends objectively in Lahore’s data lab.",
+            "prompt": "Bridge from Unit 21: take the measured pilot metrics from your entrepreneurship pitch and interpret multi-term chart trends objectively in Lahore’s data lab.",
             "answerHint": "Try \"The five-year bar graph shows a steady upward trend in campus solar adoption, and this survey data suggests a significant drop in afternoon diesel use.\""
           },
           "connectedSpeech": [
@@ -33158,7 +38666,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Testing whether bus frequency or ticket price is the larger contributing factor would make the correlation even clearer.",
-              "tip": "Collaborative suggestion using Unit 19 vocabulary."
+              "tip": "Collaborative suggestion using Unit 22 vocabulary."
             }
           ],
           "l1Traps": [
@@ -34071,14 +39579,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u19-l7",
         "unitId": "u19",
         "orderIndex": 7,
-        "title": "Unit 19 Academic Data & Cause-Effect Checkpoint",
+        "title": "Unit 22 Academic Data & Cause-Effect Checkpoint",
         "lessonType": "checkpoint",
         "totalMin": 18,
         "speakingMin": 12,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Lead a structured 2–3 minute analytical data briefing in Karachi combining trend interpretation, multi-factor cause-effect hedging, and clean \"increase in\" + single-connector syntax.",
-          "whyMatters": "Delivering an evidence-backed analytical talk with exact prepositions and disciplined hedging prepares you for university seminars and the Unit 20 Capstone.",
+          "whyMatters": "Delivering an evidence-backed analytical talk with exact prepositions and disciplined hedging prepares you for university seminars and the Unit 24 Capstone.",
           "urduIntro": "اس چیک پوائنٹ سبق میں آپ کراچی ینگ ریسرچرز کانفرنس میں دو سے تین منٹ کا ڈیٹا اور سبب و نتیجے کا تجزیاتی بریف پیش کریں گے، اور \"rapid increase in solar use\" نیز \"Because of..., streets heat up\" (بغیر اضافی so کے) جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
             "setting": "Young Researchers Analytical Briefing — Conference Room, Karachi",
@@ -34092,7 +39600,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Use \"increase in [topic]\" (never \"increase of\") with present perfect \"There has been\" for recent change, and NEVER pair \"Because / Because of\" with \"so\" in the same sentence."
           },
           "conceptTitle": "Researcher Polish: \"Increase In\" & Single Cause-Effect Connectors",
-          "conceptLead": "Before delivering your Unit 19 analytical briefing, lock in two final academic precision rules alongside your complete trend and hedging toolkit:",
+          "conceptLead": "Before delivering your Unit 22 analytical briefing, lock in two final academic precision rules alongside your complete trend and hedging toolkit:",
           "urduConcept": "تحقیقی بریفنگ سے پہلے دو باریک اصول پکے کر لیں: اضافے کے لیے ہمیشہ \"increase in [موضوع]\" (increase of نہیں) لگائیں، اور ایک ہی جملے میں \"Because of\" اور \"so\" دونوں ایک ساتھ کبھی نہ لگائیں۔",
           "keyRules": [
             {
@@ -34124,7 +39632,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Transparent methodology and clear correlation data allow researchers to draw a conclusion responsibly.",
-              "tip": "Polished Unit 19 closing statement."
+              "tip": "Polished Unit 22 closing statement."
             }
           ],
           "l1Traps": [
@@ -34168,7 +39676,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Dr. Sana",
-              "line": "Measured, coherent, and free of overclaiming — you have shown true academic precision ready for the Unit 20 Capstone!",
+              "line": "Measured, coherent, and free of overclaiming — you have shown true academic precision ready for the Unit 24 Capstone!",
               "highlight": "true academic precision",
               "urduGloss": "محتاط، مربوط اور مبالغے سے پاک — آپ نے حقیقی علمی درستگی دکھائی ہے جو یونٹ ۲۰ کے کیپ اسٹون کے لیے تیار ہے!"
             }
@@ -34263,7 +39771,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "Overall, our methodology indicates a rapid increase in solar adoption; while noting our single-district limitation, the evidence suggests substantial long-term savings.",
               "category": "register",
-              "explanation": "Accurate prepositions, explicit scope limits, and hedged evidence crown Unit 19."
+              "explanation": "Accurate prepositions, explicit scope limits, and hedged evidence crown Unit 22."
             }
           ],
           "writingPrompt": "Write a polished 85–120 word Young Researchers analytical brief synthesizing a Karachi campus trend (solar adoption, shade, or energy savings), transparent methodology, clean cause-effect chains, and a hedged conclusion.",
@@ -34284,7 +39792,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u18",
-            "prompt": "Bridge from Unit 18: apply your transparent venture accountability mindset to present an objective Karachi analytical briefing acknowledging both rapid solar growth and clear sample limitations.",
+            "prompt": "Bridge from Unit 21: apply your transparent venture accountability mindset to present an objective Karachi analytical briefing acknowledging both rapid solar growth and clear sample limitations.",
             "answerHint": "Try \"There has been a rapid increase in solar use across Karachi schools; because of limited shade, unshaded streets heat up fast, though our methodology notes one sample limitation.\""
           },
           "connectedSpeech": [
@@ -34302,7 +39810,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 3-minute Unit 19 Karachi Analytical Briefing if you catch a preposition or double-conjunction slip:",
+            "situation": "During your 3-minute Unit 22 Karachi Analytical Briefing if you catch a preposition or double-conjunction slip:",
             "phrases": [
               "Sorry — there has been a rapid increase in solar use (using \"in\" rather than \"of\").",
               "Let me tighten that causal sentence: because of limited shade, neighbourhood streets heat up fast (dropping \"so\").",
@@ -34315,8 +39823,1850 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     ]
   },
   {
+    "id": "u24",
+    "orderIndex": 23,
+    "stage": "Advanced",
+    "title": "Modern Workplace, University & Digital Professional Oracy",
+    "focusSkills": "Professional Standups, Feedback & Leadership",
+    "summary": "Lead crisp 90-second standups, exchange constructive peer feedback, flag timeline risks transparently, write executive action-item recaps, and chair focused hybrid meetings.",
+    "whyItMatters": "University labs, internships, and modern Pakistani tech and global workplaces reward speakers who stay concise, transparent, and solution-oriented on live and hybrid calls.",
+    "speakingTargetMin": 68,
+    "objectives": [
+      "Deliver concise 90-second progress standups naming deliverables, milestones, and blockers without rambling.",
+      "Give and receive constructive feedback, escalate timeline risks early, and navigate hybrid call audio lag gracefully.",
+      "Chair a timed decision meeting and write an executive recap with clear owners, action items, and alignment."
+    ],
+    "vocab": [
+      {
+        "word": "agenda",
+        "ipa": "/əˈdʒen.də/",
+        "urdu": "ایجنڈا / کارروائی کی فہرست",
+        "ex": "Sharing a three-point agenda before the call keeps every speaker focused."
+      },
+      {
+        "word": "blocker",
+        "ipa": "/ˈblɒk.ər/",
+        "urdu": "رکاوٹ / کام روکنے والا مسئلہ",
+        "ex": "Our main blocker today is waiting for sensor calibration data from the lab."
+      },
+      {
+        "word": "deliverable",
+        "ipa": "/dɪˈlɪv.ər.ə.bəl/",
+        "urdu": "طے شدہ حتمی کام",
+        "ex": "Each intern owns one measurable deliverable before Friday’s demo review."
+      },
+      {
+        "word": "milestone",
+        "ipa": "/ˈmaɪl.stəʊn/",
+        "urdu": "اہم سنگِ میل",
+        "ex": "Completing user testing in Islamabad marked our second major project milestone."
+      },
+      {
+        "word": "constructive",
+        "ipa": "/kənˈstrʌk.tɪv/",
+        "urdu": "تعمیری",
+        "ex": "Constructive feedback focuses on specific evidence and clear next steps rather than personal criticism."
+      },
+      {
+        "word": "transparent",
+        "ipa": "/trænˈspær.ənt/",
+        "urdu": "شفاف / کھلا اور واضح",
+        "ex": "Being transparent about a schedule risk early gives mentors time to adjust scope."
+      },
+      {
+        "word": "concise",
+        "ipa": "/kənˈsaɪs/",
+        "urdu": "مختصر اور جامع",
+        "ex": "A concise ninety-second briefing respects everyone’s time while highlighting key risks."
+      },
+      {
+        "word": "escalate",
+        "ipa": "/ˈes.kə.leɪt/",
+        "urdu": "بالا سطح پر آگاہ کرنا",
+        "ex": "If the server outage continues past noon, we will escalate the issue to the lead engineer."
+      },
+      {
+        "word": "align",
+        "ipa": "/əˈlaɪn/",
+        "urdu": "ہم آہنگ ہونا / متفق ہونا",
+        "ex": "Let us align on top priorities before assigning individual research tasks."
+      },
+      {
+        "word": "bandwidth",
+        "ipa": "/ˈbænd.wɪdθ/",
+        "urdu": "کام کی گنجائش / دستیاب وقت",
+        "ex": "Right now our design team does not have the bandwidth to add two extra screens before launch."
+      },
+      {
+        "word": "action item",
+        "ipa": "/ˈæk.ʃən ˌaɪ.təm/",
+        "urdu": "عملی ذمہ داری / طے شدہ قدم",
+        "ex": "Every action item in our recap includes one clear owner and a firm due date."
+      },
+      {
+        "word": "circle back",
+        "ipa": "/ˈsɜː.kəl bæk/",
+        "urdu": "دوبارہ رابطہ یا رجوع کرنا",
+        "ex": "Let me check the budget figures and circle back to you by four o’clock."
+      },
+      {
+        "word": "walk through",
+        "ipa": "/wɔːk θruː/",
+        "urdu": "مرحلہ وار وضاحت کرنا",
+        "ex": "Zain will walk through the prototype dashboard in three minutes before we vote."
+      },
+      {
+        "word": "keep in the loop",
+        "ipa": "/kiːp ɪn ðə luːp/",
+        "urdu": "باخبر رکھنا",
+        "ex": "Please keep our Karachi coordinator in the loop whenever delivery dates shift."
+      },
+      {
+        "word": "wrap up",
+        "ipa": "/ræp ʌp/",
+        "urdu": "مختصر خلاصے کے ساتھ ختم کرنا",
+        "ex": "To wrap up on schedule, let us confirm all three owners and next Tuesday’s checkpoint."
+      }
+    ],
+    "requiresCheckpoint": true,
+    "lessons": [
+      {
+        "id": "u24-l1",
+        "unitId": "u24",
+        "orderIndex": 1,
+        "title": "Running a Crisp 90-Second Standup: Progress, Plans & Blockers",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Deliver a sharp, high-signal 90-second project standup aloud covering completed work, today’s concrete deliverable, and any blocker with a specific ask.",
+          "whyMatters": "University labs, startups, and global remote teams begin each morning with quick standups — concise, action-oriented updates immediately build professional credibility.",
+          "urduIntro": "اس سبق میں آپ یونیورسٹی لیب یا پروفیشنل ٹیم کے لیے 90 سیکنڈ کا مختصر اور جامع اسٹینڈ اپ اپ ڈیٹ (مکمل کام، آج کا ہدف اور واضح رکاوٹ یا blocker) بیان کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "University Innovation Lab, Islamabad",
+            "role": "Student software and research intern giving a 90-second morning standup update to your lab lead and four peers",
+            "goal": "Summarize yesterday’s completed task in past simple, name today’s measurable deliverable, and surface one blocker with a clear, modern request."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the rambling past-continuous phrasing and outdated office cliché, then reveal the crisp modern standup update:",
+            "slipSentence": "Yesterday I was doing work on slides and today also I am doing same — kindly do the needful for our data.",
+            "correctedSentence": "Yesterday I finalized our survey slides; today my deliverable is testing the dashboard prototype, and my one blocker is lab CSV access — could you share the verified file by two o’clock?",
+            "why": "Modern professional English replaces vague \"was doing work\" and stiff \"kindly do the needful\" with concrete verbs (\"finalized\"), clear deliverables, and a timed ask."
+          },
+          "conceptTitle": "Done (Past Simple) -> Next Deliverable -> Blocker & Specific Ask",
+          "conceptLead": "Structure every daily standup into three concise, high-impact beats that finish cleanly under ninety seconds:",
+          "urduConcept": "مختصر اور مؤثر اسٹینڈ اپ اپ ڈیٹ کے تین واضح حصے ہیں: 1) کل مکمل کیا گیا کام (سادہ ماضی)، 2) آج کا طے شدہ کام (deliverable)، 3) کسی رکاوٹ (blocker) اور مطلوبہ مدد کی شفاف وضاحت۔",
+          "keyRules": [
+            {
+              "title": "Use Crisp Past Simple for Completed Milestones",
+              "rule": "Swap vague \"I was doing work on...\" for measurable verbs: \"Yesterday I finalized...\", \"I verified...\", or \"I resolved...\".",
+              "example": "Yesterday I finalized the Islamabad sensor dataset and uploaded our cleaned summary table."
+            },
+            {
+              "title": "Name One Concrete Deliverable for Today",
+              "rule": "Tell teammates exactly what will exist by the end of the day so everyone stays aligned without follow-up guesswork.",
+              "example": "Today my main deliverable is completing a three-minute walk-through of the interactive energy dashboard."
+            },
+            {
+              "title": "Surface Blockers Transparently With a Timed Ask",
+              "rule": "Replace stiff \"kindly do the needful\" with a polite, specific request naming who and when.",
+              "example": "My only blocker is missing Wi-Fi credentials on the test tablet — could Tariq share access by noon so we stay on track?"
+            }
+          ],
+          "badExample": "\"Yesterday I was working on slides and today also same thing; kindly do the needful on our CSV file soon.\"",
+          "goodExample": "\"To keep this concise: yesterday I finalized the survey slides; today my deliverable is testing the prototype dashboard; my one blocker is lab CSV access — could you share that file by two o’clock?\"",
+          "examples": [
+            {
+              "sentence": "Yesterday I completed our pilot test log, and today my core deliverable is drafting the two-page evaluation summary.",
+              "tip": "Crisp tense contrast + concrete \"deliverable\"."
+            },
+            {
+              "sentence": "To stay transparent, my single blocker is waiting on lab router approval before our afternoon demo.",
+              "tip": "Surfaces a \"blocker\" early with calm executive clarity."
+            },
+            {
+              "sentence": "Once I receive the dataset at noon, I will circle back in the group channel to keep everyone in the loop.",
+              "tip": "Modern workplace phrasal verbs \"circle back\" and \"keep in the loop\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Yesterday I was doing work on slides and today also I am doing same.",
+              "naturalEnglish": "Yesterday I finalized the survey slides; today I am testing the prototype, and my one blocker is lab Wi-Fi access.",
+              "urduHint": "\"was doing work\" اور \"doing same\" سے اصل پیش رفت واضح نہیں ہوتی؛ ٹھوس افعال (finalized, tested) اور آج کا واضح ہدف (deliverable) بیان کریں۔",
+              "explanation": "Use crisp past-simple accomplishment verbs plus a clear current deliverable."
+            },
+            {
+              "commonSlip": "Kindly do the needful for our lab data as soon as possible.",
+              "naturalEnglish": "Could you share the verified CSV file by two o’clock so we stay on track?",
+              "urduHint": "\"kindly do the needful\" پرانا اور مبہم دفتری جملہ ہے؛ جدید پروفیشنل انگریزی میں واضح عمل اور وقت (share the file by two o'clock) بیان کریں۔",
+              "explanation": "Replace archaic \"do the needful\" with a polite, specific, time-bound request."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Lab Lead Dr. Amna",
+              "line": "Good morning, Islamabad Innovation Lab! Let us keep our standup concise at ninety seconds each — Hamza, would you like to kick us off?",
+              "highlight": "keep our standup concise",
+              "urduGloss": "صبح بخیر، اسلام آباد انوویشن لیب! آئیں اپنا اسٹینڈ اپ فی کس نوے سیکنڈ میں مختصر رکھیں — حمزہ، کیا آپ آغاز کرنا چاہیں گے؟"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Gladly! Yesterday I finalized our solar-meter calibration script and logged all forty campus readings cleanly.",
+              "highlight": "finalized our solar-meter calibration script",
+              "urduGloss": "خوشی سے! کل میں نے ہمارا سولر میٹر کیلیبریشن اسکرپٹ مکمل کر لیا اور کیمپس کی تمام چالیس ریڈنگز درست درج کر دیں۔"
+            },
+            {
+              "speaker": "Dr. Amna",
+              "line": "Great progress — what is your primary deliverable before tomorrow’s milestone review?",
+              "highlight": "primary deliverable before tomorrow’s milestone review",
+              "urduGloss": "عمدہ پیش رفت — کل کے سنگِ میل جائزے سے پہلے آپ کا بنیادی حتمی کام (deliverable) کیا ہے؟"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Today my main deliverable is wiring the dashboard alert panel so we can walk through live figures during Friday’s demo.",
+              "highlight": "walk through live figures",
+              "urduGloss": "آج میرا بنیادی کام ڈیش بورڈ الرٹ پینل کو جوڑنا ہے تاکہ جمعے کے ڈیمو میں ہم لائیو اعدادوشمار کی مرحلہ وار وضاحت کر سکیں۔"
+            },
+            {
+              "speaker": "Dr. Amna",
+              "line": "Clear target! Are you facing any blocker that we should clear right after this standup?",
+              "highlight": "facing any blocker",
+              "urduGloss": "واضح ہدف! کیا آپ کو کسی ایسی رکاوٹ (blocker) کا سامنا ہے جسے ہمیں اس اسٹینڈ اپ کے فوراً بعد دور کرنا چاہیے؟"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Yes, one small blocker: I need read access to the verified CSV folder — could Bilal share that link by noon? I will circle back once tests pass to keep everyone in the loop.",
+              "highlight": "keep everyone in the loop",
+              "urduGloss": "جی، ایک چھوٹی سی رکاوٹ ہے: مجھے تصدیق شدہ CSV فولڈر تک رسائی چاہیے — کیا بلال دوپہر بارہ بجے تک لنک شیئر کر سکتے ہیں؟ ٹیسٹ مکمل ہوتے ہی میں سب کو باخبر رکھنے کے لیے دوبارہ اطلاع دوں گا۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "blocker",
+              "stressGuide": "BLOK-er",
+              "ipa": "/ˈblɒk.ər/",
+              "tip": "Stress BLOK sharply at the start with a crisp /bl/ blend."
+            },
+            {
+              "word": "deliverable",
+              "stressGuide": "di-LIV-er-uh-bul",
+              "ipa": "/dɪˈlɪv.ər.ə.bəl/",
+              "tip": "Stress LIV clearly with a clean /v/ and keep the trailing syllables light."
+            },
+            {
+              "word": "concise",
+              "stressGuide": "kun-SYS",
+              "ipa": "/kənˈsaɪs/",
+              "tip": "Keep \"kun\" quick and lift clearly onto SYS with a sharp /s/ ending."
+            }
+          ],
+          "shadowLines": [
+            "Yesterday I finalized our dataset; today my main deliverable is testing the alert dashboard before Friday’s milestone.",
+            "My only blocker is folder access — could you share that link by noon so we stay aligned?"
+          ],
+          "speakPrompt": "Deliver a crisp 60–90 second morning standup at Islamabad’s University Innovation Lab. State what you completed yesterday, name today’s measurable deliverable, and raise one blocker with a clear, modern timed ask.",
+          "speakStarter": "\"To keep my update concise: yesterday I finalized ______. Today my core deliverable is ______, and my one blocker is ______ — could ______ share ______ by ______?\"",
+          "speakingFrame": [
+            "1. Completed work: \"Yesterday I completed / finalized ______ for our ______ milestone.\"",
+            "2. Today’s deliverable: \"Today my main deliverable is ______ so we can walk through it tomorrow.\"",
+            "3. Blocker & timed ask: \"My single blocker is ______ — could ______ help by ______, and I will circle back to keep everyone in the loop.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Could you ______ by two o’clock so our Islamabad lab team stays on track for Friday’s demo?",
+              "opts": [
+                "share the verified CSV file",
+                "kindly do the needful",
+                "do needful CSV urgently"
+              ],
+              "ans": "share the verified CSV file",
+              "category": "error_spot",
+              "explanation": "Modern professional English names the exact action and deadline instead of \"kindly do the needful\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Each university intern owns one measurable ______ before Thursday’s milestone review.",
+              "opts": [
+                "blocking",
+                "concise",
+                "deliverable"
+              ],
+              "ans": "deliverable",
+              "category": "collocation",
+              "explanation": "\"Owns one measurable deliverable\" is standard modern project and workplace usage."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Yesterday afternoon Hamza ______ the solar calibration script and logged forty clean readings.",
+              "opts": [
+                "was doing work on",
+                "finalized",
+                "finalizing"
+              ],
+              "ans": "finalized",
+              "category": "tense",
+              "explanation": "Completed past standup achievements use crisp simple past verbs (\"finalized\")."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Our hardware sensor is still waiting for lab approval; ______, I am finishing the documentation today so no time is wasted.",
+              "opts": [
+                "consequently",
+                "unless",
+                "although"
+              ],
+              "ans": "consequently",
+              "category": "connector",
+              "explanation": "\"Consequently\" shows a proactive, solution-oriented pivot around a blocker."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which 90-second standup update communicates highest clarity and executive polish?",
+              "opts": [
+                "Yesterday I was doing work on slides and today also I am doing same, kindly do the needful.",
+                "Everything is fine, no updates except I am busy with lab files.",
+                "Yesterday I finalized the survey slides; today my deliverable is testing the prototype, and my single blocker is CSV access — could Bilal share the link by noon?"
+              ],
+              "ans": "Yesterday I finalized the survey slides; today my deliverable is testing the prototype, and my single blocker is CSV access — could Bilal share the link by noon?",
+              "category": "register",
+              "explanation": "Concrete past win + clear deliverable + transparent blocker + timed ask defines world-class standups."
+            }
+          ],
+          "writingPrompt": "Write a 90–105 word concise written standup update for your Islamabad University Innovation Lab channel covering yesterday’s milestone, today’s deliverable, one clear blocker with a timed ask, and how you will keep teammates in the loop.",
+          "writingPlaceholder": "Example: Morning team — here is my concise Tuesday standup update from our Islamabad Innovation Lab...",
+          "writingSample": "Morning team — here is my concise Tuesday standup update from our Islamabad Innovation Lab. Yesterday I finalized the solar-meter calibration script and uploaded forty verified readings toward our second milestone. Today my primary deliverable is connecting the dashboard alert panel so we can walk through live trends during Friday’s review. To stay transparent, my single blocker right now is missing read access to the shared CSV folder; could Bilal share that link by noon? Once tests pass this afternoon, I will circle back in the group channel immediately to keep everyone in the loop.",
+          "rubricKeywords": [
+            "concise",
+            "milestone",
+            "deliverable",
+            "transparent",
+            "blocker",
+            "keep in the loop"
+          ],
+          "writingChecklist": [
+            "Follow Done -> Today’s Deliverable -> Blocker & Timed Ask clearly.",
+            "Replace vague \"was doing work\" and \"kindly do the needful\" with concrete verbs.",
+            "Aim for 90–105 polished executive words."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u19",
+            "prompt": "Bridge from Unit 22: carry the objective, evidence-first discipline you built when presenting data charts into a concise 90-second university lab standup.",
+            "answerHint": "Try \"Yesterday I verified forty calibrated readings from our Islamabad survey chart; today my deliverable is wiring the dashboard, and my one blocker is shared CSV access.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "keep in the loop",
+              "linkingGuide": "kee-PIN thuh LOOP",
+              "ipa": "/kiːp ɪn ðə luːp/",
+              "tip": "Link \"keep\" + \"in\" smoothly while stressing PIN and LOOP with crisp pacing."
+            },
+            {
+              "phrase": "circle back once",
+              "linkingGuide": "SER-kul BAK wuns",
+              "ipa": "/ˈsɜː.kəl bæk wʌns/",
+              "tip": "Stress SER and BAK cleanly to sound confident and reliable on team calls."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a morning standup when you notice your update is getting slightly too detailed:",
+            "phrases": [
+              "To keep my update concise for the whole lab, let me summarize the headline blocker and walk through the details offline.",
+              "Actually, let me state today’s deliverable in one sentence: a tested alert panel ready by five.",
+              "I will circle back right after standup with Bilal so we do not hold up the rest of the team."
+            ],
+            "urduTip": "اسٹینڈ اپ میٹنگ میں تفصیل لمبی ہونے لگے تو فوراً خلاصہ پیش کر کے تکنیکی بات میٹنگ کے بعد کے لیے رکھنا پیشہ ورانہ مہارت ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u24-l2",
+        "unitId": "u24",
+        "orderIndex": 2,
+        "title": "Giving & Receiving Constructive Peer Feedback Without Ego",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice delivering evidence-based constructive peer feedback (Strength -> Specific Observation -> Concrete Suggestion) and receiving critique calmly with curiosity instead of ego.",
+          "whyMatters": "Strong university seminars and modern engineering or design teams improve work rapidly because members critique the artifact, never the person.",
+          "urduIntro": "اس سبق میں آپ تحقیق اور ڈیزائن سیمینار میں شواہد پر مبنی تعمیری رائے (constructive feedback) دینا اور انا (ego) کے بغیر دوسروں کی تنقید سے سیکھنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Research & Design Seminar, Lahore",
+            "role": "Seminar peer reviewing a classmate’s research poster and responding openly when a mentor critiques your own chart legend",
+            "goal": "Name one genuine strength first, offer one specific improvement grounded in evidence, and respond to feedback on your own work with gratitude and curiosity."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the harsh personal critique and defensive ego response, then reveal the constructive seminar exchange:",
+            "slipSentence": "Your chart is totally confusing and weak! Actually you didn’t understand my concept at all.",
+            "correctedSentence": "Your headline insight is clear and compelling, and simplifying the color legend would make the chart much faster to scan. — Thank you for flagging that; let me walk through how we can make that visual clearer.",
+            "why": "Vague insults (\"totally confusing and weak\") shut people down, while ego-driven replies stall growth; specific artifact-focused feedback invites immediate collaboration."
+          },
+          "conceptTitle": "Strength -> Specific Artifact Observation -> Actionable Upgrade",
+          "conceptLead": "Keep every seminar or workplace design review sharp, kind, and genuinely useful with three balanced moves:",
+          "urduConcept": "تعمیری رائے (constructive feedback) کے تین سنہری اصول: 1) کام کی حقیقی خوبی نمایاں کریں، 2) شخص کے بجائے مخصوص حصے کی نشاندہی کریں، 3) قابلِ عمل بہتری تجویز کریں — اور اپنی تنقید پر شکریہ کے ساتھ غور کریں۔",
+          "keyRules": [
+            {
+              "title": "Critique the Artifact, Never the Person",
+              "rule": "Focus on specific slides, charts, or sentences (\"Simplifying the legend would help viewers scan...\") rather than labeling work \"weak\".",
+              "example": "Your Lahore transit survey insight is strong, and tightening the axis labels would make the trend unmistakable."
+            },
+            {
+              "title": "Pair Every Observation With a Concrete Next Step",
+              "rule": "Replace empty criticism with a practical test or edit so the author knows exactly how to raise quality.",
+              "example": "One constructive tweak: grouping the four minor categories into \"Other\" will highlight the top two drivers immediately."
+            },
+            {
+              "title": "Receive Critique With Curiosity, Not Defensiveness",
+              "rule": "Thank the reviewer (\"Thank you for flagging that\"), ask one clarifying question, and confirm what you will refine.",
+              "example": "That is genuinely helpful feedback — let me walk through a cleaner color scale and circle back before Friday."
+            }
+          ],
+          "badExample": "\"Your poster is totally weak and confusing! — Actually you just didn’t understand my research!\"",
+          "goodExample": "\"Your core research question is crisp, and simplifying the color legend would make the data faster to scan. — Thank you for that constructive note; let me walk through a cleaner layout tonight.\"",
+          "examples": [
+            {
+              "sentence": "Your seminar opening hooks the audience immediately, and adding one clear legend label would strengthen Slide 4.",
+              "tip": "Models Strength -> Specific Artifact Upgrade cleanly."
+            },
+            {
+              "sentence": "Constructive peer feedback works best when both reviewer and author focus transparently on improving the deliverable.",
+              "tip": "Pairs \"constructive\", \"transparently\", and \"deliverable\"."
+            },
+            {
+              "sentence": "Thank you for flagging that gap — could you walk through which bar felt hardest to read so I can refine it?",
+              "tip": "Curious, ego-free reception of peer feedback."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Your chart is totally confusing and weak.",
+              "naturalEnglish": "Your headline insight is clear, and simplifying the color legend would make the chart faster to scan.",
+              "urduHint": "\"totally confusing and weak\" ذاتی تنقید لگتی ہے؛ تعمیری رائے میں پہلے مضبوط پہلو بتائیں اور پھر قابلِ عمل بہتری تجویز کریں۔",
+              "explanation": "Anchor feedback in one strength plus a concrete, actionable visual improvement."
+            },
+            {
+              "commonSlip": "Actually you didn’t understand my concept.",
+              "naturalEnglish": "Thank you for flagging that — let me walk through how we can make that chart clearer.",
+              "urduHint": "اگر سامع کو چارٹ سمجھ نہ آئے تو اسے الزام دینے کے بجائے شکر گزاری کے ساتھ وضاحت اور بہتری کا موقع سمجھیں۔",
+              "explanation": "Treat reviewer confusion as valuable signal for clarity rather than defending your ego."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Zara",
+              "line": "Salman, thanks for letting me review your Lahore design-seminar poster ahead of tomorrow’s showcase — may I share two quick constructive notes?",
+              "highlight": "share two quick constructive notes",
+              "urduGloss": "سلمان، کل کی نمائش سے پہلے اپنا لاہور ڈیزائن سیمینار پوسٹر دکھانے کا شکریہ — کیا میں دو مختصر تعمیری نکات شیئر کر سکتی ہوں؟"
+            },
+            {
+              "speaker": "Salman",
+              "line": "Please do, Zara — transparent peer feedback always catches blind spots I miss on my own.",
+              "highlight": "transparent peer feedback",
+              "urduGloss": "ضرور زارا — شفاف ہم جماعت رائے ہمیشہ وہ خامیاں پکڑ لیتی ہے جو مجھ سے اکیلے رہ جاتی ہیں۔"
+            },
+            {
+              "speaker": "Zara",
+              "line": "First, your research headline and field-interview summary are crisp and persuasive. On the bottom bar chart, though, six similar shades make the legend slow to scan.",
+              "highlight": "six similar shades make the legend slow to scan",
+              "urduGloss": "پہلا، آپ کی تحقیقی سرخی اور فیلڈ انٹرویو خلاصہ واضح اور مؤثر ہے۔ تاہم نیچے والے بار چارٹ میں چھ ملتے جلتے رنگوں سے لیجنڈ جلدی سمجھ نہیں آتا۔"
+            },
+            {
+              "speaker": "Salman",
+              "line": "Thank you for flagging that without hesitation! If I switch to two high-contrast colors and bold the peak bar, would that resolve the clutter?",
+              "highlight": "Thank you for flagging that",
+              "urduGloss": "بلا جھجھک نشاندہی کرنے کا شکریہ! اگر میں دو نمایاں رنگ استعمال کروں اور سب سے اونچے بار کو بولڈ کر دوں، تو کیا الجھن دور ہو جائے گی؟"
+            },
+            {
+              "speaker": "Zara",
+              "line": "Yes — that single change would let judges grasp your core finding in three seconds! Let me also walk through one small typo in the footnote.",
+              "highlight": "walk through one small typo",
+              "urduGloss": "جی — اس ایک تبدیلی سے جج تین سیکنڈ میں آپ کا بنیادی نتیجہ سمجھ لیں گے! میں فٹ نوٹ کی ایک چھوٹی سی ٹائپو کی بھی نشاندہی کر دوں۔"
+            },
+            {
+              "speaker": "Salman",
+              "line": "I truly appreciate how constructive and specific your review is — I will refine both items tonight and circle back with the clean print proof.",
+              "highlight": "refine both items tonight",
+              "urduGloss": "میں واقعی آپ کے تعمیری اور واضح جائزے کی قدر کرتا ہوں — میں آج رات دونوں چیزیں بہتر کر کے صاف پرنٹ پروف دوبارہ دکھاؤں گا۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "constructive",
+              "stressGuide": "kun-STRUK-tiv",
+              "ipa": "/kənˈstrʌk.tɪv/",
+              "tip": "Stress STRUK strongly in the middle and keep the /str/ blend crisp."
+            },
+            {
+              "word": "transparent",
+              "stressGuide": "trans-PAIR-unt",
+              "ipa": "/trænˈspær.ənt/",
+              "tip": "Lift your voice clearly onto PAIR in the second syllable."
+            },
+            {
+              "word": "feedback",
+              "stressGuide": "FEED-bak",
+              "ipa": "/ˈfiːd.bæk/",
+              "tip": "Stress FEED firmly at the start and treat \"feedback\" as uncountable (never \"feedbacks\")."
+            }
+          ],
+          "shadowLines": [
+            "Your headline insight is compelling, and simplifying the color legend would make the chart much faster to scan.",
+            "Thank you for that constructive feedback — let me refine the layout tonight and circle back with the updated draft."
+          ],
+          "speakPrompt": "Deliver a 60-second peer review at a Lahore research seminar: praise one specific strength in a classmate’s poster, give one concrete artifact-focused suggestion, and then model a calm, ego-free reply receiving feedback on your own work.",
+          "speakStarter": "\"First, your ______ is concise and clear; one constructive tweak would be ______. And on my own draft, thank you for flagging ______ — I will ______.\"",
+          "speakingFrame": [
+            "1. Genuine strength: \"Your core insight on ______ is crisp and well supported by evidence.\"",
+            "2. Specific upgrade: \"One constructive improvement would be simplifying ______ so viewers grasp ______ faster.\"",
+            "3. Ego-free reception: \"Thank you for flagging that on my chart — let me walk through a cleaner version and circle back tomorrow.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Transparent peer ______ helps seminar presenters catch blind spots before final submission.",
+              "opts": [
+                "feedbacks",
+                "feedback",
+                "a feedback"
+              ],
+              "ans": "feedback",
+              "category": "error_spot",
+              "explanation": "\"Feedback\" is an uncountable noun in standard English — never write \"feedbacks\" or \"a feedback\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Simplifying the color legend ______ make the Lahore survey bar chart much faster for judges to scan.",
+              "opts": [
+                "would",
+                "will be",
+                "had"
+              ],
+              "ans": "would",
+              "category": "structure",
+              "explanation": "Softening suggestions with modal \"would + base verb\" keeps peer feedback diplomatic and constructive."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Focusing on specific evidence rather than personal labels keeps every review calm and ______.",
+              "opts": [
+                "defensive",
+                "vague",
+                "constructive"
+              ],
+              "ans": "constructive",
+              "category": "collocation",
+              "explanation": "\"Constructive feedback / review\" focuses on actionable improvements."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Your headline argument is already strong; ______, tightening the six-color legend will make the trend unmistakable.",
+              "opts": [
+                "because",
+                "moreover",
+                "unless"
+              ],
+              "ans": "moreover",
+              "category": "connector",
+              "explanation": "\"Moreover\" builds smoothly from an acknowledged strength to a helpful visual upgrade."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which response models the highest professional maturity when a peer critiques your slide layout?",
+              "opts": [
+                "Thank you for flagging that — simplifying the color legend is a constructive suggestion, and I will circle back with a cleaner version tonight.",
+                "Actually you didn’t understand my concept because you read too fast.",
+                "Your own chart is totally weak too, so let us move on."
+              ],
+              "ans": "Thank you for flagging that — simplifying the color legend is a constructive suggestion, and I will circle back with a cleaner version tonight.",
+              "category": "register",
+              "explanation": "Gratitude + curiosity + clear action separates ego from the artifact."
+            }
+          ],
+          "writingPrompt": "Write a 90–105 word constructive peer-review memo for a Lahore research seminar highlighting one concrete strength in a classmate’s poster, offering two actionable chart refinements, and inviting a quick follow-up.",
+          "writingPlaceholder": "Example: Hi Salman, thank you for sharing your Lahore design-seminar poster ahead of tomorrow’s review...",
+          "writingSample": "Hi Salman, thank you for sharing your Lahore research-seminar poster ahead of tomorrow’s showcase. First, your central headline and field-interview summary are concise, well evidenced, and easy to follow. To make the final deliverable even stronger, I have two constructive suggestions. First, reducing the bottom chart from six similar shades to two high-contrast colors would make the key trend immediately scannable. Second, aligning the footnote labels will polish the bottom margin. Please let me know if you would like to walk through these refinements together this afternoon; I am happy to circle back before you send the print proof.",
+          "rubricKeywords": [
+            "concise",
+            "deliverable",
+            "constructive",
+            "align",
+            "walk through",
+            "circle back"
+          ],
+          "writingChecklist": [
+            "Lead with a genuine strength before naming artifact-specific upgrades.",
+            "Treat \"feedback\" as uncountable and soften suggestions with \"would\".",
+            "Keep the memo tight at 90–105 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "thank you for flagging",
+              "linkingGuide": "THANK-yoo fer FLAG-ing",
+              "ipa": "/ˈθæŋk juː fɔː ˈflæɡ.ɪŋ/",
+              "tip": "Keep \"for\" light (\"fer\") and deliver THANK and FLAG with warm openness."
+            },
+            {
+              "phrase": "walk through a cleaner",
+              "linkingGuide": "wawk THROO-wuh KLEE-ner",
+              "ipa": "/wɔːk θruː ə ˈkliː.nər/",
+              "tip": "Silent \"l\" in \"walk\", then glide smoothly from \"through\" into \"a\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a seminar critique when you want to clarify that your suggestion is about the slide, not the presenter:",
+            "phrases": [
+              "To be transparent, your underlying research is strong — my suggestion is purely about making the chart easier to scan from row ten.",
+              "Let me phrase that more constructively: switching to two contrast colors would highlight your strongest finding right away.",
+              "How does that tweak land with your vision for the poster?"
+            ],
+            "urduTip": "تنقید کرتے وقت یہ واضح کرنا کہ رائے صرف چارٹ یا سلائیڈ کی بہتری کے لیے ہے، ہم جماعت کو فوری اعتماد دیتا ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u24-l3",
+        "unitId": "u24",
+        "orderIndex": 3,
+        "title": "Role-Play: Flagging a Timeline Risk Early & Negotiating Scope",
+        "lessonType": "roleplay",
+        "totalMin": 16,
+        "speakingMin": 10,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Act out a high-stakes hybrid internship video call in Karachi: escalate a milestone delay transparently early, explain bandwidth honestly, and propose a smart scope trade-off protecting the core deliverable.",
+          "whyMatters": "Hiding schedule risks until the night before launch destroys trust; managers and professors deeply respect interns who escalate risks early alongside practical options.",
+          "urduIntro": "اس رول پلے میں آپ ہائبرڈ انٹرن شپ ویڈیو کال کے دوران ڈیڈ لائن کے خطرے (timeline risk) کی بروقت اور شفاف اطلاع دینا اور بنیادی ہدف بچانے کے لیے دائرہ کار (scope) پر مذاکرات کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Hybrid Internship Video Call, Karachi",
+            "role": "Student product intern escalating a three-day API blocker to your Karachi engineering mentor before Friday’s demo milestone",
+            "goal": "State the blocker transparently using accurate duration tense, explain team bandwidth realistically, and recommend protecting the core deliverable while deferring one bonus screen."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the risky \"everything is fine\" evasion and \"since three days\" tense error, then reveal the transparent scope proposal:",
+            "slipSentence": "Everything is fine, we will try somehow even though we are stuck since three days!",
+            "correctedSentence": "To be transparent, we have been blocked on API access for three days, and our current bandwidth puts the bonus dashboard at risk — I recommend shipping the core deliverable Friday and moving analytics to Tuesday.",
+            "why": "Use present perfect \"have been blocked for three days\" (never \"are stuck since three days\"), and bring a concrete trade-off option when escalating a risk."
+          },
+          "conceptTitle": "Transparent Risk -> Accurate Bandwidth -> Clear Scope Options",
+          "conceptLead": "Escalate any project timeline risk like a seasoned teammate using three calm, solution-first moves:",
+          "urduConcept": "شیڈول کے خطرے کی بروقت اطلاع (escalate) تین پروفیشنل مراحل میں دیں: 1) شفاف حقائق اور درست مدت (for three days)، 2) دستیاب گنجائش (bandwidth) کا دیانت دارانہ جائزہ، 3) بنیادی کام بچانے کا قابلِ عمل متبادل۔",
+          "keyRules": [
+            {
+              "title": "Flag Risks Early — Never Hide Behind \"We Will Try Somehow\"",
+              "rule": "Open cleanly with \"To be transparent, I want to escalate a timeline risk early while we still have options.\"",
+              "example": "To be transparent, I want to flag a risk to Friday’s milestone so we can align on scope today."
+            },
+            {
+              "title": "Use Present Perfect + \"For\" for Duration (Never \"Since Three Days\")",
+              "rule": "Always say \"We have been blocked for three days\" (duration length = \"for\"; starting point = \"since Monday\").",
+              "example": "Our Karachi backend pair has been waiting on sandbox credentials for three days."
+            },
+            {
+              "title": "Bring Two Options & Recommend Protecting Core Scope",
+              "rule": "Pair every escalation with a smart recommendation: protect the core deliverable on Friday and defer stretch features cleanly.",
+              "example": "Given our bandwidth, I recommend shipping the core login and upload flow Friday and moving the bonus analytics chart to Tuesday."
+            }
+          ],
+          "badExample": "\"Everything is fine sir, we will manage somehow, though we are stuck since three days.\"",
+          "goodExample": "\"To be transparent, we have been blocked on API access for three days. Given our bandwidth, I recommend protecting Friday’s core deliverable and deferring the bonus chart to Tuesday — how does that align with your priorities?\"",
+          "examples": [
+            {
+              "sentence": "Because we have been waiting on external API keys for three days, I wanted to escalate this milestone risk early.",
+              "tip": "Accurate \"have been waiting ... for three days\" + \"escalate\"."
+            },
+            {
+              "sentence": "Being transparent about team bandwidth lets us align on a realistic scope before demo day.",
+              "tip": "Pairs \"transparent\", \"bandwidth\", and \"align\" smoothly."
+            },
+            {
+              "sentence": "If we protect the core deliverable for Friday and shift stretch analytics to Tuesday, quality stays uncompromised.",
+              "tip": "Solution-oriented scope negotiation."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Everything is fine, we will try somehow before Friday.",
+              "naturalEnglish": "To be transparent, our current bandwidth puts the bonus dashboard at risk — I recommend shipping the core deliverable Friday and moving analytics to Tuesday.",
+              "urduHint": "تاخیر چھپانے کے لیے \"Everything is fine\" کہنا نقصان دہ ہے؛ شفاف انداز میں خطرہ اور بنیادی ہدف بچانے کی تجویز پیش کریں۔",
+              "explanation": "Early transparency paired with a clear recommendation earns far greater executive trust than false reassurance."
+            },
+            {
+              "commonSlip": "We are stuck on API access since three days.",
+              "naturalEnglish": "We have been blocked on API access for three days, so I want to escalate this early.",
+              "urduHint": "تین دن کی مدت کے لیے \"since\" نہیں بلکہ \"for three days\" اور present perfect \"have been blocked\" استعمال ہوتا ہے۔",
+              "explanation": "Use \"have been blocked for [duration]\" and \"since [specific start point]\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Mentor Kamran",
+              "line": "Thanks for jumping on our Karachi hybrid call, Ayesha — how are we tracking toward Friday’s milestone?",
+              "highlight": "tracking toward Friday’s milestone",
+              "urduGloss": "ہماری کراچی ہائبرڈ کال میں شامل ہونے کا شکریہ عائشہ — جمعے کے سنگِ میل کی طرف ہماری پیش رفت کیسی چل رہی ہے؟"
+            },
+            {
+              "speaker": "Ayesha",
+              "line": "Thanks, Kamran. To be completely transparent, I want to escalate a timeline risk early while we still have room to adjust scope.",
+              "highlight": "escalate a timeline risk early",
+              "urduGloss": "شکریہ کامران۔ مکمل شفافیت کے ساتھ میں وقت کے خطرے کی بروقت اطلاع دینا چاہتی ہوں جب تک ہمارے پاس دائرہ کار ایڈجسٹ کرنے کی گنجائش ہے۔"
+            },
+            {
+              "speaker": "Mentor Kamran",
+              "line": "I always appreciate early heads-ups — walk me through what is blocking the team.",
+              "highlight": "walk me through what is blocking the team",
+              "urduGloss": "میں ہمیشہ بروقت اطلاع کی قدر کرتا ہوں — مجھے مرحلہ وار بتائیں کہ ٹیم کے سامنے کیا رکاوٹ ہے۔"
+            },
+            {
+              "speaker": "Ayesha",
+              "line": "We have been blocked on payment-sandbox keys for three days. Even if access arrives tonight, our two-intern bandwidth is not enough to polish both the core submission flow and the bonus analytics panel by Friday.",
+              "highlight": "have been blocked on payment-sandbox keys for three days",
+              "urduGloss": "ہم تین دن سے پیمنٹ سینڈ باکس کیز کے انتظار میں رکے ہوئے ہیں۔ اگر آج رات بھی رسائی مل جائے تو دو انٹرنز کی دستیاب گنجائش میں جمعے تک بنیادی فلو اور بونس اینالیٹکس دونوں مکمل کرنا مشکل ہوگا۔"
+            },
+            {
+              "speaker": "Mentor Kamran",
+              "line": "Good catch. What scope trade-off do you recommend so our client demo still lands cleanly?",
+              "highlight": "scope trade-off do you recommend",
+              "urduGloss": "عمدہ نشاندہی۔ آپ دائرہ کار میں کیا توازن تجویز کرتی ہیں تاکہ ہمارا کلائنٹ ڈیمو کامیاب رہے؟"
+            },
+            {
+              "speaker": "Ayesha",
+              "line": "I recommend protecting our core deliverable for Friday at full quality and shifting the bonus analytics chart to Tuesday’s sprint. If we align on that, I will keep the entire Karachi team in the loop today.",
+              "highlight": "protecting our core deliverable",
+              "urduGloss": "میری تجویز ہے کہ ہم جمعے کے لیے اپنا بنیادی کام مکمل معیار کے ساتھ بچائیں اور بونس اینالیٹکس چارٹ منگل کے اسپرنٹ پر منتقل کر دیں۔ اگر ہم اس پر متفق ہو جائیں تو میں آج ہی پوری کراچی ٹیم کو باخبر کر دوں گی۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "milestone",
+              "stressGuide": "MYL-stohn",
+              "ipa": "/ˈmaɪl.stəʊn/",
+              "tip": "Stress MYL cleanly at the start and finish on a clear long O in \"stohn\"."
+            },
+            {
+              "word": "escalate",
+              "stressGuide": "ES-kuh-layt",
+              "ipa": "/ˈes.kə.leɪt/",
+              "tip": "Stress ES strongly at the front and glide smoothly into -layt."
+            },
+            {
+              "word": "bandwidth",
+              "stressGuide": "BAND-with",
+              "ipa": "/ˈbænd.wɪdθ/",
+              "tip": "Keep BAND clear and let the \"d\" soften gently into \"with\" for natural speed."
+            }
+          ],
+          "shadowLines": [
+            "To be transparent, we have been blocked on sandbox credentials for three days and want to escalate early.",
+            "Given our bandwidth, I recommend protecting Friday’s core deliverable and moving the bonus analytics chart to Tuesday."
+          ],
+          "speakPrompt": "Role-play a Karachi hybrid internship video call with your engineering mentor. Escalate a three-day API blocker transparently, state your team’s bandwidth realistically, and negotiate scope to protect Friday’s core deliverable.",
+          "speakStarter": "\"To be transparent, I want to escalate a risk to Friday’s ______. We have been blocked for ______, and given our ______, I recommend ______.\"",
+          "speakingFrame": [
+            "1. Early transparent flag: \"To be transparent, I want to escalate a risk to ______ while we still have options.\"",
+            "2. Duration & bandwidth: \"We have been blocked on ______ for three days, so our current bandwidth cannot cover both features.\"",
+            "3. Smart recommendation: \"I recommend protecting the core deliverable on Friday and moving ______ to Tuesday — does that align with your priorities?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Our Karachi engineering interns ______ on sandbox API credentials for three days.",
+              "opts": [
+                "are blocked",
+                "are blocking",
+                "have been blocked"
+              ],
+              "ans": "have been blocked",
+              "category": "tense",
+              "explanation": "A state lasting up to now (\"for three days\") requires present perfect \"have been blocked\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. We have been waiting for vendor server keys ______ three full business days.",
+              "opts": [
+                "since",
+                "for",
+                "from"
+              ],
+              "ans": "for",
+              "category": "error_spot",
+              "explanation": "Use \"for\" with a duration length (\"for three days\"), not \"since\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Because our two-person team lacks the ______ for stretch features, let us protect the core deliverable first.",
+              "opts": [
+                "bandwidth",
+                "platform",
+                "receipt"
+              ],
+              "ans": "bandwidth",
+              "category": "collocation",
+              "explanation": "\"Lacks the bandwidth\" is natural workplace English for limited time and team capacity."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Escalating a risk early feels uncomfortable at first; ______, it builds far stronger mentor trust than a last-minute surprise.",
+              "opts": [
+                "therefore",
+                "because",
+                "however"
+              ],
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" contrasts initial discomfort with the major long-term trust benefit."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which update handles a hybrid internship schedule risk with true Advanced professionalism?",
+              "opts": [
+                "Everything is totally fine, we will manage somehow by Friday night!",
+                "To be transparent, we have been blocked for three days; given our bandwidth, I recommend shipping the core deliverable Friday and shifting bonus analytics to Tuesday.",
+                "We are stuck since three days, so please cancel our milestone demo."
+              ],
+              "ans": "To be transparent, we have been blocked for three days; given our bandwidth, I recommend shipping the core deliverable Friday and shifting bonus analytics to Tuesday.",
+              "category": "register",
+              "explanation": "Transparency + accurate duration + clear scope recommendation exemplifies workplace leadership."
+            }
+          ],
+          "writingPrompt": "Write a 90–105 word transparent risk-escalation update to your Karachi internship mentor explaining a three-day API blocker, realistic team bandwidth, and a recommended scope trade-off protecting Friday’s milestone.",
+          "writingPlaceholder": "Example: Hi Kamran, to stay transparent ahead of Friday’s milestone review, I am writing to escalate...",
+          "writingSample": "Hi Kamran, to stay transparent ahead of Friday’s Karachi milestone review, I am writing to escalate a timeline risk early while we still have clear options. Our backend pair has been blocked on external sandbox credentials for three days. Even if access arrives tonight, our current bandwidth will not allow us to polish both the core user flow and the bonus analytics dashboard without sacrificing quality. I recommend aligning on a focused scope: shipping the core deliverable cleanly on Friday and shifting bonus analytics to Tuesday. I will circle back immediately once vendor keys arrive and keep everyone in the loop.",
+          "rubricKeywords": [
+            "transparent",
+            "milestone",
+            "escalate",
+            "bandwidth",
+            "deliverable",
+            "align"
+          ],
+          "writingChecklist": [
+            "Use \"have been blocked for three days\" accurately (never \"since three days\").",
+            "Pair the risk with a clear scope recommendation protecting the core deliverable.",
+            "Stay concise and executive at 90–105 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "to be transparent",
+              "linkingGuide": "tuh bee trans-PAIR-unt",
+              "ipa": "/tə biː trænˈspær.ənt/",
+              "tip": "Keep \"to be\" light and steady so PAIR lands with calm credibility."
+            },
+            {
+              "phrase": "align on scope",
+              "linkingGuide": "uh-LY-non SKOHP",
+              "ipa": "/əˈlaɪn ɒn skəʊp/",
+              "tip": "Link the /n/ of \"align\" cleanly into \"on\" before stressing SKOHP."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "On a live internship call when a mentor asks for firmer numbers behind your scope recommendation:",
+            "phrases": [
+              "Great question — let me walk through the exact hours remaining so our scope trade-off is grounded in data.",
+              "To clarify, our core submission flow is already ninety percent tested; only the stretch analytics chart is at risk.",
+              "If Tuesday works for the bonus feature, I will confirm the revised milestone in writing right after this call."
+            ],
+            "urduTip": "مینٹر کے مزید سوال پر گھبرانے کے بجائے واضح اوقات اور فیصد کے ساتھ اپنا متبادل منصوبہ بیان کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u24-l4",
+        "unitId": "u24",
+        "orderIndex": 4,
+        "title": "Writing & Presenting Executive Meeting Recaps With Action Items",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Transform messy meeting notes into a crisp executive recap — both spoken in a 60-second wrap-up and written cleanly with Decisions, Action Items (Owner + Due Date), and Open Questions.",
+          "whyMatters": "Great meetings fail when nobody writes down who owns what; sending crisp action-item recaps makes you the person every professor and team lead relies on.",
+          "urduIntro": "اس سبق میں آپ بکھرے ہوئے میٹنگ نوٹس کو مختصر ایگزیکٹو خلاصے (executive recap) اور واضح عملی ذمہ داریوں (action items) میں بدل کر بولنا اور لکھنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Symposium Committee, Multan",
+            "role": "Committee secretary closing a planning meeting with a 60-second spoken recap and sending a concise follow-up summary",
+            "goal": "Summarize two key decisions, assign named owners and firm deadlines to every action item, and eliminate archaic bureaucratic phrases."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the outdated bureaucratic boilerplate and ownerless action item, then reveal the crisp executive recap:",
+            "slipSentence": "Please find attached herewith the minutes of meeting for your kind perusal; someone should confirm the venue soon.",
+            "correctedSentence": "Here is a concise recap of today’s decisions and action items: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
+            "why": "Modern executive writing drops stiff filler (\"attached herewith for your kind perusal\") and pairs every action item with ONE named owner and ONE exact deadline."
+          },
+          "conceptTitle": "Decisions Made -> Action Items (Owner + Date) -> Next Checkpoint",
+          "conceptLead": "Close every committee or university project meeting with three unmistakable blocks so zero tasks slip through the cracks:",
+          "urduConcept": "ہر پروفیشنل میٹنگ کا خلاصہ تین واضح حصوں میں پیش کریں: 1) حتمی فیصلے، 2) عملی ذمہ داریاں (action items) جن میں فرد کا نام اور مقررہ تاریخ ہو، 3) اگلی میٹنگ کا ایجنڈا یا چیک پوائنٹ۔",
+          "keyRules": [
+            {
+              "title": "Drop Archaic Clichés (\"Herewith\", \"Kind Perusal\")",
+              "rule": "Open modern recaps directly and warmly: \"Here is a concise recap of today’s Multan symposium call and our next action items.\"",
+              "example": "Here is a concise summary of the decisions we aligned on today and each owner’s due date."
+            },
+            {
+              "title": "Give Every Action Item One Named Owner & Firm Date",
+              "rule": "Never write \"Someone should confirm the venue soon\" — write \"Action item: Hina will confirm the venue by Wednesday at 3 PM.\"",
+              "example": "Action item: Bilal will circulate the finalized speaker agenda by Thursday noon."
+            },
+            {
+              "title": "Wrap Up Aloud in Under 60 Seconds Before Ending",
+              "rule": "Read the action items aloud before everyone disconnects so owners confirm their deadlines live.",
+              "example": "To wrap up on schedule, let me confirm all three action items and circle back on any missing dates."
+            }
+          ],
+          "badExample": "\"Please find attached herewith the minutes for your kind perusal. Someone should book the hall and call speakers soon.\"",
+          "goodExample": "\"Here is a concise recap of today’s symposium decisions. Action items: Hina will confirm the Multan auditorium by Wednesday at 3 PM, and Bilal will share the finalized agenda by Thursday noon.\"",
+          "examples": [
+            {
+              "sentence": "To wrap up our Multan committee call, we aligned on Saturday’s symposium agenda and two keynote panels.",
+              "tip": "Crisp spoken wrap-up using \"wrap up\", \"align\", and \"agenda\"."
+            },
+            {
+              "sentence": "Every action item in our recap names one accountable owner and a firm due date so nothing gets overlooked.",
+              "tip": "Clear executive accountability rule."
+            },
+            {
+              "sentence": "Please reply by five o’clock if any summary detail needs adjustment, and I will keep our faculty advisor in the loop.",
+              "tip": "Polite verification closing."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Please find attached herewith the minutes of meeting for your kind perusal.",
+              "naturalEnglish": "Here is a concise recap of today’s decisions and action items with owners and due dates.",
+              "urduHint": "\"attached herewith for your kind perusal\" فرسودہ دفتری زبان ہے؛ جدید پروفیشنل ای میل میں مختصر، واضح اور براہِ راست انداز (Here is a concise recap...) اپنائیں۔",
+              "explanation": "Modern global business English values direct clarity over Victorian boilerplate."
+            },
+            {
+              "commonSlip": "Someone should confirm the auditorium soon.",
+              "naturalEnglish": "Action item: Hina will confirm the auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
+              "urduHint": "\"someone\" اور \"soon\" سے کام التوا میں پڑ جاتا ہے؛ ہر عملی قدم (action item) کے ساتھ مخصوص فرد کا نام اور تاریخ لکھیں۔",
+              "explanation": "Assign one specific owner and exact due date/time to every action item."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Chair Dr. Tariq",
+              "line": "We have two minutes left in our Multan Symposium Committee meeting — Sana, could you walk through a quick wrap-up so everyone leaves aligned?",
+              "highlight": "walk through a quick wrap-up",
+              "urduGloss": "ہماری ملتان سمپوزیم کمیٹی میٹنگ میں دو منٹ باقی ہیں — ثنا، کیا آپ مختصر خلاصہ دہرا سکتی ہیں تاکہ سب متفق ہو کر اٹھیں؟"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Certainly! First, on decisions: we aligned on holding two student panels next Saturday and finalized our three-point morning agenda.",
+              "highlight": "aligned on holding two student panels",
+              "urduGloss": "ضرور! پہلا، فیصلوں کے حوالے سے: ہم اگلے ہفتے دو اسٹوڈنٹ پینلز منعقد کرنے پر متفق ہو گئے اور صبح کا تین نکاتی ایجنڈا حتمی کر لیا۔"
+            },
+            {
+              "speaker": "Chair Dr. Tariq",
+              "line": "Crisp summary! And who owns our two top action items before Thursday?",
+              "highlight": "two top action items",
+              "urduGloss": "واضح خلاصہ! اور جمعرات سے پہلے ہماری دو اہم عملی ذمہ داریاں کس کے پاس ہیں؟"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Action item one: Hina will confirm the main auditorium audio setup by Wednesday at three o’clock. Action item two: Usman will send speaker bios by Thursday noon.",
+              "highlight": "confirm the main auditorium audio setup by Wednesday",
+              "urduGloss": "پہلی عملی ذمہ داری: حنا بدھ تین بجے تک مین آڈیٹوریم کا آڈیو سیٹ اپ کنفرم کریں گی۔ دوسری ذمہ داری: عثمان جمعرات دوپہر تک مقررین کا تعارف بھیجیں گے۔"
+            },
+            {
+              "speaker": "Hina",
+              "line": "Confirmed on my end — I will keep the entire committee in the loop as soon as the venue office replies.",
+              "highlight": "Confirmed on my end",
+              "urduGloss": "میری طرف سے تصدیق ہے — جیسے ہی ہال آفس کا جواب آئے گا میں پوری کمیٹی کو باخبر رکھوں گی۔"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Wonderful! I will email this concise recap within thirty minutes and circle back on our budget quote before our Friday checkpoint.",
+              "highlight": "email this concise recap within thirty minutes",
+              "urduGloss": "بہت خوب! میں تیس منٹ کے اندر یہ مختصر خلاصہ ای میل کر دوں گی اور جمعے کے چیک پوائنٹ سے پہلے بجٹ تخمینے پر دوبارہ رابطہ کروں گی۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "agenda",
+              "stressGuide": "uh-JEN-duh",
+              "ipa": "/əˈdʒen.də/",
+              "tip": "Stress JEN clearly in the middle and keep both \"uh\" vowels light."
+            },
+            {
+              "word": "align",
+              "stressGuide": "uh-LYN",
+              "ipa": "/əˈlaɪn/",
+              "tip": "The \"g\" in \"align\" is completely silent — stress LYN cleanly."
+            },
+            {
+              "word": "summary",
+              "stressGuide": "SUM-uh-ree",
+              "ipa": "/ˈsʌm.ər.i/",
+              "tip": "Stress SUM strongly at the front and glide smoothly through uh-ree."
+            }
+          ],
+          "shadowLines": [
+            "To wrap up on schedule, we aligned on Saturday’s agenda and confirmed clear owners for every action item.",
+            "I will send a concise recap within thirty minutes and keep our faculty advisor in the loop."
+          ],
+          "speakPrompt": "Deliver a 60-second spoken executive wrap-up closing a Multan Symposium Committee meeting. Summarize two decisions cleanly, name one owner and due date for two action items, and note when you will send the written recap.",
+          "speakStarter": "\"To wrap up on time, here is our concise summary: first, we aligned on ______. On action items, ______ will complete ______ by ______, and I will send the recap by ______.\"",
+          "speakingFrame": [
+            "1. Decisions aligned: \"To wrap up our agenda, we aligned on two core decisions: ______ and ______.\"",
+            "2. Named action items: \"Action item one: ______ will confirm ______ by ______; action item two: ______ will deliver ______ by ______.\"",
+            "3. Follow-up loop: \"I will share this concise recap within thirty minutes and keep everyone in the loop before our next milestone.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. ______ of today’s Multan committee decisions and action items with named owners and deadlines.",
+              "opts": [
+                "Here is a concise recap",
+                "Please find attached herewith kind perusal",
+                "Kindly do needful minutes"
+              ],
+              "ans": "Here is a concise recap",
+              "category": "error_spot",
+              "explanation": "Modern executive prose opens directly and cleanly without stiff \"attached herewith\" boilerplate."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Every well-written ______ in a meeting summary names one clear owner and one exact due date.",
+              "opts": [
+                "agenda item soon",
+                "someone task",
+                "action item"
+              ],
+              "ans": "action item",
+              "category": "collocation",
+              "explanation": "\"Action item\" is the standard workplace term for a concrete assigned follow-up step."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Before ending our forty-minute planning call, Sana ______ on both panel themes and confirmed each deadline.",
+              "opts": [
+                "aligning",
+                "aligned",
+                "aligns"
+              ],
+              "ans": "aligned",
+              "category": "tense",
+              "explanation": "Parallel past verbs (\"aligned ... and confirmed\") keep meeting recaps crisp and accurate."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Sharing a three-point ______ twenty-four hours beforehand lets every committee member prepare concise remarks.",
+              "opts": [
+                "agenda",
+                "blocker",
+                "bandwidth"
+              ],
+              "ans": "agenda",
+              "category": "structure",
+              "explanation": "An \"agenda\" outlines the structured topics ahead of a meeting."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which action item inside an executive email recap guarantees clear follow-through?",
+              "opts": [
+                "Someone should book the auditorium soon if possible.",
+                "Please do the needful regarding auditorium booking for our kind perusal.",
+                "Action item: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop."
+              ],
+              "ans": "Action item: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
+              "category": "register",
+              "explanation": "Named owner + concrete task + exact deadline + communication loop defines executive clarity."
+            }
+          ],
+          "writingPrompt": "Write a 90–105 word executive meeting recap email for the Multan Symposium Committee summarizing two aligned decisions, two named action items with exact due dates, and the next milestone check-in.",
+          "writingPlaceholder": "Example: Hi Committee, here is a concise recap of today’s Multan Symposium planning meeting...",
+          "writingSample": "Hi Committee, here is a concise recap of today’s Multan Symposium planning call so we stay aligned ahead of Saturday’s milestone. Decisions: first, we finalized our three-point morning agenda featuring two student panels; second, we approved the printed program deliverable. Action items: Hina will confirm the main auditorium audio setup by Wednesday at 3 PM, and Usman will circulate verified speaker bios by Thursday noon. Our only open blocker is the catering quote, and I will circle back once the vendor replies. Please flag any correction by five o’clock so I can keep our faculty advisor in the loop.",
+          "rubricKeywords": [
+            "concise",
+            "align",
+            "agenda",
+            "deliverable",
+            "action item",
+            "keep in the loop"
+          ],
+          "writingChecklist": [
+            "Eliminate archaic phrases like \"attached herewith\" or \"kind perusal\".",
+            "Pair every action item with one named owner and one exact date/time.",
+            "Keep the executive recap tight at 90–105 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "wrap up on schedule",
+              "linkingGuide": "ra-PUP on SHED-yool",
+              "ipa": "/ræp ʌp ɒn ˈʃed.juːl/",
+              "tip": "Link \"wrap\" + \"up\" smoothly and keep \"on\" light before stressing SHED."
+            },
+            {
+              "phrase": "confirmed on my end",
+              "linkingGuide": "kun-FURMD on MY END",
+              "ipa": "/kənˈfɜːmd ɒn maɪ end/",
+              "tip": "Pronounce the final /d/ clearly in \"confirmed\" for confident executive tone."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "While reading out action items at the end of a call when an owner asks to adjust a deadline:",
+            "phrases": [
+              "Good catch — let me update that action item from Wednesday noon to Thursday at 10 AM so it fits your bandwidth.",
+              "Before I send out the written recap, did I capture every decision and owner accurately?",
+              "I will circle back right away if our advisor adds one more agenda point before Friday."
+            ],
+            "urduTip": "میٹنگ کے اختتام پر ذمہ داریاں اور تاریخیں بلند آواز میں دہرانے سے ہر رکن بروقت تصحیح کر سکتا ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u24-l5",
+        "unitId": "u24",
+        "orderIndex": 5,
+        "title": "Remote & Hybrid Call Etiquette: Audio-Lag Recovery & Clarity",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice polished remote and hybrid video-call etiquette: recover calmly from frozen Wi-Fi or audio lag, yield the floor gracefully when two people speak at once, and signpost screen shares cleanly.",
+          "whyMatters": "Cross-city Pakistani university projects and global remote teams run on video calls — handling audio lag and turn-taking with poise keeps every call productive.",
+          "urduIntro": "اس سبق میں آپ آن لائن اور ہائبرڈ ویڈیو کالز کے آداب — جیسے انٹرنیٹ یا آواز کٹنے پر شائستہ بحالی، باری دینا اور اسکرین شیئرنگ کی واضح رہنمائی — سیکھیں گے۔",
+          "scenario": {
+            "setting": "Cross-City University Project Call, Peshawar",
+            "role": "Student team coordinator running a hybrid call connecting peers in Peshawar, Lahore, and Karachi over uneven campus Wi-Fi",
+            "goal": "Recover smoothly when audio breaks up, navigate accidental speaker overlap politely, and check screen visibility concisely without shouting."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the noisy \"Hello? Am I audible?\" shouting and blunt interruption, then reveal the poised remote-call phrasing:",
+            "slipSentence": "Hello? Hello? Am I audible or not? Voice is cutting — wait, let me speak first!",
+            "correctedSentence": "Apologies — your audio broke up for a moment on that last milestone; could you repeat the timeline? And go ahead, Bilal — I will jump in right after you finish your point.",
+            "why": "Calm, specific audio recovery (\"your audio broke up on that last milestone\") and courteous turn-yielding (\"Go ahead, Bilal\") replace frantic shouting on remote calls."
+          },
+          "conceptTitle": "Pinpoint Audio Drop -> Yield Overlap Gracefully -> Signpost Screen Shares",
+          "conceptLead": "Run calm, professional hybrid calls even over patchy internet by mastering three crisp micro-habits:",
+          "urduConcept": "آن لائن کال میں پُرسکون پروفیشنل انداز کے تین اصول: 1) آواز کٹنے پر واضح بتائیں کہ کون سا جملہ مس ہوا، 2) دو افراد کے ایک ساتھ بولنے پر شائستگی سے باری دیں، 3) اسکرین شیئر کرتے وقت مختصر رہنمائی کریں۔",
+          "keyRules": [
+            {
+              "title": "Pinpoint Exactly Where Audio Broke Up",
+              "rule": "Instead of yelling \"Voice is cutting!\", say \"Apologies — your audio broke up right after Tuesday’s milestone; could you repeat that last sentence?\"",
+              "example": "Sorry to jump in, Zain — your connection froze right after the budget figure; could you clarify the total?"
+            },
+            {
+              "title": "Yield Accidental Overlap Warmly",
+              "rule": "Because video lag causes accidental interruptions, resolve them effortlessly: \"Go ahead, Bilal — I will add my note right after you.\"",
+              "example": "Oops, audio lag — please go ahead, Sana, and I will circle back with my question once you finish."
+            },
+            {
+              "title": "Signpost Screen Shares & Mute Checks Concisely",
+              "rule": "Give one quick orientation sentence (\"I am sharing our Peshawar survey table — can everyone see Slide 3?\") rather than awkward silence.",
+              "example": "I am walking through Slide 3 now; if the connection slows down, I will switch off video to keep audio clear."
+            }
+          ],
+          "badExample": "\"Hello?! Hello?! Am I audible? Voice cutting! Wait, mute yourself, let me speak first!\"",
+          "goodExample": "\"Apologies — your audio broke up right after that milestone; could you repeat the date? Also, go ahead Bilal, I will jump in right after you, and let me know when Slide 3 appears on screen.\"",
+          "examples": [
+            {
+              "sentence": "Apologies for the audio lag — your connection broke up right after \"Friday deliverable\"; could you repeat the last line?",
+              "tip": "Pinpoints the exact missing word so the speaker does not repeat everything."
+            },
+            {
+              "sentence": "Go ahead, Hina — I will mute my microphone until you finish walking through the Peshawar results.",
+              "tip": "Warm turn-yielding with clear \"microphone\" etiquette."
+            },
+            {
+              "sentence": "I am sharing our agenda slide now; if my connection dips, please drop a note in chat and I will turn off my camera.",
+              "tip": "Proactive low-bandwidth contingency plan."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Hello? Hello? Am I audible or not? Voice is cutting!",
+              "naturalEnglish": "Apologies — your audio broke up for a moment on that last milestone; could you repeat the timeline?",
+              "urduHint": "\"Voice is cutting\" اور بار بار \"Am I audible?\" چیخنے کے بجائے پُرسکون انداز میں بتائیں: \"Your audio broke up on that last milestone; could you repeat...?\"۔",
+              "explanation": "Use natural phrases like \"your audio broke up\" or \"the connection froze\" and specify exactly what you missed."
+            },
+            {
+              "commonSlip": "Wait, stop, let me speak first!",
+              "naturalEnglish": "Go ahead, Bilal — I will jump in right after you finish your point.",
+              "urduHint": "ویڈیو کال کی تاخیر میں دو لوگ ایک ساتھ بول پڑیں تو شائستہ انداز میں کہیں: \"Go ahead — I will jump in right after you\"۔",
+              "explanation": "Polite turn-yielding prevents frustration and keeps hybrid calls smooth."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Mariam (Peshawar)",
+              "line": "Good afternoon, everyone in Peshawar, Lahore, and Karachi! Before we walk through our prototype agenda, can everyone hear my microphone clearly?",
+              "highlight": "hear my microphone clearly",
+              "urduGloss": "دوپہر بخیر پشاور، لاہور اور کراچی کے تمام ساتھیو! ایجنڈے پر بات شروع کرنے سے پہلے کیا سب کو میرے مائیکروفون کی آواز صاف آ رہی ہے؟"
+            },
+            {
+              "speaker": "Bilal (Lahore)",
+              "line": "Loud and clear, Mariam! Let me share Slide 3 showing our energy-sensor milestone — oh, apologies, I think our audio overlapped.",
+              "highlight": "our audio overlapped",
+              "urduGloss": "بالکل صاف آ رہی ہے مریم! میں انرجی سینسر سنگِ میل کی سلائیڈ 3 شیئر کرتا ہوں — اوہ معذرت، لگتا ہے ہماری آواز ایک ساتھ آ گئی۔"
+            },
+            {
+              "speaker": "Mariam (Peshawar)",
+              "line": "No problem at all — go ahead, Bilal, and I will jump in right after you finish walking through Slide 3.",
+              "highlight": "go ahead, Bilal",
+              "urduGloss": "کوئی مسئلہ نہیں — بلال آپ جاری رکھیں، آپ کی سلائیڈ 3 کی وضاحت مکمل ہوتے ہی میں اپنا نکتہ رکھوں گی۔"
+            },
+            {
+              "speaker": "Bilal (Lahore)",
+              "line": "Thanks! So our Lahore lab completed calibration yesterday, and the Karachi upload script will be ready by... [brief Wi-Fi freeze].",
+              "highlight": "completed calibration yesterday",
+              "urduGloss": "شکریہ! تو ہماری لاہور لیب نے کل کیلیبریشن مکمل کر لی، اور کراچی اپ لوڈ اسکرپٹ تیار ہو جائے گا... [عارضی وائی فائی تعطل]۔"
+            },
+            {
+              "speaker": "Mariam (Peshawar)",
+              "line": "Apologies, Bilal — your connection broke up right after \"ready by\". Could you repeat the exact day so I can clarify our action item?",
+              "highlight": "connection broke up right after",
+              "urduGloss": "معذرت بلال — \"ready by\" کے فوراً بعد آپ کا کنکشن کٹ گیا۔ کیا آپ درست دن دہرا سکتے ہیں تاکہ میں اپنی عملی ذمہ داری واضح کر لوں؟"
+            },
+            {
+              "speaker": "Bilal (Lahore)",
+              "line": "Good catch! I will turn off my camera to save bandwidth — the upload script will be ready by Thursday at noon, and I just posted that date in chat too.",
+              "highlight": "turn off my camera to save bandwidth",
+              "urduGloss": "عمدہ نشاندہی! بینڈوڈتھ بچانے کے لیے میں اپنا کیمرا بند کر دیتا ہوں — اپ لوڈ اسکرپٹ جمعرات دوپہر تک تیار ہوگا، اور میں نے تاریخ چیٹ میں بھی لکھ دی ہے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "microphone",
+              "stressGuide": "MY-kruh-fohn",
+              "ipa": "/ˈmaɪ.krə.fəʊn/",
+              "tip": "Stress MY firmly at the front and end on a clear long O in \"fohn\"."
+            },
+            {
+              "word": "connection",
+              "stressGuide": "kuh-NEK-shun",
+              "ipa": "/kəˈnek.ʃən/",
+              "tip": "Keep \"kuh\" light and stress NEK sharply in the middle."
+            },
+            {
+              "word": "clarify",
+              "stressGuide": "KLAR-i-fy",
+              "ipa": "/ˈklær.ɪ.faɪ/",
+              "tip": "Stress KLAR clearly at the start with a crisp /kl/ blend."
+            }
+          ],
+          "shadowLines": [
+            "Apologies — your connection broke up right after that milestone; could you clarify the exact due date?",
+            "Go ahead, Bilal — I will mute my microphone and jump in right after you walk through Slide 3."
+          ],
+          "speakPrompt": "Lead a 60-second segment of a cross-city hybrid call from Peshawar. Check microphone clarity politely, yield smoothly during an audio overlap, and recover cleanly from a brief Wi-Fi freeze by naming the exact phrase you missed.",
+          "speakStarter": "\"Before we walk through our ______, can everyone hear my ______ clearly? Go ahead, ______ — apologies, your connection broke up right after ______, could you clarify ______?\"",
+          "speakingFrame": [
+            "1. Crisp mic & share check: \"Can everyone hear my microphone clearly and see Slide ______ on screen?\"",
+            "2. Courteous overlap recovery: \"Apologies for the lag — go ahead, ______, and I will jump in right after you.\"",
+            "3. Pinpoint audio drop: \"Your connection broke up right after ______; could you repeat that last timeline and drop it in chat?\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Apologies, Bilal — your audio ______ for two seconds right after you named the Thursday milestone.",
+              "opts": [
+                "was cutting down",
+                "broke up",
+                "cutted off"
+              ],
+              "ans": "broke up",
+              "category": "error_spot",
+              "explanation": "Natural remote-call English says \"your audio broke up\" (not \"voice is cutting\" or \"cutted off\")."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Switching off video when campus Wi-Fi slows down helps protect audio ______ for the whole call.",
+              "opts": [
+                "clarity",
+                "clearly",
+                "clarify"
+              ],
+              "ans": "clarity",
+              "category": "structure",
+              "explanation": "The object of \"protect\" requires the noun \"clarity\" (\"audio clarity\")."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. When two speakers talk at once due to internet lag, polite teammates say, \"Go ahead — I will ______ right after you.\"",
+              "opts": [
+                "stop you",
+                "talk over",
+                "jump in"
+              ],
+              "ans": "jump in",
+              "category": "collocation",
+              "explanation": "\"Jump in right after you\" is warm, idiomatic professional meeting language."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Our Peshawar connection dipped briefly; ______, dropping the confirmed deadline into chat kept everyone aligned.",
+              "opts": [
+                "unless",
+                "nevertheless",
+                "because"
+              ],
+              "ans": "nevertheless",
+              "category": "connector",
+              "explanation": "\"Nevertheless\" shows the call stayed aligned despite the brief Wi-Fi dip."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which phrase recovers most professionally from a brief video-call freeze?",
+              "opts": [
+                "Apologies — your connection broke up right after 'ready by'; could you repeat the due date so I capture our action item accurately?",
+                "Hello?! Hello?! Am I audible? Voice is cutting very badly!",
+                "Wait, stop talking — your internet is terrible!"
+              ],
+              "ans": "Apologies — your connection broke up right after 'ready by'; could you repeat the due date so I capture our action item accurately?",
+              "category": "register",
+              "explanation": "Pinpointing the exact cut-off word saves time and preserves calm professionalism."
+            }
+          ],
+          "writingPrompt": "Write a 90–105 word hybrid-call etiquette guide for your cross-city university project team (Peshawar, Lahore, Karachi) covering microphone checks, polite overlap recovery, pinpointing audio drops, and low-bandwidth backup habits.",
+          "writingPlaceholder": "Example: Strong remote etiquette keeps our cross-city project calls between Peshawar, Lahore, and Karachi productive...",
+          "writingSample": "Strong remote etiquette keeps our cross-city project calls between Peshawar, Lahore, and Karachi calm and productive even on patchy campus Wi-Fi. First, confirm microphone clarity concisely at the start and mute when others walk through slides. Second, because internet lag causes accidental overlaps, yield gracefully by saying \"Go ahead — I will jump in right after you.\" Third, if someone’s connection breaks up, name the exact last phrase you heard so they can clarify one detail instead of repeating everything. Finally, switch off video to preserve bandwidth and post every confirmed action item in chat to keep everyone aligned.",
+          "rubricKeywords": [
+            "microphone",
+            "concise",
+            "walk through",
+            "connection",
+            "clarify",
+            "bandwidth"
+          ],
+          "writingChecklist": [
+            "Cover mic checks, overlap yielding, pinpointing audio drops, and chat/video backups.",
+            "Avoid \"voice is cutting\" and \"am I audible\" shouting.",
+            "Keep the guide tight at 90–105 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "broke up right after",
+              "linkingGuide": "broh-KUP ry-TAF-ter",
+              "ipa": "/brəʊk ʌp raɪt ˈɑːf.tər/",
+              "tip": "Link \"broke + up\" and \"right + after\" smoothly for natural remote-call rhythm."
+            },
+            {
+              "phrase": "go ahead I will",
+              "linkingGuide": "goh-wuh-HED ayl",
+              "ipa": "/ɡəʊ əˈhed aɪl/",
+              "tip": "Glide gently from \"go\" into \"ahead\" with a warm, welcoming pitch."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "On a hybrid call when you realize you have been speaking while muted:",
+            "phrases": [
+              "Apologies — classic mute slip! Let me start that concise update from the top.",
+              "Can everyone hear my microphone clearly now before I walk through Slide 3?",
+              "If my audio breaks up at any point, feel free to wave or drop a quick note in chat."
+            ],
+            "urduTip": "اگر مائیکروفون میوٹ رہ جائے تو مسکرا کر مختصر معذرت کریں اور پُراعتماد انداز میں دوبارہ آغاز کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u24-l6",
+        "unitId": "u24",
+        "orderIndex": 6,
+        "title": "Role-Play: Chairing a 5-Minute Decision Meeting Under Pressure",
+        "lessonType": "roleplay",
+        "totalMin": 16,
+        "speakingMin": 10,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Complete an Advanced Strand-4 fluency sprint chairing a timed 5-minute hackathon decision huddle in Lahore: open with the agenda, park tangents politely (\"circle back\"), build consensus, and wrap up with assigned action items.",
+          "whyMatters": "Under deadline pressure at hackathons, university committees, or product launches, the chair who keeps discussions focused and decisive earns immediate leadership trust.",
+          "urduIntro": "اس روانی رول پلے میں آپ وقت کے دباؤ میں پانچ منٹ کی فیصلہ ساز میٹنگ کی صدارت کرنا — ایجنڈا طے کرنا، غیر متعلقہ بات کو شائستگی سے مؤخر کرنا (circle back)، اتفاقِ رائے بنانا اور عملی ذمہ داریوں کے ساتھ اختتام کرنا — سیکھیں گے۔",
+          "scenario": {
+            "setting": "National Hackathon Briefing Room, Lahore",
+            "role": "Team lead chairing a 5-minute go/no-go decision meeting two hours before final judging to pick between shipping a live voice feature or a polished offline demo",
+            "goal": "State the single decision on the agenda, park a design tangent diplomatically, align all voices on one priority, and wrap up with crisp action items."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the brusque tangent cut-off and abrupt meeting ending, then reveal the poised executive chairing style:",
+            "slipSentence": "Stop talking off-topic, time is finishing! Okay meeting is over, bye.",
+            "correctedSentence": "Great point on the logo colors — let us park that for after judging and circle back so we align on today’s core priority. To wrap up on schedule, we have consensus on Option 2, every owner has an action item, and I will keep our mentor in the loop.",
+            "why": "Respectful parking (\"park that and circle back\") protects relationships while defending the clock, and a crisp wrap-up locks in shared consensus."
+          },
+          "conceptTitle": "Frame 1 Decision -> Park Tangents -> Lock Consensus & Wrap Up",
+          "conceptLead": "Chair any high-pressure five-minute decision huddle cleanly in three crisp executive beats:",
+          "urduConcept": "وقت کے دباؤ میں فیصلہ ساز میٹنگ کی صدارت تین واضح مرحلوں میں کریں: 1) ایجنڈے پر ایک واضح فیصلہ رکھیں، 2) ذیلی بحث کو شائستگی سے \"circle back\" کریں، 3) اتفاقِ رائے (consensus) اور ذمہ داریوں کے ساتھ اختتام (wrap up) کریں۔",
+          "keyRules": [
+            {
+              "title": "Open With the Exact Decision & Time Box",
+              "rule": "Tell the room in fifteen seconds what single decision you must align on before the clock runs out.",
+              "example": "Our five-minute agenda has one decision: whether we ship live audio upload or our verified offline fallback for judging."
+            },
+            {
+              "title": "Park Tangents Diplomatically With \"Circle Back\"",
+              "rule": "Validate good side ideas briefly, then protect the clock cleanly (\"Let us park that and circle back right after demo\").",
+              "example": "That logo tweak is a smart idea — let us park it on our list and circle back once we lock our core priority."
+            },
+            {
+              "title": "Test Consensus & Wrap Up With Named Owners",
+              "rule": "Ask \"Are we aligned on Option 2?\" before closing with a twenty-second wrap-up of action items.",
+              "example": "To wrap up with consensus: we are shipping Option 2, Zain owns slide polish, Hina runs QA, and I will keep our mentor in the loop."
+            }
+          ],
+          "badExample": "\"Stop talking off-topic, time is finishing! Just pick Option 2 fast — okay meeting over, bye!\"",
+          "goodExample": "\"Great point — let us park logo edits and circle back after judging so we align on our core priority. Are we at consensus on Option 2? To wrap up, every owner has their action item, and I will keep our mentor in the loop.\"",
+          "examples": [
+            {
+              "sentence": "To respect our five-minute window, our sole agenda item is aligning on which demo flow maximizes reliability.",
+              "tip": "Time-boxed executive opening using \"agenda\" and \"align\"."
+            },
+            {
+              "sentence": "Let us park that stretch idea for Round 2 and circle back so our engineering bandwidth stays focused on priority one.",
+              "tip": "Diplomatic tangent parking pairing \"circle back\", \"bandwidth\", and \"priority\"."
+            },
+            {
+              "sentence": "To wrap up with clear consensus, every teammate owns one testable action item before we present to the Lahore judges.",
+              "tip": "Crisp decision-meeting close."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Stop talking off-topic, time is finishing!",
+              "naturalEnglish": "Great point — let us park that for after the demo and circle back so we align on today’s core priority.",
+              "urduHint": "\"Stop talking off-topic\" سخت اور ناگوار لگتا ہے؛ نکتے کی مختصر قدر کر کے \"let us park that and circle back\" کہنا بہترین صدارت ہے۔",
+              "explanation": "Acknowledge the side point briefly before redirecting calmly back to the core decision."
+            },
+            {
+              "commonSlip": "Okay meeting is over, bye.",
+              "naturalEnglish": "To wrap up, we are aligned on Option 2; every owner has their action item, and I will keep our mentor in the loop.",
+              "urduHint": "میٹنگ کو اچانک \"bye\" کہہ کر ختم نہ کریں؛ ہمیشہ \"To wrap up...\" کے ساتھ حتمی فیصلے اور ذمہ داریوں کی تصدیق کریں۔",
+              "explanation": "Close decision meetings with a concise recap of the agreed decision and next owners."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Chair Usman",
+              "line": "Thanks for huddling in the Lahore hackathon briefing room! We have five minutes and one agenda decision: live Wi-Fi audio or our pre-tested offline fallback for final judging?",
+              "highlight": "one agenda decision",
+              "urduGloss": "لاہور ہیکاتھون بریفنگ روم میں جمع ہونے کا شکریہ! ہمارے پاس پانچ منٹ اور ایجنڈے پر ایک فیصلہ ہے: فائنل ججنگ کے لیے لائیو وائی فائی آڈیو یا ہمارا ٹیسٹ شدہ آف لائن متبادل؟"
+            },
+            {
+              "speaker": "Zoya",
+              "line": "Our core deliverable runs smoothly offline, whereas auditorium Wi-Fi just dropped twice — I strongly recommend Option 2 as top priority.",
+              "highlight": "strongly recommend Option 2 as top priority",
+              "urduGloss": "ہمارا بنیادی فیچر آف لائن بالکل رواں چلتا ہے، جبکہ آڈیٹوریم کا وائی فائی ابھی دو بار بند ہوا — میں اولین ترجیح کے طور پر آپشن 2 کی پرزور سفارش کرتی ہوں۔"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "Also, what if we redesign our team logo banner and switch the footer font before judging?",
+              "highlight": "redesign our team logo banner",
+              "urduGloss": "نیز، کیا ہم ججنگ سے پہلے اپنی ٹیم کا لوگو بینر دوبارہ ڈیزائن کر کے فوٹر فونٹ بدل لیں؟"
+            },
+            {
+              "speaker": "Chair Usman",
+              "line": "Smart eye for detail, Tariq — mindful of our tight bandwidth, let us park logo edits for after judging and circle back so we align on demo reliability first.",
+              "highlight": "park logo edits for after judging and circle back",
+              "urduGloss": "عمدہ باریک بینی ہے طارق — اپنی محدود گنجائش کو دیکھتے ہوئے آئیں لوگو ایڈٹس کو ججنگ کے بعد کے لیے مؤخر کر کے دوبارہ دیکھیں تاکہ پہلے ڈیمو کے اعتبار پر متفق ہوں۔"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "Fair point — reliability beats extra styling right now. I am aligned on Option 2.",
+              "highlight": "aligned on Option 2",
+              "urduGloss": "درست بات ہے — اس وقت اضافی سجاوٹ سے زیادہ اعتبار ضروری ہے۔ میں آپشن 2 پر متفق ہوں۔"
+            },
+            {
+              "speaker": "Chair Usman",
+              "line": "Excellent — we have full consensus! To wrap up on time: Zoya owns final offline QA by 3:30, Tariq polishes our two-minute script, and I will keep our mentor in the loop.",
+              "highlight": "we have full consensus",
+              "urduGloss": "شاندار — ہمارا مکمل اتفاقِ رائے ہو گیا! وقت پر اختتام کے لیے: زویا ساڑھے تین تک فائنل آف لائن ٹیسٹنگ کریں گی، طارق دو منٹ کا اسکرپٹ سنواریں گے، اور میں اپنے مینٹر کو باخبر رکھوں گا۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "decision",
+              "stressGuide": "di-SIZH-un",
+              "ipa": "/dɪˈsɪʒ.ən/",
+              "tip": "Stress SIZH cleanly in the middle with a soft /ʒ/ sound (as in \"measure\")."
+            },
+            {
+              "word": "priority",
+              "stressGuide": "pry-OR-i-tee",
+              "ipa": "/praɪˈɒr.ə.ti/",
+              "tip": "Lift your voice onto OR in the second syllable with crisp /pr/ start."
+            },
+            {
+              "word": "consensus",
+              "stressGuide": "kun-SEN-sus",
+              "ipa": "/kənˈsen.səs/",
+              "tip": "Keep \"kun\" light and stress SEN firmly in the middle."
+            }
+          ],
+          "shadowLines": [
+            "Great point — let us park that idea and circle back after judging so we align on our core priority.",
+            "To wrap up with full consensus, every owner has one clear action item, and I will keep our mentor in the loop."
+          ],
+          "speakPrompt": "Fluency sprint in Lahore: chair a timed 60-second hackathon decision meeting. Frame the single choice on the agenda, park an off-topic logo suggestion diplomatically with \"circle back\", confirm consensus, and wrap up with two action items.",
+          "speakStarter": "\"We have five minutes and one decision on the agenda: ______. Great point — let us park ______ and circle back so we align on ______. To wrap up with consensus, ______.\"",
+          "speakingFrame": [
+            "1. Time-boxed agenda: \"Our five-minute agenda has one priority decision: ______ versus ______.\"",
+            "2. Diplomatic parking: \"Smart thought — given our bandwidth, let us park ______ and circle back after judging.\"",
+            "3. Consensus wrap-up: \"We have full consensus on ______; to wrap up, ______ owns ______, ______ owns ______, and I will keep our mentor in the loop.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Smart suggestion — let us park logo edits for later and ______ once we lock our core demo priority.",
+              "opts": [
+                "throw back",
+                "revert away",
+                "circle back"
+              ],
+              "ans": "circle back",
+              "category": "collocation",
+              "explanation": "\"Circle back\" is natural, respectful executive English for revisiting a parked topic later."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Reaching genuine ______ before closing ensures every teammate stands behind the chosen hackathon plan.",
+              "opts": [
+                "consensual",
+                "consensus",
+                "consents"
+              ],
+              "ans": "consensus",
+              "category": "structure",
+              "explanation": "The noun \"consensus\" names shared team agreement on a decision."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. To ______ on schedule, let me restate our decision and verify each teammate’s action item.",
+              "opts": [
+                "wrap up",
+                "finish off bye",
+                "end away"
+              ],
+              "ans": "wrap up",
+              "category": "error_spot",
+              "explanation": "\"To wrap up on schedule\" is the crisp, polished meeting-closing phrase."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last weekend in Lahore, our hackathon chair ______ a tense five-minute huddle and helped the team win Best Demo.",
+              "opts": [
+                "chairs",
+                "chairing",
+                "chaired"
+              ],
+              "ans": "chaired",
+              "category": "tense",
+              "explanation": "\"Last weekend\" requires simple past \"chaired\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which intervention keeps a timed decision meeting both respectful and decisively on track?",
+              "opts": [
+                "Stop talking off-topic, time is finishing — okay meeting over, bye!",
+                "Great eye for detail — let us park logo styling and circle back after judging so we align on our core priority and confirm each action item.",
+                "Let us debate fonts for twenty minutes even if we miss the demo."
+              ],
+              "ans": "Great eye for detail — let us park logo styling and circle back after judging so we align on our core priority and confirm each action item.",
+              "category": "register",
+              "explanation": "Validates the speaker + parks tangent cleanly + locks priority and action items."
+            }
+          ],
+          "writingPrompt": "Write a 90–105 word reflection on chairing a timed five-minute hackathon decision meeting in Lahore, explaining how you framed the agenda, parked a tangent diplomatically, achieved consensus, and wrapped up with clear action items.",
+          "writingPlaceholder": "Example: Two hours before final judging at our Lahore hackathon, I chaired a five-minute decision huddle...",
+          "writingSample": "Two hours before final judging at our Lahore hackathon, I chaired a five-minute decision huddle to align our team on demo reliability. I opened with one crisp agenda choice: risking unstable hall Wi-Fi or showcasing our tested offline deliverable. When a teammate suggested redesigning our logo banner, I acknowledged the eye for detail yet respectfully parked the idea to circle back after judging so our limited bandwidth stayed on priority one. Within four minutes we reached full consensus on the offline fallback. To wrap up cleanly, I assigned two timed action items and kept our mentor in the loop.",
+          "rubricKeywords": [
+            "align",
+            "agenda",
+            "deliverable",
+            "circle back",
+            "bandwidth",
+            "wrap up"
+          ],
+          "writingChecklist": [
+            "Show time-boxed agenda framing, diplomatic tangent parking, and consensus.",
+            "Include crisp wrap-up action items without abrupt phrasing.",
+            "Stay tightly crafted within 90–105 words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "align on priority",
+              "linkingGuide": "uh-LY-non pry-OR-i-tee",
+              "ipa": "/əˈlaɪn ɒn praɪˈɒr.ə.ti/",
+              "tip": "Link \"align + on\" smoothly and emphasize OR for crisp authority."
+            },
+            {
+              "phrase": "mindful of our time",
+              "linkingGuide": "MYND-ful-uv-owr TYM",
+              "ipa": "/ˈmaɪnd.fəl əv aʊər taɪm/",
+              "tip": "Deliver \"mindful of our time\" calmly to redirect any room without sounding harsh."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When chairing under time pressure and one voice has not yet weighed in on the decision:",
+            "phrases": [
+              "Before we call full consensus, I want to make sure we hear from everyone — Hina, does Option 2 work with your testing bandwidth?",
+              "Mindful of our remaining ninety seconds, let us capture that open question and circle back right after demo.",
+              "To wrap up concisely, are we all aligned on our two action items and 3:30 checkpoint?"
+            ],
+            "urduTip": "تیز رفتار فیصلہ ساز میٹنگ میں بھی خاموش رکن کی رائے پوچھ کر اتفاقِ رائے مکمل کرنا سچی قیادت کی علامت ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u24-l7",
+        "unitId": "u24",
+        "orderIndex": 7,
+        "title": "Unit 23 Professional, University & Digital Oracy Checkpoint",
+        "lessonType": "checkpoint",
+        "totalMin": 18,
+        "speakingMin": 12,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Deliver a poised 3-minute executive briefing at Islamabad’s University & Internship Readiness Forum uniting concise standups, constructive peer feedback, transparent risk escalation, crisp action-item recaps, and poised hybrid-call chairing.",
+          "whyMatters": "Mastering modern university and digital workplace oracy prepares you to excel on global internships, campus research panels, and Pakistani tech teams from day one.",
+          "urduIntro": "یہ یونٹ 23 کا چیک پوائنٹ ہے۔ اس میں آپ 90 سیکنڈ اسٹینڈ اپ، تعمیری فیڈبیک، خطرے کی شفاف اطلاع، ایگزیکٹو ری کیپ اور ہائبرڈ میٹنگ کی صدارت کی تمام اعلیٰ مہارتوں کو تین منٹ کی باوقار بریفنگ میں یکجا کریں گے۔",
+          "scenario": {
+            "setting": "National University & Internship Readiness Forum, Islamabad",
+            "role": "Senior student fellow delivering a 3-minute executive playbook on communicating with clarity across university labs and modern hybrid workplaces",
+            "goal": "Demonstrate crisp standups, ego-free constructive feedback, early risk escalation, executive recaps, and calm hybrid leadership using Unit 23 vocabulary accurately."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two stubborn workplace clichés and redundant prepositions, then reveal the polished Advanced executive briefing:",
+            "slipSentence": "We have discussed about the deliverables and will revert back soon — kindly do the needful before deadline!",
+            "correctedSentence": "We aligned on all three deliverables and will circle back with verified test metrics by Thursday — please review the attached draft by noon so we stay aligned for our Friday milestone.",
+            "why": "Drop \"discuss about\", \"revert back\", and \"kindly do the needful\"; modern global English uses crisp verbs (\"aligned on\", \"circle back\", \"review by noon\")."
+          },
+          "conceptTitle": "Unit 23 Checkpoint: Concise, Transparent & Solution-Oriented Oracy",
+          "conceptLead": "Before delivering your 3-minute Islamabad Readiness Forum briefing, lock in three hallmark workplace precision rules alongside your Unit 23 vocabulary:",
+          "urduConcept": "چیک پوائنٹ بریفنگ سے پہلے تین اعلیٰ پروفیشنل اصول دہرا لیں: 1) پرانے دفتری جملوں (revert back, do the needful) کے بجائے مختصر اور واضح عمل بیان کریں، 2) خطرات اور رکاوٹوں (blockers) کی بروقت شفاف اطلاع دیں، 3) ہر میٹنگ کو نامزد ذمہ داریوں (action items) پر ختم کریں۔",
+          "keyRules": [
+            {
+              "title": "Eliminate \"Discuss About\", \"Revert Back\" & \"Do the Needful\"",
+              "rule": "Use crisp modern equivalents: \"discussed / aligned on the deliverables\", \"circle back by Thursday\", and \"please review by noon\".",
+              "example": "We aligned on every milestone deliverable and will circle back with verified metrics before Thursday noon."
+            },
+            {
+              "title": "Pair Early Transparency With Actionable Options",
+              "rule": "Surface blockers and bandwidth limits early, critique artifacts constructively without ego, and propose smart scope trade-offs.",
+              "example": "Escalating a three-day blocker transparently with a focused scope option protects both team quality and mentor trust."
+            },
+            {
+              "title": "Anchor Every Call & Meeting With Agenda, Poise & Action Items",
+              "rule": "Pinpoint hybrid audio drops calmly, park tangents respectfully, confirm consensus, and wrap up with named owners and due dates.",
+              "example": "Starting with a crisp agenda and wrapping up with verified action items keeps hybrid teams aligned across cities."
+            }
+          ],
+          "badExample": "\"We discussed about deliverables, will revert back soon, and kindly do the needful on our hybrid call.\"",
+          "goodExample": "\"We aligned on all three deliverables, escalated our single bandwidth blocker transparently, exchanged constructive feedback without ego, and wrapped up with named action items to keep everyone in the loop.\"",
+          "examples": [
+            {
+              "sentence": "First, concise ninety-second standups name yesterday’s completed work, today’s measurable deliverable, and any blocker with a timed ask.",
+              "tip": "Strong checkpoint recap of Lesson 1."
+            },
+            {
+              "sentence": "Second, giving constructive feedback on the artifact—not the person—and escalating timeline risks transparently builds immediate trust.",
+              "tip": "Synthesizes Lessons 2 and 3 cleanly."
+            },
+            {
+              "sentence": "Finally, navigating hybrid audio lag calmly, parking tangents to circle back, and wrapping up with named action items mark true executive readiness.",
+              "tip": "Crowning Unit 23 checkpoint closing."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "We have discussed about the deliverables and will revert back soon.",
+              "naturalEnglish": "We aligned on all three deliverables and will circle back with verified test metrics by Thursday.",
+              "urduHint": "\"discussed about\" اور \"revert back\" دونوں غلط ہیں؛ درست جدید انگریزی میں \"discussed / aligned on\" اور \"circle back by [time]\" استعمال کریں۔",
+              "explanation": "\"Discuss\" takes a direct object (no \"about\"), and \"revert\" never pairs with \"back\" — use \"reply\" or \"circle back\"."
+            },
+            {
+              "commonSlip": "Kindly do the needful before Friday deadline.",
+              "naturalEnglish": "Please review the attached draft by noon so we stay aligned for our Friday milestone.",
+              "urduHint": "\"kindly do the needful\" مبہم ہے؛ واضح درخواست، ذمہ داری اور وقت بیان کریں۔",
+              "explanation": "Name the exact action, owner, and deadline so nothing is left ambiguous."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Forum Moderator",
+              "line": "Welcome to Islamabad’s National University & Internship Readiness Forum! Amina, what separates good student speakers from genuinely workplace-ready communicators?",
+              "highlight": "genuinely workplace-ready communicators",
+              "urduGloss": "اسلام آباد کے نیشنل یونیورسٹی اینڈ انٹرن شپ ریڈینیس فورم میں خوش آمدید! آمنہ، اچھے طلبہ مقررین اور واقعی پیشہ ورانہ طور پر تیار مقررین میں کیا فرق ہوتا ہے؟"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Three habits stand out immediately. First, conciseness and transparency: in a ninety-second standup, name what you completed, today’s core deliverable, and any blocker with a specific ask.",
+              "highlight": "conciseness and transparency",
+              "urduGloss": "تین عادات فوراً نمایاں ہوتی ہیں۔ پہلی، اختصار اور شفافیت: نوے سیکنڈ کے اسٹینڈ اپ میں مکمل کام، آج کا بنیادی ہدف اور کسی رکاوٹ کی واضح درخواست بیان کریں۔"
+            },
+            {
+              "speaker": "Forum Moderator",
+              "line": "Strong start! How should young professionals handle peer critique and tough schedule slips?",
+              "highlight": "handle peer critique and tough schedule slips",
+              "urduGloss": "مضبوط آغاز! نوجوان پروفیشنلز کو ہم جماعت تنقید اور مشکل شیڈول تاخیر سے کیسے نمٹنا چاہیے؟"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Keep feedback constructive by focusing on evidence and artifacts rather than ego, and escalate milestone risks early alongside a realistic scope trade-off that respects team bandwidth.",
+              "highlight": "escalate milestone risks early",
+              "urduGloss": "انا کے بجائے شواہد اور کام پر توجہ دے کر رائے تعمیری رکھیں، اور سنگِ میل کے خطرات کی بروقت اطلاع ٹیم کی گنجائش کے مطابق قابلِ عمل متبادل کے ساتھ دیں۔"
+            },
+            {
+              "speaker": "Forum Moderator",
+              "line": "And what makes remote and hybrid meetings across Pakistani cities run smoothly?",
+              "highlight": "remote and hybrid meetings",
+              "urduGloss": "اور پاکستانی شہروں کے درمیان آن لائن اور ہائبرڈ میٹنگز کو کون سی چیز خوش اسلوبی سے چلاتی ہے؟"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Open with a crisp agenda, recover from audio drops calmly without shouting, park tangents to circle back later, and wrap up with named action items so everyone stays aligned and in the loop!",
+              "highlight": "wrap up with named action items",
+              "urduGloss": "واضح ایجنڈے سے آغاز کریں، آواز کٹنے پر گھبرائے بغیر بحالی کریں، ذیلی نکات کو بعد کے لیے مؤخر کریں اور نامزد عملی ذمہ داریوں پر اختتام کریں تاکہ سب متفق اور باخبر رہیں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "deliverable",
+              "stressGuide": "di-LIV-er-uh-bul",
+              "ipa": "/dɪˈlɪv.ər.ə.bəl/",
+              "tip": "Checkpoint review: clear stress on LIV with a crisp /v/."
+            },
+            {
+              "word": "constructive",
+              "stressGuide": "kun-STRUK-tiv",
+              "ipa": "/kənˈstrʌk.tɪv/",
+              "tip": "Checkpoint review: firm middle stress on STRUK."
+            },
+            {
+              "word": "transparent",
+              "stressGuide": "trans-PAIR-unt",
+              "ipa": "/trænˈspær.ənt/",
+              "tip": "Checkpoint review: strong stress on PAIR."
+            }
+          ],
+          "shadowLines": [
+            "We aligned on all three deliverables, escalated our bandwidth risk transparently, and confirmed every action item before wrapping up.",
+            "Replacing stiff clichés with concise, constructive, solution-oriented English earns trust in any university lab or hybrid workplace."
+          ],
+          "speakPrompt": "Deliver a 3-minute executive briefing at Islamabad’s University & Internship Readiness Forum uniting all Unit 23 skills: crisp 90-second standups, ego-free constructive feedback, early risk escalation, hybrid-call poise, and executive action-item recaps.",
+          "speakStarter": "\"Good afternoon everyone! Modern university labs and workplaces reward three executive habits: first, concise ______; second, transparent ______; and third, wrapping up every agenda with ______...\"",
+          "speakingFrame": [
+            "1. Standups & constructive feedback: \"First, keep standups concise with clear deliverables and blockers, and exchange constructive feedback without ego.\"",
+            "2. Early risk escalation & hybrid poise: \"Second, escalate milestone risks early with realistic bandwidth options, and recover from hybrid audio lag calmly.\"",
+            "3. Agenda alignment & action items: \"Finally, chair meetings around one clear decision, park tangents to circle back, and wrap up with named action items that keep everyone in the loop.\""
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Yesterday our Islamabad fellowship team ______ all three deliverables and confirmed Thursday’s demo metrics.",
+              "opts": [
+                "aligned on",
+                "discussed about",
+                "aligned about"
+              ],
+              "ans": "aligned on",
+              "category": "error_spot",
+              "explanation": "Use \"aligned on\" or \"discussed\" (never \"discussed about\")."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Once the lab coordinator confirms budget approval, I will ______ to the entire group by four o’clock.",
+              "opts": [
+                "revert back",
+                "return back",
+                "circle back"
+              ],
+              "ans": "circle back",
+              "category": "collocation",
+              "explanation": "\"Circle back\" replaces redundant \"revert back\" with crisp modern workplace style."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Please review the attached draft by noon ______ we stay fully aligned ahead of Friday’s milestone.",
+              "opts": [
+                "although",
+                "so that",
+                "unless"
+              ],
+              "ans": "so that",
+              "category": "connector",
+              "explanation": "\"So that\" connects the clear noon review request directly to Friday's milestone alignment."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Being ______ about a three-day API blocker early gives mentors enough time to adjust scope without panic.",
+              "opts": [
+                "transparent",
+                "transparency",
+                "transparently"
+              ],
+              "ans": "transparent",
+              "category": "structure",
+              "explanation": "The linking verb \"being\" takes the adjective \"transparent\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which closing statement best embodies Unit 23’s Advanced workplace and university oracy standard?",
+              "opts": [
+                "We discussed about deliverables and will revert back soon; kindly do the needful.",
+                "Keep your camera on even when Wi-Fi freezes and hide delays until Friday.",
+                "Stay concise in standups, exchange constructive feedback without ego, escalate risks transparently with scope options, and wrap up every agenda with named action items."
+              ],
+              "ans": "Stay concise in standups, exchange constructive feedback without ego, escalate risks transparently with scope options, and wrap up every agenda with named action items.",
+              "category": "register",
+              "explanation": "Encapsulates every modern executive communication habit cleanly and concisely."
+            }
+          ],
+          "writingPrompt": "Write a 90–105 word executive summary for Islamabad’s University & Internship Readiness Forum explaining how concise standups, constructive feedback, transparent risk escalation, hybrid-call poise, and named action items build workplace readiness.",
+          "writingPlaceholder": "Example: Thriving in modern university labs and hybrid Pakistani workplaces requires concise, transparent, solution-oriented communication...",
+          "writingSample": "Thriving in modern university labs and hybrid workplaces requires concise, transparent, solution-oriented English. First, sharp ninety-second standups state completed milestones, daily deliverables, and clear blockers without vague filler. Second, constructive peer feedback critiques specific evidence rather than personal ego, while early risk escalation protects core scope within realistic team bandwidth. Third, poised hybrid etiquette pinpoints audio drops calmly and parks off-topic tangents to circle back later. Finally, replacing stiff clichés with executive recaps that assign every action item one named owner and firm due date keeps every stakeholder aligned and in the loop—preparing us seamlessly for our Unit 24 Capstone.",
+          "rubricKeywords": [
+            "concise",
+            "transparent",
+            "deliverable",
+            "constructive",
+            "bandwidth",
+            "action item"
+          ],
+          "writingChecklist": [
+            "Synthesize all six lessons of Unit 23 cleanly without workplace clichés.",
+            "Include at least five Unit 23 vocabulary items accurately.",
+            "Stay within 90–105 polished words."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u19",
+            "prompt": "Bridge from Unit 22: unite your objective data-hedging and limitation-reporting skills with Unit 23’s transparent risk escalation and executive action-item recaps.",
+            "answerHint": "Try \"Just as our data briefing transparently noted one sample limitation, our hybrid standup escalated our three-day blocker early and wrapped up with verified action items.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "aligned on all three",
+              "linkingGuide": "uh-LYND on AWL THREE",
+              "ipa": "/əˈlaɪnd ɒn ɔːl θriː/",
+              "tip": "Release the /d/ cleanly into \"on\" and keep your tone calm and authoritative."
+            },
+            {
+              "phrase": "circle back with verified",
+              "linkingGuide": "SER-kul BAK with VER-i-fyd",
+              "ipa": "/ˈsɜː.kəl bæk wɪð ˈver.ɪ.faɪd/",
+              "tip": "Stress SER, BAK, and VER steadily to project executive reliability."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 3-minute Unit 23 Readiness Forum briefing if you catch an old office cliché or want to tighten a point:",
+            "phrases": [
+              "Let me modernize that phrase cleanly: instead of 'revert back', I will circle back with verified test metrics by Thursday.",
+              "To stay concise and transparent, let me highlight our top deliverable and single bandwidth constraint first.",
+              "And to wrap up clearly, every decision we align on leaves the room with one named owner and one firm deadline."
+            ],
+            "urduTip": "اعلیٰ پروفیشنل بریفنگ میں پرانے مبہم جملوں کو فوراً واضح، مختصر اور عملی زبان میں ڈھالنا پختہ قیادت کی علامت ہے۔"
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "u20",
-    "orderIndex": 20,
+    "orderIndex": 24,
     "stage": "Advanced",
     "title": "Capstone Fluency: Panel Discussion & Real-World Synthesis",
     "focusSkills": "Speaking, Moderation, Synthesis & Independent Fluency",
@@ -34479,7 +41829,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "Helping opposing teams synthesize common ground is the fastest path to lasting consensus.",
-              "tip": "Weaves Unit 20 vocabulary cleanly."
+              "tip": "Weaves Unit 24 vocabulary cleanly."
             }
           ],
           "l1Traps": [
@@ -34635,12 +41985,12 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Use \"build on what [speaker] said\" (never \"what he told\") and \"share the same goal\" (never \"are having same\").",
             "Explicitly identify common ground before proposing a unified consensus.",
-            "Include at least four Unit 20 vocabulary words naturally."
+            "Include at least four Unit 24 vocabulary words naturally."
           ],
           "spiralReview": {
-            "fromUnitId": "u19",
-            "prompt": "Bridge from Unit 19: bring your objective data-hedging discipline into Islamabad’s Youth Policy Roundtable to build on other speakers and synthesize divergent perspectives into consensus.",
-            "answerHint": "Try \"Building on Tariq’s evidence regarding rural schools, both perspectives share the same underlying goal of practical future skills.\""
+            "fromUnitId": "u24",
+            "prompt": "Bridge from Unit 23: bring your executive agenda-chairing, transparent alignment, and concise recap discipline into Islamabad’s Youth Policy Roundtable to synthesize diverse viewpoints into consensus.",
+            "answerHint": "Try \"Building on Tariq’s evidence regarding rural schools, both perspectives align on our core priority of practical future skills — let us synthesize common ground and confirm actionable next steps.\""
           },
           "connectedSpeech": [
             {
@@ -35204,7 +42554,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "A coherent communique synthesizes diverse viewpoints into one realistic takeaway for long-term action.",
-              "tip": "Demonstrates polished Unit 20 vocabulary."
+              "tip": "Demonstrates polished Unit 24 vocabulary."
             }
           ],
           "l1Traps": [
@@ -35883,14 +43233,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "id": "u20-l7",
         "unitId": "u20",
         "orderIndex": 7,
-        "title": "Unit 20 SpeakUp by Mualim Capstone Fluency Showcase",
+        "title": "Unit 24 SpeakUp by Mualim Capstone Fluency Showcase",
         "lessonType": "checkpoint",
         "totalMin": 19,
         "speakingMin": 12,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver an independent 3-minute SpeakUp by Mualim Capstone Fluency Showcase speech across our Karachi & Lahore live link — weaving personal growth, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.",
-          "whyMatters": "This final capstone celebrates your entire journey from Foundation Unit 1 to Advanced Unit 20 — proving you can think, synthesize, and communicate fluently in real-world English anywhere.",
+          "whyMatters": "This final capstone celebrates your entire journey from Foundation Unit 1 to Advanced Unit 24 — proving you can think, synthesize, and communicate fluently in real-world English anywhere.",
           "urduIntro": "مبارک ہو! یہ معلم کے بیس یونٹس اور سو اسباق کے سفر کا اختتامی کیپ اسٹون شوکیس ہے۔ اس سبق میں آپ تین منٹ کا خودمختار خطاب پیش کریں گے اور \"Despite facing challenges\" نیز \"I look forward to using English confidently\" جیسے مکمل معیاری جملے استعمال کریں گے۔",
           "scenario": {
             "setting": "National SpeakUp by Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link",
@@ -35904,7 +43254,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Never put \"of\" after \"Despite\" (say \"Despite facing...\" or \"In spite of facing...\"), and always follow \"look forward to\" with \"-ing\" (\"look forward to using\")."
           },
           "conceptTitle": "SpeakUp by Mualim Capstone Polish: \"Despite + -ing\" & \"Look Forward To + -ing\"",
-          "conceptLead": "Step onto the National Fluency Showcase stage with calm authority, uniting every SpeakUp by Mualim skill from Unit 1 to Unit 20 and locking in two timeless precision rules:",
+          "conceptLead": "Step onto the National Fluency Showcase stage with calm authority, uniting every SpeakUp by Mualim skill from Unit 1 to Unit 24 and locking in two timeless precision rules:",
           "urduConcept": "اختتامی کیپ اسٹون خطاب میں اپنے پورے تعلیمی سفر کی تمام مہارتیں یکجا کریں اور دو آخری اصول یاد رکھیں: \"Despite\" کے ساتھ کبھی \"of\" نہ لگائیں (Despite facing...)، اور \"look forward to\" کے بعد ہمیشہ verb + ing لگائیں (look forward to using)۔",
           "keyRules": [
             {
@@ -35936,7 +43286,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "My lasting takeaway is simple: listening with empathy, recognizing nuance, and synthesizing common ground turn speech into genuine impact.",
-              "tip": "Crowning Unit 20 capstone reflection."
+              "tip": "Crowning Unit 24 capstone reflection."
             }
           ],
           "l1Traps": [
@@ -36095,9 +43445,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Finish with a memorable, authentic closing takeaway celebrating your independent fluency."
           ],
           "spiralReview": {
-            "fromUnitId": "u19",
-            "prompt": "Bridge from Unit 19: unite every SpeakUp by Mualim competency—clear evidence, nuanced concession, diplomatic moderation, and actionable follow-through—into your 3-minute National Capstone Showcase.",
-            "answerHint": "Try \"Despite facing early speaking nerves, our cohort succeeded together — I look forward to using clear, diplomatic English to synthesize ideas and facilitate actionable change.\""
+            "fromUnitId": "u24",
+            "prompt": "Bridge from Unit 23: unite every SpeakUp by Mualim competency—concise executive presence, transparent evidence, empathetic mediation, and actionable follow-through—into your 3-minute National Capstone Showcase.",
+            "answerHint": "Try \"Despite facing early speaking nerves in Unit 1, steady daily practice taught me to align diverse voices, communicate transparently, and wrap up every discussion with actionable clarity.\""
           },
           "connectedSpeech": [
             {

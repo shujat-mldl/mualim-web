@@ -1,6 +1,6 @@
 {
   "id": "u20",
-  "orderIndex": 20,
+  "orderIndex": 24,
   "stage": "advanced",
   "title": "Capstone Fluency: Panel Discussion & Real-World Synthesis",
   "focusSkills": "Speaking, Moderation, Synthesis & Independent Fluency",
@@ -162,7 +162,7 @@
           },
           {
             "sentence": "Helping opposing teams synthesize common ground is the fastest path to lasting consensus.",
-            "tip": "Weaves Unit 20 vocabulary cleanly."
+            "tip": "Weaves Unit 24 vocabulary cleanly."
           }
         ],
         "l1Traps": [
@@ -318,12 +318,12 @@
         "writingChecklist": [
           "Use \"build on what [speaker] said\" (never \"what he told\") and \"share the same goal\" (never \"are having same\").",
           "Explicitly identify common ground before proposing a unified consensus.",
-          "Include at least four Unit 20 vocabulary words naturally."
+          "Include at least four Unit 24 vocabulary words naturally."
         ],
         "spiralReview": {
-          "fromUnitId": "u19",
-          "prompt": "Bridge from Unit 19: bring your objective data-hedging discipline into Islamabad’s Youth Policy Roundtable to build on other speakers and synthesize divergent perspectives into consensus.",
-          "answerHint": "Try \"Building on Tariq’s evidence regarding rural schools, both perspectives share the same underlying goal of practical future skills.\""
+          "fromUnitId": "u24",
+          "prompt": "Bridge from Unit 23: bring your executive agenda-chairing, transparent alignment, and concise recap discipline into Islamabad’s Youth Policy Roundtable to synthesize diverse viewpoints into consensus.",
+          "answerHint": "Try \"Building on Tariq’s evidence regarding rural schools, both perspectives align on our core priority of practical future skills — let us synthesize common ground and confirm actionable next steps.\""
         },
         "connectedSpeech": [
           {
@@ -884,7 +884,7 @@
           },
           {
             "sentence": "A coherent communique synthesizes diverse viewpoints into one realistic takeaway for long-term action.",
-            "tip": "Demonstrates polished Unit 20 vocabulary."
+            "tip": "Demonstrates polished Unit 24 vocabulary."
           }
         ],
         "l1Traps": [
@@ -1561,13 +1561,13 @@
       "id": "u20-l7",
       "unitId": "u20",
       "orderIndex": 7,
-      "title": "Unit 20 SpeakUp by Mualim Capstone Fluency Showcase",
+      "title": "Unit 24 SpeakUp by Mualim Capstone Fluency Showcase",
       "lessonType": "checkpoint",
       "totalMin": 19,
       "speakingMin": 12,
       "content": {
         "whatToDo": "Deliver an independent 3-minute SpeakUp by Mualim Capstone Fluency Showcase speech across our Karachi & Lahore live link — weaving personal growth, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.",
-        "whyMatters": "This final capstone celebrates your entire journey from Foundation Unit 1 to Advanced Unit 20 — proving you can think, synthesize, and communicate fluently in real-world English anywhere.",
+        "whyMatters": "This final capstone celebrates your entire journey from Foundation Unit 1 to Advanced Unit 24 — proving you can think, synthesize, and communicate fluently in real-world English anywhere.",
         "urduIntro": "مبارک ہو! یہ معلم کے بیس یونٹس اور سو اسباق کے سفر کا اختتامی کیپ اسٹون شوکیس ہے۔ اس سبق میں آپ تین منٹ کا خودمختار خطاب پیش کریں گے اور \"Despite facing challenges\" نیز \"I look forward to using English confidently\" جیسے مکمل معیاری جملے استعمال کریں گے۔",
         "scenario": {
           "setting": "National SpeakUp by Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link",
@@ -1581,7 +1581,7 @@
           "why": "Never put \"of\" after \"Despite\" (say \"Despite facing...\" or \"In spite of facing...\"), and always follow \"look forward to\" with \"-ing\" (\"look forward to using\")."
         },
         "conceptTitle": "SpeakUp by Mualim Capstone Polish: \"Despite + -ing\" & \"Look Forward To + -ing\"",
-        "conceptLead": "Step onto the National Fluency Showcase stage with calm authority, uniting every SpeakUp by Mualim skill from Unit 1 to Unit 20 and locking in two timeless precision rules:",
+        "conceptLead": "Step onto the National Fluency Showcase stage with calm authority, uniting every SpeakUp by Mualim skill from Unit 1 to Unit 24 and locking in two timeless precision rules:",
         "urduConcept": "اختتامی کیپ اسٹون خطاب میں اپنے پورے تعلیمی سفر کی تمام مہارتیں یکجا کریں اور دو آخری اصول یاد رکھیں: \"Despite\" کے ساتھ کبھی \"of\" نہ لگائیں (Despite facing...)، اور \"look forward to\" کے بعد ہمیشہ verb + ing لگائیں (look forward to using)۔",
         "keyRules": [
           {
@@ -1613,7 +1613,7 @@
           },
           {
             "sentence": "My lasting takeaway is simple: listening with empathy, recognizing nuance, and synthesizing common ground turn speech into genuine impact.",
-            "tip": "Crowning Unit 20 capstone reflection."
+            "tip": "Crowning Unit 24 capstone reflection."
           }
         ],
         "l1Traps": [
@@ -1772,9 +1772,9 @@
           "Finish with a memorable, authentic closing takeaway celebrating your independent fluency."
         ],
         "spiralReview": {
-          "fromUnitId": "u19",
-          "prompt": "Bridge from Unit 19: unite every SpeakUp by Mualim competency—clear evidence, nuanced concession, diplomatic moderation, and actionable follow-through—into your 3-minute National Capstone Showcase.",
-          "answerHint": "Try \"Despite facing early speaking nerves, our cohort succeeded together — I look forward to using clear, diplomatic English to synthesize ideas and facilitate actionable change.\""
+          "fromUnitId": "u24",
+          "prompt": "Bridge from Unit 23: unite every SpeakUp by Mualim competency—concise executive presence, transparent evidence, empathetic mediation, and actionable follow-through—into your 3-minute National Capstone Showcase.",
+          "answerHint": "Try \"Despite facing early speaking nerves in Unit 1, steady daily practice taught me to align diverse voices, communicate transparently, and wrap up every discussion with actionable clarity.\""
         },
         "connectedSpeech": [
           {

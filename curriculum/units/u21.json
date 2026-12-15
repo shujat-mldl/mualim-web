@@ -1,0 +1,1823 @@
+{
+  "id": "u21",
+  "orderIndex": 5,
+  "stage": "foundation",
+  "title": "Health, Clinic Visits & Everyday Emergencies",
+  "focusSkills": "Everyday Health & Functional Speaking",
+  "summary": "Describe symptoms clearly at a school clinic or family doctor, check pharmacy dosage instructions, and report minor injuries calmly.",
+  "whyItMatters": "Clear health and safety English helps you explain how you feel, understand instructions accurately, and help classmates stay calm during everyday emergencies.",
+  "speakingTargetMin": 56,
+  "objectives": [
+    "Describe common symptoms and how long they have lasted using accurate present simple and present perfect (\"I have a headache\", \"since last night\").",
+    "Ask clear pharmacy, clinic-reception, and first-aid questions using polite modals (\"Could you confirm...\", \"Should I take...\").",
+    "Speak clearly and calmly for 2 minutes to report an injury, write a polite sick-leave note, or check in on an unwell classmate."
+  ],
+  "vocab": [
+    {
+      "word": "symptom",
+      "ipa": "/ˈsɪmp.təm/",
+      "urdu": "علامت",
+      "ex": "Please tell the school nurse every symptom you noticed this morning."
+    },
+    {
+      "word": "appointment",
+      "ipa": "/əˈpɔɪnt.mənt/",
+      "urdu": "طے شدہ ملاقات / وقت",
+      "ex": "My mother booked an afternoon clinic appointment in Islamabad for Thursday."
+    },
+    {
+      "word": "prescription",
+      "ipa": "/prɪˈskrɪp.ʃən/",
+      "urdu": "ڈاکٹر کا نسخہ",
+      "ex": "Bring the doctor’s written prescription when you visit the neighbourhood pharmacy."
+    },
+    {
+      "word": "pharmacy",
+      "ipa": "/ˈfɑː.mə.si/",
+      "urdu": "دواخانہ / میڈیکل اسٹور",
+      "ex": "The pharmacist at our Rawalpindi pharmacy explained when to take each syrup spoon."
+    },
+    {
+      "word": "dizzy",
+      "ipa": "/ˈdɪz.i/",
+      "urdu": "چکر آنا",
+      "ex": "Sit in the shade and drink water right away if you feel dizzy after assembly."
+    },
+    {
+      "word": "fever",
+      "ipa": "/ˈfiː.vər/",
+      "urdu": "بخار",
+      "ex": "Bilal has had a mild fever since last night, so he rested at home today."
+    },
+    {
+      "word": "recover",
+      "ipa": "/rɪˈkʌv.ər/",
+      "urdu": "صحت یاب ہونا",
+      "ex": "Drinking warm fluids and sleeping early will help you recover quickly."
+    },
+    {
+      "word": "first aid",
+      "ipa": "/ˌfɜːst ˈeɪd/",
+      "urdu": "ابتدائی طبی امداد",
+      "ex": "Every house captain knows where the campus first aid kit is stored."
+    },
+    {
+      "word": "sore throat",
+      "ipa": "/ˌsɔː ˈθrəʊt/",
+      "urdu": "گلا خراب ہونا",
+      "ex": "Ayesha spoke softly in class because she woke up with a sore throat."
+    },
+    {
+      "word": "rest up",
+      "ipa": "/rest ʌp/",
+      "urdu": "مکمل آرام کرنا",
+      "ex": "The clinic nurse advised Usman to rest up at home for two full days."
+    },
+    {
+      "word": "check in on",
+      "ipa": "/tʃek ɪn ɒn/",
+      "urdu": "خیریت دریافت کرنا",
+      "ex": "Our group called after school to check in on Sara and share today’s notes."
+    },
+    {
+      "word": "bandage",
+      "ipa": "/ˈbæn.dɪdʒ/",
+      "urdu": "پٹی",
+      "ex": "The sports coach cleaned the scraped knee gently and wrapped a clean bandage around it."
+    },
+    {
+      "word": "allergic",
+      "ipa": "/əˈlɜː.dʒɪk/",
+      "urdu": "حساس / الرجی ہونا",
+      "ex": "Always inform the doctor if you are allergic to dust or any medicine."
+    },
+    {
+      "word": "dosage",
+      "ipa": "/ˈdəʊ.sɪdʒ/",
+      "urdu": "دوا کی خوراک / مقدار",
+      "ex": "Read the printed label twice so you follow the exact dosage safely."
+    },
+    {
+      "word": "stay calm",
+      "ipa": "/steɪ kɑːm/",
+      "urdu": "پُرسکون رہنا",
+      "ex": "When someone trips in the corridor, the first rule is to stay calm and call a teacher."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u21-l1",
+      "unitId": "u21",
+      "orderIndex": 1,
+      "title": "Describing Common Symptoms Clearly at the School Clinic",
+      "lessonType": "standard",
+      "totalMin": 13,
+      "speakingMin": 7,
+      "content": {
+        "whatToDo": "Explain common health symptoms and how long they have lasted aloud at a school dispensary using natural present simple and present perfect phrases.",
+        "whyMatters": "When you feel unwell at school or home, describing each symptom clearly helps a nurse or doctor understand and help you faster.",
+        "urduIntro": "اس سبق میں آپ اسکول کلینک میں اپنی علامات (جیسے سر درد، بخار یا چکر آنا) کو قدرتی انگریزی میں واضح طور پر بیان کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "School Dispensary, Lahore",
+          "role": "Student describing a mild fever, headache, and dizziness to the school nurse after morning assembly",
+          "goal": "State two clear symptoms, tell the nurse when they started using \"since\" or \"for\", and ask politely what you should do next."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two literal Urdu-to-English symptom slips, then reveal the natural clinic phrasing:",
+          "slipSentence": "Miss, pain is happening in my head and I am having fever from night.",
+          "correctedSentence": "Miss, I have a headache and I have had a fever since last night.",
+          "why": "Natural English uses \"I have a headache\" (never \"pain is happening\") and \"I have had a fever since last night\" (never \"am having ... from night\")."
+        },
+        "conceptTitle": "I Have a [Symptom] + I Feel [Adjective] + Since / For",
+        "conceptLead": "Use three crisp patterns at any clinic or dispensary so every nurse or doctor understands you on the first try:",
+        "urduConcept": "علامات بتاتے وقت \"I have a...\" (مثلاً headache, sore throat)، \"I feel...\" (مثلاً dizzy, tired) اور وقت کے لیے \"since last night\" یا \"for two days\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Use \"I Have a...\" for Pains & Common Illnesses",
+            "rule": "Say \"I have a headache\", \"I have a sore throat\", and \"I have a mild fever\" instead of translating \"pain is happening\" word for word.",
+            "example": "I have a headache and a sore throat this morning."
+          },
+          {
+            "title": "Use \"I Feel...\" With Symptom Adjectives",
+            "rule": "Pair \"feel\" directly with adjectives like \"dizzy\", \"weak\", \"chilly\", or \"nauseous\" without adding \"am feeling a\".",
+            "example": "I started to feel dizzy while standing in the sunny courtyard."
+          },
+          {
+            "title": "Use \"Have Had ... Since / For\" for Duration",
+            "rule": "Use \"since\" with a starting point (\"since last night\", \"since Monday\") and \"for\" with a length of time (\"for two days\").",
+            "example": "I have had a mild fever since last night, and I have felt weak for two days."
+          }
+        ],
+        "badExample": "\"Pain is happening in my head, fever is coming from night, and I am having dizzy.\"",
+        "goodExample": "\"I have a headache, I have had a mild fever since last night, and I feel a little dizzy after assembly.\"",
+        "examples": [
+          {
+            "sentence": "Excuse me, Nurse — I have a bad headache and a sore throat today.",
+            "tip": "Clean \"have a\" structure for both countable symptoms."
+          },
+          {
+            "sentence": "I have had a mild fever since last night, so I drank warm water before school.",
+            "tip": "Uses \"have had ... since\" accurately for a starting time."
+          },
+          {
+            "sentence": "I feel dizzy after walking upstairs; could I sit in the clinic for a few minutes?",
+            "tip": "Pairs \"feel + adjective\" with a polite modal request."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Pain is happening in my head since morning.",
+            "naturalEnglish": "I have had a headache since this morning.",
+            "urduHint": "اردو کے \"میرے سر میں درد ہو رہا ہے\" کا لفظی ترجمہ \"Pain is happening\" نہ کریں؛ قدرتی انگریزی میں \"I have a headache\" یا \"I have had a headache since this morning\" کہیں۔",
+            "explanation": "English uses \"have a headache / stomachache / earache\" rather than \"pain is happening in...\"."
+          },
+          {
+            "commonSlip": "I am having fever from night.",
+            "naturalEnglish": "I have had a fever since last night.",
+            "urduHint": "جاری بیماری کی مدت بتانے کے لیے \"am having ... from\" کے بجائے \"have had ... since last night\" استعمال کریں۔",
+            "explanation": "Use present perfect \"have had\" plus \"since\" for an ongoing symptom that began at a past point."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Nurse Farida",
+            "line": "Good morning, Hamza. Please sit down here in the Lahore dispensary and tell me every symptom you noticed.",
+            "highlight": "every symptom you noticed",
+            "urduGloss": "صبح بخیر حمزہ۔ براہِ کرم یہاں لاہور ڈسپنسری میں بیٹھ جائیں اور ہر وہ علامت بتائیں جو آپ نے محسوس کی۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Thank you, Nurse. I have a headache, and I have had a mild fever since last night.",
+            "highlight": "I have had a mild fever since last night",
+            "urduGloss": "شکریہ نرس۔ میرے سر میں درد ہے، اور مجھے کل رات سے ہلکا بخار ہے۔"
+          },
+          {
+            "speaker": "Nurse Farida",
+            "line": "I see. Do you also have a sore throat, or do you feel dizzy when you stand up?",
+            "highlight": "feel dizzy when you stand up",
+            "urduGloss": "سمجھ گئی۔ کیا آپ کا گلا بھی خراب ہے، یا کھڑے ہوتے وقت چکر آتے ہیں؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Yes, my throat feels scratchy, and I felt dizzy right after morning assembly in the sun.",
+            "highlight": "felt dizzy right after morning assembly",
+            "urduGloss": "جی، میرا گلا خراب لگ رہا ہے، اور دھوپ میں صبح کی اسمبلی کے فوراً بعد مجھے چکر آئے۔"
+          },
+          {
+            "speaker": "Nurse Farida",
+            "line": "Let me check your temperature first. Please drink this cool water and rest up until we call your parents.",
+            "highlight": "rest up until we call your parents",
+            "urduGloss": "پہلے مجھے آپ کا بخار چیک کرنے دیں۔ براہِ کرم یہ ٹھنڈا پانی پیئیں اور آرام کریں جب تک ہم آپ کے والدین کو اطلاع دیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "symptom",
+            "stressGuide": "SIMP-tum",
+            "ipa": "/ˈsɪmp.təm/",
+            "tip": "Stress SIMP cleanly at the start and keep the second vowel light."
+          },
+          {
+            "word": "fever",
+            "stressGuide": "FEE-ver",
+            "ipa": "/ˈfiː.vər/",
+            "tip": "Use a crisp /f/ and clear /v/ (not /w/) in FEE-ver."
+          },
+          {
+            "word": "dizzy",
+            "stressGuide": "DIZ-ee",
+            "ipa": "/ˈdɪz.i/",
+            "tip": "Buzz the /z/ clearly in the middle and stress DIZ."
+          }
+        ],
+        "shadowLines": [
+          "Excuse me, Nurse — I have a headache and I have had a mild fever since last night.",
+          "I also have a sore throat and feel slightly dizzy after standing in assembly."
+        ],
+        "speakPrompt": "You are visiting the school dispensary in Lahore after assembly. Tell the nurse two clear symptoms you have, how long they have lasted, and ask politely what you should do next.",
+        "speakStarter": "\"Excuse me, Nurse — I have a ______, and I have had a ______ since ______. I also feel ______, so should I ______?\"",
+        "speakingFrame": [
+          "1. Main symptom: \"Excuse me, Nurse — I have a ______ and a ______.\"",
+          "2. Duration clearly: \"I have had this symptom since ______ / for ______.\"",
+          "3. Polite next step: \"I also feel ______, so could I rest here or call home?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Excuse me, Nurse — ______ and I need to sit down for a minute.",
+            "opts": [
+              "I have a headache",
+              "Pain is happening in my head",
+              "I am doing headache"
+            ],
+            "ans": "I have a headache",
+            "category": "error_spot",
+            "explanation": "Natural English always says \"I have a headache\", never \"pain is happening in my head\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Bilal ______ a mild fever since last night, so his mother kept him home.",
+            "opts": [
+              "is having",
+              "has had",
+              "having"
+            ],
+            "ans": "has had",
+            "category": "tense",
+            "explanation": "Use present perfect \"has had\" with \"since last night\" for a symptom that started earlier and continues now."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Ayesha spoke softly in class because she woke up with a ______.",
+            "opts": [
+              "broken throat",
+              "pain throat",
+              "sore throat"
+            ],
+            "ans": "sore throat",
+            "category": "collocation",
+            "explanation": "\"Sore throat\" is the natural everyday English collocation."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. I felt dizzy in the courtyard, ______ I walked straight to the shaded school dispensary.",
+            "opts": [
+              "so",
+              "unless",
+              "although"
+            ],
+            "ans": "so",
+            "category": "connector",
+            "explanation": "\"So\" clearly links the symptom (feeling dizzy) to the sensible action (walking to the clinic)."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which opening is clearest and most polite when speaking to the school nurse?",
+            "opts": [
+              "Give me medicine now, fever is coming!",
+              "My head is bad, check fast.",
+              "Excuse me, Nurse — I have had a mild fever since last night and feel a bit dizzy."
+            ],
+            "ans": "Excuse me, Nurse — I have had a mild fever since last night and feel a bit dizzy.",
+            "category": "register",
+            "explanation": "Polite greeting + accurate symptom duration helps the nurse immediately."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words describing a short visit to the school dispensary in Lahore. Name at least two symptoms, say how long they lasted using \"since\" or \"for\", and explain how the nurse helped you.",
+        "writingPlaceholder": "Example: This morning after assembly, I visited our Lahore school dispensary because I had a headache...",
+        "writingSample": "This morning after assembly, I walked to our Lahore school dispensary because I felt dizzy in the courtyard. I told the nurse that I have a headache and a sore throat, and I have had a mild fever since last night. She spoke warmly, checked my temperature, and handed me cool drinking water. After asking about each symptom, she advised me to rest up at home so I can recover quickly before Friday.",
+        "rubricKeywords": [
+          "symptom",
+          "headache",
+          "fever",
+          "dizzy",
+          "sore throat",
+          "recover"
+        ],
+        "writingChecklist": [
+          "Use \"I have a...\" and \"I feel...\" instead of \"pain is happening\".",
+          "State duration accurately with \"since\" or \"for\".",
+          "Include at least three health words from the lesson naturally."
+        ],
+        "spiralReview": {
+          "fromUnitId": "u11",
+          "prompt": "Bridge from Unit 4: recall how to ask a clear campus direction question before describing your symptoms at the school dispensary.",
+          "answerHint": "Try \"Excuse me, where is the school dispensary? I feel dizzy and have had a mild fever since last night.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "have a headache",
+            "linkingGuide": "hav-uh HED-ayk",
+            "ipa": "/ˈhæv ə ˈhed.eɪk/",
+            "tip": "Link the /v/ of \"have\" smoothly into the light \"uh\" sound before HED-ayk."
+          },
+          {
+            "phrase": "since last night",
+            "linkingGuide": "sins las-NYT",
+            "ipa": "/sɪns lɑːst naɪt/",
+            "tip": "Let the final /t/ of \"last\" blend gently into \"night\" for smooth everyday rhythm."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "At the school clinic when you want to describe a symptom more clearly:",
+          "phrases": [
+            "Sorry — let me say that more clearly: I have had a headache since last night.",
+            "What I mean is my throat hurts when I swallow, and I feel a little dizzy.",
+            "Could I sit down for a moment while I explain how I feel?"
+          ],
+          "urduTip": "اگر علامت بیان کرتے وقت صحیح لفظ فوراً ذہن میں نہ آئے تو پُرسکون ہو کر سادہ الفاظ میں وضاحت کریں۔"
+        }
+      }
+    },
+    {
+      "id": "u21-l2",
+      "unitId": "u21",
+      "orderIndex": 2,
+      "title": "Understanding Dosage Instructions & Asking Pharmacy Questions",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice checking written prescriptions, confirming exact dosage frequency, and asking safe questions at a neighbourhood pharmacy aloud.",
+        "whyMatters": "Understanding dosage timings and checking allergies prevents dangerous mix-ups whenever you or your family pick up medicine.",
+        "urduIntro": "اس سبق میں آپ میڈیکل اسٹور یا فارمیسی پر ڈاکٹر کا نسخہ دکھا کر دوا کی درست خوراک (dosage) اور اوقات پوچھنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Neighbourhood Pharmacy, Rawalpindi",
+          "role": "Student picking up fever syrup and lozenges with a family prescription and confirming the dosage",
+          "goal": "Hand over the prescription politely, confirm how many times a day to take the medicine, and check whether to take it after meals."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the repeated-number slip and literal \"eat medicine\" error, then reveal the natural pharmacy sentence:",
+          "slipSentence": "Should my brother eat two-two tablets every time, or one spoon before food?",
+          "correctedSentence": "Should my brother take two tablets twice a day after meals, or one spoon before breakfast?",
+          "why": "In English we \"take\" medicine (never \"eat\" tablets) and express frequency clearly with \"twice a day\" or \"every eight hours\" instead of \"two-two\"."
+        },
+        "conceptTitle": "Take [Amount] + [Frequency] + Before / After Meals",
+        "conceptLead": "Always confirm three safety facts at the pharmacy counter: exact amount, exact frequency, and meal or allergy notes:",
+        "urduConcept": "دوا کے لیے ہمیشہ \"take medicine\" استعمال کریں (eat نہیں) اور مقدار کے لیے \"twice a day after meals\" جیسے واضح الفاظ استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Say \"Take Medicine\", Never \"Eat Medicine\"",
+            "rule": "Use \"take\" for tablets, capsules, and syrups (\"take one tablet\", \"take two teaspoons of syrup\").",
+            "example": "Please take one tablet twice a day after meals."
+          },
+          {
+            "title": "Use Crisp Frequency Phrases",
+            "rule": "Replace \"two-two\" or \"one-one\" with \"once a day\", \"twice a day\", \"three times a day\", or \"every eight hours\".",
+            "example": "The pharmacist confirmed that the dosage is one spoon every eight hours."
+          },
+          {
+            "title": "Confirm Meal Timing & Allergies Politely",
+            "rule": "Ask \"Should I take this before or after meals?\" and mention any allergy with \"allergic to...\".",
+            "example": "Could you confirm whether this prescription is safe for someone allergic to penicillin?"
+          }
+        ],
+        "badExample": "\"Give this prescription fast. How much tablets I must eat two-two times?\"",
+        "goodExample": "\"Excuse me, could you fill this prescription and confirm the exact dosage? Should we take it twice a day after meals?\"",
+        "examples": [
+          {
+            "sentence": "Excuse me, could you please check this prescription from our family doctor?",
+            "tip": "Polite opening with Unit 5 vocabulary \"prescription\"."
+          },
+          {
+            "sentence": "Should I take two tablets twice a day after meals, or only before sleep?",
+            "tip": "Clean frequency phrase \"twice a day after meals\"."
+          },
+          {
+            "sentence": "My younger sister is allergic to penicillin, so could you double-check the label?",
+            "tip": "Accurate \"allergic to\" structure for safety."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "The doctor said to eat two-two tablets.",
+            "naturalEnglish": "The doctor advised taking two tablets twice a day after meals.",
+            "urduHint": "اردو میں \"دوا کھانا\" اور \"دو دو گولیاں\" کہا جاتا ہے، مگر انگریزی میں \"take two tablets twice a day\" درست اور واضح انداز ہے۔",
+            "explanation": "Use \"take\" with medicine and state frequency clearly (\"once / twice / three times a day\") instead of repeating numbers."
+          },
+          {
+            "commonSlip": "How much dose I should eat?",
+            "naturalEnglish": "What is the right dosage, and should I take it after meals?",
+            "urduHint": "سوال بناتے وقت امدادی فعل \"should\" فاعل سے پہلے لائیں اور \"dosage\" کے ساتھ \"take\" استعمال کریں۔",
+            "explanation": "Invert the auxiliary in direct questions (\"should I take\") and ask \"What is the right dosage?\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Sana",
+            "line": "Good afternoon! Could you please fill this doctor’s prescription for my younger brother?",
+            "highlight": "fill this doctor’s prescription",
+            "urduGloss": "دوپہر بخیر! کیا آپ براہِ کرم میرے چھوٹے بھائی کے لیے ڈاکٹر کا یہ نسخہ دیکھ کر دوا دے سکتے ہیں؟"
+          },
+          {
+            "speaker": "Pharmacist Tariq",
+            "line": "Of course. Here is the fever syrup and throat medicine from our Rawalpindi pharmacy.",
+            "highlight": "fever syrup and throat medicine",
+            "urduGloss": "بالکل۔ یہ ہمارے راولپنڈی میڈیکل اسٹور سے بخار کا شربت اور گلے کی دوا ہے۔"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Thank you! Could you confirm the exact dosage so I do not make any mistake at home?",
+            "highlight": "confirm the exact dosage",
+            "urduGloss": "شکریہ! کیا آپ درست خوراک کی تصدیق کر سکتے ہیں تاکہ گھر پر کوئی غلطی نہ ہو؟"
+          },
+          {
+            "speaker": "Pharmacist Tariq",
+            "line": "Certainly — he should take one teaspoon twice a day after meals, once in the morning and once at night.",
+            "highlight": "take one teaspoon twice a day after meals",
+            "urduGloss": "ضرور — اسے کھانے کے بعد دن میں دو مرتبہ ایک چمچ لینا ہے، ایک صبح اور ایک رات کو۔"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Got it: one teaspoon twice a day after meals. Also, is it safe if he is allergic to dust?",
+            "highlight": "is it safe if he is allergic to dust",
+            "urduGloss": "سمجھ گئی: کھانے کے بعد دن میں دو بار ایک چمچ۔ مزید یہ کہ اگر اسے گرد سے الرجی ہو تو کیا یہ محفوظ ہے؟"
+          },
+          {
+            "speaker": "Pharmacist Tariq",
+            "line": "Yes, this syrup is completely safe for dust allergies. I wrote the schedule clearly on the box for you.",
+            "highlight": "wrote the schedule clearly on the box",
+            "urduGloss": "جی ہاں، یہ شربت گرد کی الرجی کے لیے بالکل محفوظ ہے۔ میں نے ڈبے پر اوقات واضح لکھ دیے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "pharmacy",
+            "stressGuide": "FAR-muh-see",
+            "ipa": "/ˈfɑː.mə.si/",
+            "tip": "Stress FAR firmly at the beginning and keep the middle syllable soft."
+          },
+          {
+            "word": "prescription",
+            "stressGuide": "pri-SKRIP-shun",
+            "ipa": "/prɪˈskrɪp.ʃən/",
+            "tip": "Lift your voice onto SKRIP and finish smoothly with -shun."
+          },
+          {
+            "word": "dosage",
+            "stressGuide": "DOH-sij",
+            "ipa": "/ˈdəʊ.sɪdʒ/",
+            "tip": "Start with a clear long O in DOH and end lightly on -sij."
+          }
+        ],
+        "shadowLines": [
+          "Excuse me, could you fill this prescription and confirm the exact dosage?",
+          "Should we take one teaspoon twice a day after meals, and should we store it in a cool place?"
+        ],
+        "speakPrompt": "You are at a neighbourhood pharmacy in Rawalpindi with a family prescription. Ask the pharmacist three clear questions: confirm the dosage, ask about meal timing, and repeat the schedule back to be sure.",
+        "speakStarter": "\"Excuse me, could you fill this ______? Could you confirm the ______ — should we take it ______ after meals, and ______?\"",
+        "speakingFrame": [
+          "1. Hand over prescription: \"Excuse me, could you please fill this prescription for ______?\"",
+          "2. Confirm dosage & timing: \"What is the exact dosage, and should we take it before or after meals?\"",
+          "3. Repeat back to confirm: \"So that is ______ twice a day after meals — thank you for writing it on the label!\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. The doctor told my brother to ______ two tablets twice a day after meals.",
+            "opts": [
+              "eat",
+              "take",
+              "chew up"
+            ],
+            "ans": "take",
+            "category": "error_spot",
+            "explanation": "We always \"take\" medicine, tablets, and syrup in natural English — never \"eat\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Excuse me, how many teaspoons ______ my sister take before bedtime?",
+            "opts": [
+              "my sister should",
+              "is my sister",
+              "should"
+            ],
+            "ans": "should",
+            "category": "structure",
+            "explanation": "Direct questions place the modal \"should\" before the subject (\"should my sister take\")."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Please read the printed label carefully so you follow the exact ______.",
+            "opts": [
+              "dosage",
+              "eating time",
+              "tablet-tablet"
+            ],
+            "ans": "dosage",
+            "category": "collocation",
+            "explanation": "\"Follow the exact dosage\" is the accurate health and pharmacy collocation."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Yesterday the pharmacist ______ the morning and evening timings on the medicine box.",
+            "opts": [
+              "writes",
+              "wrote",
+              "writing"
+            ],
+            "ans": "wrote",
+            "category": "tense",
+            "explanation": "Completed past event (\"Yesterday\") requires simple past \"wrote\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which question sounds clearest and most courteous at a Rawalpindi pharmacy counter?",
+            "opts": [
+              "Could you please confirm whether we should take this syrup twice a day after meals?",
+              "Tell fast how many spoons to eat!",
+              "Write two-two timing on box now."
+            ],
+            "ans": "Could you please confirm whether we should take this syrup twice a day after meals?",
+            "category": "register",
+            "explanation": "\"Could you please confirm...\" is polite, clear, and avoids literal slips."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words explaining how to check a doctor’s prescription safely at a neighbourhood pharmacy in Rawalpindi, including dosage, meal timing, and repeating the schedule back.",
+        "writingPlaceholder": "Example: Whenever my family visits our neighbourhood pharmacy in Rawalpindi, we always hand over the written prescription...",
+        "writingSample": "Whenever my family visits our neighbourhood pharmacy in Rawalpindi, we always hand over the doctor’s written prescription first. Before leaving the counter, I politely ask the pharmacist to confirm the exact dosage and tell me whether to take the medicine before or after meals. I also mention if anyone at home is allergic to a medicine. Repeating \"one teaspoon twice a day after meals\" aloud helps us avoid any mistake and recover safely.",
+        "rubricKeywords": [
+          "pharmacy",
+          "prescription",
+          "dosage",
+          "allergic",
+          "take",
+          "recover"
+        ],
+        "writingChecklist": [
+          "Use \"take medicine\" and clear frequency phrases like \"twice a day\".",
+          "Mention checking meal timing or allergies at the pharmacy.",
+          "Write 55–90 clear words with accurate punctuation."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "twice a day",
+            "linkingGuide": "TWY-suh DAY",
+            "ipa": "/ˈtwaɪs ə deɪ/",
+            "tip": "Link the /s/ of \"twice\" smoothly into \"uh\" so it flows in one natural beat."
+          },
+          {
+            "phrase": "after meals",
+            "linkingGuide": "AF-ter MEELZ",
+            "ipa": "/ˈɑːf.tər miːlz/",
+            "tip": "Stress AF and MEELZ evenly and finish with a soft /z/ sound."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "At the pharmacy counter when you want the pharmacist to repeat a dosage instruction:",
+          "phrases": [
+            "Sorry, could you repeat the dosage once more so I can note it down?",
+            "Just to make sure I heard clearly — is that one spoon twice a day after meals?",
+            "Could you please write the morning and evening timings on the box?"
+          ],
+          "urduTip": "دوا کی خوراک کے بارے میں ذرا سا بھی شک ہو تو دوبارہ دہرانے کی شائستہ درخواست کریں۔"
+        }
+      }
+    },
+    {
+      "id": "u21-l3",
+      "unitId": "u21",
+      "orderIndex": 3,
+      "title": "Role-Play: Explaining an Injury & Getting First Aid on the Field",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Act out a real sports-field first-aid exchange: explain what happened in crisp past simple, describe where it hurts, and ask politely for ice or a clean bandage.",
+        "whyMatters": "During sports practice or PE, explaining an injury clearly helps coaches and first-aid volunteers treat a sprain or scrape calmly right away.",
+        "urduIntro": "اس رول پلے سبق میں آپ کھیل کے میدان میں معمولی چوٹ لگنے پر سادہ ماضی میں واقعہ بتانا اور فرسٹ ایڈ یا پٹی کے لیے شائستہ درخواست کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "School Sports Ground & First-Aid Room, Faisalabad",
+          "role": "Student runner helping an injured teammate speak with the sports coach and first-aid attendant",
+          "goal": "Explain clearly what happened on the track, name the injured spot, and follow the coach’s first-aid instructions calmly."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the literal \"leg got bend\" slip and blunt command, then reveal the natural sports first-aid phrasing:",
+          "slipSentence": "Sir, my leg got bend during running — put one bandage on my ankle fast!",
+          "correctedSentence": "Sir, I twisted my ankle while running — could you please check it and wrap a clean bandage?",
+          "why": "Use accurate verbs (\"twisted my ankle\", \"scraped my knee\") with \"while running\", and soften commands into polite \"Could you please...?\"."
+        },
+        "conceptTitle": "What Happened (Simple Past) + Where It Hurts + First-Aid Request",
+        "conceptLead": "Follow three calm steps when getting first aid on the sports ground so the coach knows immediately how to help:",
+        "urduConcept": "چوٹ کے بارے میں تین واضح باتیں بتائیں: کیا ہوا (I slipped / twisted my ankle)، کہاں درد ہے (My right ankle hurts)، اور کیا مدد چاہیے (Could we get an ice pack / clean bandage?)۔",
+        "keyRules": [
+          {
+            "title": "Use Exact Past-Simple Action Verbs",
+            "rule": "Describe minor sports mishaps with clear verbs: \"slipped on wet grass\", \"tripped over the line\", \"twisted my ankle\", or \"scraped my knee\".",
+            "example": "Tariq slipped on the damp track and scraped his left knee."
+          },
+          {
+            "title": "Pair \"While + -ing\" With a Past Event",
+            "rule": "Use \"while running\" or \"while fielding\" (never \"during running\") to show the activity in progress when the injury happened.",
+            "example": "I twisted my right ankle while sprinting toward the finish line."
+          },
+          {
+            "title": "Request First Aid Calmly & Respectfully",
+            "rule": "Ask \"Could you please check...\", \"Could we get an ice pack?\", or \"Should we clean and wrap a bandage around it?\"",
+            "example": "Could you please bring the first aid kit and an ice pack from the pavilion?"
+          }
+        ],
+        "badExample": "\"My leg got bend during running! Put bandage fast and give ice!\"",
+        "goodExample": "\"Coach, my teammate twisted his ankle while running on the track. Could you please check it and help us get an ice pack from the first aid room?\"",
+        "examples": [
+          {
+            "sentence": "Zain slipped on the wet grass while sprinting and twisted his left ankle.",
+            "tip": "Accurate \"while sprinting\" + natural verb \"twisted\"."
+          },
+          {
+            "sentence": "He scraped his knee lightly, so we cleaned it gently and wrapped a clean bandage around it.",
+            "tip": "Clean sequence of first-aid actions in simple past."
+          },
+          {
+            "sentence": "Let us stay calm, help him sit on the shaded bench, and ask the coach for first aid.",
+            "tip": "Calm teamwork using Unit 5 expressions."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "My leg got bend during running on the ground.",
+            "naturalEnglish": "I twisted my ankle while running on the track.",
+            "urduHint": "ٹخنے یا پاؤں مڑنے کے لیے \"got bend\" نہیں بلکہ \"twisted my ankle\" اور کام کے دوران کے لیے \"while running\" استعمال ہوتا ہے۔",
+            "explanation": "Use \"twisted my ankle / sprained my wrist\" and pair \"while\" (not \"during\") with an \"-ing\" verb."
+          },
+          {
+            "commonSlip": "Put one bandage on my knee fast.",
+            "naturalEnglish": "Could you please clean my knee and wrap a clean bandage around it?",
+            "urduHint": "پٹی باندھنے کے لیے شائستہ انداز میں \"wrap a clean bandage around it\" کہیں۔",
+            "explanation": "We \"wrap a bandage around\" or \"put a bandage on\" politely using \"Could you please...?\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Coach Kamran",
+            "line": "Easy there, everyone — stay calm and give Bilal room to breathe. What happened on the Faisalabad track?",
+            "highlight": "stay calm and give Bilal room",
+            "urduGloss": "آرام سے سب لوگ — پُرسکون رہیں اور بلال کو سانس لینے کے لیے جگہ دیں۔ فیصل آباد ٹریک پر کیا ہوا؟"
+          },
+          {
+            "speaker": "Ali",
+            "line": "Coach, Bilal tripped near the corner while running our relay race and twisted his right ankle.",
+            "highlight": "twisted his right ankle",
+            "urduGloss": "کوچ، بلال ریلے دوڑ لگاتے ہوئے کونے کے قریب لڑکھڑا گیا اور اس کا دایاں ٹخنہ مڑ گیا۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "It stings a little when I move my foot, and I also scraped my elbow on the gravel.",
+            "highlight": "scraped my elbow on the gravel",
+            "urduGloss": "پاؤں ہلانے پر تھوڑا درد ہوتا ہے، اور میری کہنی بھی بجری پر چھل گئی ہے۔"
+          },
+          {
+            "speaker": "Coach Kamran",
+            "line": "Do not put weight on that ankle yet. Let us help you to the first-aid room so we can check for a sprain.",
+            "highlight": "check for a sprain",
+            "urduGloss": "ابھی اس ٹخنے پر وزن مت ڈالو۔ آئیں آپ کو فرسٹ ایڈ روم لے چلیں تاکہ موچ کی جانچ کر سکیں۔"
+          },
+          {
+            "speaker": "Ali",
+            "line": "Could I fetch an ice pack and a clean bandage from the first aid kit while you examine his elbow?",
+            "highlight": "fetch an ice pack and a clean bandage",
+            "urduGloss": "جب تک آپ اس کی کہنی دیکھ رہے ہیں، کیا میں فرسٹ ایڈ کٹ سے آئس پیک اور صاف پٹی لے آؤں؟"
+          },
+          {
+            "speaker": "Coach Kamran",
+            "line": "Yes, please do — thank you for staying calm and explaining the injury so clearly.",
+            "highlight": "explaining the injury so clearly",
+            "urduGloss": "جی ضرور لے آئیں — پُرسکون رہنے اور چوٹ کی اتنی واضح وضاحت کرنے کا شکریہ۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "bandage",
+            "stressGuide": "BAN-dij",
+            "ipa": "/ˈbæn.dɪdʒ/",
+            "tip": "Stress BAN clearly and finish lightly on -dij."
+          },
+          {
+            "word": "injury",
+            "stressGuide": "IN-juh-ree",
+            "ipa": "/ˈɪn.dʒər.i/",
+            "tip": "Keep IN strong at the front and glide smoothly through juh-ree."
+          },
+          {
+            "word": "sprain",
+            "stressGuide": "SPRAYN",
+            "ipa": "/spreɪn/",
+            "tip": "Blend the initial /spr/ cluster smoothly without adding an extra \"i\" before \"s\"."
+          }
+        ],
+        "shadowLines": [
+          "Coach, my teammate tripped while running our relay and twisted his right ankle.",
+          "Could we get an ice pack and wrap a clean bandage around his scraped knee?"
+        ],
+        "speakPrompt": "Role-play speaking to the sports coach in Faisalabad after a teammate slips during relay practice. Explain what happened, say where it hurts, and offer to fetch first aid calmly.",
+        "speakStarter": "\"Coach, please stay calm — my teammate slipped while ______ and ______ his ______. Could we get ______ from the first aid room?\"",
+        "speakingFrame": [
+          "1. Explain what happened: \"Coach, my teammate tripped while ______ and twisted / scraped ______.\"",
+          "2. Describe the pain spot: \"He says his ______ hurts when he moves it.\"",
+          "3. Request first aid politely: \"Could I bring an ice pack and a clean bandage from the first aid kit?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Yesterday during relay practice, Bilal slipped on wet grass and ______ his right ankle.",
+            "opts": [
+              "twisting",
+              "twists",
+              "twisted"
+            ],
+            "ans": "twisted",
+            "category": "tense",
+            "explanation": "Completed past action (\"Yesterday ... slipped and...\") requires simple past \"twisted\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. I scraped my elbow ______ toward the finish line during sports period.",
+            "opts": [
+              "while running",
+              "during running",
+              "while ran"
+            ],
+            "ans": "while running",
+            "category": "structure",
+            "explanation": "Pair \"while\" with a verb + \"-ing\" (\"while running\"), not \"during running\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. The nurse cleaned the scrape gently and wrapped a clean ______ around my knee.",
+            "opts": [
+              "cloth paper",
+              "bandage",
+              "plaster rope"
+            ],
+            "ans": "bandage",
+            "category": "collocation",
+            "explanation": "\"Wrap a clean bandage around\" is the exact natural first-aid collocation."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Bilal could not walk easily, ______ two classmates helped him reach the shaded bench.",
+            "opts": [
+              "because",
+              "although",
+              "so"
+            ],
+            "ans": "so",
+            "category": "connector",
+            "explanation": "\"So\" connects the injury limitation cleanly to the teammates' helpful action."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which request sounds calmest and most helpful in the school first-aid room?",
+            "opts": [
+              "Put bandage now fast!",
+              "Could you please check his ankle for a sprain while I bring an ice pack from the first aid kit?",
+              "His leg is bend, fix quickly!"
+            ],
+            "ans": "Could you please check his ankle for a sprain while I bring an ice pack from the first aid kit?",
+            "category": "register",
+            "explanation": "Polite modal phrasing plus clear facts keeps everyone calm and focused."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words recounting a minor sports-ground injury in Faisalabad. Explain what happened in simple past, what first aid the coach provided, and how the teammate stayed calm.",
+        "writingPlaceholder": "Example: During yesterday’s relay practice on our Faisalabad sports ground, my teammate slipped while running...",
+        "writingSample": "During yesterday’s relay practice on our Faisalabad sports ground, my teammate Bilal tripped on damp grass while running and twisted his ankle. We told everyone to stay calm and helped him sit on the shaded bench. When Coach Kamran arrived, I explained the injury clearly and fetched an ice pack from the first aid room. The nurse cleaned his scraped elbow, wrapped a clean bandage around it, and advised him to rest up for two days.",
+        "rubricKeywords": [
+          "injury",
+          "stay calm",
+          "first aid",
+          "bandage",
+          "twisted",
+          "rest up"
+        ],
+        "writingChecklist": [
+          "Use simple past verbs (\"tripped\", \"twisted\", \"cleaned\", \"wrapped\").",
+          "Use \"while + -ing\" accurately (\"while running\").",
+          "Include at least three first-aid words from this lesson."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "first aid kit",
+            "linkingGuide": "furst-AYD kit",
+            "ipa": "/ˌfɜːst ˈeɪd kɪt/",
+            "tip": "Link the /t/ of \"first\" smoothly into \"aid\" so \"first aid\" sounds like one natural unit."
+          },
+          {
+            "phrase": "wrap a bandage",
+            "linkingGuide": "rap-uh BAN-dij",
+            "ipa": "/ræp ə ˈbæn.dɪdʒ/",
+            "tip": "Join the /p/ of \"wrap\" cleanly to \"uh\" before stressing BAN."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "On the sports field when you need to slow down and give the coach clear injury facts:",
+          "phrases": [
+            "Sorry, let me pause and explain clearly: he twisted his right ankle near the track corner.",
+            "To be exact, it hurts on the outside of his foot, and he also scraped his elbow.",
+            "Should we bring the ice pack first, or help him sit on the bench?"
+          ],
+          "urduTip": "گھبراہٹ میں تیز بولنے کے بجائے رک کر واضح بتائیں کہ چوٹ کہاں اور کیسے لگی۔"
+        }
+      }
+    },
+    {
+      "id": "u21-l4",
+      "unitId": "u21",
+      "orderIndex": 4,
+      "title": "Writing a Polite Sick-Leave Note & Checking In on a Classmate",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Draft a clear, modern sick-leave message to your teacher and practice a warm phone call to check in on an unwell classmate and share homework notes.",
+        "whyMatters": "Writing concise, polite sick-leave notes and checking in on absent friends builds both respectful school communication and genuine kindness.",
+        "urduIntro": "اس سبق میں آپ استاد کو بیماری کی شائستہ درخواست لکھنا اور بیمار ہم جماعت کی خیریت دریافت کر کے کلاس کے نوٹس شیئر کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Classroom & Evening Phone Call, Multan",
+          "role": "Student writing a short sick-leave note for a homeroom teacher and calling a classmate who stayed home with a sore throat",
+          "goal": "State the reason and exact dates politely in a sick-leave note, then offer warm encouragement and class notes over the phone."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the outdated, wordy phrasing and unnatural adverb, then reveal the crisp modern English version:",
+          "slipSentence": "Most respectfully, I am suffering from sore throat since yesterday; kindly grant leave and get well fastly!",
+          "correctedSentence": "I have had a sore throat since yesterday, so may I request one day of sick leave? Please rest up and recover soon!",
+          "why": "Modern school English is polite yet concise (\"may I request one day of sick leave?\"), and we say \"recover soon / quickly\", never \"fastly\"."
+        },
+        "conceptTitle": "Polite Leave Request + Warm Check-In Call",
+        "conceptLead": "Keep a sick-leave note brief and respectful (Greeting -> Reason -> Date -> Catch-Up Plan), and keep classmate calls warm and supportive:",
+        "urduConcept": "چھٹی کی درخواست مختصر اور شائستہ رکھیں (وجہ، تاریخ، اور کام پورا کرنے کی یقین دہانی)، اور دوست کو فون کرتے وقت \"check in on\" اور \"rest up\" جیسے پُرخلوص الفاظ استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Keep Sick-Leave Notes Clear & Modern",
+            "rule": "Use \"Dear Miss / Sir\", state your symptom and exact date cleanly, and promise to catch up on missed classwork.",
+            "example": "I have had a mild fever since last night, so may I request sick leave for Tuesday, 16 December?"
+          },
+          {
+            "title": "Use \"Check In On\" for Caring Calls",
+            "rule": "Say \"I called to check in on you\" (not \"check you\") when asking how a friend is feeling.",
+            "example": "I am calling to check in on you and see how your sore throat feels today."
+          },
+          {
+            "title": "Wish Recovery Naturally (Never \"Fastly\")",
+            "rule": "Say \"Please rest up and recover soon\" or \"I hope you feel much better tomorrow\" — never \"get well fastly\".",
+            "example": "Please rest up tonight, and I will send photos of today’s science notes so you can recover without stress."
+          }
+        ],
+        "badExample": "\"I am suffering from heavy fever since morning so grant leave. Also friend get well fastly and come school tomorrow.\"",
+        "goodExample": "\"Dear Miss Nadia, I have had a fever since last night and cannot attend class today. I will catch up on notes once I recover. Hi Sara — I called to check in on you; please rest up!\"",
+        "examples": [
+          {
+            "sentence": "Dear Sir, I have had a sore throat and mild fever since yesterday, so I will be absent today.",
+            "tip": "Clear, respectful sick-leave opening without stiff clichés."
+          },
+          {
+            "sentence": "I called after school to check in on Hina and share our Multan lab homework.",
+            "tip": "Natural phrasal verb \"check in on\"."
+          },
+          {
+            "sentence": "Please rest up tonight so you recover well before next week’s quiz.",
+            "tip": "Warm closing pairing \"rest up\" and \"recover\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I am suffering from sore throat since yesterday, kindly grant leave.",
+            "naturalEnglish": "I have had a sore throat since yesterday, so may I request one day of sick leave?",
+            "urduHint": "پرانے اور بوجھل جملوں کے بجائے سادہ اور شائستہ جدید انگریزی استعمال کریں: \"I have had a sore throat since yesterday, so may I request...\"۔",
+            "explanation": "Use present perfect \"have had\" with \"since\" and a polite modern request (\"may I request...\")."
+          },
+          {
+            "commonSlip": "Get well fastly and come school tomorrow.",
+            "naturalEnglish": "Please rest up and recover soon — I will share today’s class notes with you.",
+            "urduHint": "انگریزی میں \"fastly\" کوئی لفظ نہیں ہے؛ صحت یابی کی دعا کے لیے \"recover soon\" یا \"get well soon\" کہیں۔",
+            "explanation": "\"Fastly\" is not a standard English word; say \"recover soon\" or \"get well soon\" and \"come to school\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Amina",
+            "line": "Assalam-o-Alaikum, Sara! I noticed you were absent from our Multan class today, so I called to check in on you.",
+            "highlight": "called to check in on you",
+            "urduGloss": "السلام علیکم سارا! میں نے دیکھا کہ آج آپ ہماری ملتان کلاس میں غیر حاضر تھیں، تو میں نے آپ کی خیریت دریافت کرنے کے لیے فون کیا۔"
+          },
+          {
+            "speaker": "Sara",
+            "line": "Wa-Alaikum-Assalam, Amina! That is so kind of you. I have had a sore throat and mild fever since yesterday evening.",
+            "highlight": "have had a sore throat and mild fever",
+            "urduGloss": "وعلیکم السلام آمنہ! آپ کی بہت مہربانی۔ کل شام سے میرا گلا خراب ہے اور ہلکا بخار ہے۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Oh, I am sorry to hear that! Did your mother send a sick-leave note to Miss Rabia this morning?",
+            "highlight": "send a sick-leave note",
+            "urduGloss": "اوہ، یہ سن کر افسوس ہوا! کیا آپ کی امی نے آج صبح مس رابعہ کو بیماری کی درخواست بھیج دی تھی؟"
+          },
+          {
+            "speaker": "Sara",
+            "line": "Yes, we wrote a short message asking for one day of sick leave and promised I would catch up once I recover.",
+            "highlight": "catch up once I recover",
+            "urduGloss": "جی، ہم نے ایک دن کی چھٹی کا مختصر پیغام لکھا اور یقین دلایا کہ صحت یاب ہوتے ہی کام پورا کر لوں گی۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Do not worry about the notes at all — I will send clear photos of our science summary tonight. Please rest up and get well soon!",
+            "highlight": "Please rest up and get well soon!",
+            "urduGloss": "نوٹس کی بالکل فکر نہ کریں — میں آج رات سائنس کے خلاصے کی صاف تصاویر بھیج دوں گی۔ براہِ کرم مکمل آرام کریں اور جلد صحت یاب ہوں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "recover",
+            "stressGuide": "ri-KUV-er",
+            "ipa": "/rɪˈkʌv.ər/",
+            "tip": "Keep \"ri\" quick and lift your voice onto KUV with a clear /v/ sound."
+          },
+          {
+            "word": "absent",
+            "stressGuide": "AB-sunt",
+            "ipa": "/ˈæb.sənt/",
+            "tip": "Stress AB strongly at the start when used as an adjective (\"absent from class\")."
+          },
+          {
+            "word": "throat",
+            "stressGuide": "THROHT",
+            "ipa": "/θrəʊt/",
+            "tip": "Place your tongue gently between your teeth for /θ/ before gliding into ROHT."
+          }
+        ],
+        "shadowLines": [
+          "Dear Miss Rabia, I have had a sore throat since yesterday, so may I request one day of sick leave?",
+          "I called after school to check in on you — please rest up and recover soon!"
+        ],
+        "speakPrompt": "Speak a short two-part message from Multan: first say a polite 2-sentence sick-leave request for your teacher, then record a warm 2-sentence phone check-in offering class notes to an absent friend.",
+        "speakStarter": "\"Dear Miss, I have had a ______ since ______, so may I request ______? Hi friend, I called to check in on you — please ______ and I will share ______.\"",
+        "speakingFrame": [
+          "1. Teacher note: \"Dear Sir/Miss, I have had a ______ since ______ and cannot attend today.\"",
+          "2. Catch-up promise: \"I will review today’s class notes as soon as I recover.\"",
+          "3. Warm classmate call: \"I called to check in on you — please rest up, and I will share today’s homework.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Please rest up tonight so you ______ before Friday’s science showcase.",
+            "opts": [
+              "recover soon",
+              "recover fastly",
+              "get well fastly"
+            ],
+            "ans": "recover soon",
+            "category": "error_spot",
+            "explanation": "\"Fastly\" is not an English word; use \"recover soon\" or \"recover quickly\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Sara ______ absent from our Multan English class yesterday because of a mild fever.",
+            "opts": [
+              "is",
+              "were",
+              "was"
+            ],
+            "ans": "was",
+            "category": "tense",
+            "explanation": "Singular subject \"Sara\" with \"yesterday\" takes simple past \"was\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Our study group called after school to ______ our sick classmate and share today’s notes.",
+            "opts": [
+              "check over",
+              "check in on",
+              "check into"
+            ],
+            "ans": "check in on",
+            "category": "collocation",
+            "explanation": "\"Check in on someone\" means to contact them warmly to see how they are doing."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. I have had a sore throat since yesterday, ______ I will rest at home and complete my reading tonight.",
+            "opts": [
+              "so",
+              "unless",
+              "despite"
+            ],
+            "ans": "so",
+            "category": "connector",
+            "explanation": "\"So\" clearly links the health reason to the student's resting and catch-up plan."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sick-leave message uses polite, natural modern school English?",
+            "opts": [
+              "I am not coming because throat problem, give leave.",
+              "Kindly grant me leave urgently as I suffer heavy throat.",
+              "Dear Miss Rabia, I have had a sore throat since yesterday, so may I request sick leave for today? I will catch up on notes once I recover."
+            ],
+            "ans": "Dear Miss Rabia, I have had a sore throat since yesterday, so may I request sick leave for today? I will catch up on notes once I recover.",
+            "category": "register",
+            "explanation": "Polite, clear, accurate present perfect, and includes a responsible catch-up plan."
+          }
+        ],
+        "writingPrompt": "Write a 55–90 word polite sick-leave note to your homeroom teacher in Multan explaining your symptom, the date you will be absent, and how you will catch up on missed work.",
+        "writingPlaceholder": "Example: Dear Miss Rabia, I am writing to let you know that I have had a sore throat and mild fever since yesterday...",
+        "writingSample": "Dear Miss Rabia, I am writing to let you know that I have had a sore throat and mild fever since yesterday evening. Because the doctor advised me to rest up, may I request one day of sick leave for Wednesday? My classmate Amina kindly called to check in on me and promised to send photos of today’s science notes. I will review every page carefully at home and catch up as soon as I recover. Respectfully, Sara.",
+        "rubricKeywords": [
+          "sore throat",
+          "fever",
+          "rest up",
+          "check in on",
+          "recover",
+          "sick leave"
+        ],
+        "writingChecklist": [
+          "Include a polite greeting, exact symptom duration, and the leave day.",
+          "Explain clearly how you will catch up on missed class notes.",
+          "Avoid \"fastly\" or overly stiff phrases."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "check in on you",
+            "linkingGuide": "chek-IN-on yoo",
+            "ipa": "/tʃek ɪn ɒn juː/",
+            "tip": "Link \"check + in + on\" smoothly together in one warm phrase."
+          },
+          {
+            "phrase": "get well soon",
+            "linkingGuide": "get WEL SOON",
+            "ipa": "/ɡet wel suːn/",
+            "tip": "Keep \"get\" light and give warm, clear emphasis to WEL and SOON."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "On a phone call when checking in on an absent friend and clarifying homework details:",
+          "phrases": [
+            "Sorry, let me double-check the exact page number before I tell you.",
+            "No rush at all — please rest up first, and I will send the notes in two minutes.",
+            "Did I explain the science homework clearly, or should I text the checklist too?"
+          ],
+          "urduTip": "بیمار دوست کو فون پر تسلی دیں اور ہوم ورک کی تفصیل واضح اور آرام دہ لہجے میں بتائیں۔"
+        }
+      }
+    },
+    {
+      "id": "u21-l5",
+      "unitId": "u21",
+      "orderIndex": 5,
+      "title": "Booking or Rescheduling a Family Clinic Appointment Politely",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice booking, confirming, or politely rescheduling a family doctor’s appointment by phone while mentioning any known allergies clearly.",
+        "whyMatters": "Polite telephone scheduling helps you assist parents and grandparents confidently when booking clinic visits or updating timings.",
+        "urduIntro": "اس سبق میں آپ کلینک ریسپشن پر فون کر کے ڈاکٹر کا وقت (appointment) شائستگی سے طے کرنا، تبدیل کرنا اور الرجی کی اطلاع دینا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Family Clinic Reception, Islamabad",
+          "role": "Student calling a family clinic reception desk to book or move an afternoon doctor’s appointment",
+          "goal": "Ask politely for an available slot, confirm the day and time, mention a pollen or medicine allergy clearly, and thank the receptionist."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the blunt booking phrasing and wrong allergy preposition, then reveal the polite clinic-call sentence:",
+          "slipSentence": "Give me Dr. Malik time at five, and note that my sister has allergy from pollen.",
+          "correctedSentence": "Could I book an appointment with Dr. Malik around five o’clock? Also, my sister is allergic to pollen.",
+          "why": "Say \"book an appointment with [Doctor]\" (never \"give me doctor time\") and always pair \"allergic\" with \"to\" (\"allergic to pollen\")."
+        },
+        "conceptTitle": "Could I Book / Reschedule an Appointment + Allergic To",
+        "conceptLead": "Use calm telephone signposts so clinic receptionists can check openings and confirm your slot smoothly:",
+        "urduConcept": "کلینک کا وقت طے یا تبدیل کرنے کے لیے \"Could I book / reschedule an appointment...?\" اور الرجی کے لیے ہمیشہ \"allergic to\" (from نہیں) استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Use \"Book\" or \"Reschedule an Appointment\"",
+            "rule": "Say \"Could I book an appointment with Dr. Malik for Thursday afternoon?\" or \"Could we reschedule our 4 PM slot to 5:30 PM?\"",
+            "example": "Could I reschedule my father’s appointment from Tuesday to Thursday at five o’clock?"
+          },
+          {
+            "title": "Always Pair \"Allergic\" With \"To\"",
+            "rule": "Say \"allergic to dust / pollen / peanuts / penicillin\" — never \"allergic from\" or \"allergy from\".",
+            "example": "Please note on the form that I am allergic to spring pollen."
+          },
+          {
+            "title": "Confirm Exact Day, Time & Doctor Name",
+            "rule": "Repeat the confirmed slot back aloud before ending the call so there is zero confusion.",
+            "example": "Thank you — so that is Thursday at 5:15 PM with Dr. Malik at the F-7 clinic."
+          }
+        ],
+        "badExample": "\"Give me five o’clock time today. Change yesterday booking because allergy from dust.\"",
+        "goodExample": "\"Good afternoon, could I reschedule our clinic appointment to Thursday at five o’clock? Also, please note that my brother is allergic to dust.\"",
+        "examples": [
+          {
+            "sentence": "Good afternoon, could I book an appointment with Dr. Malik for Thursday afternoon?",
+            "tip": "Polite telephone modal + exact collocation \"book an appointment\"."
+          },
+          {
+            "sentence": "Could we reschedule our four o’clock slot to half past five because of school transport?",
+            "tip": "Clear, respectful rescheduling request with brief reason."
+          },
+          {
+            "sentence": "Before we finish, I wanted to mention that my younger sister is allergic to pollen.",
+            "tip": "Accurate \"allergic to\" safety note."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Give me doctor time at five o’clock.",
+            "naturalEnglish": "Could I book an appointment with Dr. Malik around five o’clock?",
+            "urduHint": "ڈاکٹر کا وقت لینے کے لیے \"give me doctor time\" کے بجائے شائستہ جملہ \"Could I book an appointment with Dr. Malik...?\" استعمال کریں۔",
+            "explanation": "Use the collocation \"book / schedule an appointment with [doctor]\" with a polite modal."
+          },
+          {
+            "commonSlip": "My brother has allergy from dust and pollen.",
+            "naturalEnglish": "My brother is allergic to dust and pollen.",
+            "urduHint": "انگریزی میں الرجی کے ساتھ ہمیشہ \"to\" آتا ہے (from نہیں): \"allergic to dust\" یا \"an allergy to dust\"۔",
+            "explanation": "Both \"allergic to\" and \"an allergy to\" require the preposition \"to\", never \"from\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Receptionist",
+            "line": "Good afternoon, Margalla Family Clinic in Islamabad. How may I help you today?",
+            "highlight": "How may I help you today?",
+            "urduGloss": "دوپہر بخیر، مارگلہ فیملی کلینک اسلام آباد۔ آج میں آپ کی کیا مدد کر سکتی ہوں؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Good afternoon! Could I please reschedule my sister’s appointment with Dr. Malik from today to Thursday afternoon?",
+            "highlight": "reschedule my sister’s appointment",
+            "urduGloss": "دوپہر بخیر! کیا میں براہِ کرم ڈاکٹر ملک کے ساتھ اپنی بہن کا وقت آج کے بجائے جمعرات کی دوپہر پر تبدیل کروا سکتا ہوں؟"
+          },
+          {
+            "speaker": "Receptionist",
+            "line": "Let me check Thursday’s list. Dr. Malik has an opening at five fifteen — would that time work for your family?",
+            "highlight": "has an opening at five fifteen",
+            "urduGloss": "مجھے جمعرات کی فہرست دیکھنے دیں۔ ڈاکٹر ملک کے پاس سوا پانچ بجے وقت خالی ہے — کیا یہ وقت آپ کے خاندان کے لیے مناسب ہے؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "Five fifteen on Thursday works very well, thank you. Should we bring her earlier prescription too?",
+            "highlight": "bring her earlier prescription",
+            "urduGloss": "جمعرات کو سوا پانچ بجے بالکل مناسب ہے، شکریہ۔ کیا ہمیں اس کا پچھلا نسخہ بھی ساتھ لانا چاہیے؟"
+          },
+          {
+            "speaker": "Receptionist",
+            "line": "Yes, please bring the prescription and let us know if she is allergic to any medicine.",
+            "highlight": "allergic to any medicine",
+            "urduGloss": "جی، براہِ کرم نسخہ ساتھ لائیں اور ہمیں بتائیں کہ آیا اسے کسی دوا سے الرجی تو نہیں۔"
+          },
+          {
+            "speaker": "Usman",
+            "line": "She is allergic to spring pollen, not medicine. So we are confirmed for Thursday at five fifteen with Dr. Malik — thank you!",
+            "highlight": "confirmed for Thursday at five fifteen",
+            "urduGloss": "اسے بہار کے پولن سے الرجی ہے، دوا سے نہیں۔ تو جمعرات سوا پانچ بجے ڈاکٹر ملک کے ساتھ ہمارا وقت طے ہو گیا — شکریہ!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "appointment",
+            "stressGuide": "uh-POYNT-munt",
+            "ipa": "/əˈpɔɪnt.mənt/",
+            "tip": "Keep the first syllable light and stress POYNT clearly in the middle."
+          },
+          {
+            "word": "allergic",
+            "stressGuide": "uh-LER-jik",
+            "ipa": "/əˈlɜː.dʒɪk/",
+            "tip": "Stress LER strongly in the middle and end crisply on -jik."
+          },
+          {
+            "word": "clinic",
+            "stressGuide": "KLIN-ik",
+            "ipa": "/ˈklɪn.ɪk/",
+            "tip": "Stress KLIN cleanly with a short /ɪ/ vowel in both syllables."
+          }
+        ],
+        "shadowLines": [
+          "Good afternoon, could I book or reschedule an appointment with Dr. Malik for Thursday at five fifteen?",
+          "Please note that my sister is allergic to spring pollen, and we will bring her earlier prescription."
+        ],
+        "speakPrompt": "Call the family clinic reception desk in Islamabad. Politely ask to book or move an appointment for a family member, mention one allergy using \"allergic to\", and repeat the confirmed time clearly.",
+        "speakStarter": "\"Good afternoon! Could I please ______ an appointment with ______ for ______? Also, please note that ______ is allergic to ______.\"",
+        "speakingFrame": [
+          "1. Polite opening & request: \"Good afternoon, could I book / reschedule an appointment with Dr. ______ for ______?\"",
+          "2. Allergy & prescription note: \"Please note that ______ is allergic to ______, and we will bring the prescription.\"",
+          "3. Confirm & thank: \"Thank you — so that is confirmed for ______ at ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Please write on the clinic intake form that my sister is allergic ______ spring pollen.",
+            "opts": [
+              "from",
+              "to",
+              "with"
+            ],
+            "ans": "to",
+            "category": "error_spot",
+            "explanation": "Always say \"allergic to [something]\", never \"allergic from\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ______ an appointment with Dr. Malik for Thursday afternoon at five o’clock?",
+            "opts": [
+              "Could I book",
+              "I could book",
+              "Could book I"
+            ],
+            "ans": "Could I book",
+            "category": "structure",
+            "explanation": "Polite request questions put \"Could\" directly before the subject \"I\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Because of a school van delay, my mother called early to ______ our four o’clock slot.",
+            "opts": [
+              "throw back",
+              "make again",
+              "reschedule"
+            ],
+            "ans": "reschedule",
+            "category": "collocation",
+            "explanation": "\"Reschedule a slot / appointment\" is the exact natural scheduling verb."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Last week our family ______ the clinic receptionist twenty-four hours in advance.",
+            "opts": [
+              "calls",
+              "called",
+              "calling"
+            ],
+            "ans": "called",
+            "category": "tense",
+            "explanation": "\"Last week\" signals a finished past action, so use simple past \"called\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which telephone request sounds most polite and clear when calling a clinic reception desk?",
+            "opts": [
+              "Good afternoon, could I reschedule our appointment with Dr. Malik to Thursday at 5:15 PM?",
+              "Give me doctor time at five right now!",
+              "Change my sister slot fast because busy."
+            ],
+            "ans": "Good afternoon, could I reschedule our appointment with Dr. Malik to Thursday at 5:15 PM?",
+            "category": "register",
+            "explanation": "A courteous greeting + \"Could I reschedule...\" + exact day and time is ideal clinic etiquette."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words summarizing a polite phone call to book or reschedule a family clinic appointment in Islamabad, including the doctor’s name, confirmed time, prescription, and an allergy note.",
+        "writingPlaceholder": "Example: This afternoon I called our family clinic in Islamabad to reschedule my sister’s appointment...",
+        "writingSample": "This afternoon I called Margalla Family Clinic in Islamabad to reschedule my sister’s appointment with Dr. Malik. I greeted the receptionist politely and asked if an opening was available on Thursday afternoon. She offered a slot at five fifteen, which worked well after school. I asked whether to bring our earlier prescription and noted that my sister is allergic to spring pollen. Repeating the confirmed day and time aloud kept our family schedule completely clear.",
+        "rubricKeywords": [
+          "appointment",
+          "clinic",
+          "prescription",
+          "allergic",
+          "reschedule",
+          "confirm"
+        ],
+        "writingChecklist": [
+          "Use \"book / reschedule an appointment\" and \"allergic to\" accurately.",
+          "Include the confirmed day and time.",
+          "Keep the tone warm and polite throughout."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "book an appointment",
+            "linkingGuide": "buk-un uh-POYNT-munt",
+            "ipa": "/bʊk ən əˈpɔɪnt.mənt/",
+            "tip": "Link \"book\" + \"an\" smoothly together so the phrase flows naturally."
+          },
+          {
+            "phrase": "allergic to pollen",
+            "linkingGuide": "uh-LER-jik tuh POL-un",
+            "ipa": "/əˈlɜː.dʒɪk tə ˈpɒl.ən/",
+            "tip": "Keep \"to\" short (\"tuh\") and stress LER and POL clearly."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "On a clinic phone call when you want to verify a time or spell a name clearly:",
+          "phrases": [
+            "Sorry, the line was slightly faint — did you say five fifteen or five fifty?",
+            "Just to confirm our appointment, that is Thursday with Dr. Malik, right?",
+            "Let me spell my sister’s name slowly so it is clear on the register."
+          ],
+          "urduTip": "فون پر وقت یا نام میں ابہام ہو تو شائستگی سے دوبارہ تصدیق کر لیں۔"
+        }
+      }
+    },
+    {
+      "id": "u21-l6",
+      "unitId": "u21",
+      "orderIndex": 6,
+      "title": "Role-Play: Reporting an Everyday Campus Emergency Calmly",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Complete a fast-paced fluency sprint role-play reporting an everyday campus emergency calmly: state the exact location, clear facts, and help needed without panicking.",
+        "whyMatters": "In a sudden school emergency — such as a fainting classmate or a lab spill — calm, structured English saves crucial seconds.",
+        "urduIntro": "اس روانی رول پلے میں آپ اسکول میں کسی ہنگامی صورتِ حال (جیسے کسی طالب علم کو چکر آنا) کی اطلاع گھبرائے بغیر درست مقام اور واضح حقائق کے ساتھ دینا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Science Block Corridor, Peshawar",
+          "role": "Student reporting a classmate who suddenly feels dizzy and faint near the second-floor stairs to the duty teacher and nurse",
+          "goal": "Give the exact campus location first, state what happened in one clear sentence, and coordinate immediate help while keeping peers calm."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the vague panic phrasing and missing location details, then reveal the calm emergency report:",
+          "slipSentence": "Teacher come quick, big problem happened outside! Don’t panic everyone, crowd near him!",
+          "correctedSentence": "Teacher, please come to the Science Block second-floor corridor — a student feels dizzy and needs first aid. Everyone, please stay calm and give him air!",
+          "why": "Helpful emergency reports put exact location first, name the specific symptom or risk, and direct bystanders clearly to stay calm and give space."
+        },
+        "conceptTitle": "Location First -> Clear Fact -> Immediate Help Needed",
+        "conceptLead": "When reporting any urgent school situation, speak slightly slower than usual and follow the 3-beat safety checklist:",
+        "urduConcept": "کسی بھی ہنگامی اطلاع میں تین باتیں ترتیب سے اور پُرسکون ہو کر بتائیں: 1) درست مقام، 2) واضح واقعہ یا علامت، 3) فوری مطلوبہ مدد۔",
+        "keyRules": [
+          {
+            "title": "State the Exact Campus Location First",
+            "rule": "Never just say \"outside\" or \"there\" — name the building, floor, and nearest landmark immediately.",
+            "example": "Please come to the Science Block corridor opposite Chemistry Lab 2."
+          },
+          {
+            "title": "Give One Clear Fact About the Person",
+            "rule": "Say calmly whether the student is conscious, dizzy, injured, or breathing normally so the nurse brings the right kit.",
+            "example": "A student sat down because he feels very dizzy in the heat, and he is awake and talking."
+          },
+          {
+            "title": "Keep Classmates Calm & Clear the Space",
+            "rule": "Use steady, helpful instructions: \"Please stay calm\", \"Step back to give him fresh air\", and \"Could someone bring cool water?\"",
+            "example": "Let us stay calm, clear the corridor for the nurse, and fetch cool water from the cooler."
+          }
+        ],
+        "badExample": "\"Come fast, something happened near stairs! Everybody stand around him!\"",
+        "goodExample": "\"Sir, please come to the Science Block corridor opposite Room 12 — a student feels dizzy in the heat and needs first aid. Everyone, please stay calm and step back.\"",
+        "examples": [
+          {
+            "sentence": "Please come to the Science Block corridor — a student feels dizzy and needs first aid right away.",
+            "tip": "Exact location + clear symptom + immediate help requested."
+          },
+          {
+            "sentence": "He is awake and sitting on the bench, so let us stay calm and give him plenty of fresh air.",
+            "tip": "Gives reassuring status facts and calms bystanders."
+          },
+          {
+            "sentence": "Could someone alert the school nurse and check if we need a wheelchair or stretcher?",
+            "tip": "Clear team coordination under pressure."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Come quick, problem happened outside!",
+            "naturalEnglish": "Please come to the Science Block corridor — a student feels dizzy and needs first aid.",
+            "urduHint": "صرف \"problem happened outside\" کہنے سے وقت ضائع ہوتا ہے؛ ہمیشہ عمارت کا نام، علامت اور مطلوبہ مدد واضح بتائیں۔",
+            "explanation": "Always specify the exact room or corridor, what happened, and what help is needed."
+          },
+          {
+            "commonSlip": "Don’t take tension, everyone stand here.",
+            "naturalEnglish": "Please stay calm, step back to give him space, and bring cool water.",
+            "urduHint": "\"Don’t take tension\" کے بجائے قدرتی انگریزی میں \"Please stay calm\" اور واضح حفاظتی ہدایت دیں۔",
+            "explanation": "Use \"stay calm\" (not \"don't take tension\") followed by a concrete helpful action."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hamid",
+            "line": "Sir, please come to the Science Block second-floor corridor in Peshawar — a student feels very dizzy after lab.",
+            "highlight": "Science Block second-floor corridor",
+            "urduGloss": "سر، براہِ کرم پشاور سائنس بلاک کی دوسری منزل کی راہداری میں تشریف لائیں — لیب کے بعد ایک طالب علم کو شدید چکر آ رہے ہیں۔"
+          },
+          {
+            "speaker": "Duty Teacher",
+            "line": "Thank you for telling me clearly, Hamid. Is he awake and sitting safely away from the stairs?",
+            "highlight": "awake and sitting safely",
+            "urduGloss": "واضح بتانے کا شکریہ حامد۔ کیا وہ ہوش میں ہے اور سیڑھیوں سے دور محفوظ جگہ بیٹھا ہے؟"
+          },
+          {
+            "speaker": "Hamid",
+            "line": "Yes, Sir — he is awake and talking, and two classmates helped him sit on the shaded bench.",
+            "highlight": "awake and talking",
+            "urduGloss": "جی سر — وہ ہوش میں ہے اور بات کر رہا ہے، اور دو ہم جماعتوں نے اسے سایہ دار بینچ پر بٹھایا ہے۔"
+          },
+          {
+            "speaker": "Duty Teacher",
+            "line": "Good work. Please ask the corridor crowd to stay calm and step back while I call the school nurse.",
+            "highlight": "stay calm and step back",
+            "urduGloss": "شاباش۔ جب تک میں اسکول نرس کو بلاتا ہوں، براہِ کرم راہداری میں موجود طلبہ سے کہیں کہ پُرسکون رہیں اور پیچھے ہٹ جائیں۔"
+          },
+          {
+            "speaker": "Hamid",
+            "line": "Right away, Sir! Should I also bring cool water and keep the corridor clear in case the nurse brings a stretcher?",
+            "highlight": "keep the corridor clear",
+            "urduGloss": "ابھی کرتا ہوں سر! کیا میں ٹھنڈا پانی بھی لے آؤں اور راہداری کھلی رکھوں اگر نرس اسٹریچر لائیں؟"
+          },
+          {
+            "speaker": "Duty Teacher",
+            "line": "Yes, cool water and clear space are perfect — your calm reporting saved us valuable minutes.",
+            "highlight": "calm reporting saved us valuable minutes",
+            "urduGloss": "جی، ٹھنڈا پانی اور کھلی جگہ بہترین ہے — آپ کی پُرسکون اطلاع نے ہمارے قیمتی منٹ بچا لیے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "emergency",
+            "stressGuide": "i-MER-jun-see",
+            "ipa": "/ɪˈmɜː.dʒən.si/",
+            "tip": "Stress MER strongly on the second syllable and keep the ending smooth."
+          },
+          {
+            "word": "stretcher",
+            "stressGuide": "STRECH-er",
+            "ipa": "/ˈstretʃ.ər/",
+            "tip": "Keep /str/ crisp at the start with no extra vowel before \"s\"."
+          },
+          {
+            "word": "calm",
+            "stressGuide": "KAHM",
+            "ipa": "/kɑːm/",
+            "tip": "The \"l\" in \"calm\" is silent — pronounce it cleanly as KAHM."
+          }
+        ],
+        "shadowLines": [
+          "Sir, please come to the Science Block corridor — a student feels dizzy and needs first aid.",
+          "Everyone, please stay calm, step back for fresh air, and keep the pathway clear for the nurse."
+        ],
+        "speakPrompt": "Fluency sprint in Peshawar: report a classmate who suddenly feels dizzy near the Science Block stairs to your duty teacher in 45 seconds. Give the exact location first, confirm they are awake, and direct classmates to stay calm.",
+        "speakStarter": "\"Sir, please come to ______ — a student feels ______ and needs ______. He is awake, so let us ______ and ______.\"",
+        "speakingFrame": [
+          "1. Exact location first: \"Sir/Miss, please come to the ______ corridor opposite ______.\"",
+          "2. Clear status fact: \"A student feels dizzy / hurt his ankle; he is awake and sitting safely.\"",
+          "3. Calm coordination: \"Everyone, please stay calm, step back for air, and keep the corridor clear.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Please come to the Science Block corridor — a student needs ______ right away.",
+            "opts": [
+              "fast helping",
+              "one medicine",
+              "first aid"
+            ],
+            "ans": "first aid",
+            "category": "structure",
+            "explanation": "\"Needs first aid\" is the exact concise phrase for immediate school health help."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. When a classmate feels dizzy in warm weather, the first step is to ______ and give them air.",
+            "opts": [
+              "don’t take tension",
+              "stay calm",
+              "shout loudly"
+            ],
+            "ans": "stay calm",
+            "category": "error_spot",
+            "explanation": "Use natural English \"stay calm\" instead of \"don't take tension\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Two classmates helped the dizzy student sit on a shaded bench to ______ the corridor.",
+            "opts": [
+              "keep clear",
+              "crowd up",
+              "block off"
+            ],
+            "ans": "keep clear",
+            "category": "collocation",
+            "explanation": "\"Keep the corridor clear\" ensures the nurse can reach the student immediately."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. The student was awake and talking, ______ we still called the school nurse immediately.",
+            "opts": [
+              "because",
+              "so",
+              "yet"
+            ],
+            "ans": "yet",
+            "category": "connector",
+            "explanation": "\"Yet\" contrasts his reassuring alertness with the smart decision to still call the nurse."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which emergency report gives a duty teacher the clearest, calmest information?",
+            "opts": [
+              "Come fast, big problem happened outside somewhere!",
+              "Sir, please come to the Science Block second-floor corridor — a student feels dizzy after lab, is awake on the bench, and needs first aid.",
+              "Don’t take tension, just run upstairs!"
+            ],
+            "ans": "Sir, please come to the Science Block second-floor corridor — a student feels dizzy after lab, is awake on the bench, and needs first aid.",
+            "category": "register",
+            "explanation": "Location + clear symptom + alert status + help needed is the gold standard of emergency reporting."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words explaining how students in Peshawar handled a sudden midday dizziness emergency in the Science Block corridor calmly and clearly.",
+        "writingPlaceholder": "Example: During a warm afternoon in Peshawar, a classmate suddenly felt dizzy in the Science Block corridor...",
+        "writingSample": "During a warm afternoon in Peshawar, a classmate suddenly felt dizzy in the Science Block corridor. Instead of crowding around him, we reminded everyone to stay calm and helped him sit on a shaded bench. I ran to the duty teacher and gave the exact location, explained each symptom clearly, and confirmed that our friend was awake. We kept the pathway open for the nurse and first aid kit so he could rest up and recover safely.",
+        "rubricKeywords": [
+          "dizzy",
+          "stay calm",
+          "symptom",
+          "first aid",
+          "rest up",
+          "recover"
+        ],
+        "writingChecklist": [
+          "Put the exact location and clear facts first.",
+          "Include \"stay calm\" and \"first aid\" naturally.",
+          "Check every past-simple verb for accuracy."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "step back please",
+            "linkingGuide": "step BAK PLEEZ",
+            "ipa": "/step bæk pliːz/",
+            "tip": "Keep your voice steady and clear with firm stress on BAK and PLEEZ."
+          },
+          {
+            "phrase": "keep it clear",
+            "linkingGuide": "kee-pit KLEER",
+            "ipa": "/kiːp ɪt klɪər/",
+            "tip": "Link \"keep\" + \"it\" smoothly while emphasizing KLEER for instant understanding."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a tense campus moment when you need to slow down so the teacher hears the exact location:",
+          "phrases": [
+            "Let me repeat the exact location slowly: Science Block, second floor, opposite Room 12.",
+            "To clarify, he is awake and breathing normally, just very dizzy from the heat.",
+            "Everyone, please step back two paces so the nurse has clear space."
+          ],
+          "urduTip": "ہنگامی وقت میں آہستہ اور واضح بولیں تاکہ استاد کو عمارت اور کمرے کی درست جگہ فوراً سمجھ آ جائے۔"
+        }
+      }
+    },
+    {
+      "id": "u21-l7",
+      "unitId": "u21",
+      "orderIndex": 7,
+      "title": "Unit 5 Health, Clinic Visits & First-Aid Oracy Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 17,
+      "speakingMin": 11,
+      "content": {
+        "whatToDo": "Deliver a clear 2-minute spoken health and safety guide uniting accurate symptom descriptions, pharmacy dosage checks, polite appointment scheduling, and calm campus first-aid steps.",
+        "whyMatters": "Mastering practical health English gives you real confidence at school clinics, pharmacies, and family appointments across Pakistan.",
+        "urduIntro": "یہ یونٹ 5 کا چیک پوائنٹ ہے۔ اس میں آپ علامات بیان کرنے، دوا کی خوراک کی تصدیق، کلینک اپائنٹمنٹ اور پُرسکون فرسٹ ایڈ کی تمام مہارتوں کو دو منٹ کے خطاب میں یکجا کریں گے۔",
+        "scenario": {
+          "setting": "School Health & Safety Awareness Corner, Lahore",
+          "role": "Student health ambassador sharing a 2-minute practical health and safety walkthrough with younger classmates",
+          "goal": "Cover symptom reporting, pharmacy dosage checks, polite clinic booking, and calm first-aid habits accurately using Unit 5 vocabulary."
+        },
+        "spotTheSlip": {
+          "prompt": "Catch two classic Unit 5 slips in this student briefing draft, then reveal the polished checkpoint version:",
+          "slipSentence": "If fever is coming to you since Monday, eat two-two tablets without reading the dosage label.",
+          "correctedSentence": "If you have had a fever since Monday, visit a clinic and read the dosage label carefully before taking any medicine.",
+          "why": "Use \"have had a fever since Monday\" (not \"fever is coming\") and \"take medicine\" after checking the exact dosage label."
+        },
+        "conceptTitle": "Unit 5 Checkpoint: Clear Symptoms, Safe Dosage & Calm Action",
+        "conceptLead": "Before delivering your 2-minute Health & Safety Corner briefing, lock in three final accuracy checks alongside your Unit 5 vocabulary:",
+        "urduConcept": "چیک پوائنٹ خطاب سے پہلے تین سنہری اصول دہرا لیں: علامات کے لیے \"I have a / have had ... since\"، دوا کے لیے \"take ... twice a day\"، اور ہنگامی وقت میں \"stay calm\" کے ساتھ درست مقام بتائیں۔",
+        "keyRules": [
+          {
+            "title": "Describe Symptoms & Duration Accurately",
+            "rule": "Use \"I have a headache / sore throat\", \"I feel dizzy\", and \"I have had a fever since...\" clearly.",
+            "example": "Tell the school nurse every symptom clearly, such as having had a mild fever since Monday."
+          },
+          {
+            "title": "Verify Prescriptions, Dosages & Allergies",
+            "rule": "Always \"take\" medicine according to the printed dosage and state \"allergic to...\" clearly.",
+            "example": "At the pharmacy, confirm the exact dosage twice a day after meals and mention if you are allergic to anything."
+          },
+          {
+            "title": "Report Injuries & Emergencies With Location First",
+            "rule": "Lead with exact campus location, stay calm, fetch first aid or a clean bandage, and check in on recovering peers.",
+            "example": "If a teammate twists an ankle, stay calm, report the exact field location, and fetch the first aid kit."
+          }
+        ],
+        "badExample": "\"When fever is coming from Monday, eat two-two pills and shout outside if someone gets hurt.\"",
+        "goodExample": "\"If you have had a fever since Monday, describe each symptom clearly at the clinic, confirm your prescription dosage at the pharmacy, and always stay calm when reporting a campus injury.\"",
+        "examples": [
+          {
+            "sentence": "First, describe every symptom accurately: say \"I have a sore throat\" or \"I have had a fever since last night.\"",
+            "tip": "Clean checkpoint summary of Lesson 1 symptom accuracy."
+          },
+          {
+            "sentence": "Second, when picking up a prescription at the pharmacy, confirm the exact dosage and whether anyone is allergic to the medicine.",
+            "tip": "Weaves prescription, pharmacy, dosage, and allergic naturally."
+          },
+          {
+            "sentence": "Finally, if a classmate needs first aid, stay calm, give the exact location, and check in on them while they rest up to recover.",
+            "tip": "Polished Unit 5 checkpoint closing combining four key expressions."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Fever is coming to me since Monday.",
+            "naturalEnglish": "I have had a fever since Monday.",
+            "urduHint": "\"Fever is coming\" کے بجائے ہمیشہ \"I have a fever\" یا مدت کے ساتھ \"I have had a fever since Monday\" استعمال کریں۔",
+            "explanation": "Use present perfect \"have had a fever since...\" to describe an ongoing fever."
+          },
+          {
+            "commonSlip": "Read carefully the medicine timing before eating pills.",
+            "naturalEnglish": "Read the dosage label carefully before taking any medicine.",
+            "urduHint": "فعل کے فوراً بعد مفعول (the dosage label) اور پھر carefully رکھیں، اور دوا کے لیے \"taking\" استعمال کریں۔",
+            "explanation": "Keep verb + object together (\"read the dosage label carefully\") and use \"taking\" with medicine."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Teacher",
+            "line": "Welcome to our Lahore Health & Safety Corner! Zara, could you walk younger students through our three key health habits?",
+            "highlight": "three key health habits",
+            "urduGloss": "ہمارے لاہور ہیلتھ اینڈ سیفٹی کارنر میں خوش آمدید! زارا، کیا آپ چھوٹے طلبہ کو صحت کی تین اہم عادات سمجھا سکتی ہیں؟"
+          },
+          {
+            "speaker": "Zara",
+            "line": "Gladly! First, at the school clinic, describe each symptom clearly — for example, \"I have a sore throat and have had a fever since Monday.\"",
+            "highlight": "describe each symptom clearly",
+            "urduGloss": "خوشی سے! پہلا، اسکول کلینک میں ہر علامت واضح بتائیں — مثلاً، میرا گلا خراب ہے اور پیر سے بخار ہے۔"
+          },
+          {
+            "speaker": "Teacher",
+            "line": "Very clear! What should families check when visiting a neighbourhood pharmacy or booking a clinic appointment?",
+            "highlight": "booking a clinic appointment",
+            "urduGloss": "بہت واضح! محلے کی فارمیسی جاتے یا کلینک اپائنٹمنٹ لیتے وقت خاندانوں کو کیا چیک کرنا چاہیے؟"
+          },
+          {
+            "speaker": "Zara",
+            "line": "Always hand over the doctor’s prescription, confirm the exact dosage twice a day after meals, and state clearly if you are allergic to anything.",
+            "highlight": "confirm the exact dosage",
+            "urduGloss": "ہمیشہ ڈاکٹر کا نسخہ دکھائیں، کھانے کے بعد دن میں دو بار کی درست خوراک کی تصدیق کریں، اور واضح بتائیں کہ آیا کسی چیز سے الرجی ہے۔"
+          },
+          {
+            "speaker": "Teacher",
+            "line": "And finally, what is our golden rule if a classmate twists an ankle or feels dizzy on campus?",
+            "highlight": "feels dizzy on campus",
+            "urduGloss": "اور آخر میں، اگر کیمپس میں کسی ہم جماعت کا ٹخنہ مڑ جائے یا چکر آئیں تو ہمارا سنہری اصول کیا ہے؟"
+          },
+          {
+            "speaker": "Zara",
+            "line": "Stay calm, give the duty teacher the exact location, fetch first aid or a clean bandage, and check in on your friend while they rest up to recover!",
+            "highlight": "check in on your friend while they rest up",
+            "urduGloss": "پُرسکون رہیں، ڈیوٹی ٹیچر کو درست مقام بتائیں، فرسٹ ایڈ یا صاف پٹی لائیں، اور دوست کی خیریت دریافت کریں جب تک وہ آرام کر کے صحت یاب ہو!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "symptom",
+            "stressGuide": "SIMP-tum",
+            "ipa": "/ˈsɪmp.təm/",
+            "tip": "Checkpoint review: crisp first-syllable stress on SIMP."
+          },
+          {
+            "word": "prescription",
+            "stressGuide": "pri-SKRIP-shun",
+            "ipa": "/prɪˈskrɪp.ʃən/",
+            "tip": "Checkpoint review: clear middle stress on SKRIP."
+          },
+          {
+            "word": "appointment",
+            "stressGuide": "uh-POYNT-munt",
+            "ipa": "/əˈpɔɪnt.mənt/",
+            "tip": "Checkpoint review: strong POYNT in the middle syllable."
+          }
+        ],
+        "shadowLines": [
+          "First, describe every symptom clearly, confirm your prescription dosage at the pharmacy, and note any allergies.",
+          "Second, if an injury happens on campus, stay calm, report the exact location, and fetch first aid right away."
+        ],
+        "speakPrompt": "Deliver a 2-minute Health & Safety Awareness talk for your school in Lahore. Cover: (1) describing symptoms accurately, (2) checking pharmacy dosage and appointments politely, and (3) staying calm during campus first aid.",
+        "speakStarter": "\"Good morning everyone! First, if you feel unwell, describe each ______ clearly and say how long you have had it since ______. Second, at the pharmacy always confirm the ______...\"",
+        "speakingFrame": [
+          "1. Clinic symptoms: \"First, describe every symptom accurately: say 'I have a ______' and 'since ______'.\"",
+          "2. Pharmacy & appointments: \"Second, confirm the exact dosage on your prescription and mention if you are allergic to ______.\"",
+          "3. First aid & care: \"Finally, stay calm during campus injuries, give the exact location, and check in on classmates so they recover well.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Tell the doctor calmly: \"I ______ a mild fever since Monday evening.\"",
+            "opts": [
+              "have had",
+              "am having",
+              "have coming"
+            ],
+            "ans": "have had",
+            "category": "error_spot",
+            "explanation": "Ongoing symptoms with \"since Monday\" require present perfect \"have had\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Last Friday, our house captain ______ the sports coach and fetched the first aid kit immediately.",
+            "opts": [
+              "alerts",
+              "alerted",
+              "alerting"
+            ],
+            "ans": "alerted",
+            "category": "tense",
+            "explanation": "\"Last Friday\" calls for simple past \"alerted\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Read the printed ______ before taking any tablets or fever syrup at home.",
+            "opts": [
+              "carefully label dosage",
+              "label carefully dosage",
+              "dosage label carefully"
+            ],
+            "ans": "dosage label carefully",
+            "category": "structure",
+            "explanation": "Keep object + adverb order clean: \"Read the dosage label carefully\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Bilal rested at home for two days; ______, he recovered completely before our science fair.",
+            "opts": [
+              "as a result",
+              "unless",
+              "although"
+            ],
+            "ans": "as a result",
+            "category": "connector",
+            "explanation": "\"As a result\" connects resting properly to a full recovery cleanly."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing statement best summarizes Unit 5’s health and first-aid communication habits?",
+            "opts": [
+              "Eat two-two pills fast and shout outside when dizzy.",
+              "Always tell fever is coming and don't take tension.",
+              "Describe every symptom accurately, verify your prescription dosage politely, and stay calm with exact locations during campus first aid."
+            ],
+            "ans": "Describe every symptom accurately, verify your prescription dosage politely, and stay calm with exact locations during campus first aid.",
+            "category": "register",
+            "explanation": "Concise, accurate, courteous, and covers all core Unit 5 skills."
+          }
+        ],
+        "writingPrompt": "Write a 60–90 word Health & Safety Corner guide for your school in Lahore covering clinic symptom checks, pharmacy dosage verification, polite appointments, and calm campus first aid.",
+        "writingPlaceholder": "Example: Clear health English helps every student stay safe at school and at home...",
+        "writingSample": "Clear health English helps every student stay safe at school and at home. At the clinic, describe each symptom clearly, such as saying you have a sore throat or have had a fever since Monday. When filling a prescription at the pharmacy, always confirm the exact dosage and note if you are allergic to any medicine. During a campus injury, stay calm, report the exact location for first aid, and check in on classmates while they rest up to recover.",
+        "rubricKeywords": [
+          "symptom",
+          "prescription",
+          "pharmacy",
+          "dosage",
+          "allergic",
+          "first aid"
+        ],
+        "writingChecklist": [
+          "Cover clinic symptoms, pharmacy dosage, and calm first aid in clear sequence.",
+          "Include at least five Unit 5 vocabulary terms accurately.",
+          "Check present perfect (\"have had ... since\") and \"allergic to\" carefully."
+        ],
+        "spiralReview": {
+          "fromUnitId": "u11",
+          "prompt": "Bridge from Unit 4: combine accurate campus direction landmarks with calm Unit 5 health and first-aid reporting.",
+          "answerHint": "Try \"Please come to the Science Block corridor opposite the library — a student feels dizzy, is awake, and needs first aid.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "check in on classmates",
+            "linkingGuide": "chek-IN-on KLAS-mayts",
+            "ipa": "/tʃek ɪn ɒn ˈklɑːs.meɪts/",
+            "tip": "Blend \"check in on\" warmly into one smooth phrase."
+          },
+          {
+            "phrase": "stay calm and clear",
+            "linkingGuide": "stay KAHM-un KLEER",
+            "ipa": "/steɪ kɑːm ənd klɪər/",
+            "tip": "Keep the \"l\" silent in KAHM and soften \"and\" to \"un\" for natural cadence."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 5 Health & Safety Checkpoint talk if you want to tighten a health phrase:",
+          "phrases": [
+            "Let me rephrase that accurately: I have had a mild fever since Monday.",
+            "To be completely clear on safety, always read the dosage label carefully before taking any medicine.",
+            "And if someone feels dizzy, give the exact campus location first so first aid arrives without delay."
+          ],
+          "urduTip": "چیک پوائنٹ گفتگو کے دوران اگر کسی جملے کو زیادہ واضح کرنا ہو تو پُرسکون ہو کر دوبارہ دہرانا خود اعتمادی کی نشانی ہے۔"
+        }
+      }
+    }
+  ]
+}

@@ -65,7 +65,7 @@ function completeUnitsInProgress(
 describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', () => {
   const units = toBlueprintUnitMetadata();
 
-  it('activates u1 and keeps all 20 units unlocked (zero locked) for null and Foundation placement', () => {
+  it('activates u1 and keeps all 24 units unlocked (zero locked) for null and Foundation placement', () => {
     for (const placedStage of [undefined, null, 'Foundation'] as const) {
       const statuses = deriveUnitStatuses(units, {}, placedStage);
       assert.equal(statuses.u1, 'active');
@@ -82,16 +82,16 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
     }
   });
 
-  it('activates u2 (Unit 6) when placed at Developing while keeping all earlier and later units unlocked', () => {
+  it('activates u2 (Unit 7) when placed at Developing while keeping all earlier and later units unlocked', () => {
     const statuses = deriveUnitStatuses(units, {}, 'Developing');
 
-    for (const foundationId of ['u1', 'u9', 'u10', 'u11', 'u12']) {
+    for (const foundationId of ['u1', 'u9', 'u10', 'u11', 'u21', 'u12']) {
       assert.equal(statuses[foundationId], 'unlocked');
     }
     assert.equal(statuses.u2, 'active');
 
     for (const unit of units) {
-      if (unit.orderIndex >= 7) {
+      if (unit.orderIndex >= 8) {
         assert.equal(
           statuses[unit.id],
           'unlocked',
@@ -113,12 +113,12 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
     assert.equal(statusesWithU1Done.u2, 'active');
   });
 
-  it('activates u4 (Unit 11) for Intermediate/Advanced placement while keeping all other units unlocked', () => {
+  it('activates u4 (Unit 13) for Intermediate/Advanced placement while keeping all other units unlocked', () => {
     for (const placedStage of ['Intermediate', 'Advanced'] as const) {
       const statuses = deriveUnitStatuses(units, {}, placedStage);
 
       for (const unit of units) {
-        if (unit.orderIndex === 11) {
+        if (unit.orderIndex === 13) {
           assert.equal(unit.id, 'u4');
           assert.equal(statuses[unit.id], 'active');
         } else {
@@ -167,7 +167,7 @@ describe('Placement Unlock Bridge (deriveUnitStatuses & buildDynamicStages)', ()
       {
         stage: 'Intermediate',
         status: 'active',
-        label: 'Intermediate (Unit 11 · Active)',
+        label: 'Intermediate (Unit 13 · Active)',
         href: '/units/u4',
       },
       {

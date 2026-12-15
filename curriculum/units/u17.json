@@ -1,6 +1,6 @@
 {
   "id": "u17",
-  "orderIndex": 15,
+  "orderIndex": 18,
   "stage": "intermediate",
   "title": "Media Literacy, Evaluating Claims & Summarizing News",
   "focusSkills": "Reading, Critical Listening & Spoken Summaries",
@@ -321,9 +321,9 @@
           "Include all three media checks (source, evidence, objective tone) clearly."
         ],
         "spiralReview": {
-          "fromUnitId": "u16",
-          "prompt": "Bridge from Unit 14: recall how you verified every scholarship qualification carefully before evaluating whether a viral news headline is verified or sensational.",
-          "answerHint": "Try \"Just as we verify every qualification before applying, responsible readers check official sources before trusting a sensational headline.\""
+          "fromUnitId": "u23",
+          "prompt": "Bridge from Unit 17: carry the calm, non-defensive neutrality you practiced during peer mediation into evaluating whether a viral news headline is verified or sensational.",
+          "answerHint": "Try \"Just as good mediators separate emotional frustration from objective facts, careful readers verify original sources before trusting a sensational headline.\""
         },
         "connectedSpeech": [
           {
@@ -406,7 +406,7 @@
           },
           {
             "sentence": "Citing both official data and commuter voices keeps our summary objective and free of bias.",
-            "tip": "Weaves Unit 15 vocabulary naturally."
+            "tip": "Weaves Unit 18 vocabulary naturally."
           }
         ],
         "l1Traps": [
@@ -645,7 +645,7 @@
           },
           {
             "sentence": "Because misleading claims spread easily on the internet, our desk verifies every health tip with a doctor or nurse.",
-            "tip": "Includes \"on the internet\" and Unit 15 vocabulary naturally."
+            "tip": "Includes \"on the internet\" and Unit 18 vocabulary naturally."
           }
         ],
         "l1Traps": [
@@ -884,7 +884,7 @@
           },
           {
             "sentence": "Writing an objective headline and concise 5W lead keeps student journalism trustworthy.",
-            "tip": "Applies Unit 15 principles directly."
+            "tip": "Applies Unit 18 principles directly."
           }
         ],
         "l1Traps": [
@@ -1555,7 +1555,7 @@
       "id": "u17-l7",
       "unitId": "u17",
       "orderIndex": 7,
-      "title": "Unit 15 Intermediate Stage Media Literacy & Oracy Checkpoint",
+      "title": "Unit 18 Intermediate Stage Media Literacy & Oracy Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 11,
@@ -1575,7 +1575,7 @@
           "why": "Drop \"about\" directly after \"verify\" (\"verify the source\"), and use \"very / highly misleading\" (never \"too much misleading\") before an adjective."
         },
         "conceptTitle": "Intermediate Capstone: \"Verify [Source]\" & Crisp Objective Tone",
-        "conceptLead": "Before presenting your Intermediate Stage capstone brief, lock in two final polish checks alongside your complete Unit 15 media-literacy toolkit:",
+        "conceptLead": "Before presenting your Intermediate Stage capstone brief, lock in two final polish checks alongside your complete Unit 18 media-literacy toolkit:",
         "urduConcept": "انٹرمیڈیٹ چیک پوائنٹ سے پہلے دو آخری اصول یاد رکھیں: verify کے فوراً بعد موضوع یا ماخذ لگائیں (verify the source — بغیر about کے)، اور misleading سے پہلے \"too much\" کے بجائے \"very\" یا \"highly\" استعمال کریں۔",
         "keyRules": [
           {
@@ -1607,7 +1607,7 @@
           },
           {
             "sentence": "According to two independent outlets in Quetta, objective reporting reduces bias and builds public trust.",
-            "tip": "Polished capstone closing weaving Unit 15 vocabulary."
+            "tip": "Polished capstone closing weaving Unit 18 vocabulary."
           }
         ],
         "l1Traps": [
@@ -1766,9 +1766,9 @@
           "Balance objective 5W reporting with a clear bias critique and practical verification step."
         ],
         "spiralReview": {
-          "fromUnitId": "u16",
-          "prompt": "Bridge from Unit 14: combine poised interview composure with objective journalistic reporting as you deliver your 2-minute Quetta Media Literacy Colloquium brief.",
-          "answerHint": "Try \"Good afternoon Quetta Colloquium — before trusting a very misleading headline, responsible readers verify the source and check whether quotes were taken out of context.\""
+          "fromUnitId": "u23",
+          "prompt": "Bridge from Unit 17: pair empathetic, non-blaming poise from conflict resolution with objective journalistic reporting as you deliver your 2-minute Quetta Media Literacy Colloquium brief.",
+          "answerHint": "Try \"Good afternoon Quetta Colloquium — just as we de-escalate misunderstandings by checking facts first, responsible readers verify original sources before repeating dramatic headlines.\""
         },
         "connectedSpeech": [
           {
@@ -1785,7 +1785,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 2-minute Unit 15 Intermediate Stage Checkpoint if you catch a preposition or intensifier slip:",
+          "situation": "During your 2-minute Unit 18 Intermediate Stage Checkpoint if you catch a preposition or intensifier slip:",
           "phrases": [
             "Sorry — responsible readers always verify the source directly, without \"about\".",
             "Let me tighten that critique: that cropped headline is very misleading (not \"too much misleading\") because it takes one line out of context.",

@@ -1,6 +1,6 @@
 {
   "id": "u15",
-  "orderIndex": 10,
+  "orderIndex": 12,
   "stage": "developing",
   "title": "Giving Advice, Solving Problems & Making Plans",
   "focusSkills": "Speaking, Problem-Solving & Modals",
@@ -162,7 +162,7 @@
           },
           {
             "sentence": "Why don't we talk it through together and set two clear priorities before Thursday's quiz?",
-            "tip": "Warm collaborative suggestion using Unit 10 vocabulary."
+            "tip": "Warm collaborative suggestion using Unit 12 vocabulary."
           }
         ],
         "l1Traps": [
@@ -321,9 +321,9 @@
           "Keep your tone encouraging and give at least two realistic steps."
         ],
         "spiralReview": {
-          "fromUnitId": "u14",
-          "prompt": "Bridge from Unit 9: recall how we troubleshoot a circuit calmly step by step before offering practical study advice with modals (\"should\", \"could try\").",
-          "answerHint": "Try \"Just as we troubleshoot a circuit one component at a time, you should pick one priority chapter each evening and try summarizing it aloud.\""
+          "fromUnitId": "u22",
+          "prompt": "Bridge from Unit 11: carry the calm problem-solving tone you used when comparing repair estimates and resolving delivery mix-ups into giving practical peer advice with modals (\"should\", \"could try\").",
+          "answerHint": "Try \"Just as we resolve a delivery mix-up calmly step by step, you should pick one priority chapter each evening and try summarizing it aloud.\""
         },
         "connectedSpeech": [
           {
@@ -645,7 +645,7 @@
           },
           {
             "sentence": "If we coordinate our stage setup together, we will work out a solution that respects both priorities.",
-            "tip": "Blends first conditional with Unit 10 collocations."
+            "tip": "Blends first conditional with Unit 12 collocations."
           }
         ],
         "l1Traps": [
@@ -1040,7 +1040,7 @@
         "writingChecklist": [
           "Check \"discuss [topic]\" with zero \"about\" and single necessity verbs (\"needs to\", no \"must have to\").",
           "Organize cleanly into First -> Second -> Third -> Backup Plan.",
-          "Use at least four Unit 10 vocabulary words naturally."
+          "Use at least four Unit 12 vocabulary words naturally."
         ],
         "connectedSpeech": [
           {
@@ -1555,7 +1555,7 @@
       "id": "u15-l7",
       "unitId": "u15",
       "orderIndex": 7,
-      "title": "Unit 10 Developing Stage Problem-Solving & Oracy Checkpoint",
+      "title": "Unit 12 Developing Stage Problem-Solving & Oracy Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 11,
@@ -1575,7 +1575,7 @@
           "why": "Say \"solve this problem\" (or \"work out a solution\", never \"solve out\"), and put present simple after \"if\" with \"will\" in the result (\"If we divide..., it will be...\")."
         },
         "conceptTitle": "Developing Capstone: Clean Conditionals & \"Solve\" vs. \"Work Out\"",
-        "conceptLead": "Before pitching your Developing Stage capstone plan, lock in two final polish points alongside your complete Unit 10 problem-solving toolkit:",
+        "conceptLead": "Before pitching your Developing Stage capstone plan, lock in two final polish points alongside your complete Unit 12 problem-solving toolkit:",
         "urduConcept": "ڈیولپنگ چیک پوائنٹ پیش کرنے سے پہلے دو آخری اصول یاد رکھیں: \"If\" کے ساتھ سادہ حال اور نتیجے میں \"will\" رکھیں، اور \"solve out\" کے بجائے \"solve this problem\" یا \"work out a solution\" استعمال کریں۔",
         "keyRules": [
           {
@@ -1607,7 +1607,7 @@
           },
           {
             "sentence": "Unless we confirm our backup generator early, an unexpected outage will interrupt the closing talk.",
-            "tip": "Strong capstone backup warning using Unit 10 vocabulary."
+            "tip": "Strong capstone backup warning using Unit 12 vocabulary."
           }
         ],
         "l1Traps": [
@@ -1766,9 +1766,9 @@
           "Present a clear priority, realistic task split, and feasible backup plan."
         ],
         "spiralReview": {
-          "fromUnitId": "u14",
-          "prompt": "Bridge from Unit 9: recall how we troubleshoot a circuit one component at a time before presenting a calm compromise and rainy-day backup plan for a school event.",
-          "answerHint": "Try \"Just as we troubleshoot a lab circuit step by step, our committee talked through the clash, reached a compromise, and prepared a feasible backup plan.\""
+          "fromUnitId": "u22",
+          "prompt": "Bridge from Unit 11: unite your practical consumer and commuter planning habits with a calm compromise and rainy-day backup plan for a school event.",
+          "answerHint": "Try \"Just as we double-check receipts, estimates, and Metro Bus transfers in advance, our committee talked through the clash, reached a compromise, and prepared a feasible backup plan.\""
         },
         "connectedSpeech": [
           {

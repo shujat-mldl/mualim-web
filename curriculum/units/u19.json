@@ -1,6 +1,6 @@
 {
   "id": "u19",
-  "orderIndex": 19,
+  "orderIndex": 22,
   "stage": "advanced",
   "title": "Academic Discussion, Interpreting Data & Cause-Effect",
   "focusSkills": "Speaking, Analytical Reasoning & Academic Precision",
@@ -158,7 +158,7 @@
           },
           {
             "sentence": "Cooling fans and lab computers account for nearly sixty percent of daytime electricity consumption.",
-            "tip": "Uses Unit 19 phrasal verb \"account for\" accurately."
+            "tip": "Uses Unit 22 phrasal verb \"account for\" accurately."
           },
           {
             "sentence": "Although monthly figures fluctuate during exams, the data indicates a significant correlation with quieter study spaces.",
@@ -322,7 +322,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u18",
-          "prompt": "Bridge from Unit 18: take the measured pilot metrics from your entrepreneurship pitch and interpret multi-term chart trends objectively in Lahore’s data lab.",
+          "prompt": "Bridge from Unit 21: take the measured pilot metrics from your entrepreneurship pitch and interpret multi-term chart trends objectively in Lahore’s data lab.",
           "answerHint": "Try \"The five-year bar graph shows a steady upward trend in campus solar adoption, and this survey data suggests a significant drop in afternoon diesel use.\""
         },
         "connectedSpeech": [
@@ -645,7 +645,7 @@
           },
           {
             "sentence": "Testing whether bus frequency or ticket price is the larger contributing factor would make the correlation even clearer.",
-            "tip": "Collaborative suggestion using Unit 19 vocabulary."
+            "tip": "Collaborative suggestion using Unit 22 vocabulary."
           }
         ],
         "l1Traps": [
@@ -1555,13 +1555,13 @@
       "id": "u19-l7",
       "unitId": "u19",
       "orderIndex": 7,
-      "title": "Unit 19 Academic Data & Cause-Effect Checkpoint",
+      "title": "Unit 22 Academic Data & Cause-Effect Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 12,
       "content": {
         "whatToDo": "Lead a structured 2–3 minute analytical data briefing in Karachi combining trend interpretation, multi-factor cause-effect hedging, and clean \"increase in\" + single-connector syntax.",
-        "whyMatters": "Delivering an evidence-backed analytical talk with exact prepositions and disciplined hedging prepares you for university seminars and the Unit 20 Capstone.",
+        "whyMatters": "Delivering an evidence-backed analytical talk with exact prepositions and disciplined hedging prepares you for university seminars and the Unit 24 Capstone.",
         "urduIntro": "اس چیک پوائنٹ سبق میں آپ کراچی ینگ ریسرچرز کانفرنس میں دو سے تین منٹ کا ڈیٹا اور سبب و نتیجے کا تجزیاتی بریف پیش کریں گے، اور \"rapid increase in solar use\" نیز \"Because of..., streets heat up\" (بغیر اضافی so کے) جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
           "setting": "Young Researchers Analytical Briefing — Conference Room, Karachi",
@@ -1575,7 +1575,7 @@
           "why": "Use \"increase in [topic]\" (never \"increase of\") with present perfect \"There has been\" for recent change, and NEVER pair \"Because / Because of\" with \"so\" in the same sentence."
         },
         "conceptTitle": "Researcher Polish: \"Increase In\" & Single Cause-Effect Connectors",
-        "conceptLead": "Before delivering your Unit 19 analytical briefing, lock in two final academic precision rules alongside your complete trend and hedging toolkit:",
+        "conceptLead": "Before delivering your Unit 22 analytical briefing, lock in two final academic precision rules alongside your complete trend and hedging toolkit:",
         "urduConcept": "تحقیقی بریفنگ سے پہلے دو باریک اصول پکے کر لیں: اضافے کے لیے ہمیشہ \"increase in [موضوع]\" (increase of نہیں) لگائیں، اور ایک ہی جملے میں \"Because of\" اور \"so\" دونوں ایک ساتھ کبھی نہ لگائیں۔",
         "keyRules": [
           {
@@ -1607,7 +1607,7 @@
           },
           {
             "sentence": "Transparent methodology and clear correlation data allow researchers to draw a conclusion responsibly.",
-            "tip": "Polished Unit 19 closing statement."
+            "tip": "Polished Unit 22 closing statement."
           }
         ],
         "l1Traps": [
@@ -1651,7 +1651,7 @@
           },
           {
             "speaker": "Dr. Sana",
-            "line": "Measured, coherent, and free of overclaiming — you have shown true academic precision ready for the Unit 20 Capstone!",
+            "line": "Measured, coherent, and free of overclaiming — you have shown true academic precision ready for the Unit 24 Capstone!",
             "highlight": "true academic precision",
             "urduGloss": "محتاط، مربوط اور مبالغے سے پاک — آپ نے حقیقی علمی درستگی دکھائی ہے جو یونٹ ۲۰ کے کیپ اسٹون کے لیے تیار ہے!"
           }
@@ -1746,7 +1746,7 @@
             ],
             "ans": "Overall, our methodology indicates a rapid increase in solar adoption; while noting our single-district limitation, the evidence suggests substantial long-term savings.",
             "category": "register",
-            "explanation": "Accurate prepositions, explicit scope limits, and hedged evidence crown Unit 19."
+            "explanation": "Accurate prepositions, explicit scope limits, and hedged evidence crown Unit 22."
           }
         ],
         "writingPrompt": "Write a polished 85–120 word Young Researchers analytical brief synthesizing a Karachi campus trend (solar adoption, shade, or energy savings), transparent methodology, clean cause-effect chains, and a hedged conclusion.",
@@ -1767,7 +1767,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u18",
-          "prompt": "Bridge from Unit 18: apply your transparent venture accountability mindset to present an objective Karachi analytical briefing acknowledging both rapid solar growth and clear sample limitations.",
+          "prompt": "Bridge from Unit 21: apply your transparent venture accountability mindset to present an objective Karachi analytical briefing acknowledging both rapid solar growth and clear sample limitations.",
           "answerHint": "Try \"There has been a rapid increase in solar use across Karachi schools; because of limited shade, unshaded streets heat up fast, though our methodology notes one sample limitation.\""
         },
         "connectedSpeech": [
@@ -1785,7 +1785,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 3-minute Unit 19 Karachi Analytical Briefing if you catch a preposition or double-conjunction slip:",
+          "situation": "During your 3-minute Unit 22 Karachi Analytical Briefing if you catch a preposition or double-conjunction slip:",
           "phrases": [
             "Sorry — there has been a rapid increase in solar use (using \"in\" rather than \"of\").",
             "Let me tighten that causal sentence: because of limited shade, neighbourhood streets heat up fast (dropping \"so\").",

@@ -1,6 +1,6 @@
 {
   "id": "u5",
-  "orderIndex": 12,
+  "orderIndex": 14,
   "stage": "intermediate",
   "title": "Real-World Problems & Formal Writing",
   "focusSkills": "Speaking, Reading & Formal Writing",
@@ -316,12 +316,12 @@
         ],
         "writingChecklist": [
           "State the problem with a specific fact (e.g., water loss amount).",
-          "Include at least one Unit 5 vocabulary word (sustainable, conservation, proposal) and use a polite modal (could, should, would).",
+          "Include at least one Unit 14 vocabulary word (sustainable, conservation, proposal) and use a polite modal (could, should, would).",
           "End with a clear benefit and a courteous closing."
         ],
         "spiralReview": {
           "fromUnitId": "u4",
-          "prompt": "Bridge from Unit 11: recall how heritage conservation teams protect historic monuments before proposing a practical water-conservation plan for your school campus.",
+          "prompt": "Bridge from Unit 13: recall how heritage conservation teams protect historic monuments before proposing a practical water-conservation plan for your school campus.",
           "answerHint": "Try \"Just as conservation teams preserve historic courtyards carefully, our student council could install low-cost tap aerators to save campus water.\""
         },
         "connectedSpeech": [
@@ -1038,7 +1038,7 @@
         ],
         "writingChecklist": [
           "Include a clear subject line and greeting.",
-          "State the problem, solution and specific benefit using at least two Unit 5 vocabulary words.",
+          "State the problem, solution and specific benefit using at least two Unit 14 vocabulary words.",
           "End with a polite request for a meeting and a proper closing."
         ],
         "connectedSpeech": [
@@ -1554,7 +1554,7 @@
       "id": "u5-l7",
       "unitId": "u5",
       "orderIndex": 7,
-      "title": "Unit 12 Formal Proposals & Problem-Solving Checkpoint",
+      "title": "Unit 14 Formal Proposals & Problem-Solving Checkpoint",
       "lessonType": "checkpoint",
       "totalMin": 18,
       "speakingMin": 11,
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u4",
-          "prompt": "Bridge from Unit 11: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your Peshawar school assembly.",
+          "prompt": "Bridge from Unit 13: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your Peshawar school assembly.",
           "answerHint": "Try \"Just as historic courtyards remain preserved through regular maintenance, our committee puts forward a feasible proposal to cut down on campus water waste.\""
         },
         "connectedSpeech": [
@@ -1784,7 +1784,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 2-minute Unit 12 Sustainability Council Pitch if you catch a closing-grammar slip:",
+          "situation": "During your 2-minute Unit 14 Sustainability Council Pitch if you catch a closing-grammar slip:",
           "phrases": [
             "Sorry — we look forward to hearing from the committee, using \"-ing\" after \"look forward to\".",
             "Let me phrase that politely: we would appreciate it if you could approve a four-week pilot.",

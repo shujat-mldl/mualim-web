@@ -6,7 +6,7 @@
 **Primary Repository:** `https://github.com/shujat-mldl/mualim-web`  
 **Status Date:** December 2026 *(Synced to `origin/main` commit `53a3edd`)*  
 
-> **Verification Scope:** Architecture, schema (`0001`–`0007`), all API route handlers (including `/api/placement/evaluate` and `/api/placement/skip`), teacher analytics (`src/lib/teacher/*`), placement evaluator (`src/lib/placement/evaluator.ts`), TypeScript types, distributed rate limiter, Groq client failover, 20-unit / 100-lesson curriculum, 12 Node unit test suites (`111/111`), and 7 Playwright Chromium E2E journeys are directly verified on live `main` at commit `53a3edd`.
+> **Verification Scope:** Architecture, schema (`0001`–`0007`), all API route handlers (including `/api/placement/evaluate` and `/api/placement/skip`), teacher analytics (`src/lib/teacher/*`), placement evaluator (`src/lib/placement/evaluator.ts`), TypeScript types, distributed rate limiter, Groq client failover, **24 open-access units (6 units per proficiency stage) / 168 rich Four-Strands lessons / 360 vocabulary items / 840 balanced grammar MCQs**, 23 Node unit test suites, and 8 Playwright Chromium E2E journeys are directly verified in this repository.
 
 ---
 
@@ -35,14 +35,14 @@ Verified directly from `package.json`, `tsconfig.json`, and `next.config.ts`:
 
 ```text
 mualim-web/
-├── curriculum/                         # 20-unit / 100-lesson structured JSON curriculum (Milestone 9B)
-│   ├── blueprint.ts                    # Master metadata & 20-unit blueprint + PARTNER_SCHOOL_SEED
+├── curriculum/                         # 24-unit (6/stage) / 168-lesson structured JSON curriculum (360 vocab, 840 MCQs)
+│   ├── blueprint.ts                    # Master metadata & 24-unit blueprint + PARTNER_SCHOOL_SEED
 │   ├── schema.ts                       # Strict Zod validation for rich LessonContent & Unit schemas
-│   ├── load-units.ts                   # Loader/validator for u1.json–u20.json
-│   └── units/u1.json ... u20.json      # 20 unit JSON files (5 lessons & 11–12 vocab each)
+│   ├── load-units.ts                   # Loader/validator for u1.json–u24.json
+│   └── units/u1.json ... u24.json      # 24 unit JSON files (7 Four-Strands lessons & 15 vocab each)
 ├── docs/                               # Architecture, runbook, handoff specs (4 docs)
 ├── e2e/
-│   └── school-lab-smoke.spec.ts        # 7-journey hermetic Playwright Chromium smoke suite
+│   └── school-lab-smoke.spec.ts        # 8-journey hermetic Playwright Chromium smoke suite
 ├── public/brand/                       # Official SpeakUp by Mualim lockup, mark & master logo
 ├── scripts/                            # CLI tooling (generate-curriculum, compile-seed, push-seed-supabase)
 ├── src/
@@ -58,8 +58,8 @@ mualim-web/
 │   │   │   ├── loading.tsx             # Streaming workspace skeleton
 │   │   │   ├── error.tsx               # Student workspace error boundary
 │   │   │   ├── dashboard/page.tsx      # PlacementInviteBanner, daily goal ring, hero lesson, chart, retries, competencies
-│   │   │   ├── learning-path/page.tsx  # 4-stage 20-unit learning path explorer (placedStage-aware)
-│   │   │   ├── units/[unitId]/page.tsx # Unit overview, objectives, vocab preview, 5-lesson list
+│   │   │   ├── learning-path/page.tsx  # 4-stage 24-unit learning path explorer (placedStage-aware)
+│   │   │   ├── units/[unitId]/page.tsx # Unit overview, objectives, vocab preview (15/unit), 7-lesson arc
 │   │   │   ├── lessons/[lessonId]/page.tsx # 5-step lesson workspace
 │   │   │   ├── speaking-studio/page.tsx    # Full-bleed AI voice conversation studio
 │   │   │   ├── feedback/[sessionId]/page.tsx # 6-dimension rubric + 4-step Coaching Retry cards
@@ -106,7 +106,7 @@ mualim-web/
 ├── supabase/
 │   ├── migrations/                     # 0001_initial_schema.sql .. 0007_spoken_placement_diagnostic.sql
 │   └── seed.sql                        # Compiled SQL seed for schools, units, lessons
-└── tests/                              # 12 Node test suites (111 tests, incl. teacher-analytics.test.ts & placement.test.ts)
+└── tests/                              # 23 Node unit/contract test suites (incl. milestone9a, teacher-analytics & placement)
 ```
 
 ---
@@ -306,7 +306,7 @@ classDiagram
     }
 
     School "1" --> "*" Profile
-    Unit "1" --> "5" Lesson
+    Unit "1" --> "7" Lesson
     Profile "1" --> "*" SpeakingSession
     SpeakingSession "1" --> "*" SpeakingTurn
     SpeakingSession "1" --> "1..2" CoachingCard
@@ -402,7 +402,7 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 - **Groq Resilience (`src/lib/groq/client.ts`):** Strictly server-only (`typeof window !== 'undefined'` guard). Uses `AbortController` timeouts (`12s` Whisper, `15s` LLM) with automatic 1-retry on HTTP 429/5xx or timeout, plus `withGroqLlmFailover` (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`). All logged errors redact `gsk_*` and `Bearer *` tokens.
 - **Distributed Rate Limiting (`src/lib/rate-limit.ts`):** Uses Upstash Redis REST `/pipeline` (`INCR` + `PTTL`, then `PEXPIRE` on first hit) with a 2-second abort timeout. If Upstash env vars are absent or unreachable, automatically fails over to a bounded in-memory sliding-window `Map` (pruned above 5,000 keys).
 - **Curriculum Pipeline v2 (`curriculum/` + `scripts/` + `src/lib/curriculum/`):**
-  - Canonical curriculum lives in `curriculum/units/u1.json`–`uN.json` (20 authored units / 100 rich lessons today; schema supports flexible `5–7` lessons per unit and up to `24` units via `curriculum/schema.ts`, `curriculum/blueprint.ts`, and `curriculum/load-units.ts`).
+  - Canonical curriculum lives in `curriculum/units/u1.json`–`u24.json` (**24 open-access units, 6 units per proficiency stage / 168 rich Four-Strands lessons / 360 vocabulary items / 840 balanced grammar MCQs** validated via `curriculum/schema.ts`, `curriculum/blueprint.ts`, and `curriculum/load-units.ts`).
   - `LessonContent` (`src/types/domain.ts`, `src/lib/curriculum/schemas.ts`, `curriculum/schema.ts`) supports the 6-category grammar taxonomy (`error_spot`, `connector`, `tense`, `structure`, `collocation`, `register`) and three backwards-compatible optional SLA extensions (`spiralReview`, `connectedSpeech`, `conversationalRepair`).
   - `scripts/compile-seed.ts` (`npm run curriculum:compile`, accepting `--strict-all` and `--strict-20`) deterministically generates both `supabase/seed.sql` and the canonical runtime fallback module `src/lib/curriculum/generated-units.ts` re-exported by `src/lib/curriculum/fallback-data.ts`, guaranteeing 100% parity between DB seeds and local/fallback builds. `npm run curriculum:validate` audits JSON schemas, forbidden terms, `supabase/seed.sql`, and `generated-units.ts` unit/lesson counts.
   - `src/lib/speaking/helpers.ts` (`buildInflectionVariants` + `matchSpokenVocabularyWord`) performs derivational morphology matching (`-tion`/`-ation`/`-ition`, `-able`/`-ible`/`-ability`, `-al`/`-ial`, `-ive`/`-ative`, `-ment`, `-ly`, `-y`/`-ies`/`-ied`/`-ize`/`-izing`) so clean English headword `rubricKeywords` match inflected and derived forms across spoken rehearsal and writing mastery checks.
@@ -425,7 +425,7 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 
 ## K. Testing & QA
 
-- **Verified Unit & Contract Test Suites (12 Suites, 111 Passing Tests via `npm test`):**
+- **Verified Unit & Contract Test Suites (23 Suites via `npm test`):**
   - `tests/domain.test.ts` (13) — Proficiency stage logic, speaking ratio math, unit/lesson progression rules, zero-start dashboard metrics, PKT weekly speaking.
   - `tests/speaking.test.ts` (12) — Audio upload validation, Whisper verified speech seconds calculation, Zod schema guards.
   - `tests/hardening.test.ts` (6) — Health check evaluation, rate limiter window/failover, Groq error redaction.
@@ -436,7 +436,7 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
   - `tests/contextual-onboarding.test.ts` — `computeHasZeroLearningProgress` zero-progress truth, placement-XP regression guard (`liveFluencyXp <= student.fluencyXp`), `sessionStorage`-only tour/quest/sub-guide lifecycle, 10-route `[data-tour]` registry, non-modal spotlight, and hygiene contracts across all onboarding components.
 - **Verified Playwright E2E Suite (`npm run test:e2e`, 8 Journeys Passing):**
   - `e2e/school-lab-smoke.spec.ts` — (1) Brand assets, lookup dedupe & Roll-ID signup; (2) Daylight navigation header & universal slide-over drawer; (3) 5-step lesson mastery & Topbar XP sync; (4) Speaking Studio & 6-dimension feedback; (5) Shared Lab Mode warning & sign-out wipe; (6) Teacher Analytics portal, filtering & CSV export; (7) Adaptive 3-minute spoken placement & Intermediate (`u4`) unlock; (8) Zero-progress contextual onboarding, non-blocking spotlight tour, sub-beat progressive disclosure & sign-out session-reset guarantee.
-- **Commands:** `npm run typecheck`, `npm test`, `npm run lint`, `npm run curriculum:validate`, `npm run build`, `npm run test:e2e`, `npm run db:seed -- --strict-20`.
+- **Commands:** `npm run typecheck`, `npm test`, `npm run lint`, `npm run curriculum:validate`, `node scripts/compile-seed.ts --check-only --strict-all`, `npm run build`, `npm run test:e2e`, `npm run db:seed -- --strict-all`.
 
 ---
 
@@ -460,7 +460,7 @@ UPSTASH_REDIS_REST_TOKEN="<upstash-rest-token>"
 ### Local & Production Setup Steps
 1. Install dependencies: `npm ci`
 2. Apply Supabase migrations in strict order (`0001_initial_schema.sql` through `0007_spoken_placement_diagnostic.sql`) via Supabase SQL Editor or CLI.
-3. Seed partner school & 20-unit/100-lesson curriculum: paste `supabase/seed.sql` or run `npm run db:seed -- --strict-20`.
+3. Seed partner school & 24-unit / 168-lesson curriculum (360 vocab, 840 MCQs): paste `supabase/seed.sql` or run `npm run db:seed -- --strict-all`.
 4. Verify locally: `npx tsc --noEmit && npm test && npm run lint && npm run build && npm run test:e2e`.
 5. Deploy to Vercel with the environment variables above configured for Production & Preview; verify `GET /api/health` returns HTTP `200` with `"status": "ok"`.
 

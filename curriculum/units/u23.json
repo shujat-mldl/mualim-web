@@ -1,0 +1,1835 @@
+{
+  "id": "u23",
+  "orderIndex": 17,
+  "stage": "intermediate",
+  "title": "Interpersonal Empathy, Apologies & Conflict Resolution",
+  "focusSkills": "Diplomatic Oracy & Conflict Repair",
+  "summary": "Deliver sincere accountable apologies, replace blaming language with calm \"I\" statements, set respectful boundaries, and mediate team friction constructively.",
+  "whyItMatters": "Real fluency shines brightest in tense moments — diplomatic English preserves trust, resolves miscommunication calmly, and prepares you for team leadership.",
+  "speakingTargetMin": 62,
+  "objectives": [
+    "Deliver a three-part accountable apology (acknowledge impact -> own responsibility -> offer concrete amends) without defensive excuses.",
+    "Reframe blaming accusations into calm \"I\" statements and respectful boundary-setting phrases.",
+    "Mediate a team disagreement and negotiate fair ground rules during a poised 2-minute diplomatic reflection."
+  ],
+  "vocab": [
+    {
+      "word": "miscommunication",
+      "ipa": "/ˌmɪs.kəˌmjuː.nɪˈkeɪ.ʃən/",
+      "urdu": "غلط فہمی / ابلاغ کی کمی",
+      "ex": "Our deadline clash began with a simple miscommunication about who would edit the slides."
+    },
+    {
+      "word": "accountable",
+      "ipa": "/əˈkaʊn.tə.bəl/",
+      "urdu": "ذمہ دار / جواب دہ",
+      "ex": "Staying accountable for a missed step earns far more respect than making excuses."
+    },
+    {
+      "word": "acknowledge",
+      "ipa": "/əkˈnɒl.ɪdʒ/",
+      "urdu": "تسلیم کرنا / اعتراف کرنا",
+      "ex": "First acknowledge how the delay affected your partner before proposing a fix."
+    },
+    {
+      "word": "defensive",
+      "ipa": "/dɪˈfen.sɪv/",
+      "urdu": "دفاعی رویہ اختیار کرنے والا",
+      "ex": "Becoming defensive shuts down listening when a teammate raises a valid concern."
+    },
+    {
+      "word": "de-escalate",
+      "ipa": "/ˌdiːˈes.kə.leɪt/",
+      "urdu": "کشیدگی کم کرنا",
+      "ex": "Lowering your voice and summarizing both sides helps de-escalate a tense argument."
+    },
+    {
+      "word": "intention",
+      "ipa": "/ɪnˈten.ʃən/",
+      "urdu": "نیت / ارادہ",
+      "ex": "Even when our intention is positive, we should check how our words actually landed."
+    },
+    {
+      "word": "boundary",
+      "ipa": "/ˈbaʊn.dər.i/",
+      "urdu": "حد / دائرہ کار",
+      "ex": "Setting a polite boundary protects your study focus without sounding unhelpful."
+    },
+    {
+      "word": "frustration",
+      "ipa": "/frʌsˈtreɪ.ʃən/",
+      "urdu": "جھنجھلاہٹ / مایوسی",
+      "ex": "Naming your frustration calmly is much more productive than snapping at classmates."
+    },
+    {
+      "word": "reconcile",
+      "ipa": "/ˈrek.ən.saɪl/",
+      "urdu": "صلح کرنا / ہم آہنگ کرنا",
+      "ex": "A brief honest conversation helped both debate partners reconcile before Friday’s round."
+    },
+    {
+      "word": "overlook",
+      "ipa": "/ˌəʊ.vəˈlʊk/",
+      "urdu": "نظر انداز ہو جانا / چوک جانا",
+      "ex": "I accidentally overlooked your revised spreadsheet when compiling our final notes."
+    },
+    {
+      "word": "clear the air",
+      "ipa": "/klɪər ði eər/",
+      "urdu": "غلط فہمی دور کرنا",
+      "ex": "Let us meet for five minutes after class to clear the air and move forward."
+    },
+    {
+      "word": "own up to",
+      "ipa": "/əʊn ʌp tuː/",
+      "urdu": "اپنی غلطی تسلیم کرنا",
+      "ex": "Strong teammates own up to their mistakes quickly instead of shifting blame."
+    },
+    {
+      "word": "put yourself in someone's shoes",
+      "ipa": "/pʊt jɔːˈself ɪn ˈsʌm.wʌnz ʃuːz/",
+      "urdu": "دوسرے کی جگہ خود کو رکھ کر سوچنا",
+      "ex": "Try to put yourself in someone's shoes before reacting to a hurried message."
+    },
+    {
+      "word": "make amends",
+      "ipa": "/meɪk əˈmendz/",
+      "urdu": "تلافی کرنا",
+      "ex": "Tariq offered to format the entire handout tonight to make amends for missing rehearsal."
+    },
+    {
+      "word": "meet halfway",
+      "ipa": "/miːt ˌhɑːfˈweɪ/",
+      "urdu": "درمیانی راستہ نکالنا",
+      "ex": "Both committees agreed to meet halfway so every club gets fair stage time."
+    }
+  ],
+  "requiresCheckpoint": false,
+  "lessons": [
+    {
+      "id": "u23-l1",
+      "unitId": "u23",
+      "orderIndex": 1,
+      "title": "Delivering a Sincere Apology Without Defensive Excuses",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice delivering a clear three-part accountable apology aloud without slipping into defensive excuses or conditional \"sorry if you felt\" deflections.",
+        "whyMatters": "A genuine, accountable apology repairs team trust in seconds, whereas defensive excuses deepen resentment and stall collaboration.",
+        "urduIntro": "اس سبق میں آپ دفاعی بہانوں کے بجائے خلوص اور ذمہ داری کے ساتھ تین حصوں پر مشتمل معذرت (اثر تسلیم کرنا، غلطی ماننا، اور عملی تلافی کرنا) بیان کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "School Magazine Room, Lahore",
+          "role": "Layout editor who overlooked a classmate’s revised article draft before sending the school magazine proof",
+          "goal": "Acknowledge the impact on your teammate, own up to overlooking the email without becoming defensive, and offer concrete amends tonight."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the defensive non-apology and wordy phrasing, then reveal the sincere accountable apology:",
+          "slipSentence": "I am saying sorry if you felt bad, actually I was very busy and your email was confusing.",
+          "correctedSentence": "I owe you a sincere apology — I overlooked your revised draft before sending the proof, and I will update the layout tonight to make amends.",
+          "why": "\"Sorry if you felt bad\" + \"actually I was busy\" shifts blame onto the listener; accountable English owns the action directly and states a concrete repair."
+        },
+        "conceptTitle": "Acknowledge Impact -> Own Responsibility -> Make Amends",
+        "conceptLead": "Replace defensive apologies with three calm, accountable beats that rebuild trust immediately:",
+        "urduConcept": "پختہ اور مخلص معذرت تین مراحل پر مشتمل ہوتی ہے: 1) دوسرے پر پڑنے والا اثر تسلیم کریں (acknowledge)، 2) بلا بہانہ اپنی غلطی مانیں (own up to)، 3) عملی تلافی (make amends) پیش کریں۔",
+        "keyRules": [
+          {
+            "title": "Own the Action Directly (Drop \"Sorry If...\")",
+            "rule": "Say \"I apologize for overlooking your edits\" or \"I owe you an apology for missing the deadline\" instead of conditional \"Sorry if you got upset\".",
+            "example": "I apologize for overlooking your revised Lahore science column before sending the proof."
+          },
+          {
+            "title": "Acknowledge the Real Impact Without Excuses",
+            "rule": "Avoid defensive \"but I was busy\" or \"actually you should have...\"; show that you understand the extra stress you caused.",
+            "example": "I acknowledge that seeing an older draft in print must have been genuinely frustrating after all your editing."
+          },
+          {
+            "title": "Offer Concrete Amends & Prevention",
+            "rule": "Pair every apology with one practical action (\"make amends\") and a small system to stay accountable next time.",
+            "example": "To make amends, I will update the proof before five o’clock and double-check our shared folder checklist every issue."
+          }
+        ],
+        "badExample": "\"Sorry if you felt bad, actually I was busy and didn’t see your mail anyway.\"",
+        "goodExample": "\"I apologize for overlooking your revised draft — I acknowledge how frustrating that was after your hard work, and I will update the layout tonight to make amends.\"",
+        "examples": [
+          {
+            "sentence": "I own up to overlooking your message yesterday, and I want to stay fully accountable for fixing the proof.",
+            "tip": "Direct ownership pairing \"own up to\" and \"accountable\"."
+          },
+          {
+            "sentence": "Instead of getting defensive, I acknowledge that my delay created unnecessary stress for our magazine team.",
+            "tip": "Models mature emotional poise with \"defensive\" and \"acknowledge\"."
+          },
+          {
+            "sentence": "To make amends cleanly, I will upload the corrected pages by seven o’clock and notify the printer right away.",
+            "tip": "Concrete repair action using \"make amends\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Sorry if you felt bad, actually I was busy with exams.",
+            "naturalEnglish": "I apologize for missing the proof deadline — I overlooked the reminder and will fix it tonight.",
+            "urduHint": "\"Sorry if you felt bad\" معذرت نہیں بلکہ الزام منتقل کرنا لگتا ہے؛ واضح اور ذمہ دارانہ انداز میں \"I apologize for...\" اور عملی تلافی بتائیں۔",
+            "explanation": "Conditional \"if you felt\" plus excuses sounds defensive; take clean ownership of the specific mistake."
+          },
+          {
+            "commonSlip": "I am saying sorry for my mistake to you.",
+            "naturalEnglish": "I owe you a sincere apology for overlooking your edits.",
+            "urduHint": "\"saying sorry ... to you\" کے بجائے قدرتی اور پختہ انگریزی میں \"I owe you an apology for...\" یا \"I apologize for...\" استعمال کریں۔",
+            "explanation": "Use \"I apologize for + -ing\" or \"I owe you an apology for + -ing\" rather than \"saying sorry to you\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zoya",
+            "line": "Farhan, do you have a minute here in the Lahore magazine room? I noticed my older science article draft went into the printer proof.",
+            "highlight": "older science article draft",
+            "urduGloss": "فرحان، کیا آپ کے پاس یہاں لاہور میگزین روم میں ایک منٹ ہے؟ میں نے دیکھا کہ پرنٹر پروف میں میرے سائنس مضمون کا پرانا مسودہ چلا گیا ہے۔"
+          },
+          {
+            "speaker": "Farhan",
+            "line": "Zoya, thank you for telling me right away. I owe you a sincere apology — I accidentally overlooked your revised file before exporting the proof.",
+            "highlight": "owe you a sincere apology",
+            "urduGloss": "زویا، فوراً بتانے کا شکریہ۔ میں آپ سے دلی معذرت خواہ ہوں — پروف ایکسپورٹ کرنے سے پہلے مجھ سے آپ کی ترمیم شدہ فائل نظر انداز ہو گئی۔"
+          },
+          {
+            "speaker": "Zoya",
+            "line": "I appreciate you not getting defensive about it — I spent two evenings polishing those interview quotes.",
+            "highlight": "not getting defensive",
+            "urduGloss": "میں قدر کرتی ہوں کہ آپ نے دفاعی رویہ نہیں اپنایا — میں نے ان انٹرویو اقتباسات کو سنوارنے میں دو شامیں لگائی تھیں۔"
+          },
+          {
+            "speaker": "Farhan",
+            "line": "I completely acknowledge how frustrating that must feel. Staying accountable matters to me, and I own up to skipping our final folder check.",
+            "highlight": "Staying accountable matters to me",
+            "urduGloss": "میں مکمل طور پر تسلیم کرتا ہوں کہ یہ کتنا مایوس کن لگا ہوگا۔ میرے نزدیک ذمہ داری نبھانا اہم ہے، اور میں فائنل فولڈر چیک چھوڑ دینے کی غلطی مانتا ہوں۔"
+          },
+          {
+            "speaker": "Zoya",
+            "line": "Can we still swap the pages before tomorrow’s print run?",
+            "highlight": "swap the pages before tomorrow’s print run",
+            "urduGloss": "کیا ہم کل کی پرنٹنگ سے پہلے صفحات ابھی تبدیل کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Farhan",
+            "line": "Yes — to make amends, I will place your revised article right now, send you the updated PDF by six, and alert the printer before closing.",
+            "highlight": "to make amends",
+            "urduGloss": "جی — تلافی کے طور پر میں ابھی آپ کا ترمیم شدہ مضمون شامل کروں گا، چھ بجے تک نیا پی ڈی ایف بھیج دوں گا، اور دکان بند ہونے سے پہلے پرنٹر کو اطلاع دے دوں گا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "accountable",
+            "stressGuide": "uh-KOWN-tuh-bul",
+            "ipa": "/əˈkaʊn.tə.bəl/",
+            "tip": "Stress KOWN strongly in the second syllable and keep the ending light."
+          },
+          {
+            "word": "acknowledge",
+            "stressGuide": "uk-NOL-ij",
+            "ipa": "/əkˈnɒl.ɪdʒ/",
+            "tip": "Keep \"k\" silent before \"n\" — stress NOL clearly in the middle."
+          },
+          {
+            "word": "defensive",
+            "stressGuide": "di-FEN-siv",
+            "ipa": "/dɪˈfen.sɪv/",
+            "tip": "Lift your voice onto FEN and close crisply on /v/ (not /w/)."
+          }
+        ],
+        "shadowLines": [
+          "I owe you a sincere apology — I overlooked your revised draft and acknowledge how frustrating that was.",
+          "Instead of making defensive excuses, I want to stay accountable and update the layout tonight to make amends."
+        ],
+        "speakPrompt": "You are in the Lahore school magazine room after accidentally omitting a teammate’s revised article from the printer proof. Deliver a 60-second accountable apology: acknowledge the impact, own up without excuses, and state your concrete amends.",
+        "speakStarter": "\"I owe you a sincere apology for ______. I acknowledge how ______ that was, and to make amends I will ______.\"",
+        "speakingFrame": [
+          "1. Direct apology & ownership: \"I owe you an apology — I overlooked ______ and own up to missing ______.\"",
+          "2. Empathy without excuses: \"I acknowledge how frustrating it felt after you spent time on ______.\"",
+          "3. Concrete amends & prevention: \"To make amends, I will ______ tonight and set up ______ so it does not happen again.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. I owe you a sincere apology ______ overlooking your revised draft before sending the proof.",
+            "opts": [
+              "to",
+              "for",
+              "about of"
+            ],
+            "ans": "for",
+            "category": "error_spot",
+            "explanation": "Always pair \"apologize / owe an apology\" with \"for + -ing\" (\"apologize for overlooking\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Strong teammates quickly ______ their mistakes instead of blaming a busy week.",
+            "opts": [
+              "defend up",
+              "blame on",
+              "own up to"
+            ],
+            "ans": "own up to",
+            "category": "collocation",
+            "explanation": "\"Own up to a mistake\" is the natural intermediate phrasal verb for honest accountability."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ______ Farhan acknowledged his oversight immediately, the magazine team fixed the proof in one hour.",
+            "opts": [
+              "Because",
+              "Although",
+              "Unless"
+            ],
+            "ans": "Because",
+            "category": "connector",
+            "explanation": "\"Because\" links Farhan's prompt accountability directly to the quick team fix."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Becoming ______ when a teammate raises a valid concern only delays solving the problem.",
+            "opts": [
+              "defend",
+              "defensive",
+              "defensively"
+            ],
+            "ans": "defensive",
+            "category": "structure",
+            "explanation": "The linking verb \"becoming\" takes the adjective \"defensive\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which apology repairs trust most sincerely in a school editorial team?",
+            "opts": [
+              "Sorry if you felt upset, actually everyone is busy.",
+              "I am saying sorry to you, though your file name was confusing.",
+              "I apologize for overlooking your revised draft — I acknowledge the extra work you put in, and I will update the proof tonight to make amends."
+            ],
+            "ans": "I apologize for overlooking your revised draft — I acknowledge the extra work you put in, and I will update the proof tonight to make amends.",
+            "category": "register",
+            "explanation": "Direct ownership + impact acknowledgement + concrete amends defines mature diplomatic register."
+          }
+        ],
+        "writingPrompt": "Write an 80–100 word sincere, accountable apology message to a magazine teammate in Lahore after accidentally sending an older draft to the printer, avoiding defensive excuses and naming concrete amends.",
+        "writingPlaceholder": "Example: Dear Zoya, I owe you a sincere apology for overlooking your revised science article...",
+        "writingSample": "Dear Zoya, I owe you a sincere apology for overlooking your revised science article when I exported our Lahore magazine proof yesterday. I acknowledge how frustrating it must have been to see an earlier version after you spent two evenings polishing every quote. Rather than making defensive excuses, I want to stay accountable and own up to skipping our final shared-folder check. To make amends, I have already placed your updated draft into the layout, sent the revised PDF for your review, and alerted the print shop before tomorrow’s run. Best, Farhan.",
+        "rubricKeywords": [
+          "overlook",
+          "acknowledge",
+          "defensive",
+          "accountable",
+          "own up to",
+          "make amends"
+        ],
+        "writingChecklist": [
+          "Avoid conditional \"sorry if you felt\" and defensive excuses.",
+          "Include all three beats: acknowledge impact, own up directly, and offer concrete amends.",
+          "Aim for 80–100 polished words."
+        ],
+        "spiralReview": {
+          "fromUnitId": "u16",
+          "prompt": "Bridge from Unit 16: carry the calm self-awareness you practiced when discussing setbacks in mock interviews into delivering an accountable apology without excuses.",
+          "answerHint": "Try \"I own up to overlooking the revised file — just as strong interviewees stay accountable for setbacks, I acknowledge the impact and will update the proof tonight to make amends.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "own up to it",
+            "linkingGuide": "oh-NUP too-wit",
+            "ipa": "/əʊn ʌp tuː ɪt/",
+            "tip": "Link \"own + up\" smoothly and glide gently from \"to\" into \"it\"."
+          },
+          {
+            "phrase": "owe you an apology",
+            "linkingGuide": "OH-yoo un uh-POL-uh-jee",
+            "ipa": "/əʊ juː ən əˈpɒl.ə.dʒi/",
+            "tip": "Keep \"an\" light and stress OH and POL for warm, sincere delivery."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you catch yourself starting to make a defensive excuse during an apology:",
+          "phrases": [
+            "Wait — let me stop making excuses and own up to my mistake cleanly.",
+            "What I really want to say is I acknowledge how much extra stress my delay caused you.",
+            "Let us focus on how I can make amends right now so the final proof is accurate."
+          ],
+          "urduTip": "اگر معذرت کرتے ہوئے اچانک کوئی بہانہ زبان پر آ جائے تو فوراً رک کر خلوص سے اپنی ذمہ داری قبول کر لینا بہترین اعتماد ہے۔"
+        }
+      }
+    },
+    {
+      "id": "u23-l2",
+      "unitId": "u23",
+      "orderIndex": 2,
+      "title": "Using Calm 'I' Statements Instead of Blaming Language",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Transform sharp blaming accusations (\"You never...\", \"You always...\") into calm, objective \"I\" statements that describe events, impact, and desired next steps.",
+        "whyMatters": "Blaming language puts classmates instantly on the defensive; calm \"I\" statements invite honest dialogue and keep technical and group projects moving forward.",
+        "urduIntro": "اس سبق میں آپ الزام تراشی (\"You always / You never\") کے بجائے پُرسکون \"I\" بیانات استعمال کر کے اپنا نقطہ نظر اور مسئلے کا حل بیان کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Robotics Workshop, Islamabad",
+          "role": "Team member addressing a partner who rewired the prototype sensor without checking in first",
+          "goal": "Describe what happened neutrally, express your frustration calmly using an \"I\" statement, separate intention from impact, and propose a quick check-in habit."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the blaming generalization and missing auxiliary verb, then reveal the calm \"I\" statement:",
+          "slipSentence": "You never listen anyone and always spoil our robot — why you did not inform me?",
+          "correctedSentence": "When the sensor wiring changed without a quick check-in, I felt frustrated because we lost test time — could we confirm changes together before rewiring next time?",
+          "why": "Replacing \"You never / always\" + \"why you did not\" with \"When [fact], I felt [impact], could we [next step]?\" removes accusation and keeps English question order clean."
+        },
+        "conceptTitle": "When [Neutral Fact] -> I Felt [Impact] -> Could We [Next Step]?",
+        "conceptLead": "Use the three-step \"I\" statement formula to voice frustration honestly without triggering a defensive argument:",
+        "urduConcept": "پُرسکون \"I\" بیان کے تین واضح اجزا ہیں: 1) غیر جانبدار واقعہ (When the wiring changed...)، 2) ذاتی احساس اور اثر (I felt frustrated because...)، 3) مثبت تجویز (Could we check in briefly next time?)۔",
+        "keyRules": [
+          {
+            "title": "Describe the Specific Event, Never Global \"Always / Never\"",
+            "rule": "Swap character attacks (\"You never communicate\") for neutral observations (\"When the wiring changed before testing...\").",
+            "example": "When the sensor pins were moved without a note, our test script failed unexpectedly."
+          },
+          {
+            "title": "Name Your Feeling & Separate Intention From Impact",
+            "rule": "Say \"I know your intention was to help, yet I felt frustrated because we had to re-run calibration.\"",
+            "example": "I know your intention was to speed up our Islamabad prototype, yet I felt anxious when we lost twenty minutes of lab time."
+          },
+          {
+            "title": "Close With a Forward-Looking \"Could We...\" Request",
+            "rule": "Invite collaboration on the next step instead of interrogating with \"Why you did not...?\"",
+            "example": "Could we post a two-line note in our lab notebook whenever either of us adjusts a circuit?"
+          }
+        ],
+        "badExample": "\"You always spoil our code and never inform anyone! Why you changed the sensor?\"",
+        "goodExample": "\"I know your intention was to improve accuracy, yet when the sensor wiring changed without a quick check-in, I felt frustrated because our test stalled. Could we note changes together next time?\"",
+        "examples": [
+          {
+            "sentence": "When key files move without a quick heads-up, I feel frustrated because it takes longer to troubleshoot.",
+            "tip": "Clean \"When [fact], I feel [impact]\" structure."
+          },
+          {
+            "sentence": "I trust your intention was helpful, and I want to make sure we do not overlook any wiring changes before demo day.",
+            "tip": "Separates positive \"intention\" from practical impact."
+          },
+          {
+            "sentence": "Rather than assigning blame, could we agree on a quick five-minute check-in before altering shared hardware?",
+            "tip": "Constructive, future-focused request."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "You never listen anyone and always spoil the work.",
+            "naturalEnglish": "When changes happen without a quick check-in, I feel frustrated because we lose test time.",
+            "urduHint": "\"listen anyone\" میں \"to\" کی کمی ہے اور \"You never / always\" لڑائی بڑھاتے ہیں؛ اس کے بجائے \"When..., I feel frustrated because...\" استعمال کریں۔",
+            "explanation": "Use \"listen to\" when needed, and replace blaming \"You never\" with a calm observation + \"I\" statement."
+          },
+          {
+            "commonSlip": "Why you did not inform me before changing the wire?",
+            "naturalEnglish": "Could we check in briefly before changing the circuit layout next time?",
+            "urduHint": "سوال میں امدادی فعل \"did\" فاعل سے پہلے آتا ہے (Why did you not...)، اور اختلافی موقع پر \"Could we...?\" زیادہ مؤثر رہتا ہے۔",
+            "explanation": "Direct \"why\" questions invert \"did\" before \"you\" — and constructive \"Could we...?\" prevents defensiveness."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Ahsan",
+            "line": "Salman, could we chat for two minutes before we pack up the Islamabad robotics workbench?",
+            "highlight": "chat for two minutes",
+            "urduGloss": "سلمان، کیا ہم اسلام آباد روبوٹکس ورک بینچ سمیٹنے سے پہلے دو منٹ بات کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Salman",
+            "line": "Sure, Ahsan — what is on your mind?",
+            "highlight": "what is on your mind",
+            "urduGloss": "ضرور احسن — کیا بات ہے؟"
+          },
+          {
+            "speaker": "Ahsan",
+            "line": "I know your intention was to improve our line-follower speed, yet when the sensor pins changed without a note, I felt frustrated because our test code stopped working.",
+            "highlight": "I felt frustrated because our test code stopped working",
+            "urduGloss": "میں جانتا ہوں کہ آپ کی نیت ہمارے لائن فالوور کی رفتار بہتر بنانا تھی، تاہم جب بغیر نوٹ کے سینسر پنز بدل گئیں تو مجھے جھنجھلاہٹ ہوئی کیونکہ ہمارا ٹیسٹ کوڈ رک گیا۔"
+          },
+          {
+            "speaker": "Salman",
+            "line": "Oh — putting myself in your shoes, I can see why that threw off your testing! I overlooked writing the change in our lab log.",
+            "highlight": "overlooked writing the change in our lab log",
+            "urduGloss": "اوہ — خود کو آپ کی جگہ رکھ کر دیکھوں تو سمجھ آتا ہے کہ آپ کا ٹیسٹ کیوں رکا! مجھ سے لیب لاگ میں تبدیلی لکھنا رہ گیا۔"
+          },
+          {
+            "speaker": "Ahsan",
+            "line": "Thank you for hearing me out calmly. Could we check in or jot a quick note on our whiteboard before rewiring next time?",
+            "highlight": "jot a quick note on our whiteboard",
+            "urduGloss": "میری بات سکون سے سننے کا شکریہ۔ کیا ہم اگلی بار وائرنگ بدلنے سے پہلے آپس میں بات کر لیں یا وائٹ بورڈ پر مختصر نوٹ لکھ دیں؟"
+          },
+          {
+            "speaker": "Salman",
+            "line": "Definitely — I will update the whiteboard right now so neither of us loses test time tomorrow.",
+            "highlight": "neither of us loses test time",
+            "urduGloss": "بالکل — میں ابھی وائٹ بورڈ اپ ڈیٹ کر دیتا ہوں تاکہ کل ہم میں سے کسی کا ٹیسٹ وقت ضائع نہ ہو۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "frustration",
+            "stressGuide": "frus-TRAY-shun",
+            "ipa": "/frʌsˈtreɪ.ʃən/",
+            "tip": "Stress TRAY strongly in the middle and keep the initial /fr/ cluster crisp."
+          },
+          {
+            "word": "intention",
+            "stressGuide": "in-TEN-shun",
+            "ipa": "/ɪnˈten.ʃən/",
+            "tip": "Lift your voice onto TEN and finish smoothly with -shun."
+          },
+          {
+            "word": "overlook",
+            "stressGuide": "oh-ver-LUK",
+            "ipa": "/ˌəʊ.vəˈlʊk/",
+            "tip": "Put main stress on LUK at the end with a crisp /v/ in the middle."
+          }
+        ],
+        "shadowLines": [
+          "I know your intention was helpful, yet when the wiring changed without a note, I felt frustrated because we lost test time.",
+          "Rather than blaming each other, could we check in briefly before altering our shared circuit next time?"
+        ],
+        "speakPrompt": "Speak calmly to your robotics partner in Islamabad after discovering the sensor pins were rewired without a note. Use an \"I\" statement acknowledging positive intention, naming your frustration neutrally, and proposing a simple check-in habit.",
+        "speakStarter": "\"I know your intention was ______, yet when ______ happened without a note, I felt ______ because ______. Could we ______ next time?\"",
+        "speakingFrame": [
+          "1. Acknowledge good intention: \"I know your intention was to help with ______, ...\"",
+          "2. Neutral fact + \"I\" impact: \"...yet when ______ changed without a check-in, I felt frustrated because ______.\"",
+          "3. Constructive next step: \"Could we jot a quick update on ______ before making changes next time?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. When our circuit changed without a note, I felt frustrated ______ we had to re-run calibration.",
+            "opts": [
+              "because",
+              "unless",
+              "although"
+            ],
+            "ans": "because",
+            "category": "connector",
+            "explanation": "\"Because\" explains the clear, objective impact behind your feeling."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Even when a teammate’s ______ is positive, an unannounced change can still create confusion.",
+            "opts": [
+              "intend",
+              "intention",
+              "intending"
+            ],
+            "ans": "intention",
+            "category": "structure",
+            "explanation": "After the possessive \"a teammate’s\", use the noun \"intention\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Yesterday Salman accidentally ______ logging the new sensor pin number in our robotics notebook.",
+            "opts": [
+              "overlooks",
+              "overlooking",
+              "overlooked"
+            ],
+            "ans": "overlooked",
+            "category": "tense",
+            "explanation": "\"Yesterday\" calls for simple past \"overlooked\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Replacing harsh accusations with calm \"I\" statements helps teammates ______ one another instead of arguing.",
+            "opts": [
+              "listen to",
+              "listen",
+              "listening at"
+            ],
+            "ans": "listen to",
+            "category": "error_spot",
+            "explanation": "Always include the preposition \"to\" before a listener: \"listen to one another\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which response reframes frustration most constructively in a robotics workshop?",
+            "opts": [
+              "You never listen anyone and always spoil our circuit!",
+              "I know your intention was to improve speed, yet when the wiring changed without a note, I felt frustrated — could we check in briefly next time?",
+              "Why you did not tell me before touching my wires?"
+            ],
+            "ans": "I know your intention was to improve speed, yet when the wiring changed without a note, I felt frustrated — could we check in briefly next time?",
+            "category": "register",
+            "explanation": "Separating intention from impact inside an \"I\" statement preserves teamwork."
+          }
+        ],
+        "writingPrompt": "Write an 80–100 word reflection from an Islamabad robotics workshop showing how replacing blaming language with a calm \"I\" statement resolved frustration over an unannounced wiring change.",
+        "writingPlaceholder": "Example: During our Islamabad robotics workshop this week, I noticed our sensor wiring had changed...",
+        "writingSample": "During our Islamabad robotics workshop this week, I discovered our sensor pins had been rewired right before testing. Instead of snapping with blaming language, I paused and used a calm \"I\" statement with my partner. I said that I knew his intention was to improve our prototype, yet I felt frustrated because we lost twenty minutes troubleshooting a change I had overlooked. Putting himself in my shoes, he listened without becoming defensive and agreed to note every circuit adjustment on our whiteboard so we stay fully aligned before competition day.",
+        "rubricKeywords": [
+          "intention",
+          "frustration",
+          "overlook",
+          "defensive",
+          "put yourself in someone's shoes",
+          "calm"
+        ],
+        "writingChecklist": [
+          "Contrast blaming language with a clear \"When..., I felt..., could we...\" statement.",
+          "Include \"intention\", \"frustrated/frustration\", and \"overlook\" or \"defensive\".",
+          "Stay within 80–100 clear words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "hear me out",
+            "linkingGuide": "HEER mee OWT",
+            "ipa": "/hɪər miː aʊt/",
+            "tip": "Stress HEER and OWT gently so the invitation sounds warm and calm."
+          },
+          {
+            "phrase": "without a note",
+            "linkingGuide": "with-OW-tuh NOHT",
+            "ipa": "/wɪðˈaʊt ə nəʊt/",
+            "tip": "Link the /t/ of \"without\" smoothly into \"uh\" for natural spoken flow."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "Mid-conversation when you realize your tone sounded sharper or more blaming than you meant:",
+          "phrases": [
+            "Sorry, that came out sounding blaming — let me reframe it using how the delay affected our test.",
+            "I know your intention was to help our robot run faster, not to slow me down.",
+            "What I am really hoping for is a quick whiteboard note whenever either of us moves a wire."
+          ],
+          "urduTip": "اگر بات کرتے وقت لہجہ سخت محسوس ہو تو فوراً رک کر نرم انداز میں اپنا اصل مقصد بیان کر دیں۔"
+        }
+      }
+    },
+    {
+      "id": "u23-l3",
+      "unitId": "u23",
+      "orderIndex": 3,
+      "title": "Role-Play: Clearing the Air After a Missed Team Deadline",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Act out a realistic Karachi library study-pod conversation to clear the air after a missed presentation deadline: listen empathetically, own up to any miscommunication, and reconcile with a shared recovery plan.",
+        "whyMatters": "Unspoken tension after a missed deadline breaks groups apart; clearing the air honestly restores trust and saves the project.",
+        "urduIntro": "اس رول پلے میں آپ کسی ٹیم ڈیڈ لائن کے چھوٹ جانے کے بعد غلط فہمی دور کرنا (clear the air)، دوسرے کی جگہ خود کو رکھ کر سوچنا، اور باہمی اتفاق سے کام بحال کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Library Study Pod, Karachi",
+          "role": "Two teammates meeting after a slide-deck deadline slipped because each thought the other was handling the final charts",
+          "goal": "Put yourself in your partner’s shoes, clear the air about the miscommunication, own up to your share, and reconcile with a clear recovery plan."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the dismissive brushing-off and blame-shifting slips, then reveal the empathetic conflict-repair phrasing:",
+          "slipSentence": "Forget it now, don’t make big issue — it was only miscommunication, not my fault!",
+          "correctedSentence": "I appreciate you sharing how stressed that missed deadline made you — let us clear the air, own up to our miscommunication, and divide tonight’s checklist fairly.",
+          "why": "Dismissing feelings (\"don't make big issue\") escalates tension; validating stress + owning your part helps both teammates reconcile quickly."
+        },
+        "conceptTitle": "Validate Feelings -> Own Your Share -> Reconcile & Split Next Steps",
+        "conceptLead": "Clear the air productively in three balanced steps so both partners walk out feeling respected and energized:",
+        "urduConcept": "غلط فہمی دور کرنے (clear the air) کے تین مؤثر قدم: 1) ساتھی کے احساس کی قدر کریں، 2) غلط فہمی میں اپنا حصہ قبول کریں (own up to)، 3) مل کر صلح (reconcile) اور عملی شیڈول طے کریں۔",
+        "keyRules": [
+          {
+            "title": "Never Brush Off a Teammate’s Stress",
+            "rule": "Avoid \"don't make a big issue\" or \"forget it\"; instead say \"Putting myself in your shoes, I understand why you felt stressed.\"",
+            "example": "Putting myself in your shoes, I can see why waiting all evening for the slides felt exhausting."
+          },
+          {
+            "title": "Own Your Piece of the Miscommunication",
+            "rule": "Even when both sides misunderstood, naming your own gap first (\"I own up to not confirming...\") immediately lowers tension.",
+            "example": "Even though my intention was not to hold us up, I own up to never confirming who owned the final two charts."
+          },
+          {
+            "title": "Reconcile With Clear Ownership & Make Amends",
+            "rule": "Turn goodwill into concrete recovery tasks so both partners leave the pod confident and reconciled.",
+            "example": "To make amends and get us back on track, I will finish both charts by eight while you review the speaking notes."
+          }
+        ],
+        "badExample": "\"Forget it, don’t make big issue! It was miscommunication, not my fault at all.\"",
+        "goodExample": "\"Thank you for meeting to clear the air — putting myself in your shoes, I see why last night was stressful. I own up to not confirming the chart handover, and I will format them tonight to make amends.\"",
+        "examples": [
+          {
+            "sentence": "Thanks for sitting down in the study pod to clear the air after yesterday’s miscommunication.",
+            "tip": "Warm opener combining \"clear the air\" and \"miscommunication\"."
+          },
+          {
+            "sentence": "When I put myself in your shoes, I realize how stressful it felt waiting for slides before morning assembly.",
+            "tip": "Natural empathetic idiom \"put yourself in someone's shoes\"."
+          },
+          {
+            "sentence": "Now that we have reconciled, let us divide tonight’s recovery checklist so we finish ahead of schedule.",
+            "tip": "Moves smoothly from \"reconcile\" to concrete teamwork."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Forget it now, don’t make big issue out of small thing.",
+            "naturalEnglish": "I appreciate you sharing how stressed that made you — let us clear the air and solve tonight’s checklist together.",
+            "urduHint": "\"don’t make big issue\" ساتھی کے احساسات کی نفی کرتا ہے؛ اس کے بجائے ہمدردی دکھا کر \"clear the air\" اور عملی حل کی طرف بڑھیں۔",
+            "explanation": "Validating feelings first calms the room far faster than telling someone to forget an issue."
+          },
+          {
+            "commonSlip": "It was only miscommunication, not my fault.",
+            "naturalEnglish": "Even though my intention was not to delay us, I own up to not confirming the deadline.",
+            "urduHint": "\"not my fault\" دفاعی رویہ پیدا کرتا ہے؛ اپنی نیت کے ساتھ اپنی کوتاہی ماننا (own up to) اعتماد بحال کرتا ہے۔",
+            "explanation": "Conceding your own share of a miscommunication encourages your partner to meet you halfway."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Maham",
+            "line": "Thanks for meeting in the Karachi library pod, Saad — I really wanted us to clear the air before tomorrow’s science showcase.",
+            "highlight": "clear the air",
+            "urduGloss": "کراچی لائبریری پوڈ میں ملنے کا شکریہ سعد — میں واقعی چاہتی تھی کہ کل کی سائنس نمائش سے پہلے ہم غلط فہمی دور کر لیں۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "I am glad we are talking, Maham. Honestly, when our final charts missed the eight o’clock deadline last night, I felt overwhelmed.",
+            "highlight": "missed the eight o’clock deadline",
+            "urduGloss": "مجھے خوشی ہے کہ ہم بات کر رہے ہیں ماہم۔ سچ کہوں تو جب کل رات ہمارے حتمی چارٹ آٹھ بجے کی ڈیڈ لائن سے رہ گئے تو میں پریشان ہو گیا۔"
+          },
+          {
+            "speaker": "Maham",
+            "line": "Putting myself in your shoes, I completely understand why you felt stressed. Even though my intention was not to leave you waiting, I own up to not confirming who was building those two graphs.",
+            "highlight": "Putting myself in your shoes",
+            "urduGloss": "خود کو آپ کی جگہ رکھ کر دیکھوں تو میں پوری طرح سمجھتی ہوں کہ آپ کیوں دباؤ میں تھے۔ اگرچہ میرا ارادہ آپ کو انتظار کروانے کا نہیں تھا، مگر میں اس بات کی کوتاہی مانتی ہوں کہ میں نے تصدیق نہیں کی۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "I appreciate your honesty — and to stay accountable myself, I could have sent a quick check-in message around six instead of assuming.",
+            "highlight": "stay accountable myself",
+            "urduGloss": "میں آپ کی دیانت داری کی قدر کرتا ہوں — اور خود بھی ذمہ داری لیتے ہوئے میں کہوں گا کہ مجھے اندازہ لگانے کے بجائے چھ بجے مختصر پیغام بھیج دینا چاہیے تھا۔"
+          },
+          {
+            "speaker": "Maham",
+            "line": "It really was a miscommunication on both sides, and I am glad we can reconcile calmly. To make amends, I will design both graphs this afternoon.",
+            "highlight": "reconcile calmly",
+            "urduGloss": "یہ واقعی دونوں طرف سے غلط فہمی تھی، اور مجھے خوشی ہے کہ ہم سکون سے معاملہ سلجھا رہے ہیں۔ تلافی کے طور پر میں آج دوپہر دونوں گراف تیار کر لوں گی۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Thank you! I will polish our speaking cues at the same time, and let us meet halfway at seven to run one full rehearsal together.",
+            "highlight": "meet halfway at seven",
+            "urduGloss": "شکریہ! میں اسی دوران ہمارے بولنے کے نکات سنوار لوں گا، اور آئیں سات بجے مل کر ایک مکمل ریہرسل کر لیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "miscommunication",
+            "stressGuide": "mis-kuh-myoo-ni-KAY-shun",
+            "ipa": "/ˌmɪs.kəˌmjuː.nɪˈkeɪ.ʃən/",
+            "tip": "Place primary stress firmly on KAY while keeping the earlier syllables steady."
+          },
+          {
+            "word": "reconcile",
+            "stressGuide": "REK-un-syl",
+            "ipa": "/ˈrek.ən.saɪl/",
+            "tip": "Stress REK clearly at the start and finish cleanly on \"syl\"."
+          },
+          {
+            "word": "amends",
+            "stressGuide": "uh-MENDZ",
+            "ipa": "/əˈmendz/",
+            "tip": "Keep the first syllable light and stress MENDZ clearly at the end."
+          }
+        ],
+        "shadowLines": [
+          "Putting myself in your shoes, I understand why last night felt stressful — I own up to our miscommunication.",
+          "Now that we have cleared the air and reconciled, let me finish both graphs tonight to make amends."
+        ],
+        "speakPrompt": "Role-play clearing the air in a Karachi library study pod after a missed team deadline. Validate your partner’s stress, own up to your part in the miscommunication, and offer concrete amends to reconcile.",
+        "speakStarter": "\"Thanks for meeting to clear the air — putting myself in your shoes, I see why ______. I own up to ______, and to make amends I will ______.\"",
+        "speakingFrame": [
+          "1. Empathy opener: \"Thanks for meeting to clear the air — putting myself in your shoes, I see why ______ felt stressful.\"",
+          "2. Honest ownership: \"Even though my intention was ______, I own up to our miscommunication about ______.\"",
+          "3. Reconcile & repair: \"To make amends and reconcile cleanly, I will finish ______ by ______ while we check in at ______.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Let us meet for five minutes after class to ______ and get our project back on track.",
+            "opts": [
+              "throw the air",
+              "wash the air",
+              "clear the air"
+            ],
+            "ans": "clear the air",
+            "category": "collocation",
+            "explanation": "\"Clear the air\" means talking openly to remove tension or misunderstanding."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. ______ my intention was not to hold up our slides, I own up to never confirming the handover.",
+            "opts": [
+              "Even though",
+              "Because",
+              "Therefore"
+            ],
+            "ans": "Even though",
+            "category": "connector",
+            "explanation": "\"Even though\" balances positive intention against accountable responsibility cleanly."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Putting yourself in someone’s ______ helps you understand why a missed deadline feels so stressful.",
+            "opts": [
+              "foot",
+              "shoes",
+              "boots"
+            ],
+            "ans": "shoes",
+            "category": "error_spot",
+            "explanation": "The fixed empathetic English idiom is \"put yourself in someone's shoes\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. After both teammates listened calmly in the Karachi library pod, they ______ and split the remaining slides.",
+            "opts": [
+              "reconciling",
+              "reconciles",
+              "reconciled"
+            ],
+            "ans": "reconciled",
+            "category": "tense",
+            "explanation": "Past narrative sequence (\"listened ... and split\") requires simple past \"reconciled\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which response best helps two teammates clear the air after a missed deadline?",
+            "opts": [
+              "Putting myself in your shoes, I see why waiting felt stressful; I own up to our miscommunication and will finish the charts tonight to make amends.",
+              "Forget it now, don't make big issue over two slides!",
+              "It was only miscommunication, not my fault at all."
+            ],
+            "ans": "Putting myself in your shoes, I see why waiting felt stressful; I own up to our miscommunication and will finish the charts tonight to make amends.",
+            "category": "register",
+            "explanation": "Empathy + honest ownership + concrete amends rebuilds team momentum."
+          }
+        ],
+        "writingPrompt": "Write an 80–100 word journal reflection describing how you and a classmate cleared the air in a Karachi library pod after a missed deadline and reconciled with a fair recovery plan.",
+        "writingPlaceholder": "Example: Earlier today my partner and I met in our Karachi library study pod to clear the air...",
+        "writingSample": "Earlier today my partner and I met in our Karachi library study pod to clear the air after a missed slide deadline. Instead of brushing off the tension, I put myself in his shoes and acknowledged how stressful waiting all evening had felt. Although our delay began as a simple miscommunication rather than bad intention, I owned up to never confirming who would finish the charts. Because neither of us got defensive, we reconciled within minutes, agreed to make amends by splitting tonight’s work, and scheduled a seven o’clock check-in together.",
+        "rubricKeywords": [
+          "clear the air",
+          "miscommunication",
+          "intention",
+          "own up to",
+          "reconcile",
+          "make amends"
+        ],
+        "writingChecklist": [
+          "Show empathy (\"put myself in his shoes\") and clear accountability.",
+          "Include \"clear the air\", \"miscommunication\", \"reconcile\", and \"make amends\".",
+          "Keep the reflection well-paced at 80–100 words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "clear the air",
+            "linkingGuide": "KLEER thee-YAIR",
+            "ipa": "/klɪər ði eər/",
+            "tip": "Pronounce \"the\" as \"thee\" before the vowel in \"air\" and link smoothly."
+          },
+          {
+            "phrase": "make amends",
+            "linkingGuide": "may-kuh-MENDZ",
+            "ipa": "/meɪk əˈmendz/",
+            "tip": "Join the /k/ of \"make\" gently to \"uh\" before stressing MENDZ."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a tense catch-up when you want to pause and make sure both sides feel heard:",
+          "phrases": [
+            "Before we jump to solutions, I want to make sure I heard your side completely — did I miss anything?",
+            "To be clear, I am not trying to shift blame; I fully own up to my part of the miscommunication.",
+            "Let us take a fresh breath and agree on one simple plan that feels fair to both of us."
+          ],
+          "urduTip": "معاملہ سلجھاتے وقت حل پر آنے سے پہلے تسلی کر لیں کہ دوسرے ساتھی کو اپنی بات مکمل کہنے کا موقع مل گیا ہے۔"
+        }
+      }
+    },
+    {
+      "id": "u23-l4",
+      "unitId": "u23",
+      "orderIndex": 4,
+      "title": "Setting Polite Boundaries & Declining Extra Tasks Gracefully",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice saying no respectfully when your schedule is full by pairing appreciation, an honest boundary, and a realistic alternative — both aloud and in a short written message.",
+        "whyMatters": "Overcommitting leads to burnout and broken promises; setting polite boundaries lets you stay reliable, respectful, and focused on your existing commitments.",
+        "urduIntro": "اس سبق میں آپ مصروفیت کے وقت شائستگی سے اضافی کام سے معذرت کرنا، واضح حد (boundary) طے کرنا اور قابلِ عمل متبادل پیش کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Student Council Desk, Peshawar",
+          "role": "Busy student council volunteer asked to design three extra event posters two days before a major debate round",
+          "goal": "Thank the organizer warmly, decline the extra task honestly without sounding blunt or guilty, and offer one smaller way you can help."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the blunt refusal and continuous-tense \"am having\" error, then reveal the diplomatic boundary:",
+          "slipSentence": "No, I cannot do posters — I am having too much workload right now, ask someone else!",
+          "correctedSentence": "Thank you for thinking of me, though my schedule is at full capacity before Friday’s debate — I cannot design the posters this week, yet I could gladly proofread the text tomorrow.",
+          "why": "Softening a refusal with Appreciate -> Honest Boundary -> Constructive Alternative protects friendships while keeping your commitments realistic."
+        },
+        "conceptTitle": "Appreciate -> Clear Boundary -> Helpful Alternative",
+        "conceptLead": "Decline extra requests gracefully without over-apologizing or snapping by using three poised sentences:",
+        "urduConcept": "شائستگی سے انکار (boundary) کے تین متوازن جملے: 1) اعتماد کی قدر کریں (Thank you for asking...)، 2) اپنی مصروفیت صاف بتائیں (My schedule is at full capacity...)، 3) کوئی مختصر متبادل مدد پیش کریں۔",
+        "keyRules": [
+          {
+            "title": "Open With Genuine Appreciation",
+            "rule": "Acknowledge the trust behind the request (\"Thank you for thinking of me...\", \"I appreciate you asking...\") before declining.",
+            "example": "Thank you for thinking of me for the Peshawar culture-day posters!"
+          },
+          {
+            "title": "State Your Boundary Clearly & Honestly (Not \"Am Having Workload\")",
+            "rule": "Say \"My schedule is at full capacity this week\" or \"I need to protect my study focus so I do not overlook my debate duties.\"",
+            "example": "To stay accountable for Friday’s debate showcase, I need to set a clear boundary and decline extra design work this week."
+          },
+          {
+            "title": "Offer One Realistic Alternative (If Possible)",
+            "rule": "Suggest a smaller helpful contribution or a later date so you remain a supportive teammate.",
+            "example": "While I cannot build all three posters, I can gladly review the final slogans for twenty minutes tomorrow afternoon."
+          }
+        ],
+        "badExample": "\"No, I am having too much workload! Don’t give me extra work, tell someone else!\"",
+        "goodExample": "\"Thank you for thinking of me! My schedule is at full capacity before Friday’s debate, so I have to decline designing the posters; however, I can gladly proofread the final text tomorrow.\"",
+        "examples": [
+          {
+            "sentence": "Setting an honest boundary early is far kinder than agreeing and missing a deadline later.",
+            "tip": "Clear rationale using \"boundary\"."
+          },
+          {
+            "sentence": "I appreciate the invitation, though my schedule is already at full capacity until Thursday afternoon.",
+            "tip": "Polite, natural phrasing replacing \"I am having too much workload\"."
+          },
+          {
+            "sentence": "Although I need to decline leading the booth setup, I can meet halfway by sharing our layout template tonight.",
+            "tip": "Graceful decline paired with a helpful alternative."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "No, I cannot do, ask someone else!",
+            "naturalEnglish": "Thank you for asking, though I cannot take on poster design this week; I can help review the script tomorrow.",
+            "urduHint": "براہِ راست سخت انکار کے بجائے پہلے شکریہ ادا کریں، پھر واضح معذرت کریں اور ممکن ہو تو چھوٹا متبادل تعاون پیش کریں۔",
+            "explanation": "Polite refusals cushion the \"no\" with appreciation and a clear, calm reason."
+          },
+          {
+            "commonSlip": "I am having too much workload right now.",
+            "naturalEnglish": "My schedule is already at full capacity this week.",
+            "urduHint": "حالت بیان کرنے کے لیے \"am having\" کے بجائے \"I have a heavy schedule\" یا \"My schedule is at full capacity\" استعمال کریں۔",
+            "explanation": "Use simple present \"I have\" or \"My schedule is at full capacity\" rather than continuous \"am having\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Bilal",
+            "line": "Sana, our Peshawar student council needs three extra welcome posters by Thursday — could you design them for us?",
+            "highlight": "three extra welcome posters by Thursday",
+            "urduGloss": "ثنا، ہماری پشاور اسٹوڈنٹ کونسل کو جمعرات تک تین اضافی استقبالیہ پوسٹرز درکار ہیں — کیا آپ ہمارے لیے وہ ڈیزائن کر سکتی ہیں؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Thank you so much for thinking of me, Bilal! I really value our council showcase, though I need to set an honest boundary this week.",
+            "highlight": "set an honest boundary",
+            "urduGloss": "مجھے یاد رکھنے کا بہت شکریہ بلال! میں واقعی ہماری کونسل نمائش کی قدر کرتی ہوں، تاہم اس ہفتے مجھے ایک واضح حد طے کرنی ہوگی۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Of course — is your schedule packed with Friday’s inter-school debate prep?",
+            "highlight": "schedule packed with Friday’s inter-school debate prep",
+            "urduGloss": "بالکل — کیا جمعے کے بین الاسکول مباحثے کی تیاری کی وجہ سے آپ کا شیڈول مصروف ہے؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Yes, my schedule is at full capacity until Friday afternoon, and I do not want to overcommit and overlook my debate team’s work.",
+            "highlight": "my schedule is at full capacity",
+            "urduGloss": "جی، جمعے کی دوپہر تک میرا شیڈول پوری طرح بھرا ہوا ہے، اور میں اضافی ذمہ داری لے کر اپنی ڈیبیٹ ٹیم کے کام میں کوتاہی نہیں کرنا چاہتی۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "I respect how accountable you are — telling me early helps us plan much better.",
+            "highlight": "telling me early helps us plan",
+            "urduGloss": "میں آپ کی ذمہ داری کی قدر کرتا ہوں — پہلے سے بتانے سے ہمیں بہتر منصوبہ بندی میں مدد ملتی ہے۔"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Even though I have to decline designing the full posters, I can gladly share my Canva template and proofread the headings tomorrow for fifteen minutes.",
+            "highlight": "decline designing the full posters",
+            "urduGloss": "اگرچہ مجھے مکمل پوسٹر ڈیزائن کرنے سے معذرت کرنی پڑ رہی ہے، مگر میں خوشی سے اپنا ٹیمپلیٹ شیئر کر سکتی ہوں اور کل پندرہ منٹ میں سرخیاں چیک کر دوں گی۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "boundary",
+            "stressGuide": "BOWN-duh-ree",
+            "ipa": "/ˈbaʊn.dər.i/",
+            "tip": "Stress BOWN firmly at the front and glide cleanly through duh-ree."
+          },
+          {
+            "word": "capacity",
+            "stressGuide": "kuh-PAS-i-tee",
+            "ipa": "/kəˈpæs.ə.ti/",
+            "tip": "Lift your voice clearly onto PAS in the second syllable."
+          },
+          {
+            "word": "decline",
+            "stressGuide": "di-KLYN",
+            "ipa": "/dɪˈklaɪn/",
+            "tip": "Keep \"di\" light and stress KLYN smoothly on the second syllable."
+          }
+        ],
+        "shadowLines": [
+          "Thank you for thinking of me, though my schedule is at full capacity before Friday’s debate showcase.",
+          "While I need to decline designing all three posters, I can gladly share my template and proofread the text tomorrow."
+        ],
+        "speakPrompt": "A student council lead in Peshawar asks you to design three extra posters during a busy exam/debate week. Politely set a boundary in 45–60 seconds: appreciate the request, decline honestly, and offer one small alternative.",
+        "speakStarter": "\"Thank you for thinking of me! Because my schedule is ______, I need to decline ______ this week; however, I can gladly ______.\"",
+        "speakingFrame": [
+          "1. Warm appreciation: \"Thank you for thinking of me for ______ — I really appreciate the trust.\"",
+          "2. Honest boundary: \"My schedule is at full capacity until ______, so I need to decline ______ to stay accountable.\"",
+          "3. Constructive alternative: \"What I can gladly do instead is ______ for fifteen minutes tomorrow.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Setting a clear ______ early protects your study focus and prevents broken promises.",
+            "opts": [
+              "excuse",
+              "boundary",
+              "argument"
+            ],
+            "ans": "boundary",
+            "category": "collocation",
+            "explanation": "\"Set a clear boundary\" is the precise interpersonal communication collocation."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Right now my weekly schedule ______ at full capacity before Friday’s debate competition.",
+            "opts": [
+              "is having",
+              "being",
+              "is"
+            ],
+            "ans": "is",
+            "category": "error_spot",
+            "explanation": "State schedule limits cleanly with \"is at full capacity\", never \"is having\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ______ I need to decline designing the full posters, I can gladly review the headings tomorrow.",
+            "opts": [
+              "Although",
+              "Because",
+              "Therefore"
+            ],
+            "ans": "Although",
+            "category": "connector",
+            "explanation": "\"Although\" pairs a polite refusal smoothly with a supportive alternative."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Polite teammates appreciate when you decline extra work early rather than ______ a deadline later.",
+            "opts": [
+              "miss",
+              "missing",
+              "missed"
+            ],
+            "ans": "missing",
+            "category": "structure",
+            "explanation": "Parallel \"-ing\" or \"rather than + -ing\" pairs smoothly with the contrast."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which message declines an extra student-council task most gracefully?",
+            "opts": [
+              "No, I cannot do it — ask someone else!",
+              "I am having too much workload right now, leave me alone.",
+              "Thank you for thinking of me! My schedule is at full capacity before Friday, so I need to decline the posters, yet I can gladly share my template tonight."
+            ],
+            "ans": "Thank you for thinking of me! My schedule is at full capacity before Friday, so I need to decline the posters, yet I can gladly share my template tonight.",
+            "category": "register",
+            "explanation": "Appreciation + honest boundary + helpful alternative preserves goodwill and reliability."
+          }
+        ],
+        "writingPrompt": "Write an 80–100 word polite boundary message to your Peshawar student council lead declining an extra poster design task this week while remaining supportive and offering a smaller alternative.",
+        "writingPlaceholder": "Example: Hi Bilal, thank you so much for thinking of me for our Peshawar council welcome posters...",
+        "writingSample": "Hi Bilal, thank you so much for thinking of me for our Peshawar council welcome posters. I really care about making Thursday’s event look inviting, yet I need to set an honest boundary this week. My schedule is already at full capacity preparing for Friday’s inter-school debate, and I want to stay accountable without overlooking existing team commitments. Although I must decline designing all three posters from scratch, I can meet halfway by sharing my layout template tonight and proofreading the final slogans for fifteen minutes tomorrow. Warm regards, Sana.",
+        "rubricKeywords": [
+          "boundary",
+          "capacity",
+          "accountable",
+          "overlook",
+          "decline",
+          "meet halfway"
+        ],
+        "writingChecklist": [
+          "Follow Appreciate -> Honest Boundary -> Realistic Alternative clearly.",
+          "Avoid \"am having too much workload\" and blunt refusals.",
+          "Write 80–100 poised words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "at full capacity",
+            "linkingGuide": "ut FUL kuh-PAS-i-tee",
+            "ipa": "/æt fʊl kəˈpæs.ə.ti/",
+            "tip": "Keep \"at\" light and give clear, calm emphasis to FUL and PAS."
+          },
+          {
+            "phrase": "thank you for thinking",
+            "linkingGuide": "THANK-yoo fer THING-king",
+            "ipa": "/ˈθæŋk juː fɔː ˈθɪŋ.kɪŋ/",
+            "tip": "Keep \"for\" light (\"fer\") and pronounce both /θ/ sounds softly and clearly."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When a friend pushes back after you politely decline an extra task:",
+          "phrases": [
+            "I hear how tight Thursday’s timeline is, and I truly wish I had the capacity to take it all on.",
+            "Being honest about my boundary now ensures I do not let either team down later.",
+            "Let me send over the template right away — that should cut the design work in half for whoever steps in."
+          ],
+          "urduTip": "اگر کوئی دوست اصرار کرے تو نرمی اور ثابت قدمی سے اپنی حد پر قائم رہتے ہوئے متبادل مدد کا یقین دلائیں۔"
+        }
+      }
+    },
+    {
+      "id": "u23-l5",
+      "unitId": "u23",
+      "orderIndex": 5,
+      "title": "Mediating Calmly Between Two Frustrated Teammates",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice neutral peer-mediation language: de-escalate rising voices, paraphrase both perspectives fairly without taking sides, and guide teammates to meet halfway.",
+        "whyMatters": "Stepping in calmly as a neutral mediator turns noisy club arguments into focused problem-solving — a hallmark of respected student leadership.",
+        "urduIntro": "اس سبق میں آپ دو ناراض ہم جماعتوں کے درمیان غیر جانبدار ثالثی (mediation) کرنا، کشیدگی کم کرنا (de-escalate)، دونوں کا نقطہ نظر دہرانا اور درمیانی راستہ (meet halfway) نکالنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Debate Prep Room, Faisalabad",
+          "role": "Club captain mediating between one teammate who wants more statistics slides and another who wants stronger personal stories",
+          "goal": "De-escalate the argument warmly, paraphrase each speaker’s perspective accurately, name their shared goal, and invite them to meet halfway."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the bossy command and vague \"right and wrong\" brush-off, then reveal the neutral mediation phrasing:",
+          "slipSentence": "Stop fighting both of you right now! You both are right and wrong, just finish it!",
+          "correctedSentence": "Let us pause for a moment to de-escalate — I hear that both of you want our Faisalabad speech to shine, one through strong data and one through human stories; how can we meet halfway?",
+          "why": "Ordering peers to \"stop fighting\" raises defensiveness; neutral paraphrasing + naming a shared goal cools emotions and unlocks creative compromise."
+        },
+        "conceptTitle": "Pause & De-Escalate -> Paraphrase Both Sides -> Name Shared Goal",
+        "conceptLead": "Guide any tense team discussion smoothly using three neutral mediation moves:",
+        "urduConcept": "غیر جانبدار ثالثی کے تین اصول: 1) نرمی سے وقفہ لے کر کشیدگی کم کریں (de-escalate)، 2) دونوں کا نقطہ نظر انصاف سے دہرائیں، 3) مشترکہ مقصد بتا کر درمیانی راستہ (meet halfway) پوچھیں۔",
+        "keyRules": [
+          {
+            "title": "De-Escalate With a Calm Pause (Never Bark Orders)",
+            "rule": "Lower your volume slightly and invite turn-taking: \"Let us pause for a second so each person can share without interruption.\"",
+            "example": "Let us take a quick breath to de-escalate and hear both perspectives fairly."
+          },
+          {
+            "title": "Paraphrase Both Perspectives Neutrally",
+            "rule": "Show fairness by summarizing each side accurately (\"Tariq values crisp evidence, while Hina wants the audience emotionally engaged.\").",
+            "example": "So Tariq wants verified statistics to anchor credibility, whereas Hina wants a local story to open memorably."
+          },
+          {
+            "title": "Bridge With Shared Goals & \"Meet Halfway\"",
+            "rule": "Highlight what both teammates already agree on, then ask an open question inviting compromise.",
+            "example": "Both of you care deeply about winning this debate — where can we meet halfway so our talk blends both strengths?"
+          }
+        ],
+        "badExample": "\"Stop fighting both of you! Nobody is listening, just agree now!\"",
+        "goodExample": "\"Let us pause to de-escalate and hear both sides cleanly. I hear that both of you want a winning speech — one anchored in data and one anchored in human stories. How can we meet halfway?\"",
+        "examples": [
+          {
+            "sentence": "Lowering our voices and summarizing each viewpoint helps de-escalate frustration in seconds.",
+            "tip": "Clear mediation principle using \"de-escalate\" and \"frustration\"."
+          },
+          {
+            "sentence": "From Tariq’s perspective, verified statistics strengthen our rebuttal, whereas Hina feels a real community story hooks the judges.",
+            "tip": "Balanced neutral paraphrasing using \"whereas\"."
+          },
+          {
+            "sentence": "Since both of you share the same goal, could we meet halfway by opening with a thirty-second story and backing it with two crisp charts?",
+            "tip": "Concrete bridge using \"meet halfway\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Stop fighting both of you right now!",
+            "naturalEnglish": "Let us pause for a moment so each of you can share your perspective without interruption.",
+            "urduHint": "\"Stop fighting\" کہنے سے کشیدگی مزید بڑھتی ہے؛ ثالث کی حیثیت سے نرم اور منصفانہ دعوت دیں کہ دونوں باری باری اپنا نقطہ نظر بیان کریں۔",
+            "explanation": "Calm mediators invite structured turn-taking rather than scolding peers."
+          },
+          {
+            "commonSlip": "You both are right and wrong, settle fast.",
+            "naturalEnglish": "I hear that both of you care deeply about our speech succeeding — where can we meet halfway?",
+            "urduHint": "\"right and wrong\" مبہم ہے؛ دونوں کے مشترکہ مقصد کی نشاندہی کریں اور \"meet halfway\" کے ذریعے حل نکالیں۔",
+            "explanation": "Naming the shared underlying goal validates both speakers and prompts constructive compromise."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mediator Nadia",
+            "line": "Hold on, friends — let us pause for ten seconds to de-escalate so we can think clearly here in the Faisalabad prep room.",
+            "highlight": "pause for ten seconds to de-escalate",
+            "urduGloss": "ذرا رکیں دوستو — آئیں کشیدگی کم کرنے کے لیے دس سیکنڈ توقف کریں تاکہ یہاں فیصل آباد پریپ روم میں سکون سے سوچ سکیں۔"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "I am just frustrated because without solid statistics, judges may think our speech lacks proof!",
+            "highlight": "without solid statistics",
+            "urduGloss": "مجھے بس اس بات پر جھنجھلاہٹ ہے کہ مضبوط اعدادوشمار کے بغیر جج سمجھ سکتے ہیں کہ ہماری تقریر میں ثبوت کم ہیں!"
+          },
+          {
+            "speaker": "Hina",
+            "line": "And from my perspective, reading ten numbers in a row puts the audience to sleep if we cut our student story!",
+            "highlight": "from my perspective",
+            "urduGloss": "اور میرے نقطہ نظر سے، اگر ہم اپنے طالب علم کی کہانی نکال دیں تو لگاتار دس اعداد پڑھنے سے سامعین اُکتا جائیں گے!"
+          },
+          {
+            "speaker": "Mediator Nadia",
+            "line": "Thank you both for sharing honestly. Let me paraphrase to make sure I heard fairly: Tariq wants rock-solid evidence for credibility, whereas Hina wants a human story that keeps judges engaged.",
+            "highlight": "make sure I heard fairly",
+            "urduGloss": "دیانت داری سے بات رکھنے کا شکریہ۔ مجھے دونوں باتیں دہرانے دیں تاکہ تسلی ہو کہ میں نے منصفانہ سنا: طارق اعتبار کے لیے پختہ ثبوت چاہتے ہیں، جبکہ حنا انسانی کہانی چاہتی ہیں جو ججوں کی توجہ برقرار رکھے۔"
+          },
+          {
+            "speaker": "Tariq",
+            "line": "Yes, that captures my concern accurately — I definitely want the audience engaged too.",
+            "highlight": "captures my concern accurately",
+            "urduGloss": "جی، اس سے میری فکر درست بیان ہوئی — میں بھی یقیناً سامعین کی دلچسپی چاہتا ہوں۔"
+          },
+          {
+            "speaker": "Mediator Nadia",
+            "line": "Notice you both share the exact same goal! Could we meet halfway by opening with Hina’s thirty-second story and immediately backing it up with Tariq’s two strongest survey charts?",
+            "highlight": "share the exact same goal",
+            "urduGloss": "دیکھیں آپ دونوں کا مقصد بالکل ایک ہے! کیا ہم درمیانی راستہ نکال کر حنا کی تیس سیکنڈ کی کہانی سے آغاز کریں اور فوراً بعد طارق کے دو مضبوط سروے چارٹ پیش کریں؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "de-escalate",
+            "stressGuide": "dee-ES-kuh-layt",
+            "ipa": "/ˌdiːˈes.kə.leɪt/",
+            "tip": "Give a clear secondary lift on \"dee\" and main stress on ES."
+          },
+          {
+            "word": "mediate",
+            "stressGuide": "MEE-dee-ayt",
+            "ipa": "/ˈmiː.di.eɪt/",
+            "tip": "Stress MEE strongly at the start and glide smoothly through dee-ayt."
+          },
+          {
+            "word": "perspective",
+            "stressGuide": "per-SPEK-tiv",
+            "ipa": "/pəˈspek.tɪv/",
+            "tip": "Lift your voice onto SPEK and finish crisply on /v/."
+          }
+        ],
+        "shadowLines": [
+          "Let us pause for a moment to de-escalate so each of you can share your perspective without interruption.",
+          "Both of you share the same goal — how can we meet halfway by blending human stories with verified evidence?"
+        ],
+        "speakPrompt": "Act as a neutral peer mediator in a Faisalabad debate prep room where one teammate pushes for pure statistics and another pushes for personal stories. De-escalate calmly, paraphrase both perspectives fairly, and suggest how to meet halfway.",
+        "speakStarter": "\"Let us pause to de-escalate so we can hear both sides fairly. I hear that ______ wants ______, whereas ______ wants ______. Since both of you share ______, could we meet halfway by ______?\"",
+        "speakingFrame": [
+          "1. Calm pause: \"Let us pause for a moment to de-escalate and hear each perspective without interruption.\"",
+          "2. Fair paraphrase: \"So ______ values ______, whereas ______ wants ______.\"",
+          "3. Shared goal & bridge: \"Both of you want ______ — could we meet halfway by combining ______ and ______?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Lowering your voice and paraphrasing both views fairly helps ______ a heated debate-room clash.",
+            "opts": [
+              "de-escalate",
+              "multiply",
+              "defensive"
+            ],
+            "ans": "de-escalate",
+            "category": "collocation",
+            "explanation": "\"De-escalate\" means reducing tension and bringing a heated conversation back to calm."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Tariq wants verified statistics to prove credibility, ______ Hina wants a local story to hook listeners.",
+            "opts": [
+              "because",
+              "whereas",
+              "therefore"
+            ],
+            "ans": "whereas",
+            "category": "connector",
+            "explanation": "\"Whereas\" contrasts two valid perspectives neutrally without favoring either side."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Both teammates realized they shared the same goal and agreed to ______ on the speech outline.",
+            "opts": [
+              "meet sideway",
+              "meet middle",
+              "meet halfway"
+            ],
+            "ans": "meet halfway",
+            "category": "error_spot",
+            "explanation": "The natural English idiom for mutual compromise is \"meet halfway\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Last Friday our club captain ______ calmly between two frustrated speakers until they agreed on a balanced draft.",
+            "opts": [
+              "mediated",
+              "mediates",
+              "mediating"
+            ],
+            "ans": "mediated",
+            "category": "tense",
+            "explanation": "\"Last Friday\" calls for simple past \"mediated\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which intervention best models neutral, empathetic peer mediation?",
+            "opts": [
+              "Stop fighting both of you and just pick one!",
+              "Let us pause to de-escalate — I hear you both want a persuasive talk, one via data and one via story; how can we meet halfway?",
+              "You both are right and wrong, finish quickly!"
+            ],
+            "ans": "Let us pause to de-escalate — I hear you both want a persuasive talk, one via data and one via story; how can we meet halfway?",
+            "category": "register",
+            "explanation": "Calm pause + fair paraphrase + shared goal + open bridge defines diplomatic mediation."
+          }
+        ],
+        "writingPrompt": "Write an 80–100 word account of mediating a disagreement in a Faisalabad debate prep room, showing how you de-escalated frustration, paraphrased both perspectives fairly, and helped teammates meet halfway.",
+        "writingPlaceholder": "Example: During our Faisalabad debate rehearsal, two teammates grew frustrated over whether to emphasize data or stories...",
+        "writingSample": "During our Faisalabad debate rehearsal, two teammates grew frustrated while arguing over statistics versus personal stories. Stepping in to mediate, I invited a brief pause to de-escalate rising voices and asked each person to share their perspective without interruption. Next, I paraphrased both sides neutrally so everyone felt heard, noting that both cared deeply about persuading the judges. Once they put themselves in each other’s shoes, they reconciled quickly and agreed to meet halfway by opening with a short local story backed immediately by two verified survey charts.",
+        "rubricKeywords": [
+          "frustration",
+          "mediate",
+          "de-escalate",
+          "perspective",
+          "reconcile",
+          "meet halfway"
+        ],
+        "writingChecklist": [
+          "Show neutral paraphrasing without taking sides.",
+          "Include \"de-escalate\", \"perspective\", \"reconcile\", and \"meet halfway\".",
+          "Keep the account focused at 80–100 words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "hear both sides",
+            "linkingGuide": "HEER BOHTH SYDZ",
+            "ipa": "/hɪər bəʊθ saɪdz/",
+            "tip": "Keep your pace unhurried with even, reassuring stress on all three words."
+          },
+          {
+            "phrase": "share the same goal",
+            "linkingGuide": "SHAIR thuh SAYM GOHL",
+            "ipa": "/ʃeər ðə seɪm ɡəʊl/",
+            "tip": "Soften \"the\" and stress SHAIR, SAYM, and GOHL warmly to unite listeners."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "While mediating when one teammate feels you summarized their point slightly inaccurately:",
+          "phrases": [
+            "Thank you for correcting me — let me rephrase your perspective so it captures exactly what matters to you.",
+            "I want to stay completely neutral here; tell me if I missed any piece of your concern.",
+            "Now that both perspectives are clear on the table, what feels like a fair way to meet halfway?"
+          ],
+          "urduTip": "ثالثی کے دوران اگر کوئی ساتھی اپنے نکتے کی تصحیح کرے تو خندہ پیشانی سے قبول کریں تاکہ غیر جانبداری برقرار رہے۔"
+        }
+      }
+    },
+    {
+      "id": "u23-l6",
+      "unitId": "u23",
+      "orderIndex": 6,
+      "title": "Role-Play: Repairing Trust & Setting Fair Team Ground Rules",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 10,
+      "content": {
+        "whatToDo": "Complete a lively fluency sprint role-play in Quetta turning a resolved team clash into three clear, written group ground rules that prevent future miscommunication and keep everyone accountable.",
+        "whyMatters": "Apologies heal today’s tension, while clear team agreements prevent the exact same conflict from repeating next week.",
+        "urduIntro": "اس روانی رول پلے میں آپ صلح کے بعد اعتماد بحال کرنے اور آئندہ غلط فہمیوں سے بچنے کے لیے منصفانہ ٹیم اصول (ground rules) اور تحریری ذمہ داریاں طے کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Science Courtyard, Quetta",
+          "role": "Four-student science-fair group finalizing fair check-in norms and shared commitments after resolving an earlier deadline clash",
+          "goal": "Propose three concrete team ground rules (24-hour check-in, honest boundary notice, neutral feedback), invite every voice, and confirm shared agreement."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the vague \"manage somehow\" and \"do mistake\" slips, then reveal the concrete ground-rules proposal:",
+          "slipSentence": "Next time nobody should do mistake — we will manage somehow later without rules.",
+          "correctedSentence": "To prevent future miscommunication, let us agree on a twenty-four-hour check-in rule and write down each commitment clearly so we all stay accountable.",
+          "why": "Vague promises (\"manage somehow\") fail under stress; concrete check-in agreements + \"make a mistake\" / \"stay accountable\" build lasting trust."
+        },
+        "conceptTitle": "Learn From Friction -> Set 3 Clear Norms -> Confirm Mutual Agreement",
+        "conceptLead": "Lock in long-term team trust in three crisp, practical beats:",
+        "urduConcept": "پائیدار اعتماد کے لیے تین عملی اصول طے کریں: 1) پرانی غلط فہمی سے سبق، 2) واضح چیک اِن اور باؤنڈری کے اصول، 3) سب کی باہمی رضامندی (agreement) اور تحریری ذمہ داری۔",
+        "keyRules": [
+          {
+            "title": "Turn Past Friction Into Clear Positive Norms",
+            "rule": "Focus on what the team WILL do (\"Flag delays 24 hours early\") instead of blaming warnings (\"Nobody should mess up\").",
+            "example": "Let us agree to flag any schedule crunch twenty-four hours early so teammates can meet halfway."
+          },
+          {
+            "title": "Write Down Specific Commitments & Check-In Times",
+            "rule": "Never leave roles vague (\"we will manage somehow\"); name one owner and one review time per task.",
+            "example": "Writing every commitment on our shared checklist ensures no single slide gets overlooked."
+          },
+          {
+            "title": "Confirm Genuine Agreement From Every Member",
+            "rule": "Ask \"Does this agreement feel fair to everyone?\" so quieter teammates can voice boundaries right away.",
+            "example": "Before we wrap up in the courtyard, does every ground rule feel realistic and fair to everyone?"
+          }
+        ],
+        "badExample": "\"Next time nobody do mistake, okay? We will manage somehow before Friday.\"",
+        "goodExample": "\"To keep our trust strong, let us write down three fair ground rules: a twenty-four-hour check-in, honest boundary updates, and calm feedback — does this agreement work for everyone?\"",
+        "examples": [
+          {
+            "sentence": "Turning yesterday’s miscommunication into a clear check-in agreement protects our whole team.",
+            "tip": "Positive forward framing using \"miscommunication\" and \"agreement\"."
+          },
+          {
+            "sentence": "Every commitment on our sheet has one clear owner and a realistic boundary for study evenings.",
+            "tip": "Pairs \"commitment\" and \"boundary\" practically."
+          },
+          {
+            "sentence": "If anyone feels overwhelmed, speaking up early lets the rest of us meet halfway before frustration builds.",
+            "tip": "Weaves \"meet halfway\" and \"frustration\" smoothly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Next time nobody should do mistake in our group.",
+            "naturalEnglish": "Let us agree on a twenty-four-hour check-in rule so no update gets overlooked.",
+            "urduHint": "انگریزی میں \"do mistake\" نہیں بلکہ \"make a mistake\" ہوتا ہے، اور خوف دلانے کے بجائے مثبت ٹیم اصول (check-in rule) طے کرنا بہتر ہے۔",
+            "explanation": "Use \"make a mistake\" (never \"do mistake\") and state norms positively."
+          },
+          {
+            "commonSlip": "We will manage somehow before the science fair.",
+            "naturalEnglish": "Let us write down each commitment clearly so we all stay accountable.",
+            "urduHint": "\"manage somehow\" غیر واضح وعدہ ہے؛ پختہ ٹیم ورک میں ہر رکن کی واضح ذمہ داری (commitment) اور وقت لکھا جاتا ہے۔",
+            "explanation": "Replace vague \"manage somehow\" with concrete written commitments and review times."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Amina",
+            "line": "Now that we have cleared the air here in our Quetta science courtyard, let us turn that lesson into three simple ground rules.",
+            "highlight": "three simple ground rules",
+            "urduGloss": "اب جب ہم نے یہاں کوئٹہ سائنس صحن میں غلط فہمی دور کر لی ہے، تو آئیں اس سبق کو تین سادہ ٹیم اصولوں میں بدلیں۔"
+          },
+          {
+            "speaker": "Kashif",
+            "line": "Great idea! Rule one: whenever anyone sees a tight deadline coming, we flag it twenty-four hours early instead of staying silent.",
+            "highlight": "flag it twenty-four hours early",
+            "urduGloss": "شاندار خیال ہے! پہلا اصول: جب بھی کسی کو لگے کہ ڈیڈ لائن تنگ ہو رہی ہے تو خاموش رہنے کے بجائے چوبیس گھنٹے پہلے اطلاع دے۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Love that — rule two could be respecting honest boundaries so nobody takes on more than their capacity and gets burned out.",
+            "highlight": "respecting honest boundaries",
+            "urduGloss": "بہت خوب — دوسرا اصول دیانت دارانہ حدود (boundaries) کا احترام ہو سکتا ہے تاکہ کوئی اپنی گنجائش سے زیادہ بوجھ لے کر تھکن کا شکار نہ ہو۔"
+          },
+          {
+            "speaker": "Kashif",
+            "line": "And for rule three: if friction ever returns, we use calm \"I\" statements rather than blaming language so we de-escalate right away.",
+            "highlight": "de-escalate right away",
+            "urduGloss": "اور تیسرے اصول کے لیے: اگر کبھی اختلاف پیدا ہو تو ہم الزام تراشی کے بجائے پُرسکون \"I\" بیانات استعمال کریں تاکہ کشیدگی فوراً کم ہو۔"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Let us write down each commitment and check-in time on our shared chart so nothing gets overlooked. Does this agreement feel fair to everyone?",
+            "highlight": "Does this agreement feel fair",
+            "urduGloss": "آئیں اپنے مشترکہ چارٹ پر ہر ذمہ داری اور چیک اِن کا وقت لکھ دیں تاکہ کوئی چیز رہ نہ جائے۔ کیا یہ معاہدہ سب کو منصفانہ لگتا ہے؟"
+          },
+          {
+            "speaker": "Kashif",
+            "line": "Completely fair — we have met halfway, repaired our trust, and now we are ready to stay accountable all week!",
+            "highlight": "repaired our trust",
+            "urduGloss": "بالکل منصفانہ — ہم درمیانی راستے پر متفق ہو گئے، ہمارا اعتماد بحال ہو گیا، اور اب ہم پورا ہفتہ ذمہ داری نبھانے کے لیے تیار ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "commitment",
+            "stressGuide": "kuh-MIT-munt",
+            "ipa": "/kəˈmɪt.mənt/",
+            "tip": "Stress MIT strongly in the middle and keep the first and last syllables light."
+          },
+          {
+            "word": "agreement",
+            "stressGuide": "uh-GREE-munt",
+            "ipa": "/əˈɡriː.mənt/",
+            "tip": "Lift clearly onto GREE with a crisp /ɡr/ blend."
+          },
+          {
+            "word": "halfway",
+            "stressGuide": "haf-WAY",
+            "ipa": "/ˌhɑːfˈweɪ/",
+            "tip": "The \"l\" in \"halfway\" is silent — stress WAY cleanly at the end."
+          }
+        ],
+        "shadowLines": [
+          "Let us write down each commitment and check-in time so no update gets overlooked before Friday.",
+          "Before we wrap up, does this agreement feel fair and realistic to everyone on our team?"
+        ],
+        "speakPrompt": "Fluency sprint in Quetta: lead a 60-second ground-rules huddle after your science group resolved an earlier clash. Propose three concrete norms (early alerts, honest boundaries, calm \"I\" statements) and confirm mutual agreement.",
+        "speakStarter": "\"Now that we have cleared the air, let us set three fair ground rules: first, ______; second, ______; and third, ______. Does this agreement feel ______?\"",
+        "speakingFrame": [
+          "1. Bridge from repair: \"Now that we have reconciled, let us write down three ground rules to protect our trust.\"",
+          "2. Concrete norms: \"First, flag delays twenty-four hours early; second, respect honest boundaries; third, use calm 'I' statements.\"",
+          "3. Confirm shared agreement: \"With every commitment written clearly, does this agreement feel fair to everyone?\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Clear check-in norms help teams avoid ______ avoidable mistakes before showcase week.",
+            "opts": [
+              "doing",
+              "do",
+              "making"
+            ],
+            "ans": "making",
+            "category": "error_spot",
+            "explanation": "Always pair \"avoid + -ing\" with the natural collocation \"making mistakes\" (never \"doing mistakes\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Writing down every task ______ ensures that no team member’s work gets overlooked.",
+            "opts": [
+              "commitment",
+              "committed",
+              "committing"
+            ],
+            "ans": "commitment",
+            "category": "structure",
+            "explanation": "The noun phrase \"every task commitment\" functions cleanly as the subject."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Before closing our Quetta huddle, we asked whether the new ground rules felt like a fair ______.",
+            "opts": [
+              "defensive",
+              "agreement",
+              "frustration"
+            ],
+            "ans": "agreement",
+            "category": "collocation",
+            "explanation": "\"A fair agreement\" accurately describes mutually accepted team ground rules."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Last term our science group ______ three clear check-in norms and finished two days ahead of schedule.",
+            "opts": [
+              "adopts",
+              "adopting",
+              "adopted"
+            ],
+            "ans": "adopted",
+            "category": "tense",
+            "explanation": "\"Last term\" calls for simple past \"adopted\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which closing best locks in lasting team accountability after resolving a disagreement?",
+            "opts": [
+              "Let us write down each commitment and twenty-four-hour check-in clearly — does this agreement feel fair to everyone?",
+              "Nobody do mistake again, we will manage somehow!",
+              "Forget rules, just try harder next time."
+            ],
+            "ans": "Let us write down each commitment and twenty-four-hour check-in clearly — does this agreement feel fair to everyone?",
+            "category": "register",
+            "explanation": "Concrete written commitments + inclusive consent check sustain trust."
+          }
+        ],
+        "writingPrompt": "Write an 80–100 word team ground-rules charter drafted in Quetta after resolving a deadline clash, setting three clear commitments on early alerts, honest boundaries, and calm feedback.",
+        "writingPlaceholder": "Example: Following our courtyard huddle in Quetta, our science team drafted three clear ground rules...",
+        "writingSample": "Following our courtyard huddle in Quetta, our science team turned an earlier miscommunication into a clear written agreement. First, every member commits to flagging schedule crunches twenty-four hours early so teammates can meet halfway without panic. Second, we honor polite boundaries whenever someone’s week reaches full capacity so no task is quietly overlooked. Third, if frustration ever surfaces, we pause to de-escalate and use calm \"I\" statements instead of defensive blame. Writing every commitment beside one clear owner repaired our trust and keeps our whole group accountable through showcase day.",
+        "rubricKeywords": [
+          "miscommunication",
+          "agreement",
+          "commitment",
+          "boundary",
+          "de-escalate",
+          "accountable"
+        ],
+        "writingChecklist": [
+          "Set three specific, positively framed ground rules.",
+          "Include \"agreement\", \"commitment\", \"boundary\", and \"accountable\".",
+          "Aim for 80–100 crisp words."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "write down each",
+            "linkingGuide": "ryt DOWN eech",
+            "ipa": "/raɪt daʊn iːtʃ/",
+            "tip": "Soften the /t/ in \"write\" before \"down\" and keep rhythm steady."
+          },
+          {
+            "phrase": "fair to everyone",
+            "linkingGuide": "FAIR tuh EV-ree-wun",
+            "ipa": "/feər tə ˈev.ri.wʌn/",
+            "tip": "Keep \"to\" short (\"tuh\") and give warm emphasis to FAIR and EV."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a ground-rules chat when a quieter teammate looks hesitant about a proposed norm:",
+          "phrases": [
+            "Before we finalize this agreement, I want to make sure every voice is heard — how does that check-in time fit your week?",
+            "If twenty-four hours feels tight on exam days, we can gladly meet halfway on a realistic boundary.",
+            "Remember, these commitments exist to support everyone, never to pressure anyone."
+          ],
+          "urduTip": "ٹیم کے اصول حتمی کرنے سے پہلے خاموش ساتھیوں کی رائے ضرور پوچھیں تاکہ ہر کوئی معاہدے میں شامل محسوس کرے۔"
+        }
+      }
+    },
+    {
+      "id": "u23-l7",
+      "unitId": "u23",
+      "orderIndex": 7,
+      "title": "Unit 17 Empathy, Apologies & Conflict-Resolution Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 18,
+      "speakingMin": 11,
+      "content": {
+        "whatToDo": "Deliver a poised 2-minute diplomatic leadership reflection uniting accountable apologies, calm \"I\" statements, respectful boundaries, neutral peer mediation, and fair team ground rules.",
+        "whyMatters": "Communicating with empathy and accountability during difficult moments marks genuine Intermediate maturity across school clubs, universities, and workplaces.",
+        "urduIntro": "یہ یونٹ 17 کا چیک پوائنٹ ہے۔ اس میں آپ ذمہ دارانہ معذرت، پُرسکون \"I\" بیانات، شائستہ حدود (boundaries)، غیر جانبدار ثالثی اور ٹیم اصولوں کی تمام مہارتوں کو دو منٹ کے باوقار خطاب میں یکجا کریں گے۔",
+        "scenario": {
+          "setting": "Inter-Campus Peer Mediation Circle, Lahore",
+          "role": "Student peer mediator delivering a 2-minute showcase reflection on resolving team friction with empathy and accountability",
+          "goal": "Demonstrate sincere apology phrasing, calm \"I\" statements, graceful boundary-setting, and neutral de-escalation using Unit 17 vocabulary accurately."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two subtle non-empathic slips in this checkpoint draft, then reveal the diplomatic Intermediate version:",
+          "slipSentence": "I apologize that you misunderstood me — do not take it personally, please.",
+          "correctedSentence": "I acknowledge that my message was unclear — putting myself in your shoes, I can see why that felt frustrating, and I want to make amends cleanly.",
+          "why": "\"Apologize that you misunderstood\" shifts blame, and \"don't take it personally\" dismisses feelings; accountable empathy owns the gap and validates impact."
+        },
+        "conceptTitle": "Unit 17 Checkpoint: Accountability, Empathy & Diplomatic Repair",
+        "conceptLead": "Before delivering your 2-minute Peer Mediation Circle reflection, anchor three timeless diplomatic habits alongside your Unit 17 vocabulary:",
+        "urduConcept": "چیک پوائنٹ خطاب سے پہلے تین پختہ اصول ذہن میں رکھیں: 1) بلا بہانہ اپنی کوتاہی تسلیم کریں (accountable / own up to)، 2) دوسرے کی جگہ خود کو رکھ کر سنیں، 3) پُرسکون ثالثی اور تحریری معاہدے سے اعتماد مضبوط کریں۔",
+        "keyRules": [
+          {
+            "title": "Own Impact Cleanly Without Defensive \"If\" Clauses",
+            "rule": "Use \"I owe you an apology for...\", \"I acknowledge...\", \"I own up to...\", and \"make amends\" without shifting blame.",
+            "example": "I acknowledge my message caused a miscommunication, and I want to stay accountable by making amends tonight."
+          },
+          {
+            "title": "Pair Empathy With Honest Boundaries",
+            "rule": "Use calm \"I\" statements, separate positive intention from real impact, and decline overload gracefully when at full capacity.",
+            "example": "Putting myself in your shoes, I see why the delay felt frustrating; at the same time, honest boundaries keep our commitments realistic."
+          },
+          {
+            "title": "De-Escalate, Mediate & Lock In Fair Ground Rules",
+            "rule": "Paraphrase opposing views neutrally, highlight shared goals, help teammates meet halfway, and confirm written agreements.",
+            "example": "By pausing to de-escalate and summarizing both perspectives, we reconciled quickly and agreed on fair ground rules."
+          }
+        ],
+        "badExample": "\"Sorry that you misunderstood me; don’t take it personally and stop arguing so we manage somehow.\"",
+        "goodExample": "\"I acknowledge my message was unclear and own up to our miscommunication. Putting myself in your shoes, I understand your frustration — let us de-escalate, meet halfway, and confirm a fair written agreement.\"",
+        "examples": [
+          {
+            "sentence": "First, genuine leadership replaces defensive excuses with an accountable apology that acknowledges impact and offers concrete amends.",
+            "tip": "Strong opening uniting defensive, accountable, acknowledge, and amends."
+          },
+          {
+            "sentence": "Second, calm \"I\" statements and polite boundaries prevent small miscommunications from growing into lasting frustration.",
+            "tip": "Clean synthesis of Lessons 2 and 4."
+          },
+          {
+            "sentence": "Finally, pausing to de-escalate, putting ourselves in each other’s shoes, and meeting halfway turns team friction into deeper trust.",
+            "tip": "Memorable Unit 17 checkpoint closing."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I apologize that you misunderstood my message.",
+            "naturalEnglish": "I acknowledge my message was unclear, and I want to make amends cleanly.",
+            "urduHint": "\"apologize that you misunderstood\" الزام دوسرے پر ڈالتا ہے؛ اپنی وضاحت کی کمی تسلیم کر کے \"make amends\" کی طرف بڑھیں۔",
+            "explanation": "Never blame the listener inside an apology; own the unclear phrasing directly."
+          },
+          {
+            "commonSlip": "Do not take it personally, please.",
+            "naturalEnglish": "Putting myself in your shoes, I can see why that felt frustrating.",
+            "urduHint": "\"Do not take it personally\" جذبات کو نظر انداز کرتا لگتا ہے؛ ہمدردی کے ساتھ \"Putting myself in your shoes...\" کہیں۔",
+            "explanation": "Empathetic validation cools frustration far more effectively than telling someone not to feel hurt."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Circle Chair",
+            "line": "Welcome to our Lahore Inter-Campus Peer Mediation Circle! Hamza, what three communication habits resolve team conflict best?",
+            "highlight": "resolve team conflict best",
+            "urduGloss": "ہمارے لاہور انٹر کیمپس پیئر میڈیشن سرکل میں خوش آمدید! حمزہ، کون سی تین ابلاغی عادات ٹیم کے اختلافات کو بہترین انداز میں حل کرتی ہیں؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "First, whenever a miscommunication happens, deliver a sincere accountable apology: acknowledge the impact, own up to your part without defensive excuses, and make amends.",
+            "highlight": "deliver a sincere accountable apology",
+            "urduGloss": "پہلا، جب بھی کوئی غلط فہمی ہو تو مخلص اور ذمہ دارانہ معذرت کریں: اثر تسلیم کریں، دفاعی بہانوں کے بغیر اپنا حصہ مانیں اور تلافی کریں۔"
+          },
+          {
+            "speaker": "Circle Chair",
+            "line": "Well said! How do we voice frustration or say no to extra work without sparking fresh friction?",
+            "highlight": "voice frustration or say no",
+            "urduGloss": "بہت عمدہ! ہم نئی کشیدگی پیدا کیے بغیر اپنی جھنجھلاہٹ کیسے بیان کریں یا اضافی کام سے معذرت کیسے کریں؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Use calm \"I\" statements that separate positive intention from real impact, and set honest boundaries gracefully whenever your week is at full capacity.",
+            "highlight": "separate positive intention from real impact",
+            "urduGloss": "پُرسکون \"I\" بیانات استعمال کریں جو نیک نیتی اور عملی اثر میں فرق واضح کریں، اور جب شیڈول بھرا ہو تو شائستگی سے واضح حدود طے کریں۔"
+          },
+          {
+            "speaker": "Circle Chair",
+            "line": "And if two teammates are already upset, how does a student mediator help them reconcile?",
+            "highlight": "help them reconcile",
+            "urduGloss": "اور اگر دو ساتھی پہلے ہی ناراض ہوں تو ایک طالب علم ثالث ان کی صلح میں کیسے مدد کرتا ہے؟"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Pause to de-escalate, paraphrase both perspectives neutrally, invite everyone to put themselves in each other’s shoes, meet halfway, and lock in clear written ground rules!",
+            "highlight": "paraphrase both perspectives neutrally",
+            "urduGloss": "کشیدگی کم کرنے کے لیے توقف کریں، دونوں کے نقطہ نظر کو غیر جانبداری سے دہرائیں، سب کو ایک دوسرے کی جگہ سوچنے کی دعوت دیں، درمیانی راستہ نکالیں اور واضح تحریری اصول طے کر لیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "miscommunication",
+            "stressGuide": "mis-kuh-myoo-ni-KAY-shun",
+            "ipa": "/ˌmɪs.kəˌmjuː.nɪˈkeɪ.ʃən/",
+            "tip": "Checkpoint review: crisp main stress on KAY."
+          },
+          {
+            "word": "accountable",
+            "stressGuide": "uh-KOWN-tuh-bul",
+            "ipa": "/əˈkaʊn.tə.bəl/",
+            "tip": "Checkpoint review: firm middle stress on KOWN."
+          },
+          {
+            "word": "de-escalate",
+            "stressGuide": "dee-ES-kuh-layt",
+            "ipa": "/ˌdiːˈes.kə.leɪt/",
+            "tip": "Checkpoint review: strong stress on ES."
+          }
+        ],
+        "shadowLines": [
+          "Genuine leadership replaces defensive excuses with an accountable apology, calm \"I\" statements, and honest boundaries.",
+          "Pausing to de-escalate and paraphrasing both perspectives fairly helps frustrated teammates reconcile and meet halfway."
+        ],
+        "speakPrompt": "Deliver a 2-minute reflection at Lahore’s Inter-Campus Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, polite boundaries, and neutral mediation turn team conflict into lasting trust.",
+        "speakStarter": "\"Good afternoon everyone! Whenever miscommunication tests a team, three diplomatic habits help us reconcile: first, staying ______; second, setting ______; and third, pausing to ______...\"",
+        "speakingFrame": [
+          "1. Accountable apologies: \"First, acknowledge impact, own up to mistakes without defensive excuses, and make amends.\"",
+          "2. Calm expression & boundaries: \"Second, use 'I' statements that honor intention and set polite boundaries before overload builds.\"",
+          "3. Neutral mediation & norms: \"Finally, pause to de-escalate, put yourself in each other's shoes, meet halfway, and confirm clear ground rules.\""
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Staying ______ when a deadline slips earns far more respect than blaming busy schedules.",
+            "opts": [
+              "account",
+              "accountable",
+              "defensive"
+            ],
+            "ans": "accountable",
+            "category": "structure",
+            "explanation": "The linking verb \"staying\" takes the adjective \"accountable\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Instead of blaming a listener with \"sorry you misunderstood\", ______ that your message was unclear.",
+            "opts": [
+              "dismiss",
+              "ignore",
+              "acknowledge"
+            ],
+            "ans": "acknowledge",
+            "category": "error_spot",
+            "explanation": "\"Acknowledge that my message was unclear\" takes direct, non-defensive ownership."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Pausing briefly to ______ rising voices gives both frustrated teammates room to listen again.",
+            "opts": [
+              "de-escalate",
+              "multiply",
+              "overlook"
+            ],
+            "ans": "de-escalate",
+            "category": "collocation",
+            "explanation": "\"De-escalate rising voices / tension\" is the exact mediation collocation."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. ______ both students held strong opinions, neutral paraphrasing helped them recognize their shared goal and meet halfway.",
+            "opts": [
+              "Therefore",
+              "Although",
+              "Because"
+            ],
+            "ans": "Although",
+            "category": "connector",
+            "explanation": "\"Although\" frames the initial contrast before highlighting the constructive breakthrough."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which statement best crowns Unit 17’s empathy and conflict-resolution mastery?",
+            "opts": [
+              "Tell upset teammates not to take things personally and move on fast.",
+              "Apologize only when proven wrong and protect your ego first.",
+              "Own mistakes without defensive excuses, separate intention from impact with calm 'I' statements, honor polite boundaries, and mediate neutrally to meet halfway."
+            ],
+            "ans": "Own mistakes without defensive excuses, separate intention from impact with calm 'I' statements, honor polite boundaries, and mediate neutrally to meet halfway.",
+            "category": "register",
+            "explanation": "Unites every Unit 17 principle with poised Intermediate diplomacy."
+          }
+        ],
+        "writingPrompt": "Write an 85–100 word synthesis for Lahore’s Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, respectful boundaries, and neutral mediation transform team conflict into lasting collaboration.",
+        "writingPlaceholder": "Example: Real communication maturity shows up most clearly when a team faces miscommunication or tension...",
+        "writingSample": "Real communication maturity shows up most clearly when a team faces miscommunication or deadline tension. First, staying accountable means acknowledging real impact, owning up to mistakes without defensive excuses, and offering concrete amends. Second, calm \"I\" statements separate positive intention from frustration, while polite boundaries prevent quiet overload before commitments get overlooked. Finally, when two teammates clash, pausing to de-escalate, putting ourselves in each other’s shoes, and paraphrasing both perspectives neutrally helps everyone reconcile, meet halfway, and lock in fair written ground rules that protect team trust.",
+        "rubricKeywords": [
+          "miscommunication",
+          "accountable",
+          "defensive",
+          "boundary",
+          "de-escalate",
+          "reconcile"
+        ],
+        "writingChecklist": [
+          "Synthesize apologies, 'I' statements, boundaries, and mediation cleanly.",
+          "Include at least five Unit 17 vocabulary items accurately.",
+          "Keep the synthesis tightly crafted within 85–100 words."
+        ],
+        "spiralReview": {
+          "fromUnitId": "u16",
+          "prompt": "Bridge from Unit 16: explain how the calm self-reflection you practiced for STAR interview challenges equips you to clear the air and mediate team friction with poise.",
+          "answerHint": "Try \"Just as strong interview answers own a challenge honestly and highlight what we fixed, clear team mediation owns miscommunication without defensiveness and locks in fair ground rules.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "own up to mistakes",
+            "linkingGuide": "oh-NUP tuh mi-STAYKS",
+            "ipa": "/əʊn ʌp tə mɪˈsteɪks/",
+            "tip": "Link \"own + up\" smoothly and reduce \"to\" to \"tuh\" for confident natural cadence."
+          },
+          {
+            "phrase": "put ourselves in their",
+            "linkingGuide": "put owr-SELVZ in thair",
+            "ipa": "/pʊt aʊəˈselvz ɪn ðeər/",
+            "tip": "Give warm emphasis to SELVZ and SHOOZ when modeling empathy aloud."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 17 Peer Mediation Checkpoint if you want to refine a diplomatic phrase:",
+          "phrases": [
+            "Let me express that with greater empathy: putting myself in your shoes, I see why that delay felt frustrating.",
+            "To be crystal clear on accountability, an effective apology owns the oversight without conditional 'if' clauses.",
+            "And whenever friction persists, naming our shared goal first invites both sides to meet halfway."
+          ],
+          "urduTip": "سفارتی یا ہمدردانہ گفتگو میں الفاظ کو مزید نرم اور واضح بنانا قیادت اور ذہنی پختگی کی علامت ہے۔"
+        }
+      }
+    }
+  ]
+}
