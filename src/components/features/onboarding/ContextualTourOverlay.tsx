@@ -111,21 +111,32 @@ function getServerPreviewQuerySnapshot(): boolean {
   return false;
 }
 
-function subscribeStudioModeAttribute(callback: () => void): () => void {
+function readWorkspaceDomContextSnapshot(): string {
+  if (typeof document === 'undefined') return '||';
+  const studioMode =
+    document
+      .querySelector('[data-studio-mode]')
+      ?.getAttribute('data-studio-mode') ?? '';
+  const lessonStep =
+    document
+      .querySelector('[data-active-lesson-step]')
+      ?.getAttribute('data-active-lesson-step') ?? '';
+  const step4Tab =
+    document
+      .querySelector('[data-step4-tab]')
+      ?.getAttribute('data-step4-tab') ?? '';
+  return `${studioMode}|${lessonStep}|${step4Tab}`;
+}
+
+function subscribeWorkspaceDomContext(callback: () => void): () => void {
   if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') {
     return () => {};
   }
 
-  let lastValue =
-    document
-      .querySelector('[data-studio-mode]')
-      ?.getAttribute('data-studio-mode') ?? null;
+  let lastValue = readWorkspaceDomContextSnapshot();
 
   const observer = new MutationObserver(() => {
-    const nextValue =
-      document
-        .querySelector('[data-studio-mode]')
-        ?.getAttribute('data-studio-mode') ?? null;
+    const nextValue = readWorkspaceDomContextSnapshot();
     if (nextValue !== lastValue) {
       lastValue = nextValue;
       callback();
@@ -134,7 +145,11 @@ function subscribeStudioModeAttribute(callback: () => void): () => void {
 
   observer.observe(document.body, {
     attributes: true,
-    attributeFilter: ['data-studio-mode'],
+    attributeFilter: [
+      'data-studio-mode',
+      'data-active-lesson-step',
+      'data-step4-tab',
+    ],
     childList: true,
     subtree: true,
   });
@@ -142,18 +157,38 @@ function subscribeStudioModeAttribute(callback: () => void): () => void {
   return () => observer.disconnect();
 }
 
-function getClientStudioModeSnapshot(): 'coach' | 'partner' | null {
-  if (typeof document === 'undefined') return null;
-  const raw = document
-    .querySelector('[data-studio-mode]')
-    ?.getAttribute('data-studio-mode');
-  if (raw === 'partner') return 'partner';
-  if (raw === 'coach') return 'coach';
-  return null;
+function getClientWorkspaceDomContextSnapshot(): string {
+  return readWorkspaceDomContextSnapshot();
 }
 
-function getServerStudioModeSnapshot(): 'coach' | 'partner' | null {
-  return null;
+function getServerWorkspaceDomContextSnapshot(): string {
+  return '||';
+}
+
+function parseWorkspaceDomContext(snapshot: string): {
+  studioMode: 'coach' | 'partner' | null;
+  lessonStep: number | null;
+  step4Tab: 'grammar' | 'writing' | null;
+} {
+  const [rawStudio = '', rawStep = '', rawStep4Tab = ''] = snapshot.split('|');
+  const studioMode =
+    rawStudio === 'partner'
+      ? 'partner'
+      : rawStudio === 'coach'
+        ? 'coach'
+        : null;
+  const parsedStep = rawStep ? Number.parseInt(rawStep, 10) : Number.NaN;
+  const lessonStep =
+    Number.isInteger(parsedStep) && parsedStep >= 1 && parsedStep <= 5
+      ? parsedStep
+      : null;
+  const step4Tab =
+    rawStep4Tab === 'writing'
+      ? 'writing'
+      : rawStep4Tab === 'grammar'
+        ? 'grammar'
+        : null;
+  return { studioMode, lessonStep, step4Tab };
 }
 
 function estimateDockBox(
@@ -228,10 +263,10 @@ export function ContextualTourOverlay({
     getServerPreviewQuerySnapshot
   );
 
-  const liveStudioMode = useSyncExternalStore(
-    subscribeStudioModeAttribute,
-    getClientStudioModeSnapshot,
-    getServerStudioModeSnapshot
+  const workspaceDomSnapshot = useSyncExternalStore(
+    subscribeWorkspaceDomContext,
+    getClientWorkspaceDomContextSnapshot,
+    getServerWorkspaceDomContextSnapshot
   );
 
   const ttsSnapshot = useSyncExternalStore(
@@ -249,8 +284,13 @@ export function ContextualTourOverlay({
   const isTeacherRoute = pathname.startsWith('/teacher');
   const currentSearch =
     isHydrated && typeof window !== 'undefined' ? window.location.search : '';
+  const domContext = isHydrated
+    ? parseWorkspaceDomContext(workspaceDomSnapshot)
+    : { studioMode: null, lessonStep: null, step4Tab: null };
   const currentRouteKey = resolveActiveOnboardingTourKey(pathname, {
-    studioMode: isHydrated ? liveStudioMode : null,
+    studioMode: domContext.studioMode,
+    lessonStep: domContext.lessonStep,
+    step4Tab: domContext.step4Tab,
     search: currentSearch,
   });
   const tour = currentRouteKey
@@ -318,6 +358,8 @@ export function ContextualTourOverlay({
       const matchesRequestedRoute =
         !detail.routeKey ||
         detail.routeKey === currentRouteKey ||
+        (detail.routeKey === 'lesson' &&
+          currentRouteKey.startsWith('lesson')) ||
         (detail.routeKey === 'speaking-studio' &&
           currentRouteKey === 'speaking-partner');
       if (!matchesRequestedRoute) return;

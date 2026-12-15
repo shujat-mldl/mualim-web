@@ -87,6 +87,7 @@ interface GrammarWritingTabsProps {
     feedbackText: string;
     completedSteps?: number[];
   }) => void;
+  onActiveTabChange?: (tab: 'grammar' | 'writing') => void;
 }
 
 const BLANK_REGEX = /_{3,}/;
@@ -136,12 +137,18 @@ export function GrammarWritingTabs({
   initialWritingFeedback,
   onGrammarCompleted,
   onWritingCompleted,
+  onActiveTabChange,
 }: GrammarWritingTabsProps) {
   const { showToast } = useToast();
   const lc = lesson.content;
   const [activeTab, setActiveTab] = useState<'grammar' | 'writing'>('grammar');
   const grammarTabRef = useRef<HTMLButtonElement | null>(null);
   const writingTabRef = useRef<HTMLButtonElement | null>(null);
+
+  function handleSelectTab(nextTab: 'grammar' | 'writing') {
+    setActiveTab(nextTab);
+    onActiveTabChange?.(nextTab);
+  }
 
   function handleModeTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
     let nextTab: 'grammar' | 'writing' | null = null;
@@ -154,7 +161,7 @@ export function GrammarWritingTabs({
     }
     if (!nextTab) return;
     event.preventDefault();
-    setActiveTab(nextTab);
+    handleSelectTab(nextTab);
     if (nextTab === 'grammar') {
       grammarTabRef.current?.focus();
     } else {
@@ -164,7 +171,7 @@ export function GrammarWritingTabs({
 
   // Grammar Card Deck & state
   const [grammarViewMode, setGrammarViewMode] = useState<'deck' | 'sheet'>(
-    'deck'
+    'sheet'
   );
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>(
@@ -736,7 +743,7 @@ export function GrammarWritingTabs({
   }
 
   return (
-    <>
+    <div data-step4-tab={activeTab}>
       <div
         style={{
           display: 'flex',
@@ -766,6 +773,7 @@ export function GrammarWritingTabs({
 
         <div
           className="segmented"
+          data-tour="step4-mode-tabs"
           role="tablist"
           aria-label="Grammar or Writing Tab"
         >
@@ -776,7 +784,7 @@ export function GrammarWritingTabs({
             aria-selected={activeTab === 'grammar'}
             tabIndex={activeTab === 'grammar' ? 0 : -1}
             className={`segmented-btn ${activeTab === 'grammar' ? 'active' : ''}`}
-            onClick={() => setActiveTab('grammar')}
+            onClick={() => handleSelectTab('grammar')}
             onKeyDown={handleModeTabKeyDown}
           >
             Grammar {grammarPassed ? '✓' : `(${lc.grammarQs.length} Qs)`}
@@ -788,7 +796,7 @@ export function GrammarWritingTabs({
             aria-selected={activeTab === 'writing'}
             tabIndex={activeTab === 'writing' ? 0 : -1}
             className={`segmented-btn ${activeTab === 'writing' ? 'active' : ''}`}
-            onClick={() => setActiveTab('writing')}
+            onClick={() => handleSelectTab('writing')}
             onKeyDown={handleModeTabKeyDown}
           >
             Writing {writingPassed ? '✓' : '(40–120w)'}
@@ -798,16 +806,18 @@ export function GrammarWritingTabs({
 
       {activeTab === 'grammar' ? (
         <div>
-          <MasteryCriteriaBar
-            title="Grammar Mastery Criteria"
-            checks={grammarMastery.checks}
-            passed={grammarPassed}
-            coachingHint={grammarMastery.coachingHint}
-            showHint={grammarSubmitted && !grammarPassed}
-          />
+          <div data-tour="step4-grammar-criteria">
+            <MasteryCriteriaBar
+              title="Grammar Mastery Criteria"
+              checks={grammarMastery.checks}
+              passed={grammarPassed}
+              coachingHint={grammarMastery.coachingHint}
+              showHint={grammarSubmitted && !grammarPassed}
+            />
+          </div>
 
           {/* Grammar Question Jumper Pills + Card Deck / Full Sheet Toggle */}
-          <div className="puzzle-deck-toolbar">
+          <div className="puzzle-deck-toolbar" data-tour="step4-layout-toolbar">
             <div
               className="puzzle-jumper-pills"
               role="group"
@@ -882,7 +892,7 @@ export function GrammarWritingTabs({
             </div>
           </div>
 
-          <div className="puzzle-deck-body">
+          <div className="puzzle-deck-body" data-tour="step4-grammar-questions">
             {visibleQuestions.map((question) => {
               const actualIdx = lc.grammarQs.findIndex(
                 (q) => q.id === question.id
@@ -961,7 +971,7 @@ export function GrammarWritingTabs({
           ) : null}
 
           {/* Always-visible Grammar Action Footer */}
-          <div className="puzzle-footer-actions">
+          <div className="puzzle-footer-actions" data-tour="step4-grammar-footer">
             {grammarSubmitted &&
             !grammarPassed &&
             missedQuestionIds.length > 0 ? (
@@ -998,7 +1008,7 @@ export function GrammarWritingTabs({
             <button
               type="button"
               className="btn btn-secondary btn-sm"
-              onClick={() => setActiveTab('writing')}
+              onClick={() => handleSelectTab('writing')}
             >
               Switch to Writing →
             </button>
@@ -1019,17 +1029,22 @@ export function GrammarWritingTabs({
       ) : (
         /* WRITING SUB-STAGE — Split Live-Keyword Coaching Pad */
         <div>
-          <MasteryCriteriaBar
-            title="Writing Pass Criteria"
-            checks={writingMastery.checks}
-            passed={writingPassed}
-            coachingHint={writingMastery.coachingHint}
-            showHint={Boolean(feedback) && !writingPassed}
-          />
+          <div data-tour="step4-writing-criteria">
+            <MasteryCriteriaBar
+              title="Writing Pass Criteria"
+              checks={writingMastery.checks}
+              passed={writingPassed}
+              coachingHint={writingMastery.coachingHint}
+              showHint={Boolean(feedback) && !writingPassed}
+            />
+          </div>
 
           <div className="writing-studio-split">
             {/* LEFT COLUMN: Prompt, Live Word Gauge, Live Keyword Radar & Checklist */}
-            <div className="writing-studio-sidebar">
+            <div
+              className="writing-studio-sidebar"
+              data-tour="step4-writing-sidebar"
+            >
               <div className="mission-ticket-card">
                 <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '8px' }}>
                   Writing Prompt — Unit {unit.orderIndex}
@@ -1226,6 +1241,7 @@ export function GrammarWritingTabs({
               </label>
               <textarea
                 id="lessonWritingInput"
+                data-tour="step4-writing-editor"
                 className="form-textarea"
                 rows={7}
                 value={draft}
@@ -1235,6 +1251,7 @@ export function GrammarWritingTabs({
               />
 
               <div
+                data-tour="step4-writing-actions"
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -1458,6 +1475,6 @@ export function GrammarWritingTabs({
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

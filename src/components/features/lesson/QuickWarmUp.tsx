@@ -451,18 +451,20 @@ export function QuickWarmUp({
         <h2>{lesson.title}</h2>
       </div>
 
-      <MasteryCriteriaBar
-        title="Step 1 Pass Criteria"
-        checks={effectiveEvaluation.checks}
-        passed={warmupDone || effectiveEvaluation.passed}
-        coachingHint={effectiveEvaluation.coachingHint}
-        showHint={hasAttempted && !warmupDone}
-      />
+      <div data-tour="step1-pass-criteria">
+        <MasteryCriteriaBar
+          title="Step 1 Pass Criteria"
+          checks={effectiveEvaluation.checks}
+          passed={warmupDone || effectiveEvaluation.passed}
+          coachingHint={effectiveEvaluation.coachingHint}
+          showHint={hasAttempted && !warmupDone}
+        />
+      </div>
 
       <div className="stage-split-grid">
         {/* LEFT COLUMN — Compact Mission Ticket & Interactive Tap-to-Flip Ear Check */}
         <div className="stage-split-col">
-          <div className="mission-ticket-card">
+          <div className="mission-ticket-card" data-tour="step1-mission-briefing">
             <div className="mission-ticket-head">
               <span className="kpi-eyebrow" style={{ color: 'var(--teal-700)' }}>
                 Mission Briefing
@@ -546,6 +548,7 @@ export function QuickWarmUp({
           {/* Tap-to-Flip Spot the Slip Challenge Card */}
           {lc.spotTheSlip ? (
             <div
+              data-tour="step1-spot-slip"
               className={`flip-slip-card ${slipExpanded ? 'is-flipped' : ''}`}
             >
               <div className="flip-slip-header">
@@ -653,6 +656,7 @@ export function QuickWarmUp({
 
         {/* RIGHT COLUMN — Face-to-Face Coach 15-Second Voice Stage */}
         <div
+          data-tour="step1-warmup-stage"
           className={`voice-coach-stage ${isRecording ? 'is-recording' : ''} ${
             warmupDone ? 'is-mastered' : ''
           }`}

@@ -33,6 +33,7 @@ interface LessonStepProgressiveGuideProps {
   hasZeroProgress: boolean;
   lessonInitiallyUntouched: boolean;
   activeStep: number;
+  step4ActiveTab?: 'grammar' | 'writing';
   warmupDone: boolean;
   conceptMastered: boolean;
   guidedSpeakingDone: boolean;
@@ -89,6 +90,7 @@ function getServerPreviewQuerySnapshot(): boolean {
 
 function buildLessonSubBeat(props: {
   activeStep: number;
+  step4ActiveTab: 'grammar' | 'writing';
   warmupDone: boolean;
   conceptMastered: boolean;
   guidedSpeakingDone: boolean;
@@ -98,6 +100,7 @@ function buildLessonSubBeat(props: {
 }): SubBeatContent {
   const {
     activeStep,
+    step4ActiveTab,
     warmupDone,
     conceptMastered,
     guidedSpeakingDone,
@@ -111,18 +114,18 @@ function buildLessonSubBeat(props: {
       return {
         badge: 'STEP 1 COMPLETE · +10 FLUENCY XP',
         title: 'Step 1 Warm-Up Mastered — +10 XP!',
-        body: 'Click Continue at the bottom right to unlock Step 2: Key Concept & Model Examples.',
+        body: 'Both Spot the Slip and your 15-second warm-up are verified. Click Continue at the bottom right to open Step 2: Key Concept & Model Examples.',
         urduBody:
           'شاباش! پہلا مرحلہ مکمل ہو گیا (+10 XP)۔ اب نیچے دائیں طرف Continue دبا کر دوسرے مرحلے کی طرف بڑھیں۔',
         isMastered: true,
       };
     }
     return {
-      badge: 'STEP 1 OF 5 · 15-SEC VOICE WARM-UP',
-      title: '15-Sec Voice Warm-Up: Listen First, Then Speak',
-      body: 'Tap the speaker button to hear the model phrase first, then click Record 15-Sec Warm-Up and speak clearly for a few seconds to earn +10 Fluency XP.',
+      badge: 'STEP 1 OF 5 · GOAL & 15-SEC VOICE WARM-UP',
+      title: '15-Sec Voice Warm-Up: Flip Spot the Slip, Then Speak',
+      body: 'Read the Mission Briefing (Setting, Role & Goal), tap Reveal Natural Fix on Spot the Slip, then click Record 15-Sec Warm-Up and say 1–2 clear sentences (≥ 5s & ≥ 8 words) for +10 Fluency XP.',
       urduBody:
-        'پہلے ماڈل جملہ سنیں، پھر Record 15-Sec Warm-Up دبا کر چند سیکنڈ واضح انگریزی بولیں اور +10 Fluency XP حاصل کریں۔',
+        'پہلے مشن بریفنگ پڑھیں، Spot the Slip پر Reveal Natural Fix دبا کر درست جملہ سنیں، پھر Record 15-Sec Warm-Up دبا کر 1 سے 2 واضح جملے (کم از کم 5 سیکنڈ) بولیں اور +10 XP کمائیں۔',
       isMastered: false,
     };
   }
@@ -132,18 +135,18 @@ function buildLessonSubBeat(props: {
       return {
         badge: 'STEP 2 COMPLETE · PATTERNS MASTERED',
         title: 'Step 2 Concept Mastered!',
-        body: 'You heard the natural patterns — click Continue below for your 30-second Guided Rehearsal.',
+        body: 'You heard the natural patterns — explore Common Speaking Slips, Karaoke Dialogue, or Stress & Pronunciation if you like, or click Continue for Step 3.',
         urduBody:
-          'آپ نے قدرتی جملے سن لیے ہیں — اب نیچے Continue دبا کر 30 سیکنڈ کی گائیڈڈ مشق شروع کریں۔',
+          'آپ نے قدرتی جملے سن لیے ہیں — مزید مشق کے لیے باقی ذیلی ٹیبز دیکھیں یا نیچے Continue دبا کر 30 سیکنڈ کی گائیڈڈ مشق شروع کریں۔',
         isMastered: true,
       };
     }
     return {
-      badge: 'STEP 2 OF 5 · KEY CONCEPT & MODEL EXAMPLES',
-      title: 'How to Master Step 2: Listen to 2 Model Examples',
-      body: 'Compare the Common Slip vs. Natural English, then tap the speaker buttons to listen to at least 2 model examples aloud.',
+      badge: 'STEP 2 OF 5 · KEY CONCEPT & 4 LEARNING TABS',
+      title: 'How to Master Step 2: Listen to 2 Model Examples & Explore 4 Tabs',
+      body: 'Compare Slip to Avoid vs. Natural English, tap Hear Model on at least 2 model examples (or Play Full Dialogue in Tab 3), and adjust 0.85x Calm pace in the Coach Dock below anytime.',
       urduBody:
-        'عام غلطی اور قدرتی انگریزی کا موازنہ کریں، پھر اسپیکر بٹن دبا کر کم از کم دو ماڈل مثالیں غور سے سنیں۔',
+        'غلطی اور قدرتی انگریزی کا موازنہ کریں، کم از کم 2 ماڈل مثالیں سنیں (یا ٹیب 3 میں Karaoke Dialogue چلائیں)، اور چاہیں تو نیچے Coach Dock سے 0.85x سست رفتار منتخب کریں۔',
       isMastered: false,
     };
   }
@@ -153,7 +156,7 @@ function buildLessonSubBeat(props: {
       return {
         badge: 'STEP 3 COMPLETE · +20 FLUENCY XP',
         title: 'Step 3 Rehearsal Mastered (+20 XP)!',
-        body: 'Great spoken fluency! Click Continue below to lock in Grammar & Writing.',
+        body: 'Great spoken fluency! Click Continue below to lock in Step 4: Grammar (Full Sheet) & Guided Writing.',
         urduBody:
           'بہترین روانی! اب نیچے Continue دبا کر گرامر اور لکھائی کی مشق مکمل کریں۔',
         isMastered: true,
@@ -161,10 +164,10 @@ function buildLessonSubBeat(props: {
     }
     return {
       badge: 'STEP 3 OF 5 · 30-SEC GUIDED REHEARSAL',
-      title: 'Use the Sentence Starter, 3-Step Frame & Target Words (+20 XP)',
-      body: 'Lean on the Sentence Starter, 3-Step Speaking Frame, and live green Target-Word chips to structure a confident 30-second spoken answer (+20 Fluency XP).',
+      title: 'Use Hear Starter, 3-Step Frame & Live Target Words (+20 XP)',
+      body: 'Tap Hear Starter (or warm up in Echo & Shadow Lines), pick 1–2 Target Words that light up emerald green when heard, and record 2–3 calm sentences (≥ 12s & ≥ 20 words) on the right.',
       urduBody:
-        'بائیں طرف دیے گئے جملے کے آغاز، تین نکاتی فریم اور ہدف الفاظ کی مدد سے 30 سیکنڈ کا پراعتماد جواب بولیں (+20 XP)۔',
+        'بائیں طرف Hear Starter سنیں (یا Echo & Shadow Lines دہرائیں)، 1 تا 2 ہدف الفاظ چنیں جو بولنے پر سبز ہوں گے، اور دائیں طرف 2 سے 3 واضح جملے (کم از کم 12 سیکنڈ) ریکارڈ کریں (+20 XP)۔',
       isMastered: false,
     };
   }
@@ -174,40 +177,51 @@ function buildLessonSubBeat(props: {
       return {
         badge: 'STEP 4 COMPLETE · GRAMMAR & WRITING GREEN',
         title: 'Step 4 Practice Mastered!',
-        body: 'Both Grammar and Writing are green — click Continue for your +50 XP Lesson Milestone!',
+        body: 'Both Grammar and Writing are green — click Continue for your +50 XP Lesson Milestone on Step 5!',
         urduBody:
           'گرامر اور لکھائی دونوں سبز ہو گئے ہیں — اب +50 XP سبق کا سنگ میل حاصل کرنے کے لیے Continue دبائیں!',
         isMastered: true,
       };
     }
-    if (grammarChecked && !writingEvaluated) {
+    if (step4ActiveTab === 'writing') {
+      if (writingEvaluated && !grammarChecked) {
+        return {
+          badge: 'STEP 4 PROGRESS · WRITING PASSED (1 OF 2)',
+          title: 'Writing Passed! Now Tap the Grammar Tab (≥ 80%)',
+          body: 'Your paragraph passed! Switch to the Grammar tab above — Full Sheet is open by default so you can answer all puzzles and score 80%+.',
+          urduBody:
+            'لکھائی کا حصہ مکمل ہو گیا! اب اوپر Grammar ٹیب کھولیں اور Full Sheet پر سوالات حل کر کے 80% یا زیادہ اسکور حاصل کریں۔',
+          isMastered: false,
+          isPartial: true,
+        };
+      }
       return {
-        badge: 'STEP 4 PROGRESS · PART 1 OF 2 DONE',
-        title: 'Part 1 of 2 Done (Grammar Passed)!',
-        body: 'Now tap the Writing tab right below and write 40+ words using at least 2 target keywords.',
+        badge: 'STEP 4 · GUIDED WRITING STUDIO (40–120 WORDS)',
+        title: 'Watch the Word Gauge & Light Up 2+ Green Target Keywords',
+        body: 'Write 3–5 clear sentences (40–120 words) so the Word Gauge climbs green and at least 2 Target Keywords light up ✓ — Peek at Model Sample if needed, then click Check My Writing (≥ 70%).',
         urduBody:
-          'گرامر کا حصہ کامیابی سے مکمل ہو گیا! اب نیچے Writing ٹیب کھولیں اور کم از کم 2 ہدف الفاظ کے ساتھ 40+ الفاظ لکھیں۔',
+          '3 سے 5 واضح جملے (40 تا 120 الفاظ) لکھیں تاکہ ورڈ گیج سبز ہو اور کم از کم 2 ہدف الفاظ ✓ روشن ہوں، پھر Check My Writing پر کلک کریں۔',
         isMastered: false,
-        isPartial: true,
+        isPartial: grammarChecked,
       };
     }
-    if (!grammarChecked && writingEvaluated) {
+    if (grammarChecked && !writingEvaluated) {
       return {
-        badge: 'STEP 4 PROGRESS · PART 1 OF 2 DONE',
-        title: 'Part 1 of 2 Done (Writing Passed)!',
-        body: 'Now tap the Grammar tab and score 80%+ to finish Step 4.',
+        badge: 'STEP 4 PROGRESS · GRAMMAR PASSED (1 OF 2)',
+        title: 'Part 1 of 2 Done (Grammar Passed)! Switch to Writing',
+        body: 'Click the Writing tab above (or Switch to Writing → below) and write 40–120 words using at least 2 green Target Keywords.',
         urduBody:
-          'لکھائی کا حصہ مکمل ہو گیا! اب Grammar ٹیب پر جائیں اور 80% یا زیادہ اسکور کر کے مرحلہ مکمل کریں۔',
+          'گرامر کا حصہ کامیابی سے مکمل ہو گیا! اب Writing ٹیب کھولیں اور کم از کم 2 ہدف الفاظ کے ساتھ 40 سے 120 الفاظ کا پیراگراف لکھیں۔',
         isMastered: false,
         isPartial: true,
       };
     }
     return {
-      badge: 'STEP 4 OF 5 · TWO QUICK PARTS',
-      title: 'Step 4 Guide: Pass Grammar (80%+) & Writing (40+ Words)',
-      body: 'Step 4 has two quick parts: (1) Score 80%+ on the Grammar questions (use Retry Missed if needed), then (2) switch to the Writing tab and write 40+ words using 2+ target keywords.',
+      badge: 'STEP 4 OF 5 · FULL SHEET GRAMMAR & GUIDED WRITING',
+      title: 'Step 4 Guide: Full Sheet Grammar (80%+) & Guided Writing (40–120w)',
+      body: 'Step 4 has two quick parts: (1) Full Sheet is open by default — tap option tiles across all puzzles, click Check My Answers (use Retry Missed if needed), then (2) switch to Writing for a 40–120 word paragraph.',
       urduBody:
-        'اس مرحلے کے دو آسان حصے ہیں: پہلے گرامر میں 80% یا زیادہ اسکور کریں، پھر Writing ٹیب کھول کر کم از کم 40 الفاظ اور 2 ہدف الفاظ کے ساتھ پیراگراف لکھیں۔',
+        'اس مرحلے کے دو آسان حصے ہیں: Full Sheet پہلے سے کھلا ہے — تمام گرامر سوالات حل کر کے Check My Answers دبائیں (80%+ اسکور)، پھر Writing ٹیب میں 40 تا 120 الفاظ لکھیں۔',
       isMastered: false,
     };
   }
@@ -224,20 +238,20 @@ function buildLessonSubBeat(props: {
   if (milestoneAwarded || remainingSteps.length === 0) {
     return {
       badge: 'STEP 5 OF 5 · +50 XP MILESTONE',
-      title: 'Lesson Milestone Earned — Practice Live in Speaking Studio!',
-      body: 'Your +50 Fluency XP lesson milestone is saved! Click Open AI Speaking Studio below to use these exact patterns in live conversation.',
+      title: 'Lesson Milestone Earned — Open AI Speaking Studio!',
+      body: 'Your +50 Fluency XP lesson milestone is saved! Click Open AI Speaking Studio below for a live conversation on this lesson, or jump to Next Lesson, Vocab Deck, or Skill Gym.',
       urduBody:
-        'آپ کا +50 Fluency XP سنگ میل محفوظ ہو گیا ہے! اب نیچے Open AI Speaking Studio پر کلک کر کے براہِ راست گفتگو میں مشق کریں۔',
+        'آپ کا +50 Fluency XP سنگ میل محفوظ ہو گیا ہے! اب نیچے Open AI Speaking Studio کھول کر لائیو گفتگو کریں یا اگلے سبق اور وکیبلری ڈیک پر جائیں۔',
       isMastered: true,
     };
   }
 
   return {
-    badge: 'STEP 5 OF 5 · MILESTONE PREVIEW',
-    title: 'Complete Earlier Beats for Your +50 Fluency XP Milestone',
-    body: `You are previewing the finish line — complete ${remainingSteps.join(', ')} to claim your +50 Fluency XP lesson milestone, or open Open AI Speaking Studio anytime to practice this topic live.`,
+    badge: 'STEP 5 OF 5 · MILESTONE PREVIEW & LAUNCHPAD',
+    title: 'Use 1-Click Jump-Backs for +50 XP or Launch Speaking Studio',
+    body: `You are previewing Step 5 — use the Go to Step X buttons below to finish ${remainingSteps.join(', ')} for +50 Fluency XP, or click Open AI Speaking Studio anytime to practice live.`,
     urduBody:
-      'اپنا +50 Fluency XP سنگ میل حاصل کرنے کے لیے پچھلے باقی مراحل مکمل کریں، یا اس موضوع پر براہِ راست گفتگو کے لیے Open AI Speaking Studio کھولیں۔',
+      'اپنا +50 Fluency XP سنگ میل حاصل کرنے کے لیے نیچے دیے گئے بٹنوں سے باقی مراحل مکمل کریں، یا براہِ راست گفتگو کے لیے Open AI Speaking Studio کھولیں۔',
     isMastered: false,
   };
 }
@@ -247,6 +261,7 @@ export function LessonStepProgressiveGuide({
   hasZeroProgress,
   lessonInitiallyUntouched,
   activeStep,
+  step4ActiveTab = 'grammar',
   warmupDone,
   conceptMastered,
   guidedSpeakingDone,
@@ -302,6 +317,7 @@ export function LessonStepProgressiveGuide({
 
   const beat = buildLessonSubBeat({
     activeStep,
+    step4ActiveTab,
     warmupDone,
     conceptMastered,
     guidedSpeakingDone,
@@ -388,10 +404,11 @@ export function LessonStepProgressiveGuide({
         <button
           type="button"
           className="progressive-subguide-tour-btn"
+          title="Point arrows at every tool inside this step"
           onClick={onOpenFullTour}
         >
           <Compass size={14} aria-hidden="true" />
-          <span>Full Tour</span>
+          <span>Tour Step {activeStep + 1}</span>
         </button>
 
         <button

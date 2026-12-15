@@ -115,7 +115,7 @@ export function WritingGrammarLabClient({
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
   const [activeTab, setActiveTab] = useState<'grammar' | 'writing'>(initialTab);
   const [grammarViewMode, setGrammarViewMode] = useState<'deck' | 'sheet'>(
-    'deck'
+    'sheet'
   );
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0);
   const [starStreak, setStarStreak] = useState(0);

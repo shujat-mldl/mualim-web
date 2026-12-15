@@ -95,6 +95,9 @@ export function LessonWorkspaceClient({
       normalizeCompletedSteps(initialProgress.completedSteps)
     )
   );
+  const [step4ActiveTab, setStep4ActiveTab] = useState<'grammar' | 'writing'>(
+    'grammar'
+  );
   const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
   const [coachRate, setCoachRate] = useState<CoachRate>(1.0);
   const [fluencyXp, setFluencyXp] = useState(initialFluencyXp);
@@ -144,6 +147,9 @@ export function LessonWorkspaceClient({
       if (!rawStep) return;
       const parsed = Number.parseInt(rawStep, 10);
       if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 5) {
+        if (parsed - 1 !== 3) {
+          setStep4ActiveTab('grammar');
+        }
         setActiveStep(parsed - 1);
       }
     };
@@ -285,6 +291,9 @@ export function LessonWorkspaceClient({
     nextStep: number,
     options?: { preserveTabFocus?: boolean }
   ) {
+    if (nextStep !== 3) {
+      setStep4ActiveTab('grammar');
+    }
     setActiveStep(nextStep);
     syncStepUrl(nextStep);
     if (!options?.preserveTabFocus) {
@@ -346,6 +355,9 @@ export function LessonWorkspaceClient({
     }
 
     const nextIdx = Math.min(4, activeStep + 1);
+    if (nextIdx !== 3) {
+      setStep4ActiveTab('grammar');
+    }
     setActiveStep(nextIdx);
     syncStepUrl(nextIdx);
     focusStepPanel();
@@ -358,7 +370,11 @@ export function LessonWorkspaceClient({
   const stepTone = getProgressTone((completedSteps.length / 5) * 100);
 
   return (
-    <div className="lesson-stage-wrapper" data-stage={unit.stage}>
+    <div
+      className="lesson-stage-wrapper"
+      data-stage={unit.stage}
+      data-active-lesson-step={activeStep + 1}
+    >
       {/* Guided Lesson Stage Header — strictly NO premature Speaking Studio detour */}
       <header className="lesson-stage-header">
         <div className="lesson-stage-top-links">
@@ -446,6 +462,7 @@ export function LessonWorkspaceClient({
         hasZeroProgress={hasZeroProgress}
         lessonInitiallyUntouched={lessonInitiallyUntouched}
         activeStep={activeStep}
+        step4ActiveTab={step4ActiveTab}
         warmupDone={warmupDone}
         conceptMastered={conceptMastered}
         guidedSpeakingDone={guidedSpeakingDone}
@@ -453,9 +470,7 @@ export function LessonWorkspaceClient({
         writingEvaluated={writingEvaluated}
         milestoneAwarded={milestoneAwarded}
         urduSupport={urduSupport}
-        onOpenFullTour={() =>
-          dispatchOpenContextualGuide({ routeKey: 'lesson', restart: true })
-        }
+        onOpenFullTour={() => dispatchOpenContextualGuide({ restart: true })}
       />
 
       {/* Focused One-Beat-at-a-Time Stage Card */}
@@ -508,6 +523,7 @@ export function LessonWorkspaceClient({
             initialWritingDraft={writingDraft}
             initialWritingEvaluated={writingEvaluated}
             initialWritingFeedback={writingFeedback}
+            onActiveTabChange={setStep4ActiveTab}
             onGrammarCompleted={({
               passed,
               score,

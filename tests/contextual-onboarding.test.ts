@@ -288,12 +288,18 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
   });
 
-  it('tour-registry.ts defines all 11 student route tours (including 2-Up Partner), resolves every pathname & studio mode accurately, and populates rich highlights + Urdu steps', () => {
+  it('tour-registry.ts defines all 17 student route & lesson sub-beat tours (including 2-Up Partner and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
     const expectedKeys: OnboardingRouteKey[] = [
       'today',
       'learning-path',
       'unit-overview',
       'lesson',
+      'lesson-step-1',
+      'lesson-step-2',
+      'lesson-step-3',
+      'lesson-step-4-grammar',
+      'lesson-step-4-writing',
+      'lesson-step-5',
       'speaking-studio',
       'speaking-partner',
       'vocabulary',
@@ -304,7 +310,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     ];
 
     assert.deepEqual([...ONBOARDING_ROUTE_KEYS], expectedKeys);
-    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 11);
+    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 17);
 
     // Pathname routing coverage
     assert.equal(resolveOnboardingRouteKey('/dashboard'), 'today');
@@ -316,6 +322,51 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
     assert.equal(resolveOnboardingRouteKey('/units/u1'), 'unit-overview');
     assert.equal(resolveOnboardingRouteKey('/lessons/u1-l1'), 'lesson');
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1'),
+      'lesson-step-1'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1', { lessonStep: 1 }),
+      'lesson-step-1'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1', { lessonStep: 2 }),
+      'lesson-step-2'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1', { lessonStep: 3 }),
+      'lesson-step-3'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1', { search: '?step=3' }),
+      'lesson-step-3'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1', {
+        lessonStep: 4,
+        step4Tab: 'grammar',
+      }),
+      'lesson-step-4-grammar'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1', {
+        lessonStep: 4,
+        step4Tab: 'writing',
+      }),
+      'lesson-step-4-writing'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1', { lessonStep: 5 }),
+      'lesson-step-5'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/lessons/u1-l1', {
+        lessonStep: 2,
+        search: '?step=5',
+      }),
+      'lesson-step-2'
+    );
     assert.equal(
       resolveOnboardingRouteKey('/speaking-studio'),
       'speaking-studio'
@@ -365,12 +416,42 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(resolveOnboardingRouteKey('/login'), null);
     assert.equal(resolveOnboardingRouteKey('/'), null);
 
-    // Explicit deep-coverage step counts for enhanced tours
+    // Explicit deep-coverage step counts for enhanced & inside-lesson tours
     assert.equal(getOnboardingTourForRoute('today').steps.length, 7);
     assert.equal(getOnboardingTourForRoute('unit-overview').steps.length, 6);
     assert.equal(getOnboardingTourForRoute('lesson').steps.length, 5);
+    assert.equal(getOnboardingTourForRoute('lesson-step-1').steps.length, 5);
+    assert.equal(getOnboardingTourForRoute('lesson-step-2').steps.length, 5);
+    assert.equal(getOnboardingTourForRoute('lesson-step-3').steps.length, 5);
+    assert.equal(
+      getOnboardingTourForRoute('lesson-step-4-grammar').steps.length,
+      5
+    );
+    assert.equal(
+      getOnboardingTourForRoute('lesson-step-4-writing').steps.length,
+      4
+    );
+    assert.equal(getOnboardingTourForRoute('lesson-step-5').steps.length, 4);
     assert.equal(getOnboardingTourForRoute('speaking-studio').steps.length, 5);
     assert.equal(getOnboardingTourForRoute('speaking-partner').steps.length, 5);
+
+    // Verify Full Sheet ('sheet') is default grammar layout in both Lesson Step 4 and Skill Gym
+    const grammarTabsSource = readRepoFile(
+      'src/components/features/lesson/GrammarWritingTabs.tsx'
+    );
+    const skillGymSource = readRepoFile(
+      'src/components/features/practice/WritingGrammarLabClient.tsx'
+    );
+    assert.match(
+      grammarTabsSource,
+      /useState<'deck'\s*\|\s*'sheet'>\(\s*'sheet'\s*\)/,
+      'GrammarWritingTabs must default grammarViewMode to Full Sheet ("sheet")'
+    );
+    assert.match(
+      skillGymSource,
+      /useState<'deck'\s*\|\s*'sheet'>\(\s*'sheet'\s*\)/,
+      'WritingGrammarLabClient must default grammarViewMode to Full Sheet ("sheet")'
+    );
 
     // Every single tour & step must carry rich instructional content, >= 2 highlights + Urdu script
     for (const key of expectedKeys) {
@@ -710,6 +791,33 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'lesson-stepper',
       'lesson-stage-shell',
       'lesson-transport',
+      'lesson-coach-dock',
+      'step1-pass-criteria',
+      'step1-mission-briefing',
+      'step1-spot-slip',
+      'step1-warmup-stage',
+      'step2-pass-criteria',
+      'step2-beat-tabs',
+      'step2-slip-contrast',
+      'step2-model-voices',
+      'step3-pass-criteria',
+      'step3-cue-tabs',
+      'step3-starter-frame',
+      'step3-target-words',
+      'step3-rehearsal-stage',
+      'step4-mode-tabs',
+      'step4-grammar-criteria',
+      'step4-layout-toolbar',
+      'step4-grammar-questions',
+      'step4-grammar-footer',
+      'step4-writing-criteria',
+      'step4-writing-sidebar',
+      'step4-writing-editor',
+      'step4-writing-actions',
+      'step5-milestone-banner',
+      'step5-studio-handoff',
+      'step5-metrics-grid',
+      'step5-next-steps',
       'studio-mode-switch',
       'studio-audio-controls',
       'studio-stage',

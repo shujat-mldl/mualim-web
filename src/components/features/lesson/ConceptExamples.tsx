@@ -295,18 +295,21 @@ export function ConceptExamples({
         <h2>{content.conceptTitle}</h2>
       </div>
 
-      <MasteryCriteriaBar
-        title="Step 2 Pass Criteria"
-        checks={conceptMastery.checks}
-        passed={conceptMastery.passed}
-        coachingHint={conceptMastery.coachingHint}
-        showHint={listenedCount > 0 && !conceptMastery.passed}
-      />
+      <div data-tour="step2-pass-criteria">
+        <MasteryCriteriaBar
+          title="Step 2 Pass Criteria"
+          checks={conceptMastery.checks}
+          passed={conceptMastery.passed}
+          coachingHint={conceptMastery.coachingHint}
+          showHint={listenedCount > 0 && !conceptMastery.passed}
+        />
+      </div>
 
       {/* Interactive 4-Beat Stage Deck Switcher */}
       {availableBeats.length > 1 ? (
         <div
           className="beat-switcher"
+          data-tour="step2-beat-tabs"
           role="group"
           aria-label="Concept learning beats"
         >
@@ -343,7 +346,7 @@ export function ConceptExamples({
           {urduSupport ? <UrduGloss text={content.urduConcept} /> : null}
 
           {/* Side-by-Side Slip to Avoid vs. Natural English */}
-          <div className="contrast-split-grid">
+          <div className="contrast-split-grid" data-tour="step2-slip-contrast">
             <div className="contrast-card is-avoid">
               <span className="contrast-card-label">Slip to Avoid</span>
               <p className="contrast-card-text">{content.badExample}</p>
@@ -425,7 +428,7 @@ export function ConceptExamples({
             </span>
           </div>
 
-          <div className="model-voices-grid">
+          <div className="model-voices-grid" data-tour="step2-model-voices">
             {content.examples.map((example, index) => {
               const isLoadingExample =
                 playingTurnIndex === null &&

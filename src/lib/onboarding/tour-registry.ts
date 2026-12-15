@@ -3,6 +3,12 @@ export type OnboardingRouteKey =
   | 'learning-path'
   | 'unit-overview'
   | 'lesson'
+  | 'lesson-step-1'
+  | 'lesson-step-2'
+  | 'lesson-step-3'
+  | 'lesson-step-4-grammar'
+  | 'lesson-step-4-writing'
+  | 'lesson-step-5'
   | 'speaking-studio'
   | 'speaking-partner'
   | 'vocabulary'
@@ -16,6 +22,12 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'learning-path',
   'unit-overview',
   'lesson',
+  'lesson-step-1',
+  'lesson-step-2',
+  'lesson-step-3',
+  'lesson-step-4-grammar',
+  'lesson-step-4-writing',
+  'lesson-step-5',
   'speaking-studio',
   'speaking-partner',
   'vocabulary',
@@ -288,15 +300,58 @@ export function resolveOnboardingRouteKey(
 }
 
 /**
- * Resolves the active contextual tour key, upgrading `/speaking-studio` to the
- * dedicated 5-step `'speaking-partner'` co-op walkthrough whenever Partner Lab
- * mode is active via live UI state or `?mode=partner`.
+ * Resolves the active contextual tour key:
+ * - Upgrades `/lessons/[lessonId]` to the active step's dedicated spotlight walkthrough
+ *   (`lesson-step-1`..`lesson-step-5`, splitting Step 4 into Grammar vs. Writing sub-stages).
+ * - Upgrades `/speaking-studio` to the dedicated 5-step `'speaking-partner'` co-op walkthrough
+ *   whenever Partner Lab mode is active via live UI state or `?mode=partner`.
  */
 export function resolveActiveOnboardingTourKey(
   pathname: string,
-  options?: { studioMode?: 'coach' | 'partner' | null; search?: string }
+  options?: {
+    studioMode?: 'coach' | 'partner' | null;
+    lessonStep?: number | null;
+    step4Tab?: 'grammar' | 'writing' | null;
+    search?: string;
+  }
 ): OnboardingRouteKey | null {
   const baseKey = resolveOnboardingRouteKey(pathname);
+
+  if (baseKey === 'lesson') {
+    let stepNum: number | null =
+      typeof options?.lessonStep === 'number' &&
+      Number.isInteger(options.lessonStep) &&
+      options.lessonStep >= 1 &&
+      options.lessonStep <= 5
+        ? options.lessonStep
+        : null;
+
+    if (stepNum === null) {
+      try {
+        const rawStep = new URLSearchParams(options?.search ?? '').get('step');
+        if (rawStep) {
+          const parsed = Number.parseInt(rawStep, 10);
+          if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 5) {
+            stepNum = parsed;
+          }
+        }
+      } catch {
+        // Ignore malformed query strings gracefully.
+      }
+    }
+
+    const resolvedStep = stepNum ?? 1;
+    if (resolvedStep === 1) return 'lesson-step-1';
+    if (resolvedStep === 2) return 'lesson-step-2';
+    if (resolvedStep === 3) return 'lesson-step-3';
+    if (resolvedStep === 4) {
+      return options?.step4Tab === 'writing'
+        ? 'lesson-step-4-writing'
+        : 'lesson-step-4-grammar';
+    }
+    return 'lesson-step-5';
+  }
+
   if (baseKey !== 'speaking-studio') {
     return baseKey;
   }
@@ -708,6 +763,530 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Complete the current step activity, then click Continue here to move forward.',
         targetSelector: '[data-tour="lesson-transport"]',
         fallbackSelector: '.lesson-stage-transport',
+      },
+    ],
+  },
+
+  'lesson-step-1': {
+    routeKey: 'lesson-step-1',
+    tourTitle: 'Step 1 · Goal & 15-Second Warm-Up Guide',
+    tourBadge: 'Step 1 · Goal & Warm-Up',
+    steps: [
+      {
+        id: 's1-stepper',
+        eyebrow: '5-Step Lesson Track',
+        title: 'Your 5-Step Lesson Roadmap (Step 1 -> Step 5)',
+        body: 'These 5 connected orbs guide you from a relaxed 15-second warm-up all the way to a live AI Speaking Studio conversation, turning dark green as each step is mastered.',
+        highlights: [
+          'Connected Progression: Warm-Up -> Concept -> Rehearsal -> Grammar & Writing -> Summary & Speaking',
+          'Live Green Checkmarks: each orb flips to dark green (✓ Done) the moment its goals pass',
+          'Open Previewing: click any step tab freely to peek ahead without losing progress',
+        ],
+        urduBody:
+          'یہ پانچ جڑے ہوئے مراحل آپ کو 15 سیکنڈ کے آسان وارم اپ سے لائیو اے آئی اسپیکنگ اسٹوڈیو تک لے جاتے ہیں، اور ہر مرحلہ مکمل ہوتے ہی سبز ہو جاتا ہے۔',
+        tryItHint:
+          'Glance across the 5 orbs above — Step 1 is highlighted in active gold right now.',
+        targetSelector: '[data-tour="lesson-stepper"]',
+        fallbackSelector: '.stepper-connected',
+      },
+      {
+        id: 's1-criteria',
+        eyebrow: 'Clear Step 1 Goals',
+        title: 'How to Pass Step 1 (3 Bite-Sized Goals)',
+        body: 'Before you touch the microphone, this live criteria bar shows the exact three mini-goals needed to master Step 1 so there is zero guesswork.',
+        highlights: [
+          '3 Live Requirement Chips: Complete Spot the Slip, Speak at least 5 seconds & Speak at least 8 words',
+          'Red -> Orange -> Dark Green Bar: fills up and shifts color live as each chip flips to ✓',
+          'Instant Mastery Badge: turns emerald green automatically once all three chips are satisfied',
+        ],
+        urduBody:
+          'یہ بار آپ کو پہلا مرحلہ پاس کرنے کے تین واضح اہداف دکھاتی ہے: غلطی پکڑیں، کم از کم 5 سیکنڈ بولیں، اور کم از کم 8 الفاظ ادا کریں۔',
+        tryItHint:
+          'Keep an eye on these 3 goal chips — they will flip emerald green as soon as you complete each part.',
+        targetSelector: '[data-tour="step1-pass-criteria"]',
+        fallbackSelector: '[aria-label="Step mastery criteria"]',
+      },
+      {
+        id: 's1-briefing',
+        eyebrow: 'Real-World Context',
+        title: 'Mission Briefing, Why This Matters & Real-Life Role Tiles',
+        body: 'Picture the real school or everyday situation before you speak so your sentences sound purposeful instead of memorized.',
+        highlights: [
+          'Why This Matters Drawer: tap to read how this speaking skill helps in real classrooms and interviews',
+          'Nastaliq Urdu Overview: toggled live from the top bar (Urdu: ON) for instant clarity',
+          'Setting · Your Role · Goal Tiles: anchor who you are talking to and what you want to express',
+        ],
+        urduBody:
+          'بولنے سے پہلے ماحول، اپنا کردار اور مقصد پڑھیں، اور چاہیں تو Why this matters کھول کر اس سبق کی عملی اہمیت دیکھیں۔',
+        tryItHint:
+          'Try clicking Why this matters on this card to preview how the lesson applies to real conversations.',
+        targetSelector: '[data-tour="step1-mission-briefing"]',
+        fallbackSelector: '.mission-ticket-card',
+      },
+      {
+        id: 's1-slip',
+        eyebrow: 'Ear-Training Flip Card',
+        title: 'Spot the Slip Ear-Training Flip Card',
+        body: 'Train your ear in 10 seconds by spotting a common awkward phrasing first, then flipping the card to hear how a confident speaker says it naturally.',
+        highlights: [
+          'Read the Awkward Slip first and guess what sounds stiff or unnatural',
+          'Click Reveal Natural Fix — this immediately checks off Goal 1 of Step 1!',
+          'Tap Hear Natural Fix and read "Why it works" to lock in the rhythm before recording',
+        ],
+        urduBody:
+          'پہلے عام غلط جملہ پڑھیں، پھر Reveal Natural Fix دبا کر درست انگریزی دیکھیں اور Hear Natural Fix سے اس کا قدرتی لہجہ سنیں۔',
+        tryItHint:
+          'Click Reveal Natural Fix right now to complete Goal 1 and unlock the audio fix button.',
+        targetSelector: '[data-tour="step1-spot-slip"]',
+        fallbackSelector: '[data-tour="step1-mission-briefing"]',
+      },
+      {
+        id: 's1-warmup',
+        eyebrow: 'Verified Voice Warm-Up',
+        title: 'Quick 15-Second Spoken Warm-Up (+10 Fluency XP)',
+        body: 'Speak 1–2 relaxed full sentences aloud right here to wake up your speaking voice and earn your first +10 Fluency XP for this lesson.',
+        highlights: [
+          'Read the italic speaking prompt, then click Record 15-Sec Warm-Up and watch the 16-bar live voice meter',
+          'Click Finish & Verify Warm-Up after 1–2 clear sentences (at least 5 seconds & 8 words)',
+          'Review "What we heard" below the mic and use Try Warm-Up Again freely anytime',
+        ],
+        urduBody:
+          'Record 15-Sec Warm-Up دبا کر 1 سے 2 واضح جملے بولیں، پھر Finish & Verify Warm-Up پر کلک کر کے اپنا ٹرانسکرپٹ دیکھیں اور +10 XP کمائیں۔',
+        tryItHint:
+          'Click Record 15-Sec Warm-Up when ready — even 6–8 clear seconds is enough to pass Step 1!',
+        targetSelector: '[data-tour="step1-warmup-stage"]',
+        fallbackSelector: '.voice-coach-stage',
+      },
+    ],
+  },
+
+  'lesson-step-2': {
+    routeKey: 'lesson-step-2',
+    tourTitle: 'Step 2 · Concept & Model Examples Guide',
+    tourBadge: 'Step 2 · Concept & Examples',
+    steps: [
+      {
+        id: 's2-criteria',
+        eyebrow: 'Step 2 Mastery Rule',
+        title: 'How to Pass Step 2 (2 Audio Listens or Dialogue Play)',
+        body: 'Master Step 2 effortlessly by listening closely to at least 2 model voices — or playing the full Karaoke Dialogue in Tab 3 — so natural rhythm sinks in before you rehearse.',
+        highlights: [
+          '2 Model Listens Pass Automatically: tap Hear Model on any 2 cards (or Play Full Dialogue in Tab 3)',
+          'Live Listen Counter: tracks your progress from 0 / 2 listens to Step Mastered green',
+          'Silent Lab PC Fallback: tick "My lab PC has no speakers" at the bottom if your workstation has no audio',
+        ],
+        urduBody:
+          'دوسرا مرحلہ مکمل کرنے کے لیے کم از کم 2 ماڈل مثالیں سنیں یا Karaoke Dialogue چلائیں؛ اگر کمپیوٹر میں اسپیکر نہ ہوں تو نیچے دیا گیا آپشن منتخب کریں۔',
+        tryItHint:
+          'Listen to 2 model cards below and watch this Step 2 Pass Criteria bar turn dark green.',
+        targetSelector: '[data-tour="step2-pass-criteria"]',
+        fallbackSelector: '[aria-label="Step mastery criteria"]',
+      },
+      {
+        id: 's2-beats',
+        eyebrow: '4 Interactive Concept Tabs',
+        title: 'Explore All 4 Interactive Concept Sub-Tabs',
+        body: 'Switch across four focused micro-tabs inside Step 2 so you can absorb the core rule, fix Urdu-to-English habits, hear a full classroom dialogue, and tune word stress.',
+        highlights: [
+          '1. Rule & Model Voices & 2. Common Speaking Slips: core pattern, numbered Key Rules & tap-to-flip L1 habit fixes',
+          '3. Karaoke Dialogue: full back-and-forth school conversation with highlighted phrases & Play Full Dialogue',
+          '4. Stress & Pronunciation: word stress guides (CAPS), IPA symbols & 0.85x Slow vs. 1.0x Natural audio',
+        ],
+        urduBody:
+          'ان چار ذیلی ٹیبز میں اصول و ماڈل آوازیں، عام بول چال کی غلطیاں، مکالمہ (Karaoke Dialogue) اور تلفظ و زور (Stress) کی مشق موجود ہے۔',
+        tryItHint:
+          'Try clicking tabs 2, 3, or 4 here to explore tap-to-flip slips, Karaoke Dialogue, and pronunciation stress.',
+        targetSelector: '[data-tour="step2-beat-tabs"]',
+        fallbackSelector: '[data-tour="step2-slip-contrast"]',
+      },
+      {
+        id: 's2-contrast',
+        eyebrow: 'Side-by-Side Phrasing',
+        title: 'Slip to Avoid vs. Natural English & Key Rule Pills',
+        body: 'Seeing a blunt or awkward phrasing right beside the polite, natural version makes the difference click instantly — then explore the numbered rule pills right beneath it.',
+        highlights: [
+          'Red vs. Green Contrast: compare what sounds abrupt against clear, natural English',
+          '1-Tap Listen Button: hear the Natural English example at your chosen coach pace',
+          'Numbered Key Rule Pills (01, 02): tap each pill directly below to inspect extra spoken examples',
+        ],
+        urduBody:
+          'بائیں طرف بچنے والی غلطی اور دائیں طرف قدرتی انگریزی کا موازنہ کریں، Listen دبائیں، اور نیچے دیے گئے 01، 02 اصول چپس پر کلک کریں۔',
+        tryItHint:
+          'Click Listen on the Natural English card, then tap rule pills 01 and 02 below it.',
+        targetSelector: '[data-tour="step2-slip-contrast"]',
+        fallbackSelector: '.contrast-split-grid',
+      },
+      {
+        id: 's2-models',
+        eyebrow: 'Listen & Shadow Practice',
+        title: 'Model Voices (Listen & Repeat) (0 / 2 Listens)',
+        body: 'Tap Hear Model on at least two sentence cards, echo each rhythm aloud in your own voice, and check the short coaching tip tucked under every sentence.',
+        highlights: [
+          'Tap Hear Model on 2+ Cards: each listened card earns a green ✓ Listened badge',
+          'Shadow Aloud: repeat the sentence right after the voice finishes to train muscle memory',
+          'Practical Tip Line: highlights exact tone, pauses, or word choices beneath each model',
+        ],
+        urduBody:
+          'کم از کم دو کارڈز پر Hear Model دبا کر آواز سنیں، ساتھ ساتھ بلند آواز میں دہرائیں، اور ہر جملے کے نیچے دیا گیا Tip پڑھیں۔',
+        tryItHint:
+          'Click Hear Model on Card 1 and Card 2 right now to turn Step 2 green.',
+        targetSelector: '[data-tour="step2-model-voices"]',
+        fallbackSelector: '.model-voices-grid',
+      },
+      {
+        id: 's2-coach-dock',
+        eyebrow: 'Personal Pacing & Urdu Support',
+        title: 'SpeakUp Coach Dock: 0.85x Calm Speed & Urdu Hints',
+        body: 'Your persistent Coach Dock stays right below every step so you can slow all lesson audio down to 0.85x Calm or open an instant Nastaliq Urdu coach explanation.',
+        highlights: [
+          '0.85x Calm · 1.0x Natural · 1.15x Fast: adjusts playback speed across every Listen button on the page',
+          'Hear Coach Tip: replays a spoken summary of how to succeed on the current step',
+          'Show Coach Urdu Hint: opens a step-focused Nastaliq Urdu coaching tip whenever needed',
+        ],
+        urduBody:
+          'اگر انگریزی آواز تیز لگے تو یہاں سے 0.85x Calm منتخب کریں، Hear Coach Tip سنیں، یا Show Coach Urdu Hint کھولیں۔',
+        tryItHint:
+          'Try clicking 0.85x Calm or Show Coach Urdu Hint on the Coach Dock right now.',
+        targetSelector: '[data-tour="lesson-coach-dock"]',
+        fallbackSelector: '.coach-dock',
+      },
+    ],
+  },
+
+  'lesson-step-3': {
+    routeKey: 'lesson-step-3',
+    tourTitle: 'Step 3 · Guided Speaking Rehearsal Guide',
+    tourBadge: 'Step 3 · Guided Speaking',
+    steps: [
+      {
+        id: 's3-criteria',
+        eyebrow: 'Step 3 Spoken Targets',
+        title: 'How to Pass Step 3 (3 Clear Spoken Targets)',
+        body: 'Step 3 rewards calm, connected speaking — hit these three transparent targets in one short rehearsal to unlock +20 Fluency XP.',
+        highlights: [
+          'At Least 12 Seconds of Verified Speech: 2–3 steady sentences easily reach this mark',
+          'At Least 20 Spoken Words: full, natural thoughts beat rushed single words',
+          'Use At Least 1 Target Lesson Word/Phrase: weaves today’s lesson language into your voice',
+        ],
+        urduBody:
+          'تیسرا مرحلہ پاس کرنے کے تین واضح ہدف ہیں: کم از کم 12 سیکنڈ بولیں، کم از کم 20 الفاظ ادا کریں، اور کم از کم 1 ہدف لفظ استعمال کریں۔',
+        tryItHint:
+          'Review these 3 targets first so you know exactly how to turn the whole bar dark green.',
+        targetSelector: '[data-tour="step3-pass-criteria"]',
+        fallbackSelector: '[aria-label="Step mastery criteria"]',
+      },
+      {
+        id: 's3-cues',
+        eyebrow: 'Confidence Warm-Up Tab',
+        title: 'Speaking Frame vs. Echo & Shadow Lines Warm-Up Tab',
+        body: 'Feeling unsure before recording? Flip to Echo & Shadow Lines first to practice crisp model sentences at 0.85x or 1.0x speed, then switch back to build your own answer.',
+        highlights: [
+          'Echo & Shadow Lines Tab: listen at 0.85x slow or 1.0x natural, repeat aloud, and tick each checkbox',
+          'Speaking Frame & Target Words Tab: combines your prompt, starter audio, 3-step outline, and keyword radar',
+          'Switch freely between tabs before pressing Start 30-Second Rehearsal',
+        ],
+        urduBody:
+          'اگر بولنے سے پہلے جھجک محسوس ہو تو پہلے Echo & Shadow Lines ٹیب میں 0.85x یا 1.0x آواز سن کر دہرائیں، پھر واپس Speaking Frame پر آئیں۔',
+        tryItHint:
+          'Try opening Echo & Shadow Lines to preview slow/natural shadow lines before you record.',
+        targetSelector: '[data-tour="step3-cue-tabs"]',
+        fallbackSelector: '[data-tour="step3-starter-frame"]',
+      },
+      {
+        id: 's3-frame',
+        eyebrow: 'Never Freeze Mid-Sentence',
+        title: 'Your Rehearsal Prompt, Hear Starter & 3-Step Speaking Frame',
+        body: 'This left coaching card gives you a smooth opening line and a numbered 1 -> 2 -> 3 blueprint so your thoughts flow naturally without pausing in panic.',
+        highlights: [
+          'Your Rehearsal Prompt: clearly states the exact scenario you are responding to',
+          'Hear Starter Button: tap to hear how to launch your first sentence with confidence',
+          '3-Step Speaking Frame (1 -> 2 -> 3): glance down each numbered cue while speaking',
+        ],
+        urduBody:
+          'یہاں آپ کا مشقی موضوع، جملے کا آغاز سننے کے لیے Hear Starter بٹن، اور تین نکاتی بولنے کا فریم دیا گیا ہے تاکہ بولتے وقت تسلسل نہ ٹوٹے۔',
+        tryItHint:
+          'Click Hear Starter right now to hear a smooth opening line you can borrow.',
+        targetSelector: '[data-tour="step3-starter-frame"]',
+        fallbackSelector: '.mission-ticket-card',
+      },
+      {
+        id: 's3-keywords',
+        eyebrow: 'Live Keyword Radar',
+        title: 'Live-Lighting Target Words Radar',
+        body: 'Pick one or two target words from these chips before you start recording — the moment SpeakUp verifies them in your transcript, they light up emerald green!',
+        highlights: [
+          'Choose 1–2 Favorite Words Ahead of Time so they sit ready at the tip of your tongue',
+          'Automatic Emerald ✓ Glow: every target word heard in your voice lights up green on verification',
+          'Hitting just 1 target word satisfies Step 3’s vocabulary target immediately',
+        ],
+        urduBody:
+          'ریکارڈنگ سے پہلے ان ہدف الفاظ میں سے 1 یا 2 الفاظ ذہن میں رکھیں — جیسے ہی آپ انہیں بولیں گے، وہ خود بخود سبز ہو جائیں گے۔',
+        tryItHint:
+          'Pick 1 or 2 target word chips here right now and plan how to drop them into your answer.',
+        targetSelector: '[data-tour="step3-target-words"]',
+        fallbackSelector: '[data-tour="step3-starter-frame"]',
+      },
+      {
+        id: 's3-stage',
+        eyebrow: '30-Second Rehearsal Mic',
+        title: '30-Second Voice Rehearsal (00:30 Ring & +20 XP)',
+        body: 'Press record, follow the 3-step frame for 2–3 calm sentences, and click Finish & Verify Rehearsal — you do not need to fill all 30 seconds (12s+ is plenty!).',
+        highlights: [
+          '00:30 Circular Countdown Ring: shows gentle remaining time while you speak',
+          'Finish Early Anytime: click Finish & Verify Rehearsal as soon as you finish 2–3 clear sentences',
+          'Verified Transcript & Unlimited Retries: check what was heard, earn +20 XP, and retry freely',
+        ],
+        urduBody:
+          'Start 30-Second Rehearsal دبا کر 2 سے 3 پراعتماد جملے بولیں (12 سیکنڈ کافی ہیں)، پھر Finish & Verify Rehearsal پر کلک کر کے +20 XP کمائیں۔',
+        tryItHint:
+          'Click Start 30-Second Rehearsal when ready and glance at your 3-step frame on the left.',
+        targetSelector: '[data-tour="step3-rehearsal-stage"]',
+        fallbackSelector: '.voice-coach-stage',
+      },
+    ],
+  },
+
+  'lesson-step-4-grammar': {
+    routeKey: 'lesson-step-4-grammar',
+    tourTitle: 'Step 4 · Grammar Practice Complete Guide',
+    tourBadge: 'Step 4 · Grammar Practice',
+    steps: [
+      {
+        id: 's4g-tabs',
+        eyebrow: 'Two Parts to Step 4',
+        title: 'Two Parts to Master Step 4: Grammar + Writing',
+        body: 'Step 4 locks in both accuracy and expression through two quick tabs at the top right — each earns its own green checkmark, and passing both completes Step 4.',
+        highlights: [
+          'Grammar Tab (≥ 80%): solve the lesson’s sentence puzzles and read instant explanations',
+          'Writing Tab (40–120w, ≥ 70%): write a short paragraph using at least 2 target keywords',
+          'Live Tab Checkmarks (✓): see immediately which half is passed and which half remains',
+        ],
+        urduBody:
+          'چوتھے مرحلے کے دو حصے ہیں: گرامر (80% یا زیادہ) اور لکھائی (40 تا 120 الفاظ، 70% یا زیادہ)۔ دونوں پر ✓ آتے ہی چوتھا مرحلہ مکمل ہو جاتا ہے۔',
+        tryItHint:
+          'Finish Grammar here first, then switch to the Writing tab right next to it (with its own guided tour!).',
+        targetSelector: '[data-tour="step4-mode-tabs"]',
+        fallbackSelector: '[aria-label="Grammar or Writing Tab"]',
+      },
+      {
+        id: 's4g-criteria',
+        eyebrow: 'Grammar Pass Target',
+        title: 'Grammar Mastery Target (Score ≥ 80%)',
+        body: 'Score 80% or higher (for example, 4 out of 5 questions correct) to turn the Grammar mastery bar emerald green and check off the Grammar tab.',
+        highlights: [
+          'Transparent 80% Threshold: clearly displays your current correct score out of total questions',
+          'Zero-Penalty Retries: missing a question never locks you out — fix only missed items',
+          'Turns Dark Emerald Green as soon as your checked score reaches 80%+',
+        ],
+        urduBody:
+          'گرامر کا حصہ پاس کرنے کے لیے 80% یا زیادہ اسکور درکار ہے (مثلاً 5 میں سے کم از کم 4 درست جواب) تاکہ یہ بار سبز ہو جائے۔',
+        tryItHint:
+          'Watch this bar update immediately after you click Check My Answers below.',
+        targetSelector: '[data-tour="step4-grammar-criteria"]',
+        fallbackSelector: '[aria-label="Step mastery criteria"]',
+      },
+      {
+        id: 's4g-layout',
+        eyebrow: 'Full Sheet Default & Deck Mode',
+        title: 'Full Sheet (Default) vs. Card Deck & Q1–Q5 Pills',
+        body: 'Full Sheet opens by default so you can scan and answer every grammar puzzle on one clean page — or flip to Card Deck anytime for one-card-at-a-time focus.',
+        highlights: [
+          'Full Sheet (Default): view and answer all questions together without extra clicking',
+          'Card Deck Mode: isolate one puzzle at a time with automatic jump to the next unanswered card',
+          'Q1–Q5 Status Pills: mark answered dots, emerald ✓ correct answers, and crimson ! items to fix',
+        ],
+        urduBody:
+          'Full Sheet پہلے سے کھلا ہوتا ہے تاکہ تمام سوالات ایک ہی صفحے پر نظر آئیں؛ اگر ایک وقت میں ایک سوال حل کرنا ہو تو Card Deck چنیں یا Q1–Q5 بٹن دبائیں۔',
+        tryItHint:
+          'Notice Full Sheet is already selected by default — click Card Deck anytime if you prefer single-card focus.',
+        targetSelector: '[data-tour="step4-layout-toolbar"]',
+        fallbackSelector: '.deck-view-switcher',
+      },
+      {
+        id: 's4g-questions',
+        eyebrow: 'Interactive Sentence Puzzles',
+        title: 'Word-Tile Sentence Puzzles & Instant Explanations',
+        body: 'Tap option tile A, B, or C on each sentence puzzle to snap the natural English phrasing right into the blank slot and check your instinct.',
+        highlights: [
+          'Live Sentence Blank Preview: your chosen option fills directly into the sentence so you can read it naturally',
+          'Category Badges: shows whether each item tests Verb Tense, Connector, Structure, or Spot the Error',
+          'Instant "Why:" Coaching Notes: explain every answer right below the card after you check',
+        ],
+        urduBody:
+          'ہر سوال میں A، B یا C ٹائل پر کلک کر کے خالی جگہ پُر کریں اور جملہ مکمل پڑھیں؛ جانچ کے بعد ہر کارڈ کے نیچے "Why:" وضاحت بھی ملتی ہے۔',
+        tryItHint:
+          'Tap an option tile on Q1 right now and watch it snap directly into the sentence blank.',
+        targetSelector: '[data-tour="step4-grammar-questions"]',
+        fallbackSelector: '.puzzle-deck-body',
+      },
+      {
+        id: 's4g-footer',
+        eyebrow: 'Smart Check & Retry Missed',
+        title: 'Check My Answers, Smart Retry Missed & Switch to Writing ->',
+        body: 'Submit your sheet with one click — if any items miss the mark, Retry Missed Questions locks your correct answers in green so you only redo what needs fixing.',
+        highlights: [
+          'Check My Answers: grades your sheet immediately and updates your Mastery Criteria bar',
+          'Smart Retry Missed Questions: keeps every correct answer locked green so you fix only missed ones',
+          'Switch to Writing ->: jumps straight into the Guided Writing pad and opens the Writing guide',
+        ],
+        urduBody:
+          'جوابات منتخب کرنے کے بعد Check My Answers دبائیں؛ غلطی کی صورت میں Retry Missed Questions صرف غلط سوالات دوبارہ حل کرواتا ہے، پھر Switch to Writing دبائیں۔',
+        tryItHint:
+          'After answering all questions, click Check My Answers here — then tap Switch to Writing ->.',
+        targetSelector: '[data-tour="step4-grammar-footer"]',
+        fallbackSelector: '.puzzle-footer-actions',
+      },
+    ],
+  },
+
+  'lesson-step-4-writing': {
+    routeKey: 'lesson-step-4-writing',
+    tourTitle: 'Step 4 · Guided Writing Studio Guide',
+    tourBadge: 'Step 4 · Guided Writing',
+    steps: [
+      {
+        id: 's4w-criteria',
+        eyebrow: 'Clear Writing Rubric',
+        title: 'Writing Pass Criteria (40–120 Words · ≥ 2 Keywords · ≥ 70%)',
+        body: 'Know the exact writing targets up front before you type a single word so your short paragraph passes smoothly on the first or second check.',
+        highlights: [
+          '40–120 Words: a crisp 3–5 sentence paragraph is the exact sweet spot',
+          'At Least 2 Target Keywords: weave today’s lesson vocabulary naturally into your sentences',
+          'Coach Rubric Score ≥ 70%: evaluates clarity, tense accuracy, and prompt focus',
+        ],
+        urduBody:
+          'لکھائی کا حصہ پاس کرنے کے تین واضح معیار ہیں: 40 سے 120 الفاظ لکھیں، کم از کم 2 ہدف الفاظ شامل کریں، اور کوچ اسکور 70% یا زیادہ حاصل کریں۔',
+        tryItHint:
+          'Check these 3 target pills — the word-count and keyword chips turn green live while you type!',
+        targetSelector: '[data-tour="step4-writing-criteria"]',
+        fallbackSelector: '[aria-label="Step mastery criteria"]',
+      },
+      {
+        id: 's4w-sidebar',
+        eyebrow: 'Live Writing Coach Rail',
+        title: 'Color-Graded Word Gauge, Live Green Target Keywords & Sample Peek',
+        body: 'This left coaching panel tracks your paragraph live as you write — showing your word gauge climb, lighting up used keywords, and offering an optional model peek.',
+        highlights: [
+          'Word Gauge (0 / 40–120w): shifts from Red -> Orange -> Light Green -> Dark Green as you write',
+          'Live Target Keywords: each chip lights up emerald green (✓) the second you type that word',
+          'Peek at Model Sample & Checklist: view an inspiration example and tick off quality checks before submitting',
+        ],
+        urduBody:
+          'بائیں پینل میں ورڈ گیج لائیو بڑھتا ہے، استعمال شدہ ہدف الفاظ فوراً سبز ہو جاتے ہیں، اور آپ ماڈل مثال یا چیک لسٹ بھی دیکھ سکتے ہیں۔',
+        tryItHint:
+          'Try clicking Peek at Model Sample here if you want to see how a strong 3–5 sentence answer looks.',
+        targetSelector: '[data-tour="step4-writing-sidebar"]',
+        fallbackSelector: '.writing-studio-sidebar',
+      },
+      {
+        id: 's4w-editor',
+        eyebrow: 'Auto-Saving Writing Pad',
+        title: 'Auto-Saving Writing Pad',
+        body: 'Draft a relaxed 3–5 sentence paragraph in your own words — SpeakUp auto-saves as you type so a school Wi-Fi hiccup never wipes your work.',
+        highlights: [
+          'Continuous Auto-Save: protects your draft automatically after every pause in typing',
+          'Shared Lab Privacy: signing out wipes local device drafts so the next classmate starts fresh',
+          'Write Naturally: focus on clear, complete sentences using today’s speaking pattern',
+        ],
+        urduBody:
+          'یہاں 3 سے 5 سادہ اور واضح جملوں کا پیراگراف لکھیں؛ آپ کی تحریر خود بخود محفوظ ہوتی رہتی ہے اور سائن آؤٹ پر کمپیوٹر سے صاف ہو جاتی ہے۔',
+        tryItHint:
+          'Click inside the writing box and type your first sentence — watch the Word Gauge respond live.',
+        targetSelector: '[data-tour="step4-writing-editor"]',
+        fallbackSelector: '#lessonWritingInput',
+      },
+      {
+        id: 's4w-actions',
+        eyebrow: 'Instant Rubric Coaching',
+        title: 'Check My Writing, Coach Rubric Feedback & Revision Steps',
+        body: 'Use the bottom action strip to save your draft, test grading with Try Sample Text, or run Check My Writing for instant coaching and revision steps.',
+        highlights: [
+          'Save Draft & Try Sample Text: save manually anytime or load a sample to see how evaluation works',
+          'Check My Writing: returns a 0–100 score, encouraging notes, tense tips & matched vocabulary badges',
+          'Actionable Revision Steps: if under 70%, follow the quick bullet tips and re-check to unlock Step 5',
+        ],
+        urduBody:
+          'تحریر مکمل کر کے Check My Writing دبائیں تاکہ فوری اسکور اور بہتری کے مشورے ملیں؛ آپ Save Draft یا Try Sample Text بھی استعمال کر سکتے ہیں۔',
+        tryItHint:
+          'Once you hit 40+ words and 2+ green keywords, click Check My Writing to master Step 4.',
+        targetSelector: '[data-tour="step4-writing-actions"]',
+        fallbackSelector: '.writing-studio-editor',
+      },
+    ],
+  },
+
+  'lesson-step-5': {
+    routeKey: 'lesson-step-5',
+    tourTitle: 'Step 5 · Summary & Speaking Studio Handoff Guide',
+    tourBadge: 'Step 5 · Summary & Speaking',
+    steps: [
+      {
+        id: 's5-milestone',
+        eyebrow: 'Lesson Milestone Banner',
+        title: '+50 Fluency XP Milestone Banner (or 1-Click Step Jump-Backs)',
+        body: 'Step 5 celebrates your lesson mastery automatically when Steps 1–4 are complete — or gives you instant jump-back buttons if you previewed ahead early.',
+        highlights: [
+          '+50 Fluency XP Milestone: awarded automatically the moment Steps 1–4 are all green',
+          '1-Click Go to Step X -> Buttons: if any beat is still pending, jump straight back without hunting',
+          'Live XP Sync: your Topbar Fluency XP and Unit Progress ring update immediately',
+        ],
+        urduBody:
+          'پہلے چار مراحل مکمل ہونے پر یہاں خود بخود +50 Fluency XP سنگ میل مل جاتا ہے، ورنہ باقی مراحل پر فوراً جانے کے لیے بٹن نظر آتے ہیں۔',
+        tryItHint:
+          'Check this banner — if any earlier step is listed, tap Go to Step X -> to claim your +50 XP.',
+        targetSelector: '[data-tour="step5-milestone-banner"]',
+        fallbackSelector: '.summary-launchpad',
+      },
+      {
+        id: 's5-studio',
+        eyebrow: 'Live Speaking Handoff',
+        title: 'Open AI Speaking Studio (Live Conversation on This Lesson!)',
+        body: 'Turn what you just rehearsed into real spoken confidence — this button launches the Speaking Studio pre-loaded with this exact lesson’s topic and target phrases.',
+        highlights: [
+          'Pre-Loaded Lesson Topic: your AI Coach opens a live back-and-forth chat tuned to this lesson',
+          'Solo 1-on-1 or 2-Up Classmate Partner: practice alone or switch to 4-round co-op with a lab partner',
+          '6-Skill Fluency Radar: unlock detailed pronunciation, grammar & sentence upgrade cards after Turn 1',
+        ],
+        urduBody:
+          'Open AI Speaking Studio پر کلک کرتے ہی اسی سبق کا موضوع لائیو گفتگو میں کھل جاتا ہے جہاں آپ اے آئی کوچ یا ہم جماعت پارٹنر کے ساتھ بول سکتے ہیں۔',
+        tryItHint:
+          'Click Open AI Speaking Studio right here whenever you are ready for a live voice conversation.',
+        targetSelector: '[data-tour="step5-studio-handoff"]',
+        fallbackSelector: '.summary-studio-handoff',
+      },
+      {
+        id: 's5-metrics',
+        eyebrow: 'Live Progress Snapshot',
+        title: 'Live Lesson Snapshot (Steps Completed, Speaking Today, Next Step)',
+        body: 'See your lesson completion tally and verified speaking minutes earned today at one clean glance before choosing your next move.',
+        highlights: [
+          'Steps Completed (out of 5): confirms full 5 / 5 mastery once Steps 1–4 and the milestone are done',
+          'Speaking Today (min): tracks your real verified voice minutes across lessons and studios today',
+          'Next Step Indicator: keeps your momentum pointing straight into live AI Speaking Studio practice',
+        ],
+        urduBody:
+          'یہ تین کارڈز آپ کے مکمل شدہ مراحل (5 میں سے)، آج کی تصدیق شدہ اسپیکنگ منٹس، اور اگلے بہترین قدم کا فوری خلاصہ دکھاتے ہیں۔',
+        tryItHint:
+          'Check your Steps Completed count here — 5 / 5 means this lesson is completely mastered!',
+        targetSelector: '[data-tour="step5-metrics-grid"]',
+        fallbackSelector: '.summary-launchpad',
+      },
+      {
+        id: 's5-next',
+        eyebrow: 'Keep Your Momentum',
+        title: 'Continue Your Learning Hub (Next Lesson, Vocab Deck, Skill Gym, Today)',
+        body: 'Choose how to build on this lesson right from this four-tile launch strip — move directly to the next lesson or reinforce unit vocabulary and drills.',
+        highlights: [
+          'Next Lesson (L2–L5) or Unit Quest Hub: advance smoothly along the unit’s 5-lesson arc',
+          'Unit Vocabulary Deck & Unit Skill Gym: drill 3D pronunciation cards or extra 5-question grammar puzzles',
+          'Back to Today’s Studio: return to your daily dashboard with this unit still focused',
+        ],
+        urduBody:
+          'یہاں سے آپ فوراً اگلے سبق، یونٹ وکیبلری ڈیک، اسکل جم، یا واپس Today’s Studio پر جا کر اپنی سیکھنے کی رفتار برقرار رکھ سکتے ہیں۔',
+        tryItHint:
+          'Pick any of these 4 launch tiles to continue your learning journey right away.',
+        targetSelector: '[data-tour="step5-next-steps"]',
+        fallbackSelector: '.summary-next-steps-strip',
       },
     ],
   },

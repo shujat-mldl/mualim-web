@@ -856,21 +856,51 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(tourDock).toBeVisible();
     await expect(tourDock).toContainText('Unit Classroom · Step 1 of 6');
 
-    // 7. Deep Lesson Sub-Beat Progressive Disclosure (/lessons/u5-l1?onboarding=1)
+    // 7. Deep Lesson Sub-Beat Progressive Disclosure & Dynamic Step 1..5 + Writing Spotlight Tours (/lessons/u5-l1?onboarding=1)
     await page.goto('/lessons/u5-l1?onboarding=1');
     const lessonGuide = page.getByRole('region', {
       name: 'Lesson step progressive guide',
     });
     await expect(lessonGuide).toBeVisible();
     await expect(lessonGuide).toContainText('15-Sec Voice Warm-Up');
+    await expect(tourDock).toBeVisible();
+    await expect(tourDock).toContainText('Step 1 · Goal & Warm-Up · Step 1 of 5');
+    await expect(page.locator('.tour-leader-arrow-svg')).toBeVisible();
 
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(lessonGuide).toContainText('Step 2');
     await expect(lessonGuide).toContainText('2 model examples');
+    await expect(tourDock).toContainText(
+      'Step 2 · Concept & Examples · Step 1 of 5'
+    );
+
+    await page.getByRole('tab', { name: /Guided Speaking/ }).click();
+    await expect(lessonGuide).toContainText('3-Step Frame');
+    await expect(tourDock).toContainText(
+      'Step 3 · Guided Speaking · Step 1 of 5'
+    );
 
     await page.getByRole('tab', { name: /Grammar & Writing/ }).click();
     await expect(lessonGuide).toContainText('Step 4');
-    await expect(lessonGuide).toContainText('two quick parts');
+    await expect(lessonGuide).toContainText('Full Sheet');
+    await expect(
+      page.getByRole('button', { name: 'Full Sheet' })
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(tourDock).toContainText(
+      'Step 4 · Grammar Practice · Step 1 of 5'
+    );
+
+    await page.getByRole('tab', { name: /^Writing/ }).click();
+    await expect(lessonGuide).toContainText('Word Gauge');
+    await expect(tourDock).toContainText(
+      'Step 4 · Guided Writing · Step 1 of 4'
+    );
+
+    await page.getByRole('tab', { name: /Summary & Speaking/ }).click();
+    await expect(lessonGuide).toContainText('Step 5');
+    await expect(tourDock).toContainText(
+      'Step 5 · Summary & Speaking · Step 1 of 4'
+    );
 
     // 8. Speaking Studio Progressive Disclosure + Dedicated 5-Step 2-Up Partner Lab Tour (/speaking-studio?onboarding=1)
     await page.goto('/speaking-studio?onboarding=1');

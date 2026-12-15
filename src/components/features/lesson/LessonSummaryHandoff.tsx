@@ -55,7 +55,10 @@ export function LessonSummaryHandoff({
       </div>
 
       {milestoneReached ? (
-        <div className="milestone-banner summary-celebration-hero">
+        <div
+          className="milestone-banner summary-celebration-hero"
+          data-tour="step5-milestone-banner"
+        >
           <div className="summary-celebration-left">
             <SpeakUpCoachAvatar variant="celebrating" size={88} />
             <div>
@@ -99,6 +102,7 @@ export function LessonSummaryHandoff({
       ) : (
         <div
           className="mualim-card"
+          data-tour="step5-milestone-banner"
           style={{
             background: 'var(--amber-50)',
             borderColor: 'var(--amber-200)',
@@ -181,7 +185,7 @@ export function LessonSummaryHandoff({
       )}
 
       {/* Primary Speaking Studio Handoff Card */}
-      <div className="summary-studio-handoff">
+      <div className="summary-studio-handoff" data-tour="step5-studio-handoff">
         <div>
           <h3
             style={{
@@ -214,7 +218,11 @@ export function LessonSummaryHandoff({
       </div>
 
       {/* Live Lesson Metrics */}
-      <div className="grid-12" style={{ margin: '18px 0' }}>
+      <div
+        className="grid-12"
+        data-tour="step5-metrics-grid"
+        style={{ margin: '18px 0' }}
+      >
         <div
           className="mualim-card col-4"
           style={{
@@ -263,7 +271,7 @@ export function LessonSummaryHandoff({
       </div>
 
       {/* Continue Your Learning Launch Strip */}
-      <div className="summary-next-steps-strip">
+      <div className="summary-next-steps-strip" data-tour="step5-next-steps">
         <div className="kpi-eyebrow" style={{ marginBottom: '10px' }}>
           Continue Your Learning
         </div>

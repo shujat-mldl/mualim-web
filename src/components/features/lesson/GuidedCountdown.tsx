@@ -454,13 +454,15 @@ export function GuidedCountdown({
         <h2>Practice Saying It Aloud</h2>
       </div>
 
-      <MasteryCriteriaBar
-        title="Step 3 Pass Criteria"
-        checks={currentEvaluation.checks}
-        passed={guidedSpeakingDone || currentEvaluation.passed}
-        coachingHint={currentEvaluation.coachingHint}
-        showHint={hasAttempted && !currentEvaluation.passed}
-      />
+      <div data-tour="step3-pass-criteria">
+        <MasteryCriteriaBar
+          title="Step 3 Pass Criteria"
+          checks={currentEvaluation.checks}
+          passed={guidedSpeakingDone || currentEvaluation.passed}
+          coachingHint={currentEvaluation.coachingHint}
+          showHint={hasAttempted && !currentEvaluation.passed}
+        />
+      </div>
 
       <div className="stage-split-grid">
         {/* LEFT COLUMN — 2-Tab Coaching Cue Deck */}
@@ -468,6 +470,7 @@ export function GuidedCountdown({
           {hasShadowLines ? (
             <div
               className="cue-deck-tabs"
+              data-tour="step3-cue-tabs"
               role="group"
               aria-label="Rehearsal cue deck"
             >
@@ -491,7 +494,7 @@ export function GuidedCountdown({
           ) : null}
 
           {cueTab === 'frame' || !hasShadowLines ? (
-            <div className="mission-ticket-card">
+            <div className="mission-ticket-card" data-tour="step3-starter-frame">
               <div className="kpi-eyebrow" style={{ color: 'var(--teal-700)', marginBottom: '6px' }}>
                 Your Rehearsal Prompt
               </div>
@@ -556,7 +559,7 @@ export function GuidedCountdown({
 
               {/* Live-Lighting Target Keyword Chips */}
               {displayKeywords.length > 0 ? (
-                <div className="keyword-radar-block">
+                <div className="keyword-radar-block" data-tour="step3-target-words">
                   <div className="keyword-radar-label">
                     <Sparkles size={13} aria-hidden="true" />
                     <span>
@@ -683,6 +686,7 @@ export function GuidedCountdown({
 
         {/* RIGHT COLUMN — Always-Visible Face-to-Face Coach 30-Second Rehearsal Stage */}
         <div
+          data-tour="step3-rehearsal-stage"
           className={`voice-coach-stage ${isRecording ? 'is-recording' : ''} ${
             guidedSpeakingDone ? 'is-mastered' : ''
           }`}

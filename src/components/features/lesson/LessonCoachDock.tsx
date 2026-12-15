@@ -153,6 +153,7 @@ export function LessonCoachDock({
   return (
     <aside
       className="coach-dock"
+      data-tour="lesson-coach-dock"
       role="region"
       aria-label="SpeakUp Coach assistant"
     >
