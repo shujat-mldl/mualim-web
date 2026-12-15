@@ -9032,7 +9032,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Reading & Critical Thinking",
     "summary": "Talk about online news, check whether claims are trustworthy, and express polite opinions.",
     "whyItMatters": "Helps you separate facts from rumours and communicate respectfully online and in class.",
-    "speakingTargetMin": 36,
+    "speakingTargetMin": 58,
     "objectives": [
       "Give a clear opinion with two simple supporting reasons.",
       "Spot respectful versus rude wording in messages and discussions."
@@ -9103,6 +9103,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ɒn ði ˈʌð.ər hænd/",
         "urdu": "دوسری جانب",
         "ex": "Fast chats save time; on the other hand, rushing often spreads misleading alerts."
+      },
+      {
+        "word": "misunderstanding",
+        "ipa": "/ˌmɪs.ʌn.dəˈstæn.dɪŋ/",
+        "urdu": "غلط فہمی",
+        "ex": "Adding one polite sentence prevents a misunderstanding in a busy class chat."
+      },
+      {
+        "word": "clarification",
+        "ipa": "/ˌklær.ɪ.fɪˈkeɪ.ʃən/",
+        "urdu": "وضاحت",
+        "ex": "When a forwarded timetable looked unclear, Bilal asked our teacher for clarification."
+      },
+      {
+        "word": "privacy",
+        "ipa": "/ˈprɪv.ə.si/",
+        "urdu": "رازداری / ذاتی معلومات کا تحفظ",
+        "ex": "Respecting privacy means never sharing a classmate’s phone number without permission."
+      },
+      {
+        "word": "double-check",
+        "ipa": "/ˌdʌb.əl ˈtʃek/",
+        "urdu": "دوبارہ تسلی کرنا",
+        "ex": "Always double-check exam announcements on the official school portal before replying."
       }
     ],
     "requiresCheckpoint": false,
@@ -9238,7 +9262,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "First, the source is unknown, so its credibility is doubtful."
           ],
           "speakPrompt": "Your classmate shares a viral news link claiming a new holiday. Respond with your opinion and two reasons why it should be verified.",
-          "speakStarter": "\"In my view, this news is fake. First, ... Second, ...\"",
+          "speakStarter": "\"In my view, we should verify ______ before forwarding it. First, ______; second, ______.\"",
           "speakingFrame": [
             "1. State your opinion politely: \"In my view, ...\"",
             "2. Give Reason 1 with \"First...\"",
@@ -9247,68 +9271,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which phrase correctly starts a polite opinion?",
+              "prompt": "1. Before forwarding any exam alert, always ______ the source on the official school portal.",
               "opts": [
-                "According to me",
-                "My opinion is",
-                "In my view"
+                "check",
+                "do",
+                "make"
               ],
-              "ans": "In my view",
-              "category": "structure",
-              "explanation": "\"In my view\" is the natural, polite way to introduce an opinion."
+              "ans": "check",
+              "category": "collocation",
+              "explanation": "\"Check the source\" is the standard media-literacy collocation for verifying a claim."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the correct verb form for the singular noun \"news\":",
+              "prompt": "2. First, confirm the website address; ______, ask your coordinator if the notice looks unusual.",
               "opts": [
-                "news is",
-                "news were",
-                "news are"
+                "because of",
+                "second",
+                "although"
               ],
-              "ans": "news is",
-              "category": "error_spot",
-              "explanation": "\"News\" is treated as singular here, so use \"is\"."
+              "ans": "second",
+              "category": "connector",
+              "explanation": "\"Second\" cleanly pairs with \"First\" to organize two clear reasons."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector best links a second reason?",
+              "prompt": "3. Which opening phrase uses clear, natural English register to introduce your opinion?",
               "opts": [
-                "Moreover",
-                "Second",
-                "Also"
+                "According to me, this message is fake.",
+                "Listen, my opinion is only correct one.",
+                "In my view, we should verify this notice before sharing it with the class."
               ],
-              "ans": "Second",
-              "category": "connector",
-              "explanation": "When listing reasons, \"Second\" signals the next point clearly."
+              "ans": "In my view, we should verify this notice before sharing it with the class.",
+              "category": "register",
+              "explanation": "Use \"In my view\" or \"In my opinion\" rather than \"According to me\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common phrasing slip \"According to me\"?",
+              "prompt": "4. This forwarded holiday news ______ not confirmed on our school noticeboard yet.",
               "opts": [
-                "My view says the claim is false.",
-                "In my opinion, the claim is false.",
-                "According to me, the claim is false."
+                "is",
+                "were",
+                "are"
               ],
-              "ans": "In my opinion, the claim is false.",
+              "ans": "is",
               "category": "error_spot",
-              "explanation": "Replace \"According to me\" with \"In my opinion\" for natural English."
+              "explanation": "\"News\" is an uncountable singular noun in English, so always pair it with \"is\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version corrects the subject-verb error in \"This news are fake\"?",
+              "prompt": "5. Yesterday our Karachi lab group ______ a viral timetable link before anyone shared it.",
               "opts": [
-                "This news are fake",
-                "These news is fake",
-                "This news is fake"
+                "verifies",
+                "verified",
+                "verifying"
               ],
-              "ans": "This news is fake",
-              "category": "error_spot",
-              "explanation": "Singular \"news\" takes the verb \"is\"."
+              "ans": "verified",
+              "category": "tense",
+              "explanation": "\"Yesterday\" requires the simple past verb \"verified\"."
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph explaining why a viral online claim should be verified before you share it, using \"First\" and \"Second\" to give two reasons.",
           "writingPlaceholder": "Example: I saw a message about a new holiday. In my view, it might be false. First, the source is unknown. Second, the dates don’t match the school calendar...",
-          "writingSample": "I saw a viral post saying schools would close tomorrow. In my view, the claim is doubtful. First, the notice comes from an unofficial email address, which makes it less credible. Second, the official school website has posted no such announcement, so we should verify it before sharing.",
+          "writingSample": "In my view, students should always verify viral holiday notices before forwarding them in Karachi class study groups. First, unverified messages often spread confusion because they lack an official school seal or credible website link. Second, good digital etiquette means pausing for thirty seconds to check the source so classmates do not miss important morning quizzes. When everyone treats online information thoughtfully and separates verified facts from hurried rumours, our entire study group stays calm and dependable.",
           "rubricKeywords": [
             "opinion",
             "verify",
@@ -9321,7 +9345,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Begin with a clear opinion starter (In my view / In my opinion).",
             "Provide exactly two reasons introduced by \"First\" and \"Second\" with correct verb agreement.",
             "Use at least one vocabulary word (verify, credible, etiquette) and keep the paragraph within the word limit."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u12",
+            "prompt": "Bridge from Foundation Unit 5: recall how to share a brief past incident cleanly before stating your opinion about online rumours.",
+            "answerHint": "Try \"Last week an unexpected holiday rumour spread in our chat; in my view, we should always verify official notices first.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "in my view, / first...",
+              "linkingGuide": "in-my VYOO / FURST",
+              "ipa": "/ɪn maɪ vjuː | fɜːst/",
+              "tip": "Pause for a tiny beat after \"in my view\" so your first supporting reason lands with calm authority."
+            },
+            {
+              "phrase": "FACT versus RUMOUR",
+              "linkingGuide": "FAKT ver-sus ROO-mer",
+              "ipa": "/fækt ˈvɜː.səs ˈruː.mər/",
+              "tip": "Use contrastive stress on \"FACT\" and \"RUMOUR\" so listeners immediately hear the distinction."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you catch yourself saying \"According to me\" or \"This news are\" while sharing an opinion:",
+            "phrases": [
+              "Sorry — in my view, this news is unverified until we check the official portal.",
+              "Let me back up my opinion with two quick, clear reasons.",
+              "Could you share which credible source posted that notice?"
+            ],
+            "urduTip": "اگر \"According to me\" یا \"news are\" نکل جائے تو فوراً \"in my view, this news is...\" کہہ کر درست کریں۔"
+          }
         }
       },
       {
@@ -9432,22 +9484,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "etiquette",
-              "stressGuide": "e-TI-quette",
-              "ipa": "/ˈɛtɪkɛt/",
-              "tip": "Stress the second syllable, keep the final \"ette\" light."
-            },
-            {
               "word": "however",
               "stressGuide": "how-EV-er",
-              "ipa": "/haʊˈɛvər/",
-              "tip": "Strong stress on the middle syllable \"EV\"."
+              "ipa": "/haʊˈev.ər/",
+              "tip": "Stress the middle syllable \"EV\" and pause briefly afterward to signal a polite contrast."
             },
             {
-              "word": "credible",
-              "stressGuide": "cred-I-ble",
-              "ipa": "/ˈkrɛdəbl/",
-              "tip": "Stress the first syllable \"cred\" and keep the ending soft."
+              "word": "opinion",
+              "stressGuide": "uh-PIN-yun",
+              "ipa": "/əˈpɪn.jən/",
+              "tip": "Lift \"PIN\" clearly while keeping the opening \"uh\" soft."
+            },
+            {
+              "word": "trustworthy",
+              "stressGuide": "TRUST-wur-thee",
+              "ipa": "/ˈtrʌstˌwɜː.ði/",
+              "tip": "Stress \"TRUST\" firmly and use a gentle voiced \"th\" on \"-worthy\"."
             }
           ],
           "shadowLines": [
@@ -9455,7 +9507,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "On the other hand, we should verify the claim before sharing it online."
           ],
           "speakPrompt": "Your club member says the article is trustworthy because many people share it. Paraphrase their view and add a polite disagreement with a reason.",
-          "speakStarter": "\"I understand why you think it’s trustworthy, however I believe ... because ...\"",
+          "speakStarter": "\"I see your point about ______; on the other hand, we should verify ______ because ______.\"",
           "speakingFrame": [
             "1. Acknowledge & paraphrase: \"I understand you think ______ because ______.\"",
             "2. Add polite counter: \"However, I think ______ because ______.\"",
@@ -9464,68 +9516,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which phrase best acknowledges a partner’s idea before disagreeing?",
+              "prompt": "1. Fast group chats spread updates quickly; on the ______ hand, they also spread rumours fast.",
               "opts": [
-                "Stop talking",
-                "I see your point",
-                "I disagree completely"
+                "second",
+                "next",
+                "other"
               ],
-              "ans": "I see your point",
-              "category": "structure",
-              "explanation": "\"I see your point\" politely signals you have heard the other speaker before you add your view."
+              "ans": "other",
+              "category": "collocation",
+              "explanation": "\"On the other hand\" is the fixed English discourse marker for introducing a balanced contrast."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"Yesterday we ______ the article’s source before the meeting.\"",
+              "prompt": "2. We found a lot of useful ______ on the official educational portal.",
               "opts": [
-                "verify",
-                "verifying",
-                "verified"
+                "information",
+                "informations",
+                "an information"
               ],
-              "ans": "verified",
-              "category": "tense",
-              "explanation": "Past simple \"verified\" matches the time marker \"Yesterday\"."
+              "ans": "information",
+              "category": "error_spot",
+              "explanation": "\"Information\" is uncountable in English — never add \"-s\" or \"an\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector introduces a respectful counter-argument?",
+              "prompt": "3. Which sentence disagrees politely with a classmate during a club discussion?",
               "opts": [
-                "however",
-                "and",
-                "but"
+                "Your point makes zero sense to anyone.",
+                "I see why fast alerts feel helpful; however, checking a credible source protects everyone.",
+                "I am not agree with you at all."
               ],
-              "ans": "however",
-              "category": "connector",
-              "explanation": "\"however\" signals a contrast while maintaining politeness."
+              "ans": "I see why fast alerts feel helpful; however, checking a credible source protects everyone.",
+              "category": "register",
+              "explanation": "Acknowledging your partner first and using \"however\" demonstrates polite discussion register."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common phrasing slip \"I am agree with you\"?",
+              "prompt": "4. I ______ with your goal of sharing updates quickly, yet we still need reliable proof.",
               "opts": [
-                "I agree with you",
-                "I am agreeing with you",
-                "I am agree with you"
+                "am agree",
+                "agreeing",
+                "agree"
               ],
-              "ans": "I agree with you",
-              "category": "error_spot",
-              "explanation": "The verb \"agree\" does not need the auxiliary \"am\"; the correct form is \"I agree with you\"."
+              "ans": "agree",
+              "category": "structure",
+              "explanation": "Use simple present \"I agree\" directly without \"am\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly uses the uncountable noun for the common phrasing slip about \"many informations online\"?",
+              "prompt": "5. Quick headlines grab attention; ______, trustworthy reports always cite an official source.",
               "opts": [
-                "many informations online",
-                "many information online",
-                "a lot of information online"
+                "however",
+                "because of",
+                "during"
               ],
-              "ans": "a lot of information online",
-              "category": "error_spot",
-              "explanation": "\"Information\" is uncountable; the natural phrase is \"a lot of information online\"."
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" cleanly introduces a thoughtful counter-point."
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing a news article you discussed in the club, state your opinion, and give two simple reasons supporting it.",
           "writingPlaceholder": "Example: In our media club we read an article about climate change. I think the data is unreliable because...",
-          "writingSample": "In our Islamabad Media Literacy Club, we reviewed an online article claiming a new battery charges phones in two seconds. Although I agree the headline sounds exciting, I politely disagree that the post is credible because it cites zero independent sources. Good digital etiquette means offering a calm counter-reason and encouraging classmates to verify surprising claims before sharing them.",
+          "writingSample": "During our Islamabad media literacy club discussion, two classmates disagreed about whether fast news posts help students prepare for weather alerts. I acknowledged my partner’s point that quick updates save time; on the other hand, there is a lot of unverified information online that can mislead families. When we disagree politely and present a credible counter-reason calmly, classmates listen with open minds instead of arguing. Practicing respectful etiquette helps everyone verify facts together without tension.",
           "rubricKeywords": [
             "agree",
             "disagree",
@@ -9538,7 +9590,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Start with the context (club, article topic) and state your opinion clearly.",
             "Include two supporting reasons using the target vocabulary (credible, verify, etiquette).",
             "End with a polite suggestion or next step, avoiding “I am agree” or “many informations”."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "on the other hand, / ...",
+              "linkingGuide": "on-thee UTH-er hand / ...",
+              "ipa": "/ɒn ði ˈʌð.ər hænd/",
+              "tip": "Pronounce \"the\" as \"thee\" before \"other\" and take a brief thinking pause after \"hand\"."
+            },
+            {
+              "phrase": "a lot of information",
+              "linkingGuide": "uh-LOT-uv in-fer-MAY-shun",
+              "ipa": "/ə lɒt əv ˌɪn.fəˈmeɪ.ʃən/",
+              "tip": "Link \"a lot of\" smoothly and keep \"information\" singular with zero \"-s\" at the end."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When disagreeing in a media club discussion and keeping your tone calm and respectful:",
+            "phrases": [
+              "I appreciate your angle — on the other hand, let me offer one concern about that source.",
+              "Sorry, I meant \"a lot of information\", not \"informations\" — we need to filter it carefully.",
+              "Could we check both viewpoints against a trustworthy educational site?"
+            ],
+            "urduTip": "اختلاف کرتے ہوئے نرمی برقرار رکھنے کے لیے \"I appreciate your angle — on the other hand...\" بولیں۔"
+          }
         }
       },
       {
@@ -9649,22 +9724,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "verify",
-              "stressGuide": "VER-i-fy",
-              "ipa": "/ˈvɛr.ɪ.faɪ/",
-              "tip": "Stress the first syllable VER and keep the ending \"fy\" light."
-            },
-            {
               "word": "official",
-              "stressGuide": "of-FI-cial",
+              "stressGuide": "uh-FISH-ul",
               "ipa": "/əˈfɪʃ.əl/",
-              "tip": "Strong stress on FI, the \"of\" is reduced."
+              "tip": "Stress the middle syllable \"FISH\" cleanly when naming trusted school portals."
             },
             {
               "word": "rumour",
-              "stressGuide": "RU-mour",
+              "stressGuide": "ROO-mer",
               "ipa": "/ˈruː.mər/",
-              "tip": "Stress the first syllable RU, pronounce the \"r\" softly at the end."
+              "tip": "Hold the clear \"OO\" vowel in \"ROO\" and soften the final \"-mer\"."
+            },
+            {
+              "word": "source",
+              "stressGuide": "SORS",
+              "ipa": "/sɔːs/",
+              "tip": "Hold the smooth \"OR\" vowel and finish with a crisp \"s\" sound."
             }
           ],
           "shadowLines": [
@@ -9672,7 +9747,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Could you please forward the official notice once you find it?"
           ],
           "speakPrompt": "Your friend received a forwarded alert about a sudden monsoon exam change. Role-play checking the claim and giving a polite opinion.",
-          "speakStarter": "\"I’ve checked the official sources and...\"",
+          "speakStarter": "\"Wait before forwarding ______ — let us check the official ______ first so we do not spread ______.\"",
           "speakingFrame": [
             "1. Pause and verify: \"I’ve checked the school portal and the weather service...\"",
             "2. State your opinion with two reasons: \"I think we should keep the exam because...\"",
@@ -9681,68 +9756,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses a polite modal for a request?",
+              "prompt": "1. Could you please ______ to my message once you check the school portal?",
               "opts": [
-                "Could you forward the notice, please?",
-                "Send me the notice now.",
-                "Send the notice!"
+                "revert back",
+                "reply",
+                "return back"
               ],
-              "ans": "Could you forward the notice, please?",
-              "category": "connector",
-              "explanation": "Using \"Could you\" makes the request polite and appropriate in a school chat."
+              "ans": "reply",
+              "category": "error_spot",
+              "explanation": "Use \"reply to\" directly; \"revert back\" and \"return back\" are redundant."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the past simple form to describe what you did earlier today.",
+              "prompt": "2. Before sharing a monsoon warning, responsible students always verify the ______ notice.",
               "opts": [
-                "verified",
-                "verify",
-                "verifying"
+                "fast",
+                "loud",
+                "official"
               ],
-              "ans": "verified",
-              "category": "tense",
-              "explanation": "\"Verified\" is the past simple verb needed after \"I\" to describe a completed action."
+              "ans": "official",
+              "category": "collocation",
+              "explanation": "\"Official notice\" is the standard collocation for an authentic school announcement."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector best links your opinion to supporting reasons?",
+              "prompt": "3. Because the screenshot had no date, we ______ it was an old rumour from last year.",
               "opts": [
-                "but",
-                "however",
-                "because"
+                "realized",
+                "realizing",
+                "realize"
               ],
-              "ans": "because",
-              "category": "connector",
-              "explanation": "\"Because\" introduces reasons that explain your opinion."
+              "ans": "realized",
+              "category": "tense",
+              "explanation": "\"Had no date\" establishes past context, requiring simple past \"realized\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common \"return back\" slip?",
+              "prompt": "4. The message looked urgent; ______, checking the official website took only thirty seconds.",
               "opts": [
-                "Please return the message after you read it.",
-                "Please return back the message after you read it.",
-                "Please forward the message after you read it."
+                "unless",
+                "however",
+                "because of"
               ],
-              "ans": "Please forward the message after you read it.",
-              "category": "error_spot",
-              "explanation": "Replace the redundant \"return back\" with the correct verb \"forward\"."
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" contrasts urgency with how quick and simple verification actually is."
             },
             {
               "id": "q5",
-              "prompt": "5. Which option correctly replaces the \"revert back\" slip?",
+              "prompt": "5. Which phrasing calmly asks a worried friend not to forward an unverified alert?",
               "opts": [
-                "Revert back to me when you have the info.",
-                "Reply to me when you have the info.",
-                "Please revert back to me."
+                "Stop sending fake garbage right now!",
+                "You always believe silly rumours.",
+                "Let us double-check the official portal first before we forward this to the whole class."
               ],
-              "ans": "Reply to me when you have the info.",
-              "category": "error_spot",
-              "explanation": "Use \"reply\" without \"back\" for a natural, concise request."
+              "ans": "Let us double-check the official portal first before we forward this to the whole class.",
+              "category": "register",
+              "explanation": "Inclusive \"Let us double-check...\" avoids blaming your friend while stopping misinformation."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing how you checked a forwarded alert about the exam, what you found, and your polite opinion with two reasons.",
           "writingPlaceholder": "Example: I saw a message about the exam being delayed. I opened the school website and the weather department’s page...",
-          "writingSample": "Yesterday a forwarded rumour in our Lahore class chat claimed morning exams were cancelled due to monsoon rain. Before replying, I visited our school’s official portal to verify the real fact: classes remained on schedule with only light drizzle expected. In my polite opinion, checking official updates prevents panic and keeps classmates focused. I shared the verified link calmly so everyone stayed informed.",
+          "writingSample": "Before our morning math exam in Lahore, a classmate received a forwarded monsoon holiday rumour and almost shared it with fifty students. I calmly asked him to pause so we could check the source together on our school’s official portal. Because the viral screenshot lacked a current date or principal’s signature, we quickly confirmed the fact that exams were still on schedule. By messaging our coordinator politely for clarification instead of panicking, we protected our entire class from missing the paper.",
           "rubricKeywords": [
             "verify",
             "official",
@@ -9755,7 +9830,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Mention the two sources you checked (school portal and weather service).",
             "Include your opinion with exactly two supporting reasons.",
             "Use polite phrasing such as \"could you\" or \"please forward\" and avoid \"return back\" or \"revert back\"."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "check the source",
+              "linkingGuide": "CHEK thuh SORS",
+              "ipa": "/tʃek ðə sɔːs/",
+              "tip": "Keep \"the\" quick and light so \"CHECK\" and \"SOURCE\" stand out clearly."
+            },
+            {
+              "phrase": "reply to me",
+              "linkingGuide": "rih-PLY tuh-mee",
+              "ipa": "/rɪˈplaɪ tə miː/",
+              "tip": "Say \"reply to me\" smoothly — never add redundant \"back\" after \"reply\" or \"return\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When stopping a worried friend from forwarding an unverified monsoon alert:",
+            "phrases": [
+              "Hold on one second — let us check the official noticeboard together before forwarding that.",
+              "Sorry, I meant \"reply to our class teacher\", not \"revert back\".",
+              "Could you read the date on that screenshot aloud so we verify it?"
+            ],
+            "urduTip": "کسی دوست کو غیر مصدقہ پیغام آگے بھیجنے سے روکنے کے لیے نرمی سے \"Hold on one second — let us check...\" کہیں۔"
+          }
         }
       },
       {
@@ -9866,22 +9964,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "etiquette",
-              "stressGuide": "e-TI-quette",
-              "ipa": "/ˈɛtɪkɛt/",
-              "tip": "Stress the second syllable, keep the final \"ette\" light."
-            },
-            {
               "word": "responsible",
-              "stressGuide": "re-SPON-si-ble",
-              "ipa": "/rɪˈspɒnsəbl/",
-              "tip": "Strong stress on \"SPON\", clear \"s\" sound."
+              "stressGuide": "rih-SPON-suh-bul",
+              "ipa": "/rɪˈspɒn.sə.bəl/",
+              "tip": "Stress the second syllable \"SPON\" cleanly when describing trustworthy online habits."
             },
             {
-              "word": "credible",
-              "stressGuide": "cred-I-ble",
-              "ipa": "/ˈkrɛdəbl/",
-              "tip": "Stress the first syllable, crisp \"ble\" at the end."
+              "word": "advice",
+              "stressGuide": "ud-VYCE",
+              "ipa": "/ədˈvaɪs/",
+              "tip": "End the noun \"advice\" with a crisp \"s\" sound (the verb \"advise\" ends with a \"z\" sound)."
+            },
+            {
+              "word": "helpful",
+              "stressGuide": "HELP-ful",
+              "ipa": "/ˈhelp.fəl/",
+              "tip": "Keep the \"l\" and \"p\" clear in \"HELP\" before softening \"-ful\"."
             }
           ],
           "shadowLines": [
@@ -9889,7 +9987,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Could you give me advice on how to spot a fake headline?"
           ],
           "speakPrompt": "Explain one digital etiquette rule to a classmate and give two reasons why it matters.",
-          "speakStarter": "\"I believe we should ___ because ___ and ___.\"",
+          "speakStarter": "\"One important digital etiquette rule is ______. For example, if someone posts ______, we should ______.\"",
           "speakingFrame": [
             "1. State your opinion: \"I believe we should ___ because...\"",
             "2. Provide two reasons: \"... because ___ and ___ .\"",
@@ -9898,68 +9996,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the sentence that correctly uses a polite request for advice:",
+              "prompt": "1. Our senior prefects offered very practical ______ on keeping study chats polite.",
               "opts": [
-                "Give me advice the article.",
-                "Give me an advice on the article.",
-                "Could you give me advice on the article?"
+                "advice",
+                "advices",
+                "an advice"
               ],
-              "ans": "Could you give me advice on the article?",
-              "category": "structure",
-              "explanation": "Use \"Could you\" + verb + \"advice\" for a courteous request."
+              "ans": "advice",
+              "category": "error_spot",
+              "explanation": "\"Advice\" is uncountable in English — say \"helpful advice\" or \"a piece of advice\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Which verb form correctly completes the sentence about past teamwork?",
+              "prompt": "2. Good digital ______ includes respecting classmates’ privacy and avoiding all-caps shouting.",
               "opts": [
-                "verifying",
-                "verified",
-                "verify"
+                "noise",
+                "etiquette",
+                "rumour"
               ],
-              "ans": "verified",
-              "category": "tense",
-              "explanation": "Past simple \"verified\" matches the past context \"Yesterday we ...\"."
+              "ans": "etiquette",
+              "category": "collocation",
+              "explanation": "\"Digital etiquette\" is the standard phrase for respectful online behaviour."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the best connector to add a second reason:",
+              "prompt": "3. Our IT teacher’s poster rules proved ______ helpful for younger learners in Peshawar.",
               "opts": [
-                "Because,",
-                "But,",
-                "Also,"
+                "too much",
+                "much more",
+                "very"
               ],
-              "ans": "Also,",
-              "category": "connector",
-              "explanation": "\"Also\" smoothly adds an additional supporting point."
+              "ans": "very",
+              "category": "structure",
+              "explanation": "Use \"very\" before positive adjectives (\"very helpful\"), never \"too much helpful\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common \"advice\" slip?",
+              "prompt": "4. ______ texting feels quick, reading your message twice prevents rude misunderstandings.",
               "opts": [
-                "Give me advice on how to check it.",
-                "Give me an advise on how to check it.",
-                "Give me an advice on how to check it."
+                "Although",
+                "Because of",
+                "Therefore"
               ],
-              "ans": "Give me advice on how to check it.",
-              "category": "error_spot",
-              "explanation": "\"Advice\" is uncountable; omit the article."
+              "ans": "Although",
+              "category": "connector",
+              "explanation": "\"Although\" cleanly introduces a contrast clause before the main recommendation."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly replaces \"too much helpful\"?",
+              "prompt": "5. Last term our media club ______ five clear chat guidelines for the entire school.",
               "opts": [
-                "The guide was too much helpful.",
-                "The guide was very helpful.",
-                "The guide was much helpful."
+                "publishes",
+                "published",
+                "publishing"
               ],
-              "ans": "The guide was very helpful.",
-              "category": "error_spot",
-              "explanation": "Use the intensifier \"very\" before \"helpful\" for natural phrasing."
+              "ans": "published",
+              "category": "tense",
+              "explanation": "\"Last term\" requires the simple past verb \"published\"."
             }
           ],
           "writingPrompt": "Write a 40-80 word advisory paragraph that states one digital etiquette rule, gives two reasons why it is important, and ends with a polite suggestion for classmates.",
           "writingPlaceholder": "Example: I think we should always verify news before sharing it. First, it stops false rumors. Second, it builds trust among readers. Could everyone check the source before posting?",
-          "writingSample": "One essential rule of digital etiquette is to verify every forwarded alert before posting it in a school study group. First, checking whether a link comes from a credible source prevents false rumours from worrying classmates. Second, following this helpful advice keeps class chats calm and focused on homework. Could everyone pause for ten seconds and add a polite source check before sharing?",
+          "writingSample": "In our Peshawar computer lab, our class designed a digital etiquette poster to give younger students helpful advice about study group chats. First, responsible learners always verify links from credible educational portals so rumours never distract classmates before exams. Second, keeping messages polite and respecting personal privacy prevents hurt feelings and builds trust across every cohort. Although texting feels quick, pausing to check tone and accuracy makes our shared online spaces very helpful, calm, and welcoming for every student.",
           "rubricKeywords": [
             "verify",
             "advice",
@@ -9971,18 +10069,527 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Start with a clear opinion statement about a digital rule.",
             "Include exactly two supporting reasons using the target vocabulary (verify, credible, helpful).",
-            "End with a polite suggestion or question and avoid the L1 slips (no \"an advice\", no \"too much helpful\")."
-          ]
+            "End with a polite suggestion or question and avoid the common speaking slips (no \"an advice\", no \"too much helpful\")."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "give helpful advice",
+              "linkingGuide": "GIV HELP-ful ud-VYCE",
+              "ipa": "/ɡɪv ˈhelp.fəl ədˈvaɪs/",
+              "tip": "Say \"advice\" cleanly without \"an\" — it is uncountable in standard English."
+            },
+            {
+              "phrase": "very helpful",
+              "linkingGuide": "VER-ee HELP-ful",
+              "ipa": "/ˈver.i ˈhelp.fəl/",
+              "tip": "Use \"very helpful\" (not \"too much helpful\") with warm emphasis on \"VER-y\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When presenting digital etiquette rules to younger students and clarifying an example:",
+            "phrases": [
+              "Let me give you a piece of practical advice — always protect your classmates’ privacy.",
+              "To explain that rule more simply, read your reply once aloud before hitting send.",
+              "Did that etiquette example make sense, or should I clarify anything?"
+            ],
+            "urduTip": "اصول سمجھاتے وقت مثال واضح کرنے کے لیے \"To explain that rule more simply...\" استعمال کریں۔"
+          }
         }
       },
       {
         "id": "u2-l5",
         "unitId": "u2",
         "orderIndex": 5,
-        "title": "Unit 2 Speaking & Digital Citizenship Checkpoint",
+        "title": "Tone in Text & Voice Notes: Avoiding Group-Chat Misunderstandings",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Transform blunt, hurried class-chat texts into warm, clear messages and voice notes that prevent misunderstandings and protect privacy.",
+          "whyMatters": "Without facial expressions in text messages, short commands easily look rude — learning courteous digital phrasing keeps study groups harmonious.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کلاس گروپ چیٹ اور وائس نوٹس میں شائستہ لہجہ کیسے اختیار کریں تاکہ غلط فہمی نہ ہو اور سب کی رازداری محفوظ رہے۔",
+          "scenario": {
+            "setting": "Class Study Group Chat, Karachi",
+            "role": "Study Group Coordinator clarifying a deadline and checking tone before messaging peers",
+            "goal": "Soften abrupt texts, ask kindly for clarification, and respect privacy using \"etiquette\", \"misunderstanding\", \"clarification\", and \"privacy\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot why this group-chat message sounds pushy and contains two grammar slips, then reveal the courteous English version:",
+            "slipSentence": "Why you didn’t seen my message? Revert back to me fast with Bilal’s home number.",
+            "correctedSentence": "Hi Sana, did you get a chance to read my message? Please reply when you have a moment — and let’s ask Bilal first to respect his privacy.",
+            "why": "Replace \"Why you didn’t seen...?\" with \"Did you get a chance to read...?\", replace \"Revert back fast\" with \"Please reply when you have a moment\", and protect classmate privacy."
+          },
+          "conceptTitle": "Add Context, Soften Requests & Guard Classmate Privacy",
+          "conceptLead": "Before sending a text or voice note in a busy study group, run this quick 3-point tone check:",
+          "urduConcept": "گروپ چیٹ میں پیغام بھیجنے سے پہلے تین باتیں دیکھیں: مختصر سلام، شائستہ درخواست، اور کسی کی ذاتی معلومات شیئر نہ کرنا۔",
+          "keyRules": [
+            {
+              "title": "Replace Pushy Demands With Courteous Openers",
+              "rule": "Say \"Please reply when you have a moment\" or \"Did you get a chance to read...?\" instead of \"Revert back fast\".",
+              "example": "Assalam-o-Alaikum, did you get a chance to check my science notes? Please reply when you have a moment."
+            },
+            {
+              "title": "Ask for Clarification Calmly",
+              "rule": "When a short text feels unclear or abrupt, ask for clarification instead of assuming anger.",
+              "example": "Just to avoid a misunderstanding, could you send a quick clarification on which page we are presenting?"
+            },
+            {
+              "title": "Protect Personal Privacy Always",
+              "rule": "Never post a classmate’s phone number, address, or private photo in a public chat without consent.",
+              "example": "Out of respect for Bilal’s privacy, please message him directly rather than sharing his number in the group."
+            }
+          ],
+          "badExample": "\"Why you didn’t seen my message? Revert back fast and send Bilal number here.\"",
+          "goodExample": "\"Hi! Did you get a chance to read my message? Please reply when you have a moment, and let’s ask Bilal directly to respect his privacy.\"",
+          "examples": [
+            {
+              "sentence": "Did you get a chance to listen to my voice note about tomorrow’s Karachi lab quiz?",
+              "tip": "Warm, non-accusatory check-in that avoids putting a classmate on the defensive."
+            },
+            {
+              "sentence": "Just to avoid any misunderstanding, could you share a brief clarification on our slide order?",
+              "tip": "Uses \"misunderstanding\" and \"clarification\" cleanly."
+            },
+            {
+              "sentence": "Good digital etiquette means protecting everyone’s privacy before forwarding contact details.",
+              "tip": "Connects \"etiquette\" and \"privacy\" in a clear principle."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Revert back to me fast about the notes.",
+              "naturalEnglish": "Please reply to me when you have a moment about the notes.",
+              "urduHint": "\"Revert back fast\" سخت اور غیر فطری لگتا ہے؛ \"Please reply when you have a moment\" بولیں۔",
+              "explanation": "\"Revert\" means to return to a previous state — for messages, use \"reply to me\" with a polite softener."
+            },
+            {
+              "commonSlip": "Why you didn’t seen my message last night?",
+              "naturalEnglish": "Did you get a chance to read my message last night?",
+              "urduHint": "\"didn’t\" کے بعد فعل کی پہلی حالت آتی ہے، اور شائستہ انداز میں \"Did you get a chance to read...?\" پوچھیں۔",
+              "explanation": "Pair \"did\" with base verb (\"read\"/\"see\") and soften the tone so you do not sound accusing in a chat."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Hira",
+              "line": "Zain, I noticed my short text in our Karachi study group sounded a bit sharp, and now Hamza thinks I am upset with him.",
+              "highlight": "sounded a bit sharp",
+              "urduGloss": "زین، مجھے احساس ہوا کہ کراچی اسٹڈی گروپ میں میرا مختصر پیغام کچھ سخت لگا، اور اب حمزہ سمجھ رہا ہے کہ میں ناراض ہوں۔"
+            },
+            {
+              "speaker": "Zain",
+              "line": "That happens easily in text chats! Sending a calm thirty-second voice note for clarification usually clears up any misunderstanding.",
+              "highlight": "clears up any misunderstanding",
+              "urduGloss": "ٹیکسٹ چیٹ میں ایسا آسانی سے ہو جاتا ہے! وضاحت کے لیے تیس سیکنڈ کا پُرسکون وائس نوٹ بھیجنے سے غلط فہمی فوراً دور ہو جاتی ہے۔"
+            },
+            {
+              "speaker": "Hira",
+              "line": "Good idea! Instead of asking \"Why didn’t you reply?\", I can say, \"Did you get a chance to read my update? Please reply when you have a moment.\"",
+              "highlight": "Please reply when you have a moment",
+              "urduGloss": "اچھا خیال ہے! سخت سوال کے بجائے میں کہوں گی: کیا آپ کو میرا پیغام پڑھنے کا موقع ملا؟ جب فرصت ہو تو جواب دیجیے گا۔"
+            },
+            {
+              "speaker": "Zain",
+              "line": "That sounds much warmer and models great digital etiquette. Also, should I post Hamza’s home phone number in the group so others call him?",
+              "highlight": "models great digital etiquette",
+              "urduGloss": "یہ بہت زیادہ شائستہ لگتا ہے اور اچھے ڈیجیٹل آداب کی مثال ہے۔ کیا میں گروپ میں حمزہ کا گھر کا نمبر شیئر کر دوں؟"
+            },
+            {
+              "speaker": "Hira",
+              "line": "No, let us respect Hamza’s privacy and ask him directly first — responsible classmates never share private numbers without permission.",
+              "highlight": "respect Hamza’s privacy",
+              "urduGloss": "نہیں، آئیے حمزہ کی رازداری کا احترام کریں اور پہلے خود اس سے پوچھیں — ذمہ دار ساتھی اجازت کے بغیر ذاتی نمبر شیئر نہیں کرتے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "misunderstanding",
+              "stressGuide": "mis-un-der-STAN-ding",
+              "ipa": "/ˌmɪs.ʌn.dəˈstæn.dɪŋ/",
+              "tip": "Build smoothly through the first three light beats and land firmly on \"STAN\"."
+            },
+            {
+              "word": "clarification",
+              "stressGuide": "klar-uh-fih-KAY-shun",
+              "ipa": "/ˌklær.ɪ.fɪˈkeɪ.ʃən/",
+              "tip": "Place primary stress on \"KAY\" cleanly before softening \"-shun\"."
+            },
+            {
+              "word": "privacy",
+              "stressGuide": "PRIV-uh-see",
+              "ipa": "/ˈprɪv.ə.si/",
+              "tip": "Stress the first syllable cleanly and keep \"-uh-see\" light and smooth."
+            }
+          ],
+          "shadowLines": [
+            "Did you get a chance to read my update? Please reply when you have a moment so we avoid any misunderstanding.",
+            "Good digital etiquette means asking politely for clarification and protecting every classmate’s privacy."
+          ],
+          "speakPrompt": "Record a calm 30-second voice note for your class study group clearing up a text misunderstanding, asking politely for clarification, and reminding peers about privacy.",
+          "speakStarter": "\"Hi everyone, just to avoid a misunderstanding about ______, could we share a quick clarification? Please reply ______, and remember to protect ______.\"",
+          "speakingFrame": [
+            "1. Open warmly and clear up any possible misunderstanding calmly.",
+            "2. Ask politely for clarification (\"Did you get a chance to... / Please reply when you have a moment\").",
+            "3. Close with one practical privacy reminder for the study group."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Which follow-up message uses the warmest, most polite group-chat register?",
+              "opts": [
+                "Why you didn’t seen my message yet?",
+                "Revert back to me fast right now!",
+                "Did you get a chance to read my update? Please reply when you have a moment."
+              ],
+              "ans": "Did you get a chance to read my update? Please reply when you have a moment.",
+              "category": "register",
+              "explanation": "Courteous check-ins keep study chats supportive instead of confrontational."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Sending a calm thirty-second voice note can quickly clear up a group-chat ______.",
+              "opts": [
+                "misunderstanding",
+                "rumouring",
+                "privacy"
+              ],
+              "ans": "misunderstanding",
+              "category": "collocation",
+              "explanation": "\"Clear up a misunderstanding\" is the natural English collocation."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Responsible classmates always ______ each other’s privacy by never posting personal phone numbers.",
+              "opts": [
+                "respecting",
+                "respect",
+                "respects"
+              ],
+              "ans": "respect",
+              "category": "collocation",
+              "explanation": "\"Respect someone’s privacy\" is the accurate collocation; plural subject takes base \"respect\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Short texts lack facial expressions; ______, adding one polite line keeps tone clear.",
+              "opts": [
+                "unless",
+                "although",
+                "therefore"
+              ],
+              "ans": "therefore",
+              "category": "connector",
+              "explanation": "\"Therefore\" links the limitation of short texts directly to the helpful solution."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence avoids the grammar slip \"Why you didn’t seen\" and \"revert back\"?",
+              "opts": [
+                "Did you see my message? Please reply when you have a moment.",
+                "Why you didn’t seen my message and revert back?",
+                "Why didn’t you seen my message? Please revert back."
+              ],
+              "ans": "Did you see my message? Please reply when you have a moment.",
+              "category": "error_spot",
+              "explanation": "Use \"Did you see...?\" (base verb) and \"Please reply\" (without \"revert back\")."
+            }
+          ],
+          "writingPrompt": "Write 70–95 words explaining how you cleared up a group-chat misunderstanding in Karachi using polite voice-note etiquette, clarification, and respect for privacy.",
+          "writingPlaceholder": "Example: Yesterday evening a short message in our Karachi study group caused a small misunderstanding...",
+          "writingSample": "Yesterday evening a hurried message in our Karachi study group caused a small misunderstanding because text lacks tone of voice. Instead of writing an abrupt follow-up, I recorded a warm voice note asking whether my teammate had a chance to read our slides and requesting brief clarification when he had a moment. When another friend offered to post a home phone number in the chat, I politely reminded everyone to respect classmate privacy. Thoughtful digital etiquette keeps our study group calm and trustworthy.",
+          "rubricKeywords": [
+            "misunderstanding",
+            "clarification",
+            "privacy",
+            "etiquette",
+            "polite",
+            "trustworthy"
+          ],
+          "writingChecklist": [
+            "Explain how a calm message or voice note cleared up a misunderstanding.",
+            "Include \"clarification\", \"privacy\", and \"etiquette\" naturally.",
+            "Avoid \"revert back\" and \"Why you didn’t seen\"."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "did you get a chance",
+              "linkingGuide": "did-joo GET-uh CHAHNS",
+              "ipa": "/dɪdʒuː ɡet ə tʃɑːns/",
+              "tip": "Blend \"did\" + \"you\" warmly into \"did-joo\" so your follow-up question sounds friendly, never harsh."
+            },
+            {
+              "phrase": "when you have a moment",
+              "linkingGuide": "wen-yoo HAV-uh MOH-munt",
+              "ipa": "/wen juː hæv ə ˈməʊ.mənt/",
+              "tip": "Link \"have\" into weak \"a\" smoothly to close a courteous text or voice note."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you realize a short message or voice note could be misread by a classmate:",
+            "phrases": [
+              "Sorry if my earlier text sounded rushed — I just wanted quick clarification on the deadline.",
+              "Let me rephrase that warmly so there is no misunderstanding between us.",
+              "Take your time replying — I know everyone has homework tonight."
+            ],
+            "urduTip": "اگر پیغام جلدی میں سخت محسوس ہو تو فوراً \"Sorry if my earlier text sounded rushed...\" کہہ کر غلط فہمی دور کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u2-l6",
+        "unitId": "u2",
+        "orderIndex": 6,
+        "title": "Role-Play: Calming a Class Group Chat After a False Exam Rumour",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Handle a lively 6-turn evening study call where two class monitors verify a false exam-cancellation rumour on the official portal and draft a calm group correction.",
+          "whyMatters": "Misinformation spreads fastest right before exams — calm fact-checking language protects your entire cohort from panic.",
+          "urduIntro": "اس رول پلے میں آپ امتحان منسوخ ہونے کی جھوٹی افواہ کے بعد اسکول کے سرکاری پورٹل سے تصدیق کرنے اور کلاس گروپ کو پُرسکون پیغام بھیجنے کی مشق کریں گے۔",
+          "scenario": {
+            "setting": "Evening Study Voice Call, Lahore",
+            "role": "Class Monitor verifying an exam rumour with a co-monitor before messaging 40 classmates",
+            "goal": "Check the official school portal, debunk the rumour politely, and encourage peers using \"verify\", \"rumour\", \"official\", \"double-check\", and \"check the source\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common everyday slips in this exam-rumour chat, then reveal the natural English version:",
+            "slipSentence": "Wait, don’t forward uselessly! Let us check if this news is hundred percent confirm.",
+            "correctedSentence": "Let’s double-check the source before forwarding it, and see whether this update is officially confirmed on the school portal.",
+            "why": "Replace \"don’t forward uselessly\" with \"Let’s double-check the source before forwarding it\", and \"hundred percent confirm\" with \"officially confirmed\"."
+          },
+          "conceptTitle": "Pause Panic -> Check the Official Portal -> Post a Calm Correction",
+          "conceptLead": "Follow three steady steps whenever a viral exam rumour hits your class group:",
+          "urduConcept": "امتحان کی افواہ پھیلنے پر تین پُرسکون قدم اٹھائیں: گھبراہٹ روکیں، سرکاری پورٹل سے تصدیق کریں، اور شائستہ وضاحت پوسٹ کریں۔",
+          "keyRules": [
+            {
+              "title": "Use \"Officially Confirmed\" Instead of \"Hundred Percent Confirm\"",
+              "rule": "Pair the adverb \"officially\" with the past participle \"confirmed\" (\"officially confirmed on the school portal\").",
+              "example": "Only trust timetable changes that are officially confirmed on our school portal."
+            },
+            {
+              "title": "Invite Verification Without Shaming Classmates",
+              "rule": "Say \"Let’s double-check the source before forwarding it\" instead of scolding peers.",
+              "example": "Thanks for alerting us — let’s double-check the source together before forwarding it further."
+            },
+            {
+              "title": "Share a Clear, Link-Backed Correction",
+              "rule": "State the verified fact clearly in one calm sentence so anxious classmates return to revising.",
+              "example": "Quick clarification: I just checked the official portal, and tomorrow’s science exam is running on schedule at 8:30 a.m."
+            }
+          ],
+          "badExample": "\"Don’t forward uselessly, this news is not hundred percent confirm!\"",
+          "goodExample": "\"Let’s double-check the source before forwarding it — I just checked the school portal, and our exam schedule is officially confirmed for 8:30 a.m.\"",
+          "examples": [
+            {
+              "sentence": "This update is officially confirmed on the Lahore school portal, so tomorrow’s exam is unchanged.",
+              "tip": "Uses accurate passive \"officially confirmed\" cleanly."
+            },
+            {
+              "sentence": "Let’s double-check the source before forwarding any voice note in our study group.",
+              "tip": "Calm, collaborative wording that avoids lecturing friends."
+            },
+            {
+              "sentence": "Once we verify the notice, we can post one short clarification to stop the rumour.",
+              "tip": "Combines \"verify\", \"clarification\", and \"rumour\" smoothly."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "This exam holiday news is hundred percent confirm.",
+              "naturalEnglish": "This exam update is officially confirmed on the school portal.",
+              "urduHint": "\"hundred percent confirm\" کے بجائے \"officially confirmed\" درست اور مؤثر انگریزی ہے۔",
+              "explanation": "Use the passive adjective/participle \"officially confirmed\" rather than \"hundred percent confirm\"."
+            },
+            {
+              "commonSlip": "Don’t forward messages uselessly in the group.",
+              "naturalEnglish": "Let’s double-check the source before forwarding messages in the group.",
+              "urduHint": "ڈانٹنے کے بجائے \"Let’s double-check the source before forwarding...\" سے ساتھیوں کی رہنمائی کریں۔",
+              "explanation": "Constructive, polite phrasing encourages better habits far more effectively than \"uselessly\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Omar",
+              "line": "Aiman, twenty students just flooded our Lahore class chat saying tomorrow’s chemistry exam is cancelled because of rain!",
+              "highlight": "tomorrow’s chemistry exam is cancelled",
+              "urduGloss": "ایمن، بیس طلبہ نے ابھی لاہور کلاس چیٹ میں پیغامات بھر دیے ہیں کہ بارش کی وجہ سے کل کا کیمسٹری امتحان منسوخ ہو گیا ہے!"
+            },
+            {
+              "speaker": "Aiman",
+              "line": "Take a breath — let’s double-check the source before anyone stops revising. Did anyone link an official school notice?",
+              "highlight": "double-check the source",
+              "urduGloss": "پُرسکون ہو جاؤ — کسی کے پڑھائی روکنے سے پہلے آئیے ذریعے کی تصدیق کریں۔ کیا کسی نے اسکول کا باضابطہ نوٹس بھیجا؟"
+            },
+            {
+              "speaker": "Omar",
+              "line": "No, it is only an undated audio clip forwarded from another campus, yet people keep sharing it!",
+              "highlight": "an undated audio clip",
+              "urduGloss": "نہیں، یہ صرف کسی اور کیمپس کا بغیر تاریخ والا آڈیو کلپ ہے، پھر بھی لوگ اسے آگے بھیجے جا رہے ہیں!"
+            },
+            {
+              "speaker": "Aiman",
+              "line": "I just opened the school portal and verified our announcements page — tomorrow’s exam is officially confirmed for 8:30 a.m.",
+              "highlight": "officially confirmed",
+              "urduGloss": "میں نے ابھی اسکول پورٹل پر اعلانات کا صفحہ چیک کر کے تصدیق کی ہے — کل کا امتحان صبح ساڑھے آٹھ بجے باضابطہ طور پر طے ہے۔"
+            },
+            {
+              "speaker": "Omar",
+              "line": "What a relief! How should we calm the group chat without embarrassing the friend who forwarded the rumour?",
+              "highlight": "without embarrassing the friend",
+              "urduGloss": "کتنا سکون ملا! افواہ بھیجنے والے دوست کو شرمندہ کیے بغیر ہم گروپ چیٹ کو کیسے پُرسکون کریں؟"
+            },
+            {
+              "speaker": "Aiman",
+              "line": "Let’s write: \"Quick clarification — we checked the official portal, and tomorrow’s paper is on schedule. Let’s always check the source before forwarding!\"",
+              "highlight": "check the source before forwarding",
+              "urduGloss": "آئیے لکھیں: مختصر وضاحت — ہم نے سرکاری پورٹل چیک کیا ہے، کل کا پرچہ وقت پر ہوگا۔ آئندہ آگے بھیجنے سے پہلے ذریعے کی تصدیق ضرور کریں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "portal",
+              "stressGuide": "POR-tul",
+              "ipa": "/ˈpɔː.təl/",
+              "tip": "Stress the first syllable \"POR\" clearly when directing peers to the school website."
+            },
+            {
+              "word": "confirmed",
+              "stressGuide": "kun-FURMD",
+              "ipa": "/kənˈfɜːmd/",
+              "tip": "Stress \"FURMD\" and finish with a crisp single-syllable \"/d/\" ending."
+            },
+            {
+              "word": "calmly",
+              "stressGuide": "KAHM-lee",
+              "ipa": "/ˈkɑːm.li/",
+              "tip": "Keep the \"l\" in \"calm\" completely silent (\"KAHM-lee\")."
+            }
+          ],
+          "shadowLines": [
+            "Let’s double-check the source before forwarding it so we do not spread an unverified exam rumour.",
+            "I just checked the official portal, and tomorrow’s chemistry paper is officially confirmed for 8:30 a.m."
+          ],
+          "speakPrompt": "Act out a calm 30-second evening call checking an exam rumour on the official portal and wording a polite clarification for your class chat.",
+          "speakStarter": "\"Wait — let’s double-check ______ before forwarding it. I checked the official portal, and ______ is officially confirmed, so let’s post ______.\"",
+          "speakingFrame": [
+            "1. Pause the panic calmly (\"Let’s double-check the source before forwarding it\").",
+            "2. Report what is officially confirmed on the school portal.",
+            "3. Propose a polite, non-blaming clarification message for the whole class."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Tomorrow’s chemistry timetable is officially ______ on the Lahore school portal.",
+              "opts": [
+                "confirm",
+                "confirmed",
+                "confirming"
+              ],
+              "ans": "confirmed",
+              "category": "structure",
+              "explanation": "Use the passive participle \"officially confirmed\" after \"is\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Whenever an urgent rumour appears online, responsible learners ______ the source first.",
+              "opts": [
+                "double-make",
+                "double-say",
+                "double-check"
+              ],
+              "ans": "double-check",
+              "category": "collocation",
+              "explanation": "\"Double-check the source\" is the natural verification collocation."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which group message corrects a false rumour with the calmest, most courteous register?",
+              "opts": [
+                "Quick clarification: we verified on the official portal that tomorrow’s exam is on schedule.",
+                "Stop forwarding useless nonsense!",
+                "Whoever sent that clip is foolish."
+              ],
+              "ans": "Quick clarification: we verified on the official portal that tomorrow’s exam is on schedule.",
+              "category": "register",
+              "explanation": "Focusing calmly on verified facts resolves panic without shaming any classmate."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last night our class monitors ______ the portal and stopped a false holiday rumour.",
+              "opts": [
+                "check",
+                "checked",
+                "checking"
+              ],
+              "ans": "checked",
+              "category": "tense",
+              "explanation": "\"Last night\" signals simple past tense \"checked\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence avoids the slips \"hundred percent confirm\" and \"forward uselessly\"?",
+              "opts": [
+                "Don’t forward uselessly unless news is hundred percent confirm.",
+                "Never forward uselessly before confirm news.",
+                "Let’s double-check the source before forwarding unless an update is officially confirmed."
+              ],
+              "ans": "Let’s double-check the source before forwarding unless an update is officially confirmed.",
+              "category": "error_spot",
+              "explanation": "Use \"double-check the source before forwarding\" and \"officially confirmed\"."
+            }
+          ],
+          "writingPrompt": "Write 70–95 words recounting how you and a co-monitor calmed a Lahore class group chat after a false exam rumour using \"verify\", \"rumour\", \"official\", \"double-check\", and \"clarification\".",
+          "writingPlaceholder": "Example: Last evening an undated exam rumour flooded our Lahore class study chat...",
+          "writingSample": "Last evening an undated voice clip claiming our chemistry exam was cancelled flooded our Lahore study chat. Instead of panicking, my co-monitor and I decided to double-check the source calmly on the school’s official portal. After we verified that tomorrow’s paper was officially confirmed for 8:30 a.m., we drafted a polite clarification without embarrassing anyone who had shared the rumour. Encouraging classmates to check the source before forwarding restored calm within five minutes so everyone returned to focused revision.",
+          "rubricKeywords": [
+            "verify",
+            "rumour",
+            "official",
+            "double-check",
+            "clarification",
+            "source"
+          ],
+          "writingChecklist": [
+            "Describe how you verified the rumour on an official school portal.",
+            "Use \"officially confirmed\" and \"double-check the source\" accurately.",
+            "Keep the group correction polite and non-blaming."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "officially confirmed",
+              "linkingGuide": "uh-FISH-uh-lee kun-FURMD",
+              "ipa": "/əˈfɪʃ.əl.i kənˈfɜːmd/",
+              "tip": "Pair the two stresses (\"FISH\" and \"FURMD\") smoothly to sound trustworthy and steady."
+            },
+            {
+              "phrase": "before forwarding it",
+              "linkingGuide": "bih-FOR FOR-wer-ding-it",
+              "ipa": "/bɪˈfɔː ˈfɔː.wə.dɪŋ ɪt/",
+              "tip": "Glide smoothly from \"-ing\" into \"it\" without stopping hard between words."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When calming a fast-moving study call and making sure your co-monitor agrees on the wording:",
+            "phrases": [
+              "Wait — let me read that draft message aloud once to make sure the tone sounds calm.",
+              "Actually, let’s say \"officially confirmed on the portal\" so everyone knows where we checked.",
+              "Does that clarification sound fair and polite before I post it?"
+            ],
+            "urduTip": "گروپ میں وضاحت بھیجنے سے پہلے ساتھی سے رائے لینے کے لیے \"Does that clarification sound fair and polite?\" پوچھیں۔"
+          }
+        }
+      },
+      {
+        "id": "u2-l7",
+        "unitId": "u2",
+        "orderIndex": 7,
+        "title": "Unit 6 Digital Communication & Fact-Checking Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 17,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver a concise 2-minute opinion on why checking online news matters, using two simple reasons and polite language.",
@@ -10084,21 +10691,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "verify",
-              "stressGuide": "VER-i-fy",
-              "ipa": "/ˈvɛr.ɪ.faɪ/",
-              "tip": "Stress the first syllable, keep the ending light."
+              "stressGuide": "VER-ih-fy",
+              "ipa": "/ˈver.ɪ.faɪ/",
+              "tip": "Stress the first syllable \"VER\" crisply during your awareness talk."
             },
             {
               "word": "etiquette",
-              "stressGuide": "et-i-QUET-te",
-              "ipa": "/ˈe.tɪ.ket/",
-              "tip": "Strong stress on the first syllable, crisp \"quet\"."
+              "stressGuide": "ET-ih-ket",
+              "ipa": "/ˈet.ɪ.ket/",
+              "tip": "Stress \"ET\" cleanly and keep the ending short (\"-ket\")."
             },
             {
-              "word": "credible",
-              "stressGuide": "cred-i-BLE",
-              "ipa": "/ˈkrɛd.ɪ.bəl/",
-              "tip": "Stress the first syllable, make the final \"ble\" clear."
+              "word": "misunderstanding",
+              "stressGuide": "mis-un-der-STAN-ding",
+              "ipa": "/ˌmɪs.ʌn.dəˈstæn.dɪŋ/",
+              "tip": "Land steadily on \"STAN\" as you explain why tone matters online."
             }
           ],
           "shadowLines": [
@@ -10106,7 +10713,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I see your point, however checking the source first respects online etiquette."
           ],
           "speakPrompt": "Deliver a 2-minute stance on why fact-checking online news is important, using two reasons and a polite disagreement if challenged.",
-          "speakStarter": "\"I believe we should verify news before sharing because ___ and ___ . If someone disagrees, you could say ___ .\"",
+          "speakStarter": "\"In my view, smart digital communication starts with ______. First, we should double-check ______; on the other hand, we must also protect ______.\"",
           "speakingFrame": [
             "1. State your opinion: \"I believe...\"",
             "2. Provide two reasons: \"because... and because...\"",
@@ -10115,68 +10722,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the sentence that correctly uses the vocabulary word \"credible\":",
+              "prompt": "1. Always ______ the source on an official portal before forwarding an urgent message.",
               "opts": [
-                "Credible is a nice word for any story.",
-                "The article is credible because it cites official sources.",
-                "The rumor was credible, so we shared it immediately."
+                "check",
+                "say",
+                "do"
               ],
-              "ans": "The article is credible because it cites official sources.",
-              "category": "structure",
-              "explanation": "Place \"credible\" before the noun and follow with a reason using \"because\"."
+              "ans": "check",
+              "category": "collocation",
+              "explanation": "\"Check the source\" is the core fact-checking collocation."
             },
             {
               "id": "q2",
-              "prompt": "2. Which option uses the correct past tense for a completed action?",
+              "prompt": "2. Which closing line uses the most respectful, balanced register for a school cyber-safety talk?",
               "opts": [
-                "We verify the news yesterday.",
-                "We verified the news yesterday.",
-                "We verifying the news yesterday."
+                "Stop acting foolish online, bye.",
+                "Thank you for listening — by verifying sources and respecting privacy, we keep our school chats calm and helpful.",
+                "You must obey my rules on WhatsApp now."
               ],
-              "ans": "We verified the news yesterday.",
-              "category": "tense",
-              "explanation": "Past simple \"verified\" matches the time marker \"yesterday\"."
+              "ans": "Thank you for listening — by verifying sources and respecting privacy, we keep our school chats calm and helpful.",
+              "category": "register",
+              "explanation": "Respectful, inclusive closing phrasing inspires positive digital habits."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the best connector to add a second reason politely:",
+              "prompt": "3. Last Friday my ______ sent a useful library link after verifying the official website.",
               "opts": [
-                "Also,",
-                "But,",
-                "However,"
+                "cousin brother",
+                "real cousin brother",
+                "cousin"
               ],
-              "ans": "Also,",
-              "category": "connector",
-              "explanation": "\"Also\" adds another supporting point smoothly after the first reason."
+              "ans": "cousin",
+              "category": "error_spot",
+              "explanation": "Always use simply \"cousin\" (never \"cousin brother/sister\")."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the redundant family term?",
+              "prompt": "4. Fast chats save time; on the other ______, rushing without checking spreads false rumours.",
               "opts": [
-                "My cousin brother sent the link.",
-                "My cousin brother of mine sent the link.",
-                "My cousin sent the link."
+                "hand",
+                "side",
+                "part"
               ],
-              "ans": "My cousin sent the link.",
-              "category": "error_spot",
-              "explanation": "English does not repeat the relationship; \"cousin\" alone is sufficient."
+              "ans": "hand",
+              "category": "connector",
+              "explanation": "\"On the other hand\" smoothly balances two contrasting points."
             },
             {
               "id": "q5",
-              "prompt": "5. Which wording correctly expresses the advice without redundancy?",
+              "prompt": "5. Last month our Karachi media club ______ a workshop on privacy and polite voice notes.",
               "opts": [
-                "Check the source before forwarding.",
-                "Do not forward without checking it first time.",
-                "Do not forward without checking it first time now."
+                "hosts",
+                "hosted",
+                "hosting"
               ],
-              "ans": "Check the source before forwarding.",
-              "category": "error_spot",
-              "explanation": "The phrase removes the unnecessary \"first time\" and uses a clear imperative."
+              "ans": "hosted",
+              "category": "tense",
+              "explanation": "\"Last month\" requires simple past tense \"hosted\"."
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph giving your opinion on why fact-checking online news is essential, include two reasons, and show a polite way to disagree with a classmate’s opposite view.",
           "writingPlaceholder": "Example: I think we must verify news before sharing because ... and ... . If someone says ... I would respond ...",
-          "writingSample": "In my opinion, good digital etiquette requires students to verify online headlines before forwarding them. There are two clear reasons: first, checking credible educational portals stops misleading rumours quickly; second, it shows respect for classmates’ study time. If a peer argues that sharing fast matters more, I would reply in a polite tone: \"I hear your view; however, verifying the source protects everyone.\"",
+          "writingSample": "In my opinion, responsible digital etiquette depends on two daily habits for every Pakistani student. There are two clear reasons: first, whenever an urgent exam message arrives from a cousin or group chat, we must verify the source on an official, credible portal before forwarding it; second, keeping our tone polite and protecting classmates’ privacy prevents unnecessary misunderstandings. If a classmate argues that speed matters most, I would calmly reply, \"I see your point; however, double-checking credible notices protects everyone.\"",
           "rubricKeywords": [
             "verify",
             "etiquette",
@@ -10189,7 +10796,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "State your clear opinion at the beginning.",
             "Provide exactly two supporting reasons using \"because\" or \"since\".",
             "Include a polite disagreement phrase such as \"I see your point, however...\""
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u12",
+            "prompt": "Bridge from Foundation Unit 5: tell a 20-second past-tense story about a time fact-checking saved your class from confusion, then close with your digital-etiquette stance.",
+            "answerHint": "Try \"Last week an unexpected rumour spread in our group; however, we double-checked the official portal and felt relieved in the end.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "verify before you share",
+              "linkingGuide": "VER-ih-fy bih-FOR yoo SHAIR",
+              "ipa": "/ˈver.ɪ.faɪ bɪˈfɔː juː ʃeər/",
+              "tip": "Create a memorable rhythm by stressing \"VER-ify\" and \"SHARE\" cleanly."
+            },
+            {
+              "phrase": "disagree politely",
+              "linkingGuide": "dis-uh-GREE puh-LYTE-lee",
+              "ipa": "/ˌdɪs.əˈɡriː pəˈlaɪt.li/",
+              "tip": "Match the two main stresses (\"GREE\" and \"LYTE\") with steady, welcoming tone."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 6 Cyber-Safety Talk if you want to clarify a point or correct a phrasing slip:",
+            "phrases": [
+              "Let me clarify that second point with a real example from our school chat.",
+              "Actually, I meant \"my cousin sent that link\", not \"cousin brother\".",
+              "To sum up my talk, checking the source and respecting privacy protect every student."
+            ],
+            "urduTip": "تقریر کے دوران کسی نقطے کی مزید وضاحت کے لیے \"Let me clarify that second point with a real example...\" بولیں۔"
+          }
         }
       }
     ]
@@ -10202,7 +10837,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Writing, Grammar & Speaking",
     "summary": "Keep your present and past verbs accurate and connect ideas smoothly while speaking and writing.",
     "whyItMatters": "Accurate tenses and linking words make your answers much easier for teachers and listeners to follow.",
-    "speakingTargetMin": 32,
+    "speakingTargetMin": 56,
     "objectives": [
       "Keep verbs consistent when talking about finished past events.",
       "Connect short sentences naturally using because, although, and however."
@@ -10273,6 +10908,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/kætʃ ʌp/",
         "urdu": "پچھلا کام پورا کرنا",
         "ex": "Saad stayed after chemistry class to help his partner catch up on the notes."
+      },
+      {
+        "word": "meanwhile",
+        "ipa": "/ˈmiːn.waɪl/",
+        "urdu": "اِسی دوران",
+        "ex": "I timed the filtration trial; meanwhile, Bilal wrote every measurement in our logbook."
+      },
+      {
+        "word": "gradually",
+        "ipa": "/ˈɡrædʒ.u.ə.li/",
+        "urdu": "بتدریج / آہستہ آہستہ",
+        "ex": "With consistent speaking practice, our fluency has gradually improved this term."
+      },
+      {
+        "word": "recently",
+        "ipa": "/ˈriː.sənt.li/",
+        "urdu": "حال ہی میں",
+        "ex": "Recently our Faisalabad coding club has built a solar-powered temperature logger."
+      },
+      {
+        "word": "as a result",
+        "ipa": "/æz ə rɪˈzʌlt/",
+        "urdu": "نتیجے کے طور پر",
+        "ex": "We practiced our tense transitions daily; as a result, our lab explanations sound much clearer."
       }
     ],
     "requiresCheckpoint": false,
@@ -10408,7 +11067,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Yesterday we went to the lab early and tested the solar circuit because the sun was bright."
           ],
           "speakPrompt": "Describe your daily lab routine and then tell what happened yesterday during the solar circuit test, linking the two with a connector.",
-          "speakStarter": "\"Every morning I ... . Yesterday we ... because ...\"",
+          "speakStarter": "\"Every weekday our class ______ in the lab; yesterday, however, we ______ and practiced ______.\"",
           "speakingFrame": [
             "1. State your routine in present simple: \"Every morning I ...\"",
             "2. Mention yesterday’s event in past simple and add a connector: \"Yesterday we ... because/although/however ...\"",
@@ -10417,68 +11076,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses present simple for a daily habit?",
+              "prompt": "1. Every morning our physics class ______ the solar voltage readings in a shared logbook.",
               "opts": [
-                "I always checking the equipment before class.",
-                "I always check the equipment before class.",
-                "I always checked the equipment before class."
+                "recording",
+                "recorded",
+                "records"
               ],
-              "ans": "I always check the equipment before class.",
+              "ans": "records",
               "category": "tense",
-              "explanation": "Present simple \"check\" describes a regular habit."
+              "explanation": "\"Every morning\" signals a regular present habit, so singular \"our physics class\" takes \"records\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence that correctly links two ideas with \"because\".",
+              "prompt": "2. Explain each lab step in the right ______ so absent classmates follow easily.",
               "opts": [
-                "We succeeded because we following the correct sequence.",
-                "We succeeded because we followed correct sequence.",
-                "We succeeded because we followed the correct sequence."
+                "sequence",
+                "contrast",
+                "noise"
               ],
-              "ans": "We succeeded because we followed the correct sequence.",
-              "category": "connector",
-              "explanation": "\"Because\" is followed by a complete clause with subject and verb."
+              "ans": "sequence",
+              "category": "collocation",
+              "explanation": "\"In the right sequence\" is the standard collocation for ordered steps."
             },
             {
               "id": "q3",
-              "prompt": "3. Which option uses \"although\" correctly to show contrast?",
+              "prompt": "3. Yesterday our lab group ______ to the rooftop courtyard to test the solar fan.",
               "opts": [
-                "Although the lab was quiet, we hearing the circuit humming.",
-                "Although the lab was quiet, we heard the circuit humming.",
-                "Although the lab was quiet we heard the circuit humming."
+                "go",
+                "went",
+                "going"
               ],
-              "ans": "Although the lab was quiet, we heard the circuit humming.",
-              "category": "connector",
-              "explanation": "\"Although\" introduces a subordinate clause, followed by a main clause with proper verb form."
+              "ans": "went",
+              "category": "error_spot",
+              "explanation": "\"Yesterday\" signals a finished past event, requiring irregular past \"went\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common slip \"I did not knew the result\"?",
+              "prompt": "4. Every week we test simple circuits; ______, yesterday we measured a brand-new sensor.",
               "opts": [
-                "I did not know the result.",
-                "I did not knew the result.",
-                "I did not knowing the result."
+                "because of",
+                "unless",
+                "however"
               ],
-              "ans": "I did not know the result.",
-              "category": "error_spot",
-              "explanation": "After \"did not\" the base verb \"know\" is required."
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" cleanly contrasts your usual routine with yesterday’s special trial."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence avoids the common slip \"Yesterday we go to the lab\"?",
+              "prompt": "5. Which sentence avoids the slip \"did not knew\" when explaining a lab surprise politely?",
               "opts": [
-                "Yesterday we go to the lab.",
-                "Yesterday we going to the lab.",
-                "Yesterday we went to the lab."
+                "At first we did not know why the meter paused, so we checked the clip calmly.",
+                "At first we did not knew why the wire slipped.",
+                "At first we was not knowing why it paused."
               ],
-              "ans": "Yesterday we went to the lab.",
-              "category": "error_spot",
-              "explanation": "Past time marker \"yesterday\" needs past simple \"went\"."
+              "ans": "At first we did not know why the meter paused, so we checked the clip calmly.",
+              "category": "structure",
+              "explanation": "Always pair \"did not\" with the base verb (\"did not know\")."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing your everyday lab routine and what you did yesterday during the solar circuit test, using at least one connector.",
           "writingPlaceholder": "Example: Every morning I check the equipment, and yesterday we tested the solar circuit because the sun was bright...",
-          "writingSample": "In my everyday present routine, I check the physics bench and arrange our tools before class begins. In contrast, yesterday’s past solar-circuit trial was unusually lively because bright Lahore sunshine gave strong voltage readings. First we wired the panel, and next we recorded three clear numbers in sequence. Connecting present habits with past lab trials helps our group practice steady, accurate explanations.",
+          "writingSample": "Every morning our Lahore physics class follows a consistent routine: we check our solar circuit panels and record daylight readings in order. Yesterday, however, we went to the courtyard lab to test a new battery sensor after a sudden rain shower. At first we did not know why the needle stayed low, so we checked each wire carefully and practiced speaking our steps in clear sequence. Keeping present habits and finished past events consistent makes every science explanation easy to follow.",
           "rubricKeywords": [
             "present",
             "past",
@@ -10491,7 +11150,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use present simple for your daily routine and past simple for yesterday’s actions.",
             "Include at least one connector (because, although, however) to link the two ideas.",
             "Check that verbs after \"did not\" are in base form and that past events use past tense."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u2",
+            "prompt": "Bridge from Unit 6: contrast a regular digital habit (present simple) with one time you verified a rumour yesterday (past simple).",
+            "answerHint": "Try \"Every day I check official school notices; yesterday I verified a timetable alert before anyone forwarded it.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "YESTERDAY vs. EVERY DAY",
+              "linkingGuide": "YES-ter-day vs. EV-ree day",
+              "ipa": "/ˈjes.tə.deɪ | ˈev.ri deɪ/",
+              "tip": "Use contrastive stress on the time marker so listeners immediately anticipate past vs. present tense."
+            },
+            {
+              "phrase": "did not know",
+              "linkingGuide": "did-not NOH",
+              "ipa": "/dɪd nɒt nəʊ/",
+              "tip": "Keep the \"k\" in \"know\" silent and pair \"did not\" with base verb \"know\" (never \"knew\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you catch a tense drift mid-explanation between daily habits and yesterday’s lab:",
+            "phrases": [
+              "Sorry — yesterday we went to the physics lab, not \"we go\"!",
+              "Let me separate my daily routine from yesterday’s test so the timeline is clear.",
+              "Actually, I meant \"we did not know the reading yet\", using the base verb."
+            ],
+            "urduTip": "اگر بولتے ہوئے زمانہ (tense) بدل جائے تو فوراً \"Sorry — yesterday we went...\" کہہ کر درست کریں۔"
+          }
         }
       },
       {
@@ -10603,21 +11290,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "although",
-              "stressGuide": "al-THOUGH",
-              "ipa": "/ɔːlˈðoʊ/",
-              "tip": "Stress the second syllable, keep the initial a soft."
+              "stressGuide": "awl-THOH",
+              "ipa": "/ɔːlˈðəʊ/",
+              "tip": "Stress \"THOH\" smoothly with a soft voiced \"th\" and silent \"gh\"."
             },
             {
               "word": "because",
-              "stressGuide": "be-CAUSE",
-              "ipa": "/bɪˈkɔːz/",
-              "tip": "Strong stress on CAUSE, the first syllable is light."
+              "stressGuide": "bih-KUZ",
+              "ipa": "/bɪˈkɒz/",
+              "tip": "Stress the second syllable \"KUZ\" cleanly to introduce a clear reason."
             },
             {
               "word": "however",
               "stressGuide": "how-EV-er",
-              "ipa": "/haʊˈɛvər/",
-              "tip": "Emphasize the middle syllable EV, keep the ending er light."
+              "ipa": "/haʊˈev.ər/",
+              "tip": "Pause briefly after \"how-EV-er\" so listeners clearly hear your contrasting clause."
             }
           ],
           "shadowLines": [
@@ -10625,7 +11312,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Although it rained, we still enjoyed reading inside the quiet room."
           ],
           "speakPrompt": "Describe your walk to the library in the rain, linking the reason you kept walking and a contrast you noticed.",
-          "speakStarter": "\"Because it was hot, we kept walking, although it rained we enjoyed the fresh smell of the books.\"",
+          "speakStarter": "\"Although ______, our class still ______ because ______; however, ______.\"",
           "speakingFrame": [
             "1. State the reason with \"because\": \"Because it was hot, we ...\"",
             "2. Add a contrast using \"although\" or \"however\": \"Although it rained, we ...\" or \"... however, we ...\"",
@@ -10634,68 +11321,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the correct way to show cause:",
+              "prompt": "1. ______ monsoon rain fell across Sialkot, our study group still reached the library on time.",
               "opts": [
-                "Because it was late we left early.",
-                "Because of it was late, we left early.",
-                "Because it was late, we left early."
+                "Because of",
+                "Although",
+                "Therefore"
               ],
-              "ans": "Because it was late, we left early.",
-              "category": "structure",
-              "explanation": "Use \"because\" directly followed by a clause; a comma after the clause is optional but common."
+              "ans": "Although",
+              "category": "connector",
+              "explanation": "\"Although\" introduces a contrast clause cleanly (never pair it with \"but\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Which sentence correctly uses a contrast connector?",
+              "prompt": "2. We walked quickly ______ it was getting humid outside before our study club.",
               "opts": [
-                "Although it was noisy, we studied.",
-                "Although it was noisy we studied, however.",
-                "Although it was noisy, but we studied."
+                "because of",
+                "despite",
+                "because"
               ],
-              "ans": "Although it was noisy, we studied.",
-              "category": "connector",
-              "explanation": "\"Although\" alone introduces the contrast; do not add \"but\"."
+              "ans": "because",
+              "category": "error_spot",
+              "explanation": "Use \"because\" before a full subject + verb clause (\"because it was hot\"); use \"because of\" before a noun."
             },
             {
               "id": "q3",
-              "prompt": "3. Pick the sentence that places \"however\" correctly between two ideas:",
+              "prompt": "3. The library felt busy at two o’clock; ______, our team still found a quiet table.",
               "opts": [
-                "It was cold however we went outside.",
-                "It was cold, however we went outside.",
-                "It was cold; however, we went outside."
+                "however",
+                "unless",
+                "because"
               ],
-              "ans": "It was cold, however we went outside.",
+              "ans": "however",
               "category": "connector",
-              "explanation": "Use a comma before however and a comma after when linking two independent clauses."
+              "explanation": "\"However\" cleanly introduces an unexpected positive contrast in the second sentence."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common preposition slip after \"because\"?",
+              "prompt": "4. Which sentence links a cause and contrast politely when explaining a delay to a teacher?",
               "opts": [
-                "Because it was hot, we opened the windows.",
-                "Because of it was hot, we opened the windows.",
-                "Because it was hot of the room, we opened the windows."
+                "Although rain fell, but we walked here.",
+                "Excuse me, Madam — although the lane was flooded, we arrived promptly because we left early.",
+                "Because of it rained, we came late."
               ],
-              "ans": "Because it was hot, we opened the windows.",
-              "category": "error_spot",
-              "explanation": "Do not use \"of\" after because when the reason is a clause."
+              "ans": "Excuse me, Madam — although the lane was flooded, we arrived promptly because we left early.",
+              "category": "register",
+              "explanation": "Combines courteous teacher tone with clean \"although\" and \"because\" grammar."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence corrects the \"although\" slip?",
+              "prompt": "5. Using clear linking words helps every student ______ choppy sentences into smooth explanations.",
               "opts": [
-                "Although it rained, but we went out.",
-                "Although it rained but we went out.",
-                "Although it rained, we went out."
+                "hide",
+                "break",
+                "connect"
               ],
-              "ans": "Although it rained, we went out.",
-              "category": "error_spot",
-              "explanation": "Remove \"but\" after although; the contrast is already expressed."
+              "ans": "connect",
+              "category": "collocation",
+              "explanation": "\"Connect sentences/ideas\" is the standard writing and speaking collocation."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph about a recent walk to the library in rain, explaining why you kept walking and noting one contrast you observed.",
           "writingPlaceholder": "Example: Yesterday we walked to the library because it was hot, although the sky was dark we enjoyed the fresh smell of wet books...",
-          "writingSample": "Yesterday our study group walked to the Sialkot library because we needed quiet space for our quiz. Although dark monsoon clouds brought steady rain, we kept moving with our umbrellas; however, the slippery courtyard slowed our pace. Using clear linking words helps show both the cause of our trip and the contrast between the stormy walk and the calm reading room inside.",
+          "writingSample": "Although monsoon showers fell steadily across Sialkot yesterday afternoon, our study group still walked calmly to the school library because we wanted to rehearse our science presentation together. The corridor felt crowded after third period; however, finding a quiet corner table helped every teammate focus without distraction. Choosing accurate connectors links causes and contrasts smoothly so listeners follow longer explanations effortlessly. Once we stopped pairing \"although\" with \"but\", both our spoken answers and written paragraphs sounded far more natural.",
           "rubricKeywords": [
             "because",
             "although",
@@ -10708,7 +11395,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"because\" followed directly by a reason clause.",
             "Include at least one contrast sentence with \"although\" or \"however\" without extra \"but\".",
             "Maintain consistent past tense throughout the paragraph."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "although it rained, / we walked",
+              "linkingGuide": "awl-THOH it RAYND / wee WAWKT",
+              "ipa": "/ɔːlˈðəʊ ɪt reɪnd | wiː wɔːkt/",
+              "tip": "Use a slight rising pitch on \"rained\" and pause cleanly — never add \"but\" after \"although\"!"
+            },
+            {
+              "phrase": "because it was hot",
+              "linkingGuide": "bih-KUZ it-wuz HOT",
+              "ipa": "/bɪˈkɒz ɪt wəz hɒt/",
+              "tip": "Link \"it was\" lightly (\"it-wuz\") right after \"because\" — never insert \"of\" before a clause."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you accidentally say \"Although..., but...\" and self-correct smoothly in speech:",
+            "phrases": [
+              "Oops, let me drop the \"but\": although rain fell across Sialkot, we walked to the library.",
+              "Let me link those two short points more clearly using \"because\".",
+              "To contrast both sides cleanly, the walk felt humid; however, our group finished early."
+            ],
+            "urduTip": "اگر \"Although\" کے ساتھ غلطی سے \"but\" نکل جائے تو فوراً \"let me drop the but\" کہہ کر درست جملہ بولیں۔"
+          }
         }
       },
       {
@@ -10819,22 +11529,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "sequence",
-              "stressGuide": "SE-quence",
-              "ipa": "/ˈsiː.kwəns/",
-              "tip": "Stress the first syllable SE, keep the second light."
-            },
-            {
               "word": "measured",
-              "stressGuide": "MEAS-ured",
-              "ipa": "/ˈmeʒ.əd/",
-              "tip": "Strong stress on MEAS, the \"ured\" is soft."
+              "stressGuide": "MEZH-erd",
+              "ipa": "/ˈmeʒ.ərd/",
+              "tip": "Keep the middle \"zh\" sound smooth and finish with a soft single \"/d/\" (two beats total)."
             },
             {
               "word": "filtered",
-              "stressGuide": "FIL-tered",
-              "ipa": "/ˈfɪl.tɚd/",
-              "tip": "Emphasize FIL, the ending \"tered\" is quick."
+              "stressGuide": "FIL-terd",
+              "ipa": "/ˈfɪl.tərd/",
+              "tip": "Stress \"FIL\" and close smoothly with \"/d/\", never \"fil-ter-ed\"."
+            },
+            {
+              "word": "sample",
+              "stressGuide": "SAHM-pul",
+              "ipa": "/ˈsɑːm.pəl/",
+              "tip": "Stress the first syllable clearly when describing water or soil lab trials."
             }
           ],
           "shadowLines": [
@@ -10842,7 +11552,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Then we added sand, filtered the water, and observed the result."
           ],
           "speakPrompt": "Explain to a classmate who missed the lab how you performed the water-filtration experiment and compare the two trial outcomes.",
-          "speakStarter": "\"First we measured..., then we added sand..., because..., although..., however...\"",
+          "speakStarter": "\"First we measured ______, and then we filtered ______; however, on our second trial ______.\"",
           "speakingFrame": [
             "1. Set the scene with a past-tense opening: \"First we measured...\"",
             "2. Sequence each step using then, after that, finally: \"Then we added...\"",
@@ -10851,68 +11561,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses a sequencing connector?",
+              "prompt": "1. Please explain the chemistry experiment ______ order so your absent partner can catch up.",
               "opts": [
-                "First we measured the water, then we filter it.",
-                "First we measure the water, then we filtered it.",
-                "First we measured the water, then we filtered it."
+                "in",
+                "on",
+                "at"
               ],
-              "ans": "First we measured the water, then we filtered it.",
-              "category": "structure",
-              "explanation": "Both verbs must be in simple past to keep the narration consistent."
+              "ans": "in",
+              "category": "collocation",
+              "explanation": "\"In order\" is the fixed English phrase meaning step by step in sequence."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the past-tense form that completes the sentence: \"After we ___ the sand, the water became clear.\"",
+              "prompt": "2. Did you ______ to the chemistry lab yesterday afternoon to record the second reading?",
               "opts": [
-                "adding",
-                "add",
-                "added"
+                "went",
+                "go",
+                "going"
               ],
-              "ans": "added",
-              "category": "tense",
-              "explanation": "The story is in past tense, so the verb must be \"added\"."
+              "ans": "go",
+              "category": "error_spot",
+              "explanation": "After auxiliary \"Did\", always use the base verb (\"Did you go...?\", never \"Did you went?\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector best shows contrast between two trial results?",
+              "prompt": "3. First we measured the cloudy water, and then we ______ it through clean sand and charcoal.",
               "opts": [
-                "and",
-                "although",
-                "because"
+                "filtering",
+                "filter",
+                "filtered"
               ],
-              "ans": "although",
-              "category": "connector",
-              "explanation": "\"Although\" introduces a contrast, fitting the comparison of trial outcomes."
+              "ans": "filtered",
+              "category": "tense",
+              "explanation": "Keep past simple consistent across finished lab steps (\"measured... filtered\")."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common phrasing slip with \"did you\"?",
+              "prompt": "4. ______ the first beaker looked cloudy, the second filtered sample came out remarkably clear.",
               "opts": [
-                "Did you went to the lab?",
-                "Did you go to the lab?",
-                "Did you going to the lab?"
+                "Although",
+                "Because of",
+                "Next"
               ],
-              "ans": "Did you go to the lab?",
-              "category": "error_spot",
-              "explanation": "After \"did\" the verb stays in base form; \"go\" is correct."
+              "ans": "Although",
+              "category": "connector",
+              "explanation": "\"Although\" contrasts the cloudy first trial with the clear second trial smoothly."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly tells a past action without the present progressive slip?",
+              "prompt": "5. Which offer uses the kindest, most helpful tone when briefing an absent lab partner?",
               "opts": [
-                "Then I added sand.",
-                "Then I add sand.",
-                "Then I am adding sand."
+                "Copy my sheet fast and do not ask questions.",
+                "No problem — let me walk you through yesterday’s filtration steps in order so you catch up easily.",
+                "Why did you miss lab? Figure it out yourself."
               ],
-              "ans": "Then I added sand.",
-              "category": "error_spot",
-              "explanation": "Narrating a finished step requires simple past \"added\"."
+              "ans": "No problem — let me walk you through yesterday’s filtration steps in order so you catch up easily.",
+              "category": "register",
+              "explanation": "Supportive phrasing helps an absent classmate catch up with confidence."
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph explaining the water-filtration experiment you performed, listing each step in order and comparing the two trial results.",
           "writingPlaceholder": "Example: First we measured the water temperature, then we added sand, filtered it, and observed the clarity. The first trial was clear because...",
-          "writingSample": "Yesterday we performed our water-filtration lab in clear sequence using consistent past-tense verbs. First, we measured five hundred millilitres of cloudy water and recorded its clarity. Next, we layered clean sand and filtered the sample steadily for ten minutes. In contrast to our second trial, which stayed slightly murky, the first beaker turned clear because we rinsed the sand carefully and connected every step properly.",
+          "writingSample": "Yesterday afternoon in our Islamabad chemistry lab, I helped an absent partner catch up on our water-filtration experiment by explaining every past step in clear sequence. First, we measured five hundred millilitres of cloudy river water carefully into a clean beaker. Next, we layered gravel, fine sand, and crushed charcoal inside a funnel and filtered the sample slowly. In clear contrast to our first slightly dusty trial, the second trial ran bright and clear because we packed the sand evenly and connected every observation to accurate measurement.",
           "rubricKeywords": [
             "sequence",
             "past",
@@ -10925,7 +11635,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use past-tense verbs for every step (measured, added, filtered).",
             "Include at least two contrast connectors (because, although, however).",
             "Present the steps in logical order with First, Then, Finally."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "first we measured",
+              "linkingGuide": "FURST wee MEZH-erd",
+              "ipa": "/fɜːst wiː ˈmeʒ.ərd/",
+              "tip": "Land cleanly on \"FIRST\" and \"MEASURED\" to anchor your listener in step-by-step past sequence."
+            },
+            {
+              "phrase": "in order",
+              "linkingGuide": "in-OR-der",
+              "ipa": "/ɪn ˈɔː.dər/",
+              "tip": "Link \"in\" smoothly straight into \"order\" without a hard glottal stop."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When helping an absent partner catch up on a chemistry lab and checking they followed each step:",
+            "phrases": [
+              "Hold on — let me repeat steps two and three in order so your lab sheet is accurate.",
+              "Sorry, I meant \"then we added clean sand\" in the past tense, not \"I am adding\".",
+              "Did you catch how much water we measured before filtering?"
+            ],
+            "urduTip": "تجربے کے مراحل بیان کرتے ہوئے تسلی کے لیے پوچھیں: \"Did you catch how much water we measured?\""
+          }
         }
       },
       {
@@ -11036,22 +11769,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "contrast",
-              "stressGuide": "con-TRAST",
-              "ipa": "/kənˈtræst/",
-              "tip": "Stress the second syllable; keep the initial \"con\" light."
-            },
-            {
               "word": "routine",
-              "stressGuide": "rou-TINE",
+              "stressGuide": "roo-TEEN",
               "ipa": "/ruːˈtiːn/",
-              "tip": "Emphasize the second syllable; the \"r\" is soft."
+              "tip": "Stress the second syllable \"TEEN\" clearly when contrasting daily habits with past milestones."
             },
             {
-              "word": "sequence",
-              "stressGuide": "SE-quence",
-              "ipa": "/ˈsiː.kwəns/",
-              "tip": "Strong stress on the first syllable, clear \"kw\" sound."
+              "word": "consistent",
+              "stressGuide": "kun-SIS-tunt",
+              "ipa": "/kənˈsɪs.tənt/",
+              "tip": "Lift \"SIS\" crisply and keep the ending soft (\"-tunt\")."
+            },
+            {
+              "word": "breakthrough",
+              "stressGuide": "BRAYK-throo",
+              "ipa": "/ˈbreɪk.θruː/",
+              "tip": "Stress \"BRAYK\" and place your tongue gently between your teeth for \"through\"."
             }
           ],
           "shadowLines": [
@@ -11068,68 +11801,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses a contrast connector?",
+              "prompt": "1. Yesterday evening our study club practiced spoken explanations ______ two full hours.",
               "opts": [
-                "I was tired, however I kept studying.",
-                "I was tired, and however I kept studying.",
-                "I was tired however I kept studying."
+                "since",
+                "from",
+                "for"
               ],
-              "ans": "I was tired, however I kept studying.",
-              "category": "connector",
-              "explanation": "\"however\" should be preceded by a comma and followed by a complete clause."
+              "ans": "for",
+              "category": "error_spot",
+              "explanation": "Use \"for\" before a length of time (\"for two hours\"); use \"since\" before a starting point."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence with the correct past tense for a finished action.",
+              "prompt": "2. Keeping a ______ study routine builds far stronger fluency than cramming once a month.",
               "opts": [
-                "Last week I study for three hours.",
-                "Last week I studied for three hours.",
-                "Last week I studying for three hours."
+                "consistent",
+                "loud",
+                "sudden"
               ],
-              "ans": "Last week I studied for three hours.",
-              "category": "tense",
-              "explanation": "Use past simple \"studied\" for an action completed last week."
+              "ans": "consistent",
+              "category": "collocation",
+              "explanation": "\"Consistent study routine\" is the natural collocation for steady regular practice."
             },
             {
               "id": "q3",
-              "prompt": "3. Which option correctly links a reason using \"because\"?",
+              "prompt": "3. ______ month our Rawalpindi reading club finished its first peer-coaching showcase.",
               "opts": [
-                "I read more because it helps me focus.",
-                "I read more because, it helps me focus.",
-                "I read more because it helps, me focus."
+                "In last",
+                "Last",
+                "On last"
               ],
-              "ans": "I read more because it helps me focus.",
-              "category": "connector",
-              "explanation": "\"because\" introduces a clause without extra punctuation."
+              "ans": "Last",
+              "category": "structure",
+              "explanation": "Never put \"in\" or \"on\" before \"last month\", \"last week\", or \"last year\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common duration slip?",
+              "prompt": "4. Every weekday we review vocabulary aloud; ______, last Friday we rehearsed a full role-play.",
               "opts": [
-                "I studied since two hours before the test.",
-                "I studied for two hours before the test.",
-                "I studied two hours before the test."
+                "because of",
+                "unless",
+                "however"
               ],
-              "ans": "I studied for two hours before the test.",
-              "category": "error_spot",
-              "explanation": "Use \"for\" with a duration; \"since\" is incorrect here."
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" cleanly contrasts your regular weekday habit with a specific past event."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly omits the unnecessary preposition with a month reference?",
+              "prompt": "5. Because every teammate practiced steadily, our spoken clarity ______ quickly last term.",
               "opts": [
-                "In last month we finished the project.",
-                "Last month we finished the project in.",
-                "Last month we finished the project."
+                "improved",
+                "improves",
+                "improving"
               ],
-              "ans": "Last month we finished the project.",
-              "category": "error_spot",
-              "explanation": "Do not use \"in\" before a month name when it functions as a time adverb."
+              "ans": "improved",
+              "category": "tense",
+              "explanation": "\"Last term\" requires the simple past verb \"improved\"."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph comparing your everyday study routine with a specific past challenge you faced, using because, although, or however to connect ideas.",
           "writingPlaceholder": "Example: I study at the library every evening because it is quiet. Last month the power went out, although I had prepared notes, I still finished my revision.",
-          "writingSample": "I study at the community library every evening because the quiet space helps me concentrate. Last month the electricity cut off during my revision, although I had prepared notes, I managed to finish the chapter on time. However, I realized I need a backup plan for future outages.",
+          "writingSample": "Every afternoon at our Rawalpindi community library, my peer study club follows a consistent routine of reading aloud and checking grammar connectors together. Last month we finished our toughest speaking project after we studied for two hours each evening before the showcase. Although some irregular past verbs felt tricky at first, practicing in sequence helped everyone build real confidence. Because we kept our daily routine steady, that past breakthrough still makes our present classroom explanations clearer and calmer.",
           "rubricKeywords": [
             "study",
             "routine",
@@ -11142,17 +11875,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Begin with a clear statement of your regular study habit and a because-clause.",
             "Include a past challenge introduced with although or however and keep past tense verbs consistent.",
             "End with a brief reflection or outcome, checking that \"for\" is used with durations and month names have no \"in\"."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "studied for two hours",
+              "linkingGuide": "STUD-eed fer TOO ow-erz",
+              "ipa": "/ˈstʌd.id fə tuː ˈaʊ.əz/",
+              "tip": "Use \"for\" (not \"since\") with lengths of time like \"two hours\" and keep \"for\" light (\"fer\")."
+            },
+            {
+              "phrase": "last month we finished",
+              "linkingGuide": "lahst MUNTH wee FIN-isht",
+              "ipa": "/lɑːst mʌnθ wiː ˈfɪn.ɪʃt/",
+              "tip": "Drop any \"in\" before \"last month\" and pronounce \"-ed\" on \"finished\" as a crisp \"/t/\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When reflecting on your study routine and fixing a \"for vs. since\" slip aloud:",
+            "phrases": [
+              "Sorry — I studied for two hours yesterday, not \"since two hours\"!",
+              "Let me contrast my current daily routine with what happened last month.",
+              "To sum up our breakthrough, consistent practice paid off quickly."
+            ],
+            "urduTip": "مدت (جیسے دو گھنٹے) کے ساتھ \"for\" اور آغاز کے وقت (جیسے پیر) کے ساتھ \"since\" لگائیں۔"
+          }
         }
       },
       {
         "id": "u3-l5",
         "unitId": "u3",
         "orderIndex": 5,
-        "title": "Unit 3 Speaking & Clear Explanations Checkpoint",
+        "title": "Connecting Recent Progress to Present Results",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Contrast finished past-time statements (\"Last Tuesday we tested...\") with recent present-relevance updates (\"Recently we have improved...\") so listeners see how past effort creates today’s results.",
+          "whyMatters": "Teachers and mentors constantly ask \"What have you improved recently?\" — mastering simple past vs. present perfect makes progress updates crystal clear.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے مکمل واقعات (\"Last Tuesday...\") اور حالیہ پیشرفت (\"Recently we have improved...\") میں واضح فرق کیسے بیان کریں۔",
+          "scenario": {
+            "setting": "Coding & Robotics Club Check-In, Faisalabad",
+            "role": "Team Lead sharing recent project milestones and present results with your club mentor",
+            "goal": "Separate finished past dates from recent ongoing progress using \"recently\", \"gradually\", \"consistent\", and \"as a result\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic tense slips when giving a progress check-in, then reveal the natural English version:",
+            "slipSentence": "I have completed the sensor worksheet yesterday, and since two weeks we are practicing our demo.",
+            "correctedSentence": "I completed the sensor worksheet yesterday, and we have been practicing our demo for two weeks — as a result, it runs smoothly now.",
+            "why": "Use simple past with finished dates (\"completed ... yesterday\", never \"have completed ... yesterday\"), and use \"have been practicing for two weeks\" (not \"since two weeks we are practicing\")."
+          },
+          "conceptTitle": "Finished Date -> Past Simple | Recent Impact Now -> Present Perfect",
+          "conceptLead": "Choose your tense by checking whether the time period is completely finished or still connected to today:",
+          "urduConcept": "مکمل گزرے ہوئے وقت (yesterday / last Tuesday) کے ساتھ Simple Past، جبکہ حالیہ پیشرفت جو آج بھی اثر رکھتی ہو، اس کے ساتھ Present Perfect استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Pair Specific Past Dates With Past Simple Only",
+              "rule": "With \"yesterday\", \"last Tuesday\", or \"in March\", always use simple past (\"we tested\", \"I completed\").",
+              "example": "Last Tuesday we tested our solar temperature sensor in the courtyard."
+            },
+            {
+              "title": "Use Present Perfect With \"Recently\" & Current Results",
+              "rule": "Use \"have/has + past participle\" to highlight recent progress that matters right now.",
+              "example": "Recently our Faisalabad club has gradually improved its wiring; as a result, the display works cleanly."
+            },
+            {
+              "title": "Use \"For + Duration\" With Present Perfect Continuous",
+              "rule": "Say \"We have been practicing for two weeks\" instead of \"Since two weeks we are practicing\".",
+              "example": "We have been rehearsing our explanation for two weeks with consistent feedback."
+            }
+          ],
+          "badExample": "\"I have completed the worksheet yesterday, and since two weeks we are practicing.\"",
+          "goodExample": "\"I completed the worksheet yesterday, and recently we have been practicing for two weeks; as a result, our demo runs smoothly now.\"",
+          "examples": [
+            {
+              "sentence": "Last Tuesday we tested our first circuit, and yesterday I completed the wiring diagram.",
+              "tip": "Clean simple past verbs anchored to finished time expressions."
+            },
+            {
+              "sentence": "Recently our robotics team has gradually improved its battery layout; as a result, the motor lasts twice as long.",
+              "tip": "Uses \"recently\", \"gradually\", present perfect, and \"as a result\" seamlessly."
+            },
+            {
+              "sentence": "We have been practicing our lab briefing for two weeks with consistent daily checks.",
+              "tip": "Accurate present perfect continuous + \"for two weeks\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "I have completed the worksheet yesterday afternoon.",
+              "naturalEnglish": "I completed the worksheet yesterday afternoon.",
+              "urduHint": "\"yesterday\" مکمل گزرا ہوا وقت ہے، اس کے ساتھ \"have completed\" نہیں بلکہ \"completed\" آتا ہے۔",
+              "explanation": "Never combine present perfect (\"have completed\") with a finished past time marker like \"yesterday\"."
+            },
+            {
+              "commonSlip": "Since two weeks we are practicing our robotics demo.",
+              "naturalEnglish": "We have been practicing our robotics demo for two weeks.",
+              "urduHint": "کسی مدت (دو ہفتے) کے ساتھ \"for two weeks\" اور \"have been practicing\" استعمال کریں۔",
+              "explanation": "Use \"have been + -ing\" + \"for [duration]\" for actions that began in the past and continue into the present."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Mr. Kamran",
+              "line": "Good afternoon, Faisalabad robotics team! How is your temperature logger coming along this week?",
+              "highlight": "coming along this week",
+              "urduGloss": "السلام علیکم فیصل آباد روبوٹکس ٹیم! اس ہفتے آپ کا ٹمپریچر لاگر کیسا چل رہا ہے؟"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Good afternoon, Sir! Last Tuesday we tested the first wire frame, and yesterday I completed the reading worksheet.",
+              "highlight": "yesterday I completed",
+              "urduGloss": "السلام علیکم سر! پچھلے منگل ہم نے پہلا وائر فریم ٹیسٹ کیا، اور کل میں نے ریڈنگ ورک شیٹ مکمل کی۔"
+            },
+            {
+              "speaker": "Mr. Kamran",
+              "line": "Very clear past timeline! What have you improved recently as a team?",
+              "highlight": "What have you improved recently",
+              "urduGloss": "ماضی کی ترتیب بہت واضح ہے! حال ہی میں آپ نے بطور ٹیم کیا بہتری کی ہے؟"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Recently we have gradually stabilized the battery clip; as a result, the sensor gives consistent readings every minute now.",
+              "highlight": "as a result, the sensor gives consistent readings",
+              "urduGloss": "حال ہی میں ہم نے بتدریج بیٹری کلپ کو مضبوط کیا ہے؛ نتیجے کے طور پر اب سینسر ہر منٹ یکساں ریڈنگ دیتا ہے۔"
+            },
+            {
+              "speaker": "Mr. Kamran",
+              "line": "Excellent! Because you have been practicing for two weeks, your explanation already sounds ready for the exhibition.",
+              "highlight": "have been practicing for two weeks",
+              "urduGloss": "شاندار! چونکہ آپ دو ہفتوں سے مشق کر رہے ہیں، اس لیے آپ کی وضاحت نمائش کے لیے بالکل تیار لگتی ہے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "recently",
+              "stressGuide": "REE-sunt-lee",
+              "ipa": "/ˈriː.sənt.li/",
+              "tip": "Hold the clear long \"EE\" in \"REE\" and keep \"-sunt-lee\" smooth and light."
+            },
+            {
+              "word": "gradually",
+              "stressGuide": "GRAJ-oo-uh-lee",
+              "ipa": "/ˈɡrædʒ.u.ə.li/",
+              "tip": "Stress \"GRAJ\" cleanly and let the soft middle vowels glide effortlessly."
+            },
+            {
+              "word": "result",
+              "stressGuide": "rih-ZULT",
+              "ipa": "/rɪˈzʌlt/",
+              "tip": "Stress the second syllable \"ZULT\" clearly in the phrase \"as a result\"."
+            }
+          ],
+          "shadowLines": [
+            "I completed the worksheet yesterday, and recently our team has gradually improved the sensor readings.",
+            "We have been practicing our explanation for two weeks; as a result, our demo sounds consistent and calm."
+          ],
+          "speakPrompt": "Give a 30-second club check-in contrasting one finished task from yesterday with recent progress your team has gradually made and the present result.",
+          "speakStarter": "\"Yesterday I completed ______. Recently our team has gradually improved ______; as a result, ______ now.\"",
+          "speakingFrame": [
+            "1. Report one finished task with a past date (\"Yesterday / Last Tuesday we...\").",
+            "2. Share ongoing progress using \"recently we have gradually...\" or \"for two weeks\".",
+            "3. Connect to today’s payoff cleanly using \"as a result\"."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. We practiced our demo daily; as a ______, our voltage readings stay consistent now.",
+              "opts": [
+                "reason",
+                "result",
+                "cause"
+              ],
+              "ans": "result",
+              "category": "collocation",
+              "explanation": "\"As a result\" is the exact cause-to-outcome discourse phrase."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Yesterday afternoon I ______ the sensor worksheet before locking the robotics lab.",
+              "opts": [
+                "have completed",
+                "am completing",
+                "completed"
+              ],
+              "ans": "completed",
+              "category": "error_spot",
+              "explanation": "Finished past time \"yesterday afternoon\" requires simple past \"completed\", never \"have completed\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Recently our Faisalabad club ______ gradually improved its battery connection.",
+              "opts": [
+                "has",
+                "did",
+                "was"
+              ],
+              "ans": "has",
+              "category": "tense",
+              "explanation": "\"Recently\" paired with a present result uses present perfect (\"has improved\")."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. We have been practicing our speaking sequence ______ two full weeks.",
+              "opts": [
+                "since",
+                "for",
+                "from"
+              ],
+              "ans": "for",
+              "category": "structure",
+              "explanation": "Use \"for\" before a duration (\"for two weeks\") with present perfect continuous."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which check-in update uses the clearest, most respectful register with a club mentor?",
+              "opts": [
+                "Everything is done, check it yourself.",
+                "Since two weeks we working hard, okay?",
+                "Good afternoon, Sir — yesterday we tested the wiring, and recently our readings have become much more consistent."
+              ],
+              "ans": "Good afternoon, Sir — yesterday we tested the wiring, and recently our readings have become much more consistent.",
+              "category": "register",
+              "explanation": "Courteous greeting + clear tense shift delivers a polished, professional check-in."
+            }
+          ],
+          "writingPrompt": "Write 70–95 words giving a Faisalabad coding/robotics club progress update contrasting a finished past step with recent progress using \"recently\", \"gradually\", \"consistent\", and \"as a result\".",
+          "writingPlaceholder": "Example: Last Tuesday our coding club in Faisalabad tested our first solar temperature logger...",
+          "writingSample": "Last Tuesday our coding and robotics club in Faisalabad tested our first solar temperature logger, and yesterday I completed the calibration worksheet. We have been practicing our lab presentation for two weeks so every teammate speaks smoothly in order. Recently our group has gradually stabilized the loose battery clip; as a result, the sensor now displays consistent readings every minute. Connecting finished past milestones to present results helps our mentor see exactly how steady teamwork pays off.",
+          "rubricKeywords": [
+            "recently",
+            "gradually",
+            "consistent",
+            "result",
+            "completed",
+            "practicing"
+          ],
+          "writingChecklist": [
+            "Use simple past cleanly with a finished past time expression (\"yesterday\" / \"last Tuesday\").",
+            "Use present perfect with \"recently\" or \"for two weeks\" to show present impact.",
+            "Include \"gradually\" and \"as a result\" naturally."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "as a result, / ...",
+              "linkingGuide": "az-uh rih-ZULT / ...",
+              "ipa": "/æz ə rɪˈzʌlt/",
+              "tip": "Link \"as\" + weak \"a\" (\"az-uh\"), stress \"ZULT\", and pause lightly before stating today’s outcome."
+            },
+            {
+              "phrase": "YESTERDAY vs. RECENTLY",
+              "linkingGuide": "YES-ter-day vs. REE-sunt-lee",
+              "ipa": "/ˈjes.tə.deɪ | ˈriː.sənt.li/",
+              "tip": "Emphasize the time marker clearly so your mentor hears the shift from past simple to present perfect."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you catch yourself pairing \"have + verb\" with \"yesterday\" during a mentor check-in:",
+            "phrases": [
+              "Sorry, Sir — I completed the worksheet yesterday, without \"have\".",
+              "Let me connect that to today: recently we have made our readings much more consistent.",
+              "Actually, we have been practicing for two weeks, not \"since two weeks\"."
+            ],
+            "urduTip": "چیک ان کے دوران \"yesterday\" کے ساتھ \"have\" نکل جائے تو فوراً سادہ ماضی بول کر درست کر لیں۔"
+          }
+        }
+      },
+      {
+        "id": "u3-l6",
+        "unitId": "u3",
+        "orderIndex": 6,
+        "title": "Role-Play: Briefing a Lab Partner Who Missed Yesterday’s Experiment",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Deliver a fast, clear 6-turn tense-switching lab briefing in Multan covering yesterday’s procedure (past simple), standing lab safety rules (present simple), and today’s next step.",
+          "whyMatters": "Real classroom collaboration requires switching tenses effortlessly without losing sequence when helping a classmate catch up.",
+          "urduIntro": "اس رول پلے میں آپ ملتان کی سائنس لیب میں غیر حاضر ساتھی کو کل کے تجربے کے مراحل، مستقل اصول اور آج کا اگلا کام واضح ترتیب سے سمجھانے کی مشق کریں گے۔",
+          "scenario": {
+            "setting": "Water-Filtration Lab Bench, Multan",
+            "role": "Lab Partner briefing an absent teammate before today’s second trial begins",
+            "goal": "Walk your partner smoothly through yesterday’s steps and readings using \"sequence\", \"measure\", \"filter\", \"meanwhile\", and \"catch up\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic tense and verb slips in this lab briefing, then reveal the natural English version:",
+            "slipSentence": "Let me explain you the readings: first we boil the water and then filtered it cleanly.",
+            "correctedSentence": "Let me walk you through the readings in order: first we boiled the water sample, and then we filtered it cleanly.",
+            "why": "Say \"walk you through / explain the readings to you\" (never \"explain you\") and keep both past actions in simple past (\"boiled... and then filtered\")."
+          },
+          "conceptTitle": "Keep Past Steps Matched, State General Rules in Present & Hand Off Clearly",
+          "conceptLead": "A sharp lab briefing guides your absent partner smoothly across three clear timelines:",
+          "urduConcept": "غیر حاضر ساتھی کو تجربہ سمجھاتے وقت کل کے کام ماضی میں، لیب کے مستقل اصول حال میں، اور آج کے کام واضح ترتیب سے بیان کریں۔",
+          "keyRules": [
+            {
+              "title": "Never Mix Present & Past Inside One Completed Step",
+              "rule": "Keep paired past actions consistent: \"First we boiled the sample, and then we filtered it.\"",
+              "example": "First we measured five hundred millilitres, and then we filtered the water slowly."
+            },
+            {
+              "title": "Use \"Walk You Through\" or \"Explain [Topic] to You\"",
+              "rule": "Say \"Let me walk you through the readings in order\" instead of \"explain you the readings\".",
+              "example": "Do not worry about missing yesterday — let me walk you through the readings in order."
+            },
+            {
+              "title": "Link Parallel Teammate Actions With \"Meanwhile\"",
+              "rule": "Show what two partners did at the same time using \"meanwhile\" to keep your sequence vivid.",
+              "example": "I timed the funnel carefully; meanwhile, Bilal recorded every reading on our chart."
+            }
+          ],
+          "badExample": "\"Let me explain you the readings: first we boil water and then filtered it.\"",
+          "goodExample": "\"Let me walk you through the readings in order: first we boiled the sample, and then we filtered it; meanwhile, Bilal logged the results.\"",
+          "examples": [
+            {
+              "sentence": "Let me walk you through yesterday’s filtration procedure in order so you catch up fast.",
+              "tip": "Warm, accurate alternative to \"explain you\"."
+            },
+            {
+              "sentence": "First we boiled and measured the sample, and then we filtered it through fine sand.",
+              "tip": "Consistent past simple verbs across every finished step."
+            },
+            {
+              "sentence": "In our lab, fine charcoal always traps odours; meanwhile, today we will run a third comparison test.",
+              "tip": "Switches purposefully from general scientific truth (present) to today’s plan."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "First we boil the sample and then filtered it carefully.",
+              "naturalEnglish": "First we boiled the sample, and then we filtered it carefully.",
+              "urduHint": "ایک ہی گزرے ہوئے تجربے کے دونوں افعال ماضی (boiled ... filtered) میں رکھیں۔",
+              "explanation": "Both actions happened yesterday, so keep both verbs in simple past (\"boiled... filtered\")."
+            },
+            {
+              "commonSlip": "Sit here and let me explain you the readings.",
+              "naturalEnglish": "Sit here and let me walk you through the readings in order.",
+              "urduHint": "\"explain you\" غلط ہے؛ \"explain [something] to you\" یا \"walk you through\" بولیں۔",
+              "explanation": "\"Explain\" cannot take a person directly as its object — use \"explain the readings to you\" or \"walk you through the readings\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Danish",
+              "line": "Thanks for coming early to the Multan lab, Adeel! I missed yesterday’s filtration trial — could you help me catch up before class starts?",
+              "highlight": "help me catch up",
+              "urduGloss": "ملتان لیب میں جلدی آنے کا شکریہ عدیل! کل میرا فلٹریشن تجربہ رہ گیا تھا — کیا کلاس شروع ہونے سے پہلے مجھے سمجھنے میں مدد کرو گے؟"
+            },
+            {
+              "speaker": "Adeel",
+              "line": "Of course! Let me walk you through the readings in order so the whole sequence makes sense.",
+              "highlight": "walk you through the readings in order",
+              "urduGloss": "بالکل! میں ترتیب سے تمہیں تمام ریڈنگز سمجھا دیتا ہوں تاکہ پورا سلسلہ واضح ہو جائے۔"
+            },
+            {
+              "speaker": "Danish",
+              "line": "Great — what did you and Mariam measure first when you started the trial?",
+              "highlight": "what did you and Mariam measure first",
+              "urduGloss": "بہترین — تجربہ شروع کرتے وقت تم اور مریم نے سب سے پہلے کیا پیمائش کی؟"
+            },
+            {
+              "speaker": "Adeel",
+              "line": "First we boiled the muddy sample for safety, and then we filtered five hundred millilitres through sand and charcoal; meanwhile, Mariam timed each drop.",
+              "highlight": "meanwhile, Mariam timed each drop",
+              "urduGloss": "پہلے ہم نے احتیاط کے لیے گدلے پانی کو ابالا، پھر پانچ سو ملی لیٹر ریت اور کوئلے سے چھانا؛ اِسی دوران مریم ہر قطرے کا وقت نوٹ کرتی رہی۔"
+            },
+            {
+              "speaker": "Danish",
+              "line": "Got it! And remind me — why does fine charcoal always sit below the sand layer in this setup?",
+              "highlight": "always sit below the sand layer",
+              "urduGloss": "سمجھ گیا! اور یاد دلانا — اس سیٹ اپ میں باریک کوئلہ ہمیشہ ریت کی تہہ کے نیچے کیوں رہتا ہے؟"
+            },
+            {
+              "speaker": "Adeel",
+              "line": "Because fine charcoal traps tiny odours after sand catches larger grit — as a result, today we are ready to compare our third clean sample!",
+              "highlight": "as a result, today we are ready",
+              "urduGloss": "کیونکہ ریت بڑے ذرات روک لیتی ہے اور باریک کوئلہ بو جذب کر لیتا ہے — نتیجے کے طور پر آج ہم تیسرے صاف نمونے کا موازنہ کرنے کے لیے تیار ہیں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "meanwhile",
+              "stressGuide": "MEEN-wyle",
+              "ipa": "/ˈmiːn.waɪl/",
+              "tip": "Hold the clear long \"EE\" in \"MEEN\" to signal parallel actions smoothly."
+            },
+            {
+              "word": "procedure",
+              "stressGuide": "pruh-SEE-jer",
+              "ipa": "/prəˈsiː.dʒər/",
+              "tip": "Stress the middle syllable \"SEE\" clearly when reviewing lab methods."
+            },
+            {
+              "word": "readings",
+              "stressGuide": "REE-dingz",
+              "ipa": "/ˈriː.dɪŋz/",
+              "tip": "Keep the long \"EE\" crisp and end with a gentle voiced \"-z\"."
+            }
+          ],
+          "shadowLines": [
+            "Let me walk you through the readings in order: first we boiled the sample, and then we filtered it cleanly.",
+            "Meanwhile, Mariam logged every measurement; as a result, we are ready to run today’s comparison trial."
+          ],
+          "speakPrompt": "Brief a lab partner who missed yesterday’s Multan water-filtration trial: explain yesterday’s past steps in order, one standing present-simple science rule, and today’s next step.",
+          "speakStarter": "\"Let me walk you through ______ in order. First we ______ and then we ______; meanwhile, ______. In this lab, ______ always ______.\"",
+          "speakingFrame": [
+            "1. Welcome your partner and offer to walk them through yesterday’s readings in order.",
+            "2. Narrate yesterday’s steps in consistent past simple, linking parallel work with \"meanwhile\".",
+            "3. Switch cleanly to present simple for a general science fact and state today’s next step."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Sit right here and let me ______ you through yesterday’s filtration readings in order.",
+              "opts": [
+                "walk",
+                "explain",
+                "tell"
+              ],
+              "ans": "walk",
+              "category": "collocation",
+              "explanation": "\"Walk someone through [steps/readings]\" is a crisp, natural briefing collocation."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. First we ______ the muddy water sample, and then we filtered it through fine sand.",
+              "opts": [
+                "boil",
+                "boiled",
+                "boiling"
+              ],
+              "ans": "boiled",
+              "category": "tense",
+              "explanation": "Keep both completed lab actions in simple past (\"boiled... filtered\")."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. I timed the funnel carefully; ______, Mariam logged every drop in our Multan lab chart.",
+              "opts": [
+                "because of",
+                "unless",
+                "meanwhile"
+              ],
+              "ans": "meanwhile",
+              "category": "connector",
+              "explanation": "\"Meanwhile\" cleanly connects two actions happening simultaneously."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Which sentence avoids the phrasing slip \"explain you the readings\"?",
+              "opts": [
+                "Let me explain the readings to you in order before class.",
+                "Let me explain you the readings before class.",
+                "Let me explaining you the readings right now."
+              ],
+              "ans": "Let me explain the readings to you in order before class.",
+              "category": "error_spot",
+              "explanation": "Always use \"explain [something] to [someone]\" — never \"explain you\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which check-in question sounds most patient and supportive while helping a partner catch up?",
+              "opts": [
+                "Are you even listening to me?",
+                "Does the sequence make sense so far, or would you like me to review step two once more?",
+                "Just copy my chart without asking."
+              ],
+              "ans": "Does the sequence make sense so far, or would you like me to review step two once more?",
+              "category": "register",
+              "explanation": "Warm comprehension checks build collaborative lab confidence."
+            }
+          ],
+          "writingPrompt": "Write 70–95 words describing how you briefed an absent lab partner in Multan on yesterday’s water-filtration procedure using \"sequence\", \"measure\", \"filter\", \"meanwhile\", and \"catch up\".",
+          "writingPlaceholder": "Example: This morning at our Multan lab bench, I helped my partner catch up on yesterday’s water-filtration procedure...",
+          "writingSample": "This morning at our Multan lab bench, I helped my absent partner catch up by walking him through yesterday’s water-filtration readings in order. First, I explained that we boiled and measured five hundred millilitres of cloudy water before we filtered it through gravel, sand, and charcoal. Meanwhile, our teammate timed every trial so the sequence stayed accurate. Because fine charcoal always traps odours, our second sample ran clean; as a result, both partners feel ready for today’s third comparison test.",
+          "rubricKeywords": [
+            "sequence",
+            "measure",
+            "filter",
+            "meanwhile",
+            "catch",
+            "order"
+          ],
+          "writingChecklist": [
+            "Keep all completed yesterday steps consistently in simple past.",
+            "Include \"meanwhile\", \"in order\", and \"catch up\" naturally.",
+            "Avoid \"explain you\" and mixed present/past slips."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "walk you through",
+              "linkingGuide": "WAWK-yoo throo",
+              "ipa": "/wɔːk juː θruː/",
+              "tip": "Keep the \"l\" in \"walk\" silent and blend \"walk you\" smoothly before \"through\"."
+            },
+            {
+              "phrase": "boiled and filtered",
+              "linkingGuide": "BOYLD-un FIL-terd",
+              "ipa": "/bɔɪld ənd ˈfɪl.tərd/",
+              "tip": "Keep both past \"-ed\" endings as crisp single \"/d/\" sounds without adding extra syllables."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When checking whether your absent partner followed your tense-switching lab briefing:",
+            "phrases": [
+              "Wait — let me repeat step two in past simple: we filtered the sample after measuring it.",
+              "Does that sequence make sense so far, or should I walk you through the chart again?",
+              "Actually, I meant \"explain the readings to you\", let’s check row three together."
+            ],
+            "urduTip": "لیب بریفنگ کے بیچ میں پوچھیں: \"Does that sequence make sense so far?\" تاکہ ساتھی کو پوری بات سمجھ آئے۔"
+          }
+        }
+      },
+      {
+        "id": "u3-l7",
+        "unitId": "u3",
+        "orderIndex": 7,
+        "title": "Unit 7 Clear Explanations & Everyday Tenses Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 17,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Practice delivering a short explanation that keeps past and present verbs accurate and links ideas with because, although, and however.",
@@ -11254,21 +12496,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "sequence",
-              "stressGuide": "SE-quence",
+              "stressGuide": "SEE-kwuns",
               "ipa": "/ˈsiː.kwəns/",
-              "tip": "Stress the first syllable and keep the second light."
+              "tip": "Stress \"SEE\" cleanly when framing your step-by-step checkpoint reflection."
             },
             {
-              "word": "contrast",
-              "stressGuide": "CON-trast",
-              "ipa": "/ˈkɒn.trɑːst/",
-              "tip": "Strong stress on CON, clear \"t\" at the end."
+              "word": "consistent",
+              "stressGuide": "kun-SIS-tunt",
+              "ipa": "/kənˈsɪs.tənt/",
+              "tip": "Stress \"SIS\" crisply to highlight steady verb control."
             },
             {
-              "word": "however",
-              "stressGuide": "how-EV-er",
-              "ipa": "/haʊˈev.ər/",
-              "tip": "Emphasize the middle syllable EV for natural flow."
+              "word": "gradually",
+              "stressGuide": "GRAJ-oo-uh-lee",
+              "ipa": "/ˈɡrædʒ.u.ə.li/",
+              "tip": "Keep the flow light and smooth as you summarize recent term progress."
             }
           ],
           "shadowLines": [
@@ -11276,7 +12518,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Although the setup was easy, however we needed more time to verify the results."
           ],
           "speakPrompt": "Explain the lab activity you did last week, why it mattered, and compare it with another activity you enjoyed.",
-          "speakStarter": "\"Last week we ___ because ___, although ___, however ___\"",
+          "speakStarter": "\"Every week our class ______; however, yesterday we ______. Recently we have gradually improved ______; as a result, ______.\"",
           "speakingFrame": [
             "1. Set the scene with past tense: \"Last week we completed the lab activity...\"",
             "2. Add reason and contrast using because, although, however: \"... because ___, although ___, however ___\"",
@@ -11285,68 +12527,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the correct past-tense verb for the completed action: \"Yesterday we ______ the experiment successfully.\"",
+              "prompt": "1. Our lab monitor is very careful, so he ______ not skip a single step in the sequence.",
               "opts": [
-                "completed",
-                "completing",
-                "complete"
+                "don’t",
+                "do",
+                "does"
               ],
-              "ans": "completed",
-              "category": "tense",
-              "explanation": "Past simple \"completed\" matches the time word \"Yesterday\"."
+              "ans": "does",
+              "category": "error_spot",
+              "explanation": "Third-person singular \"he\" requires \"does not\" (never \"he don’t\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Which connector best shows a reason?",
+              "prompt": "2. Yesterday our entire cohort ______ the filtration showcase very much.",
               "opts": [
-                "although",
-                "however",
-                "because"
+                "enjoyed",
+                "enjoyed very",
+                "enjoying"
               ],
-              "ans": "because",
-              "category": "connector",
-              "explanation": "\"Because\" introduces a cause or reason."
+              "ans": "enjoyed",
+              "category": "tense",
+              "explanation": "\"Yesterday\" takes simple past \"enjoyed\" followed directly by its object (\"the filtration showcase\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the sentence that keeps tense consistent within the same time frame:",
+              "prompt": "3. We practiced our tense transitions daily; as a ______, our talks flow smoothly now.",
               "opts": [
-                "I read the report, and I am learning a lot.",
-                "I read the report, and I learned a lot.",
-                "I am reading the report, and I learned a lot."
+                "contrast",
+                "result",
+                "routine"
               ],
-              "ans": "I read the report, and I learned a lot.",
-              "category": "structure",
-              "explanation": "Both clauses use past simple, keeping the past time frame consistent."
+              "ans": "result",
+              "category": "collocation",
+              "explanation": "\"As a result\" cleanly introduces the present outcome of steady practice."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common phrasing slip with \"don’t\"?",
+              "prompt": "4. ______ the first reading looked unusual, we stayed calm and repeated the measurement.",
               "opts": [
-                "He does not follow the sequence.",
-                "He don't follow the sequence.",
-                "He don’t follow the sequence."
+                "Therefore",
+                "Because of",
+                "Although"
               ],
-              "ans": "He does not follow the sequence.",
-              "category": "error_spot",
-              "explanation": "Third-person singular requires \"does not\"; \"don’t\" is incorrect."
+              "ans": "Although",
+              "category": "connector",
+              "explanation": "\"Although\" contrasts an unexpected reading with your calm response."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly adds the missing object after \"enjoyed\"?",
+              "prompt": "5. Which closing remark uses the clearest, most encouraging register for a term showcase?",
               "opts": [
-                "We enjoyed very much yesterday.",
-                "We enjoyed the lab activity very much yesterday.",
-                "We enjoyed very much the lab activity yesterday."
+                "Thank you for listening — keeping tenses consistent and steps in order helps every learner follow clearly.",
+                "I finished talking, sit quiet.",
+                "Nobody understands tenses except me."
               ],
-              "ans": "We enjoyed the lab activity very much yesterday.",
-              "category": "error_spot",
-              "explanation": "The object \"the lab activity\" is needed for a complete sentence."
+              "ans": "Thank you for listening — keeping tenses consistent and steps in order helps every learner follow clearly.",
+              "category": "register",
+              "explanation": "A courteous, clear summary leaves a polished final impression."
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing a recent lab activity, why it was important, and compare it with another activity you have done.",
           "writingPlaceholder": "Example: Last week we conducted a chemistry experiment on acid-base reactions. It helped us understand pH, and compared to the earlier physics demo, it was more hands-on...",
-          "writingSample": "Last week our class in Quetta completed a chemistry trial on natural indicators, keeping every past-tense verb consistent in clear sequence. First we tested lemon juice, and next we added baking soda because we wanted to observe the colour shift. Although our earlier physics demonstration was lively, this lab offered an exciting contrast; however, careful measurement remained essential in both activities.",
+          "writingSample": "During our Quetta classroom showcase, I explained how consistent tense control makes every science talk easy to follow. Every week our group checks lab equipment in order because clear habits prevent mistakes. Yesterday we measured and filtered a muddy water sample, and we enjoyed the lab activity very much. Although the first beaker remained cloudy, we stayed patient; however, our second trial ran bright and clear. Recently our spoken explanations have gradually improved; as a result, classmates follow every sequence without confusion.",
           "rubricKeywords": [
             "tense",
             "sequence",
@@ -11358,8 +12600,36 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Maintain consistent past tense when describing what happened yesterday.",
             "Use at least two sequence markers (first, then, finally) and one contrast connector (although or however).",
-            "Include the corrected L1 expressions \"does not follow the sequence\" and \"enjoyed the lab activity\" correctly."
-          ]
+            "Include the corrected Urdu-to-English expressions \"does not follow the sequence\" and \"enjoyed the lab activity\" correctly."
+          ],
+          "spiralReview": {
+            "fromUnitId": "u2",
+            "prompt": "Bridge from Unit 6: explain one digital fact-checking habit you follow every week (present) and one rumour you verified recently (past / present perfect).",
+            "answerHint": "Try \"Every week I check official portals; last Friday I verified an alert, and recently our class has gradually stopped forwarding rumours.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "does not follow",
+              "linkingGuide": "duz-not FOL-oh",
+              "ipa": "/dʌz nɒt ˈfɒl.əʊ/",
+              "tip": "Match singular subjects (\"he / she\") with crisp \"does not\" (never \"he don’t\")."
+            },
+            {
+              "phrase": "enjoyed the lab activity",
+              "linkingGuide": "in-JOYD thuh LAB ak-TIV-uh-tee",
+              "ipa": "/ɪnˈdʒɔɪd ðə læb ækˈtɪv.ə.ti/",
+              "tip": "Link the \"/d/\" of \"enjoyed\" directly to its object (\"the lab activity\") cleanly."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 7 Explanation Checkpoint if you want to tighten a tense transition:",
+            "phrases": [
+              "Let me shift from yesterday’s lab to our recent progress this week.",
+              "Sorry — he does not skip steps, not \"he don’t\".",
+              "As a result of consistent practice, both my spoken and written explanations flow smoothly now."
+            ],
+            "urduTip": "چیک پوائنٹ کے دوران ماضی سے حال کی طرف آتے ہوئے \"Let me shift from yesterday’s lab to...\" بولیں۔"
+          }
         }
       }
     ]
@@ -11372,7 +12642,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Comparisons & Reasoning",
     "summary": "Compare everyday food, sleep, and study choices using clear comparatives, superlatives, and practical health reasons.",
     "whyItMatters": "Making clear comparisons helps you explain smart decisions in discussions, essays, and daily life.",
-    "speakingTargetMin": 36,
+    "speakingTargetMin": 58,
     "objectives": [
       "Compare two or more options accurately using comparatives (\"healthier than\", \"more balanced than\") and superlatives.",
       "Explain how daily habits like hydration, sleep, and exercise support focus in school.",
@@ -11444,6 +12714,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ˌwelˈres.tɪd/",
         "urdu": "تازہ دم / اچھی نیند لیا ہوا",
         "ex": "Well-rested students remember new vocabulary faster than tired classmates."
+      },
+      {
+        "word": "refreshing",
+        "ipa": "/rɪˈfreʃ.ɪŋ/",
+        "urdu": "تازگی بخش",
+        "ex": "Cool lemon water is far more refreshing than sweet fizzy drinks after sports."
+      },
+      {
+        "word": "consistent",
+        "ipa": "/kənˈsɪs.tənt/",
+        "urdu": "مستقل مزاج / باقاعدہ",
+        "ex": "Keeping a consistent bedtime helps students stay alert during early exams."
+      },
+      {
+        "word": "beneficial",
+        "ipa": "/ˌben.ɪˈfɪʃ.əl/",
+        "urdu": "فائدہ مند",
+        "ex": "A twenty-minute evening walk is highly beneficial for both focus and stamina."
+      },
+      {
+        "word": "in the long run",
+        "ipa": "/ɪn ðə lɒŋ rʌn/",
+        "urdu": "طویل مدت میں / آگے چل کر",
+        "ex": "Choosing balanced meals over fried snacks pays off steadily in the long run."
       }
     ],
     "requiresCheckpoint": false,
@@ -11588,63 +12882,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Fresh seasonal fruit is preferable ______ sugary packaged snacks during morning break.",
+              "prompt": "1. Fresh seasonal fruit is preferable ______ sugary packaged snacks during lunch break.",
               "opts": [
                 "than",
-                "from",
-                "to"
+                "to",
+                "from"
               ],
               "ans": "to",
-              "category": "structure",
-              "explanation": "Always pair \"preferable\" with \"to\" (\"preferable to\"), never \"than\"."
+              "category": "collocation",
+              "explanation": "\"Preferable\" always pairs with \"to\", never \"than\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Home-cooked lentils and chapati are ______ than instant noodles.",
+              "prompt": "2. Home-cooked lentils and chapati are far ______ than instant fried noodles.",
               "opts": [
                 "most nutritious",
-                "more nutritious",
-                "nutritiouser"
+                "nutritiouser",
+                "more nutritious"
               ],
               "ans": "more nutritious",
               "category": "structure",
-              "explanation": "Multi-syllable adjectives like \"nutritious\" take \"more\" in comparatives (\"more nutritious than\")."
+              "explanation": "Multi-syllable adjectives like \"nutritious\" form comparatives with \"more\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to give the health reason behind your comparison:",
+              "prompt": "3. Cool water is ______ than fizzy soda because steady hydration keeps learners alert.",
               "opts": [
-                "Sleeping eight hours is healthier than staying up late unless it keeps us alert.",
-                "Sleeping eight hours is healthier than staying up late although it keeps us alert.",
-                "Sleeping eight hours is healthier than staying up late because it keeps us alert."
+                "better",
+                "best",
+                "more better"
               ],
-              "ans": "Sleeping eight hours is healthier than staying up late because it keeps us alert.",
-              "category": "connector",
-              "explanation": "\"Because\" clearly introduces the practical reason supporting your comparison."
+              "ans": "better",
+              "category": "error_spot",
+              "explanation": "Comparing two options uses the comparative \"better\", never \"best\" or \"more better\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence forms the comparative of \"healthy\" accurately?",
+              "prompt": "4. Our school nutrition club recommends choosing a ______ snack before afternoon labs.",
               "opts": [
-                "Fruit is healthier than packaged chips.",
-                "Fruit is more healthier than packaged chips.",
-                "Fruit is most healthier than packaged chips."
+                "noisy",
+                "balanced",
+                "empty"
               ],
-              "ans": "Fruit is healthier than packaged chips.",
-              "category": "error_spot",
-              "explanation": "Never combine \"more\" with an \"-er\" comparative; simply say \"healthier than\"."
+              "ans": "balanced",
+              "category": "collocation",
+              "explanation": "\"Balanced snack\" is the natural health collocation for steady energy."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence compares two drinks cleanly?",
+              "prompt": "5. Which phrasing shares a healthier lunch suggestion politely without criticizing your friend?",
               "opts": [
-                "Plain water is better than fizzy soda.",
-                "Plain water is best than fizzy soda.",
-                "Plain water is more better than fizzy soda."
+                "That fried snack is disgusting — throw it away!",
+                "You never eat anything smart at school.",
+                "Roasted chickpeas are a great option too — they keep energy steady all afternoon."
               ],
-              "ans": "Plain water is better than fizzy soda.",
-              "category": "error_spot",
-              "explanation": "Use \"better than\" (not \"best than\" or \"more better than\") when comparing two options."
+              "ans": "Roasted chickpeas are a great option too — they keep energy steady all afternoon.",
+              "category": "register",
+              "explanation": "Highlighting a positive benefit keeps peer health advice encouraging and respectful."
             }
           ],
           "writingPrompt": "Write a 55–100 word healthy-canteen recommendation comparing two school snacks and two drinks using accurate comparatives and practical reasons.",
@@ -11662,7 +12956,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check every comparative to ensure zero double forms (\"healthier\", not \"more healthier\").",
             "Use \"better than\" for two-way comparisons and \"preferable to\" (not \"than\").",
             "Give a clear school-focus reason (hydration, energy, staying alert) for each choice."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u3",
+            "prompt": "Bridge from Unit 7: contrast a healthy daily habit (present simple) with what you ate or drank yesterday (past simple) before comparing two canteen choices.",
+            "answerHint": "Try \"Usually I drink plain water; yesterday I chose lemon water, which is far healthier than fizzy soda.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "healthier than",
+              "linkingGuide": "HEL-thee-er thun",
+              "ipa": "/ˈhel.θi.ər ðən/",
+              "tip": "Keep \"than\" short and unstressed (\"thun\") so the comparison adjective \"HEL-thier\" stands out."
+            },
+            {
+              "phrase": "preferable to",
+              "linkingGuide": "PREF-er-uh-bul tuh",
+              "ipa": "/ˈpref.ər.ə.bəl tə/",
+              "tip": "Pair \"preferable\" smoothly with a quick \"to\" (never \"preferable than\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When correcting a comparative slip while comparing school canteen snacks with a classmate:",
+            "phrases": [
+              "Sorry — fresh fruit is healthier than chips, not \"more healthier\".",
+              "Let me phrase that better: cool lemon water is preferable to fizzy soda in warm weather.",
+              "In other words, balanced snacks keep our energy steady until home time."
+            ],
+            "urduTip": "موازنے میں غلطی دُرست کرنے کے لیے فوراً کہیں: \"Sorry — fresh fruit is healthier than chips.\""
+          }
         }
       },
       {
@@ -11709,7 +13031,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "example": "Morning walks calm the mind, whereas evening cricket builds team spirit and stamina."
             }
           ],
-          "badExample": "\"I prefer football than jogging. Bilal is fastest player. Morning walk is good, evening is good.\"",
+          "badExample": "\"I prefer football than jogging. Bilal is fastest athlete. Morning walk is good, evening is good.\"",
           "goodExample": "\"I prefer evening football to solo jogging because team play builds stamina, whereas morning walks keep me as calm as possible before class.\"",
           "examples": [
             {
@@ -11760,8 +13082,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Amina",
-              "line": "True — your brother is the fastest badminton player on our field, and he still balances hydration and moderation!",
-              "highlight": "the fastest badminton player",
+              "line": "True — your brother is the fastest badminton athlete on our field, and he still balances hydration and moderation!",
+              "highlight": "the fastest badminton athlete",
               "urduGloss": "سچ ہے — آپ کے بھائی ہمارے میدان میں سب سے تیز بیڈمنٹن کھلاڑی ہیں، اور وہ پھر بھی پانی کی مقدار اور اعتدال کا خیال رکھتے ہیں!"
             },
             {
@@ -11805,63 +13127,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Brisk walking is just as refreshing ______ jogging for busy students.",
+              "prompt": "1. On busy school mornings, I prefer a twenty-minute walk ______ a crowded gym session.",
               "opts": [
-                "as",
                 "to",
-                "than"
+                "than",
+                "from"
               ],
-              "ans": "as",
-              "category": "structure",
-              "explanation": "Equal comparisons always follow the frame \"as + adjective + as\" (\"as refreshing as\")."
+              "ans": "to",
+              "category": "error_spot",
+              "explanation": "Use \"prefer A to B\" (never \"prefer A than B\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Regular exercise in moderation ______ stamina and helps students sleep deeply.",
+              "prompt": "2. Regular movement in moderation ______ stamina and helps students sleep deeply.",
               "opts": [
                 "building",
-                "build",
-                "builds"
+                "builds",
+                "build"
               ],
               "ans": "builds",
               "category": "tense",
-              "explanation": "Singular uncountable subject \"Regular exercise\" takes present simple \"builds\"."
+              "explanation": "Singular subject \"Regular movement\" takes present simple \"builds\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to weigh two contrasting exercise routines:",
+              "prompt": "3. Morning walks clear your head before assembly, ______ evening badminton builds teamwork.",
               "opts": [
-                "Morning walks fit tight schedules, because evening sports strengthen teamwork.",
-                "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
-                "Morning walks fit tight schedules, so evening sports strengthen teamwork."
+                "since",
+                "because of",
+                "whereas"
               ],
-              "ans": "Morning walks fit tight schedules, whereas evening sports strengthen teamwork.",
+              "ans": "whereas",
               "category": "connector",
-              "explanation": "\"Whereas\" clearly contrasts two different strengths side by side."
+              "explanation": "\"Whereas\" neatly contrasts two valid routines inside one balanced sentence."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence expresses a preference with the correct preposition?",
+              "prompt": "4. Practicing healthy sports in ______ prevents exhaustion while keeping energy strong.",
               "opts": [
-                "I prefer cycling than running after homework.",
-                "I prefer cycling from running after homework.",
-                "I prefer cycling to running after homework."
+                "moderation",
+                "loudness",
+                "accident"
               ],
-              "ans": "I prefer cycling to running after homework.",
-              "category": "error_spot",
-              "explanation": "Always pair \"prefer\" with \"to\" (\"prefer cycling to running\"), never \"than\"."
+              "ans": "moderation",
+              "category": "collocation",
+              "explanation": "\"In moderation\" is the standard collocation meaning in a balanced, sensible amount."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence forms the superlative accurately?",
+              "prompt": "5. Bilal is ______ badminton athlete in our Rawalpindi inter-house squad.",
               "opts": [
-                "He is the tallest boy in our sports club.",
-                "He is most tallest boy in our sports club.",
-                "He is tallest boy in our sports club."
+                "fastest",
+                "the fastest",
+                "more fastest"
               ],
-              "ans": "He is the tallest boy in our sports club.",
-              "category": "error_spot",
-              "explanation": "Always include \"the\" before a superlative adjective (\"the tallest boy\")."
+              "ans": "the fastest",
+              "category": "structure",
+              "explanation": "Superlatives require \"the\" before \"-est\" (\"the fastest\")."
             }
           ],
           "writingPrompt": "Write a 60–105 word comparison weighing morning walks against evening team sports for students in Rawalpindi, stating your clear preference and the single best habit for stamina.",
@@ -11879,7 +13201,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"prefer X to Y\" cleanly without writing \"prefer ... than\".",
             "Check every superlative (\"the best\", \"the most consistent\") for the required article \"the\".",
             "Contrast two clear trade-offs smoothly using \"whereas\"."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "prefer ... to",
+              "linkingGuide": "prih-FER [A] tuh [B]",
+              "ipa": "/prɪˈfɜː ... tə/",
+              "tip": "Stress your chosen routine and glide lightly through \"to\" before the second option."
+            },
+            {
+              "phrase": "whereas evening sports",
+              "linkingGuide": "wair-AZ EEV-ning SPORTS",
+              "ipa": "/weərˈæz ˈiːv.nɪŋ spɔːts/",
+              "tip": "Pause briefly before \"whereas\" to signal a balanced side-by-side trade-off."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When weighing morning walks against evening sports and correcting a preference or superlative slip:",
+            "phrases": [
+              "Actually, I prefer brisk morning walks to late matches — not \"prefer than\".",
+              "Let me weigh both sides: morning walks clear the mind, whereas evening sports build stamina.",
+              "Sorry — he is the fastest athlete on our squad, with \"the\" before the superlative."
+            ],
+            "urduTip": "\"prefer\" کے ساتھ ہمیشہ \"to\" بولیں، اور دو عادتوں کے فرق کے لیے \"whereas\" سے جملہ جوڑیں۔"
+          }
         }
       },
       {
@@ -11990,22 +13335,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "nutritious",
-              "stressGuide": "nyoo-TRISH-us",
-              "ipa": "/njuːˈtrɪʃ.əs/",
-              "tip": "Stress TRISH cleanly so the word sounds clear in a group discussion."
-            },
-            {
-              "word": "preferable",
-              "stressGuide": "PREF-uh-ruh-bul",
-              "ipa": "/ˈpref.ər.ə.bəl/",
-              "tip": "Keep main stress right on the opening syllable PREF."
-            },
-            {
               "word": "alert",
               "stressGuide": "uh-LURT",
               "ipa": "/əˈlɜːt/",
-              "tip": "Keep \"uh\" soft and lift stress clearly onto LURT."
+              "tip": "Keep the opening \"uh-\" soft and lift the stressed syllable \"LURT\"."
+            },
+            {
+              "word": "canteen",
+              "stressGuide": "kan-TEEN",
+              "ipa": "/kænˈtiːn/",
+              "tip": "Place primary stress on the second syllable \"TEEN\" with a long \"ee\" vowel."
+            },
+            {
+              "word": "seasonal",
+              "stressGuide": "SEE-zuh-nul",
+              "ipa": "/ˈsiː.zən.əl/",
+              "tip": "Hold \"SEE\" clearly and soften the two unstressed ending syllables."
             }
           ],
           "shadowLines": [
@@ -12022,63 +13367,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Our sports coach advised everyone to cut down ______ sugary drinks during summer.",
+              "prompt": "1. Our school wellness advisor encouraged everyone to cut ______ on fizzy sugary drinks.",
               "opts": [
-                "at",
-                "from",
-                "on"
+                "away",
+                "off",
+                "down"
               ],
-              "ans": "on",
-              "category": "structure",
-              "explanation": "The phrasal verb is \"cut down on [something]\", meaning to reduce how much you consume."
+              "ans": "down",
+              "category": "collocation",
+              "explanation": "\"Cut down on\" is the natural phrasal verb meaning to reduce an unhealthy habit."
             },
             {
               "id": "q2",
-              "prompt": "2. Last Tuesday our committee ______ four healthy snack samples at the canteen pavilion.",
+              "prompt": "2. Last Tuesday our Karachi student committee ______ four seasonal canteen snacks.",
               "opts": [
-                "taste",
-                "tasting",
-                "tasted"
+                "tasted",
+                "tastes",
+                "tasting"
               ],
               "ans": "tasted",
               "category": "tense",
-              "explanation": "\"Last Tuesday\" signals a completed past action, so use simple past \"tasted\"."
+              "explanation": "\"Last Tuesday\" signals a finished past event requiring simple past \"tasted\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to conclude a canteen menu recommendation:",
+              "prompt": "3. Students should avoid ______ deep-fried snacks every single day at break time.",
               "opts": [
-                "Whereas, fruit cups and chickpea bowls are our top two choices.",
-                "Therefore, fruit cups and chickpea bowls are our top two choices.",
-                "Although, fruit cups and chickpea bowls are our top two choices."
+                "to eat",
+                "eating",
+                "eat"
               ],
-              "ans": "Therefore, fruit cups and chickpea bowls are our top two choices.",
-              "category": "connector",
-              "explanation": "\"Therefore\" logically introduces a final recommendation based on earlier reasons."
+              "ans": "eating",
+              "category": "error_spot",
+              "explanation": "Always follow \"avoid\" with a gerund (\"-ing\" form): \"avoid eating\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence compares snack prices accurately?",
+              "prompt": "4. Chickpea chaat is cheaper and more nutritious; ______, we recommend adding it on Monday.",
               "opts": [
-                "Fresh fruit chaat is cheaper than imported pastries.",
-                "Fresh fruit chaat is most cheaper than imported pastries.",
-                "Fresh fruit chaat is more cheaper than imported pastries."
+                "during",
+                "unless",
+                "therefore"
               ],
-              "ans": "Fresh fruit chaat is cheaper than imported pastries.",
-              "category": "error_spot",
-              "explanation": "Never add \"more\" before \"cheaper\" — write \"cheaper than\" or \"much cheaper than\"."
+              "ans": "therefore",
+              "category": "connector",
+              "explanation": "\"Therefore\" introduces a clear committee recommendation based on prior reasons."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses the verb \"avoid\" correctly?",
+              "prompt": "5. Which suggestion addresses the canteen manager respectfully about adding fruit cups?",
               "opts": [
-                "We should avoid to eat oily fried snacks daily.",
-                "We should avoid eating oily fried snacks daily.",
-                "We should avoid eat oily fried snacks daily."
+                "Could we pilot fresh seasonal fruit cups alongside regular snacks this Monday?",
+                "Your current menu is terrible — change everything tomorrow.",
+                "Stop selling biscuits immediately or we will complain."
               ],
-              "ans": "We should avoid eating oily fried snacks daily.",
-              "category": "error_spot",
-              "explanation": "Always follow \"avoid\" with the \"-ing\" verb form (\"avoid eating\")."
+              "ans": "Could we pilot fresh seasonal fruit cups alongside regular snacks this Monday?",
+              "category": "register",
+              "explanation": "Proposing a realistic pilot respects the canteen manager’s work while improving health."
             }
           ],
           "writingPrompt": "Write a 60–105 word canteen-committee summary recommending two affordable, nutritious snacks for your school, explaining why students should cut down on fried items and avoid eating sugary snacks daily.",
@@ -12096,7 +13441,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check every price/quality comparison for clean single forms (\"cheaper\", \"healthier\").",
             "Verify \"avoid\" is followed by \"-ing\" (\"avoid eating\", \"avoid buying\").",
             "Give balanced, realistic reasons covering cost, taste, and classroom alertness."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "cut down on",
+              "linkingGuide": "KUT DOWN on",
+              "ipa": "/kʌt daʊn ɒn/",
+              "tip": "Stress \"CUT\" and \"DOWN\" evenly and link smoothly into \"on\" before \"sugary snacks\"."
+            },
+            {
+              "phrase": "avoid eating",
+              "linkingGuide": "uh-VOYD EE-ting",
+              "ipa": "/əˈvɔɪd ˈiː.tɪŋ/",
+              "tip": "Link the final \"/d/\" of \"avoid\" directly into the \"-ing\" verb \"eating\" (never \"avoid to eat\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a school canteen committee tasting when refining a menu recommendation:",
+            "phrases": [
+              "Wait — roasted chickpeas are cheaper than biscuits, not \"more cheaper\".",
+              "To clarify our committee’s view, students should avoid eating greasy snacks daily, not ban treats forever.",
+              "Does that balanced menu option fit our students’ daily budget as well?"
+            ],
+            "urduTip": "کینٹین کمیٹی میں رائے واضح کرنے کے لیے \"To clarify our committee’s view...\" استعمال کریں۔"
+          }
         }
       },
       {
@@ -12207,22 +13575,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "hydration",
-              "stressGuide": "hy-DRAY-shun",
-              "ipa": "/haɪˈdreɪ.ʃən/",
-              "tip": "Stress DRAY cleanly in the centre of the word."
+              "word": "comparison",
+              "stressGuide": "kum-PAR-ih-sun",
+              "ipa": "/kəmˈpær.ɪ.sən/",
+              "tip": "Stress the second syllable \"PAR\" crisply when framing exam-week choices."
             },
             {
-              "word": "balanced",
-              "stressGuide": "BAL-unst",
-              "ipa": "/ˈbæl.ənst/",
-              "tip": "Put crisp stress on BAL and pronounce the ending neatly as \"unst\"."
+              "word": "energy",
+              "stressGuide": "EN-er-jee",
+              "ipa": "/ˈen.ə.dʒi/",
+              "tip": "Land clearly on \"EN\" and glide smoothly through \"-er-jee\"."
             },
             {
-              "word": "stamina",
-              "stressGuide": "STAM-i-nuh",
-              "ipa": "/ˈstæm.ɪ.nə/",
-              "tip": "Emphasize STAM clearly at the start."
+              "word": "restful",
+              "stressGuide": "REST-ful",
+              "ipa": "/ˈrest.fəl/",
+              "tip": "Release the crisp \"/st/\" cluster in \"REST\" before softening \"-ful\"."
             }
           ],
           "shadowLines": [
@@ -12239,63 +13607,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Drinking water steadily leads to ______ stress and sharper classroom focus.",
+              "prompt": "1. Drinking plain water steadily brings ______ fatigue during long exam-week afternoons.",
               "opts": [
                 "fewer",
-                "many",
-                "less"
+                "less",
+                "many"
               ],
               "ans": "less",
               "category": "structure",
-              "explanation": "\"Stress\" is uncountable, so pair it with \"less\" (\"less stress\")."
+              "explanation": "\"Fatigue\" is uncountable, so pair it with \"less\" (not \"fewer\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Well-rested learners ______ new vocabulary faster than exhausted classmates.",
+              "prompt": "2. During revision week, ______ students protect eight hours of sleep than they should.",
               "opts": [
-                "remember",
-                "remembering",
-                "remembers"
+                "less",
+                "much",
+                "fewer"
               ],
-              "ans": "remember",
-              "category": "tense",
-              "explanation": "Plural subject \"Well-rested learners\" takes the base present-simple verb \"remember\"."
+              "ans": "fewer",
+              "category": "error_spot",
+              "explanation": "\"Students\" is a plural countable noun, so use \"fewer\" (never \"less students\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to highlight the contrast in a comparison paragraph:",
+              "prompt": "3. Well-rested learners ______ key science formulas far faster than exhausted classmates.",
               "opts": [
-                "Late cramming leaves eyes tired, because sleeping by ten refreshes memory.",
-                "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
-                "Late cramming leaves eyes tired, so sleeping by ten refreshes memory."
+                "recall",
+                "recalls",
+                "recalling"
               ],
-              "ans": "Late cramming leaves eyes tired, whereas sleeping by ten refreshes memory.",
-              "category": "connector",
-              "explanation": "\"Whereas\" neatly sets two opposing habits side by side."
+              "ans": "recall",
+              "category": "tense",
+              "explanation": "Plural subject \"Well-rested learners\" takes base present verb \"recall\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence uses \"fewer\" accurately with a countable plural noun?",
+              "prompt": "4. Midnight cramming leaves minds foggy, ______ restful sleep builds strong mental stamina.",
               "opts": [
-                "Less students carry reusable water bottles in winter.",
-                "Fewer students carry reusable water bottles in winter.",
-                "Little students carry reusable water bottles in winter."
+                "because of",
+                "whereas",
+                "unless"
               ],
-              "ans": "Fewer students carry reusable water bottles in winter.",
-              "category": "error_spot",
-              "explanation": "Use \"fewer\" — never \"less\" — before plural countable nouns like \"students\"."
+              "ans": "whereas",
+              "category": "connector",
+              "explanation": "\"Whereas\" sets up a crisp contrast between cramming and healthy rest."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence forms the comparative of \"easy\" cleanly?",
+              "prompt": "5. Getting eight hours of ______ sleep before an exam prevents careless morning slips.",
               "opts": [
-                "Sleeping early makes morning math revision most easy.",
-                "Sleeping early makes morning math revision more easy.",
-                "Sleeping early makes morning math revision easier."
+                "heavy",
+                "noisy",
+                "restful"
               ],
-              "ans": "Sleeping early makes morning math revision easier.",
-              "category": "error_spot",
-              "explanation": "Change \"easy\" directly to \"easier\" without adding \"more\"."
+              "ans": "restful",
+              "category": "collocation",
+              "explanation": "\"Restful sleep\" is the natural English collocation for refreshing, deep rest."
             }
           ],
           "writingPrompt": "Write a structured 65–110 word exam-week wellness bulletin comparing late-night cramming with an early-sleep, steady-hydration habit, and recommend the healthier routine.",
@@ -12313,17 +13681,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Verify \"fewer\" before countable plurals (fewer students, fewer mistakes) and \"less\" before uncountables (less fatigue).",
             "Check every \"-y\" comparative (easier, healthier, steadier) with zero \"more\" before it.",
             "Include all three paragraph parts: two choices, contrasted reasons, and a clear recommendation."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "fewer careless mistakes",
+              "linkingGuide": "FYOO-er KAIR-lus mih-STAYKS",
+              "ipa": "/ˈfjuː.ər ˈkeə.ləs mɪˈsteɪks/",
+              "tip": "Stress \"FEW-er\" to contrast countable items (\"mistakes\", \"students\") with uncountable \"less fatigue\"."
+            },
+            {
+              "phrase": "less fatigue",
+              "linkingGuide": "LES fuh-TEEG",
+              "ipa": "/les fəˈtiːɡ/",
+              "tip": "Use \"less\" with uncountable nouns (\"fatigue\", \"stress\") and stress \"TEEG\" cleanly."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When summarizing exam-week sleep habits and self-correcting \"less\" vs. \"fewer\" or \"more easy\":",
+            "phrases": [
+              "Sorry — fewer students drink enough water during exams, since \"students\" is countable.",
+              "Let me fix that: resting early makes morning revision easier, not \"more easy\".",
+              "To sum up my comparison, steady hydration brings less fatigue and clearer recall."
+            ],
+            "urduTip": "گنے جانے والے اسماء (mistakes, students) کے لیے \"fewer\" اور نہ گنے جانے والے اسماء (stress, fatigue) کے لیے \"less\" بولیں۔"
+          }
         }
       },
       {
         "id": "u13-l5",
         "unitId": "u13",
         "orderIndex": 5,
+        "title": "Sharing Health & Habit Suggestions Without Sounding Judgmental",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice sharing positive, empathetic health and hydration suggestions with classmates using supportive comparisons (\"much healthier\", \"beneficial\", \"refreshing\", \"in the long run\") instead of blunt criticism.",
+          "whyMatters": "Friends listen when advice sounds encouraging and practical rather than bossy — empathetic register turns health talk into lasting teamwork.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ساتھیوں کو صحت اور اچھی عادات کے مشورے تنقیدی انداز کے بجائے ہمدردانہ اور حوصلہ افزا لہجے میں کیسے دیے جائیں۔",
+          "scenario": {
+            "setting": "School Sports Ground & Hydration Break, Rawalpindi",
+            "role": "Athletics Captain chatting warmly with a teammate who feels tired after buying fizzy drinks at break",
+            "goal": "Offer an encouraging hydration and snack swap using \"beneficial\", \"refreshing\", \"cut down on\", \"in the long run\", and \"preferable\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the blunt wording and double-comparative slip, then reveal the supportive natural version:",
+            "slipSentence": "You are taking too much sugar every break; lemon water is more healthier than fizzy drinks!",
+            "correctedSentence": "Lemon water is much healthier and more refreshing than fizzy drinks — cutting down on sugary drinks helps keep energy steady in the long run.",
+            "why": "Avoid accusatory \"You are taking too much...\" and double comparative \"more healthier\"; frame the benefit warmly with \"much healthier\" and \"cutting down on\"."
+          },
+          "conceptTitle": "Supportive Comparisons & Non-Judgmental Register",
+          "conceptLead": "Replace finger-pointing criticism with shared benefits (\"helps keep energy steady\") and clean intensifiers (\"much healthier\", \"far more refreshing\", \"beneficial in the long run\").",
+          "urduConcept": "تنقید کے بجائے فائدے پر توجہ دیں: \"much healthier\"، \"refreshing\" اور \"in the long run\" جیسے مثبت الفاظ استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Use \"Much\" — Never \"More\" — With \"-er\" Comparatives",
+              "rule": "Strengthen short comparatives using \"much\" or \"far\" (\"much healthier\", \"far lighter\"), never \"more healthier\".",
+              "example": "Cool mint lemonade is much healthier than packaged soda after sports practice."
+            },
+            {
+              "title": "Lead With Benefits, Not Blame",
+              "rule": "Instead of saying \"You are eating badly\", highlight what feels refreshing and beneficial for energy and focus.",
+              "example": "Cutting down on sugary drinks is really beneficial for stamina in the long run."
+            },
+            {
+              "title": "Offer an Easy Swap With \"Preferable to\"",
+              "rule": "Suggest one realistic, affordable alternative your classmate can actually try during break.",
+              "example": "A chilled bottle of lemon water is preferable to sweet soda on hot Rawalpindi afternoons."
+            }
+          ],
+          "badExample": "\"You are taking too much sugar and it is your fault you feel tired. Water is more healthier than soda.\"",
+          "goodExample": "\"I used to feel sluggish after break too — switching to cool lemon water is much healthier and more refreshing, and cutting down on sugar helps in the long run.\"",
+          "examples": [
+            {
+              "sentence": "Chilled lemon water is much healthier and more refreshing than fizzy soda after running laps.",
+              "tip": "Combine \"much + -er\" with \"more + multi-syllable adjective\" naturally."
+            },
+            {
+              "sentence": "Cutting down on sugary drinks is genuinely beneficial for steady focus in the long run.",
+              "tip": "Focus on the shared positive result rather than lecturing a friend."
+            },
+            {
+              "sentence": "If you want quick energy without a crash, roasted almonds are preferable to sticky sweets.",
+              "tip": "Frame your swap with an encouraging \"If you want...\" condition."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "More healthier than fizzy drinks",
+              "naturalEnglish": "Much healthier than fizzy drinks",
+              "urduHint": "\"healthier\" پہلے ہی تقابلی شکل ہے، اس لیے زور دینے کے لیے \"much healthier\" کہیں۔",
+              "explanation": "Never double-mark a comparative with \"more\" + \"-er\"; use \"much\" or \"far\" to intensify it."
+            },
+            {
+              "commonSlip": "You are taking too much sugar",
+              "naturalEnglish": "Cutting down on sugary drinks helps keep energy steady",
+              "urduHint": "براہِ راست الزام لگانے کے بجائے صحت مند تبدیلی کا فائدہ بیان کریں۔",
+              "explanation": "Replacing direct criticism with a general benefit makes health suggestions supportive and welcoming."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Hamza",
+              "line": "Ugh, my legs feel heavy after just two laps on the Rawalpindi track, even though I drank a fizzy soda at break.",
+              "highlight": "even though I drank a fizzy soda",
+              "urduGloss": "اف، راولپنڈی ٹریک پر صرف دو چکر لگانے کے بعد میری ٹانگیں بھاری لگ رہی ہیں، حالانکہ میں نے بریک میں فزی سوڈا پیا تھا۔"
+            },
+            {
+              "speaker": "Zain",
+              "line": "I used to feel that exact energy crash too — fizzy drinks give a quick spike, whereas cool lemon water is much healthier and more refreshing.",
+              "highlight": "much healthier and more refreshing",
+              "urduGloss": "مجھے بھی پہلے بالکل ایسی ہی تھکن ہوتی تھی — فزی ڈرنکس وقتی توانائی دیتے ہیں، جبکہ ٹھنڈا لیموں پانی کہیں زیادہ صحت بخش اور تازگی بخش ہے۔"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Really? I thought sweet drinks gave extra fuel for sports practice.",
+              "highlight": "gave extra fuel",
+              "urduGloss": "واقعی؟ میرا خیال تھا میٹھے مشروبات کھیل کی مشق کے لیے اضافی توانائی دیتے ہیں۔"
+            },
+            {
+              "speaker": "Zain",
+              "line": "Cutting down on sugary drinks helps keep energy steady, and bringing seasonal fruit is far more beneficial in the long run.",
+              "highlight": "beneficial in the long run",
+              "urduGloss": "میٹھے مشروبات کم کرنے سے توانائی برقرار رہتی ہے، اور موسمی پھل لانا طویل مدت میں کہیں زیادہ فائدہ مند ہے۔"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Thanks for sharing that kindly — I will pack cool lemon water and a banana tomorrow, since that sounds preferable to soda.",
+              "highlight": "preferable to soda",
+              "urduGloss": "نرمی سے یہ مشورہ دینے کا شکریہ — کل میں ٹھنڈا لیموں پانی اور کیلا لاؤں گا، کیونکہ یہ سوڈا سے بہتر لگتا ہے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "beneficial",
+              "stressGuide": "ben-uh-FISH-ul",
+              "ipa": "/ˌben.ɪˈfɪʃ.əl/",
+              "tip": "Place primary stress cleanly on \"FISH\" and glide smoothly through \"-ul\"."
+            },
+            {
+              "word": "refreshing",
+              "stressGuide": "rih-FRESH-ing",
+              "ipa": "/rɪˈfreʃ.ɪŋ/",
+              "tip": "Lift \"FRESH\" warmly when describing cool water or fruit on a sunny afternoon."
+            },
+            {
+              "word": "judgmental",
+              "stressGuide": "juj-MEN-tul",
+              "ipa": "/dʒʌdʒˈmen.təl/",
+              "tip": "Stress the middle syllable \"MEN\" clearly without dropping the soft \"/dʒ/\" opening."
+            }
+          ],
+          "shadowLines": [
+            "Cool lemon water is much healthier and more refreshing than fizzy soda after sports practice.",
+            "Cutting down on sugary drinks is truly beneficial for steady stamina in the long run."
+          ],
+          "speakPrompt": "Speak for 45–60 seconds to a classmate on the Rawalpindi sports ground who feels sluggish after break. Share one empathetic experience, compare a refreshing healthy swap against fizzy drinks, and explain why it is beneficial in the long run without sounding judgmental.",
+          "speakStarter": "\"I used to feel sluggish after break too. Switching to ______ is much healthier and more refreshing than ______, and cutting down on ______ is really beneficial in the long run because ______.\"",
+          "speakingFrame": [
+            "Empathize first (\"I used to feel tired after break too...\").",
+            "Offer a clean comparison (\"much healthier\", \"more refreshing\", \"preferable to\").",
+            "Explain the lasting payoff (\"Cutting down on ... is beneficial in the long run\")."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. After afternoon sports practice, cool mint water is ______ healthier than fizzy soda.",
+              "opts": [
+                "much",
+                "more",
+                "most"
+              ],
+              "ans": "much",
+              "category": "error_spot",
+              "explanation": "Use \"much\" (never \"more\") to intensify an \"-er\" comparative like \"healthier\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Packing seasonal fruit and plain water proves truly ______ in the long run.",
+              "opts": [
+                "judgmental",
+                "beneficial",
+                "noisy"
+              ],
+              "ans": "beneficial",
+              "category": "collocation",
+              "explanation": "\"Beneficial in the long run\" is a natural high-clarity health collocation."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which suggestion shares a hydration tip warmly without sounding judgmental?",
+              "opts": [
+                "You are taking too much sugar and ruining your stamina!",
+                "Stop buying soda because you look exhausted.",
+                "I noticed lemon water kept my energy steadier after laps — would you like to try it next break?"
+              ],
+              "ans": "I noticed lemon water kept my energy steadier after laps — would you like to try it next break?",
+              "category": "register",
+              "explanation": "Sharing personal experience and inviting a choice keeps peer suggestions encouraging."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Sugary drinks give a quick spike, ______ cool water and fruit keep focus steady.",
+              "opts": [
+                "whereas",
+                "because of",
+                "unless"
+              ],
+              "ans": "whereas",
+              "category": "connector",
+              "explanation": "\"Whereas\" highlights the contrast between a quick sugar spike and lasting energy."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Last week Hamza ______ sugary soda for chilled lemon water before track practice.",
+              "opts": [
+                "swaps",
+                "swapped",
+                "swapping"
+              ],
+              "ans": "swapped",
+              "category": "tense",
+              "explanation": "\"Last week\" requires the simple past verb \"swapped\"."
+            }
+          ],
+          "writingPrompt": "Write a 70–100 word supportive note to a teammate comparing refreshing hydration choices against sugary drinks and explaining why small swaps are beneficial in the long run.",
+          "writingPlaceholder": "Example: During sports practice in Rawalpindi, I used to feel sluggish after fizzy drinks. Switching to cool lemon water is much healthier and more refreshing...",
+          "writingSample": "After athletics practice on our Rawalpindi sports ground, I used to feel sluggish whenever I grabbed fizzy soda at break. Switching to chilled lemon water and seasonal fruit proved much healthier and far more refreshing on warm afternoons. Sugary drinks create a brief rush followed by tiredness, whereas steady hydration keeps your stamina strong through every lap. Cutting down on heavy sugar gradually is genuinely beneficial in the long run, and carrying a refillable bottle is easily preferable to buying sweet drinks every single day.",
+          "rubricKeywords": [
+            "healthier",
+            "refreshing",
+            "beneficial",
+            "preferable",
+            "hydration",
+            "stamina"
+          ],
+          "writingChecklist": [
+            "Use a supportive, non-judgmental tone that focuses on energy benefits.",
+            "Include \"much healthier\" or \"preferable to\" accurately without double comparatives.",
+            "Mention why cutting down on sugary snacks or drinks helps in the long run."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "in the long run",
+              "linkingGuide": "in thuh LONG RUN",
+              "ipa": "/ɪn ðə lɒŋ rʌn/",
+              "tip": "Keep \"in the\" light and land evenly on \"LONG\" and \"RUN\" to emphasize lasting benefits."
+            },
+            {
+              "phrase": "much healthier than",
+              "linkingGuide": "MUCH HEL-thee-er thun",
+              "ipa": "/mʌtʃ ˈhel.θi.ər ðən/",
+              "tip": "Give warm stress to \"MUCH\" and \"HEL-\" while keeping \"than\" quick and soft."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "If your health suggestion accidentally comes across too blunt or you slip into \"more healthier\":",
+            "phrases": [
+              "Sorry, I did not mean to sound judgmental — I just noticed water helped my own stamina a lot.",
+              "Wait — I meant \"much healthier than soda\", not \"more healthier\".",
+              "Of course everyone enjoys a treat sometimes; cutting down gradually is what works in the long run."
+            ],
+            "urduTip": "اگر بات سخت لگنے کا اندیشہ ہو تو فوراً نرمی سے کہیں: \"Sorry, I did not mean to sound judgmental...\""
+          }
+        }
+      },
+      {
+        "id": "u13-l6",
+        "unitId": "u13",
+        "orderIndex": 6,
+        "title": "Role-Play: Designing a Balanced Exam-Week Sleep & Study Plan",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Run a brisk 6-turn peer-coaching role-play in the Peshawar school library weighing late-night cramming against restful sleep, hydration, and short active breaks.",
+          "whyMatters": "Fluency grows fastest when you weigh real trade-offs aloud at natural speed, helping a stressed friend choose a consistent exam-week schedule.",
+          "urduIntro": "پشاور کی اسکول لائبریری میں ایک تیز رفتار مکالمے کے ذریعے امتحانی ہفتے کے لیے نیند، مطالعے اور ہلکی ورزش کا متوازن منصوبہ بنائیں۔",
+          "scenario": {
+            "setting": "After-School Library Table, Peshawar",
+            "role": "Peer Study Mentor helping a worried classmate redesign a late-night cramming timetable into a balanced exam-week plan",
+            "goal": "Weigh the options aloud using \"well-rested\", \"alert\", \"consistent\", \"stay active\", and \"weigh the options\" while keeping comparisons natural."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic sleep-and-study slips before starting your role-play sprint:",
+            "slipSentence": "I was awaking whole night for biology, even though sleep is more better for memory.",
+            "correctedSentence": "I stayed awake late into the night for biology, even though being well-rested is far better for memory.",
+            "why": "Use \"stayed awake\" (not \"was awaking whole night\") and \"far better\" (never \"more better\")."
+          },
+          "conceptTitle": "Fluency Sprint: Weighing Exam-Week Trade-Offs Live",
+          "conceptLead": "Keep your peer coaching natural and brisk: validate your friend’s exam worry, contrast cramming with consistent sleep, and agree on one concrete evening schedule.",
+          "urduConcept": "دوست کی پریشانی سمجھیں، رات بھر جاگنے اور پُرسکون نیند کا موازنہ کریں، اور ایک عملی شیڈول طے کریں۔",
+          "keyRules": [
+            {
+              "title": "Use \"Stayed Awake\" — Never \"Was Awaking\"",
+              "rule": "Describe staying up late with \"stayed awake late into the night\" or \"stayed up until midnight\".",
+              "example": "Earlier this term I stayed awake until midnight and forgot simple definitions the next day."
+            },
+            {
+              "title": "Use \"Far Better\" — Never \"More Better\"",
+              "rule": "Intensify irregular comparatives (\"better\", \"worse\") with \"far\" or \"much\", never \"more\".",
+              "example": "Being well-rested is far better for sharp memory than cramming at two in the morning."
+            },
+            {
+              "title": "Pair Study Blocks With Active Breaks",
+              "rule": "Suggest a consistent cycle: 45 minutes of focused study, a 10-minute walk to stay active, and lights out by ten.",
+              "example": "When we weigh the options, three focused blocks plus eight hours of sleep keep us alert all week."
+            }
+          ],
+          "badExample": "\"Why you were awaking whole night? Sleep is more better for memory, do not study at night.\"",
+          "goodExample": "\"I know biology feels huge before finals, yet being well-rested is far better for memory — let us weigh the options and build a consistent plan that keeps you alert.\"",
+          "examples": [
+            {
+              "sentence": "Being well-rested is far better for clear recall than staying awake late into the night.",
+              "tip": "Contrast both options cleanly inside one natural sentence."
+            },
+            {
+              "sentence": "Taking a ten-minute courtyard walk helps you stay active and return to your desk feeling alert.",
+              "tip": "Link physical movement directly to stronger focus."
+            },
+            {
+              "sentence": "A consistent evening routine gives you fewer careless slips in morning exams.",
+              "tip": "Combine \"consistent\" with countable \"fewer slips\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "I was awaking whole night",
+              "naturalEnglish": "I stayed awake late into the night",
+              "urduHint": "\"پوری رات جاگتا رہا\" کے لیے قدرتی انگریزی \"I stayed awake late into the night\" ہے۔",
+              "explanation": "\"Awake\" is an adjective here; pair it with \"stayed\" (\"stayed awake\"), not continuous \"was awaking\"."
+            },
+            {
+              "commonSlip": "Sleep is more better for memory",
+              "naturalEnglish": "Being well-rested is far better for memory",
+              "urduHint": "\"better\" پہلے سے موازنہ ہے، اس لیے \"more better\" غلط اور \"far better\" درست ہے۔",
+              "explanation": "Never put \"more\" before \"better\"; use \"much better\" or \"far better\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Amina",
+              "line": "I stayed awake late into the night revising chemistry in Peshawar, and now my eyes feel heavy before our mock paper.",
+              "highlight": "stayed awake late into the night",
+              "urduGloss": "میں پشاور میں کیمسٹری کی تیاری کے لیے رات دیر تک جاگتی رہی، اور اب ماک پیپر سے پہلے میری آنکھیں بھاری لگ رہی ہیں۔"
+            },
+            {
+              "speaker": "Sana",
+              "line": "I completely understand exam pressure; however, when we weigh the options, being well-rested is far better for memory than midnight cramming.",
+              "highlight": "weigh the options",
+              "urduGloss": "میں امتحان کا دباؤ پوری طرح سمجھتی ہوں؛ تاہم جب ہم پہلوؤں کا موازنہ کریں تو پُرسکون نیند یادداشت کے لیے آدھی رات کے رٹے سے کہیں بہتر ہے۔"
+            },
+            {
+              "speaker": "Amina",
+              "line": "True, yet if I stop studying at ten o’clock, how will I cover all four chapters in time?",
+              "highlight": "cover all four chapters",
+              "urduGloss": "سچ ہے، لیکن اگر میں دس بجے پڑھائی بند کر دوں تو وقت پر چاروں ابواب کیسے پورے کروں گی؟"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Let us map a consistent plan: two focused forty-five-minute blocks after Asr, a ten-minute walk to stay active, and one calm review after dinner.",
+              "highlight": "a consistent plan",
+              "urduGloss": "آؤ ایک مستقل منصوبہ بنائیں: عصر کے بعد پینتالیس منٹ کے دو بھرپور حصے، چست رہنے کے لیے دس منٹ کی چہل قدمی، اور رات کے کھانے کے بعد پُرسکون دہرائی۔"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Adding a short walk and drinking water sounds much more refreshing than staring at notes until two in the morning.",
+              "highlight": "much more refreshing",
+              "urduGloss": "مختصر چہل قدمی اور پانی پینا صبح دو بجے تک نوٹس گھورنے سے کہیں زیادہ تازگی بخش لگتا ہے۔"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Exactly — you will walk into tomorrow’s hall feeling alert, make fewer careless slips, and remember formulas effortlessly.",
+              "highlight": "feeling alert",
+              "urduGloss": "بالکل — تم کل کے امتحان میں چست و چوکنا ہو کر جاؤ گی، لاپروائی کی غلطیاں کم ہوں گی، اور فارمولے آسانی سے یاد آئیں گے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "consistent",
+              "stressGuide": "kun-SIS-tunt",
+              "ipa": "/kənˈsɪs.tənt/",
+              "tip": "Hit the middle syllable \"SIS\" crisply when pitching a steady study routine."
+            },
+            {
+              "word": "memory",
+              "stressGuide": "MEM-uh-ree",
+              "ipa": "/ˈmem.ər.i/",
+              "tip": "Stress \"MEM\" cleanly and keep the last two syllables quick and light."
+            },
+            {
+              "word": "active",
+              "stressGuide": "AK-tiv",
+              "ipa": "/ˈæk.tɪv/",
+              "tip": "Open \"AK\" clearly and finish with a soft voiced \"/v/\" (not \"/w/\")."
+            }
+          ],
+          "shadowLines": [
+            "When we weigh the options, being well-rested is far better for memory than midnight cramming.",
+            "A consistent plan with short active breaks keeps you alert and prevents careless exam mistakes."
+          ],
+          "speakPrompt": "Deliver a 60-second role-play coaching turn at a Peshawar school library table. Reassure your worried friend, contrast staying awake late with being well-rested, and propose a consistent evening routine with active breaks and steady hydration.",
+          "speakStarter": "\"I know finals feel stressful, yet when we weigh the options, being well-rested is far better for memory than ______. Let us build a consistent plan: first ______, then take a quick walk to stay active so you stay ______ tomorrow.\"",
+          "speakingFrame": [
+            "Validate your friend’s exam pressure warmly.",
+            "Contrast late-night cramming with being well-rested (\"far better for memory\").",
+            "Propose a consistent evening block + short active break + ten o’clock lights-out."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Being well-rested is ______ better for clear exam memory than midnight cramming.",
+              "opts": [
+                "more",
+                "most",
+                "far"
+              ],
+              "ans": "far",
+              "category": "error_spot",
+              "explanation": "Use \"far\" or \"much\" before \"better\" — never \"more better\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Before setting an exam-week timetable, smart partners ______ the options together.",
+              "opts": [
+                "weigh",
+                "make",
+                "say"
+              ],
+              "ans": "weigh",
+              "category": "collocation",
+              "explanation": "\"Weigh the options\" is the standard collocation meaning compare pros and cons carefully."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Last Tuesday Amina ______ awake until one o’clock and felt foggy during morning assembly.",
+              "opts": [
+                "was awaking",
+                "stayed",
+                "staying"
+              ],
+              "ans": "stayed",
+              "category": "tense",
+              "explanation": "Use simple past \"stayed awake\" (never \"was awaking\")."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Taking a brisk ten-minute walk helps students stay ______, whereas sitting for four hours drains energy.",
+              "opts": [
+                "late",
+                "sleepy",
+                "active"
+              ],
+              "ans": "active",
+              "category": "collocation",
+              "explanation": "\"Stay active\" is the natural health collocation for regular light movement."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which coaching remark best respects a stressed friend while suggesting an earlier bedtime?",
+              "opts": [
+                "I understand how large the syllabus feels; trying two focused evening blocks and resting by ten could help you recall far more tomorrow.",
+                "Cramming is foolish — close your book right now.",
+                "You always panic before every single paper."
+              ],
+              "ans": "I understand how large the syllabus feels; trying two focused evening blocks and resting by ten could help you recall far more tomorrow.",
+              "category": "register",
+              "explanation": "Validating feelings before pitching a concrete schedule creates trust and teamwork."
+            }
+          ],
+          "writingPrompt": "Write a 70–100 word balanced exam-week sleep and study plan comparing late-night cramming with a consistent schedule that keeps you alert and active.",
+          "writingPlaceholder": "Example: During finals week in Peshawar, our study pair weighed the options and replaced midnight cramming with a consistent evening plan...",
+          "writingSample": "During finals week at our Peshawar school library, my study partner and I weighed the options after realizing that staying awake late left us exhausted. Being well-rested is far better for sharp memory than cramming past midnight. Therefore, we designed a consistent schedule with two focused forty-five-minute revision blocks after afternoon tea, followed by a brisk ten-minute courtyard walk to stay active. Drinking plain water steadily instead of sugary drinks also kept us alert through every morning paper and led to far fewer careless slips.",
+          "rubricKeywords": [
+            "consistent",
+            "alert",
+            "active",
+            "memory",
+            "well-rested",
+            "fewer"
+          ],
+          "writingChecklist": [
+            "Compare late-night cramming with a consistent sleep-and-study routine.",
+            "Use \"stayed awake\" and \"far better\" cleanly without double comparatives.",
+            "Include an active break and hydration habit that keeps you alert."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "weigh the options",
+              "linkingGuide": "WAY thee OP-shunz",
+              "ipa": "/weɪ ðiː ˈɒp.ʃənz/",
+              "tip": "Pronounce \"the\" as \"thee\" before vowel-initial \"options\" for smooth natural flow."
+            },
+            {
+              "phrase": "far better for memory",
+              "linkingGuide": "FAR BET-er fer MEM-uh-ree",
+              "ipa": "/fɑː ˈbet.ər fə ˈmem.ər.i/",
+              "tip": "Weaken \"for\" to \"fer\" so \"FAR BET-ter\" and \"MEM-ory\" carry the emphasis."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "Mid-role-play if your partner pushes back on sleeping early or you want to soften a suggestion:",
+            "phrases": [
+              "Good point — I am not saying we should study less, just spread those blocks earlier so your mind stays alert.",
+              "Sorry, I meant \"stayed awake late\", not \"was awaking\".",
+              "Would starting your first study block right after afternoon tea feel realistic for you?"
+            ],
+            "urduTip": "بات چیت کے دوران وضاحت کے لیے کہیں: \"Good point — I am not saying we should study less, just spread those blocks earlier...\""
+          }
+        }
+      },
+      {
+        "id": "u13-l7",
+        "unitId": "u13",
+        "orderIndex": 7,
         "title": "Unit 8 Comparisons & Healthy Habits Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 17,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver a confident 2-minute spoken comparison weighing two student health habits and recommending the most practical routine with clean comparatives and superlatives.",
@@ -12427,19 +14304,19 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "word": "nutritious",
               "stressGuide": "nyoo-TRISH-us",
               "ipa": "/njuːˈtrɪʃ.əs/",
-              "tip": "Stress TRISH cleanly without rushing the ending."
+              "tip": "Stress \"TRISH\" clearly as you present balanced daily meal comparisons."
             },
             {
-              "word": "moderation",
-              "stressGuide": "mod-uh-RAY-shun",
-              "ipa": "/ˌmɒd.əˈreɪ.ʃən/",
-              "tip": "Lift your voice onto RAY right before the final syllable."
+              "word": "beneficial",
+              "stressGuide": "ben-uh-FISH-ul",
+              "ipa": "/ˌben.ɪˈfɪʃ.əl/",
+              "tip": "Land cleanly on \"FISH\" to emphasize habits that pay off in the long run."
             },
             {
-              "word": "preferable",
-              "stressGuide": "PREF-uh-ruh-bul",
-              "ipa": "/ˈpref.ər.ə.bəl/",
-              "tip": "Keep strong stress on PREF at the opening."
+              "word": "consistent",
+              "stressGuide": "kun-SIS-tunt",
+              "ipa": "/kənˈsɪs.tənt/",
+              "tip": "Stress \"SIS\" firmly when summarizing your sustainable exam-week routine."
             }
           ],
           "shadowLines": [
@@ -12456,63 +14333,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly combines \"prefer\" and \"avoid\"?",
+              "prompt": "1. Compared ______ last term, I feel far more alert during afternoon science labs.",
               "opts": [
-                "I prefer fresh fruit than chips, and I avoid to eat fried food daily.",
-                "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
-                "I prefer fresh fruit to chips, and I avoid to eat fried food daily."
+                "than",
+                "to",
+                "from"
               ],
-              "ans": "I prefer fresh fruit to chips, and I avoid eating fried food daily.",
-              "category": "structure",
-              "explanation": "Use \"prefer X to Y\" and \"avoid + -ing\" (\"avoid eating\")."
+              "ans": "to",
+              "category": "error_spot",
+              "explanation": "Always use \"compared to\" or \"compared with\" — never \"compared than\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Good hydration ______ students stay alert during hot May afternoons in Multan.",
+              "prompt": "2. Carrying a refillable bottle is ______ habit any busy student can start today.",
               "opts": [
-                "helping",
-                "helps",
-                "help"
+                "the most easiest",
+                "easiest",
+                "the easiest"
               ],
-              "ans": "helps",
-              "category": "tense",
-              "explanation": "Uncountable singular subject \"Good hydration\" takes present simple \"helps\"."
+              "ans": "the easiest",
+              "category": "structure",
+              "explanation": "Short superlatives use \"the + -est\" (\"the easiest\") without \"most\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the cleanest comparison between two countable groups:",
+              "prompt": "3. Steady hydration ______ students stay alert and focused throughout warm Multan afternoons.",
               "opts": [
-                "Little students felt tired after switching to a balanced breakfast.",
-                "Less students felt tired after switching to a balanced breakfast.",
-                "Fewer students felt tired after switching to a balanced breakfast."
+                "helps",
+                "help",
+                "helping"
               ],
-              "ans": "Fewer students felt tired after switching to a balanced breakfast.",
-              "category": "connector",
-              "explanation": "Pair plural countable noun \"students\" with \"Fewer\"."
+              "ans": "helps",
+              "category": "tense",
+              "explanation": "Uncountable singular subject \"Steady hydration\" takes singular verb \"helps\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence forms the superlative accurately?",
+              "prompt": "4. Earlier I bought sugary drinks at break, ______ now I prefer cool lemon water.",
               "opts": [
-                "Drinking water regularly is the most easiest healthy habit.",
-                "Drinking water regularly is easiest healthy habit.",
-                "Drinking water regularly is the easiest healthy habit."
+                "unless",
+                "whereas",
+                "because of"
               ],
-              "ans": "Drinking water regularly is the easiest healthy habit.",
-              "category": "error_spot",
-              "explanation": "Use \"the easiest\" with \"the\" and without adding \"most\"."
+              "ans": "whereas",
+              "category": "connector",
+              "explanation": "\"Whereas\" contrasts your earlier habit cleanly with your current healthier choice."
             },
             {
               "id": "q5",
-              "prompt": "5. Which opening comparison uses the right preposition after \"Compared\"?",
+              "prompt": "5. Which closing line leaves the warmest, most motivating impression at a school wellness assembly?",
               "opts": [
-                "Compared to last term, I sleep much earlier now.",
-                "Compared than last term, I sleep much earlier now.",
-                "Compared from last term, I sleep much earlier now."
+                "Everyone who drinks soda is making a huge mistake.",
+                "My routine is better than everyone else’s here.",
+                "Choosing one small, refreshing swap today can make every school afternoon noticeably more energetic in the long run."
               ],
-              "ans": "Compared to last term, I sleep much earlier now.",
-              "category": "error_spot",
-              "explanation": "Always pair \"Compared\" with \"to\" or \"with\", never \"than\"."
+              "ans": "Choosing one small, refreshing swap today can make every school afternoon noticeably more energetic in the long run.",
+              "category": "register",
+              "explanation": "Encouraging one realistic next step motivates classmates without sounding judgmental."
             }
           ],
           "writingPrompt": "Write a polished 65–115 word Wellness Showcase reflection comparing your habits today with last term, weighing two healthy choices, and recommending the easiest balanced habit for classmates.",
@@ -12530,7 +14407,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check \"Compared to\" (never \"Compared than\") and \"the easiest\" (never \"the most easiest\").",
             "Verify \"prefer X to Y\", \"avoid + -ing\", and \"fewer\" before plural countable nouns.",
             "Recommend one clear, practical habit supported by balanced health reasons."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u3",
+            "prompt": "Bridge from Unit 7: describe one habit you changed recently (past / present perfect) and compare how much more alert and well-rested you feel now.",
+            "answerHint": "Try \"Recently I have switched from fizzy soda to cool lemon water; compared to last term, I feel far more alert and consistent.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "compared to last term",
+              "linkingGuide": "kum-PAIRD tuh LAST TURM",
+              "ipa": "/kəmˈpeəd tə lɑːst tɜːm/",
+              "tip": "Link \"compared\" to a quick \"to\" (never \"compared than\") before pausing to state your improvement."
+            },
+            {
+              "phrase": "the easiest habit",
+              "linkingGuide": "thee EE-zee-ist HAB-it",
+              "ipa": "/ðiː ˈiː.zi.ɪst ˈhæb.ɪt/",
+              "tip": "Pronounce \"the\" as \"thee\" before \"easiest\" and never add \"most\" before \"-est\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 8 Wellness Showcase talk if you want to correct a comparison or clarify a habit:",
+            "phrases": [
+              "Sorry — carrying a water bottle is the easiest habit to start, not \"the most easiest\".",
+              "Compared to last term, let me explain why consistent sleep proved far more beneficial.",
+              "In the long run, small daily swaps work much better than strict all-or-nothing rules."
+            ],
+            "urduTip": "اپنی دو منٹ کی پریزنٹیشن میں موازنے کو مضبوط بنانے کے لیے \"Compared to last term...\" اور \"In the long run...\" بولیں۔"
+          }
         }
       }
     ]
@@ -12543,7 +14448,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Process Explanations & Precision",
     "summary": "Break down solar panels, water filters, and everyday digital devices into clear step-by-step explanations anyone can follow.",
     "whyItMatters": "Explaining technical processes in plain English is essential for science exhibitions, lab vivas, and modern teamwork.",
-    "speakingTargetMin": 36,
+    "speakingTargetMin": 58,
     "objectives": [
       "Explain a multi-step scientific or everyday tech process using sequence signposts and present simple.",
       "Connect causes and results clearly using \"so that\", \"which allows\", and \"as a result\".",
@@ -12615,6 +14520,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/stɔːr ˈen.ə.dʒi/",
         "urdu": "توانائی محفوظ کرنا",
         "ex": "Rechargeable cells store energy during sunny afternoons for evening classes."
+      },
+      {
+        "word": "troubleshoot",
+        "ipa": "/ˈtrʌb.əl.ʃuːt/",
+        "urdu": "خرابی تلاش کر کے دُرست کرنا",
+        "ex": "When the fan stopped spinning, we checked each wire step by step to troubleshoot the circuit."
+      },
+      {
+        "word": "automatic",
+        "ipa": "/ˌɔː.təˈmæt.ɪk/",
+        "urdu": "خودکار",
+        "ex": "An automatic sensor turns off our water pump as soon as the rooftop tank is full."
+      },
+      {
+        "word": "prevent",
+        "ipa": "/prɪˈvent/",
+        "urdu": "روکنا / بچاؤ کرنا",
+        "ex": "Ventilation slots prevent the battery charger from overheating during summer afternoons."
+      },
+      {
+        "word": "shut off",
+        "ipa": "/ʃʌt ɒf/",
+        "urdu": "خودکار طور پر بند ہونا",
+        "ex": "Modern school stabilizers shut off safely whenever the voltage spikes unexpectedly."
       }
     ],
     "requiresCheckpoint": false,
@@ -12759,63 +14688,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Rechargeable cells ______ energy during sunny afternoons for evening classes.",
+              "prompt": "1. Rechargeable cells ______ solar energy during sunny afternoons for cloudy hours.",
               "opts": [
-                "stores",
+                "store",
                 "storing",
-                "store"
+                "stored"
               ],
               "ans": "store",
               "category": "tense",
-              "explanation": "Plural subject \"Rechargeable cells\" takes base present-simple verb \"store\"."
+              "explanation": "Scientific facts and regular mechanisms use simple present (\"cells store\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Which word describes a device that delivers strong output while wasting very little energy?",
+              "prompt": "2. Our rooftop classroom fan in Islamabad ______ on clean solar power during load-shedding.",
               "opts": [
-                "efficient",
-                "opposite",
-                "memorable"
+                "makes",
+                "runs",
+                "says"
               ],
-              "ans": "efficient",
-              "category": "structure",
-              "explanation": "\"Efficient\" means working well with minimal wasted energy, time, or heat."
+              "ans": "runs",
+              "category": "collocation",
+              "explanation": "\"Runs on\" is the standard English collocation for a device’s power source."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best sequence cue to show what happens right after closing the switch:",
+              "prompt": "3. The solar panel ______ bright sunlight into steady electric current every afternoon.",
               "opts": [
-                "Unless the copper wire completes the circuit, the small fan spins immediately.",
-                "Once the copper wire completes the circuit, the small fan spins immediately.",
-                "Although the copper wire completes the circuit, the small fan spins immediately."
+                "is converting",
+                "convert",
+                "converts"
               ],
-              "ans": "Once the copper wire completes the circuit, the small fan spins immediately.",
-              "category": "connector",
-              "explanation": "\"Once\" cleanly marks the moment one technical step triggers the next."
+              "ans": "converts",
+              "category": "error_spot",
+              "explanation": "Use singular present simple \"converts\" for a general technical process."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence uses the right tense for a scientific fact?",
+              "prompt": "4. First, the panel captures sunlight; ______, copper wires carry current to the battery.",
               "opts": [
-                "A rooftop solar panel converting sunlight every day.",
-                "A rooftop solar panel converts sunlight every day.",
-                "A rooftop solar panel is converting sunlight every day."
+                "next",
+                "although",
+                "unless"
               ],
-              "ans": "A rooftop solar panel converts sunlight every day.",
-              "category": "error_spot",
-              "explanation": "Always use present simple (\"converts\") for scientific facts and how devices normally operate."
+              "ans": "next",
+              "category": "connector",
+              "explanation": "\"Next\" signals the immediate following step inside a clear technical sequence."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence naturally explains a device's power source?",
+              "prompt": "5. Which opener warmly welcomes younger visitors before explaining a physics lab model?",
               "opts": [
-                "Our classroom cooling fan runs on solar power.",
-                "Our classroom cooling fan works from solar power by daily.",
-                "Our classroom cooling fan is working by solar power."
+                "Listen carefully because this circuit is too hard for you.",
+                "Welcome! Let me explain step by step how our solar fan circuit stays cool during load-shedding.",
+                "Look at the wires yourself and guess how it works."
               ],
-              "ans": "Our classroom cooling fan runs on solar power.",
-              "category": "error_spot",
-              "explanation": "Use \"runs on solar power\" (or \"works with solar power\") rather than \"is working by solar power\"."
+              "ans": "Welcome! Let me explain step by step how our solar fan circuit stays cool during load-shedding.",
+              "category": "register",
+              "explanation": "A welcoming \"step by step\" roadmap makes technical explanations accessible."
             }
           ],
           "writingPrompt": "Write a clear 55–100 word step-by-step explanation of how a solar fan or battery-powered study lamp works from start to finish.",
@@ -12833,7 +14762,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Keep every general scientific action in present simple (converts, carries, spins).",
             "Write \"runs on solar power\" cleanly instead of \"is working by solar power\".",
             "Guide the reader with sequence cues (First, Next, Once, Step by step)."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u13",
+            "prompt": "Bridge from Unit 8: compare why a solar-powered fan is quieter and more beneficial in the long run before explaining step by step how its circuit works.",
+            "answerHint": "Try \"A solar fan is quieter and cleaner than a fuel generator; first, the rooftop panel converts sunlight into direct electric current.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "runs on solar power",
+              "linkingGuide": "RUNZ on SOH-ler POW-er",
+              "ipa": "/rʌnz ɒn ˈsəʊ.lər ˈpaʊ.ər/",
+              "tip": "Link the voiced \"/z/\" of \"runs\" directly into \"on\" (\"runs-on\"), never \"works by\"."
+            },
+            {
+              "phrase": "step by step",
+              "linkingGuide": "STEP by STEP",
+              "ipa": "/step baɪ step/",
+              "tip": "Give both \"STEP\" beats clean prominence with a quick \"by\" in between."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When explaining a solar fan circuit and catching a tense or preposition slip:",
+            "phrases": [
+              "Sorry — the rooftop panel converts sunlight into electricity every day, using simple present for science facts.",
+              "Let me clarify: this lab fan runs on solar power, not \"works by solar power\".",
+              "Let me trace that step by step once more so the circuit path is crystal clear."
+            ],
+            "urduTip": "سائنسی اصول بیان کرتے وقت ہمیشہ حال مطلق (converts, runs on) استعمال کریں۔"
+          }
         }
       },
       {
@@ -12976,63 +14933,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Cotton cloth holds the sand steady ______ clear water drips into the beaker.",
+              "prompt": "1. Clean cotton cloth holds the charcoal steady ______ clearer water drips into the beaker.",
               "opts": [
+                "unless",
                 "because of",
-                "so that",
-                "in order"
+                "so that"
               ],
               "ans": "so that",
               "category": "connector",
-              "explanation": "Use \"so that\" before a complete clause with a subject and verb (\"clear water drips\")."
+              "explanation": "\"So that\" cleanly introduces the intended result of a design choice."
             },
             {
               "id": "q2",
-              "prompt": "2. Fine sand traps silt, ______ prevents the lower cotton cloth from clogging.",
+              "prompt": "2. We add a layer of fine washed sand ______ filter out tiny clay particles.",
               "opts": [
-                "who",
-                "where",
-                "which"
+                "to",
+                "for filtering",
+                "for"
               ],
-              "ans": "which",
-              "category": "connector",
-              "explanation": "Use \", which + verb\" to introduce the result of the whole preceding step."
+              "ans": "to",
+              "category": "error_spot",
+              "explanation": "Express purpose before a verb with \"to + base verb\" (\"to filter\"), not \"for filtering\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Every ______ in the filter mechanism must be washed before testing muddy water.",
+              "prompt": "3. Crushed charcoal ______ unpleasant odours and reduces cloudiness inside the filter.",
               "opts": [
-                "component",
-                "componenting",
-                "components"
+                "absorb",
+                "absorbs",
+                "absorbing"
               ],
-              "ans": "component",
-              "category": "structure",
-              "explanation": "Always pair \"Every\" with a singular noun: \"Every component\"."
+              "ans": "absorbs",
+              "category": "tense",
+              "explanation": "Uncountable singular subject \"Crushed charcoal\" requires singular verb \"absorbs\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence states the purpose of adding sand accurately?",
+              "prompt": "4. Every ______ inside the filtration mechanism must be rinsed thoroughly before assembly.",
               "opts": [
-                "We add fine sand to filter out tiny particles.",
-                "We add fine sand for filter out tiny particles.",
-                "We add fine sand for filtering out tiny particles."
+                "deadline",
+                "rumour",
+                "component"
               ],
-              "ans": "We add fine sand to filter out tiny particles.",
-              "category": "error_spot",
-              "explanation": "Use \"to + base verb\" (or \"in order to + base verb\") to explain why you perform an action."
+              "ans": "component",
+              "category": "collocation",
+              "explanation": "\"Component\" is the exact technical term for an individual working part of a mechanism."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence has accurate subject-verb agreement with an uncountable material?",
+              "prompt": "5. Fine sand traps silt, ______ prevents the bottom cotton cloth from clogging quickly.",
               "opts": [
-                "The crushed charcoal are absorbing unpleasant odours always.",
-                "The crushed charcoal absorb unpleasant odours.",
-                "The crushed charcoal absorbs unpleasant odours."
+                "which",
+                "who",
+                "where"
               ],
-              "ans": "The crushed charcoal absorbs unpleasant odours.",
-              "category": "error_spot",
-              "explanation": "Uncountable material noun \"charcoal\" is singular and requires \"absorbs\" in present simple."
+              "ans": "which",
+              "category": "structure",
+              "explanation": "Non-defining \", which\" cleanly links a whole process step to its helpful outcome."
             }
           ],
           "writingPrompt": "Write a 60–105 word lab explainer describing how a low-cost charcoal water filter works and why each component is placed in that exact order.",
@@ -13050,7 +15007,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"to + base verb\" or \"in order to + base verb\" (not \"for filtering\") to explain purpose.",
             "Verify singular verbs with uncountable nouns (sand filters, charcoal absorbs, water drips).",
             "Connect cause and outcome smoothly with \"so that\" or \"which prevents\"."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "in order to filter",
+              "linkingGuide": "in OR-der tuh FIL-ter",
+              "ipa": "/ɪn ˈɔː.dər tə ˈfɪl.tər/",
+              "tip": "Link \"in order\" smoothly and keep \"to\" quick before the base verb \"filter\" (never \"for filtering\")."
+            },
+            {
+              "phrase": "so that clearer water",
+              "linkingGuide": "so thut KLEER-er WAW-ter",
+              "ipa": "/səʊ ðæt ˈklɪə.rər ˈwɔː.tər/",
+              "tip": "Use a smooth pause before \"so that\" to spotlight the engineering result."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When explaining each layer of a charcoal water filter and correcting purpose phrasing:",
+            "phrases": [
+              "Sorry — we add fine sand to filter out dust, not \"for filtering out dust\".",
+              "To clarify, crushed charcoal absorbs unpleasant odours — notice the singular \"-s\" on \"absorbs\".",
+              "Does the purpose of each filter layer make sense before I show the clean beaker?"
+            ],
+            "urduTip": "مقصد بیان کرنے کے لیے \"to + verb\" (مثلاً to filter) یا \"in order to\" بولیں۔"
+          }
         }
       },
       {
@@ -13164,19 +15144,19 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "word": "sensor",
               "stressGuide": "SEN-ser",
               "ipa": "/ˈsen.sər/",
-              "tip": "Stress SEN clearly at the start and relax the second syllable."
+              "tip": "Hit the opening syllable \"SEN\" crisply when pointing out electronic probes."
             },
             {
-              "word": "circuit",
-              "stressGuide": "SUR-kit",
-              "ipa": "/ˈsɜː.kɪt/",
-              "tip": "Pronounce it briskly as two syllables: SUR-kit."
+              "word": "battery",
+              "stressGuide": "BAT-uh-ree",
+              "ipa": "/ˈbæt.ər.i/",
+              "tip": "Stress \"BAT\" cleanly and keep the trailing syllables light and crisp."
             },
             {
-              "word": "component",
-              "stressGuide": "kum-POH-nunt",
-              "ipa": "/kəmˈpəʊ.nənt/",
-              "tip": "Lift stress cleanly onto POH in the middle."
+              "word": "voltage",
+              "stressGuide": "VOHL-tij",
+              "ipa": "/ˈvəʊl.tɪdʒ/",
+              "tip": "Start with a clear voiced \"/v/\" (not \"/w/\") and close with soft \"-tij\"."
             }
           ],
           "shadowLines": [
@@ -13193,63 +15173,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. A simple spreadsheet helps our garden club keep track ______ daily moisture readings.",
+              "prompt": "1. A simple log sheet helps our school garden club keep ______ of daily watering needs.",
               "opts": [
-                "of",
-                "for",
-                "at"
+                "walk",
+                "track",
+                "look"
               ],
-              "ans": "of",
-              "category": "structure",
-              "explanation": "The natural collocation is \"keep track of [something]\"."
+              "ans": "track",
+              "category": "collocation",
+              "explanation": "\"Keep track of\" is the fixed English expression meaning monitor steadily over time."
             },
             {
               "id": "q2",
-              "prompt": "2. Notice how the green LED ______ up as soon as the sensor detects dry soil.",
+              "prompt": "2. Notice how the green LED ______ up as soon as the probes detect dry soil.",
               "opts": [
-                "lights",
+                "light",
                 "lighting",
-                "light"
+                "lights"
               ],
               "ans": "lights",
               "category": "tense",
-              "explanation": "Singular subject \"the green LED\" takes present simple \"lights up\"."
+              "explanation": "Singular \"the green LED\" takes present simple \"lights up\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best Q&A opener to guide a judge’s eyes to your device:",
+              "prompt": "3. When the rechargeable battery ______ out, our mini solar cell refills it within two hours.",
               "opts": [
-                "Although this sensor connects directly to the small buzzer.",
-                "Notice how this sensor connects directly to the small buzzer.",
-                "Unless this sensor connects directly to the small buzzer."
+                "runs",
+                "finish",
+                "is finish"
               ],
-              "ans": "Notice how this sensor connects directly to the small buzzer.",
-              "category": "connector",
-              "explanation": "\"Notice how...\" directs a listener’s attention smoothly during a live demo."
+              "ans": "runs",
+              "category": "error_spot",
+              "explanation": "Use the phrasal verb \"runs out\" for an empty battery (never \"battery finish\")."
             },
             {
               "id": "q4",
-              "prompt": "4. Which question asks about an empty battery accurately?",
+              "prompt": "4. Let me ______ you our compact soil moisture sensor and explain how it saves campus water.",
               "opts": [
-                "What happens when the battery finish?",
-                "What happens when the battery is finish?",
-                "What happens when the battery runs out?"
+                "show to",
+                "show",
+                "showing"
               ],
-              "ans": "What happens when the battery runs out?",
-              "category": "error_spot",
-              "explanation": "Use \"runs out\" (with singular \"-s\") to talk about a battery losing its charge."
+              "ans": "show",
+              "category": "structure",
+              "explanation": "Use \"show + person + object\" directly without \"to\" (\"show you our sensor\")."
             },
             {
               "id": "q5",
-              "prompt": "5. Which presentation sentence uses \"show\" with accurate word order?",
+              "prompt": "5. Which exhibition Q&A response sounds most professional when a judge asks about cloudy weather?",
               "opts": [
-                "Let me showing to you this moisture sensor.",
-                "Let me show you this moisture sensor.",
-                "Let me show to you this moisture sensor."
+                "Obviously clouds do not matter, look at the poster.",
+                "I have no idea, ask my partner.",
+                "That is a thoughtful question — our rechargeable cell stores enough voltage for two cloudy days."
               ],
-              "ans": "Let me show you this moisture sensor.",
-              "category": "error_spot",
-              "explanation": "Place the listener directly after \"show\" without \"to\": \"Let me show you...\"."
+              "ans": "That is a thoughtful question — our rechargeable cell stores enough voltage for two cloudy days.",
+              "category": "register",
+              "explanation": "Appreciating the judge’s question and citing stored capacity shows composed scientific register."
             }
           ],
           "writingPrompt": "Write a 60–105 word exhibition booth demonstration script introducing a sensor or battery-powered device to a judge, explaining how it helps people keep track of something, and answering what happens when the battery runs out.",
@@ -13267,7 +15247,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Write \"Let me show you [device]\" cleanly without adding \"to\" before \"you\".",
             "Use \"when the battery runs out\" (not \"when the battery finish\").",
             "Include \"Notice how...\" and at least three Unit 9 vocabulary terms."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "let me show you",
+              "linkingGuide": "let-mee SHOH yoo",
+              "ipa": "/let miː ʃəʊ juː/",
+              "tip": "Say \"show you\" directly — never insert \"to\" (\"show to you\")."
+            },
+            {
+              "phrase": "runs out of charge",
+              "linkingGuide": "RUNZ out uv CHARJ",
+              "ipa": "/rʌnz aʊt əv tʃɑːdʒ/",
+              "tip": "Link \"runs-out-of\" smoothly as a single fluid rhythm group."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During live exhibition Q&A when a judge asks an unexpected technical question:",
+            "phrases": [
+              "Great question — let me show you how the moisture sensor responds when the soil dries.",
+              "Sorry, I meant \"when the battery runs out\", not \"when the battery finish\".",
+              "Let me double-check our voltage reading on the log sheet so I give you an exact figure."
+            ],
+            "urduTip": "نمائش میں جج کے سوال پر اعتماد سے \"Great question — let me show you...\" کہہ کر جواب شروع کریں۔"
+          }
         }
       },
       {
@@ -13378,22 +15381,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "mechanism",
-              "stressGuide": "MEK-uh-niz-um",
-              "ipa": "/ˈmek.ə.nɪ.zəm/",
-              "tip": "Stress MEK cleanly at the opening and keep the ending light."
+              "word": "diagram",
+              "stressGuide": "DY-uh-gram",
+              "ipa": "/ˈdaɪ.ə.ɡræm/",
+              "tip": "Stress the opening \"DY\" clearly when pointing to labelled sketch parts."
             },
             {
-              "word": "efficient",
-              "stressGuide": "i-FISH-unt",
-              "ipa": "/ɪˈfɪʃ.ənt/",
-              "tip": "Lift stress onto FISH and soften the final syllable."
+              "word": "device",
+              "stressGuide": "dih-VYCE",
+              "ipa": "/dɪˈvaɪs/",
+              "tip": "Lift \"VYCE\" cleanly and close with a sharp voiceless \"/s/\" sound."
             },
             {
-              "word": "convert",
-              "stressGuide": "kun-VURT",
-              "ipa": "/kənˈvɜːt/",
-              "tip": "Stress the second syllable VURT crisply when using it as a verb."
+              "word": "process",
+              "stressGuide": "PROH-ses",
+              "ipa": "/ˈprəʊ.ses/",
+              "tip": "Hold \"PROH\" smoothly and finish with a crisp \"-ses\" syllable."
             }
           ],
           "shadowLines": [
@@ -13410,63 +15413,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Every LED bulb in our Karachi clean-tech corner ______ bright light with very little heat.",
+              "prompt": "1. This compact solar study lamp ______ three main components labelled on our diagram.",
               "opts": [
-                "producing",
+                "has",
+                "have",
+                "having"
+              ],
+              "ans": "has",
+              "category": "error_spot",
+              "explanation": "Singular subject \"This compact solar study lamp\" takes singular verb \"has\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Our Karachi clean-tech corner designed a ______ study lamp that runs safely without fuel.",
+              "opts": [
+                "battery-powering",
+                "battery-powered",
+                "power-batteried"
+              ],
+              "ans": "battery-powered",
+              "category": "collocation",
+              "explanation": "\"Battery-powered\" is the standard compound adjective for a device run by cells."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Every efficient LED bulb in our kit ______ bright light without wasting heat.",
+              "opts": [
                 "produce",
+                "producing",
                 "produces"
               ],
               "ans": "produces",
               "category": "tense",
-              "explanation": "Singular subject \"Every LED bulb\" requires present simple \"produces\"."
-            },
-            {
-              "id": "q2",
-              "prompt": "2. Which phrase best introduces the final benefit of a technical mechanism?",
-              "opts": [
-                "As a result, students can study calmly during evening load-shedding.",
-                "Although, students can study calmly during evening load-shedding.",
-                "Whereas, students can study calmly during evening load-shedding."
-              ],
-              "ans": "As a result, students can study calmly during evening load-shedding.",
-              "category": "connector",
-              "explanation": "\"As a result\" smoothly connects how a device works to the benefit it delivers."
-            },
-            {
-              "id": "q3",
-              "prompt": "3. Which compound adjective describes a lamp that runs without wall electricity?",
-              "opts": [
-                "battery-powered",
-                "soft-spoken",
-                "well-rested"
-              ],
-              "ans": "battery-powered",
-              "category": "structure",
-              "explanation": "\"Battery-powered\" specifically describes a device powered by batteries."
+              "explanation": "\"Every + singular noun\" always takes a singular verb (\"produces\")."
             },
             {
               "id": "q4",
-              "prompt": "4. Which overview sentence has accurate singular verb agreement?",
+              "prompt": "4. The cell stores afternoon sunlight; ______, learners finish evening reading calmly.",
               "opts": [
-                "This solar study device having three main parts.",
-                "This solar study device has three main parts.",
-                "This solar study device have three main parts."
+                "as a result",
+                "although",
+                "unless"
               ],
-              "ans": "This solar study device has three main parts.",
-              "category": "error_spot",
-              "explanation": "Singular subject \"This solar study device\" always takes \"has\"."
+              "ans": "as a result",
+              "category": "connector",
+              "explanation": "\"As a result\" highlights the practical benefit produced by the technical process."
             },
             {
               "id": "q5",
-              "prompt": "5. Which process instruction uses crisp, accurate present simple?",
+              "prompt": "5. First, we ______ on the side switch so steady current flows through the circuit.",
               "opts": [
-                "First of all, we are turning on the power switch.",
-                "First, we turning on the power switch.",
-                "First, we turn on the power switch."
+                "are turning",
+                "turn",
+                "turned"
               ],
-              "ans": "First, we turn on the power switch.",
-              "category": "error_spot",
-              "explanation": "Explain standard operating steps concisely in simple present (\"First, we turn on...\")."
+              "ans": "turn",
+              "category": "structure",
+              "explanation": "Standard process explainers use crisp present simple (\"First, we turn on...\")."
             }
           ],
           "writingPrompt": "Write a concise 60–105 word display-card explainer for a school robotics or clean-tech device (such as a solar study lamp or rainwater collector), covering its parts, step-by-step operation, and real-world benefit.",
@@ -13484,17 +15487,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check singular devices with \"has\" (\"This device has...\") and crisp present simple (\"First, we turn on...\").",
             "Organize cleanly into Overview -> Step-by-Step Operation -> Practical Benefit (\"As a result...\").",
             "Use at least three Unit 9 vocabulary words naturally."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "as a result",
+              "linkingGuide": "az-uh rih-ZULT",
+              "ipa": "/æz ə rɪˈzʌlt/",
+              "tip": "Blend \"as a\" smoothly and stress \"ZULT\" before pausing to name the real-world benefit."
+            },
+            {
+              "phrase": "turn on the switch",
+              "linkingGuide": "TURN ON thuh SWICH",
+              "ipa": "/tɜːn ɒn ðə swɪtʃ/",
+              "tip": "Link \"turn-on\" clearly and keep the imperative or present-simple verb crisp."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When reading aloud your clean-tech display card and fixing a singular verb or tense slip:",
+            "phrases": [
+              "Sorry — this clean-tech device has three main components, not \"have three parts\".",
+              "Let me tighten that process line: first we turn on the switch, rather than \"we are turning on\".",
+              "As a result, students can read smoothly during evening load-shedding."
+            ],
+            "urduTip": "تکنیکی عمل کی وضاحت میں واحد آلے کے ساتھ \"has\" اور واضح نتیجے کے لیے \"As a result...\" بولیں۔"
+          }
         }
       },
       {
         "id": "u14-l5",
         "unitId": "u14",
         "orderIndex": 5,
+        "title": "Using Everyday Analogies & Checking Listener Understanding",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Explain invisible electrical or mechanical mechanisms clearly using relatable everyday analogies (\"Think of voltage like water pressure...\") and brief listener check-ins (\"Does that analogy make sense so far?\").",
+          "whyMatters": "Great science communicators never drown listeners in jargon — pairing one everyday analogy with polite check-ins keeps classmates, teachers, and parents engaged.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ مشکل سائنسی عمل کو روزمرہ مثالوں (analogies) سے کیسے آسان بنایا جائے اور سننے والے کی سمجھ کی تصدیق کیسے کی جائے۔",
+          "scenario": {
+            "setting": "Solar & Electronics Workshop, Islamabad",
+            "role": "Workshop Demonstrator explaining how an automatic thermal sensor protects a mini water pump from overheating",
+            "goal": "Use one clear everyday analogy plus \"automatic\", \"prevent\", \"shut off\", \"mechanism\", and \"step by step\", while checking listener understanding politely."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two awkward technical verbs (\"giving current\", \"gets off by itself\"), then reveal natural scientific English:",
+            "slipSentence": "This wire is giving current to the pump, and when it becomes hot, the switch gets off by itself.",
+            "correctedSentence": "This wire supplies electric current to the pump, and when the motor overheats, the sensor shuts off automatically to prevent damage.",
+            "why": "Use \"supplies electric current\" (not \"is giving current\") and \"shuts off automatically\" (not \"gets off by itself\")."
+          },
+          "conceptTitle": "Everyday Analogies + Warm Listener Check-Ins",
+          "conceptLead": "Bridge complex science to everyday life (\"Think of the thermal switch like a safety gate...\") and pause once mid-explanation to invite questions warmly.",
+          "urduConcept": "پیچیدہ تکنیکی عمل کو روزمرہ مثال سے جوڑیں (\"Think of it like...\") اور درمیان میں پوچھیں کہ سننے والے کو بات سمجھ آ گئی ہے۔",
+          "keyRules": [
+            {
+              "title": "Use Precise Action Verbs (\"Supplies\", \"Shuts Off\", \"Prevents\")",
+              "rule": "Choose crisp technical verbs (\"supplies current\", \"shuts off automatically\", \"prevents overheating\") instead of vague translations.",
+              "example": "The thermal safety sensor shuts off automatically to prevent motor damage."
+            },
+            {
+              "title": "Anchor Abstract Ideas With One Relatable Analogy",
+              "rule": "Introduce a quick picture using \"Think of [X] like [everyday object]\" so listeners visualize the mechanism immediately.",
+              "example": "Think of an insulated wire like a garden hose carrying water smoothly to the pump."
+            },
+            {
+              "title": "Pause for a Friendly Listener Check-In",
+              "rule": "Check comprehension politely (\"Does that picture make sense so far?\" / \"Would you like me to trace that step again?\") rather than asking \"Did you get it?\" abruptly.",
+              "example": "Does that safety-gate analogy make sense before I show how the pump restarts?"
+            }
+          ],
+          "badExample": "\"This wire is giving current and the switch gets off by itself. You understood, right? Move on.\"",
+          "goodExample": "\"Think of the copper wire like a clean water pipe that supplies current to the pump; if heat rises, the automatic sensor shuts off to prevent damage. Does that analogy make sense so far?\"",
+          "examples": [
+            {
+              "sentence": "This copper cable supplies steady electric current from the solar battery to the water pump.",
+              "tip": "Use \"supplies electric current\" for natural engineering clarity."
+            },
+            {
+              "sentence": "Think of the automatic sensor like a careful gatekeeper that shuts off power to prevent overheating.",
+              "tip": "One vivid analogy makes safety mechanisms unforgettable."
+            },
+            {
+              "sentence": "Before we move to the next component, does that step-by-step picture make sense?",
+              "tip": "Polite check-ins invite questions without putting listeners on the spot."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "This wire is giving current to the pump",
+              "naturalEnglish": "This wire supplies electric current to the pump",
+              "urduHint": "تار سے بجلی پہنچانے کے لیے \"supplies electric current\" قدرتی سائنسی انگریزی ہے۔",
+              "explanation": "Use simple present \"supplies\" (or \"carries\") for electrical circuits rather than \"is giving\"."
+            },
+            {
+              "commonSlip": "The switch gets off by itself",
+              "naturalEnglish": "The sensor shuts off automatically to prevent overheating",
+              "urduHint": "خودکار بند ہونے کے لیے \"shuts off automatically\" بولیں، \"gets off\" غلط ہے۔",
+              "explanation": "\"Shuts off automatically\" is the standard technical phrase for automatic safety cutoffs."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Bilal",
+              "line": "Welcome to our Islamabad electronics workshop! Let me explain step by step how this automatic safety sensor protects our mini water pump.",
+              "highlight": "automatic safety sensor",
+              "urduGloss": "ہمارے اسلام آباد الیکٹرانکس ورکشاپ میں خوش آمدید! میں مرحلہ وار بتاتا ہوں کہ یہ خودکار حفاظتی سینسر ہمارے منی واٹر پمپ کو کیسے بچاتا ہے۔"
+            },
+            {
+              "speaker": "Farah",
+              "line": "Great — I can see the copper cable and battery, though I am not sure how the sensor knows when to stop the motor.",
+              "highlight": "how the sensor knows",
+              "urduGloss": "بہت خوب — میں تانبے کی تار اور بیٹری دیکھ سکتی ہوں، مگر مجھے واضح نہیں کہ سینسر کو موٹر روکنے کا کیسے پتا چلتا ہے۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "Think of the copper wire like a pipe that supplies electric current to the pump, while the sensor acts like a careful gatekeeper watching the temperature.",
+              "highlight": "supplies electric current",
+              "urduGloss": "تانبے کی تار کو ایک پائپ کی طرح سمجھیں جو پمپ کو بجلی پہنچاتی ہے، جبکہ سینسر ایک محتاط چوکیدار کی طرح درجہ حرارت پر نظر رکھتا ہے۔"
+            },
+            {
+              "speaker": "Farah",
+              "line": "Oh, that gatekeeper analogy makes the mechanism much clearer! So what happens if the motor gets too hot?",
+              "highlight": "that gatekeeper analogy",
+              "urduGloss": "واہ، چوکیدار والی مثال سے یہ میکانزم بہت واضح ہو گیا! تو اگر موٹر زیادہ گرم ہو جائے تو کیا ہوتا ہے؟"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "The moment heat crosses the safe limit, the sensor shuts off automatically to prevent damage. Does that whole step-by-step flow make sense so far?",
+              "highlight": "shuts off automatically to prevent damage",
+              "urduGloss": "جیسے ہی گرمی محفوظ حد سے بڑھتی ہے، سینسر نقصان روکنے کے لیے خودکار طور پر بند ہو جاتا ہے۔ کیا اب تک یہ پورا مرحلہ وار عمل سمجھ آ گیا؟"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "automatic",
+              "stressGuide": "aw-tuh-MAT-ik",
+              "ipa": "/ˌɔː.təˈmæt.ɪk/",
+              "tip": "Place primary stress sharply on \"MAT\" when highlighting self-operating safety features."
+            },
+            {
+              "word": "prevent",
+              "stressGuide": "prih-VENT",
+              "ipa": "/prɪˈvent/",
+              "tip": "Keep \"prih-\" light and lift \"VENT\" with a clear voiced \"/v/\"."
+            },
+            {
+              "word": "analogy",
+              "stressGuide": "uh-NAL-uh-jee",
+              "ipa": "/əˈnæl.ə.dʒi/",
+              "tip": "Stress the second syllable \"NAL\" cleanly when introducing an everyday comparison."
+            }
+          ],
+          "shadowLines": [
+            "This copper wire supplies electric current to the pump while the automatic sensor watches temperature.",
+            "If heat rises too high, the mechanism shuts off automatically to prevent damage."
+          ],
+          "speakPrompt": "Explain for 45–60 seconds how an automatic safety sensor protects a school workshop pump in Islamabad. Use one relatable everyday analogy, include \"supplies electric current\" and \"shuts off automatically to prevent overheating\", and close with a warm listener check-in.",
+          "speakStarter": "\"Let me explain step by step how this automatic mechanism works. Think of the wire like ______ that supplies electric current to ______. If it overheats, the sensor shuts off automatically to prevent ______. Does that analogy make sense so far?\"",
+          "speakingFrame": [
+            "Introduce the device and everyday analogy (\"Think of ... like ...\").",
+            "Explain the safety action (\"supplies electric current\", \"shuts off automatically to prevent...\").",
+            "Close with a warm listener check-in (\"Does that make sense so far?\")."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. The insulated copper wire ______ steady electric current from the battery to the mini pump.",
+              "opts": [
+                "is giving",
+                "telling",
+                "supplies"
+              ],
+              "ans": "supplies",
+              "category": "error_spot",
+              "explanation": "Use simple present \"supplies\" (or \"carries\") for electrical circuits, never \"is giving\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Whenever the motor overheats, the thermal switch ______ off automatically to protect the circuit.",
+              "opts": [
+                "shuts",
+                "gets",
+                "puts"
+              ],
+              "ans": "shuts",
+              "category": "collocation",
+              "explanation": "\"Shuts off automatically\" is the standard English phrase for an automatic power cutoff."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Our safety mechanism stops excess current in order to ______ overheating inside the casing.",
+              "opts": [
+                "preventing",
+                "prevent",
+                "prevented"
+              ],
+              "ans": "prevent",
+              "category": "structure",
+              "explanation": "Follow \"in order to\" with the base verb (\"prevent\")."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Which check-in question politely verifies whether a younger visitor understood your analogy?",
+              "opts": [
+                "Did you understand yet, or should I speak louder?",
+                "You look confused — read the diagram on your own.",
+                "Does that gatekeeper analogy make sense so far, or would you like me to walk through that step again?"
+              ],
+              "ans": "Does that gatekeeper analogy make sense so far, or would you like me to walk through that step again?",
+              "category": "register",
+              "explanation": "Warm, open check-ins welcome questions and put listeners at ease."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. The sensor detects excess heat quickly; ______, it cuts power before any component melts.",
+              "opts": [
+                "as a result",
+                "although",
+                "unless"
+              ],
+              "ans": "as a result",
+              "category": "connector",
+              "explanation": "\"As a result\" cleanly connects heat detection to automatic circuit protection."
+            }
+          ],
+          "writingPrompt": "Write a 70–100 word clear explainer paragraph showing how an automatic safety sensor protects a workshop pump, using one everyday analogy and explaining how it prevents damage.",
+          "writingPlaceholder": "Example: In our Islamabad workshop, we installed an automatic thermal sensor to protect our solar water pump. Think of the copper wire like...",
+          "writingSample": "In our Islamabad electronics workshop, we added an automatic thermal safety sensor to protect our small solar water pump. Think of the insulated copper wire like a narrow garden pipe that supplies steady electric current step by step from the battery to the motor. Meanwhile, the automatic sensor works like a careful gatekeeper monitoring temperature throughout the mechanism. Whenever dry running makes the motor overheat, the switch shuts off automatically in order to prevent permanent damage, keeping the pump reliable and safe for every class.",
+          "rubricKeywords": [
+            "automatic",
+            "supplies",
+            "mechanism",
+            "shuts",
+            "prevent",
+            "step"
+          ],
+          "writingChecklist": [
+            "Include one clear everyday analogy (\"Think of ... like ...\").",
+            "Use accurate technical phrasing (\"supplies electric current\", \"shuts off automatically to prevent\").",
+            "Explain the process step by step in consistent simple present tense."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "shuts off automatically",
+              "linkingGuide": "SHUTS-off aw-tuh-MAT-ik-lee",
+              "ipa": "/ʃʌts ɒf ˌɔː.təˈmæt.ɪk.li/",
+              "tip": "Link \"shuts-off\" smoothly as one tight phrasal unit before stressing \"MAT\"."
+            },
+            {
+              "phrase": "think of it like",
+              "linkingGuide": "THINK-uv-it lyk",
+              "ipa": "/θɪŋk əv ɪt laɪk/",
+              "tip": "Glide smoothly through \"of it\" (\"uv-it\") so your analogy sounds relaxed and conversational."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When a visitor looks puzzled mid-explanation and you want to simplify with an analogy:",
+            "phrases": [
+              "Let me pause and explain that with an everyday analogy so it is easier to picture.",
+              "Sorry — I meant \"the switch shuts off automatically\", not \"gets off by itself\".",
+              "Would you like me to trace how the wire supplies current once more, step by step?"
+            ],
+            "urduTip": "اگر سننے والا الجھن میں نظر آئے تو فوراً کہیں: \"Let me pause and explain that with an everyday analogy...\""
+          }
+        }
+      },
+      {
+        "id": "u14-l6",
+        "unitId": "u14",
+        "orderIndex": 6,
+        "title": "Role-Play: Troubleshooting a Solar Fan Circuit Live",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Perform a 6-turn live diagnostic role-play at a Gujranwala school makerspace bench, systematically testing a quiet solar fan circuit without guessing or blaming your partner.",
+          "whyMatters": "Real-world teamwork in science labs requires calm diagnostic questions (\"Let’s check why...\", \"The battery might be drained...\") and tracking every test step aloud.",
+          "urduIntro": "گوجرانوالہ کے اسکول میکر اسپیس بینچ پر چھ جملوں کے مکالمے میں سولر فین سرکٹ کی خرابی مرحلہ وار تلاش کر کے دُرست کرنے کی مشق کریں۔",
+          "scenario": {
+            "setting": "School Makerspace Bench, Gujranwala",
+            "role": "Lab Partners troubleshooting a battery-powered solar fan circuit that fails to spin five minutes before a class demo",
+            "goal": "Diagnose the fault step by step using \"troubleshoot\", \"circuit\", \"component\", \"battery-powered\", and \"keep track of\" with clean indirect diagnostic questions."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic lab-troubleshooting slips (word order after \"why\" and \"battery is finish\"), then reveal the natural English version:",
+            "slipSentence": "Why the fan is not spinning? Maybe the battery is finish!",
+            "correctedSentence": "Let’s check why the fan isn’t spinning — the battery might be drained, so let’s test the connection first.",
+            "why": "Use statement word order inside \"check why the fan isn’t spinning\" (not \"why the fan is not\") and say \"drained\" or \"flat\" (never \"is finish\")."
+          },
+          "conceptTitle": "Fluency Sprint: Calm Step-by-Step Troubleshooting",
+          "conceptLead": "Diagnose like a real engineer: keep indirect questions in statement word order (\"check why the fan isn’t spinning\"), test one component at a time, and keep track of each check aloud.",
+          "urduConcept": "خرابی تلاش کرتے وقت ایک ایک پرزہ چیک کریں اور بالواسطہ سوال (\"check why the fan isn’t spinning\") اور \"drained\" جیسے درست الفاظ استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Use Statement Word Order Inside Diagnostic Clauses",
+              "rule": "Say \"Let’s check why the fan isn’t spinning\" or \"Why isn’t the fan spinning?\" — never \"Why the fan is not spinning?\"",
+              "example": "Let’s check why the solar fan isn’t spinning before we replace the motor."
+            },
+            {
+              "title": "Describe Empty Cells With \"Drained\" or \"Runs Out\"",
+              "rule": "Say \"The battery might be drained\" or \"The cell ran out of charge\" — never \"The battery is finish\".",
+              "example": "Our voltage meter shows the battery isn’t drained, so let’s inspect the loose switch wire."
+            },
+            {
+              "title": "Test One Component at a Time & Keep Track Aloud",
+              "rule": "Name each check (\"First the battery, next the switch connection\") so both partners stay calm and organized.",
+              "example": "Let’s keep track of each component we test so we troubleshoot the circuit cleanly."
+            }
+          ],
+          "badExample": "\"Why the fan is not spinning? Maybe the battery is finish, you broke the wire!\"",
+          "goodExample": "\"Stay calm — let’s troubleshoot the circuit step by step. First let’s check why the fan isn’t spinning: the battery might be drained, or one switch connection might be loose.\"",
+          "examples": [
+            {
+              "sentence": "Let’s troubleshoot our battery-powered fan circuit calmly by testing one component at a time.",
+              "tip": "Use \"troubleshoot\" as an active verb for systematic problem solving."
+            },
+            {
+              "sentence": "The battery might be drained, so let’s check the voltage reading before opening the motor.",
+              "tip": "Use \"might be drained\" for polite, logical lab hypotheses."
+            },
+            {
+              "sentence": "I will keep track of each connection on our checklist while you tighten the terminal clip.",
+              "tip": "Divide diagnostic steps clearly with your partner."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Why the fan is not spinning?",
+              "naturalEnglish": "Let’s check why the fan isn’t spinning",
+              "urduHint": "براہِ راست سوال میں \"Why isn’t the fan spinning?\" اور بالواسطہ جملے میں \"check why the fan isn’t spinning\" بولیں۔",
+              "explanation": "Direct questions invert auxiliary + subject (\"Why isn’t the fan...?\"); embedded clauses keep statement order (\"check why the fan isn’t...\")."
+            },
+            {
+              "commonSlip": "Maybe the battery is finish",
+              "naturalEnglish": "The battery might be drained — let’s test the connection",
+              "urduHint": "بیٹری ختم ہونے کے لیے \"drained\" یا \"flat\" استعمال کریں، \"is finish\" غلط ہے۔",
+              "explanation": "Use \"drained\" (or \"out of charge\") as the natural technical adjective for a depleted cell."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Saad",
+              "line": "Wait a second — I flipped the switch on our battery-powered solar fan in Gujranwala, and the blades are still!",
+              "highlight": "battery-powered solar fan",
+              "urduGloss": "ایک منٹ رکو — میں نے گوجرانوالہ میکر اسپیس میں ہمارے بیٹری سے چلنے والے سولر فین کا سوئچ آن کیا، لیکن پنکھے کے پَر ابھی تک رُکے ہوئے ہیں!"
+            },
+            {
+              "speaker": "Hira",
+              "line": "No need to panic; let’s troubleshoot the circuit calmly and keep track of each component we test.",
+              "highlight": "troubleshoot the circuit calmly",
+              "urduGloss": "گھبرانے کی ضرورت نہیں؛ آؤ سکون سے سرکٹ کی خرابی تلاش کریں اور ہر پرزے کی جانچ کا ریکارڈ رکھیں۔"
+            },
+            {
+              "speaker": "Saad",
+              "line": "Good idea. Let’s check why the fan isn’t spinning — the battery might be drained after yesterday’s rehearsal.",
+              "highlight": "the battery might be drained",
+              "urduGloss": "اچھا خیال ہے۔ چلو دیکھتے ہیں پنکھا کیوں نہیں گھوم رہا — ممکن ہے کل کی ریہرسل کے بعد بیٹری ختم ہو گئی ہو۔"
+            },
+            {
+              "speaker": "Hira",
+              "line": "I just tested the cell on our meter, and it shows full charge; therefore, the fault must be a loose wire connection.",
+              "highlight": "a loose wire connection",
+              "urduGloss": "میں نے ابھی میٹر پر سیل چیک کیا ہے اور اس میں پورا چارج ہے؛ اس لیے خرابی کسی ڈھیلی تار کے کنکشن میں ہوگی۔"
+            },
+            {
+              "speaker": "Saad",
+              "line": "Aha! Look beside the toggle switch — the red copper clip slipped loose, which broke the circuit path.",
+              "highlight": "broke the circuit path",
+              "urduGloss": "اوہ! ٹوگل سوئچ کے پاس دیکھو — سرخ تانبے کا کلپ ڈھیلا ہو کر نکل گیا ہے، جس سے سرکٹ کا راستہ ٹوٹ گیا۔"
+            },
+            {
+              "speaker": "Hira",
+              "line": "Brilliant catch! I clipped it back tightly, and now the blades spin smoothly — we are ready to demonstrate on time.",
+              "highlight": "now the blades spin smoothly",
+              "urduGloss": "شاندار! میں نے اسے دوبارہ مضبوطی سے لگا دیا ہے، اور اب پنکھے کے پَر ہمواری سے گھوم رہے ہیں — ہم وقت پر مظاہرے کے لیے تیار ہیں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "troubleshoot",
+              "stressGuide": "TRUB-ul-shoot",
+              "ipa": "/ˈtrʌb.əl.ʃuːt/",
+              "tip": "Stress \"TRUB\" firmly and finish with a crisp \"shoot\" (two clear beats + tail)."
+            },
+            {
+              "word": "connection",
+              "stressGuide": "kuh-NEK-shun",
+              "ipa": "/kəˈnek.ʃən/",
+              "tip": "Lift \"NEK\" sharply and keep the opening \"kuh-\" light."
+            },
+            {
+              "word": "drained",
+              "stressGuide": "DRAYND",
+              "ipa": "/dreɪnd/",
+              "tip": "Say \"drained\" in one smooth beat with a clean \"/dr/\" start and crisp final \"/d/\"."
+            }
+          ],
+          "shadowLines": [
+            "Let’s troubleshoot the circuit calmly and keep track of each component we test.",
+            "The battery might be drained, so let’s test the voltage and inspect every switch connection."
+          ],
+          "speakPrompt": "Speak a 60-second troubleshooting walkthrough at your Gujranwala makerspace bench. Stay calm when your battery-powered solar fan fails to spin, test whether the cell is drained, inspect the loose switch connection, and confirm how the restored circuit runs smoothly.",
+          "speakStarter": "\"Stay calm — let’s troubleshoot our battery-powered circuit step by step. First, let’s check why ______ isn’t spinning: the battery might be ______, or a ______ might be loose. Let’s keep track of each check so we fix it fast.\"",
+          "speakingFrame": [
+            "Stay calm and open systematic troubleshooting (\"troubleshoot the circuit step by step\").",
+            "Test the battery hypothesis (\"check why it isn’t spinning\", \"might be drained\").",
+            "Spot and tighten the loose component connection, then confirm the working result."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Before replacing the motor, let’s check ______ our solar fan isn’t spinning.",
+              "opts": [
+                "why the fan is not",
+                "why",
+                "what"
+              ],
+              "ans": "why",
+              "category": "structure",
+              "explanation": "Use \"check why [subject] [verb]\" cleanly (\"check why our solar fan isn’t spinning\")."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. After two hours of testing, the rechargeable cell might be ______ — let’s check the meter.",
+              "opts": [
+                "finish",
+                "finishing",
+                "drained"
+              ],
+              "ans": "drained",
+              "category": "error_spot",
+              "explanation": "Use \"drained\" (never \"is finish\") to describe an empty battery."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Calm engineers always ______ a silent circuit by checking one component at a time.",
+              "opts": [
+                "troubleshoot",
+                "troubleshoots",
+                "troubleshooting"
+              ],
+              "ans": "troubleshoot",
+              "category": "tense",
+              "explanation": "Plural subject \"Calm engineers\" takes base simple present \"troubleshoot\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. The battery meter showed full charge; ______, we inspected the switch wire connection next.",
+              "opts": [
+                "unless",
+                "therefore",
+                "although"
+              ],
+              "ans": "therefore",
+              "category": "connector",
+              "explanation": "\"Therefore\" links ruling out the battery directly to the next logical diagnostic step."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which partner remark keeps teamwork calm when a model stops working five minutes before demo time?",
+              "opts": [
+                "You ruined our whole project by breaking the wire!",
+                "Forget the demo, nothing works anyway.",
+                "No problem — let’s keep track of each component and troubleshoot the connection together."
+              ],
+              "ans": "No problem — let’s keep track of each component and troubleshoot the connection together.",
+              "category": "register",
+              "explanation": "Blame-free troubleshooting keeps lab partners focused and gets circuits fixed faster."
+            }
+          ],
+          "writingPrompt": "Write a 70–100 word lab log describing how you and your partner calmly troubleshot a battery-powered solar fan circuit, checked whether the cell was drained, and fixed a loose connection.",
+          "writingPlaceholder": "Example: Five minutes before our Gujranwala makerspace demo, our battery-powered solar fan stopped spinning. Instead of panicking, we decided to troubleshoot...",
+          "writingSample": "Five minutes before our Gujranwala makerspace demonstration, our battery-powered solar fan stopped spinning unexpectedly. Instead of panicking, my lab partner and I decided to troubleshoot the circuit calmly and keep track of every component step by step. First, we checked why the fan wasn’t spinning and tested whether the cell was drained on our voltage meter. Because the battery showed full charge, we inspected each wire connection carefully and spotted a loose copper clip beside the switch. Clipping it back restored the circuit immediately.",
+          "rubricKeywords": [
+            "troubleshoot",
+            "circuit",
+            "component",
+            "battery-powered",
+            "drained",
+            "connection"
+          ],
+          "writingChecklist": [
+            "Describe troubleshooting one component at a time in logical sequence.",
+            "Use natural diagnostic phrasing (\"checked why ... wasn’t spinning\", \"drained\", \"connection\").",
+            "Explain clearly what fixed the circuit and restored the fan."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "test the connection",
+              "linkingGuide": "TEST thuh kuh-NEK-shun",
+              "ipa": "/test ðə kəˈnek.ʃən/",
+              "tip": "Land clearly on \"TEST\" and \"NEK\" so your partner immediately hears the next step."
+            },
+            {
+              "phrase": "keep track of each",
+              "linkingGuide": "KEEP TRAK uv EECH",
+              "ipa": "/kiːp træk əv iːtʃ/",
+              "tip": "Link \"track-of-each\" fluidly with even stress on \"KEEP\", \"TRACK\", and \"EACH\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When a diagnostic guess turns out wrong and you calmly pivot to the next component:",
+            "phrases": [
+              "Good catch — the battery isn’t drained after all, so let’s check the switch connection next.",
+              "Sorry, I meant \"let’s check why the fan isn’t spinning\", not \"why the fan is not spinning\".",
+              "Before we reconnect that wire, let’s turn off the switch so every component stays safe."
+            ],
+            "urduTip": "اگر پہلا اندازہ غلط نکلے تو سکون سے کہیں: \"Good catch — the battery isn’t drained after all, so let’s check...\""
+          }
+        }
+      },
+      {
+        "id": "u14-l7",
+        "unitId": "u14",
+        "orderIndex": 7,
         "title": "Unit 9 Science & Everyday Tech Explainer Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 17,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver a clear 2-minute Young Innovators demonstration explaining how an everyday clean-tech device works using crisp present simple, purpose clauses, and clean singular verbs.",
@@ -13598,19 +16110,19 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "word": "mechanism",
               "stressGuide": "MEK-uh-niz-um",
               "ipa": "/ˈmek.ə.nɪ.zəm/",
-              "tip": "Stress MEK sharply and pronounce \"ch\" cleanly as /k/."
+              "tip": "Stress the opening \"MEK\" clearly when introducing how your model operates."
             },
             {
-              "word": "component",
-              "stressGuide": "kum-POH-nunt",
-              "ipa": "/kəmˈpəʊ.nənt/",
-              "tip": "Emphasize POH in the second syllable clearly."
+              "word": "automatic",
+              "stressGuide": "aw-tuh-MAT-ik",
+              "ipa": "/ˌɔː.təˈmæt.ɪk/",
+              "tip": "Hit \"MAT\" cleanly to spotlight smart safety features in your demo."
             },
             {
-              "word": "efficient",
-              "stressGuide": "i-FISH-unt",
-              "ipa": "/ɪˈfɪʃ.ənt/",
-              "tip": "Lift your voice onto FISH and relax the final syllable."
+              "word": "troubleshoot",
+              "stressGuide": "TRUB-ul-shoot",
+              "ipa": "/ˈtrʌb.əl.ʃuːt/",
+              "tip": "Stress \"TRUB\" firmly when explaining how you diagnose and fix circuit issues."
             }
           ],
           "shadowLines": [
@@ -13627,63 +16139,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly introduces a live model and explains its power source?",
+              "prompt": "1. The insulated copper wire ______ steady electric current directly from the cell to the motor.",
               "opts": [
-                "Let me show you this efficient fan that work by solar power.",
-                "Let me show you this efficient fan that runs on solar power.",
-                "Let me show to you this efficient fan that is working by solar power."
+                "carries",
+                "carry",
+                "carrying"
               ],
-              "ans": "Let me show you this efficient fan that runs on solar power.",
-              "category": "structure",
-              "explanation": "Use \"show you\" without \"to\" and \"runs on solar power\" in simple present."
+              "ans": "carries",
+              "category": "error_spot",
+              "explanation": "Singular subject \"The insulated copper wire\" requires singular verb \"carries\"."
             },
             {
               "id": "q2",
-              "prompt": "2. We place clean sand inside the filter ______ trap tiny dust particles.",
+              "prompt": "2. We place washed fine sand inside the filter ______ trap tiny clay particles cleanly.",
               "opts": [
-                "for",
-                "because",
-                "to"
+                "for trapping",
+                "in order to",
+                "unless"
               ],
-              "ans": "to",
+              "ans": "in order to",
               "category": "connector",
-              "explanation": "Use \"to + base verb\" (\"to trap\", \"in order to trap\") to explain the purpose of an action."
+              "explanation": "Use \"in order to + base verb\" to state a technical purpose accurately."
             },
             {
               "id": "q3",
-              "prompt": "3. When the rechargeable battery ______ out, our small solar strip recharges it within two hours.",
+              "prompt": "3. This compact solar classroom kit is ______ useful for rural schools during warm summer months.",
               "opts": [
-                "runs",
-                "run",
-                "finish"
+                "very much",
+                "too much",
+                "very"
               ],
-              "ans": "runs",
-              "category": "tense",
-              "explanation": "Singular subject \"battery\" takes \"runs out\" in present simple."
+              "ans": "very",
+              "category": "structure",
+              "explanation": "Use \"very\" directly before positive adjectives (\"very useful\"), never \"very much useful\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence has accurate singular verb agreement with \"wire\"?",
+              "prompt": "4. When a rechargeable cell ______ out of power, sunny Peshawar mornings refill it automatically.",
               "opts": [
-                "The copper wire carries current directly to the motor.",
-                "The copper wire carry current directly to the motor.",
-                "The copper wire carrying current directly to the motor."
+                "runs",
+                "finishes",
+                "puts"
               ],
-              "ans": "The copper wire carries current directly to the motor.",
-              "category": "error_spot",
-              "explanation": "Singular subject \"The copper wire\" turns \"carry\" into \"carries\" in present simple."
+              "ans": "runs",
+              "category": "collocation",
+              "explanation": "\"Runs out of power\" is the natural phrasal verb for a depleted battery."
             },
             {
               "id": "q5",
-              "prompt": "5. Which closing sentence uses a clean intensifier before \"useful\"?",
+              "prompt": "5. Which closing invitation uses the clearest, warmest register at a Young Innovators Demo Afternoon?",
               "opts": [
-                "This low-cost solar lamp is much useful for rural communities.",
-                "This low-cost solar lamp is very much useful for rural communities.",
-                "This low-cost solar lamp is very useful for rural communities."
+                "That is all — do not touch any wires.",
+                "Thank you for watching our solar fan demo — I would be glad to answer any questions or walk through a component closer.",
+                "You probably cannot build this yourself."
               ],
-              "ans": "This low-cost solar lamp is very useful for rural communities.",
-              "category": "error_spot",
-              "explanation": "Use \"very useful\" (never \"very much useful\") directly before an adjective."
+              "ans": "Thank you for watching our solar fan demo — I would be glad to answer any questions or walk through a component closer.",
+              "category": "register",
+              "explanation": "Thanking the audience and warmly welcoming questions ends a technical talk with poise."
             }
           ],
           "writingPrompt": "Write a polished 65–115 word Young Innovators technical explainer walking readers step by step through how one clean-tech device works, why each component matters, and why it is very useful for communities in Pakistan.",
@@ -13701,7 +16213,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check singular verbs (\"This device has\", \"the wire carries\", \"charcoal absorbs\").",
             "Verify \"runs on\", \"to + verb\" for purpose, \"Let me show you\", and \"very useful\" (no \"much\").",
             "Guide readers step by step from input through mechanism to community benefit."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u13",
+            "prompt": "Bridge from Unit 8: explain why a clean solar study kit is quieter and healthier than kerosene lamps before walking through how your mechanism works step by step.",
+            "answerHint": "Try \"Solar LED lamps are much healthier and cleaner than fuel lamps; first, the solar strip converts sunlight into stored energy.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "in order to store",
+              "linkingGuide": "in OR-der tuh STOR",
+              "ipa": "/ɪn ˈɔː.dər tə stɔːr/",
+              "tip": "Keep \"to\" light so \"OR-der\" and \"STORE\" clearly carry the engineering purpose."
+            },
+            {
+              "phrase": "very useful for",
+              "linkingGuide": "VER-ee YOOS-ful fer",
+              "ipa": "/ˈver.i ˈjuːs.fəl fə/",
+              "tip": "Say \"very useful\" cleanly — never insert \"much\" (\"very much useful\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 9 Tech Demo Checkpoint if you catch a singular-verb slip or want to add an analogy:",
+            "phrases": [
+              "Sorry — the insulated copper wire carries electric current, with \"-ies\" for singular \"wire\".",
+              "To picture that easily, think of the solar battery like a water tank that stores energy for cloudy hours.",
+              "Does anyone have a question about how we troubleshoot the circuit if power drops?"
+            ],
+            "urduTip": "ڈیمو کے آخر میں سامعین سے شائستگی سے پوچھیں: \"Does anyone have a question about how we troubleshoot the circuit?\""
+          }
         }
       }
     ]
@@ -13714,7 +16254,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Problem-Solving & Modals",
     "summary": "Offer practical advice, brainstorm fair team solutions, and coordinate realistic plans using natural modals and conditionals.",
     "whyItMatters": "Giving constructive suggestions and organizing shared plans marks the bridge from Developing confidence to Intermediate fluency.",
-    "speakingTargetMin": 38,
+    "speakingTargetMin": 60,
     "objectives": [
       "Give helpful, polite advice using \"should\", \"could\", \"why don’t we...\", and \"it might help to...\".",
       "Discuss likely outcomes clearly with first-conditional sentences (\"If we start early, we will...\").",
@@ -13786,6 +16326,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ˈfiː.zə.bəl/",
         "urdu": "ممکن / قابلِ عمل",
         "ex": "Collecting clean notebooks for a book drive is feasible within two weeks."
+      },
+      {
+        "word": "alternative",
+        "ipa": "/ɒlˈtɜː.nə.tɪv/",
+        "urdu": "متبادل راستہ / انتخاب",
+        "ex": "When the courtyard got flooded, shifting booths indoors proved a realistic alternative."
+      },
+      {
+        "word": "postpone",
+        "ipa": "/pəʊstˈpəʊn/",
+        "urdu": "ملتوی کرنا / آگے بڑھانا",
+        "ex": "If heavy rain continues until nine, we will postpone the outdoor parade until Saturday."
+      },
+      {
+        "word": "deadline",
+        "ipa": "/ˈded.laɪn/",
+        "urdu": "آخری مقررہ وقت",
+        "ex": "Agreeing on a realistic Thursday deadline keeps every volunteer relaxed and organized."
+      },
+      {
+        "word": "sort out",
+        "ipa": "/sɔːt aʊt/",
+        "urdu": "مسئلہ سلجھانا",
+        "ex": "Our student committee met for ten minutes to sort out the table arrangement calmly."
       }
     ],
     "requiresCheckpoint": true,
@@ -13930,63 +16494,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. You could try ______ key vocabulary aloud for ten minutes before dinner.",
+              "prompt": "1. You could try ______ each history summary aloud for ten minutes before dinner.",
               "opts": [
-                "practicing",
-                "practice",
-                "to practice"
+                "recite",
+                "to recited",
+                "reciting"
               ],
-              "ans": "practicing",
+              "ans": "reciting",
               "category": "structure",
-              "explanation": "Use \"could try + -ing\" (\"could try practicing\") when suggesting a helpful method to experiment with."
+              "explanation": "Follow \"try\" when proposing an experiment or strategy with \"-ing\" (\"try reciting\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Students ______ review difficult formulas two days early instead of cramming at midnight.",
+              "prompt": "2. Students ______ review tricky physics formulas two evenings before a quiz rather than at midnight.",
               "opts": [
+                "should",
                 "should to",
-                "could to",
-                "ought to"
+                "shoulding"
               ],
-              "ans": "ought to",
-              "category": "structure",
-              "explanation": "\"Ought\" takes \"to\" (\"ought to review\"), whereas \"should\" and \"could\" never take \"to\"."
+              "ans": "should",
+              "category": "error_spot",
+              "explanation": "Modal verbs like \"should\" go directly before the base verb — never \"should to\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the warmest collaborative starter to propose a study checklist:",
+              "prompt": "3. May I share a piece of practical ______ that helped our Quetta study group stay calm?",
               "opts": [
-                "Why don't we write a realistic three-day checklist together?",
-                "You must obey my three-day checklist immediately.",
-                "Although we write a realistic three-day checklist together?"
+                "advices",
+                "advice",
+                "an advice"
               ],
-              "ans": "Why don't we write a realistic three-day checklist together?",
-              "category": "connector",
-              "explanation": "\"Why don't we...?\" invites teamwork politely without sounding bossy."
+              "ans": "advice",
+              "category": "collocation",
+              "explanation": "\"A piece of practical advice\" treats uncountable \"advice\" accurately."
             },
             {
               "id": "q4",
-              "prompt": "4. Which advice sentence uses \"should\" accurately?",
+              "prompt": "4. ______ we talk through your revision timetable together at the library desk tomorrow?",
               "opts": [
-                "You should practicing aloud for fifteen minutes daily.",
-                "You should practice aloud for fifteen minutes daily.",
-                "You should to practice aloud for fifteen minutes daily."
+                "Unless",
+                "Because",
+                "Why don’t"
               ],
-              "ans": "You should practice aloud for fifteen minutes daily.",
-              "category": "error_spot",
-              "explanation": "Always follow \"should\" directly with the base verb (\"should practice\"), with no \"to\"."
+              "ans": "Why don’t",
+              "category": "connector",
+              "explanation": "\"Why don’t we...?\" is a warm collaborative invitation to plan together."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence treats the uncountable noun \"advice\" accurately?",
+              "prompt": "5. Which phrasing opens peer study advice in the most supportive, respectful register?",
               "opts": [
-                "Let me give you many advices for your speaking quiz.",
-                "Let me give you one advice for your speaking quiz.",
-                "Let me give you a piece of advice for your speaking quiz."
+                "I understand how overwhelming mid-term week feels; could we pick one realistic priority together?",
+                "You always leave revision until the last night — fix your habits.",
+                "Just memorize everything quickly and stop complaining."
               ],
-              "ans": "Let me give you a piece of advice for your speaking quiz.",
-              "category": "error_spot",
-              "explanation": "\"Advice\" is uncountable — use \"a piece of advice\" or \"some advice\", never \"one advice\" or \"advices\"."
+              "ans": "I understand how overwhelming mid-term week feels; could we pick one realistic priority together?",
+              "category": "register",
+              "explanation": "Empathizing first before offering one realistic step makes advice welcome."
             }
           ],
           "writingPrompt": "Write a 55–100 word encouraging note offering practical study advice to a classmate who feels worried before mid-term quizzes, using \"should\", \"could try + -ing\", and \"a piece of advice\".",
@@ -14004,7 +16568,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Verify \"should\" and \"could\" are followed directly by a base verb (zero \"should to\").",
             "Use \"some advice\" or \"a piece of advice\" (never \"one advice\" or \"advices\").",
             "Keep your tone encouraging and give at least two realistic steps."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u14",
+            "prompt": "Bridge from Unit 9: recall how we troubleshoot a circuit calmly step by step before offering practical study advice with modals (\"should\", \"could try\").",
+            "answerHint": "Try \"Just as we troubleshoot a circuit one component at a time, you should pick one priority chapter each evening and try summarizing it aloud.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "a piece of advice",
+              "linkingGuide": "uh PEES uv ud-VYCE",
+              "ipa": "/ə piːs əv ədˈvaɪs/",
+              "tip": "Link \"piece-of-advice\" smoothly — never say \"one advice\" or \"an advice\"."
+            },
+            {
+              "phrase": "you should practice",
+              "linkingGuide": "yoo shud PRAK-tis",
+              "ipa": "/juː ʃʊd ˈpræk.tɪs/",
+              "tip": "Glide straight from \"should\" to the base verb \"practice\" — never insert \"to\" (\"should to practice\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When giving a stressed friend study advice and correcting a modal or uncountable noun slip:",
+            "phrases": [
+              "Sorry — you should practice speaking aloud daily, without \"to\" after \"should\".",
+              "May I offer a piece of practical advice — not \"one advice\" — that worked for me last term?",
+              "Of course, feel free to adapt that study timer to whatever feels realistic for your schedule."
+            ],
+            "urduTip": "\"should\" کے فوراً بعد verb کی پہلی حالت آتی ہے (\"should practice\")، اور مشورے کے لیے \"a piece of advice\" بولیں۔"
+          }
         }
       },
       {
@@ -14147,63 +16739,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. If our volunteers ______ at eight o'clock, we will finish planting before noon.",
+              "prompt": "1. If our Hyderabad volunteers ______ at eight o’clock, planting forty saplings will stay feasible.",
               "opts": [
-                "arrived",
+                "will arrive",
                 "arrive",
-                "will arrive"
+                "arrived"
               ],
               "ans": "arrive",
               "category": "tense",
-              "explanation": "Use present simple (\"arrive\") inside the \"if\" clause of a first conditional."
+              "explanation": "First conditional uses simple present in the \"if\"-clause (\"If ... arrive, ... will stay\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Which word describes a goal that is genuinely achievable with the time and tools you have?",
+              "prompt": "2. ______ every house confirms its watering roster early, the young neem seedlings will struggle.",
               "opts": [
-                "nervous",
-                "sensational",
+                "During",
+                "Because of",
+                "Unless"
+              ],
+              "ans": "Unless",
+              "category": "connector",
+              "explanation": "\"Unless\" cleanly means \"if ... not\" and takes a positive verb (\"confirms\")."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Smart student organizers always prepare a clear ______ plan in case sudden showers arrive.",
+              "opts": [
+                "backup",
+                "rumour",
+                "loud"
+              ],
+              "ans": "backup",
+              "category": "collocation",
+              "explanation": "\"Backup plan\" is the standard planning collocation for a ready contingency option."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. If it ______ tomorrow morning, we will shift the opening briefing into the auditorium.",
+              "opts": [
+                "will rain",
+                "rains",
+                "raining"
+              ],
+              "ans": "rains",
+              "category": "error_spot",
+              "explanation": "Never put \"will\" inside the \"if\"-clause; use simple present \"If it rains\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Setting a ______ goal of forty saplings before noon keeps volunteers motivated and energized.",
+              "opts": [
+                "careless",
+                "empty",
                 "feasible"
               ],
               "ans": "feasible",
               "category": "structure",
-              "explanation": "\"Feasible\" means possible and workable in real-world conditions."
-            },
-            {
-              "id": "q3",
-              "prompt": "3. Choose the best conditional connector meaning \"if we do not\":",
-              "opts": [
-                "If we label the watering schedule, some saplings will dry out.",
-                "Because we label the watering schedule, some saplings will dry out.",
-                "Unless we label the watering schedule, some saplings will dry out."
-              ],
-              "ans": "Unless we label the watering schedule, some saplings will dry out.",
-              "category": "connector",
-              "explanation": "\"Unless\" cleanly expresses \"if we do not label...\"."
-            },
-            {
-              "id": "q4",
-              "prompt": "4. Which first-conditional sentence has the right verb forms in both clauses?",
-              "opts": [
-                "If it rains tomorrow, we will shift the ceremony indoors.",
-                "If it rains tomorrow, we shifting the ceremony indoors.",
-                "If it will rain tomorrow, we will shift the ceremony indoors."
-              ],
-              "ans": "If it rains tomorrow, we will shift the ceremony indoors.",
-              "category": "error_spot",
-              "explanation": "Use present simple (\"rains\") after \"if\" and \"will + base verb\" (\"will shift\") in the main result clause."
-            },
-            {
-              "id": "q5",
-              "prompt": "5. Which \"unless\" sentence avoids a double negative?",
-              "opts": [
-                "Unless you will not confirm early, the nursery will delay delivery.",
-                "Unless you confirm early, the nursery will delay delivery.",
-                "Unless you don't confirm early, the nursery will delay delivery."
-              ],
-              "ans": "Unless you confirm early, the nursery will delay delivery.",
-              "category": "error_spot",
-              "explanation": "Because \"unless\" already means \"if not\", follow it with a positive present-simple verb (\"confirm\")."
+              "explanation": "\"Feasible\" accurately describes a practical target that a team can genuinely achieve."
             }
           ],
           "writingPrompt": "Write a 60–105 word preparation brief for an outdoor tree-plantation drive in Hyderabad, using two accurate \"If...\" backup plans and one clean \"Unless...\" reminder.",
@@ -14221,7 +16813,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check every \"If\" clause to verify zero \"will\" inside it (\"If it rains, we will...\").",
             "Verify your \"Unless\" clause uses a positive verb (\"Unless every house confirms...\").",
             "Include a realistic obstacle and a clear backup plan."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "if it rains, ↗ we’ll shift indoors ↘",
+              "linkingGuide": "IF it RAYNZ ↗ / weel SHIFT in-DORZ ↘",
+              "ipa": "/ɪf ɪt reɪnz wiːl ʃɪft ɪnˈdɔːz/",
+              "tip": "Use a gentle rising lift at the comma after the \"if\"-clause, then fall steadily on the result."
+            },
+            {
+              "phrase": "unless we confirm early",
+              "linkingGuide": "un-LES wee kun-FURM UR-lee",
+              "ipa": "/ʌnˈles wiː kənˈfɜːm ˈɜː.li/",
+              "tip": "Because \"unless\" already means \"if not\", use a crisp positive verb (\"confirm\") right after it."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When planning a tree-plantation event and fixing a conditional tense or double-negative slip:",
+            "phrases": [
+              "Sorry — if it rains tomorrow morning, we will move indoors — simple present in the \"if\"-clause.",
+              "Let me clarify that reminder: unless we confirm early (not \"unless we don’t confirm\"), the saplings will arrive late.",
+              "Does everyone agree that our indoor backup plan keeps the ceremony realistic?"
+            ],
+            "urduTip": "\"If\" والے حصے میں ہمیشہ حال مطلق (If it rains...) اور \"unless\" کے ساتھ مثبت verb لگائیں۔"
+          }
         }
       },
       {
@@ -14333,21 +16948,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "compromise",
-              "stressGuide": "KOM-pruh-mize",
+              "stressGuide": "KOM-pruh-myz",
               "ipa": "/ˈkɒm.prə.maɪz/",
-              "tip": "Stress KOM clearly at the opening and finish sharply with \"mize\"."
+              "tip": "Stress the opening \"KOM\" cleanly and hold the long \"myz\" ending."
             },
             {
-              "word": "coordinate",
-              "stressGuide": "koh-OR-di-nayt",
-              "ipa": "/kəʊˈɔː.dɪ.neɪt/",
-              "tip": "Lift stress onto OR in the second syllable."
+              "word": "schedule",
+              "stressGuide": "SHED-yool",
+              "ipa": "/ˈʃedʒ.uːl/",
+              "tip": "Keep two brisk beats (\"SHED-yool\" or \"SKEJ-ool\") without adding an extra vowel."
             },
             {
-              "word": "priority",
-              "stressGuide": "pry-OR-i-tee",
-              "ipa": "/praɪˈɒr.ə.ti/",
-              "tip": "Stress OR clearly and keep the last two syllables crisp."
+              "word": "solution",
+              "stressGuide": "suh-LOO-shun",
+              "ipa": "/səˈluː.ʃən/",
+              "tip": "Lift the middle syllable \"LOO\" clearly when proposing a fair win-win plan."
             }
           ],
           "shadowLines": [
@@ -14364,63 +16979,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which collaborative question politely tests a new schedule split?",
+              "prompt": "1. Both student club leads talked calmly and managed to ______ a fair compromise.",
               "opts": [
-                "What if we split the auditorium into two forty-five-minute slots?",
-                "What if we will split the auditorium yesterday?",
-                "We must take the whole auditorium and you leave."
+                "reach",
+                "do",
+                "say"
               ],
-              "ans": "What if we split the auditorium into two forty-five-minute slots?",
-              "category": "structure",
-              "explanation": "\"What if we + verb...?\" is a natural, diplomatic way to brainstorm a fair compromise."
+              "ans": "reach",
+              "category": "collocation",
+              "explanation": "\"Reach a compromise\" is the natural English verb-noun collocation (never \"do a compromise\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Last Thursday both student clubs ______ out a fair solution within ten minutes.",
+              "prompt": "2. Last Thursday both Islamabad societies ______ out a workable rehearsal schedule.",
               "opts": [
-                "working",
                 "work",
-                "worked"
+                "worked",
+                "working"
               ],
               "ans": "worked",
               "category": "tense",
-              "explanation": "\"Last Thursday\" marks a finished past event, so use simple past \"worked\"."
+              "explanation": "\"Last Thursday\" signals a finished event requiring simple past \"worked out\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best linking phrase to keep both teams focused on fairness:",
+              "prompt": "3. Could we ______ our corridor setup earlier to half past one so debaters finish mic checks?",
               "opts": [
-                "Unless we don't coordinate our setup together, neither club will run out of time.",
-                "If we will coordinate our setup together, neither club will run out of time.",
-                "If we coordinate our setup together, neither club will run out of time."
+                "prepone",
+                "preponing",
+                "move"
               ],
-              "ans": "If we coordinate our setup together, neither club will run out of time.",
-              "category": "connector",
-              "explanation": "Clean first conditional with present simple in the if-clause and \"will\" in the result."
+              "ans": "move",
+              "category": "error_spot",
+              "explanation": "Standard international English uses \"move ... earlier\" (or \"bring forward\"), not \"prepone\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence uses the right verb before \"compromise\"?",
+              "prompt": "4. Debate needs stage audio first; ______, Robotics will set up neatly in the adjacent corridor.",
               "opts": [
-                "Let us reach a compromise on Thursday's hall booking.",
-                "Let us do a compromise on Thursday's hall booking.",
-                "Let us take a compromise on Thursday's hall booking."
+                "meanwhile",
+                "unless",
+                "because of"
               ],
-              "ans": "Let us reach a compromise on Thursday's hall booking.",
-              "category": "error_spot",
-              "explanation": "Always say \"reach a compromise\" or \"find a compromise\", never \"do a compromise\"."
+              "ans": "meanwhile",
+              "category": "connector",
+              "explanation": "\"Meanwhile\" cleanly coordinates two parallel team actions happening at the same time."
             },
             {
               "id": "q5",
-              "prompt": "5. Which request uses standard English to shift a meeting to an earlier time?",
+              "prompt": "5. Which collaborative question politely tests a new auditorium split with another club president?",
               "opts": [
-                "Can we preponed the club meeting to half past one?",
-                "Can we move the club meeting earlier to half past one?",
-                "Can we prepone the club meeting to half past one?"
+                "Get out of the hall by two because our club booked it.",
+                "What if Robotics sets up in the side corridor at 1:30 while Debate uses the stage until 2:45?",
+                "We refuse to change a single minute of our plan."
               ],
-              "ans": "Can we move the club meeting earlier to half past one?",
-              "category": "error_spot",
-              "explanation": "Use \"move [event] earlier\" or \"bring [event] forward\" instead of \"prepone\"."
+              "ans": "What if Robotics sets up in the side corridor at 1:30 while Debate uses the stage until 2:45?",
+              "category": "register",
+              "explanation": "\"What if...?\" invites joint problem-solving without demanding or escalating tension."
             }
           ],
           "writingPrompt": "Write a 60–105 word recap email or note to your activity coordinator summarizing the fair compromise reached between the Debate and Robotics Clubs in Islamabad.",
@@ -14438,7 +17053,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Write \"reach a compromise\" (never \"do a compromise\") and \"move earlier\" (never \"prepone\").",
             "Show respect for both teams' priorities clearly.",
             "Include concrete timings so the teacher can approve the plan immediately."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "reach a compromise",
+              "linkingGuide": "REECH-uh KOM-pruh-myz",
+              "ipa": "/riːtʃ ə ˈkɒm.prə.maɪz/",
+              "tip": "Say \"reach a compromise\" smoothly — never \"do a compromise\"."
+            },
+            {
+              "phrase": "move it earlier",
+              "linkingGuide": "MOOV-it UR-lee-er",
+              "ipa": "/muːv ɪt ˈɜː.li.ər/",
+              "tip": "Link \"move-it\" cleanly and use standard English \"move earlier\" instead of \"prepone\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a club schedule negotiation if you want to soften a proposal or fix \"do a compromise\" / \"prepone\":",
+            "phrases": [
+              "Sorry — let us reach a compromise (not \"do a compromise\") so both Debate and Robotics rehearse smoothly.",
+              "To phrase that cleanly, could we move our corridor setup earlier to one-thirty?",
+              "I hear that microphone testing is your top priority — how does sharing the hall in two slots sound?"
+            ],
+            "urduTip": "مذاکرات میں ہمیشہ \"reach a compromise\" اور وقت پہلے کرنے کے لیے \"move earlier\" بولیں۔"
+          }
         }
       },
       {
@@ -14549,22 +17187,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "feasible",
-              "stressGuide": "FEE-zuh-bul",
-              "ipa": "/ˈfiː.zə.bəl/",
-              "tip": "Stress FEE clearly and keep the last two syllables light."
+              "word": "budget",
+              "stressGuide": "BUJ-it",
+              "ipa": "/ˈbʌdʒ.ɪt/",
+              "tip": "Hit the first syllable \"BUJ\" briskly and keep \"-it\" soft and clear."
             },
             {
-              "word": "practical",
-              "stressGuide": "PRAK-ti-kul",
-              "ipa": "/ˈpræk.tɪ.kəl/",
-              "tip": "Keep sharp stress on PRAK right at the beginning."
+              "word": "volunteer",
+              "stressGuide": "vol-un-TEER",
+              "ipa": "/ˌvɒl.ənˈtɪər/",
+              "tip": "Start with a voiced \"/v/\" and place primary stress cleanly on \"TEER\"."
             },
             {
-              "word": "realistic",
-              "stressGuide": "ree-uh-LIS-tik",
-              "ipa": "/ˌrɪəˈlɪs.tɪk/",
-              "tip": "Lift stress cleanly onto LIS before the crisp \"tik\" ending."
+              "word": "action",
+              "stressGuide": "AK-shun",
+              "ipa": "/ˈæk.ʃən/",
+              "tip": "Stress \"AK\" crisply when presenting your three-step action plan."
             }
           ],
           "shadowLines": [
@@ -14581,63 +17219,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Setting a ______ goal of 150 books keeps volunteers motivated and organized.",
+              "prompt": "1. Today our Lahore committee will ______ the transport budget and Saturday box sorting.",
               "opts": [
-                "misleading",
-                "realistic",
-                "unexpected"
+                "discuss about",
+                "discussing about",
+                "discuss"
               ],
-              "ans": "realistic",
-              "category": "structure",
-              "explanation": "\"Realistic\" describes a sensible, achievable target."
+              "ans": "discuss",
+              "category": "error_spot",
+              "explanation": "\"Discuss\" takes its object directly (\"discuss the budget\"), never \"discuss about\"."
             },
             {
               "id": "q2",
-              "prompt": "2. If we ______ flyers on Monday morning, students will bring clean books all week.",
+              "prompt": "2. Each classroom prefect ______ to bring two labelled cardboard boxes before Thursday break.",
               "opts": [
-                "will post",
-                "posting",
-                "post"
+                "needs",
+                "must have",
+                "needing"
               ],
-              "ans": "post",
-              "category": "tense",
-              "explanation": "Use present simple (\"post\") in the \"if\" clause of a first conditional."
+              "ans": "needs",
+              "category": "structure",
+              "explanation": "Use \"needs to\" or \"must\" cleanly — never double up \"must have to\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best sequence trio to structure a 3-step action plan cleanly:",
+              "prompt": "3. If our volunteer team ______ flyers on Monday morning, students will donate books all week.",
               "opts": [
-                "Although..., Because..., Unless...",
-                "First..., Second..., Finally...",
-                "However..., Whereas..., Yet..."
+                "will post",
+                "posts",
+                "posted"
               ],
-              "ans": "First..., Second..., Finally...",
-              "category": "connector",
-              "explanation": "Numbered sequence markers guide readers and listeners clearly through every action step."
+              "ans": "posts",
+              "category": "tense",
+              "explanation": "First conditional uses present simple (\"posts\") inside the \"if\"-clause."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence uses \"discuss\" accurately?",
+              "prompt": "4. Setting a ______ goal of 150 clean storybooks keeps every volunteer energized and focused.",
               "opts": [
-                "Today we will discuss our book-drive budget.",
-                "Today we will discussing about our book-drive budget.",
-                "Today we will discuss about our book-drive budget."
+                "noisy",
+                "careless",
+                "realistic"
               ],
-              "ans": "Today we will discuss our book-drive budget.",
-              "category": "error_spot",
-              "explanation": "Never add \"about\" after \"discuss\" — place the topic directly after the verb."
+              "ans": "realistic",
+              "category": "collocation",
+              "explanation": "\"Realistic goal\" is the natural project-planning collocation."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence expresses a task requirement cleanly without doubling modals?",
+              "prompt": "5. First we collect boxes, second we sort reading levels, and ______ we coordinate van delivery.",
               "opts": [
-                "Everyone must have to bring two sturdy boxes.",
-                "Everyone should must bring two sturdy boxes.",
-                "Everyone needs to bring two sturdy boxes."
+                "finally",
+                "unless",
+                "although"
               ],
-              "ans": "Everyone needs to bring two sturdy boxes.",
-              "category": "error_spot",
-              "explanation": "Use one clean verb of necessity (\"needs to bring\" or \"must bring\"), never \"must have to\"."
+              "ans": "finally",
+              "category": "connector",
+              "explanation": "\"Finally\" closes a three-step action sequence cleanly."
             }
           ],
           "writingPrompt": "Write a structured 65–110 word 3-step action plan for a weekend book-collection drive in Lahore, including your realistic priority, what volunteers need to do, and a practical backup plan.",
@@ -14655,17 +17293,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check \"discuss [topic]\" with zero \"about\" and single necessity verbs (\"needs to\", no \"must have to\").",
             "Organize cleanly into First -> Second -> Third -> Backup Plan.",
             "Use at least four Unit 10 vocabulary words naturally."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "discuss our budget",
+              "linkingGuide": "dih-SKUS our BUJ-it",
+              "ipa": "/dɪˈskʌs ˈaʊ.ər ˈbʌdʒ.ɪt/",
+              "tip": "Go straight from \"discuss\" to the topic (\"discuss our budget\") — never add \"about\"."
+            },
+            {
+              "phrase": "each volunteer needs to",
+              "linkingGuide": "EECH vol-un-TEER NEEDZ tuh",
+              "ipa": "/iːtʃ ˌvɒl.ənˈtɪər niːdz tə/",
+              "tip": "Keep singular \"needs to\" crisp (never \"must have to\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When presenting a three-step book-drive action plan and fixing \"discuss about\" or \"must have to\":",
+            "phrases": [
+              "Sorry — today we will discuss the transport budget directly, without \"about\".",
+              "Let me tighten that task step: each prefect needs to bring two clean boxes by Thursday.",
+              "Finally, if rain hits Saturday morning, our backup plan shifts delivery smoothly to Sunday."
+            ],
+            "urduTip": "\"discuss\" کے ساتھ کبھی \"about\" نہ لگائیں، اور ذمہ داری کے لیے \"needs to\" یا \"must\" بولیں۔"
+          }
         }
       },
       {
         "id": "u15-l5",
         "unitId": "u15",
         "orderIndex": 5,
-        "title": "Unit 10 Developing Stage Problem-Solving Checkpoint",
+        "title": "Responding Gracefully to Advice & Proposing Realistic Alternatives",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Learn how to receive a teammate’s suggestion gracefully — appreciating their intent, explaining a real deadline or weather obstacle calmly, and pitching a feasible alternative with clean first-conditional grammar.",
+          "whyMatters": "Saying \"Your suggestion is not possible\" shuts down teamwork; acknowledging the idea and offering a realistic alternative keeps committees creative and united.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی ساتھی کے مشورے کا شائستگی سے جواب کیسے دیں اور وقت یا موسم کی رکاوٹ کی صورت میں عملی متبادل (alternative) کیسے پیش کریں۔",
+          "scenario": {
+            "setting": "Campus Book-Drive Committee, Quetta",
+            "role": "Logistics Coordinator responding to a classmate’s idea of holding a three-day outdoor book stall right before exam week",
+            "goal": "Appreciate the idea, note the tight deadline or rain risk, and propose a feasible alternative using \"alternative\", \"feasible\", \"postpone\", and \"deadline\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic planning slips (conditional \"If it will rain\" and blunt rejection), then reveal the diplomatic natural version:",
+            "slipSentence": "Your suggestion is not possible — if it will rain tomorrow, we will postpone everything!",
+            "correctedSentence": "I love the energy behind that idea, though that timeline feels tight; one realistic alternative could be a one-day courtyard stall, and if it rains tomorrow, we will postpone the outdoor table to the veranda.",
+            "why": "Soften rejections with \"That timeline feels tight — one realistic alternative could be...\" and use present simple in \"If it rains\" (never \"If it will rain\")."
+          },
+          "conceptTitle": "Diplomatic Counter-Proposals & Clean Conditionals",
+          "conceptLead": "Follow the three-beat bridge: (1) appreciate the idea, (2) name the practical constraint (\"deadline\", \"weather\"), and (3) offer a realistic alternative (\"one feasible alternative could be...\").",
+          "urduConcept": "پہلے ساتھی کے خیال کی قدر کریں، پھر عملی رکاوٹ (آخری تاریخ یا موسم) بیان کریں اور ایک قابلِ عمل متبادل پیش کریں۔",
+          "keyRules": [
+            {
+              "title": "Thank & Bridge Before Adjusting a Peer’s Idea",
+              "rule": "Never say \"Your suggestion is not possible\"; bridge warmly with \"That timeline feels tight — one realistic alternative could be...\"",
+              "example": "Thank you for suggesting a three-day stall; since Friday’s deadline is tight, one realistic alternative is a focused one-day drive."
+            },
+            {
+              "title": "Keep \"If\"-Clauses in Simple Present",
+              "rule": "Even for tomorrow’s weather or deadlines, write \"If it rains tomorrow, we will postpone...\" — never \"If it will rain\".",
+              "example": "If rain reaches Quetta tomorrow morning, we will postpone the outdoor banner setup by two hours."
+            },
+            {
+              "title": "Anchor Alternatives to Feasible Deadlines",
+              "rule": "Pair \"alternative\" with \"feasible\", \"postpone\", and \"deadline\" so the group can vote on a concrete schedule.",
+              "example": "Postponing book sorting until Saturday morning keeps our Tuesday delivery deadline completely feasible."
+            }
+          ],
+          "badExample": "\"Your suggestion is not possible. If it will rain tomorrow, we will postpone and miss the deadline.\"",
+          "goodExample": "\"I appreciate how ambitious that stall idea is, though the exam deadline feels tight — one realistic alternative could be a Saturday morning drive, and if it rains, we will postpone the outdoor tables to the covered hall.\"",
+          "examples": [
+            {
+              "sentence": "That three-day timeline feels tight before exams; one realistic alternative could be a focused Friday afternoon stall.",
+              "tip": "Name the constraint objectively (\"timeline feels tight\") instead of criticizing the person."
+            },
+            {
+              "sentence": "If sudden showers arrive tomorrow, we will postpone the courtyard display and use the library foyer.",
+              "tip": "Simple present in the \"if\"-clause + \"will\" in the main result clause."
+            },
+            {
+              "sentence": "Meeting Thursday’s packing deadline stays completely feasible if two extra volunteers join after assembly.",
+              "tip": "Combine \"deadline\", \"feasible\", and a clean first conditional."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "If it will rain tomorrow, we will postpone",
+              "naturalEnglish": "If it rains tomorrow, we will postpone the outdoor stall",
+              "urduHint": "\"If\" والے حصے میں \"will\" نہیں لگتا؛ \"If it rains tomorrow, we will postpone\" درست ہے۔",
+              "explanation": "In first-conditional sentences, put \"will\" only in the result clause, never after \"if\"."
+            },
+            {
+              "commonSlip": "Your suggestion is not possible",
+              "naturalEnglish": "That timeline feels tight — one realistic alternative could be...",
+              "urduHint": "کسی کے مشورے کو سختی سے مسترد کرنے کے بجائے نرمی سے عملی متبادل پیش کریں۔",
+              "explanation": "Focusing on the timeline or constraint preserves goodwill and invites collaboration."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Kiran",
+              "line": "What if our Quetta book-drive committee runs a full three-day outdoor stall in the courtyard from Wednesday through Friday?",
+              "highlight": "full three-day outdoor stall",
+              "urduGloss": "کیا خیال ہے اگر ہماری کوئٹہ بک ڈرائیو کمیٹی بدھ سے جمعہ تک صحن میں تین دن کا آؤٹ ڈور اسٹال لگائے؟"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "I really appreciate your enthusiasm for collecting extra books; however, that timeline feels tight because science practicals start Friday.",
+              "highlight": "that timeline feels tight",
+              "urduGloss": "زیادہ کتابیں جمع کرنے کے لیے تمہارے جذبے کی واقعی قدر کرتا ہوں؛ تاہم یہ شیڈول کافی تنگ لگتا ہے کیونکہ جمعے کو سائنس کے پریکٹیکل شروع ہیں۔"
+            },
+            {
+              "speaker": "Kiran",
+              "line": "Oh, I forgot about Friday’s lab deadline! What realistic alternative do you think would still stay feasible?",
+              "highlight": "realistic alternative",
+              "urduGloss": "اوہ، میں جمعے کی لیب ڈیڈ لائن بھول گئی تھی! تمہارے خیال میں کون سا عملی متبادل قابلِ عمل رہے گا؟"
+            },
+            {
+              "speaker": "Tariq",
+              "line": "One feasible alternative could be placing labelled donation boxes in classrooms all week and holding one lively courtyard stall on Thursday break.",
+              "highlight": "One feasible alternative",
+              "urduGloss": "ایک قابلِ عمل متبادل یہ ہو سکتا ہے کہ پورا ہفتہ کلاس رومز میں لیبل لگے باکس رکھیں اور جمعرات کی بریک میں صحن میں ایک بھرپور اسٹال لگائیں۔"
+            },
+            {
+              "speaker": "Kiran",
+              "line": "Brilliant compromise! And if it rains on Thursday morning, we will postpone the outdoor table and move the stall into the main hall.",
+              "highlight": "if it rains on Thursday morning, we will postpone",
+              "urduGloss": "شاندار سمجھوتہ! اور اگر جمعرات کی صبح بارش ہو جائے تو ہم آؤٹ ڈور میز ملتوی کر کے اسٹال مین ہال میں منتقل کر دیں گے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "alternative",
+              "stressGuide": "awl-TUR-nuh-tiv",
+              "ipa": "/ɒlˈtɜː.nə.tɪv/",
+              "tip": "Hit the second syllable \"TUR\" cleanly and finish with a soft voiced \"/v/\"."
+            },
+            {
+              "word": "postpone",
+              "stressGuide": "pohst-POHN",
+              "ipa": "/pəʊstˈpəʊn/",
+              "tip": "Place primary stress on the second syllable \"POHN\" when announcing a schedule shift."
+            },
+            {
+              "word": "deadline",
+              "stressGuide": "DED-lyn",
+              "ipa": "/ˈded.laɪn/",
+              "tip": "Stress \"DED\" crisply and glide smoothly into \"line\"."
+            }
+          ],
+          "shadowLines": [
+            "That timeline feels tight — one realistic alternative could be running a focused Thursday courtyard stall.",
+            "If it rains tomorrow morning, we will postpone the outdoor table and move inside before the deadline."
+          ],
+          "speakPrompt": "Respond aloud for 45–60 seconds during a Quetta book-drive committee meeting. Thank a classmate for pitching an ambitious three-day outdoor stall, explain the tight exam deadline gracefully, propose one feasible alternative, and add a clean rainy-day conditional.",
+          "speakStarter": "\"I really appreciate your idea for ______; however, that timeline feels tight before our ______ deadline. One realistic alternative could be ______, and if it rains tomorrow, we will postpone ______.\"",
+          "speakingFrame": [
+            "Thank your classmate warmly before naming the tight deadline.",
+            "Pitch one realistic, feasible alternative clearly.",
+            "Add a clean first-conditional backup (\"If it rains..., we will postpone...\")."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. If it ______ tomorrow morning in Quetta, we will postpone the courtyard book stall.",
+              "opts": [
+                "will rain",
+                "rains",
+                "raining"
+              ],
+              "ans": "rains",
+              "category": "error_spot",
+              "explanation": "Use simple present (\"rains\") inside the \"if\"-clause of a first conditional."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Which response rejects a tight three-day stall timeline most gracefully while inviting collaboration?",
+              "opts": [
+                "Your suggestion is not possible — think before speaking.",
+                "Nobody has time for your unrealistic plan.",
+                "I appreciate the energy behind that idea; since Friday’s deadline is tight, one realistic alternative could be a focused Thursday stall."
+              ],
+              "ans": "I appreciate the energy behind that idea; since Friday’s deadline is tight, one realistic alternative could be a focused Thursday stall.",
+              "category": "register",
+              "explanation": "Appreciating intent, naming the objective constraint, and proposing a concrete alternative builds trust."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Keeping the book drive focused on Thursday break makes meeting Friday’s packing ______ completely feasible.",
+              "opts": [
+                "deadline",
+                "rumour",
+                "fatigue"
+              ],
+              "ans": "deadline",
+              "category": "collocation",
+              "explanation": "\"Meet a deadline\" is the standard planning collocation for finishing on time."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. The courtyard plan sounds exciting; ______, exam week makes a shorter one-day schedule far more practical.",
+              "opts": [
+                "because of",
+                "however",
+                "unless"
+              ],
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" cleanly bridges appreciation of an idea to a practical adjustment."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Last term our committee ______ the outdoor poetry reading by one day when dust storms arrived.",
+              "opts": [
+                "postpone",
+                "postponing",
+                "postponed"
+              ],
+              "ans": "postponed",
+              "category": "tense",
+              "explanation": "\"Last term\" requires the simple past verb \"postponed\"."
+            }
+          ],
+          "writingPrompt": "Write a 70–100 word polite committee note appreciating a teammate’s outdoor stall suggestion, explaining a deadline constraint, proposing one realistic alternative, and adding a rainy-day conditional.",
+          "writingPlaceholder": "Example: Thank you for suggesting a three-day outdoor book stall in Quetta. Although I love your energy, that timeline feels tight before Friday’s deadline...",
+          "writingSample": "Thank you for suggesting a three-day outdoor book stall for our Quetta campus book drive. Although I love your enthusiasm, that timeline feels tight because science practicals begin right before Friday’s packing deadline. One realistic alternative could be placing labelled donation boxes inside every homeroom all week while hosting one lively courtyard table during Thursday break. That adjusted schedule stays completely feasible for volunteers and still gathers plenty of clean storybooks. Furthermore, if it rains on Thursday morning, we will postpone the outdoor display and move straight into the hall.",
+          "rubricKeywords": [
+            "alternative",
+            "deadline",
+            "feasible",
+            "postpone",
+            "realistic",
+            "rains"
+          ],
+          "writingChecklist": [
+            "Appreciate your teammate’s suggestion before naming the deadline or weather obstacle.",
+            "Propose one realistic, feasible alternative clearly.",
+            "Include an accurate first-conditional sentence (\"If it rains..., we will postpone...\")."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "if it rains, ↗ we’ll postpone ↘",
+              "linkingGuide": "IF it RAYNZ ↗ / weel pohst-POHN ↘",
+              "ipa": "/ɪf ɪt reɪnz wiːl pəʊstˈpəʊn/",
+              "tip": "Lift your voice gently on \"rains\" before landing firmly on \"post-PONE\"."
+            },
+            {
+              "phrase": "one realistic alternative",
+              "linkingGuide": "WUN ree-uh-LIS-tik awl-TUR-nuh-tiv",
+              "ipa": "/wʌn ˌrɪəˈlɪs.tɪk ɒlˈtɜː.nə.tɪv/",
+              "tip": "Keep steady pacing across \"LIS\" and \"TUR\" so your counter-proposal sounds calm and thoughtful."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When responding to advice in a committee meeting and catching yourself sounding abrupt or slipping into \"if it will\":",
+            "phrases": [
+              "Sorry, I did not mean to dismiss your idea — the timeline just feels tight with Thursday’s deadline.",
+              "Wait — if it rains tomorrow (not \"if it will rain\"), we will postpone the courtyard setup.",
+              "What do you think of that alternative — does it feel feasible for your volunteer team?"
+            ],
+            "urduTip": "کمیٹی میں رائے بدلنے کے لیے نرمی سے کہیں: \"Sorry, I did not mean to dismiss your idea — the timeline just feels tight...\""
+          }
+        }
+      },
+      {
+        "id": "u15-l6",
+        "unitId": "u15",
+        "orderIndex": 6,
+        "title": "Role-Play: Activating a Rainy-Day Backup Plan on Event Morning",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Execute a fast-moving 6-turn contingency role-play on Sialkot’s school veranda when sudden morning rain hits 30 minutes before a student exhibition — calmly sorting out priorities and moving displays into the auditorium.",
+          "whyMatters": "True speaking fluency shines under mild real-life pressure: coordinating teammates briskly with clear questions (\"What should our top priority be right now?\") and exact prepositions (\"move ... into the auditorium\") turns chaos into teamwork.",
+          "urduIntro": "سیالکوٹ اسکول کے برآمدے میں تقریب کی صبح اچانک بارش شروع ہونے پر چھ جملوں کے تیز رفتار مکالمے کے ذریعے بیک اپ پلان فعال کریں اور تمام ٹیموں کو منظم انداز میں آڈیٹوریم میں منتقل کریں۔",
+          "scenario": {
+            "setting": "School Veranda & Auditorium Entrance, Sialkot",
+            "role": "Event Captains activating the rainy-day backup plan 30 minutes before parent visitors arrive",
+            "goal": "Coordinate volunteers briskly using \"backup plan\", \"coordinate\", \"sort out\", \"priority\", and \"work out a solution\" with accurate question order and prepositions."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic event-morning slips (question word order and preposition \"on auditorium\"), then reveal crisp natural English:",
+            "slipSentence": "What we will do first now? Shift all stalls on auditorium quickly!",
+            "correctedSentence": "What should our top priority be right now? Let’s move the display stalls into the auditorium before guests arrive.",
+            "why": "Invert auxiliary + subject in direct questions (\"What should our top priority be...?\") and use \"into the auditorium\" for moving inside an enclosed space."
+          },
+          "conceptTitle": "Fluency Sprint: Calm Contingency Coordination",
+          "conceptLead": "Under time pressure, use crisp action verbs (\"move into\", \"sort out\", \"coordinate\"), clear priority questions (\"What should our top priority be right now?\"), and reassuring teamwork language.",
+          "urduConcept": "ہنگامی تبدیلی کے وقت درست سوال (\"What should our top priority be?\") اور واضح ہدایات (\"move ... into the auditorium\", \"sort out\") استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Invert Auxiliary + Subject in Priority Questions",
+              "rule": "Ask \"What should our top priority be right now?\" or \"What will we move first?\" — never \"What we will do first?\"",
+              "example": "What should our top priority be right now while rain is still light?"
+            },
+            {
+              "title": "Use \"Move ... Into\" for Indoor Spaces",
+              "rule": "Say \"Let’s move the display stalls into the auditorium\" — never \"shift all stalls on auditorium\".",
+              "example": "Two volunteer teams are moving the science posters into the auditorium right now."
+            },
+            {
+              "title": "Divide Tasks With \"Sort Out\" & \"Coordinate\"",
+              "rule": "Assign clear ownership (\"I will sort out the signage while you coordinate the audio desk\") so everyone knows their immediate role.",
+              "example": "Let’s activate our backup plan — if you coordinate the tables, I will sort out the welcome signs."
+            }
+          ],
+          "badExample": "\"What we will do first now? Shift all stalls on auditorium fast, everything is ruined!\"",
+          "goodExample": "\"Stay calm — this is why we built a backup plan! What should our top priority be right now? Let’s move the poster stalls into the auditorium first while I sort out the entrance signs.\"",
+          "examples": [
+            {
+              "sentence": "What should our top priority be right now so every fragile science model stays completely dry?",
+              "tip": "Clean inverted question focuses the whole committee instantly."
+            },
+            {
+              "sentence": "Let’s move the display stalls into the auditorium and coordinate table spacing along the side aisles.",
+              "tip": "Use \"into\" for movement inside a hall or room."
+            },
+            {
+              "sentence": "If you sort out the microphone check with Sir Bilal, I will work out a smooth entrance route for guests.",
+              "tip": "Pair first conditional with crisp ownership so nothing is duplicated."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "What we will do first now?",
+              "naturalEnglish": "What should our top priority be right now?",
+              "urduHint": "براہِ راست سوال میں فعل معاون (should / will) فاعل سے پہلے آتا ہے: \"What should our top priority be right now?\"",
+              "explanation": "Direct English questions require subject-auxiliary inversion (\"What should we do?\" / \"What should our top priority be?\")."
+            },
+            {
+              "commonSlip": "Shift all stalls on auditorium",
+              "naturalEnglish": "Let’s move the display stalls into the auditorium",
+              "urduHint": "کسی کمرے یا ہال کے اندر سامان منتقل کرنے کے لیے \"move ... into the auditorium\" درست ہے، \"on\" غلط ہے۔",
+              "explanation": "Use \"move [objects] into [enclosed space]\" for transferring displays indoors."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Nadia",
+              "line": "Look across the Sialkot courtyard — steady rain just started, and our parent guests arrive in thirty minutes!",
+              "highlight": "steady rain just started",
+              "urduGloss": "سیالکوٹ اسکول کے صحن کی طرف دیکھو — تیز بارش شروع ہو گئی ہے، اور والدین مہمان تیس منٹ میں پہنچنے والے ہیں!"
+            },
+            {
+              "speaker": "Faisal",
+              "line": "Take a calm breath — this is exactly why we prepared our rainy-day backup plan yesterday afternoon.",
+              "highlight": "prepared our rainy-day backup plan",
+              "urduGloss": "سکون کا سانس لو — کل دوپہر ہم نے بارش کا بیک اپ پلان بالکل اسی لمحے کے لیے تیار کیا تھا۔"
+            },
+            {
+              "speaker": "Nadia",
+              "line": "Right! What should our top priority be right now so none of the paper charts or solar models get wet?",
+              "highlight": "What should our top priority be right now",
+              "urduGloss": "درست! اس وقت ہماری اولین ترجیح کیا ہونی چاہیے تاکہ کوئی بھی کاغذی چارٹ یا سولر ماڈل گیلا نہ ہو؟"
+            },
+            {
+              "speaker": "Faisal",
+              "line": "Let’s move the display stalls into the auditorium first; if four volunteers carry the tables along the covered veranda, everything stays dry.",
+              "highlight": "move the display stalls into the auditorium",
+              "urduGloss": "پہلے نمائشی اسٹالز کو آڈیٹوریم کے اندر منتقل کرتے ہیں؛ اگر چار رضاکار ڈھکے ہوئے برآمدے سے میزیں لے جائیں تو سب کچھ خشک رہے گا۔"
+            },
+            {
+              "speaker": "Nadia",
+              "line": "Great — I will coordinate the student teams along the veranda while you sort out the indoor sound desk and welcome signs.",
+              "highlight": "sort out the indoor sound desk",
+              "urduGloss": "زبردست — میں برآمدے میں طلبہ کی ٹیموں کو منظم کرتی ہوں جبکہ تم اندر ساؤنڈ ڈیسک اور خوش آمدید کے سائن بورڈز کا انتظام سنبھالو۔"
+            },
+            {
+              "speaker": "Faisal",
+              "line": "Deal! Because we worked out a solution together without panicking, the auditorium will look bright and ready five minutes early.",
+              "highlight": "worked out a solution together",
+              "urduGloss": "طے رہا! کیونکہ ہم نے گھبرائے بغیر مل کر حل نکال لیا ہے، آڈیٹوریم پانچ منٹ پہلے ہی روشن اور تیار ہوگا۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "veranda",
+              "stressGuide": "vuh-RAN-duh",
+              "ipa": "/vəˈræn.də/",
+              "tip": "Start with a clear voiced \"/v/\" and stress the middle syllable \"RAN\"."
+            },
+            {
+              "word": "auditorium",
+              "stressGuide": "aw-dih-TOR-ee-um",
+              "ipa": "/ˌɔː.dɪˈtɔː.ri.əm/",
+              "tip": "Place primary stress sharply on \"TOR\" so the indoor destination is unmistakably clear."
+            },
+            {
+              "word": "backup",
+              "stressGuide": "BAK-up",
+              "ipa": "/ˈbæk.ʌp/",
+              "tip": "Hit \"BAK\" firmly when signaling your ready contingency plan."
+            }
+          ],
+          "shadowLines": [
+            "What should our top priority be right now as we activate our rainy-day backup plan?",
+            "Let’s move the display stalls into the auditorium along the veranda while I sort out the signs."
+          ],
+          "speakPrompt": "Deliver a brisk 60-second role-play briefing on Sialkot’s school veranda when rain starts 30 minutes before an exhibition. Reassure your committee, ask what the top priority should be, direct volunteers to move displays into the auditorium, and divide who will coordinate tables and sort out signage.",
+          "speakStarter": "\"Stay calm — let’s activate our rainy-day backup plan right now. What should our top priority be? First, let’s move ______ into the auditorium along the veranda. If you coordinate ______, I will sort out ______ so we work out a solution on time.\"",
+          "speakingFrame": [
+            "Calm the team and activate the ready backup plan.",
+            "Ask the crisp priority question and direct moving stalls \"into the auditorium\".",
+            "Split ownership clearly (\"coordinate...\", \"sort out...\", \"work out a solution\")."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Sudden rain just started — what ______ our top priority be right now?",
+              "opts": [
+                "should",
+                "we should",
+                "must to"
+              ],
+              "ans": "should",
+              "category": "error_spot",
+              "explanation": "Direct questions invert the modal before the subject (\"what should our top priority be?\")."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Please help our volunteers move the science display stalls ______ the auditorium along the veranda.",
+              "opts": [
+                "on",
+                "into",
+                "at"
+              ],
+              "ans": "into",
+              "category": "structure",
+              "explanation": "Use \"move ... into\" when transferring items inside an enclosed room or hall."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. While Nadia guides the veranda volunteers, Faisal will ______ out the indoor audio desk.",
+              "opts": [
+                "say",
+                "make",
+                "sort"
+              ],
+              "ans": "sort",
+              "category": "collocation",
+              "explanation": "\"Sort out\" is the natural phrasal verb meaning organize or resolve a practical task."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. ______ we worked out a clear backup plan yesterday, shifting indoors took only fifteen minutes.",
+              "opts": [
+                "Because",
+                "Unless",
+                "However"
+              ],
+              "ans": "Because",
+              "category": "connector",
+              "explanation": "\"Because\" directly links yesterday’s preparation to today’s smooth indoor transition."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which team captain remark keeps volunteers calm and focused when rain interrupts event morning?",
+              "opts": [
+                "Why is everyone standing still? Everything is ruined!",
+                "Forget the exhibition and tell parents to go home.",
+                "Take a calm breath — this is why we built a backup plan; let’s move fragile charts into the auditorium first."
+              ],
+              "ans": "Take a calm breath — this is why we built a backup plan; let’s move fragile charts into the auditorium first.",
+              "category": "register",
+              "explanation": "Steady, reassuring leadership rallies teammates faster than blame or panic."
+            }
+          ],
+          "writingPrompt": "Write a 70–100 word event recap describing how your Sialkot school team activated its rainy-day backup plan, moved stalls into the auditorium along the veranda, and sorted out priorities smoothly.",
+          "writingPlaceholder": "Example: Thirty minutes before our Sialkot school exhibition opened, steady rain forced our committee to activate its rainy-day backup plan...",
+          "writingSample": "Thirty minutes before our Sialkot school exhibition opened, steady morning rain forced our committee to activate its rainy-day backup plan. Instead of panicking, we asked what our top priority should be and protected every fragile paper chart and solar circuit first. Four volunteers quickly moved the display stalls along the covered veranda into the auditorium while I coordinated table spacing down both aisles. Meanwhile, my co-captain sorted out the indoor microphone desk and entrance signs. Because we worked out a calm solution together, every exhibit stood dry and ready early.",
+          "rubricKeywords": [
+            "backup",
+            "priority",
+            "auditorium",
+            "coordinate",
+            "sorted",
+            "solution"
+          ],
+          "writingChecklist": [
+            "Explain how your team calmly activated its rainy-day backup plan.",
+            "Use accurate phrasing (\"top priority\", \"moved ... into the auditorium\", \"sorted out\").",
+            "Show how dividing roles helped everyone work out a smooth solution on time."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "move into the auditorium",
+              "linkingGuide": "MOOV in-tuh thee aw-dih-TOR-ee-um",
+              "ipa": "/muːv ˈɪn.tə ðiː ˌɔː.dɪˈtɔː.ri.əm/",
+              "tip": "Pronounce \"the\" as \"thee\" before vowel-initial \"auditorium\" for smooth rhythm."
+            },
+            {
+              "phrase": "sort out the signs",
+              "linkingGuide": "SORT-out thuh SYNZ",
+              "ipa": "/sɔːt aʊt ðə saɪnz/",
+              "tip": "Link \"sort-out\" cleanly as one confident action beat."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During fast event-morning coordination when clarifying a task or correcting a hurried slip:",
+            "phrases": [
+              "Sorry — let’s move the display stalls into the auditorium, not \"on auditorium\".",
+              "Wait a second — let me check who is sorting out the entrance directional signs so nothing gets missed.",
+              "Hold on, let’s make keeping the electronics dry our top priority before moving chairs."
+            ],
+            "urduTip": "تیز رفتار رابطہ کاری میں کسی کام کی تصدیق کے لیے کہیں: \"Wait a second — let me check who is sorting out...\""
+          }
+        }
+      },
+      {
+        "id": "u15-l7",
+        "unitId": "u15",
+        "orderIndex": 7,
+        "title": "Unit 10 Developing Stage Problem-Solving & Oracy Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 18,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Lead a confident 2-minute problem-solving pitch at the Rawalpindi Student Organizers Forum, combining friendly advice, fair compromise, and clean first-conditional backup plans.",
@@ -14766,22 +17913,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "compromise",
-              "stressGuide": "KOM-pruh-mize",
-              "ipa": "/ˈkɒm.prə.maɪz/",
-              "tip": "Stress KOM clearly at the opening and glide cleanly to \"mize\"."
-            },
-            {
-              "word": "obstacle",
-              "stressGuide": "OB-stuh-kul",
-              "ipa": "/ˈɒb.stə.kəl/",
-              "tip": "Put strong stress on OB right at the start."
+              "word": "alternative",
+              "stressGuide": "awl-TUR-nuh-tiv",
+              "ipa": "/ɒlˈtɜː.nə.tɪv/",
+              "tip": "Stress \"TUR\" clearly as you pitch realistic options in your stage checkpoint."
             },
             {
               "word": "coordinate",
-              "stressGuide": "koh-OR-di-nayt",
+              "stressGuide": "koh-OR-dih-nayt",
               "ipa": "/kəʊˈɔː.dɪ.neɪt/",
-              "tip": "Lift your voice clearly onto OR in the second syllable."
+              "tip": "Hit \"OR\" crisply and finish the verb with a bright \"-nayt\"."
+            },
+            {
+              "word": "feasible",
+              "stressGuide": "FEE-zuh-bul",
+              "ipa": "/ˈfiː.zə.bəl/",
+              "tip": "Hold the clear \"FEE\" vowel when confirming a practical plan."
             }
           ],
           "shadowLines": [
@@ -14798,68 +17945,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence uses \"advice\" and \"should\" cleanly?",
+              "prompt": "1. If we ______ tasks fairly across three small teams, coordinating the forum will be much easier.",
               "opts": [
-                "May I give you one advice? You should to set a backup plan.",
-                "May I share a piece of advice? You should prepare a backup plan.",
-                "May I share advices? You must have to prepare a backup plan."
+                "divide",
+                "will divide",
+                "dividing"
               ],
-              "ans": "May I share a piece of advice? You should prepare a backup plan.",
-              "category": "structure",
-              "explanation": "Use \"a piece of advice\" (uncountable) and \"should + base verb\" (no \"to\")."
+              "ans": "divide",
+              "category": "tense",
+              "explanation": "First conditional uses simple present (\"divide\") in the \"if\"-clause and \"will\" in the result."
             },
             {
               "id": "q2",
-              "prompt": "2. Both student societies ______ a fair compromise after talking through their priorities.",
+              "prompt": "2. Let us sit together calmly and ______ this auditorium scheduling obstacle before Friday.",
               "opts": [
-                "reached",
-                "preponed",
-                "did"
+                "solve out",
+                "solving out",
+                "solve"
               ],
-              "ans": "reached",
-              "category": "tense",
-              "explanation": "Use the accurate collocation \"reached a compromise\" in simple past."
+              "ans": "solve",
+              "category": "error_spot",
+              "explanation": "Use transitive verb \"solve\" directly (\"solve this obstacle\"), never \"solve out\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the clean \"unless\" reminder for an event organizer:",
+              "prompt": "3. Both Rawalpindi student societies ______ a fair compromise after listening to each club’s priority.",
               "opts": [
-                "Unless we will confirm volunteers by Thursday, setup will run late.",
-                "Unless we don't confirm volunteers by Thursday, setup will run late.",
-                "Unless we confirm volunteers by Thursday, setup will run late."
+                "said",
+                "did",
+                "reached"
               ],
-              "ans": "Unless we confirm volunteers by Thursday, setup will run late.",
-              "category": "connector",
-              "explanation": "Follow \"Unless\" with a positive present-simple verb (\"confirm\")."
+              "ans": "reached",
+              "category": "collocation",
+              "explanation": "\"Reached a compromise\" is the standard English collocation (never \"did a compromise\")."
             },
             {
               "id": "q4",
-              "prompt": "4. Which first-conditional sentence puts \"will\" in the right clause?",
+              "prompt": "4. ______ every volunteer lead confirms seating by Thursday, we could face a last-minute obstacle.",
               "opts": [
-                "If we will divide tasks fairly, planning will gets easier.",
-                "If we divide tasks fairly, planning will be much easier.",
-                "If we will divide tasks fairly, planning gets easier."
+                "During",
+                "Because of",
+                "Unless"
               ],
-              "ans": "If we divide tasks fairly, planning will be much easier.",
-              "category": "error_spot",
-              "explanation": "Use present simple in the \"if\" clause (\"If we divide\") and \"will + base verb\" in the result (\"will be\")."
+              "ans": "Unless",
+              "category": "connector",
+              "explanation": "\"Unless\" cleanly introduces the warning condition with a positive verb (\"confirms\")."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence avoids the non-standard phrase \"solve out\"?",
+              "prompt": "5. Which closing statement reflects poised Developing-stage leadership at a student organizers forum?",
               "opts": [
-                "Let us work together to solve this obstacle.",
-                "Let us discuss about how to solve out this obstacle.",
-                "Let us work together to solve out this obstacle."
+                "Our plan is perfect, so nobody ask any more questions.",
+                "If anything goes wrong, blame the other committee.",
+                "Thank you all for collaborating — with clear priorities and a practical backup plan, both clubs can shine on Friday."
               ],
-              "ans": "Let us work together to solve this obstacle.",
-              "category": "error_spot",
-              "explanation": "Say \"solve this obstacle\" (no \"out\") or use \"work out a solution\"."
+              "ans": "Thank you all for collaborating — with clear priorities and a practical backup plan, both clubs can shine on Friday.",
+              "category": "register",
+              "explanation": "Thanking collaborators and highlighting shared readiness concludes a checkpoint speech with maturity."
             }
           ],
           "writingPrompt": "Write a polished 65–115 word Developing Stage capstone plan explaining how your school team will solve an upcoming event clash or weather obstacle, including realistic advice, a fair compromise, and a first-conditional backup plan.",
           "writingPlaceholder": "Example: At our Rawalpindi planning forum, our team met to discuss how to solve Friday's auditorium overlap...",
-          "writingSample": "At our Rawalpindi student forum, two clubs met to discuss how to solve Friday's auditorium schedule clash. First, we talked it through calmly and agreed to reach a compromise rather than delay either showcase. We decided to move stage setup earlier by thirty minutes so both priorities stay realistic and feasible. If we divide tasks cleanly across three small teams, coordinating microphones and seating will be much easier for everyone. Each representative also needs to confirm their volunteer list by Thursday; unless we verify early, we could run out of time. Finally, if rain affects outdoor waiting areas, our practical backup plan will open two adjacent classrooms.",
+          "writingSample": "At our Rawalpindi student forum, two clubs met to discuss how to solve Friday’s auditorium schedule clash. First, we talked it through calmly and agreed to reach a compromise by moving stage setup earlier by thirty minutes so both priorities stay feasible. If we divide tasks cleanly across three teams, coordinating seating and sound will run smoothly. Unless every lead confirms volunteers before Thursday’s deadline, minor delays could create an obstacle. Finally, if rain affects outdoor areas, our practical backup plan opens two covered classrooms immediately.",
           "rubricKeywords": [
             "compromise",
             "solve",
@@ -14872,7 +18019,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Verify zero \"will\" inside \"If\" clauses and a positive verb after \"Unless\".",
             "Check \"solve this problem\" (no \"out\"), \"reach a compromise\" (no \"do\"), and \"discuss\" (no \"about\").",
             "Present a clear priority, realistic task split, and feasible backup plan."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u14",
+            "prompt": "Bridge from Unit 9: recall how we troubleshoot a circuit one component at a time before presenting a calm compromise and rainy-day backup plan for a school event.",
+            "answerHint": "Try \"Just as we troubleshoot a lab circuit step by step, our committee talked through the clash, reached a compromise, and prepared a feasible backup plan.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "solve this scheduling problem",
+              "linkingGuide": "SOLV this SKEJ-oo-ling PROB-lum",
+              "ipa": "/sɒlv ðɪs ˈʃedʒ.uː.lɪŋ ˈprɒb.ləm/",
+              "tip": "Say \"solve this problem\" directly — never add \"out\" (\"solve out\")."
+            },
+            {
+              "phrase": "if we divide tasks, ↗ planning will be easier ↘",
+              "linkingGuide": "IF wee dih-VYD TASKS ↗ / PLAN-ing wil bee EE-zee-er ↘",
+              "ipa": "/ɪf wiː dɪˈvaɪd tɑːsks ˈplæn.ɪŋ wɪl biː ˈiː.zi.ər/",
+              "tip": "Rise gently at the end of the condition clause and fall warmly on the confident result."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Developing Stage Oracy Checkpoint if you want to tighten a conditional or clarify a backup step:",
+            "phrases": [
+              "Sorry — if we divide tasks fairly (not \"if we will divide\"), coordinating the showcase will be much easier.",
+              "Let me phrase that cleanly: we can solve this scheduling obstacle directly, without \"solve out\".",
+              "To sum up our Developing Stage checkpoint, realistic alternatives and clear deadlines keep every school event calm."
+            ],
+            "urduTip": "چیک پوائنٹ کے اختتام پر اعتماد سے کہیں: \"To sum up, realistic alternatives and clear deadlines keep every school event calm.\""
+          }
         }
       }
     ]

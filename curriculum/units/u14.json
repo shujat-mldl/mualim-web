@@ -6,7 +6,7 @@
   "focusSkills": "Speaking, Process Explanations & Precision",
   "summary": "Break down solar panels, water filters, and everyday digital devices into clear step-by-step explanations anyone can follow.",
   "whyItMatters": "Explaining technical processes in plain English is essential for science exhibitions, lab vivas, and modern teamwork.",
-  "speakingTargetMin": 36,
+  "speakingTargetMin": 58,
   "objectives": [
     "Explain a multi-step scientific or everyday tech process using sequence signposts and present simple.",
     "Connect causes and results clearly using \"so that\", \"which allows\", and \"as a result\".",
@@ -78,6 +78,30 @@
       "ipa": "/stɔːr ˈen.ə.dʒi/",
       "urdu": "توانائی محفوظ کرنا",
       "ex": "Rechargeable cells store energy during sunny afternoons for evening classes."
+    },
+    {
+      "word": "troubleshoot",
+      "ipa": "/ˈtrʌb.əl.ʃuːt/",
+      "urdu": "خرابی تلاش کر کے دُرست کرنا",
+      "ex": "When the fan stopped spinning, we checked each wire step by step to troubleshoot the circuit."
+    },
+    {
+      "word": "automatic",
+      "ipa": "/ˌɔː.təˈmæt.ɪk/",
+      "urdu": "خودکار",
+      "ex": "An automatic sensor turns off our water pump as soon as the rooftop tank is full."
+    },
+    {
+      "word": "prevent",
+      "ipa": "/prɪˈvent/",
+      "urdu": "روکنا / بچاؤ کرنا",
+      "ex": "Ventilation slots prevent the battery charger from overheating during summer afternoons."
+    },
+    {
+      "word": "shut off",
+      "ipa": "/ʃʌt ɒf/",
+      "urdu": "خودکار طور پر بند ہونا",
+      "ex": "Modern school stabilizers shut off safely whenever the voltage spikes unexpectedly."
     }
   ],
   "requiresCheckpoint": false,
@@ -221,63 +245,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Rechargeable cells ______ energy during sunny afternoons for evening classes.",
+            "prompt": "1. Rechargeable cells ______ solar energy during sunny afternoons for cloudy hours.",
             "opts": [
-              "stores",
+              "store",
               "storing",
-              "store"
+              "stored"
             ],
             "ans": "store",
             "category": "tense",
-            "explanation": "Plural subject \"Rechargeable cells\" takes base present-simple verb \"store\"."
+            "explanation": "Scientific facts and regular mechanisms use simple present (\"cells store\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Which word describes a device that delivers strong output while wasting very little energy?",
+            "prompt": "2. Our rooftop classroom fan in Islamabad ______ on clean solar power during load-shedding.",
             "opts": [
-              "efficient",
-              "opposite",
-              "memorable"
+              "makes",
+              "runs",
+              "says"
             ],
-            "ans": "efficient",
-            "category": "structure",
-            "explanation": "\"Efficient\" means working well with minimal wasted energy, time, or heat."
+            "ans": "runs",
+            "category": "collocation",
+            "explanation": "\"Runs on\" is the standard English collocation for a device’s power source."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best sequence cue to show what happens right after closing the switch:",
+            "prompt": "3. The solar panel ______ bright sunlight into steady electric current every afternoon.",
             "opts": [
-              "Unless the copper wire completes the circuit, the small fan spins immediately.",
-              "Once the copper wire completes the circuit, the small fan spins immediately.",
-              "Although the copper wire completes the circuit, the small fan spins immediately."
+              "is converting",
+              "convert",
+              "converts"
             ],
-            "ans": "Once the copper wire completes the circuit, the small fan spins immediately.",
-            "category": "connector",
-            "explanation": "\"Once\" cleanly marks the moment one technical step triggers the next."
+            "ans": "converts",
+            "category": "error_spot",
+            "explanation": "Use singular present simple \"converts\" for a general technical process."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence uses the right tense for a scientific fact?",
+            "prompt": "4. First, the panel captures sunlight; ______, copper wires carry current to the battery.",
             "opts": [
-              "A rooftop solar panel converting sunlight every day.",
-              "A rooftop solar panel converts sunlight every day.",
-              "A rooftop solar panel is converting sunlight every day."
+              "next",
+              "although",
+              "unless"
             ],
-            "ans": "A rooftop solar panel converts sunlight every day.",
-            "category": "error_spot",
-            "explanation": "Always use present simple (\"converts\") for scientific facts and how devices normally operate."
+            "ans": "next",
+            "category": "connector",
+            "explanation": "\"Next\" signals the immediate following step inside a clear technical sequence."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence naturally explains a device's power source?",
+            "prompt": "5. Which opener warmly welcomes younger visitors before explaining a physics lab model?",
             "opts": [
-              "Our classroom cooling fan runs on solar power.",
-              "Our classroom cooling fan works from solar power by daily.",
-              "Our classroom cooling fan is working by solar power."
+              "Listen carefully because this circuit is too hard for you.",
+              "Welcome! Let me explain step by step how our solar fan circuit stays cool during load-shedding.",
+              "Look at the wires yourself and guess how it works."
             ],
-            "ans": "Our classroom cooling fan runs on solar power.",
-            "category": "error_spot",
-            "explanation": "Use \"runs on solar power\" (or \"works with solar power\") rather than \"is working by solar power\"."
+            "ans": "Welcome! Let me explain step by step how our solar fan circuit stays cool during load-shedding.",
+            "category": "register",
+            "explanation": "A welcoming \"step by step\" roadmap makes technical explanations accessible."
           }
         ],
         "writingPrompt": "Write a clear 55–100 word step-by-step explanation of how a solar fan or battery-powered study lamp works from start to finish.",
@@ -295,7 +319,35 @@
           "Keep every general scientific action in present simple (converts, carries, spins).",
           "Write \"runs on solar power\" cleanly instead of \"is working by solar power\".",
           "Guide the reader with sequence cues (First, Next, Once, Step by step)."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u13",
+          "prompt": "Bridge from Unit 8: compare why a solar-powered fan is quieter and more beneficial in the long run before explaining step by step how its circuit works.",
+          "answerHint": "Try \"A solar fan is quieter and cleaner than a fuel generator; first, the rooftop panel converts sunlight into direct electric current.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "runs on solar power",
+            "linkingGuide": "RUNZ on SOH-ler POW-er",
+            "ipa": "/rʌnz ɒn ˈsəʊ.lər ˈpaʊ.ər/",
+            "tip": "Link the voiced \"/z/\" of \"runs\" directly into \"on\" (\"runs-on\"), never \"works by\"."
+          },
+          {
+            "phrase": "step by step",
+            "linkingGuide": "STEP by STEP",
+            "ipa": "/step baɪ step/",
+            "tip": "Give both \"STEP\" beats clean prominence with a quick \"by\" in between."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When explaining a solar fan circuit and catching a tense or preposition slip:",
+          "phrases": [
+            "Sorry — the rooftop panel converts sunlight into electricity every day, using simple present for science facts.",
+            "Let me clarify: this lab fan runs on solar power, not \"works by solar power\".",
+            "Let me trace that step by step once more so the circuit path is crystal clear."
+          ],
+          "urduTip": "سائنسی اصول بیان کرتے وقت ہمیشہ حال مطلق (converts, runs on) استعمال کریں۔"
+        }
       }
     },
     {
@@ -437,63 +489,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Cotton cloth holds the sand steady ______ clear water drips into the beaker.",
+            "prompt": "1. Clean cotton cloth holds the charcoal steady ______ clearer water drips into the beaker.",
             "opts": [
+              "unless",
               "because of",
-              "so that",
-              "in order"
+              "so that"
             ],
             "ans": "so that",
             "category": "connector",
-            "explanation": "Use \"so that\" before a complete clause with a subject and verb (\"clear water drips\")."
+            "explanation": "\"So that\" cleanly introduces the intended result of a design choice."
           },
           {
             "id": "q2",
-            "prompt": "2. Fine sand traps silt, ______ prevents the lower cotton cloth from clogging.",
+            "prompt": "2. We add a layer of fine washed sand ______ filter out tiny clay particles.",
             "opts": [
-              "who",
-              "where",
-              "which"
+              "to",
+              "for filtering",
+              "for"
             ],
-            "ans": "which",
-            "category": "connector",
-            "explanation": "Use \", which + verb\" to introduce the result of the whole preceding step."
+            "ans": "to",
+            "category": "error_spot",
+            "explanation": "Express purpose before a verb with \"to + base verb\" (\"to filter\"), not \"for filtering\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Every ______ in the filter mechanism must be washed before testing muddy water.",
+            "prompt": "3. Crushed charcoal ______ unpleasant odours and reduces cloudiness inside the filter.",
             "opts": [
-              "component",
-              "componenting",
-              "components"
+              "absorb",
+              "absorbs",
+              "absorbing"
             ],
-            "ans": "component",
-            "category": "structure",
-            "explanation": "Always pair \"Every\" with a singular noun: \"Every component\"."
+            "ans": "absorbs",
+            "category": "tense",
+            "explanation": "Uncountable singular subject \"Crushed charcoal\" requires singular verb \"absorbs\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence states the purpose of adding sand accurately?",
+            "prompt": "4. Every ______ inside the filtration mechanism must be rinsed thoroughly before assembly.",
             "opts": [
-              "We add fine sand to filter out tiny particles.",
-              "We add fine sand for filter out tiny particles.",
-              "We add fine sand for filtering out tiny particles."
+              "deadline",
+              "rumour",
+              "component"
             ],
-            "ans": "We add fine sand to filter out tiny particles.",
-            "category": "error_spot",
-            "explanation": "Use \"to + base verb\" (or \"in order to + base verb\") to explain why you perform an action."
+            "ans": "component",
+            "category": "collocation",
+            "explanation": "\"Component\" is the exact technical term for an individual working part of a mechanism."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence has accurate subject-verb agreement with an uncountable material?",
+            "prompt": "5. Fine sand traps silt, ______ prevents the bottom cotton cloth from clogging quickly.",
             "opts": [
-              "The crushed charcoal are absorbing unpleasant odours always.",
-              "The crushed charcoal absorb unpleasant odours.",
-              "The crushed charcoal absorbs unpleasant odours."
+              "which",
+              "who",
+              "where"
             ],
-            "ans": "The crushed charcoal absorbs unpleasant odours.",
-            "category": "error_spot",
-            "explanation": "Uncountable material noun \"charcoal\" is singular and requires \"absorbs\" in present simple."
+            "ans": "which",
+            "category": "structure",
+            "explanation": "Non-defining \", which\" cleanly links a whole process step to its helpful outcome."
           }
         ],
         "writingPrompt": "Write a 60–105 word lab explainer describing how a low-cost charcoal water filter works and why each component is placed in that exact order.",
@@ -511,7 +563,30 @@
           "Use \"to + base verb\" or \"in order to + base verb\" (not \"for filtering\") to explain purpose.",
           "Verify singular verbs with uncountable nouns (sand filters, charcoal absorbs, water drips).",
           "Connect cause and outcome smoothly with \"so that\" or \"which prevents\"."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "in order to filter",
+            "linkingGuide": "in OR-der tuh FIL-ter",
+            "ipa": "/ɪn ˈɔː.dər tə ˈfɪl.tər/",
+            "tip": "Link \"in order\" smoothly and keep \"to\" quick before the base verb \"filter\" (never \"for filtering\")."
+          },
+          {
+            "phrase": "so that clearer water",
+            "linkingGuide": "so thut KLEER-er WAW-ter",
+            "ipa": "/səʊ ðæt ˈklɪə.rər ˈwɔː.tər/",
+            "tip": "Use a smooth pause before \"so that\" to spotlight the engineering result."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When explaining each layer of a charcoal water filter and correcting purpose phrasing:",
+          "phrases": [
+            "Sorry — we add fine sand to filter out dust, not \"for filtering out dust\".",
+            "To clarify, crushed charcoal absorbs unpleasant odours — notice the singular \"-s\" on \"absorbs\".",
+            "Does the purpose of each filter layer make sense before I show the clean beaker?"
+          ],
+          "urduTip": "مقصد بیان کرنے کے لیے \"to + verb\" (مثلاً to filter) یا \"in order to\" بولیں۔"
+        }
       }
     },
     {
@@ -624,19 +699,19 @@
             "word": "sensor",
             "stressGuide": "SEN-ser",
             "ipa": "/ˈsen.sər/",
-            "tip": "Stress SEN clearly at the start and relax the second syllable."
+            "tip": "Hit the opening syllable \"SEN\" crisply when pointing out electronic probes."
           },
           {
-            "word": "circuit",
-            "stressGuide": "SUR-kit",
-            "ipa": "/ˈsɜː.kɪt/",
-            "tip": "Pronounce it briskly as two syllables: SUR-kit."
+            "word": "battery",
+            "stressGuide": "BAT-uh-ree",
+            "ipa": "/ˈbæt.ər.i/",
+            "tip": "Stress \"BAT\" cleanly and keep the trailing syllables light and crisp."
           },
           {
-            "word": "component",
-            "stressGuide": "kum-POH-nunt",
-            "ipa": "/kəmˈpəʊ.nənt/",
-            "tip": "Lift stress cleanly onto POH in the middle."
+            "word": "voltage",
+            "stressGuide": "VOHL-tij",
+            "ipa": "/ˈvəʊl.tɪdʒ/",
+            "tip": "Start with a clear voiced \"/v/\" (not \"/w/\") and close with soft \"-tij\"."
           }
         ],
         "shadowLines": [
@@ -653,63 +728,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. A simple spreadsheet helps our garden club keep track ______ daily moisture readings.",
+            "prompt": "1. A simple log sheet helps our school garden club keep ______ of daily watering needs.",
             "opts": [
-              "of",
-              "for",
-              "at"
+              "walk",
+              "track",
+              "look"
             ],
-            "ans": "of",
-            "category": "structure",
-            "explanation": "The natural collocation is \"keep track of [something]\"."
+            "ans": "track",
+            "category": "collocation",
+            "explanation": "\"Keep track of\" is the fixed English expression meaning monitor steadily over time."
           },
           {
             "id": "q2",
-            "prompt": "2. Notice how the green LED ______ up as soon as the sensor detects dry soil.",
+            "prompt": "2. Notice how the green LED ______ up as soon as the probes detect dry soil.",
             "opts": [
-              "lights",
+              "light",
               "lighting",
-              "light"
+              "lights"
             ],
             "ans": "lights",
             "category": "tense",
-            "explanation": "Singular subject \"the green LED\" takes present simple \"lights up\"."
+            "explanation": "Singular \"the green LED\" takes present simple \"lights up\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best Q&A opener to guide a judge’s eyes to your device:",
+            "prompt": "3. When the rechargeable battery ______ out, our mini solar cell refills it within two hours.",
             "opts": [
-              "Although this sensor connects directly to the small buzzer.",
-              "Notice how this sensor connects directly to the small buzzer.",
-              "Unless this sensor connects directly to the small buzzer."
+              "runs",
+              "finish",
+              "is finish"
             ],
-            "ans": "Notice how this sensor connects directly to the small buzzer.",
-            "category": "connector",
-            "explanation": "\"Notice how...\" directs a listener’s attention smoothly during a live demo."
+            "ans": "runs",
+            "category": "error_spot",
+            "explanation": "Use the phrasal verb \"runs out\" for an empty battery (never \"battery finish\")."
           },
           {
             "id": "q4",
-            "prompt": "4. Which question asks about an empty battery accurately?",
+            "prompt": "4. Let me ______ you our compact soil moisture sensor and explain how it saves campus water.",
             "opts": [
-              "What happens when the battery finish?",
-              "What happens when the battery is finish?",
-              "What happens when the battery runs out?"
+              "show to",
+              "show",
+              "showing"
             ],
-            "ans": "What happens when the battery runs out?",
-            "category": "error_spot",
-            "explanation": "Use \"runs out\" (with singular \"-s\") to talk about a battery losing its charge."
+            "ans": "show",
+            "category": "structure",
+            "explanation": "Use \"show + person + object\" directly without \"to\" (\"show you our sensor\")."
           },
           {
             "id": "q5",
-            "prompt": "5. Which presentation sentence uses \"show\" with accurate word order?",
+            "prompt": "5. Which exhibition Q&A response sounds most professional when a judge asks about cloudy weather?",
             "opts": [
-              "Let me showing to you this moisture sensor.",
-              "Let me show you this moisture sensor.",
-              "Let me show to you this moisture sensor."
+              "Obviously clouds do not matter, look at the poster.",
+              "I have no idea, ask my partner.",
+              "That is a thoughtful question — our rechargeable cell stores enough voltage for two cloudy days."
             ],
-            "ans": "Let me show you this moisture sensor.",
-            "category": "error_spot",
-            "explanation": "Place the listener directly after \"show\" without \"to\": \"Let me show you...\"."
+            "ans": "That is a thoughtful question — our rechargeable cell stores enough voltage for two cloudy days.",
+            "category": "register",
+            "explanation": "Appreciating the judge’s question and citing stored capacity shows composed scientific register."
           }
         ],
         "writingPrompt": "Write a 60–105 word exhibition booth demonstration script introducing a sensor or battery-powered device to a judge, explaining how it helps people keep track of something, and answering what happens when the battery runs out.",
@@ -727,7 +802,30 @@
           "Write \"Let me show you [device]\" cleanly without adding \"to\" before \"you\".",
           "Use \"when the battery runs out\" (not \"when the battery finish\").",
           "Include \"Notice how...\" and at least three Unit 9 vocabulary terms."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "let me show you",
+            "linkingGuide": "let-mee SHOH yoo",
+            "ipa": "/let miː ʃəʊ juː/",
+            "tip": "Say \"show you\" directly — never insert \"to\" (\"show to you\")."
+          },
+          {
+            "phrase": "runs out of charge",
+            "linkingGuide": "RUNZ out uv CHARJ",
+            "ipa": "/rʌnz aʊt əv tʃɑːdʒ/",
+            "tip": "Link \"runs-out-of\" smoothly as a single fluid rhythm group."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During live exhibition Q&A when a judge asks an unexpected technical question:",
+          "phrases": [
+            "Great question — let me show you how the moisture sensor responds when the soil dries.",
+            "Sorry, I meant \"when the battery runs out\", not \"when the battery finish\".",
+            "Let me double-check our voltage reading on the log sheet so I give you an exact figure."
+          ],
+          "urduTip": "نمائش میں جج کے سوال پر اعتماد سے \"Great question — let me show you...\" کہہ کر جواب شروع کریں۔"
+        }
       }
     },
     {
@@ -837,22 +935,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "mechanism",
-            "stressGuide": "MEK-uh-niz-um",
-            "ipa": "/ˈmek.ə.nɪ.zəm/",
-            "tip": "Stress MEK cleanly at the opening and keep the ending light."
+            "word": "diagram",
+            "stressGuide": "DY-uh-gram",
+            "ipa": "/ˈdaɪ.ə.ɡræm/",
+            "tip": "Stress the opening \"DY\" clearly when pointing to labelled sketch parts."
           },
           {
-            "word": "efficient",
-            "stressGuide": "i-FISH-unt",
-            "ipa": "/ɪˈfɪʃ.ənt/",
-            "tip": "Lift stress onto FISH and soften the final syllable."
+            "word": "device",
+            "stressGuide": "dih-VYCE",
+            "ipa": "/dɪˈvaɪs/",
+            "tip": "Lift \"VYCE\" cleanly and close with a sharp voiceless \"/s/\" sound."
           },
           {
-            "word": "convert",
-            "stressGuide": "kun-VURT",
-            "ipa": "/kənˈvɜːt/",
-            "tip": "Stress the second syllable VURT crisply when using it as a verb."
+            "word": "process",
+            "stressGuide": "PROH-ses",
+            "ipa": "/ˈprəʊ.ses/",
+            "tip": "Hold \"PROH\" smoothly and finish with a crisp \"-ses\" syllable."
           }
         ],
         "shadowLines": [
@@ -869,63 +967,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Every LED bulb in our Karachi clean-tech corner ______ bright light with very little heat.",
+            "prompt": "1. This compact solar study lamp ______ three main components labelled on our diagram.",
             "opts": [
-              "producing",
+              "has",
+              "have",
+              "having"
+            ],
+            "ans": "has",
+            "category": "error_spot",
+            "explanation": "Singular subject \"This compact solar study lamp\" takes singular verb \"has\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Our Karachi clean-tech corner designed a ______ study lamp that runs safely without fuel.",
+            "opts": [
+              "battery-powering",
+              "battery-powered",
+              "power-batteried"
+            ],
+            "ans": "battery-powered",
+            "category": "collocation",
+            "explanation": "\"Battery-powered\" is the standard compound adjective for a device run by cells."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Every efficient LED bulb in our kit ______ bright light without wasting heat.",
+            "opts": [
               "produce",
+              "producing",
               "produces"
             ],
             "ans": "produces",
             "category": "tense",
-            "explanation": "Singular subject \"Every LED bulb\" requires present simple \"produces\"."
-          },
-          {
-            "id": "q2",
-            "prompt": "2. Which phrase best introduces the final benefit of a technical mechanism?",
-            "opts": [
-              "As a result, students can study calmly during evening load-shedding.",
-              "Although, students can study calmly during evening load-shedding.",
-              "Whereas, students can study calmly during evening load-shedding."
-            ],
-            "ans": "As a result, students can study calmly during evening load-shedding.",
-            "category": "connector",
-            "explanation": "\"As a result\" smoothly connects how a device works to the benefit it delivers."
-          },
-          {
-            "id": "q3",
-            "prompt": "3. Which compound adjective describes a lamp that runs without wall electricity?",
-            "opts": [
-              "battery-powered",
-              "soft-spoken",
-              "well-rested"
-            ],
-            "ans": "battery-powered",
-            "category": "structure",
-            "explanation": "\"Battery-powered\" specifically describes a device powered by batteries."
+            "explanation": "\"Every + singular noun\" always takes a singular verb (\"produces\")."
           },
           {
             "id": "q4",
-            "prompt": "4. Which overview sentence has accurate singular verb agreement?",
+            "prompt": "4. The cell stores afternoon sunlight; ______, learners finish evening reading calmly.",
             "opts": [
-              "This solar study device having three main parts.",
-              "This solar study device has three main parts.",
-              "This solar study device have three main parts."
+              "as a result",
+              "although",
+              "unless"
             ],
-            "ans": "This solar study device has three main parts.",
-            "category": "error_spot",
-            "explanation": "Singular subject \"This solar study device\" always takes \"has\"."
+            "ans": "as a result",
+            "category": "connector",
+            "explanation": "\"As a result\" highlights the practical benefit produced by the technical process."
           },
           {
             "id": "q5",
-            "prompt": "5. Which process instruction uses crisp, accurate present simple?",
+            "prompt": "5. First, we ______ on the side switch so steady current flows through the circuit.",
             "opts": [
-              "First of all, we are turning on the power switch.",
-              "First, we turning on the power switch.",
-              "First, we turn on the power switch."
+              "are turning",
+              "turn",
+              "turned"
             ],
-            "ans": "First, we turn on the power switch.",
-            "category": "error_spot",
-            "explanation": "Explain standard operating steps concisely in simple present (\"First, we turn on...\")."
+            "ans": "turn",
+            "category": "structure",
+            "explanation": "Standard process explainers use crisp present simple (\"First, we turn on...\")."
           }
         ],
         "writingPrompt": "Write a concise 60–105 word display-card explainer for a school robotics or clean-tech device (such as a solar study lamp or rainwater collector), covering its parts, step-by-step operation, and real-world benefit.",
@@ -943,17 +1041,524 @@
           "Check singular devices with \"has\" (\"This device has...\") and crisp present simple (\"First, we turn on...\").",
           "Organize cleanly into Overview -> Step-by-Step Operation -> Practical Benefit (\"As a result...\").",
           "Use at least three Unit 9 vocabulary words naturally."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "as a result",
+            "linkingGuide": "az-uh rih-ZULT",
+            "ipa": "/æz ə rɪˈzʌlt/",
+            "tip": "Blend \"as a\" smoothly and stress \"ZULT\" before pausing to name the real-world benefit."
+          },
+          {
+            "phrase": "turn on the switch",
+            "linkingGuide": "TURN ON thuh SWICH",
+            "ipa": "/tɜːn ɒn ðə swɪtʃ/",
+            "tip": "Link \"turn-on\" clearly and keep the imperative or present-simple verb crisp."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When reading aloud your clean-tech display card and fixing a singular verb or tense slip:",
+          "phrases": [
+            "Sorry — this clean-tech device has three main components, not \"have three parts\".",
+            "Let me tighten that process line: first we turn on the switch, rather than \"we are turning on\".",
+            "As a result, students can read smoothly during evening load-shedding."
+          ],
+          "urduTip": "تکنیکی عمل کی وضاحت میں واحد آلے کے ساتھ \"has\" اور واضح نتیجے کے لیے \"As a result...\" بولیں۔"
+        }
       }
     },
     {
       "id": "u14-l5",
       "unitId": "u14",
       "orderIndex": 5,
+      "title": "Using Everyday Analogies & Checking Listener Understanding",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Explain invisible electrical or mechanical mechanisms clearly using relatable everyday analogies (\"Think of voltage like water pressure...\") and brief listener check-ins (\"Does that analogy make sense so far?\").",
+        "whyMatters": "Great science communicators never drown listeners in jargon — pairing one everyday analogy with polite check-ins keeps classmates, teachers, and parents engaged.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ مشکل سائنسی عمل کو روزمرہ مثالوں (analogies) سے کیسے آسان بنایا جائے اور سننے والے کی سمجھ کی تصدیق کیسے کی جائے۔",
+        "scenario": {
+          "setting": "Solar & Electronics Workshop, Islamabad",
+          "role": "Workshop Demonstrator explaining how an automatic thermal sensor protects a mini water pump from overheating",
+          "goal": "Use one clear everyday analogy plus \"automatic\", \"prevent\", \"shut off\", \"mechanism\", and \"step by step\", while checking listener understanding politely."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two awkward technical verbs (\"giving current\", \"gets off by itself\"), then reveal natural scientific English:",
+          "slipSentence": "This wire is giving current to the pump, and when it becomes hot, the switch gets off by itself.",
+          "correctedSentence": "This wire supplies electric current to the pump, and when the motor overheats, the sensor shuts off automatically to prevent damage.",
+          "why": "Use \"supplies electric current\" (not \"is giving current\") and \"shuts off automatically\" (not \"gets off by itself\")."
+        },
+        "conceptTitle": "Everyday Analogies + Warm Listener Check-Ins",
+        "conceptLead": "Bridge complex science to everyday life (\"Think of the thermal switch like a safety gate...\") and pause once mid-explanation to invite questions warmly.",
+        "urduConcept": "پیچیدہ تکنیکی عمل کو روزمرہ مثال سے جوڑیں (\"Think of it like...\") اور درمیان میں پوچھیں کہ سننے والے کو بات سمجھ آ گئی ہے۔",
+        "keyRules": [
+          {
+            "title": "Use Precise Action Verbs (\"Supplies\", \"Shuts Off\", \"Prevents\")",
+            "rule": "Choose crisp technical verbs (\"supplies current\", \"shuts off automatically\", \"prevents overheating\") instead of vague translations.",
+            "example": "The thermal safety sensor shuts off automatically to prevent motor damage."
+          },
+          {
+            "title": "Anchor Abstract Ideas With One Relatable Analogy",
+            "rule": "Introduce a quick picture using \"Think of [X] like [everyday object]\" so listeners visualize the mechanism immediately.",
+            "example": "Think of an insulated wire like a garden hose carrying water smoothly to the pump."
+          },
+          {
+            "title": "Pause for a Friendly Listener Check-In",
+            "rule": "Check comprehension politely (\"Does that picture make sense so far?\" / \"Would you like me to trace that step again?\") rather than asking \"Did you get it?\" abruptly.",
+            "example": "Does that safety-gate analogy make sense before I show how the pump restarts?"
+          }
+        ],
+        "badExample": "\"This wire is giving current and the switch gets off by itself. You understood, right? Move on.\"",
+        "goodExample": "\"Think of the copper wire like a clean water pipe that supplies current to the pump; if heat rises, the automatic sensor shuts off to prevent damage. Does that analogy make sense so far?\"",
+        "examples": [
+          {
+            "sentence": "This copper cable supplies steady electric current from the solar battery to the water pump.",
+            "tip": "Use \"supplies electric current\" for natural engineering clarity."
+          },
+          {
+            "sentence": "Think of the automatic sensor like a careful gatekeeper that shuts off power to prevent overheating.",
+            "tip": "One vivid analogy makes safety mechanisms unforgettable."
+          },
+          {
+            "sentence": "Before we move to the next component, does that step-by-step picture make sense?",
+            "tip": "Polite check-ins invite questions without putting listeners on the spot."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "This wire is giving current to the pump",
+            "naturalEnglish": "This wire supplies electric current to the pump",
+            "urduHint": "تار سے بجلی پہنچانے کے لیے \"supplies electric current\" قدرتی سائنسی انگریزی ہے۔",
+            "explanation": "Use simple present \"supplies\" (or \"carries\") for electrical circuits rather than \"is giving\"."
+          },
+          {
+            "commonSlip": "The switch gets off by itself",
+            "naturalEnglish": "The sensor shuts off automatically to prevent overheating",
+            "urduHint": "خودکار بند ہونے کے لیے \"shuts off automatically\" بولیں، \"gets off\" غلط ہے۔",
+            "explanation": "\"Shuts off automatically\" is the standard technical phrase for automatic safety cutoffs."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Bilal",
+            "line": "Welcome to our Islamabad electronics workshop! Let me explain step by step how this automatic safety sensor protects our mini water pump.",
+            "highlight": "automatic safety sensor",
+            "urduGloss": "ہمارے اسلام آباد الیکٹرانکس ورکشاپ میں خوش آمدید! میں مرحلہ وار بتاتا ہوں کہ یہ خودکار حفاظتی سینسر ہمارے منی واٹر پمپ کو کیسے بچاتا ہے۔"
+          },
+          {
+            "speaker": "Farah",
+            "line": "Great — I can see the copper cable and battery, though I am not sure how the sensor knows when to stop the motor.",
+            "highlight": "how the sensor knows",
+            "urduGloss": "بہت خوب — میں تانبے کی تار اور بیٹری دیکھ سکتی ہوں، مگر مجھے واضح نہیں کہ سینسر کو موٹر روکنے کا کیسے پتا چلتا ہے۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Think of the copper wire like a pipe that supplies electric current to the pump, while the sensor acts like a careful gatekeeper watching the temperature.",
+            "highlight": "supplies electric current",
+            "urduGloss": "تانبے کی تار کو ایک پائپ کی طرح سمجھیں جو پمپ کو بجلی پہنچاتی ہے، جبکہ سینسر ایک محتاط چوکیدار کی طرح درجہ حرارت پر نظر رکھتا ہے۔"
+          },
+          {
+            "speaker": "Farah",
+            "line": "Oh, that gatekeeper analogy makes the mechanism much clearer! So what happens if the motor gets too hot?",
+            "highlight": "that gatekeeper analogy",
+            "urduGloss": "واہ، چوکیدار والی مثال سے یہ میکانزم بہت واضح ہو گیا! تو اگر موٹر زیادہ گرم ہو جائے تو کیا ہوتا ہے؟"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "The moment heat crosses the safe limit, the sensor shuts off automatically to prevent damage. Does that whole step-by-step flow make sense so far?",
+            "highlight": "shuts off automatically to prevent damage",
+            "urduGloss": "جیسے ہی گرمی محفوظ حد سے بڑھتی ہے، سینسر نقصان روکنے کے لیے خودکار طور پر بند ہو جاتا ہے۔ کیا اب تک یہ پورا مرحلہ وار عمل سمجھ آ گیا؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "automatic",
+            "stressGuide": "aw-tuh-MAT-ik",
+            "ipa": "/ˌɔː.təˈmæt.ɪk/",
+            "tip": "Place primary stress sharply on \"MAT\" when highlighting self-operating safety features."
+          },
+          {
+            "word": "prevent",
+            "stressGuide": "prih-VENT",
+            "ipa": "/prɪˈvent/",
+            "tip": "Keep \"prih-\" light and lift \"VENT\" with a clear voiced \"/v/\"."
+          },
+          {
+            "word": "analogy",
+            "stressGuide": "uh-NAL-uh-jee",
+            "ipa": "/əˈnæl.ə.dʒi/",
+            "tip": "Stress the second syllable \"NAL\" cleanly when introducing an everyday comparison."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "shuts off automatically",
+            "linkingGuide": "SHUTS-off aw-tuh-MAT-ik-lee",
+            "ipa": "/ʃʌts ɒf ˌɔː.təˈmæt.ɪk.li/",
+            "tip": "Link \"shuts-off\" smoothly as one tight phrasal unit before stressing \"MAT\"."
+          },
+          {
+            "phrase": "think of it like",
+            "linkingGuide": "THINK-uv-it lyk",
+            "ipa": "/θɪŋk əv ɪt laɪk/",
+            "tip": "Glide smoothly through \"of it\" (\"uv-it\") so your analogy sounds relaxed and conversational."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When a visitor looks puzzled mid-explanation and you want to simplify with an analogy:",
+          "phrases": [
+            "Let me pause and explain that with an everyday analogy so it is easier to picture.",
+            "Sorry — I meant \"the switch shuts off automatically\", not \"gets off by itself\".",
+            "Would you like me to trace how the wire supplies current once more, step by step?"
+          ],
+          "urduTip": "اگر سننے والا الجھن میں نظر آئے تو فوراً کہیں: \"Let me pause and explain that with an everyday analogy...\""
+        },
+        "shadowLines": [
+          "This copper wire supplies electric current to the pump while the automatic sensor watches temperature.",
+          "If heat rises too high, the mechanism shuts off automatically to prevent damage."
+        ],
+        "speakPrompt": "Explain for 45–60 seconds how an automatic safety sensor protects a school workshop pump in Islamabad. Use one relatable everyday analogy, include \"supplies electric current\" and \"shuts off automatically to prevent overheating\", and close with a warm listener check-in.",
+        "speakStarter": "\"Let me explain step by step how this automatic mechanism works. Think of the wire like ______ that supplies electric current to ______. If it overheats, the sensor shuts off automatically to prevent ______. Does that analogy make sense so far?\"",
+        "speakingFrame": [
+          "Introduce the device and everyday analogy (\"Think of ... like ...\").",
+          "Explain the safety action (\"supplies electric current\", \"shuts off automatically to prevent...\").",
+          "Close with a warm listener check-in (\"Does that make sense so far?\")."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. The insulated copper wire ______ steady electric current from the battery to the mini pump.",
+            "opts": [
+              "is giving",
+              "telling",
+              "supplies"
+            ],
+            "ans": "supplies",
+            "category": "error_spot",
+            "explanation": "Use simple present \"supplies\" (or \"carries\") for electrical circuits, never \"is giving\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Whenever the motor overheats, the thermal switch ______ off automatically to protect the circuit.",
+            "opts": [
+              "shuts",
+              "gets",
+              "puts"
+            ],
+            "ans": "shuts",
+            "category": "collocation",
+            "explanation": "\"Shuts off automatically\" is the standard English phrase for an automatic power cutoff."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Our safety mechanism stops excess current in order to ______ overheating inside the casing.",
+            "opts": [
+              "preventing",
+              "prevent",
+              "prevented"
+            ],
+            "ans": "prevent",
+            "category": "structure",
+            "explanation": "Follow \"in order to\" with the base verb (\"prevent\")."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which check-in question politely verifies whether a younger visitor understood your analogy?",
+            "opts": [
+              "Did you understand yet, or should I speak louder?",
+              "You look confused — read the diagram on your own.",
+              "Does that gatekeeper analogy make sense so far, or would you like me to walk through that step again?"
+            ],
+            "ans": "Does that gatekeeper analogy make sense so far, or would you like me to walk through that step again?",
+            "category": "register",
+            "explanation": "Warm, open check-ins welcome questions and put listeners at ease."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. The sensor detects excess heat quickly; ______, it cuts power before any component melts.",
+            "opts": [
+              "as a result",
+              "although",
+              "unless"
+            ],
+            "ans": "as a result",
+            "category": "connector",
+            "explanation": "\"As a result\" cleanly connects heat detection to automatic circuit protection."
+          }
+        ],
+        "writingPrompt": "Write a 70–100 word clear explainer paragraph showing how an automatic safety sensor protects a workshop pump, using one everyday analogy and explaining how it prevents damage.",
+        "writingPlaceholder": "Example: In our Islamabad workshop, we installed an automatic thermal sensor to protect our solar water pump. Think of the copper wire like...",
+        "writingSample": "In our Islamabad electronics workshop, we added an automatic thermal safety sensor to protect our small solar water pump. Think of the insulated copper wire like a narrow garden pipe that supplies steady electric current step by step from the battery to the motor. Meanwhile, the automatic sensor works like a careful gatekeeper monitoring temperature throughout the mechanism. Whenever dry running makes the motor overheat, the switch shuts off automatically in order to prevent permanent damage, keeping the pump reliable and safe for every class.",
+        "rubricKeywords": [
+          "automatic",
+          "supplies",
+          "mechanism",
+          "shuts",
+          "prevent",
+          "step"
+        ],
+        "writingChecklist": [
+          "Include one clear everyday analogy (\"Think of ... like ...\").",
+          "Use accurate technical phrasing (\"supplies electric current\", \"shuts off automatically to prevent\").",
+          "Explain the process step by step in consistent simple present tense."
+        ]
+      }
+    },
+    {
+      "id": "u14-l6",
+      "unitId": "u14",
+      "orderIndex": 6,
+      "title": "Role-Play: Troubleshooting a Solar Fan Circuit Live",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Perform a 6-turn live diagnostic role-play at a Gujranwala school makerspace bench, systematically testing a quiet solar fan circuit without guessing or blaming your partner.",
+        "whyMatters": "Real-world teamwork in science labs requires calm diagnostic questions (\"Let’s check why...\", \"The battery might be drained...\") and tracking every test step aloud.",
+        "urduIntro": "گوجرانوالہ کے اسکول میکر اسپیس بینچ پر چھ جملوں کے مکالمے میں سولر فین سرکٹ کی خرابی مرحلہ وار تلاش کر کے دُرست کرنے کی مشق کریں۔",
+        "scenario": {
+          "setting": "School Makerspace Bench, Gujranwala",
+          "role": "Lab Partners troubleshooting a battery-powered solar fan circuit that fails to spin five minutes before a class demo",
+          "goal": "Diagnose the fault step by step using \"troubleshoot\", \"circuit\", \"component\", \"battery-powered\", and \"keep track of\" with clean indirect diagnostic questions."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two classic lab-troubleshooting slips (word order after \"why\" and \"battery is finish\"), then reveal the natural English version:",
+          "slipSentence": "Why the fan is not spinning? Maybe the battery is finish!",
+          "correctedSentence": "Let’s check why the fan isn’t spinning — the battery might be drained, so let’s test the connection first.",
+          "why": "Use statement word order inside \"check why the fan isn’t spinning\" (not \"why the fan is not\") and say \"drained\" or \"flat\" (never \"is finish\")."
+        },
+        "conceptTitle": "Fluency Sprint: Calm Step-by-Step Troubleshooting",
+        "conceptLead": "Diagnose like a real engineer: keep indirect questions in statement word order (\"check why the fan isn’t spinning\"), test one component at a time, and keep track of each check aloud.",
+        "urduConcept": "خرابی تلاش کرتے وقت ایک ایک پرزہ چیک کریں اور بالواسطہ سوال (\"check why the fan isn’t spinning\") اور \"drained\" جیسے درست الفاظ استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Use Statement Word Order Inside Diagnostic Clauses",
+            "rule": "Say \"Let’s check why the fan isn’t spinning\" or \"Why isn’t the fan spinning?\" — never \"Why the fan is not spinning?\"",
+            "example": "Let’s check why the solar fan isn’t spinning before we replace the motor."
+          },
+          {
+            "title": "Describe Empty Cells With \"Drained\" or \"Runs Out\"",
+            "rule": "Say \"The battery might be drained\" or \"The cell ran out of charge\" — never \"The battery is finish\".",
+            "example": "Our voltage meter shows the battery isn’t drained, so let’s inspect the loose switch wire."
+          },
+          {
+            "title": "Test One Component at a Time & Keep Track Aloud",
+            "rule": "Name each check (\"First the battery, next the switch connection\") so both partners stay calm and organized.",
+            "example": "Let’s keep track of each component we test so we troubleshoot the circuit cleanly."
+          }
+        ],
+        "badExample": "\"Why the fan is not spinning? Maybe the battery is finish, you broke the wire!\"",
+        "goodExample": "\"Stay calm — let’s troubleshoot the circuit step by step. First let’s check why the fan isn’t spinning: the battery might be drained, or one switch connection might be loose.\"",
+        "examples": [
+          {
+            "sentence": "Let’s troubleshoot our battery-powered fan circuit calmly by testing one component at a time.",
+            "tip": "Use \"troubleshoot\" as an active verb for systematic problem solving."
+          },
+          {
+            "sentence": "The battery might be drained, so let’s check the voltage reading before opening the motor.",
+            "tip": "Use \"might be drained\" for polite, logical lab hypotheses."
+          },
+          {
+            "sentence": "I will keep track of each connection on our checklist while you tighten the terminal clip.",
+            "tip": "Divide diagnostic steps clearly with your partner."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Why the fan is not spinning?",
+            "naturalEnglish": "Let’s check why the fan isn’t spinning",
+            "urduHint": "براہِ راست سوال میں \"Why isn’t the fan spinning?\" اور بالواسطہ جملے میں \"check why the fan isn’t spinning\" بولیں۔",
+            "explanation": "Direct questions invert auxiliary + subject (\"Why isn’t the fan...?\"); embedded clauses keep statement order (\"check why the fan isn’t...\")."
+          },
+          {
+            "commonSlip": "Maybe the battery is finish",
+            "naturalEnglish": "The battery might be drained — let’s test the connection",
+            "urduHint": "بیٹری ختم ہونے کے لیے \"drained\" یا \"flat\" استعمال کریں، \"is finish\" غلط ہے۔",
+            "explanation": "Use \"drained\" (or \"out of charge\") as the natural technical adjective for a depleted cell."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Saad",
+            "line": "Wait a second — I flipped the switch on our battery-powered solar fan in Gujranwala, and the blades are still!",
+            "highlight": "battery-powered solar fan",
+            "urduGloss": "ایک منٹ رکو — میں نے گوجرانوالہ میکر اسپیس میں ہمارے بیٹری سے چلنے والے سولر فین کا سوئچ آن کیا، لیکن پنکھے کے پَر ابھی تک رُکے ہوئے ہیں!"
+          },
+          {
+            "speaker": "Hira",
+            "line": "No need to panic; let’s troubleshoot the circuit calmly and keep track of each component we test.",
+            "highlight": "troubleshoot the circuit calmly",
+            "urduGloss": "گھبرانے کی ضرورت نہیں؛ آؤ سکون سے سرکٹ کی خرابی تلاش کریں اور ہر پرزے کی جانچ کا ریکارڈ رکھیں۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Good idea. Let’s check why the fan isn’t spinning — the battery might be drained after yesterday’s rehearsal.",
+            "highlight": "the battery might be drained",
+            "urduGloss": "اچھا خیال ہے۔ چلو دیکھتے ہیں پنکھا کیوں نہیں گھوم رہا — ممکن ہے کل کی ریہرسل کے بعد بیٹری ختم ہو گئی ہو۔"
+          },
+          {
+            "speaker": "Hira",
+            "line": "I just tested the cell on our meter, and it shows full charge; therefore, the fault must be a loose wire connection.",
+            "highlight": "a loose wire connection",
+            "urduGloss": "میں نے ابھی میٹر پر سیل چیک کیا ہے اور اس میں پورا چارج ہے؛ اس لیے خرابی کسی ڈھیلی تار کے کنکشن میں ہوگی۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Aha! Look beside the toggle switch — the red copper clip slipped loose, which broke the circuit path.",
+            "highlight": "broke the circuit path",
+            "urduGloss": "اوہ! ٹوگل سوئچ کے پاس دیکھو — سرخ تانبے کا کلپ ڈھیلا ہو کر نکل گیا ہے، جس سے سرکٹ کا راستہ ٹوٹ گیا۔"
+          },
+          {
+            "speaker": "Hira",
+            "line": "Brilliant catch! I clipped it back tightly, and now the blades spin smoothly — we are ready to demonstrate on time.",
+            "highlight": "now the blades spin smoothly",
+            "urduGloss": "شاندار! میں نے اسے دوبارہ مضبوطی سے لگا دیا ہے، اور اب پنکھے کے پَر ہمواری سے گھوم رہے ہیں — ہم وقت پر مظاہرے کے لیے تیار ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "troubleshoot",
+            "stressGuide": "TRUB-ul-shoot",
+            "ipa": "/ˈtrʌb.əl.ʃuːt/",
+            "tip": "Stress \"TRUB\" firmly and finish with a crisp \"shoot\" (two clear beats + tail)."
+          },
+          {
+            "word": "connection",
+            "stressGuide": "kuh-NEK-shun",
+            "ipa": "/kəˈnek.ʃən/",
+            "tip": "Lift \"NEK\" sharply and keep the opening \"kuh-\" light."
+          },
+          {
+            "word": "drained",
+            "stressGuide": "DRAYND",
+            "ipa": "/dreɪnd/",
+            "tip": "Say \"drained\" in one smooth beat with a clean \"/dr/\" start and crisp final \"/d/\"."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "test the connection",
+            "linkingGuide": "TEST thuh kuh-NEK-shun",
+            "ipa": "/test ðə kəˈnek.ʃən/",
+            "tip": "Land clearly on \"TEST\" and \"NEK\" so your partner immediately hears the next step."
+          },
+          {
+            "phrase": "keep track of each",
+            "linkingGuide": "KEEP TRAK uv EECH",
+            "ipa": "/kiːp træk əv iːtʃ/",
+            "tip": "Link \"track-of-each\" fluidly with even stress on \"KEEP\", \"TRACK\", and \"EACH\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When a diagnostic guess turns out wrong and you calmly pivot to the next component:",
+          "phrases": [
+            "Good catch — the battery isn’t drained after all, so let’s check the switch connection next.",
+            "Sorry, I meant \"let’s check why the fan isn’t spinning\", not \"why the fan is not spinning\".",
+            "Before we reconnect that wire, let’s turn off the switch so every component stays safe."
+          ],
+          "urduTip": "اگر پہلا اندازہ غلط نکلے تو سکون سے کہیں: \"Good catch — the battery isn’t drained after all, so let’s check...\""
+        },
+        "shadowLines": [
+          "Let’s troubleshoot the circuit calmly and keep track of each component we test.",
+          "The battery might be drained, so let’s test the voltage and inspect every switch connection."
+        ],
+        "speakPrompt": "Speak a 60-second troubleshooting walkthrough at your Gujranwala makerspace bench. Stay calm when your battery-powered solar fan fails to spin, test whether the cell is drained, inspect the loose switch connection, and confirm how the restored circuit runs smoothly.",
+        "speakStarter": "\"Stay calm — let’s troubleshoot our battery-powered circuit step by step. First, let’s check why ______ isn’t spinning: the battery might be ______, or a ______ might be loose. Let’s keep track of each check so we fix it fast.\"",
+        "speakingFrame": [
+          "Stay calm and open systematic troubleshooting (\"troubleshoot the circuit step by step\").",
+          "Test the battery hypothesis (\"check why it isn’t spinning\", \"might be drained\").",
+          "Spot and tighten the loose component connection, then confirm the working result."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Before replacing the motor, let’s check ______ our solar fan isn’t spinning.",
+            "opts": [
+              "why the fan is not",
+              "why",
+              "what"
+            ],
+            "ans": "why",
+            "category": "structure",
+            "explanation": "Use \"check why [subject] [verb]\" cleanly (\"check why our solar fan isn’t spinning\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. After two hours of testing, the rechargeable cell might be ______ — let’s check the meter.",
+            "opts": [
+              "finish",
+              "finishing",
+              "drained"
+            ],
+            "ans": "drained",
+            "category": "error_spot",
+            "explanation": "Use \"drained\" (never \"is finish\") to describe an empty battery."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Calm engineers always ______ a silent circuit by checking one component at a time.",
+            "opts": [
+              "troubleshoot",
+              "troubleshoots",
+              "troubleshooting"
+            ],
+            "ans": "troubleshoot",
+            "category": "tense",
+            "explanation": "Plural subject \"Calm engineers\" takes base simple present \"troubleshoot\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. The battery meter showed full charge; ______, we inspected the switch wire connection next.",
+            "opts": [
+              "unless",
+              "therefore",
+              "although"
+            ],
+            "ans": "therefore",
+            "category": "connector",
+            "explanation": "\"Therefore\" links ruling out the battery directly to the next logical diagnostic step."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which partner remark keeps teamwork calm when a model stops working five minutes before demo time?",
+            "opts": [
+              "You ruined our whole project by breaking the wire!",
+              "Forget the demo, nothing works anyway.",
+              "No problem — let’s keep track of each component and troubleshoot the connection together."
+            ],
+            "ans": "No problem — let’s keep track of each component and troubleshoot the connection together.",
+            "category": "register",
+            "explanation": "Blame-free troubleshooting keeps lab partners focused and gets circuits fixed faster."
+          }
+        ],
+        "writingPrompt": "Write a 70–100 word lab log describing how you and your partner calmly troubleshot a battery-powered solar fan circuit, checked whether the cell was drained, and fixed a loose connection.",
+        "writingPlaceholder": "Example: Five minutes before our Gujranwala makerspace demo, our battery-powered solar fan stopped spinning. Instead of panicking, we decided to troubleshoot...",
+        "writingSample": "Five minutes before our Gujranwala makerspace demonstration, our battery-powered solar fan stopped spinning unexpectedly. Instead of panicking, my lab partner and I decided to troubleshoot the circuit calmly and keep track of every component step by step. First, we checked why the fan wasn’t spinning and tested whether the cell was drained on our voltage meter. Because the battery showed full charge, we inspected each wire connection carefully and spotted a loose copper clip beside the switch. Clipping it back restored the circuit immediately.",
+        "rubricKeywords": [
+          "troubleshoot",
+          "circuit",
+          "component",
+          "battery-powered",
+          "drained",
+          "connection"
+        ],
+        "writingChecklist": [
+          "Describe troubleshooting one component at a time in logical sequence.",
+          "Use natural diagnostic phrasing (\"checked why ... wasn’t spinning\", \"drained\", \"connection\").",
+          "Explain clearly what fixed the circuit and restored the fan."
+        ]
+      }
+    },
+    {
+      "id": "u14-l7",
+      "unitId": "u14",
+      "orderIndex": 7,
       "title": "Unit 9 Science & Everyday Tech Explainer Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 17,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Deliver a clear 2-minute Young Innovators demonstration explaining how an everyday clean-tech device works using crisp present simple, purpose clauses, and clean singular verbs.",
         "whyMatters": "Presenting how a useful technology operates clearly and persuasively prepares you for science fairs, viva exams, and future technical teamwork.",
@@ -1056,19 +1661,19 @@
             "word": "mechanism",
             "stressGuide": "MEK-uh-niz-um",
             "ipa": "/ˈmek.ə.nɪ.zəm/",
-            "tip": "Stress MEK sharply and pronounce \"ch\" cleanly as /k/."
+            "tip": "Stress the opening \"MEK\" clearly when introducing how your model operates."
           },
           {
-            "word": "component",
-            "stressGuide": "kum-POH-nunt",
-            "ipa": "/kəmˈpəʊ.nənt/",
-            "tip": "Emphasize POH in the second syllable clearly."
+            "word": "automatic",
+            "stressGuide": "aw-tuh-MAT-ik",
+            "ipa": "/ˌɔː.təˈmæt.ɪk/",
+            "tip": "Hit \"MAT\" cleanly to spotlight smart safety features in your demo."
           },
           {
-            "word": "efficient",
-            "stressGuide": "i-FISH-unt",
-            "ipa": "/ɪˈfɪʃ.ənt/",
-            "tip": "Lift your voice onto FISH and relax the final syllable."
+            "word": "troubleshoot",
+            "stressGuide": "TRUB-ul-shoot",
+            "ipa": "/ˈtrʌb.əl.ʃuːt/",
+            "tip": "Stress \"TRUB\" firmly when explaining how you diagnose and fix circuit issues."
           }
         ],
         "shadowLines": [
@@ -1085,63 +1690,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly introduces a live model and explains its power source?",
+            "prompt": "1. The insulated copper wire ______ steady electric current directly from the cell to the motor.",
             "opts": [
-              "Let me show you this efficient fan that work by solar power.",
-              "Let me show you this efficient fan that runs on solar power.",
-              "Let me show to you this efficient fan that is working by solar power."
+              "carries",
+              "carry",
+              "carrying"
             ],
-            "ans": "Let me show you this efficient fan that runs on solar power.",
-            "category": "structure",
-            "explanation": "Use \"show you\" without \"to\" and \"runs on solar power\" in simple present."
+            "ans": "carries",
+            "category": "error_spot",
+            "explanation": "Singular subject \"The insulated copper wire\" requires singular verb \"carries\"."
           },
           {
             "id": "q2",
-            "prompt": "2. We place clean sand inside the filter ______ trap tiny dust particles.",
+            "prompt": "2. We place washed fine sand inside the filter ______ trap tiny clay particles cleanly.",
             "opts": [
-              "for",
-              "because",
-              "to"
+              "for trapping",
+              "in order to",
+              "unless"
             ],
-            "ans": "to",
+            "ans": "in order to",
             "category": "connector",
-            "explanation": "Use \"to + base verb\" (\"to trap\", \"in order to trap\") to explain the purpose of an action."
+            "explanation": "Use \"in order to + base verb\" to state a technical purpose accurately."
           },
           {
             "id": "q3",
-            "prompt": "3. When the rechargeable battery ______ out, our small solar strip recharges it within two hours.",
+            "prompt": "3. This compact solar classroom kit is ______ useful for rural schools during warm summer months.",
             "opts": [
-              "runs",
-              "run",
-              "finish"
+              "very much",
+              "too much",
+              "very"
             ],
-            "ans": "runs",
-            "category": "tense",
-            "explanation": "Singular subject \"battery\" takes \"runs out\" in present simple."
+            "ans": "very",
+            "category": "structure",
+            "explanation": "Use \"very\" directly before positive adjectives (\"very useful\"), never \"very much useful\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence has accurate singular verb agreement with \"wire\"?",
+            "prompt": "4. When a rechargeable cell ______ out of power, sunny Peshawar mornings refill it automatically.",
             "opts": [
-              "The copper wire carries current directly to the motor.",
-              "The copper wire carry current directly to the motor.",
-              "The copper wire carrying current directly to the motor."
+              "runs",
+              "finishes",
+              "puts"
             ],
-            "ans": "The copper wire carries current directly to the motor.",
-            "category": "error_spot",
-            "explanation": "Singular subject \"The copper wire\" turns \"carry\" into \"carries\" in present simple."
+            "ans": "runs",
+            "category": "collocation",
+            "explanation": "\"Runs out of power\" is the natural phrasal verb for a depleted battery."
           },
           {
             "id": "q5",
-            "prompt": "5. Which closing sentence uses a clean intensifier before \"useful\"?",
+            "prompt": "5. Which closing invitation uses the clearest, warmest register at a Young Innovators Demo Afternoon?",
             "opts": [
-              "This low-cost solar lamp is much useful for rural communities.",
-              "This low-cost solar lamp is very much useful for rural communities.",
-              "This low-cost solar lamp is very useful for rural communities."
+              "That is all — do not touch any wires.",
+              "Thank you for watching our solar fan demo — I would be glad to answer any questions or walk through a component closer.",
+              "You probably cannot build this yourself."
             ],
-            "ans": "This low-cost solar lamp is very useful for rural communities.",
-            "category": "error_spot",
-            "explanation": "Use \"very useful\" (never \"very much useful\") directly before an adjective."
+            "ans": "Thank you for watching our solar fan demo — I would be glad to answer any questions or walk through a component closer.",
+            "category": "register",
+            "explanation": "Thanking the audience and warmly welcoming questions ends a technical talk with poise."
           }
         ],
         "writingPrompt": "Write a polished 65–115 word Young Innovators technical explainer walking readers step by step through how one clean-tech device works, why each component matters, and why it is very useful for communities in Pakistan.",
@@ -1159,7 +1764,35 @@
           "Check singular verbs (\"This device has\", \"the wire carries\", \"charcoal absorbs\").",
           "Verify \"runs on\", \"to + verb\" for purpose, \"Let me show you\", and \"very useful\" (no \"much\").",
           "Guide readers step by step from input through mechanism to community benefit."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u13",
+          "prompt": "Bridge from Unit 8: explain why a clean solar study kit is quieter and healthier than kerosene lamps before walking through how your mechanism works step by step.",
+          "answerHint": "Try \"Solar LED lamps are much healthier and cleaner than fuel lamps; first, the solar strip converts sunlight into stored energy.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "in order to store",
+            "linkingGuide": "in OR-der tuh STOR",
+            "ipa": "/ɪn ˈɔː.dər tə stɔːr/",
+            "tip": "Keep \"to\" light so \"OR-der\" and \"STORE\" clearly carry the engineering purpose."
+          },
+          {
+            "phrase": "very useful for",
+            "linkingGuide": "VER-ee YOOS-ful fer",
+            "ipa": "/ˈver.i ˈjuːs.fəl fə/",
+            "tip": "Say \"very useful\" cleanly — never insert \"much\" (\"very much useful\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 9 Tech Demo Checkpoint if you catch a singular-verb slip or want to add an analogy:",
+          "phrases": [
+            "Sorry — the insulated copper wire carries electric current, with \"-ies\" for singular \"wire\".",
+            "To picture that easily, think of the solar battery like a water tank that stores energy for cloudy hours.",
+            "Does anyone have a question about how we troubleshoot the circuit if power drops?"
+          ],
+          "urduTip": "ڈیمو کے آخر میں سامعین سے شائستگی سے پوچھیں: \"Does anyone have a question about how we troubleshoot the circuit?\""
+        }
       }
     }
   ]

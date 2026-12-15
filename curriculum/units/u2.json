@@ -6,7 +6,7 @@
   "focusSkills": "Speaking, Reading & Critical Thinking",
   "summary": "Talk about online news, check whether claims are trustworthy, and express polite opinions.",
   "whyItMatters": "Helps you separate facts from rumours and communicate respectfully online and in class.",
-  "speakingTargetMin": 36,
+  "speakingTargetMin": 58,
   "objectives": [
     "Give a clear opinion with two simple supporting reasons.",
     "Spot respectful versus rude wording in messages and discussions."
@@ -77,6 +77,30 @@
       "ipa": "/ɒn ði ˈʌð.ər hænd/",
       "urdu": "دوسری جانب",
       "ex": "Fast chats save time; on the other hand, rushing often spreads misleading alerts."
+    },
+    {
+      "word": "misunderstanding",
+      "ipa": "/ˌmɪs.ʌn.dəˈstæn.dɪŋ/",
+      "urdu": "غلط فہمی",
+      "ex": "Adding one polite sentence prevents a misunderstanding in a busy class chat."
+    },
+    {
+      "word": "clarification",
+      "ipa": "/ˌklær.ɪ.fɪˈkeɪ.ʃən/",
+      "urdu": "وضاحت",
+      "ex": "When a forwarded timetable looked unclear, Bilal asked our teacher for clarification."
+    },
+    {
+      "word": "privacy",
+      "ipa": "/ˈprɪv.ə.si/",
+      "urdu": "رازداری / ذاتی معلومات کا تحفظ",
+      "ex": "Respecting privacy means never sharing a classmate’s phone number without permission."
+    },
+    {
+      "word": "double-check",
+      "ipa": "/ˌdʌb.əl ˈtʃek/",
+      "urdu": "دوبارہ تسلی کرنا",
+      "ex": "Always double-check exam announcements on the official school portal before replying."
     }
   ],
   "requiresCheckpoint": false,
@@ -211,7 +235,7 @@
           "First, the source is unknown, so its credibility is doubtful."
         ],
         "speakPrompt": "Your classmate shares a viral news link claiming a new holiday. Respond with your opinion and two reasons why it should be verified.",
-        "speakStarter": "\"In my view, this news is fake. First, ... Second, ...\"",
+        "speakStarter": "\"In my view, we should verify ______ before forwarding it. First, ______; second, ______.\"",
         "speakingFrame": [
           "1. State your opinion politely: \"In my view, ...\"",
           "2. Give Reason 1 with \"First...\"",
@@ -220,68 +244,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase correctly starts a polite opinion?",
+            "prompt": "1. Before forwarding any exam alert, always ______ the source on the official school portal.",
             "opts": [
-              "According to me",
-              "My opinion is",
-              "In my view"
+              "check",
+              "do",
+              "make"
             ],
-            "ans": "In my view",
-            "category": "structure",
-            "explanation": "\"In my view\" is the natural, polite way to introduce an opinion."
+            "ans": "check",
+            "category": "collocation",
+            "explanation": "\"Check the source\" is the standard media-literacy collocation for verifying a claim."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct verb form for the singular noun \"news\":",
+            "prompt": "2. First, confirm the website address; ______, ask your coordinator if the notice looks unusual.",
             "opts": [
-              "news is",
-              "news were",
-              "news are"
+              "because of",
+              "second",
+              "although"
             ],
-            "ans": "news is",
-            "category": "error_spot",
-            "explanation": "\"News\" is treated as singular here, so use \"is\"."
+            "ans": "second",
+            "category": "connector",
+            "explanation": "\"Second\" cleanly pairs with \"First\" to organize two clear reasons."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best links a second reason?",
+            "prompt": "3. Which opening phrase uses clear, natural English register to introduce your opinion?",
             "opts": [
-              "Moreover",
-              "Second",
-              "Also"
+              "According to me, this message is fake.",
+              "Listen, my opinion is only correct one.",
+              "In my view, we should verify this notice before sharing it with the class."
             ],
-            "ans": "Second",
-            "category": "connector",
-            "explanation": "When listing reasons, \"Second\" signals the next point clearly."
+            "ans": "In my view, we should verify this notice before sharing it with the class.",
+            "category": "register",
+            "explanation": "Use \"In my view\" or \"In my opinion\" rather than \"According to me\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common phrasing slip \"According to me\"?",
+            "prompt": "4. This forwarded holiday news ______ not confirmed on our school noticeboard yet.",
             "opts": [
-              "My view says the claim is false.",
-              "In my opinion, the claim is false.",
-              "According to me, the claim is false."
+              "is",
+              "were",
+              "are"
             ],
-            "ans": "In my opinion, the claim is false.",
+            "ans": "is",
             "category": "error_spot",
-            "explanation": "Replace \"According to me\" with \"In my opinion\" for natural English."
+            "explanation": "\"News\" is an uncountable singular noun in English, so always pair it with \"is\"."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version corrects the subject-verb error in \"This news are fake\"?",
+            "prompt": "5. Yesterday our Karachi lab group ______ a viral timetable link before anyone shared it.",
             "opts": [
-              "This news are fake",
-              "These news is fake",
-              "This news is fake"
+              "verifies",
+              "verified",
+              "verifying"
             ],
-            "ans": "This news is fake",
-            "category": "error_spot",
-            "explanation": "Singular \"news\" takes the verb \"is\"."
+            "ans": "verified",
+            "category": "tense",
+            "explanation": "\"Yesterday\" requires the simple past verb \"verified\"."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph explaining why a viral online claim should be verified before you share it, using \"First\" and \"Second\" to give two reasons.",
         "writingPlaceholder": "Example: I saw a message about a new holiday. In my view, it might be false. First, the source is unknown. Second, the dates don’t match the school calendar...",
-        "writingSample": "I saw a viral post saying schools would close tomorrow. In my view, the claim is doubtful. First, the notice comes from an unofficial email address, which makes it less credible. Second, the official school website has posted no such announcement, so we should verify it before sharing.",
+        "writingSample": "In my view, students should always verify viral holiday notices before forwarding them in Karachi class study groups. First, unverified messages often spread confusion because they lack an official school seal or credible website link. Second, good digital etiquette means pausing for thirty seconds to check the source so classmates do not miss important morning quizzes. When everyone treats online information thoughtfully and separates verified facts from hurried rumours, our entire study group stays calm and dependable.",
         "rubricKeywords": [
           "opinion",
           "verify",
@@ -294,7 +318,35 @@
           "Begin with a clear opinion starter (In my view / In my opinion).",
           "Provide exactly two reasons introduced by \"First\" and \"Second\" with correct verb agreement.",
           "Use at least one vocabulary word (verify, credible, etiquette) and keep the paragraph within the word limit."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u12",
+          "prompt": "Bridge from Foundation Unit 5: recall how to share a brief past incident cleanly before stating your opinion about online rumours.",
+          "answerHint": "Try \"Last week an unexpected holiday rumour spread in our chat; in my view, we should always verify official notices first.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "in my view, / first...",
+            "linkingGuide": "in-my VYOO / FURST",
+            "ipa": "/ɪn maɪ vjuː | fɜːst/",
+            "tip": "Pause for a tiny beat after \"in my view\" so your first supporting reason lands with calm authority."
+          },
+          {
+            "phrase": "FACT versus RUMOUR",
+            "linkingGuide": "FAKT ver-sus ROO-mer",
+            "ipa": "/fækt ˈvɜː.səs ˈruː.mər/",
+            "tip": "Use contrastive stress on \"FACT\" and \"RUMOUR\" so listeners immediately hear the distinction."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you catch yourself saying \"According to me\" or \"This news are\" while sharing an opinion:",
+          "phrases": [
+            "Sorry — in my view, this news is unverified until we check the official portal.",
+            "Let me back up my opinion with two quick, clear reasons.",
+            "Could you share which credible source posted that notice?"
+          ],
+          "urduTip": "اگر \"According to me\" یا \"news are\" نکل جائے تو فوراً \"in my view, this news is...\" کہہ کر درست کریں۔"
+        }
       }
     },
     {
@@ -404,22 +456,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "etiquette",
-            "stressGuide": "e-TI-quette",
-            "ipa": "/ˈɛtɪkɛt/",
-            "tip": "Stress the second syllable, keep the final \"ette\" light."
-          },
-          {
             "word": "however",
             "stressGuide": "how-EV-er",
-            "ipa": "/haʊˈɛvər/",
-            "tip": "Strong stress on the middle syllable \"EV\"."
+            "ipa": "/haʊˈev.ər/",
+            "tip": "Stress the middle syllable \"EV\" and pause briefly afterward to signal a polite contrast."
           },
           {
-            "word": "credible",
-            "stressGuide": "cred-I-ble",
-            "ipa": "/ˈkrɛdəbl/",
-            "tip": "Stress the first syllable \"cred\" and keep the ending soft."
+            "word": "opinion",
+            "stressGuide": "uh-PIN-yun",
+            "ipa": "/əˈpɪn.jən/",
+            "tip": "Lift \"PIN\" clearly while keeping the opening \"uh\" soft."
+          },
+          {
+            "word": "trustworthy",
+            "stressGuide": "TRUST-wur-thee",
+            "ipa": "/ˈtrʌstˌwɜː.ði/",
+            "tip": "Stress \"TRUST\" firmly and use a gentle voiced \"th\" on \"-worthy\"."
           }
         ],
         "shadowLines": [
@@ -427,7 +479,7 @@
           "On the other hand, we should verify the claim before sharing it online."
         ],
         "speakPrompt": "Your club member says the article is trustworthy because many people share it. Paraphrase their view and add a polite disagreement with a reason.",
-        "speakStarter": "\"I understand why you think it’s trustworthy, however I believe ... because ...\"",
+        "speakStarter": "\"I see your point about ______; on the other hand, we should verify ______ because ______.\"",
         "speakingFrame": [
           "1. Acknowledge & paraphrase: \"I understand you think ______ because ______.\"",
           "2. Add polite counter: \"However, I think ______ because ______.\"",
@@ -436,68 +488,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase best acknowledges a partner’s idea before disagreeing?",
+            "prompt": "1. Fast group chats spread updates quickly; on the ______ hand, they also spread rumours fast.",
             "opts": [
-              "Stop talking",
-              "I see your point",
-              "I disagree completely"
+              "second",
+              "next",
+              "other"
             ],
-            "ans": "I see your point",
-            "category": "structure",
-            "explanation": "\"I see your point\" politely signals you have heard the other speaker before you add your view."
+            "ans": "other",
+            "category": "collocation",
+            "explanation": "\"On the other hand\" is the fixed English discourse marker for introducing a balanced contrast."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"Yesterday we ______ the article’s source before the meeting.\"",
+            "prompt": "2. We found a lot of useful ______ on the official educational portal.",
             "opts": [
-              "verify",
-              "verifying",
-              "verified"
+              "information",
+              "informations",
+              "an information"
             ],
-            "ans": "verified",
-            "category": "tense",
-            "explanation": "Past simple \"verified\" matches the time marker \"Yesterday\"."
+            "ans": "information",
+            "category": "error_spot",
+            "explanation": "\"Information\" is uncountable in English — never add \"-s\" or \"an\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector introduces a respectful counter-argument?",
+            "prompt": "3. Which sentence disagrees politely with a classmate during a club discussion?",
             "opts": [
-              "however",
-              "and",
-              "but"
+              "Your point makes zero sense to anyone.",
+              "I see why fast alerts feel helpful; however, checking a credible source protects everyone.",
+              "I am not agree with you at all."
             ],
-            "ans": "however",
-            "category": "connector",
-            "explanation": "\"however\" signals a contrast while maintaining politeness."
+            "ans": "I see why fast alerts feel helpful; however, checking a credible source protects everyone.",
+            "category": "register",
+            "explanation": "Acknowledging your partner first and using \"however\" demonstrates polite discussion register."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common phrasing slip \"I am agree with you\"?",
+            "prompt": "4. I ______ with your goal of sharing updates quickly, yet we still need reliable proof.",
             "opts": [
-              "I agree with you",
-              "I am agreeing with you",
-              "I am agree with you"
+              "am agree",
+              "agreeing",
+              "agree"
             ],
-            "ans": "I agree with you",
-            "category": "error_spot",
-            "explanation": "The verb \"agree\" does not need the auxiliary \"am\"; the correct form is \"I agree with you\"."
+            "ans": "agree",
+            "category": "structure",
+            "explanation": "Use simple present \"I agree\" directly without \"am\"."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly uses the uncountable noun for the common phrasing slip about \"many informations online\"?",
+            "prompt": "5. Quick headlines grab attention; ______, trustworthy reports always cite an official source.",
             "opts": [
-              "many informations online",
-              "many information online",
-              "a lot of information online"
+              "however",
+              "because of",
+              "during"
             ],
-            "ans": "a lot of information online",
-            "category": "error_spot",
-            "explanation": "\"Information\" is uncountable; the natural phrase is \"a lot of information online\"."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" cleanly introduces a thoughtful counter-point."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing a news article you discussed in the club, state your opinion, and give two simple reasons supporting it.",
         "writingPlaceholder": "Example: In our media club we read an article about climate change. I think the data is unreliable because...",
-        "writingSample": "In our Islamabad Media Literacy Club, we reviewed an online article claiming a new battery charges phones in two seconds. Although I agree the headline sounds exciting, I politely disagree that the post is credible because it cites zero independent sources. Good digital etiquette means offering a calm counter-reason and encouraging classmates to verify surprising claims before sharing them.",
+        "writingSample": "During our Islamabad media literacy club discussion, two classmates disagreed about whether fast news posts help students prepare for weather alerts. I acknowledged my partner’s point that quick updates save time; on the other hand, there is a lot of unverified information online that can mislead families. When we disagree politely and present a credible counter-reason calmly, classmates listen with open minds instead of arguing. Practicing respectful etiquette helps everyone verify facts together without tension.",
         "rubricKeywords": [
           "agree",
           "disagree",
@@ -510,7 +562,30 @@
           "Start with the context (club, article topic) and state your opinion clearly.",
           "Include two supporting reasons using the target vocabulary (credible, verify, etiquette).",
           "End with a polite suggestion or next step, avoiding “I am agree” or “many informations”."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "on the other hand, / ...",
+            "linkingGuide": "on-thee UTH-er hand / ...",
+            "ipa": "/ɒn ði ˈʌð.ər hænd/",
+            "tip": "Pronounce \"the\" as \"thee\" before \"other\" and take a brief thinking pause after \"hand\"."
+          },
+          {
+            "phrase": "a lot of information",
+            "linkingGuide": "uh-LOT-uv in-fer-MAY-shun",
+            "ipa": "/ə lɒt əv ˌɪn.fəˈmeɪ.ʃən/",
+            "tip": "Link \"a lot of\" smoothly and keep \"information\" singular with zero \"-s\" at the end."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When disagreeing in a media club discussion and keeping your tone calm and respectful:",
+          "phrases": [
+            "I appreciate your angle — on the other hand, let me offer one concern about that source.",
+            "Sorry, I meant \"a lot of information\", not \"informations\" — we need to filter it carefully.",
+            "Could we check both viewpoints against a trustworthy educational site?"
+          ],
+          "urduTip": "اختلاف کرتے ہوئے نرمی برقرار رکھنے کے لیے \"I appreciate your angle — on the other hand...\" بولیں۔"
+        }
       }
     },
     {
@@ -620,22 +695,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "verify",
-            "stressGuide": "VER-i-fy",
-            "ipa": "/ˈvɛr.ɪ.faɪ/",
-            "tip": "Stress the first syllable VER and keep the ending \"fy\" light."
-          },
-          {
             "word": "official",
-            "stressGuide": "of-FI-cial",
+            "stressGuide": "uh-FISH-ul",
             "ipa": "/əˈfɪʃ.əl/",
-            "tip": "Strong stress on FI, the \"of\" is reduced."
+            "tip": "Stress the middle syllable \"FISH\" cleanly when naming trusted school portals."
           },
           {
             "word": "rumour",
-            "stressGuide": "RU-mour",
+            "stressGuide": "ROO-mer",
             "ipa": "/ˈruː.mər/",
-            "tip": "Stress the first syllable RU, pronounce the \"r\" softly at the end."
+            "tip": "Hold the clear \"OO\" vowel in \"ROO\" and soften the final \"-mer\"."
+          },
+          {
+            "word": "source",
+            "stressGuide": "SORS",
+            "ipa": "/sɔːs/",
+            "tip": "Hold the smooth \"OR\" vowel and finish with a crisp \"s\" sound."
           }
         ],
         "shadowLines": [
@@ -643,7 +718,7 @@
           "Could you please forward the official notice once you find it?"
         ],
         "speakPrompt": "Your friend received a forwarded alert about a sudden monsoon exam change. Role-play checking the claim and giving a polite opinion.",
-        "speakStarter": "\"I’ve checked the official sources and...\"",
+        "speakStarter": "\"Wait before forwarding ______ — let us check the official ______ first so we do not spread ______.\"",
         "speakingFrame": [
           "1. Pause and verify: \"I’ve checked the school portal and the weather service...\"",
           "2. State your opinion with two reasons: \"I think we should keep the exam because...\"",
@@ -652,68 +727,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a polite modal for a request?",
+            "prompt": "1. Could you please ______ to my message once you check the school portal?",
             "opts": [
-              "Could you forward the notice, please?",
-              "Send me the notice now.",
-              "Send the notice!"
+              "revert back",
+              "reply",
+              "return back"
             ],
-            "ans": "Could you forward the notice, please?",
-            "category": "connector",
-            "explanation": "Using \"Could you\" makes the request polite and appropriate in a school chat."
+            "ans": "reply",
+            "category": "error_spot",
+            "explanation": "Use \"reply to\" directly; \"revert back\" and \"return back\" are redundant."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the past simple form to describe what you did earlier today.",
+            "prompt": "2. Before sharing a monsoon warning, responsible students always verify the ______ notice.",
             "opts": [
-              "verified",
-              "verify",
-              "verifying"
+              "fast",
+              "loud",
+              "official"
             ],
-            "ans": "verified",
-            "category": "tense",
-            "explanation": "\"Verified\" is the past simple verb needed after \"I\" to describe a completed action."
+            "ans": "official",
+            "category": "collocation",
+            "explanation": "\"Official notice\" is the standard collocation for an authentic school announcement."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best links your opinion to supporting reasons?",
+            "prompt": "3. Because the screenshot had no date, we ______ it was an old rumour from last year.",
             "opts": [
-              "but",
-              "however",
-              "because"
+              "realized",
+              "realizing",
+              "realize"
             ],
-            "ans": "because",
-            "category": "connector",
-            "explanation": "\"Because\" introduces reasons that explain your opinion."
+            "ans": "realized",
+            "category": "tense",
+            "explanation": "\"Had no date\" establishes past context, requiring simple past \"realized\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common \"return back\" slip?",
+            "prompt": "4. The message looked urgent; ______, checking the official website took only thirty seconds.",
             "opts": [
-              "Please return the message after you read it.",
-              "Please return back the message after you read it.",
-              "Please forward the message after you read it."
+              "unless",
+              "however",
+              "because of"
             ],
-            "ans": "Please forward the message after you read it.",
-            "category": "error_spot",
-            "explanation": "Replace the redundant \"return back\" with the correct verb \"forward\"."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" contrasts urgency with how quick and simple verification actually is."
           },
           {
             "id": "q5",
-            "prompt": "5. Which option correctly replaces the \"revert back\" slip?",
+            "prompt": "5. Which phrasing calmly asks a worried friend not to forward an unverified alert?",
             "opts": [
-              "Revert back to me when you have the info.",
-              "Reply to me when you have the info.",
-              "Please revert back to me."
+              "Stop sending fake garbage right now!",
+              "You always believe silly rumours.",
+              "Let us double-check the official portal first before we forward this to the whole class."
             ],
-            "ans": "Reply to me when you have the info.",
-            "category": "error_spot",
-            "explanation": "Use \"reply\" without \"back\" for a natural, concise request."
+            "ans": "Let us double-check the official portal first before we forward this to the whole class.",
+            "category": "register",
+            "explanation": "Inclusive \"Let us double-check...\" avoids blaming your friend while stopping misinformation."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how you checked a forwarded alert about the exam, what you found, and your polite opinion with two reasons.",
         "writingPlaceholder": "Example: I saw a message about the exam being delayed. I opened the school website and the weather department’s page...",
-        "writingSample": "Yesterday a forwarded rumour in our Lahore class chat claimed morning exams were cancelled due to monsoon rain. Before replying, I visited our school’s official portal to verify the real fact: classes remained on schedule with only light drizzle expected. In my polite opinion, checking official updates prevents panic and keeps classmates focused. I shared the verified link calmly so everyone stayed informed.",
+        "writingSample": "Before our morning math exam in Lahore, a classmate received a forwarded monsoon holiday rumour and almost shared it with fifty students. I calmly asked him to pause so we could check the source together on our school’s official portal. Because the viral screenshot lacked a current date or principal’s signature, we quickly confirmed the fact that exams were still on schedule. By messaging our coordinator politely for clarification instead of panicking, we protected our entire class from missing the paper.",
         "rubricKeywords": [
           "verify",
           "official",
@@ -726,7 +801,30 @@
           "Mention the two sources you checked (school portal and weather service).",
           "Include your opinion with exactly two supporting reasons.",
           "Use polite phrasing such as \"could you\" or \"please forward\" and avoid \"return back\" or \"revert back\"."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "check the source",
+            "linkingGuide": "CHEK thuh SORS",
+            "ipa": "/tʃek ðə sɔːs/",
+            "tip": "Keep \"the\" quick and light so \"CHECK\" and \"SOURCE\" stand out clearly."
+          },
+          {
+            "phrase": "reply to me",
+            "linkingGuide": "rih-PLY tuh-mee",
+            "ipa": "/rɪˈplaɪ tə miː/",
+            "tip": "Say \"reply to me\" smoothly — never add redundant \"back\" after \"reply\" or \"return\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When stopping a worried friend from forwarding an unverified monsoon alert:",
+          "phrases": [
+            "Hold on one second — let us check the official noticeboard together before forwarding that.",
+            "Sorry, I meant \"reply to our class teacher\", not \"revert back\".",
+            "Could you read the date on that screenshot aloud so we verify it?"
+          ],
+          "urduTip": "کسی دوست کو غیر مصدقہ پیغام آگے بھیجنے سے روکنے کے لیے نرمی سے \"Hold on one second — let us check...\" کہیں۔"
+        }
       }
     },
     {
@@ -836,22 +934,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "etiquette",
-            "stressGuide": "e-TI-quette",
-            "ipa": "/ˈɛtɪkɛt/",
-            "tip": "Stress the second syllable, keep the final \"ette\" light."
-          },
-          {
             "word": "responsible",
-            "stressGuide": "re-SPON-si-ble",
-            "ipa": "/rɪˈspɒnsəbl/",
-            "tip": "Strong stress on \"SPON\", clear \"s\" sound."
+            "stressGuide": "rih-SPON-suh-bul",
+            "ipa": "/rɪˈspɒn.sə.bəl/",
+            "tip": "Stress the second syllable \"SPON\" cleanly when describing trustworthy online habits."
           },
           {
-            "word": "credible",
-            "stressGuide": "cred-I-ble",
-            "ipa": "/ˈkrɛdəbl/",
-            "tip": "Stress the first syllable, crisp \"ble\" at the end."
+            "word": "advice",
+            "stressGuide": "ud-VYCE",
+            "ipa": "/ədˈvaɪs/",
+            "tip": "End the noun \"advice\" with a crisp \"s\" sound (the verb \"advise\" ends with a \"z\" sound)."
+          },
+          {
+            "word": "helpful",
+            "stressGuide": "HELP-ful",
+            "ipa": "/ˈhelp.fəl/",
+            "tip": "Keep the \"l\" and \"p\" clear in \"HELP\" before softening \"-ful\"."
           }
         ],
         "shadowLines": [
@@ -859,7 +957,7 @@
           "Could you give me advice on how to spot a fake headline?"
         ],
         "speakPrompt": "Explain one digital etiquette rule to a classmate and give two reasons why it matters.",
-        "speakStarter": "\"I believe we should ___ because ___ and ___.\"",
+        "speakStarter": "\"One important digital etiquette rule is ______. For example, if someone posts ______, we should ______.\"",
         "speakingFrame": [
           "1. State your opinion: \"I believe we should ___ because...\"",
           "2. Provide two reasons: \"... because ___ and ___ .\"",
@@ -868,68 +966,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the sentence that correctly uses a polite request for advice:",
+            "prompt": "1. Our senior prefects offered very practical ______ on keeping study chats polite.",
             "opts": [
-              "Give me advice the article.",
-              "Give me an advice on the article.",
-              "Could you give me advice on the article?"
+              "advice",
+              "advices",
+              "an advice"
             ],
-            "ans": "Could you give me advice on the article?",
-            "category": "structure",
-            "explanation": "Use \"Could you\" + verb + \"advice\" for a courteous request."
+            "ans": "advice",
+            "category": "error_spot",
+            "explanation": "\"Advice\" is uncountable in English — say \"helpful advice\" or \"a piece of advice\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Which verb form correctly completes the sentence about past teamwork?",
+            "prompt": "2. Good digital ______ includes respecting classmates’ privacy and avoiding all-caps shouting.",
             "opts": [
-              "verifying",
-              "verified",
-              "verify"
+              "noise",
+              "etiquette",
+              "rumour"
             ],
-            "ans": "verified",
-            "category": "tense",
-            "explanation": "Past simple \"verified\" matches the past context \"Yesterday we ...\"."
+            "ans": "etiquette",
+            "category": "collocation",
+            "explanation": "\"Digital etiquette\" is the standard phrase for respectful online behaviour."
           },
           {
             "id": "q3",
-            "prompt": "3. Select the best connector to add a second reason:",
+            "prompt": "3. Our IT teacher’s poster rules proved ______ helpful for younger learners in Peshawar.",
             "opts": [
-              "Because,",
-              "But,",
-              "Also,"
+              "too much",
+              "much more",
+              "very"
             ],
-            "ans": "Also,",
-            "category": "connector",
-            "explanation": "\"Also\" smoothly adds an additional supporting point."
+            "ans": "very",
+            "category": "structure",
+            "explanation": "Use \"very\" before positive adjectives (\"very helpful\"), never \"too much helpful\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common \"advice\" slip?",
+            "prompt": "4. ______ texting feels quick, reading your message twice prevents rude misunderstandings.",
             "opts": [
-              "Give me advice on how to check it.",
-              "Give me an advise on how to check it.",
-              "Give me an advice on how to check it."
+              "Although",
+              "Because of",
+              "Therefore"
             ],
-            "ans": "Give me advice on how to check it.",
-            "category": "error_spot",
-            "explanation": "\"Advice\" is uncountable; omit the article."
+            "ans": "Although",
+            "category": "connector",
+            "explanation": "\"Although\" cleanly introduces a contrast clause before the main recommendation."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version correctly replaces \"too much helpful\"?",
+            "prompt": "5. Last term our media club ______ five clear chat guidelines for the entire school.",
             "opts": [
-              "The guide was too much helpful.",
-              "The guide was very helpful.",
-              "The guide was much helpful."
+              "publishes",
+              "published",
+              "publishing"
             ],
-            "ans": "The guide was very helpful.",
-            "category": "error_spot",
-            "explanation": "Use the intensifier \"very\" before \"helpful\" for natural phrasing."
+            "ans": "published",
+            "category": "tense",
+            "explanation": "\"Last term\" requires the simple past verb \"published\"."
           }
         ],
         "writingPrompt": "Write a 40-80 word advisory paragraph that states one digital etiquette rule, gives two reasons why it is important, and ends with a polite suggestion for classmates.",
         "writingPlaceholder": "Example: I think we should always verify news before sharing it. First, it stops false rumors. Second, it builds trust among readers. Could everyone check the source before posting?",
-        "writingSample": "One essential rule of digital etiquette is to verify every forwarded alert before posting it in a school study group. First, checking whether a link comes from a credible source prevents false rumours from worrying classmates. Second, following this helpful advice keeps class chats calm and focused on homework. Could everyone pause for ten seconds and add a polite source check before sharing?",
+        "writingSample": "In our Peshawar computer lab, our class designed a digital etiquette poster to give younger students helpful advice about study group chats. First, responsible learners always verify links from credible educational portals so rumours never distract classmates before exams. Second, keeping messages polite and respecting personal privacy prevents hurt feelings and builds trust across every cohort. Although texting feels quick, pausing to check tone and accuracy makes our shared online spaces very helpful, calm, and welcoming for every student.",
         "rubricKeywords": [
           "verify",
           "advice",
@@ -941,18 +1039,525 @@
         "writingChecklist": [
           "Start with a clear opinion statement about a digital rule.",
           "Include exactly two supporting reasons using the target vocabulary (verify, credible, helpful).",
-          "End with a polite suggestion or question and avoid the L1 slips (no \"an advice\", no \"too much helpful\")."
-        ]
+          "End with a polite suggestion or question and avoid the common speaking slips (no \"an advice\", no \"too much helpful\")."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "give helpful advice",
+            "linkingGuide": "GIV HELP-ful ud-VYCE",
+            "ipa": "/ɡɪv ˈhelp.fəl ədˈvaɪs/",
+            "tip": "Say \"advice\" cleanly without \"an\" — it is uncountable in standard English."
+          },
+          {
+            "phrase": "very helpful",
+            "linkingGuide": "VER-ee HELP-ful",
+            "ipa": "/ˈver.i ˈhelp.fəl/",
+            "tip": "Use \"very helpful\" (not \"too much helpful\") with warm emphasis on \"VER-y\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When presenting digital etiquette rules to younger students and clarifying an example:",
+          "phrases": [
+            "Let me give you a piece of practical advice — always protect your classmates’ privacy.",
+            "To explain that rule more simply, read your reply once aloud before hitting send.",
+            "Did that etiquette example make sense, or should I clarify anything?"
+          ],
+          "urduTip": "اصول سمجھاتے وقت مثال واضح کرنے کے لیے \"To explain that rule more simply...\" استعمال کریں۔"
+        }
       }
     },
     {
       "id": "u2-l5",
       "unitId": "u2",
       "orderIndex": 5,
-      "title": "Unit 2 Speaking & Digital Citizenship Checkpoint",
+      "title": "Tone in Text & Voice Notes: Avoiding Group-Chat Misunderstandings",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Transform blunt, hurried class-chat texts into warm, clear messages and voice notes that prevent misunderstandings and protect privacy.",
+        "whyMatters": "Without facial expressions in text messages, short commands easily look rude — learning courteous digital phrasing keeps study groups harmonious.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کلاس گروپ چیٹ اور وائس نوٹس میں شائستہ لہجہ کیسے اختیار کریں تاکہ غلط فہمی نہ ہو اور سب کی رازداری محفوظ رہے۔",
+        "scenario": {
+          "setting": "Class Study Group Chat, Karachi",
+          "role": "Study Group Coordinator clarifying a deadline and checking tone before messaging peers",
+          "goal": "Soften abrupt texts, ask kindly for clarification, and respect privacy using \"etiquette\", \"misunderstanding\", \"clarification\", and \"privacy\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot why this group-chat message sounds pushy and contains two grammar slips, then reveal the courteous English version:",
+          "slipSentence": "Why you didn’t seen my message? Revert back to me fast with Bilal’s home number.",
+          "correctedSentence": "Hi Sana, did you get a chance to read my message? Please reply when you have a moment — and let’s ask Bilal first to respect his privacy.",
+          "why": "Replace \"Why you didn’t seen...?\" with \"Did you get a chance to read...?\", replace \"Revert back fast\" with \"Please reply when you have a moment\", and protect classmate privacy."
+        },
+        "conceptTitle": "Add Context, Soften Requests & Guard Classmate Privacy",
+        "conceptLead": "Before sending a text or voice note in a busy study group, run this quick 3-point tone check:",
+        "urduConcept": "گروپ چیٹ میں پیغام بھیجنے سے پہلے تین باتیں دیکھیں: مختصر سلام، شائستہ درخواست، اور کسی کی ذاتی معلومات شیئر نہ کرنا۔",
+        "keyRules": [
+          {
+            "title": "Replace Pushy Demands With Courteous Openers",
+            "rule": "Say \"Please reply when you have a moment\" or \"Did you get a chance to read...?\" instead of \"Revert back fast\".",
+            "example": "Assalam-o-Alaikum, did you get a chance to check my science notes? Please reply when you have a moment."
+          },
+          {
+            "title": "Ask for Clarification Calmly",
+            "rule": "When a short text feels unclear or abrupt, ask for clarification instead of assuming anger.",
+            "example": "Just to avoid a misunderstanding, could you send a quick clarification on which page we are presenting?"
+          },
+          {
+            "title": "Protect Personal Privacy Always",
+            "rule": "Never post a classmate’s phone number, address, or private photo in a public chat without consent.",
+            "example": "Out of respect for Bilal’s privacy, please message him directly rather than sharing his number in the group."
+          }
+        ],
+        "badExample": "\"Why you didn’t seen my message? Revert back fast and send Bilal number here.\"",
+        "goodExample": "\"Hi! Did you get a chance to read my message? Please reply when you have a moment, and let’s ask Bilal directly to respect his privacy.\"",
+        "examples": [
+          {
+            "sentence": "Did you get a chance to listen to my voice note about tomorrow’s Karachi lab quiz?",
+            "tip": "Warm, non-accusatory check-in that avoids putting a classmate on the defensive."
+          },
+          {
+            "sentence": "Just to avoid any misunderstanding, could you share a brief clarification on our slide order?",
+            "tip": "Uses \"misunderstanding\" and \"clarification\" cleanly."
+          },
+          {
+            "sentence": "Good digital etiquette means protecting everyone’s privacy before forwarding contact details.",
+            "tip": "Connects \"etiquette\" and \"privacy\" in a clear principle."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Revert back to me fast about the notes.",
+            "naturalEnglish": "Please reply to me when you have a moment about the notes.",
+            "urduHint": "\"Revert back fast\" سخت اور غیر فطری لگتا ہے؛ \"Please reply when you have a moment\" بولیں۔",
+            "explanation": "\"Revert\" means to return to a previous state — for messages, use \"reply to me\" with a polite softener."
+          },
+          {
+            "commonSlip": "Why you didn’t seen my message last night?",
+            "naturalEnglish": "Did you get a chance to read my message last night?",
+            "urduHint": "\"didn’t\" کے بعد فعل کی پہلی حالت آتی ہے، اور شائستہ انداز میں \"Did you get a chance to read...?\" پوچھیں۔",
+            "explanation": "Pair \"did\" with base verb (\"read\"/\"see\") and soften the tone so you do not sound accusing in a chat."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hira",
+            "line": "Zain, I noticed my short text in our Karachi study group sounded a bit sharp, and now Hamza thinks I am upset with him.",
+            "highlight": "sounded a bit sharp",
+            "urduGloss": "زین، مجھے احساس ہوا کہ کراچی اسٹڈی گروپ میں میرا مختصر پیغام کچھ سخت لگا، اور اب حمزہ سمجھ رہا ہے کہ میں ناراض ہوں۔"
+          },
+          {
+            "speaker": "Zain",
+            "line": "That happens easily in text chats! Sending a calm thirty-second voice note for clarification usually clears up any misunderstanding.",
+            "highlight": "clears up any misunderstanding",
+            "urduGloss": "ٹیکسٹ چیٹ میں ایسا آسانی سے ہو جاتا ہے! وضاحت کے لیے تیس سیکنڈ کا پُرسکون وائس نوٹ بھیجنے سے غلط فہمی فوراً دور ہو جاتی ہے۔"
+          },
+          {
+            "speaker": "Hira",
+            "line": "Good idea! Instead of asking \"Why didn’t you reply?\", I can say, \"Did you get a chance to read my update? Please reply when you have a moment.\"",
+            "highlight": "Please reply when you have a moment",
+            "urduGloss": "اچھا خیال ہے! سخت سوال کے بجائے میں کہوں گی: کیا آپ کو میرا پیغام پڑھنے کا موقع ملا؟ جب فرصت ہو تو جواب دیجیے گا۔"
+          },
+          {
+            "speaker": "Zain",
+            "line": "That sounds much warmer and models great digital etiquette. Also, should I post Hamza’s home phone number in the group so others call him?",
+            "highlight": "models great digital etiquette",
+            "urduGloss": "یہ بہت زیادہ شائستہ لگتا ہے اور اچھے ڈیجیٹل آداب کی مثال ہے۔ کیا میں گروپ میں حمزہ کا گھر کا نمبر شیئر کر دوں؟"
+          },
+          {
+            "speaker": "Hira",
+            "line": "No, let us respect Hamza’s privacy and ask him directly first — responsible classmates never share private numbers without permission.",
+            "highlight": "respect Hamza’s privacy",
+            "urduGloss": "نہیں، آئیے حمزہ کی رازداری کا احترام کریں اور پہلے خود اس سے پوچھیں — ذمہ دار ساتھی اجازت کے بغیر ذاتی نمبر شیئر نہیں کرتے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "misunderstanding",
+            "stressGuide": "mis-un-der-STAN-ding",
+            "ipa": "/ˌmɪs.ʌn.dəˈstæn.dɪŋ/",
+            "tip": "Build smoothly through the first three light beats and land firmly on \"STAN\"."
+          },
+          {
+            "word": "clarification",
+            "stressGuide": "klar-uh-fih-KAY-shun",
+            "ipa": "/ˌklær.ɪ.fɪˈkeɪ.ʃən/",
+            "tip": "Place primary stress on \"KAY\" cleanly before softening \"-shun\"."
+          },
+          {
+            "word": "privacy",
+            "stressGuide": "PRIV-uh-see",
+            "ipa": "/ˈprɪv.ə.si/",
+            "tip": "Stress the first syllable cleanly and keep \"-uh-see\" light and smooth."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "did you get a chance",
+            "linkingGuide": "did-joo GET-uh CHAHNS",
+            "ipa": "/dɪdʒuː ɡet ə tʃɑːns/",
+            "tip": "Blend \"did\" + \"you\" warmly into \"did-joo\" so your follow-up question sounds friendly, never harsh."
+          },
+          {
+            "phrase": "when you have a moment",
+            "linkingGuide": "wen-yoo HAV-uh MOH-munt",
+            "ipa": "/wen juː hæv ə ˈməʊ.mənt/",
+            "tip": "Link \"have\" into weak \"a\" smoothly to close a courteous text or voice note."
+          }
+        ],
+        "shadowLines": [
+          "Did you get a chance to read my update? Please reply when you have a moment so we avoid any misunderstanding.",
+          "Good digital etiquette means asking politely for clarification and protecting every classmate’s privacy."
+        ],
+        "speakPrompt": "Record a calm 30-second voice note for your class study group clearing up a text misunderstanding, asking politely for clarification, and reminding peers about privacy.",
+        "speakStarter": "\"Hi everyone, just to avoid a misunderstanding about ______, could we share a quick clarification? Please reply ______, and remember to protect ______.\"",
+        "speakingFrame": [
+          "1. Open warmly and clear up any possible misunderstanding calmly.",
+          "2. Ask politely for clarification (\"Did you get a chance to... / Please reply when you have a moment\").",
+          "3. Close with one practical privacy reminder for the study group."
+        ],
+        "conversationalRepair": {
+          "situation": "When you realize a short message or voice note could be misread by a classmate:",
+          "phrases": [
+            "Sorry if my earlier text sounded rushed — I just wanted quick clarification on the deadline.",
+            "Let me rephrase that warmly so there is no misunderstanding between us.",
+            "Take your time replying — I know everyone has homework tonight."
+          ],
+          "urduTip": "اگر پیغام جلدی میں سخت محسوس ہو تو فوراً \"Sorry if my earlier text sounded rushed...\" کہہ کر غلط فہمی دور کریں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which follow-up message uses the warmest, most polite group-chat register?",
+            "opts": [
+              "Why you didn’t seen my message yet?",
+              "Revert back to me fast right now!",
+              "Did you get a chance to read my update? Please reply when you have a moment."
+            ],
+            "ans": "Did you get a chance to read my update? Please reply when you have a moment.",
+            "category": "register",
+            "explanation": "Courteous check-ins keep study chats supportive instead of confrontational."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Sending a calm thirty-second voice note can quickly clear up a group-chat ______.",
+            "opts": [
+              "misunderstanding",
+              "rumouring",
+              "privacy"
+            ],
+            "ans": "misunderstanding",
+            "category": "collocation",
+            "explanation": "\"Clear up a misunderstanding\" is the natural English collocation."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Responsible classmates always ______ each other’s privacy by never posting personal phone numbers.",
+            "opts": [
+              "respecting",
+              "respect",
+              "respects"
+            ],
+            "ans": "respect",
+            "category": "collocation",
+            "explanation": "\"Respect someone’s privacy\" is the accurate collocation; plural subject takes base \"respect\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Short texts lack facial expressions; ______, adding one polite line keeps tone clear.",
+            "opts": [
+              "unless",
+              "although",
+              "therefore"
+            ],
+            "ans": "therefore",
+            "category": "connector",
+            "explanation": "\"Therefore\" links the limitation of short texts directly to the helpful solution."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence avoids the grammar slip \"Why you didn’t seen\" and \"revert back\"?",
+            "opts": [
+              "Did you see my message? Please reply when you have a moment.",
+              "Why you didn’t seen my message and revert back?",
+              "Why didn’t you seen my message? Please revert back."
+            ],
+            "ans": "Did you see my message? Please reply when you have a moment.",
+            "category": "error_spot",
+            "explanation": "Use \"Did you see...?\" (base verb) and \"Please reply\" (without \"revert back\")."
+          }
+        ],
+        "writingPrompt": "Write 70–95 words explaining how you cleared up a group-chat misunderstanding in Karachi using polite voice-note etiquette, clarification, and respect for privacy.",
+        "writingPlaceholder": "Example: Yesterday evening a short message in our Karachi study group caused a small misunderstanding...",
+        "writingSample": "Yesterday evening a hurried message in our Karachi study group caused a small misunderstanding because text lacks tone of voice. Instead of writing an abrupt follow-up, I recorded a warm voice note asking whether my teammate had a chance to read our slides and requesting brief clarification when he had a moment. When another friend offered to post a home phone number in the chat, I politely reminded everyone to respect classmate privacy. Thoughtful digital etiquette keeps our study group calm and trustworthy.",
+        "rubricKeywords": [
+          "misunderstanding",
+          "clarification",
+          "privacy",
+          "etiquette",
+          "polite",
+          "trustworthy"
+        ],
+        "writingChecklist": [
+          "Explain how a calm message or voice note cleared up a misunderstanding.",
+          "Include \"clarification\", \"privacy\", and \"etiquette\" naturally.",
+          "Avoid \"revert back\" and \"Why you didn’t seen\"."
+        ]
+      }
+    },
+    {
+      "id": "u2-l6",
+      "unitId": "u2",
+      "orderIndex": 6,
+      "title": "Role-Play: Calming a Class Group Chat After a False Exam Rumour",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Handle a lively 6-turn evening study call where two class monitors verify a false exam-cancellation rumour on the official portal and draft a calm group correction.",
+        "whyMatters": "Misinformation spreads fastest right before exams — calm fact-checking language protects your entire cohort from panic.",
+        "urduIntro": "اس رول پلے میں آپ امتحان منسوخ ہونے کی جھوٹی افواہ کے بعد اسکول کے سرکاری پورٹل سے تصدیق کرنے اور کلاس گروپ کو پُرسکون پیغام بھیجنے کی مشق کریں گے۔",
+        "scenario": {
+          "setting": "Evening Study Voice Call, Lahore",
+          "role": "Class Monitor verifying an exam rumour with a co-monitor before messaging 40 classmates",
+          "goal": "Check the official school portal, debunk the rumour politely, and encourage peers using \"verify\", \"rumour\", \"official\", \"double-check\", and \"check the source\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two common everyday slips in this exam-rumour chat, then reveal the natural English version:",
+          "slipSentence": "Wait, don’t forward uselessly! Let us check if this news is hundred percent confirm.",
+          "correctedSentence": "Let’s double-check the source before forwarding it, and see whether this update is officially confirmed on the school portal.",
+          "why": "Replace \"don’t forward uselessly\" with \"Let’s double-check the source before forwarding it\", and \"hundred percent confirm\" with \"officially confirmed\"."
+        },
+        "conceptTitle": "Pause Panic -> Check the Official Portal -> Post a Calm Correction",
+        "conceptLead": "Follow three steady steps whenever a viral exam rumour hits your class group:",
+        "urduConcept": "امتحان کی افواہ پھیلنے پر تین پُرسکون قدم اٹھائیں: گھبراہٹ روکیں، سرکاری پورٹل سے تصدیق کریں، اور شائستہ وضاحت پوسٹ کریں۔",
+        "keyRules": [
+          {
+            "title": "Use \"Officially Confirmed\" Instead of \"Hundred Percent Confirm\"",
+            "rule": "Pair the adverb \"officially\" with the past participle \"confirmed\" (\"officially confirmed on the school portal\").",
+            "example": "Only trust timetable changes that are officially confirmed on our school portal."
+          },
+          {
+            "title": "Invite Verification Without Shaming Classmates",
+            "rule": "Say \"Let’s double-check the source before forwarding it\" instead of scolding peers.",
+            "example": "Thanks for alerting us — let’s double-check the source together before forwarding it further."
+          },
+          {
+            "title": "Share a Clear, Link-Backed Correction",
+            "rule": "State the verified fact clearly in one calm sentence so anxious classmates return to revising.",
+            "example": "Quick clarification: I just checked the official portal, and tomorrow’s science exam is running on schedule at 8:30 a.m."
+          }
+        ],
+        "badExample": "\"Don’t forward uselessly, this news is not hundred percent confirm!\"",
+        "goodExample": "\"Let’s double-check the source before forwarding it — I just checked the school portal, and our exam schedule is officially confirmed for 8:30 a.m.\"",
+        "examples": [
+          {
+            "sentence": "This update is officially confirmed on the Lahore school portal, so tomorrow’s exam is unchanged.",
+            "tip": "Uses accurate passive \"officially confirmed\" cleanly."
+          },
+          {
+            "sentence": "Let’s double-check the source before forwarding any voice note in our study group.",
+            "tip": "Calm, collaborative wording that avoids lecturing friends."
+          },
+          {
+            "sentence": "Once we verify the notice, we can post one short clarification to stop the rumour.",
+            "tip": "Combines \"verify\", \"clarification\", and \"rumour\" smoothly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "This exam holiday news is hundred percent confirm.",
+            "naturalEnglish": "This exam update is officially confirmed on the school portal.",
+            "urduHint": "\"hundred percent confirm\" کے بجائے \"officially confirmed\" درست اور مؤثر انگریزی ہے۔",
+            "explanation": "Use the passive adjective/participle \"officially confirmed\" rather than \"hundred percent confirm\"."
+          },
+          {
+            "commonSlip": "Don’t forward messages uselessly in the group.",
+            "naturalEnglish": "Let’s double-check the source before forwarding messages in the group.",
+            "urduHint": "ڈانٹنے کے بجائے \"Let’s double-check the source before forwarding...\" سے ساتھیوں کی رہنمائی کریں۔",
+            "explanation": "Constructive, polite phrasing encourages better habits far more effectively than \"uselessly\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Omar",
+            "line": "Aiman, twenty students just flooded our Lahore class chat saying tomorrow’s chemistry exam is cancelled because of rain!",
+            "highlight": "tomorrow’s chemistry exam is cancelled",
+            "urduGloss": "ایمن، بیس طلبہ نے ابھی لاہور کلاس چیٹ میں پیغامات بھر دیے ہیں کہ بارش کی وجہ سے کل کا کیمسٹری امتحان منسوخ ہو گیا ہے!"
+          },
+          {
+            "speaker": "Aiman",
+            "line": "Take a breath — let’s double-check the source before anyone stops revising. Did anyone link an official school notice?",
+            "highlight": "double-check the source",
+            "urduGloss": "پُرسکون ہو جاؤ — کسی کے پڑھائی روکنے سے پہلے آئیے ذریعے کی تصدیق کریں۔ کیا کسی نے اسکول کا باضابطہ نوٹس بھیجا؟"
+          },
+          {
+            "speaker": "Omar",
+            "line": "No, it is only an undated audio clip forwarded from another campus, yet people keep sharing it!",
+            "highlight": "an undated audio clip",
+            "urduGloss": "نہیں، یہ صرف کسی اور کیمپس کا بغیر تاریخ والا آڈیو کلپ ہے، پھر بھی لوگ اسے آگے بھیجے جا رہے ہیں!"
+          },
+          {
+            "speaker": "Aiman",
+            "line": "I just opened the school portal and verified our announcements page — tomorrow’s exam is officially confirmed for 8:30 a.m.",
+            "highlight": "officially confirmed",
+            "urduGloss": "میں نے ابھی اسکول پورٹل پر اعلانات کا صفحہ چیک کر کے تصدیق کی ہے — کل کا امتحان صبح ساڑھے آٹھ بجے باضابطہ طور پر طے ہے۔"
+          },
+          {
+            "speaker": "Omar",
+            "line": "What a relief! How should we calm the group chat without embarrassing the friend who forwarded the rumour?",
+            "highlight": "without embarrassing the friend",
+            "urduGloss": "کتنا سکون ملا! افواہ بھیجنے والے دوست کو شرمندہ کیے بغیر ہم گروپ چیٹ کو کیسے پُرسکون کریں؟"
+          },
+          {
+            "speaker": "Aiman",
+            "line": "Let’s write: \"Quick clarification — we checked the official portal, and tomorrow’s paper is on schedule. Let’s always check the source before forwarding!\"",
+            "highlight": "check the source before forwarding",
+            "urduGloss": "آئیے لکھیں: مختصر وضاحت — ہم نے سرکاری پورٹل چیک کیا ہے، کل کا پرچہ وقت پر ہوگا۔ آئندہ آگے بھیجنے سے پہلے ذریعے کی تصدیق ضرور کریں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "portal",
+            "stressGuide": "POR-tul",
+            "ipa": "/ˈpɔː.təl/",
+            "tip": "Stress the first syllable \"POR\" clearly when directing peers to the school website."
+          },
+          {
+            "word": "confirmed",
+            "stressGuide": "kun-FURMD",
+            "ipa": "/kənˈfɜːmd/",
+            "tip": "Stress \"FURMD\" and finish with a crisp single-syllable \"/d/\" ending."
+          },
+          {
+            "word": "calmly",
+            "stressGuide": "KAHM-lee",
+            "ipa": "/ˈkɑːm.li/",
+            "tip": "Keep the \"l\" in \"calm\" completely silent (\"KAHM-lee\")."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "officially confirmed",
+            "linkingGuide": "uh-FISH-uh-lee kun-FURMD",
+            "ipa": "/əˈfɪʃ.əl.i kənˈfɜːmd/",
+            "tip": "Pair the two stresses (\"FISH\" and \"FURMD\") smoothly to sound trustworthy and steady."
+          },
+          {
+            "phrase": "before forwarding it",
+            "linkingGuide": "bih-FOR FOR-wer-ding-it",
+            "ipa": "/bɪˈfɔː ˈfɔː.wə.dɪŋ ɪt/",
+            "tip": "Glide smoothly from \"-ing\" into \"it\" without stopping hard between words."
+          }
+        ],
+        "shadowLines": [
+          "Let’s double-check the source before forwarding it so we do not spread an unverified exam rumour.",
+          "I just checked the official portal, and tomorrow’s chemistry paper is officially confirmed for 8:30 a.m."
+        ],
+        "speakPrompt": "Act out a calm 30-second evening call checking an exam rumour on the official portal and wording a polite clarification for your class chat.",
+        "speakStarter": "\"Wait — let’s double-check ______ before forwarding it. I checked the official portal, and ______ is officially confirmed, so let’s post ______.\"",
+        "speakingFrame": [
+          "1. Pause the panic calmly (\"Let’s double-check the source before forwarding it\").",
+          "2. Report what is officially confirmed on the school portal.",
+          "3. Propose a polite, non-blaming clarification message for the whole class."
+        ],
+        "conversationalRepair": {
+          "situation": "When calming a fast-moving study call and making sure your co-monitor agrees on the wording:",
+          "phrases": [
+            "Wait — let me read that draft message aloud once to make sure the tone sounds calm.",
+            "Actually, let’s say \"officially confirmed on the portal\" so everyone knows where we checked.",
+            "Does that clarification sound fair and polite before I post it?"
+          ],
+          "urduTip": "گروپ میں وضاحت بھیجنے سے پہلے ساتھی سے رائے لینے کے لیے \"Does that clarification sound fair and polite?\" پوچھیں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Tomorrow’s chemistry timetable is officially ______ on the Lahore school portal.",
+            "opts": [
+              "confirm",
+              "confirmed",
+              "confirming"
+            ],
+            "ans": "confirmed",
+            "category": "structure",
+            "explanation": "Use the passive participle \"officially confirmed\" after \"is\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Whenever an urgent rumour appears online, responsible learners ______ the source first.",
+            "opts": [
+              "double-make",
+              "double-say",
+              "double-check"
+            ],
+            "ans": "double-check",
+            "category": "collocation",
+            "explanation": "\"Double-check the source\" is the natural verification collocation."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which group message corrects a false rumour with the calmest, most courteous register?",
+            "opts": [
+              "Quick clarification: we verified on the official portal that tomorrow’s exam is on schedule.",
+              "Stop forwarding useless nonsense!",
+              "Whoever sent that clip is foolish."
+            ],
+            "ans": "Quick clarification: we verified on the official portal that tomorrow’s exam is on schedule.",
+            "category": "register",
+            "explanation": "Focusing calmly on verified facts resolves panic without shaming any classmate."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Last night our class monitors ______ the portal and stopped a false holiday rumour.",
+            "opts": [
+              "check",
+              "checked",
+              "checking"
+            ],
+            "ans": "checked",
+            "category": "tense",
+            "explanation": "\"Last night\" signals simple past tense \"checked\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence avoids the slips \"hundred percent confirm\" and \"forward uselessly\"?",
+            "opts": [
+              "Don’t forward uselessly unless news is hundred percent confirm.",
+              "Never forward uselessly before confirm news.",
+              "Let’s double-check the source before forwarding unless an update is officially confirmed."
+            ],
+            "ans": "Let’s double-check the source before forwarding unless an update is officially confirmed.",
+            "category": "error_spot",
+            "explanation": "Use \"double-check the source before forwarding\" and \"officially confirmed\"."
+          }
+        ],
+        "writingPrompt": "Write 70–95 words recounting how you and a co-monitor calmed a Lahore class group chat after a false exam rumour using \"verify\", \"rumour\", \"official\", \"double-check\", and \"clarification\".",
+        "writingPlaceholder": "Example: Last evening an undated exam rumour flooded our Lahore class study chat...",
+        "writingSample": "Last evening an undated voice clip claiming our chemistry exam was cancelled flooded our Lahore study chat. Instead of panicking, my co-monitor and I decided to double-check the source calmly on the school’s official portal. After we verified that tomorrow’s paper was officially confirmed for 8:30 a.m., we drafted a polite clarification without embarrassing anyone who had shared the rumour. Encouraging classmates to check the source before forwarding restored calm within five minutes so everyone returned to focused revision.",
+        "rubricKeywords": [
+          "verify",
+          "rumour",
+          "official",
+          "double-check",
+          "clarification",
+          "source"
+        ],
+        "writingChecklist": [
+          "Describe how you verified the rumour on an official school portal.",
+          "Use \"officially confirmed\" and \"double-check the source\" accurately.",
+          "Keep the group correction polite and non-blaming."
+        ]
+      }
+    },
+    {
+      "id": "u2-l7",
+      "unitId": "u2",
+      "orderIndex": 7,
+      "title": "Unit 6 Digital Communication & Fact-Checking Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 17,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Deliver a concise 2-minute opinion on why checking online news matters, using two simple reasons and polite language.",
         "whyMatters": "Fact-checking builds trust online and shows respect for others, helping everyone stay informed without spreading rumors.",
@@ -1053,21 +1658,21 @@
         "pronunciationFocus": [
           {
             "word": "verify",
-            "stressGuide": "VER-i-fy",
-            "ipa": "/ˈvɛr.ɪ.faɪ/",
-            "tip": "Stress the first syllable, keep the ending light."
+            "stressGuide": "VER-ih-fy",
+            "ipa": "/ˈver.ɪ.faɪ/",
+            "tip": "Stress the first syllable \"VER\" crisply during your awareness talk."
           },
           {
             "word": "etiquette",
-            "stressGuide": "et-i-QUET-te",
-            "ipa": "/ˈe.tɪ.ket/",
-            "tip": "Strong stress on the first syllable, crisp \"quet\"."
+            "stressGuide": "ET-ih-ket",
+            "ipa": "/ˈet.ɪ.ket/",
+            "tip": "Stress \"ET\" cleanly and keep the ending short (\"-ket\")."
           },
           {
-            "word": "credible",
-            "stressGuide": "cred-i-BLE",
-            "ipa": "/ˈkrɛd.ɪ.bəl/",
-            "tip": "Stress the first syllable, make the final \"ble\" clear."
+            "word": "misunderstanding",
+            "stressGuide": "mis-un-der-STAN-ding",
+            "ipa": "/ˌmɪs.ʌn.dəˈstæn.dɪŋ/",
+            "tip": "Land steadily on \"STAN\" as you explain why tone matters online."
           }
         ],
         "shadowLines": [
@@ -1075,7 +1680,7 @@
           "I see your point, however checking the source first respects online etiquette."
         ],
         "speakPrompt": "Deliver a 2-minute stance on why fact-checking online news is important, using two reasons and a polite disagreement if challenged.",
-        "speakStarter": "\"I believe we should verify news before sharing because ___ and ___ . If someone disagrees, you could say ___ .\"",
+        "speakStarter": "\"In my view, smart digital communication starts with ______. First, we should double-check ______; on the other hand, we must also protect ______.\"",
         "speakingFrame": [
           "1. State your opinion: \"I believe...\"",
           "2. Provide two reasons: \"because... and because...\"",
@@ -1084,68 +1689,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the sentence that correctly uses the vocabulary word \"credible\":",
+            "prompt": "1. Always ______ the source on an official portal before forwarding an urgent message.",
             "opts": [
-              "Credible is a nice word for any story.",
-              "The article is credible because it cites official sources.",
-              "The rumor was credible, so we shared it immediately."
+              "check",
+              "say",
+              "do"
             ],
-            "ans": "The article is credible because it cites official sources.",
-            "category": "structure",
-            "explanation": "Place \"credible\" before the noun and follow with a reason using \"because\"."
+            "ans": "check",
+            "category": "collocation",
+            "explanation": "\"Check the source\" is the core fact-checking collocation."
           },
           {
             "id": "q2",
-            "prompt": "2. Which option uses the correct past tense for a completed action?",
+            "prompt": "2. Which closing line uses the most respectful, balanced register for a school cyber-safety talk?",
             "opts": [
-              "We verify the news yesterday.",
-              "We verified the news yesterday.",
-              "We verifying the news yesterday."
+              "Stop acting foolish online, bye.",
+              "Thank you for listening — by verifying sources and respecting privacy, we keep our school chats calm and helpful.",
+              "You must obey my rules on WhatsApp now."
             ],
-            "ans": "We verified the news yesterday.",
-            "category": "tense",
-            "explanation": "Past simple \"verified\" matches the time marker \"yesterday\"."
+            "ans": "Thank you for listening — by verifying sources and respecting privacy, we keep our school chats calm and helpful.",
+            "category": "register",
+            "explanation": "Respectful, inclusive closing phrasing inspires positive digital habits."
           },
           {
             "id": "q3",
-            "prompt": "3. Select the best connector to add a second reason politely:",
+            "prompt": "3. Last Friday my ______ sent a useful library link after verifying the official website.",
             "opts": [
-              "Also,",
-              "But,",
-              "However,"
+              "cousin brother",
+              "real cousin brother",
+              "cousin"
             ],
-            "ans": "Also,",
-            "category": "connector",
-            "explanation": "\"Also\" adds another supporting point smoothly after the first reason."
+            "ans": "cousin",
+            "category": "error_spot",
+            "explanation": "Always use simply \"cousin\" (never \"cousin brother/sister\")."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the redundant family term?",
+            "prompt": "4. Fast chats save time; on the other ______, rushing without checking spreads false rumours.",
             "opts": [
-              "My cousin brother sent the link.",
-              "My cousin brother of mine sent the link.",
-              "My cousin sent the link."
+              "hand",
+              "side",
+              "part"
             ],
-            "ans": "My cousin sent the link.",
-            "category": "error_spot",
-            "explanation": "English does not repeat the relationship; \"cousin\" alone is sufficient."
+            "ans": "hand",
+            "category": "connector",
+            "explanation": "\"On the other hand\" smoothly balances two contrasting points."
           },
           {
             "id": "q5",
-            "prompt": "5. Which wording correctly expresses the advice without redundancy?",
+            "prompt": "5. Last month our Karachi media club ______ a workshop on privacy and polite voice notes.",
             "opts": [
-              "Check the source before forwarding.",
-              "Do not forward without checking it first time.",
-              "Do not forward without checking it first time now."
+              "hosts",
+              "hosted",
+              "hosting"
             ],
-            "ans": "Check the source before forwarding.",
-            "category": "error_spot",
-            "explanation": "The phrase removes the unnecessary \"first time\" and uses a clear imperative."
+            "ans": "hosted",
+            "category": "tense",
+            "explanation": "\"Last month\" requires simple past tense \"hosted\"."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph giving your opinion on why fact-checking online news is essential, include two reasons, and show a polite way to disagree with a classmate’s opposite view.",
         "writingPlaceholder": "Example: I think we must verify news before sharing because ... and ... . If someone says ... I would respond ...",
-        "writingSample": "In my opinion, good digital etiquette requires students to verify online headlines before forwarding them. There are two clear reasons: first, checking credible educational portals stops misleading rumours quickly; second, it shows respect for classmates’ study time. If a peer argues that sharing fast matters more, I would reply in a polite tone: \"I hear your view; however, verifying the source protects everyone.\"",
+        "writingSample": "In my opinion, responsible digital etiquette depends on two daily habits for every Pakistani student. There are two clear reasons: first, whenever an urgent exam message arrives from a cousin or group chat, we must verify the source on an official, credible portal before forwarding it; second, keeping our tone polite and protecting classmates’ privacy prevents unnecessary misunderstandings. If a classmate argues that speed matters most, I would calmly reply, \"I see your point; however, double-checking credible notices protects everyone.\"",
         "rubricKeywords": [
           "verify",
           "etiquette",
@@ -1158,7 +1763,35 @@
           "State your clear opinion at the beginning.",
           "Provide exactly two supporting reasons using \"because\" or \"since\".",
           "Include a polite disagreement phrase such as \"I see your point, however...\""
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u12",
+          "prompt": "Bridge from Foundation Unit 5: tell a 20-second past-tense story about a time fact-checking saved your class from confusion, then close with your digital-etiquette stance.",
+          "answerHint": "Try \"Last week an unexpected rumour spread in our group; however, we double-checked the official portal and felt relieved in the end.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "verify before you share",
+            "linkingGuide": "VER-ih-fy bih-FOR yoo SHAIR",
+            "ipa": "/ˈver.ɪ.faɪ bɪˈfɔː juː ʃeər/",
+            "tip": "Create a memorable rhythm by stressing \"VER-ify\" and \"SHARE\" cleanly."
+          },
+          {
+            "phrase": "disagree politely",
+            "linkingGuide": "dis-uh-GREE puh-LYTE-lee",
+            "ipa": "/ˌdɪs.əˈɡriː pəˈlaɪt.li/",
+            "tip": "Match the two main stresses (\"GREE\" and \"LYTE\") with steady, welcoming tone."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 6 Cyber-Safety Talk if you want to clarify a point or correct a phrasing slip:",
+          "phrases": [
+            "Let me clarify that second point with a real example from our school chat.",
+            "Actually, I meant \"my cousin sent that link\", not \"cousin brother\".",
+            "To sum up my talk, checking the source and respecting privacy protect every student."
+          ],
+          "urduTip": "تقریر کے دوران کسی نقطے کی مزید وضاحت کے لیے \"Let me clarify that second point with a real example...\" بولیں۔"
+        }
       }
     }
   ]

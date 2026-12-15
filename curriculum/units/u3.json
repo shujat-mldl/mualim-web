@@ -6,7 +6,7 @@
   "focusSkills": "Writing, Grammar & Speaking",
   "summary": "Keep your present and past verbs accurate and connect ideas smoothly while speaking and writing.",
   "whyItMatters": "Accurate tenses and linking words make your answers much easier for teachers and listeners to follow.",
-  "speakingTargetMin": 32,
+  "speakingTargetMin": 56,
   "objectives": [
     "Keep verbs consistent when talking about finished past events.",
     "Connect short sentences naturally using because, although, and however."
@@ -77,6 +77,30 @@
       "ipa": "/kætʃ ʌp/",
       "urdu": "پچھلا کام پورا کرنا",
       "ex": "Saad stayed after chemistry class to help his partner catch up on the notes."
+    },
+    {
+      "word": "meanwhile",
+      "ipa": "/ˈmiːn.waɪl/",
+      "urdu": "اِسی دوران",
+      "ex": "I timed the filtration trial; meanwhile, Bilal wrote every measurement in our logbook."
+    },
+    {
+      "word": "gradually",
+      "ipa": "/ˈɡrædʒ.u.ə.li/",
+      "urdu": "بتدریج / آہستہ آہستہ",
+      "ex": "With consistent speaking practice, our fluency has gradually improved this term."
+    },
+    {
+      "word": "recently",
+      "ipa": "/ˈriː.sənt.li/",
+      "urdu": "حال ہی میں",
+      "ex": "Recently our Faisalabad coding club has built a solar-powered temperature logger."
+    },
+    {
+      "word": "as a result",
+      "ipa": "/æz ə rɪˈzʌlt/",
+      "urdu": "نتیجے کے طور پر",
+      "ex": "We practiced our tense transitions daily; as a result, our lab explanations sound much clearer."
     }
   ],
   "requiresCheckpoint": false,
@@ -211,7 +235,7 @@
           "Yesterday we went to the lab early and tested the solar circuit because the sun was bright."
         ],
         "speakPrompt": "Describe your daily lab routine and then tell what happened yesterday during the solar circuit test, linking the two with a connector.",
-        "speakStarter": "\"Every morning I ... . Yesterday we ... because ...\"",
+        "speakStarter": "\"Every weekday our class ______ in the lab; yesterday, however, we ______ and practiced ______.\"",
         "speakingFrame": [
           "1. State your routine in present simple: \"Every morning I ...\"",
           "2. Mention yesterday’s event in past simple and add a connector: \"Yesterday we ... because/although/however ...\"",
@@ -220,68 +244,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses present simple for a daily habit?",
+            "prompt": "1. Every morning our physics class ______ the solar voltage readings in a shared logbook.",
             "opts": [
-              "I always checking the equipment before class.",
-              "I always check the equipment before class.",
-              "I always checked the equipment before class."
+              "recording",
+              "recorded",
+              "records"
             ],
-            "ans": "I always check the equipment before class.",
+            "ans": "records",
             "category": "tense",
-            "explanation": "Present simple \"check\" describes a regular habit."
+            "explanation": "\"Every morning\" signals a regular present habit, so singular \"our physics class\" takes \"records\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the sentence that correctly links two ideas with \"because\".",
+            "prompt": "2. Explain each lab step in the right ______ so absent classmates follow easily.",
             "opts": [
-              "We succeeded because we following the correct sequence.",
-              "We succeeded because we followed correct sequence.",
-              "We succeeded because we followed the correct sequence."
+              "sequence",
+              "contrast",
+              "noise"
             ],
-            "ans": "We succeeded because we followed the correct sequence.",
-            "category": "connector",
-            "explanation": "\"Because\" is followed by a complete clause with subject and verb."
+            "ans": "sequence",
+            "category": "collocation",
+            "explanation": "\"In the right sequence\" is the standard collocation for ordered steps."
           },
           {
             "id": "q3",
-            "prompt": "3. Which option uses \"although\" correctly to show contrast?",
+            "prompt": "3. Yesterday our lab group ______ to the rooftop courtyard to test the solar fan.",
             "opts": [
-              "Although the lab was quiet, we hearing the circuit humming.",
-              "Although the lab was quiet, we heard the circuit humming.",
-              "Although the lab was quiet we heard the circuit humming."
+              "go",
+              "went",
+              "going"
             ],
-            "ans": "Although the lab was quiet, we heard the circuit humming.",
-            "category": "connector",
-            "explanation": "\"Although\" introduces a subordinate clause, followed by a main clause with proper verb form."
+            "ans": "went",
+            "category": "error_spot",
+            "explanation": "\"Yesterday\" signals a finished past event, requiring irregular past \"went\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common slip \"I did not knew the result\"?",
+            "prompt": "4. Every week we test simple circuits; ______, yesterday we measured a brand-new sensor.",
             "opts": [
-              "I did not know the result.",
-              "I did not knew the result.",
-              "I did not knowing the result."
+              "because of",
+              "unless",
+              "however"
             ],
-            "ans": "I did not know the result.",
-            "category": "error_spot",
-            "explanation": "After \"did not\" the base verb \"know\" is required."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" cleanly contrasts your usual routine with yesterday’s special trial."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence avoids the common slip \"Yesterday we go to the lab\"?",
+            "prompt": "5. Which sentence avoids the slip \"did not knew\" when explaining a lab surprise politely?",
             "opts": [
-              "Yesterday we go to the lab.",
-              "Yesterday we going to the lab.",
-              "Yesterday we went to the lab."
+              "At first we did not know why the meter paused, so we checked the clip calmly.",
+              "At first we did not knew why the wire slipped.",
+              "At first we was not knowing why it paused."
             ],
-            "ans": "Yesterday we went to the lab.",
-            "category": "error_spot",
-            "explanation": "Past time marker \"yesterday\" needs past simple \"went\"."
+            "ans": "At first we did not know why the meter paused, so we checked the clip calmly.",
+            "category": "structure",
+            "explanation": "Always pair \"did not\" with the base verb (\"did not know\")."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing your everyday lab routine and what you did yesterday during the solar circuit test, using at least one connector.",
         "writingPlaceholder": "Example: Every morning I check the equipment, and yesterday we tested the solar circuit because the sun was bright...",
-        "writingSample": "In my everyday present routine, I check the physics bench and arrange our tools before class begins. In contrast, yesterday’s past solar-circuit trial was unusually lively because bright Lahore sunshine gave strong voltage readings. First we wired the panel, and next we recorded three clear numbers in sequence. Connecting present habits with past lab trials helps our group practice steady, accurate explanations.",
+        "writingSample": "Every morning our Lahore physics class follows a consistent routine: we check our solar circuit panels and record daylight readings in order. Yesterday, however, we went to the courtyard lab to test a new battery sensor after a sudden rain shower. At first we did not know why the needle stayed low, so we checked each wire carefully and practiced speaking our steps in clear sequence. Keeping present habits and finished past events consistent makes every science explanation easy to follow.",
         "rubricKeywords": [
           "present",
           "past",
@@ -294,7 +318,35 @@
           "Use present simple for your daily routine and past simple for yesterday’s actions.",
           "Include at least one connector (because, although, however) to link the two ideas.",
           "Check that verbs after \"did not\" are in base form and that past events use past tense."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u2",
+          "prompt": "Bridge from Unit 6: contrast a regular digital habit (present simple) with one time you verified a rumour yesterday (past simple).",
+          "answerHint": "Try \"Every day I check official school notices; yesterday I verified a timetable alert before anyone forwarded it.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "YESTERDAY vs. EVERY DAY",
+            "linkingGuide": "YES-ter-day vs. EV-ree day",
+            "ipa": "/ˈjes.tə.deɪ | ˈev.ri deɪ/",
+            "tip": "Use contrastive stress on the time marker so listeners immediately anticipate past vs. present tense."
+          },
+          {
+            "phrase": "did not know",
+            "linkingGuide": "did-not NOH",
+            "ipa": "/dɪd nɒt nəʊ/",
+            "tip": "Keep the \"k\" in \"know\" silent and pair \"did not\" with base verb \"know\" (never \"knew\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you catch a tense drift mid-explanation between daily habits and yesterday’s lab:",
+          "phrases": [
+            "Sorry — yesterday we went to the physics lab, not \"we go\"!",
+            "Let me separate my daily routine from yesterday’s test so the timeline is clear.",
+            "Actually, I meant \"we did not know the reading yet\", using the base verb."
+          ],
+          "urduTip": "اگر بولتے ہوئے زمانہ (tense) بدل جائے تو فوراً \"Sorry — yesterday we went...\" کہہ کر درست کریں۔"
+        }
       }
     },
     {
@@ -405,21 +457,21 @@
         "pronunciationFocus": [
           {
             "word": "although",
-            "stressGuide": "al-THOUGH",
-            "ipa": "/ɔːlˈðoʊ/",
-            "tip": "Stress the second syllable, keep the initial a soft."
+            "stressGuide": "awl-THOH",
+            "ipa": "/ɔːlˈðəʊ/",
+            "tip": "Stress \"THOH\" smoothly with a soft voiced \"th\" and silent \"gh\"."
           },
           {
             "word": "because",
-            "stressGuide": "be-CAUSE",
-            "ipa": "/bɪˈkɔːz/",
-            "tip": "Strong stress on CAUSE, the first syllable is light."
+            "stressGuide": "bih-KUZ",
+            "ipa": "/bɪˈkɒz/",
+            "tip": "Stress the second syllable \"KUZ\" cleanly to introduce a clear reason."
           },
           {
             "word": "however",
             "stressGuide": "how-EV-er",
-            "ipa": "/haʊˈɛvər/",
-            "tip": "Emphasize the middle syllable EV, keep the ending er light."
+            "ipa": "/haʊˈev.ər/",
+            "tip": "Pause briefly after \"how-EV-er\" so listeners clearly hear your contrasting clause."
           }
         ],
         "shadowLines": [
@@ -427,7 +479,7 @@
           "Although it rained, we still enjoyed reading inside the quiet room."
         ],
         "speakPrompt": "Describe your walk to the library in the rain, linking the reason you kept walking and a contrast you noticed.",
-        "speakStarter": "\"Because it was hot, we kept walking, although it rained we enjoyed the fresh smell of the books.\"",
+        "speakStarter": "\"Although ______, our class still ______ because ______; however, ______.\"",
         "speakingFrame": [
           "1. State the reason with \"because\": \"Because it was hot, we ...\"",
           "2. Add a contrast using \"although\" or \"however\": \"Although it rained, we ...\" or \"... however, we ...\"",
@@ -436,68 +488,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the correct way to show cause:",
+            "prompt": "1. ______ monsoon rain fell across Sialkot, our study group still reached the library on time.",
             "opts": [
-              "Because it was late we left early.",
-              "Because of it was late, we left early.",
-              "Because it was late, we left early."
+              "Because of",
+              "Although",
+              "Therefore"
             ],
-            "ans": "Because it was late, we left early.",
-            "category": "structure",
-            "explanation": "Use \"because\" directly followed by a clause; a comma after the clause is optional but common."
+            "ans": "Although",
+            "category": "connector",
+            "explanation": "\"Although\" introduces a contrast clause cleanly (never pair it with \"but\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Which sentence correctly uses a contrast connector?",
+            "prompt": "2. We walked quickly ______ it was getting humid outside before our study club.",
             "opts": [
-              "Although it was noisy, we studied.",
-              "Although it was noisy we studied, however.",
-              "Although it was noisy, but we studied."
+              "because of",
+              "despite",
+              "because"
             ],
-            "ans": "Although it was noisy, we studied.",
-            "category": "connector",
-            "explanation": "\"Although\" alone introduces the contrast; do not add \"but\"."
+            "ans": "because",
+            "category": "error_spot",
+            "explanation": "Use \"because\" before a full subject + verb clause (\"because it was hot\"); use \"because of\" before a noun."
           },
           {
             "id": "q3",
-            "prompt": "3. Pick the sentence that places \"however\" correctly between two ideas:",
+            "prompt": "3. The library felt busy at two o’clock; ______, our team still found a quiet table.",
             "opts": [
-              "It was cold however we went outside.",
-              "It was cold, however we went outside.",
-              "It was cold; however, we went outside."
+              "however",
+              "unless",
+              "because"
             ],
-            "ans": "It was cold, however we went outside.",
+            "ans": "however",
             "category": "connector",
-            "explanation": "Use a comma before however and a comma after when linking two independent clauses."
+            "explanation": "\"However\" cleanly introduces an unexpected positive contrast in the second sentence."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common preposition slip after \"because\"?",
+            "prompt": "4. Which sentence links a cause and contrast politely when explaining a delay to a teacher?",
             "opts": [
-              "Because it was hot, we opened the windows.",
-              "Because of it was hot, we opened the windows.",
-              "Because it was hot of the room, we opened the windows."
+              "Although rain fell, but we walked here.",
+              "Excuse me, Madam — although the lane was flooded, we arrived promptly because we left early.",
+              "Because of it rained, we came late."
             ],
-            "ans": "Because it was hot, we opened the windows.",
-            "category": "error_spot",
-            "explanation": "Do not use \"of\" after because when the reason is a clause."
+            "ans": "Excuse me, Madam — although the lane was flooded, we arrived promptly because we left early.",
+            "category": "register",
+            "explanation": "Combines courteous teacher tone with clean \"although\" and \"because\" grammar."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence corrects the \"although\" slip?",
+            "prompt": "5. Using clear linking words helps every student ______ choppy sentences into smooth explanations.",
             "opts": [
-              "Although it rained, but we went out.",
-              "Although it rained but we went out.",
-              "Although it rained, we went out."
+              "hide",
+              "break",
+              "connect"
             ],
-            "ans": "Although it rained, we went out.",
-            "category": "error_spot",
-            "explanation": "Remove \"but\" after although; the contrast is already expressed."
+            "ans": "connect",
+            "category": "collocation",
+            "explanation": "\"Connect sentences/ideas\" is the standard writing and speaking collocation."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph about a recent walk to the library in rain, explaining why you kept walking and noting one contrast you observed.",
         "writingPlaceholder": "Example: Yesterday we walked to the library because it was hot, although the sky was dark we enjoyed the fresh smell of wet books...",
-        "writingSample": "Yesterday our study group walked to the Sialkot library because we needed quiet space for our quiz. Although dark monsoon clouds brought steady rain, we kept moving with our umbrellas; however, the slippery courtyard slowed our pace. Using clear linking words helps show both the cause of our trip and the contrast between the stormy walk and the calm reading room inside.",
+        "writingSample": "Although monsoon showers fell steadily across Sialkot yesterday afternoon, our study group still walked calmly to the school library because we wanted to rehearse our science presentation together. The corridor felt crowded after third period; however, finding a quiet corner table helped every teammate focus without distraction. Choosing accurate connectors links causes and contrasts smoothly so listeners follow longer explanations effortlessly. Once we stopped pairing \"although\" with \"but\", both our spoken answers and written paragraphs sounded far more natural.",
         "rubricKeywords": [
           "because",
           "although",
@@ -510,7 +562,30 @@
           "Use \"because\" followed directly by a reason clause.",
           "Include at least one contrast sentence with \"although\" or \"however\" without extra \"but\".",
           "Maintain consistent past tense throughout the paragraph."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "although it rained, / we walked",
+            "linkingGuide": "awl-THOH it RAYND / wee WAWKT",
+            "ipa": "/ɔːlˈðəʊ ɪt reɪnd | wiː wɔːkt/",
+            "tip": "Use a slight rising pitch on \"rained\" and pause cleanly — never add \"but\" after \"although\"!"
+          },
+          {
+            "phrase": "because it was hot",
+            "linkingGuide": "bih-KUZ it-wuz HOT",
+            "ipa": "/bɪˈkɒz ɪt wəz hɒt/",
+            "tip": "Link \"it was\" lightly (\"it-wuz\") right after \"because\" — never insert \"of\" before a clause."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you accidentally say \"Although..., but...\" and self-correct smoothly in speech:",
+          "phrases": [
+            "Oops, let me drop the \"but\": although rain fell across Sialkot, we walked to the library.",
+            "Let me link those two short points more clearly using \"because\".",
+            "To contrast both sides cleanly, the walk felt humid; however, our group finished early."
+          ],
+          "urduTip": "اگر \"Although\" کے ساتھ غلطی سے \"but\" نکل جائے تو فوراً \"let me drop the but\" کہہ کر درست جملہ بولیں۔"
+        }
       }
     },
     {
@@ -620,22 +695,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "sequence",
-            "stressGuide": "SE-quence",
-            "ipa": "/ˈsiː.kwəns/",
-            "tip": "Stress the first syllable SE, keep the second light."
-          },
-          {
             "word": "measured",
-            "stressGuide": "MEAS-ured",
-            "ipa": "/ˈmeʒ.əd/",
-            "tip": "Strong stress on MEAS, the \"ured\" is soft."
+            "stressGuide": "MEZH-erd",
+            "ipa": "/ˈmeʒ.ərd/",
+            "tip": "Keep the middle \"zh\" sound smooth and finish with a soft single \"/d/\" (two beats total)."
           },
           {
             "word": "filtered",
-            "stressGuide": "FIL-tered",
-            "ipa": "/ˈfɪl.tɚd/",
-            "tip": "Emphasize FIL, the ending \"tered\" is quick."
+            "stressGuide": "FIL-terd",
+            "ipa": "/ˈfɪl.tərd/",
+            "tip": "Stress \"FIL\" and close smoothly with \"/d/\", never \"fil-ter-ed\"."
+          },
+          {
+            "word": "sample",
+            "stressGuide": "SAHM-pul",
+            "ipa": "/ˈsɑːm.pəl/",
+            "tip": "Stress the first syllable clearly when describing water or soil lab trials."
           }
         ],
         "shadowLines": [
@@ -643,7 +718,7 @@
           "Then we added sand, filtered the water, and observed the result."
         ],
         "speakPrompt": "Explain to a classmate who missed the lab how you performed the water-filtration experiment and compare the two trial outcomes.",
-        "speakStarter": "\"First we measured..., then we added sand..., because..., although..., however...\"",
+        "speakStarter": "\"First we measured ______, and then we filtered ______; however, on our second trial ______.\"",
         "speakingFrame": [
           "1. Set the scene with a past-tense opening: \"First we measured...\"",
           "2. Sequence each step using then, after that, finally: \"Then we added...\"",
@@ -652,68 +727,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a sequencing connector?",
+            "prompt": "1. Please explain the chemistry experiment ______ order so your absent partner can catch up.",
             "opts": [
-              "First we measured the water, then we filter it.",
-              "First we measure the water, then we filtered it.",
-              "First we measured the water, then we filtered it."
+              "in",
+              "on",
+              "at"
             ],
-            "ans": "First we measured the water, then we filtered it.",
-            "category": "structure",
-            "explanation": "Both verbs must be in simple past to keep the narration consistent."
+            "ans": "in",
+            "category": "collocation",
+            "explanation": "\"In order\" is the fixed English phrase meaning step by step in sequence."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the past-tense form that completes the sentence: \"After we ___ the sand, the water became clear.\"",
+            "prompt": "2. Did you ______ to the chemistry lab yesterday afternoon to record the second reading?",
             "opts": [
-              "adding",
-              "add",
-              "added"
+              "went",
+              "go",
+              "going"
             ],
-            "ans": "added",
-            "category": "tense",
-            "explanation": "The story is in past tense, so the verb must be \"added\"."
+            "ans": "go",
+            "category": "error_spot",
+            "explanation": "After auxiliary \"Did\", always use the base verb (\"Did you go...?\", never \"Did you went?\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best shows contrast between two trial results?",
+            "prompt": "3. First we measured the cloudy water, and then we ______ it through clean sand and charcoal.",
             "opts": [
-              "and",
-              "although",
-              "because"
+              "filtering",
+              "filter",
+              "filtered"
             ],
-            "ans": "although",
-            "category": "connector",
-            "explanation": "\"Although\" introduces a contrast, fitting the comparison of trial outcomes."
+            "ans": "filtered",
+            "category": "tense",
+            "explanation": "Keep past simple consistent across finished lab steps (\"measured... filtered\")."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common phrasing slip with \"did you\"?",
+            "prompt": "4. ______ the first beaker looked cloudy, the second filtered sample came out remarkably clear.",
             "opts": [
-              "Did you went to the lab?",
-              "Did you go to the lab?",
-              "Did you going to the lab?"
+              "Although",
+              "Because of",
+              "Next"
             ],
-            "ans": "Did you go to the lab?",
-            "category": "error_spot",
-            "explanation": "After \"did\" the verb stays in base form; \"go\" is correct."
+            "ans": "Although",
+            "category": "connector",
+            "explanation": "\"Although\" contrasts the cloudy first trial with the clear second trial smoothly."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version correctly tells a past action without the present progressive slip?",
+            "prompt": "5. Which offer uses the kindest, most helpful tone when briefing an absent lab partner?",
             "opts": [
-              "Then I added sand.",
-              "Then I add sand.",
-              "Then I am adding sand."
+              "Copy my sheet fast and do not ask questions.",
+              "No problem — let me walk you through yesterday’s filtration steps in order so you catch up easily.",
+              "Why did you miss lab? Figure it out yourself."
             ],
-            "ans": "Then I added sand.",
-            "category": "error_spot",
-            "explanation": "Narrating a finished step requires simple past \"added\"."
+            "ans": "No problem — let me walk you through yesterday’s filtration steps in order so you catch up easily.",
+            "category": "register",
+            "explanation": "Supportive phrasing helps an absent classmate catch up with confidence."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph explaining the water-filtration experiment you performed, listing each step in order and comparing the two trial results.",
         "writingPlaceholder": "Example: First we measured the water temperature, then we added sand, filtered it, and observed the clarity. The first trial was clear because...",
-        "writingSample": "Yesterday we performed our water-filtration lab in clear sequence using consistent past-tense verbs. First, we measured five hundred millilitres of cloudy water and recorded its clarity. Next, we layered clean sand and filtered the sample steadily for ten minutes. In contrast to our second trial, which stayed slightly murky, the first beaker turned clear because we rinsed the sand carefully and connected every step properly.",
+        "writingSample": "Yesterday afternoon in our Islamabad chemistry lab, I helped an absent partner catch up on our water-filtration experiment by explaining every past step in clear sequence. First, we measured five hundred millilitres of cloudy river water carefully into a clean beaker. Next, we layered gravel, fine sand, and crushed charcoal inside a funnel and filtered the sample slowly. In clear contrast to our first slightly dusty trial, the second trial ran bright and clear because we packed the sand evenly and connected every observation to accurate measurement.",
         "rubricKeywords": [
           "sequence",
           "past",
@@ -726,7 +801,30 @@
           "Use past-tense verbs for every step (measured, added, filtered).",
           "Include at least two contrast connectors (because, although, however).",
           "Present the steps in logical order with First, Then, Finally."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "first we measured",
+            "linkingGuide": "FURST wee MEZH-erd",
+            "ipa": "/fɜːst wiː ˈmeʒ.ərd/",
+            "tip": "Land cleanly on \"FIRST\" and \"MEASURED\" to anchor your listener in step-by-step past sequence."
+          },
+          {
+            "phrase": "in order",
+            "linkingGuide": "in-OR-der",
+            "ipa": "/ɪn ˈɔː.dər/",
+            "tip": "Link \"in\" smoothly straight into \"order\" without a hard glottal stop."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When helping an absent partner catch up on a chemistry lab and checking they followed each step:",
+          "phrases": [
+            "Hold on — let me repeat steps two and three in order so your lab sheet is accurate.",
+            "Sorry, I meant \"then we added clean sand\" in the past tense, not \"I am adding\".",
+            "Did you catch how much water we measured before filtering?"
+          ],
+          "urduTip": "تجربے کے مراحل بیان کرتے ہوئے تسلی کے لیے پوچھیں: \"Did you catch how much water we measured?\""
+        }
       }
     },
     {
@@ -836,22 +934,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "contrast",
-            "stressGuide": "con-TRAST",
-            "ipa": "/kənˈtræst/",
-            "tip": "Stress the second syllable; keep the initial \"con\" light."
-          },
-          {
             "word": "routine",
-            "stressGuide": "rou-TINE",
+            "stressGuide": "roo-TEEN",
             "ipa": "/ruːˈtiːn/",
-            "tip": "Emphasize the second syllable; the \"r\" is soft."
+            "tip": "Stress the second syllable \"TEEN\" clearly when contrasting daily habits with past milestones."
           },
           {
-            "word": "sequence",
-            "stressGuide": "SE-quence",
-            "ipa": "/ˈsiː.kwəns/",
-            "tip": "Strong stress on the first syllable, clear \"kw\" sound."
+            "word": "consistent",
+            "stressGuide": "kun-SIS-tunt",
+            "ipa": "/kənˈsɪs.tənt/",
+            "tip": "Lift \"SIS\" crisply and keep the ending soft (\"-tunt\")."
+          },
+          {
+            "word": "breakthrough",
+            "stressGuide": "BRAYK-throo",
+            "ipa": "/ˈbreɪk.θruː/",
+            "tip": "Stress \"BRAYK\" and place your tongue gently between your teeth for \"through\"."
           }
         ],
         "shadowLines": [
@@ -868,68 +966,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a contrast connector?",
+            "prompt": "1. Yesterday evening our study club practiced spoken explanations ______ two full hours.",
             "opts": [
-              "I was tired, however I kept studying.",
-              "I was tired, and however I kept studying.",
-              "I was tired however I kept studying."
+              "since",
+              "from",
+              "for"
             ],
-            "ans": "I was tired, however I kept studying.",
-            "category": "connector",
-            "explanation": "\"however\" should be preceded by a comma and followed by a complete clause."
+            "ans": "for",
+            "category": "error_spot",
+            "explanation": "Use \"for\" before a length of time (\"for two hours\"); use \"since\" before a starting point."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the sentence with the correct past tense for a finished action.",
+            "prompt": "2. Keeping a ______ study routine builds far stronger fluency than cramming once a month.",
             "opts": [
-              "Last week I study for three hours.",
-              "Last week I studied for three hours.",
-              "Last week I studying for three hours."
+              "consistent",
+              "loud",
+              "sudden"
             ],
-            "ans": "Last week I studied for three hours.",
-            "category": "tense",
-            "explanation": "Use past simple \"studied\" for an action completed last week."
+            "ans": "consistent",
+            "category": "collocation",
+            "explanation": "\"Consistent study routine\" is the natural collocation for steady regular practice."
           },
           {
             "id": "q3",
-            "prompt": "3. Which option correctly links a reason using \"because\"?",
+            "prompt": "3. ______ month our Rawalpindi reading club finished its first peer-coaching showcase.",
             "opts": [
-              "I read more because it helps me focus.",
-              "I read more because, it helps me focus.",
-              "I read more because it helps, me focus."
+              "In last",
+              "Last",
+              "On last"
             ],
-            "ans": "I read more because it helps me focus.",
-            "category": "connector",
-            "explanation": "\"because\" introduces a clause without extra punctuation."
+            "ans": "Last",
+            "category": "structure",
+            "explanation": "Never put \"in\" or \"on\" before \"last month\", \"last week\", or \"last year\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common duration slip?",
+            "prompt": "4. Every weekday we review vocabulary aloud; ______, last Friday we rehearsed a full role-play.",
             "opts": [
-              "I studied since two hours before the test.",
-              "I studied for two hours before the test.",
-              "I studied two hours before the test."
+              "because of",
+              "unless",
+              "however"
             ],
-            "ans": "I studied for two hours before the test.",
-            "category": "error_spot",
-            "explanation": "Use \"for\" with a duration; \"since\" is incorrect here."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" cleanly contrasts your regular weekday habit with a specific past event."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly omits the unnecessary preposition with a month reference?",
+            "prompt": "5. Because every teammate practiced steadily, our spoken clarity ______ quickly last term.",
             "opts": [
-              "In last month we finished the project.",
-              "Last month we finished the project in.",
-              "Last month we finished the project."
+              "improved",
+              "improves",
+              "improving"
             ],
-            "ans": "Last month we finished the project.",
-            "category": "error_spot",
-            "explanation": "Do not use \"in\" before a month name when it functions as a time adverb."
+            "ans": "improved",
+            "category": "tense",
+            "explanation": "\"Last term\" requires the simple past verb \"improved\"."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph comparing your everyday study routine with a specific past challenge you faced, using because, although, or however to connect ideas.",
         "writingPlaceholder": "Example: I study at the library every evening because it is quiet. Last month the power went out, although I had prepared notes, I still finished my revision.",
-        "writingSample": "I study at the community library every evening because the quiet space helps me concentrate. Last month the electricity cut off during my revision, although I had prepared notes, I managed to finish the chapter on time. However, I realized I need a backup plan for future outages.",
+        "writingSample": "Every afternoon at our Rawalpindi community library, my peer study club follows a consistent routine of reading aloud and checking grammar connectors together. Last month we finished our toughest speaking project after we studied for two hours each evening before the showcase. Although some irregular past verbs felt tricky at first, practicing in sequence helped everyone build real confidence. Because we kept our daily routine steady, that past breakthrough still makes our present classroom explanations clearer and calmer.",
         "rubricKeywords": [
           "study",
           "routine",
@@ -942,17 +1040,524 @@
           "Begin with a clear statement of your regular study habit and a because-clause.",
           "Include a past challenge introduced with although or however and keep past tense verbs consistent.",
           "End with a brief reflection or outcome, checking that \"for\" is used with durations and month names have no \"in\"."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "studied for two hours",
+            "linkingGuide": "STUD-eed fer TOO ow-erz",
+            "ipa": "/ˈstʌd.id fə tuː ˈaʊ.əz/",
+            "tip": "Use \"for\" (not \"since\") with lengths of time like \"two hours\" and keep \"for\" light (\"fer\")."
+          },
+          {
+            "phrase": "last month we finished",
+            "linkingGuide": "lahst MUNTH wee FIN-isht",
+            "ipa": "/lɑːst mʌnθ wiː ˈfɪn.ɪʃt/",
+            "tip": "Drop any \"in\" before \"last month\" and pronounce \"-ed\" on \"finished\" as a crisp \"/t/\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When reflecting on your study routine and fixing a \"for vs. since\" slip aloud:",
+          "phrases": [
+            "Sorry — I studied for two hours yesterday, not \"since two hours\"!",
+            "Let me contrast my current daily routine with what happened last month.",
+            "To sum up our breakthrough, consistent practice paid off quickly."
+          ],
+          "urduTip": "مدت (جیسے دو گھنٹے) کے ساتھ \"for\" اور آغاز کے وقت (جیسے پیر) کے ساتھ \"since\" لگائیں۔"
+        }
       }
     },
     {
       "id": "u3-l5",
       "unitId": "u3",
       "orderIndex": 5,
-      "title": "Unit 3 Speaking & Clear Explanations Checkpoint",
+      "title": "Connecting Recent Progress to Present Results",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Contrast finished past-time statements (\"Last Tuesday we tested...\") with recent present-relevance updates (\"Recently we have improved...\") so listeners see how past effort creates today’s results.",
+        "whyMatters": "Teachers and mentors constantly ask \"What have you improved recently?\" — mastering simple past vs. present perfect makes progress updates crystal clear.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے مکمل واقعات (\"Last Tuesday...\") اور حالیہ پیشرفت (\"Recently we have improved...\") میں واضح فرق کیسے بیان کریں۔",
+        "scenario": {
+          "setting": "Coding & Robotics Club Check-In, Faisalabad",
+          "role": "Team Lead sharing recent project milestones and present results with your club mentor",
+          "goal": "Separate finished past dates from recent ongoing progress using \"recently\", \"gradually\", \"consistent\", and \"as a result\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two classic tense slips when giving a progress check-in, then reveal the natural English version:",
+          "slipSentence": "I have completed the sensor worksheet yesterday, and since two weeks we are practicing our demo.",
+          "correctedSentence": "I completed the sensor worksheet yesterday, and we have been practicing our demo for two weeks — as a result, it runs smoothly now.",
+          "why": "Use simple past with finished dates (\"completed ... yesterday\", never \"have completed ... yesterday\"), and use \"have been practicing for two weeks\" (not \"since two weeks we are practicing\")."
+        },
+        "conceptTitle": "Finished Date -> Past Simple | Recent Impact Now -> Present Perfect",
+        "conceptLead": "Choose your tense by checking whether the time period is completely finished or still connected to today:",
+        "urduConcept": "مکمل گزرے ہوئے وقت (yesterday / last Tuesday) کے ساتھ Simple Past، جبکہ حالیہ پیشرفت جو آج بھی اثر رکھتی ہو، اس کے ساتھ Present Perfect استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Pair Specific Past Dates With Past Simple Only",
+            "rule": "With \"yesterday\", \"last Tuesday\", or \"in March\", always use simple past (\"we tested\", \"I completed\").",
+            "example": "Last Tuesday we tested our solar temperature sensor in the courtyard."
+          },
+          {
+            "title": "Use Present Perfect With \"Recently\" & Current Results",
+            "rule": "Use \"have/has + past participle\" to highlight recent progress that matters right now.",
+            "example": "Recently our Faisalabad club has gradually improved its wiring; as a result, the display works cleanly."
+          },
+          {
+            "title": "Use \"For + Duration\" With Present Perfect Continuous",
+            "rule": "Say \"We have been practicing for two weeks\" instead of \"Since two weeks we are practicing\".",
+            "example": "We have been rehearsing our explanation for two weeks with consistent feedback."
+          }
+        ],
+        "badExample": "\"I have completed the worksheet yesterday, and since two weeks we are practicing.\"",
+        "goodExample": "\"I completed the worksheet yesterday, and recently we have been practicing for two weeks; as a result, our demo runs smoothly now.\"",
+        "examples": [
+          {
+            "sentence": "Last Tuesday we tested our first circuit, and yesterday I completed the wiring diagram.",
+            "tip": "Clean simple past verbs anchored to finished time expressions."
+          },
+          {
+            "sentence": "Recently our robotics team has gradually improved its battery layout; as a result, the motor lasts twice as long.",
+            "tip": "Uses \"recently\", \"gradually\", present perfect, and \"as a result\" seamlessly."
+          },
+          {
+            "sentence": "We have been practicing our lab briefing for two weeks with consistent daily checks.",
+            "tip": "Accurate present perfect continuous + \"for two weeks\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I have completed the worksheet yesterday afternoon.",
+            "naturalEnglish": "I completed the worksheet yesterday afternoon.",
+            "urduHint": "\"yesterday\" مکمل گزرا ہوا وقت ہے، اس کے ساتھ \"have completed\" نہیں بلکہ \"completed\" آتا ہے۔",
+            "explanation": "Never combine present perfect (\"have completed\") with a finished past time marker like \"yesterday\"."
+          },
+          {
+            "commonSlip": "Since two weeks we are practicing our robotics demo.",
+            "naturalEnglish": "We have been practicing our robotics demo for two weeks.",
+            "urduHint": "کسی مدت (دو ہفتے) کے ساتھ \"for two weeks\" اور \"have been practicing\" استعمال کریں۔",
+            "explanation": "Use \"have been + -ing\" + \"for [duration]\" for actions that began in the past and continue into the present."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mr. Kamran",
+            "line": "Good afternoon, Faisalabad robotics team! How is your temperature logger coming along this week?",
+            "highlight": "coming along this week",
+            "urduGloss": "السلام علیکم فیصل آباد روبوٹکس ٹیم! اس ہفتے آپ کا ٹمپریچر لاگر کیسا چل رہا ہے؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Good afternoon, Sir! Last Tuesday we tested the first wire frame, and yesterday I completed the reading worksheet.",
+            "highlight": "yesterday I completed",
+            "urduGloss": "السلام علیکم سر! پچھلے منگل ہم نے پہلا وائر فریم ٹیسٹ کیا، اور کل میں نے ریڈنگ ورک شیٹ مکمل کی۔"
+          },
+          {
+            "speaker": "Mr. Kamran",
+            "line": "Very clear past timeline! What have you improved recently as a team?",
+            "highlight": "What have you improved recently",
+            "urduGloss": "ماضی کی ترتیب بہت واضح ہے! حال ہی میں آپ نے بطور ٹیم کیا بہتری کی ہے؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Recently we have gradually stabilized the battery clip; as a result, the sensor gives consistent readings every minute now.",
+            "highlight": "as a result, the sensor gives consistent readings",
+            "urduGloss": "حال ہی میں ہم نے بتدریج بیٹری کلپ کو مضبوط کیا ہے؛ نتیجے کے طور پر اب سینسر ہر منٹ یکساں ریڈنگ دیتا ہے۔"
+          },
+          {
+            "speaker": "Mr. Kamran",
+            "line": "Excellent! Because you have been practicing for two weeks, your explanation already sounds ready for the exhibition.",
+            "highlight": "have been practicing for two weeks",
+            "urduGloss": "شاندار! چونکہ آپ دو ہفتوں سے مشق کر رہے ہیں، اس لیے آپ کی وضاحت نمائش کے لیے بالکل تیار لگتی ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "recently",
+            "stressGuide": "REE-sunt-lee",
+            "ipa": "/ˈriː.sənt.li/",
+            "tip": "Hold the clear long \"EE\" in \"REE\" and keep \"-sunt-lee\" smooth and light."
+          },
+          {
+            "word": "gradually",
+            "stressGuide": "GRAJ-oo-uh-lee",
+            "ipa": "/ˈɡrædʒ.u.ə.li/",
+            "tip": "Stress \"GRAJ\" cleanly and let the soft middle vowels glide effortlessly."
+          },
+          {
+            "word": "result",
+            "stressGuide": "rih-ZULT",
+            "ipa": "/rɪˈzʌlt/",
+            "tip": "Stress the second syllable \"ZULT\" clearly in the phrase \"as a result\"."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "as a result, / ...",
+            "linkingGuide": "az-uh rih-ZULT / ...",
+            "ipa": "/æz ə rɪˈzʌlt/",
+            "tip": "Link \"as\" + weak \"a\" (\"az-uh\"), stress \"ZULT\", and pause lightly before stating today’s outcome."
+          },
+          {
+            "phrase": "YESTERDAY vs. RECENTLY",
+            "linkingGuide": "YES-ter-day vs. REE-sunt-lee",
+            "ipa": "/ˈjes.tə.deɪ | ˈriː.sənt.li/",
+            "tip": "Emphasize the time marker clearly so your mentor hears the shift from past simple to present perfect."
+          }
+        ],
+        "shadowLines": [
+          "I completed the worksheet yesterday, and recently our team has gradually improved the sensor readings.",
+          "We have been practicing our explanation for two weeks; as a result, our demo sounds consistent and calm."
+        ],
+        "speakPrompt": "Give a 30-second club check-in contrasting one finished task from yesterday with recent progress your team has gradually made and the present result.",
+        "speakStarter": "\"Yesterday I completed ______. Recently our team has gradually improved ______; as a result, ______ now.\"",
+        "speakingFrame": [
+          "1. Report one finished task with a past date (\"Yesterday / Last Tuesday we...\").",
+          "2. Share ongoing progress using \"recently we have gradually...\" or \"for two weeks\".",
+          "3. Connect to today’s payoff cleanly using \"as a result\"."
+        ],
+        "conversationalRepair": {
+          "situation": "When you catch yourself pairing \"have + verb\" with \"yesterday\" during a mentor check-in:",
+          "phrases": [
+            "Sorry, Sir — I completed the worksheet yesterday, without \"have\".",
+            "Let me connect that to today: recently we have made our readings much more consistent.",
+            "Actually, we have been practicing for two weeks, not \"since two weeks\"."
+          ],
+          "urduTip": "چیک ان کے دوران \"yesterday\" کے ساتھ \"have\" نکل جائے تو فوراً سادہ ماضی بول کر درست کر لیں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. We practiced our demo daily; as a ______, our voltage readings stay consistent now.",
+            "opts": [
+              "reason",
+              "result",
+              "cause"
+            ],
+            "ans": "result",
+            "category": "collocation",
+            "explanation": "\"As a result\" is the exact cause-to-outcome discourse phrase."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Yesterday afternoon I ______ the sensor worksheet before locking the robotics lab.",
+            "opts": [
+              "have completed",
+              "am completing",
+              "completed"
+            ],
+            "ans": "completed",
+            "category": "error_spot",
+            "explanation": "Finished past time \"yesterday afternoon\" requires simple past \"completed\", never \"have completed\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Recently our Faisalabad club ______ gradually improved its battery connection.",
+            "opts": [
+              "has",
+              "did",
+              "was"
+            ],
+            "ans": "has",
+            "category": "tense",
+            "explanation": "\"Recently\" paired with a present result uses present perfect (\"has improved\")."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. We have been practicing our speaking sequence ______ two full weeks.",
+            "opts": [
+              "since",
+              "for",
+              "from"
+            ],
+            "ans": "for",
+            "category": "structure",
+            "explanation": "Use \"for\" before a duration (\"for two weeks\") with present perfect continuous."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which check-in update uses the clearest, most respectful register with a club mentor?",
+            "opts": [
+              "Everything is done, check it yourself.",
+              "Since two weeks we working hard, okay?",
+              "Good afternoon, Sir — yesterday we tested the wiring, and recently our readings have become much more consistent."
+            ],
+            "ans": "Good afternoon, Sir — yesterday we tested the wiring, and recently our readings have become much more consistent.",
+            "category": "register",
+            "explanation": "Courteous greeting + clear tense shift delivers a polished, professional check-in."
+          }
+        ],
+        "writingPrompt": "Write 70–95 words giving a Faisalabad coding/robotics club progress update contrasting a finished past step with recent progress using \"recently\", \"gradually\", \"consistent\", and \"as a result\".",
+        "writingPlaceholder": "Example: Last Tuesday our coding club in Faisalabad tested our first solar temperature logger...",
+        "writingSample": "Last Tuesday our coding and robotics club in Faisalabad tested our first solar temperature logger, and yesterday I completed the calibration worksheet. We have been practicing our lab presentation for two weeks so every teammate speaks smoothly in order. Recently our group has gradually stabilized the loose battery clip; as a result, the sensor now displays consistent readings every minute. Connecting finished past milestones to present results helps our mentor see exactly how steady teamwork pays off.",
+        "rubricKeywords": [
+          "recently",
+          "gradually",
+          "consistent",
+          "result",
+          "completed",
+          "practicing"
+        ],
+        "writingChecklist": [
+          "Use simple past cleanly with a finished past time expression (\"yesterday\" / \"last Tuesday\").",
+          "Use present perfect with \"recently\" or \"for two weeks\" to show present impact.",
+          "Include \"gradually\" and \"as a result\" naturally."
+        ]
+      }
+    },
+    {
+      "id": "u3-l6",
+      "unitId": "u3",
+      "orderIndex": 6,
+      "title": "Role-Play: Briefing a Lab Partner Who Missed Yesterday’s Experiment",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Deliver a fast, clear 6-turn tense-switching lab briefing in Multan covering yesterday’s procedure (past simple), standing lab safety rules (present simple), and today’s next step.",
+        "whyMatters": "Real classroom collaboration requires switching tenses effortlessly without losing sequence when helping a classmate catch up.",
+        "urduIntro": "اس رول پلے میں آپ ملتان کی سائنس لیب میں غیر حاضر ساتھی کو کل کے تجربے کے مراحل، مستقل اصول اور آج کا اگلا کام واضح ترتیب سے سمجھانے کی مشق کریں گے۔",
+        "scenario": {
+          "setting": "Water-Filtration Lab Bench, Multan",
+          "role": "Lab Partner briefing an absent teammate before today’s second trial begins",
+          "goal": "Walk your partner smoothly through yesterday’s steps and readings using \"sequence\", \"measure\", \"filter\", \"meanwhile\", and \"catch up\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two classic tense and verb slips in this lab briefing, then reveal the natural English version:",
+          "slipSentence": "Let me explain you the readings: first we boil the water and then filtered it cleanly.",
+          "correctedSentence": "Let me walk you through the readings in order: first we boiled the water sample, and then we filtered it cleanly.",
+          "why": "Say \"walk you through / explain the readings to you\" (never \"explain you\") and keep both past actions in simple past (\"boiled... and then filtered\")."
+        },
+        "conceptTitle": "Keep Past Steps Matched, State General Rules in Present & Hand Off Clearly",
+        "conceptLead": "A sharp lab briefing guides your absent partner smoothly across three clear timelines:",
+        "urduConcept": "غیر حاضر ساتھی کو تجربہ سمجھاتے وقت کل کے کام ماضی میں، لیب کے مستقل اصول حال میں، اور آج کے کام واضح ترتیب سے بیان کریں۔",
+        "keyRules": [
+          {
+            "title": "Never Mix Present & Past Inside One Completed Step",
+            "rule": "Keep paired past actions consistent: \"First we boiled the sample, and then we filtered it.\"",
+            "example": "First we measured five hundred millilitres, and then we filtered the water slowly."
+          },
+          {
+            "title": "Use \"Walk You Through\" or \"Explain [Topic] to You\"",
+            "rule": "Say \"Let me walk you through the readings in order\" instead of \"explain you the readings\".",
+            "example": "Do not worry about missing yesterday — let me walk you through the readings in order."
+          },
+          {
+            "title": "Link Parallel Teammate Actions With \"Meanwhile\"",
+            "rule": "Show what two partners did at the same time using \"meanwhile\" to keep your sequence vivid.",
+            "example": "I timed the funnel carefully; meanwhile, Bilal recorded every reading on our chart."
+          }
+        ],
+        "badExample": "\"Let me explain you the readings: first we boil water and then filtered it.\"",
+        "goodExample": "\"Let me walk you through the readings in order: first we boiled the sample, and then we filtered it; meanwhile, Bilal logged the results.\"",
+        "examples": [
+          {
+            "sentence": "Let me walk you through yesterday’s filtration procedure in order so you catch up fast.",
+            "tip": "Warm, accurate alternative to \"explain you\"."
+          },
+          {
+            "sentence": "First we boiled and measured the sample, and then we filtered it through fine sand.",
+            "tip": "Consistent past simple verbs across every finished step."
+          },
+          {
+            "sentence": "In our lab, fine charcoal always traps odours; meanwhile, today we will run a third comparison test.",
+            "tip": "Switches purposefully from general scientific truth (present) to today’s plan."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "First we boil the sample and then filtered it carefully.",
+            "naturalEnglish": "First we boiled the sample, and then we filtered it carefully.",
+            "urduHint": "ایک ہی گزرے ہوئے تجربے کے دونوں افعال ماضی (boiled ... filtered) میں رکھیں۔",
+            "explanation": "Both actions happened yesterday, so keep both verbs in simple past (\"boiled... filtered\")."
+          },
+          {
+            "commonSlip": "Sit here and let me explain you the readings.",
+            "naturalEnglish": "Sit here and let me walk you through the readings in order.",
+            "urduHint": "\"explain you\" غلط ہے؛ \"explain [something] to you\" یا \"walk you through\" بولیں۔",
+            "explanation": "\"Explain\" cannot take a person directly as its object — use \"explain the readings to you\" or \"walk you through the readings\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Danish",
+            "line": "Thanks for coming early to the Multan lab, Adeel! I missed yesterday’s filtration trial — could you help me catch up before class starts?",
+            "highlight": "help me catch up",
+            "urduGloss": "ملتان لیب میں جلدی آنے کا شکریہ عدیل! کل میرا فلٹریشن تجربہ رہ گیا تھا — کیا کلاس شروع ہونے سے پہلے مجھے سمجھنے میں مدد کرو گے؟"
+          },
+          {
+            "speaker": "Adeel",
+            "line": "Of course! Let me walk you through the readings in order so the whole sequence makes sense.",
+            "highlight": "walk you through the readings in order",
+            "urduGloss": "بالکل! میں ترتیب سے تمہیں تمام ریڈنگز سمجھا دیتا ہوں تاکہ پورا سلسلہ واضح ہو جائے۔"
+          },
+          {
+            "speaker": "Danish",
+            "line": "Great — what did you and Mariam measure first when you started the trial?",
+            "highlight": "what did you and Mariam measure first",
+            "urduGloss": "بہترین — تجربہ شروع کرتے وقت تم اور مریم نے سب سے پہلے کیا پیمائش کی؟"
+          },
+          {
+            "speaker": "Adeel",
+            "line": "First we boiled the muddy sample for safety, and then we filtered five hundred millilitres through sand and charcoal; meanwhile, Mariam timed each drop.",
+            "highlight": "meanwhile, Mariam timed each drop",
+            "urduGloss": "پہلے ہم نے احتیاط کے لیے گدلے پانی کو ابالا، پھر پانچ سو ملی لیٹر ریت اور کوئلے سے چھانا؛ اِسی دوران مریم ہر قطرے کا وقت نوٹ کرتی رہی۔"
+          },
+          {
+            "speaker": "Danish",
+            "line": "Got it! And remind me — why does fine charcoal always sit below the sand layer in this setup?",
+            "highlight": "always sit below the sand layer",
+            "urduGloss": "سمجھ گیا! اور یاد دلانا — اس سیٹ اپ میں باریک کوئلہ ہمیشہ ریت کی تہہ کے نیچے کیوں رہتا ہے؟"
+          },
+          {
+            "speaker": "Adeel",
+            "line": "Because fine charcoal traps tiny odours after sand catches larger grit — as a result, today we are ready to compare our third clean sample!",
+            "highlight": "as a result, today we are ready",
+            "urduGloss": "کیونکہ ریت بڑے ذرات روک لیتی ہے اور باریک کوئلہ بو جذب کر لیتا ہے — نتیجے کے طور پر آج ہم تیسرے صاف نمونے کا موازنہ کرنے کے لیے تیار ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "meanwhile",
+            "stressGuide": "MEEN-wyle",
+            "ipa": "/ˈmiːn.waɪl/",
+            "tip": "Hold the clear long \"EE\" in \"MEEN\" to signal parallel actions smoothly."
+          },
+          {
+            "word": "procedure",
+            "stressGuide": "pruh-SEE-jer",
+            "ipa": "/prəˈsiː.dʒər/",
+            "tip": "Stress the middle syllable \"SEE\" clearly when reviewing lab methods."
+          },
+          {
+            "word": "readings",
+            "stressGuide": "REE-dingz",
+            "ipa": "/ˈriː.dɪŋz/",
+            "tip": "Keep the long \"EE\" crisp and end with a gentle voiced \"-z\"."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "walk you through",
+            "linkingGuide": "WAWK-yoo throo",
+            "ipa": "/wɔːk juː θruː/",
+            "tip": "Keep the \"l\" in \"walk\" silent and blend \"walk you\" smoothly before \"through\"."
+          },
+          {
+            "phrase": "boiled and filtered",
+            "linkingGuide": "BOYLD-un FIL-terd",
+            "ipa": "/bɔɪld ənd ˈfɪl.tərd/",
+            "tip": "Keep both past \"-ed\" endings as crisp single \"/d/\" sounds without adding extra syllables."
+          }
+        ],
+        "shadowLines": [
+          "Let me walk you through the readings in order: first we boiled the sample, and then we filtered it cleanly.",
+          "Meanwhile, Mariam logged every measurement; as a result, we are ready to run today’s comparison trial."
+        ],
+        "speakPrompt": "Brief a lab partner who missed yesterday’s Multan water-filtration trial: explain yesterday’s past steps in order, one standing present-simple science rule, and today’s next step.",
+        "speakStarter": "\"Let me walk you through ______ in order. First we ______ and then we ______; meanwhile, ______. In this lab, ______ always ______.\"",
+        "speakingFrame": [
+          "1. Welcome your partner and offer to walk them through yesterday’s readings in order.",
+          "2. Narrate yesterday’s steps in consistent past simple, linking parallel work with \"meanwhile\".",
+          "3. Switch cleanly to present simple for a general science fact and state today’s next step."
+        ],
+        "conversationalRepair": {
+          "situation": "When checking whether your absent partner followed your tense-switching lab briefing:",
+          "phrases": [
+            "Wait — let me repeat step two in past simple: we filtered the sample after measuring it.",
+            "Does that sequence make sense so far, or should I walk you through the chart again?",
+            "Actually, I meant \"explain the readings to you\", let’s check row three together."
+          ],
+          "urduTip": "لیب بریفنگ کے بیچ میں پوچھیں: \"Does that sequence make sense so far?\" تاکہ ساتھی کو پوری بات سمجھ آئے۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Sit right here and let me ______ you through yesterday’s filtration readings in order.",
+            "opts": [
+              "walk",
+              "explain",
+              "tell"
+            ],
+            "ans": "walk",
+            "category": "collocation",
+            "explanation": "\"Walk someone through [steps/readings]\" is a crisp, natural briefing collocation."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. First we ______ the muddy water sample, and then we filtered it through fine sand.",
+            "opts": [
+              "boil",
+              "boiled",
+              "boiling"
+            ],
+            "ans": "boiled",
+            "category": "tense",
+            "explanation": "Keep both completed lab actions in simple past (\"boiled... filtered\")."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. I timed the funnel carefully; ______, Mariam logged every drop in our Multan lab chart.",
+            "opts": [
+              "because of",
+              "unless",
+              "meanwhile"
+            ],
+            "ans": "meanwhile",
+            "category": "connector",
+            "explanation": "\"Meanwhile\" cleanly connects two actions happening simultaneously."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Which sentence avoids the phrasing slip \"explain you the readings\"?",
+            "opts": [
+              "Let me explain the readings to you in order before class.",
+              "Let me explain you the readings before class.",
+              "Let me explaining you the readings right now."
+            ],
+            "ans": "Let me explain the readings to you in order before class.",
+            "category": "error_spot",
+            "explanation": "Always use \"explain [something] to [someone]\" — never \"explain you\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which check-in question sounds most patient and supportive while helping a partner catch up?",
+            "opts": [
+              "Are you even listening to me?",
+              "Does the sequence make sense so far, or would you like me to review step two once more?",
+              "Just copy my chart without asking."
+            ],
+            "ans": "Does the sequence make sense so far, or would you like me to review step two once more?",
+            "category": "register",
+            "explanation": "Warm comprehension checks build collaborative lab confidence."
+          }
+        ],
+        "writingPrompt": "Write 70–95 words describing how you briefed an absent lab partner in Multan on yesterday’s water-filtration procedure using \"sequence\", \"measure\", \"filter\", \"meanwhile\", and \"catch up\".",
+        "writingPlaceholder": "Example: This morning at our Multan lab bench, I helped my partner catch up on yesterday’s water-filtration procedure...",
+        "writingSample": "This morning at our Multan lab bench, I helped my absent partner catch up by walking him through yesterday’s water-filtration readings in order. First, I explained that we boiled and measured five hundred millilitres of cloudy water before we filtered it through gravel, sand, and charcoal. Meanwhile, our teammate timed every trial so the sequence stayed accurate. Because fine charcoal always traps odours, our second sample ran clean; as a result, both partners feel ready for today’s third comparison test.",
+        "rubricKeywords": [
+          "sequence",
+          "measure",
+          "filter",
+          "meanwhile",
+          "catch",
+          "order"
+        ],
+        "writingChecklist": [
+          "Keep all completed yesterday steps consistently in simple past.",
+          "Include \"meanwhile\", \"in order\", and \"catch up\" naturally.",
+          "Avoid \"explain you\" and mixed present/past slips."
+        ]
+      }
+    },
+    {
+      "id": "u3-l7",
+      "unitId": "u3",
+      "orderIndex": 7,
+      "title": "Unit 7 Clear Explanations & Everyday Tenses Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 17,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Practice delivering a short explanation that keeps past and present verbs accurate and links ideas with because, although, and however.",
         "whyMatters": "Accurate tense use shows you understand when events happened, and smooth connectors keep listeners following your reasoning.",
@@ -1053,21 +1658,21 @@
         "pronunciationFocus": [
           {
             "word": "sequence",
-            "stressGuide": "SE-quence",
+            "stressGuide": "SEE-kwuns",
             "ipa": "/ˈsiː.kwəns/",
-            "tip": "Stress the first syllable and keep the second light."
+            "tip": "Stress \"SEE\" cleanly when framing your step-by-step checkpoint reflection."
           },
           {
-            "word": "contrast",
-            "stressGuide": "CON-trast",
-            "ipa": "/ˈkɒn.trɑːst/",
-            "tip": "Strong stress on CON, clear \"t\" at the end."
+            "word": "consistent",
+            "stressGuide": "kun-SIS-tunt",
+            "ipa": "/kənˈsɪs.tənt/",
+            "tip": "Stress \"SIS\" crisply to highlight steady verb control."
           },
           {
-            "word": "however",
-            "stressGuide": "how-EV-er",
-            "ipa": "/haʊˈev.ər/",
-            "tip": "Emphasize the middle syllable EV for natural flow."
+            "word": "gradually",
+            "stressGuide": "GRAJ-oo-uh-lee",
+            "ipa": "/ˈɡrædʒ.u.ə.li/",
+            "tip": "Keep the flow light and smooth as you summarize recent term progress."
           }
         ],
         "shadowLines": [
@@ -1075,7 +1680,7 @@
           "Although the setup was easy, however we needed more time to verify the results."
         ],
         "speakPrompt": "Explain the lab activity you did last week, why it mattered, and compare it with another activity you enjoyed.",
-        "speakStarter": "\"Last week we ___ because ___, although ___, however ___\"",
+        "speakStarter": "\"Every week our class ______; however, yesterday we ______. Recently we have gradually improved ______; as a result, ______.\"",
         "speakingFrame": [
           "1. Set the scene with past tense: \"Last week we completed the lab activity...\"",
           "2. Add reason and contrast using because, although, however: \"... because ___, although ___, however ___\"",
@@ -1084,68 +1689,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the correct past-tense verb for the completed action: \"Yesterday we ______ the experiment successfully.\"",
+            "prompt": "1. Our lab monitor is very careful, so he ______ not skip a single step in the sequence.",
             "opts": [
-              "completed",
-              "completing",
-              "complete"
+              "don’t",
+              "do",
+              "does"
             ],
-            "ans": "completed",
-            "category": "tense",
-            "explanation": "Past simple \"completed\" matches the time word \"Yesterday\"."
+            "ans": "does",
+            "category": "error_spot",
+            "explanation": "Third-person singular \"he\" requires \"does not\" (never \"he don’t\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Which connector best shows a reason?",
+            "prompt": "2. Yesterday our entire cohort ______ the filtration showcase very much.",
             "opts": [
-              "although",
-              "however",
-              "because"
+              "enjoyed",
+              "enjoyed very",
+              "enjoying"
             ],
-            "ans": "because",
-            "category": "connector",
-            "explanation": "\"Because\" introduces a cause or reason."
+            "ans": "enjoyed",
+            "category": "tense",
+            "explanation": "\"Yesterday\" takes simple past \"enjoyed\" followed directly by its object (\"the filtration showcase\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Select the sentence that keeps tense consistent within the same time frame:",
+            "prompt": "3. We practiced our tense transitions daily; as a ______, our talks flow smoothly now.",
             "opts": [
-              "I read the report, and I am learning a lot.",
-              "I read the report, and I learned a lot.",
-              "I am reading the report, and I learned a lot."
+              "contrast",
+              "result",
+              "routine"
             ],
-            "ans": "I read the report, and I learned a lot.",
-            "category": "structure",
-            "explanation": "Both clauses use past simple, keeping the past time frame consistent."
+            "ans": "result",
+            "category": "collocation",
+            "explanation": "\"As a result\" cleanly introduces the present outcome of steady practice."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common phrasing slip with \"don’t\"?",
+            "prompt": "4. ______ the first reading looked unusual, we stayed calm and repeated the measurement.",
             "opts": [
-              "He does not follow the sequence.",
-              "He don't follow the sequence.",
-              "He don’t follow the sequence."
+              "Therefore",
+              "Because of",
+              "Although"
             ],
-            "ans": "He does not follow the sequence.",
-            "category": "error_spot",
-            "explanation": "Third-person singular requires \"does not\"; \"don’t\" is incorrect."
+            "ans": "Although",
+            "category": "connector",
+            "explanation": "\"Although\" contrasts an unexpected reading with your calm response."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version correctly adds the missing object after \"enjoyed\"?",
+            "prompt": "5. Which closing remark uses the clearest, most encouraging register for a term showcase?",
             "opts": [
-              "We enjoyed very much yesterday.",
-              "We enjoyed the lab activity very much yesterday.",
-              "We enjoyed very much the lab activity yesterday."
+              "Thank you for listening — keeping tenses consistent and steps in order helps every learner follow clearly.",
+              "I finished talking, sit quiet.",
+              "Nobody understands tenses except me."
             ],
-            "ans": "We enjoyed the lab activity very much yesterday.",
-            "category": "error_spot",
-            "explanation": "The object \"the lab activity\" is needed for a complete sentence."
+            "ans": "Thank you for listening — keeping tenses consistent and steps in order helps every learner follow clearly.",
+            "category": "register",
+            "explanation": "A courteous, clear summary leaves a polished final impression."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing a recent lab activity, why it was important, and compare it with another activity you have done.",
         "writingPlaceholder": "Example: Last week we conducted a chemistry experiment on acid-base reactions. It helped us understand pH, and compared to the earlier physics demo, it was more hands-on...",
-        "writingSample": "Last week our class in Quetta completed a chemistry trial on natural indicators, keeping every past-tense verb consistent in clear sequence. First we tested lemon juice, and next we added baking soda because we wanted to observe the colour shift. Although our earlier physics demonstration was lively, this lab offered an exciting contrast; however, careful measurement remained essential in both activities.",
+        "writingSample": "During our Quetta classroom showcase, I explained how consistent tense control makes every science talk easy to follow. Every week our group checks lab equipment in order because clear habits prevent mistakes. Yesterday we measured and filtered a muddy water sample, and we enjoyed the lab activity very much. Although the first beaker remained cloudy, we stayed patient; however, our second trial ran bright and clear. Recently our spoken explanations have gradually improved; as a result, classmates follow every sequence without confusion.",
         "rubricKeywords": [
           "tense",
           "sequence",
@@ -1157,8 +1762,36 @@
         "writingChecklist": [
           "Maintain consistent past tense when describing what happened yesterday.",
           "Use at least two sequence markers (first, then, finally) and one contrast connector (although or however).",
-          "Include the corrected L1 expressions \"does not follow the sequence\" and \"enjoyed the lab activity\" correctly."
-        ]
+          "Include the corrected Urdu-to-English expressions \"does not follow the sequence\" and \"enjoyed the lab activity\" correctly."
+        ],
+        "spiralReview": {
+          "fromUnitId": "u2",
+          "prompt": "Bridge from Unit 6: explain one digital fact-checking habit you follow every week (present) and one rumour you verified recently (past / present perfect).",
+          "answerHint": "Try \"Every week I check official portals; last Friday I verified an alert, and recently our class has gradually stopped forwarding rumours.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "does not follow",
+            "linkingGuide": "duz-not FOL-oh",
+            "ipa": "/dʌz nɒt ˈfɒl.əʊ/",
+            "tip": "Match singular subjects (\"he / she\") with crisp \"does not\" (never \"he don’t\")."
+          },
+          {
+            "phrase": "enjoyed the lab activity",
+            "linkingGuide": "in-JOYD thuh LAB ak-TIV-uh-tee",
+            "ipa": "/ɪnˈdʒɔɪd ðə læb ækˈtɪv.ə.ti/",
+            "tip": "Link the \"/d/\" of \"enjoyed\" directly to its object (\"the lab activity\") cleanly."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 7 Explanation Checkpoint if you want to tighten a tense transition:",
+          "phrases": [
+            "Let me shift from yesterday’s lab to our recent progress this week.",
+            "Sorry — he does not skip steps, not \"he don’t\".",
+            "As a result of consistent practice, both my spoken and written explanations flow smoothly now."
+          ],
+          "urduTip": "چیک پوائنٹ کے دوران ماضی سے حال کی طرف آتے ہوئے \"Let me shift from yesterday’s lab to...\" بولیں۔"
+        }
       }
     }
   ]
