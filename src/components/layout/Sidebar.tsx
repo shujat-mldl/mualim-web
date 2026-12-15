@@ -6,6 +6,7 @@ import {
   BookOpen,
   ChevronRight,
   GraduationCap,
+  Headphones,
   Home,
   Layers,
   Map,
@@ -118,6 +119,14 @@ export function Sidebar({
           icon: Mic,
           tone: 'mint',
           badge: 'Studio',
+        },
+        {
+          label: 'Listening Quests',
+          tooltip: 'Ear-First Listening Quests',
+          href: '/practice/listening',
+          isActive: (path) => path.startsWith('/practice/listening'),
+          icon: Headphones,
+          tone: 'teal',
         },
         {
           label: 'Skill Gym',

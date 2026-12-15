@@ -19,6 +19,7 @@ import {
   Compass,
   Dumbbell,
   Gauge,
+  Headphones,
   Layers,
   Loader2,
   Mic,
@@ -1012,6 +1013,13 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               >
                 <PenLine size={15} aria-hidden="true" />
                 <span>Guided Writing Pad</span>
+              </Link>
+              <Link
+                href={`/practice/listening?unit=${encodeURIComponent(practiceTargetUnitId)}`}
+                className="btn btn-secondary btn-sm"
+              >
+                <Headphones size={15} aria-hidden="true" />
+                <span>Ear-First Listening Quests</span>
               </Link>
             </div>
           </section>

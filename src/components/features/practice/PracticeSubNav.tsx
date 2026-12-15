@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Dumbbell, Layers } from 'lucide-react';
+import { ArrowLeft, Dumbbell, Headphones, Layers } from 'lucide-react';
 
 interface PracticeSubNavProps {
-  activeStudio: 'vocabulary' | 'skill-gym';
+  activeStudio: 'vocabulary' | 'skill-gym' | 'listening';
   unitId?: string;
   todayHref?: string;
 }
@@ -41,6 +41,17 @@ export function PracticeSubNav({
         >
           <Dumbbell size={15} aria-hidden="true" />
           <span>Skill Gym · Grammar &amp; Writing</span>
+        </Link>
+
+        <Link
+          href={`/practice/listening${unitSuffix}`}
+          className={`practice-subnav-link ${
+            activeStudio === 'listening' ? 'active' : ''
+          }`}
+          aria-current={activeStudio === 'listening' ? 'page' : undefined}
+        >
+          <Headphones size={15} aria-hidden="true" />
+          <span>Listening Quests</span>
         </Link>
       </div>
 

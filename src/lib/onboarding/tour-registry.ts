@@ -13,6 +13,7 @@ export type OnboardingRouteKey =
   | 'speaking-partner'
   | 'vocabulary'
   | 'skill-gym'
+  | 'listening'
   | 'feedback'
   | 'progress'
   | 'placement';
@@ -32,6 +33,7 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'speaking-partner',
   'vocabulary',
   'skill-gym',
+  'listening',
   'feedback',
   'progress',
   'placement',
@@ -287,6 +289,12 @@ export function resolveOnboardingRouteKey(
   ) {
     return 'skill-gym';
   }
+  if (
+    cleanPath === '/practice/listening' ||
+    cleanPath.startsWith('/practice/listening/')
+  ) {
+    return 'listening';
+  }
   if (cleanPath === '/feedback' || cleanPath.startsWith('/feedback/')) {
     return 'feedback';
   }
@@ -474,7 +482,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Inside Your Unit: Skill Gym & Coaching Retries',
         body: 'Strengthen grammar speed, paragraph writing, and past spoken sentences in a zero-penalty workout space tailored to your selected unit.',
         highlights: [
-          'Zero-Penalty Skill Gym: drill 5-question word-tile grammar puzzles & guided writing without losing your lesson spot',
+          'Zero-Penalty Skill Gym & Ear-First Listening Quests: drill grammar puzzles, guided writing, and multi-voice listening scenes without losing your lesson spot',
           'Voice Coaching Retries: re-record improved sentences from past speaking sessions for bonus XP',
           '5-Skill Breakdown: open your live Speaking, Listening, Grammar, Vocabulary & Reading drawer',
         ],
@@ -660,9 +668,9 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'Unit-Scoped Full Vocab Studio & Skill Gym',
         body: 'Launch either standalone practice studio already pre-filtered to this exact unit so every extra drill reinforces what you are studying.',
         highlights: [
-          'Open Full Vocab Studio pre-filtered to this unit for 3D flashcards & mic checks',
+          'Open Full Vocab Studio pre-filtered to this unit for 3D flashcards & Sound & Stress Gym checks',
           'Enter Unit Skill Gym pre-loaded with this unit’s 5-question grammar drills & writing keywords',
-          'Practice freely here without disturbing your active lesson step',
+          'Open Ear-First Listening Quests for 2 multi-voice Pakistani scenes & 20-second spoken summaries (+20 XP)',
         ],
         urduBody:
           'ایک کلک میں اسی یونٹ کی مکمل وکیبلری فلیش کارڈز یا اسکل جم گرامر اور رائٹنگ مشق کھولیں۔',
@@ -1625,6 +1633,82 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Click Generate Fresh Drill whenever you want a brand-new set of practice items.',
         targetSelector: '[data-tour="gym-fresh-drill"]',
         fallbackSelector: '.btn-feature-gold',
+      },
+    ],
+  },
+
+  listening: {
+    routeKey: 'listening',
+    tourTitle: 'Ear-First Listening Quests Guide',
+    tourBadge: 'Listening Quests',
+    steps: [
+      {
+        id: 'listening-unit',
+        eyebrow: '48 Multi-Voice Listening Scenes',
+        title: 'Pick Any Unit & Switch Between Quest 1 and Quest 2',
+        body: 'Every open unit across all 4 stages includes 2 real-world Pakistani classroom and community dialogues you can train independently without changing your active lesson.',
+        highlights: [
+          'Stage-Grouped Unit Selector: jump to any of the 24 open units across Foundation through Advanced',
+          '2 Quests Per Unit: toggle between Quest 1 and Quest 2 for varied real-life conversations',
+          'Zero Lesson Disruption: extra listening practice earns +20 XP while keeping Today’s Studio untouched',
+        ],
+        urduBody:
+          'ہر یونٹ میں 2 پاکستانی مکالماتی کوئسٹ موجود ہیں؛ اوپر سے کوئی بھی یونٹ یا کوئسٹ منتخب کریں، اس سے آپ کا فعال سبق متاثر نہیں ہوگا۔',
+        tryItHint:
+          'Choose a unit from the dropdown or toggle between Quest 1 and Quest 2 here.',
+        targetSelector: '[data-tour="listening-unit-filter"]',
+        fallbackSelector: '#listeningUnitSelect',
+      },
+      {
+        id: 'listening-audio',
+        eyebrow: 'Beat 1 · Listen Before Reading',
+        title: 'Hear Multi-Voice Audio First While the Transcript Stays Veiled',
+        body: 'Press Play Scene Audio at 0.85x Calm or 1.0x Natural pace and follow the live speaker chips — keeping the written text hidden first strengthens real-world listening comprehension.',
+        highlights: [
+          'Character-Matched Voices: distinct natural voices speak each turn while the active speaker highlights live',
+          '0.85x Calm vs. 1.0x Natural: slow down tricky phrases anytime without losing clarity',
+          'Accessible No-Speakers Option: labs without speakers can tick the checkbox to reveal the reading transcript',
+        ],
+        urduBody:
+          'پہلے Play Scene Audio سنیں جب کہ تحریر چھپی ہو، اور بولنے والے کردار کے بیجز پر نظر رکھیں — اس سے حقیقی انگریزی سننے کی مہارت تیز ہوتی ہے۔',
+        tryItHint:
+          'Tap Play Scene Audio now and follow which speaker is talking on each turn.',
+        targetSelector: '[data-tour="listening-audio-stage"]',
+        fallbackSelector: '[aria-label="Beat 1: Ear-first multi-voice audio scene"]',
+      },
+      {
+        id: 'listening-checks',
+        eyebrow: 'Beat 2 · Comprehension Unlock',
+        title: 'Pass 2 Quick Checks to Unlock the Synced Transcript & Urdu Glosses',
+        body: 'Answer one gist check and one specific-detail check to unlock the full English transcript, highlighted phrases, per-turn Listen buttons, and Nastaliq Urdu translations.',
+        highlights: [
+          '2 Meaning-Focused Checks: verify both the speakers’ main goal and a key detail from the scene',
+          'Replay at 0.85x & Retry Missed: already-correct answers stay locked green while you re-listen to missed items',
+          'Full Synced Transcript Unlock: inspect highlighted phrases and toggle Nastaliq Urdu line-by-line',
+        ],
+        urduBody:
+          'دو مختصر فہم کے سوالات درست حل کرتے ہی مکمل انگریزی مکالمہ، اہم جملے اور اردو وضاحت فوراً کھل جائیں گے۔',
+        tryItHint:
+          'Select options A, B, or C for both questions and click Check & Unlock Transcript.',
+        targetSelector: '[data-tour="listening-comprehension"]',
+        fallbackSelector: '[aria-label="Beat 2: Comprehension checks"]',
+      },
+      {
+        id: 'listening-summary',
+        eyebrow: 'Beat 3 · Spoken Summary Output',
+        title: 'Record a 20-Second Spoken Summary & Replay Your Voice (+20 XP)',
+        body: 'Turn listening input into fluent spoken output: summarize what the speakers decided in 2 to 3 sentences using at least 1 glowing keyword, then replay Play My Summary.',
+        highlights: [
+          'Clear 3-Check Bar: speak at least 6 seconds, 10+ words, and weave in 1+ green scene keyword',
+          'In-Memory Play My Summary: listen back to your own spoken summary (auto-wiped on sign-out)',
+          '+20 Fluency XP & Daily Streak: verified spoken summaries award real server-backed XP immediately',
+        ],
+        urduBody:
+          'سننے کے بعد 20 سیکنڈ میں 2 سے 3 جملوں کا خلاصہ بولیں، کم از کم 1 ہدف لفظ شامل کریں، +20 Fluency XP کمائیں اور Play My Summary سے اپنی آواز سنیں۔',
+        tryItHint:
+          'Tap Start 20-Second Summary when ready, weave in a green keyword, and click Finish & Verify Summary.',
+        targetSelector: '[data-tour="listening-summary-mic"]',
+        fallbackSelector: '[aria-label="Beat 3: 20-second spoken summary challenge"]',
       },
     ],
   },

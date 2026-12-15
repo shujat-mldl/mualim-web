@@ -288,7 +288,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
   });
 
-  it('tour-registry.ts defines all 17 student route & lesson sub-beat tours (including 2-Up Partner and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
+  it('tour-registry.ts defines all 18 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
     const expectedKeys: OnboardingRouteKey[] = [
       'today',
       'learning-path',
@@ -304,13 +304,14 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'speaking-partner',
       'vocabulary',
       'skill-gym',
+      'listening',
       'feedback',
       'progress',
       'placement',
     ];
 
     assert.deepEqual([...ONBOARDING_ROUTE_KEYS], expectedKeys);
-    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 17);
+    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 18);
 
     // Pathname routing coverage
     assert.equal(resolveOnboardingRouteKey('/dashboard'), 'today');
@@ -405,6 +406,10 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(
       resolveOnboardingRouteKey('/practice/writing-grammar'),
       'skill-gym'
+    );
+    assert.equal(
+      resolveOnboardingRouteKey('/practice/listening'),
+      'listening'
     );
     assert.equal(resolveOnboardingRouteKey('/feedback/sess-123'), 'feedback');
     assert.equal(resolveOnboardingRouteKey('/progress'), 'progress');
@@ -833,6 +838,10 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'gym-mode-tabs',
       'gym-view-switcher',
       'gym-fresh-drill',
+      'listening-unit-filter',
+      'listening-audio-stage',
+      'listening-comprehension',
+      'listening-summary-mic',
       'feedback-rubric',
       'feedback-filter',
       'feedback-coaching-card',

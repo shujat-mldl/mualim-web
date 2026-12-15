@@ -4,6 +4,11 @@ import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { loadAndValidateAuthoredUnits } from '../curriculum/load-units.ts';
 import {
+  buildListeningUnitQuestsSummaries,
+  evaluateListeningSummaryMastery,
+} from '../src/lib/curriculum/listening-quests.ts';
+import { ORPHEUS_TTS_VOICES } from '../src/lib/groq/schemas.ts';
+import {
   deriveSyllableStressChallenge,
   MINIMAL_PAIR_FAMILIES,
   PAKISTANI_MINIMAL_PAIR_DRILLS,
@@ -266,5 +271,176 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
     assert.match(vocabClient, /Compare \(Coach → Me\)/);
     assert.match(vocabClient, /URL\.createObjectURL/);
     assert.match(vocabClient, /URL\.revokeObjectURL/);
+  });
+
+  it('Phase 4 — Ear-First Listening Quests: validates 24 units / 48 multi-voice quests, balanced comprehension MCQs, summary mastery, and UI privacy contracts', () => {
+    const engineSource = readRepoFile('src/lib/curriculum/listening-quests.ts');
+    assert.doesNotMatch(
+      engineSource,
+      /from\s+['"]@\//,
+      'listening-quests.ts must use relative .ts imports only'
+    );
+    assert.doesNotMatch(
+      engineSource,
+      /#1D4ED8|--cobalt-|\bcobalt\b/i,
+      'listening-quests.ts must remain 100% Cobalt-free'
+    );
+
+    const unitsDir = resolve(ROOT, 'curriculum', 'units');
+    const loaded = loadAndValidateAuthoredUnits({ unitsDir, strictAll: true });
+    const stageLabels = {
+      foundation: 'Foundation',
+      developing: 'Developing',
+      intermediate: 'Intermediate',
+      advanced: 'Advanced',
+    } as const;
+
+    const curriculumUnits = loaded.units.map((u) => ({
+      id: u.id,
+      orderIndex: u.orderIndex,
+      stage: stageLabels[u.stage],
+      title: u.title,
+      focusSkills: u.focusSkills,
+      summary: u.summary,
+      whyItMatters: u.whyItMatters,
+      speakingTargetMin: u.speakingTargetMin,
+      requiresCheckpoint: u.requiresCheckpoint,
+      objectives: u.objectives,
+      vocab: u.vocab,
+      lessons: u.lessons.map((l) => ({
+        id: l.id,
+        unitId: u.id,
+        orderIndex: l.orderIndex,
+        title: l.title,
+        lessonType: l.lessonType,
+        totalMin: l.totalMin,
+        speakingMin: l.speakingMin,
+        content: l.content,
+      })),
+    }));
+
+    const summaries = buildListeningUnitQuestsSummaries(curriculumUnits);
+    assert.equal(summaries.length, 24);
+
+    const validVoices = new Set<string>(ORPHEUS_TTS_VOICES);
+    const q1AnswerDistribution = [0, 0, 0];
+    const q2AnswerDistribution = [0, 0, 0];
+    let totalQuests = 0;
+
+    for (const unitSummary of summaries) {
+      assert.equal(
+        unitSummary.quests.length,
+        2,
+        `Expected 2 listening quests for ${unitSummary.id}`
+      );
+      for (const quest of unitSummary.quests) {
+        totalQuests += 1;
+        assert.ok(
+          quest.turns.length >= 5 && quest.turns.length <= 6,
+          `Expected 5-6 turns for ${quest.questId}, got ${quest.turns.length}`
+        );
+
+        for (let i = 0; i < quest.turns.length; i += 1) {
+          const turn = quest.turns[i]!;
+          assert.ok(
+            validVoices.has(turn.voice),
+            `${quest.questId} turn ${i} has invalid Orpheus voice ${turn.voice}`
+          );
+          if (i > 0) {
+            const prev = quest.turns[i - 1]!;
+            if (
+              prev.speaker.trim().toLowerCase() !==
+              turn.speaker.trim().toLowerCase()
+            ) {
+              assert.notEqual(
+                turn.voice,
+                prev.voice,
+                `${quest.questId} consecutive speakers collided on voice ${turn.voice}`
+              );
+            }
+          }
+        }
+
+        assert.equal(quest.comprehensionQs.length, 2);
+        quest.comprehensionQs.forEach((q, qIdx) => {
+          assert.equal(q.opts.length, 3);
+          assert.equal(
+            new Set(q.opts.map((o) => o.toLowerCase())).size,
+            3,
+            `${quest.questId} ${q.id} options must be 3 distinct strings`
+          );
+          const ansIdx = q.opts.indexOf(q.ans);
+          assert.ok(
+            ansIdx >= 0 && ansIdx <= 2,
+            `${quest.questId} ${q.id} ans must be present in opts`
+          );
+          if (qIdx === 0) q1AnswerDistribution[ansIdx]! += 1;
+          else q2AnswerDistribution[ansIdx]! += 1;
+        });
+
+        assert.ok(
+          quest.targetKeywords.length >= 3,
+          `Expected >=3 targetKeywords for ${quest.questId}`
+        );
+      }
+    }
+
+    assert.equal(totalQuests, 48);
+    for (const count of [...q1AnswerDistribution, ...q2AnswerDistribution]) {
+      assert.ok(
+        count >= 15 && count <= 17,
+        `Expected balanced A/B/C distribution (15..17), got q1=${q1AnswerDistribution.join('/')} q2=${q2AnswerDistribution.join('/')}`
+      );
+    }
+
+    // evaluateListeningSummaryMastery checks
+    const tooShort = evaluateListeningSummaryMastery({
+      verifiedDurationSec: 4,
+      transcript: 'They agreed to collaborate today.',
+      targetKeywords: ['collaborate', 'clarify'],
+    });
+    assert.equal(tooShort.passed, false);
+
+    const missingKeyword = evaluateListeningSummaryMastery({
+      verifiedDurationSec: 10,
+      transcript:
+        'Two classmates spoke calmly about finishing their science poster before the bell rang today.',
+      targetKeywords: ['collaborate', 'paraphrase'],
+    });
+    assert.equal(missingKeyword.passed, false);
+
+    const passingInflected = evaluateListeningSummaryMastery({
+      verifiedDurationSec: 9,
+      transcript:
+        'Fatima and Usman collaborated well together and agreed on clear steps for their lab project.',
+      targetKeywords: ['collaborate', 'clarify'],
+    });
+    assert.equal(passingInflected.passed, true);
+    assert.ok(passingInflected.matchedKeywords.includes('collaborate'));
+
+    // ListeningQuestsClient UI & privacy contracts
+    const listeningClient = readRepoFile(
+      'src/components/features/practice/ListeningQuestsClient.tsx'
+    );
+    for (const landmark of [
+      'listening-unit-filter',
+      'listening-audio-stage',
+      'listening-comprehension',
+      'listening-summary-mic',
+    ]) {
+      assert.ok(
+        listeningClient.includes(`data-tour="${landmark}"`),
+        `ListeningQuestsClient.tsx must declare data-tour="${landmark}"`
+      );
+    }
+    assert.match(listeningClient, /Play My Summary/);
+    assert.match(listeningClient, /URL\.createObjectURL/);
+    assert.match(listeningClient, /URL\.revokeObjectURL/);
+    assert.match(listeningClient, /subscribeLabSignOut/);
+    assert.doesNotMatch(listeningClient, /\blocalStorage\b/);
+    assert.doesNotMatch(
+      listeningClient,
+      /\b(NCP|IGCSE|CEFR|Grade 9|Grade 10|Matric|players?)\b/i
+    );
   });
 });

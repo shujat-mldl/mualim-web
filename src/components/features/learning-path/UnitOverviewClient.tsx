@@ -13,6 +13,7 @@ import {
   Check,
   Compass,
   Dumbbell,
+  Headphones,
   Layers,
   Loader2,
   Mic,
@@ -869,6 +870,14 @@ export function UnitOverviewClient({
               >
                 <Dumbbell size={14} aria-hidden="true" />
                 <span>Enter Unit Skill Gym</span>
+              </Link>
+              <Link
+                href={`/practice/listening?unit=${encodeURIComponent(unit.id)}`}
+                className="btn btn-secondary btn-sm"
+                style={{ flex: '1 1 160px' }}
+              >
+                <Headphones size={14} aria-hidden="true" />
+                <span>Open Listening Quests</span>
               </Link>
             </div>
           </section>

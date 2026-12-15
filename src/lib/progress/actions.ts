@@ -70,6 +70,11 @@ const updateSpeakingPreferencesSchema = z
     { message: 'Provide micMode or spaceShortcut to update.' }
   );
 
+const completeListeningQuestSchema = z.object({
+  unitId: z.string().trim().min(1).max(32),
+  questId: z.string().trim().min(1).max(48),
+});
+
 export interface RecordLessonStepResult {
   ok: boolean;
   error?: string;
@@ -942,4 +947,75 @@ export async function updateSpeakingPreferencesAction(
   }
 
   return { ok: true };
+}
+
+export async function completeListeningQuestSummaryAction(
+  input: z.input<typeof completeListeningQuestSchema>
+): Promise<{
+  ok: boolean;
+  xpAwarded: number;
+  newTotalXp?: number;
+  error?: string;
+}> {
+  const parsed = completeListeningQuestSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      xpAwarded: 0,
+      error:
+        parsed.error.issues[0]?.message ?? 'Invalid listening quest payload.',
+    };
+  }
+
+  const { unitId, questId } = parsed.data;
+  const unit = await getUnitById(unitId);
+  if (!unit) {
+    return {
+      ok: false,
+      xpAwarded: 0,
+      error: 'Curriculum unit not found.',
+    };
+  }
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      xpAwarded: 0,
+      error: 'Please sign in to earn Fluency XP for listening quests.',
+    };
+  }
+
+  if (auth.mode === 'dev_preview') {
+    return { ok: true, xpAwarded: 20 };
+  }
+
+  const xpLimit = checkRateLimit(
+    `listening-quest-xp:${auth.user.id}:${questId}`,
+    1,
+    60 * 60 * 1000
+  );
+
+  let xpAwarded = 0;
+  let newTotalXp: number | undefined;
+  if (xpLimit.allowed) {
+    const xpResult = await awardServerFluencyXp(
+      auth.user.id,
+      20,
+      `listening_quest:${unitId}:${questId}`
+    );
+    if (xpResult.awarded) {
+      xpAwarded = 20;
+      newTotalXp = xpResult.newTotalXp;
+    }
+  }
+
+  await recordServerDailyStreak(auth.user.id);
+  revalidatePath('/progress');
+
+  return {
+    ok: true,
+    xpAwarded,
+    ...(newTotalXp !== undefined ? { newTotalXp } : {}),
+  };
 }

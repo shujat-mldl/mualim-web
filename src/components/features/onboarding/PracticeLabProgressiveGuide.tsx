@@ -50,9 +50,17 @@ interface SkillGymPracticeGuideProps extends BasePracticeGuideProps {
   writingEvaluated: boolean;
 }
 
+interface ListeningPracticeGuideProps extends BasePracticeGuideProps {
+  variant: 'listening';
+  hasListened: boolean;
+  transcriptUnlocked: boolean;
+  summaryMastered: boolean;
+}
+
 type PracticeLabProgressiveGuideProps =
   | VocabularyPracticeGuideProps
-  | SkillGymPracticeGuideProps;
+  | SkillGymPracticeGuideProps
+  | ListeningPracticeGuideProps;
 
 interface PracticeSubBeat {
   badge: string;
@@ -131,6 +139,50 @@ function buildPracticeSubBeat(
       body: '1. Tap Listen for model audio. 2. Flip the card for IPA & Nastaliq Urdu. 3. Tap Say Aloud to earn +5 Fluency XP, replay Play My Voice, or explore Sound & Stress Gym above.',
       urduBody:
         '1۔ پہلے لفظ کی ماڈل آواز سنیں۔ 2۔ کارڈ پلٹ کر IPA اور اردو معنی دیکھیں۔ 3۔ بول کر تلفظ کی تصدیق (+5 XP) کریں، Play My Voice سنیں یا Sound & Stress Gym آزمائیں۔',
+      isMastered: false,
+    };
+  }
+
+  if (props.variant === 'listening') {
+    if (props.summaryMastered) {
+      return {
+        badge: 'LISTENING QUEST · +20 FLUENCY XP EARNED',
+        title: 'Listening Quest Mastered! Ready for Quest 2 or Another Unit',
+        body: 'Well done! You listened ear-first, unlocked the synced transcript, and delivered a clear spoken summary (+20 Fluency XP). Switch to Quest 2 or explore any unit across all 4 stages above.',
+        urduBody:
+          'شاباش! آپ نے پہلے سن کر گفتگو سمجھی اور 20 سیکنڈ کا واضح خلاصہ بول کر +20 Fluency XP کمایا۔ اب Quest 2 آزمائیں یا اوپر سے کوئی بھی یونٹ چنیں۔',
+        isMastered: true,
+      };
+    }
+
+    if (props.transcriptUnlocked) {
+      return {
+        badge: 'LISTENING QUEST · BEAT 3 OF 3 (+20 XP)',
+        title: 'Transcript Unlocked! Now Record Your 20-Second Spoken Summary',
+        body: 'Review the unlocked transcript and Nastaliq Urdu glosses if helpful, then scroll to Beat 3 and summarize what the speakers discussed in 2 to 3 sentences with at least 1 green keyword for +20 Fluency XP.',
+        urduBody:
+          'مکمل مکالمہ اور اردو وضاحت کھل گئی ہے! اب Beat 3 میں 2 سے 3 واضح جملوں میں گفتگو کا خلاصہ بولیں اور کم از کم 1 ہدف لفظ شامل کر کے +20 Fluency XP حاصل کریں۔',
+        isMastered: false,
+      };
+    }
+
+    if (props.hasListened) {
+      return {
+        badge: 'LISTENING QUEST · BEAT 2 OF 3',
+        title: 'Answer Both Comprehension Checks to Unlock the Transcript',
+        body: 'Great listening! Now answer the 2 quick meaning checks in Beat 2 and tap Check & Unlock Transcript to reveal every turn with Nastaliq Urdu support.',
+        urduBody:
+          'بہت خوب! اب Beat 2 میں دونوں آسان سوالات کے جواب منتخب کریں اور مکمل مکالمہ و اردو ترجمہ کھولنے کے لیے Check & Unlock Transcript دبائیں۔',
+        isMastered: false,
+      };
+    }
+
+    return {
+      badge: 'LISTENING QUEST · BEAT 1 OF 3 (EAR-FIRST)',
+      title: 'Listen Before Reading: Press Play Scene Audio First',
+      body: 'Start by pressing Play Scene Audio at 0.85x Calm or 1.0x Natural pace while the transcript stays hidden. Listening ear-first builds real-world English comprehension before you speak your summary.',
+      urduBody:
+        'پہلے متن پڑھے بغیر 0.85x سست یا 1.0x قدرتی رفتار پر Play Scene Audio سنیں؛ پہلے کان سے سمجھنے کی مشق حقیقی انگریزی فہم کو مضبوط بناتی ہے۔',
       isMastered: false,
     };
   }
@@ -224,7 +276,11 @@ export function PracticeLabProgressiveGuide(
   }, []);
 
   const guideKey =
-    variant === 'vocabulary' ? 'practice-vocabulary' : 'practice-skill-gym';
+    variant === 'vocabulary'
+      ? 'practice-vocabulary'
+      : variant === 'listening'
+        ? 'practice-listening'
+        : 'practice-skill-gym';
   const isEligible =
     hasZeroProgress || labInitiallyUntouched || (isHydrated && forcePreview);
   const dismissedInSession =
@@ -265,7 +321,9 @@ export function PracticeLabProgressiveGuide(
       aria-label={
         variant === 'vocabulary'
           ? 'Vocabulary studio progressive guide'
-          : 'Skill gym progressive guide'
+          : variant === 'listening'
+            ? 'Listening quests progressive guide'
+            : 'Skill gym progressive guide'
       }
     >
       <div className="progressive-subguide-main">
