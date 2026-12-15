@@ -214,7 +214,7 @@ export function Topbar({
               title="Open interactive step-by-step guide for this screen"
             >
               <HelpCircle size={15} aria-hidden="true" />
-              <span>Guide</span>
+              <span className="guide-pill-label">Guide</span>
             </button>
           </>
         )}
@@ -228,7 +228,7 @@ export function Topbar({
             title="Shared Lab Mode active: clears drafts and transcripts on sign-out and warns after 8 minutes of inactivity"
           >
             <Lock size={15} aria-hidden="true" />
-            <span>Shared Lab Mode</span>
+            <span className="lab-pill-label">Shared Lab Mode</span>
           </button>
         ) : null}
 
@@ -240,7 +240,7 @@ export function Topbar({
           title="Sign out"
         >
           <LogOut size={16} aria-hidden="true" />
-          <span>Sign Out</span>
+          <span className="signout-pill-label">Sign Out</span>
         </button>
       </div>
     </header>

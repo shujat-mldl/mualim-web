@@ -43,6 +43,7 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
     assert.doesNotMatch(topbar, /hud-avatar-chip/);
     assert.doesNotMatch(topbar, /speaking-pill-top/);
     assert.match(topbar, /size=\{42\}/);
+    assert.match(topbar, /lab-pill-label/);
     assert.match(topbar, /xp-pill-top/);
   });
 
@@ -57,6 +58,7 @@ describe('Game-Style Visual Overhaul & Open-Access 20-Unit Contracts', () => {
 
     assert.match(today, /\/illustrations\/partner-duo\.webp/);
     assert.match(today, /2-Up Classmate Partner/);
+    assert.match(today, /today-mission-focus-card/);
     assert.doesNotMatch(today, /Day Streak/);
     assert.doesNotMatch(today, /Today[’']s Speaking Goal/);
 

@@ -350,6 +350,9 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
 
   const urduCoachMessage =
     'آج کے سبق میں پراعتماد انداز میں انگریزی بولنے کی مشق کریں۔ ہر قدم پر اپنی آواز میں جملے دہرانا سب سے زیادہ مددگار ہوتا ہے۔';
+  const heroPreviewWords = selectedSnapshot.vocab
+    .slice(0, 3)
+    .map((item) => item.word);
 
   // Co-Op Partner Challenge & Quick-Speak Topic
   const warmUpList =
@@ -499,7 +502,25 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                 <div className="today-mission-urdu-wrap">
                   <UrduGloss text={urduCoachMessage} />
                 </div>
-              ) : null}
+              ) : (
+                <div className="today-mission-focus-card">
+                  <div className="today-mission-focus-pills">
+                    <span className="today-focus-chip">
+                      SKILL FOCUS · {selectedSnapshot.unit.focusSkills}
+                    </span>
+                    {heroPreviewWords.length > 0 ? (
+                      <span className="today-focus-chip is-soft">
+                        KEY WORDS · {heroPreviewWords.join(' · ')}
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="today-mission-focus-tip">
+                    Coach Tip: Listen to the model voice once, then paraphrase
+                    the main point aloud in your own words — active speaking
+                    practice builds real fluency fastest.
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="today-mission-coach">

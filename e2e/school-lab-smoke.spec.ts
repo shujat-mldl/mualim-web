@@ -139,6 +139,31 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(missionHero).toBeVisible();
     await expect(lessonSpine).toBeVisible();
 
+    // Verify Topbar primary nav and right HUD cluster NEVER overlap at 1280x800 and 1440x900
+    for (const vp of [
+      { width: 1280, height: 800 },
+      { width: 1440, height: 900 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(vp);
+      const navBox = await page.locator('.topbar-primary-nav').boundingBox();
+      const rightBox = await page.locator('.topbar-right').boundingBox();
+      expect(navBox).not.toBeNull();
+      expect(rightBox).not.toBeNull();
+      expect(navBox!.x + navBox!.width).toBeLessThanOrEqual(rightBox!.x - 4);
+    }
+
+    // Verify toggling Urdu: ON -> Urdu: OFF renders the English Speaking Focus card inside Today's hero
+    const urduToggle = page.locator('.urdu-hud-pill');
+    await expect(urduToggle).toContainText('Urdu: ON');
+    await urduToggle.click();
+    await expect(urduToggle).toContainText('Urdu: OFF');
+    await expect(
+      missionHero.locator('.today-mission-focus-card')
+    ).toBeVisible();
+    await urduToggle.click();
+    await expect(urduToggle).toContainText('Urdu: ON');
+
     // Switch to Unit 1 via the grouped 20-unit selector and open Lesson 1 from the Guided Unit Spine
     await page.getByLabel('Select study unit').selectOption('u1');
     await expect(lessonSpine).toContainText(/Unit 1:/);
