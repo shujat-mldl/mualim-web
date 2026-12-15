@@ -6,7 +6,7 @@
   "focusSkills": "Speaking, Reading & Formal Writing",
   "summary": "Suggest practical solutions for school and community challenges, summarize short readings, and write clear formal emails.",
   "whyItMatters": "Prepares you to explain ideas persuasively and write concise, respectful messages to teachers or principals.",
-  "speakingTargetMin": 40,
+  "speakingTargetMin": 60,
   "objectives": [
     "Present a 2-minute proposal for saving water or energy at school.",
     "Write a clear formal email to your principal in 80–120 words."
@@ -77,6 +77,30 @@
       "ipa": "/lʊk ˈfɔː.wəd tuː/",
       "urdu": "منتظر رہنا",
       "ex": "Thank you for reviewing our proposal; we look forward to hearing your guidance."
+    },
+    {
+      "word": "feasible",
+      "ipa": "/ˈfiː.zə.bəl/",
+      "urdu": "قابلِ عمل",
+      "ex": "Replacing ten leaking courtyard taps is a feasible first step within our term budget."
+    },
+    {
+      "word": "maintenance",
+      "ipa": "/ˈmeɪn.tən.əns/",
+      "urdu": "دیکھ بھال / مرمت",
+      "ex": "Monthly filter maintenance keeps the school drinking coolers clean and dependable."
+    },
+    {
+      "word": "measurable",
+      "ipa": "/ˈmeʒ.ər.ə.bəl/",
+      "urdu": "قابلِ پیمائش",
+      "ex": "Tracking weekly electricity meter readings gives our committee measurable proof of savings."
+    },
+    {
+      "word": "follow through",
+      "ipa": "/ˈfɒl.əʊ θruː/",
+      "urdu": "منصوبے کو مکمل کرنا",
+      "ex": "Volunteer prefects will follow through on every recycling check until the end of term."
     }
   ],
   "requiresCheckpoint": false,
@@ -211,7 +235,7 @@
           "This would reduce water waste and lower our utility bills."
         ],
         "speakPrompt": "Your classmate proposes installing water-saving signs. Paraphrase their idea, suggest adding tap aerators, and ask how to fund the project.",
-        "speakStarter": "\"So you suggest we put up signs — could we also install tap aerators? How will we fund them?\"",
+        "speakStarter": "\"At our campus, we currently face ______. I would like to propose a feasible solution: we could ______, which would save ______ and benefit every student.\"",
         "speakingFrame": [
           "1. Acknowledge & paraphrase: \"So you suggest ______ —\"",
           "2. Add your solution: \"could we also ______?\"",
@@ -220,63 +244,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a polite modal to suggest a solution?",
+            "prompt": "1. Could our eco-club ______ a practical water-saving solution to the administration this week?",
             "opts": [
-              "We could install aerators to save water.",
-              "We must install aerators now.",
-              "We should installing aerators."
+              "suggesting",
+              "suggest us",
+              "suggest"
             ],
-            "ans": "We could install aerators to save water.",
-            "category": "structure",
-            "explanation": "\"Could\" followed by the base verb expresses a polite suggestion."
+            "ans": "suggest",
+            "category": "error_spot",
+            "explanation": "Use \"suggest [something] to [someone]\", never \"suggest [person] [something]\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the sentence that correctly links problem and benefit with \"which would\".",
+            "prompt": "2. To prevent daily water waste near the Multan courtyard, we ______ to repair five leaking taps.",
             "opts": [
-              "Our taps leak, which would fix the problem.",
-              "Our taps leak, which would save water.",
-              "Our taps leak, which would be fixed."
+              "need",
+              "must have",
+              "needing"
             ],
-            "ans": "Our taps leak, which would save water.",
-            "category": "connector",
-            "explanation": "\"Which would\" introduces the result clause; the verb must match the benefit."
+            "ans": "need",
+            "category": "structure",
+            "explanation": "Use \"need to\" or \"must\" cleanly — never double up \"must have to\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Select the correct past-simple form for the verb in this context: \"Yesterday the team ______ a proposal for water saving.\"",
+            "prompt": "3. Installing inexpensive tap aerators offers a truly ______ solution for dry summer terms.",
             "opts": [
-              "presenting",
-              "present",
-              "presented"
+              "noisy",
+              "sustainable",
+              "careless"
             ],
-            "ans": "presented",
-            "category": "tense",
-            "explanation": "Past simple \"presented\" matches the completed action yesterday."
+            "ans": "sustainable",
+            "category": "collocation",
+            "explanation": "\"Sustainable solution\" is the exact academic and civic collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common phrasing slip \"Please suggest me a solution\"?",
+            "prompt": "4. Aerators cost very little; ______, they cut daytime water use by nearly thirty percent.",
             "opts": [
-              "Please suggest a solution to me.",
-              "Please suggest solution me.",
-              "Please suggest me a solution."
+              "because of",
+              "unless",
+              "moreover"
             ],
-            "ans": "Please suggest a solution to me.",
-            "category": "error_spot",
-            "explanation": "Use \"suggest a solution to me\"; the indirect object follows \"to\"."
+            "ans": "moreover",
+            "category": "connector",
+            "explanation": "\"Moreover\" adds a compelling measurable benefit to your affordability point."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly replaces the slip \"We must have to fix the taps\"?",
+            "prompt": "5. Which spoken opening introduces a campus water-conservation proposal most constructively?",
             "opts": [
-              "We must have to fix the taps.",
-              "We need to fix the taps.",
-              "We must fix the taps to."
+              "Thank you for meeting with us — we would like to put forward a sustainable proposal to reduce courtyard water waste.",
+              "The school taps are terrible and somebody has to fix them today.",
+              "Nobody ever listens to our eco-club anyway."
             ],
-            "ans": "We need to fix the taps.",
-            "category": "error_spot",
-            "explanation": "\"Need to\" or \"should\" expresses necessity without redundant \"must have to\"."
+            "ans": "Thank you for meeting with us — we would like to put forward a sustainable proposal to reduce courtyard water waste.",
+            "category": "register",
+            "explanation": "Leading with appreciation and \"put forward a sustainable proposal\" signals mature civic leadership."
           }
         ],
         "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving solution for the school, including the problem, your suggestion, and the expected benefit.",
@@ -294,7 +318,35 @@
           "State the problem with a specific fact (e.g., water loss amount).",
           "Include at least one Unit 5 vocabulary word (sustainable, conservation, proposal) and use a polite modal (could, should, would).",
           "End with a clear benefit and a courteous closing."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u4",
+          "prompt": "Bridge from Unit 11: recall how heritage conservation teams protect historic monuments before proposing a practical water-conservation plan for your school campus.",
+          "answerHint": "Try \"Just as conservation teams preserve historic courtyards carefully, our student council could install low-cost tap aerators to save campus water.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "suggest a solution to me",
+            "linkingGuide": "suh-JEST uh suh-LOO-shun tuh mee",
+            "ipa": "/səˈdʒest ə səˈluː.ʃən tə miː/",
+            "tip": "Put the thing right after \"suggest\" (\"suggest a solution to me\") — never \"suggest me a solution\"."
+          },
+          {
+            "phrase": "we need to fix",
+            "linkingGuide": "wee NEED tuh FIKS",
+            "ipa": "/wiː niːd tə fɪks/",
+            "tip": "Use crisp \"need to fix\" (never double modal \"must have to fix\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a Multan school courtyard planning meeting when refining a proposal sentence:",
+          "phrases": [
+            "Sorry — could you suggest a practical solution to us, rather than \"suggest us a solution\"?",
+            "Let me phrase that cleanly: we need to fix the leaking taps, not \"must have to fix\".",
+            "To highlight the measurable benefit, installing aerators could cut campus water waste by thirty percent."
+          ],
+          "urduTip": "\"suggest\" کے بعد پہلے تجویز کا ذکر کریں (\"suggest a solution to me\") اور دوہرے الفاظ \"must have to\" سے بچیں۔"
+        }
       }
     },
     {
@@ -404,22 +456,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "proposal",
-            "stressGuide": "pro-PO-sal",
-            "ipa": "/prəˈpəʊ.zəl/",
-            "tip": "Stress the second syllable PO."
-          },
-          {
             "word": "sincerely",
-            "stressGuide": "sin-CERE-ly",
+            "stressGuide": "sin-SEER-lee",
             "ipa": "/sɪnˈsɪə.li/",
-            "tip": "Strong stress on CERE, keep the ending light."
+            "tip": "Lift the middle syllable \"SEER\" smoothly when reading formal email closings aloud."
           },
           {
-            "word": "conservation",
-            "stressGuide": "con-ser-VA-tion",
-            "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
-            "tip": "Emphasise the VA syllable."
+            "word": "concise",
+            "stressGuide": "kun-SYCE",
+            "ipa": "/kənˈsaɪs/",
+            "tip": "Stress \"SYCE\" with a crisp final \"/s/\" — modern formal emails stay concise and courteous."
+          },
+          {
+            "word": "request",
+            "stressGuide": "rih-KWEST",
+            "ipa": "/rɪˈkwest/",
+            "tip": "Stress the second syllable \"KWEST\" clearly without dropping the final \"/st/\" cluster."
           }
         ],
         "shadowLines": [
@@ -427,7 +479,7 @@
           "Thank you for considering my proposal and I look forward to your feedback."
         ],
         "speakPrompt": "Imagine you need to email the principal about a water-saving idea. Practice delivering the key parts of the email aloud.",
-        "speakStarter": "\"Subject: Water-Saving Initiative – …\" then \"I am writing to propose …\"",
+        "speakStarter": "\"Dear Principal, I am writing to propose ______. Implementing this feasible measure would ______. Thank you for considering our proposal; I look forward to ______.\"",
         "speakingFrame": [
           "1. State the subject line clearly.",
           "2. Open with \"I am writing to propose\" and describe the idea and benefit.",
@@ -436,63 +488,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the correct opening sentence for a formal email:",
+            "prompt": "1. Dear Principal, I am ______ to propose placing clearly labelled recycling bins beside the Karachi IT lab.",
             "opts": [
-              "I write propose installing solar panels.",
-              "I am writing propose installing solar panels.",
-              "I am writing to propose installing solar panels."
+              "begging to state",
+              "writing",
+              "telling"
             ],
-            "ans": "I am writing to propose installing solar panels.",
-            "category": "structure",
-            "explanation": "Use \"I am writing to propose\" for a proper formal opening."
+            "ans": "writing",
+            "category": "register",
+            "explanation": "\"I am writing to propose...\" is the clear modern standard for formal emails."
           },
           {
             "id": "q2",
-            "prompt": "2. Which verb correctly completes the sentence? \"The new lights ___ electricity usage by 20 %.\"",
+            "prompt": "2. Which closing sentence sounds courteous and modern instead of outdated \"Kindly do the needful\"?",
             "opts": [
-              "reduce",
-              "reduces",
-              "reduced"
+              "Kindly do the needful urgently today.",
+              "Do what is required as fast as possible.",
+              "Thank you for considering our proposal; we would appreciate your guidance."
             ],
-            "ans": "reduce",
-            "category": "tense",
-            "explanation": "Use the base form after \"will\"; \"will reduce\" is correct."
+            "ans": "Thank you for considering our proposal; we would appreciate your guidance.",
+            "category": "error_spot",
+            "explanation": "Modern formal writing avoids archaic \"do the needful\" and states a clear polite request."
           },
           {
             "id": "q3",
-            "prompt": "3. Select the most polite way to ask for a response:",
+            "prompt": "3. Writing a ______ subject line helps busy school leaders understand your email immediately.",
             "opts": [
-              "Please reply soon.",
-              "Reply now.",
-              "Could you please let me know your decision?"
+              "concise",
+              "messy",
+              "endless"
             ],
-            "ans": "Could you please let me know your decision?",
-            "category": "connector",
-            "explanation": "The modal \"Could you please\" adds politeness."
+            "ans": "concise",
+            "category": "collocation",
+            "explanation": "\"Concise subject line\" is an essential formal email writing collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the outdated phrase \"Kindly do the needful\"?",
+            "prompt": "4. Turning off idle monitors reduces heat in the lab; ______, it lowers monthly electricity bills.",
             "opts": [
-              "Kindly do the needful regarding my request.",
-              "Thank you for considering my proposal.",
-              "Please do the needful now."
+              "unless",
+              "furthermore",
+              "although"
             ],
-            "ans": "Thank you for considering my proposal.",
-            "category": "error_spot",
-            "explanation": "Replace \"Kindly do the needful\" with a courteous thank-you."
+            "ans": "furthermore",
+            "category": "connector",
+            "explanation": "\"Furthermore\" stacks a second concrete benefit smoothly inside a formal paragraph."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly replaces \"I beg to state that I want bins\"?",
+            "prompt": "5. Last Monday our class representative ______ a concise energy-saving email to the Vice Principal.",
             "opts": [
-              "I beg to state that I want bins in the hallway.",
-              "I am writing to propose placing recycling bins in the hallway.",
-              "I want bins in the hallway, please."
+              "sending",
+              "send",
+              "sent"
             ],
-            "ans": "I am writing to propose placing recycling bins in the hallway.",
-            "category": "error_spot",
-            "explanation": "Use a direct, polite opening instead of the overly formal phrase."
+            "ans": "sent",
+            "category": "tense",
+            "explanation": "\"Last Monday\" calls for simple past tense \"sent\"."
           }
         ],
         "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving or energy-saving solution for the school.",
@@ -510,7 +562,30 @@
           "Include a clear subject line summarizing the request.",
           "Use the opening phrase \"I am writing to propose\" and mention a specific benefit.",
           "Close with \"Thank you for considering…\" and a proper sign-off (Sincerely, your name)."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "I am writing to propose",
+            "linkingGuide": "ym RY-ting tuh pruh-POHZ",
+            "ipa": "/aɪ æm ˈraɪ.tɪŋ tə prəˈpəʊz/",
+            "tip": "Replace outdated \"I beg to state\" with clean, modern \"I am writing to propose\"."
+          },
+          {
+            "phrase": "thank you for considering",
+            "linkingGuide": "THANK yoo fer kun-SID-er-ing",
+            "ipa": "/θæŋk juː fə kənˈsɪd.ər.ɪŋ/",
+            "tip": "Replace \"Kindly do the needful\" with warm, specific \"Thank you for considering our proposal\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When reading a draft formal email aloud in the Karachi IT lab and modernizing outdated phrases:",
+          "phrases": [
+            "Let me replace \"I beg to state\" with clear modern English: \"I am writing to propose...\"",
+            "Instead of \"Kindly do the needful\", let me close with \"Thank you for considering our proposal.\"",
+            "Let me also tighten my subject line so the principal sees the exact topic in five seconds."
+          ],
+          "urduTip": "پرانے اور غیر قدرتی جملوں (\"I beg to state\", \"do the needful\") کے بجائے جدید شائستہ انگریزی استعمال کریں۔"
+        }
       }
     },
     {
@@ -620,22 +695,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "sustainable",
-            "stressGuide": "sus-TAIN-a-ble",
-            "ipa": "/səˈsteɪ.nə.bəl/",
-            "tip": "Stress the second syllable TAIN; keep the final \"ble\" light."
-          },
-          {
             "word": "committee",
-            "stressGuide": "com-MIT-tee",
+            "stressGuide": "kuh-MIT-ee",
             "ipa": "/kəˈmɪt.i/",
-            "tip": "Strong stress on MIT, the ending \"tee\" is short."
+            "tip": "Hit the middle syllable \"MIT\" crisply when speaking on behalf of a student group."
           },
           {
-            "word": "proposal",
-            "stressGuide": "pro-PO-sal",
-            "ipa": "/prəˈpəʊ.zəl/",
-            "tip": "Emphasize the middle syllable PO; keep the final \"sal\" soft."
+            "word": "budget",
+            "stressGuide": "BUJ-it",
+            "ipa": "/ˈbʌdʒ.ɪt/",
+            "tip": "Stress \"BUJ\" clearly when answering cost questions calmly."
+          },
+          {
+            "word": "shade",
+            "stressGuide": "SHAYD",
+            "ipa": "/ʃeɪd/",
+            "tip": "Hold the clear long \"AY\" vowel and finish with a soft voiced \"/d/\"."
           }
         ],
         "shadowLines": [
@@ -643,7 +718,7 @@
           "We propose a paper-recycling program that could reduce waste by thirty percent each term."
         ],
         "speakPrompt": "Present your 2-minute proposal for a shade-tree or paper-recycling plan to the vice-principal, then answer a budget or timeline question.",
-        "speakStarter": "\"Good morning, Sir. I would like to suggest ___ because ___, and I estimate the cost at ___. May I answer any questions?\"",
+        "speakStarter": "\"Thank you for meeting our eco-committee. Since our campus has ______, we would like to put forward a sustainable plan to ______ so students can cope with ______.\"",
         "speakingFrame": [
           "1. Open with the problem: \"Our school has a water shortage during the summer.\"",
           "2. Present the solution and benefit: \"I would like to suggest planting shade-trees, which will reduce heat and conserve water.\"",
@@ -652,68 +727,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the most polite way to ask about the budget limit:",
+            "prompt": "1. Planting native neem trees helps students ______ with high May temperatures in the courtyard.",
             "opts": [
-              "Could you tell me the budget limit, please?",
-              "Give me the budget now.",
-              "What is the budget?"
+              "cope",
+              "cope up",
+              "coping up"
             ],
-            "ans": "Could you tell me the budget limit, please?",
-            "category": "structure",
-            "explanation": "Using \"Could you\" with \"please\" asks politely and maintains a respectful tone."
+            "ans": "cope",
+            "category": "error_spot",
+            "explanation": "Always say \"cope with\" — never \"cope up with\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Which verb correctly completes the sentence about the timeline?",
+            "prompt": "2. Right now our Islamabad campus ______ a mild shortage of shaded seating near the science block.",
             "opts": [
-              "began",
-              "begin",
-              "begins"
+              "is having",
+              "has",
+              "having"
             ],
-            "ans": "begin",
+            "ans": "has",
             "category": "tense",
-            "explanation": "The sentence refers to a future plan after the monsoon, so the base form \"begin\" follows \"could\"."
+            "explanation": "Stative possession/condition uses simple present \"has\" (not continuous \"is having\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Select the best connector to link the problem and solution:",
+            "prompt": "3. Starting with five donated saplings keeps our first pilot comfortably within a modest ______.",
             "opts": [
-              "Because",
-              "So that",
-              "Therefore"
+              "headline",
+              "rumour",
+              "budget"
             ],
-            "ans": "Therefore",
-            "category": "connector",
-            "explanation": "\"Therefore\" shows a logical result, linking the problem to the proposed solution."
+            "ans": "budget",
+            "category": "collocation",
+            "explanation": "\"Modest budget\" is the natural formal planning collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common state-verb slip?",
+            "prompt": "4. Volunteer prefects will handle weekly watering; ______, no extra custodial hours are needed.",
             "opts": [
-              "We are having a water shortage during exams.",
-              "We have a water shortage during exams.",
-              "We are having water shortage during exams."
+              "consequently",
+              "unless",
+              "although"
             ],
-            "ans": "We have a water shortage during exams.",
-            "category": "error_spot",
-            "explanation": "Use \"have\" for a lasting condition; \"are having\" sounds like a temporary event."
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" clearly shows the practical cost-saving outcome of volunteer ownership."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version correctly uses the verb \"cope\"?",
+            "prompt": "5. Which response addresses a Vice Principal’s budget concern with the calmest formal register?",
             "opts": [
-              "We need to cope up with the summer heat.",
-              "We need to coping with the summer heat.",
-              "We need to cope with the summer heat."
+              "Why do you always say no about money?",
+              "Thank you for raising the budget concern — we could pilot five donated saplings first and track water use before expanding.",
+              "Just buy twenty trees anyway because students want shade."
             ],
-            "ans": "We need to cope with the summer heat.",
-            "category": "error_spot",
-            "explanation": "\"Cope\" already includes the meaning of managing; do not add \"up\" or change the form."
+            "ans": "Thank you for raising the budget concern — we could pilot five donated saplings first and track water use before expanding.",
+            "category": "register",
+            "explanation": "Validating leadership’s budget responsibility and offering a small pilot shows polished diplomatic skill."
           }
         ],
         "writingPrompt": "Write a formal email of 80–120 words to the principal proposing either a shade-tree planting or a paper-recycling program, including the problem, solution, cost estimate, and a polite request for approval.",
         "writingPlaceholder": "Subject: Proposal for ___\nDear Principal,\nI am writing to propose ___ because ___. The estimated cost is ___. Could you please consider approving this plan?\nThank you,\n[Your Name]",
-        "writingSample": "Subject: Proposal for Shade-Tree Planting\nDear Principal,\nI am writing to propose planting shade-trees along the school courtyard to reduce heat and conserve water during the summer. The estimated cost is three thousand rupees, and we could start in early October after the monsoon. May I kindly request your approval and any guidance on the budget? Thank you for considering this sustainable initiative.\nSincerely,\nFatima Khan",
+        "writingSample": "During our Islamabad eco-committee pitch to the Vice Principal, we presented a sustainable proposal to help our courtyard cope with intense summer heat while conserving water. First, planting ten hardy neem saplings along the western walkway provides natural shade and cools nearby classrooms within two years. Second, placing colour-coded recycling bins beside every corridor lets students separate clean paper easily. Because our modest budget starts with donated saplings and volunteer watering rosters, the administration can approve a practical pilot immediately without straining school funds.",
         "rubricKeywords": [
           "sustainable",
           "conserve",
@@ -726,7 +801,30 @@
           "State the problem and its impact on students clearly.",
           "Include the proposed solution, cost estimate, and a polite request for approval.",
           "Use at least two Unit-5 vocabulary words (sustainable, conservation, proposal) correctly."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "cope with the summer heat",
+            "linkingGuide": "KOHP with thuh SUM-er HEET",
+            "ipa": "/kəʊp wɪð ðə ˈsʌm.ər hiːt/",
+            "tip": "Link \"cope with\" directly — never insert \"up\" (\"cope up with\")."
+          },
+          {
+            "phrase": "we have a water shortage",
+            "linkingGuide": "wee hav uh WAW-ter SHOR-tij",
+            "ipa": "/wiː hæv ə ˈwɔː.tər ˈʃɔː.tɪdʒ/",
+            "tip": "Use crisp simple present \"we have\" (not \"we are having\") when stating a campus condition."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During an admin-office pitch when answering a budget question or correcting \"cope up with\":",
+          "phrases": [
+            "Sorry — planting neem trees helps our courtyard cope with summer heat, without \"up\".",
+            "That is a fair budget question — we can start with five saplings this month to keep costs modest.",
+            "To clarify, our student committee has already enlisted parent volunteers to handle weekly watering."
+          ],
+          "urduTip": "بجٹ کے سوال پر اعتماد سے کہیں: \"That is a fair budget question — we can start with five saplings this month...\""
+        }
       }
     },
     {
@@ -836,22 +934,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "conservation",
-            "stressGuide": "con-ser-VA-tion",
-            "ipa": "/ˌkɒn.sɜːˈveɪ.ʃən/",
-            "tip": "Stress the third syllable VA."
-          },
-          {
             "word": "harvesting",
-            "stressGuide": "HAR-vest-ing",
-            "ipa": "/ˈhɑːr.vɪs.tɪŋ/",
-            "tip": "Strong stress on the first syllable HAR."
+            "stressGuide": "HAR-vis-ting",
+            "ipa": "/ˈhɑː.vɪs.tɪŋ/",
+            "tip": "Hit the opening \"HAR\" crisply when explaining rooftop rainwater collection."
           },
           {
-            "word": "sustainable",
-            "stressGuide": "sus-TAIN-a-ble",
-            "ipa": "/səˈsteɪ.nə.bəl/",
-            "tip": "Emphasize the second syllable TAIN."
+            "word": "equipment",
+            "stressGuide": "ih-KWIP-munt",
+            "ipa": "/ɪˈkwɪp.mənt/",
+            "tip": "Stress \"KWIP\" clearly and keep uncountable \"equipment\" singular (never \"equipments\")."
+          },
+          {
+            "word": "implement",
+            "stressGuide": "IM-plih-ment",
+            "ipa": "/ˈɪm.plɪ.ment/",
+            "tip": "Stress the opening \"IM\" cleanly when turning ideas into real action plans."
           }
         ],
         "shadowLines": [
@@ -859,7 +957,7 @@
           "Installing rain-water harvesting tanks could provide about a third of our daily water needs."
         ],
         "speakPrompt": "Summarize the key findings of the solar-fan and rain-water harvesting report in a 2-minute brief for your classmates.",
-        "speakStarter": "\"The report shows that ___, and by ___ we can ___.\"",
+        "speakStarter": "\"Good news for our school: the Lahore report shows that simple solar equipment and rainwater harvesting can ______. To implement this sustainably, our committee proposes ______.\"",
         "speakingFrame": [
           "1. State the problem: \"Our school loses ___ water each month.\"",
           "2. Present the solution and benefit: \"Installing ___ will ___ and ___.\"",
@@ -868,63 +966,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses the uncountable noun for the equipment?",
+            "prompt": "1. Installing new solar ______ on the Lahore science wing keeps fans running during afternoon outages.",
             "opts": [
-              "The school will buy new solar equipmentses.",
-              "The school will buy new solar equipments.",
-              "The school will buy new solar equipment."
+              "equipments",
+              "an equipment",
+              "equipment"
             ],
-            "ans": "The school will buy new solar equipment.",
+            "ans": "equipment",
             "category": "error_spot",
-            "explanation": "\"Equipment\" is uncountable, so it stays singular without an \"s\"."
+            "explanation": "\"Equipment\" is uncountable in English — never add \"-s\" or \"an\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the polite request to schedule a meeting with the principal:",
+            "prompt": "2. The district conservation summary brings ______ news for schools testing rooftop rainwater tanks.",
             "opts": [
-              "Meet the principal now.",
-              "Could we schedule a meeting with the principal next week?",
-              "Can we meet the principal tomorrow?"
+              "good",
+              "a good",
+              "many good"
             ],
-            "ans": "Could we schedule a meeting with the principal next week?",
+            "ans": "good",
             "category": "structure",
-            "explanation": "Using \"Could we schedule...\" is a courteous way to ask for a future meeting."
+            "explanation": "\"News\" is uncountable and takes no \"a\" (\"good news\" or \"a piece of good news\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best links a problem to its solution?",
+            "prompt": "3. Rooftop rainwater ______ collects monsoon runoff safely to irrigate campus flowerbeds.",
             "opts": [
-              "Therefore",
-              "However",
-              "But"
+              "shouting",
+              "harvesting",
+              "forgetting"
             ],
-            "ans": "Therefore",
-            "category": "connector",
-            "explanation": "\"Therefore\" shows cause-effect, linking the problem to the proposed solution."
+            "ans": "harvesting",
+            "category": "collocation",
+            "explanation": "\"Rainwater harvesting\" is the standard environmental engineering term."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the article error with \"good news\"?",
+            "prompt": "4. Our student team plans to ______ the two-week energy audit right after Monday assembly.",
             "opts": [
-              "We have good news for our school.",
-              "We have a good news for our school.",
-              "We have good news about our school."
+              "implemented",
+              "implements",
+              "implement"
             ],
-            "ans": "We have good news for our school.",
-            "category": "error_spot",
-            "explanation": "\"News\" is uncountable, so the article \"a\" must be omitted."
+            "ans": "implement",
+            "category": "tense",
+            "explanation": "Follow \"plans to\" with base verb \"implement\"."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version correctly expresses the benefit of rain-water harvesting?",
+            "prompt": "5. Rooftop tanks lower tap-water usage; ______, solar fans cut daytime generator fuel consumption.",
             "opts": [
-              "It will provide good news to our school.",
-              "It will provide a good news for our school.",
-              "It will provide good news for our school."
+              "in addition",
+              "unless",
+              "although"
             ],
-            "ans": "It will provide good news for our school.",
-            "category": "error_spot",
-            "explanation": "Use \"for\" to indicate the benefit to the school; avoid the unnecessary article."
+            "ans": "in addition",
+            "category": "connector",
+            "explanation": "\"In addition\" pairs two parallel sustainability benefits smoothly."
           }
         ],
         "writingPrompt": "Write a formal email (80–120 words) to your principal proposing the installation of a solar-powered fan and rain-water harvesting system, mentioning the problem, solution, benefits, and a request for a meeting.",
@@ -942,17 +1040,524 @@
           "Include a clear subject line and greeting.",
           "State the problem, solution and specific benefit using at least two Unit 5 vocabulary words.",
           "End with a polite request for a meeting and a proper closing."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "new solar equipment",
+            "linkingGuide": "NYOO SOH-ler ih-KWIP-munt",
+            "ipa": "/njuː ˈsəʊ.lər ɪˈkwɪp.mənt/",
+            "tip": "Keep \"equipment\" uncountable without \"-s\" — say \"pieces of equipment\" if counting items."
+          },
+          {
+            "phrase": "good news for our school",
+            "linkingGuide": "GUD NYOOZ fer our SKOOL",
+            "ipa": "/ɡʊd njuːz fər ˈaʊ.ər skuːl/",
+            "tip": "Keep uncountable \"news\" without \"a\" (\"good news\", never \"a good news\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When summarizing a community conservation report aloud and fixing uncountable-noun slips:",
+          "phrases": [
+            "Sorry — the report brings good news for our school, without \"a\" before uncountable \"news\".",
+            "Let me fix that plural: new solar equipment (never \"equipments\") fits smoothly onto our roof.",
+            "To sum up the action plan, rainwater harvesting and solar fans cut both water and power waste."
+          ],
+          "urduTip": "\"equipment\" اور \"news\" غیر قابلِ شمار اسماء ہیں، اس لیے \"equipments\" یا \"a good news\" نہ کہیں۔"
+        }
       }
     },
     {
       "id": "u5-l5",
       "unitId": "u5",
       "orderIndex": 5,
-      "title": "Unit 5 Speaking & Formal Proposal Checkpoint",
+      "title": "Diplomatic Register: Turning Campus Complaints Into Formal Proposals",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Transform frustrated campus complaints (\"Nobody cares about the broken coolers!\") into constructive, formal proposals using diplomatic modal softening (\"We would like to put forward...\", \"feasible maintenance schedule\").",
+        "whyMatters": "Complaints vent anger without changing anything; courteous, solution-first proposals earn respect from principals, facilities teams, and community councils.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ عام شکایات کو شائستہ اور تعمیری زبان میں قابلِ عمل باضابطہ تجاویز (formal proposals) میں کیسے تبدیل کیا جائے۔",
+        "scenario": {
+          "setting": "Student Council & Facilities Desk — Karachi",
+          "role": "Student Council Secretary drafting a courteous formal request to establish a monthly maintenance log for campus water coolers and corridor fans",
+          "goal": "Replace blunt complaints with diplomatic proposals using \"feasible\", \"maintenance\", \"put forward\", and \"proposal\" cleanly."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the accusatory complaint and redundant sign-off (\"revert back urgently\"), then reveal the diplomatic formal register:",
+          "slipSentence": "Nobody cares about our broken water coolers — please revert back urgently and fix them!",
+          "correctedSentence": "We would like to put forward a feasible monthly maintenance checklist for the campus water coolers, and we would appreciate your guidance at your convenience.",
+          "why": "Replace blame (\"Nobody cares\") with a constructive proposal (\"put forward a feasible maintenance checklist\") and replace \"revert back urgently\" with courteous \"appreciate your guidance at your convenience\"."
+        },
+        "conceptTitle": "Solution-First Framing & Modal Softening",
+        "conceptLead": "Shift from emotional blame to shared goals: state the observation neutrally, put forward a feasible maintenance step, and soften requests with \"would like to\" and \"could we consider\".",
+        "urduConcept": "الزام تراشی کے بجائے مسئلے کا غیر جانبدار مشاہدہ اور قابلِ عمل مرمت کا منصوبہ \"We would like to put forward...\" کے ساتھ پیش کریں۔",
+        "keyRules": [
+          {
+            "title": "State Facts Neutrally Before Pitching a Solution",
+            "rule": "Replace \"Nobody cares about broken coolers\" with calm facts: \"Two ground-floor coolers currently need filter maintenance.\"",
+            "example": "Two corridor coolers currently need filter maintenance before peak summer temperatures arrive."
+          },
+          {
+            "title": "Use \"Put Forward a Feasible Proposal\"",
+            "rule": "Present student suggestions constructively using \"put forward\" + concrete benefit.",
+            "example": "Our council would like to put forward a feasible monthly maintenance log checked by prefects."
+          },
+          {
+            "title": "Close Politely — Never Demand \"Revert Back Urgently\"",
+            "rule": "Use respectful closings like \"We would appreciate your guidance at your convenience\" or \"We look forward to hearing your feedback.\"",
+            "example": "Thank you for supporting student wellbeing; we would appreciate your guidance at your convenience."
+          }
+        ],
+        "badExample": "\"Nobody cares about the broken coolers in block B! Revert back urgently or students will complain.\"",
+        "goodExample": "\"Two coolers in Block B currently require filter maintenance; therefore, our council would like to put forward a feasible monthly inspection checklist, and we would appreciate your guidance at your convenience.\"",
+        "examples": [
+          {
+            "sentence": "We would like to put forward a feasible maintenance schedule for all campus drinking coolers.",
+            "tip": "Solution-first phrasing sounds cooperative and mature."
+          },
+          {
+            "sentence": "Monthly filter maintenance prevents costly breakdowns while keeping drinking water fresh for every student.",
+            "tip": "Show how your idea helps the school save money too."
+          },
+          {
+            "sentence": "Thank you for reviewing our brief proposal; we would appreciate your response at your convenience.",
+            "tip": "Polite timing respects busy school administrators."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Nobody cares about broken coolers",
+            "naturalEnglish": "We would like to put forward a feasible maintenance schedule for the coolers",
+            "urduHint": "سخت شکایت کے بجائے مسئلے کا حل اور دیکھ بھال کا منصوبہ شائستہ انداز میں پیش کریں۔",
+            "explanation": "Blame triggers defensiveness; stating a feasible solution invites swift approval."
+          },
+          {
+            "commonSlip": "Please revert back urgently",
+            "naturalEnglish": "We would appreciate your guidance at your convenience",
+            "urduHint": "\"revert back\" غلط اور غیر شائستہ تاثر دیتا ہے؛ \"appreciate your guidance\" استعمال کریں۔",
+            "explanation": "Avoid redundant \"revert back\" and demanding \"urgently\" when writing to teachers or leaders."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zoya",
+            "line": "Look at this draft note to the Karachi facilities office — it says \"Nobody cares about the warm water coolers.\" That sounds way too blunt!",
+            "highlight": "sounds way too blunt",
+            "urduGloss": "کراچی کے فیسلٹیز آفس کے لیے یہ مسودہ دیکھو — اس میں لکھا ہے \"کوئی گرم کولروں کی پرواہ نہیں کرتا۔\" یہ بہت سخت لگتا ہے!"
+          },
+          {
+            "speaker": "Adnan",
+            "line": "Good catch. Instead of blaming staff, let us describe the issue neutrally and put forward a feasible maintenance proposal.",
+            "highlight": "put forward a feasible maintenance proposal",
+            "urduGloss": "اچھی نشاندہی ہے۔ عملے پر الزام لگانے کے بجائے آؤ مسئلہ غیر جانبداری سے بیان کریں اور دیکھ بھال کی ایک قابلِ عمل تجویز پیش کریں۔"
+          },
+          {
+            "speaker": "Zoya",
+            "line": "How about opening with: \"Two ground-floor coolers currently require filter maintenance before hot May afternoons begin\"?",
+            "highlight": "require filter maintenance",
+            "urduGloss": "اگر ہم یوں آغاز کریں: \"مئی کی گرمی شروع ہونے سے پہلے گراؤنڈ فلور کے دو کولروں کے فلٹر کی مرمت درکار ہے\"؟"
+          },
+          {
+            "speaker": "Adnan",
+            "line": "Much better! Then we can add that student prefects will log weekly temperature checks so repairs stay affordable and organized.",
+            "highlight": "log weekly temperature checks",
+            "urduGloss": "بہت بہتر! پھر ہم شامل کر سکتے ہیں کہ طلبہ پریفیکٹس ہفتہ وار چیک ریکارڈ کریں گے تاکہ مرمت سستی اور منظم رہے۔"
+          },
+          {
+            "speaker": "Zoya",
+            "line": "And for the sign-off, let us delete \"revert back urgently\" and close with \"We would appreciate your guidance at your convenience.\"",
+            "highlight": "appreciate your guidance at your convenience",
+            "urduGloss": "اور اختتام پر \"revert back urgently\" ہٹا کر شائستگی سے لکھتے ہیں \"ہم آپ کی سہولت کے مطابق آپ کی رہنمائی کے شکر گزار ہوں گے۔\""
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "feasible",
+            "stressGuide": "FEE-zuh-bul",
+            "ipa": "/ˈfiː.zə.bəl/",
+            "tip": "Hold the clear \"FEE\" vowel when emphasizing a realistic campus solution."
+          },
+          {
+            "word": "maintenance",
+            "stressGuide": "MAYN-tuh-nuns",
+            "ipa": "/ˈmeɪn.tən.əns/",
+            "tip": "Stress \"MAYN\" firmly and keep the last two syllables quick (\"-tuh-nuns\", not \"main-TAIN-ance\")."
+          },
+          {
+            "word": "courteous",
+            "stressGuide": "KUR-tee-us",
+            "ipa": "/ˈkɜː.ti.əs/",
+            "tip": "Hit \"KUR\" warmly to reinforce respectful diplomatic register."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "put forward a proposal",
+            "linkingGuide": "PUT FOR-wud uh pruh-POH-zul",
+            "ipa": "/pʊt ˈfɔː.wəd ə prəˈpəʊ.zəl/",
+            "tip": "Link \"forward-a\" smoothly and stress \"POH-\" to anchor your formal pitch."
+          },
+          {
+            "phrase": "at your convenience",
+            "linkingGuide": "at yer kun-VEE-nyuns",
+            "ipa": "/æt jɔː kənˈviː.ni.əns/",
+            "tip": "Keep \"at your\" light and glide cleanly through \"con-VEEN-ience\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When softening a formal email or meeting remark that accidentally sounded impatient:",
+          "phrases": [
+            "Let me rephrase that more diplomatically — we appreciate the facilities team’s hard work and want to help log filter maintenance.",
+            "Sorry, let me replace \"revert back\" with \"we would appreciate your response at your convenience\".",
+            "Our goal is simply to put forward a feasible schedule that prevents breakdowns before May."
+          ],
+          "urduTip": "اگر کوئی جملہ سخت لگ جائے تو نرمی سے کہیں: \"Let me rephrase that more diplomatically...\""
+        },
+        "shadowLines": [
+          "We would like to put forward a feasible monthly maintenance checklist for our campus coolers.",
+          "Thank you for reviewing our courteous proposal; we would appreciate your guidance at your convenience."
+        ],
+        "speakPrompt": "Speak for 60 seconds presenting a diplomatic proposal to your Karachi school facilities coordinator about two warm drinking coolers. State the observation neutrally, put forward a feasible maintenance checklist with student support, and close courteously.",
+        "speakStarter": "\"Thank you for your time today. Two coolers near ______ currently require filter maintenance. Our student council would like to put forward a feasible proposal: ______. We would appreciate ______ at your convenience.\"",
+        "speakingFrame": [
+          "State the campus observation calmly without blame.",
+          "Put forward a feasible maintenance schedule with student volunteer help.",
+          "Close courteously (\"Thank you for considering...\", \"at your convenience\")."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Our student council would like to ______ forward a feasible maintenance plan for campus water coolers.",
+            "opts": [
+              "say",
+              "put",
+              "do"
+            ],
+            "ans": "put",
+            "category": "collocation",
+            "explanation": "\"Put forward a proposal/plan\" is the standard formal verb phrase."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Regular monthly filter ______ prevents costly breakdowns during hot Karachi afternoons.",
+            "opts": [
+              "maintaining",
+              "maintenances",
+              "maintenance"
+            ],
+            "ans": "maintenance",
+            "category": "structure",
+            "explanation": "Uncountable noun \"maintenance\" fits cleanly after the adjective \"monthly filter\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which email closing sounds truly courteous when writing to a school coordinator?",
+            "opts": [
+              "Thank you for considering our proposal; we would appreciate your guidance at your convenience.",
+              "Kindly revert back urgently by tonight.",
+              "Fix the coolers fast because nobody is listening."
+            ],
+            "ans": "Thank you for considering our proposal; we would appreciate your guidance at your convenience.",
+            "category": "register",
+            "explanation": "Courteous formal closings express gratitude and avoid demanding \"urgently\" or \"revert back\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Two drinking coolers need clean filters; ______, student prefects volunteered to track weekly checks.",
+            "opts": [
+              "unless",
+              "to help",
+              "although"
+            ],
+            "ans": "to help",
+            "category": "connector",
+            "explanation": "\"To help\" transitions cleanly from neutral problem statement to cooperative student action."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Please avoid writing \"revert ______\" in formal school emails — use \"reply\" or \"respond\" instead.",
+            "opts": [
+              "over",
+              "forward",
+              "back"
+            ],
+            "ans": "back",
+            "category": "error_spot",
+            "explanation": "\"Revert back\" is redundant and unnatural in standard international formal correspondence."
+          }
+        ],
+        "writingPrompt": "Write an 80–105 word diplomatic formal email to your school facilities coordinator proposing a feasible monthly maintenance log for water coolers without sounding accusatory.",
+        "writingPlaceholder": "Example: Subject: Feasible Monthly Maintenance Log for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Karachi Student Council...",
+        "writingSample": "Subject: Feasible Monthly Maintenance Proposal for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Karachi Student Council to put forward a feasible maintenance proposal before summer temperatures peak. Currently, two ground-floor drinking coolers require routine filter maintenance to keep water cool between classes. To support your staff, student prefects would be glad to log weekly flow and temperature checks on a simple clipboard checklist. Regular inspections prevent expensive breakdowns and keep every learner hydrated. Thank you for considering our proposal; we would appreciate your guidance at your convenience. Sincerely, Zoya Ahmed.",
+        "rubricKeywords": [
+          "feasible",
+          "maintenance",
+          "proposal",
+          "put",
+          "sincerely",
+          "guidance"
+        ],
+        "writingChecklist": [
+          "Describe the campus issue neutrally without accusing staff.",
+          "Put forward a feasible maintenance step backed by student support.",
+          "Close courteously without \"revert back\" or \"do the needful\"."
+        ]
+      }
+    },
+    {
+      "id": "u5-l6",
+      "unitId": "u5",
+      "orderIndex": 6,
+      "title": "Role-Play: Negotiating Budget & Timeline With the School Committee",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Run a composed 6-turn committee negotiation in the Principal’s Conference Room in Islamabad — defending a campus paper-and-energy conservation pilot with a phased timeline, measurable savings targets, and clear student follow-through.",
+        "whyMatters": "Real decision-makers ask tough questions about cost, schedule, and accountability — negotiating a phased pilot calmly turns a \"maybe later\" into an immediate \"approved\".",
+        "urduIntro": "اسلام آباد میں پرنسپل کے کانفرنس روم میں چھ جملوں کے مکالمے کے ذریعے اسکول کمیٹی کے ساتھ بجٹ، وقت اور قابلِ پیمائش نتائج پر پُراعتماد مذاکرات کی مشق کریں۔",
+        "scenario": {
+          "setting": "Principal’s Conference Room — Islamabad",
+          "role": "Student Eco-Committee Chair negotiating a phased budget and 4-week timeline with the School Finance & Facilities Committee",
+          "goal": "Negotiate calmly using \"committee\", \"measurable\", \"implement\", \"follow through\", and \"cut down on\" while keeping costs realistic."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two awkward negotiation expressions (\"has less budget\", \"do follow up of\"), then reveal crisp formal English:",
+          "slipSentence": "This plan has less budget, and our team will do follow up of every classroom check.",
+          "correctedSentence": "This phased pilot fits within a modest budget, and our committee will follow through on every weekly classroom check.",
+          "why": "Say \"fits within a modest budget\" (not \"has less budget\") and \"follow through on\" (not \"do follow up of\")."
+        },
+        "conceptTitle": "Fluency Sprint: Phased Pilots & Measurable Accountability",
+        "conceptLead": "Win committee confidence in three moves: propose a low-cost Phase-1 pilot, cite one measurable weekly metric, and commit clearly to student follow-through.",
+        "urduConcept": "کمیٹی کا اعتماد جیتنے کے لیے مرحلہ وار پائلٹ، قابلِ پیمائش نتائج (measurable) اور مستقل عمل درآمد (follow through) کا یقین دلائیں۔",
+        "keyRules": [
+          {
+            "title": "Frame Costs With \"Fits Within a Modest Budget\"",
+            "rule": "Say \"This four-week pilot fits within a modest budget\" instead of \"has less budget\".",
+            "example": "Launching in four senior classrooms first fits comfortably within a modest budget."
+          },
+          {
+            "title": "Commit With \"Follow Through On\"",
+            "rule": "Use phrasal verb \"follow through on\" to promise reliable completion from start to finish.",
+            "example": "Our prefect committee will follow through on every Friday meter reading for the entire term."
+          },
+          {
+            "title": "Anchor Success to Measurable Results",
+            "rule": "Tell the committee exactly how you will prove progress (\"measurable drop in paper waste or idle power\").",
+            "example": "Tracking weekly electricity readings will give the committee measurable proof before scaling campus-wide."
+          }
+        ],
+        "badExample": "\"Our plan has less budget so please approve all twenty rooms today, we will do follow up somehow.\"",
+        "goodExample": "\"To keep costs modest, we propose implementing a four-week pilot in four labs first — our committee will follow through on weekly readings so you see measurable savings before approving Phase 2.\"",
+        "examples": [
+          {
+            "sentence": "Starting with a four-week pilot fits comfortably within a modest budget and tests every detail.",
+            "tip": "Phased pilots reduce risk for school administrators."
+          },
+          {
+            "sentence": "Our sustainability committee will follow through on weekly switch checks to cut down on idle electricity use.",
+            "tip": "Pair \"follow through on\" with \"cut down on\" for crisp leadership clarity."
+          },
+          {
+            "sentence": "Sharing a measurable monthly savings chart will help the committee decide on full-campus rollout.",
+            "tip": "Data turns student passion into institutional trust."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "We will do follow up of the project",
+            "naturalEnglish": "Our committee will follow through on every weekly check",
+            "urduHint": "منصوبے کو آخر تک مکمل کرنے کا یقین دلانے کے لیے \"follow through on\" بولیں۔",
+            "explanation": "Use active phrasal verb \"follow through on [task]\" instead of wordy \"do follow up of\"."
+          },
+          {
+            "commonSlip": "This plan has less budget",
+            "naturalEnglish": "This phased pilot fits within a modest budget",
+            "urduHint": "کم لاگت بیان کرنے کے لیے \"fits within a modest budget\" قدرتی اور باوقار انگریزی ہے۔",
+            "explanation": "\"Fits within a modest budget\" (or \"is cost-effective\") sounds far more professional than \"has less budget\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Committee Chair",
+            "line": "Thank you for presenting your Islamabad campus energy-saving proposal. Before we approve it, how can we be sure costs stay realistic?",
+            "highlight": "how can we be sure costs stay realistic",
+            "urduGloss": "اسلام آباد کیمپس میں توانائی بچانے کی تجویز پیش کرنے کا شکریہ۔ منظوری سے پہلے ہم کیسے یقین کر لیں کہ اخراجات عملی حدود میں رہیں گے؟"
+          },
+          {
+            "speaker": "Omar",
+            "line": "That is a very fair question — rather than upgrading the entire school at once, we recommend implementing a four-week pilot across four labs that fits within a modest budget.",
+            "highlight": "fits within a modest budget",
+            "urduGloss": "یہ بالکل مناسب سوال ہے — پورے اسکول کو ایک ساتھ تبدیل کرنے کے بجائے ہم چار لیبز میں چار ہفتے کے پائلٹ کی تجویز دیتے ہیں جو کم بجٹ میں پورا آتا ہے۔"
+          },
+          {
+            "speaker": "Committee Chair",
+            "line": "A four-week timeline sounds practical. Still, how will the committee know whether the pilot truly cuts down on electricity waste?",
+            "highlight": "cuts down on electricity waste",
+            "urduGloss": "چار ہفتے کا شیڈول عملی لگتا ہے۔ پھر بھی کمیٹی کو کیسے پتا چلے گا کہ اس پائلٹ سے واقعی بجلی کے ضیاع میں کمی آئی ہے؟"
+          },
+          {
+            "speaker": "Omar",
+            "line": "Every Friday afternoon, two lab monitors will log kWh readings alongside our IT teacher so we deliver measurable proof of savings.",
+            "highlight": "measurable proof of savings",
+            "urduGloss": "ہر جمعے کی دوپہر دو لیب مانیٹرز ہمارے آئی ٹی استاد کے ساتھ میٹر کی ریڈنگ درج کریں گے تاکہ ہم بچت کا قابلِ پیمائش ثبوت پیش کر سکیں۔"
+          },
+          {
+            "speaker": "Committee Chair",
+            "line": "Strong accountability! And once exam week gets busy, will students really keep those weekly logs going?",
+            "highlight": "keep those weekly logs going",
+            "urduGloss": "بہترین ذمہ داری! اور جب امتحانی ہفتہ مصروف ہو جائے گا تو کیا طلبہ واقعی یہ ہفتہ وار ریکارڈ جاری رکھیں گے؟"
+          },
+          {
+            "speaker": "Omar",
+            "line": "Yes, Madam — we paired senior and junior volunteers on a rotating roster so our committee can follow through smoothly all term.",
+            "highlight": "follow through smoothly all term",
+            "urduGloss": "جی میڈم — ہم نے باری باری ذمہ داری کے لیے سینئر اور جونیئر رضاکاروں کے جوڑے بنائے ہیں تاکہ ہماری کمیٹی پورا ٹرم آسانی سے کام مکمل کر سکے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "measurable",
+            "stressGuide": "MEZH-er-uh-bul",
+            "ipa": "/ˈmeʒ.ər.ə.bəl/",
+            "tip": "Hit \"MEZH\" smoothly with a soft voiced \"zh\" sound before gliding through \"-er-uh-bul\"."
+          },
+          {
+            "word": "timeline",
+            "stressGuide": "TYM-lyn",
+            "ipa": "/ˈtaɪm.laɪn/",
+            "tip": "Stress \"TIME\" crisply when pitching a realistic four-week schedule."
+          },
+          {
+            "word": "approve",
+            "stressGuide": "uh-PROOV",
+            "ipa": "/əˈpruːv/",
+            "tip": "Keep \"uh-\" soft and lift \"PROOV\" cleanly with a voiced final \"/v/\"."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "follow through on",
+            "linkingGuide": "FOL-oh THROO on",
+            "ipa": "/ˈfɒl.əʊ θruː ɒn/",
+            "tip": "Give \"THROO\" clean clarity to signal dependable commitment."
+          },
+          {
+            "phrase": "fits within a modest budget",
+            "linkingGuide": "FITS with-IN uh MOD-ist BUJ-it",
+            "ipa": "/fɪts wɪðˈɪn ə ˈmɒd.ɪst ˈbʌdʒ.ɪt/",
+            "tip": "Maintain calm, unhurried rhythm across \"MOD-est BUD-get\" so finance leaders hear control."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a committee negotiation if you need to adjust scope or clarify a number:",
+          "phrases": [
+            "If four labs feels ambitious for month one, we could easily begin with two computer labs on the same timeline.",
+            "Sorry — our committee will follow through on every Friday check, not \"do follow up of\".",
+            "We will share a one-page measurable summary at the end of week four so the committee can review results clearly."
+          ],
+          "urduTip": "مذاکرات میں لچک دکھانے کے لیے کہیں: \"If four labs feels ambitious for month one, we could easily begin with two...\""
+        },
+        "shadowLines": [
+          "Starting with a four-week lab pilot fits within a modest budget and proves measurable energy savings.",
+          "Our rotating student roster ensures the committee will follow through on every weekly check."
+        ],
+        "speakPrompt": "Deliver a 60-second closing negotiation pitch in the Principal’s Conference Room in Islamabad. Propose implementing a 4-week pilot that fits within a modest budget, explain how you will cut down on waste with measurable readings, and guarantee student follow-through.",
+        "speakStarter": "\"Thank you for reviewing our proposal. To keep costs realistic, we recommend implementing a ______ pilot that fits within a modest budget. By tracking ______, we will deliver measurable proof that we cut down on ______, and our rotating committee will follow through ______.\"",
+        "speakingFrame": [
+          "Propose a phased timeline (\"implementing a four-week pilot that fits within a modest budget\").",
+          "Name your measurable metric (\"weekly readings to prove we cut down on waste\").",
+          "Guarantee accountability (\"rotating student roster so our committee will follow through\")."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Beginning with four computer labs allows the pilot to fit comfortably within a modest ______.",
+            "opts": [
+              "budget",
+              "less budget",
+              "rumour"
+            ],
+            "ans": "budget",
+            "category": "collocation",
+            "explanation": "\"Fits within a modest budget\" is crisp, natural formal negotiation language."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. A rotating volunteer roster guarantees our sustainability committee will ______ through on every weekly log.",
+            "opts": [
+              "do",
+              "follow",
+              "say"
+            ],
+            "ans": "follow",
+            "category": "error_spot",
+            "explanation": "Use active phrasal verb \"follow through on\", never \"do follow up of\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Logging Friday meter readings gives administrators ______ proof before approving full-campus rollout.",
+            "opts": [
+              "loud",
+              "invisible",
+              "measurable"
+            ],
+            "ans": "measurable",
+            "category": "collocation",
+            "explanation": "\"Measurable proof\" signals objective, trackable outcomes."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Turning off idle monitors helps the IT wing cut down on waste; ______, it lowers monthly bills.",
+            "opts": [
+              "moreover",
+              "unless",
+              "during"
+            ],
+            "ans": "moreover",
+            "category": "connector",
+            "explanation": "\"Moreover\" adds the financial benefit smoothly onto the environmental point."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which response best negotiates a committee question about whether busy students will keep tracking logs?",
+            "opts": [
+              "Trust us, we will probably remember most weeks.",
+              "We paired senior and junior volunteers on a rotating roster so our committee can follow through reliably even during exams.",
+              "Teachers should just log the numbers for us instead."
+            ],
+            "ans": "We paired senior and junior volunteers on a rotating roster so our committee can follow through reliably even during exams.",
+            "category": "register",
+            "explanation": "Concrete risk mitigation earns instant trust from senior school leaders."
+          }
+        ],
+        "writingPrompt": "Write an 80–105 word formal summary of your committee negotiation in Islamabad, explaining the 4-week pilot timeline, modest budget, measurable energy-saving metric, and student follow-through plan.",
+        "writingPlaceholder": "Example: Following our meeting in the Principal’s Conference Room in Islamabad, our sustainability committee refined a four-week energy-saving pilot...",
+        "writingSample": "Following our meeting in the Principal’s Conference Room in Islamabad, our student sustainability committee refined a practical four-week energy-saving pilot. Because starting with four computer labs fits comfortably within a modest budget, the school can implement the timeline immediately without financial strain. Every Friday afternoon, a rotating pair of senior and junior prefects will record meter readings alongside our IT teacher to deliver measurable proof that switching off idle monitors cuts down on daytime electricity waste. This structured roster guarantees our committee will follow through reliably before requesting full-campus approval.",
+        "rubricKeywords": [
+          "committee",
+          "measurable",
+          "implement",
+          "follow",
+          "budget",
+          "pilot"
+        ],
+        "writingChecklist": [
+          "Explain why a phased timeline fits within a modest budget.",
+          "Specify one measurable metric that proves the pilot cuts down on waste.",
+          "Show how students will follow through reliably across the term."
+        ]
+      }
+    },
+    {
+      "id": "u5-l7",
+      "unitId": "u5",
+      "orderIndex": 7,
+      "title": "Unit 12 Formal Proposals & Problem-Solving Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 18,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Deliver a concise 2-minute proposal on saving water or energy at school and follow up with a polite formal email to the principal.",
         "whyMatters": "Clear proposals and professional emails show you can influence change and communicate respectfully with school leaders.",
@@ -1053,21 +1658,21 @@
         "pronunciationFocus": [
           {
             "word": "sustainable",
-            "stressGuide": "sus-TAIN-a-ble",
+            "stressGuide": "suh-STAY-nuh-bul",
             "ipa": "/səˈsteɪ.nə.bəl/",
-            "tip": "Stress the second syllable TAIN; keep the final \"ble\" light."
+            "tip": "Hit \"STAY\" cleanly as you anchor your checkpoint proposal."
           },
           {
-            "word": "conservation",
-            "stressGuide": "con-ser-VA-tion",
-            "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
-            "tip": "Primary stress on VA; start with a soft \"con\"."
+            "word": "feasible",
+            "stressGuide": "FEE-zuh-bul",
+            "ipa": "/ˈfiː.zə.bəl/",
+            "tip": "Hold \"FEE\" clearly to convey realistic planning poise."
           },
           {
-            "word": "proposal",
-            "stressGuide": "pro-PO-sal",
-            "ipa": "/prəˈpəʊ.zəl/",
-            "tip": "Stress the middle syllable PO; keep the ending \"sal\" crisp."
+            "word": "maintenance",
+            "stressGuide": "MAYN-tuh-nuns",
+            "ipa": "/ˈmeɪn.tən.əns/",
+            "tip": "Keep primary stress on \"MAYN\" (three crisp beats total)."
           }
         ],
         "shadowLines": [
@@ -1075,7 +1680,7 @@
           "We would appreciate it if you could approve the budget by next week."
         ],
         "speakPrompt": "Present a 2-minute proposal to the Sustainability Council on how to save water in the school.",
-        "speakStarter": "\"Good morning, everyone. Did you know…? Our solution is… and we would appreciate it if you could approve…\"",
+        "speakStarter": "\"Thank you for reviewing our sustainable conservation proposal. First, implementing ______ is feasible within ______. Second, our committee will follow through with measurable checks. We would appreciate it if you could ______.\"",
         "speakingFrame": [
           "1. Hook with a fact or question: \"Did you know…?\"",
           "2. Present the solution and its benefit: \"Installing… will…\"",
@@ -1084,63 +1689,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the sentence that correctly uses a polite conditional request:",
+            "prompt": "1. Thank you for reviewing our Peshawar campus proposal; we look forward to ______ from you soon.",
             "opts": [
-              "We would appreciate if you approve the budget.",
-              "We would appreciate you approve the budget.",
-              "We would appreciate it if you could approve the budget."
+              "hear",
+              "heard",
+              "hearing"
             ],
-            "ans": "We would appreciate it if you could approve the budget.",
-            "category": "structure",
-            "explanation": "The polite form requires \"it\" and the modal \"could\" after \"appreciate\"."
+            "ans": "hearing",
+            "category": "error_spot",
+            "explanation": "After preposition \"look forward to\", always use a gerund (\"-ing\"): \"hearing\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Which verb form completes the sentence about future plans? \"Tomorrow we ______ a brief proposal for the council.\"",
+            "prompt": "2. We would appreciate ______ if the sustainability council could approve our four-week water pilot.",
             "opts": [
-              "prepare",
-              "prepared",
-              "preparing"
+              "it",
+              "that",
+              "this"
             ],
-            "ans": "prepare",
-            "category": "tense",
-            "explanation": "Use the base form after \"will\" is implied; simple present works for scheduled future actions."
+            "ans": "it",
+            "category": "structure",
+            "explanation": "Formal English requires dummy object \"it\" in \"would appreciate it if you could...\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Select the best connector to add a benefit after stating a solution:",
+            "prompt": "3. Pairing modest tap aerators with monthly ______ checks makes campus conservation genuinely feasible.",
             "opts": [
-              "therefore",
-              "because",
-              "and also"
+              "headline",
+              "maintenance",
+              "rumour"
             ],
-            "ans": "therefore",
-            "category": "connector",
-            "explanation": "\"Therefore\" links the solution to its logical benefit."
+            "ans": "maintenance",
+            "category": "collocation",
+            "explanation": "\"Maintenance checks\" is the exact formal facilities collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common gerund slip?",
+            "prompt": "4. The pilot requires minimal funds; ______, it delivers measurable water savings within one month.",
             "opts": [
-              "I look forward to hear from you soon.",
-              "I look forward to hearing soon from you.",
-              "I look forward to hearing from you soon."
+              "during",
+              "unless",
+              "furthermore"
             ],
-            "ans": "I look forward to hearing from you soon.",
-            "category": "error_spot",
-            "explanation": "After \"look forward to\" the verb must be in gerund form (hearing)."
+            "ans": "furthermore",
+            "category": "connector",
+            "explanation": "\"Furthermore\" adds a persuasive measurable impact to your cost-efficiency argument."
           },
           {
             "id": "q5",
-            "prompt": "5. Choose the sentence that correctly uses the phrase for polite email closing:",
+            "prompt": "5. Which closing statement matches polished formal register at a School Sustainability Council Pitch Day?",
             "opts": [
-              "I look forward to hear your response.",
-              "I look forward to hearing your response.",
-              "I look forward hearing your response."
+              "Thank you for your time — we would appreciate it if you could consider our phased pilot, and we look forward to hearing your guidance.",
+              "Approve our paper right now and do the needful.",
+              "Everyone knows our idea is best, so let us start tomorrow."
             ],
-            "ans": "I look forward to hearing your response.",
-            "category": "error_spot",
-            "explanation": "The phrase requires the gerund \"hearing\" after \"to\"."
+            "ans": "Thank you for your time — we would appreciate it if you could consider our phased pilot, and we look forward to hearing your guidance.",
+            "category": "register",
+            "explanation": "Combining gratitude, polite conditional softening, and \"look forward to hearing\" demonstrates formal mastery."
           }
         ],
         "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving measure for the school and requesting approval.",
@@ -1158,7 +1763,35 @@
           "Begin with a proper greeting and clear purpose (proposal for water-saving).",
           "Include at least two vocabulary words (sustainable, conservation, proposal) and a polite conditional sentence.",
           "End with a courteous closing and a call-to-action (e.g., \"I look forward to hearing…\")."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u4",
+          "prompt": "Bridge from Unit 11: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your Peshawar school assembly.",
+          "answerHint": "Try \"Just as historic courtyards remain preserved through regular maintenance, our committee puts forward a feasible proposal to cut down on campus water waste.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "look forward to hearing",
+            "linkingGuide": "LUK FOR-wud tuh HEER-ing",
+            "ipa": "/lʊk ˈfɔː.wəd tə ˈhɪə.rɪŋ/",
+            "tip": "Because \"to\" is a preposition here, always follow it with \"-ing\" (\"hearing\", never \"hear\")."
+          },
+          {
+            "phrase": "we would appreciate it if",
+            "linkingGuide": "weed uh-PREE-shee-ayt-it if",
+            "ipa": "/wiːd əˈpriː.ʃi.eɪt ɪt ɪf/",
+            "tip": "Always include the quick placeholder \"it\" between \"appreciate\" and \"if\" (\"appreciate it if\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 12 Sustainability Council Pitch if you catch a closing-grammar slip:",
+          "phrases": [
+            "Sorry — we look forward to hearing from the committee, using \"-ing\" after \"look forward to\".",
+            "Let me phrase that politely: we would appreciate it if you could approve a four-week pilot.",
+            "In closing, clear maintenance logs and measurable weekly tracking make this proposal truly sustainable."
+          ],
+          "urduTip": "باضابطہ اختتام میں ہمیشہ \"look forward to hearing\" اور \"would appreciate it if\" کا درست استعمال کریں۔"
+        }
       }
     }
   ]

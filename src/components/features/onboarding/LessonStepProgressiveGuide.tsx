@@ -144,7 +144,7 @@ function buildLessonSubBeat(props: {
     return {
       badge: 'STEP 2 OF 5 · KEY CONCEPT & 4 LEARNING TABS',
       title: 'How to Master Step 2: Listen to 2 Model Examples & Explore 4 Tabs',
-      body: 'Compare Slip to Avoid vs. Natural English, tap Hear Model on at least 2 model examples (or Play Full Dialogue in Tab 3), and adjust 0.85x Calm pace in the Coach Dock below anytime.',
+      body: 'Compare Slip to Avoid vs. Natural English, tap Listen on at least 2 model examples (or Play Full Dialogue in Tab 3), and adjust 0.85x Calm pace in the Coach Dock below anytime.',
       urduBody:
         'غلطی اور قدرتی انگریزی کا موازنہ کریں، کم از کم 2 ماڈل مثالیں سنیں (یا ٹیب 3 میں Karaoke Dialogue چلائیں)، اور چاہیں تو نیچے Coach Dock سے 0.85x سست رفتار منتخب کریں۔',
       isMastered: false,

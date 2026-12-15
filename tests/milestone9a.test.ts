@@ -174,13 +174,15 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     assert.equal(lessonIds.size, blueprintLessonCount);
   });
 
-  it('gives every unit (u1..u20) 10-16 rich vocab items (15 on Foundation & Developing) and valid 5-lesson or 7-lesson arcs', () => {
+  it('gives every unit (u1..u20) 10-16 rich vocab items (15 on Foundation, Developing & Intermediate) and valid 5-lesson or 7-lesson arcs', () => {
     assert.equal(CURRICULUM_BLUEPRINT.length, 20);
     const foundationUnitIds = new Set(['u1', 'u9', 'u10', 'u11', 'u12']);
     const developingUnitIds = new Set(['u2', 'u3', 'u13', 'u14', 'u15']);
+    const intermediateUnitIds = new Set(['u4', 'u5', 'u6', 'u16', 'u17']);
     const upgradedSevenLessonUnitIds = new Set([
       ...foundationUnitIds,
       ...developingUnitIds,
+      ...intermediateUnitIds,
     ]);
     const newUnitIds = new Set(
       Array.from({ length: 12 }, (_, i) => `u${i + 9}`)
@@ -188,6 +190,7 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
 
     let foundationLessonsCount = 0;
     let developingLessonsCount = 0;
+    let intermediateLessonsCount = 0;
 
     for (const unit of CURRICULUM_BLUEPRINT) {
       assert.ok(
@@ -210,6 +213,9 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
         }
         if (developingUnitIds.has(unit.id)) {
           developingLessonsCount += unit.lessons.length;
+        }
+        if (intermediateUnitIds.has(unit.id)) {
+          intermediateLessonsCount += unit.lessons.length;
         }
       }
 
@@ -271,9 +277,14 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       'Expected 35 Developing lessons across u2, u3, u13, u14, u15'
     );
     assert.equal(
+      intermediateLessonsCount,
+      35,
+      'Expected 35 Intermediate lessons across u4, u5, u6, u16, u17'
+    );
+    assert.equal(
       ALL_BLUEPRINT_LESSONS.length,
-      120,
-      'Expected 120 total curriculum lessons after Phase 3 Developing expansion'
+      130,
+      'Expected 130 total curriculum lessons after Phase 4 Intermediate expansion'
     );
   });
 
@@ -507,7 +518,7 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       );
       seenDiskOrderIndices.add(unit.orderIndex);
 
-      // 2. Every unit JSON has 10-16 vocab items matching blueprint (15 on Foundation & Developing)
+      // 2. Every unit JSON has 10-16 vocab items matching blueprint (15 on Foundation, Developing & Intermediate)
       assert.ok(
         unit.vocab.length >= 10 && unit.vocab.length <= 16,
         `${bp.id}.json must contain 10-16 vocab items (found ${unit.vocab.length})`
@@ -524,12 +535,17 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
           'u13',
           'u14',
           'u15',
+          'u4',
+          'u5',
+          'u6',
+          'u16',
+          'u17',
         ].includes(bp.id)
       ) {
         assert.equal(
           unit.vocab.length,
           15,
-          `Upgraded Foundation/Developing unit ${bp.id}.json must contain exactly 15 vocab items`
+          `Upgraded unit ${bp.id}.json must contain exactly 15 vocab items`
         );
       }
       assert.deepEqual(unit.vocab, bp.vocab);
@@ -963,5 +979,157 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     }
 
     assert.equal(totalDevelopingLessons, 35);
+  });
+
+  it('Phase 4 Intermediate Pedagogical Depth: enforces connectedSpeech, conversationalRepair, spiralReview, 16+ distinct pron words, 6-category grammar, puzzle blanks, 76-108w writingSamples & zero player/L1 leaks across all 35 Intermediate lessons', () => {
+    const INTERMEDIATE_UNITS = [
+      { id: 'u4', spiralFrom: 'u15' },
+      { id: 'u5', spiralFrom: 'u4' },
+      { id: 'u6', spiralFrom: 'u5' },
+      { id: 'u16', spiralFrom: 'u6' },
+      { id: 'u17', spiralFrom: 'u16' },
+    ] as const;
+
+    const REQUIRED_CATEGORIES = [
+      'structure',
+      'tense',
+      'connector',
+      'error_spot',
+      'collocation',
+      'register',
+    ] as const;
+
+    let totalIntermediateLessons = 0;
+
+    for (const entry of INTERMEDIATE_UNITS) {
+      const rawText = readFileSync(
+        new URL(`../curriculum/units/${entry.id}.json`, import.meta.url),
+        'utf8'
+      );
+
+      assert.equal(
+        /\bplayers?\b/i.test(rawText),
+        false,
+        `${entry.id}.json must contain zero "player"/"players" tokens`
+      );
+      assert.equal(
+        /\bL1\b/.test(rawText),
+        false,
+        `${entry.id}.json must contain zero uppercase "L1" academic jargon tokens`
+      );
+
+      const unit = JSON.parse(rawText) as {
+        id: string;
+        vocab: unknown[];
+        lessons: Array<{
+          id: string;
+          orderIndex: number;
+          content: {
+            speakStarter: string;
+            writingSample: string;
+            rubricKeywords: string[];
+            connectedSpeech?: Array<{ phrase: string; linkingGuide: string; tip: string }>;
+            conversationalRepair?: { situation: string; phrases: string[] };
+            spiralReview?: { fromUnitId: string; prompt: string; answerHint: string };
+            pronunciationFocus: Array<{ word: string }>;
+            grammarQs: Array<{ id: string; prompt: string; category?: string }>;
+          };
+        }>;
+      };
+
+      assert.equal(unit.vocab.length, 15, `${entry.id} must have 15 vocab items`);
+      assert.equal(unit.lessons.length, 7, `${entry.id} must have 7 lessons`);
+
+      const distinctPronL1L6 = new Set<string>();
+      const categoryCounts = new Map<string, number>();
+
+      for (const lesson of unit.lessons) {
+        totalIntermediateLessons += 1;
+        const c = lesson.content;
+
+        assert.ok(
+          Array.isArray(c.connectedSpeech) && c.connectedSpeech.length >= 2,
+          `${lesson.id} must define >= 2 connectedSpeech items`
+        );
+        assert.ok(
+          c.conversationalRepair &&
+            Array.isArray(c.conversationalRepair.phrases) &&
+            c.conversationalRepair.phrases.length >= 3,
+          `${lesson.id} must define conversationalRepair with >= 3 phrases`
+        );
+
+        if (lesson.orderIndex === 1 || lesson.orderIndex === 7) {
+          assert.ok(c.spiralReview, `${lesson.id} must define spiralReview`);
+          assert.equal(
+            c.spiralReview.fromUnitId,
+            entry.spiralFrom,
+            `${lesson.id} spiralReview.fromUnitId must be ${entry.spiralFrom}`
+          );
+          assert.ok(c.spiralReview.prompt.trim().length > 0);
+          assert.ok(c.spiralReview.answerHint.trim().length > 0);
+        }
+
+        if (lesson.orderIndex >= 1 && lesson.orderIndex <= 6) {
+          for (const item of c.pronunciationFocus) {
+            distinctPronL1L6.add(item.word.trim().toLowerCase());
+          }
+        }
+
+        let blankPrompts = 0;
+        for (const q of c.grammarQs) {
+          if (q.category) {
+            categoryCounts.set(q.category, (categoryCounts.get(q.category) ?? 0) + 1);
+          }
+          if (/_{4,}/.test(q.prompt)) {
+            blankPrompts += 1;
+          }
+        }
+        assert.ok(
+          blankPrompts >= 2,
+          `${lesson.id} must have >= 2 fill-in-the-blank (____+) grammar prompts (found ${blankPrompts})`
+        );
+        assert.ok(
+          /_{4,}/.test(c.speakStarter),
+          `${lesson.id} speakStarter must include ____+ fill-in slot`
+        );
+
+        const trimmedSample = c.writingSample.trim();
+        const wordCount = trimmedSample.split(/\s+/).length;
+        assert.ok(
+          wordCount >= 76 && wordCount <= 108,
+          `${lesson.id} writingSample must be 76-108 words (found ${wordCount})`
+        );
+        const matchedKeywords = findMatchedTargetKeywords(
+          trimmedSample,
+          c.rubricKeywords
+        );
+        assert.ok(
+          matchedKeywords.length >= 4,
+          `${lesson.id} writingSample must match >= 4 rubricKeywords (matched ${matchedKeywords.length})`
+        );
+      }
+
+      assert.ok(
+        distinctPronL1L6.size >= 16,
+        `${entry.id} L1-L6 must feature >= 16 distinct pronunciationFocus words (found ${distinctPronL1L6.size})`
+      );
+
+      for (const cat of REQUIRED_CATEGORIES) {
+        assert.ok(
+          (categoryCounts.get(cat) ?? 0) >= 1,
+          `${entry.id} must cover grammar category "${cat}"`
+        );
+      }
+      assert.ok(
+        (categoryCounts.get('collocation') ?? 0) >= 4,
+        `${entry.id} must have >= 4 collocation grammarQs`
+      );
+      assert.ok(
+        (categoryCounts.get('register') ?? 0) >= 4,
+        `${entry.id} must have >= 4 register grammarQs`
+      );
+    }
+
+    assert.equal(totalIntermediateLessons, 35);
   });
 });

@@ -6,7 +6,7 @@
   "focusSkills": "Reading, Critical Listening & Spoken Summaries",
   "summary": "Examine headlines critically, distinguish verified reporting from clickbait or bias, and summarize current stories accurately in your own words.",
   "whyItMatters": "Evaluating sources carefully and reporting facts objectively prepares you for Advanced academic reading and real-world decision-making.",
-  "speakingTargetMin": 40,
+  "speakingTargetMin": 62,
   "objectives": [
     "Spot sensational headlines, missing sources, and emotional bias in everyday digital articles.",
     "Report news facts accurately using neutral reporting verbs (\"reports\", \"notes\", \"estimates\").",
@@ -78,6 +78,30 @@
       "ipa": "/əbˈdʒek.tɪv/",
       "urdu": "غیر جانبدار / معروضی",
       "ex": "An objective summary presents key facts without adding personal exaggeration."
+    },
+    {
+      "word": "credibility",
+      "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+      "urdu": "معتبر ہونے کا معیار",
+      "ex": "Checking publication dates and named experts helps readers judge a report’s credibility."
+    },
+    {
+      "word": "exaggerate",
+      "ipa": "/ɪɡˈzædʒ.ə.reɪt/",
+      "urdu": "مبالغہ آرائی کرنا",
+      "ex": "Clickbait posts often exaggerate minor school policy updates to attract rapid shares."
+    },
+    {
+      "word": "evidence",
+      "ipa": "/ˈev.ɪ.dəns/",
+      "urdu": "ثبوت / شواہد",
+      "ex": "Responsible journalists require verifiable evidence before publishing any health claim."
+    },
+    {
+      "word": "take out of context",
+      "ipa": "/teɪk aʊt əv ˈkɒn.tekst/",
+      "urdu": "سیاق و سباق سے ہٹا کر پیش کرنا",
+      "ex": "Short viral clips frequently take a speaker’s remark out of context and distort its meaning."
     }
   ],
   "requiresCheckpoint": true,
@@ -221,63 +245,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Reading a speaker's quote ______ context prevents readers from forming a misleading impression.",
+            "prompt": "1. A lot of false ______ spreads rapidly during rainy exam weeks unless readers verify dates.",
             "opts": [
-              "at",
-              "in",
-              "from"
+              "informations",
+              "an information",
+              "information"
             ],
-            "ans": "in",
-            "category": "structure",
-            "explanation": "The standard media-literacy phrase is \"in context\" (and its opposite is \"out of context\")."
+            "ans": "information",
+            "category": "error_spot",
+            "explanation": "\"Information\" is uncountable — never add \"-s\" or \"many\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Responsible student editors ______ every statistic before printing the Friday gazette.",
+            "prompt": "2. This Lahore business article ______ that rooftop solar panel prices fell steadily this quarter.",
             "opts": [
-              "verify",
-              "verifies",
-              "verifying"
+              "reports",
+              "is telling",
+              "telling"
             ],
-            "ans": "verify",
-            "category": "tense",
-            "explanation": "Plural subject \"Responsible student editors\" takes present simple \"verify\"."
+            "ans": "reports",
+            "category": "collocation",
+            "explanation": "\"The article reports that...\" is the exact journalistic attribution collocation."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best connector contrasting a sensational viral caption with verified reporting:",
+            "prompt": "3. Readers should look past a ______ headline to check whether verified dates and sources appear.",
             "opts": [
-              "The viral caption claimed schools closed; because the official circular reports a thirty-minute fog delay.",
-              "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
-              "The viral caption claimed schools closed; so the official circular reports a thirty-minute fog delay."
+              "polite",
+              "sensational",
+              "quiet"
             ],
-            "ans": "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
-            "category": "connector",
-            "explanation": "\"However\" cleanly contrasts the misleading rumour with the verified fact."
+            "ans": "sensational",
+            "category": "collocation",
+            "explanation": "\"Sensational headline\" describes dramatic wording meant to shock rather than inform."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence treats \"information\" with accurate grammar?",
+            "prompt": "4. The viral caption looked alarming; ______, checking the original report showed no campus closure.",
             "opts": [
-              "Many fake informations spread online during winter fog.",
-              "A lot of false informations spread online during winter fog.",
-              "A lot of false information spreads online during winter fog."
+              "because of",
+              "unless",
+              "however"
             ],
-            "ans": "A lot of false information spreads online during winter fog.",
-            "category": "error_spot",
-            "explanation": "\"Information\" is uncountable — never add \"-s\" or use \"many\", and pair it with singular \"spreads\"."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" contrasts an alarming clickbait caption with calm factual reality."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses a neutral, accurate reporting verb for a news article?",
+            "prompt": "5. Which editorial remark critiques a sensational draft headline with the most constructive newsroom register?",
             "opts": [
-              "The article is telling that textbook prices fell last month.",
-              "The article telling that textbook prices fell last month.",
-              "The article reports that textbook prices fell last month."
+              "Could we replace this sensational phrase with a neutral headline that states the verified date and source?",
+              "This headline is total trash — rewrite it immediately.",
+              "Nobody checks headlines anyway, just print it."
             ],
-            "ans": "The article reports that textbook prices fell last month.",
-            "category": "error_spot",
-            "explanation": "Use neutral reporting verbs like \"reports that\", \"notes that\", or \"states that\" for articles and bulletins."
+            "ans": "Could we replace this sensational phrase with a neutral headline that states the verified date and source?",
+            "category": "register",
+            "explanation": "Constructive editorial coaching improves journalistic standards while respecting teammates."
           }
         ],
         "writingPrompt": "Write a 65–110 word editorial desk note for your Lahore school newspaper explaining why students should look past sensational headlines, cross-check sources, and share verified facts in context.",
@@ -295,7 +319,35 @@
           "Keep \"information\" uncountable and singular (\"a lot of false information spreads\").",
           "Use neutral reporting verbs (\"reports that\", \"states that\") — never \"is telling that\".",
           "Include all three media checks (source, evidence, objective tone) clearly."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u16",
+          "prompt": "Bridge from Unit 14: recall how you verified every scholarship qualification carefully before evaluating whether a viral news headline is verified or sensational.",
+          "answerHint": "Try \"Just as we verify every qualification before applying, responsible readers check official sources before trusting a sensational headline.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "a lot of false information",
+            "linkingGuide": "uh LOT-uv FAWLS in-fer-MAY-shun",
+            "ipa": "/ə lɒt əv fɔːls ˌɪn.fəˈmeɪ.ʃən/",
+            "tip": "Keep uncountable \"information\" strictly singular (never \"many fake informations\")."
+          },
+          {
+            "phrase": "the article reports that",
+            "linkingGuide": "thee AR-tih-kul rih-PORTS thut",
+            "ipa": "/ðiː ˈɑː.tɪ.kəl rɪˈpɔːts ðæt/",
+            "tip": "Use crisp journalistic verb \"reports that\" instead of continuous \"is telling that\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "At the Lahore school newspaper desk when clarifying why a sensational headline needs review:",
+          "phrases": [
+            "Sorry — a lot of false information spreads fast online, keeping \"information\" uncountable.",
+            "Let me attribute that accurately: the article reports that solar prices fell, rather than \"is telling that\".",
+            "Before we reprint this headline, let us check who published it and what evidence supports it."
+          ],
+          "urduTip": "صحافتی زبان میں غیر قابلِ شمار \"information\" اور مستند فعل \"the article reports that\" استعمال کریں۔"
+        }
       }
     },
     {
@@ -437,63 +489,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Direct: \"Twelve new electric buses will start next month.\" -> Officials stated that twelve new electric buses ______ start the following month.",
+            "prompt": "1. The school transport coordinator ______ me that the Rawalpindi route notice was genuine.",
             "opts": [
-              "will",
-              "would",
-              "are"
+              "said",
+              "told",
+              "speaking"
             ],
-            "ans": "would",
-            "category": "tense",
-            "explanation": "In past reported speech (\"stated that\"), shift \"will\" back cleanly to \"would\"."
+            "ans": "told",
+            "category": "error_spot",
+            "explanation": "Always use \"told + person\" (\"told me\") or \"said to + person\", never \"said me\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Which person can provide direct firsthand observations of an event for a news article?",
+            "prompt": "2. Yesterday’s municipal bulletin ______ three new electric bus stops serving local colleges.",
             "opts": [
-              "qualification",
-              "headline",
-              "eyewitness"
+              "mentions about",
+              "mentioning about",
+              "mentions"
             ],
-            "ans": "eyewitness",
+            "ans": "mentions",
             "category": "structure",
-            "explanation": "An \"eyewitness\" personally saw an event happen and can share firsthand details."
+            "explanation": "Transitive verb \"mentions\" takes its object directly without \"about\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best connector to pair an official claim with a commuter’s concern objectively:",
+            "prompt": "3. City planners stated that air-quality sensors ______ operating smoothly across four corridors.",
             "opts": [
-              "Officials noted lower fuel costs, while a commuter noted that evening queues remained long.",
-              "Officials noted lower fuel costs, because a commuter noted that evening queues remained long.",
-              "Officials noted lower fuel costs, so a commuter noted that evening queues remained long."
+              "were",
+              "are yesterday",
+              "be"
             ],
-            "ans": "Officials noted lower fuel costs, while a commuter noted that evening queues remained long.",
-            "category": "connector",
-            "explanation": "\"While\" balances two distinct perspectives calmly without taking a biased side."
+            "ans": "were",
+            "category": "tense",
+            "explanation": "Past reporting verb \"stated\" triggers tense backshift to past continuous (\"were operating\")."
           },
           {
             "id": "q4",
-            "prompt": "4. Which reported-speech sentence uses \"told\" and \"said\" accurately?",
+            "prompt": "4. An ______ confirmed that electric buses arrived every fifteen minutes during morning rush hour.",
             "opts": [
-              "The librarian said me that the notice was genuine.",
-              "The librarian told that the notice was genuine.",
-              "The librarian told me that the notice was genuine."
+              "rumour",
+              "eyewitness",
+              "deadline"
             ],
-            "ans": "The librarian told me that the notice was genuine.",
-            "category": "error_spot",
-            "explanation": "Use \"told + person\" (\"told me\") or \"said + that\" (\"said that\") — never \"said me\"."
+            "ans": "eyewitness",
+            "category": "collocation",
+            "explanation": "\"Eyewitness confirmed\" is crisp, standard news reporting vocabulary."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses the verb \"mention\" cleanly?",
+            "prompt": "5. Officials published the new route map; ______, student commuters shared practical feedback on stop signs.",
             "opts": [
-              "The air-quality report mentioning about three electric bus routes.",
-              "The air-quality report mentions three electric bus routes.",
-              "The air-quality report mentions about three electric bus routes."
+              "because of",
+              "unless",
+              "meanwhile"
             ],
-            "ans": "The air-quality report mentions three electric bus routes.",
-            "category": "error_spot",
-            "explanation": "Drop \"about\" directly after \"mentions\" — place the topic right after the verb."
+            "ans": "meanwhile",
+            "category": "connector",
+            "explanation": "\"Meanwhile\" balances official statements cleanly alongside commuter perspectives."
           }
         ],
         "writingPrompt": "Write a 65–110 word objective summary of Rawalpindi's new electric-bus and air-quality report using reported speech (\"stated that\", \"told me that\") and \"mentions\" accurately without bias.",
@@ -511,7 +563,30 @@
           "Check every reported sentence for \"told me that\" (never \"said me\") and past tense backshift (\"would\", \"was\").",
           "Verify \"mentions [topic]\" with zero \"about\" after it.",
           "Include both an official source and an eyewitness perspective for balanced reporting."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "told me that",
+            "linkingGuide": "TOHLD mee thut",
+            "ipa": "/təʊld miː ðæt/",
+            "tip": "Use \"told me that\" (or \"said to me that\") — never \"said me that\"."
+          },
+          {
+            "phrase": "mentions three new routes",
+            "linkingGuide": "MEN-shunz THREE nyoo ROOTS",
+            "ipa": "/ˈmen.ʃənz θriː njuː ruːts/",
+            "tip": "Go straight from \"mentions\" to the object — never add \"about\" (\"mentions about\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When summarizing a Rawalpindi public-transport report aloud and correcting reporting-verb syntax:",
+          "phrases": [
+            "Sorry — the coordinator told me that the notice was genuine, using \"told me\" instead of \"said me\".",
+            "Let me tighten that attribution: the report mentions three electric bus routes directly, without \"about\".",
+            "To keep our summary objective, let me attribute each figure clearly to the municipal transport bulletin."
+          ],
+          "urduTip": "\"told me\" کے ساتھ مخاطب آتا ہے اور \"mentions\" کے ساتھ کبھی \"about\" نہیں لگتا۔"
+        }
       }
     },
     {
@@ -624,19 +699,19 @@
             "word": "bias",
             "stressGuide": "BY-us",
             "ipa": "/ˈbaɪ.əs/",
-            "tip": "Two clear syllables: stress BY strongly and finish gently on \"us\"."
-          },
-          {
-            "word": "misleading",
-            "stressGuide": "mis-LEE-ding",
-            "ipa": "/ˌmɪsˈliː.dɪŋ/",
-            "tip": "Lift stress onto LEE cleanly."
+            "tip": "Keep two clean beats (\"BY-us\") when flagging one-sided framing."
           },
           {
             "word": "verify",
-            "stressGuide": "VER-i-fy",
+            "stressGuide": "VER-ih-fy",
             "ipa": "/ˈver.ɪ.faɪ/",
-            "tip": "Stress VER crisply at the opening and pronounce \"fy\" clearly."
+            "tip": "Start with a clear voiced \"/v/\" and stress the opening \"VER-\"."
+          },
+          {
+            "word": "reliable",
+            "stressGuide": "rih-LY-uh-bul",
+            "ipa": "/rɪˈlaɪ.ə.bəl/",
+            "tip": "Lift \"LY\" clearly when distinguishing trusted outlets from rumours."
           }
         ],
         "shadowLines": [
@@ -653,63 +728,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Always ______ breaking claims across at least two reputable outlets before broadcasting.",
+            "prompt": "1. Wait — why did so many students ______ that viral health screenshot without checking the date?",
             "opts": [
-              "prepone",
-              "apologize",
-              "cross-check"
+              "believe",
+              "believed",
+              "believing"
             ],
-            "ans": "cross-check",
-            "category": "structure",
-            "explanation": "\"Cross-check\" means confirming a fact against a second independent, trustworthy source."
+            "ans": "believe",
+            "category": "error_spot",
+            "explanation": "After auxiliary \"did\", always use the base verb (\"did ... believe\"), never past \"-ed\"."
           },
           {
             "id": "q2",
-            "prompt": "2. ______ the viral post include a real date or an official medical link?",
+            "prompt": "2. Even when a chart circulates widely ______ the internet, student editors verify its primary source.",
             "opts": [
-              "Did",
-              "Was",
-              "Has"
+              "in",
+              "on",
+              "at"
             ],
-            "ans": "Did",
-            "category": "tense",
-            "explanation": "Use \"Did + subject + base verb\" (\"Did the viral post include...\") for a past Yes/No question."
+            "ans": "on",
+            "category": "structure",
+            "explanation": "Standard English uses \"on the internet\" (with \"the\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the most diplomatic way to challenge a teammate’s unverified statistic:",
+            "prompt": "3. Responsible Peshawar radio editors always ______ breaking claims across two independent outlets.",
             "opts": [
-              "Could we cross-check that figure with the health clinic before we print it?",
-              "You are totally wrong and careless for bringing that number.",
-              "Stop talking because that statistic is obvious nonsense."
+              "copy",
+              "guess",
+              "cross-check"
             ],
-            "ans": "Could we cross-check that figure with the health clinic before we print it?",
-            "category": "connector",
-            "explanation": "Diplomatic fact-checking focuses calmly on verifying the source rather than blaming the speaker."
+            "ans": "cross-check",
+            "category": "collocation",
+            "explanation": "\"Cross-check breaking claims\" is the core newsroom verification collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which past question uses \"did\" accurately?",
+            "prompt": "4. The social post cited zero doctors; ______, our team held the story until we checked official data.",
             "opts": [
-              "Why did you believing that viral health post?",
-              "Why did you believe that viral health post?",
-              "Why did you believed that viral health post?"
+              "consequently",
+              "unless",
+              "although"
             ],
-            "ans": "Why did you believe that viral health post?",
-            "category": "error_spot",
-            "explanation": "Always pair \"did\" with the base verb (\"believe\"), never past tense \"believed\"."
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" connects missing evidence directly to responsible editorial caution."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses \"internet\" accurately with a media-literacy mindset?",
+            "prompt": "5. Which newsroom question diplomatically challenges an unverified trending claim?",
             "opts": [
-              "It appears on internet, so verify about it.",
-              "It is written on internet, so it must be true.",
-              "It appears on the internet, so we still need to verify it."
+              "How could you be naive enough to believe that fake post?",
+              "Before we air this figure, could we cross-check it with the district health portal so our listeners get verified facts?",
+              "Just broadcast it quickly before another club does."
             ],
-            "ans": "It appears on the internet, so we still need to verify it.",
-            "category": "error_spot",
-            "explanation": "Always include \"the\" before \"internet\" (\"on the internet\") and check sources before believing claims."
+            "ans": "Before we air this figure, could we cross-check it with the district health portal so our listeners get verified facts?",
+            "category": "register",
+            "explanation": "Focusing on listener trust rather than shaming a peer keeps fact-check teams collaborative."
           }
         ],
         "writingPrompt": "Write a 65–110 word Peshawar student-radio fact-checking checklist explaining how editors politely question viral posts found on the internet, check for bias, and verify claims before broadcast.",
@@ -727,7 +802,30 @@
           "Use \"did + base verb\" in any past question (\"Where did you find...\", \"Why did you believe...\").",
           "Include \"the\" before \"internet\" (\"on the internet\").",
           "Demonstrate a polite, source-focused tone that avoids shaming classmates."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "why did you believe",
+            "linkingGuide": "WY did-yoo bih-LEEV",
+            "ipa": "/waɪ dɪd juː bɪˈliːv/",
+            "tip": "Always follow auxiliary \"did\" with base verb \"believe\" (never \"did you believed\")."
+          },
+          {
+            "phrase": "on the internet",
+            "linkingGuide": "on thee IN-ter-net",
+            "ipa": "/ɒn ðiː ˈɪn.tə.net/",
+            "tip": "Always include \"the\" (\"on the internet\", pronounced \"thee\") instead of \"on internet\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a Peshawar school radio fact-check huddle when questioning a viral claim diplomatically:",
+          "phrases": [
+            "Could we cross-check that health figure against an official provincial ministry bulletin before broadcasting?",
+            "Sorry — why did you believe that post initially, using base verb \"believe\" after \"did\"?",
+            "Even when a graphic looks polished on the internet, verifying the original source keeps listeners safe."
+          ],
+          "urduTip": "تصدیق کے لیے شائستہ انداز میں پوچھیں: \"Could we cross-check that figure against an official bulletin?\""
+        }
       }
     },
     {
@@ -837,22 +935,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "headline",
-            "stressGuide": "HED-line",
-            "ipa": "/ˈhed.laɪn/",
-            "tip": "Put clear stress on HED at the start."
+            "word": "gazette",
+            "stressGuide": "guh-ZET",
+            "ipa": "/ɡəˈzet/",
+            "tip": "Hit the second syllable \"ZET\" crisply when naming a school newspaper."
           },
           {
-            "word": "objective",
-            "stressGuide": "ub-JEK-tiv",
-            "ipa": "/əbˈdʒek.tɪv/",
-            "tip": "Stress JEK cleanly in the centre."
+            "word": "summary",
+            "stressGuide": "SUM-uh-ree",
+            "ipa": "/ˈsʌm.ər.i/",
+            "tip": "Stress the opening \"SUM\" cleanly (three brisk beats)."
           },
           {
-            "word": "source",
-            "stressGuide": "SORS",
-            "ipa": "/sɔːs/",
-            "tip": "Keep the vowel smooth and finish with a crisp /s/."
+            "word": "attribute",
+            "stressGuide": "uh-TRIB-yoot",
+            "ipa": "/əˈtrɪb.juːt/",
+            "tip": "Stress \"TRIB\" cleanly on the verb meaning \"credit a fact to its source\"."
           }
         ],
         "shadowLines": [
@@ -869,63 +967,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. The latest news from our Sialkot science project ______ encouraging for all three campuses.",
+            "prompt": "1. According to the Sialkot engineering report, ______ clean solar-pumped water reached three schools.",
             "opts": [
-              "are",
-              "is",
-              "were being"
+              "it says that",
+              "telling",
+              "verified"
             ],
-            "ans": "is",
-            "category": "tense",
-            "explanation": "\"News\" is uncountable and always takes a singular verb (\"The latest news is...\")."
+            "ans": "verified",
+            "category": "error_spot",
+            "explanation": "Never insert redundant \"it says that\" right after \"According to the report,\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Which headline is genuinely objective and free of sensational exaggeration?",
+            "prompt": "2. A detailed new ______ arrived at our school gazette office describing the rooftop filtration project.",
             "opts": [
-              "Three Sialkot Schools Launch Shared Solar Water Filter",
-              "You Won't Believe What Happened at This School!",
-              "SHOCKING MIRACLE MACHINE CHANGES WATER FOREVER!"
+              "report",
+              "news",
+              "informations"
             ],
-            "ans": "Three Sialkot Schools Launch Shared Solar Water Filter",
+            "ans": "report",
             "category": "structure",
-            "explanation": "An objective headline states the verified Who and What calmly without clickbait."
+            "explanation": "Countable \"report\" takes \"a\" cleanly; uncountable \"news\" never takes \"a\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best closing connector to add a student eyewitness detail:",
+            "prompt": "3. Good student journalists write an ______ summary of verified facts without inserting personal hype.",
             "opts": [
-              "In addition, a student monitor noted that daily filter checks take only five minutes.",
-              "Unless, a student monitor noted that daily filter checks take only five minutes.",
-              "Although, a student monitor noted that daily filter checks take only five minutes."
+              "biased",
+              "objective",
+              "loud"
             ],
-            "ans": "In addition, a student monitor noted that daily filter checks take only five minutes.",
-            "category": "connector",
-            "explanation": "\"In addition\" smoothly adds a verified supporting detail to an objective brief."
+            "ans": "objective",
+            "category": "collocation",
+            "explanation": "\"Objective summary\" is the gold-standard journalism collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which attribution sentence avoids doubling \"According to\" with \"it says\"?",
+            "prompt": "4. Last Wednesday the Sialkot Gazette ______ interviews with both engineers and school principals.",
             "opts": [
-              "According to the report, it says that solar pumps save forty percent on energy.",
-              "According to the report, solar pumps save forty percent on energy.",
-              "According to the report, it is telling that solar pumps save energy."
+              "publishing",
+              "publish",
+              "published"
             ],
-            "ans": "According to the report, solar pumps save forty percent on energy.",
-            "category": "error_spot",
-            "explanation": "Follow \"According to [source],\" directly with the subject and fact — never add \"it says that\"."
+            "ans": "published",
+            "category": "tense",
+            "explanation": "\"Last Wednesday\" requires simple past tense \"published\"."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence handles \"news / report\" accurately?",
+            "prompt": "5. The report named every funding donor; ______, it included independent testing dates.",
             "opts": [
-              "A new news arrived at our school gazette today.",
-              "Many new news arrived at our school gazette today.",
-              "A new report arrived at our school gazette today."
+              "in addition",
+              "unless",
+              "although"
             ],
-            "ans": "A new report arrived at our school gazette today.",
-            "category": "error_spot",
-            "explanation": "\"News\" is uncountable (never \"a new news\"); write \"a new report\" or \"new information\"."
+            "ans": "in addition",
+            "category": "connector",
+            "explanation": "\"In addition\" lists a second transparency check smoothly inside a news brief."
           }
         ],
         "writingPrompt": "Write a crisp 70–110 word objective news brief for your Sialkot school gazette covering a regional solar-water or community science launch. Include an objective headline, all 5Ws, one \"According to...\" fact, and an eyewitness note.",
@@ -943,17 +1041,524 @@
           "Cover all 5Ws (Who, What, Where, When, Why) calmly without sensational exaggeration.",
           "Write \"According to [source], [subject + verb]\" with zero \"it says that\".",
           "Never write \"a news\" — use \"a new report\" or uncountable \"the news is\"."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "according to the report",
+            "linkingGuide": "uh-KOR-ding tuh thuh rih-PORT",
+            "ipa": "/əˈkɔː.dɪŋ tə ðə rɪˈpɔːt/",
+            "tip": "Go straight from the comma to the main subject (\"According to the report, clean water reached...\") — never add \"it says\"."
+          },
+          {
+            "phrase": "a new report arrived",
+            "linkingGuide": "uh NYOO rih-PORT uh-RYVD",
+            "ipa": "/ə njuː rɪˈpɔːt əˈraɪvd/",
+            "tip": "Say \"a new report\" or \"new information\" — never \"a new news\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When editing a Sialkot School Gazette brief for objectivity and uncountable nouns:",
+          "phrases": [
+            "Let me cut the redundant \"it says\" — write \"According to the report, clean water reached three schools.\"",
+            "Sorry — a new report arrived at our gazette desk today, not \"a new news\".",
+            "Let us verify Who, What, Where, When, and Why so our news summary stays completely objective."
+          ],
+          "urduTip": "\"news\" کے ساتھ \"a\" نہیں لگتا (\"a new report\") اور \"According to...\" کے بعد \"it says\" نہ لکھیں۔"
+        }
       }
     },
     {
       "id": "u17-l5",
       "unitId": "u17",
       "orderIndex": 5,
-      "title": "Unit 15 Intermediate Stage Media Literacy Checkpoint",
+      "title": "Detecting Loaded Language, Exaggeration & Out-of-Context Quotes",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Identify emotional loaded adjectives, clickbait exaggeration, and cropped quotes that take speakers out of context, then rewrite biased claims into fair, objective reporting.",
+        "whyMatters": "Even a real quote becomes misleading when cropped out of context — spotting exaggeration and restoring full context protects both readers and speakers.",
+        "urduIntro": "اس سبق میں آپ جذباتی زبان، مبالغہ آرائی (exaggerate) اور سیاق و سباق سے ہٹا کر پیش کیے گئے بیانات (take out of context) کی پہچان کر کے انہیں غیر جانبدار رپورٹنگ میں ڈھالنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Campus Journalism Workshop — Multan",
+          "role": "Student Media Analyst comparing a dramatic viral clip about school uniform updates against the full official speech transcript",
+          "goal": "Analyze loaded wording and restore accuracy using \"exaggerate\", \"take out of context\", \"bias\", and \"objective\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two awkward media-analysis slips (\"making too much exaggeration\", \"took from context\"), then reveal crisp journalistic English:",
+          "slipSentence": "That viral clip is making too much exaggeration and took the principal’s words from context.",
+          "correctedSentence": "That viral clip exaggerates a minor update and takes the principal’s words out of context.",
+          "why": "Use direct verb \"exaggerates\" (not \"is making too much exaggeration\") and exact idiom \"takes ... out of context\" (never \"from context\")."
+        },
+        "conceptTitle": "Neutralizing Exaggeration & Restoring Full Context",
+        "conceptLead": "Test any dramatic clip with two sharp questions: (1) Does loaded wording exaggerate a modest change? (2) Was a short sentence taken out of context from a longer explanation?",
+        "urduConcept": "کسی بھی سنسنی خیز کلپ پر دو سوال اٹھائیں: کیا اس میں مبالغہ آرائی (exaggerate) کی گئی ہے؟ اور کیا جملہ سیاق و سباق سے ہٹا کر (out of context) پیش کیا گیا ہے؟",
+        "keyRules": [
+          {
+            "title": "Use Active Verb \"Exaggerate\" Cleanly",
+            "rule": "Say \"Sensational posts exaggerate minor changes\" instead of wordy \"make too much exaggeration\".",
+            "example": "Clickbait captions often exaggerate small schedule adjustments to trigger rapid shares."
+          },
+          {
+            "title": "Use Exact Idiom \"Take Out of Context\"",
+            "rule": "Say \"The short clip took her remark out of context\" — never \"took from context\".",
+            "example": "Cropping ten seconds from a five-minute speech can take a helpful remark completely out of context."
+          },
+          {
+            "title": "Swap Loaded Adjectives for Objective Reporting Verbs",
+            "rule": "Replace biased labels (\"outrageous chaos!\") with neutral attribution (\"The coordinator explained that...\").",
+            "example": "An objective rewrite replaces emotional bias with verified dates and full-sentence quotes."
+          }
+        ],
+        "badExample": "\"This post is making too much exaggeration and took his sentence from context to create drama!\"",
+        "goodExample": "\"This viral caption exaggerates a minor timetable tweak and takes the speaker’s sentence out of context; reading the full transcript restores objective balance.\"",
+        "examples": [
+          {
+            "sentence": "Sensational blogs frequently exaggerate ordinary policy updates to attract clicks.",
+            "tip": "Direct verb \"exaggerate\" sounds crisp and analytical."
+          },
+          {
+            "sentence": "Sharing a five-second clip without the speaker’s explanation takes the quote out of context.",
+            "tip": "Use \"out of context\" cleanly as a fixed prepositional phrase."
+          },
+          {
+            "sentence": "Replacing loaded words with neutral reporting removes bias and lets readers judge facts objectively.",
+            "tip": "Demonstrate fairness by focusing on wording, not attacking individuals."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "The post is making too much exaggeration",
+            "naturalEnglish": "The post exaggerates a minor update",
+            "urduHint": "مبالغہ آرائی بیان کرنے کے لیے براہِ راست فعل \"exaggerates\" استعمال کریں۔",
+            "explanation": "Use the concise verb \"exaggerates\" rather than the wordy noun phrase \"making too much exaggeration\"."
+          },
+          {
+            "commonSlip": "They took his words from context",
+            "naturalEnglish": "They took his words out of context",
+            "urduHint": "سیاق و سباق سے ہٹانے کا درست محاورہ \"out of context\" ہے، \"from context\" غلط ہے۔",
+            "explanation": "Always pair \"take\" with \"out of context\" in media analysis."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Raza",
+            "line": "Look at this trending Multan student post: \"SHOCKING! Sports hour BANNED forever!\" Did the principal really say that?",
+            "highlight": "Did the principal really say that",
+            "urduGloss": "ملتان کے طلبہ کی یہ ٹرینڈنگ پوسٹ دیکھو: \"حیران کن! کھیلوں کا پیریڈ ہمیشہ کے لیے بند!\" کیا پرنسپل نے واقعی ایسا کہا؟"
+          },
+          {
+            "speaker": "Sadia",
+            "line": "Let us check the full assembly recording — that caption looks designed to exaggerate a minor update.",
+            "highlight": "exaggerate a minor update",
+            "urduGloss": "آؤ پوری اسمبلی کی ریکارڈنگ دیکھتے ہیں — یہ سرخی کسی معمولی تبدیلی کو بڑھا چڑھا کر پیش کرنے کے لیے بنائی گئی لگتی ہے۔"
+          },
+          {
+            "speaker": "Raza",
+            "line": "Aha! Listen to the next sentence: he only said outdoor matches pause during the 44-degree heatwave week and resume indoors!",
+            "highlight": "pause during the 44-degree heatwave week",
+            "urduGloss": "اوہ! اگلا جملہ سنو: انہوں نے صرف یہ کہا کہ 44 ڈگری کی گرمی کی لہر کے ہفتے میں آؤٹ ڈور میچ رکیں گے اور انڈور جاری رہیں گے!"
+          },
+          {
+            "speaker": "Sadia",
+            "line": "Exactly — cropping those ten seconds took his remark completely out of context and added emotional bias.",
+            "highlight": "took his remark completely out of context",
+            "urduGloss": "بالکل — ان دس سیکنڈ کو کاٹ کر پیش کرنے سے ان کا بیان مکمل طور پر سیاق و سباق سے ہٹ گیا اور جذباتی جانبداری شامل ہو گئی۔"
+          },
+          {
+            "speaker": "Raza",
+            "line": "Let us write an objective two-sentence bulletin explaining the full heat-safety schedule so every classmate reads the verified facts.",
+            "highlight": "write an objective two-sentence bulletin",
+            "urduGloss": "چلو دو جملوں کا غیر جانبدار بلیٹن لکھتے ہیں جس میں گرمی سے بچاؤ کا پورا شیڈول واضح ہو تاکہ ہر ہم جماعت مستند حقائق پڑھے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "exaggerate",
+            "stressGuide": "ig-ZAJ-uh-rayt",
+            "ipa": "/ɪɡˈzædʒ.ə.reɪt/",
+            "tip": "Hit the second syllable \"ZAJ\" clearly and end with bright \"-rayt\"."
+          },
+          {
+            "word": "context",
+            "stressGuide": "KON-tekst",
+            "ipa": "/ˈkɒn.tekst/",
+            "tip": "Stress \"KON\" firmly and pronounce the crisp final \"-kst\" cluster."
+          },
+          {
+            "word": "neutral",
+            "stressGuide": "NYOO-trul",
+            "ipa": "/ˈnjuː.trəl/",
+            "tip": "Hold \"NYOO\" smoothly when contrasting fair language with emotional hype."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "take out of context",
+            "linkingGuide": "TAYK out-uv KON-tekst",
+            "ipa": "/teɪk aʊt əv ˈkɒn.tekst/",
+            "tip": "Blend \"out-of\" swiftly so \"TAKE\" and \"KON-text\" carry the sharp analytical stress."
+          },
+          {
+            "phrase": "objective reporting",
+            "linkingGuide": "ub-JEK-tiv rih-POR-ting",
+            "ipa": "/əbˈdʒek.tɪv rɪˈpɔː.tɪŋ/",
+            "tip": "Land steadily on \"JEK\" and \"POR\" to convey calm editorial authority."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In a journalism workshop when correcting a media idiom or helping a peer neutralize loaded wording:",
+          "phrases": [
+            "Sorry — the cropped video took his remark out of context, using \"out of\" rather than \"from\".",
+            "Let me rephrase that objectively: instead of \"shocking ban\", write \"temporary heatwave schedule shift\".",
+            "Checking the full transcript before reacting prevents exaggeration from confusing our whole campus."
+          ],
+          "urduTip": "جذباتی الفاظ کو غیر جانبدار بنانے کے لیے کہیں: \"Let me rephrase that objectively: instead of..., write...\""
+        },
+        "shadowLines": [
+          "Clickbait captions often exaggerate minor updates and take real quotes out of context.",
+          "Reading the full transcript restores objective reporting and removes emotional bias."
+        ],
+        "speakPrompt": "Speak for 60 seconds during a Multan Campus Journalism Workshop analyzing a viral clip claiming sports hour was \"banned forever\". Explain how the post exaggerates a heatwave safety notice, takes the speaker out of context, and give an objective neutral rewrite.",
+        "speakStarter": "\"This viral caption clearly exaggerates ______ and takes the speaker’s remark out of context. Instead of emotional bias, the full transcript shows ______. An objective neutral headline would say ______.\"",
+        "speakingFrame": [
+          "Flag the loaded language (\"exaggerates a minor update\").",
+          "Explain what was cropped (\"takes the remark out of context\").",
+          "Deliver a calm, objective, neutral rewrite with full facts."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Cropping five seconds from a longer assembly talk can take a speaker’s quote ______ of context.",
+            "opts": [
+              "from",
+              "out",
+              "away"
+            ],
+            "ans": "out",
+            "category": "error_spot",
+            "explanation": "The exact English idiom is \"take [words] out of context\", never \"from context\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Clickbait pages frequently ______ minor schedule adjustments to provoke fast emotional shares.",
+            "opts": [
+              "make exaggeration",
+              "exaggerating",
+              "exaggerate"
+            ],
+            "ans": "exaggerate",
+            "category": "structure",
+            "explanation": "Use direct active verb \"exaggerate\" cleanly with plural subject \"pages\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Replacing dramatic adjectives with calm dates produces balanced, ______ journalism.",
+            "opts": [
+              "objective",
+              "sensational",
+              "noisy"
+            ],
+            "ans": "objective",
+            "category": "collocation",
+            "explanation": "\"Objective journalism\" is the standard phrasing for fair, neutral reporting."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. The viral graphic screamed \"Sports Banned!\"; ______, the full notice only shifted play indoors for one hot week.",
+            "opts": [
+              "unless",
+              "in reality",
+              "because of"
+            ],
+            "ans": "in reality",
+            "category": "connector",
+            "explanation": "\"In reality\" contrasts clickbait exaggeration sharply with verified facts."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which Multan bulletin headline neutralizes bias and reports the heatwave adjustment objectively?",
+            "opts": [
+              "OUTRAGEOUS! Outdoor Games Destroyed by Harsh New Rule!",
+              "Nobody Cares About Student Sports Anymore!",
+              "Heatwave Safety Update: Sports Sessions Move Indoors May 12–16 and Resume Outdoors Monday."
+            ],
+            "ans": "Heatwave Safety Update: Sports Sessions Move Indoors May 12–16 and Resume Outdoors Monday.",
+            "category": "register",
+            "explanation": "Calm dates, clear context, and zero loaded adjectives model objective newsroom register."
+          }
+        ],
+        "writingPrompt": "Write an 80–105 word Multan campus media analysis explaining how a viral post exaggerated a heatwave sports adjustment, took a speaker’s remark out of context, and offering an objective neutral rewrite.",
+        "writingPlaceholder": "Example: During our Multan journalism workshop, we compared a viral caption claiming sports hour was banned against the full assembly transcript...",
+        "writingSample": "During our Multan journalism workshop, we compared a dramatic viral post claiming sports hour was \"banned forever\" against the full assembly transcript. In reality, the post exaggerated a sensible five-day heatwave safety plan and took one short remark completely out of context. Because emotional bias spreads faster than full explanations, cropping out the next sentence misled dozens of worried students. Replacing loaded adjectives with an objective summary — \"Outdoor matches move indoors during peak heat and resume Monday\" — restores clarity, protects speaker fairness, and builds lasting reader trust.",
+        "rubricKeywords": [
+          "exaggerate",
+          "context",
+          "bias",
+          "objective",
+          "summary",
+          "transcript"
+        ],
+        "writingChecklist": [
+          "Use direct verb \"exaggerate\" and exact idiom \"out of context\" cleanly.",
+          "Explain how cropping created emotional bias or misled readers.",
+          "Provide a clear, neutral, objective rewrite of the claim."
+        ]
+      }
+    },
+    {
+      "id": "u17-l6",
+      "unitId": "u17",
+      "orderIndex": 6,
+      "title": "Role-Play: Student Newsroom Editorial Verification Huddle",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Lead a brisk 6-turn editorial verification huddle at a Karachi School Newsletter Desk ten minutes before print deadline — checking an eyewitness account, weighing verifiable evidence, protecting publication credibility, and deciding whether to cross-check before going to press.",
+        "whyMatters": "Real-world media fluency means staying accurate under deadline pressure: protecting credibility by requiring strong evidence and two-source verification even when a story feels urgent.",
+        "urduIntro": "کراچی اسکول نیوز لیٹر ڈیسک پر پرنٹ ڈیڈ لائن سے دس منٹ پہلے چھ جملوں کے تیز رفتار مکالمے میں عینی شاہدین کی تصدیق، شواہد (evidence) کے وزن اور خبر کی ساکھ (credibility) کے تحفظ کی مشق کریں۔",
+        "scenario": {
+          "setting": "School Newsletter Desk — Karachi",
+          "role": "Chief Student Editor running a pre-print verification huddle on a breaking story about a new solar library wing donated to the school",
+          "goal": "Evaluate evidence, verify eyewitness quotes, protect newsroom credibility, and lock a fair headline using \"credibility\", \"evidence\", \"cross-check\", \"eyewitness\", and \"verify\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the uncountable noun slip (\"strong evidences\") and hurried publishing question, then reveal crisp newsroom English:",
+          "slipSentence": "We have strong evidences for this story, so can we publish without cross-checking the second source?",
+          "correctedSentence": "We have strong evidence for this story, yet should we hold publication ten minutes until we cross-check both sources?",
+          "why": "\"Evidence\" is strictly uncountable (never \"evidences\"), and editorial leadership protects credibility by cross-checking before publishing."
+        },
+        "conceptTitle": "Fluency Sprint: Deadline Accuracy & Two-Source Verification",
+        "conceptLead": "Even ten minutes before print, safeguard your newsletter’s credibility: treat \"evidence\" as uncountable, cross-check eyewitness claims against official records, and hold unverified figures until confirmed.",
+        "urduConcept": "پرنٹ ڈیڈ لائن کے قریب بھی ساکھ (credibility) پر سمجھوتہ نہ کریں: \"evidence\" کو واحد رکھیں اور دو ذرائع سے تصدیق (cross-check) کے بعد خبر شائع کریں۔",
+        "keyRules": [
+          {
+            "title": "Keep \"Evidence\" Strictly Uncountable",
+            "rule": "Say \"strong evidence\" or \"two pieces of evidence\" — never \"strong evidences\".",
+            "example": "Our newsroom requires verifiable evidence from at least two sources before printing financial figures."
+          },
+          {
+            "title": "Cross-Check Eyewitness Quotes With Official Records",
+            "rule": "Eyewitness accounts add vivid human colour, while official letters or dates confirm exact numbers.",
+            "example": "Let us pair the student eyewitness quote with the signed library donation letter to verify the exact panel count."
+          },
+          {
+            "title": "Choose Credibility Over Speed Under Deadline",
+            "rule": "Ask calm editorial questions (\"Should we hold publication ten minutes to verify?\") rather than rushing an unconfirmed scoop.",
+            "example": "Holding the front page ten minutes protects our Karachi newsletter’s credibility far more than rushing a rough estimate."
+          }
+        ],
+        "badExample": "\"We have strong evidences from one chat — print it fast without cross-checking so we beat the bell!\"",
+        "goodExample": "\"We have encouraging evidence from an eyewitness, yet should we hold publication ten minutes to cross-check the exact grant figure with the principal so our newsletter’s credibility stays spotless?\"",
+        "examples": [
+          {
+            "sentence": "Verifying every figure with clear evidence protects a school newsletter’s hard-earned credibility.",
+            "tip": "Keep \"evidence\" uncountable without \"-s\"."
+          },
+          {
+            "sentence": "Should we hold print for ten minutes until we cross-check the eyewitness quote against the official letter?",
+            "tip": "Calm editorial questions guide teams toward rigorous verification."
+          },
+          {
+            "sentence": "Once both sources confirm the solar capacity, we can lock an objective, accurate front-page headline.",
+            "tip": "Combine speed with discipline."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "We have strong evidences for this story",
+            "naturalEnglish": "We have strong evidence for this story",
+            "urduHint": "\"evidence\" غیر قابلِ شمار اسم ہے، اس لیے کبھی \"evidences\" نہ بولیں۔",
+            "explanation": "Use uncountable \"strong evidence\" (or \"several pieces of evidence\")."
+          },
+          {
+            "commonSlip": "Can we publish without cross-checking?",
+            "naturalEnglish": "Should we hold publication until we cross-check both sources?",
+            "urduHint": "ذمہ دار مدیر کا انداز: دو ذرائع سے تصدیق تک اشاعت روکنے کی تجویز شائستگی سے دیں۔",
+            "explanation": "Framing verification as a principled editorial decision reinforces newsroom credibility."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hamna",
+            "line": "Team, our Karachi School Newsletter goes to print in ten minutes, and we just got a breaking tip that alumni donated twenty solar panels for our library wing!",
+            "highlight": "goes to print in ten minutes",
+            "urduGloss": "ٹیم، ہمارے کراچی اسکول نیوز لیٹر کی طباعت میں دس منٹ باقی ہیں، اور ابھی خبر ملی ہے کہ سابق طلبہ نے لائبریری ونگ کے لیے بیس سولر پینلز عطیہ کیے ہیں!"
+          },
+          {
+            "speaker": "Taha",
+            "line": "Exciting news! Wait — what verified evidence do we actually have so far beyond that single corridor rumour?",
+            "highlight": "what verified evidence do we actually have",
+            "urduGloss": "زبردست خبر! رکو — راہداری کی اس ایک بات کے علاوہ ہمارے پاس اب تک کون سا مستند ثبوت موجود ہے؟"
+          },
+          {
+            "speaker": "Hamna",
+            "line": "I interviewed an eyewitness — our library assistant, who saw delivery crates unloaded at the science gate this morning.",
+            "highlight": "interviewed an eyewitness",
+            "urduGloss": "میں نے ایک عینی شاہد — ہمارے لائبریری اسسٹنٹ — کا انٹرویو کیا جنہوں نے آج صبح سائنس گیٹ پر سامان کے ڈبے اترتے دیکھے۔"
+          },
+          {
+            "speaker": "Taha",
+            "line": "An eyewitness confirms the delivery arrived; however, should we hold publication five minutes until we cross-check the exact count of twenty panels with the admin office?",
+            "highlight": "hold publication five minutes until we cross-check",
+            "urduGloss": "عینی شاہد سے سامان پہنچنے کی تصدیق ہو گئی؛ تاہم کیا ہمیں پانچ منٹ اشاعت روک کر انتظامی دفتر سے بیس پینلز کی درست تعداد کی تصدیق نہیں کر لینی چاہیے؟"
+          },
+          {
+            "speaker": "Hamna",
+            "line": "Smart editorial judgment — I just called Sir Rashid, and he confirmed it is twelve high-efficiency panels, not twenty. Good thing we verified!",
+            "highlight": "twelve high-efficiency panels, not twenty",
+            "urduGloss": "عمدہ صحافتی فیصلہ — میں نے ابھی سر رشید کو کال کی اور انہوں نے تصدیق کی کہ یہ بیس نہیں بلکہ بارہ اعلیٰ کارکردگی والے پینلز ہیں۔ اچھا ہوا ہم نے تصدیق کر لی!"
+          },
+          {
+            "speaker": "Taha",
+            "line": "That five-minute cross-check just saved our newsletter’s credibility — let us lock the objective headline \"Alumni Donate Twelve Solar Panels for Library Wing\" and send it to print!",
+            "highlight": "saved our newsletter’s credibility",
+            "urduGloss": "پانچ منٹ کی اس تصدیق نے ہمارے نیوز لیٹر کی ساکھ بچا لی — چلو غیر جانبدار سرخی \"سابق طلبہ کا لائبریری ونگ کے لیے بارہ سولر پینلز کا عطیہ\" فائنل کر کے پرنٹ پر بھیجتے ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "credibility",
+            "stressGuide": "kred-uh-BIL-uh-tee",
+            "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+            "tip": "Hit \"BIL\" cleanly when defending trustworthy journalism."
+          },
+          {
+            "word": "evidence",
+            "stressGuide": "EV-ih-duns",
+            "ipa": "/ˈev.ɪ.dəns/",
+            "tip": "Stress \"EV\" firmly and keep it strictly singular/uncountable."
+          },
+          {
+            "word": "editorial",
+            "stressGuide": "ed-ih-TOR-ee-ul",
+            "ipa": "/ˌed.ɪˈtɔː.ri.əl/",
+            "tip": "Lift \"TOR\" cleanly when describing newsroom standards and review."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "strong evidence for",
+            "linkingGuide": "STRONG EV-ih-duns fer",
+            "ipa": "/strɒŋ ˈev.ɪ.dəns fɔː/",
+            "tip": "Never add \"-s\" to \"evidence\" — stress \"STRONG\" and \"EV-\" smoothly."
+          },
+          {
+            "phrase": "cross-check both sources",
+            "linkingGuide": "KROS-chek BOHTH SOR-siz",
+            "ipa": "/ˌkrɒsˈtʃek bəʊθ ˈsɔː.sɪz/",
+            "tip": "Give crisp rhythm to \"CROSS-check\" and \"BOTH\" to project calm newsroom discipline."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a fast editorial huddle when catching an unverified number or uncountable noun slip:",
+          "phrases": [
+            "Hold on before we print — we have eyewitness evidence (not \"evidences\"), though let us cross-check the exact count first.",
+            "Should we hold the front page five minutes so our newsletter’s credibility stays spotless?",
+            "Thank you for calling the office — now our headline is 100 percent verified and objective."
+          ],
+          "urduTip": "ڈیڈ لائن پر احتیاط کے لیے کہیں: \"Hold on before we print — let us cross-check the exact count first.\""
+        },
+        "shadowLines": [
+          "Should we hold publication five minutes until we cross-check the eyewitness report with official records?",
+          "Requiring strong evidence before printing protects our student newsletter’s credibility every single issue."
+        ],
+        "speakPrompt": "Deliver a 60-second editorial decision turn at your Karachi School Newsletter Desk ten minutes before print deadline. Acknowledge an exciting eyewitness tip about donated solar panels, ask to cross-check the exact figure with the school office, explain why strong evidence protects credibility, and propose an objective final headline.",
+        "speakStarter": "\"Hold on before we send this to print — while our eyewitness gives encouraging evidence, should we cross-check ______ with ______ first? Taking five minutes to verify protects our newsletter’s credibility so we can print an objective headline: ______.\"",
+        "speakingFrame": [
+          "Acknowledge the eyewitness tip while distinguishing it from verified figures.",
+          "Propose holding publication briefly to cross-check with a second official source.",
+          "Tie strong evidence directly to newsroom credibility and an objective headline."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Before locking our Karachi front page, we need verifiable ______ from two independent sources.",
+            "opts": [
+              "evidence",
+              "evidences",
+              "an evidence"
+            ],
+            "ans": "evidence",
+            "category": "error_spot",
+            "explanation": "\"Evidence\" is uncountable — say \"verifiable evidence\" or \"pieces of evidence\", never \"evidences\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Holding the press five minutes to verify panel numbers protected the newsletter’s ______.",
+            "opts": [
+              "fatigue",
+              "credibility",
+              "rumour"
+            ],
+            "ans": "credibility",
+            "category": "collocation",
+            "explanation": "\"Protect credibility\" is a signature editorial and leadership collocation."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. An ______ confirmed crates arrived at the gate, while the principal’s letter verified the exact count.",
+            "opts": [
+              "budget",
+              "headline",
+              "eyewitness"
+            ],
+            "ans": "eyewitness",
+            "category": "collocation",
+            "explanation": "\"Eyewitness confirmed\" pairs naturally with documentary cross-checking."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. The corridor tip claimed twenty panels; ______, calling the admin office confirmed twelve high-efficiency units.",
+            "opts": [
+              "however",
+              "unless",
+              "because of"
+            ],
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" highlights how two-source verification prevented a factual mistake."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which chief-editor remark best balances deadline pace with journalistic responsibility?",
+            "opts": [
+              "Print twenty panels anyway — nobody will count them on the roof.",
+              "Should we hold publication five minutes to cross-check the exact count with the admin office so our credibility stays spotless?",
+              "Forget the story because checking takes too long."
+            ],
+            "ans": "Should we hold publication five minutes to cross-check the exact count with the admin office so our credibility stays spotless?",
+            "category": "register",
+            "explanation": "Calmly prioritizing accuracy over hype exemplifies responsible editorial leadership."
+          }
+        ],
+        "writingPrompt": "Write an 80–105 word Karachi newsroom log describing how your editorial team paused before print deadline, combined an eyewitness account with official verification, corrected an exaggerated count, and protected publication credibility.",
+        "writingPlaceholder": "Example: Ten minutes before our Karachi School Newsletter print deadline, our desk received an exciting tip about donated solar panels...",
+        "writingSample": "Ten minutes before our Karachi School Newsletter print deadline, our editorial desk received an urgent tip claiming alumni had donated twenty solar panels for the library wing. Although an eyewitness confirmed seeing crates unloaded at the gate, we refused to publish unverified evidence. Instead, we paused five minutes to cross-check the grant record with our administration office and learned the donation consisted of twelve high-efficiency panels. That quick verification prevented an embarrassing mistake, protected our newsletter’s credibility, and gave readers an objective, trustworthy front-page headline.",
+        "rubricKeywords": [
+          "credibility",
+          "evidence",
+          "cross-check",
+          "eyewitness",
+          "verify",
+          "objective"
+        ],
+        "writingChecklist": [
+          "Use uncountable \"evidence\" accurately without \"-s\".",
+          "Show how combining an eyewitness report with official cross-checking prevented an error.",
+          "Explain why verification protects newsroom credibility even under deadline."
+        ]
+      }
+    },
+    {
+      "id": "u17-l7",
+      "unitId": "u17",
+      "orderIndex": 7,
+      "title": "Unit 15 Intermediate Stage Media Literacy & Oracy Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 18,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Deliver a poised 2-minute spoken media brief at the Quetta Student Press Colloquium summarizing a real public story objectively, flagging one potential bias, and recommending a clear verification step.",
         "whyMatters": "Completing this Intermediate Stage capstone proves you can evaluate claims, spot bias, and report news objectively — unlocking the Advanced stage.",
@@ -1053,22 +1658,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "sensational",
-            "stressGuide": "sen-SAY-shuh-nul",
-            "ipa": "/senˈseɪ.ʃən.əl/",
-            "tip": "Stress SAY clearly so the contrast with \"objective\" stands out."
+            "word": "credibility",
+            "stressGuide": "kred-uh-BIL-uh-tee",
+            "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+            "tip": "Hit \"BIL\" cleanly as you anchor your Intermediate stage checkpoint talk."
           },
           {
-            "word": "bias",
-            "stressGuide": "BY-us",
-            "ipa": "/ˈbaɪ.əs/",
-            "tip": "Keep strong stress on BY and finish smoothly on \"us\"."
+            "word": "exaggerate",
+            "stressGuide": "ig-ZAJ-uh-rayt",
+            "ipa": "/ɪɡˈzædʒ.ə.reɪt/",
+            "tip": "Stress \"ZAJ\" crisply when contrasting clickbait hype with verified facts."
           },
           {
             "word": "objective",
             "stressGuide": "ub-JEK-tiv",
             "ipa": "/əbˈdʒek.tɪv/",
-            "tip": "Lift stress cleanly onto JEK."
+            "tip": "Land cleanly on \"JEK\" to emphasize fair, balanced news summaries."
           }
         ],
         "shadowLines": [
@@ -1085,63 +1690,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence uses accurate reported speech and clean attribution?",
+            "prompt": "1. Before forwarding breaking alerts in Quetta, students should always ______ the original source.",
             "opts": [
-              "An eyewitness told me that the report mentions three new electric bus routes.",
-              "An eyewitness said me that the report mentions about new buses.",
-              "According to the eyewitness, it says that new buses came."
+              "verify about",
+              "verifying about",
+              "verify"
             ],
-            "ans": "An eyewitness told me that the report mentions three new electric bus routes.",
-            "category": "structure",
-            "explanation": "Use \"told me that\" (not \"said me\") and \"mentions\" directly with no \"about\"."
+            "ans": "verify",
+            "category": "error_spot",
+            "explanation": "Transitive verb \"verify\" takes its object directly (\"verify the source\"), never \"verify about\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Why ______ so many readers forward that sensational headline without checking the date?",
+            "prompt": "2. Cropping a speaker’s quote out of context can create a ______ misleading impression online.",
             "opts": [
-              "were",
-              "have",
-              "did"
+              "very",
+              "too much",
+              "many"
             ],
-            "ans": "did",
-            "category": "tense",
-            "explanation": "Pair \"did\" cleanly with the base verb \"forward\" in a past question."
+            "ans": "very",
+            "category": "structure",
+            "explanation": "Use \"very\" before adjectives (\"very misleading\"), never \"too much misleading\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the cleanest sentence handling uncountable \"information\" and \"the internet\":",
+            "prompt": "3. Checking publication dates and named experts helps readers evaluate an article’s ______.",
             "opts": [
-              "A new news spreads fast on internet unless readers fact-check sources.",
-              "False information spreads fast on the internet unless readers fact-check sources.",
-              "Many fake informations spread fast on internet unless readers fact-check sources."
+              "tiredness",
+              "credibility",
+              "noise"
             ],
-            "ans": "False information spreads fast on the internet unless readers fact-check sources.",
-            "category": "connector",
-            "explanation": "Keep \"information\" uncountable/singular and always include \"the\" before \"internet\"."
+            "ans": "credibility",
+            "category": "collocation",
+            "explanation": "\"Evaluate credibility\" is the key media-literacy collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which verification reminder uses \"verify\" accurately?",
+            "prompt": "4. Clickbait posts often exaggerate minor news; ______, objective reporting explains full context calmly.",
             "opts": [
-              "Everyone should verify the source before forwarding alerts.",
-              "Everyone should verify about the source before forwarding alerts.",
-              "Everyone should verifying about the source before forwarding alerts."
+              "by contrast",
+              "unless",
+              "because of"
             ],
-            "ans": "Everyone should verify the source before forwarding alerts.",
-            "category": "error_spot",
-            "explanation": "Place the direct object right after \"verify\" with zero \"about\"."
+            "ans": "by contrast",
+            "category": "connector",
+            "explanation": "\"By contrast\" draws a sharp, poised distinction between hype and objective journalism."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence critiques a cropped headline with accurate phrasing?",
+            "prompt": "5. Which closing statement exemplifies Intermediate-stage poise at a Student Press Colloquium?",
             "opts": [
-              "That cropped headline is too much sensational for students.",
-              "That cropped headline is very misleading for students.",
-              "That cropped headline is too much misleading for students."
+              "By verifying sources, checking quotes in context, and summarizing evidence objectively, student readers strengthen community trust.",
+              "People who believe headlines on internet are careless.",
+              "Never read any articles because all news is biased."
             ],
-            "ans": "That cropped headline is very misleading for students.",
-            "category": "error_spot",
-            "explanation": "Use \"very\" or \"highly\" (never \"too much\") directly before adjectives like \"misleading\"."
+            "ans": "By verifying sources, checking quotes in context, and summarizing evidence objectively, student readers strengthen community trust.",
+            "category": "register",
+            "explanation": "Balanced, empowering civic language closes the Intermediate stage on a confident academic note."
           }
         ],
         "writingPrompt": "Write a polished 75–120 word Intermediate Stage capstone media brief summarizing a regional news story objectively, explaining why one viral headline was very misleading, and outlining how readers can verify the source.",
@@ -1159,7 +1764,35 @@
           "Verify \"verify the source\" (no \"about\") and \"very misleading\" (no \"too much\").",
           "Check \"According to [source],\" (no \"it says\"), \"told me\", \"on the internet\", and uncountable \"information\".",
           "Balance objective 5W reporting with a clear bias critique and practical verification step."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u16",
+          "prompt": "Bridge from Unit 14: combine poised interview composure with objective journalistic reporting as you deliver your 2-minute Quetta Media Literacy Colloquium brief.",
+          "answerHint": "Try \"Good afternoon Quetta Colloquium — before trusting a very misleading headline, responsible readers verify the source and check whether quotes were taken out of context.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "verify the source",
+            "linkingGuide": "VER-ih-fy thuh SORS",
+            "ipa": "/ˈver.ɪ.faɪ ðə sɔːs/",
+            "tip": "Go directly from \"verify\" to \"the source\" — never insert \"about\" (\"verify about the source\")."
+          },
+          {
+            "phrase": "very misleading",
+            "linkingGuide": "VER-ee mis-LEE-ding",
+            "ipa": "/ˈver.i ˌmɪsˈliː.dɪŋ/",
+            "tip": "Use \"very misleading\" cleanly — never \"too much misleading\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 15 Intermediate Stage Checkpoint if you catch a preposition or intensifier slip:",
+          "phrases": [
+            "Sorry — responsible readers always verify the source directly, without \"about\".",
+            "Let me tighten that critique: that cropped headline is very misleading (not \"too much misleading\") because it takes one line out of context.",
+            "In closing our Intermediate Stage colloquium, objective summaries and strong evidence empower thoughtful citizens."
+          ],
+          "urduTip": "ہمیشہ \"verify the source\" (بغیر about) اور \"very misleading\" (بغیر too much) استعمال کریں۔"
+        }
       }
     }
   ]

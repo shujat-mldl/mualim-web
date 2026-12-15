@@ -289,8 +289,8 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.getByText('Step 2 · Key Concept & Model Examples')
     ).toBeVisible();
 
-    await page.getByRole('button', { name: 'Hear model example 1' }).click();
-    await page.getByRole('button', { name: 'Hear model example 2' }).click();
+    await page.getByRole('button', { name: 'Listen to model example 1' }).click();
+    await page.getByRole('button', { name: 'Listen to model example 2' }).click();
     await expect(page.getByText('Step 2 Pass Criteria')).toBeVisible();
     await expect(
       page
@@ -327,11 +327,11 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
 
     // Submit 3 intentionally wrong + 2 correct answers (40% < 80%) on canonical 5-question u4-l3 Full Sheet
     for (const opt of [
-      'The tower was building in 1590 and still stands.',
-      'The arches was carved by artisans.',
-      'Moreover, the walls were preserved.',
-      'The gate was build in 1673.',
-      'The fort was constructed by artisans.',
+      'was building',
+      'was carved',
+      'was constructed / moreover',
+      'loudness',
+      'That is a wonderful question — these arches were constructed by local artisans and are carefully preserved today.',
     ]) {
       await page.getByRole('button', { name: opt, exact: true }).click();
     }
@@ -345,11 +345,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
 
     // Retry the 3 missed questions with correct answers for u4-l3
     await retryMissedBtn.click();
-    for (const correctOpt of [
-      'The tower was built in 1590 and still stands.',
-      'The arches were carved by artisans.',
-      'The gate was built in 1673.',
-    ]) {
+    for (const correctOpt of ['was built', 'were carved', 'inscription']) {
       await page.getByRole('button', { name: correctOpt, exact: true }).click();
     }
     await page

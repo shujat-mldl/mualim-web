@@ -195,7 +195,7 @@ export function evaluateConceptMastery(
         1,
         MASTERY_THRESHOLDS.conceptMinListens - safeListens
       );
-      coachingHint = `Tap "Hear Model" or "Listen" on ${remaining} more ${remaining === 1 ? 'example' : 'examples'} (or press Play Full Dialogue) to master Step 2 — or check the no-speakers box if your lab PC has no audio.`;
+      coachingHint = `Tap "Listen" on ${remaining} more ${remaining === 1 ? 'example' : 'examples'} (or press Play Full Dialogue) to master Step 2 — or check the no-speakers box if your lab PC has no audio.`;
     } else {
       coachingHint =
         'Review the key rules and common traps above to mark Step 2 mastered.';

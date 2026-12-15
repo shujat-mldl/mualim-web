@@ -78,7 +78,8 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     assert.ok(concept.includes("'Hide Urdu'"));
     assert.ok(concept.includes("'Show Urdu'"));
     assert.ok(concept.includes('urduSupport && showDialogueUrdu && turn.urduGloss'));
-    assert.match(concept, /Hear model example \$\{index \+ 1\}/);
+    assert.match(concept, /Listen to model example \$\{index \+ 1\}/);
+    assert.doesNotMatch(concept, /Hear Model/);
     assert.match(concept, /Common Speaking Slips/);
     assert.doesNotMatch(concept, /['">]\s*L1\s+(Traps|Slips|Errors)/i);
   });

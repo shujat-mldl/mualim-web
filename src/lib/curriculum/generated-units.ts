@@ -18060,7 +18060,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Storytelling & Descriptive Writing",
     "summary": "Describe a visit to a memorable place like Lahore Fort using past-tense verbs, vivid details, and clear word stress.",
     "whyItMatters": "Telling a clear story in order helps you speak naturally in presentations, class talks, and everyday life.",
-    "speakingTargetMin": 38,
+    "speakingTargetMin": 60,
     "objectives": [
       "Describe a visit you made to an interesting place using past-tense verbs.",
       "Pronounce longer descriptive words clearly with natural stress.",
@@ -18132,6 +18132,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/deɪt bæk tuː/",
         "urdu": "قدیم دور سے تعلق رکھنا",
         "ex": "The carved marble pavilion and archway date back to the seventeenth century."
+      },
+      {
+        "word": "craftsmanship",
+        "ipa": "/ˈkrɑːfts.mən.ʃɪp/",
+        "urdu": "ہنرمندی / کاریگری",
+        "ex": "Multan blue pottery showcases intricate hand-painted craftsmanship admired across Pakistan."
+      },
+      {
+        "word": "landmark",
+        "ipa": "/ˈlænd.mɑːk/",
+        "urdu": "مشہور تاریخی مقام",
+        "ex": "Badshahi Mosque stands as a beloved cultural landmark welcoming visitors from every province."
+      },
+      {
+        "word": "atmosphere",
+        "ipa": "/ˈæt.mə.sfɪər/",
+        "urdu": "ماحول / فضا",
+        "ex": "Early morning sunlight creates a calm, inspiring atmosphere across the sandstone courtyard."
+      },
+      {
+        "word": "pass down",
+        "ipa": "/pɑːs daʊn/",
+        "urdu": "اگلی نسل تک منتقل کرنا",
+        "ex": "Master potters in Multan pass down traditional glazing techniques to younger apprentices."
       }
     ],
     "requiresCheckpoint": true,
@@ -18267,7 +18291,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "We read the preserved inscription that told the fort’s founding story."
           ],
           "speakPrompt": "Describe your recent visit to a historic place, using past-tense verbs and stressing the key descriptive words.",
-          "speakStarter": "\"When I visited ______, I was struck by its HER-i-tage and mag-NIF-i-cent architecture.\"",
+          "speakStarter": "\"One truly magnificent landmark in Pakistan is ______. Its architectural ______ and preserved ______ tell an unforgettable story of our heritage.\"",
           "speakingFrame": [
             "1. Set the scene with past tense: \"When I visited ______, I ...\"",
             "2. Highlight a descriptive word with correct stress: \"... its HER-i-tage and mag-NIF-i-cent ...\"",
@@ -18276,68 +18300,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence uses the correct past-tense verb for a completed visit?",
+              "prompt": "1. Lahore Fort is ______ old building famous across Pakistan for its carved sandstone arches.",
               "opts": [
-                "I visit the fort yesterday.",
-                "I visited the fort yesterday.",
-                "I am visiting the fort yesterday."
+                "an",
+                "a",
+                "the much"
               ],
-              "ans": "I visited the fort yesterday.",
-              "category": "tense",
-              "explanation": "Use simple past \"visited\" for an action that happened and finished yesterday."
+              "ans": "an",
+              "category": "error_spot",
+              "explanation": "Singular countable phrases starting with a vowel sound take \"an\" (\"an old building\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence with proper article use before a singular noun:",
+              "prompt": "2. Standing beside Alamgiri Gate at sunrise felt ______ magnificent for every student.",
               "opts": [
-                "Lahore Fort is an old building.",
-                "Lahore Fort is the old building.",
-                "Lahore Fort is old building."
+                "very much",
+                "truly",
+                "too much"
               ],
-              "ans": "Lahore Fort is an old building.",
-              "category": "structure",
-              "explanation": "Singular countable nouns need an indefinite article \"an\" when no specific reference is given."
+              "ans": "truly",
+              "category": "collocation",
+              "explanation": "Use \"truly magnificent\" (never \"very much magnificent\") before strong adjectives."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector smoothly adds a new detail about the place?",
+              "prompt": "3. Mughal ______ details across Sheesh Mahal continue to fascinate historians and visitors alike.",
               "opts": [
-                "Also, the courtyard was beautiful.",
-                "And the courtyard was beautiful.",
-                "But the courtyard was beautiful."
+                "architect",
+                "architecturely",
+                "architectural"
               ],
-              "ans": "Also, the courtyard was beautiful.",
-              "category": "connector",
-              "explanation": "\"Also\" adds an additional point without contrast, fitting a descriptive list."
+              "ans": "architectural",
+              "category": "structure",
+              "explanation": "Use the adjective \"architectural\" before the noun \"details\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common preposition slip?",
+              "prompt": "4. Our teacher shared vivid stories about Mohenjo-daro; ______, everyone arrived eager to explore.",
               "opts": [
-                "The fort is magnificent about its history.",
-                "The fort is very much magnificent.",
-                "The fort is truly magnificent."
+                "consequently",
+                "unless",
+                "although"
               ],
-              "ans": "The fort is truly magnificent.",
-              "category": "error_spot",
-              "explanation": "Replace \"very much\" with a natural adverb like \"truly\"; do not add \"about\" after \"magnificent\"."
+              "ans": "consequently",
+              "category": "connector",
+              "explanation": "\"Consequently\" connects the engaging briefing directly to the students’ enthusiasm."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly expresses the idea without the common phrasing slip \"Lahore Fort is old building\"?",
+              "prompt": "5. Which sentence introduces a Pakistani heritage landmark with the most polished presentation register?",
               "opts": [
-                "Lahore Fort is old building.",
-                "Lahore Fort is old building, it is famous.",
-                "Lahore Fort is an old building."
+                "This fort is super old and very much good to look at.",
+                "Good morning — today I would like to highlight Lahore Fort, a truly magnificent landmark of Mughal architectural heritage.",
+                "Just look at the old bricks yourself."
               ],
-              "ans": "Lahore Fort is an old building.",
-              "category": "error_spot",
-              "explanation": "Add the indefinite article \"an\" before \"old building\" for grammatical correctness."
+              "ans": "Good morning — today I would like to highlight Lahore Fort, a truly magnificent landmark of Mughal architectural heritage.",
+              "category": "register",
+              "explanation": "A courteous greeting paired with precise descriptive vocabulary elevates formal presentations."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing a memorable visit to a historic place, using past-tense verbs and at least two of the key stress words (heritage, architectural, magnificent).",
           "writingPlaceholder": "Example: Last weekend I visited the Lahore Fort ...",
-          "writingSample": "Last weekend our class visited Lahore Fort and admired Pakistan’s rich cultural heritage up close. The main courtyard looked truly magnificent, and the Mughal architectural arches glowed warmly in the afternoon sun. I studied a carved marble inscription that told a vivid story of past artisans and royal builders. Every architectural detail helped me feel deeply proud of our shared history.",
+          "writingSample": "Last autumn our class attended a pre-trip heritage briefing in Lahore before visiting the historic Lahore Fort. Our history teacher explained that Lahore Fort is an old building whose Mughal architecture and painted Picture Wall remain truly magnificent after four centuries. Every archway carries a distinct detail that reveals skilled stone craftsmanship and careful preservation. Listening to that opening story helped our whole cohort appreciate why Pakistan’s cultural monuments deserve pride, respectful curiosity, and clear spoken descriptions whenever we host guests from home or abroad.",
           "rubricKeywords": [
             "heritage",
             "architecture",
@@ -18350,7 +18374,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Begin with a clear time and place (when and where you visited).",
             "Include at least two stress-target words (heritage, architectural, magnificent) with correct past-tense verbs.",
             "Check that you used an article before \"old building\" and avoided \"very much\" after magnificent."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u15",
+            "prompt": "Bridge from Developing Unit 10: recall how your team organized a practical school trip backup plan before introducing a historic Pakistani landmark with clear multi-syllable stress.",
+            "answerHint": "Try \"Once our committee finalized a feasible field-trip schedule, we visited Lahore Fort — a truly magnificent symbol of Mughal architectural heritage.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "ar-chi-TEC-tur-al heritage",
+              "linkingGuide": "ar-kih-TEK-chur-ul HER-ih-tij",
+              "ipa": "/ˌɑː.kɪˈtek.tʃər.əl ˈher.ɪ.tɪdʒ/",
+              "tip": "Hit \"TEC\" cleanly before landing steadily on \"HER-\" so long descriptive nouns sound effortless."
+            },
+            {
+              "phrase": "truly magnificent",
+              "linkingGuide": "TROO-lee mag-NIF-ih-sunt",
+              "ipa": "/ˈtruː.li mæɡˈnɪf.ɪ.sənt/",
+              "tip": "Replace \"very much magnificent\" with crisp \"truly magnificent\", lifting \"NIF\" sharply."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a pre-trip heritage briefing if you catch a word-stress slip or missing article:",
+            "phrases": [
+              "Let me say that descriptive word more clearly: ar-chi-TEC-tur-al details.",
+              "Sorry — Lahore Fort is an old building, remembering the article \"an\" before \"old\".",
+              "In other words, its carved gateways remain truly magnificent after four centuries."
+            ],
+            "urduTip": "طویل توصیفی الفاظ (architectural, magnificent) پر درست زور دینے کے لیے ایک لمحہ ٹھہر کر دوبارہ صاف بولیں۔"
+          }
         }
       },
       {
@@ -18462,21 +18514,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "courtyard",
-              "stressGuide": "COURT-yard",
-              "ipa": "/ˈkɔːrt.jɑːd/",
-              "tip": "Stress the first syllable strongly, keep the second light."
+              "stressGuide": "KORT-yard",
+              "ipa": "/ˈkɔːt.jɑːd/",
+              "tip": "Stress \"KORT\" firmly and glide directly into \"yard\" without extra syllables."
             },
             {
-              "word": "magnificent",
-              "stressGuide": "mag-NIF-i-cent",
-              "ipa": "/mæɡˈnɪf.ɪ.sənt/",
-              "tip": "Emphasize the second syllable NIF, glide smoothly to the ending."
+              "word": "pavilion",
+              "stressGuide": "puh-VIL-yun",
+              "ipa": "/pəˈvɪl.jən/",
+              "tip": "Lift the middle syllable \"VIL\" clearly when describing marble halls like Naulakha Pavilion."
             },
             {
-              "word": "preserved",
-              "stressGuide": "pre-SERVED",
-              "ipa": "/prɪˈzɜːrvd/",
-              "tip": "Strong stress on SERV, keep the initial pre soft."
+              "word": "memorable",
+              "stressGuide": "MEM-er-uh-bul",
+              "ipa": "/ˈmem.ər.ə.bəl/",
+              "tip": "Stress the opening \"MEM\" cleanly to highlight a vivid travel moment."
             }
           ],
           "shadowLines": [
@@ -18484,7 +18536,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "The guide explained the heritage of the fort, showing us a preserved gate and an ancient inscription."
           ],
           "speakPrompt": "Imagine a classmate asks you about your trip to Lahore Fort. Tell the story using past tense, include at least one vivid detail, and correct any article errors.",
-          "speakStarter": "\"We visited the fort last month; the courtyard was ___, and we ___ the ___ inscription.\"",
+          "speakStarter": "\"Last winter our class visited ______. First we reached ______ early in the morning, where we saw ______ and admired its preserved ______.\"",
           "speakingFrame": [
             "1. Start with the time and place: \"Last month we visited Lahore Fort...\"",
             "2. Add vivid details and correct articles: \"the magnificent courtyard, a preserved gate...\"",
@@ -18493,68 +18545,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence keeps the past tense consistently?",
+              "prompt": "1. Our school bus ______ the fort early so we could sketch the courtyard in cool morning light.",
               "opts": [
-                "We entered the courtyard and see the inscription.",
-                "We enter the courtyard and saw the inscription.",
-                "We entered the courtyard and saw the inscription."
+                "reached to",
+                "reaching to",
+                "reached"
               ],
-              "ans": "We entered the courtyard and saw the inscription.",
-              "category": "tense",
-              "explanation": "Both verbs are in past tense, matching the story timeline."
+              "ans": "reached",
+              "category": "error_spot",
+              "explanation": "\"Reach\" is transitive — say \"reached the fort\", never \"reached to the fort\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence with the correct article before a specific landmark:",
+              "prompt": "2. Last winter our cohort ______ to Lahore Fort and saw the glowing mirrors of Sheesh Mahal.",
               "opts": [
-                "We admired the Lahore Fort during sunset.",
-                "We admired Lahore Fort during sunset.",
-                "We admired a Lahore Fort during sunset."
+                "went",
+                "go",
+                "going"
               ],
-              "ans": "We admired the Lahore Fort during sunset.",
-              "category": "structure",
-              "explanation": "Use \"the\" before a specific, well-known landmark."
+              "ans": "went",
+              "category": "tense",
+              "explanation": "\"Last winter\" requires consistent irregular simple past (\"went ... and saw\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector smoothly adds a new detail to a story?",
+              "prompt": "3. Early sunlight gave our class a truly ______ view of the white marble pavilion.",
               "opts": [
-                "Also, we saw the gate.",
-                "Building on that, we saw the gate.",
-                "But we saw the gate."
+                "careless",
+                "memorable",
+                "noisy"
               ],
-              "ans": "Building on that, we saw the gate.",
-              "category": "connector",
-              "explanation": "\"Building on that\" links the new detail to the previous sentence naturally."
+              "ans": "memorable",
+              "category": "collocation",
+              "explanation": "\"Memorable view\" is a vivid, natural descriptive collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the article slip \"We reached to the fort early\"?",
+              "prompt": "4. We explored Alamgiri Gate first; ______, we crossed the open terrace toward Badshahi Mosque.",
               "opts": [
-                "We reached the fort early.",
-                "We reached at the fort early.",
-                "We reached to the fort early."
+                "because of",
+                "unless",
+                "afterward"
               ],
-              "ans": "We reached the fort early.",
-              "category": "error_spot",
-              "explanation": "Drop \"to\" after \"reached\"; the destination follows directly."
+              "ans": "afterward",
+              "category": "connector",
+              "explanation": "\"Afterward\" transitions cleanly from one stop of a heritage visit to the next."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence corrects the verb-form slip \"Last winter we go and see Sheesh Mahal\"?",
+              "prompt": "5. Conservation teams work patiently every year to ______ historic Mughal tilework.",
               "opts": [
-                "Last winter we gone and seen Sheesh Mahal.",
-                "Last winter we went and saw Sheesh Mahal.",
-                "Last winter we go and see Sheesh Mahal."
+                "preserve",
+                "preserving",
+                "preserved"
               ],
-              "ans": "Last winter we went and saw Sheesh Mahal.",
-              "category": "error_spot",
-              "explanation": "Both verbs must be in past tense to match \"last winter\"."
+              "ans": "preserve",
+              "category": "structure",
+              "explanation": "Infinitive of purpose (\"to + base verb\") requires \"to preserve\"."
             }
           ],
           "writingPrompt": "Write a 45–90 word paragraph describing a visit you made to a heritage place, using past-tense verbs, at least two descriptive words from the vocabulary list, and correct articles.",
           "writingPlaceholder": "Example: Last summer I visited the historic Lahore Fort. The magnificent courtyard was bustling with tourists, and a guide showed us a preserved inscription on the gate...",
-          "writingSample": "Last summer I visited the historic Lahore Fort. The magnificent courtyard was bustling with tourists, and a guide showed us a preserved inscription on the gate that narrated the fort’s Mughal origins. I admired the architectural arches and felt proud of our heritage as we walked through the ancient walls.",
+          "writingSample": "Last winter our class took a memorable cultural heritage trip to Lahore Fort and Badshahi Mosque. We reached the fort early before crowds gathered, so golden morning light filled the wide red-sandstone courtyard. First, we walked past the grand arches and saw the delicate marble architecture of Naulakha Pavilion. Next, our guide explained how conservation specialists preserve the glowing mirror-work inside Sheesh Mahal. Every carved detail felt truly magnificent, and listening to those stories in person made centuries of Pakistani history feel vividly alive for every student.",
           "rubricKeywords": [
             "heritage",
             "architecture",
@@ -18567,26 +18619,49 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use past-tense verbs consistently throughout the paragraph.",
             "Include at least two vocabulary words (heritage, architectural, preserved, courtyard, inscription, magnificent) with correct articles.",
             "Add a vivid sensory detail and end with a personal reflection on the place."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "reached the fort early",
+              "linkingGuide": "REECHT thuh FORT UR-lee",
+              "ipa": "/riːtʃt ðə fɔːt ˈɜː.li/",
+              "tip": "Go straight from \"reached\" to \"the fort\" — never insert \"to\" (\"reached to the fort\")."
+            },
+            {
+              "phrase": "went and saw",
+              "linkingGuide": "WENT un SAW",
+              "ipa": "/went ənd sɔː/",
+              "tip": "Keep irregular past verbs parallel (\"went and saw\") with a quick light \"and\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When recounting a class trip story and catching a past-tense slip or extra preposition:",
+            "phrases": [
+              "Sorry — we reached the fort early in the morning, without \"to\" after \"reached\".",
+              "Let me keep my story in past tense: last winter we went inside and saw Sheesh Mahal.",
+              "To paint a clearer picture, let me describe one memorable detail from the marble pavilion."
+            ],
+            "urduTip": "سفر کی کہانی ماضی میں بیان کرتے ہوئے \"reached\" کے ساتھ \"to\" نہ لگائیں اور افعال (went, saw) ماضی میں رکھیں۔"
+          }
         }
       },
       {
         "id": "u4-l3",
         "unitId": "u4",
         "orderIndex": 3,
-        "title": "Describing How Things Were Built (Active & Passive)",
-        "lessonType": "standard",
-        "totalMin": 14,
-        "speakingMin": 8,
+        "title": "Describing How Things Were Built (Heritage Tour Role-Play)",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Describe a historic site you visited, using past-tense verbs and passive voice, and practice clear pronunciation of longer descriptive words.",
           "whyMatters": "Talking about heritage helps you share culture confidently and lets listeners picture the place vividly, while accurate stress makes you sound natural.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے فعل اور passive voice کے ساتھ کسی تاریخی مقام کی سیر کیسے بیان کی جائے اور اہم الفاظ کی صحیح ادائیگی کیسے کی جائے۔",
           "scenario": {
-            "setting": "History Room, Rawalpindi – students are preparing museum plaques for Taxila and Rohtas Fort",
-            "role": "Student tasked with writing a short plaque description for a newly-preserved courtyard",
-            "goal": "Use past-tense and passive voice to describe how the courtyard was built and preserved, and practice stressing words like \"inscription\" and \"architectural\"."
+            "setting": "History Room & Rohtas Fort Heritage Tour Role-Play — Rawalpindi / Lahore",
+            "role": "Student Museum Guide hosting a visiting school guest and explaining how historic gates, arches, and inscriptions were built",
+            "goal": "Use past and present passive voice (\"was built\", \"was constructed\", \"were carved\", \"is preserved\") naturally during a 6-turn live heritage Q&A."
           },
           "spotTheSlip": {
             "prompt": "Find the unnatural phrasing and replace it with the correct past-tense or passive form:",
@@ -18646,54 +18721,60 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "modelDialogue": [
             {
-              "speaker": "Fatima",
-              "line": "When I visited Rohtas Fort, I noticed the massive gate was built in 1673 and the stone walls were preserved beautifully.",
-              "highlight": "was built in 1673",
-              "urduGloss": "جب میں نے روہتاس قلعہ دیکھا، تو میں نے دیکھا کہ عظیم دروازہ ۱۶۷۳ میں بنایا گیا تھا اور پتھریلی دیواریں خوبصورتی سے محفوظ تھیں۔"
+              "speaker": "Hina",
+              "line": "Welcome to our heritage tour! Look up at this sandstone gateway — it was built in the sixteenth century to guard the trade road.",
+              "highlight": "was built in the sixteenth century",
+              "urduGloss": "ہمارے ثقافتی ورثے کے دورے میں خوش آمدید! اس سرخ پتھر کے دروازے کو دیکھیں — یہ سولہویں صدی میں تجارتی راستے کی حفاظت کے لیے تعمیر کیا گیا تھا۔"
             },
             {
-              "speaker": "Omar",
-              "line": "So the gate was built centuries ago — could you tell me how the inscription was carved?",
-              "highlight": "was built centuries ago",
-              "urduGloss": "تو یہ دروازہ صدیوں پہلے بنایا گیا تھا — کیا آپ بتا سکتے ہیں کہ کتبہ کیسے کندہ کیا گیا؟"
+              "speaker": "Visitor",
+              "line": "Remarkable! Who actually constructed those massive defensive walls and carved the stone inscriptions above the arch?",
+              "highlight": "carved the stone inscriptions",
+              "urduGloss": "شاندار! ان مضبوط حفاظتی دیواروں کو اصل میں کس نے تعمیر کیا اور محراب کے اوپر پتھر کے کتبے کس نے کندہ کیے؟"
             },
             {
-              "speaker": "Fatima",
-              "line": "The inscription was carved by master calligraphers, and the courtyard was later restored in 2021.",
-              "highlight": "was carved by master calligraphers",
-              "urduGloss": "کتبہ ماسٹر خطاطوں نے کندہ کیا تھا، اور صحن کو ۲۰۲۱ میں دوبارہ محفوظ کیا گیا۔"
+              "speaker": "Hina",
+              "line": "Great question — the fort was constructed by skilled local artisans using hand-cut limestone blocks fitted with astonishing precision.",
+              "highlight": "was constructed by skilled local artisans",
+              "urduGloss": "بہت عمدہ سوال — یہ قلعہ ماہر مقامی کاریگروں نے ہاتھ سے تراشے گئے چونے کے پتھروں سے حیرت انگیز نفاست کے ساتھ تعمیر کیا تھا۔"
             },
             {
-              "speaker": "Omar",
-              "line": "That sounds magnificent — the architectural style was preserved perfectly, wasn’t it?",
-              "highlight": "was preserved perfectly",
-              "urduGloss": "یہ شاندار لگتا ہے — تعمیراتی انداز بالکل محفوظ تھا، ہے نا؟"
+              "speaker": "Visitor",
+              "line": "And how has the carved detail stayed so readable after more than four hundred years of monsoon rain?",
+              "highlight": "stayed so readable",
+              "urduGloss": "اور چار سو سال سے زیادہ کی مون سون بارشوں کے بعد بھی یہ کندہ کاری اتنی واضح کیسے محفوظ رہی ہے؟"
             },
             {
-              "speaker": "Fatima",
-              "line": "Exactly, and visitors today can still feel the historic atmosphere when they walk through the courtyard.",
-              "highlight": "can still feel the historic atmosphere",
-              "urduGloss": "بالکل، اور آج کے زائرین صحن سے گزر کر تاریخی ماحول کو ابھی بھی محسوس کر سکتے ہیں۔"
+              "speaker": "Hina",
+              "line": "Today every archway and inscription is preserved carefully by heritage conservation teams who clean weathered mortar each spring.",
+              "highlight": "is preserved carefully",
+              "urduGloss": "آج ہر محراب اور کتبے کو ورثہ تحفظ کی ٹیمیں ہر بہار میں پرانے چونے کی صفائی کر کے احتیاط سے محفوظ رکھتی ہیں۔"
+            },
+            {
+              "speaker": "Visitor",
+              "line": "Thank you for walking me through how it was built — hearing the passive history in person makes this heritage site unforgettable.",
+              "highlight": "makes this heritage site unforgettable",
+              "urduGloss": "اس کی تعمیر کی کہانی سنانے کا شکریہ — یہاں خود آ کر یہ تاریخ سننا اس ورثے کو ناقابلِ فراموش بنا دیتا ہے۔"
             }
           ],
           "pronunciationFocus": [
             {
               "word": "inscription",
-              "stressGuide": "in-SCRIP-tion",
+              "stressGuide": "in-SKRIP-shun",
               "ipa": "/ɪnˈskrɪp.ʃən/",
-              "tip": "Stress the second syllable \"SCRIP\" and keep the final \"tion\" light."
+              "tip": "Hit the middle syllable \"SKRIP\" crisply when pointing to carved gate plaques."
             },
             {
               "word": "preserved",
-              "stressGuide": "pre-SER-ved",
-              "ipa": "/prɪˈzɜːrvd/",
-              "tip": "Strong stress on \"SER\" and a crisp \"ved\" ending."
+              "stressGuide": "prih-ZURVD",
+              "ipa": "/prɪˈzɜːvd/",
+              "tip": "Keep \"prih-\" light and finish smoothly with a single \"-vd\" beat (two beats total)."
             },
             {
-              "word": "architectural",
-              "stressGuide": "ar-chi-TEC-tu-ral",
-              "ipa": "/ˌɑː.kɪˈtek.tʃər.əl/",
-              "tip": "Emphasize the \"TEC\" syllable; the initial \"ar\" is softer."
+              "word": "constructed",
+              "stressGuide": "kun-STRUK-tid",
+              "ipa": "/kənˈstrʌk.tɪd/",
+              "tip": "Pronounce the \"-ted\" ending cleanly (\"-tid\") after \"/t/\" when describing past stonework."
             }
           ],
           "shadowLines": [
@@ -18701,7 +18782,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "The massive gate was built in the 17th century, and the decorative arches were preserved by the heritage team."
           ],
           "speakPrompt": "Describe the historic gate you saw at the fort, using past passive voice and at least one vivid detail.",
-          "speakStarter": "\"The gate was built in 1673, and its intricate carvings were preserved beautifully.\"",
+          "speakStarter": "\"Welcome to our heritage tour! Notice how this gate was built in ______, and the arches were constructed by ______. Today every carved detail is preserved so ______.\"",
           "speakingFrame": [
             "1. State the main fact with passive voice: \"The gate was built in 1673.\"",
             "2. Add a vivid detail: \"Its intricate carvings were preserved beautifully.\"",
@@ -18710,68 +18791,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses past passive to describe a structure?",
+              "prompt": "1. Alamgiri Gate at Lahore Fort ______ in 1673 and still welcomes visitors today.",
               "opts": [
-                "The tower was built in 1590 and still stands.",
-                "The tower was building in 1590 and still stands.",
-                "The tower built in 1590 and still stands."
+                "was building",
+                "was built",
+                "was build"
               ],
-              "ans": "The tower was built in 1590 and still stands.",
-              "category": "structure",
-              "explanation": "Use \"was built\" for past passive; the other options misuse the verb form."
+              "ans": "was built",
+              "category": "error_spot",
+              "explanation": "Past passive uses \"was/were + past participle\" (\"was built\", never \"was build\" or \"was building\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the correct plural passive form for the arches:",
+              "prompt": "2. The decorative sandstone arches ______ by master artisans over four centuries ago.",
               "opts": [
-                "The arches was carved by artisans.",
-                "The arches were carved by artisans.",
-                "The arches are carved by artisans."
+                "was carved",
+                "carving",
+                "were carved"
               ],
-              "ans": "The arches were carved by artisans.",
+              "ans": "were carved",
               "category": "tense",
-              "explanation": "Plural subject \"arches\" requires \"were\" with the past participle."
+              "explanation": "Plural subject \"arches\" requires plural past passive \"were carved\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector smoothly adds a new detail about preservation?",
+              "prompt": "3. Rohtas Fort ______ of hand-cut limestone blocks; ______, its defensive walls remain remarkably solid.",
               "opts": [
-                "But, the walls were preserved.",
-                "Because, the walls were preserved.",
-                "Moreover, the walls were preserved."
+                "was constructed / moreover",
+                "constructed / unless",
+                "was construct / because of"
               ],
-              "ans": "Moreover, the walls were preserved.",
+              "ans": "was constructed / moreover",
               "category": "connector",
-              "explanation": "\"Moreover\" links an additional supportive detail naturally."
+              "explanation": "Pair passive \"was constructed\" with additive connector \"moreover\" to reinforce historic strength."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common slip \"The gate was build in 1673\"?",
+              "prompt": "4. Careful annual maintenance ensures every ancient stone ______ stays readable for school groups.",
               "opts": [
-                "The gate built in 1673.",
-                "The gate was build in 1673.",
-                "The gate was built in 1673."
+                "loudness",
+                "inscription",
+                "deadline"
               ],
-              "ans": "The gate was built in 1673.",
-              "category": "error_spot",
-              "explanation": "\"Built\" is the correct past participle after \"was\"; the other options are incorrect."
+              "ans": "inscription",
+              "category": "collocation",
+              "explanation": "\"Stone inscription\" is the precise heritage collocation for carved historic lettering."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly forms the passive for \"The fort constructed by artisans\"?",
+              "prompt": "5. Which guided-tour remark responds most graciously when a visitor asks who constructed the arches?",
               "opts": [
-                "The fort constructed by artisans.",
-                "The fort was constructed by artisans.",
-                "The fort was constructing by artisans."
+                "Read the plaque yourself instead of interrupting.",
+                "Nobody remembers old stonework anyway.",
+                "That is a wonderful question — these arches were constructed by local artisans and are carefully preserved today."
               ],
-              "ans": "The fort was constructed by artisans.",
-              "category": "error_spot",
-              "explanation": "Add the auxiliary \"was\" before the past participle \"constructed\" to make a proper passive sentence."
+              "ans": "That is a wonderful question — these arches were constructed by local artisans and are carefully preserved today.",
+              "category": "register",
+              "explanation": "Welcoming visitor curiosity with poised passive-voice detail models exemplary tour-guide register."
             }
           ],
           "writingPrompt": "Write a 45–90 word paragraph describing a historic place you visited, using past-tense verbs and at least two passive-voice sentences.",
           "writingPlaceholder": "Example: I visited the old library where the marble columns were built in the 1800s and the original books were preserved carefully...",
-          "writingSample": "Last summer I visited Rohtas Fort near Rawalpindi to describe its vivid architectural details in past tense and passive voice. The massive stone gate was built in the sixteenth century, and intricate inscriptions were carved by skilled artisans. Today, this proud heritage monument is carefully preserved so visiting students can admire how strong limestone walls were constructed without modern machinery.",
+          "writingSample": "Rohtas Fort near Jhelum was built in the sixteenth century to protect key northern trade routes across the Potohar plateau. Its twelve monumental gateways were constructed by skilled stone artisans who carved every inscription and battlement with lasting geometric detail. Looking into the past through these sandstone walls helps visitors appreciate the engineering discipline of earlier eras. Today, the entire fortress is preserved as a proud national heritage monument so future Pakistani students can walk its ramparts and learn directly from living history.",
           "rubricKeywords": [
             "built",
             "constructed",
@@ -18784,26 +18865,49 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include at least two passive-voice sentences (was/were + past participle).",
             "Use vivid descriptive details (e.g., \"intricate carvings\", \"echo of centuries\").",
             "Maintain consistent past-tense verb forms throughout the paragraph."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "was constructed by artisans",
+              "linkingGuide": "wuz kun-STRUK-tid by AR-tih-zanz",
+              "ipa": "/wəz kənˈstrʌk.tɪd baɪ ˌɑː.tɪˈzænz/",
+              "tip": "Keep auxiliary \"was\" light (\"wuz\") so the passive participle \"con-STRUC-ted\" stands out clearly."
+            },
+            {
+              "phrase": "was built in 1673",
+              "linkingGuide": "wuz BILT in sik-steen SEV-un-tee THREE",
+              "ipa": "/wəz bɪlt ɪn ˌsɪk.stiːn ˈsev.ən.ti θriː/",
+              "tip": "Link \"built-in\" smoothly with crisp final \"/t/\" on past participle \"built\" (never \"was build\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your guided heritage role-play if you catch a passive-voice participle slip:",
+            "phrases": [
+              "Sorry — Alamgiri Gate was built in 1673, using past participle \"built\" instead of \"build\".",
+              "Let me rephrase that in passive voice: the arches were carved by skilled artisans.",
+              "Would you like to step closer so you can read the preserved inscription clearly?"
+            ],
+            "urduTip": "تعمیر کی تاریخ بیان کرتے ہوئے ہمیشہ \"was/were + verb کی تیسری حالت\" (was built, were carved) بولیں۔"
+          }
         }
       },
       {
         "id": "u4-l4",
         "unitId": "u4",
         "orderIndex": 4,
-        "title": "Guided Tour Role-Play with AI Visitor",
-        "lessonType": "roleplay",
-        "totalMin": 15,
-        "speakingMin": 11,
+        "title": "Explaining Preservation Challenges & Heritage Care",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Guide visitors through a historic site, using warm greetings, clear location cues, and past-tense storytelling.",
-          "whyMatters": "Using vivid past-tense descriptions helps listeners picture the place and makes your story memorable and engaging.",
-          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تاریخی مقام کا دورہ کیسے بیان کریں اور مہمانوں کو خوشگوار انداز میں کیسے رہنمائی کریں۔",
+          "whatToDo": "Explain how salt, wind, and heavy footfall threaten ancient monuments like Mohenjo-daro and Rohtas Fort, and describe practical conservation steps clearly without \"enter into\" or \"comprises of\" slips.",
+          "whyMatters": "Heritage stewardship connects language precision with real citizenship — describing conservation needs accurately helps rally community support for historic sites.",
+          "urduIntro": "اس سبق میں آپ روہتاس قلعہ اور موئن جو دڑو جیسے تاریخی مقامات کو درپیش تحفظ کے مسائل اور بحالی کے اقدامات کو درست انگریزی میں بیان کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Alamgiri Gate, Lahore Fort Courtyard – school field trip",
-            "role": "Student tour guide welcoming a group of visitors from another school",
-            "goal": "Welcome the visitors, describe key features using past tense, and answer their questions with clear location cues."
+            "setting": "Rohtas Fort & Mohenjo-daro Conservation Study — Jhelum / Larkana",
+            "role": "Heritage Club Researcher presenting preservation challenges and practical care guidelines for visitors",
+            "goal": "Describe conservation risks and solutions using \"monument\", \"restore\", \"conservation\", \"comprises\", and \"enter\" cleanly."
           },
           "spotTheSlip": {
             "prompt": "Spot the unnatural phrasing and replace it with natural English:",
@@ -18895,22 +18999,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "courtyard",
-              "stressGuide": "COURT-yard",
-              "ipa": "/ˈkɔːt.jɑːd/",
-              "tip": "Stress the first syllable strongly, keep the second light."
+              "word": "monument",
+              "stressGuide": "MON-yoo-munt",
+              "ipa": "/ˈmɒn.jʊ.mənt/",
+              "tip": "Hit the opening syllable \"MON\" firmly and soften \"-yoo-munt\"."
             },
             {
-              "word": "inscription",
-              "stressGuide": "in-SCRIP-tion",
-              "ipa": "/ɪnˈskrɪp.ʃən/",
-              "tip": "Emphasize the middle syllable SCRIP, finish with a clear \"tion\"."
+              "word": "restore",
+              "stressGuide": "rih-STOR",
+              "ipa": "/rɪˈstɔːr/",
+              "tip": "Keep \"rih-\" light and hold the clear \"STOR\" vowel when discussing repair work."
             },
             {
-              "word": "heritage",
-              "stressGuide": "HER-i-tage",
-              "ipa": "/ˈhɛr.ɪ.tɪdʒ/",
-              "tip": "Primary stress on HER, keep the ending soft."
+              "word": "conservation",
+              "stressGuide": "kon-ser-VAY-shun",
+              "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
+              "tip": "Place primary stress sharply on \"VAY\" in four-syllable heritage terms."
             }
           ],
           "shadowLines": [
@@ -18918,7 +19022,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "On your right, the inscription highlighted the fort's heritage and architectural brilliance."
           ],
           "speakPrompt": "Imagine you are guiding a small group of visitors at the Lahore Fort. Describe what you see, use past tense, and give two location cues.",
-          "speakStarter": "\"Welcome to Lahore Fort. We entered the courtyard, and on your left you can see...\"",
+          "speakStarter": "\"When visitors enter ______, they immediately notice that the monument comprises ______. Because weathering threatens ______, conservation teams restore ______ so future generations can enjoy it.\"",
           "speakingFrame": [
             "1. Greet and set the scene: \"Good morning, everyone, welcome to...\"",
             "2. Describe past experiences with vivid details and give location cues: \"We entered the courtyard, and on your right you’ll see...\"",
@@ -18927,68 +19031,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the polite way to ask a visitor where they would like to start the tour:",
+              "prompt": "1. As school visitors ______ the historic courtyard, marked walkways protect the ancient brick paving.",
               "opts": [
-                "Where do you want to start?",
-                "Start now.",
-                "Could you tell me where you would like to start the tour?"
+                "enter",
+                "enter into",
+                "entering into"
               ],
-              "ans": "Could you tell me where you would like to start the tour?",
-              "category": "structure",
-              "explanation": "Using \"Could you tell me\" makes the request courteous and clear."
+              "ans": "enter",
+              "category": "error_spot",
+              "explanation": "\"Enter\" already means \"go into\", so say \"enter the courtyard\" without \"into\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Which verb correctly completes the sentence in past tense? \"Yesterday we ___ the courtyard and listened to the guide.\"",
+              "prompt": "2. The lower citadel at Mohenjo-daro ______ carefully planned drainage channels and brick courtyards.",
               "opts": [
-                "explores",
-                "exploring",
-                "explored"
+                "comprises of",
+                "comprises",
+                "comprising of"
               ],
-              "ans": "explored",
-              "category": "tense",
-              "explanation": "\"Explored\" is the simple past form matching \"Yesterday\"."
+              "ans": "comprises",
+              "category": "structure",
+              "explanation": "Use \"comprises [parts]\" directly without \"of\" (or use \"consists of\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the best connector to add extra information about the architecture:",
+              "prompt": "3. Trained engineers use traditional lime mortar to ______ weathered stone walls safely.",
               "opts": [
-                "and also",
-                "but",
-                "building on that"
+                "argue",
+                "forget",
+                "restore"
               ],
-              "ans": "and also",
-              "category": "connector",
-              "explanation": "\"and also\" smoothly adds another detail without contrast."
+              "ans": "restore",
+              "category": "collocation",
+              "explanation": "\"Restore weathered walls\" is the accurate conservation collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common preposition slip?",
+              "prompt": "4. Groundwater salt slowly weakens ancient bricks; ______, drainage maintenance remains an urgent priority.",
               "opts": [
-                "We will entering into the courtyard soon.",
-                "We will enter the courtyard soon.",
-                "We will enter into the courtyard soon."
+                "therefore",
+                "unless",
+                "although"
               ],
-              "ans": "We will enter the courtyard soon.",
-              "category": "error_spot",
-              "explanation": "\"Enter\" does not need \"into\"; the correct phrase is \"enter the courtyard\"."
+              "ans": "therefore",
+              "category": "connector",
+              "explanation": "\"Therefore\" links an environmental threat cleanly to its preservation response."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly uses the verb \"comprise\"?",
+              "prompt": "5. Last spring conservation experts ______ three eroded arches near the northern gateway.",
               "opts": [
-                "The wall comprises many arches.",
-                "The wall comprises many arches of marble.",
-                "The wall comprises of many arches."
+                "repair",
+                "repaired",
+                "repairing"
               ],
-              "ans": "The wall comprises many arches.",
-              "category": "error_spot",
-              "explanation": "\"Comprise\" takes the noun directly; do not add \"of\" after it."
+              "ans": "repaired",
+              "category": "tense",
+              "explanation": "\"Last spring\" calls for simple past tense \"repaired\"."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing a memorable visit to a historic place, using past-tense verbs, at least two location cues, and one heritage-related word.",
           "writingPlaceholder": "Example: Last weekend I visited the Lahore Fort ...",
-          "writingSample": "Last weekend I visited the Lahore Fort with my class. We entered the courtyard, and on my right I saw a magnificent marble inscription that highlighted the fort’s heritage. The architectural details were preserved beautifully, and above the archway a small garden once held fragrant jasmine. I felt proud to walk through such a historic space.",
+          "writingSample": "When school groups enter the main courtyard of Mohenjo-daro near Larkana or walk beside Rohtas Fort near Jhelum, they witness heritage monuments that comprise centuries of remarkable urban architecture. However, groundwater salt, summer heat, and careless touching can slowly weaken fragile mud bricks and carved stone inscriptions. Therefore, dedicated conservation specialists work year-round to restore damaged mortar, improve drainage channels, and preserve original walls with traditional lime plaster. Every student visitor can help protect these magnificent landmarks simply by staying on marked paths and respecting posted preservation signs.",
           "rubricKeywords": [
             "heritage",
             "courtyard",
@@ -19000,18 +19104,527 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Begin with a clear time and place (when and where you visited).",
             "Use past-tense verbs and include at least two location cues (e.g., \"on your left\", \"above the archway\").",
-            "Include one of the target vocabulary words correctly (heritage, courtyard, inscription, etc.) and avoid the L1 slips."
-          ]
+            "Include one of the target vocabulary words correctly (heritage, courtyard, inscription, etc.) and avoid the common speaking slips."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "enter the courtyard",
+              "linkingGuide": "EN-ter thuh KORT-yard",
+              "ipa": "/ˈen.tər ðə ˈkɔːt.jɑːd/",
+              "tip": "Go directly from \"enter\" to \"the courtyard\" — never say \"enter into the courtyard\"."
+            },
+            {
+              "phrase": "comprises three sections",
+              "linkingGuide": "kum-PRY-ziz THREE SEK-shunz",
+              "ipa": "/kəmˈpraɪ.zɪz θriː ˈsek.ʃənz/",
+              "tip": "Say \"comprises\" directly without \"of\" (or say \"consists of\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When explaining heritage preservation challenges and fixing \"enter into\" or \"comprises of\":",
+            "phrases": [
+              "Sorry — as visitors enter the courtyard (without \"into\"), raised walkways protect ancient bricks.",
+              "Let me say that cleanly: the site comprises three major sectors — or consists of three sectors.",
+              "In short, responsible visitor habits and skilled restoration keep every monument standing strong."
+            ],
+            "urduTip": "\"enter\" کے بعد \"into\" اور \"comprises\" کے بعد \"of\" نہ لگائیں۔"
+          }
         }
       },
       {
         "id": "u4-l5",
         "unitId": "u4",
         "orderIndex": 5,
-        "title": "Unit 4 Speaking Checkpoint",
+        "title": "Comparing Historical Eras & Traditional Craftsmanship",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Contrast ancient monuments that date back thousands of years (like Taxila) with living artisan traditions passed down through generations (like Multan blue pottery) using present perfect passive and crisp comparative framing.",
+          "whyMatters": "Intermediate speakers do more than list dates — comparing how ancient architecture and living craftsmanship evolve makes cultural presentations genuinely compelling.",
+          "urduIntro": "اس سبق میں آپ ٹیکسلا کی قدیم تعمیرات اور ملتان کی نیلی ظروف سازی جیسی زندہ ہنرمندی کا تقابلی جائزہ پیش کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Multan Blue-Pottery Workshop & Taxila Museum Gallery — Multan / Taxila",
+            "role": "Cultural Exhibition Student Curator comparing ancient stone carvings at Taxila with Multan ceramic glazing passed down across generations",
+            "goal": "Contrast historical eras accurately using \"craftsmanship\", \"pass down\", \"restore\", \"date back to\", and present perfect passive (\"has been passed down\")."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic tense slips when talking about centuries-old traditions (\"is passing down\", \"is dating back to\"), then reveal natural English:",
+            "slipSentence": "Taxila museum ruins are dating back to ancient times, and Multan pottery is passing down from centuries.",
+            "correctedSentence": "Taxila’s stone ruins date back to ancient times, while Multan’s blue-pottery craftsmanship has been passed down for centuries.",
+            "why": "Use stative simple present \"date back to\" (not continuous \"are dating back to\") and present perfect passive \"has been passed down for centuries\"."
+          },
+          "conceptTitle": "Linking Ancient Dates With Living Craftsmanship",
+          "conceptLead": "Pair stative \"date back to\" for fixed historical origins with present perfect passive (\"has been passed down for centuries\") for living skills that continue today.",
+          "urduConcept": "قدیم آغاز کے لیے \"date back to\" اور نسل در نسل منتقل ہونے والے زندہ فنون کے لیے \"has been passed down for centuries\" استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Keep \"Date Back To\" in Simple Present",
+              "rule": "Say \"These Gandhara carvings date back to the second century\" — never \"are dating back to\".",
+              "example": "Taxila’s terraced stone monasteries date back to more than two thousand years ago."
+            },
+            {
+              "title": "Use Present Perfect Passive for Living Heritage",
+              "rule": "Use \"has been passed down for [duration]\" to show a craft began long ago and still thrives today.",
+              "example": "Multan’s cobalt-blue glazing craftsmanship has been passed down for generations."
+            },
+            {
+              "title": "Bridge Eras With Contrast Connectors (\"Whereas\" / \"While\")",
+              "rule": "Compare ancient stone monuments with active modern workshops smoothly in one balanced multi-clause sentence.",
+              "example": "Whereas Taxila’s ruins are carefully restored in museums, Multan artisans still shape fresh clay every morning."
+            }
+          ],
+          "badExample": "\"Taxila is dating back to very old time. Multan blue pottery is passing down from many centuries.\"",
+          "goodExample": "\"While Taxila’s stone ruins date back to ancient Gandhara, Multan’s blue-pottery craftsmanship has been passed down for centuries and still thrives in local workshops today.\"",
+          "examples": [
+            {
+              "sentence": "The carved sandstone galleries of Taxila date back to ancient times when scholars travelled across South Asia.",
+              "tip": "Use simple present \"date back to\" cleanly for historic origins."
+            },
+            {
+              "sentence": "Multan’s distinctive blue-pottery craftsmanship has been passed down for centuries from master artisans to young apprentices.",
+              "tip": "Present perfect passive connects past tradition to the living present."
+            },
+            {
+              "sentence": "Whereas ancient monuments require careful restoration, living crafts stay vibrant when communities support local artisans.",
+              "tip": "Use \"whereas\" to contrast museum preservation with living heritage."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "This craft is passing down from centuries",
+              "naturalEnglish": "This craft has been passed down for centuries",
+              "urduHint": "صدیوں سے منتقل ہونے والے فن کے لیے \"has been passed down for centuries\" درست انگریزی ہے۔",
+              "explanation": "Use passive present perfect \"has been passed down\" with duration preposition \"for\" (\"for centuries\")."
+            },
+            {
+              "commonSlip": "Taxila ruins are dating back to ancient time",
+              "naturalEnglish": "Taxila ruins date back to ancient times",
+              "urduHint": "\"date back to\" مستقل تاریخی حقیقت ہے اس لیے ہمیشہ حال مطلق میں بولیں۔",
+              "explanation": "\"Date back to\" is a stative expression and does not take continuous \"-ing\" form."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Mariam",
+              "line": "Comparing our Taxila gallery photos with Multan’s blue-pottery workshop shows two very different sides of Pakistani heritage.",
+              "highlight": "two very different sides of Pakistani heritage",
+              "urduGloss": "ٹیکسلا گیلری کی تصاویر کا ملتان کی نیلی ظروف سازی ورکشاپ سے موازنہ کرنے سے پاکستانی ورثے کے دو مختلف پہلو سامنے آتے ہیں۔"
+            },
+            {
+              "speaker": "Kamran",
+              "line": "True — Taxila’s stone monasteries date back to ancient times, so archaeologists carefully restore and protect every fragment.",
+              "highlight": "date back to ancient times",
+              "urduGloss": "بالکل — ٹیکسلا کی پتھریلی خانقاہیں قدیم دور سے تعلق رکھتی ہیں، اس لیے ماہرینِ آثارِ قدیمہ ہر حصے کو احتیاط سے بحال اور محفوظ کرتے ہیں۔"
+            },
+            {
+              "speaker": "Mariam",
+              "line": "Whereas in Multan, delicate blue-glaze craftsmanship has been passed down for centuries and still lives in active family kilns.",
+              "highlight": "has been passed down for centuries",
+              "urduGloss": "جبکہ ملتان میں نفیس نیلی قلعی کی ہنرمندی صدیوں سے نسل در نسل منتقل ہوئی ہے اور آج بھی مقامی بھٹیوں میں زندہ ہے۔"
+            },
+            {
+              "speaker": "Kamran",
+              "line": "I loved watching a senior artisan paint floral tile motifs freehand without even sketching pencil lines first!",
+              "highlight": "paint floral tile motifs freehand",
+              "urduGloss": "مجھے ایک بزرگ کاریگر کو پنسل سے لکیریں کھینچے بغیر ہاتھ سے پھولوں کے نقش بناتے دیکھنا بہت پسند آیا!"
+            },
+            {
+              "speaker": "Mariam",
+              "line": "Exactly — celebrating both restored monuments and living artisans helps our generation honour craftsmanship with real depth.",
+              "highlight": "honour craftsmanship with real depth",
+              "urduGloss": "بالکل — بحال شدہ یادگاروں اور زندہ کاریگروں دونوں کی قدر کرنا ہماری نسل کو ہنرمندی کی گہرائی سمجھنے میں مدد دیتا ہے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "craftsmanship",
+              "stressGuide": "KRAFTS-mun-ship",
+              "ipa": "/ˈkrɑːfts.mən.ʃɪp/",
+              "tip": "Hit \"KRAFTS\" cleanly while pronouncing the \"-fts\" cluster smoothly before \"-mun-ship\"."
+            },
+            {
+              "word": "artisan",
+              "stressGuide": "ar-tih-ZAN",
+              "ipa": "/ˌɑː.tɪˈzæn/",
+              "tip": "Keep the flow steady and clear when naming traditional skilled craftspeople."
+            },
+            {
+              "word": "century",
+              "stressGuide": "SEN-chuh-ree",
+              "ipa": "/ˈsen.tʃər.i/",
+              "tip": "Stress the opening \"SEN\" cleanly and blend \"-tury\" smoothly into \"-chuh-ree\"."
+            }
+          ],
+          "shadowLines": [
+            "Taxila’s stone monasteries date back to ancient times and require careful conservation today.",
+            "Multan’s intricate blue-pottery craftsmanship has been passed down for centuries across skilled artisan families."
+          ],
+          "speakPrompt": "Speak for 60 seconds as a student museum curator comparing ancient stone architecture at Taxila with Multan’s living blue-pottery tradition. Use \"date back to\", \"has been passed down\", \"craftsmanship\", and \"restore\" cleanly.",
+          "speakStarter": "\"Comparing ancient monuments with living crafts reveals how rich our heritage is. While Taxila’s stonework dates back to ______, Multan’s blue-pottery craftsmanship has been passed down for ______ so artisans still ______ today.\"",
+          "speakingFrame": [
+            "Anchor the ancient monument with simple present \"dates back to...\".",
+            "Contrast it with living heritage using \"whereas\" + \"has been passed down for centuries\".",
+            "Conclude why both careful restoration and supporting artisans keep craftsmanship alive."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. The terraced stone monasteries near Taxila ______ back to more than two thousand years ago.",
+              "opts": [
+                "are dating",
+                "dating",
+                "date"
+              ],
+              "ans": "date",
+              "category": "error_spot",
+              "explanation": "\"Date back to\" is a stative verb phrase and stays in simple present."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Multan’s painted tile craftsmanship ______ been passed down for centuries by family workshops.",
+              "opts": [
+                "has",
+                "is",
+                "were"
+              ],
+              "ans": "has",
+              "category": "tense",
+              "explanation": "Singular uncountable \"craftsmanship\" uses present perfect passive \"has been passed down\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Skilled Multan artisans preserve traditional ______ by teaching freehand brushwork to young apprentices.",
+              "opts": [
+                "rumour",
+                "craftsmanship",
+                "fatigue"
+              ],
+              "ans": "craftsmanship",
+              "category": "collocation",
+              "explanation": "\"Traditional craftsmanship\" is the exact collocation for fine heritage handwork."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. ______ Taxila’s ancient walls are preserved in quiet museum grounds, Multan’s kilns hum daily.",
+              "opts": [
+                "Because of",
+                "Unless",
+                "Whereas"
+              ],
+              "ans": "Whereas",
+              "category": "connector",
+              "explanation": "\"Whereas\" sets up a refined contrast between an archaeological site and a living craft."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which curator statement most respectfully honours traditional craftspeople during an exhibition tour?",
+              "opts": [
+                "Multan’s master artisans deserve deep admiration for passing down intricate glazing craftsmanship across generations.",
+                "Old clay pots are fine, though factories are much faster.",
+                "Anyone could paint those blue lines in five minutes."
+              ],
+              "ans": "Multan’s master artisans deserve deep admiration for passing down intricate glazing craftsmanship across generations.",
+              "category": "register",
+              "explanation": "Warm, appreciative register honours cultural artisans with dignity and accuracy."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word comparison contrasting ancient stone architecture at Taxila with Multan’s living blue-pottery craftsmanship, using \"date back to\", \"passed down\", \"restore\", and \"craftsmanship\".",
+          "writingPlaceholder": "Example: Comparing Taxila’s ancient stone architecture with Multan’s blue-pottery workshops highlights two vibrant strands of Pakistani heritage...",
+          "writingSample": "Comparing Taxila’s ancient stone architecture with Multan’s blue-pottery workshops highlights two vibrant strands of Pakistani heritage. The carved Gandhara monasteries near Taxila date back to more than two thousand years ago, so conservation teams patiently restore fragile stonework inside museum grounds. Whereas those silent monuments preserve distant history, Multan’s delicate cobalt glazing reflects living craftsmanship that has been passed down for centuries from master artisans to young apprentices. Supporting both careful restoration and skilled craftspeople ensures our cultural identity remains inspiring and alive for every coming century.",
+          "rubricKeywords": [
+            "craftsmanship",
+            "artisan",
+            "restore",
+            "heritage",
+            "passed",
+            "date"
+          ],
+          "writingChecklist": [
+            "Use simple present \"date back to\" accurately for historic origins.",
+            "Use present perfect passive \"has been passed down for centuries\" cleanly.",
+            "Contrast ancient restored monuments with living artisan craftsmanship."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "has been passed down",
+              "linkingGuide": "haz bin PAST DOWN",
+              "ipa": "/hæz bɪn pɑːst daʊn/",
+              "tip": "Keep \"has been\" light so \"PASSED DOWN\" lands with warm emphasis."
+            },
+            {
+              "phrase": "date back to",
+              "linkingGuide": "DAYT BAK tuh",
+              "ipa": "/deɪt bæk tə/",
+              "tip": "Link \"date back\" crisply with a quick soft \"to\" before the historical era."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When comparing two eras in a museum talk and fixing a continuous-tense slip:",
+            "phrases": [
+              "Sorry — those Taxila carvings date back to the second century, not \"are dating back\".",
+              "Let me phrase that smoothly: Multan pottery craftsmanship has been passed down for centuries.",
+              "To draw the contrast clearly, one is a restored ancient monument while the other is a living craft."
+            ],
+            "urduTip": "تاریخی موازنے میں وضاحت کے لیے کہیں: \"To draw the contrast clearly, one is a restored monument while the other is a living craft.\""
+          }
+        }
+      },
+      {
+        "id": "u4-l6",
+        "unitId": "u4",
+        "orderIndex": 6,
+        "title": "Role-Play: Hosting Out-of-Town Visitors at a Cultural Landmark",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Lead a warm, fluent 6-turn guided tour role-play welcoming visiting students from Quetta to Badshahi Mosque and Lahore’s Walled City courtyard — weaving landmark history, morning atmosphere, and respectful visitor etiquette seamlessly.",
+          "whyMatters": "Real-world hosting combines hospitality with clear descriptive storytelling: orienting guests smoothly and explaining etiquette politely makes visitors feel immediately welcomed.",
+          "urduIntro": "بادشاہی مسجد اور اندرونِ لاہور کے صحن میں کوئٹہ سے آئے مہمان طلبہ کی میزبانی کرتے ہوئے چھ جملوں کے تیز رفتار مکالمے میں مقام کی تاریخ، فضا اور آداب کی رہنمائی کی مشق کریں۔",
+          "scenario": {
+            "setting": "Badshahi Mosque & Walled City Courtyard — Lahore",
+            "role": "Lahore Student Host leading visiting exchange students on a morning guided tour of Badshahi Mosque’s sandstone terrace and main courtyard",
+            "goal": "Welcome visitors warmly, share clear architectural history, describe the peaceful atmosphere, and explain courtyard etiquette politely using \"landmark\", \"atmosphere\", \"courtyard\", and \"guided tour\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two awkward hosting phrases (\"Welcome in\", \"take out your shoes\"), then reveal natural courteous English:",
+            "slipSentence": "Welcome in this Lahore landmark! Please take out your shoes here before walking inside.",
+            "correctedSentence": "Welcome to this historic Lahore landmark! Before stepping onto the courtyard marble, please remove your shoes at the entrance rack.",
+            "why": "Always say \"Welcome to [place]\" (never \"Welcome in\") and polite \"remove your shoes\" (or \"take off your shoes\", never \"take out your shoes\")."
+          },
+          "conceptTitle": "Fluency Sprint: Gracious Hosting & Vivid Orientation",
+          "conceptLead": "Blend three hosting habits effortlessly: greet with \"Welcome to...\", give gentle etiquette cues (\"please remove your shoes at...\"), and anchor every turn with one sensory detail of the atmosphere.",
+          "urduConcept": "خوش آمدید کے لیے \"Welcome to...\"، جوتے اتارنے کی شائستہ گزارش کے لیے \"please remove your shoes\" اور ماحول بیان کرنے کے لیے \"atmosphere\" استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "Always Greet With \"Welcome To [Landmark]\"",
+              "rule": "Say \"Welcome to Badshahi Mosque\" or \"Welcome to Lahore’s Walled City\" — never \"Welcome in\".",
+              "example": "Welcome to Badshahi Mosque, one of South Asia’s most beloved architectural landmarks."
+            },
+            {
+              "title": "Give Visitor Etiquette Cues Gently With \"Remove\"",
+              "rule": "Use \"Please remove your shoes\" or \"Could we keep our voices low?\" instead of blunt commands or \"take out your shoes\".",
+              "example": "Before stepping onto the sandstone courtyard, please remove your shoes at the shaded rack."
+            },
+            {
+              "title": "Paint the Sensory Atmosphere Alongside History",
+              "rule": "Balance dates with what guests feel right now (\"cool breeze across the terrace\", \"calm morning atmosphere\").",
+              "example": "Notice how the open sandstone terrace creates a peaceful morning atmosphere even in bustling Lahore."
+            }
+          ],
+          "badExample": "\"Welcome in Badshahi Mosque! Take out your shoes fast and look at the big red gate.\"",
+          "goodExample": "\"Welcome to Badshahi Mosque — before entering the courtyard, please remove your shoes at the shaded rack, and take a moment to enjoy the calm morning atmosphere across this historic landmark.\"",
+          "examples": [
+            {
+              "sentence": "Welcome to Lahore’s Walled City — during our guided tour, we will explore both Badshahi Mosque and Hazuri Bagh.",
+              "tip": "Set a warm itinerary right at the start of the tour."
+            },
+            {
+              "sentence": "Please remove your shoes at the entrance desk before stepping into the wide sandstone courtyard.",
+              "tip": "Use \"remove\" or \"take off\" for shoes, coats, or hats."
+            },
+            {
+              "sentence": "From the eastern terrace, the sunrise casts a serene golden atmosphere across all three marble domes.",
+              "tip": "Sensory imagery turns facts into vivid storytelling."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Welcome in Lahore landmark",
+              "naturalEnglish": "Welcome to this historic Lahore landmark",
+              "urduHint": "خوش آمدید کہنے کے لیے ہمیشہ \"Welcome to\" استعمال کریں، \"Welcome in\" غلط ہے۔",
+              "explanation": "Standard English pairs \"welcome\" with preposition \"to\" before any destination."
+            },
+            {
+              "commonSlip": "Please take out your shoes here",
+              "naturalEnglish": "Please remove your shoes at the courtyard entrance",
+              "urduHint": "جوتے اتارنے کے لیے \"remove your shoes\" یا \"take off your shoes\" بولیں۔",
+              "explanation": "Use \"remove\" (formal/polite) or \"take off\" for footwear — \"take out\" means pulling something from inside a bag."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Bilal",
+              "line": "Welcome to Badshahi Mosque! We are delighted to host your Quetta school group for this morning’s guided tour.",
+              "highlight": "Welcome to Badshahi Mosque",
+              "urduGloss": "بادشاہی مسجد میں خوش آمدید! آج صبح کے رہنمائی والے دورے میں کوئٹہ سے آئے آپ کے اسکول گروپ کی میزبانی کر کے ہمیں بے حد خوشی ہو رہی ہے۔"
+            },
+            {
+              "speaker": "Naila",
+              "line": "Thank you so much for hosting us — even from the front steps, this red-sandstone landmark looks truly breathtaking!",
+              "highlight": "this red-sandstone landmark",
+              "urduGloss": "ہماری میزبانی کا بہت شکریہ — سامنے کی سیڑھیوں سے بھی سرخ پتھر کی یہ تاریخی یادگار واقعی بے حد شاندار لگتی ہے!"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "Before we enter the courtyard, please remove your shoes at the shaded desk on your left; then we can walk out onto the open terrace.",
+              "highlight": "please remove your shoes",
+              "urduGloss": "صحن میں داخل ہونے سے پہلے براہِ کرم بائیں جانب سایہ دار ڈیسک پر جوتے اتار دیں؛ پھر ہم کھلے چبوترے پر چلیں گے۔"
+            },
+            {
+              "speaker": "Naila",
+              "line": "Of course! Stepping inside feels instantly peaceful — what a calm morning atmosphere compared to the busy streets outside.",
+              "highlight": "calm morning atmosphere",
+              "urduGloss": "بے شک! اندر قدم رکھتے ہی فوراً سکون محسوس ہوتا ہے — باہر کی مصروف سڑکوں کے مقابلے میں صبح کی فضا کتنی پُرسکون ہے۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "Notice how the symmetrical marble domes and carved red arches were constructed in 1673 so thousands of visitors could gather comfortably in one courtyard.",
+              "highlight": "were constructed in 1673",
+              "urduGloss": "دیکھیں کہ متوازن سنگِ مرمر کے گنبد اور سرخ محرابیں 1673 میں کس طرح تعمیر کی گئی تھیں تاکہ ہزاروں لوگ ایک ہی صحن میں آرام سے جمع ہو سکیں۔"
+            },
+            {
+              "speaker": "Naila",
+              "line": "Thank you for such a thoughtful guided tour — I cannot wait to share this view from the terrace with my classmates back in Quetta.",
+              "highlight": "such a thoughtful guided tour",
+              "urduGloss": "اتنے عمدہ دورے کا شکریہ — میں کوئٹہ واپس جا کر اپنے ہم جماعتوں کو اس چبوترے کے منظر کے بارے میں بتانے کے لیے بے تاب ہوں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "landmark",
+              "stressGuide": "LAND-mark",
+              "ipa": "/ˈlænd.mɑːk/",
+              "tip": "Hit \"LAND\" clearly and keep both syllables crisp and steady."
+            },
+            {
+              "word": "atmosphere",
+              "stressGuide": "AT-mus-feer",
+              "ipa": "/ˈæt.məs.fɪər/",
+              "tip": "Stress the opening \"AT\" cleanly and finish smoothly on \"-feer\"."
+            },
+            {
+              "word": "terrace",
+              "stressGuide": "TER-us",
+              "ipa": "/ˈter.əs/",
+              "tip": "Keep two clean beats (\"TER-us\") without stressing the soft ending."
+            }
+          ],
+          "shadowLines": [
+            "Welcome to Badshahi Mosque — please remove your shoes before entering the wide sandstone courtyard.",
+            "Early morning sunlight creates a calm, inspiring atmosphere across this historic Lahore landmark."
+          ],
+          "speakPrompt": "Deliver a fluent 60-second student-host welcome at Badshahi Mosque in Lahore for visiting peers from Quetta. Greet them with \"Welcome to...\", give a polite shoe-etiquette reminder, describe the calm courtyard atmosphere and terrace view, and highlight one architectural fact.",
+          "speakStarter": "\"Welcome to ______! We are delighted to lead your guided tour today. Before entering the courtyard, please remove ______. Notice the calm morning atmosphere across this historic landmark — its arches were constructed in ______ so ______.\"",
+          "speakingFrame": [
+            "Greet guests warmly (\"Welcome to [landmark]!\").",
+            "Share respectful etiquette gently (\"please remove your shoes at...\").",
+            "Blend one sensory atmosphere detail with one passive architectural fact."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Welcome ______ Badshahi Mosque — our student hosts are delighted to guide your group today.",
+              "opts": [
+                "in",
+                "to",
+                "at"
+              ],
+              "ans": "to",
+              "category": "error_spot",
+              "explanation": "Standard hospitality English always uses \"Welcome to [place]\", never \"Welcome in\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Before stepping onto the clean marble courtyard, please ______ your shoes at the shaded rack.",
+              "opts": [
+                "take out",
+                "put out",
+                "remove"
+              ],
+              "ans": "remove",
+              "category": "collocation",
+              "explanation": "\"Remove your shoes\" (or \"take off your shoes\") is natural courteous English."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Early sunlight over the eastern terrace creates a remarkably calm morning ______.",
+              "opts": [
+                "atmosphere",
+                "deadline",
+                "equation"
+              ],
+              "ans": "atmosphere",
+              "category": "collocation",
+              "explanation": "\"Calm morning atmosphere\" captures the peaceful feeling of a historic courtyard."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. The streets outside buzz with traffic; ______, stepping onto the sandstone terrace feels deeply serene.",
+              "opts": [
+                "unless",
+                "by contrast",
+                "because of"
+              ],
+              "ans": "by contrast",
+              "category": "connector",
+              "explanation": "\"By contrast\" vividly highlights the shift from city bustle to courtyard serenity."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which phrasing gives a polite footwear reminder to visiting school guests at a historic mosque?",
+              "opts": [
+                "Take out your shoes immediately right now.",
+                "Why are you still wearing shoes on the stairs?",
+                "Before we enter the courtyard, please remove your shoes at the shaded desk on your left."
+              ],
+              "ans": "Before we enter the courtyard, please remove your shoes at the shaded desk on your left.",
+              "category": "register",
+              "explanation": "Courteous \"Before we enter..., please remove...\" guides guests with warmth and respect."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word reflection on hosting out-of-town students on a guided tour of Badshahi Mosque, highlighting the landmark’s history, peaceful courtyard atmosphere, and polite visitor hosting.",
+          "writingPlaceholder": "Example: This morning I welcomed visiting students from Quetta to Badshahi Mosque for a guided tour of Lahore’s Walled City...",
+          "writingSample": "This morning our student host team welcomed visiting learners from Quetta to Badshahi Mosque for a guided tour of Lahore’s historic landmark. After asking our guests politely to remove their shoes at the shaded entrance rack, we stepped into the wide sandstone courtyard together. By contrast with the bustling bazaar outside, early sunlight created a calm, inspiring atmosphere across the marble terrace and symmetrical domes. I explained how the mosque was constructed in 1673 by skilled Mughal artisans, and our guests left eager to share its timeless craftsmanship back home.",
+          "rubricKeywords": [
+            "landmark",
+            "atmosphere",
+            "courtyard",
+            "constructed",
+            "craftsmanship",
+            "guided"
+          ],
+          "writingChecklist": [
+            "Use \"Welcome to...\" and polite \"remove your shoes\" etiquette phrasing.",
+            "Describe the sensory atmosphere of the courtyard or terrace.",
+            "Include at least one accurate passive historical fact about the landmark."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "welcome to Badshahi Mosque",
+              "linkingGuide": "WEL-kum tuh bad-SHAH-hee MOSK",
+              "ipa": "/ˈwel.kəm tə bɑːdˈʃɑː.hi mɒsk/",
+              "tip": "Keep \"to\" quick and warm so your opening greeting sounds genuinely hospitable."
+            },
+            {
+              "phrase": "please remove your shoes",
+              "linkingGuide": "PLEEZ rih-MOOV yer SHOOZ",
+              "ipa": "/pliːz rɪˈmuːv jɔː ʃuːz/",
+              "tip": "Use a gentle, unhurried rise-fall tone so etiquette guidance feels welcoming rather than strict."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a live visitor tour if a guest misses an instruction or you want to refine a preposition:",
+            "phrases": [
+              "Sorry — welcome to Badshahi Mosque, and let me guide your group toward the shaded shoe rack.",
+              "Take your time on the terrace steps — we can pause two minutes for photos before continuing.",
+              "Would you like me to explain the carved inscription above the main arch before we cross the courtyard?"
+            ],
+            "urduTip": "مہمانوں کو تصویر یا وقفے کی سہولت دینے کے لیے شائستگی سے کہیں: \"Take your time on the terrace steps...\""
+          }
+        }
+      },
+      {
+        "id": "u4-l7",
+        "unitId": "u4",
+        "orderIndex": 7,
+        "title": "Unit 11 Heritage Storytelling & Descriptive Oracy Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 18,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Tell a vivid 2-minute story about a heritage site you visited, using past-tense verbs and descriptive adjectives, then answer a few quick questions.",
@@ -19113,21 +19726,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "heritage",
-              "stressGuide": "HER-i-tage",
-              "ipa": "/ˈhɛr.ɪ.tɪdʒ/",
-              "tip": "Stress the first syllable strongly."
+              "stressGuide": "HER-ih-tij",
+              "ipa": "/ˈher.ɪ.tɪdʒ/",
+              "tip": "Anchor your documentary opening with crisp stress on \"HER-\"."
             },
             {
               "word": "architectural",
-              "stressGuide": "ar-chi-TEC-tu-ral",
-              "ipa": "/ˌɑː.kɪˈtɛk.tʃər.əl/",
-              "tip": "Give a clear rise on \"TEC\" and keep the ending light."
+              "stressGuide": "ar-kih-TEK-chur-ul",
+              "ipa": "/ˌɑː.kɪˈtek.tʃər.əl/",
+              "tip": "Hit \"TEK\" steadily to lend polished authority to your checkpoint talk."
             },
             {
-              "word": "magnificent",
-              "stressGuide": "mag-NIF-i-cent",
-              "ipa": "/mæɡˈnɪf.ɪ.sənt/",
-              "tip": "Emphasize the second syllable \"NIF\"."
+              "word": "craftsmanship",
+              "stressGuide": "KRAFTS-mun-ship",
+              "ipa": "/ˈkrɑːfts.mən.ʃɪp/",
+              "tip": "Keep the middle cluster smooth when celebrating historic artisan skill."
             }
           ],
           "shadowLines": [
@@ -19135,7 +19748,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "The guide explained that the fort was one of the oldest forts in the region, built centuries ago."
           ],
           "speakPrompt": "Describe a memorable visit to a heritage site, using past-tense verbs and at least two of the vocabulary words.",
-          "speakStarter": "\"When I visited ______, I was struck by ______, and I could see how ______...\"",
+          "speakStarter": "\"Today I would like to tell the story of ______, one of Pakistan’s oldest monuments. It was constructed ______ years ago, and its remarkable architectural craftsmanship ______.\"",
           "speakingFrame": [
             "1. Set the scene with time and place: \"Last summer I visited Lahore Fort...\"",
             "2. Add vivid details using heritage vocabulary: \"The magnificent courtyard, the preserved arches...\"",
@@ -19144,68 +19757,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses simple past for a completed visit?",
+              "prompt": "1. Rohtas Fort is one of the oldest ______ still standing in northern Pakistan.",
               "opts": [
-                "I was visiting the fort yesterday.",
-                "I visited the fort yesterday.",
-                "I have visited the fort yesterday."
+                "forts",
+                "fort",
+                "forting"
               ],
-              "ans": "I visited the fort yesterday.",
-              "category": "tense",
-              "explanation": "Simple past \"visited\" is used for a completed action at a specific past time."
+              "ans": "forts",
+              "category": "error_spot",
+              "explanation": "\"One of the + superlative\" always requires a plural noun (\"one of the oldest forts\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence with correct adjective order for a heritage description:",
+              "prompt": "2. Alamgiri Gate was completed more than three hundred years ______ by skilled Mughal builders.",
               "opts": [
-                "I saw a magnificent preserved courtyard.",
-                "I saw a preserved magnificent courtyard.",
-                "I saw a courtyard magnificent preserved."
+                "back",
+                "ago",
+                "before"
               ],
-              "ans": "I saw a magnificent preserved courtyard.",
-              "category": "structure",
-              "explanation": "Descriptive adjectives follow the order: opinion (magnificent) before condition (preserved)."
+              "ans": "ago",
+              "category": "collocation",
+              "explanation": "Formal English uses \"[duration] ago\" (not \"years back\") to anchor past dates."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector best adds a new detail about the fort?",
+              "prompt": "3. Yesterday our media lab team ______ a two-minute documentary narration on Mohenjo-daro.",
               "opts": [
-                "But the arches were beautiful.",
-                "Also, the arches were beautiful.",
-                "So the arches were beautiful."
+                "recording",
+                "records",
+                "recorded"
               ],
-              "ans": "Also, the arches were beautiful.",
-              "category": "connector",
-              "explanation": "\"Also\" smoothly adds an additional point to the narrative."
+              "ans": "recorded",
+              "category": "tense",
+              "explanation": "\"Yesterday\" takes simple past tense \"recorded\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common plural-noun slip?",
+              "prompt": "4. Ancient artisans carved these arches centuries ago; ______, conservationists preserve them for students today.",
               "opts": [
-                "I explored one of the oldest fort’s in the city.",
-                "I explored one of the oldest fort in the city.",
-                "I explored one of the oldest forts in the city."
+                "meanwhile",
+                "unless",
+                "because of"
               ],
-              "ans": "I explored one of the oldest forts in the city.",
-              "category": "error_spot",
-              "explanation": "After \"one of the\" the noun must be plural, so \"forts\" is correct."
+              "ans": "meanwhile",
+              "category": "connector",
+              "explanation": "\"Meanwhile\" links past heritage creation smoothly with ongoing modern stewardship."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly uses the past-time phrase?",
+              "prompt": "5. Which documentary closing line leaves the strongest, most dignified impression on an assembly audience?",
               "opts": [
-                "The inscription was carved four hundred years ago.",
-                "The inscription was carved four hundred years agoed.",
-                "The inscription was carved four hundred years back."
+                "Okay, that is everything about the old fort, goodbye.",
+                "By preserving both ancient architecture and living craftsmanship, we pass down Pakistan’s proud heritage to every generation.",
+                "Everyone already knows Lahore Fort is old anyway."
               ],
-              "ans": "The inscription was carved four hundred years ago.",
-              "category": "error_spot",
-              "explanation": "\"Ago\" is the proper preposition for indicating how long ago something happened."
+              "ans": "By preserving both ancient architecture and living craftsmanship, we pass down Pakistan’s proud heritage to every generation.",
+              "category": "register",
+              "explanation": "A resonant synthesis connecting preservation to future generations creates a polished checkpoint close."
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing a heritage place you visited, using past-tense verbs and at least three of the vocabulary words.",
           "writingPlaceholder": "Example: Last weekend I visited the historic Lahore Fort, ...",
-          "writingSample": "Last weekend I visited the historic Lahore Fort and was amazed by its magnificent courtyard. The preserved architectural arches framed the ancient inscription on the gate, reminding me of our rich heritage. Walking through the stone pathways, I felt a deep pride in the stories that have survived for centuries.",
+          "writingSample": "Lahore Fort stands as one of the oldest forts and proudest symbols of Pakistan’s cultural heritage. Its monumental Alamgiri Gate was built more than three hundred years ago, while its marble halls and wide sandstone courtyard showcase truly magnificent Mughal architecture and craftsmanship. During my visit last winter, walking beside the painted Picture Wall made history feel remarkably close and alive. Today, conservation experts work tirelessly to preserve every delicate arch and carved inscription. Sharing this inspiring story clearly ensures future generations treasure our historic monuments with pride.",
           "rubricKeywords": [
             "heritage",
             "architecture",
@@ -19218,7 +19831,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include a clear past-tense opening (when and where you visited).",
             "Use at least three target vocabulary words with correct spelling and stress cues.",
             "Check that plural nouns and time phrases are accurate (\"forts\", \"ago\")."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u15",
+            "prompt": "Bridge from Developing Unit 10: mention one practical backup step your heritage club planned before delivering your 2-minute mini-documentary narration on Lahore Fort or Mohenjo-daro.",
+            "answerHint": "Try \"If rain interrupts our outdoor sketch walk, our backup plan moves the tour inside the museum gallery, where one of Pakistan’s oldest landmarks is preserved.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "one of the oldest forts",
+              "linkingGuide": "WUN uv thee OHL-dist FORTS",
+              "ipa": "/wʌn əv ðiː ˈəʊl.dɪst fɔːts/",
+              "tip": "Pronounce \"the\" as \"thee\" before \"oldest\" and finish plural \"forts\" with a crisp \"/s/\"."
+            },
+            {
+              "phrase": "four hundred years ago",
+              "linkingGuide": "for HUN-drud YEERZ uh-GOH",
+              "ipa": "/fɔː ˈhʌn.drəd jɪəz əˈɡəʊ/",
+              "tip": "Use formal \"years ago\" (not \"years back\") with steady falling finality."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 11 Mini-Documentary Checkpoint if you spot a plural or time-phrase slip:",
+            "phrases": [
+              "Sorry — Lahore Fort is one of the oldest forts in South Asia, keeping \"forts\" plural after \"one of the\".",
+              "Let me state that date formally: Alamgiri Gate was completed over three hundred years ago, not \"years back\".",
+              "To close my documentary story, preserving both ancient architecture and living craftsmanship unites our past and future."
+            ],
+            "urduTip": "\"one of the oldest\" کے بعد ہمیشہ جمع اسم (forts, monuments) اور وقت کے لیے \"years ago\" بولیں۔"
+          }
         }
       }
     ]
@@ -19231,7 +19872,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Reading & Formal Writing",
     "summary": "Suggest practical solutions for school and community challenges, summarize short readings, and write clear formal emails.",
     "whyItMatters": "Prepares you to explain ideas persuasively and write concise, respectful messages to teachers or principals.",
-    "speakingTargetMin": 40,
+    "speakingTargetMin": 60,
     "objectives": [
       "Present a 2-minute proposal for saving water or energy at school.",
       "Write a clear formal email to your principal in 80–120 words."
@@ -19302,6 +19943,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/lʊk ˈfɔː.wəd tuː/",
         "urdu": "منتظر رہنا",
         "ex": "Thank you for reviewing our proposal; we look forward to hearing your guidance."
+      },
+      {
+        "word": "feasible",
+        "ipa": "/ˈfiː.zə.bəl/",
+        "urdu": "قابلِ عمل",
+        "ex": "Replacing ten leaking courtyard taps is a feasible first step within our term budget."
+      },
+      {
+        "word": "maintenance",
+        "ipa": "/ˈmeɪn.tən.əns/",
+        "urdu": "دیکھ بھال / مرمت",
+        "ex": "Monthly filter maintenance keeps the school drinking coolers clean and dependable."
+      },
+      {
+        "word": "measurable",
+        "ipa": "/ˈmeʒ.ər.ə.bəl/",
+        "urdu": "قابلِ پیمائش",
+        "ex": "Tracking weekly electricity meter readings gives our committee measurable proof of savings."
+      },
+      {
+        "word": "follow through",
+        "ipa": "/ˈfɒl.əʊ θruː/",
+        "urdu": "منصوبے کو مکمل کرنا",
+        "ex": "Volunteer prefects will follow through on every recycling check until the end of term."
       }
     ],
     "requiresCheckpoint": false,
@@ -19437,7 +20102,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "This would reduce water waste and lower our utility bills."
           ],
           "speakPrompt": "Your classmate proposes installing water-saving signs. Paraphrase their idea, suggest adding tap aerators, and ask how to fund the project.",
-          "speakStarter": "\"So you suggest we put up signs — could we also install tap aerators? How will we fund them?\"",
+          "speakStarter": "\"At our campus, we currently face ______. I would like to propose a feasible solution: we could ______, which would save ______ and benefit every student.\"",
           "speakingFrame": [
             "1. Acknowledge & paraphrase: \"So you suggest ______ —\"",
             "2. Add your solution: \"could we also ______?\"",
@@ -19446,63 +20111,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses a polite modal to suggest a solution?",
+              "prompt": "1. Could our eco-club ______ a practical water-saving solution to the administration this week?",
               "opts": [
-                "We could install aerators to save water.",
-                "We must install aerators now.",
-                "We should installing aerators."
+                "suggesting",
+                "suggest us",
+                "suggest"
               ],
-              "ans": "We could install aerators to save water.",
-              "category": "structure",
-              "explanation": "\"Could\" followed by the base verb expresses a polite suggestion."
+              "ans": "suggest",
+              "category": "error_spot",
+              "explanation": "Use \"suggest [something] to [someone]\", never \"suggest [person] [something]\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence that correctly links problem and benefit with \"which would\".",
+              "prompt": "2. To prevent daily water waste near the Multan courtyard, we ______ to repair five leaking taps.",
               "opts": [
-                "Our taps leak, which would fix the problem.",
-                "Our taps leak, which would save water.",
-                "Our taps leak, which would be fixed."
+                "need",
+                "must have",
+                "needing"
               ],
-              "ans": "Our taps leak, which would save water.",
-              "category": "connector",
-              "explanation": "\"Which would\" introduces the result clause; the verb must match the benefit."
+              "ans": "need",
+              "category": "structure",
+              "explanation": "Use \"need to\" or \"must\" cleanly — never double up \"must have to\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the correct past-simple form for the verb in this context: \"Yesterday the team ______ a proposal for water saving.\"",
+              "prompt": "3. Installing inexpensive tap aerators offers a truly ______ solution for dry summer terms.",
               "opts": [
-                "presenting",
-                "present",
-                "presented"
+                "noisy",
+                "sustainable",
+                "careless"
               ],
-              "ans": "presented",
-              "category": "tense",
-              "explanation": "Past simple \"presented\" matches the completed action yesterday."
+              "ans": "sustainable",
+              "category": "collocation",
+              "explanation": "\"Sustainable solution\" is the exact academic and civic collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common phrasing slip \"Please suggest me a solution\"?",
+              "prompt": "4. Aerators cost very little; ______, they cut daytime water use by nearly thirty percent.",
               "opts": [
-                "Please suggest a solution to me.",
-                "Please suggest solution me.",
-                "Please suggest me a solution."
+                "because of",
+                "unless",
+                "moreover"
               ],
-              "ans": "Please suggest a solution to me.",
-              "category": "error_spot",
-              "explanation": "Use \"suggest a solution to me\"; the indirect object follows \"to\"."
+              "ans": "moreover",
+              "category": "connector",
+              "explanation": "\"Moreover\" adds a compelling measurable benefit to your affordability point."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly replaces the slip \"We must have to fix the taps\"?",
+              "prompt": "5. Which spoken opening introduces a campus water-conservation proposal most constructively?",
               "opts": [
-                "We must have to fix the taps.",
-                "We need to fix the taps.",
-                "We must fix the taps to."
+                "Thank you for meeting with us — we would like to put forward a sustainable proposal to reduce courtyard water waste.",
+                "The school taps are terrible and somebody has to fix them today.",
+                "Nobody ever listens to our eco-club anyway."
               ],
-              "ans": "We need to fix the taps.",
-              "category": "error_spot",
-              "explanation": "\"Need to\" or \"should\" expresses necessity without redundant \"must have to\"."
+              "ans": "Thank you for meeting with us — we would like to put forward a sustainable proposal to reduce courtyard water waste.",
+              "category": "register",
+              "explanation": "Leading with appreciation and \"put forward a sustainable proposal\" signals mature civic leadership."
             }
           ],
           "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving solution for the school, including the problem, your suggestion, and the expected benefit.",
@@ -19520,7 +20185,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "State the problem with a specific fact (e.g., water loss amount).",
             "Include at least one Unit 5 vocabulary word (sustainable, conservation, proposal) and use a polite modal (could, should, would).",
             "End with a clear benefit and a courteous closing."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u4",
+            "prompt": "Bridge from Unit 11: recall how heritage conservation teams protect historic monuments before proposing a practical water-conservation plan for your school campus.",
+            "answerHint": "Try \"Just as conservation teams preserve historic courtyards carefully, our student council could install low-cost tap aerators to save campus water.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "suggest a solution to me",
+              "linkingGuide": "suh-JEST uh suh-LOO-shun tuh mee",
+              "ipa": "/səˈdʒest ə səˈluː.ʃən tə miː/",
+              "tip": "Put the thing right after \"suggest\" (\"suggest a solution to me\") — never \"suggest me a solution\"."
+            },
+            {
+              "phrase": "we need to fix",
+              "linkingGuide": "wee NEED tuh FIKS",
+              "ipa": "/wiː niːd tə fɪks/",
+              "tip": "Use crisp \"need to fix\" (never double modal \"must have to fix\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a Multan school courtyard planning meeting when refining a proposal sentence:",
+            "phrases": [
+              "Sorry — could you suggest a practical solution to us, rather than \"suggest us a solution\"?",
+              "Let me phrase that cleanly: we need to fix the leaking taps, not \"must have to fix\".",
+              "To highlight the measurable benefit, installing aerators could cut campus water waste by thirty percent."
+            ],
+            "urduTip": "\"suggest\" کے بعد پہلے تجویز کا ذکر کریں (\"suggest a solution to me\") اور دوہرے الفاظ \"must have to\" سے بچیں۔"
+          }
         }
       },
       {
@@ -19631,22 +20324,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "proposal",
-              "stressGuide": "pro-PO-sal",
-              "ipa": "/prəˈpəʊ.zəl/",
-              "tip": "Stress the second syllable PO."
-            },
-            {
               "word": "sincerely",
-              "stressGuide": "sin-CERE-ly",
+              "stressGuide": "sin-SEER-lee",
               "ipa": "/sɪnˈsɪə.li/",
-              "tip": "Strong stress on CERE, keep the ending light."
+              "tip": "Lift the middle syllable \"SEER\" smoothly when reading formal email closings aloud."
             },
             {
-              "word": "conservation",
-              "stressGuide": "con-ser-VA-tion",
-              "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
-              "tip": "Emphasise the VA syllable."
+              "word": "concise",
+              "stressGuide": "kun-SYCE",
+              "ipa": "/kənˈsaɪs/",
+              "tip": "Stress \"SYCE\" with a crisp final \"/s/\" — modern formal emails stay concise and courteous."
+            },
+            {
+              "word": "request",
+              "stressGuide": "rih-KWEST",
+              "ipa": "/rɪˈkwest/",
+              "tip": "Stress the second syllable \"KWEST\" clearly without dropping the final \"/st/\" cluster."
             }
           ],
           "shadowLines": [
@@ -19654,7 +20347,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Thank you for considering my proposal and I look forward to your feedback."
           ],
           "speakPrompt": "Imagine you need to email the principal about a water-saving idea. Practice delivering the key parts of the email aloud.",
-          "speakStarter": "\"Subject: Water-Saving Initiative – …\" then \"I am writing to propose …\"",
+          "speakStarter": "\"Dear Principal, I am writing to propose ______. Implementing this feasible measure would ______. Thank you for considering our proposal; I look forward to ______.\"",
           "speakingFrame": [
             "1. State the subject line clearly.",
             "2. Open with \"I am writing to propose\" and describe the idea and benefit.",
@@ -19663,63 +20356,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the correct opening sentence for a formal email:",
+              "prompt": "1. Dear Principal, I am ______ to propose placing clearly labelled recycling bins beside the Karachi IT lab.",
               "opts": [
-                "I write propose installing solar panels.",
-                "I am writing propose installing solar panels.",
-                "I am writing to propose installing solar panels."
+                "begging to state",
+                "writing",
+                "telling"
               ],
-              "ans": "I am writing to propose installing solar panels.",
-              "category": "structure",
-              "explanation": "Use \"I am writing to propose\" for a proper formal opening."
+              "ans": "writing",
+              "category": "register",
+              "explanation": "\"I am writing to propose...\" is the clear modern standard for formal emails."
             },
             {
               "id": "q2",
-              "prompt": "2. Which verb correctly completes the sentence? \"The new lights ___ electricity usage by 20 %.\"",
+              "prompt": "2. Which closing sentence sounds courteous and modern instead of outdated \"Kindly do the needful\"?",
               "opts": [
-                "reduce",
-                "reduces",
-                "reduced"
+                "Kindly do the needful urgently today.",
+                "Do what is required as fast as possible.",
+                "Thank you for considering our proposal; we would appreciate your guidance."
               ],
-              "ans": "reduce",
-              "category": "tense",
-              "explanation": "Use the base form after \"will\"; \"will reduce\" is correct."
+              "ans": "Thank you for considering our proposal; we would appreciate your guidance.",
+              "category": "error_spot",
+              "explanation": "Modern formal writing avoids archaic \"do the needful\" and states a clear polite request."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the most polite way to ask for a response:",
+              "prompt": "3. Writing a ______ subject line helps busy school leaders understand your email immediately.",
               "opts": [
-                "Please reply soon.",
-                "Reply now.",
-                "Could you please let me know your decision?"
+                "concise",
+                "messy",
+                "endless"
               ],
-              "ans": "Could you please let me know your decision?",
-              "category": "connector",
-              "explanation": "The modal \"Could you please\" adds politeness."
+              "ans": "concise",
+              "category": "collocation",
+              "explanation": "\"Concise subject line\" is an essential formal email writing collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the outdated phrase \"Kindly do the needful\"?",
+              "prompt": "4. Turning off idle monitors reduces heat in the lab; ______, it lowers monthly electricity bills.",
               "opts": [
-                "Kindly do the needful regarding my request.",
-                "Thank you for considering my proposal.",
-                "Please do the needful now."
+                "unless",
+                "furthermore",
+                "although"
               ],
-              "ans": "Thank you for considering my proposal.",
-              "category": "error_spot",
-              "explanation": "Replace \"Kindly do the needful\" with a courteous thank-you."
+              "ans": "furthermore",
+              "category": "connector",
+              "explanation": "\"Furthermore\" stacks a second concrete benefit smoothly inside a formal paragraph."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly replaces \"I beg to state that I want bins\"?",
+              "prompt": "5. Last Monday our class representative ______ a concise energy-saving email to the Vice Principal.",
               "opts": [
-                "I beg to state that I want bins in the hallway.",
-                "I am writing to propose placing recycling bins in the hallway.",
-                "I want bins in the hallway, please."
+                "sending",
+                "send",
+                "sent"
               ],
-              "ans": "I am writing to propose placing recycling bins in the hallway.",
-              "category": "error_spot",
-              "explanation": "Use a direct, polite opening instead of the overly formal phrase."
+              "ans": "sent",
+              "category": "tense",
+              "explanation": "\"Last Monday\" calls for simple past tense \"sent\"."
             }
           ],
           "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving or energy-saving solution for the school.",
@@ -19737,7 +20430,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include a clear subject line summarizing the request.",
             "Use the opening phrase \"I am writing to propose\" and mention a specific benefit.",
             "Close with \"Thank you for considering…\" and a proper sign-off (Sincerely, your name)."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "I am writing to propose",
+              "linkingGuide": "ym RY-ting tuh pruh-POHZ",
+              "ipa": "/aɪ æm ˈraɪ.tɪŋ tə prəˈpəʊz/",
+              "tip": "Replace outdated \"I beg to state\" with clean, modern \"I am writing to propose\"."
+            },
+            {
+              "phrase": "thank you for considering",
+              "linkingGuide": "THANK yoo fer kun-SID-er-ing",
+              "ipa": "/θæŋk juː fə kənˈsɪd.ər.ɪŋ/",
+              "tip": "Replace \"Kindly do the needful\" with warm, specific \"Thank you for considering our proposal\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When reading a draft formal email aloud in the Karachi IT lab and modernizing outdated phrases:",
+            "phrases": [
+              "Let me replace \"I beg to state\" with clear modern English: \"I am writing to propose...\"",
+              "Instead of \"Kindly do the needful\", let me close with \"Thank you for considering our proposal.\"",
+              "Let me also tighten my subject line so the principal sees the exact topic in five seconds."
+            ],
+            "urduTip": "پرانے اور غیر قدرتی جملوں (\"I beg to state\", \"do the needful\") کے بجائے جدید شائستہ انگریزی استعمال کریں۔"
+          }
         }
       },
       {
@@ -19848,22 +20564,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "sustainable",
-              "stressGuide": "sus-TAIN-a-ble",
-              "ipa": "/səˈsteɪ.nə.bəl/",
-              "tip": "Stress the second syllable TAIN; keep the final \"ble\" light."
-            },
-            {
               "word": "committee",
-              "stressGuide": "com-MIT-tee",
+              "stressGuide": "kuh-MIT-ee",
               "ipa": "/kəˈmɪt.i/",
-              "tip": "Strong stress on MIT, the ending \"tee\" is short."
+              "tip": "Hit the middle syllable \"MIT\" crisply when speaking on behalf of a student group."
             },
             {
-              "word": "proposal",
-              "stressGuide": "pro-PO-sal",
-              "ipa": "/prəˈpəʊ.zəl/",
-              "tip": "Emphasize the middle syllable PO; keep the final \"sal\" soft."
+              "word": "budget",
+              "stressGuide": "BUJ-it",
+              "ipa": "/ˈbʌdʒ.ɪt/",
+              "tip": "Stress \"BUJ\" clearly when answering cost questions calmly."
+            },
+            {
+              "word": "shade",
+              "stressGuide": "SHAYD",
+              "ipa": "/ʃeɪd/",
+              "tip": "Hold the clear long \"AY\" vowel and finish with a soft voiced \"/d/\"."
             }
           ],
           "shadowLines": [
@@ -19871,7 +20587,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "We propose a paper-recycling program that could reduce waste by thirty percent each term."
           ],
           "speakPrompt": "Present your 2-minute proposal for a shade-tree or paper-recycling plan to the vice-principal, then answer a budget or timeline question.",
-          "speakStarter": "\"Good morning, Sir. I would like to suggest ___ because ___, and I estimate the cost at ___. May I answer any questions?\"",
+          "speakStarter": "\"Thank you for meeting our eco-committee. Since our campus has ______, we would like to put forward a sustainable plan to ______ so students can cope with ______.\"",
           "speakingFrame": [
             "1. Open with the problem: \"Our school has a water shortage during the summer.\"",
             "2. Present the solution and benefit: \"I would like to suggest planting shade-trees, which will reduce heat and conserve water.\"",
@@ -19880,68 +20596,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the most polite way to ask about the budget limit:",
+              "prompt": "1. Planting native neem trees helps students ______ with high May temperatures in the courtyard.",
               "opts": [
-                "Could you tell me the budget limit, please?",
-                "Give me the budget now.",
-                "What is the budget?"
+                "cope",
+                "cope up",
+                "coping up"
               ],
-              "ans": "Could you tell me the budget limit, please?",
-              "category": "structure",
-              "explanation": "Using \"Could you\" with \"please\" asks politely and maintains a respectful tone."
+              "ans": "cope",
+              "category": "error_spot",
+              "explanation": "Always say \"cope with\" — never \"cope up with\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Which verb correctly completes the sentence about the timeline?",
+              "prompt": "2. Right now our Islamabad campus ______ a mild shortage of shaded seating near the science block.",
               "opts": [
-                "began",
-                "begin",
-                "begins"
+                "is having",
+                "has",
+                "having"
               ],
-              "ans": "begin",
+              "ans": "has",
               "category": "tense",
-              "explanation": "The sentence refers to a future plan after the monsoon, so the base form \"begin\" follows \"could\"."
+              "explanation": "Stative possession/condition uses simple present \"has\" (not continuous \"is having\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the best connector to link the problem and solution:",
+              "prompt": "3. Starting with five donated saplings keeps our first pilot comfortably within a modest ______.",
               "opts": [
-                "Because",
-                "So that",
-                "Therefore"
+                "headline",
+                "rumour",
+                "budget"
               ],
-              "ans": "Therefore",
-              "category": "connector",
-              "explanation": "\"Therefore\" shows a logical result, linking the problem to the proposed solution."
+              "ans": "budget",
+              "category": "collocation",
+              "explanation": "\"Modest budget\" is the natural formal planning collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common state-verb slip?",
+              "prompt": "4. Volunteer prefects will handle weekly watering; ______, no extra custodial hours are needed.",
               "opts": [
-                "We are having a water shortage during exams.",
-                "We have a water shortage during exams.",
-                "We are having water shortage during exams."
+                "consequently",
+                "unless",
+                "although"
               ],
-              "ans": "We have a water shortage during exams.",
-              "category": "error_spot",
-              "explanation": "Use \"have\" for a lasting condition; \"are having\" sounds like a temporary event."
+              "ans": "consequently",
+              "category": "connector",
+              "explanation": "\"Consequently\" clearly shows the practical cost-saving outcome of volunteer ownership."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly uses the verb \"cope\"?",
+              "prompt": "5. Which response addresses a Vice Principal’s budget concern with the calmest formal register?",
               "opts": [
-                "We need to cope up with the summer heat.",
-                "We need to coping with the summer heat.",
-                "We need to cope with the summer heat."
+                "Why do you always say no about money?",
+                "Thank you for raising the budget concern — we could pilot five donated saplings first and track water use before expanding.",
+                "Just buy twenty trees anyway because students want shade."
               ],
-              "ans": "We need to cope with the summer heat.",
-              "category": "error_spot",
-              "explanation": "\"Cope\" already includes the meaning of managing; do not add \"up\" or change the form."
+              "ans": "Thank you for raising the budget concern — we could pilot five donated saplings first and track water use before expanding.",
+              "category": "register",
+              "explanation": "Validating leadership’s budget responsibility and offering a small pilot shows polished diplomatic skill."
             }
           ],
           "writingPrompt": "Write a formal email of 80–120 words to the principal proposing either a shade-tree planting or a paper-recycling program, including the problem, solution, cost estimate, and a polite request for approval.",
           "writingPlaceholder": "Subject: Proposal for ___\nDear Principal,\nI am writing to propose ___ because ___. The estimated cost is ___. Could you please consider approving this plan?\nThank you,\n[Your Name]",
-          "writingSample": "Subject: Proposal for Shade-Tree Planting\nDear Principal,\nI am writing to propose planting shade-trees along the school courtyard to reduce heat and conserve water during the summer. The estimated cost is three thousand rupees, and we could start in early October after the monsoon. May I kindly request your approval and any guidance on the budget? Thank you for considering this sustainable initiative.\nSincerely,\nFatima Khan",
+          "writingSample": "During our Islamabad eco-committee pitch to the Vice Principal, we presented a sustainable proposal to help our courtyard cope with intense summer heat while conserving water. First, planting ten hardy neem saplings along the western walkway provides natural shade and cools nearby classrooms within two years. Second, placing colour-coded recycling bins beside every corridor lets students separate clean paper easily. Because our modest budget starts with donated saplings and volunteer watering rosters, the administration can approve a practical pilot immediately without straining school funds.",
           "rubricKeywords": [
             "sustainable",
             "conserve",
@@ -19954,7 +20670,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "State the problem and its impact on students clearly.",
             "Include the proposed solution, cost estimate, and a polite request for approval.",
             "Use at least two Unit-5 vocabulary words (sustainable, conservation, proposal) correctly."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "cope with the summer heat",
+              "linkingGuide": "KOHP with thuh SUM-er HEET",
+              "ipa": "/kəʊp wɪð ðə ˈsʌm.ər hiːt/",
+              "tip": "Link \"cope with\" directly — never insert \"up\" (\"cope up with\")."
+            },
+            {
+              "phrase": "we have a water shortage",
+              "linkingGuide": "wee hav uh WAW-ter SHOR-tij",
+              "ipa": "/wiː hæv ə ˈwɔː.tər ˈʃɔː.tɪdʒ/",
+              "tip": "Use crisp simple present \"we have\" (not \"we are having\") when stating a campus condition."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During an admin-office pitch when answering a budget question or correcting \"cope up with\":",
+            "phrases": [
+              "Sorry — planting neem trees helps our courtyard cope with summer heat, without \"up\".",
+              "That is a fair budget question — we can start with five saplings this month to keep costs modest.",
+              "To clarify, our student committee has already enlisted parent volunteers to handle weekly watering."
+            ],
+            "urduTip": "بجٹ کے سوال پر اعتماد سے کہیں: \"That is a fair budget question — we can start with five saplings this month...\""
+          }
         }
       },
       {
@@ -20065,22 +20804,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "conservation",
-              "stressGuide": "con-ser-VA-tion",
-              "ipa": "/ˌkɒn.sɜːˈveɪ.ʃən/",
-              "tip": "Stress the third syllable VA."
-            },
-            {
               "word": "harvesting",
-              "stressGuide": "HAR-vest-ing",
-              "ipa": "/ˈhɑːr.vɪs.tɪŋ/",
-              "tip": "Strong stress on the first syllable HAR."
+              "stressGuide": "HAR-vis-ting",
+              "ipa": "/ˈhɑː.vɪs.tɪŋ/",
+              "tip": "Hit the opening \"HAR\" crisply when explaining rooftop rainwater collection."
             },
             {
-              "word": "sustainable",
-              "stressGuide": "sus-TAIN-a-ble",
-              "ipa": "/səˈsteɪ.nə.bəl/",
-              "tip": "Emphasize the second syllable TAIN."
+              "word": "equipment",
+              "stressGuide": "ih-KWIP-munt",
+              "ipa": "/ɪˈkwɪp.mənt/",
+              "tip": "Stress \"KWIP\" clearly and keep uncountable \"equipment\" singular (never \"equipments\")."
+            },
+            {
+              "word": "implement",
+              "stressGuide": "IM-plih-ment",
+              "ipa": "/ˈɪm.plɪ.ment/",
+              "tip": "Stress the opening \"IM\" cleanly when turning ideas into real action plans."
             }
           ],
           "shadowLines": [
@@ -20088,7 +20827,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Installing rain-water harvesting tanks could provide about a third of our daily water needs."
           ],
           "speakPrompt": "Summarize the key findings of the solar-fan and rain-water harvesting report in a 2-minute brief for your classmates.",
-          "speakStarter": "\"The report shows that ___, and by ___ we can ___.\"",
+          "speakStarter": "\"Good news for our school: the Lahore report shows that simple solar equipment and rainwater harvesting can ______. To implement this sustainably, our committee proposes ______.\"",
           "speakingFrame": [
             "1. State the problem: \"Our school loses ___ water each month.\"",
             "2. Present the solution and benefit: \"Installing ___ will ___ and ___.\"",
@@ -20097,63 +20836,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses the uncountable noun for the equipment?",
+              "prompt": "1. Installing new solar ______ on the Lahore science wing keeps fans running during afternoon outages.",
               "opts": [
-                "The school will buy new solar equipmentses.",
-                "The school will buy new solar equipments.",
-                "The school will buy new solar equipment."
+                "equipments",
+                "an equipment",
+                "equipment"
               ],
-              "ans": "The school will buy new solar equipment.",
+              "ans": "equipment",
               "category": "error_spot",
-              "explanation": "\"Equipment\" is uncountable, so it stays singular without an \"s\"."
+              "explanation": "\"Equipment\" is uncountable in English — never add \"-s\" or \"an\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the polite request to schedule a meeting with the principal:",
+              "prompt": "2. The district conservation summary brings ______ news for schools testing rooftop rainwater tanks.",
               "opts": [
-                "Meet the principal now.",
-                "Could we schedule a meeting with the principal next week?",
-                "Can we meet the principal tomorrow?"
+                "good",
+                "a good",
+                "many good"
               ],
-              "ans": "Could we schedule a meeting with the principal next week?",
+              "ans": "good",
               "category": "structure",
-              "explanation": "Using \"Could we schedule...\" is a courteous way to ask for a future meeting."
+              "explanation": "\"News\" is uncountable and takes no \"a\" (\"good news\" or \"a piece of good news\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector best links a problem to its solution?",
+              "prompt": "3. Rooftop rainwater ______ collects monsoon runoff safely to irrigate campus flowerbeds.",
               "opts": [
-                "Therefore",
-                "However",
-                "But"
+                "shouting",
+                "harvesting",
+                "forgetting"
               ],
-              "ans": "Therefore",
-              "category": "connector",
-              "explanation": "\"Therefore\" shows cause-effect, linking the problem to the proposed solution."
+              "ans": "harvesting",
+              "category": "collocation",
+              "explanation": "\"Rainwater harvesting\" is the standard environmental engineering term."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the article error with \"good news\"?",
+              "prompt": "4. Our student team plans to ______ the two-week energy audit right after Monday assembly.",
               "opts": [
-                "We have good news for our school.",
-                "We have a good news for our school.",
-                "We have good news about our school."
+                "implemented",
+                "implements",
+                "implement"
               ],
-              "ans": "We have good news for our school.",
-              "category": "error_spot",
-              "explanation": "\"News\" is uncountable, so the article \"a\" must be omitted."
+              "ans": "implement",
+              "category": "tense",
+              "explanation": "Follow \"plans to\" with base verb \"implement\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly expresses the benefit of rain-water harvesting?",
+              "prompt": "5. Rooftop tanks lower tap-water usage; ______, solar fans cut daytime generator fuel consumption.",
               "opts": [
-                "It will provide good news to our school.",
-                "It will provide a good news for our school.",
-                "It will provide good news for our school."
+                "in addition",
+                "unless",
+                "although"
               ],
-              "ans": "It will provide good news for our school.",
-              "category": "error_spot",
-              "explanation": "Use \"for\" to indicate the benefit to the school; avoid the unnecessary article."
+              "ans": "in addition",
+              "category": "connector",
+              "explanation": "\"In addition\" pairs two parallel sustainability benefits smoothly."
             }
           ],
           "writingPrompt": "Write a formal email (80–120 words) to your principal proposing the installation of a solar-powered fan and rain-water harvesting system, mentioning the problem, solution, benefits, and a request for a meeting.",
@@ -20171,17 +20910,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include a clear subject line and greeting.",
             "State the problem, solution and specific benefit using at least two Unit 5 vocabulary words.",
             "End with a polite request for a meeting and a proper closing."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "new solar equipment",
+              "linkingGuide": "NYOO SOH-ler ih-KWIP-munt",
+              "ipa": "/njuː ˈsəʊ.lər ɪˈkwɪp.mənt/",
+              "tip": "Keep \"equipment\" uncountable without \"-s\" — say \"pieces of equipment\" if counting items."
+            },
+            {
+              "phrase": "good news for our school",
+              "linkingGuide": "GUD NYOOZ fer our SKOOL",
+              "ipa": "/ɡʊd njuːz fər ˈaʊ.ər skuːl/",
+              "tip": "Keep uncountable \"news\" without \"a\" (\"good news\", never \"a good news\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When summarizing a community conservation report aloud and fixing uncountable-noun slips:",
+            "phrases": [
+              "Sorry — the report brings good news for our school, without \"a\" before uncountable \"news\".",
+              "Let me fix that plural: new solar equipment (never \"equipments\") fits smoothly onto our roof.",
+              "To sum up the action plan, rainwater harvesting and solar fans cut both water and power waste."
+            ],
+            "urduTip": "\"equipment\" اور \"news\" غیر قابلِ شمار اسماء ہیں، اس لیے \"equipments\" یا \"a good news\" نہ کہیں۔"
+          }
         }
       },
       {
         "id": "u5-l5",
         "unitId": "u5",
         "orderIndex": 5,
-        "title": "Unit 5 Speaking & Formal Proposal Checkpoint",
+        "title": "Diplomatic Register: Turning Campus Complaints Into Formal Proposals",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Transform frustrated campus complaints (\"Nobody cares about the broken coolers!\") into constructive, formal proposals using diplomatic modal softening (\"We would like to put forward...\", \"feasible maintenance schedule\").",
+          "whyMatters": "Complaints vent anger without changing anything; courteous, solution-first proposals earn respect from principals, facilities teams, and community councils.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ عام شکایات کو شائستہ اور تعمیری زبان میں قابلِ عمل باضابطہ تجاویز (formal proposals) میں کیسے تبدیل کیا جائے۔",
+          "scenario": {
+            "setting": "Student Council & Facilities Desk — Karachi",
+            "role": "Student Council Secretary drafting a courteous formal request to establish a monthly maintenance log for campus water coolers and corridor fans",
+            "goal": "Replace blunt complaints with diplomatic proposals using \"feasible\", \"maintenance\", \"put forward\", and \"proposal\" cleanly."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the accusatory complaint and redundant sign-off (\"revert back urgently\"), then reveal the diplomatic formal register:",
+            "slipSentence": "Nobody cares about our broken water coolers — please revert back urgently and fix them!",
+            "correctedSentence": "We would like to put forward a feasible monthly maintenance checklist for the campus water coolers, and we would appreciate your guidance at your convenience.",
+            "why": "Replace blame (\"Nobody cares\") with a constructive proposal (\"put forward a feasible maintenance checklist\") and replace \"revert back urgently\" with courteous \"appreciate your guidance at your convenience\"."
+          },
+          "conceptTitle": "Solution-First Framing & Modal Softening",
+          "conceptLead": "Shift from emotional blame to shared goals: state the observation neutrally, put forward a feasible maintenance step, and soften requests with \"would like to\" and \"could we consider\".",
+          "urduConcept": "الزام تراشی کے بجائے مسئلے کا غیر جانبدار مشاہدہ اور قابلِ عمل مرمت کا منصوبہ \"We would like to put forward...\" کے ساتھ پیش کریں۔",
+          "keyRules": [
+            {
+              "title": "State Facts Neutrally Before Pitching a Solution",
+              "rule": "Replace \"Nobody cares about broken coolers\" with calm facts: \"Two ground-floor coolers currently need filter maintenance.\"",
+              "example": "Two corridor coolers currently need filter maintenance before peak summer temperatures arrive."
+            },
+            {
+              "title": "Use \"Put Forward a Feasible Proposal\"",
+              "rule": "Present student suggestions constructively using \"put forward\" + concrete benefit.",
+              "example": "Our council would like to put forward a feasible monthly maintenance log checked by prefects."
+            },
+            {
+              "title": "Close Politely — Never Demand \"Revert Back Urgently\"",
+              "rule": "Use respectful closings like \"We would appreciate your guidance at your convenience\" or \"We look forward to hearing your feedback.\"",
+              "example": "Thank you for supporting student wellbeing; we would appreciate your guidance at your convenience."
+            }
+          ],
+          "badExample": "\"Nobody cares about the broken coolers in block B! Revert back urgently or students will complain.\"",
+          "goodExample": "\"Two coolers in Block B currently require filter maintenance; therefore, our council would like to put forward a feasible monthly inspection checklist, and we would appreciate your guidance at your convenience.\"",
+          "examples": [
+            {
+              "sentence": "We would like to put forward a feasible maintenance schedule for all campus drinking coolers.",
+              "tip": "Solution-first phrasing sounds cooperative and mature."
+            },
+            {
+              "sentence": "Monthly filter maintenance prevents costly breakdowns while keeping drinking water fresh for every student.",
+              "tip": "Show how your idea helps the school save money too."
+            },
+            {
+              "sentence": "Thank you for reviewing our brief proposal; we would appreciate your response at your convenience.",
+              "tip": "Polite timing respects busy school administrators."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Nobody cares about broken coolers",
+              "naturalEnglish": "We would like to put forward a feasible maintenance schedule for the coolers",
+              "urduHint": "سخت شکایت کے بجائے مسئلے کا حل اور دیکھ بھال کا منصوبہ شائستہ انداز میں پیش کریں۔",
+              "explanation": "Blame triggers defensiveness; stating a feasible solution invites swift approval."
+            },
+            {
+              "commonSlip": "Please revert back urgently",
+              "naturalEnglish": "We would appreciate your guidance at your convenience",
+              "urduHint": "\"revert back\" غلط اور غیر شائستہ تاثر دیتا ہے؛ \"appreciate your guidance\" استعمال کریں۔",
+              "explanation": "Avoid redundant \"revert back\" and demanding \"urgently\" when writing to teachers or leaders."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Zoya",
+              "line": "Look at this draft note to the Karachi facilities office — it says \"Nobody cares about the warm water coolers.\" That sounds way too blunt!",
+              "highlight": "sounds way too blunt",
+              "urduGloss": "کراچی کے فیسلٹیز آفس کے لیے یہ مسودہ دیکھو — اس میں لکھا ہے \"کوئی گرم کولروں کی پرواہ نہیں کرتا۔\" یہ بہت سخت لگتا ہے!"
+            },
+            {
+              "speaker": "Adnan",
+              "line": "Good catch. Instead of blaming staff, let us describe the issue neutrally and put forward a feasible maintenance proposal.",
+              "highlight": "put forward a feasible maintenance proposal",
+              "urduGloss": "اچھی نشاندہی ہے۔ عملے پر الزام لگانے کے بجائے آؤ مسئلہ غیر جانبداری سے بیان کریں اور دیکھ بھال کی ایک قابلِ عمل تجویز پیش کریں۔"
+            },
+            {
+              "speaker": "Zoya",
+              "line": "How about opening with: \"Two ground-floor coolers currently require filter maintenance before hot May afternoons begin\"?",
+              "highlight": "require filter maintenance",
+              "urduGloss": "اگر ہم یوں آغاز کریں: \"مئی کی گرمی شروع ہونے سے پہلے گراؤنڈ فلور کے دو کولروں کے فلٹر کی مرمت درکار ہے\"؟"
+            },
+            {
+              "speaker": "Adnan",
+              "line": "Much better! Then we can add that student prefects will log weekly temperature checks so repairs stay affordable and organized.",
+              "highlight": "log weekly temperature checks",
+              "urduGloss": "بہت بہتر! پھر ہم شامل کر سکتے ہیں کہ طلبہ پریفیکٹس ہفتہ وار چیک ریکارڈ کریں گے تاکہ مرمت سستی اور منظم رہے۔"
+            },
+            {
+              "speaker": "Zoya",
+              "line": "And for the sign-off, let us delete \"revert back urgently\" and close with \"We would appreciate your guidance at your convenience.\"",
+              "highlight": "appreciate your guidance at your convenience",
+              "urduGloss": "اور اختتام پر \"revert back urgently\" ہٹا کر شائستگی سے لکھتے ہیں \"ہم آپ کی سہولت کے مطابق آپ کی رہنمائی کے شکر گزار ہوں گے۔\""
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "feasible",
+              "stressGuide": "FEE-zuh-bul",
+              "ipa": "/ˈfiː.zə.bəl/",
+              "tip": "Hold the clear \"FEE\" vowel when emphasizing a realistic campus solution."
+            },
+            {
+              "word": "maintenance",
+              "stressGuide": "MAYN-tuh-nuns",
+              "ipa": "/ˈmeɪn.tən.əns/",
+              "tip": "Stress \"MAYN\" firmly and keep the last two syllables quick (\"-tuh-nuns\", not \"main-TAIN-ance\")."
+            },
+            {
+              "word": "courteous",
+              "stressGuide": "KUR-tee-us",
+              "ipa": "/ˈkɜː.ti.əs/",
+              "tip": "Hit \"KUR\" warmly to reinforce respectful diplomatic register."
+            }
+          ],
+          "shadowLines": [
+            "We would like to put forward a feasible monthly maintenance checklist for our campus coolers.",
+            "Thank you for reviewing our courteous proposal; we would appreciate your guidance at your convenience."
+          ],
+          "speakPrompt": "Speak for 60 seconds presenting a diplomatic proposal to your Karachi school facilities coordinator about two warm drinking coolers. State the observation neutrally, put forward a feasible maintenance checklist with student support, and close courteously.",
+          "speakStarter": "\"Thank you for your time today. Two coolers near ______ currently require filter maintenance. Our student council would like to put forward a feasible proposal: ______. We would appreciate ______ at your convenience.\"",
+          "speakingFrame": [
+            "State the campus observation calmly without blame.",
+            "Put forward a feasible maintenance schedule with student volunteer help.",
+            "Close courteously (\"Thank you for considering...\", \"at your convenience\")."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Our student council would like to ______ forward a feasible maintenance plan for campus water coolers.",
+              "opts": [
+                "say",
+                "put",
+                "do"
+              ],
+              "ans": "put",
+              "category": "collocation",
+              "explanation": "\"Put forward a proposal/plan\" is the standard formal verb phrase."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Regular monthly filter ______ prevents costly breakdowns during hot Karachi afternoons.",
+              "opts": [
+                "maintaining",
+                "maintenances",
+                "maintenance"
+              ],
+              "ans": "maintenance",
+              "category": "structure",
+              "explanation": "Uncountable noun \"maintenance\" fits cleanly after the adjective \"monthly filter\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which email closing sounds truly courteous when writing to a school coordinator?",
+              "opts": [
+                "Thank you for considering our proposal; we would appreciate your guidance at your convenience.",
+                "Kindly revert back urgently by tonight.",
+                "Fix the coolers fast because nobody is listening."
+              ],
+              "ans": "Thank you for considering our proposal; we would appreciate your guidance at your convenience.",
+              "category": "register",
+              "explanation": "Courteous formal closings express gratitude and avoid demanding \"urgently\" or \"revert back\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Two drinking coolers need clean filters; ______, student prefects volunteered to track weekly checks.",
+              "opts": [
+                "unless",
+                "to help",
+                "although"
+              ],
+              "ans": "to help",
+              "category": "connector",
+              "explanation": "\"To help\" transitions cleanly from neutral problem statement to cooperative student action."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Please avoid writing \"revert ______\" in formal school emails — use \"reply\" or \"respond\" instead.",
+              "opts": [
+                "over",
+                "forward",
+                "back"
+              ],
+              "ans": "back",
+              "category": "error_spot",
+              "explanation": "\"Revert back\" is redundant and unnatural in standard international formal correspondence."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word diplomatic formal email to your school facilities coordinator proposing a feasible monthly maintenance log for water coolers without sounding accusatory.",
+          "writingPlaceholder": "Example: Subject: Feasible Monthly Maintenance Log for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Karachi Student Council...",
+          "writingSample": "Subject: Feasible Monthly Maintenance Proposal for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Karachi Student Council to put forward a feasible maintenance proposal before summer temperatures peak. Currently, two ground-floor drinking coolers require routine filter maintenance to keep water cool between classes. To support your staff, student prefects would be glad to log weekly flow and temperature checks on a simple clipboard checklist. Regular inspections prevent expensive breakdowns and keep every learner hydrated. Thank you for considering our proposal; we would appreciate your guidance at your convenience. Sincerely, Zoya Ahmed.",
+          "rubricKeywords": [
+            "feasible",
+            "maintenance",
+            "proposal",
+            "put",
+            "sincerely",
+            "guidance"
+          ],
+          "writingChecklist": [
+            "Describe the campus issue neutrally without accusing staff.",
+            "Put forward a feasible maintenance step backed by student support.",
+            "Close courteously without \"revert back\" or \"do the needful\"."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "put forward a proposal",
+              "linkingGuide": "PUT FOR-wud uh pruh-POH-zul",
+              "ipa": "/pʊt ˈfɔː.wəd ə prəˈpəʊ.zəl/",
+              "tip": "Link \"forward-a\" smoothly and stress \"POH-\" to anchor your formal pitch."
+            },
+            {
+              "phrase": "at your convenience",
+              "linkingGuide": "at yer kun-VEE-nyuns",
+              "ipa": "/æt jɔː kənˈviː.ni.əns/",
+              "tip": "Keep \"at your\" light and glide cleanly through \"con-VEEN-ience\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When softening a formal email or meeting remark that accidentally sounded impatient:",
+            "phrases": [
+              "Let me rephrase that more diplomatically — we appreciate the facilities team’s hard work and want to help log filter maintenance.",
+              "Sorry, let me replace \"revert back\" with \"we would appreciate your response at your convenience\".",
+              "Our goal is simply to put forward a feasible schedule that prevents breakdowns before May."
+            ],
+            "urduTip": "اگر کوئی جملہ سخت لگ جائے تو نرمی سے کہیں: \"Let me rephrase that more diplomatically...\""
+          }
+        }
+      },
+      {
+        "id": "u5-l6",
+        "unitId": "u5",
+        "orderIndex": 6,
+        "title": "Role-Play: Negotiating Budget & Timeline With the School Committee",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Run a composed 6-turn committee negotiation in the Principal’s Conference Room in Islamabad — defending a campus paper-and-energy conservation pilot with a phased timeline, measurable savings targets, and clear student follow-through.",
+          "whyMatters": "Real decision-makers ask tough questions about cost, schedule, and accountability — negotiating a phased pilot calmly turns a \"maybe later\" into an immediate \"approved\".",
+          "urduIntro": "اسلام آباد میں پرنسپل کے کانفرنس روم میں چھ جملوں کے مکالمے کے ذریعے اسکول کمیٹی کے ساتھ بجٹ، وقت اور قابلِ پیمائش نتائج پر پُراعتماد مذاکرات کی مشق کریں۔",
+          "scenario": {
+            "setting": "Principal’s Conference Room — Islamabad",
+            "role": "Student Eco-Committee Chair negotiating a phased budget and 4-week timeline with the School Finance & Facilities Committee",
+            "goal": "Negotiate calmly using \"committee\", \"measurable\", \"implement\", \"follow through\", and \"cut down on\" while keeping costs realistic."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two awkward negotiation expressions (\"has less budget\", \"do follow up of\"), then reveal crisp formal English:",
+            "slipSentence": "This plan has less budget, and our team will do follow up of every classroom check.",
+            "correctedSentence": "This phased pilot fits within a modest budget, and our committee will follow through on every weekly classroom check.",
+            "why": "Say \"fits within a modest budget\" (not \"has less budget\") and \"follow through on\" (not \"do follow up of\")."
+          },
+          "conceptTitle": "Fluency Sprint: Phased Pilots & Measurable Accountability",
+          "conceptLead": "Win committee confidence in three moves: propose a low-cost Phase-1 pilot, cite one measurable weekly metric, and commit clearly to student follow-through.",
+          "urduConcept": "کمیٹی کا اعتماد جیتنے کے لیے مرحلہ وار پائلٹ، قابلِ پیمائش نتائج (measurable) اور مستقل عمل درآمد (follow through) کا یقین دلائیں۔",
+          "keyRules": [
+            {
+              "title": "Frame Costs With \"Fits Within a Modest Budget\"",
+              "rule": "Say \"This four-week pilot fits within a modest budget\" instead of \"has less budget\".",
+              "example": "Launching in four senior classrooms first fits comfortably within a modest budget."
+            },
+            {
+              "title": "Commit With \"Follow Through On\"",
+              "rule": "Use phrasal verb \"follow through on\" to promise reliable completion from start to finish.",
+              "example": "Our prefect committee will follow through on every Friday meter reading for the entire term."
+            },
+            {
+              "title": "Anchor Success to Measurable Results",
+              "rule": "Tell the committee exactly how you will prove progress (\"measurable drop in paper waste or idle power\").",
+              "example": "Tracking weekly electricity readings will give the committee measurable proof before scaling campus-wide."
+            }
+          ],
+          "badExample": "\"Our plan has less budget so please approve all twenty rooms today, we will do follow up somehow.\"",
+          "goodExample": "\"To keep costs modest, we propose implementing a four-week pilot in four labs first — our committee will follow through on weekly readings so you see measurable savings before approving Phase 2.\"",
+          "examples": [
+            {
+              "sentence": "Starting with a four-week pilot fits comfortably within a modest budget and tests every detail.",
+              "tip": "Phased pilots reduce risk for school administrators."
+            },
+            {
+              "sentence": "Our sustainability committee will follow through on weekly switch checks to cut down on idle electricity use.",
+              "tip": "Pair \"follow through on\" with \"cut down on\" for crisp leadership clarity."
+            },
+            {
+              "sentence": "Sharing a measurable monthly savings chart will help the committee decide on full-campus rollout.",
+              "tip": "Data turns student passion into institutional trust."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "We will do follow up of the project",
+              "naturalEnglish": "Our committee will follow through on every weekly check",
+              "urduHint": "منصوبے کو آخر تک مکمل کرنے کا یقین دلانے کے لیے \"follow through on\" بولیں۔",
+              "explanation": "Use active phrasal verb \"follow through on [task]\" instead of wordy \"do follow up of\"."
+            },
+            {
+              "commonSlip": "This plan has less budget",
+              "naturalEnglish": "This phased pilot fits within a modest budget",
+              "urduHint": "کم لاگت بیان کرنے کے لیے \"fits within a modest budget\" قدرتی اور باوقار انگریزی ہے۔",
+              "explanation": "\"Fits within a modest budget\" (or \"is cost-effective\") sounds far more professional than \"has less budget\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Committee Chair",
+              "line": "Thank you for presenting your Islamabad campus energy-saving proposal. Before we approve it, how can we be sure costs stay realistic?",
+              "highlight": "how can we be sure costs stay realistic",
+              "urduGloss": "اسلام آباد کیمپس میں توانائی بچانے کی تجویز پیش کرنے کا شکریہ۔ منظوری سے پہلے ہم کیسے یقین کر لیں کہ اخراجات عملی حدود میں رہیں گے؟"
+            },
+            {
+              "speaker": "Omar",
+              "line": "That is a very fair question — rather than upgrading the entire school at once, we recommend implementing a four-week pilot across four labs that fits within a modest budget.",
+              "highlight": "fits within a modest budget",
+              "urduGloss": "یہ بالکل مناسب سوال ہے — پورے اسکول کو ایک ساتھ تبدیل کرنے کے بجائے ہم چار لیبز میں چار ہفتے کے پائلٹ کی تجویز دیتے ہیں جو کم بجٹ میں پورا آتا ہے۔"
+            },
+            {
+              "speaker": "Committee Chair",
+              "line": "A four-week timeline sounds practical. Still, how will the committee know whether the pilot truly cuts down on electricity waste?",
+              "highlight": "cuts down on electricity waste",
+              "urduGloss": "چار ہفتے کا شیڈول عملی لگتا ہے۔ پھر بھی کمیٹی کو کیسے پتا چلے گا کہ اس پائلٹ سے واقعی بجلی کے ضیاع میں کمی آئی ہے؟"
+            },
+            {
+              "speaker": "Omar",
+              "line": "Every Friday afternoon, two lab monitors will log kWh readings alongside our IT teacher so we deliver measurable proof of savings.",
+              "highlight": "measurable proof of savings",
+              "urduGloss": "ہر جمعے کی دوپہر دو لیب مانیٹرز ہمارے آئی ٹی استاد کے ساتھ میٹر کی ریڈنگ درج کریں گے تاکہ ہم بچت کا قابلِ پیمائش ثبوت پیش کر سکیں۔"
+            },
+            {
+              "speaker": "Committee Chair",
+              "line": "Strong accountability! And once exam week gets busy, will students really keep those weekly logs going?",
+              "highlight": "keep those weekly logs going",
+              "urduGloss": "بہترین ذمہ داری! اور جب امتحانی ہفتہ مصروف ہو جائے گا تو کیا طلبہ واقعی یہ ہفتہ وار ریکارڈ جاری رکھیں گے؟"
+            },
+            {
+              "speaker": "Omar",
+              "line": "Yes, Madam — we paired senior and junior volunteers on a rotating roster so our committee can follow through smoothly all term.",
+              "highlight": "follow through smoothly all term",
+              "urduGloss": "جی میڈم — ہم نے باری باری ذمہ داری کے لیے سینئر اور جونیئر رضاکاروں کے جوڑے بنائے ہیں تاکہ ہماری کمیٹی پورا ٹرم آسانی سے کام مکمل کر سکے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "measurable",
+              "stressGuide": "MEZH-er-uh-bul",
+              "ipa": "/ˈmeʒ.ər.ə.bəl/",
+              "tip": "Hit \"MEZH\" smoothly with a soft voiced \"zh\" sound before gliding through \"-er-uh-bul\"."
+            },
+            {
+              "word": "timeline",
+              "stressGuide": "TYM-lyn",
+              "ipa": "/ˈtaɪm.laɪn/",
+              "tip": "Stress \"TIME\" crisply when pitching a realistic four-week schedule."
+            },
+            {
+              "word": "approve",
+              "stressGuide": "uh-PROOV",
+              "ipa": "/əˈpruːv/",
+              "tip": "Keep \"uh-\" soft and lift \"PROOV\" cleanly with a voiced final \"/v/\"."
+            }
+          ],
+          "shadowLines": [
+            "Starting with a four-week lab pilot fits within a modest budget and proves measurable energy savings.",
+            "Our rotating student roster ensures the committee will follow through on every weekly check."
+          ],
+          "speakPrompt": "Deliver a 60-second closing negotiation pitch in the Principal’s Conference Room in Islamabad. Propose implementing a 4-week pilot that fits within a modest budget, explain how you will cut down on waste with measurable readings, and guarantee student follow-through.",
+          "speakStarter": "\"Thank you for reviewing our proposal. To keep costs realistic, we recommend implementing a ______ pilot that fits within a modest budget. By tracking ______, we will deliver measurable proof that we cut down on ______, and our rotating committee will follow through ______.\"",
+          "speakingFrame": [
+            "Propose a phased timeline (\"implementing a four-week pilot that fits within a modest budget\").",
+            "Name your measurable metric (\"weekly readings to prove we cut down on waste\").",
+            "Guarantee accountability (\"rotating student roster so our committee will follow through\")."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Beginning with four computer labs allows the pilot to fit comfortably within a modest ______.",
+              "opts": [
+                "budget",
+                "less budget",
+                "rumour"
+              ],
+              "ans": "budget",
+              "category": "collocation",
+              "explanation": "\"Fits within a modest budget\" is crisp, natural formal negotiation language."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. A rotating volunteer roster guarantees our sustainability committee will ______ through on every weekly log.",
+              "opts": [
+                "do",
+                "follow",
+                "say"
+              ],
+              "ans": "follow",
+              "category": "error_spot",
+              "explanation": "Use active phrasal verb \"follow through on\", never \"do follow up of\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Logging Friday meter readings gives administrators ______ proof before approving full-campus rollout.",
+              "opts": [
+                "loud",
+                "invisible",
+                "measurable"
+              ],
+              "ans": "measurable",
+              "category": "collocation",
+              "explanation": "\"Measurable proof\" signals objective, trackable outcomes."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Turning off idle monitors helps the IT wing cut down on waste; ______, it lowers monthly bills.",
+              "opts": [
+                "moreover",
+                "unless",
+                "during"
+              ],
+              "ans": "moreover",
+              "category": "connector",
+              "explanation": "\"Moreover\" adds the financial benefit smoothly onto the environmental point."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which response best negotiates a committee question about whether busy students will keep tracking logs?",
+              "opts": [
+                "Trust us, we will probably remember most weeks.",
+                "We paired senior and junior volunteers on a rotating roster so our committee can follow through reliably even during exams.",
+                "Teachers should just log the numbers for us instead."
+              ],
+              "ans": "We paired senior and junior volunteers on a rotating roster so our committee can follow through reliably even during exams.",
+              "category": "register",
+              "explanation": "Concrete risk mitigation earns instant trust from senior school leaders."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word formal summary of your committee negotiation in Islamabad, explaining the 4-week pilot timeline, modest budget, measurable energy-saving metric, and student follow-through plan.",
+          "writingPlaceholder": "Example: Following our meeting in the Principal’s Conference Room in Islamabad, our sustainability committee refined a four-week energy-saving pilot...",
+          "writingSample": "Following our meeting in the Principal’s Conference Room in Islamabad, our student sustainability committee refined a practical four-week energy-saving pilot. Because starting with four computer labs fits comfortably within a modest budget, the school can implement the timeline immediately without financial strain. Every Friday afternoon, a rotating pair of senior and junior prefects will record meter readings alongside our IT teacher to deliver measurable proof that switching off idle monitors cuts down on daytime electricity waste. This structured roster guarantees our committee will follow through reliably before requesting full-campus approval.",
+          "rubricKeywords": [
+            "committee",
+            "measurable",
+            "implement",
+            "follow",
+            "budget",
+            "pilot"
+          ],
+          "writingChecklist": [
+            "Explain why a phased timeline fits within a modest budget.",
+            "Specify one measurable metric that proves the pilot cuts down on waste.",
+            "Show how students will follow through reliably across the term."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "follow through on",
+              "linkingGuide": "FOL-oh THROO on",
+              "ipa": "/ˈfɒl.əʊ θruː ɒn/",
+              "tip": "Give \"THROO\" clean clarity to signal dependable commitment."
+            },
+            {
+              "phrase": "fits within a modest budget",
+              "linkingGuide": "FITS with-IN uh MOD-ist BUJ-it",
+              "ipa": "/fɪts wɪðˈɪn ə ˈmɒd.ɪst ˈbʌdʒ.ɪt/",
+              "tip": "Maintain calm, unhurried rhythm across \"MOD-est BUD-get\" so finance leaders hear control."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a committee negotiation if you need to adjust scope or clarify a number:",
+            "phrases": [
+              "If four labs feels ambitious for month one, we could easily begin with two computer labs on the same timeline.",
+              "Sorry — our committee will follow through on every Friday check, not \"do follow up of\".",
+              "We will share a one-page measurable summary at the end of week four so the committee can review results clearly."
+            ],
+            "urduTip": "مذاکرات میں لچک دکھانے کے لیے کہیں: \"If four labs feels ambitious for month one, we could easily begin with two...\""
+          }
+        }
+      },
+      {
+        "id": "u5-l7",
+        "unitId": "u5",
+        "orderIndex": 7,
+        "title": "Unit 12 Formal Proposals & Problem-Solving Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 18,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver a concise 2-minute proposal on saving water or energy at school and follow up with a polite formal email to the principal.",
@@ -20283,21 +21531,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "sustainable",
-              "stressGuide": "sus-TAIN-a-ble",
+              "stressGuide": "suh-STAY-nuh-bul",
               "ipa": "/səˈsteɪ.nə.bəl/",
-              "tip": "Stress the second syllable TAIN; keep the final \"ble\" light."
+              "tip": "Hit \"STAY\" cleanly as you anchor your checkpoint proposal."
             },
             {
-              "word": "conservation",
-              "stressGuide": "con-ser-VA-tion",
-              "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
-              "tip": "Primary stress on VA; start with a soft \"con\"."
+              "word": "feasible",
+              "stressGuide": "FEE-zuh-bul",
+              "ipa": "/ˈfiː.zə.bəl/",
+              "tip": "Hold \"FEE\" clearly to convey realistic planning poise."
             },
             {
-              "word": "proposal",
-              "stressGuide": "pro-PO-sal",
-              "ipa": "/prəˈpəʊ.zəl/",
-              "tip": "Stress the middle syllable PO; keep the ending \"sal\" crisp."
+              "word": "maintenance",
+              "stressGuide": "MAYN-tuh-nuns",
+              "ipa": "/ˈmeɪn.tən.əns/",
+              "tip": "Keep primary stress on \"MAYN\" (three crisp beats total)."
             }
           ],
           "shadowLines": [
@@ -20305,7 +21553,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "We would appreciate it if you could approve the budget by next week."
           ],
           "speakPrompt": "Present a 2-minute proposal to the Sustainability Council on how to save water in the school.",
-          "speakStarter": "\"Good morning, everyone. Did you know…? Our solution is… and we would appreciate it if you could approve…\"",
+          "speakStarter": "\"Thank you for reviewing our sustainable conservation proposal. First, implementing ______ is feasible within ______. Second, our committee will follow through with measurable checks. We would appreciate it if you could ______.\"",
           "speakingFrame": [
             "1. Hook with a fact or question: \"Did you know…?\"",
             "2. Present the solution and its benefit: \"Installing… will…\"",
@@ -20314,63 +21562,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the sentence that correctly uses a polite conditional request:",
+              "prompt": "1. Thank you for reviewing our Peshawar campus proposal; we look forward to ______ from you soon.",
               "opts": [
-                "We would appreciate if you approve the budget.",
-                "We would appreciate you approve the budget.",
-                "We would appreciate it if you could approve the budget."
+                "hear",
+                "heard",
+                "hearing"
               ],
-              "ans": "We would appreciate it if you could approve the budget.",
-              "category": "structure",
-              "explanation": "The polite form requires \"it\" and the modal \"could\" after \"appreciate\"."
+              "ans": "hearing",
+              "category": "error_spot",
+              "explanation": "After preposition \"look forward to\", always use a gerund (\"-ing\"): \"hearing\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Which verb form completes the sentence about future plans? \"Tomorrow we ______ a brief proposal for the council.\"",
+              "prompt": "2. We would appreciate ______ if the sustainability council could approve our four-week water pilot.",
               "opts": [
-                "prepare",
-                "prepared",
-                "preparing"
+                "it",
+                "that",
+                "this"
               ],
-              "ans": "prepare",
-              "category": "tense",
-              "explanation": "Use the base form after \"will\" is implied; simple present works for scheduled future actions."
+              "ans": "it",
+              "category": "structure",
+              "explanation": "Formal English requires dummy object \"it\" in \"would appreciate it if you could...\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the best connector to add a benefit after stating a solution:",
+              "prompt": "3. Pairing modest tap aerators with monthly ______ checks makes campus conservation genuinely feasible.",
               "opts": [
-                "therefore",
-                "because",
-                "and also"
+                "headline",
+                "maintenance",
+                "rumour"
               ],
-              "ans": "therefore",
-              "category": "connector",
-              "explanation": "\"Therefore\" links the solution to its logical benefit."
+              "ans": "maintenance",
+              "category": "collocation",
+              "explanation": "\"Maintenance checks\" is the exact formal facilities collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common gerund slip?",
+              "prompt": "4. The pilot requires minimal funds; ______, it delivers measurable water savings within one month.",
               "opts": [
-                "I look forward to hear from you soon.",
-                "I look forward to hearing soon from you.",
-                "I look forward to hearing from you soon."
+                "during",
+                "unless",
+                "furthermore"
               ],
-              "ans": "I look forward to hearing from you soon.",
-              "category": "error_spot",
-              "explanation": "After \"look forward to\" the verb must be in gerund form (hearing)."
+              "ans": "furthermore",
+              "category": "connector",
+              "explanation": "\"Furthermore\" adds a persuasive measurable impact to your cost-efficiency argument."
             },
             {
               "id": "q5",
-              "prompt": "5. Choose the sentence that correctly uses the phrase for polite email closing:",
+              "prompt": "5. Which closing statement matches polished formal register at a School Sustainability Council Pitch Day?",
               "opts": [
-                "I look forward to hear your response.",
-                "I look forward to hearing your response.",
-                "I look forward hearing your response."
+                "Thank you for your time — we would appreciate it if you could consider our phased pilot, and we look forward to hearing your guidance.",
+                "Approve our paper right now and do the needful.",
+                "Everyone knows our idea is best, so let us start tomorrow."
               ],
-              "ans": "I look forward to hearing your response.",
-              "category": "error_spot",
-              "explanation": "The phrase requires the gerund \"hearing\" after \"to\"."
+              "ans": "Thank you for your time — we would appreciate it if you could consider our phased pilot, and we look forward to hearing your guidance.",
+              "category": "register",
+              "explanation": "Combining gratitude, polite conditional softening, and \"look forward to hearing\" demonstrates formal mastery."
             }
           ],
           "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving measure for the school and requesting approval.",
@@ -20388,7 +21636,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Begin with a proper greeting and clear purpose (proposal for water-saving).",
             "Include at least two vocabulary words (sustainable, conservation, proposal) and a polite conditional sentence.",
             "End with a courteous closing and a call-to-action (e.g., \"I look forward to hearing…\")."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u4",
+            "prompt": "Bridge from Unit 11: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your Peshawar school assembly.",
+            "answerHint": "Try \"Just as historic courtyards remain preserved through regular maintenance, our committee puts forward a feasible proposal to cut down on campus water waste.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "look forward to hearing",
+              "linkingGuide": "LUK FOR-wud tuh HEER-ing",
+              "ipa": "/lʊk ˈfɔː.wəd tə ˈhɪə.rɪŋ/",
+              "tip": "Because \"to\" is a preposition here, always follow it with \"-ing\" (\"hearing\", never \"hear\")."
+            },
+            {
+              "phrase": "we would appreciate it if",
+              "linkingGuide": "weed uh-PREE-shee-ayt-it if",
+              "ipa": "/wiːd əˈpriː.ʃi.eɪt ɪt ɪf/",
+              "tip": "Always include the quick placeholder \"it\" between \"appreciate\" and \"if\" (\"appreciate it if\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 12 Sustainability Council Pitch if you catch a closing-grammar slip:",
+            "phrases": [
+              "Sorry — we look forward to hearing from the committee, using \"-ing\" after \"look forward to\".",
+              "Let me phrase that politely: we would appreciate it if you could approve a four-week pilot.",
+              "In closing, clear maintenance logs and measurable weekly tracking make this proposal truly sustainable."
+            ],
+            "urduTip": "باضابطہ اختتام میں ہمیشہ \"look forward to hearing\" اور \"would appreciate it if\" کا درست استعمال کریں۔"
+          }
         }
       }
     ]
@@ -20401,7 +21677,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking & Presentation Skills",
     "summary": "Plan and deliver structured 3-minute talks with clear signposting, confident pacing, and calm Q&A responses.",
     "whyItMatters": "Builds independent speaking confidence for presentations, assemblies, and interviews.",
-    "speakingTargetMin": 40,
+    "speakingTargetMin": 62,
     "objectives": [
       "Structure a short talk with an opening hook, two key points, and a closing takeaway.",
       "Answer follow-up questions clearly without memorizing a script."
@@ -20472,6 +21748,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/θɪŋk ɒn jɔː fiːt/",
         "urdu": "برجستہ جواب دینا",
         "ex": "Using the Thank-Answer-Example frame helps speakers think on their feet during Q&A."
+      },
+      {
+        "word": "credibility",
+        "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+        "urdu": "ساکھ / معتبر ہونا",
+        "ex": "Citing verified campus survey numbers gives your presentation immediate credibility."
+      },
+      {
+        "word": "concise",
+        "ipa": "/kənˈsaɪs/",
+        "urdu": "جامع اور مختصر",
+        "ex": "Keep every slide title concise so listeners focus on your spoken voice."
+      },
+      {
+        "word": "delegate",
+        "ipa": "/ˈdel.ɪ.ɡeɪt/",
+        "urdu": "ذمہ داری سونپنا",
+        "ex": "Calm team leaders delegate timekeeping and slide cues before walking onto the stage."
+      },
+      {
+        "word": "sum up",
+        "ipa": "/sʌm ʌp/",
+        "urdu": "خلاصہ پیش کرنا",
+        "ex": "Before opening the floor for Q&A, sum up your two main takeaways in one clear sentence."
       }
     ],
     "requiresCheckpoint": false,
@@ -20607,7 +21907,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "First, the initiative improves comprehension; second, it builds confidence across the school."
           ],
           "speakPrompt": "You are about to deliver a 3-minute talk on the new reading initiative. Use a hook, signpost two points, and end with a memorable takeaway.",
-          "speakStarter": "\"Good morning, everyone. Have you ever wondered...? First, ...; second, ...; so let's ...\"",
+          "speakStarter": "\"Good morning everyone! My name is ______, and today I will talk about ______. First, ______; second, ______. My key takeaway for our audience is ______.\"",
           "speakingFrame": [
             "1. Hook the audience with a short question or surprising fact.",
             "2. Signpost your two main points using \"First\" and \"Second\".",
@@ -20616,68 +21916,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses a signposting phrase?",
+              "prompt": "1. Good morning everyone — ______ Hamza from Cohort B, and I am glad to speak today.",
               "opts": [
-                "First, the initiative helps us read more; second, it builds confidence.",
-                "First we help reading, second we build confidence.",
-                "First, the initiative helps us read more.; First we help reading."
+                "Myself",
+                "My name is",
+                "I myself"
               ],
-              "ans": "First, the initiative helps us read more; second, it builds confidence.",
-              "category": "structure",
-              "explanation": "Use commas after \"First\" and \"Second\" and separate the two points with a semicolon for clear signposting."
+              "ans": "My name is",
+              "category": "error_spot",
+              "explanation": "Introduce yourself with \"My name is...\" or \"I am...\", never \"Myself [Name]\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the correct past tense form for a completed talk:",
+              "prompt": "2. Today I will ______ about how a fifteen-minute reading club boosts student confidence.",
               "opts": [
-                "present",
-                "presenting",
-                "presented"
+                "tell",
+                "telling",
+                "talk"
               ],
-              "ans": "presented",
-              "category": "tense",
-              "explanation": "\"Presented\" is the past simple form needed when referring to a talk that has already happened."
+              "ans": "talk",
+              "category": "structure",
+              "explanation": "Use \"talk about [topic]\" (or \"tell you about [topic]\"), never \"tell about\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector best adds a supportive idea after a partner’s suggestion?",
+              "prompt": "3. Starting your assembly presentation with a sharp opening ______ captures audience attention immediately.",
               "opts": [
-                "Because,",
-                "However,",
-                "Building on that,"
+                "hook",
+                "rumour",
+                "deadline"
               ],
-              "ans": "Building on that,",
-              "category": "connector",
-              "explanation": "\"Building on that\" smoothly links your addition to the previous point."
+              "ans": "hook",
+              "category": "collocation",
+              "explanation": "\"Opening hook\" is the standard public-speaking collocation for a captivating start."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the self-introduction slip?",
+              "prompt": "4. First, we will explore vocabulary growth; ______, we will examine confident stage pacing.",
               "opts": [
-                "I am Hamza from Cohort B, myself speaking.",
-                "My name is Hamza, I am from Cohort B.",
-                "Myself Hamza from Cohort B will speak now."
+                "unless",
+                "moving to my second point",
+                "because of"
               ],
-              "ans": "My name is Hamza, I am from Cohort B.",
-              "category": "error_spot",
-              "explanation": "Introduce yourself with \"My name is\" or \"I am\"; avoid using \"myself\" as a subject."
+              "ans": "moving to my second point",
+              "category": "connector",
+              "explanation": "Clear signposts guide listeners smoothly between presentation sections."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly replaces the verb \"tell\" with a natural alternative?",
+              "prompt": "5. Which stage opener welcomes an assembly audience with the warmest, most confident register?",
               "opts": [
-                "Today I will talk about reading.",
-                "Today I will speak about reading.",
-                "Today I will tell about reading."
+                "Keep quiet and listen because I have to finish this talk.",
+                "Myself speaking today about boring books.",
+                "Good morning everyone — imagine turning fifteen quiet minutes into sharper English fluency for every classmate."
               ],
-              "ans": "Today I will talk about reading.",
-              "category": "error_spot",
-              "explanation": "\"Talk about\" is the natural collocation for discussing a topic; \"tell about\" sounds literal."
+              "ans": "Good morning everyone — imagine turning fifteen quiet minutes into sharper English fluency for every classmate.",
+              "category": "register",
+              "explanation": "A warm greeting plus an imaginative question hook invites listeners in right away."
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing your 3-minute assembly talk: introduce yourself, give a hook, outline two benefits of the reading initiative, and end with a call-to-action.",
           "writingPlaceholder": "Example: Good morning, I’m ... First, ...; second, ...; so let’s ...",
-          "writingSample": "Good morning! My name is Hamza from Cohort B, and I opened our Lahore assembly with a simple hook: \"Could fifteen quiet minutes of reading lift every subject we study?\" Next, I signposted two benefits of our student reading initiative so the audience could follow easily: stronger vocabulary and calmer focus. Speaking at a steady pace helped me feel confident, and I closed with one clear takeaway: let us read together every morning.",
+          "writingSample": "Good morning everyone! Have you ever noticed how fifteen calm minutes of morning reading transforms our entire school day? My name is Hamza, and today I will talk about our new student reading initiative in Lahore. First, starting with an engaging opening hook and clear signposts helps every assembly audience follow our goals immediately. Second, pairing senior mentors with younger readers builds genuine fluency and makes every classmate far more confident on stage. My key takeaway is simple: bring one storybook tomorrow morning and help our whole campus grow together.",
           "rubricKeywords": [
             "hook",
             "signpost",
@@ -20690,7 +21990,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Start with a clear self-introduction and an engaging hook question.",
             "Include two signposted points using \"First\" and \"Second\" with consistent verb tenses.",
             "End with a concise, memorable call-to-action and avoid \"myself\" or \"tell about\" errors."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u5",
+            "prompt": "Bridge from Unit 12: recall how you framed a feasible campus sustainability proposal before turning a student reading initiative into a structured 3-minute assembly talk.",
+            "answerHint": "Try \"Good morning — my name is Hamza, and today I would like to talk about our feasible fifteen-minute reading initiative.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "my name is Hamza",
+              "linkingGuide": "my NAYM iz HUM-zah",
+              "ipa": "/maɪ neɪm ɪz ˈhʌm.zə/",
+              "tip": "Introduce yourself naturally with \"My name is...\" (never \"Myself Hamza\")."
+            },
+            {
+              "phrase": "talk about our initiative",
+              "linkingGuide": "TAWK uh-bout our ih-NISH-uh-tiv",
+              "ipa": "/tɔːk əˈbaʊt ˈaʊ.ər ɪˈnɪʃ.ə.tɪv/",
+              "tip": "Pair \"talk\" cleanly with \"about\" (never \"tell about\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "On stage at Lahore morning assembly if you lose your place or catch an intro slip:",
+            "phrases": [
+              "Let me pause one second and signpost my second key point clearly.",
+              "Sorry — my name is Hamza (not \"Myself Hamza\"), and today I will talk about our reading initiative.",
+              "To bring our audience back to my main takeaway, fifteen calm minutes of reading builds confident speakers."
+            ],
+            "urduTip": "اسٹیج پر اپنا تعارف ہمیشہ \"My name is...\" سے کرائیں اور نقطہ واضح کرنے کے لیے \"Let me signpost my second point...\" بولیں۔"
+          }
         }
       },
       {
@@ -20795,28 +22123,28 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "speaker": "Fatima",
               "line": "The biggest challenge was securing timely funding, but we overcame it by partnering with a local NGO that provided advance support.",
-              "highlight": "the biggest challenge was securing timely funding",
+              "highlight": "The biggest challenge was securing timely funding",
               "urduGloss": "سب سے بڑا چیلنج وقت پر فنڈنگ حاصل کرنا تھا، لیکن ہم نے ایک مقامی این جی او کے ساتھ شراکت داری کر کے اس کو حل کیا۔"
             }
           ],
           "pronunciationFocus": [
             {
-              "word": "persuasive",
-              "stressGuide": "per-SUAS-ive",
-              "ipa": "/pərˈsweɪ.sɪv/",
-              "tip": "Stress the second syllable SUAS; keep the final \"-ive\" light."
-            },
-            {
               "word": "volunteer",
-              "stressGuide": "VOL-un-teer",
+              "stressGuide": "vol-un-TEER",
               "ipa": "/ˌvɒl.ənˈtɪər/",
-              "tip": "Primary stress on VOL, secondary on teen."
+              "tip": "Hit the final syllable \"TEER\" brightly with a clean opening \"/v/\"."
             },
             {
               "word": "question",
-              "stressGuide": "QUES-tion",
+              "stressGuide": "KWES-chun",
               "ipa": "/ˈkwes.tʃən/",
-              "tip": "Strong stress on QUES, crisp ending."
+              "tip": "Say \"thank you for your question\" crisply (never \"doubt\" for an audience inquiry)."
+            },
+            {
+              "word": "clarify",
+              "stressGuide": "KLAR-ih-fy",
+              "ipa": "/ˈklær.ɪ.faɪ/",
+              "tip": "Stress the opening \"KLAR\" smoothly when unpacking a follow-up point."
             }
           ],
           "shadowLines": [
@@ -20824,7 +22152,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Thanks for the query. We haven’t finalized the schedule, however we expect to start in June."
           ],
           "speakPrompt": "After delivering your 3-minute talk on student volunteering, a peer asks about the exact number of volunteers you have. Respond using the thank-answer-example pattern.",
-          "speakStarter": "\"Thank you for your question. I do not have the exact number yet, but ...\"",
+          "speakStarter": "\"Thank you for that thoughtful question. To answer directly, ______. For example, last term our volunteers ______.\"",
           "speakingFrame": [
             "1. Acknowledge the asker: \"Thank you for your question, [name].\"",
             "2. Give a direct answer: \"I do not have the exact figure yet.\"",
@@ -20833,68 +22161,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the most polite way to start a response to a question:",
+              "prompt": "1. Thank you for clarifying my ______ about how volunteers register for the weekend clinic.",
               "opts": [
-                "Thank you for your question,",
-                "What do you want?",
-                "Listen carefully,"
+                "question",
+                "doubt",
+                "doubting"
               ],
-              "ans": "Thank you for your question,",
-              "category": "structure",
-              "explanation": "Beginning with \"Thank you for your question\" acknowledges the asker and sets a respectful tone."
+              "ans": "question",
+              "category": "error_spot",
+              "explanation": "In international English, use \"question\" (not \"doubt\") when asking for clarification."
             },
             {
               "id": "q2",
-              "prompt": "2. Which verb form correctly completes the sentence: \"I ___ the exact cost yet, but I will check tomorrow.\"",
+              "prompt": "2. Right now I ______ have the exact printing figure, though I will verify it before Friday.",
               "opts": [
-                "do not have",
-                "am not having",
-                "did not have"
+                "am not knowing",
+                "do not",
+                "not"
               ],
-              "ans": "do not have",
+              "ans": "do not",
               "category": "tense",
-              "explanation": "Use the present simple \"do not have\" for a current lack of information."
+              "explanation": "Stative verbs like \"know\" and \"have\" take simple present (\"do not have\"), never continuous."
             },
             {
               "id": "q3",
-              "prompt": "3. Select the best connector to add an example after an answer:",
+              "prompt": "3. Using the Thank-Answer-Example frame helps speakers think on their ______ during Q&A.",
               "opts": [
-                "however",
-                "for example",
-                "but"
+                "papers",
+                "chairs",
+                "feet"
               ],
-              "ans": "for example",
-              "category": "connector",
-              "explanation": "\"For example\" introduces a concrete illustration smoothly after the main answer."
+              "ans": "feet",
+              "category": "collocation",
+              "explanation": "\"Think on your feet\" is the natural idiom for responding calmly without a memorized script."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common phrasing slip with \"thank you for clearing my doubt\"?",
+              "prompt": "4. Our peer mentors host sessions on Tuesdays; ______, thirty younger learners improved reading speed.",
               "opts": [
-                "Thank you for the clearing of my doubt.",
-                "Thank you for your question.",
-                "Thank you for clearing my doubt."
+                "as a result",
+                "unless",
+                "although"
               ],
-              "ans": "Thank you for your question.",
-              "category": "error_spot",
-              "explanation": "The natural phrase is \"Thank you for your question\"; the literal translation \"clearing my doubt\" is unnatural."
+              "ans": "as a result",
+              "category": "connector",
+              "explanation": "\"As a result\" ties your volunteer effort directly to measurable student impact."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly replaces the slip \"I am not knowing the exact cost\"?",
+              "prompt": "5. Which Q&A answer handles an unexpected budget question with the strongest composure?",
               "opts": [
-                "I do not know the exact cost yet.",
-                "I am not knowing the exact cost.",
-                "I do not have the exact figure yet, but I will find out."
+                "I am not knowing the price, ask someone else.",
+                "Thank you for asking — I do not have the exact printing quote yet, though I will email the confirmed figure tomorrow.",
+                "Why are you asking hard cost questions right now?"
               ],
-              "ans": "I do not have the exact figure yet, but I will find out.",
-              "category": "error_spot",
-              "explanation": "English uses \"do not have\" or \"do not know\"; the progressive \"am not knowing\" is incorrect."
+              "ans": "Thank you for asking — I do not have the exact printing quote yet, though I will email the confirmed figure tomorrow.",
+              "category": "register",
+              "explanation": "Honest composure plus a clear follow-up commitment earns instant audience respect."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing how you answered a follow-up question after your short talk, using the thank-answer-example structure.",
           "writingPlaceholder": "Example: After my talk on volunteering, Sara asked about the budget. I thanked her, said I didn’t have the exact figure yet, and gave last year’s estimate...",
-          "writingSample": "After my three-minute leadership presentation in Islamabad, a classmate raised a thoughtful follow-up question about how many student volunteers had joined our reading club. I thanked him calmly, gave a direct answer that I did not have this week’s updated total yet, and clarified our progress with a real example: thirty committed volunteers already tutored younger peers last term. Using the thank-answer-example method kept my response poised and helpful.",
+          "writingSample": "During last week’s Youth Leadership Forum in Islamabad, handling audience follow-up questions calmly proved just as valuable as delivering the main presentation. Whenever a guest raised a hand, I began with \"Thank you for that thoughtful question,\" answered directly in one clear sentence, and backed it up with a concrete volunteer example. When a teacher asked about printing costs, instead of guessing, I calmly explained that I did not have the exact figure yet and offered to clarify by email. That honest, poised approach builds lasting audience trust.",
           "rubricKeywords": [
             "thank",
             "answer",
@@ -20907,7 +22235,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Start with a clear thank-you phrase that names the asker.",
             "Provide a direct answer using \"do not have\" or \"do not know\" without filler verbs.",
             "Add one specific example or detail that supports your answer."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "thank you for your question",
+              "linkingGuide": "THANK yoo fer yer KWES-chun",
+              "ipa": "/θæŋk juː fə jɔː ˈkwes.tʃən/",
+              "tip": "Say \"question\" naturally instead of \"doubt\", pausing half a beat to collect your thoughts."
+            },
+            {
+              "phrase": "I do not have the exact figure yet",
+              "linkingGuide": "y dohnt HAV thee ig-ZAKT FIG-yer yet",
+              "ipa": "/aɪ duː nɒt hæv ðiː ɪɡˈzækt ˈfɪɡ.jər jet/",
+              "tip": "Replace \"I am not knowing\" with poised \"I do not have the exact figure yet, though I will follow up.\""
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During live Islamabad Youth Forum Q&A when asked a cost figure you do not have memorized:",
+            "phrases": [
+              "Thank you for that insightful question — I do not have the exact figure yet, though I will confirm it after the session.",
+              "Let me clarify my answer with one real example from our volunteer reading group.",
+              "Did that example address your question, or would you like more detail on our schedule?"
+            ],
+            "urduTip": "اگر عین وقت پر کوئی درست عدد یاد نہ ہو تو اعتماد سے کہیں: \"I do not have the exact figure yet, though I will confirm it...\""
+          }
         }
       },
       {
@@ -21018,22 +22369,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "initiative",
-              "stressGuide": "i-NI-ti-a-tive",
-              "ipa": "/ɪˈnɪʃ.ə.tɪv/",
-              "tip": "Stress the second syllable NI and keep the final \"tive\" light."
-            },
-            {
               "word": "schedule",
-              "stressGuide": "SCHED-ule",
-              "ipa": "/ˈʃed.juːl/",
-              "tip": "Strong stress on the first syllable, clear \"j\" sound in the second."
+              "stressGuide": "SHED-yool",
+              "ipa": "/ˈʃedʒ.uːl/",
+              "tip": "Keep two crisp beats when explaining weekly peer-tutoring slots."
             },
             {
               "word": "collaborate",
-              "stressGuide": "col-LAB-o-rate",
+              "stressGuide": "kuh-LAB-uh-rayt",
               "ipa": "/kəˈlæb.ə.reɪt/",
-              "tip": "Emphasize LAB, keep the ending \"rate\" soft."
+              "tip": "Lift \"LAB\" firmly and close with bright \"-rayt\"."
+            },
+            {
+              "word": "library",
+              "stressGuide": "LY-brer-ee",
+              "ipa": "/ˈlaɪ.brər.i/",
+              "tip": "Sound out the first \"r\" smoothly (\"LY-brer-ee\") instead of dropping it."
             }
           ],
           "shadowLines": [
@@ -21041,7 +22392,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "First, the book-swap will give every student free storybooks, and second, the tutoring corner will boost grades."
           ],
           "speakPrompt": "Pitch your student-led library initiative to the council and answer the teacher’s question about how you will schedule the weekly tutoring sessions.",
-          "speakStarter": "\"Good morning, everyone. Did you know…? First, … Second, … Finally, …\"",
+          "speakStarter": "\"Thank you for hearing our Karachi library pitch. First, we hope to order ______ storybooks so students can collaborate on ______. If we make a decision today, our schedule starts ______.\"",
           "speakingFrame": [
             "1. Hook the audience with a short question or fact.",
             "2. Present two clear points using \"First\" and \"Second\" signposts.",
@@ -21050,68 +22401,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence uses the correct signpost for the opening point?",
+              "prompt": "1. Our student library club plans to ______ twenty bilingual storybooks from a local Karachi publisher.",
               "opts": [
-                "First we will order books.",
-                "We will first order books.",
-                "First, we will order books."
+                "order for",
+                "ordering for",
+                "order"
               ],
-              "ans": "First, we will order books.",
-              "category": "structure",
-              "explanation": "Place the signpost \"First,\" followed by a comma, before the main clause."
+              "ans": "order",
+              "category": "error_spot",
+              "explanation": "Transitive verb \"order\" takes its object directly (\"order twenty storybooks\"), never \"order for\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the best verb form to describe past teamwork on the proposal:",
+              "prompt": "2. Sharing transparent weekly slots helped the student council ______ a confident decision promptly.",
               "opts": [
-                "collaborated",
-                "collaborating",
-                "collaborate"
+                "make",
+                "take",
+                "do"
               ],
-              "ans": "collaborated",
-              "category": "tense",
-              "explanation": "The past simple \"collaborated\" matches the completed action of working together."
+              "ans": "make",
+              "category": "collocation",
+              "explanation": "Standard English always says \"make a decision\" (not \"take a decision\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector smoothly adds a new idea after the second point?",
+              "prompt": "3. Last Friday senior prefects ______ with our librarian to arrange two fair tutoring corners.",
               "opts": [
-                "Also, we could…",
-                "Building on that, we could…",
-                "But, we could…"
+                "collaborate",
+                "collaborated",
+                "collaborating"
               ],
-              "ans": "Building on that, we could…",
-              "category": "connector",
-              "explanation": "\"Building on that\" links the new suggestion to the previous point politely."
+              "ans": "collaborated",
+              "category": "tense",
+              "explanation": "\"Last Friday\" requires simple past tense \"collaborated\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common preposition slip?",
+              "prompt": "4. We split book borrowing across Tuesdays and Thursdays; ______, the reading room stays peaceful.",
               "opts": [
-                "We should order twenty storybooks for the library.",
-                "We should order twenty storybooks.",
-                "We should order for twenty storybooks."
+                "although",
+                "unless",
+                "consequently"
               ],
-              "ans": "We should order twenty storybooks.",
-              "category": "error_spot",
-              "explanation": "Do not use \"for\" after \"order\" when stating the quantity directly."
+              "ans": "consequently",
+              "category": "connector",
+              "explanation": "\"Consequently\" highlights the calm result of smart scheduling."
             },
             {
               "id": "q5",
-              "prompt": "5. Which request sounds natural when you need a fast decision?",
+              "prompt": "5. Which leadership pitch phrasing best reassures a teacher worried about library crowding?",
               "opts": [
-                "We need to make a quick decision now.",
-                "We need to quick decision now.",
-                "We need to take a quick decision now."
+                "To keep the room calm and fair for every cohort, we mapped rotating fifteen-student slots on Tuesdays and Thursdays.",
+                "Students will just figure out where to sit on their own.",
+                "Crowding does not matter as long as we get new books."
               ],
-              "ans": "We need to make a quick decision now.",
-              "category": "error_spot",
-              "explanation": "The correct collocation is \"make a quick decision\"; \"take\" is incorrect."
+              "ans": "To keep the room calm and fair for every cohort, we mapped rotating fifteen-student slots on Tuesdays and Thursdays.",
+              "category": "register",
+              "explanation": "Proactive fairness and calm scheduling earn rapid faculty approval."
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph summarizing your pitch for the student library initiative, including the hook, two benefits, and a closing call-to-action.",
           "writingPlaceholder": "Example: I began by asking if anyone struggles to find a quiet study space… First, the book-swap will… Second, the tutoring corner will… Finally, I asked the council to support…",
-          "writingSample": "During our Karachi student council pitch, I opened with a relatable hook asking where classmates find quiet storybooks after school. Then I signposted two clear benefits of our library initiative: free peer book swaps and senior-junior tutoring corners. When a teacher asked about timing, we explained how a fair weekly schedule lets both clubs collaborate without crowding the hall. Closing with realistic facts convinced the council to support our plan.",
+          "writingSample": "At our Karachi Student Council meeting in the library hall, our leadership team pitched a lively after-school book-swap and peer-tutoring initiative. We opened with a crisp hook showing how eager younger learners are for bilingual reading support, then signposted two clear benefits. First, ordering twenty fresh storybooks and rotating shelves fairly encourages senior and junior learners to collaborate twice a week. Second, publishing a transparent Tuesday–Thursday schedule prevents crowding and lets teachers supervise effortlessly. Because every detail was practical, the council made a quick decision to approve our pilot.",
           "rubricKeywords": [
             "hook",
             "benefit",
@@ -21124,7 +22475,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Start with a clear hook that mentions a student need.",
             "Include two distinct benefits using \"First\" and \"Second\" signposts.",
             "End with a concise call-to-action and use at least one Unit 6 vocabulary word."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "make a quick decision",
+              "linkingGuide": "MAYK-uh KWIK dih-SIZH-un",
+              "ipa": "/meɪk ə kwɪk dɪˈsɪʒ.ən/",
+              "tip": "Always pair \"decision\" with \"make\" (\"make a decision\"), never \"take a decision\"."
+            },
+            {
+              "phrase": "order twenty storybooks",
+              "linkingGuide": "OR-der TWEN-tee STOR-ee-buks",
+              "ipa": "/ˈɔː.dər ˈtwen.ti ˈstɔː.ri.bʊks/",
+              "tip": "Go straight from verb \"order\" to the object — never insert \"for\" (\"order for twenty\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your Karachi Student Council pitch if a teacher asks about fairness or you fix a collocation:",
+            "phrases": [
+              "Sorry — we hope to order twenty graded storybooks directly, without \"for\" after \"order\".",
+              "Let me phrase that naturally: clear scheduling facts help the council make a quick decision.",
+              "To ensure every class gets fair access, we planned rotating Tuesday and Thursday borrowing slots."
+            ],
+            "urduTip": "فیصلہ کرنے کے لیے ہمیشہ \"make a decision\" اور کتابیں منگوانے کے لیے براہِ راست \"order storybooks\" کہیں۔"
+          }
         }
       },
       {
@@ -21235,22 +22609,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "persuasive",
-              "stressGuide": "per-SU-as-ive",
-              "ipa": "/pərˈsweɪ.sɪv/",
-              "tip": "Stress the second syllable \"SU\" and keep the ending light."
-            },
-            {
               "word": "transition",
-              "stressGuide": "tran-SI-tion",
+              "stressGuide": "tran-ZISH-un",
               "ipa": "/trænˈzɪʃ.ən/",
-              "tip": "Emphasize the middle \"SI\" and make the final \"tion\" crisp."
+              "tip": "Hit the middle \"ZISH\" smoothly when linking one persuasive point to the next."
             },
             {
-              "word": "initiative",
-              "stressGuide": "in-i-TA-ti-ve",
-              "ipa": "/ɪˈnɪʃ.ə.tɪv/",
-              "tip": "Strong stress on \"TA\"; keep the initial \"in\" soft."
+              "word": "signpost",
+              "stressGuide": "SYN-pohst",
+              "ipa": "/ˈsaɪn.pəʊst/",
+              "tip": "Stress \"SIGN\" firmly and keep the silent \"g\" completely unvoiced."
+            },
+            {
+              "word": "takeaway",
+              "stressGuide": "TAYK-uh-way",
+              "ipa": "/ˈteɪk.ə.weɪ/",
+              "tip": "Stress \"TAKE\" crisply when delivering your unforgettable closing message."
             }
           ],
           "shadowLines": [
@@ -21258,7 +22632,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Furthermore, the initiative improved confidence among younger students, so we should expand it now."
           ],
           "speakPrompt": "You are presenting a 3-minute talk on a new school initiative. Back each claim with a real example and use a transition to move to the next point.",
-          "speakStarter": "\"In my opinion, we should launch ______ because ______. For example, ______. Furthermore, ______. Finally, ______.\"",
+          "speakStarter": "\"In my opinion, our school should expand ______. For example, ______. Moving to my next point, this smooth transition helps every speaker ______.\"",
           "speakingFrame": [
             "1. Hook & claim: \"In my opinion, we should launch ______ because ______.\"",
             "2. Support with example and transition: \"For example, ______. Furthermore, ______.\"",
@@ -21267,68 +22641,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the sentence that correctly uses a transition word to add a point:",
+              "prompt": "1. In my opinion, ______ should back every presentation claim with one concrete school story.",
               "opts": [
-                "Our club helped many students. Furthermore, we organized events.",
-                "Our club helped many students. And also we organized events.",
-                "Our club helped many students. Also, we organized events."
+                "I think we",
+                "we",
+                "my thinking we"
               ],
-              "ans": "Our club helped many students. Furthermore, we organized events.",
-              "category": "connector",
-              "explanation": "\"Furthermore\" smoothly links the second point to the first."
+              "ans": "we",
+              "category": "error_spot",
+              "explanation": "Never double up \"In my opinion, I think...\" — choose one cleanly."
             },
             {
               "id": "q2",
-              "prompt": "2. Which verb form completes the sentence about a past achievement?",
+              "prompt": "2. Hands-on clubs — ______, peer reading circles and solar workshops — make speeches vivid.",
               "opts": [
-                "raised",
-                "raise",
-                "raising"
+                "for example like",
+                "such like",
+                "for example"
               ],
-              "ans": "raised",
-              "category": "tense",
-              "explanation": "The past simple \"raised\" matches the past-time marker \"last year\"."
+              "ans": "for example",
+              "category": "structure",
+              "explanation": "Use \"for example\" or \"such as\" alone — never combine \"for example like\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Pick the version that correctly places a comma after the introductory phrase:",
+              "prompt": "3. Pairing a clear signposting phrase with eye contact creates a ______ transition between ideas.",
               "opts": [
-                "Finally we can start the program tomorrow.",
-                "Finally, we can start the program tomorrow.",
-                "Finally we, can start the program tomorrow."
+                "smooth",
+                "heavy",
+                "broken"
               ],
-              "ans": "Finally, we can start the program tomorrow.",
-              "category": "structure",
-              "explanation": "A comma follows the introductory adverb \"Finally\"."
+              "ans": "smooth",
+              "category": "collocation",
+              "explanation": "\"Smooth transition\" is the hallmark public-speaking collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the redundant opinion phrase?",
+              "prompt": "4. We reviewed how to open with a hook; ______, let us practice closing with one crisp takeaway.",
               "opts": [
-                "In my opinion we should start the club, I think.",
-                "In my opinion, we should start the club.",
-                "In my opinion, I think we should start the club."
+                "unless",
+                "turning to our next step",
+                "because of"
               ],
-              "ans": "In my opinion, we should start the club.",
-              "category": "error_spot",
-              "explanation": "Remove the extra \"I think\" after \"In my opinion\" for a cleaner statement."
+              "ans": "turning to our next step",
+              "category": "connector",
+              "explanation": "Signposting transitions show speakers exactly where they are in the talk."
             },
             {
               "id": "q5",
-              "prompt": "5. Which version correctly introduces an example?",
+              "prompt": "5. Last Tuesday our Bahawalpur seniors ______ twelve younger students on calm breathing before speeches.",
               "opts": [
-                "For example peer tutoring improves grades.",
-                "For example like peer tutoring improves grades.",
-                "For example, peer tutoring improves grades."
+                "coaching",
+                "coach",
+                "coached"
               ],
-              "ans": "For example, peer tutoring improves grades.",
-              "category": "error_spot",
-              "explanation": "Use \"For example,\" followed directly by the example; omit \"like\"."
+              "ans": "coached",
+              "category": "tense",
+              "explanation": "\"Last Tuesday\" takes simple past tense \"coached\"."
             }
           ],
           "writingPrompt": "Write a 40-100 word persuasive paragraph proposing a new school initiative. Include at least two real school examples and use at least two transition words.",
           "writingPlaceholder": "Example: I think we should start a peer-tutoring club because it improves grades. For example, ...",
-          "writingSample": "Launching a student peer-tutoring initiative in Bahawalpur is a practical way to support every learner. Using smooth transitions makes our case far more persuasive. For example, our science club’s weekly study circle lifted math quiz scores by twelve percent last term. Furthermore, mentoring helps senior students clarify tricky concepts aloud while building confidence for younger peers. Finally, backing each point with real campus examples shows why this initiative deserves whole-school support.",
+          "writingSample": "During our Bahawalpur public-speaking workshop, I coached younger learners on turning plain ideas into persuasive talks with smooth transitions. In my opinion, every student initiative sounds twice as memorable when speakers back each claim with one real school example. For example, describing how ten peer tutors helped nervous seventh-graders read aloud clarifies why a club matters far better than vague slogans. Adding clear signposts such as \"Turning to my second point\" keeps listeners engaged from start to finish and supports an unforgettable closing takeaway.",
           "rubricKeywords": [
             "persuasive",
             "example",
@@ -21341,17 +22715,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include an opening claim with \"In my opinion\" or \"I think\" followed by a clear statement.",
             "Provide at least two specific school examples that back your claim.",
             "Use at least two transition words (e.g., \"For example,\" \"Furthermore,\" \"Finally\") correctly."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "in my opinion, we should",
+              "linkingGuide": "in my uh-PIN-yun / wee shud",
+              "ipa": "/ɪn maɪ əˈpɪn.jən wiː ʃʊd/",
+              "tip": "Pause slightly after \"opinion\" and go straight to \"we should\" — never double up \"In my opinion, I think\"."
+            },
+            {
+              "phrase": "for example, peer tutoring",
+              "linkingGuide": "fer ig-ZAM-pul / PEER TYOO-ter-ing",
+              "ipa": "/fər ɪɡˈzɑːm.pəl pɪə ˈtjuː.tər.ɪŋ/",
+              "tip": "Say \"For example, peer tutoring\" cleanly — never double up \"For example like\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "While coaching younger speakers in Bahawalpur and tightening redundant phrases:",
+            "phrases": [
+              "Let me tighten that opening: say \"In my opinion, we should...\" without adding \"I think\" right after.",
+              "Good catch — use \"For example, peer tutoring\" or \"such as peer tutoring\", never \"for example like\".",
+              "Watch how one clear transition phrase guides your audience effortlessly to your takeaway."
+            ],
+            "urduTip": "\"In my opinion\" کے ساتھ دوبارہ \"I think\" اور \"For example\" کے ساتھ \"like\" نہ لگائیں۔"
+          }
         }
       },
       {
         "id": "u6-l5",
         "unitId": "u6",
         "orderIndex": 5,
-        "title": "Unit 6 Youth Leadership Presentation Checkpoint",
+        "title": "Backing Spoken Claims With Concrete Data & Mini-Stories",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Strengthen your persuasive presentations by pairing one concise, verified campus statistic (\"According to our student survey, 82 percent...\") with a 20-second human mini-story that builds instant speaker credibility.",
+          "whyMatters": "Numbers win the head while real stories move the heart — combining concise data with authentic campus stories makes youth leaders genuinely persuasive.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنی تقریر کے دعووں کو ٹھوس اعداد و شمار اور مختصر حقیقی واقعات سے جوڑ کر سامعین کا اعتماد (credibility) کیسے جیتا جائے۔",
+          "scenario": {
+            "setting": "Inter-School Youth Forum — Faisalabad",
+            "role": "Youth Speaker pitching an after-school STEM mentoring circle using both a 120-student survey result and one peer success story",
+            "goal": "Pair concise data with a brief mini-story using \"credibility\", \"concise\", \"opening hook\", and \"audience\" without \"According to..., it shows...\" slips."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the double-subject slip after \"According to\" and awkward plural verb with \"data\", then reveal crisp persuasive English:",
+            "slipSentence": "According to our Faisalabad survey, it shows 80 percent want tutoring, and this data are proving my point.",
+            "correctedSentence": "According to our Faisalabad student survey, 80 percent of learners want weekly peer tutoring, and these results support our proposal clearly.",
+            "why": "Never add redundant \"it shows\" after \"According to [source], ...\" — go straight to the subject (\"80 percent of learners...\"), and use crisp \"these results support\" (or \"this evidence supports\")."
+          },
+          "conceptTitle": "The Head-and-Heart Formula: Concise Data + Mini-Story",
+          "conceptLead": "Anchor every persuasive claim with two brisk beats: one verified figure attributed cleanly (\"According to our survey, 80 percent...\") followed immediately by one concise human example.",
+          "urduConcept": "ہر مؤثر دعوے کو دو حصوں سے مضبوط کریں: پہلے مختصر مستند عدد (\"According to our survey...\") اور فوراً بعد ایک حقیقی طالب علم کی مثال۔",
+          "keyRules": [
+            {
+              "title": "Never Follow \"According To...\" With Redundant \"It Shows\"",
+              "rule": "State the fact directly after the comma: \"According to our campus survey, four out of five learners prefer paired speaking.\"",
+              "example": "According to our Faisalabad survey, 82 percent of students want a quiet afternoon reading corner."
+            },
+            {
+              "title": "Keep Every Statistic Concise & Rounded for Ears",
+              "rule": "Listeners forget messy decimals — say \"nearly four out of five learners\" or \"80 percent\" so your audience absorbs the evidence instantly.",
+              "example": "Keeping numbers concise makes your talk easier to follow and strengthens speaker credibility."
+            },
+            {
+              "title": "Pair One Number With One 20-Second Human Mini-Story",
+              "rule": "Bridge directly from data to a real peer (\"Behind that number is a classmate like Bilal...\") to connect with your audience.",
+              "example": "Behind those survey numbers is a shy ninth-grader who spoke aloud for three full minutes after just four mentoring sessions."
+            }
+          ],
+          "badExample": "\"According to a survey, it shows lots of people like clubs. Trust me, my data are proving everything.\"",
+          "goodExample": "\"According to our Faisalabad survey of 120 learners, four out of five want weekly speaking circles — and behind that figure is a shy classmate who gained real confidence in just one month.\"",
+          "examples": [
+            {
+              "sentence": "According to our campus survey, 82 percent of students prefer small speaking circles over solo memorizing.",
+              "tip": "Direct subject right after \"According to...\" keeps attribution crisp."
+            },
+            {
+              "sentence": "Citing verified campus evidence alongside a concise student story gives your speech immediate credibility.",
+              "tip": "Show how data and empathy work together."
+            },
+            {
+              "sentence": "Notice how keeping every slide concise lets the audience focus on your voice and key takeaway.",
+              "tip": "Fewer words on screen create stronger spoken impact."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "According to a survey, it shows 80 percent...",
+              "naturalEnglish": "According to our campus survey, 80 percent of learners...",
+              "urduHint": "\"According to...\" کے بعد دوبارہ \"it shows\" یا \"it says\" نہ لگائیں، براہِ راست اصل بات لکھیں۔",
+              "explanation": "\"According to...\" already introduces the source; adding \"it shows\" creates a redundant double attribution."
+            },
+            {
+              "commonSlip": "This data are proving my point",
+              "naturalEnglish": "These survey results support my point clearly",
+              "urduHint": "قدرتی اور معتبر تاثر کے لیے \"These survey results support my point\" یا \"This evidence supports...\" بولیں۔",
+              "explanation": "Match demonstrative and verb cleanly (\"these results support\" / \"this evidence supports\") and prefer measured \"support\" over overstated \"prove\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Areeba",
+              "line": "Before tomorrow’s Inter-School Youth Forum in Faisalabad, could you listen to my opening hook and tell me if it sounds persuasive?",
+              "highlight": "opening hook",
+              "urduGloss": "کل فیصل آباد میں انٹر اسکول یوتھ فورم سے پہلے کیا تم میرا ابتدائی جملہ سن کر بتاؤ گی کہ یہ مؤثر لگتا ہے یا نہیں؟"
+            },
+            {
+              "speaker": "Salman",
+              "line": "Gladly! Right now your talk says \"Many students want peer mentoring\" — adding one verified number will give your claim far stronger credibility.",
+              "highlight": "far stronger credibility",
+              "urduGloss": "خوشی سے! ابھی تمہاری تقریر میں لکھا ہے \"بہت سے طلبہ رہنمائی چاہتے ہیں\" — ایک مستند عدد شامل کرنے سے تمہارے دعوے کی ساکھ کہیں مضبوط ہو جائے گی۔"
+            },
+            {
+              "speaker": "Areeba",
+              "line": "Great point! How about: \"According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles\"?",
+              "highlight": "According to our 120-student campus survey",
+              "urduGloss": "عمدہ مشورہ! یہ کیسا رہے گا: \"ہمارے 120 طلبہ کے کیمپس سروے کے مطابق، پانچ میں سے چار طلبہ ہفتہ وار رہنمائی کے حلقے چاہتے ہیں\"؟"
+            },
+            {
+              "speaker": "Salman",
+              "line": "Crisp and concise! Now bridge straight into a twenty-second mini-story about one real classmate so the audience feels the human impact.",
+              "highlight": "Crisp and concise",
+              "urduGloss": "صاف اور جامع! اب فوراً کسی ایک حقیقی ہم جماعت کا بیس سیکنڈ کا مختصر واقعہ جوڑو تاکہ سامعین انسانی اثر محسوس کریں۔"
+            },
+            {
+              "speaker": "Areeba",
+              "line": "Love it — I will share how our shyest science partner led last Friday’s lab briefing after just four mentoring sessions; these results truly support our initiative.",
+              "highlight": "these results truly support our initiative",
+              "urduGloss": "بہترین — میں بتاؤں گی کہ کیسے ہمارے سب سے شرمیلے سائنس ساتھی نے صرف چار نشستوں کے بعد پچھلے جمعے کی لیب بریفنگ کی قیادت کی؛ یہ نتائج واقعی ہماری پہل کی تائید کرتے ہیں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "credibility",
+              "stressGuide": "kred-uh-BIL-uh-tee",
+              "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+              "tip": "Hit \"BIL\" sharply while keeping all five syllables evenly paced."
+            },
+            {
+              "word": "concise",
+              "stressGuide": "kun-SYCE",
+              "ipa": "/kənˈsaɪs/",
+              "tip": "Stress \"SYCE\" cleanly and close with a crisp \"/s/\" sound."
+            },
+            {
+              "word": "evidence",
+              "stressGuide": "EV-ih-duns",
+              "ipa": "/ˈev.ɪ.dəns/",
+              "tip": "Stress the opening \"EV\" cleanly and remember \"evidence\" is uncountable (no \"-s\")."
+            }
+          ],
+          "shadowLines": [
+            "According to our Faisalabad survey, four out of five learners support weekly peer mentoring.",
+            "Pairing concise evidence with one authentic student story builds immediate speaker credibility."
+          ],
+          "speakPrompt": "Deliver a 60-second persuasive body segment for the Faisalabad Inter-School Youth Forum. Cite one concise campus statistic using \"According to...\" cleanly, pair it with a 20-second real classmate mini-story, and explain why these results strengthen your credibility with the audience.",
+          "speakStarter": "\"According to our campus survey, ______ percent of students want ______. Behind that concise statistic is a real classmate who ______. Together, this evidence and human story build credibility and show our audience why ______.\"",
+          "speakingFrame": [
+            "Cite one concise verified figure cleanly (\"According to our survey, ...\").",
+            "Bridge straight to a 20-second human mini-story (\"Behind that figure is...\").",
+            "Connect both to your audience takeaway (\"These results support our initiative...\")."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. According to our Faisalabad campus survey, ______ of students prefer paired speaking practice.",
+              "opts": [
+                "80 percent",
+                "it shows 80 percent",
+                "that 80 percent"
+              ],
+              "ans": "80 percent",
+              "category": "error_spot",
+              "explanation": "State the subject directly after \"According to [source],\" without redundant \"it shows\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Citing real school survey numbers alongside a brief story builds instant speaker ______.",
+              "opts": [
+                "headline",
+                "credibility",
+                "rumour"
+              ],
+              "ans": "credibility",
+              "category": "collocation",
+              "explanation": "\"Build speaker credibility\" is a foundational presentation collocation."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. These verified survey results clearly ______ our proposal for an after-school mentoring circle.",
+              "opts": [
+                "supporting",
+                "supports",
+                "support"
+              ],
+              "ans": "support",
+              "category": "structure",
+              "explanation": "Plural subject \"These verified survey results\" agrees with base verb \"support\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Statistics inform the mind; ______, a concise student story connects warmly with the audience.",
+              "opts": [
+                "meanwhile",
+                "unless",
+                "because of"
+              ],
+              "ans": "meanwhile",
+              "category": "connector",
+              "explanation": "\"Meanwhile\" balances data-driven credibility with human storytelling smoothly."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which presenter phrasing cites a campus statistic with the cleanest formal poise?",
+              "opts": [
+                "According to a sheet, it says almost everybody agrees with me.",
+                "According to our 120-student survey, four out of five learners want weekly speaking circles, and these results support a pilot.",
+                "My data are proving you must vote yes right now."
+              ],
+              "ans": "According to our 120-student survey, four out of five learners want weekly speaking circles, and these results support a pilot.",
+              "category": "register",
+              "explanation": "Specific sample size, rounded accessible numbers, and measured \"support\" convey real credibility."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word persuasive speech segment for the Faisalabad Youth Forum combining one concise campus survey statistic (\"According to...\") with a brief student mini-story that builds audience credibility.",
+          "writingPlaceholder": "Example: Good morning Faisalabad Youth Forum! According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles...",
+          "writingSample": "Good morning Faisalabad Youth Forum! Have you ever wondered what helps a quiet student step confidently up to a microphone? According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles rather than solitary memorization. Behind that concise statistic is a real classmate who barely whispered in September yet led last Friday’s science briefing after just four supportive coaching sessions. Pairing verified survey evidence with authentic student stories builds immediate credibility and proves to every audience that small peer initiatives transform campus confidence.",
+          "rubricKeywords": [
+            "credibility",
+            "concise",
+            "audience",
+            "evidence",
+            "initiative",
+            "survey"
+          ],
+          "writingChecklist": [
+            "Use \"According to [source], ...\" cleanly without redundant \"it shows\".",
+            "Pair one concise verified statistic with a short real-world student story.",
+            "Highlight how concrete evidence strengthens speaker credibility."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "according to our survey",
+              "linkingGuide": "uh-KOR-ding too our SUR-vay",
+              "ipa": "/əˈkɔː.dɪŋ tuː ˈaʊ.ər ˈsɜː.veɪ/",
+              "tip": "Pause briefly after \"survey,\" before dropping straight into your crisp statistic."
+            },
+            {
+              "phrase": "four out of five learners",
+              "linkingGuide": "FOR out-uv FYV LUR-nerz",
+              "ipa": "/fɔː aʊt əv faɪv ˈlɜː.nəz/",
+              "tip": "Blend \"out-of\" lightly so \"FOUR\" and \"FIVE\" ring clearly across the auditorium."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "Mid-presentation if you catch yourself adding \"it shows\" after \"According to...\" or rambling on a story:",
+            "phrases": [
+              "Let me put that more concisely: according to our campus survey, 80 percent of learners support weekly circles.",
+              "To keep our audience’s time respected, let me share one twenty-second story behind that number.",
+              "Taken together, both the survey evidence and student stories give this initiative clear credibility."
+            ],
+            "urduTip": "تقریر کو جامع رکھنے کے لیے کہیں: \"Let me put that more concisely: according to our campus survey...\""
+          }
+        }
+      },
+      {
+        "id": "u6-l6",
+        "unitId": "u6",
+        "orderIndex": 6,
+        "title": "Role-Play: Backstage Leadership Huddle & Delegating Roles",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Run a rapid, calm 6-turn backstage leadership huddle in the Peshawar auditorium stage wing when your co-presenter’s bus is delayed ten minutes — delegating slide cues, opening hook, and Q&A ownership cleanly before summing up the plan.",
+          "whyMatters": "Great youth leaders stay composed backstage: delegating tasks respectfully, thinking on their feet, and summing up clear roles keeps the whole team calm under live show pressure.",
+          "urduIntro": "پشاور آڈیٹوریم کے اسٹیج ونگ میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے ہنگامی صورت حال میں ذمہ داریاں تقسیم کرنے (delegate) اور منصوبے کا خلاصہ بیان کرنے کی مشق کریں۔",
+          "scenario": {
+            "setting": "Auditorium Stage Wing — Peshawar",
+            "role": "Lead Student Presenter reorganizing speaking parts, slide clicks, and Q&A handoffs five minutes before curtain call when a teammate is stuck in traffic",
+            "goal": "Delegate roles calmly using \"delegate\", \"think on your feet\", \"make a decision\", and \"sum up\" with courteous collaborative questions."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two blunt/non-standard huddle lines (\"You do handle\", \"take a fast decision\"), then reveal poised leadership English:",
+            "slipSentence": "Let us take a fast decision — you do handle the slides fast while I talk!",
+            "correctedSentence": "Let us make a quick decision and sum up each role: could you manage the slide cues while I deliver the opening hook?",
+            "why": "Always say \"make a quick decision\" (not \"take a fast decision\") and delegate courteously with \"Could you manage...?\" instead of abrupt \"You do handle...\"."
+          },
+          "conceptTitle": "Fluency Sprint: Composed Backstage Delegation",
+          "conceptLead": "When plans shift backstage, lead with three calm habits: make a quick decision together, delegate each role with a respectful question, and sum up the exact handoff order before stepping onstage.",
+          "urduConcept": "اسٹیج کے پیچھے فوری تبدیلی کے وقت پرسکون رہ کر فیصلہ کریں (\"make a quick decision\")، شائستگی سے ذمہ داری سونپیں (\"Could you manage...?\") اور آخر میں کرداروں کا خلاصہ بیان کریں (\"sum up\")۔",
+          "keyRules": [
+            {
+              "title": "Delegate With Polite Ownership Questions",
+              "rule": "Say \"Could you manage the slide cues?\" or \"Would you feel comfortable leading Q&A?\" instead of barking \"You do handle...\".",
+              "example": "Could you manage the slide transitions while I cover Tariq’s opening hook?"
+            },
+            {
+              "title": "Use \"Make a Quick Decision\" & \"Think on Your Feet\"",
+              "rule": "Encourage teammates warmly when adapting live (\"Good leadership means thinking on our feet and making a clear decision\").",
+              "example": "We can think on our feet — let us make a quick decision before the announcer calls our school."
+            },
+            {
+              "title": "Always Sum Up Before Walking Onstage",
+              "rule": "Spend ten seconds confirming every cue (\"To sum up: I open, you advance slides, and we share Q&A\") so zero confusion happens under stage lights.",
+              "example": "To sum up our backstage plan: I deliver the hook, you present Point 2, and we handle Q&A together."
+            }
+          ],
+          "badExample": "\"Tariq is late! Take a fast decision — you do handle slides and do not mess up our talk!\"",
+          "goodExample": "\"Stay calm — let us think on our feet and make a quick decision. Could you delegate the timer to Sana and manage our slides while I cover Tariq’s opening hook? Let me sum up our cues before we walk onstage.\"",
+          "examples": [
+            {
+              "sentence": "Calm team leaders delegate slide cues and timekeeping clearly before stepping under stage lights.",
+              "tip": "Use \"delegate [task] to [person]\" naturally."
+            },
+            {
+              "sentence": "Let us make a quick decision right now so every speaker feels confident when our turn starts.",
+              "tip": "Keep tone brisk yet reassuring."
+            },
+            {
+              "sentence": "To sum up our revised order: I introduce the hook, you deliver the data, and we share Q&A.",
+              "tip": "A 10-second recap prevents onstage hesitation."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "You do handle the slides fast",
+              "naturalEnglish": "Could you manage the slide cues while I introduce the opening hook?",
+              "urduHint": "ساتھی کو ذمہ داری سونپتے وقت حکم کے بجائے شائستہ سوال (\"Could you manage...?\") استعمال کریں۔",
+              "explanation": "Polite delegation (\"Could you manage...?\") energizes teammates instead of adding backstage stress."
+            },
+            {
+              "commonSlip": "Let us take a fast decision",
+              "naturalEnglish": "Let us make a quick decision and sum up each role",
+              "urduHint": "درست انگریزی \"make a quick decision\" ہے، \"take a fast decision\" غیر قدرتی ہے۔",
+              "explanation": "Pair \"make\" with \"a quick decision\" for natural leadership English."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Jawad",
+              "line": "Heads up, everyone — Tariq’s school van is stuck near University Road in Peshawar, and our presentation starts in five minutes!",
+              "highlight": "starts in five minutes",
+              "urduGloss": "سب متوجہ ہوں — طارق کی اسکول وین پشاور میں یونیورسٹی روڈ پر ٹریفک میں پھنس گئی ہے، اور ہماری پریزنٹیشن پانچ منٹ میں شروع ہونے والی ہے!"
+            },
+            {
+              "speaker": "Maham",
+              "line": "Deep breath — good leaders think on their feet. Let us make a quick decision and delegate Tariq’s two slides cleanly right now.",
+              "highlight": "think on their feet",
+              "urduGloss": "گہرا سانس لو — اچھے رہنما برجستہ حل نکالتے ہیں۔ آؤ فوراً فیصلہ کریں اور طارق کی دونوں سلائیڈز کی ذمہ داری ابھی تقسیم کر لیں۔"
+            },
+            {
+              "speaker": "Jawad",
+              "line": "Agreed! Since I already rehearsed the introduction yesterday, I can deliver the opening hook and first key point smoothly.",
+              "highlight": "deliver the opening hook",
+              "urduGloss": "متفق! چونکہ میں نے کل تعارف کی ریہرسل کی تھی، اس لیے میں ابتدائی جملہ اور پہلا اہم نکتہ آسانی سے پیش کر سکتا ہوں۔"
+            },
+            {
+              "speaker": "Maham",
+              "line": "Brilliant — could you also nod slightly when you finish Point 1? I will manage the slide cues and step forward to present our survey evidence.",
+              "highlight": "manage the slide cues",
+              "urduGloss": "شاندار — کیا تم پہلا نکتہ مکمل کرتے ہی ہلکا سا اشارہ کر دو گے؟ میں سلائیڈز سنبھالوں گی اور سروے کے شواہد پیش کرنے آگے آ جاؤں گی۔"
+            },
+            {
+              "speaker": "Jawad",
+              "line": "Deal! And if Tariq arrives before Q&A, we can smoothly delegate the closing takeaway to him; otherwise, I will handle the wrap-up.",
+              "highlight": "delegate the closing takeaway",
+              "urduGloss": "طے رہا! اور اگر طارق سوال و جواب سے پہلے پہنچ گیا تو ہم اختتامی پیغام اسے سونپ دیں گے؛ ورنہ میں اختتام سنبھال لوں گا۔"
+            },
+            {
+              "speaker": "Maham",
+              "line": "To sum up our rehearsal plan: you open and signal, I present the evidence and slides, and we answer Q&A together — let us walk onstage confident and smiling!",
+              "highlight": "To sum up our rehearsal plan",
+              "urduGloss": "ہمارے ریہرسل منصوبے کا خلاصہ یہ ہے: تم آغاز اور اشارہ کرو گے، میں شواہد اور سلائیڈز پیش کروں گی، اور ہم مل کر سوالوں کے جواب دیں گے — چلو پُراعتماد اور مسکراتے ہوئے اسٹیج پر چلتے ہیں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "delegate",
+              "stressGuide": "DEL-ih-gayt",
+              "ipa": "/ˈdel.ɪ.ɡeɪt/",
+              "tip": "Hit \"DEL\" firmly and pronounce the verb ending with a bright \"-gayt\"."
+            },
+            {
+              "word": "confident",
+              "stressGuide": "KON-fih-dunt",
+              "ipa": "/ˈkɒn.fɪ.dənt/",
+              "tip": "Stress \"KON\" warmly to project backstage composure."
+            },
+            {
+              "word": "rehearsal",
+              "stressGuide": "rih-HUR-sul",
+              "ipa": "/rɪˈhɜː.səl/",
+              "tip": "Lift \"HUR\" clearly when referring to prior stage practice."
+            }
+          ],
+          "shadowLines": [
+            "Calm leaders think on their feet, make a quick decision, and delegate every role clearly.",
+            "To sum up our backstage plan: you deliver the hook, I present the evidence, and we share Q&A."
+          ],
+          "speakPrompt": "Deliver a brisk 60-second backstage leadership huddle in the Peshawar auditorium wing when your third co-presenter is delayed. Encourage your partner to think on their feet, make a quick decision, delegate slide cues and speaking turns politely, and sum up the exact handoff order.",
+          "speakStarter": "\"Stay calm — good teams think on their feet! Let us make a quick decision and delegate our parts clearly. Could you manage ______ while I deliver ______? To sum up our backstage plan: ______.\"",
+          "speakingFrame": [
+            "Reassure your team (\"think on our feet\", \"make a quick decision\").",
+            "Delegate slide cues and speaking turns with polite questions (\"Could you manage...?\").",
+            "Sum up the exact handoff order cleanly before walking onstage."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. With only five minutes before curtain call, let us ______ a quick decision on slide handoffs.",
+              "opts": [
+                "take",
+                "do",
+                "make"
+              ],
+              "ans": "make",
+              "category": "error_spot",
+              "explanation": "Always use \"make a quick decision\" (never \"take a fast decision\")."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Strong student captains calmly ______ speaking cues and timekeeping rather than doing every job alone.",
+              "opts": [
+                "delegate",
+                "forget",
+                "argue"
+              ],
+              "ans": "delegate",
+              "category": "collocation",
+              "explanation": "\"Delegate cues/roles\" is the exact leadership vocabulary for sharing ownership."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Before walking onto the Peshawar stage, Maham took ten seconds to ______ up each teammate’s cue.",
+              "opts": [
+                "say",
+                "sum",
+                "tell"
+              ],
+              "ans": "sum",
+              "category": "collocation",
+              "explanation": "\"Sum up\" is the crisp phrasal verb meaning summarize key roles or takeaways quickly."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Tariq’s van was delayed by traffic; ______, our prior rehearsal let us adjust smoothly.",
+              "opts": [
+                "because of",
+                "unless",
+                "however"
+              ],
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" contrasts an unexpected delay with calm team readiness."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which backstage remark delegates a slide-cue role with the calmest, most supportive register?",
+              "opts": [
+                "Could you manage the slide cues while I cover the opening hook, and then we can share Q&A together?",
+                "You do handle the slides fast and do not ruin our pitch!",
+                "Just press random buttons when I look annoyed."
+              ],
+              "ans": "Could you manage the slide cues while I cover the opening hook, and then we can share Q&A together?",
+              "category": "register",
+              "explanation": "Courteous, clear delegation builds instant backstage confidence."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word reflection on a backstage leadership huddle in Peshawar where your team thought on its feet, made a quick decision, delegated speaking roles cleanly, and summed up the plan before walking onstage.",
+          "writingPlaceholder": "Example: Five minutes before our Peshawar auditorium presentation, our third speaker’s bus was delayed in heavy traffic. Instead of panicking, we decided to think on our feet...",
+          "writingSample": "Five minutes before our Peshawar auditorium presentation, our third speaker’s van was delayed in heavy traffic. Instead of panicking, we chose to think on our feet and make a quick decision backstage. Because we had practiced together during rehearsal, I offered to deliver the opening hook while politely delegating slide cues and survey evidence to my co-presenter. Before stepping under the lights, we paused ten seconds to sum up our handoff cues clearly. That composed leadership huddle kept both of us confident onstage and earned warm applause from the audience.",
+          "rubricKeywords": [
+            "delegate",
+            "confident",
+            "rehearsal",
+            "sum",
+            "decision",
+            "audience"
+          ],
+          "writingChecklist": [
+            "Use \"make a quick decision\" and polite delegation cleanly.",
+            "Include \"think on our feet\" and \"sum up\" naturally.",
+            "Describe how calm backstage preparation kept the presentation confident."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "to sum up our plan",
+              "linkingGuide": "tuh SUM-up our PLAN",
+              "ipa": "/tə sʌm ʌp ˈaʊ.ər plæn/",
+              "tip": "Link \"sum-up\" smoothly and pause briefly after \"plan:\" before listing each role."
+            },
+            {
+              "phrase": "could you manage the slides",
+              "linkingGuide": "kud-yoo MAN-ij thuh SLYDZ",
+              "ipa": "/kʊd juː ˈmæn.ɪdʒ ðə slaɪdz/",
+              "tip": "Keep \"could you\" light and collaborative so delegation sounds encouraging."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "Backstage if two teammates realize they both planned to read the same slide:",
+            "phrases": [
+              "Good catch before curtain call — let us make a quick decision so only one of us presents Slide 3.",
+              "Could you manage the slide click while I finish the opening hook?",
+              "Let me sum up the exact handoff one last time so everyone walks onstage feeling confident."
+            ],
+            "urduTip": "کسی الجھن کو اسٹیج سے پہلے سلجھانے کے لیے کہیں: \"Good catch before curtain call — let us make a quick decision...\""
+          }
+        }
+      },
+      {
+        "id": "u6-l7",
+        "unitId": "u6",
+        "orderIndex": 7,
+        "title": "Unit 13 Youth Leadership & Presentation Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 18,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Plan a 3-minute youth-leadership presentation, use clear signposting, and practice answering audience questions calmly.",
@@ -21453,21 +23336,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "initiative",
-              "stressGuide": "in-i-TI-a-tive",
+              "stressGuide": "ih-NISH-uh-tiv",
               "ipa": "/ɪˈnɪʃ.ə.tɪv/",
-              "tip": "Stress the second syllable \"NI\" and keep the ending light."
+              "tip": "Hit \"NISH\" cleanly as you introduce your youth project onstage."
             },
             {
-              "word": "persuasive",
-              "stressGuide": "per-SUAS-ive",
-              "ipa": "/pəˈsweɪ.sɪv/",
-              "tip": "Strong stress on \"SUAS\"; the final \"ive\" is short."
+              "word": "credibility",
+              "stressGuide": "kred-uh-BIL-uh-tee",
+              "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+              "tip": "Stress \"BIL\" crisply when highlighting verified campus evidence."
             },
             {
-              "word": "confident",
-              "stressGuide": "CON-fi-dent",
-              "ipa": "/ˈkɒn.fɪ.dənt/",
-              "tip": "Emphasize the first syllable \"CON\" and keep the last syllable soft."
+              "word": "delegate",
+              "stressGuide": "DEL-ih-gayt",
+              "ipa": "/ˈdel.ɪ.ɡeɪt/",
+              "tip": "Keep \"DEL\" crisp and bright when describing shared team leadership."
             }
           ],
           "shadowLines": [
@@ -21475,7 +23358,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Building on that, could we also involve the student council to promote the initiative?"
           ],
           "speakPrompt": "You are presenting a 3-minute talk on a student-led health campaign. Use a hook, two supporting points, and a closing call-to-action, then answer a peer’s question about funding.",
-          "speakStarter": "\"Let’s start with why health matters, then I’ll share two steps we can take, and finally I’ll challenge you to join the campaign. In response to your question, ...\"",
+          "speakStarter": "\"Good morning Sialkot Youth Voices! Imagine ______. Today I will talk about our ______ initiative. First, according to our survey, ______; second, our team will delegate ______. Thank you for listening to me!\"",
           "speakingFrame": [
             "1. Hook & signpost: \"Let’s start with why health matters, then I’ll share two steps we can take, and finally I’ll challenge you to join the campaign.\"",
             "2. Deliver two clear points with persuasive language.",
@@ -21484,68 +23367,68 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses a signpost for the second point?",
+              "prompt": "1. Every ______ across our Sialkot campus is warmly welcome to join Thursday’s speaking circle.",
               "opts": [
-                "First, we will start the campaign, and then we will discuss the budget.",
-                "Then we discuss the budget after the first point.",
-                "Second, we will discuss the budget after the introduction."
+                "students",
+                "student",
+                "studenting"
               ],
-              "ans": "Second, we will discuss the budget after the introduction.",
-              "category": "connector",
-              "explanation": "\"Second\" clearly signals the second point and follows the introductory hook."
+              "ans": "student",
+              "category": "error_spot",
+              "explanation": "Always pair \"every\" with a singular countable noun (\"every student\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"Last week the team ______ a persuasive flyer.\"",
+              "prompt": "2. Thank you for listening ______ my presentation; I would be happy to answer your questions.",
               "opts": [
-                "creates",
-                "created",
-                "creating"
+                "me",
+                "at",
+                "to"
               ],
-              "ans": "created",
-              "category": "tense",
-              "explanation": "The past simple \"created\" matches the time reference \"Last week\"."
+              "ans": "to",
+              "category": "structure",
+              "explanation": "Always use \"listen to [someone/something]\" (\"listening to my presentation\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Which option best adds a new idea without sounding abrupt?",
+              "prompt": "3. Pairing a lively opening hook with clear signposts makes any youth talk far more ______.",
               "opts": [
-                "I don’t care, let’s just do it.",
-                "Your idea is wrong, we need my plan.",
-                "Building on your idea, we could also launch a poster series."
+                "persuasive",
+                "invisible",
+                "messy"
               ],
-              "ans": "Building on your idea, we could also launch a poster series.",
-              "category": "connector",
-              "explanation": "The phrase \"Building on your idea\" links the new suggestion smoothly."
+              "ans": "persuasive",
+              "category": "collocation",
+              "explanation": "\"Persuasive talk\" describes a structured speech that convinces its audience."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common singular-plural slip?",
+              "prompt": "4. First we reviewed student survey results; ______, let us sum up our key takeaway before Q&A.",
               "opts": [
-                "Every student can join the leadership workshop.",
-                "Every students can join the leadership workshop.",
-                "Every student can joins the leadership workshop."
+                "unless",
+                "finally",
+                "because of"
               ],
-              "ans": "Every student can join the leadership workshop.",
-              "category": "error_spot",
-              "explanation": "\"Every\" requires a singular noun \"student\" and the verb \"can join\" without extra \"s\"."
+              "ans": "finally",
+              "category": "connector",
+              "explanation": "\"Finally\" signals a clean closing signpost before handing off to Q&A."
             },
             {
               "id": "q5",
-              "prompt": "5. Which request sounds natural when thanking the audience?",
+              "prompt": "5. Which closing line wraps up an Annual Youth Voices Showcase talk with the most poise?",
               "opts": [
-                "Thank you for listening to me.",
-                "Thank you for listening me.",
-                "Thank you listening to me."
+                "Okay I am done talking, sit down.",
+                "Every students must applaud now.",
+                "To sum up, small student-led speaking circles build lifelong confidence — thank you for listening to me, and I welcome your questions."
               ],
-              "ans": "Thank you for listening to me.",
-              "category": "error_spot",
-              "explanation": "\"Listen\" needs the preposition \"to\" before the object; the polite form adds \"Thank you for\"."
+              "ans": "To sum up, small student-led speaking circles build lifelong confidence — thank you for listening to me, and I welcome your questions.",
+              "category": "register",
+              "explanation": "A concise summary, courteous \"thank you for listening to me\", and warm Q&A invite finish like a pro."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph summarizing a 3-minute presentation you gave on a school initiative, including your hook, two key points, and a closing call-to-action.",
           "writingPlaceholder": "Example: I opened with a story about clean water, then explained how we can recycle bottles and reduce waste, and ended by urging everyone to join the club...",
-          "writingSample": "At our Sialkot Youth Voices Showcase, I opened my green-campus initiative talk with a vivid hook about plastic litter near the sports field. Next, I signposted two persuasive points clearly: placing labelled recycling bins in every corridor and organizing weekly student clean-up teams. Backing each point with real school examples kept listeners engaged. Finally, I closed with a calm invitation for every student to join, and thanked the hall for listening to me.",
+          "writingSample": "Good morning Sialkot Youth Voices! Have you ever wanted a space where every student can sharpen speaking skills without fear? Today I will talk about our persuasive peer-mentoring initiative. Starting with a crisp opening hook and clear signposts guides our audience through two proven points. First, according to our campus survey, four out of five learners gain stronger credibility and poise through weekly practice. Second, delegating coaching cues across senior volunteers keeps sessions welcoming and concise. To close with one key takeaway: join this Thursday’s circle — thank you for listening to me!",
           "rubricKeywords": [
             "initiative",
             "persuasive",
@@ -21558,7 +23441,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Start with a clear hook that captures attention.",
             "Include both target words (initiative, persuasive) and correct signposting of two points.",
             "End with a concise closing call-to-action and the correct phrase \"Thank you for listening to me\"."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u5",
+            "prompt": "Bridge from Unit 12: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation in Sialkot.",
+            "answerHint": "Try \"Good morning everyone — today I am pitching a feasible student initiative backed by concise survey evidence so every student can join.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "every student can join",
+              "linkingGuide": "EV-ree STYOO-dunt kun JOYN",
+              "ipa": "/ˈev.ri ˈstjuː.dənt kæn dʒɔɪn/",
+              "tip": "Keep \"student\" singular right after \"every\" (never \"every students\")."
+            },
+            {
+              "phrase": "thank you for listening to me",
+              "linkingGuide": "THANK yoo fer LIS-ning tuh mee",
+              "ipa": "/θæŋk juː fə ˈlɪs.nɪŋ tə miː/",
+              "tip": "Always include quick \"to\" between \"listening\" and \"me\" (never \"listening me\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 3-minute Unit 13 Youth Voices Checkpoint if you catch a singular/preposition slip:",
+            "phrases": [
+              "Sorry — every student can join our Saturday workshop, keeping \"student\" singular after \"every\".",
+              "To sum up my talk clearly before Q&A, clear signposts and real campus data make youth ideas persuasive.",
+              "Thank you for listening to me — I would be glad to answer any questions from the audience."
+            ],
+            "urduTip": "\"every\" کے ساتھ ہمیشہ واحد اسم (every student) اور اختتام پر \"Thank you for listening to me\" بولیں۔"
+          }
         }
       }
     ]
@@ -21571,7 +23482,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Professional Introductions & Reflection",
     "summary": "Introduce yourself with poise, describe strengths using real school achievements, and answer scholarship or club interview questions clearly.",
     "whyItMatters": "Confident self-introductions and structured answers open doors to scholarships, internships, leadership roles, and future careers.",
-    "speakingTargetMin": 40,
+    "speakingTargetMin": 62,
     "objectives": [
       "Deliver a concise 60-second self-introduction highlighting strengths, interests, and future learning goals.",
       "Answer behavioural interview questions using the Situation -> Action -> Result framework.",
@@ -21643,6 +23554,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ˈʃɔːt.lɪst/",
         "urdu": "منتخب امیدواروں کی فہرست",
         "ex": "Six students from our campus made the shortlist for the summer coding camp."
+      },
+      {
+        "word": "initiative",
+        "ipa": "/ɪˈnɪʃ.ə.tɪv/",
+        "urdu": "پہل کرنے کی صلاحیت",
+        "ex": "Interview panels value candidates who show initiative by spotting and solving team gaps."
+      },
+      {
+        "word": "resilient",
+        "ipa": "/rɪˈzɪl.i.ənt/",
+        "urdu": "باہمت / مشکلات سے ابھرنے والا",
+        "ex": "Staying resilient after our first robot test failed helped us redesign a stronger circuit."
+      },
+      {
+        "word": "constructive",
+        "ipa": "/kənˈstrʌk.tɪv/",
+        "urdu": "تعمیری / بہتری لانے والا",
+        "ex": "Listening carefully to constructive mentor feedback sharpened my presentation pacing."
+      },
+      {
+        "word": "follow up",
+        "ipa": "/ˈfɒl.əʊ ʌp/",
+        "urdu": "شائستگی سے دوبارہ رابطہ کرنا",
+        "ex": "Sending a brief thank-you email lets candidates follow up professionally after an interview."
       }
     ],
     "requiresCheckpoint": false,
@@ -21787,63 +23722,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. One of Bilal's strongest ______ is staying calm when answering panel questions.",
+              "prompt": "1. Good afternoon — ______ Usman, and I am from Karachi.",
               "opts": [
-                "strong",
-                "strengths",
-                "strength"
+                "My name is",
+                "Myself",
+                "I belong myself"
               ],
-              "ans": "strengths",
-              "category": "structure",
-              "explanation": "Always follow \"One of [possessive]\" with a plural noun (\"One of Bilal's strengths is...\")."
+              "ans": "My name is",
+              "category": "error_spot",
+              "explanation": "Start professional introductions with \"My name is...\" or \"I am...\", never \"Myself...\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Which word describes a speaker who expresses complex ideas clearly and smoothly?",
+              "prompt": "2. I ______ a strong interest in solar electronics and community coding projects.",
               "opts": [
-                "articulate",
-                "unexpected",
-                "misleading"
+                "am having",
+                "have",
+                "having"
               ],
-              "ans": "articulate",
-              "category": "structure",
-              "explanation": "\"Articulate\" means able to express thoughts fluently, clearly, and effectively."
+              "ans": "have",
+              "category": "tense",
+              "explanation": "Stative possession (\"have an interest\") uses simple present \"I have\", never continuous."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to link your school strength with your future aspiration:",
+              "prompt": "3. Practicing aloud before a scholarship panel helps candidates sound poised and ______.",
               "opts": [
-                "Unless I enjoy solving local water problems, my aspiration is to study environmental engineering.",
-                "Although I enjoy solving local water problems, my aspiration is to study environmental engineering.",
-                "Because I enjoy solving local water problems, my aspiration is to study environmental engineering."
+                "noisy",
+                "careless",
+                "articulate"
               ],
-              "ans": "Because I enjoy solving local water problems, my aspiration is to study environmental engineering.",
-              "category": "connector",
-              "explanation": "\"Because\" shows the direct motivation connecting your present interest to your future goal."
+              "ans": "articulate",
+              "category": "collocation",
+              "explanation": "\"Poised and articulate\" is the natural interview collocation for clear spoken expression."
             },
             {
               "id": "q4",
-              "prompt": "4. Which self-introduction opener sounds poised and grammatically accurate?",
+              "prompt": "4. I enjoy explaining math concepts clearly; ______, my long-term aspiration is to teach STEM.",
               "opts": [
-                "My name is Usman, and I am from Karachi.",
-                "Myself Usman, and I belong to Karachi.",
-                "Myself is Usman from Karachi."
+                "for this reason",
+                "unless",
+                "although"
               ],
-              "ans": "My name is Usman, and I am from Karachi.",
-              "category": "error_spot",
-              "explanation": "Never begin with \"Myself [Name]\"; always use \"My name is...\" or \"I am...\"."
+              "ans": "for this reason",
+              "category": "connector",
+              "explanation": "\"For this reason\" links your current strength smoothly to your career aspiration."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence expresses a genuine academic interest cleanly?",
+              "prompt": "5. Which 60-second interview opener strikes the clearest, most natural professional register?",
               "opts": [
-                "I am having strong interest in renewable science.",
-                "I have a strong interest in renewable science.",
-                "I having a strong interest in renewable science."
+                "Myself Usman and I belong to Karachi and I am having very much hobbies.",
+                "Good afternoon — my name is Usman, I am from Karachi, and I have a strong interest in building low-cost solar circuits.",
+                "Read my form because everything is written there."
               ],
-              "ans": "I have a strong interest in renewable science.",
-              "category": "error_spot",
-              "explanation": "Use present simple \"I have\" plus the article \"a\" before \"strong interest\"."
+              "ans": "Good afternoon — my name is Usman, I am from Karachi, and I have a strong interest in building low-cost solar circuits.",
+              "category": "register",
+              "explanation": "Warm, crisp, cliché-free introductions make candidates stand out immediately."
             }
           ],
           "writingPrompt": "Write a crisp 60–105 word self-introduction script for a youth robotics, science, or leadership camp interview, highlighting your city, one proven strength, and your future aspiration.",
@@ -21861,7 +23796,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Open with \"My name is... and I am from...\" (never \"Myself...\").",
             "Use \"I have a strong interest in...\" (never \"I am having...\").",
             "Connect one specific school example to your future aspiration and motivation."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u6",
+            "prompt": "Bridge from Unit 13: apply the crisp opening hook and concise signposting of a 3-minute talk to introduce yourself naturally in 60 seconds at an interview.",
+            "answerHint": "Try \"Good afternoon — my name is Usman, and I am from Karachi. I have a strong interest in robotics, and my aspiration is to build clean-energy tools.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "I have a strong interest in",
+              "linkingGuide": "y hav uh STRONG IN-trist in",
+              "ipa": "/aɪ hæv ə strɒŋ ˈɪn.trəst ɪn/",
+              "tip": "Use clean simple present \"I have a strong interest\" (never \"I am having strong interest\")."
+            },
+            {
+              "phrase": "my name is Usman, and I am from Karachi",
+              "linkingGuide": "my NAYM iz us-MAHN / un ym frum kuh-RAH-chee",
+              "ipa": "/maɪ neɪm ɪz ʊsˈmɑːn ænd aɪ æm frɒm kəˈrɑː.tʃi/",
+              "tip": "Replace \"Myself Usman, I belong to Karachi\" with warm, direct international phrasing."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a 60-second robotics camp self-introduction if you catch an intro slip:",
+            "phrases": [
+              "Sorry — my name is Usman, and I am from Karachi, rather than \"Myself Usman\".",
+              "Let me state that concisely: I have a strong interest in electronics and practical problem-solving.",
+              "To connect that to my future goal, my aspiration is to study clean-energy engineering."
+            ],
+            "urduTip": "انٹرویو کے آغاز میں ہمیشہ \"My name is..., and I am from...\" اور \"I have a strong interest in...\" بولیں۔"
+          }
         }
       },
       {
@@ -22004,63 +23967,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Since last autumn, Mariam ______ three after-school reading circles for younger learners.",
+              "prompt": "1. I ______ the Lahore school robotics club last September and built our first solar rover.",
               "opts": [
-                "is leading",
-                "led",
-                "has led"
+                "have joined",
+                "joining",
+                "joined"
               ],
-              "ans": "has led",
-              "category": "tense",
-              "explanation": "\"Since last autumn\" links the past to the present, so use present perfect \"has led\"."
+              "ans": "joined",
+              "category": "error_spot",
+              "explanation": "Finished past time markers (\"last September\") require simple past (\"joined\"), not present perfect."
             },
             {
               "id": "q2",
-              "prompt": "2. Which adjective describes a candidate who adjusts calmly when plans suddenly change?",
+              "prompt": "2. Over the past two terms, our science team has ______ three memorable project milestones.",
               "opts": [
-                "opposite",
-                "adaptable",
-                "sensational"
+                "achieved",
+                "done",
+                "made"
               ],
-              "ans": "adaptable",
-              "category": "structure",
-              "explanation": "\"Adaptable\" means flexible and steady under new or changing conditions."
+              "ans": "achieved",
+              "category": "collocation",
+              "explanation": "\"Achieved milestones\" (or \"accomplishments\") is the natural English collocation (never \"did achievements\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best transition from a general experience summary to a dated example:",
+              "prompt": "3. Reviewing every ______ on the scholarship notice helped Sana organize her portfolio early.",
               "opts": [
-                "Unless, last November our team organized a 200-book library swap.",
-                "For instance, last November our team organized a 200-book library swap.",
-                "Although, last November our team organized a 200-book library swap."
+                "rumour",
+                "qualification",
+                "headline"
               ],
-              "ans": "For instance, last November our team organized a 200-book library swap.",
-              "category": "connector",
-              "explanation": "\"For instance\" introduces concrete past proof right after a broad present-perfect claim."
+              "ans": "qualification",
+              "category": "structure",
+              "explanation": "\"Qualification\" is the precise noun for a formal eligibility criterion."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence pairs \"last year\" with the correct verb tense?",
+              "prompt": "4. I joined the club last year; ______, I have tutored twelve younger learners this term.",
               "opts": [
-                "I have been joining the debate society last year.",
-                "I have joined the debate society last year.",
-                "I joined the debate society last year."
+                "although",
+                "unless",
+                "since then"
               ],
-              "ans": "I joined the debate society last year.",
-              "category": "error_spot",
-              "explanation": "Use simple past (\"joined\") with finished past times such as \"last year\"."
+              "ans": "since then",
+              "category": "connector",
+              "explanation": "\"Since then\" bridges a past starting date naturally into present perfect accomplishments."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence expresses school achievements in natural English?",
+              "prompt": "5. Over the last twelve months, Bilal ______ three community reading drives across his district.",
               "opts": [
-                "I achieved several meaningful milestones in the Lahore robotics club.",
-                "I did many achievements in the Lahore robotics club.",
-                "I made doing many achievements in the Lahore robotics club."
+                "has coordinated",
+                "coordinated yesterday",
+                "coordinating"
               ],
-              "ans": "I achieved several meaningful milestones in the Lahore robotics club.",
-              "category": "error_spot",
-              "explanation": "Pair achievements with \"achieved\", \"accomplished\", or \"earned\" — never \"did achievements\"."
+              "ans": "has coordinated",
+              "category": "tense",
+              "explanation": "\"Over the last twelve months\" connects past experience to the present with present perfect."
             }
           ],
           "writingPrompt": "Write a 65–110 word achievement summary for a Student Council or scholarship folder, opening with present-perfect experience, zooming into one dated past accomplishment, and linking it to your adaptability.",
@@ -22078,7 +24041,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use present perfect (\"I have built / led\") for open experience and simple past (\"I joined last September\") for dated events.",
             "Avoid \"did many achievements\" — use \"achieved milestones\" or \"completed projects\".",
             "Include one concrete number or result so your accomplishment stands out."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "I joined last year",
+              "linkingGuide": "y JOYND LAST YEER",
+              "ipa": "/aɪ dʒɔɪnd lɑːst jɪər/",
+              "tip": "Use simple past \"joined\" with finished dates like \"last year\" (never \"have joined last year\")."
+            },
+            {
+              "phrase": "I have led two workshops",
+              "linkingGuide": "yv LED TOO WURK-shops",
+              "ipa": "/aɪv led tuː ˈwɜːk.ʃɒps/",
+              "tip": "Use present perfect (\"I’ve led\") for achievements connecting your experience to today."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When sharing school accomplishments in an interview and fixing tense or verb collocation:",
+            "phrases": [
+              "Sorry — I joined the Lahore robotics club last year, using simple past for a finished date.",
+              "Let me phrase that cleanly: I achieved two major milestones (not \"did many achievements\") with our team.",
+              "Since joining, I have led three peer workshops and strengthened my qualification in teamwork."
+            ],
+            "urduTip": "گزشتہ سال (last year) کے ساتھ ماضی مطلق (\"I joined\") اور کامیابی کے لیے \"achieved milestones\" بولیں۔"
+          }
         }
       },
       {
@@ -22189,22 +24175,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "articulate",
-              "stressGuide": "ar-TIK-yoo-lit",
-              "ipa": "/ɑːˈtɪk.jʊ.lət/",
-              "tip": "Stress TIK crisply and keep the ending light."
-            },
-            {
               "word": "shortlist",
               "stressGuide": "SHORT-list",
               "ipa": "/ˈʃɔːt.lɪst/",
-              "tip": "Put main stress on SHORT and pronounce the final /st/ clearly."
+              "tip": "Hit \"SHORT\" crisply when naming selected interview candidates."
             },
             {
-              "word": "aspiration",
-              "stressGuide": "as-pi-RAY-shun",
-              "ipa": "/ˌæs.pɪˈreɪ.ʃən/",
-              "tip": "Lift stress onto RAY cleanly."
+              "word": "fellowship",
+              "stressGuide": "FEL-oh-ship",
+              "ipa": "/ˈfel.əʊ.ʃɪp/",
+              "tip": "Stress the opening \"FEL\" cleanly when discussing academic programs."
+            },
+            {
+              "word": "confident",
+              "stressGuide": "KON-fih-dunt",
+              "ipa": "/ˈkɒn.fɪ.dənt/",
+              "tip": "Avoid \"very much confident\" — say \"feel confident\" smoothly and steadily."
             }
           ],
           "shadowLines": [
@@ -22221,63 +24207,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Six dedicated students from our campus made the ______ for the national coding camp.",
+              "prompt": "1. Before we conclude the Islamabad panel interview, may I ask one ______ about mentorship sessions?",
               "opts": [
-                "shortlist",
-                "noticeboard",
-                "headline"
+                "doubt",
+                "question",
+                "doubting"
               ],
-              "ans": "shortlist",
-              "category": "structure",
-              "explanation": "A \"shortlist\" is the final list of selected candidates invited to interview."
+              "ans": "question",
+              "category": "error_spot",
+              "explanation": "Always use \"ask a question\" in interviews — never \"ask one doubt\"."
             },
             {
               "id": "q2",
-              "prompt": "2. When the projector failed, Hina ______ responsibility and drew a clear backup chart.",
+              "prompt": "2. Sharing one specific project result helps a candidate ______ out on a competitive shortlist.",
               "opts": [
-                "took",
-                "made",
-                "did"
+                "say",
+                "walk",
+                "stand"
               ],
-              "ans": "took",
-              "category": "tense",
-              "explanation": "Use the natural past collocation \"took responsibility\"."
+              "ans": "stand",
+              "category": "collocation",
+              "explanation": "\"Stand out\" is the natural career collocation meaning be memorably impressive."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the cleanest Result signpost to finish a Situation-Action-Result interview answer:",
+              "prompt": "3. I feel ______ in my presentation skills because I have rehearsed weekly with peers.",
               "opts": [
-                "Unless, our team presented calmly and earned second place.",
-                "As a result, our team presented calmly and earned second place.",
-                "Although, our team presented calmly and earned second place."
+                "confident",
+                "very much confident",
+                "much confident"
               ],
-              "ans": "As a result, our team presented calmly and earned second place.",
-              "category": "connector",
-              "explanation": "\"As a result\" highlights the measurable outcome of your personal action."
+              "ans": "confident",
+              "category": "structure",
+              "explanation": "Use \"feel confident\" or \"quite confident\" cleanly — never \"very much confident\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which interview reply expresses poised, evidence-based confidence?",
+              "prompt": "4. Heavy rain disrupted our outdoor booth; ______, staying adaptable kept every demo running indoors.",
               "opts": [
-                "Actually I am very much confident in everything.",
-                "Actually I very much confident for this.",
-                "I feel confident because I have practiced guiding team presentations."
+                "unless",
+                "however",
+                "because of"
               ],
-              "ans": "I feel confident because I have practiced guiding team presentations.",
-              "category": "error_spot",
-              "explanation": "Avoid \"Actually I am very much confident\"; back \"I feel confident\" with brief, genuine proof."
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" pivots smoothly from a real setback to your adaptable action."
             },
             {
               "id": "q5",
-              "prompt": "5. Which closing line asks the interview panel for details accurately?",
+              "prompt": "5. Which interview closing shows the most poised, courteous professionalism?",
               "opts": [
-                "I want to ask one doubt about the weekly mentor schedule.",
-                "Clear my one doubt about the weekly mentor schedule.",
-                "May I ask one question about the weekly mentor schedule?"
+                "I want to ask one doubt about money and timing right now.",
+                "Please put me on the shortlist because I am very much confident.",
+                "Thank you for your time today — before we finish, may I ask one question about how fellows collaborate on lab projects?"
               ],
-              "ans": "May I ask one question about the weekly mentor schedule?",
-              "category": "error_spot",
-              "explanation": "Always say \"ask a question\" (never \"ask one doubt\") in standard English interviews."
+              "ans": "Thank you for your time today — before we finish, may I ask one question about how fellows collaborate on lab projects?",
+              "category": "register",
+              "explanation": "Combining gratitude with a thoughtful question about teamwork leaves a memorable closing impression."
             }
           ],
           "writingPrompt": "Write a 65–110 word Situation-Action-Result interview script describing how you solved a real school challenge, plus one polite closing question you would ask an Islamabad scholarship panel.",
@@ -22295,7 +24281,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Include all three Situation -> Action -> Result steps clearly in past simple.",
             "Express confidence with brief proof (avoid \"Actually I am very much confident\").",
             "End with \"May I ask one question about...?\" (never \"one doubt\")."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "may I ask one question",
+              "linkingGuide": "may-y ASK wun KWES-chun",
+              "ipa": "/meɪ aɪ ɑːsk wʌn ˈkwes.tʃən/",
+              "tip": "Replace \"I want to ask one doubt\" with gracious \"May I ask one question about...?\""
+            },
+            {
+              "phrase": "I feel confident because",
+              "linkingGuide": "y FEEL KON-fih-dunt bih-KUZ",
+              "ipa": "/aɪ fiːl ˈkɒn.fɪ.dənt bɪˈkɒz/",
+              "tip": "Back confidence immediately with real practice evidence instead of saying \"very much confident\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a mock fellowship panel interview in Islamabad when structuring an answer or closing politely:",
+            "phrases": [
+              "May I take two seconds to structure my answer clearly? First, the situation was...",
+              "Sorry — before we finish, may I ask one question (not \"one doubt\") about the fellowship schedule?",
+              "I feel confident in my teamwork skills because I have led two inter-school projects this year."
+            ],
+            "urduTip": "انٹرویو کے آخر میں سوال پوچھنے کے لیے \"one doubt\" کے بجائے \"May I ask one question...?\" بولیں۔"
+          }
         }
       },
       {
@@ -22406,22 +24415,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "motivation",
-              "stressGuide": "moh-ti-VAY-shun",
-              "ipa": "/ˌməʊ.tɪˈveɪ.ʃən/",
-              "tip": "Stress VAY clearly and keep the opening \"moh\" smooth."
+              "word": "mentorship",
+              "stressGuide": "MEN-tor-ship",
+              "ipa": "/ˈmen.tɔː.ʃɪp/",
+              "tip": "Hit \"MEN\" cleanly when expressing gratitude for senior guidance."
             },
             {
-              "word": "accomplishment",
-              "stressGuide": "uh-KOM-plish-munt",
-              "ipa": "/əˈkʌm.plɪʃ.mənt/",
-              "tip": "Put main stress on KOM in the second syllable."
+              "word": "internship",
+              "stressGuide": "IN-turn-ship",
+              "ipa": "/ˈɪn.tɜːn.ʃɪp/",
+              "tip": "Stress the opening \"IN\" crisply when describing hands-on career learning."
             },
             {
-              "word": "qualification",
-              "stressGuide": "kwol-i-fi-KAY-shun",
-              "ipa": "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/",
-              "tip": "Lift stress onto KAY cleanly before \"shun\"."
+              "word": "contribution",
+              "stressGuide": "kon-trih-BYOO-shun",
+              "ipa": "/ˌkɒn.trɪˈbjuː.ʃən/",
+              "tip": "Lift \"BYOO\" smoothly when highlighting what you bring to a program."
             }
           ],
           "shadowLines": [
@@ -22438,63 +24447,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Volunteering at our neighbourhood library is a practical way to ______ experience before college.",
+              "prompt": "1. I am eager ______ learn practical data-logging and solar-testing skills during this internship.",
               "opts": [
-                "build",
-                "do",
-                "prepone"
+                "to",
+                "for",
+                "in"
               ],
-              "ans": "build",
-              "category": "structure",
-              "explanation": "Use the natural career collocation \"build experience\" (or \"gain experience\")."
+              "ans": "to",
+              "category": "error_spot",
+              "explanation": "Follow \"eager\" with the infinitive \"to + base verb\" (\"eager to learn\"), never \"eager for learning\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Last summer six shortlisted students ______ directly with engineers at the Faisalabad innovation hub.",
+              "prompt": "2. Working alongside Faisalabad mentors will help me ______ into a more articulate problem-solver.",
               "opts": [
-                "have worked",
-                "worked",
-                "working"
+                "in growing",
+                "grow",
+                "growing"
               ],
-              "ans": "worked",
-              "category": "tense",
-              "explanation": "\"Last summer\" marks a finished past period, requiring simple past \"worked\"."
+              "ans": "grow",
+              "category": "structure",
+              "explanation": "Use \"help + person + base verb\" (\"help me grow\"), never \"help me in growing\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best linking phrase to connect your school achievement to your future goal:",
+              "prompt": "3. Volunteering at the community library is a practical way to ______ real leadership experience.",
               "opts": [
-                "Although this accomplishment, I am eager to learn how teams scale solar prototypes.",
-                "Unless this accomplishment, I am eager to learn how teams scale solar prototypes.",
-                "Building on this accomplishment, I am eager to learn how teams scale solar prototypes."
+                "do",
+                "say",
+                "build"
               ],
-              "ans": "Building on this accomplishment, I am eager to learn how teams scale solar prototypes.",
-              "category": "connector",
-              "explanation": "\"Building on this accomplishment\" links past evidence smoothly to future growth."
+              "ans": "build",
+              "category": "collocation",
+              "explanation": "\"Build experience\" is the standard career-readiness collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which personal-statement sentence uses \"eager\" cleanly?",
+              "prompt": "4. I already led our school electronics corner; ______, this mentorship will deepen my technical range.",
               "opts": [
-                "I am eager of learning practical lab testing skills.",
-                "I am eager for learning practical lab testing skills.",
-                "I am eager to learn practical lab testing skills."
+                "building on that experience",
+                "unless",
+                "although"
               ],
-              "ans": "I am eager to learn practical lab testing skills.",
-              "category": "error_spot",
-              "explanation": "Always pair \"eager\" with \"to + base verb\" (\"eager to learn\")."
+              "ans": "building on that experience",
+              "category": "connector",
+              "explanation": "\"Building on that experience\" ties past accomplishments directly to future internship goals."
             },
             {
               "id": "q5",
-              "prompt": "5. Which closing sentence uses \"help me\" accurately?",
+              "prompt": "5. Last winter our Faisalabad club ______ a free study guide for sixty incoming ninth-graders.",
               "opts": [
-                "This mentorship will help me grow as a clear speaker.",
-                "This mentorship will help me for growing as a clear speaker.",
-                "This mentorship will help me in growing as a clear speaker."
+                "publish",
+                "published",
+                "publishing"
               ],
-              "ans": "This mentorship will help me grow as a clear speaker.",
-              "category": "error_spot",
-              "explanation": "Follow \"help me\" directly with the base verb (\"grow\") or \"to grow\", never \"in growing\"."
+              "ans": "published",
+              "category": "tense",
+              "explanation": "\"Last winter\" requires simple past tense \"published\"."
             }
           ],
           "writingPrompt": "Write a focused 80–120 word Statement of Purpose paragraph applying for a summer mentorship or internship in Faisalabad, connecting your motivation, one school accomplishment, and what you are eager to learn.",
@@ -22512,17 +24521,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"eager to learn\" (not \"eager for learning\") and \"help me grow\" (not \"in growing\").",
             "Include all three Statement of Purpose parts: Motivation -> School Accomplishment -> Program Fit.",
             "Stay crisp and genuine within 80–120 words with zero memorized clichés."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "eager to learn",
+              "linkingGuide": "EE-ger tuh LURN",
+              "ipa": "/ˈiː.ɡər tə lɜːn/",
+              "tip": "Always pair \"eager\" with \"to + base verb\" (\"eager to learn\", never \"eager for learning\")."
+            },
+            {
+              "phrase": "help me grow",
+              "linkingGuide": "HELP mee GROH",
+              "ipa": "/help miː ɡrəʊ/",
+              "tip": "Use clean \"help me grow\" (or \"help me to grow\") — never \"help me in growing\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When polishing a statement of purpose for a Faisalabad summer internship:",
+            "phrases": [
+              "Sorry — I am eager to learn new lab skills, using \"to + base verb\" instead of \"for learning\".",
+              "Let me tighten that goal sentence: this mentorship will help me grow (not \"help me in growing\").",
+              "In short, linking my past school contribution to what I hope to learn makes my statement focused."
+            ],
+            "urduTip": "\"eager to learn\" اور \"help me grow\" ہمیشہ سادہ verb کے ساتھ بولیں اور لکھیں۔"
+          }
         }
       },
       {
         "id": "u16-l5",
         "unitId": "u16",
         "orderIndex": 5,
+        "title": "Answering 'Tell Me About a Challenge' With the STAR Method",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Master the gold-standard STAR framework (Situation -> Task -> Action -> Result) so you can turn a real school setback into a poised 60-second interview answer showing resilience, accountability, and growth from constructive feedback.",
+          "whyMatters": "Almost every scholarship and internship panel asks \"Tell me about a challenge you faced\" — STAR prevents rambling or blaming teammates and highlights your quiet resilience.",
+          "urduIntro": "اس سبق میں آپ STAR طریقے (صورت حال، ذمہ داری، عملی قدم اور نتیجہ) کے ذریعے انٹرویو میں کسی مشکل چیلنج کا باوقار اور منظم جواب دینا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Scholarship Readiness Workshop — Lahore",
+            "role": "Scholarship Applicant explaining how you recovered when a group science prototype failed 48 hours before exhibition day",
+            "goal": "Deliver a 4-beat STAR answer using \"resilient\", \"constructive\", \"take responsibility\", and \"accomplishment\" without blaming others or saying \"took tension\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common interview slips (\"took tension\", \"negative scolding\"), then reveal mature STAR English:",
+            "slipSentence": "When our model failed, I took too much tension, and our mentor gave me negative scolding about the wires.",
+            "correctedSentence": "When our prototype failed before the showcase, I stayed resilient, listened carefully to our mentor’s constructive feedback, and took responsibility for rewiring the sensor.",
+            "why": "Replace \"took tension\" with poised \"stayed resilient\" and replace \"negative scolding\" with professional \"constructive feedback\"."
+          },
+          "conceptTitle": "The STAR Blueprint for Poised Behavioural Answers",
+          "conceptLead": "Walk the panel through four brisk beats in 60 seconds: Situation (1 sentence), Task (your ownership), Action (what you specifically changed after constructive feedback), and Result (one measurable accomplishment).",
+          "urduConcept": "جواب کو چار مختصر حصوں میں بانٹیں: صورت حال (Situation)، اپنی ذمہ داری (Task)، تعمیری عمل (Action) اور حاصل ہونے والی کامیابی (Result)۔",
+          "keyRules": [
+            {
+              "title": "Spend Only One Sentence on the Problem (Situation & Task)",
+              "rule": "Describe the setback objectively without blaming classmates (\"Our solar sensor stopped reading two days before the fair, and my task was to diagnose the circuit\").",
+              "example": "Two days before Lahore’s science expo, our soil sensor gave erratic readings, and I took responsibility for fixing it."
+            },
+            {
+              "title": "Spotlight Resilience & Constructive Feedback (Action)",
+              "rule": "Show maturity by welcoming \"constructive feedback\" and staying \"resilient\" instead of saying \"I took tension\".",
+              "example": "Rather than panicking, I stayed resilient, asked our physics mentor for constructive feedback, and tested each solder joint step by step."
+            },
+            {
+              "title": "Close With One Concrete Outcome (Result)",
+              "rule": "End on a tangible accomplishment and what the challenge taught you for future teamwork.",
+              "example": "As a result, the sensor worked reliably all afternoon, earning second prize — an accomplishment that taught me calm troubleshooting."
+            }
+          ],
+          "badExample": "\"My partner broke our model so I took tension and the teacher gave negative scolding, then somehow it worked.\"",
+          "goodExample": "\"When our sensor failed two days before Lahore’s expo, I stayed resilient and took responsibility for testing each joint after our mentor’s constructive feedback — as a result, our exhibit ran smoothly and earned a proud accomplishment.\"",
+          "examples": [
+            {
+              "sentence": "Staying resilient during a tight deadline helped our robotics team spot and repair a loose wire calmly.",
+              "tip": "Focus on your own calm action rather than blaming teammates."
+            },
+            {
+              "sentence": "Welcoming constructive feedback from our lab mentor sharpened both my circuit design and speaking clarity.",
+              "tip": "Panels admire candidates who grow from guidance."
+            },
+            {
+              "sentence": "Taking responsibility for the rehearsal timetable turned a stressful week into a proud team accomplishment.",
+              "tip": "Always connect Action directly to a clear Result."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "I faced many problems so I took tension",
+              "naturalEnglish": "When our schedule fell behind, I stayed resilient and took responsibility for reorganizing tasks",
+              "urduHint": "\"took tension\" غیر معیاری ہے؛ انٹرویو میں \"stayed resilient\" اور \"took responsibility\" بولیں۔",
+              "explanation": "Replace \"took tension\" with composed leadership phrasing that highlights problem-solving."
+            },
+            {
+              "commonSlip": "The mentor gave me negative scolding",
+              "naturalEnglish": "The mentor shared constructive feedback that helped me improve",
+              "urduHint": "استاد یا سرپرست کی اصلاح کو \"constructive feedback\" کہنا پیشہ ورانہ پختگی کی علامت ہے۔",
+              "explanation": "Framing critique as \"constructive feedback\" signals emotional maturity and coachability."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Coach Farah",
+              "line": "Let us practice the toughest scholarship question here in Lahore: \"Tell me about a time a project did not go as planned.\"",
+              "highlight": "a project did not go as planned",
+              "urduGloss": "آؤ لاہور میں اسکالرشپ کے سب سے مشکل سوال کی مشق کریں: \"ایسا موقع بتائیں جب کوئی منصوبہ توقع کے مطابق نہ چلا ہو۔\""
+            },
+            {
+              "speaker": "Danyal",
+              "line": "Sure! Situation: two days before our district science fair, our solar moisture sensor stopped sending readings, and my task was to inspect the circuit.",
+              "highlight": "two days before our district science fair",
+              "urduGloss": "ضرور! صورت حال یہ تھی کہ ہمارے ضلعی سائنس میلے سے دو دن پہلے ہمارا سولر سینسر ریڈنگ دینا بند کر گیا، اور میری ذمہ داری سرکٹ چیک کرنا تھی۔"
+            },
+            {
+              "speaker": "Coach Farah",
+              "line": "Crisp opening — just one sentence! Now walk me through your Action without blaming anyone.",
+              "highlight": "walk me through your Action",
+              "urduGloss": "واضح آغاز — صرف ایک جملے میں! اب کسی پر الزام لگائے بغیر اپنا عملی قدم بتاؤ۔"
+            },
+            {
+              "speaker": "Danyal",
+              "line": "Instead of panicking, I stayed resilient, asked our physics teacher for constructive feedback, and took responsibility for resoldering two loose pins with my partner.",
+              "highlight": "stayed resilient, asked our physics teacher for constructive feedback",
+              "urduGloss": "گھبرانے کے بجائے میں پُراعتماد رہا، فزکس استاد سے تعمیری رہنمائی لی، اور اپنے ساتھی کے ساتھ دو ڈھیلے کنکشن دُرست کرنے کی ذمہ داری سنبھالی۔"
+            },
+            {
+              "speaker": "Coach Farah",
+              "line": "That sounds remarkably mature! Now finish strong with your Result and key takeaway.",
+              "highlight": "finish strong with your Result",
+              "urduGloss": "یہ بے حد پختہ انداز ہے! اب مضبوطی سے نتیجہ اور سیکھا ہوا سبق بیان کر کے مکمل کرو۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "resilient",
+              "stressGuide": "rih-ZIL-yunt",
+              "ipa": "/rɪˈzɪl.i.ənt/",
+              "tip": "Hit \"ZIL\" cleanly and blend the ending smoothly into \"-yunt\" (three crisp beats)."
+            },
+            {
+              "word": "constructive",
+              "stressGuide": "kun-STRUK-tiv",
+              "ipa": "/kənˈstrʌk.tɪv/",
+              "tip": "Stress the middle \"STRUK\" firmly and finish with a soft voiced \"/v/\"."
+            },
+            {
+              "word": "responsibility",
+              "stressGuide": "rih-spon-suh-BIL-uh-tee",
+              "ipa": "/rɪˌspɒn.səˈbɪl.ə.ti/",
+              "tip": "Place primary stress sharply on \"BIL\" so the six-syllable word glides cleanly."
+            }
+          ],
+          "shadowLines": [
+            "When our prototype failed before the expo, I stayed resilient and welcomed constructive feedback.",
+            "Taking responsibility for testing each joint turned a setback into a proud accomplishment."
+          ],
+          "speakPrompt": "Answer \"Tell me about a challenge you overcame\" aloud in 60 seconds using the 4-beat STAR method at a Lahore scholarship workshop. Include Situation, Task, Action (\"resilient\", \"constructive feedback\", \"took responsibility\"), and Result (\"accomplishment\").",
+          "speakStarter": "\"Two days before ______, our team faced ______. I took responsibility for ______. Staying resilient, I welcomed constructive feedback from ______ and ______. As a result, ______, which remains a proud accomplishment.\"",
+          "speakingFrame": [
+            "Situation & Task: state the setback and your ownership in 1–2 crisp sentences.",
+            "Action: highlight staying resilient and applying constructive feedback.",
+            "Result: share the concrete outcome and what the accomplishment taught you."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Rather than blaming teammates, I chose to ______ responsibility for reorganizing our testing schedule.",
+              "opts": [
+                "make",
+                "do",
+                "take"
+              ],
+              "ans": "take",
+              "category": "collocation",
+              "explanation": "\"Take responsibility for\" is the exact career and leadership collocation."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Listening calmly to ______ feedback from our physics teacher helped us repair the sensor quickly.",
+              "opts": [
+                "constructive",
+                "angry",
+                "careless"
+              ],
+              "ans": "constructive",
+              "category": "collocation",
+              "explanation": "\"Constructive feedback\" describes helpful guidance aimed at improvement."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. When the deadline tightened unexpectedly, Danyal stayed ______ and tested one wire at a time.",
+              "opts": [
+                "took tension",
+                "resilient",
+                "tensioned"
+              ],
+              "ans": "resilient",
+              "category": "error_spot",
+              "explanation": "Use mature adjective \"resilient\" instead of non-standard \"took tension\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. We tested every joint carefully; ______, the solar sensor worked reliably throughout the fair.",
+              "opts": [
+                "although",
+                "unless",
+                "as a result"
+              ],
+              "ans": "as a result",
+              "category": "connector",
+              "explanation": "\"As a result\" cleanly introduces the final R (Result) beat of a STAR answer."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which STAR response frames a past setback with the strongest maturity for a scholarship panel?",
+              "opts": [
+                "When our prototype stalled two days before the fair, I stayed resilient, sought constructive feedback, and took responsibility for rewiring — earning second prize.",
+                "My partner ruined our wires and I took huge tension until the teacher scolded us.",
+                "I never face challenges because everything I do is flawless."
+              ],
+              "ans": "When our prototype stalled two days before the fair, I stayed resilient, sought constructive feedback, and took responsibility for rewiring — earning second prize.",
+              "category": "register",
+              "explanation": "Accountability, coachability, and a clear concrete result impress every scholarship panel."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word STAR-method interview reflection describing a school project setback in Lahore, how you stayed resilient, applied constructive feedback, took responsibility, and reached a proud accomplishment.",
+          "writingPlaceholder": "Example: Two days before our Lahore district science expo, our solar sensor unexpectedly stopped recording data. Rather than panicking, I took responsibility...",
+          "writingSample": "Two days before our Lahore district science expo, our battery-powered soil sensor unexpectedly stopped sending readings. My task was to diagnose the circuit before morning judging. Rather than panicking or blaming teammates, I stayed resilient and asked our physics mentor for constructive feedback. Taking responsibility for each step, I tested every wire joint methodically and resoldered two loose pins alongside my lab partner. As a result, our exhibit operated reliably all afternoon and earned second place — a proud accomplishment that taught me how calm accountability turns setbacks into lasting growth.",
+          "rubricKeywords": [
+            "resilient",
+            "constructive",
+            "responsibility",
+            "accomplishment",
+            "result",
+            "tested"
+          ],
+          "writingChecklist": [
+            "Structure clearly across Situation, Task, Action, and Result (STAR).",
+            "Avoid blaming teammates or writing \"took tension\" / \"negative scolding\".",
+            "Highlight staying resilient, taking responsibility, and applying constructive feedback."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "take responsibility for",
+              "linkingGuide": "TAYK rih-spon-suh-BIL-uh-tee fer",
+              "ipa": "/teɪk rɪˌspɒn.səˈbɪl.ə.ti fɔː/",
+              "tip": "Land cleanly on \"TAKE\" and \"BIL\" to project calm accountability."
+            },
+            {
+              "phrase": "constructive feedback",
+              "linkingGuide": "kun-STRUK-tiv FEED-bak",
+              "ipa": "/kənˈstrʌk.tɪv ˈfiːd.bæk/",
+              "tip": "Pair both stresses evenly so panels hear openness to coaching."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a STAR interview answer if you realize you spent too long describing the problem:",
+            "phrases": [
+              "To focus on the action I took, I stayed resilient and asked our mentor for constructive feedback.",
+              "Sorry — instead of saying \"took tension\", what I mean is I stayed calm and took responsibility for testing each step.",
+              "And the key result was an accomplishment our whole team felt proud to present."
+            ],
+            "urduTip": "اگر مسئلے کی تفصیل طویل ہو جائے تو فوراً عمل کی طرف آئیں: \"To focus on the action I took...\""
+          }
+        }
+      },
+      {
+        "id": "u16-l6",
+        "unitId": "u16",
+        "orderIndex": 6,
+        "title": "Role-Play: Asking Insightful Closing Questions in an Interview",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Complete a polished 6-turn closing interview exchange with an Islamabad STEM Internship Panel — turning \"Do you have any questions for us?\" into your strongest moment by asking thoughtful questions about mentorship, projects, and next steps.",
+          "whyMatters": "Saying \"No sir, I have no questions\" wastes a golden chance to stand out — insightful closing questions demonstrate genuine initiative, preparation, and professional follow-up.",
+          "urduIntro": "اسلام آباد اسٹیم انٹرن شپ پینل کے ساتھ چھ جملوں کے مکالمے میں انٹرویو کے اختتام پر بامقصد اور ذہین سوالات پوچھنے اور شائستہ فالو اپ کی مشق کریں۔",
+          "scenario": {
+            "setting": "STEM Internship Panel — Islamabad",
+            "role": "Shortlisted Student Candidate closing a panel interview with two engineers by asking thoughtful questions about team projects, mentorship, and decision timelines",
+            "goal": "Ask two polished indirect closing questions using \"initiative\", \"aspiration\", \"follow up\", and \"stand out\" while avoiding \"no any questions\" or inverted-order errors."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two classic interview-closing slips (\"no any questions\", \"When you will inform\"), then reveal polished professional English:",
+            "slipSentence": "No sir, I have no any questions — just tell me when you will inform me selection?",
+            "correctedSentence": "Thank you — yes, may I ask how interns collaborate with mentors during month one, and could you share when shortlisted applicants should expect an update?",
+            "why": "Never use double negative \"no any\" or skip questions; keep indirect questions in statement word order (\"when shortlisted applicants should expect...\")."
+          },
+          "conceptTitle": "Fluency Sprint: Memorable Closing Questions & Follow-Up",
+          "conceptLead": "When interviewers invite questions, shine with two concise inquiries: one focused on learning/contribution (\"how interns show initiative on projects\") and one gracious timeline check (\"when shortlisted applicants should expect an update\"), followed by a warm thank-you.",
+          "urduConcept": "انٹرویو کے اختتام پر دو بامقصد سوال پوچھیں: ایک سیکھنے یا ٹیم کے کام کے بارے میں اور دوسرا شائستگی سے نتیجے کے وقت کے بارے میں، پھر شکریہ ادا کریں۔",
+          "keyRules": [
+            {
+              "title": "Never Say \"No, I Have No Any Questions\"",
+              "rule": "Prepare two sincere questions showing genuine curiosity about mentorship, skills, or community impact.",
+              "example": "Yes, thank you — may I ask what qualities help summer interns show strong initiative early on?"
+            },
+            {
+              "title": "Use Polite Statement Word Order in Timeline Questions",
+              "rule": "Ask \"Could you share when shortlisted candidates should expect an update?\" — never \"When you will inform me?\"",
+              "example": "Could you share when shortlisted applicants might expect an update on the next step?"
+            },
+            {
+              "title": "Promise a Gracious Professional Follow-Up",
+              "rule": "Thank the panel warmly for the opportunity and mention sending a brief follow-up thank-you email.",
+              "example": "Thank you both for the opportunity to speak today; I will be glad to follow up if you need my project portfolio."
+            }
+          ],
+          "badExample": "\"No sir, I have no any questions. Just tell me when you will inform selection result.\"",
+          "goodExample": "\"Thank you — yes, may I ask how interns collaborate with senior mentors on clean-energy projects, and could you share when shortlisted candidates should expect an update?\"",
+          "examples": [
+            {
+              "sentence": "May I ask how summer interns can best show initiative during their first two weeks on the team?",
+              "tip": "Asking how to contribute immediately helps you stand out."
+            },
+            {
+              "sentence": "Could you share when shortlisted applicants should expect an update on final decisions?",
+              "tip": "Indirect polite phrasing sounds poised and unhurried."
+            },
+            {
+              "sentence": "Thank you for the opportunity today — may I follow up by email with my robotics lab photos?",
+              "tip": "Courteous follow-up reinforces genuine aspiration."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "No sir, I have no any questions",
+              "naturalEnglish": "Thank you — yes, may I ask how interns collaborate with mentors during the first month?",
+              "urduHint": "\"no any\" گرامر کے لحاظ سے غلط ہے، اور انٹرویو میں ہمیشہ کم از کم ایک اچھا سوال پوچھنا چاہیے۔",
+              "explanation": "Avoid double determiner \"no any\" and prepare thoughtful questions that showcase genuine curiosity."
+            },
+            {
+              "commonSlip": "When you will inform me selection?",
+              "naturalEnglish": "Could you share when shortlisted applicants should expect an update?",
+              "urduHint": "نتیجے کے وقت کے بارے میں بالواسطہ اور شائستہ انداز میں پوچھیں: \"Could you share when...?\"",
+              "explanation": "Polite indirect questions keep statement word order (\"when shortlisted applicants should expect\")."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Panelist Dr. Naeem",
+              "line": "Thank you, Ayesha — your STAR example was very clear. Before we wrap up our Islamabad internship interview, do you have any questions for our panel?",
+              "highlight": "do you have any questions for our panel",
+              "urduGloss": "شکریہ عائشہ — تمہاری STAR مثال بہت واضح تھی۔ اسلام آباد انٹرن شپ انٹرویو ختم کرنے سے پہلے کیا تمہارا ہمارے پینل سے کوئی سوال ہے؟"
+            },
+            {
+              "speaker": "Ayesha",
+              "line": "Thank you, Dr. Naeem — yes! Since my aspiration is to design clean-water sensors, may I ask how summer interns collaborate with mentors during the first month?",
+              "highlight": "how summer interns collaborate with mentors",
+              "urduGloss": "شکریہ ڈاکٹر نعیم — جی ہاں! چونکہ میرا مقصد صاف پانی کے سینسر بنانا ہے، کیا میں پوچھ سکتی ہوں کہ پہلے مہینے میں انٹرنز سرپرستوں کے ساتھ کیسے کام کرتے ہیں؟"
+            },
+            {
+              "speaker": "Panelist Dr. Naeem",
+              "line": "Wonderful question! Every intern pairs with one senior engineer, reviews real lab data in week one, and pitches a mini improvement by week four.",
+              "highlight": "pitches a mini improvement by week four",
+              "urduGloss": "بہترین سوال! ہر انٹرن ایک سینئر انجینئر کے ساتھ کام کرتا ہے، پہلے ہفتے میں اصل لیب ڈیٹا دیکھتا ہے اور چوتھے ہفتے تک ایک مختصر بہتری تجویز کرتا ہے۔"
+            },
+            {
+              "speaker": "Ayesha",
+              "line": "That hands-on structure sounds inspiring — what helps a student intern show strong initiative and truly stand out during that first project?",
+              "highlight": "show strong initiative and truly stand out",
+              "urduGloss": "یہ عملی ڈھانچہ بہت حوصلہ افزا لگتا ہے — پہلے منصوبے کے دوران کون سی خوبی کسی طالب علم کو پہل کرنے اور نمایاں ہونے میں مدد دیتی ہے؟"
+            },
+            {
+              "speaker": "Panelist Dr. Naeem",
+              "line": "Documenting tests neatly, asking clarifying questions early, and sharing constructive updates make young interns stand out immediately.",
+              "highlight": "asking clarifying questions early",
+              "urduGloss": "ٹیسٹوں کا صاف ریکارڈ رکھنا، وقت پر وضاحتی سوالات پوچھنا اور تعمیری اپ ڈیٹس دینا نوجوان انٹرنز کو فوراً نمایاں کر دیتا ہے۔"
+            },
+            {
+              "speaker": "Ayesha",
+              "line": "Thank you for sharing that advice! Finally, could you share when shortlisted applicants should expect an update? I will also gladly follow up with my project portfolio if helpful.",
+              "highlight": "when shortlisted applicants should expect an update",
+              "urduGloss": "یہ مشورہ دینے کا شکریہ! آخر میں کیا آپ بتا سکتے ہیں کہ منتخب امیدواروں کو اپ ڈیٹ کب تک ملے گی؟ اگر مفید ہو تو میں اپنا پروجیکٹ پورٹ فولیو بھی فالو اپ میں بھیج دوں گی۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "initiative",
+              "stressGuide": "ih-NISH-uh-tiv",
+              "ipa": "/ɪˈnɪʃ.ə.tɪv/",
+              "tip": "Hit \"NISH\" crisply to spotlight proactive career readiness."
+            },
+            {
+              "word": "opportunity",
+              "stressGuide": "op-er-TYOO-nuh-tee",
+              "ipa": "/ˌɒp.əˈtjuː.nə.ti/",
+              "tip": "Lift \"TYOO\" warmly when thanking the panel for speaking with you."
+            },
+            {
+              "word": "panel",
+              "stressGuide": "PAN-ul",
+              "ipa": "/ˈpæn.əl/",
+              "tip": "Stress \"PAN\" clearly with a crisp short \"a\" vowel."
+            }
+          ],
+          "shadowLines": [
+            "May I ask how summer interns collaborate with mentors and show strong initiative early on?",
+            "Could you share when shortlisted applicants should expect an update, and thank you for this opportunity."
+          ],
+          "speakPrompt": "Deliver a 60-second closing interview turn for an Islamabad STEM Internship Panel. Ask one insightful question about mentorship and how interns show initiative, ask one polite indirect timeline question, and close by offering a brief professional follow-up.",
+          "speakStarter": "\"Thank you for inviting my questions! Since my aspiration is ______, may I ask how interns ______ and show initiative? Also, could you share when shortlisted applicants should expect ______? Thank you for this opportunity — I would gladly follow up with ______.\"",
+          "speakingFrame": [
+            "Ask one tailored question connecting your aspiration to mentorship or initiative.",
+            "Ask one polite indirect timeline check (\"Could you share when shortlisted applicants...?\").",
+            "Thank the panel warmly for the opportunity and offer polite follow-up."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Could you kindly share when shortlisted applicants ______ expect an update from the panel?",
+              "opts": [
+                "will they",
+                "should",
+                "do they"
+              ],
+              "ans": "should",
+              "category": "error_spot",
+              "explanation": "Polite indirect questions use statement word order (\"when applicants should expect...\")."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Asking thoughtful closing questions helps candidates show genuine ______ and stand out.",
+              "opts": [
+                "fatigue",
+                "rumour",
+                "initiative"
+              ],
+              "ans": "initiative",
+              "category": "collocation",
+              "explanation": "\"Show genuine initiative\" is a top-rated interview collocation."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Sending a concise thank-you email lets applicants ______ up professionally after an interview.",
+              "opts": [
+                "follow",
+                "take",
+                "say"
+              ],
+              "ans": "follow",
+              "category": "collocation",
+              "explanation": "\"Follow up\" is the standard career phrasal verb for polite post-interview contact."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. ______ my aspiration is to design clean-water sensors, I am curious about week-one lab pairing.",
+              "opts": [
+                "Unless",
+                "Since",
+                "Although"
+              ],
+              "ans": "Since",
+              "category": "connector",
+              "explanation": "\"Since\" neatly ties your career aspiration to why you are asking a specific question."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which response best answers \"Do you have any questions for our panel?\" at an Islamabad internship interview?",
+              "opts": [
+                "No sir, I have no any questions — just tell me when you will inform selection.",
+                "I do not know what to ask right now.",
+                "Yes, thank you — may I ask how interns collaborate with mentors during month one, and when shortlisted applicants might expect an update?"
+              ],
+              "ans": "Yes, thank you — may I ask how interns collaborate with mentors during month one, and when shortlisted applicants might expect an update?",
+              "category": "register",
+              "explanation": "Prepared, polite, indirect closing questions leave an unforgettable professional impression."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word polite post-interview follow-up email to an Islamabad STEM Internship Panel thanking them for the opportunity, referencing one insight from your closing questions, and reiterating your initiative and aspiration.",
+          "writingPlaceholder": "Example: Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with you today in Islamabad...",
+          "writingSample": "Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with your panel today in Islamabad. Learning how interns pair with senior engineers and pitch practical improvements by week four strengthened my aspiration to contribute to clean-water sensor design. I am eager to show strong initiative by documenting every lab test neatly and applying constructive feedback promptly. As promised, I am glad to follow up with my recent robotics project photos if helpful. I look forward to hearing from you. Sincerely, Ayesha Khan.",
+          "rubricKeywords": [
+            "opportunity",
+            "aspiration",
+            "initiative",
+            "follow",
+            "constructive",
+            "sincerely"
+          ],
+          "writingChecklist": [
+            "Thank the panel cleanly (\"Thank you for the opportunity...\") without \"golden chance\".",
+            "Reference one specific mentorship detail discussed during your closing questions.",
+            "Close professionally with \"follow up\" and \"I look forward to hearing from you\"."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "thank you for the opportunity",
+              "linkingGuide": "THANK yoo fer thee op-er-TYOO-nuh-tee",
+              "ipa": "/θæŋk juː fə ðiː ˌɒp.əˈtjuː.nə.ti/",
+              "tip": "Pronounce \"the\" as \"thee\" before \"opportunity\" for smooth, natural poise."
+            },
+            {
+              "phrase": "follow up by email",
+              "linkingGuide": "FOL-oh UP by EE-mayl",
+              "ipa": "/ˈfɒl.əʊ ʌp baɪ ˈiː.meɪl/",
+              "tip": "Link \"follow-up\" smoothly and maintain warm, polite confidence."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At the end of an interview if you catch a timeline-question word-order slip:",
+            "phrases": [
+              "Sorry — let me ask that more politely: could you share when shortlisted candidates should expect an update?",
+              "Thank you for explaining the mentorship pairing — that aligns directly with my aspiration in clean tech.",
+              "May I follow up briefly by email if any additional lab portfolio samples would be helpful?"
+            ],
+            "urduTip": "اختتام پر شائستہ فالو اپ کی پیشکش کے لیے کہیں: \"May I follow up briefly by email if additional samples would be helpful?\""
+          }
+        }
+      },
+      {
+        "id": "u16-l7",
+        "unitId": "u16",
+        "orderIndex": 7,
         "title": "Unit 14 Interview & Career Readiness Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 18,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver a polished 2-minute Career Exploration mock interview combining a 60-second self-introduction, a Situation-Action-Result example, and a natural, poised closing thank-you.",
@@ -22624,21 +25142,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "aspiration",
-              "stressGuide": "as-pi-RAY-shun",
+              "stressGuide": "as-pih-RAY-shun",
               "ipa": "/ˌæs.pɪˈreɪ.ʃən/",
-              "tip": "Stress RAY smoothly and keep your tone calm and confident."
+              "tip": "Hit \"RAY\" cleanly as you state your long-term learning goals."
             },
             {
-              "word": "adaptable",
-              "stressGuide": "uh-DAP-tuh-bul",
-              "ipa": "/əˈdæp.tə.bəl/",
-              "tip": "Place main stress on DAP clearly."
+              "word": "resilient",
+              "stressGuide": "rih-ZIL-yunt",
+              "ipa": "/rɪˈzɪl.i.ənt/",
+              "tip": "Stress \"ZIL\" smoothly when summarizing how you handle setbacks."
             },
             {
-              "word": "articulate",
-              "stressGuide": "ar-TIK-yoo-lit",
-              "ipa": "/ɑːˈtɪk.jʊ.lət/",
-              "tip": "Stress TIK sharply and keep the final syllable relaxed."
+              "word": "constructive",
+              "stressGuide": "kun-STRUK-tiv",
+              "ipa": "/kənˈstrʌk.tɪv/",
+              "tip": "Stress \"STRUK\" firmly to show openness to mentor guidance."
             }
           ],
           "shadowLines": [
@@ -22655,63 +25173,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence uses clean infinitive structure for a personal statement?",
+              "prompt": "1. I ______ in our Multan school science lab for two terms, organizing equipment before every practical.",
               "opts": [
-                "I am eager for learning new skills, and this fellowship will help me in growing.",
-                "I am eager to learn new skills, and this fellowship will help me grow.",
-                "I am eager to learn new skills, and this fellowship will help me in growing."
+                "have worked",
+                "am working",
+                "working"
               ],
-              "ans": "I am eager to learn new skills, and this fellowship will help me grow.",
-              "category": "structure",
-              "explanation": "Use \"eager to learn\" and \"help me grow\" without \"for\" or \"in\"."
+              "ans": "have worked",
+              "category": "error_spot",
+              "explanation": "Actions starting in the past and continuing now require present perfect (\"have worked ... for two terms\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Last November Sana ______ responsibility for welcoming thirty parents to our science fair.",
+              "prompt": "2. Thank you for the ______ to speak with your Multan selection panel today.",
               "opts": [
-                "has taken",
-                "taking",
-                "took"
+                "golden chance",
+                "opportunity",
+                "lucky shot"
               ],
-              "ans": "took",
-              "category": "tense",
-              "explanation": "Finished past marker \"Last November\" takes simple past \"took\"."
+              "ans": "opportunity",
+              "category": "collocation",
+              "explanation": "\"Thank you for the opportunity to speak with you\" is crisp, natural international interview English."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the cleanest opening to ask the interview panel about next steps:",
+              "prompt": "3. Staying ______ under pressure and welcoming constructive feedback helped our team finish on time.",
               "opts": [
-                "Before we wrap up, clarify my one doubt about the mentorship schedule.",
-                "Before we wrap up, may I ask one question about the mentorship schedule?",
-                "Before we wrap up, I want to ask one doubt about the mentorship schedule."
+                "empty",
+                "noisy",
+                "resilient"
               ],
-              "ans": "Before we wrap up, may I ask one question about the mentorship schedule?",
-              "category": "connector",
-              "explanation": "Always say \"May I ask one question...?\" rather than \"ask one doubt\"."
+              "ans": "resilient",
+              "category": "structure",
+              "explanation": "Adjective \"resilient\" cleanly completes \"staying + adjective\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence accurately describes an ongoing duration of two terms?",
+              "prompt": "4. I joined the electronics club last year; ______, I have led three student-run lab sessions.",
               "opts": [
-                "I working in the computer lab for two terms.",
-                "I am working in the computer lab since two terms.",
-                "I have worked in the computer lab for two terms."
+                "since then",
+                "unless",
+                "because of"
               ],
-              "ans": "I have worked in the computer lab for two terms.",
-              "category": "error_spot",
-              "explanation": "Use present perfect (\"have worked\") with \"for\" before a length of time (\"for two terms\")."
+              "ans": "since then",
+              "category": "connector",
+              "explanation": "\"Since then\" links a finished past milestone seamlessly to ongoing achievements."
             },
             {
               "id": "q5",
-              "prompt": "5. Which closing line sounds genuinely poised and natural in a modern interview?",
+              "prompt": "5. Which closing statement leaves the strongest, most professional impression at Mock Interview Day?",
               "opts": [
-                "Thank you for the opportunity to speak with you today.",
-                "Thank you for giving me this golden chance today.",
-                "Actually I am very much thankful for this golden chance."
+                "Thank you for giving me this golden chance, I have no any questions.",
+                "Thank you for the opportunity to speak with you today; before we close, may I ask one question about team mentorship?",
+                "Please select me fast because I am working here since two terms."
               ],
-              "ans": "Thank you for the opportunity to speak with you today.",
-              "category": "error_spot",
-              "explanation": "\"Thank you for the opportunity to speak with you today\" is warm, modern, and confident without over-ornate phrasing."
+              "ans": "Thank you for the opportunity to speak with you today; before we close, may I ask one question about team mentorship?",
+              "category": "register",
+              "explanation": "Combining natural gratitude with a thoughtful closing question finishes an interview at peak poise."
             }
           ],
           "writingPrompt": "Write a polished 75–120 word mock-interview summary combining your self-introduction, how long you have participated in a school role, one Situation-Action-Result accomplishment, and a poised closing thank-you.",
@@ -22729,7 +25247,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Verify \"My name is...\", \"I have a strong interest\", and \"I have worked ... for [duration]\".",
             "Check \"eager to learn\", \"help me grow\", and natural closing \"Thank you for the opportunity\".",
             "Include a concise Situation-Action-Result accomplishment that proves your strength."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u6",
+            "prompt": "Bridge from Unit 13: bring the calm Q&A poise and concise storytelling of youth presentations into your 2-minute Multan Mock Interview Day checkpoint.",
+            "answerHint": "Try \"Thank you for the opportunity to speak with you today; I have worked in our robotics lab for two terms and stayed resilient when solving circuit setbacks.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "I have worked in the lab for two terms",
+              "linkingGuide": "yv WURKT in thuh LAB fer TOO TURMZ",
+              "ipa": "/aɪv wɜːkt ɪn ðə læb fə tuː tɜːmz/",
+              "tip": "Pair present perfect (\"have worked\") with duration \"for two terms\" (never \"am working since two terms\")."
+            },
+            {
+              "phrase": "opportunity to speak with you",
+              "linkingGuide": "op-er-TYOO-nuh-tee tuh SPEEK with yoo",
+              "ipa": "/ˌɒp.əˈtjuː.nə.ti tə spiːk wɪð juː/",
+              "tip": "Use natural \"opportunity to speak with you\" instead of over-ornate \"golden chance\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 14 Mock Interview Checkpoint if you catch a \"since/for\" or phrasing slip:",
+            "phrases": [
+              "Sorry — I have worked in our Multan lab for two terms, using \"for\" with a length of time.",
+              "Let me phrase that naturally: thank you for the opportunity to speak with you today.",
+              "Before we finish, may I ask one question about how mentors support first-year fellows?"
+            ],
+            "urduTip": "مدت (two terms) کے ساتھ \"have worked ... for two terms\" اور شائستہ اختتام میں \"Thank you for the opportunity\" بولیں۔"
+          }
         }
       }
     ]
@@ -22742,7 +25288,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Reading, Critical Listening & Spoken Summaries",
     "summary": "Examine headlines critically, distinguish verified reporting from clickbait or bias, and summarize current stories accurately in your own words.",
     "whyItMatters": "Evaluating sources carefully and reporting facts objectively prepares you for Advanced academic reading and real-world decision-making.",
-    "speakingTargetMin": 40,
+    "speakingTargetMin": 62,
     "objectives": [
       "Spot sensational headlines, missing sources, and emotional bias in everyday digital articles.",
       "Report news facts accurately using neutral reporting verbs (\"reports\", \"notes\", \"estimates\").",
@@ -22814,6 +25360,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/əbˈdʒek.tɪv/",
         "urdu": "غیر جانبدار / معروضی",
         "ex": "An objective summary presents key facts without adding personal exaggeration."
+      },
+      {
+        "word": "credibility",
+        "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+        "urdu": "معتبر ہونے کا معیار",
+        "ex": "Checking publication dates and named experts helps readers judge a report’s credibility."
+      },
+      {
+        "word": "exaggerate",
+        "ipa": "/ɪɡˈzædʒ.ə.reɪt/",
+        "urdu": "مبالغہ آرائی کرنا",
+        "ex": "Clickbait posts often exaggerate minor school policy updates to attract rapid shares."
+      },
+      {
+        "word": "evidence",
+        "ipa": "/ˈev.ɪ.dəns/",
+        "urdu": "ثبوت / شواہد",
+        "ex": "Responsible journalists require verifiable evidence before publishing any health claim."
+      },
+      {
+        "word": "take out of context",
+        "ipa": "/teɪk aʊt əv ˈkɒn.tekst/",
+        "urdu": "سیاق و سباق سے ہٹا کر پیش کرنا",
+        "ex": "Short viral clips frequently take a speaker’s remark out of context and distort its meaning."
       }
     ],
     "requiresCheckpoint": true,
@@ -22958,63 +25528,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Reading a speaker's quote ______ context prevents readers from forming a misleading impression.",
+              "prompt": "1. A lot of false ______ spreads rapidly during rainy exam weeks unless readers verify dates.",
               "opts": [
-                "at",
-                "in",
-                "from"
+                "informations",
+                "an information",
+                "information"
               ],
-              "ans": "in",
-              "category": "structure",
-              "explanation": "The standard media-literacy phrase is \"in context\" (and its opposite is \"out of context\")."
+              "ans": "information",
+              "category": "error_spot",
+              "explanation": "\"Information\" is uncountable — never add \"-s\" or \"many\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Responsible student editors ______ every statistic before printing the Friday gazette.",
+              "prompt": "2. This Lahore business article ______ that rooftop solar panel prices fell steadily this quarter.",
               "opts": [
-                "verify",
-                "verifies",
-                "verifying"
+                "reports",
+                "is telling",
+                "telling"
               ],
-              "ans": "verify",
-              "category": "tense",
-              "explanation": "Plural subject \"Responsible student editors\" takes present simple \"verify\"."
+              "ans": "reports",
+              "category": "collocation",
+              "explanation": "\"The article reports that...\" is the exact journalistic attribution collocation."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector contrasting a sensational viral caption with verified reporting:",
+              "prompt": "3. Readers should look past a ______ headline to check whether verified dates and sources appear.",
               "opts": [
-                "The viral caption claimed schools closed; because the official circular reports a thirty-minute fog delay.",
-                "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
-                "The viral caption claimed schools closed; so the official circular reports a thirty-minute fog delay."
+                "polite",
+                "sensational",
+                "quiet"
               ],
-              "ans": "The viral caption claimed schools closed; however, the official circular reports a thirty-minute fog delay.",
-              "category": "connector",
-              "explanation": "\"However\" cleanly contrasts the misleading rumour with the verified fact."
+              "ans": "sensational",
+              "category": "collocation",
+              "explanation": "\"Sensational headline\" describes dramatic wording meant to shock rather than inform."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence treats \"information\" with accurate grammar?",
+              "prompt": "4. The viral caption looked alarming; ______, checking the original report showed no campus closure.",
               "opts": [
-                "Many fake informations spread online during winter fog.",
-                "A lot of false informations spread online during winter fog.",
-                "A lot of false information spreads online during winter fog."
+                "because of",
+                "unless",
+                "however"
               ],
-              "ans": "A lot of false information spreads online during winter fog.",
-              "category": "error_spot",
-              "explanation": "\"Information\" is uncountable — never add \"-s\" or use \"many\", and pair it with singular \"spreads\"."
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" contrasts an alarming clickbait caption with calm factual reality."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses a neutral, accurate reporting verb for a news article?",
+              "prompt": "5. Which editorial remark critiques a sensational draft headline with the most constructive newsroom register?",
               "opts": [
-                "The article is telling that textbook prices fell last month.",
-                "The article telling that textbook prices fell last month.",
-                "The article reports that textbook prices fell last month."
+                "Could we replace this sensational phrase with a neutral headline that states the verified date and source?",
+                "This headline is total trash — rewrite it immediately.",
+                "Nobody checks headlines anyway, just print it."
               ],
-              "ans": "The article reports that textbook prices fell last month.",
-              "category": "error_spot",
-              "explanation": "Use neutral reporting verbs like \"reports that\", \"notes that\", or \"states that\" for articles and bulletins."
+              "ans": "Could we replace this sensational phrase with a neutral headline that states the verified date and source?",
+              "category": "register",
+              "explanation": "Constructive editorial coaching improves journalistic standards while respecting teammates."
             }
           ],
           "writingPrompt": "Write a 65–110 word editorial desk note for your Lahore school newspaper explaining why students should look past sensational headlines, cross-check sources, and share verified facts in context.",
@@ -23032,7 +25602,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Keep \"information\" uncountable and singular (\"a lot of false information spreads\").",
             "Use neutral reporting verbs (\"reports that\", \"states that\") — never \"is telling that\".",
             "Include all three media checks (source, evidence, objective tone) clearly."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u16",
+            "prompt": "Bridge from Unit 14: recall how you verified every scholarship qualification carefully before evaluating whether a viral news headline is verified or sensational.",
+            "answerHint": "Try \"Just as we verify every qualification before applying, responsible readers check official sources before trusting a sensational headline.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "a lot of false information",
+              "linkingGuide": "uh LOT-uv FAWLS in-fer-MAY-shun",
+              "ipa": "/ə lɒt əv fɔːls ˌɪn.fəˈmeɪ.ʃən/",
+              "tip": "Keep uncountable \"information\" strictly singular (never \"many fake informations\")."
+            },
+            {
+              "phrase": "the article reports that",
+              "linkingGuide": "thee AR-tih-kul rih-PORTS thut",
+              "ipa": "/ðiː ˈɑː.tɪ.kəl rɪˈpɔːts ðæt/",
+              "tip": "Use crisp journalistic verb \"reports that\" instead of continuous \"is telling that\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "At the Lahore school newspaper desk when clarifying why a sensational headline needs review:",
+            "phrases": [
+              "Sorry — a lot of false information spreads fast online, keeping \"information\" uncountable.",
+              "Let me attribute that accurately: the article reports that solar prices fell, rather than \"is telling that\".",
+              "Before we reprint this headline, let us check who published it and what evidence supports it."
+            ],
+            "urduTip": "صحافتی زبان میں غیر قابلِ شمار \"information\" اور مستند فعل \"the article reports that\" استعمال کریں۔"
+          }
         }
       },
       {
@@ -23175,63 +25773,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Direct: \"Twelve new electric buses will start next month.\" -> Officials stated that twelve new electric buses ______ start the following month.",
+              "prompt": "1. The school transport coordinator ______ me that the Rawalpindi route notice was genuine.",
               "opts": [
-                "will",
-                "would",
-                "are"
+                "said",
+                "told",
+                "speaking"
               ],
-              "ans": "would",
-              "category": "tense",
-              "explanation": "In past reported speech (\"stated that\"), shift \"will\" back cleanly to \"would\"."
+              "ans": "told",
+              "category": "error_spot",
+              "explanation": "Always use \"told + person\" (\"told me\") or \"said to + person\", never \"said me\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Which person can provide direct firsthand observations of an event for a news article?",
+              "prompt": "2. Yesterday’s municipal bulletin ______ three new electric bus stops serving local colleges.",
               "opts": [
-                "qualification",
-                "headline",
-                "eyewitness"
+                "mentions about",
+                "mentioning about",
+                "mentions"
               ],
-              "ans": "eyewitness",
+              "ans": "mentions",
               "category": "structure",
-              "explanation": "An \"eyewitness\" personally saw an event happen and can share firsthand details."
+              "explanation": "Transitive verb \"mentions\" takes its object directly without \"about\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to pair an official claim with a commuter’s concern objectively:",
+              "prompt": "3. City planners stated that air-quality sensors ______ operating smoothly across four corridors.",
               "opts": [
-                "Officials noted lower fuel costs, while a commuter noted that evening queues remained long.",
-                "Officials noted lower fuel costs, because a commuter noted that evening queues remained long.",
-                "Officials noted lower fuel costs, so a commuter noted that evening queues remained long."
+                "were",
+                "are yesterday",
+                "be"
               ],
-              "ans": "Officials noted lower fuel costs, while a commuter noted that evening queues remained long.",
-              "category": "connector",
-              "explanation": "\"While\" balances two distinct perspectives calmly without taking a biased side."
+              "ans": "were",
+              "category": "tense",
+              "explanation": "Past reporting verb \"stated\" triggers tense backshift to past continuous (\"were operating\")."
             },
             {
               "id": "q4",
-              "prompt": "4. Which reported-speech sentence uses \"told\" and \"said\" accurately?",
+              "prompt": "4. An ______ confirmed that electric buses arrived every fifteen minutes during morning rush hour.",
               "opts": [
-                "The librarian said me that the notice was genuine.",
-                "The librarian told that the notice was genuine.",
-                "The librarian told me that the notice was genuine."
+                "rumour",
+                "eyewitness",
+                "deadline"
               ],
-              "ans": "The librarian told me that the notice was genuine.",
-              "category": "error_spot",
-              "explanation": "Use \"told + person\" (\"told me\") or \"said + that\" (\"said that\") — never \"said me\"."
+              "ans": "eyewitness",
+              "category": "collocation",
+              "explanation": "\"Eyewitness confirmed\" is crisp, standard news reporting vocabulary."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses the verb \"mention\" cleanly?",
+              "prompt": "5. Officials published the new route map; ______, student commuters shared practical feedback on stop signs.",
               "opts": [
-                "The air-quality report mentioning about three electric bus routes.",
-                "The air-quality report mentions three electric bus routes.",
-                "The air-quality report mentions about three electric bus routes."
+                "because of",
+                "unless",
+                "meanwhile"
               ],
-              "ans": "The air-quality report mentions three electric bus routes.",
-              "category": "error_spot",
-              "explanation": "Drop \"about\" directly after \"mentions\" — place the topic right after the verb."
+              "ans": "meanwhile",
+              "category": "connector",
+              "explanation": "\"Meanwhile\" balances official statements cleanly alongside commuter perspectives."
             }
           ],
           "writingPrompt": "Write a 65–110 word objective summary of Rawalpindi's new electric-bus and air-quality report using reported speech (\"stated that\", \"told me that\") and \"mentions\" accurately without bias.",
@@ -23249,7 +25847,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check every reported sentence for \"told me that\" (never \"said me\") and past tense backshift (\"would\", \"was\").",
             "Verify \"mentions [topic]\" with zero \"about\" after it.",
             "Include both an official source and an eyewitness perspective for balanced reporting."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "told me that",
+              "linkingGuide": "TOHLD mee thut",
+              "ipa": "/təʊld miː ðæt/",
+              "tip": "Use \"told me that\" (or \"said to me that\") — never \"said me that\"."
+            },
+            {
+              "phrase": "mentions three new routes",
+              "linkingGuide": "MEN-shunz THREE nyoo ROOTS",
+              "ipa": "/ˈmen.ʃənz θriː njuː ruːts/",
+              "tip": "Go straight from \"mentions\" to the object — never add \"about\" (\"mentions about\")."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When summarizing a Rawalpindi public-transport report aloud and correcting reporting-verb syntax:",
+            "phrases": [
+              "Sorry — the coordinator told me that the notice was genuine, using \"told me\" instead of \"said me\".",
+              "Let me tighten that attribution: the report mentions three electric bus routes directly, without \"about\".",
+              "To keep our summary objective, let me attribute each figure clearly to the municipal transport bulletin."
+            ],
+            "urduTip": "\"told me\" کے ساتھ مخاطب آتا ہے اور \"mentions\" کے ساتھ کبھی \"about\" نہیں لگتا۔"
+          }
         }
       },
       {
@@ -23363,19 +25984,19 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "word": "bias",
               "stressGuide": "BY-us",
               "ipa": "/ˈbaɪ.əs/",
-              "tip": "Two clear syllables: stress BY strongly and finish gently on \"us\"."
-            },
-            {
-              "word": "misleading",
-              "stressGuide": "mis-LEE-ding",
-              "ipa": "/ˌmɪsˈliː.dɪŋ/",
-              "tip": "Lift stress onto LEE cleanly."
+              "tip": "Keep two clean beats (\"BY-us\") when flagging one-sided framing."
             },
             {
               "word": "verify",
-              "stressGuide": "VER-i-fy",
+              "stressGuide": "VER-ih-fy",
               "ipa": "/ˈver.ɪ.faɪ/",
-              "tip": "Stress VER crisply at the opening and pronounce \"fy\" clearly."
+              "tip": "Start with a clear voiced \"/v/\" and stress the opening \"VER-\"."
+            },
+            {
+              "word": "reliable",
+              "stressGuide": "rih-LY-uh-bul",
+              "ipa": "/rɪˈlaɪ.ə.bəl/",
+              "tip": "Lift \"LY\" clearly when distinguishing trusted outlets from rumours."
             }
           ],
           "shadowLines": [
@@ -23392,63 +26013,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Always ______ breaking claims across at least two reputable outlets before broadcasting.",
+              "prompt": "1. Wait — why did so many students ______ that viral health screenshot without checking the date?",
               "opts": [
-                "prepone",
-                "apologize",
-                "cross-check"
+                "believe",
+                "believed",
+                "believing"
               ],
-              "ans": "cross-check",
-              "category": "structure",
-              "explanation": "\"Cross-check\" means confirming a fact against a second independent, trustworthy source."
+              "ans": "believe",
+              "category": "error_spot",
+              "explanation": "After auxiliary \"did\", always use the base verb (\"did ... believe\"), never past \"-ed\"."
             },
             {
               "id": "q2",
-              "prompt": "2. ______ the viral post include a real date or an official medical link?",
+              "prompt": "2. Even when a chart circulates widely ______ the internet, student editors verify its primary source.",
               "opts": [
-                "Did",
-                "Was",
-                "Has"
+                "in",
+                "on",
+                "at"
               ],
-              "ans": "Did",
-              "category": "tense",
-              "explanation": "Use \"Did + subject + base verb\" (\"Did the viral post include...\") for a past Yes/No question."
+              "ans": "on",
+              "category": "structure",
+              "explanation": "Standard English uses \"on the internet\" (with \"the\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the most diplomatic way to challenge a teammate’s unverified statistic:",
+              "prompt": "3. Responsible Peshawar radio editors always ______ breaking claims across two independent outlets.",
               "opts": [
-                "Could we cross-check that figure with the health clinic before we print it?",
-                "You are totally wrong and careless for bringing that number.",
-                "Stop talking because that statistic is obvious nonsense."
+                "copy",
+                "guess",
+                "cross-check"
               ],
-              "ans": "Could we cross-check that figure with the health clinic before we print it?",
-              "category": "connector",
-              "explanation": "Diplomatic fact-checking focuses calmly on verifying the source rather than blaming the speaker."
+              "ans": "cross-check",
+              "category": "collocation",
+              "explanation": "\"Cross-check breaking claims\" is the core newsroom verification collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which past question uses \"did\" accurately?",
+              "prompt": "4. The social post cited zero doctors; ______, our team held the story until we checked official data.",
               "opts": [
-                "Why did you believing that viral health post?",
-                "Why did you believe that viral health post?",
-                "Why did you believed that viral health post?"
+                "consequently",
+                "unless",
+                "although"
               ],
-              "ans": "Why did you believe that viral health post?",
-              "category": "error_spot",
-              "explanation": "Always pair \"did\" with the base verb (\"believe\"), never past tense \"believed\"."
+              "ans": "consequently",
+              "category": "connector",
+              "explanation": "\"Consequently\" connects missing evidence directly to responsible editorial caution."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses \"internet\" accurately with a media-literacy mindset?",
+              "prompt": "5. Which newsroom question diplomatically challenges an unverified trending claim?",
               "opts": [
-                "It appears on internet, so verify about it.",
-                "It is written on internet, so it must be true.",
-                "It appears on the internet, so we still need to verify it."
+                "How could you be naive enough to believe that fake post?",
+                "Before we air this figure, could we cross-check it with the district health portal so our listeners get verified facts?",
+                "Just broadcast it quickly before another club does."
               ],
-              "ans": "It appears on the internet, so we still need to verify it.",
-              "category": "error_spot",
-              "explanation": "Always include \"the\" before \"internet\" (\"on the internet\") and check sources before believing claims."
+              "ans": "Before we air this figure, could we cross-check it with the district health portal so our listeners get verified facts?",
+              "category": "register",
+              "explanation": "Focusing on listener trust rather than shaming a peer keeps fact-check teams collaborative."
             }
           ],
           "writingPrompt": "Write a 65–110 word Peshawar student-radio fact-checking checklist explaining how editors politely question viral posts found on the internet, check for bias, and verify claims before broadcast.",
@@ -23466,7 +26087,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"did + base verb\" in any past question (\"Where did you find...\", \"Why did you believe...\").",
             "Include \"the\" before \"internet\" (\"on the internet\").",
             "Demonstrate a polite, source-focused tone that avoids shaming classmates."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "why did you believe",
+              "linkingGuide": "WY did-yoo bih-LEEV",
+              "ipa": "/waɪ dɪd juː bɪˈliːv/",
+              "tip": "Always follow auxiliary \"did\" with base verb \"believe\" (never \"did you believed\")."
+            },
+            {
+              "phrase": "on the internet",
+              "linkingGuide": "on thee IN-ter-net",
+              "ipa": "/ɒn ðiː ˈɪn.tə.net/",
+              "tip": "Always include \"the\" (\"on the internet\", pronounced \"thee\") instead of \"on internet\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a Peshawar school radio fact-check huddle when questioning a viral claim diplomatically:",
+            "phrases": [
+              "Could we cross-check that health figure against an official provincial ministry bulletin before broadcasting?",
+              "Sorry — why did you believe that post initially, using base verb \"believe\" after \"did\"?",
+              "Even when a graphic looks polished on the internet, verifying the original source keeps listeners safe."
+            ],
+            "urduTip": "تصدیق کے لیے شائستہ انداز میں پوچھیں: \"Could we cross-check that figure against an official bulletin?\""
+          }
         }
       },
       {
@@ -23577,22 +26221,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "headline",
-              "stressGuide": "HED-line",
-              "ipa": "/ˈhed.laɪn/",
-              "tip": "Put clear stress on HED at the start."
+              "word": "gazette",
+              "stressGuide": "guh-ZET",
+              "ipa": "/ɡəˈzet/",
+              "tip": "Hit the second syllable \"ZET\" crisply when naming a school newspaper."
             },
             {
-              "word": "objective",
-              "stressGuide": "ub-JEK-tiv",
-              "ipa": "/əbˈdʒek.tɪv/",
-              "tip": "Stress JEK cleanly in the centre."
+              "word": "summary",
+              "stressGuide": "SUM-uh-ree",
+              "ipa": "/ˈsʌm.ər.i/",
+              "tip": "Stress the opening \"SUM\" cleanly (three brisk beats)."
             },
             {
-              "word": "source",
-              "stressGuide": "SORS",
-              "ipa": "/sɔːs/",
-              "tip": "Keep the vowel smooth and finish with a crisp /s/."
+              "word": "attribute",
+              "stressGuide": "uh-TRIB-yoot",
+              "ipa": "/əˈtrɪb.juːt/",
+              "tip": "Stress \"TRIB\" cleanly on the verb meaning \"credit a fact to its source\"."
             }
           ],
           "shadowLines": [
@@ -23609,63 +26253,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. The latest news from our Sialkot science project ______ encouraging for all three campuses.",
+              "prompt": "1. According to the Sialkot engineering report, ______ clean solar-pumped water reached three schools.",
               "opts": [
-                "are",
-                "is",
-                "were being"
+                "it says that",
+                "telling",
+                "verified"
               ],
-              "ans": "is",
-              "category": "tense",
-              "explanation": "\"News\" is uncountable and always takes a singular verb (\"The latest news is...\")."
+              "ans": "verified",
+              "category": "error_spot",
+              "explanation": "Never insert redundant \"it says that\" right after \"According to the report,\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Which headline is genuinely objective and free of sensational exaggeration?",
+              "prompt": "2. A detailed new ______ arrived at our school gazette office describing the rooftop filtration project.",
               "opts": [
-                "Three Sialkot Schools Launch Shared Solar Water Filter",
-                "You Won't Believe What Happened at This School!",
-                "SHOCKING MIRACLE MACHINE CHANGES WATER FOREVER!"
+                "report",
+                "news",
+                "informations"
               ],
-              "ans": "Three Sialkot Schools Launch Shared Solar Water Filter",
+              "ans": "report",
               "category": "structure",
-              "explanation": "An objective headline states the verified Who and What calmly without clickbait."
+              "explanation": "Countable \"report\" takes \"a\" cleanly; uncountable \"news\" never takes \"a\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best closing connector to add a student eyewitness detail:",
+              "prompt": "3. Good student journalists write an ______ summary of verified facts without inserting personal hype.",
               "opts": [
-                "In addition, a student monitor noted that daily filter checks take only five minutes.",
-                "Unless, a student monitor noted that daily filter checks take only five minutes.",
-                "Although, a student monitor noted that daily filter checks take only five minutes."
+                "biased",
+                "objective",
+                "loud"
               ],
-              "ans": "In addition, a student monitor noted that daily filter checks take only five minutes.",
-              "category": "connector",
-              "explanation": "\"In addition\" smoothly adds a verified supporting detail to an objective brief."
+              "ans": "objective",
+              "category": "collocation",
+              "explanation": "\"Objective summary\" is the gold-standard journalism collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which attribution sentence avoids doubling \"According to\" with \"it says\"?",
+              "prompt": "4. Last Wednesday the Sialkot Gazette ______ interviews with both engineers and school principals.",
               "opts": [
-                "According to the report, it says that solar pumps save forty percent on energy.",
-                "According to the report, solar pumps save forty percent on energy.",
-                "According to the report, it is telling that solar pumps save energy."
+                "publishing",
+                "publish",
+                "published"
               ],
-              "ans": "According to the report, solar pumps save forty percent on energy.",
-              "category": "error_spot",
-              "explanation": "Follow \"According to [source],\" directly with the subject and fact — never add \"it says that\"."
+              "ans": "published",
+              "category": "tense",
+              "explanation": "\"Last Wednesday\" requires simple past tense \"published\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence handles \"news / report\" accurately?",
+              "prompt": "5. The report named every funding donor; ______, it included independent testing dates.",
               "opts": [
-                "A new news arrived at our school gazette today.",
-                "Many new news arrived at our school gazette today.",
-                "A new report arrived at our school gazette today."
+                "in addition",
+                "unless",
+                "although"
               ],
-              "ans": "A new report arrived at our school gazette today.",
-              "category": "error_spot",
-              "explanation": "\"News\" is uncountable (never \"a new news\"); write \"a new report\" or \"new information\"."
+              "ans": "in addition",
+              "category": "connector",
+              "explanation": "\"In addition\" lists a second transparency check smoothly inside a news brief."
             }
           ],
           "writingPrompt": "Write a crisp 70–110 word objective news brief for your Sialkot school gazette covering a regional solar-water or community science launch. Include an objective headline, all 5Ws, one \"According to...\" fact, and an eyewitness note.",
@@ -23683,17 +26327,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Cover all 5Ws (Who, What, Where, When, Why) calmly without sensational exaggeration.",
             "Write \"According to [source], [subject + verb]\" with zero \"it says that\".",
             "Never write \"a news\" — use \"a new report\" or uncountable \"the news is\"."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "according to the report",
+              "linkingGuide": "uh-KOR-ding tuh thuh rih-PORT",
+              "ipa": "/əˈkɔː.dɪŋ tə ðə rɪˈpɔːt/",
+              "tip": "Go straight from the comma to the main subject (\"According to the report, clean water reached...\") — never add \"it says\"."
+            },
+            {
+              "phrase": "a new report arrived",
+              "linkingGuide": "uh NYOO rih-PORT uh-RYVD",
+              "ipa": "/ə njuː rɪˈpɔːt əˈraɪvd/",
+              "tip": "Say \"a new report\" or \"new information\" — never \"a new news\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When editing a Sialkot School Gazette brief for objectivity and uncountable nouns:",
+            "phrases": [
+              "Let me cut the redundant \"it says\" — write \"According to the report, clean water reached three schools.\"",
+              "Sorry — a new report arrived at our gazette desk today, not \"a new news\".",
+              "Let us verify Who, What, Where, When, and Why so our news summary stays completely objective."
+            ],
+            "urduTip": "\"news\" کے ساتھ \"a\" نہیں لگتا (\"a new report\") اور \"According to...\" کے بعد \"it says\" نہ لکھیں۔"
+          }
         }
       },
       {
         "id": "u17-l5",
         "unitId": "u17",
         "orderIndex": 5,
-        "title": "Unit 15 Intermediate Stage Media Literacy Checkpoint",
+        "title": "Detecting Loaded Language, Exaggeration & Out-of-Context Quotes",
+        "lessonType": "standard",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Identify emotional loaded adjectives, clickbait exaggeration, and cropped quotes that take speakers out of context, then rewrite biased claims into fair, objective reporting.",
+          "whyMatters": "Even a real quote becomes misleading when cropped out of context — spotting exaggeration and restoring full context protects both readers and speakers.",
+          "urduIntro": "اس سبق میں آپ جذباتی زبان، مبالغہ آرائی (exaggerate) اور سیاق و سباق سے ہٹا کر پیش کیے گئے بیانات (take out of context) کی پہچان کر کے انہیں غیر جانبدار رپورٹنگ میں ڈھالنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Campus Journalism Workshop — Multan",
+            "role": "Student Media Analyst comparing a dramatic viral clip about school uniform updates against the full official speech transcript",
+            "goal": "Analyze loaded wording and restore accuracy using \"exaggerate\", \"take out of context\", \"bias\", and \"objective\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two awkward media-analysis slips (\"making too much exaggeration\", \"took from context\"), then reveal crisp journalistic English:",
+            "slipSentence": "That viral clip is making too much exaggeration and took the principal’s words from context.",
+            "correctedSentence": "That viral clip exaggerates a minor update and takes the principal’s words out of context.",
+            "why": "Use direct verb \"exaggerates\" (not \"is making too much exaggeration\") and exact idiom \"takes ... out of context\" (never \"from context\")."
+          },
+          "conceptTitle": "Neutralizing Exaggeration & Restoring Full Context",
+          "conceptLead": "Test any dramatic clip with two sharp questions: (1) Does loaded wording exaggerate a modest change? (2) Was a short sentence taken out of context from a longer explanation?",
+          "urduConcept": "کسی بھی سنسنی خیز کلپ پر دو سوال اٹھائیں: کیا اس میں مبالغہ آرائی (exaggerate) کی گئی ہے؟ اور کیا جملہ سیاق و سباق سے ہٹا کر (out of context) پیش کیا گیا ہے؟",
+          "keyRules": [
+            {
+              "title": "Use Active Verb \"Exaggerate\" Cleanly",
+              "rule": "Say \"Sensational posts exaggerate minor changes\" instead of wordy \"make too much exaggeration\".",
+              "example": "Clickbait captions often exaggerate small schedule adjustments to trigger rapid shares."
+            },
+            {
+              "title": "Use Exact Idiom \"Take Out of Context\"",
+              "rule": "Say \"The short clip took her remark out of context\" — never \"took from context\".",
+              "example": "Cropping ten seconds from a five-minute speech can take a helpful remark completely out of context."
+            },
+            {
+              "title": "Swap Loaded Adjectives for Objective Reporting Verbs",
+              "rule": "Replace biased labels (\"outrageous chaos!\") with neutral attribution (\"The coordinator explained that...\").",
+              "example": "An objective rewrite replaces emotional bias with verified dates and full-sentence quotes."
+            }
+          ],
+          "badExample": "\"This post is making too much exaggeration and took his sentence from context to create drama!\"",
+          "goodExample": "\"This viral caption exaggerates a minor timetable tweak and takes the speaker’s sentence out of context; reading the full transcript restores objective balance.\"",
+          "examples": [
+            {
+              "sentence": "Sensational blogs frequently exaggerate ordinary policy updates to attract clicks.",
+              "tip": "Direct verb \"exaggerate\" sounds crisp and analytical."
+            },
+            {
+              "sentence": "Sharing a five-second clip without the speaker’s explanation takes the quote out of context.",
+              "tip": "Use \"out of context\" cleanly as a fixed prepositional phrase."
+            },
+            {
+              "sentence": "Replacing loaded words with neutral reporting removes bias and lets readers judge facts objectively.",
+              "tip": "Demonstrate fairness by focusing on wording, not attacking individuals."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "The post is making too much exaggeration",
+              "naturalEnglish": "The post exaggerates a minor update",
+              "urduHint": "مبالغہ آرائی بیان کرنے کے لیے براہِ راست فعل \"exaggerates\" استعمال کریں۔",
+              "explanation": "Use the concise verb \"exaggerates\" rather than the wordy noun phrase \"making too much exaggeration\"."
+            },
+            {
+              "commonSlip": "They took his words from context",
+              "naturalEnglish": "They took his words out of context",
+              "urduHint": "سیاق و سباق سے ہٹانے کا درست محاورہ \"out of context\" ہے، \"from context\" غلط ہے۔",
+              "explanation": "Always pair \"take\" with \"out of context\" in media analysis."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Raza",
+              "line": "Look at this trending Multan student post: \"SHOCKING! Sports hour BANNED forever!\" Did the principal really say that?",
+              "highlight": "Did the principal really say that",
+              "urduGloss": "ملتان کے طلبہ کی یہ ٹرینڈنگ پوسٹ دیکھو: \"حیران کن! کھیلوں کا پیریڈ ہمیشہ کے لیے بند!\" کیا پرنسپل نے واقعی ایسا کہا؟"
+            },
+            {
+              "speaker": "Sadia",
+              "line": "Let us check the full assembly recording — that caption looks designed to exaggerate a minor update.",
+              "highlight": "exaggerate a minor update",
+              "urduGloss": "آؤ پوری اسمبلی کی ریکارڈنگ دیکھتے ہیں — یہ سرخی کسی معمولی تبدیلی کو بڑھا چڑھا کر پیش کرنے کے لیے بنائی گئی لگتی ہے۔"
+            },
+            {
+              "speaker": "Raza",
+              "line": "Aha! Listen to the next sentence: he only said outdoor matches pause during the 44-degree heatwave week and resume indoors!",
+              "highlight": "pause during the 44-degree heatwave week",
+              "urduGloss": "اوہ! اگلا جملہ سنو: انہوں نے صرف یہ کہا کہ 44 ڈگری کی گرمی کی لہر کے ہفتے میں آؤٹ ڈور میچ رکیں گے اور انڈور جاری رہیں گے!"
+            },
+            {
+              "speaker": "Sadia",
+              "line": "Exactly — cropping those ten seconds took his remark completely out of context and added emotional bias.",
+              "highlight": "took his remark completely out of context",
+              "urduGloss": "بالکل — ان دس سیکنڈ کو کاٹ کر پیش کرنے سے ان کا بیان مکمل طور پر سیاق و سباق سے ہٹ گیا اور جذباتی جانبداری شامل ہو گئی۔"
+            },
+            {
+              "speaker": "Raza",
+              "line": "Let us write an objective two-sentence bulletin explaining the full heat-safety schedule so every classmate reads the verified facts.",
+              "highlight": "write an objective two-sentence bulletin",
+              "urduGloss": "چلو دو جملوں کا غیر جانبدار بلیٹن لکھتے ہیں جس میں گرمی سے بچاؤ کا پورا شیڈول واضح ہو تاکہ ہر ہم جماعت مستند حقائق پڑھے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "exaggerate",
+              "stressGuide": "ig-ZAJ-uh-rayt",
+              "ipa": "/ɪɡˈzædʒ.ə.reɪt/",
+              "tip": "Hit the second syllable \"ZAJ\" clearly and end with bright \"-rayt\"."
+            },
+            {
+              "word": "context",
+              "stressGuide": "KON-tekst",
+              "ipa": "/ˈkɒn.tekst/",
+              "tip": "Stress \"KON\" firmly and pronounce the crisp final \"-kst\" cluster."
+            },
+            {
+              "word": "neutral",
+              "stressGuide": "NYOO-trul",
+              "ipa": "/ˈnjuː.trəl/",
+              "tip": "Hold \"NYOO\" smoothly when contrasting fair language with emotional hype."
+            }
+          ],
+          "shadowLines": [
+            "Clickbait captions often exaggerate minor updates and take real quotes out of context.",
+            "Reading the full transcript restores objective reporting and removes emotional bias."
+          ],
+          "speakPrompt": "Speak for 60 seconds during a Multan Campus Journalism Workshop analyzing a viral clip claiming sports hour was \"banned forever\". Explain how the post exaggerates a heatwave safety notice, takes the speaker out of context, and give an objective neutral rewrite.",
+          "speakStarter": "\"This viral caption clearly exaggerates ______ and takes the speaker’s remark out of context. Instead of emotional bias, the full transcript shows ______. An objective neutral headline would say ______.\"",
+          "speakingFrame": [
+            "Flag the loaded language (\"exaggerates a minor update\").",
+            "Explain what was cropped (\"takes the remark out of context\").",
+            "Deliver a calm, objective, neutral rewrite with full facts."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Cropping five seconds from a longer assembly talk can take a speaker’s quote ______ of context.",
+              "opts": [
+                "from",
+                "out",
+                "away"
+              ],
+              "ans": "out",
+              "category": "error_spot",
+              "explanation": "The exact English idiom is \"take [words] out of context\", never \"from context\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Clickbait pages frequently ______ minor schedule adjustments to provoke fast emotional shares.",
+              "opts": [
+                "make exaggeration",
+                "exaggerating",
+                "exaggerate"
+              ],
+              "ans": "exaggerate",
+              "category": "structure",
+              "explanation": "Use direct active verb \"exaggerate\" cleanly with plural subject \"pages\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Replacing dramatic adjectives with calm dates produces balanced, ______ journalism.",
+              "opts": [
+                "objective",
+                "sensational",
+                "noisy"
+              ],
+              "ans": "objective",
+              "category": "collocation",
+              "explanation": "\"Objective journalism\" is the standard phrasing for fair, neutral reporting."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. The viral graphic screamed \"Sports Banned!\"; ______, the full notice only shifted play indoors for one hot week.",
+              "opts": [
+                "unless",
+                "in reality",
+                "because of"
+              ],
+              "ans": "in reality",
+              "category": "connector",
+              "explanation": "\"In reality\" contrasts clickbait exaggeration sharply with verified facts."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which Multan bulletin headline neutralizes bias and reports the heatwave adjustment objectively?",
+              "opts": [
+                "OUTRAGEOUS! Outdoor Games Destroyed by Harsh New Rule!",
+                "Nobody Cares About Student Sports Anymore!",
+                "Heatwave Safety Update: Sports Sessions Move Indoors May 12–16 and Resume Outdoors Monday."
+              ],
+              "ans": "Heatwave Safety Update: Sports Sessions Move Indoors May 12–16 and Resume Outdoors Monday.",
+              "category": "register",
+              "explanation": "Calm dates, clear context, and zero loaded adjectives model objective newsroom register."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word Multan campus media analysis explaining how a viral post exaggerated a heatwave sports adjustment, took a speaker’s remark out of context, and offering an objective neutral rewrite.",
+          "writingPlaceholder": "Example: During our Multan journalism workshop, we compared a viral caption claiming sports hour was banned against the full assembly transcript...",
+          "writingSample": "During our Multan journalism workshop, we compared a dramatic viral post claiming sports hour was \"banned forever\" against the full assembly transcript. In reality, the post exaggerated a sensible five-day heatwave safety plan and took one short remark completely out of context. Because emotional bias spreads faster than full explanations, cropping out the next sentence misled dozens of worried students. Replacing loaded adjectives with an objective summary — \"Outdoor matches move indoors during peak heat and resume Monday\" — restores clarity, protects speaker fairness, and builds lasting reader trust.",
+          "rubricKeywords": [
+            "exaggerate",
+            "context",
+            "bias",
+            "objective",
+            "summary",
+            "transcript"
+          ],
+          "writingChecklist": [
+            "Use direct verb \"exaggerate\" and exact idiom \"out of context\" cleanly.",
+            "Explain how cropping created emotional bias or misled readers.",
+            "Provide a clear, neutral, objective rewrite of the claim."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "take out of context",
+              "linkingGuide": "TAYK out-uv KON-tekst",
+              "ipa": "/teɪk aʊt əv ˈkɒn.tekst/",
+              "tip": "Blend \"out-of\" swiftly so \"TAKE\" and \"KON-text\" carry the sharp analytical stress."
+            },
+            {
+              "phrase": "objective reporting",
+              "linkingGuide": "ub-JEK-tiv rih-POR-ting",
+              "ipa": "/əbˈdʒek.tɪv rɪˈpɔː.tɪŋ/",
+              "tip": "Land steadily on \"JEK\" and \"POR\" to convey calm editorial authority."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "In a journalism workshop when correcting a media idiom or helping a peer neutralize loaded wording:",
+            "phrases": [
+              "Sorry — the cropped video took his remark out of context, using \"out of\" rather than \"from\".",
+              "Let me rephrase that objectively: instead of \"shocking ban\", write \"temporary heatwave schedule shift\".",
+              "Checking the full transcript before reacting prevents exaggeration from confusing our whole campus."
+            ],
+            "urduTip": "جذباتی الفاظ کو غیر جانبدار بنانے کے لیے کہیں: \"Let me rephrase that objectively: instead of..., write...\""
+          }
+        }
+      },
+      {
+        "id": "u17-l6",
+        "unitId": "u17",
+        "orderIndex": 6,
+        "title": "Role-Play: Student Newsroom Editorial Verification Huddle",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Lead a brisk 6-turn editorial verification huddle at a Karachi School Newsletter Desk ten minutes before print deadline — checking an eyewitness account, weighing verifiable evidence, protecting publication credibility, and deciding whether to cross-check before going to press.",
+          "whyMatters": "Real-world media fluency means staying accurate under deadline pressure: protecting credibility by requiring strong evidence and two-source verification even when a story feels urgent.",
+          "urduIntro": "کراچی اسکول نیوز لیٹر ڈیسک پر پرنٹ ڈیڈ لائن سے دس منٹ پہلے چھ جملوں کے تیز رفتار مکالمے میں عینی شاہدین کی تصدیق، شواہد (evidence) کے وزن اور خبر کی ساکھ (credibility) کے تحفظ کی مشق کریں۔",
+          "scenario": {
+            "setting": "School Newsletter Desk — Karachi",
+            "role": "Chief Student Editor running a pre-print verification huddle on a breaking story about a new solar library wing donated to the school",
+            "goal": "Evaluate evidence, verify eyewitness quotes, protect newsroom credibility, and lock a fair headline using \"credibility\", \"evidence\", \"cross-check\", \"eyewitness\", and \"verify\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot the uncountable noun slip (\"strong evidences\") and hurried publishing question, then reveal crisp newsroom English:",
+            "slipSentence": "We have strong evidences for this story, so can we publish without cross-checking the second source?",
+            "correctedSentence": "We have strong evidence for this story, yet should we hold publication ten minutes until we cross-check both sources?",
+            "why": "\"Evidence\" is strictly uncountable (never \"evidences\"), and editorial leadership protects credibility by cross-checking before publishing."
+          },
+          "conceptTitle": "Fluency Sprint: Deadline Accuracy & Two-Source Verification",
+          "conceptLead": "Even ten minutes before print, safeguard your newsletter’s credibility: treat \"evidence\" as uncountable, cross-check eyewitness claims against official records, and hold unverified figures until confirmed.",
+          "urduConcept": "پرنٹ ڈیڈ لائن کے قریب بھی ساکھ (credibility) پر سمجھوتہ نہ کریں: \"evidence\" کو واحد رکھیں اور دو ذرائع سے تصدیق (cross-check) کے بعد خبر شائع کریں۔",
+          "keyRules": [
+            {
+              "title": "Keep \"Evidence\" Strictly Uncountable",
+              "rule": "Say \"strong evidence\" or \"two pieces of evidence\" — never \"strong evidences\".",
+              "example": "Our newsroom requires verifiable evidence from at least two sources before printing financial figures."
+            },
+            {
+              "title": "Cross-Check Eyewitness Quotes With Official Records",
+              "rule": "Eyewitness accounts add vivid human colour, while official letters or dates confirm exact numbers.",
+              "example": "Let us pair the student eyewitness quote with the signed library donation letter to verify the exact panel count."
+            },
+            {
+              "title": "Choose Credibility Over Speed Under Deadline",
+              "rule": "Ask calm editorial questions (\"Should we hold publication ten minutes to verify?\") rather than rushing an unconfirmed scoop.",
+              "example": "Holding the front page ten minutes protects our Karachi newsletter’s credibility far more than rushing a rough estimate."
+            }
+          ],
+          "badExample": "\"We have strong evidences from one chat — print it fast without cross-checking so we beat the bell!\"",
+          "goodExample": "\"We have encouraging evidence from an eyewitness, yet should we hold publication ten minutes to cross-check the exact grant figure with the principal so our newsletter’s credibility stays spotless?\"",
+          "examples": [
+            {
+              "sentence": "Verifying every figure with clear evidence protects a school newsletter’s hard-earned credibility.",
+              "tip": "Keep \"evidence\" uncountable without \"-s\"."
+            },
+            {
+              "sentence": "Should we hold print for ten minutes until we cross-check the eyewitness quote against the official letter?",
+              "tip": "Calm editorial questions guide teams toward rigorous verification."
+            },
+            {
+              "sentence": "Once both sources confirm the solar capacity, we can lock an objective, accurate front-page headline.",
+              "tip": "Combine speed with discipline."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "We have strong evidences for this story",
+              "naturalEnglish": "We have strong evidence for this story",
+              "urduHint": "\"evidence\" غیر قابلِ شمار اسم ہے، اس لیے کبھی \"evidences\" نہ بولیں۔",
+              "explanation": "Use uncountable \"strong evidence\" (or \"several pieces of evidence\")."
+            },
+            {
+              "commonSlip": "Can we publish without cross-checking?",
+              "naturalEnglish": "Should we hold publication until we cross-check both sources?",
+              "urduHint": "ذمہ دار مدیر کا انداز: دو ذرائع سے تصدیق تک اشاعت روکنے کی تجویز شائستگی سے دیں۔",
+              "explanation": "Framing verification as a principled editorial decision reinforces newsroom credibility."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Hamna",
+              "line": "Team, our Karachi School Newsletter goes to print in ten minutes, and we just got a breaking tip that alumni donated twenty solar panels for our library wing!",
+              "highlight": "goes to print in ten minutes",
+              "urduGloss": "ٹیم، ہمارے کراچی اسکول نیوز لیٹر کی طباعت میں دس منٹ باقی ہیں، اور ابھی خبر ملی ہے کہ سابق طلبہ نے لائبریری ونگ کے لیے بیس سولر پینلز عطیہ کیے ہیں!"
+            },
+            {
+              "speaker": "Taha",
+              "line": "Exciting news! Wait — what verified evidence do we actually have so far beyond that single corridor rumour?",
+              "highlight": "what verified evidence do we actually have",
+              "urduGloss": "زبردست خبر! رکو — راہداری کی اس ایک بات کے علاوہ ہمارے پاس اب تک کون سا مستند ثبوت موجود ہے؟"
+            },
+            {
+              "speaker": "Hamna",
+              "line": "I interviewed an eyewitness — our library assistant, who saw delivery crates unloaded at the science gate this morning.",
+              "highlight": "interviewed an eyewitness",
+              "urduGloss": "میں نے ایک عینی شاہد — ہمارے لائبریری اسسٹنٹ — کا انٹرویو کیا جنہوں نے آج صبح سائنس گیٹ پر سامان کے ڈبے اترتے دیکھے۔"
+            },
+            {
+              "speaker": "Taha",
+              "line": "An eyewitness confirms the delivery arrived; however, should we hold publication five minutes until we cross-check the exact count of twenty panels with the admin office?",
+              "highlight": "hold publication five minutes until we cross-check",
+              "urduGloss": "عینی شاہد سے سامان پہنچنے کی تصدیق ہو گئی؛ تاہم کیا ہمیں پانچ منٹ اشاعت روک کر انتظامی دفتر سے بیس پینلز کی درست تعداد کی تصدیق نہیں کر لینی چاہیے؟"
+            },
+            {
+              "speaker": "Hamna",
+              "line": "Smart editorial judgment — I just called Sir Rashid, and he confirmed it is twelve high-efficiency panels, not twenty. Good thing we verified!",
+              "highlight": "twelve high-efficiency panels, not twenty",
+              "urduGloss": "عمدہ صحافتی فیصلہ — میں نے ابھی سر رشید کو کال کی اور انہوں نے تصدیق کی کہ یہ بیس نہیں بلکہ بارہ اعلیٰ کارکردگی والے پینلز ہیں۔ اچھا ہوا ہم نے تصدیق کر لی!"
+            },
+            {
+              "speaker": "Taha",
+              "line": "That five-minute cross-check just saved our newsletter’s credibility — let us lock the objective headline \"Alumni Donate Twelve Solar Panels for Library Wing\" and send it to print!",
+              "highlight": "saved our newsletter’s credibility",
+              "urduGloss": "پانچ منٹ کی اس تصدیق نے ہمارے نیوز لیٹر کی ساکھ بچا لی — چلو غیر جانبدار سرخی \"سابق طلبہ کا لائبریری ونگ کے لیے بارہ سولر پینلز کا عطیہ\" فائنل کر کے پرنٹ پر بھیجتے ہیں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "credibility",
+              "stressGuide": "kred-uh-BIL-uh-tee",
+              "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+              "tip": "Hit \"BIL\" cleanly when defending trustworthy journalism."
+            },
+            {
+              "word": "evidence",
+              "stressGuide": "EV-ih-duns",
+              "ipa": "/ˈev.ɪ.dəns/",
+              "tip": "Stress \"EV\" firmly and keep it strictly singular/uncountable."
+            },
+            {
+              "word": "editorial",
+              "stressGuide": "ed-ih-TOR-ee-ul",
+              "ipa": "/ˌed.ɪˈtɔː.ri.əl/",
+              "tip": "Lift \"TOR\" cleanly when describing newsroom standards and review."
+            }
+          ],
+          "shadowLines": [
+            "Should we hold publication five minutes until we cross-check the eyewitness report with official records?",
+            "Requiring strong evidence before printing protects our student newsletter’s credibility every single issue."
+          ],
+          "speakPrompt": "Deliver a 60-second editorial decision turn at your Karachi School Newsletter Desk ten minutes before print deadline. Acknowledge an exciting eyewitness tip about donated solar panels, ask to cross-check the exact figure with the school office, explain why strong evidence protects credibility, and propose an objective final headline.",
+          "speakStarter": "\"Hold on before we send this to print — while our eyewitness gives encouraging evidence, should we cross-check ______ with ______ first? Taking five minutes to verify protects our newsletter’s credibility so we can print an objective headline: ______.\"",
+          "speakingFrame": [
+            "Acknowledge the eyewitness tip while distinguishing it from verified figures.",
+            "Propose holding publication briefly to cross-check with a second official source.",
+            "Tie strong evidence directly to newsroom credibility and an objective headline."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Before locking our Karachi front page, we need verifiable ______ from two independent sources.",
+              "opts": [
+                "evidence",
+                "evidences",
+                "an evidence"
+              ],
+              "ans": "evidence",
+              "category": "error_spot",
+              "explanation": "\"Evidence\" is uncountable — say \"verifiable evidence\" or \"pieces of evidence\", never \"evidences\"."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Holding the press five minutes to verify panel numbers protected the newsletter’s ______.",
+              "opts": [
+                "fatigue",
+                "credibility",
+                "rumour"
+              ],
+              "ans": "credibility",
+              "category": "collocation",
+              "explanation": "\"Protect credibility\" is a signature editorial and leadership collocation."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. An ______ confirmed crates arrived at the gate, while the principal’s letter verified the exact count.",
+              "opts": [
+                "budget",
+                "headline",
+                "eyewitness"
+              ],
+              "ans": "eyewitness",
+              "category": "collocation",
+              "explanation": "\"Eyewitness confirmed\" pairs naturally with documentary cross-checking."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. The corridor tip claimed twenty panels; ______, calling the admin office confirmed twelve high-efficiency units.",
+              "opts": [
+                "however",
+                "unless",
+                "because of"
+              ],
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" highlights how two-source verification prevented a factual mistake."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which chief-editor remark best balances deadline pace with journalistic responsibility?",
+              "opts": [
+                "Print twenty panels anyway — nobody will count them on the roof.",
+                "Should we hold publication five minutes to cross-check the exact count with the admin office so our credibility stays spotless?",
+                "Forget the story because checking takes too long."
+              ],
+              "ans": "Should we hold publication five minutes to cross-check the exact count with the admin office so our credibility stays spotless?",
+              "category": "register",
+              "explanation": "Calmly prioritizing accuracy over hype exemplifies responsible editorial leadership."
+            }
+          ],
+          "writingPrompt": "Write an 80–105 word Karachi newsroom log describing how your editorial team paused before print deadline, combined an eyewitness account with official verification, corrected an exaggerated count, and protected publication credibility.",
+          "writingPlaceholder": "Example: Ten minutes before our Karachi School Newsletter print deadline, our desk received an exciting tip about donated solar panels...",
+          "writingSample": "Ten minutes before our Karachi School Newsletter print deadline, our editorial desk received an urgent tip claiming alumni had donated twenty solar panels for the library wing. Although an eyewitness confirmed seeing crates unloaded at the gate, we refused to publish unverified evidence. Instead, we paused five minutes to cross-check the grant record with our administration office and learned the donation consisted of twelve high-efficiency panels. That quick verification prevented an embarrassing mistake, protected our newsletter’s credibility, and gave readers an objective, trustworthy front-page headline.",
+          "rubricKeywords": [
+            "credibility",
+            "evidence",
+            "cross-check",
+            "eyewitness",
+            "verify",
+            "objective"
+          ],
+          "writingChecklist": [
+            "Use uncountable \"evidence\" accurately without \"-s\".",
+            "Show how combining an eyewitness report with official cross-checking prevented an error.",
+            "Explain why verification protects newsroom credibility even under deadline."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "strong evidence for",
+              "linkingGuide": "STRONG EV-ih-duns fer",
+              "ipa": "/strɒŋ ˈev.ɪ.dəns fɔː/",
+              "tip": "Never add \"-s\" to \"evidence\" — stress \"STRONG\" and \"EV-\" smoothly."
+            },
+            {
+              "phrase": "cross-check both sources",
+              "linkingGuide": "KROS-chek BOHTH SOR-siz",
+              "ipa": "/ˌkrɒsˈtʃek bəʊθ ˈsɔː.sɪz/",
+              "tip": "Give crisp rhythm to \"CROSS-check\" and \"BOTH\" to project calm newsroom discipline."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During a fast editorial huddle when catching an unverified number or uncountable noun slip:",
+            "phrases": [
+              "Hold on before we print — we have eyewitness evidence (not \"evidences\"), though let us cross-check the exact count first.",
+              "Should we hold the front page five minutes so our newsletter’s credibility stays spotless?",
+              "Thank you for calling the office — now our headline is 100 percent verified and objective."
+            ],
+            "urduTip": "ڈیڈ لائن پر احتیاط کے لیے کہیں: \"Hold on before we print — let us cross-check the exact count first.\""
+          }
+        }
+      },
+      {
+        "id": "u17-l7",
+        "unitId": "u17",
+        "orderIndex": 7,
+        "title": "Unit 15 Intermediate Stage Media Literacy & Oracy Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 18,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver a poised 2-minute spoken media brief at the Quetta Student Press Colloquium summarizing a real public story objectively, flagging one potential bias, and recommending a clear verification step.",
@@ -23794,22 +26947,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "sensational",
-              "stressGuide": "sen-SAY-shuh-nul",
-              "ipa": "/senˈseɪ.ʃən.əl/",
-              "tip": "Stress SAY clearly so the contrast with \"objective\" stands out."
+              "word": "credibility",
+              "stressGuide": "kred-uh-BIL-uh-tee",
+              "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+              "tip": "Hit \"BIL\" cleanly as you anchor your Intermediate stage checkpoint talk."
             },
             {
-              "word": "bias",
-              "stressGuide": "BY-us",
-              "ipa": "/ˈbaɪ.əs/",
-              "tip": "Keep strong stress on BY and finish smoothly on \"us\"."
+              "word": "exaggerate",
+              "stressGuide": "ig-ZAJ-uh-rayt",
+              "ipa": "/ɪɡˈzædʒ.ə.reɪt/",
+              "tip": "Stress \"ZAJ\" crisply when contrasting clickbait hype with verified facts."
             },
             {
               "word": "objective",
               "stressGuide": "ub-JEK-tiv",
               "ipa": "/əbˈdʒek.tɪv/",
-              "tip": "Lift stress cleanly onto JEK."
+              "tip": "Land cleanly on \"JEK\" to emphasize fair, balanced news summaries."
             }
           ],
           "shadowLines": [
@@ -23826,63 +26979,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence uses accurate reported speech and clean attribution?",
+              "prompt": "1. Before forwarding breaking alerts in Quetta, students should always ______ the original source.",
               "opts": [
-                "An eyewitness told me that the report mentions three new electric bus routes.",
-                "An eyewitness said me that the report mentions about new buses.",
-                "According to the eyewitness, it says that new buses came."
+                "verify about",
+                "verifying about",
+                "verify"
               ],
-              "ans": "An eyewitness told me that the report mentions three new electric bus routes.",
-              "category": "structure",
-              "explanation": "Use \"told me that\" (not \"said me\") and \"mentions\" directly with no \"about\"."
+              "ans": "verify",
+              "category": "error_spot",
+              "explanation": "Transitive verb \"verify\" takes its object directly (\"verify the source\"), never \"verify about\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Why ______ so many readers forward that sensational headline without checking the date?",
+              "prompt": "2. Cropping a speaker’s quote out of context can create a ______ misleading impression online.",
               "opts": [
-                "were",
-                "have",
-                "did"
+                "very",
+                "too much",
+                "many"
               ],
-              "ans": "did",
-              "category": "tense",
-              "explanation": "Pair \"did\" cleanly with the base verb \"forward\" in a past question."
+              "ans": "very",
+              "category": "structure",
+              "explanation": "Use \"very\" before adjectives (\"very misleading\"), never \"too much misleading\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the cleanest sentence handling uncountable \"information\" and \"the internet\":",
+              "prompt": "3. Checking publication dates and named experts helps readers evaluate an article’s ______.",
               "opts": [
-                "A new news spreads fast on internet unless readers fact-check sources.",
-                "False information spreads fast on the internet unless readers fact-check sources.",
-                "Many fake informations spread fast on internet unless readers fact-check sources."
+                "tiredness",
+                "credibility",
+                "noise"
               ],
-              "ans": "False information spreads fast on the internet unless readers fact-check sources.",
-              "category": "connector",
-              "explanation": "Keep \"information\" uncountable/singular and always include \"the\" before \"internet\"."
+              "ans": "credibility",
+              "category": "collocation",
+              "explanation": "\"Evaluate credibility\" is the key media-literacy collocation."
             },
             {
               "id": "q4",
-              "prompt": "4. Which verification reminder uses \"verify\" accurately?",
+              "prompt": "4. Clickbait posts often exaggerate minor news; ______, objective reporting explains full context calmly.",
               "opts": [
-                "Everyone should verify the source before forwarding alerts.",
-                "Everyone should verify about the source before forwarding alerts.",
-                "Everyone should verifying about the source before forwarding alerts."
+                "by contrast",
+                "unless",
+                "because of"
               ],
-              "ans": "Everyone should verify the source before forwarding alerts.",
-              "category": "error_spot",
-              "explanation": "Place the direct object right after \"verify\" with zero \"about\"."
+              "ans": "by contrast",
+              "category": "connector",
+              "explanation": "\"By contrast\" draws a sharp, poised distinction between hype and objective journalism."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence critiques a cropped headline with accurate phrasing?",
+              "prompt": "5. Which closing statement exemplifies Intermediate-stage poise at a Student Press Colloquium?",
               "opts": [
-                "That cropped headline is too much sensational for students.",
-                "That cropped headline is very misleading for students.",
-                "That cropped headline is too much misleading for students."
+                "By verifying sources, checking quotes in context, and summarizing evidence objectively, student readers strengthen community trust.",
+                "People who believe headlines on internet are careless.",
+                "Never read any articles because all news is biased."
               ],
-              "ans": "That cropped headline is very misleading for students.",
-              "category": "error_spot",
-              "explanation": "Use \"very\" or \"highly\" (never \"too much\") directly before adjectives like \"misleading\"."
+              "ans": "By verifying sources, checking quotes in context, and summarizing evidence objectively, student readers strengthen community trust.",
+              "category": "register",
+              "explanation": "Balanced, empowering civic language closes the Intermediate stage on a confident academic note."
             }
           ],
           "writingPrompt": "Write a polished 75–120 word Intermediate Stage capstone media brief summarizing a regional news story objectively, explaining why one viral headline was very misleading, and outlining how readers can verify the source.",
@@ -23900,7 +27053,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Verify \"verify the source\" (no \"about\") and \"very misleading\" (no \"too much\").",
             "Check \"According to [source],\" (no \"it says\"), \"told me\", \"on the internet\", and uncountable \"information\".",
             "Balance objective 5W reporting with a clear bias critique and practical verification step."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u16",
+            "prompt": "Bridge from Unit 14: combine poised interview composure with objective journalistic reporting as you deliver your 2-minute Quetta Media Literacy Colloquium brief.",
+            "answerHint": "Try \"Good afternoon Quetta Colloquium — before trusting a very misleading headline, responsible readers verify the source and check whether quotes were taken out of context.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "verify the source",
+              "linkingGuide": "VER-ih-fy thuh SORS",
+              "ipa": "/ˈver.ɪ.faɪ ðə sɔːs/",
+              "tip": "Go directly from \"verify\" to \"the source\" — never insert \"about\" (\"verify about the source\")."
+            },
+            {
+              "phrase": "very misleading",
+              "linkingGuide": "VER-ee mis-LEE-ding",
+              "ipa": "/ˈver.i ˌmɪsˈliː.dɪŋ/",
+              "tip": "Use \"very misleading\" cleanly — never \"too much misleading\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 15 Intermediate Stage Checkpoint if you catch a preposition or intensifier slip:",
+            "phrases": [
+              "Sorry — responsible readers always verify the source directly, without \"about\".",
+              "Let me tighten that critique: that cropped headline is very misleading (not \"too much misleading\") because it takes one line out of context.",
+              "In closing our Intermediate Stage colloquium, objective summaries and strong evidence empower thoughtful citizens."
+            ],
+            "urduTip": "ہمیشہ \"verify the source\" (بغیر about) اور \"very misleading\" (بغیر too much) استعمال کریں۔"
+          }
         }
       }
     ]

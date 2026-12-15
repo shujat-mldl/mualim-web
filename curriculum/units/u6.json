@@ -6,7 +6,7 @@
   "focusSkills": "Speaking & Presentation Skills",
   "summary": "Plan and deliver structured 3-minute talks with clear signposting, confident pacing, and calm Q&A responses.",
   "whyItMatters": "Builds independent speaking confidence for presentations, assemblies, and interviews.",
-  "speakingTargetMin": 40,
+  "speakingTargetMin": 62,
   "objectives": [
     "Structure a short talk with an opening hook, two key points, and a closing takeaway.",
     "Answer follow-up questions clearly without memorizing a script."
@@ -77,6 +77,30 @@
       "ipa": "/θɪŋk ɒn jɔː fiːt/",
       "urdu": "برجستہ جواب دینا",
       "ex": "Using the Thank-Answer-Example frame helps speakers think on their feet during Q&A."
+    },
+    {
+      "word": "credibility",
+      "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+      "urdu": "ساکھ / معتبر ہونا",
+      "ex": "Citing verified campus survey numbers gives your presentation immediate credibility."
+    },
+    {
+      "word": "concise",
+      "ipa": "/kənˈsaɪs/",
+      "urdu": "جامع اور مختصر",
+      "ex": "Keep every slide title concise so listeners focus on your spoken voice."
+    },
+    {
+      "word": "delegate",
+      "ipa": "/ˈdel.ɪ.ɡeɪt/",
+      "urdu": "ذمہ داری سونپنا",
+      "ex": "Calm team leaders delegate timekeeping and slide cues before walking onto the stage."
+    },
+    {
+      "word": "sum up",
+      "ipa": "/sʌm ʌp/",
+      "urdu": "خلاصہ پیش کرنا",
+      "ex": "Before opening the floor for Q&A, sum up your two main takeaways in one clear sentence."
     }
   ],
   "requiresCheckpoint": false,
@@ -211,7 +235,7 @@
           "First, the initiative improves comprehension; second, it builds confidence across the school."
         ],
         "speakPrompt": "You are about to deliver a 3-minute talk on the new reading initiative. Use a hook, signpost two points, and end with a memorable takeaway.",
-        "speakStarter": "\"Good morning, everyone. Have you ever wondered...? First, ...; second, ...; so let's ...\"",
+        "speakStarter": "\"Good morning everyone! My name is ______, and today I will talk about ______. First, ______; second, ______. My key takeaway for our audience is ______.\"",
         "speakingFrame": [
           "1. Hook the audience with a short question or surprising fact.",
           "2. Signpost your two main points using \"First\" and \"Second\".",
@@ -220,68 +244,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a signposting phrase?",
+            "prompt": "1. Good morning everyone — ______ Hamza from Cohort B, and I am glad to speak today.",
             "opts": [
-              "First, the initiative helps us read more; second, it builds confidence.",
-              "First we help reading, second we build confidence.",
-              "First, the initiative helps us read more.; First we help reading."
+              "Myself",
+              "My name is",
+              "I myself"
             ],
-            "ans": "First, the initiative helps us read more; second, it builds confidence.",
-            "category": "structure",
-            "explanation": "Use commas after \"First\" and \"Second\" and separate the two points with a semicolon for clear signposting."
+            "ans": "My name is",
+            "category": "error_spot",
+            "explanation": "Introduce yourself with \"My name is...\" or \"I am...\", never \"Myself [Name]\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct past tense form for a completed talk:",
+            "prompt": "2. Today I will ______ about how a fifteen-minute reading club boosts student confidence.",
             "opts": [
-              "present",
-              "presenting",
-              "presented"
+              "tell",
+              "telling",
+              "talk"
             ],
-            "ans": "presented",
-            "category": "tense",
-            "explanation": "\"Presented\" is the past simple form needed when referring to a talk that has already happened."
+            "ans": "talk",
+            "category": "structure",
+            "explanation": "Use \"talk about [topic]\" (or \"tell you about [topic]\"), never \"tell about\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best adds a supportive idea after a partner’s suggestion?",
+            "prompt": "3. Starting your assembly presentation with a sharp opening ______ captures audience attention immediately.",
             "opts": [
-              "Because,",
-              "However,",
-              "Building on that,"
+              "hook",
+              "rumour",
+              "deadline"
             ],
-            "ans": "Building on that,",
-            "category": "connector",
-            "explanation": "\"Building on that\" smoothly links your addition to the previous point."
+            "ans": "hook",
+            "category": "collocation",
+            "explanation": "\"Opening hook\" is the standard public-speaking collocation for a captivating start."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the self-introduction slip?",
+            "prompt": "4. First, we will explore vocabulary growth; ______, we will examine confident stage pacing.",
             "opts": [
-              "I am Hamza from Cohort B, myself speaking.",
-              "My name is Hamza, I am from Cohort B.",
-              "Myself Hamza from Cohort B will speak now."
+              "unless",
+              "moving to my second point",
+              "because of"
             ],
-            "ans": "My name is Hamza, I am from Cohort B.",
-            "category": "error_spot",
-            "explanation": "Introduce yourself with \"My name is\" or \"I am\"; avoid using \"myself\" as a subject."
+            "ans": "moving to my second point",
+            "category": "connector",
+            "explanation": "Clear signposts guide listeners smoothly between presentation sections."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version correctly replaces the verb \"tell\" with a natural alternative?",
+            "prompt": "5. Which stage opener welcomes an assembly audience with the warmest, most confident register?",
             "opts": [
-              "Today I will talk about reading.",
-              "Today I will speak about reading.",
-              "Today I will tell about reading."
+              "Keep quiet and listen because I have to finish this talk.",
+              "Myself speaking today about boring books.",
+              "Good morning everyone — imagine turning fifteen quiet minutes into sharper English fluency for every classmate."
             ],
-            "ans": "Today I will talk about reading.",
-            "category": "error_spot",
-            "explanation": "\"Talk about\" is the natural collocation for discussing a topic; \"tell about\" sounds literal."
+            "ans": "Good morning everyone — imagine turning fifteen quiet minutes into sharper English fluency for every classmate.",
+            "category": "register",
+            "explanation": "A warm greeting plus an imaginative question hook invites listeners in right away."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing your 3-minute assembly talk: introduce yourself, give a hook, outline two benefits of the reading initiative, and end with a call-to-action.",
         "writingPlaceholder": "Example: Good morning, I’m ... First, ...; second, ...; so let’s ...",
-        "writingSample": "Good morning! My name is Hamza from Cohort B, and I opened our Lahore assembly with a simple hook: \"Could fifteen quiet minutes of reading lift every subject we study?\" Next, I signposted two benefits of our student reading initiative so the audience could follow easily: stronger vocabulary and calmer focus. Speaking at a steady pace helped me feel confident, and I closed with one clear takeaway: let us read together every morning.",
+        "writingSample": "Good morning everyone! Have you ever noticed how fifteen calm minutes of morning reading transforms our entire school day? My name is Hamza, and today I will talk about our new student reading initiative in Lahore. First, starting with an engaging opening hook and clear signposts helps every assembly audience follow our goals immediately. Second, pairing senior mentors with younger readers builds genuine fluency and makes every classmate far more confident on stage. My key takeaway is simple: bring one storybook tomorrow morning and help our whole campus grow together.",
         "rubricKeywords": [
           "hook",
           "signpost",
@@ -294,7 +318,35 @@
           "Start with a clear self-introduction and an engaging hook question.",
           "Include two signposted points using \"First\" and \"Second\" with consistent verb tenses.",
           "End with a concise, memorable call-to-action and avoid \"myself\" or \"tell about\" errors."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u5",
+          "prompt": "Bridge from Unit 12: recall how you framed a feasible campus sustainability proposal before turning a student reading initiative into a structured 3-minute assembly talk.",
+          "answerHint": "Try \"Good morning — my name is Hamza, and today I would like to talk about our feasible fifteen-minute reading initiative.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "my name is Hamza",
+            "linkingGuide": "my NAYM iz HUM-zah",
+            "ipa": "/maɪ neɪm ɪz ˈhʌm.zə/",
+            "tip": "Introduce yourself naturally with \"My name is...\" (never \"Myself Hamza\")."
+          },
+          {
+            "phrase": "talk about our initiative",
+            "linkingGuide": "TAWK uh-bout our ih-NISH-uh-tiv",
+            "ipa": "/tɔːk əˈbaʊt ˈaʊ.ər ɪˈnɪʃ.ə.tɪv/",
+            "tip": "Pair \"talk\" cleanly with \"about\" (never \"tell about\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "On stage at Lahore morning assembly if you lose your place or catch an intro slip:",
+          "phrases": [
+            "Let me pause one second and signpost my second key point clearly.",
+            "Sorry — my name is Hamza (not \"Myself Hamza\"), and today I will talk about our reading initiative.",
+            "To bring our audience back to my main takeaway, fifteen calm minutes of reading builds confident speakers."
+          ],
+          "urduTip": "اسٹیج پر اپنا تعارف ہمیشہ \"My name is...\" سے کرائیں اور نقطہ واضح کرنے کے لیے \"Let me signpost my second point...\" بولیں۔"
+        }
       }
     },
     {
@@ -398,28 +450,28 @@
           {
             "speaker": "Fatima",
             "line": "The biggest challenge was securing timely funding, but we overcame it by partnering with a local NGO that provided advance support.",
-            "highlight": "the biggest challenge was securing timely funding",
+            "highlight": "The biggest challenge was securing timely funding",
             "urduGloss": "سب سے بڑا چیلنج وقت پر فنڈنگ حاصل کرنا تھا، لیکن ہم نے ایک مقامی این جی او کے ساتھ شراکت داری کر کے اس کو حل کیا۔"
           }
         ],
         "pronunciationFocus": [
           {
-            "word": "persuasive",
-            "stressGuide": "per-SUAS-ive",
-            "ipa": "/pərˈsweɪ.sɪv/",
-            "tip": "Stress the second syllable SUAS; keep the final \"-ive\" light."
-          },
-          {
             "word": "volunteer",
-            "stressGuide": "VOL-un-teer",
+            "stressGuide": "vol-un-TEER",
             "ipa": "/ˌvɒl.ənˈtɪər/",
-            "tip": "Primary stress on VOL, secondary on teen."
+            "tip": "Hit the final syllable \"TEER\" brightly with a clean opening \"/v/\"."
           },
           {
             "word": "question",
-            "stressGuide": "QUES-tion",
+            "stressGuide": "KWES-chun",
             "ipa": "/ˈkwes.tʃən/",
-            "tip": "Strong stress on QUES, crisp ending."
+            "tip": "Say \"thank you for your question\" crisply (never \"doubt\" for an audience inquiry)."
+          },
+          {
+            "word": "clarify",
+            "stressGuide": "KLAR-ih-fy",
+            "ipa": "/ˈklær.ɪ.faɪ/",
+            "tip": "Stress the opening \"KLAR\" smoothly when unpacking a follow-up point."
           }
         ],
         "shadowLines": [
@@ -427,7 +479,7 @@
           "Thanks for the query. We haven’t finalized the schedule, however we expect to start in June."
         ],
         "speakPrompt": "After delivering your 3-minute talk on student volunteering, a peer asks about the exact number of volunteers you have. Respond using the thank-answer-example pattern.",
-        "speakStarter": "\"Thank you for your question. I do not have the exact number yet, but ...\"",
+        "speakStarter": "\"Thank you for that thoughtful question. To answer directly, ______. For example, last term our volunteers ______.\"",
         "speakingFrame": [
           "1. Acknowledge the asker: \"Thank you for your question, [name].\"",
           "2. Give a direct answer: \"I do not have the exact figure yet.\"",
@@ -436,68 +488,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the most polite way to start a response to a question:",
+            "prompt": "1. Thank you for clarifying my ______ about how volunteers register for the weekend clinic.",
             "opts": [
-              "Thank you for your question,",
-              "What do you want?",
-              "Listen carefully,"
+              "question",
+              "doubt",
+              "doubting"
             ],
-            "ans": "Thank you for your question,",
-            "category": "structure",
-            "explanation": "Beginning with \"Thank you for your question\" acknowledges the asker and sets a respectful tone."
+            "ans": "question",
+            "category": "error_spot",
+            "explanation": "In international English, use \"question\" (not \"doubt\") when asking for clarification."
           },
           {
             "id": "q2",
-            "prompt": "2. Which verb form correctly completes the sentence: \"I ___ the exact cost yet, but I will check tomorrow.\"",
+            "prompt": "2. Right now I ______ have the exact printing figure, though I will verify it before Friday.",
             "opts": [
-              "do not have",
-              "am not having",
-              "did not have"
+              "am not knowing",
+              "do not",
+              "not"
             ],
-            "ans": "do not have",
+            "ans": "do not",
             "category": "tense",
-            "explanation": "Use the present simple \"do not have\" for a current lack of information."
+            "explanation": "Stative verbs like \"know\" and \"have\" take simple present (\"do not have\"), never continuous."
           },
           {
             "id": "q3",
-            "prompt": "3. Select the best connector to add an example after an answer:",
+            "prompt": "3. Using the Thank-Answer-Example frame helps speakers think on their ______ during Q&A.",
             "opts": [
-              "however",
-              "for example",
-              "but"
+              "papers",
+              "chairs",
+              "feet"
             ],
-            "ans": "for example",
-            "category": "connector",
-            "explanation": "\"For example\" introduces a concrete illustration smoothly after the main answer."
+            "ans": "feet",
+            "category": "collocation",
+            "explanation": "\"Think on your feet\" is the natural idiom for responding calmly without a memorized script."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common phrasing slip with \"thank you for clearing my doubt\"?",
+            "prompt": "4. Our peer mentors host sessions on Tuesdays; ______, thirty younger learners improved reading speed.",
             "opts": [
-              "Thank you for the clearing of my doubt.",
-              "Thank you for your question.",
-              "Thank you for clearing my doubt."
+              "as a result",
+              "unless",
+              "although"
             ],
-            "ans": "Thank you for your question.",
-            "category": "error_spot",
-            "explanation": "The natural phrase is \"Thank you for your question\"; the literal translation \"clearing my doubt\" is unnatural."
+            "ans": "as a result",
+            "category": "connector",
+            "explanation": "\"As a result\" ties your volunteer effort directly to measurable student impact."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly replaces the slip \"I am not knowing the exact cost\"?",
+            "prompt": "5. Which Q&A answer handles an unexpected budget question with the strongest composure?",
             "opts": [
-              "I do not know the exact cost yet.",
-              "I am not knowing the exact cost.",
-              "I do not have the exact figure yet, but I will find out."
+              "I am not knowing the price, ask someone else.",
+              "Thank you for asking — I do not have the exact printing quote yet, though I will email the confirmed figure tomorrow.",
+              "Why are you asking hard cost questions right now?"
             ],
-            "ans": "I do not have the exact figure yet, but I will find out.",
-            "category": "error_spot",
-            "explanation": "English uses \"do not have\" or \"do not know\"; the progressive \"am not knowing\" is incorrect."
+            "ans": "Thank you for asking — I do not have the exact printing quote yet, though I will email the confirmed figure tomorrow.",
+            "category": "register",
+            "explanation": "Honest composure plus a clear follow-up commitment earns instant audience respect."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how you answered a follow-up question after your short talk, using the thank-answer-example structure.",
         "writingPlaceholder": "Example: After my talk on volunteering, Sara asked about the budget. I thanked her, said I didn’t have the exact figure yet, and gave last year’s estimate...",
-        "writingSample": "After my three-minute leadership presentation in Islamabad, a classmate raised a thoughtful follow-up question about how many student volunteers had joined our reading club. I thanked him calmly, gave a direct answer that I did not have this week’s updated total yet, and clarified our progress with a real example: thirty committed volunteers already tutored younger peers last term. Using the thank-answer-example method kept my response poised and helpful.",
+        "writingSample": "During last week’s Youth Leadership Forum in Islamabad, handling audience follow-up questions calmly proved just as valuable as delivering the main presentation. Whenever a guest raised a hand, I began with \"Thank you for that thoughtful question,\" answered directly in one clear sentence, and backed it up with a concrete volunteer example. When a teacher asked about printing costs, instead of guessing, I calmly explained that I did not have the exact figure yet and offered to clarify by email. That honest, poised approach builds lasting audience trust.",
         "rubricKeywords": [
           "thank",
           "answer",
@@ -510,7 +562,30 @@
           "Start with a clear thank-you phrase that names the asker.",
           "Provide a direct answer using \"do not have\" or \"do not know\" without filler verbs.",
           "Add one specific example or detail that supports your answer."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "thank you for your question",
+            "linkingGuide": "THANK yoo fer yer KWES-chun",
+            "ipa": "/θæŋk juː fə jɔː ˈkwes.tʃən/",
+            "tip": "Say \"question\" naturally instead of \"doubt\", pausing half a beat to collect your thoughts."
+          },
+          {
+            "phrase": "I do not have the exact figure yet",
+            "linkingGuide": "y dohnt HAV thee ig-ZAKT FIG-yer yet",
+            "ipa": "/aɪ duː nɒt hæv ðiː ɪɡˈzækt ˈfɪɡ.jər jet/",
+            "tip": "Replace \"I am not knowing\" with poised \"I do not have the exact figure yet, though I will follow up.\""
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During live Islamabad Youth Forum Q&A when asked a cost figure you do not have memorized:",
+          "phrases": [
+            "Thank you for that insightful question — I do not have the exact figure yet, though I will confirm it after the session.",
+            "Let me clarify my answer with one real example from our volunteer reading group.",
+            "Did that example address your question, or would you like more detail on our schedule?"
+          ],
+          "urduTip": "اگر عین وقت پر کوئی درست عدد یاد نہ ہو تو اعتماد سے کہیں: \"I do not have the exact figure yet, though I will confirm it...\""
+        }
       }
     },
     {
@@ -620,22 +695,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "initiative",
-            "stressGuide": "i-NI-ti-a-tive",
-            "ipa": "/ɪˈnɪʃ.ə.tɪv/",
-            "tip": "Stress the second syllable NI and keep the final \"tive\" light."
-          },
-          {
             "word": "schedule",
-            "stressGuide": "SCHED-ule",
-            "ipa": "/ˈʃed.juːl/",
-            "tip": "Strong stress on the first syllable, clear \"j\" sound in the second."
+            "stressGuide": "SHED-yool",
+            "ipa": "/ˈʃedʒ.uːl/",
+            "tip": "Keep two crisp beats when explaining weekly peer-tutoring slots."
           },
           {
             "word": "collaborate",
-            "stressGuide": "col-LAB-o-rate",
+            "stressGuide": "kuh-LAB-uh-rayt",
             "ipa": "/kəˈlæb.ə.reɪt/",
-            "tip": "Emphasize LAB, keep the ending \"rate\" soft."
+            "tip": "Lift \"LAB\" firmly and close with bright \"-rayt\"."
+          },
+          {
+            "word": "library",
+            "stressGuide": "LY-brer-ee",
+            "ipa": "/ˈlaɪ.brər.i/",
+            "tip": "Sound out the first \"r\" smoothly (\"LY-brer-ee\") instead of dropping it."
           }
         ],
         "shadowLines": [
@@ -643,7 +718,7 @@
           "First, the book-swap will give every student free storybooks, and second, the tutoring corner will boost grades."
         ],
         "speakPrompt": "Pitch your student-led library initiative to the council and answer the teacher’s question about how you will schedule the weekly tutoring sessions.",
-        "speakStarter": "\"Good morning, everyone. Did you know…? First, … Second, … Finally, …\"",
+        "speakStarter": "\"Thank you for hearing our Karachi library pitch. First, we hope to order ______ storybooks so students can collaborate on ______. If we make a decision today, our schedule starts ______.\"",
         "speakingFrame": [
           "1. Hook the audience with a short question or fact.",
           "2. Present two clear points using \"First\" and \"Second\" signposts.",
@@ -652,68 +727,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence uses the correct signpost for the opening point?",
+            "prompt": "1. Our student library club plans to ______ twenty bilingual storybooks from a local Karachi publisher.",
             "opts": [
-              "First we will order books.",
-              "We will first order books.",
-              "First, we will order books."
+              "order for",
+              "ordering for",
+              "order"
             ],
-            "ans": "First, we will order books.",
-            "category": "structure",
-            "explanation": "Place the signpost \"First,\" followed by a comma, before the main clause."
+            "ans": "order",
+            "category": "error_spot",
+            "explanation": "Transitive verb \"order\" takes its object directly (\"order twenty storybooks\"), never \"order for\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the best verb form to describe past teamwork on the proposal:",
+            "prompt": "2. Sharing transparent weekly slots helped the student council ______ a confident decision promptly.",
             "opts": [
-              "collaborated",
-              "collaborating",
-              "collaborate"
+              "make",
+              "take",
+              "do"
             ],
-            "ans": "collaborated",
-            "category": "tense",
-            "explanation": "The past simple \"collaborated\" matches the completed action of working together."
+            "ans": "make",
+            "category": "collocation",
+            "explanation": "Standard English always says \"make a decision\" (not \"take a decision\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector smoothly adds a new idea after the second point?",
+            "prompt": "3. Last Friday senior prefects ______ with our librarian to arrange two fair tutoring corners.",
             "opts": [
-              "Also, we could…",
-              "Building on that, we could…",
-              "But, we could…"
+              "collaborate",
+              "collaborated",
+              "collaborating"
             ],
-            "ans": "Building on that, we could…",
-            "category": "connector",
-            "explanation": "\"Building on that\" links the new suggestion to the previous point politely."
+            "ans": "collaborated",
+            "category": "tense",
+            "explanation": "\"Last Friday\" requires simple past tense \"collaborated\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common preposition slip?",
+            "prompt": "4. We split book borrowing across Tuesdays and Thursdays; ______, the reading room stays peaceful.",
             "opts": [
-              "We should order twenty storybooks for the library.",
-              "We should order twenty storybooks.",
-              "We should order for twenty storybooks."
+              "although",
+              "unless",
+              "consequently"
             ],
-            "ans": "We should order twenty storybooks.",
-            "category": "error_spot",
-            "explanation": "Do not use \"for\" after \"order\" when stating the quantity directly."
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" highlights the calm result of smart scheduling."
           },
           {
             "id": "q5",
-            "prompt": "5. Which request sounds natural when you need a fast decision?",
+            "prompt": "5. Which leadership pitch phrasing best reassures a teacher worried about library crowding?",
             "opts": [
-              "We need to make a quick decision now.",
-              "We need to quick decision now.",
-              "We need to take a quick decision now."
+              "To keep the room calm and fair for every cohort, we mapped rotating fifteen-student slots on Tuesdays and Thursdays.",
+              "Students will just figure out where to sit on their own.",
+              "Crowding does not matter as long as we get new books."
             ],
-            "ans": "We need to make a quick decision now.",
-            "category": "error_spot",
-            "explanation": "The correct collocation is \"make a quick decision\"; \"take\" is incorrect."
+            "ans": "To keep the room calm and fair for every cohort, we mapped rotating fifteen-student slots on Tuesdays and Thursdays.",
+            "category": "register",
+            "explanation": "Proactive fairness and calm scheduling earn rapid faculty approval."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph summarizing your pitch for the student library initiative, including the hook, two benefits, and a closing call-to-action.",
         "writingPlaceholder": "Example: I began by asking if anyone struggles to find a quiet study space… First, the book-swap will… Second, the tutoring corner will… Finally, I asked the council to support…",
-        "writingSample": "During our Karachi student council pitch, I opened with a relatable hook asking where classmates find quiet storybooks after school. Then I signposted two clear benefits of our library initiative: free peer book swaps and senior-junior tutoring corners. When a teacher asked about timing, we explained how a fair weekly schedule lets both clubs collaborate without crowding the hall. Closing with realistic facts convinced the council to support our plan.",
+        "writingSample": "At our Karachi Student Council meeting in the library hall, our leadership team pitched a lively after-school book-swap and peer-tutoring initiative. We opened with a crisp hook showing how eager younger learners are for bilingual reading support, then signposted two clear benefits. First, ordering twenty fresh storybooks and rotating shelves fairly encourages senior and junior learners to collaborate twice a week. Second, publishing a transparent Tuesday–Thursday schedule prevents crowding and lets teachers supervise effortlessly. Because every detail was practical, the council made a quick decision to approve our pilot.",
         "rubricKeywords": [
           "hook",
           "benefit",
@@ -726,7 +801,30 @@
           "Start with a clear hook that mentions a student need.",
           "Include two distinct benefits using \"First\" and \"Second\" signposts.",
           "End with a concise call-to-action and use at least one Unit 6 vocabulary word."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "make a quick decision",
+            "linkingGuide": "MAYK-uh KWIK dih-SIZH-un",
+            "ipa": "/meɪk ə kwɪk dɪˈsɪʒ.ən/",
+            "tip": "Always pair \"decision\" with \"make\" (\"make a decision\"), never \"take a decision\"."
+          },
+          {
+            "phrase": "order twenty storybooks",
+            "linkingGuide": "OR-der TWEN-tee STOR-ee-buks",
+            "ipa": "/ˈɔː.dər ˈtwen.ti ˈstɔː.ri.bʊks/",
+            "tip": "Go straight from verb \"order\" to the object — never insert \"for\" (\"order for twenty\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your Karachi Student Council pitch if a teacher asks about fairness or you fix a collocation:",
+          "phrases": [
+            "Sorry — we hope to order twenty graded storybooks directly, without \"for\" after \"order\".",
+            "Let me phrase that naturally: clear scheduling facts help the council make a quick decision.",
+            "To ensure every class gets fair access, we planned rotating Tuesday and Thursday borrowing slots."
+          ],
+          "urduTip": "فیصلہ کرنے کے لیے ہمیشہ \"make a decision\" اور کتابیں منگوانے کے لیے براہِ راست \"order storybooks\" کہیں۔"
+        }
       }
     },
     {
@@ -836,22 +934,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "persuasive",
-            "stressGuide": "per-SU-as-ive",
-            "ipa": "/pərˈsweɪ.sɪv/",
-            "tip": "Stress the second syllable \"SU\" and keep the ending light."
-          },
-          {
             "word": "transition",
-            "stressGuide": "tran-SI-tion",
+            "stressGuide": "tran-ZISH-un",
             "ipa": "/trænˈzɪʃ.ən/",
-            "tip": "Emphasize the middle \"SI\" and make the final \"tion\" crisp."
+            "tip": "Hit the middle \"ZISH\" smoothly when linking one persuasive point to the next."
           },
           {
-            "word": "initiative",
-            "stressGuide": "in-i-TA-ti-ve",
-            "ipa": "/ɪˈnɪʃ.ə.tɪv/",
-            "tip": "Strong stress on \"TA\"; keep the initial \"in\" soft."
+            "word": "signpost",
+            "stressGuide": "SYN-pohst",
+            "ipa": "/ˈsaɪn.pəʊst/",
+            "tip": "Stress \"SIGN\" firmly and keep the silent \"g\" completely unvoiced."
+          },
+          {
+            "word": "takeaway",
+            "stressGuide": "TAYK-uh-way",
+            "ipa": "/ˈteɪk.ə.weɪ/",
+            "tip": "Stress \"TAKE\" crisply when delivering your unforgettable closing message."
           }
         ],
         "shadowLines": [
@@ -859,7 +957,7 @@
           "Furthermore, the initiative improved confidence among younger students, so we should expand it now."
         ],
         "speakPrompt": "You are presenting a 3-minute talk on a new school initiative. Back each claim with a real example and use a transition to move to the next point.",
-        "speakStarter": "\"In my opinion, we should launch ______ because ______. For example, ______. Furthermore, ______. Finally, ______.\"",
+        "speakStarter": "\"In my opinion, our school should expand ______. For example, ______. Moving to my next point, this smooth transition helps every speaker ______.\"",
         "speakingFrame": [
           "1. Hook & claim: \"In my opinion, we should launch ______ because ______.\"",
           "2. Support with example and transition: \"For example, ______. Furthermore, ______.\"",
@@ -868,68 +966,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the sentence that correctly uses a transition word to add a point:",
+            "prompt": "1. In my opinion, ______ should back every presentation claim with one concrete school story.",
             "opts": [
-              "Our club helped many students. Furthermore, we organized events.",
-              "Our club helped many students. And also we organized events.",
-              "Our club helped many students. Also, we organized events."
+              "I think we",
+              "we",
+              "my thinking we"
             ],
-            "ans": "Our club helped many students. Furthermore, we organized events.",
-            "category": "connector",
-            "explanation": "\"Furthermore\" smoothly links the second point to the first."
+            "ans": "we",
+            "category": "error_spot",
+            "explanation": "Never double up \"In my opinion, I think...\" — choose one cleanly."
           },
           {
             "id": "q2",
-            "prompt": "2. Which verb form completes the sentence about a past achievement?",
+            "prompt": "2. Hands-on clubs — ______, peer reading circles and solar workshops — make speeches vivid.",
             "opts": [
-              "raised",
-              "raise",
-              "raising"
+              "for example like",
+              "such like",
+              "for example"
             ],
-            "ans": "raised",
-            "category": "tense",
-            "explanation": "The past simple \"raised\" matches the past-time marker \"last year\"."
+            "ans": "for example",
+            "category": "structure",
+            "explanation": "Use \"for example\" or \"such as\" alone — never combine \"for example like\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Pick the version that correctly places a comma after the introductory phrase:",
+            "prompt": "3. Pairing a clear signposting phrase with eye contact creates a ______ transition between ideas.",
             "opts": [
-              "Finally we can start the program tomorrow.",
-              "Finally, we can start the program tomorrow.",
-              "Finally we, can start the program tomorrow."
+              "smooth",
+              "heavy",
+              "broken"
             ],
-            "ans": "Finally, we can start the program tomorrow.",
-            "category": "structure",
-            "explanation": "A comma follows the introductory adverb \"Finally\"."
+            "ans": "smooth",
+            "category": "collocation",
+            "explanation": "\"Smooth transition\" is the hallmark public-speaking collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the redundant opinion phrase?",
+            "prompt": "4. We reviewed how to open with a hook; ______, let us practice closing with one crisp takeaway.",
             "opts": [
-              "In my opinion we should start the club, I think.",
-              "In my opinion, we should start the club.",
-              "In my opinion, I think we should start the club."
+              "unless",
+              "turning to our next step",
+              "because of"
             ],
-            "ans": "In my opinion, we should start the club.",
-            "category": "error_spot",
-            "explanation": "Remove the extra \"I think\" after \"In my opinion\" for a cleaner statement."
+            "ans": "turning to our next step",
+            "category": "connector",
+            "explanation": "Signposting transitions show speakers exactly where they are in the talk."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version correctly introduces an example?",
+            "prompt": "5. Last Tuesday our Bahawalpur seniors ______ twelve younger students on calm breathing before speeches.",
             "opts": [
-              "For example peer tutoring improves grades.",
-              "For example like peer tutoring improves grades.",
-              "For example, peer tutoring improves grades."
+              "coaching",
+              "coach",
+              "coached"
             ],
-            "ans": "For example, peer tutoring improves grades.",
-            "category": "error_spot",
-            "explanation": "Use \"For example,\" followed directly by the example; omit \"like\"."
+            "ans": "coached",
+            "category": "tense",
+            "explanation": "\"Last Tuesday\" takes simple past tense \"coached\"."
           }
         ],
         "writingPrompt": "Write a 40-100 word persuasive paragraph proposing a new school initiative. Include at least two real school examples and use at least two transition words.",
         "writingPlaceholder": "Example: I think we should start a peer-tutoring club because it improves grades. For example, ...",
-        "writingSample": "Launching a student peer-tutoring initiative in Bahawalpur is a practical way to support every learner. Using smooth transitions makes our case far more persuasive. For example, our science club’s weekly study circle lifted math quiz scores by twelve percent last term. Furthermore, mentoring helps senior students clarify tricky concepts aloud while building confidence for younger peers. Finally, backing each point with real campus examples shows why this initiative deserves whole-school support.",
+        "writingSample": "During our Bahawalpur public-speaking workshop, I coached younger learners on turning plain ideas into persuasive talks with smooth transitions. In my opinion, every student initiative sounds twice as memorable when speakers back each claim with one real school example. For example, describing how ten peer tutors helped nervous seventh-graders read aloud clarifies why a club matters far better than vague slogans. Adding clear signposts such as \"Turning to my second point\" keeps listeners engaged from start to finish and supports an unforgettable closing takeaway.",
         "rubricKeywords": [
           "persuasive",
           "example",
@@ -942,17 +1040,524 @@
           "Include an opening claim with \"In my opinion\" or \"I think\" followed by a clear statement.",
           "Provide at least two specific school examples that back your claim.",
           "Use at least two transition words (e.g., \"For example,\" \"Furthermore,\" \"Finally\") correctly."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "in my opinion, we should",
+            "linkingGuide": "in my uh-PIN-yun / wee shud",
+            "ipa": "/ɪn maɪ əˈpɪn.jən wiː ʃʊd/",
+            "tip": "Pause slightly after \"opinion\" and go straight to \"we should\" — never double up \"In my opinion, I think\"."
+          },
+          {
+            "phrase": "for example, peer tutoring",
+            "linkingGuide": "fer ig-ZAM-pul / PEER TYOO-ter-ing",
+            "ipa": "/fər ɪɡˈzɑːm.pəl pɪə ˈtjuː.tər.ɪŋ/",
+            "tip": "Say \"For example, peer tutoring\" cleanly — never double up \"For example like\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "While coaching younger speakers in Bahawalpur and tightening redundant phrases:",
+          "phrases": [
+            "Let me tighten that opening: say \"In my opinion, we should...\" without adding \"I think\" right after.",
+            "Good catch — use \"For example, peer tutoring\" or \"such as peer tutoring\", never \"for example like\".",
+            "Watch how one clear transition phrase guides your audience effortlessly to your takeaway."
+          ],
+          "urduTip": "\"In my opinion\" کے ساتھ دوبارہ \"I think\" اور \"For example\" کے ساتھ \"like\" نہ لگائیں۔"
+        }
       }
     },
     {
       "id": "u6-l5",
       "unitId": "u6",
       "orderIndex": 5,
-      "title": "Unit 6 Youth Leadership Presentation Checkpoint",
+      "title": "Backing Spoken Claims With Concrete Data & Mini-Stories",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Strengthen your persuasive presentations by pairing one concise, verified campus statistic (\"According to our student survey, 82 percent...\") with a 20-second human mini-story that builds instant speaker credibility.",
+        "whyMatters": "Numbers win the head while real stories move the heart — combining concise data with authentic campus stories makes youth leaders genuinely persuasive.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنی تقریر کے دعووں کو ٹھوس اعداد و شمار اور مختصر حقیقی واقعات سے جوڑ کر سامعین کا اعتماد (credibility) کیسے جیتا جائے۔",
+        "scenario": {
+          "setting": "Inter-School Youth Forum — Faisalabad",
+          "role": "Youth Speaker pitching an after-school STEM mentoring circle using both a 120-student survey result and one peer success story",
+          "goal": "Pair concise data with a brief mini-story using \"credibility\", \"concise\", \"opening hook\", and \"audience\" without \"According to..., it shows...\" slips."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the double-subject slip after \"According to\" and awkward plural verb with \"data\", then reveal crisp persuasive English:",
+          "slipSentence": "According to our Faisalabad survey, it shows 80 percent want tutoring, and this data are proving my point.",
+          "correctedSentence": "According to our Faisalabad student survey, 80 percent of learners want weekly peer tutoring, and these results support our proposal clearly.",
+          "why": "Never add redundant \"it shows\" after \"According to [source], ...\" — go straight to the subject (\"80 percent of learners...\"), and use crisp \"these results support\" (or \"this evidence supports\")."
+        },
+        "conceptTitle": "The Head-and-Heart Formula: Concise Data + Mini-Story",
+        "conceptLead": "Anchor every persuasive claim with two brisk beats: one verified figure attributed cleanly (\"According to our survey, 80 percent...\") followed immediately by one concise human example.",
+        "urduConcept": "ہر مؤثر دعوے کو دو حصوں سے مضبوط کریں: پہلے مختصر مستند عدد (\"According to our survey...\") اور فوراً بعد ایک حقیقی طالب علم کی مثال۔",
+        "keyRules": [
+          {
+            "title": "Never Follow \"According To...\" With Redundant \"It Shows\"",
+            "rule": "State the fact directly after the comma: \"According to our campus survey, four out of five learners prefer paired speaking.\"",
+            "example": "According to our Faisalabad survey, 82 percent of students want a quiet afternoon reading corner."
+          },
+          {
+            "title": "Keep Every Statistic Concise & Rounded for Ears",
+            "rule": "Listeners forget messy decimals — say \"nearly four out of five learners\" or \"80 percent\" so your audience absorbs the evidence instantly.",
+            "example": "Keeping numbers concise makes your talk easier to follow and strengthens speaker credibility."
+          },
+          {
+            "title": "Pair One Number With One 20-Second Human Mini-Story",
+            "rule": "Bridge directly from data to a real peer (\"Behind that number is a classmate like Bilal...\") to connect with your audience.",
+            "example": "Behind those survey numbers is a shy ninth-grader who spoke aloud for three full minutes after just four mentoring sessions."
+          }
+        ],
+        "badExample": "\"According to a survey, it shows lots of people like clubs. Trust me, my data are proving everything.\"",
+        "goodExample": "\"According to our Faisalabad survey of 120 learners, four out of five want weekly speaking circles — and behind that figure is a shy classmate who gained real confidence in just one month.\"",
+        "examples": [
+          {
+            "sentence": "According to our campus survey, 82 percent of students prefer small speaking circles over solo memorizing.",
+            "tip": "Direct subject right after \"According to...\" keeps attribution crisp."
+          },
+          {
+            "sentence": "Citing verified campus evidence alongside a concise student story gives your speech immediate credibility.",
+            "tip": "Show how data and empathy work together."
+          },
+          {
+            "sentence": "Notice how keeping every slide concise lets the audience focus on your voice and key takeaway.",
+            "tip": "Fewer words on screen create stronger spoken impact."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "According to a survey, it shows 80 percent...",
+            "naturalEnglish": "According to our campus survey, 80 percent of learners...",
+            "urduHint": "\"According to...\" کے بعد دوبارہ \"it shows\" یا \"it says\" نہ لگائیں، براہِ راست اصل بات لکھیں۔",
+            "explanation": "\"According to...\" already introduces the source; adding \"it shows\" creates a redundant double attribution."
+          },
+          {
+            "commonSlip": "This data are proving my point",
+            "naturalEnglish": "These survey results support my point clearly",
+            "urduHint": "قدرتی اور معتبر تاثر کے لیے \"These survey results support my point\" یا \"This evidence supports...\" بولیں۔",
+            "explanation": "Match demonstrative and verb cleanly (\"these results support\" / \"this evidence supports\") and prefer measured \"support\" over overstated \"prove\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Areeba",
+            "line": "Before tomorrow’s Inter-School Youth Forum in Faisalabad, could you listen to my opening hook and tell me if it sounds persuasive?",
+            "highlight": "opening hook",
+            "urduGloss": "کل فیصل آباد میں انٹر اسکول یوتھ فورم سے پہلے کیا تم میرا ابتدائی جملہ سن کر بتاؤ گی کہ یہ مؤثر لگتا ہے یا نہیں؟"
+          },
+          {
+            "speaker": "Salman",
+            "line": "Gladly! Right now your talk says \"Many students want peer mentoring\" — adding one verified number will give your claim far stronger credibility.",
+            "highlight": "far stronger credibility",
+            "urduGloss": "خوشی سے! ابھی تمہاری تقریر میں لکھا ہے \"بہت سے طلبہ رہنمائی چاہتے ہیں\" — ایک مستند عدد شامل کرنے سے تمہارے دعوے کی ساکھ کہیں مضبوط ہو جائے گی۔"
+          },
+          {
+            "speaker": "Areeba",
+            "line": "Great point! How about: \"According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles\"?",
+            "highlight": "According to our 120-student campus survey",
+            "urduGloss": "عمدہ مشورہ! یہ کیسا رہے گا: \"ہمارے 120 طلبہ کے کیمپس سروے کے مطابق، پانچ میں سے چار طلبہ ہفتہ وار رہنمائی کے حلقے چاہتے ہیں\"؟"
+          },
+          {
+            "speaker": "Salman",
+            "line": "Crisp and concise! Now bridge straight into a twenty-second mini-story about one real classmate so the audience feels the human impact.",
+            "highlight": "Crisp and concise",
+            "urduGloss": "صاف اور جامع! اب فوراً کسی ایک حقیقی ہم جماعت کا بیس سیکنڈ کا مختصر واقعہ جوڑو تاکہ سامعین انسانی اثر محسوس کریں۔"
+          },
+          {
+            "speaker": "Areeba",
+            "line": "Love it — I will share how our shyest science partner led last Friday’s lab briefing after just four mentoring sessions; these results truly support our initiative.",
+            "highlight": "these results truly support our initiative",
+            "urduGloss": "بہترین — میں بتاؤں گی کہ کیسے ہمارے سب سے شرمیلے سائنس ساتھی نے صرف چار نشستوں کے بعد پچھلے جمعے کی لیب بریفنگ کی قیادت کی؛ یہ نتائج واقعی ہماری پہل کی تائید کرتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "credibility",
+            "stressGuide": "kred-uh-BIL-uh-tee",
+            "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+            "tip": "Hit \"BIL\" sharply while keeping all five syllables evenly paced."
+          },
+          {
+            "word": "concise",
+            "stressGuide": "kun-SYCE",
+            "ipa": "/kənˈsaɪs/",
+            "tip": "Stress \"SYCE\" cleanly and close with a crisp \"/s/\" sound."
+          },
+          {
+            "word": "evidence",
+            "stressGuide": "EV-ih-duns",
+            "ipa": "/ˈev.ɪ.dəns/",
+            "tip": "Stress the opening \"EV\" cleanly and remember \"evidence\" is uncountable (no \"-s\")."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "according to our survey",
+            "linkingGuide": "uh-KOR-ding too our SUR-vay",
+            "ipa": "/əˈkɔː.dɪŋ tuː ˈaʊ.ər ˈsɜː.veɪ/",
+            "tip": "Pause briefly after \"survey,\" before dropping straight into your crisp statistic."
+          },
+          {
+            "phrase": "four out of five learners",
+            "linkingGuide": "FOR out-uv FYV LUR-nerz",
+            "ipa": "/fɔː aʊt əv faɪv ˈlɜː.nəz/",
+            "tip": "Blend \"out-of\" lightly so \"FOUR\" and \"FIVE\" ring clearly across the auditorium."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "Mid-presentation if you catch yourself adding \"it shows\" after \"According to...\" or rambling on a story:",
+          "phrases": [
+            "Let me put that more concisely: according to our campus survey, 80 percent of learners support weekly circles.",
+            "To keep our audience’s time respected, let me share one twenty-second story behind that number.",
+            "Taken together, both the survey evidence and student stories give this initiative clear credibility."
+          ],
+          "urduTip": "تقریر کو جامع رکھنے کے لیے کہیں: \"Let me put that more concisely: according to our campus survey...\""
+        },
+        "shadowLines": [
+          "According to our Faisalabad survey, four out of five learners support weekly peer mentoring.",
+          "Pairing concise evidence with one authentic student story builds immediate speaker credibility."
+        ],
+        "speakPrompt": "Deliver a 60-second persuasive body segment for the Faisalabad Inter-School Youth Forum. Cite one concise campus statistic using \"According to...\" cleanly, pair it with a 20-second real classmate mini-story, and explain why these results strengthen your credibility with the audience.",
+        "speakStarter": "\"According to our campus survey, ______ percent of students want ______. Behind that concise statistic is a real classmate who ______. Together, this evidence and human story build credibility and show our audience why ______.\"",
+        "speakingFrame": [
+          "Cite one concise verified figure cleanly (\"According to our survey, ...\").",
+          "Bridge straight to a 20-second human mini-story (\"Behind that figure is...\").",
+          "Connect both to your audience takeaway (\"These results support our initiative...\")."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. According to our Faisalabad campus survey, ______ of students prefer paired speaking practice.",
+            "opts": [
+              "80 percent",
+              "it shows 80 percent",
+              "that 80 percent"
+            ],
+            "ans": "80 percent",
+            "category": "error_spot",
+            "explanation": "State the subject directly after \"According to [source],\" without redundant \"it shows\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Citing real school survey numbers alongside a brief story builds instant speaker ______.",
+            "opts": [
+              "headline",
+              "credibility",
+              "rumour"
+            ],
+            "ans": "credibility",
+            "category": "collocation",
+            "explanation": "\"Build speaker credibility\" is a foundational presentation collocation."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. These verified survey results clearly ______ our proposal for an after-school mentoring circle.",
+            "opts": [
+              "supporting",
+              "supports",
+              "support"
+            ],
+            "ans": "support",
+            "category": "structure",
+            "explanation": "Plural subject \"These verified survey results\" agrees with base verb \"support\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Statistics inform the mind; ______, a concise student story connects warmly with the audience.",
+            "opts": [
+              "meanwhile",
+              "unless",
+              "because of"
+            ],
+            "ans": "meanwhile",
+            "category": "connector",
+            "explanation": "\"Meanwhile\" balances data-driven credibility with human storytelling smoothly."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which presenter phrasing cites a campus statistic with the cleanest formal poise?",
+            "opts": [
+              "According to a sheet, it says almost everybody agrees with me.",
+              "According to our 120-student survey, four out of five learners want weekly speaking circles, and these results support a pilot.",
+              "My data are proving you must vote yes right now."
+            ],
+            "ans": "According to our 120-student survey, four out of five learners want weekly speaking circles, and these results support a pilot.",
+            "category": "register",
+            "explanation": "Specific sample size, rounded accessible numbers, and measured \"support\" convey real credibility."
+          }
+        ],
+        "writingPrompt": "Write an 80–105 word persuasive speech segment for the Faisalabad Youth Forum combining one concise campus survey statistic (\"According to...\") with a brief student mini-story that builds audience credibility.",
+        "writingPlaceholder": "Example: Good morning Faisalabad Youth Forum! According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles...",
+        "writingSample": "Good morning Faisalabad Youth Forum! Have you ever wondered what helps a quiet student step confidently up to a microphone? According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles rather than solitary memorization. Behind that concise statistic is a real classmate who barely whispered in September yet led last Friday’s science briefing after just four supportive coaching sessions. Pairing verified survey evidence with authentic student stories builds immediate credibility and proves to every audience that small peer initiatives transform campus confidence.",
+        "rubricKeywords": [
+          "credibility",
+          "concise",
+          "audience",
+          "evidence",
+          "initiative",
+          "survey"
+        ],
+        "writingChecklist": [
+          "Use \"According to [source], ...\" cleanly without redundant \"it shows\".",
+          "Pair one concise verified statistic with a short real-world student story.",
+          "Highlight how concrete evidence strengthens speaker credibility."
+        ]
+      }
+    },
+    {
+      "id": "u6-l6",
+      "unitId": "u6",
+      "orderIndex": 6,
+      "title": "Role-Play: Backstage Leadership Huddle & Delegating Roles",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Run a rapid, calm 6-turn backstage leadership huddle in the Peshawar auditorium stage wing when your co-presenter’s bus is delayed ten minutes — delegating slide cues, opening hook, and Q&A ownership cleanly before summing up the plan.",
+        "whyMatters": "Great youth leaders stay composed backstage: delegating tasks respectfully, thinking on their feet, and summing up clear roles keeps the whole team calm under live show pressure.",
+        "urduIntro": "پشاور آڈیٹوریم کے اسٹیج ونگ میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے ہنگامی صورت حال میں ذمہ داریاں تقسیم کرنے (delegate) اور منصوبے کا خلاصہ بیان کرنے کی مشق کریں۔",
+        "scenario": {
+          "setting": "Auditorium Stage Wing — Peshawar",
+          "role": "Lead Student Presenter reorganizing speaking parts, slide clicks, and Q&A handoffs five minutes before curtain call when a teammate is stuck in traffic",
+          "goal": "Delegate roles calmly using \"delegate\", \"think on your feet\", \"make a decision\", and \"sum up\" with courteous collaborative questions."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two blunt/non-standard huddle lines (\"You do handle\", \"take a fast decision\"), then reveal poised leadership English:",
+          "slipSentence": "Let us take a fast decision — you do handle the slides fast while I talk!",
+          "correctedSentence": "Let us make a quick decision and sum up each role: could you manage the slide cues while I deliver the opening hook?",
+          "why": "Always say \"make a quick decision\" (not \"take a fast decision\") and delegate courteously with \"Could you manage...?\" instead of abrupt \"You do handle...\"."
+        },
+        "conceptTitle": "Fluency Sprint: Composed Backstage Delegation",
+        "conceptLead": "When plans shift backstage, lead with three calm habits: make a quick decision together, delegate each role with a respectful question, and sum up the exact handoff order before stepping onstage.",
+        "urduConcept": "اسٹیج کے پیچھے فوری تبدیلی کے وقت پرسکون رہ کر فیصلہ کریں (\"make a quick decision\")، شائستگی سے ذمہ داری سونپیں (\"Could you manage...?\") اور آخر میں کرداروں کا خلاصہ بیان کریں (\"sum up\")۔",
+        "keyRules": [
+          {
+            "title": "Delegate With Polite Ownership Questions",
+            "rule": "Say \"Could you manage the slide cues?\" or \"Would you feel comfortable leading Q&A?\" instead of barking \"You do handle...\".",
+            "example": "Could you manage the slide transitions while I cover Tariq’s opening hook?"
+          },
+          {
+            "title": "Use \"Make a Quick Decision\" & \"Think on Your Feet\"",
+            "rule": "Encourage teammates warmly when adapting live (\"Good leadership means thinking on our feet and making a clear decision\").",
+            "example": "We can think on our feet — let us make a quick decision before the announcer calls our school."
+          },
+          {
+            "title": "Always Sum Up Before Walking Onstage",
+            "rule": "Spend ten seconds confirming every cue (\"To sum up: I open, you advance slides, and we share Q&A\") so zero confusion happens under stage lights.",
+            "example": "To sum up our backstage plan: I deliver the hook, you present Point 2, and we handle Q&A together."
+          }
+        ],
+        "badExample": "\"Tariq is late! Take a fast decision — you do handle slides and do not mess up our talk!\"",
+        "goodExample": "\"Stay calm — let us think on our feet and make a quick decision. Could you delegate the timer to Sana and manage our slides while I cover Tariq’s opening hook? Let me sum up our cues before we walk onstage.\"",
+        "examples": [
+          {
+            "sentence": "Calm team leaders delegate slide cues and timekeeping clearly before stepping under stage lights.",
+            "tip": "Use \"delegate [task] to [person]\" naturally."
+          },
+          {
+            "sentence": "Let us make a quick decision right now so every speaker feels confident when our turn starts.",
+            "tip": "Keep tone brisk yet reassuring."
+          },
+          {
+            "sentence": "To sum up our revised order: I introduce the hook, you deliver the data, and we share Q&A.",
+            "tip": "A 10-second recap prevents onstage hesitation."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "You do handle the slides fast",
+            "naturalEnglish": "Could you manage the slide cues while I introduce the opening hook?",
+            "urduHint": "ساتھی کو ذمہ داری سونپتے وقت حکم کے بجائے شائستہ سوال (\"Could you manage...?\") استعمال کریں۔",
+            "explanation": "Polite delegation (\"Could you manage...?\") energizes teammates instead of adding backstage stress."
+          },
+          {
+            "commonSlip": "Let us take a fast decision",
+            "naturalEnglish": "Let us make a quick decision and sum up each role",
+            "urduHint": "درست انگریزی \"make a quick decision\" ہے، \"take a fast decision\" غیر قدرتی ہے۔",
+            "explanation": "Pair \"make\" with \"a quick decision\" for natural leadership English."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Jawad",
+            "line": "Heads up, everyone — Tariq’s school van is stuck near University Road in Peshawar, and our presentation starts in five minutes!",
+            "highlight": "starts in five minutes",
+            "urduGloss": "سب متوجہ ہوں — طارق کی اسکول وین پشاور میں یونیورسٹی روڈ پر ٹریفک میں پھنس گئی ہے، اور ہماری پریزنٹیشن پانچ منٹ میں شروع ہونے والی ہے!"
+          },
+          {
+            "speaker": "Maham",
+            "line": "Deep breath — good leaders think on their feet. Let us make a quick decision and delegate Tariq’s two slides cleanly right now.",
+            "highlight": "think on their feet",
+            "urduGloss": "گہرا سانس لو — اچھے رہنما برجستہ حل نکالتے ہیں۔ آؤ فوراً فیصلہ کریں اور طارق کی دونوں سلائیڈز کی ذمہ داری ابھی تقسیم کر لیں۔"
+          },
+          {
+            "speaker": "Jawad",
+            "line": "Agreed! Since I already rehearsed the introduction yesterday, I can deliver the opening hook and first key point smoothly.",
+            "highlight": "deliver the opening hook",
+            "urduGloss": "متفق! چونکہ میں نے کل تعارف کی ریہرسل کی تھی، اس لیے میں ابتدائی جملہ اور پہلا اہم نکتہ آسانی سے پیش کر سکتا ہوں۔"
+          },
+          {
+            "speaker": "Maham",
+            "line": "Brilliant — could you also nod slightly when you finish Point 1? I will manage the slide cues and step forward to present our survey evidence.",
+            "highlight": "manage the slide cues",
+            "urduGloss": "شاندار — کیا تم پہلا نکتہ مکمل کرتے ہی ہلکا سا اشارہ کر دو گے؟ میں سلائیڈز سنبھالوں گی اور سروے کے شواہد پیش کرنے آگے آ جاؤں گی۔"
+          },
+          {
+            "speaker": "Jawad",
+            "line": "Deal! And if Tariq arrives before Q&A, we can smoothly delegate the closing takeaway to him; otherwise, I will handle the wrap-up.",
+            "highlight": "delegate the closing takeaway",
+            "urduGloss": "طے رہا! اور اگر طارق سوال و جواب سے پہلے پہنچ گیا تو ہم اختتامی پیغام اسے سونپ دیں گے؛ ورنہ میں اختتام سنبھال لوں گا۔"
+          },
+          {
+            "speaker": "Maham",
+            "line": "To sum up our rehearsal plan: you open and signal, I present the evidence and slides, and we answer Q&A together — let us walk onstage confident and smiling!",
+            "highlight": "To sum up our rehearsal plan",
+            "urduGloss": "ہمارے ریہرسل منصوبے کا خلاصہ یہ ہے: تم آغاز اور اشارہ کرو گے، میں شواہد اور سلائیڈز پیش کروں گی، اور ہم مل کر سوالوں کے جواب دیں گے — چلو پُراعتماد اور مسکراتے ہوئے اسٹیج پر چلتے ہیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "delegate",
+            "stressGuide": "DEL-ih-gayt",
+            "ipa": "/ˈdel.ɪ.ɡeɪt/",
+            "tip": "Hit \"DEL\" firmly and pronounce the verb ending with a bright \"-gayt\"."
+          },
+          {
+            "word": "confident",
+            "stressGuide": "KON-fih-dunt",
+            "ipa": "/ˈkɒn.fɪ.dənt/",
+            "tip": "Stress \"KON\" warmly to project backstage composure."
+          },
+          {
+            "word": "rehearsal",
+            "stressGuide": "rih-HUR-sul",
+            "ipa": "/rɪˈhɜː.səl/",
+            "tip": "Lift \"HUR\" clearly when referring to prior stage practice."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "to sum up our plan",
+            "linkingGuide": "tuh SUM-up our PLAN",
+            "ipa": "/tə sʌm ʌp ˈaʊ.ər plæn/",
+            "tip": "Link \"sum-up\" smoothly and pause briefly after \"plan:\" before listing each role."
+          },
+          {
+            "phrase": "could you manage the slides",
+            "linkingGuide": "kud-yoo MAN-ij thuh SLYDZ",
+            "ipa": "/kʊd juː ˈmæn.ɪdʒ ðə slaɪdz/",
+            "tip": "Keep \"could you\" light and collaborative so delegation sounds encouraging."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "Backstage if two teammates realize they both planned to read the same slide:",
+          "phrases": [
+            "Good catch before curtain call — let us make a quick decision so only one of us presents Slide 3.",
+            "Could you manage the slide click while I finish the opening hook?",
+            "Let me sum up the exact handoff one last time so everyone walks onstage feeling confident."
+          ],
+          "urduTip": "کسی الجھن کو اسٹیج سے پہلے سلجھانے کے لیے کہیں: \"Good catch before curtain call — let us make a quick decision...\""
+        },
+        "shadowLines": [
+          "Calm leaders think on their feet, make a quick decision, and delegate every role clearly.",
+          "To sum up our backstage plan: you deliver the hook, I present the evidence, and we share Q&A."
+        ],
+        "speakPrompt": "Deliver a brisk 60-second backstage leadership huddle in the Peshawar auditorium wing when your third co-presenter is delayed. Encourage your partner to think on their feet, make a quick decision, delegate slide cues and speaking turns politely, and sum up the exact handoff order.",
+        "speakStarter": "\"Stay calm — good teams think on their feet! Let us make a quick decision and delegate our parts clearly. Could you manage ______ while I deliver ______? To sum up our backstage plan: ______.\"",
+        "speakingFrame": [
+          "Reassure your team (\"think on our feet\", \"make a quick decision\").",
+          "Delegate slide cues and speaking turns with polite questions (\"Could you manage...?\").",
+          "Sum up the exact handoff order cleanly before walking onstage."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. With only five minutes before curtain call, let us ______ a quick decision on slide handoffs.",
+            "opts": [
+              "take",
+              "do",
+              "make"
+            ],
+            "ans": "make",
+            "category": "error_spot",
+            "explanation": "Always use \"make a quick decision\" (never \"take a fast decision\")."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Strong student captains calmly ______ speaking cues and timekeeping rather than doing every job alone.",
+            "opts": [
+              "delegate",
+              "forget",
+              "argue"
+            ],
+            "ans": "delegate",
+            "category": "collocation",
+            "explanation": "\"Delegate cues/roles\" is the exact leadership vocabulary for sharing ownership."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Before walking onto the Peshawar stage, Maham took ten seconds to ______ up each teammate’s cue.",
+            "opts": [
+              "say",
+              "sum",
+              "tell"
+            ],
+            "ans": "sum",
+            "category": "collocation",
+            "explanation": "\"Sum up\" is the crisp phrasal verb meaning summarize key roles or takeaways quickly."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Tariq’s van was delayed by traffic; ______, our prior rehearsal let us adjust smoothly.",
+            "opts": [
+              "because of",
+              "unless",
+              "however"
+            ],
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" contrasts an unexpected delay with calm team readiness."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which backstage remark delegates a slide-cue role with the calmest, most supportive register?",
+            "opts": [
+              "Could you manage the slide cues while I cover the opening hook, and then we can share Q&A together?",
+              "You do handle the slides fast and do not ruin our pitch!",
+              "Just press random buttons when I look annoyed."
+            ],
+            "ans": "Could you manage the slide cues while I cover the opening hook, and then we can share Q&A together?",
+            "category": "register",
+            "explanation": "Courteous, clear delegation builds instant backstage confidence."
+          }
+        ],
+        "writingPrompt": "Write an 80–105 word reflection on a backstage leadership huddle in Peshawar where your team thought on its feet, made a quick decision, delegated speaking roles cleanly, and summed up the plan before walking onstage.",
+        "writingPlaceholder": "Example: Five minutes before our Peshawar auditorium presentation, our third speaker’s bus was delayed in heavy traffic. Instead of panicking, we decided to think on our feet...",
+        "writingSample": "Five minutes before our Peshawar auditorium presentation, our third speaker’s van was delayed in heavy traffic. Instead of panicking, we chose to think on our feet and make a quick decision backstage. Because we had practiced together during rehearsal, I offered to deliver the opening hook while politely delegating slide cues and survey evidence to my co-presenter. Before stepping under the lights, we paused ten seconds to sum up our handoff cues clearly. That composed leadership huddle kept both of us confident onstage and earned warm applause from the audience.",
+        "rubricKeywords": [
+          "delegate",
+          "confident",
+          "rehearsal",
+          "sum",
+          "decision",
+          "audience"
+        ],
+        "writingChecklist": [
+          "Use \"make a quick decision\" and polite delegation cleanly.",
+          "Include \"think on our feet\" and \"sum up\" naturally.",
+          "Describe how calm backstage preparation kept the presentation confident."
+        ]
+      }
+    },
+    {
+      "id": "u6-l7",
+      "unitId": "u6",
+      "orderIndex": 7,
+      "title": "Unit 13 Youth Leadership & Presentation Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 18,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Plan a 3-minute youth-leadership presentation, use clear signposting, and practice answering audience questions calmly.",
         "whyMatters": "A well-structured talk shows confidence, helps listeners follow your ideas, and makes the Q&A smoother, essential for youth leaders in school assemblies.",
@@ -1053,21 +1658,21 @@
         "pronunciationFocus": [
           {
             "word": "initiative",
-            "stressGuide": "in-i-TI-a-tive",
+            "stressGuide": "ih-NISH-uh-tiv",
             "ipa": "/ɪˈnɪʃ.ə.tɪv/",
-            "tip": "Stress the second syllable \"NI\" and keep the ending light."
+            "tip": "Hit \"NISH\" cleanly as you introduce your youth project onstage."
           },
           {
-            "word": "persuasive",
-            "stressGuide": "per-SUAS-ive",
-            "ipa": "/pəˈsweɪ.sɪv/",
-            "tip": "Strong stress on \"SUAS\"; the final \"ive\" is short."
+            "word": "credibility",
+            "stressGuide": "kred-uh-BIL-uh-tee",
+            "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+            "tip": "Stress \"BIL\" crisply when highlighting verified campus evidence."
           },
           {
-            "word": "confident",
-            "stressGuide": "CON-fi-dent",
-            "ipa": "/ˈkɒn.fɪ.dənt/",
-            "tip": "Emphasize the first syllable \"CON\" and keep the last syllable soft."
+            "word": "delegate",
+            "stressGuide": "DEL-ih-gayt",
+            "ipa": "/ˈdel.ɪ.ɡeɪt/",
+            "tip": "Keep \"DEL\" crisp and bright when describing shared team leadership."
           }
         ],
         "shadowLines": [
@@ -1075,7 +1680,7 @@
           "Building on that, could we also involve the student council to promote the initiative?"
         ],
         "speakPrompt": "You are presenting a 3-minute talk on a student-led health campaign. Use a hook, two supporting points, and a closing call-to-action, then answer a peer’s question about funding.",
-        "speakStarter": "\"Let’s start with why health matters, then I’ll share two steps we can take, and finally I’ll challenge you to join the campaign. In response to your question, ...\"",
+        "speakStarter": "\"Good morning Sialkot Youth Voices! Imagine ______. Today I will talk about our ______ initiative. First, according to our survey, ______; second, our team will delegate ______. Thank you for listening to me!\"",
         "speakingFrame": [
           "1. Hook & signpost: \"Let’s start with why health matters, then I’ll share two steps we can take, and finally I’ll challenge you to join the campaign.\"",
           "2. Deliver two clear points with persuasive language.",
@@ -1084,68 +1689,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a signpost for the second point?",
+            "prompt": "1. Every ______ across our Sialkot campus is warmly welcome to join Thursday’s speaking circle.",
             "opts": [
-              "First, we will start the campaign, and then we will discuss the budget.",
-              "Then we discuss the budget after the first point.",
-              "Second, we will discuss the budget after the introduction."
+              "students",
+              "student",
+              "studenting"
             ],
-            "ans": "Second, we will discuss the budget after the introduction.",
-            "category": "connector",
-            "explanation": "\"Second\" clearly signals the second point and follows the introductory hook."
+            "ans": "student",
+            "category": "error_spot",
+            "explanation": "Always pair \"every\" with a singular countable noun (\"every student\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"Last week the team ______ a persuasive flyer.\"",
+            "prompt": "2. Thank you for listening ______ my presentation; I would be happy to answer your questions.",
             "opts": [
-              "creates",
-              "created",
-              "creating"
+              "me",
+              "at",
+              "to"
             ],
-            "ans": "created",
-            "category": "tense",
-            "explanation": "The past simple \"created\" matches the time reference \"Last week\"."
+            "ans": "to",
+            "category": "structure",
+            "explanation": "Always use \"listen to [someone/something]\" (\"listening to my presentation\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Which option best adds a new idea without sounding abrupt?",
+            "prompt": "3. Pairing a lively opening hook with clear signposts makes any youth talk far more ______.",
             "opts": [
-              "I don’t care, let’s just do it.",
-              "Your idea is wrong, we need my plan.",
-              "Building on your idea, we could also launch a poster series."
+              "persuasive",
+              "invisible",
+              "messy"
             ],
-            "ans": "Building on your idea, we could also launch a poster series.",
-            "category": "connector",
-            "explanation": "The phrase \"Building on your idea\" links the new suggestion smoothly."
+            "ans": "persuasive",
+            "category": "collocation",
+            "explanation": "\"Persuasive talk\" describes a structured speech that convinces its audience."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common singular-plural slip?",
+            "prompt": "4. First we reviewed student survey results; ______, let us sum up our key takeaway before Q&A.",
             "opts": [
-              "Every student can join the leadership workshop.",
-              "Every students can join the leadership workshop.",
-              "Every student can joins the leadership workshop."
+              "unless",
+              "finally",
+              "because of"
             ],
-            "ans": "Every student can join the leadership workshop.",
-            "category": "error_spot",
-            "explanation": "\"Every\" requires a singular noun \"student\" and the verb \"can join\" without extra \"s\"."
+            "ans": "finally",
+            "category": "connector",
+            "explanation": "\"Finally\" signals a clean closing signpost before handing off to Q&A."
           },
           {
             "id": "q5",
-            "prompt": "5. Which request sounds natural when thanking the audience?",
+            "prompt": "5. Which closing line wraps up an Annual Youth Voices Showcase talk with the most poise?",
             "opts": [
-              "Thank you for listening to me.",
-              "Thank you for listening me.",
-              "Thank you listening to me."
+              "Okay I am done talking, sit down.",
+              "Every students must applaud now.",
+              "To sum up, small student-led speaking circles build lifelong confidence — thank you for listening to me, and I welcome your questions."
             ],
-            "ans": "Thank you for listening to me.",
-            "category": "error_spot",
-            "explanation": "\"Listen\" needs the preposition \"to\" before the object; the polite form adds \"Thank you for\"."
+            "ans": "To sum up, small student-led speaking circles build lifelong confidence — thank you for listening to me, and I welcome your questions.",
+            "category": "register",
+            "explanation": "A concise summary, courteous \"thank you for listening to me\", and warm Q&A invite finish like a pro."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph summarizing a 3-minute presentation you gave on a school initiative, including your hook, two key points, and a closing call-to-action.",
         "writingPlaceholder": "Example: I opened with a story about clean water, then explained how we can recycle bottles and reduce waste, and ended by urging everyone to join the club...",
-        "writingSample": "At our Sialkot Youth Voices Showcase, I opened my green-campus initiative talk with a vivid hook about plastic litter near the sports field. Next, I signposted two persuasive points clearly: placing labelled recycling bins in every corridor and organizing weekly student clean-up teams. Backing each point with real school examples kept listeners engaged. Finally, I closed with a calm invitation for every student to join, and thanked the hall for listening to me.",
+        "writingSample": "Good morning Sialkot Youth Voices! Have you ever wanted a space where every student can sharpen speaking skills without fear? Today I will talk about our persuasive peer-mentoring initiative. Starting with a crisp opening hook and clear signposts guides our audience through two proven points. First, according to our campus survey, four out of five learners gain stronger credibility and poise through weekly practice. Second, delegating coaching cues across senior volunteers keeps sessions welcoming and concise. To close with one key takeaway: join this Thursday’s circle — thank you for listening to me!",
         "rubricKeywords": [
           "initiative",
           "persuasive",
@@ -1158,7 +1763,35 @@
           "Start with a clear hook that captures attention.",
           "Include both target words (initiative, persuasive) and correct signposting of two points.",
           "End with a concise closing call-to-action and the correct phrase \"Thank you for listening to me\"."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u5",
+          "prompt": "Bridge from Unit 12: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation in Sialkot.",
+          "answerHint": "Try \"Good morning everyone — today I am pitching a feasible student initiative backed by concise survey evidence so every student can join.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "every student can join",
+            "linkingGuide": "EV-ree STYOO-dunt kun JOYN",
+            "ipa": "/ˈev.ri ˈstjuː.dənt kæn dʒɔɪn/",
+            "tip": "Keep \"student\" singular right after \"every\" (never \"every students\")."
+          },
+          {
+            "phrase": "thank you for listening to me",
+            "linkingGuide": "THANK yoo fer LIS-ning tuh mee",
+            "ipa": "/θæŋk juː fə ˈlɪs.nɪŋ tə miː/",
+            "tip": "Always include quick \"to\" between \"listening\" and \"me\" (never \"listening me\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 3-minute Unit 13 Youth Voices Checkpoint if you catch a singular/preposition slip:",
+          "phrases": [
+            "Sorry — every student can join our Saturday workshop, keeping \"student\" singular after \"every\".",
+            "To sum up my talk clearly before Q&A, clear signposts and real campus data make youth ideas persuasive.",
+            "Thank you for listening to me — I would be glad to answer any questions from the audience."
+          ],
+          "urduTip": "\"every\" کے ساتھ ہمیشہ واحد اسم (every student) اور اختتام پر \"Thank you for listening to me\" بولیں۔"
+        }
       }
     }
   ]

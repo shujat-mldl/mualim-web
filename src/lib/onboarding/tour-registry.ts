@@ -871,7 +871,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         title: 'How to Pass Step 2 (2 Audio Listens or Dialogue Play)',
         body: 'Master Step 2 effortlessly by listening closely to at least 2 model voices — or playing the full Karaoke Dialogue in Tab 3 — so natural rhythm sinks in before you rehearse.',
         highlights: [
-          '2 Model Listens Pass Automatically: tap Hear Model on any 2 cards (or Play Full Dialogue in Tab 3)',
+          '2 Model Listens Pass Automatically: tap Listen on any 2 cards (or Play Full Dialogue in Tab 3)',
           'Live Listen Counter: tracks your progress from 0 / 2 listens to Step Mastered green',
           'Silent Lab PC Fallback: tick "My lab PC has no speakers" at the bottom if your workstation has no audio',
         ],
@@ -920,16 +920,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 's2-models',
         eyebrow: 'Listen & Shadow Practice',
         title: 'Model Voices (Listen & Repeat) (0 / 2 Listens)',
-        body: 'Tap Hear Model on at least two sentence cards, echo each rhythm aloud in your own voice, and check the short coaching tip tucked under every sentence.',
+        body: 'Tap Listen on at least two sentence cards, echo each rhythm aloud in your own voice, and check the short coaching tip tucked under every sentence.',
         highlights: [
-          'Tap Hear Model on 2+ Cards: each listened card earns a green ✓ Listened badge',
+          'Tap Listen on 2+ Cards: each listened card earns a green ✓ Listened badge',
           'Shadow Aloud: repeat the sentence right after the voice finishes to train muscle memory',
           'Practical Tip Line: highlights exact tone, pauses, or word choices beneath each model',
         ],
         urduBody:
-          'کم از کم دو کارڈز پر Hear Model دبا کر آواز سنیں، ساتھ ساتھ بلند آواز میں دہرائیں، اور ہر جملے کے نیچے دیا گیا Tip پڑھیں۔',
+          'کم از کم دو کارڈز پر Listen دبا کر آواز سنیں، ساتھ ساتھ بلند آواز میں دہرائیں، اور ہر جملے کے نیچے دیا گیا Tip پڑھیں۔',
         tryItHint:
-          'Click Hear Model on Card 1 and Card 2 right now to turn Step 2 green.',
+          'Click Listen on Card 1 and Card 2 right now to turn Step 2 green.',
         targetSelector: '[data-tour="step2-model-voices"]',
         fallbackSelector: '.model-voices-grid',
       },

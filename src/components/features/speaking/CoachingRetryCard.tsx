@@ -607,7 +607,7 @@ export function CoachingRetryCard({
               type="button"
               className={`btn ${isSlowActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
               style={{ padding: '4px 10px', fontSize: '11.5px' }}
-              aria-label="Hear model at 0.85x Slow speed"
+              aria-label="Listen to model at 0.85x Slow speed"
               aria-pressed={isSlowActive}
               onClick={() => handleHearModelAtRate(0.85)}
             >
@@ -629,7 +629,7 @@ export function CoachingRetryCard({
               type="button"
               className={`btn ${isNaturalActive ? 'btn-outline-teal' : 'btn-secondary'} btn-sm`}
               style={{ padding: '4px 10px', fontSize: '11.5px' }}
-              aria-label="Hear model at 1.0x Natural speed"
+              aria-label="Listen to model at 1.0x Natural speed"
               aria-pressed={isNaturalActive}
               onClick={() => handleHearModelAtRate(1.0)}
             >

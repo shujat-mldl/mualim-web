@@ -473,7 +473,7 @@ export function ConceptExamples({
                           ? 'btn-outline-teal'
                           : 'btn-secondary'
                       } btn-sm`}
-                      aria-label={`Hear model example ${index + 1}`}
+                      aria-label={`Listen to model example ${index + 1}`}
                       aria-pressed={isLoadingExample || isPlayingExample}
                       onClick={() =>
                         handleHearModel(example.sentence, coachRate, index)
@@ -495,7 +495,7 @@ export function ConceptExamples({
                           ? 'Loading…'
                           : isPlayingExample
                             ? 'Playing'
-                            : 'Hear Model'}
+                            : 'Listen'}
                       </span>
                     </button>
                   </div>
