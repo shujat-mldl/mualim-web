@@ -20,9 +20,11 @@ import {
   subscribeOnboardingState,
 } from '../src/lib/onboarding/onboarding-state.ts';
 import {
+  computeLeaderArrowGeometry,
   getOnboardingTourForRoute,
   ONBOARDING_ROUTE_KEYS,
   ONBOARDING_TOUR_REGISTRY,
+  resolveActiveOnboardingTourKey,
   resolveOnboardingRouteKey,
   type OnboardingRouteKey,
 } from '../src/lib/onboarding/tour-registry.ts';
@@ -286,13 +288,14 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
   });
 
-  it('tour-registry.ts defines all 10 student route tours, resolves every pathname accurately, and populates rich English + Urdu steps', () => {
+  it('tour-registry.ts defines all 11 student route tours (including 2-Up Partner), resolves every pathname & studio mode accurately, and populates rich highlights + Urdu steps', () => {
     const expectedKeys: OnboardingRouteKey[] = [
       'today',
       'learning-path',
       'unit-overview',
       'lesson',
       'speaking-studio',
+      'speaking-partner',
       'vocabulary',
       'skill-gym',
       'feedback',
@@ -301,7 +304,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     ];
 
     assert.deepEqual([...ONBOARDING_ROUTE_KEYS], expectedKeys);
-    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 10);
+    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 11);
 
     // Pathname routing coverage
     assert.equal(resolveOnboardingRouteKey('/dashboard'), 'today');
@@ -322,6 +325,29 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'speaking-studio'
     );
     assert.equal(
+      resolveActiveOnboardingTourKey('/speaking-studio', {
+        studioMode: 'partner',
+      }),
+      'speaking-partner'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/speaking-studio', {
+        search: '?mode=partner',
+      }),
+      'speaking-partner'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/speaking-studio', {
+        studioMode: 'coach',
+        search: '?mode=partner',
+      }),
+      'speaking-studio'
+    );
+    assert.equal(
+      resolveActiveOnboardingTourKey('/dashboard', { studioMode: 'partner' }),
+      'today'
+    );
+    assert.equal(
       resolveOnboardingRouteKey('/practice/vocabulary'),
       'vocabulary'
     );
@@ -339,15 +365,22 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(resolveOnboardingRouteKey('/login'), null);
     assert.equal(resolveOnboardingRouteKey('/'), null);
 
-    // Every single tour & step must carry rich, non-empty instructional content + Urdu script
+    // Explicit deep-coverage step counts for enhanced tours
+    assert.equal(getOnboardingTourForRoute('today').steps.length, 7);
+    assert.equal(getOnboardingTourForRoute('unit-overview').steps.length, 6);
+    assert.equal(getOnboardingTourForRoute('lesson').steps.length, 5);
+    assert.equal(getOnboardingTourForRoute('speaking-studio').steps.length, 5);
+    assert.equal(getOnboardingTourForRoute('speaking-partner').steps.length, 5);
+
+    // Every single tour & step must carry rich instructional content, >= 2 highlights + Urdu script
     for (const key of expectedKeys) {
       const tour = getOnboardingTourForRoute(key);
       assert.equal(tour.routeKey, key);
       assert.ok(tour.tourTitle.trim().length >= 8);
       assert.ok(tour.tourBadge.trim().length >= 4);
       assert.ok(
-        tour.steps.length >= 3 && tour.steps.length <= 4,
-        `${key} tour must have 3-4 concise steps`
+        tour.steps.length >= 3 && tour.steps.length <= 7,
+        `${key} tour must have 3-7 focused steps`
       );
 
       const seenIds = new Set<string>();
@@ -363,6 +396,16 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
         assert.ok(step.eyebrow.trim().length > 0);
         assert.ok(step.title.trim().length > 0);
         assert.ok(step.body.trim().length >= 40);
+        assert.ok(
+          Array.isArray(step.highlights) && step.highlights.length >= 2,
+          `Step ${step.id} in ${key} must include at least 2 scannable highlights`
+        );
+        for (const bullet of step.highlights) {
+          assert.ok(
+            bullet.trim().length >= 12,
+            `Highlight bullet in ${key}:${step.id} must be descriptive`
+          );
+        }
         assert.ok(step.tryItHint.trim().length >= 15);
         assert.ok(step.targetSelector.trim().length > 0);
         assert.match(
@@ -469,7 +512,8 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.doesNotMatch(starterCardSource, /<h3\b/);
     assert.match(starterCardSource, /dispatchOpenContextualGuide/);
     assert.match(starterCardSource, /dismissStarterQuestForSession/);
-    assert.match(starterCardSource, /Start 4-Step Page Tour/);
+    assert.match(starterCardSource, /getOnboardingTourForRoute\('today'\)/);
+    assert.match(starterCardSource, /Start \{todayStepCount\}-Step Page Tour/);
 
     // Topbar & AppShell wiring
     const topbarSource = readRepoFile('src/components/layout/Topbar.tsx');
@@ -481,7 +525,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.match(appShellSource, /<ContextualTourOverlay\b/);
     assert.match(appShellSource, /dispatchOpenContextualGuide/);
 
-    // CSS non-blocking spotlight ring + print hiding
+    // CSS non-blocking spotlight ring, SVG leader arrow, pointer beak, pinned sticky footer & print hiding
     const cssSource = readRepoFile('src/app/globals.css');
     assert.match(
       cssSource,
@@ -490,8 +534,28 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
     assert.match(
       cssSource,
-      /@media\s+print\s*\{[\s\S]*\.progressive-subguide-strip,[\s\S]*\.tour-spotlight-ring,[\s\S]*\.contextual-tour-dock,[\s\S]*\.first-steps-quest-card,[\s\S]*\.guide-hud-pill\s*\{[\s\S]*display:\s*none !important;/,
-      'Onboarding chrome and progressive sub-guides must be hidden in @media print'
+      /\.tour-leader-arrow-svg\s*\{[^}]*pointer-events:\s*none;/,
+      '.tour-leader-arrow-svg must enforce pointer-events: none'
+    );
+    assert.match(
+      cssSource,
+      /\.tour-target-pointer-tag\s*\{[^}]*pointer-events:\s*none;/,
+      '.tour-target-pointer-tag must enforce pointer-events: none'
+    );
+    assert.match(
+      cssSource,
+      /\.contextual-tour-dock\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;[^}]*overflow:\s*hidden;/,
+      '.contextual-tour-dock must use flex column layout with pinned header/footer'
+    );
+    assert.match(
+      cssSource,
+      /\.contextual-tour-body-wrap\s*\{[^}]*overflow-y:\s*auto;/,
+      '.contextual-tour-body-wrap must scroll independently inside the pinned dock'
+    );
+    assert.match(
+      cssSource,
+      /@media\s+print\s*\{[\s\S]*\.tour-leader-arrow-svg,[\s\S]*\.tour-target-pointer-tag,[\s\S]*\.progressive-subguide-strip,[\s\S]*\.tour-spotlight-ring,[\s\S]*\.contextual-tour-dock,[\s\S]*\.first-steps-quest-card,[\s\S]*\.guide-hud-pill\s*\{[\s\S]*display:\s*none !important;/,
+      'Onboarding chrome, leader arrow, pointer beak, and progressive sub-guides must be hidden in @media print'
     );
   });
 
@@ -634,15 +698,26 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       );
     }
 
-    // 4. Verify rock-solid [data-tour="..."] selectors across lesson, studio, practice & feedback tours
+    // 4. Verify rock-solid [data-tour="..."] selectors across today, unit, lesson, studio, partner, practice & feedback tours
     const registrySource = readRepoFile('src/lib/onboarding/tour-registry.ts');
     for (const dataTour of [
+      'today-lesson-spine',
+      'today-vocab-preview',
+      'today-practice-retries',
+      'unit-stage-strip',
+      'unit-checkpoint-banner',
+      'unit-objectives-vocab',
       'lesson-stepper',
       'lesson-stage-shell',
       'lesson-transport',
       'studio-mode-switch',
       'studio-audio-controls',
       'studio-stage',
+      'partner-arena-header',
+      'partner-name-inputs',
+      'partner-rounds-strip',
+      'partner-active-baton',
+      'partner-footer-handoff',
       'vocab-unit-filter',
       'vocab-view-switcher',
       'vocab-stage',
@@ -659,5 +734,71 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
         `tour-registry.ts must reference [data-tour="${dataTour}"]`
       );
     }
+  });
+
+  it('computeLeaderArrowGeometry computes curved SVG paths, arrowheads, and top/bottom pointer beaks across all 4 cardinal placements', () => {
+    const vw = 1280;
+    const vh = 800;
+
+    // 1. Target to the left of dock (dock bottom-right, target left-hand card)
+    const leftOfDock = computeLeaderArrowGeometry({
+      dock: { top: 340, left: 868, width: 392, height: 440 },
+      target: { top: 240, left: 40, width: 620, height: 320 },
+      viewportWidth: vw,
+      viewportHeight: vh,
+    });
+    assert.ok(leftOfDock);
+    assert.match(leftOfDock.pathD, /^M\s+[\d.-]+\s+[\d.-]+\s+C\s+/);
+    assert.equal(leftOfDock.arrowPolygonPoints.trim().split(/\s+/).length, 3);
+    assert.ok(leftOfDock.startX > leftOfDock.endX);
+    assert.equal(leftOfDock.beakPosition, 'top');
+
+    // 2. Target to the right of dock (dock bottom-left, target right-hand card)
+    const rightOfDock = computeLeaderArrowGeometry({
+      dock: { top: 340, left: 20, width: 392, height: 440 },
+      target: { top: 240, left: 740, width: 480, height: 340 },
+      viewportWidth: vw,
+      viewportHeight: vh,
+    });
+    assert.ok(rightOfDock);
+    assert.match(rightOfDock.pathD, /^M\s+[\d.-]+\s+[\d.-]+\s+C\s+/);
+    assert.equal(rightOfDock.arrowPolygonPoints.trim().split(/\s+/).length, 3);
+    assert.ok(rightOfDock.startX < rightOfDock.endX);
+    assert.equal(rightOfDock.beakPosition, 'top');
+
+    // 3. Target above dock (dock bottom-right, target near top -> beak below target)
+    const aboveDock = computeLeaderArrowGeometry({
+      dock: { top: 380, left: 840, width: 392, height: 400 },
+      target: { top: 82, left: 860, width: 360, height: 64 },
+      viewportWidth: vw,
+      viewportHeight: vh,
+    });
+    assert.ok(aboveDock);
+    assert.match(aboveDock.pathD, /^M\s+[\d.-]+\s+[\d.-]+\s+C\s+/);
+    assert.ok(aboveDock.startY > aboveDock.endY);
+    assert.equal(aboveDock.beakPosition, 'bottom');
+
+    // 4. Target below dock (dock top-right on compact viewport, target below)
+    const belowDock = computeLeaderArrowGeometry({
+      dock: { top: 70, left: 12, width: 366, height: 280 },
+      target: { top: 440, left: 20, width: 350, height: 140 },
+      viewportWidth: 390,
+      viewportHeight: 844,
+    });
+    assert.ok(belowDock);
+    assert.match(belowDock.pathD, /^M\s+[\d.-]+\s+[\d.-]+\s+C\s+/);
+    assert.ok(belowDock.startY < belowDock.endY);
+    assert.equal(belowDock.beakPosition, 'top');
+
+    // 5. Degenerate zero-dimension rect returns null safely
+    assert.equal(
+      computeLeaderArrowGeometry({
+        dock: { top: 0, left: 0, width: 0, height: 400 },
+        target: { top: 100, left: 100, width: 200, height: 100 },
+        viewportWidth: vw,
+        viewportHeight: vh,
+      }),
+      null
+    );
   });
 });

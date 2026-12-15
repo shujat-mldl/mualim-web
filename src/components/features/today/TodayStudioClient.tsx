@@ -722,7 +722,10 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
       {/* BAND 2 — Guided 5-Lesson Unit Spine (7 cols) + Practice & Coaching Stack (5 cols) */}
       <div className="today-band-2">
         {/* Left (7 cols): Guided 5-Lesson Unit Spine (100% Open Access) */}
-        <section className="mualim-card today-lesson-spine-card">
+        <section
+          className="mualim-card today-lesson-spine-card"
+          data-tour="today-lesson-spine"
+        >
           <div className="today-card-head" style={{ marginBottom: '18px' }}>
             <div style={{ minWidth: 0 }}>
               <div className="today-spine-eyebrow-row">
@@ -846,7 +849,10 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         {/* Right (5 cols): Practice & Coaching Bento Stack (3 Crisp Cards) */}
         <div className="today-practice-stack">
           {/* Card 1: Vocabulary Flashcard Preview */}
-          <section className="mualim-card today-vocab-card">
+          <section
+            className="mualim-card today-vocab-card"
+            data-tour="today-vocab-preview"
+          >
             <div className="today-card-head" style={{ marginBottom: '12px' }}>
               <div>
                 <div className="today-spine-eyebrow-row">
@@ -946,8 +952,12 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
             )}
           </section>
 
-          {/* Card 2: SpeakUp Skill Gym */}
-          <section className="mualim-card today-gym-card">
+          <div
+            data-tour="today-practice-retries"
+            style={{ display: 'flex', flexDirection: 'column', gap: 'inherit' }}
+          >
+            {/* Card 2: SpeakUp Skill Gym */}
+            <section className="mualim-card today-gym-card">
             <div className="today-gym-head">
               <SpeakUpCoachAvatar variant="gym" size={60} />
               <div style={{ minWidth: 0, flex: 1 }}>
@@ -1022,6 +1032,7 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
               </button>
             </div>
           </section>
+          </div>
         </div>
       </div>
 

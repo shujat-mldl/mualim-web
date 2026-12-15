@@ -190,6 +190,7 @@ export function UnitOverviewClient({
       {/* Stage-scoped Learning Path Unit Strip */}
       <nav
         aria-label={`${unit.stage} Stage Units`}
+        data-tour="unit-stage-strip"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -624,7 +625,11 @@ export function UnitOverviewClient({
             </div>
           )}
 
-          <div className="checkpoint-banner" style={{ marginTop: '18px' }}>
+          <div
+            className="checkpoint-banner"
+            data-tour="unit-checkpoint-banner"
+            style={{ marginTop: '18px' }}
+          >
             <div>
               <div
                 style={{
@@ -652,6 +657,7 @@ export function UnitOverviewClient({
         {/* Right Column: Objectives + Interactive Vocabulary Preview Deck + Skill Gym */}
         <div
           className="col-5"
+          data-tour="unit-objectives-vocab"
           style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
         >
           <section className="mualim-card">

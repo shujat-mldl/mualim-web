@@ -9,6 +9,7 @@ import {
 } from 'react';
 import {
   ArrowLeft,
+  CheckCircle2,
   Lightbulb,
   Loader2,
   Sparkles,
@@ -34,9 +35,11 @@ import {
   subscribeOnboardingState,
 } from '@/lib/onboarding/onboarding-state';
 import {
+  computeLeaderArrowGeometry,
   getOnboardingTourForRoute,
-  resolveOnboardingRouteKey,
+  resolveActiveOnboardingTourKey,
   type OnboardingRouteKey,
+  type RectBox,
 } from '@/lib/onboarding/tour-registry';
 import {
   getTtsPlaybackSnapshot,
@@ -49,6 +52,8 @@ import { getActiveOverlayCount } from '@/lib/ui/overlay-stack';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { StudentShellProfile } from '@/types/domain';
 
+export { computeLeaderArrowGeometry };
+
 interface ContextualTourOverlayProps {
   pathname: string;
   student: StudentShellProfile;
@@ -56,19 +61,15 @@ interface ContextualTourOverlayProps {
   liveFluencyXp: number;
 }
 
-interface SpotlightRect {
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-}
-
 type DockPlacement = 'bottom-right' | 'bottom-left' | 'top-right';
 
 interface SpotlightSnapshot {
   stepKey: string;
-  rect: SpotlightRect | null;
+  rect: RectBox | null;
+  dockRect: RectBox | null;
   dockPlacement: DockPlacement;
+  viewportWidth: number;
+  viewportHeight: number;
 }
 
 interface TourControlState {
@@ -110,6 +111,99 @@ function getServerPreviewQuerySnapshot(): boolean {
   return false;
 }
 
+function subscribeStudioModeAttribute(callback: () => void): () => void {
+  if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') {
+    return () => {};
+  }
+
+  let lastValue =
+    document
+      .querySelector('[data-studio-mode]')
+      ?.getAttribute('data-studio-mode') ?? null;
+
+  const observer = new MutationObserver(() => {
+    const nextValue =
+      document
+        .querySelector('[data-studio-mode]')
+        ?.getAttribute('data-studio-mode') ?? null;
+    if (nextValue !== lastValue) {
+      lastValue = nextValue;
+      callback();
+    }
+  });
+
+  observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ['data-studio-mode'],
+    childList: true,
+    subtree: true,
+  });
+
+  return () => observer.disconnect();
+}
+
+function getClientStudioModeSnapshot(): 'coach' | 'partner' | null {
+  if (typeof document === 'undefined') return null;
+  const raw = document
+    .querySelector('[data-studio-mode]')
+    ?.getAttribute('data-studio-mode');
+  if (raw === 'partner') return 'partner';
+  if (raw === 'coach') return 'coach';
+  return null;
+}
+
+function getServerStudioModeSnapshot(): 'coach' | 'partner' | null {
+  return null;
+}
+
+function estimateDockBox(
+  placement: DockPlacement,
+  dockEl: HTMLElement | null,
+  vw: number,
+  vh: number
+): RectBox {
+  if (dockEl && dockEl.classList.contains(`dock-${placement}`)) {
+    const r = dockEl.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      return {
+        top: r.top,
+        left: r.left,
+        width: r.width,
+        height: r.height,
+      };
+    }
+  }
+
+  const width =
+    dockEl && dockEl.offsetWidth > 0
+      ? dockEl.offsetWidth
+      : Math.min(392, Math.max(260, vw - 24));
+  const height =
+    dockEl && dockEl.offsetHeight > 0
+      ? dockEl.offsetHeight
+      : Math.min(440, Math.max(240, vh - 104));
+
+  if (vw <= 720) {
+    if (placement === 'top-right') {
+      return { top: 70, left: 12, width: vw - 24, height };
+    }
+    return { top: Math.max(70, vh - 12 - height), left: 12, width: vw - 24, height };
+  }
+
+  if (placement === 'bottom-left') {
+    return { top: Math.max(78, vh - 20 - height), left: 20, width, height };
+  }
+  if (placement === 'top-right') {
+    return { top: 78, left: Math.max(16, vw - 16 - width), width, height };
+  }
+  return {
+    top: Math.max(78, vh - 20 - height),
+    left: Math.max(20, vw - 20 - width),
+    width,
+    height,
+  };
+}
+
 export function ContextualTourOverlay({
   pathname,
   student,
@@ -134,6 +228,12 @@ export function ContextualTourOverlay({
     getServerPreviewQuerySnapshot
   );
 
+  const liveStudioMode = useSyncExternalStore(
+    subscribeStudioModeAttribute,
+    getClientStudioModeSnapshot,
+    getServerStudioModeSnapshot
+  );
+
   const ttsSnapshot = useSyncExternalStore(
     subscribeTtsPlayback,
     getTtsPlaybackSnapshot,
@@ -147,7 +247,12 @@ export function ContextualTourOverlay({
   const dockRef = useRef<HTMLElement | null>(null);
 
   const isTeacherRoute = pathname.startsWith('/teacher');
-  const currentRouteKey = resolveOnboardingRouteKey(pathname);
+  const currentSearch =
+    isHydrated && typeof window !== 'undefined' ? window.location.search : '';
+  const currentRouteKey = resolveActiveOnboardingTourKey(pathname, {
+    studioMode: isHydrated ? liveStudioMode : null,
+    search: currentSearch,
+  });
   const tour = currentRouteKey
     ? getOnboardingTourForRoute(currentRouteKey)
     : null;
@@ -210,7 +315,12 @@ export function ContextualTourOverlay({
   useEffect(() => {
     return subscribeOpenContextualGuide((detail) => {
       if (!currentRouteKey) return;
-      if (detail.routeKey && detail.routeKey !== currentRouteKey) return;
+      const matchesRequestedRoute =
+        !detail.routeKey ||
+        detail.routeKey === currentRouteKey ||
+        (detail.routeKey === 'speaking-studio' &&
+          currentRouteKey === 'speaking-partner');
+      if (!matchesRequestedRoute) return;
       stopSpeechPlayback();
       resetRouteTourInSession(student.id, currentRouteKey);
       shouldScrollTargetRef.current = true;
@@ -267,7 +377,7 @@ export function ContextualTourOverlay({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, currentRouteKey, handleDismiss]);
 
-  // Live non-blocking spotlight measurement with ResizeObserver + scroll/resize sync
+  // Live non-blocking spotlight + SVG leader arrow measurement with ResizeObserver & scroll/resize sync
   useEffect(() => {
     if (!isOpen || !currentStep || !currentStepKey) return;
 
@@ -293,6 +403,9 @@ export function ContextualTourOverlay({
     const measure = () => {
       if (cancelled) return;
       const target = resolveTarget();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const dockEl = dockRef.current;
 
       if (target !== observedEl) {
         if (observer && observedEl) {
@@ -304,53 +417,34 @@ export function ContextualTourOverlay({
         }
       }
 
-      if (!target) {
-        setSpotlightState({
-          stepKey: currentStepKey,
-          rect: null,
-          dockPlacement: 'bottom-right',
-        });
-        return;
-      }
-
-      const bounds = target.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
-      if (shouldScrollTargetRef.current) {
-        shouldScrollTargetRef.current = false;
-        const outsideComfortBand = bounds.top < 84 || bounds.bottom > vh - 84;
-        if (outsideComfortBand && typeof target.scrollIntoView === 'function') {
-          const prefersReduced =
-            typeof window.matchMedia === 'function' &&
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          target.scrollIntoView({
-            behavior: prefersReduced ? 'auto' : 'smooth',
-            block: 'center',
-            inline: 'nearest',
-          });
-        }
-      }
-
-      const dockHeight = (dockRef.current?.offsetHeight ?? 430) + 32;
-      const dockWidth = (dockRef.current?.offsetWidth ?? 380) + 40;
+      const dockHeight = (dockEl?.offsetHeight ?? 430) + 32;
+      const dockWidth = (dockEl?.offsetWidth ?? 392) + 40;
 
       const resolveDockPlacement = (
         targetBounds: DOMRect | null
       ): DockPlacement => {
-        if (vw < 720) {
+        if (vw < 860) {
           if (targetBounds && targetBounds.bottom > vh - dockHeight) {
             return 'top-right';
           }
           return 'bottom-right';
         }
-        if (
-          targetBounds &&
-          targetBounds.bottom > vh - dockHeight &&
-          targetBounds.right > vw - dockWidth
-        ) {
-          return 'bottom-left';
+
+        if (targetBounds) {
+          const targetCenterX = targetBounds.left + targetBounds.width / 2;
+          const isTargetOnRight =
+            targetCenterX > vw * 0.52 || targetBounds.right > vw - 450;
+          if (isTargetOnRight) {
+            return 'bottom-left';
+          }
+          if (
+            targetBounds.bottom > vh - dockHeight &&
+            targetBounds.right > vw - dockWidth
+          ) {
+            return 'bottom-left';
+          }
         }
+
         const transportEl = document.querySelector(
           '[data-tour="lesson-transport"]'
         );
@@ -369,6 +463,36 @@ export function ContextualTourOverlay({
         return 'bottom-right';
       };
 
+      if (!target) {
+        const placement = resolveDockPlacement(null);
+        setSpotlightState({
+          stepKey: currentStepKey,
+          rect: null,
+          dockRect: estimateDockBox(placement, dockEl, vw, vh),
+          dockPlacement: placement,
+          viewportWidth: vw,
+          viewportHeight: vh,
+        });
+        return;
+      }
+
+      const bounds = target.getBoundingClientRect();
+
+      if (shouldScrollTargetRef.current) {
+        shouldScrollTargetRef.current = false;
+        const outsideComfortBand = bounds.top < 88 || bounds.bottom > vh - 88;
+        if (outsideComfortBand && typeof target.scrollIntoView === 'function') {
+          const prefersReduced =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'center',
+            inline: 'nearest',
+          });
+        }
+      }
+
       const isVisible =
         bounds.width > 0 &&
         bounds.height > 0 &&
@@ -378,10 +502,14 @@ export function ContextualTourOverlay({
         bounds.left < vw - 4;
 
       if (!isVisible) {
+        const placement = resolveDockPlacement(null);
         setSpotlightState({
           stepKey: currentStepKey,
           rect: null,
-          dockPlacement: resolveDockPlacement(null),
+          dockRect: estimateDockBox(placement, dockEl, vw, vh),
+          dockPlacement: placement,
+          viewportWidth: vw,
+          viewportHeight: vh,
         });
         return;
       }
@@ -395,11 +523,15 @@ export function ContextualTourOverlay({
       const height = Math.max(24, bottom - top);
 
       const dockPlacement = resolveDockPlacement(bounds);
+      const dockRect = estimateDockBox(dockPlacement, dockEl, vw, vh);
 
       setSpotlightState({
         stepKey: currentStepKey,
         rect: { top, left, width, height },
+        dockRect,
         dockPlacement,
+        viewportWidth: vw,
+        viewportHeight: vh,
       });
     };
 
@@ -418,6 +550,9 @@ export function ContextualTourOverlay({
       observer = new ResizeObserver(() => {
         scheduleMeasure();
       });
+      if (dockRef.current) {
+        observer.observe(dockRef.current);
+      }
     }
 
     scheduleMeasure();
@@ -451,16 +586,31 @@ export function ContextualTourOverlay({
       ? spotlightState
       : null;
   const spotlightRect = activeSpotlight?.rect ?? null;
+  const dockRect = activeSpotlight?.dockRect ?? null;
   const dockPlacement: DockPlacement =
     activeSpotlight?.dockPlacement ?? 'bottom-right';
+
+  const leaderArrow =
+    spotlightRect && dockRect && activeSpotlight
+      ? computeLeaderArrowGeometry({
+          dock: dockRect,
+          target: spotlightRect,
+          viewportWidth: activeSpotlight.viewportWidth,
+          viewportHeight: activeSpotlight.viewportHeight,
+        })
+      : null;
 
   const progressPct = Math.round(((activeStepIndex + 1) / totalSteps) * 100);
   const progressTone = getProgressTone(progressPct);
   const isFirstStep = activeStepIndex === 0;
   const isLastStep = activeStepIndex === totalSteps - 1;
 
+  const highlightsSpeech =
+    currentStep.highlights.length > 0
+      ? `${currentStep.highlights.join('. ')}.`
+      : '';
   const guideSpeechText =
-    `${currentStep.title}. ${currentStep.body} ${currentStep.tryItHint}`.trim();
+    `${currentStep.title}. ${currentStep.body} ${highlightsSpeech} ${currentStep.tryItHint}`.trim();
   const isGuideAudioLoading =
     ttsSnapshot.phase === 'loading' &&
     ttsSnapshot.activeText === guideSpeechText;
@@ -490,6 +640,61 @@ export function ContextualTourOverlay({
             height: `${Math.round(spotlightRect.height)}px`,
           }}
         />
+      ) : null}
+
+      {leaderArrow && activeSpotlight ? (
+        <>
+          <div
+            className={`tour-target-pointer-tag is-${leaderArrow.beakPosition}`}
+            aria-hidden="true"
+            style={{
+              top: `${Math.round(leaderArrow.beakTop)}px`,
+              left: `${Math.round(leaderArrow.beakLeft)}px`,
+            }}
+          >
+            <Sparkles size={12} aria-hidden="true" />
+            <span>Step {activeStepIndex + 1} · Focus Here</span>
+          </div>
+
+          <svg
+            className="tour-leader-arrow-svg"
+            aria-hidden="true"
+            viewBox={`0 0 ${activeSpotlight.viewportWidth} ${activeSpotlight.viewportHeight}`}
+          >
+            <path
+              d={leaderArrow.pathD}
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth={7}
+              strokeLinecap="round"
+              opacity={0.92}
+            />
+            <path
+              className="tour-leader-arrow-path"
+              d={leaderArrow.pathD}
+              fill="none"
+              stroke="#D97706"
+              strokeWidth={3.5}
+              strokeLinecap="round"
+              strokeDasharray="9 6"
+            />
+            <circle
+              cx={leaderArrow.startX}
+              cy={leaderArrow.startY}
+              r={6}
+              fill="#F59E0B"
+              stroke="#FFFFFF"
+              strokeWidth={2.5}
+            />
+            <polygon
+              points={leaderArrow.arrowPolygonPoints}
+              fill="#D97706"
+              stroke="#FFFFFF"
+              strokeWidth={2}
+              strokeLinejoin="round"
+            />
+          </svg>
+        </>
       ) : null}
 
       <aside
@@ -548,6 +753,21 @@ export function ContextualTourOverlay({
         <div className="contextual-tour-body-wrap">
           <div className="contextual-tour-eyebrow">{currentStep.eyebrow}</div>
           <p className="contextual-tour-body">{currentStep.body}</p>
+
+          {currentStep.highlights.length > 0 ? (
+            <ul className="contextual-tour-highlights">
+              {currentStep.highlights.map((item) => (
+                <li key={item} className="contextual-tour-highlight-item">
+                  <CheckCircle2
+                    size={14}
+                    aria-hidden="true"
+                    className="contextual-tour-highlight-icon"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
           <div className="contextual-tour-try-strip">
             <Lightbulb

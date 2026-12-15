@@ -455,7 +455,7 @@ export function PartnerTurnStage({
       aria-label="2-Up Shared-PC Classmate Partner Lab"
     >
       {/* Illustrated 2-Student Co-Op Game Arena Banner */}
-      <div className="partner-arena-banner">
+      <div className="partner-arena-banner" data-tour="partner-arena-header">
         <div className="partner-arena-banner-left">
           <div className="partner-arena-art-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -533,7 +533,7 @@ export function PartnerTurnStage({
           </div>
         </div>
 
-        <div className="partner-name-pills">
+        <div className="partner-name-pills" data-tour="partner-name-inputs">
           <label className="partner-name-field">
             <span className="partner-name-tag">Student 1</span>
             <input
@@ -604,6 +604,7 @@ export function PartnerTurnStage({
       {/* 4-Round Baton Progress Strip */}
       <div
         className="partner-rounds-strip"
+        data-tour="partner-rounds-strip"
         role="group"
         aria-label="Partner conversation rounds"
       >
@@ -653,6 +654,7 @@ export function PartnerTurnStage({
           return (
             <article
               key={side}
+              data-tour={isTurnOwner ? 'partner-active-baton' : undefined}
               className={`partner-baton-card ${
                 isTurnOwner ? 'has-baton' : 'is-waiting'
               } ${isTurnOwner && isRecording ? 'is-recording' : ''}`}
@@ -925,7 +927,7 @@ export function PartnerTurnStage({
       </div>
 
       {/* Bottom Partner Footer */}
-      <div className="partner-stage-footer">
+      <div className="partner-stage-footer" data-tour="partner-footer-handoff">
         <button
           type="button"
           className="btn btn-ghost btn-sm"

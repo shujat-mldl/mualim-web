@@ -4,6 +4,7 @@ export type OnboardingRouteKey =
   | 'unit-overview'
   | 'lesson'
   | 'speaking-studio'
+  | 'speaking-partner'
   | 'vocabulary'
   | 'skill-gym'
   | 'feedback'
@@ -16,6 +17,7 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'unit-overview',
   'lesson',
   'speaking-studio',
+  'speaking-partner',
   'vocabulary',
   'skill-gym',
   'feedback',
@@ -28,6 +30,7 @@ export interface OnboardingTourStep {
   eyebrow: string;
   title: string;
   body: string;
+  highlights: readonly string[];
   urduBody: string;
   tryItHint: string;
   targetSelector: string;
@@ -41,8 +44,194 @@ export interface OnboardingRouteTour {
   steps: readonly OnboardingTourStep[];
 }
 
+export interface RectBox {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
+export interface LeaderArrowGeometry {
+  pathD: string;
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+  arrowPolygonPoints: string;
+  beakPosition: 'top' | 'bottom';
+  beakLeft: number;
+  beakTop: number;
+}
+
+function clamp(value: number, min: number, max: number): number {
+  if (max < min) return min;
+  return Math.min(Math.max(value, min), max);
+}
+
+function round1(value: number): string {
+  return (Math.round(value * 10) / 10).toString();
+}
+
 /**
- * Maps any student workspace pathname to its contextual interactive tour key.
+ * Pure deterministic geometry engine for the curved SVG leader arrow connecting
+ * the floating Coach Guide Card directly to the spotlighted feature, plus the
+ * 3D target pointer beak badge perched above or below the spotlight frame.
+ */
+export function computeLeaderArrowGeometry(params: {
+  dock: RectBox;
+  target: RectBox;
+  viewportWidth: number;
+  viewportHeight: number;
+}): LeaderArrowGeometry | null {
+  const { dock, target, viewportWidth, viewportHeight } = params;
+  if (
+    dock.width <= 0 ||
+    dock.height <= 0 ||
+    target.width <= 0 ||
+    target.height <= 0 ||
+    viewportWidth <= 0 ||
+    viewportHeight <= 0
+  ) {
+    return null;
+  }
+
+  const dockRight = dock.left + dock.width;
+  const dockBottom = dock.top + dock.height;
+  const dockCenterX = dock.left + dock.width / 2;
+
+  const targetRight = target.left + target.width;
+  const targetBottom = target.top + target.height;
+  const targetCenterX = target.left + target.width / 2;
+  const targetCenterY = target.top + target.height / 2;
+
+  let startX: number;
+  let startY: number;
+  let endX: number;
+  let endY: number;
+  let cx1: number;
+  let cy1: number;
+  let cx2: number;
+  let cy2: number;
+
+  if (dock.left >= targetRight - 20) {
+    // Dock is to the right of Target: curve leftward from Dock's left edge into Target's right edge
+    startX = dock.left - 2;
+    startY = clamp(targetCenterY, dock.top + 32, dockBottom - 32);
+    endX = targetRight + 5;
+    endY = clamp(startY, target.top + 20, targetBottom - 20);
+    const dx = Math.max(38, Math.abs(startX - endX) * 0.48);
+    cx1 = startX - dx;
+    cy1 = startY;
+    cx2 = endX + dx;
+    cy2 = endY;
+  } else if (dockRight <= target.left + 20) {
+    // Dock is to the left of Target: curve rightward from Dock's right edge into Target's left edge
+    startX = dockRight + 2;
+    startY = clamp(targetCenterY, dock.top + 32, dockBottom - 32);
+    endX = target.left - 5;
+    endY = clamp(startY, target.top + 20, targetBottom - 20);
+    const dx = Math.max(38, Math.abs(endX - startX) * 0.48);
+    cx1 = startX + dx;
+    cy1 = startY;
+    cx2 = endX - dx;
+    cy2 = endY;
+  } else if (dock.top >= targetBottom - 16) {
+    // Dock is below Target: curve upward from Dock's top edge into Target's bottom edge
+    startX = clamp(targetCenterX, dock.left + 44, dockRight - 44);
+    startY = dock.top - 2;
+    endX = clamp(startX, target.left + 24, targetRight - 24);
+    endY = targetBottom + 6;
+    const dy = Math.max(34, Math.abs(startY - endY) * 0.5);
+    cx1 = startX;
+    cy1 = startY - dy;
+    cx2 = endX;
+    cy2 = endY + dy;
+  } else if (dockBottom <= target.top + 16) {
+    // Dock is above Target: curve downward from Dock's bottom edge into Target's top edge
+    startX = clamp(targetCenterX, dock.left + 44, dockRight - 44);
+    startY = dockBottom + 2;
+    endX = clamp(startX, target.left + 24, targetRight - 24);
+    endY = target.top - 6;
+    const dy = Math.max(34, Math.abs(endY - startY) * 0.5);
+    cx1 = startX;
+    cy1 = startY + dy;
+    cx2 = endX;
+    cy2 = endY - dy;
+  } else if (dockCenterX >= viewportWidth / 2) {
+    // Partial overlap fallback (dock on right half): arc cleanly toward Target's exposed left/top edge
+    startX = dock.left - 2;
+    startY = clamp(dock.top + 42, 88, viewportHeight - 36);
+    endX = clamp(
+      target.left + Math.min(target.width * 0.35, 140),
+      18,
+      Math.max(18, dock.left - 24)
+    );
+    endY = clamp(target.top + 20, 86, Math.max(86, viewportHeight - 24));
+    cx1 = startX - 56;
+    cy1 = startY - 34;
+    cx2 = endX + 36;
+    cy2 = endY - 28;
+  } else {
+    // Partial overlap fallback (dock on left half): arc cleanly toward Target's exposed right/top edge
+    startX = dockRight + 2;
+    startY = clamp(dock.top + 42, 88, viewportHeight - 36);
+    endX = clamp(
+      targetRight - Math.min(target.width * 0.35, 140),
+      Math.min(viewportWidth - 18, dockRight + 24),
+      viewportWidth - 18
+    );
+    endY = clamp(target.top + 20, 86, Math.max(86, viewportHeight - 24));
+    cx1 = startX + 56;
+    cy1 = startY - 34;
+    cx2 = endX - 36;
+    cy2 = endY - 28;
+  }
+
+  const tangentDx = endX - cx2;
+  const tangentDy = endY - cy2;
+  const angle =
+    Math.hypot(tangentDx, tangentDy) >= 0.01
+      ? Math.atan2(tangentDy, tangentDx)
+      : Math.atan2(endY - startY, endX - startX);
+
+  const headLength = 16;
+  const headHalfWidth = 7.5;
+  const backX = endX - headLength * Math.cos(angle);
+  const backY = endY - headLength * Math.sin(angle);
+  const leftWingX = backX + headHalfWidth * Math.sin(angle);
+  const leftWingY = backY - headHalfWidth * Math.cos(angle);
+  const rightWingX = backX - headHalfWidth * Math.sin(angle);
+  const rightWingY = backY + headHalfWidth * Math.cos(angle);
+
+  const arrowPolygonPoints = `${round1(endX)},${round1(endY)} ${round1(leftWingX)},${round1(leftWingY)} ${round1(rightWingX)},${round1(rightWingY)}`;
+  const pathD = `M ${round1(startX)} ${round1(startY)} C ${round1(cx1)} ${round1(cy1)}, ${round1(cx2)} ${round1(cy2)}, ${round1(endX)} ${round1(endY)}`;
+
+  const beakPosition: 'top' | 'bottom' = target.top >= 118 ? 'top' : 'bottom';
+  const beakLeft = clamp(
+    target.left + 12,
+    12,
+    Math.max(12, viewportWidth - 216)
+  );
+  const beakTop =
+    beakPosition === 'top'
+      ? Math.max(80, target.top - 40)
+      : Math.min(viewportHeight - 44, targetBottom + 10);
+
+  return {
+    pathD,
+    startX,
+    startY,
+    endX,
+    endY,
+    arrowPolygonPoints,
+    beakPosition,
+    beakLeft,
+    beakTop,
+  };
+}
+
+/**
+ * Maps any student workspace pathname to its base contextual interactive tour key.
  * Teacher analytics and auth routes intentionally return null.
  */
 export function resolveOnboardingRouteKey(
@@ -98,57 +287,161 @@ export function resolveOnboardingRouteKey(
   return null;
 }
 
+/**
+ * Resolves the active contextual tour key, upgrading `/speaking-studio` to the
+ * dedicated 5-step `'speaking-partner'` co-op walkthrough whenever Partner Lab
+ * mode is active via live UI state or `?mode=partner`.
+ */
+export function resolveActiveOnboardingTourKey(
+  pathname: string,
+  options?: { studioMode?: 'coach' | 'partner' | null; search?: string }
+): OnboardingRouteKey | null {
+  const baseKey = resolveOnboardingRouteKey(pathname);
+  if (baseKey !== 'speaking-studio') {
+    return baseKey;
+  }
+
+  if (options?.studioMode === 'partner') {
+    return 'speaking-partner';
+  }
+  if (options?.studioMode === 'coach') {
+    return 'speaking-studio';
+  }
+
+  try {
+    const rawSearch = options?.search ?? '';
+    if (new URLSearchParams(rawSearch).get('mode') === 'partner') {
+      return 'speaking-partner';
+    }
+  } catch {
+    // Ignore malformed query strings gracefully.
+  }
+
+  return 'speaking-studio';
+}
+
 export const ONBOARDING_TOUR_REGISTRY: Readonly<
   Record<OnboardingRouteKey, OnboardingRouteTour>
 > = {
   today: {
     routeKey: 'today',
-    tourTitle: "Today's Studio Starter Tour",
+    tourTitle: "Today's Studio Complete Walkthrough",
     tourBadge: "Today's Studio",
     steps: [
       {
         id: 'today-mission',
         eyebrow: 'Guided Daily Launchpad',
-        title: 'Your Next Guided Lesson Quest',
-        body: 'Every lesson flows through 5 short beats — Warm-Up, Concept, Rehearsal, Practice, and Summary — so you build speaking fluency without feeling overwhelmed. Tap Hear Coach Briefing to listen first, then start speaking in 15 seconds.',
+        title: 'Your Active Unit & 5-Step Lesson Quest',
+        body: 'This hero card anchors your active study unit and shows exactly which 5-step lesson is next, so you can begin speaking in 15 seconds without guessing.',
+        highlights: [
+          '5-Step Readiness Pills: track Warm-Up -> Concept -> Rehearsal -> Practice -> Summary',
+          'Start / Continue Lesson: jump straight to your next unmastered step',
+          'Hear Coach Briefing & Unit Overview: listen to a spoken overview or open the full Unit Classroom',
+        ],
         urduBody:
-          'ہر سبق پانچ مختصر مراحل پر مشتمل ہے تاکہ آپ بغیر گھبراہٹ کے فوراً انگریزی بولنا شروع کر سکیں۔ پہلے کوچ کی رہنمائی سنیں اور پھر 15 سیکنڈ کے وارم اپ سے آغاز کریں۔',
+          'یہ کارڈ آپ کا موجودہ یونٹ اور اگلا پانچ مرحلہ سبق دکھاتا ہے تاکہ آپ پہلے کوچ کی آواز سن کر فوراً 15 سیکنڈ کے وارم اپ سے آغاز کر سکیں۔',
         tryItHint:
-          'Try clicking Hear Coach Briefing or Start Lesson right inside this highlighted card.',
+          'Try clicking Hear Coach Briefing, Start Lesson, or Unit Overview right inside this highlighted card.',
         targetSelector: '[data-tour="today-mission-hero"]',
         fallbackSelector: '.today-mission-hero',
       },
       {
         id: 'today-units',
         eyebrow: 'Open-Access Curriculum',
-        title: 'All 20 Units Are Unlocked',
-        body: 'Every unit from Foundation through Advanced is open from Day 1. Switch topics anytime with this unit picker to match your class topic or challenge yourself ahead of schedule.',
+        title: 'Stage-Grouped 20-Unit Picker (100% Unlocked)',
+        body: 'Every unit across all four proficiency stages is unlocked from Day 1. Switch topics anytime to match your school lesson or explore ahead.',
+        highlights: [
+          '4 Stages Open Day 1: Foundation, Developing, Intermediate & Advanced',
+          'Status Markers: ★ Current marks your recommended quest and ✓ marks mastered units',
+          'Live Workspace Sync: switching units updates the 5-Lesson Spine, Vocab & Skill Gym below',
+        ],
         urduBody:
-          'فاؤنڈیشن سے ایڈوانسڈ تک تمام 20 یونٹس پہلے ہی دن سے کھلے ہیں۔ آپ کسی بھی وقت اس فہرست سے اپنی پسند کا موضوع منتخب کر سکتے ہیں۔',
+          'فاؤنڈیشن سے ایڈوانسڈ تک تمام 20 یونٹس پہلے ہی دن سے کھلے ہیں۔ یونٹ تبدیل کرتے ہی نیچے اسباق، الفاظ اور اسکل جم فوراً اپڈیٹ ہو جاتے ہیں۔',
         tryItHint:
-          'Open the Unit menu to preview lessons and words from any of the 20 units.',
+          'Open the Unit menu right now to preview another unit — nothing is locked!',
         targetSelector: '[data-tour="today-unit-selector"]',
         fallbackSelector: '.today-unit-selector-wrap',
       },
       {
         id: 'today-partner',
-        eyebrow: 'Solo or Co-Op Speaking',
-        title: 'Speak 1-on-1 or Side-by-Side with a Classmate',
-        body: 'Practice solo with your AI Coach or launch 2-Up Classmate Partner mode when two students share one school computer — taking turns across 4 structured speaking rounds builds real classroom confidence faster.',
+        eyebrow: 'Shared-PC Co-Op Speaking',
+        title: '2-Up Classmate Partner Co-Op Arena (Detailed Guide)',
+        body: 'Designed specifically for Pakistani school computer labs where two classmates share one PC — alternate speaking turns cleanly across four guided rounds.',
+        highlights: [
+          '2 Students · 1 Computer: sit side-by-side and pass the mic across 4 structured rounds',
+          '4-Round Baton Flow: (1) Student 1 Opens -> (2) Student 2 Asks Why/How -> (3) Student 1 Gives Example -> (4) Student 2 Wraps Up',
+          'Flexible Launch: tap Next Topic to shuffle scenarios, Play 2-Up Classmate Partner for co-op, or 1-on-1 / 0.85x Calm Coach for solo practice',
+        ],
         urduBody:
-          'اکیلے اے آئی کوچ کے ساتھ مشق کریں یا کمپیوٹر لیب میں اپنے ہم جماعت کے ساتھ مل کر 2-Up پارٹنر موڈ میں باری باری بولیں۔',
+          'جب اسکول کمپیوٹر لیب میں دو ہم جماعت ایک کمپیوٹر پر بیٹھیں تو 2-Up پارٹنر موڈ میں چار منظم راؤنڈز کے ذریعے باری باری انگریزی بولیں یا Next Topic سے نیا موضوع منتخب کریں۔',
         tryItHint:
-          'Click Next Topic to shuffle a school scenario, or jump straight into Partner or 1-on-1 mode.',
+          'Click Next Topic to shuffle a fresh scenario, or launch Play 2-Up Classmate Partner for the 4-round co-op stage.',
         targetSelector: '[data-tour="today-partner-arena"]',
         fallbackSelector: '.today-partner-arena-card',
       },
       {
+        id: 'today-spine',
+        eyebrow: 'Inside Your Unit · L1–L5',
+        title: 'Inside Your Unit: The 5-Lesson Spine (L1–L5)',
+        body: 'Every unit unfolds through five connected lessons so you grow from everyday phrases to confident classroom roleplays and a speaking checkpoint.',
+        highlights: [
+          'L1–L3 Standard Lessons: build core speaking patterns, fix common Urdu-to-English slips & practice grammar/writing',
+          'L4 Roleplay & L5 Speaking Checkpoint: rehearse real school dialogues and complete the unit capstone',
+          '5-Dot Step Tracker: see exact step completion (0/5 to 5/5) and speaking minutes on every lesson',
+        ],
+        urduBody:
+          'ہر یونٹ کے اندر پانچ جڑے ہوئے اسباق ہوتے ہیں: پہلے تین بنیادی مہارتیں سکھاتے ہیں، چوتھا رول پلے اور پانچواں اسپیکنگ چیک پوائنٹ ہوتا ہے۔',
+        tryItHint:
+          'Click Start → or Continue → on any lesson row here to open its 5-step interactive stage.',
+        targetSelector: '[data-tour="today-lesson-spine"]',
+        fallbackSelector: '.today-lesson-spine-card',
+      },
+      {
+        id: 'today-vocab',
+        eyebrow: 'Inside Your Unit · Spoken Words',
+        title: 'Inside Your Unit: Quick-Audio Vocabulary & 3D Deck',
+        body: 'Preview high-impact words for your selected unit right on Today’s Studio, hear exact pronunciation, and jump into the full 3D flashcard studio.',
+        highlights: [
+          '1-Tap Pronunciation: click the speaker button on any word to hear clear English audio',
+          'IPA & Nastaliq Urdu: view phonetic sound guides alongside Urdu meanings',
+          'Full Flashcard Deck: open 3D flip cards and microphone pronunciation verification for this unit',
+        ],
+        urduBody:
+          'اپنے منتخب یونٹ کے اہم الفاظ کا درست تلفظ اور اردو معنی یہیں سنیں اور مکمل 3D فلیش کارڈز کے لیے Flashcard Deck کھولیں۔',
+        tryItHint:
+          'Tap any speaker button inside this card to hear a word aloud, or open Flashcard Deck →.',
+        targetSelector: '[data-tour="today-vocab-preview"]',
+        fallbackSelector: '.today-vocab-card',
+      },
+      {
+        id: 'today-gym-retries',
+        eyebrow: 'Inside Your Unit · Drills & Retries',
+        title: 'Inside Your Unit: Skill Gym & Coaching Retries',
+        body: 'Strengthen grammar speed, paragraph writing, and past spoken sentences in a zero-penalty workout space tailored to your selected unit.',
+        highlights: [
+          'Zero-Penalty Skill Gym: drill 5-question word-tile grammar puzzles & guided writing without losing your lesson spot',
+          'Voice Coaching Retries: re-record improved sentences from past speaking sessions for bonus XP',
+          '5-Skill Breakdown: open your live Speaking, Listening, Grammar, Vocabulary & Reading drawer',
+        ],
+        urduBody:
+          'اسکل جم میں بغیر کسی نقصان کے گرامر اور رائٹنگ کی اضافی مشق کریں، اور پچھلی گفتگو کے بہتر جملے دہرا کر اضافی Fluency XP کمائیں۔',
+        tryItHint:
+          'Try opening Grammar Puzzle Deck, Guided Writing Pad, or 5-Skill Breakdown right here.',
+        targetSelector: '[data-tour="today-practice-retries"]',
+        fallbackSelector: '.today-practice-stack',
+      },
+      {
         id: 'today-urdu-guide',
         eyebrow: 'Bilingual Support & Replay',
-        title: 'Live Urdu Glosses & Guide Replay',
-        body: 'Toggle Urdu: ON/OFF whenever you want Nastaliq Urdu explanations alongside English prompts. Watch your Fluency XP climb live as you speak, and tap Guide next to it anytime to replay any page walkthrough.',
+        title: 'Live Nastaliq Urdu Toggle, Fluency XP & Guide Replay',
+        body: 'Control bilingual support live from the top bar, watch your Fluency XP rise in real time, and reopen any screen’s interactive guide whenever you want.',
+        highlights: [
+          'Urdu: ON/OFF switches Nastaliq Urdu glosses live across every screen',
+          'Fluency XP updates instantly as you complete speaking turns and lessons',
+          'Tap Guide anytime on any page to launch that screen’s pointed walkthrough',
+        ],
         urduBody:
-          'جب چاہیں اردو مدد آن یا آف کریں تاکہ مشکل انگریزی جملوں کی وضاحت ساتھ نظر آئے، اور کسی بھی صفحے کی رہنمائی دوبارہ دیکھنے کے لیے Guide بٹن دبائیں۔',
+          'اوپر بار سے جب چاہیں اردو مدد آن یا آف کریں، اپنا Fluency XP بڑھتا دیکھیں، اور کسی بھی صفحے کی رہنمائی کے لیے Guide دبائیں۔',
         tryItHint:
           'Try toggling Urdu: ON/OFF now to see Nastaliq support update live across the screen.',
         targetSelector: '[data-tour="topbar-urdu-xp"]',
@@ -166,7 +459,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'world-stages',
         eyebrow: '4 Proficiency Stages',
         title: 'Filter Across 4 Jewel-Toned Stages',
-        body: 'Your 20 speaking units progress cleanly through Foundation, Developing, Intermediate, and Advanced. Filter by stage to spot your current band or jump straight to a presentation or debate unit.',
+        body: 'Your 20 speaking units progress cleanly through Foundation, Developing, Intermediate, and Advanced — all open from Day 1.',
+        highlights: [
+          'Color-Coded Stage Bands: Foundation, Developing, Intermediate & Advanced each group 5 connected units',
+          'One-Click Filtering: focus on a single stage or view all 20 units together without losing your spot',
+          'Royal Gold Current Badge: highlights your recommended active stage at a glance',
+        ],
         urduBody:
           'آپ کے 20 یونٹس چار واضح مراحل میں تقسیم ہیں۔ کسی بھی مرحلے پر کلک کر کے اپنے لیول کے اسباق فوراً دیکھیں۔',
         tryItHint:
@@ -178,7 +476,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'world-quest',
         eyebrow: 'Direct Lesson Access',
         title: 'Track L1–L5 Orbs & Jump Right In',
-        body: 'Each unit card displays its 5 lesson orbs (L1 to L5) and a live color-graded mastery ring. Choose Play Unit Quest to enter the unit classroom, or Focus Today to pin that unit onto Today’s Studio.',
+        body: 'Each unit card previews its 5 lesson orbs and live color-graded mastery ring so you know exactly how much of the unit is complete.',
+        highlights: [
+          'L1–L5 Progress Orbs: see completed, active, and upcoming lessons inside each unit',
+          '4-Band Mastery Ring: shifts smoothly from Red -> Orange -> Light Green -> Dark Green',
+          'Play Unit Quest or Focus Today: enter the Unit Classroom directly or pin the unit onto Today’s Studio',
+        ],
         urduBody:
           'ہر یونٹ کارڈ پر پانچ اسباق کے نشانات اور مہارت کا دائرہ دکھائی دیتا ہے۔ فوراً سبق کھولیں یا Focus Today سے اسے آج کے اسٹوڈیو میں منتخب کریں۔',
         tryItHint:
@@ -190,7 +493,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'world-view',
         eyebrow: 'Visual or Syllabus Layout',
         title: 'Switch Between World Map & Structured Index',
-        body: 'Prefer a compact lesson-by-lesson syllabus list? Switch to Structured Index here to scan every lesson title across all 20 units and jump straight to a specific lesson in one click.',
+        body: 'Switch layouts anytime depending on whether you want a visual quest map or a compact lesson-by-lesson syllabus list.',
+        highlights: [
+          'Quest World Map: rich visual cards with mastery rings and stage checkpoints',
+          'Structured Index: scan all 100 lesson titles quickly and open any specific lesson in one click',
+          'Browser History Sync: Back/Forward remembers your selected view cleanly',
+        ],
         urduBody:
           'اگر آپ تمام اسباق کی مختصر فہرست دیکھنا چاہتے ہیں تو یہاں سے Structured Index پر سوئچ کریں۔',
         tryItHint:
@@ -203,42 +511,108 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
 
   'unit-overview': {
     routeKey: 'unit-overview',
-    tourTitle: 'Unit Classroom Guide',
+    tourTitle: 'Unit Classroom Complete Guide',
     tourBadge: 'Unit Classroom',
     steps: [
       {
+        id: 'unit-stage-strip',
+        eyebrow: 'Stage Navigation Strip',
+        title: 'Stage Unit Switcher (Unit 1–Unit 5)',
+        body: 'Move smoothly across sibling units inside the same proficiency stage or hop back out to the full 20-unit World Map.',
+        highlights: [
+          'Jump instantly between all 5 units in this Proficiency Stage',
+          'Green ✓ pills mark completed units in the stage',
+          'Tap All Units (20) to return to the full World Map',
+        ],
+        urduBody:
+          'اس پٹی سے اسی مرحلے کے تمام پانچ یونٹس کے درمیان فوراً سوئچ کریں یا All Units دبا کر مکمل نقشے پر واپس جائیں۔',
+        tryItHint:
+          'Click any sibling Unit pill here to inspect its lessons and vocabulary.',
+        targetSelector: '[data-tour="unit-stage-strip"]',
+        fallbackSelector: 'nav',
+      },
+      {
         id: 'unit-hero',
         eyebrow: 'Unit Mission & Speaking Target',
-        title: 'See Your Unit Goal & Launch Speaking Fast',
-        body: 'This header shows why the unit matters in real school conversations, your live mastery ring, and one-click buttons to resume your next lesson or open the Unit Speaking Studio.',
+        title: 'Unit Mission, Real-World Purpose & Mastery Ring',
+        body: 'Understand why this unit matters in real school conversations, track your exact unit mastery ring, and launch straight into speaking.',
+        highlights: [
+          'Why It Matters shows real school, interview & teamwork situations where you will use this unit',
+          'Color-Graded Mastery Ring shifts from Red -> Orange -> Light Green -> Dark Green',
+          'Resume Next Lesson or launch Unit Speaking Studio pre-loaded with this unit’s topic',
+        ],
         urduBody:
-          'یہاں آپ کو یونٹ کا مقصد، آپ کی موجودہ مہارت، اور اگلے سبق یا اسپیکنگ اسٹوڈیو میں جانے کے فوری بٹن ملتے ہیں۔',
+          'یہاں آپ کو یونٹ کا عملی مقصد، آپ کی موجودہ مہارت کا دائرہ، اور اگلے سبق یا اسپیکنگ اسٹوڈیو کے فوری بٹن ملتے ہیں۔',
         tryItHint:
-          'Click Resume Next Lesson to jump directly into your next uncompleted step.',
+          'Click Resume Next Lesson to jump straight into your next uncompleted lesson step.',
         targetSelector: '[data-tour="unit-hero"]',
-        fallbackSelector: '.mualim-card',
+        fallbackSelector: '.unit-quest-hero',
       },
       {
         id: 'unit-lessons',
-        eyebrow: '5-Lesson Arc',
-        title: 'Follow the 5-Node Lesson Sequence',
-        body: 'Each unit builds from core phrases to roleplay and a final Speaking Checkpoint. Every lesson orb fills from red to dark green as you master its 5 interactive steps.',
+        eyebrow: 'Inside the Unit · L1–L5',
+        title: 'Inside the 5-Node Lesson Arc (L1–L5)',
+        body: 'Follow the connected 5-lesson progression inside this unit, from foundational phrases to classroom roleplays and capstone fluency.',
+        highlights: [
+          'Each lesson orb tracks its 5 inner beats (15s Warm-Up, Concept, 30s Rehearsal, Grammar/Writing & Milestone)',
+          'Badges distinguish Standard lessons, Roleplay dialogues, and the final Checkpoint',
+          'Step Inside any lesson in any order — nothing is locked',
+        ],
         urduBody:
-          'ہر یونٹ میں پانچ اسباق ترتیب سے آپ کو بنیادی جملوں سے رول پلے اور اسپیکنگ چیک پوائنٹ تک لے جاتے ہیں۔',
+          'ہر یونٹ میں پانچ اسباق ترتیب سے آپ کو بنیادی جملوں سے رول پلے اور اسپیکنگ چیک پوائنٹ تک لے جاتے ہیں، اور ہر سبق 5 مراحل پر مشتمل ہے۔',
         tryItHint:
-          'Click Step Inside or Continue on Lesson 1 to begin earning Fluency XP.',
+          'Click Step Inside or Continue on Lesson 1 to enter the 5-step lesson stage.',
         targetSelector: '[data-tour="unit-lessons-list"]',
         fallbackSelector: 'a[href^="/lessons/"]',
       },
       {
-        id: 'unit-practice',
-        eyebrow: 'Unit-Scoped Drills',
-        title: 'Preview Words & Launch Unit Practice',
-        body: 'Listen to model pronunciation for every unit word right here, then open the Full Vocab Studio or Unit Skill Gym pre-filtered to this exact unit so your practice reinforces what you are learning.',
+        id: 'unit-checkpoint',
+        eyebrow: 'Unit Capstone Conversation',
+        title: 'Unit Speaking Checkpoint (2-Minute Capstone)',
+        body: 'Put everything from this unit together in a dedicated 2-minute live AI conversation built around the unit’s core speaking goal.',
+        highlights: [
+          'Synthesize the whole unit in a 2-minute spoken conversation with your AI Coach',
+          'Receives a full 6-Skill Fluency Radar score and sentence upgrade cards',
+          'Can be practiced before or after finishing L1–L5',
+        ],
         urduBody:
-          'یہاں یونٹ کے اہم الفاظ کا درست تلفظ سنیں اور ایک کلک میں اسی یونٹ کی وکیبلری یا گرامر مشق کھولیں۔',
+          'اس 2 منٹ کے اسپیکنگ چیک پوائنٹ میں یونٹ کی تمام سیکھی ہوئی مہارتیں اے آئی کوچ کے ساتھ براہِ راست گفتگو میں آزمائیں۔',
         tryItHint:
-          'Tap a speaker icon on any word card or launch Full Vocab Studio below.',
+          'Click Try Checkpoint whenever you want to test yourself on this full unit topic.',
+        targetSelector: '[data-tour="unit-checkpoint-banner"]',
+        fallbackSelector: '.checkpoint-banner',
+      },
+      {
+        id: 'unit-vocab-objectives',
+        eyebrow: 'Can-Do Outcomes & Audio Words',
+        title: 'Can-Do Outcomes & Searchable Audio Word Cards',
+        body: 'Review the concrete real-world abilities this unit unlocks and practice its core vocabulary with instant search and pronunciation audio.',
+        highlights: [
+          '"What You Will Be Able to Do" lists the exact speaking skills this unit builds',
+          'Search unit words in English, example text, or Urdu script',
+          'Tap any word’s speaker icon for model audio while tracking the 75% unit vocab goal',
+        ],
+        urduBody:
+          'یہاں یونٹ کے عملی اہداف اور اہم الفاظ کی فہرست موجود ہے؛ کسی بھی لفظ کی آواز سنیں یا انگریزی و اردو میں تلاش کریں۔',
+        tryItHint:
+          'Type a word in the search box or tap a speaker icon to hear clear model audio.',
+        targetSelector: '[data-tour="unit-objectives-vocab"]',
+        fallbackSelector: '.unit-vocab-preview-grid',
+      },
+      {
+        id: 'unit-practice',
+        eyebrow: 'Unit-Scoped Practice Labs',
+        title: 'Unit-Scoped Full Vocab Studio & Skill Gym',
+        body: 'Launch either standalone practice studio already pre-filtered to this exact unit so every extra drill reinforces what you are studying.',
+        highlights: [
+          'Open Full Vocab Studio pre-filtered to this unit for 3D flashcards & mic checks',
+          'Enter Unit Skill Gym pre-loaded with this unit’s 5-question grammar drills & writing keywords',
+          'Practice freely here without disturbing your active lesson step',
+        ],
+        urduBody:
+          'ایک کلک میں اسی یونٹ کی مکمل وکیبلری فلیش کارڈز یا اسکل جم گرامر اور رائٹنگ مشق کھولیں۔',
+        tryItHint:
+          'Click Open Full Vocab Studio or Enter Unit Skill Gym below to start unit-scoped drills.',
         targetSelector: '[data-tour="unit-practice-shortcuts"]',
         fallbackSelector: 'a[href^="/practice/"]',
       },
@@ -253,34 +627,66 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'lesson-stepper',
         eyebrow: 'Bite-Sized Learning Arc',
-        title: 'Move Through 5 Guided Lesson Beats',
-        body: 'Every lesson keeps cognitive load low with 5 clear beats: 15-sec Warm-Up, Concept & Models, 30-sec Rehearsal, Grammar & Writing Practice, and your +50 XP Summary Milestone.',
+        title: '5 Bite-Sized Lesson Beats & Quick Lab Jumps',
+        body: 'Every lesson keeps cognitive load low by breaking speaking, concept rules, rehearsal, grammar, and writing into five quick beats.',
+        highlights: [
+          '5 Connected Beats: 15s Warm-Up, Concept & Models, 30s Rehearsal, Grammar/Writing & +50 XP Summary',
+          'Top Quick Jumps: hop to this unit’s Vocab Deck, Skill Gym, or Unit Quest Hub anytime',
+          'Click any step tab in this stepper to preview upcoming activities freely',
+        ],
         urduBody:
           'ہر سبق پانچ آسان حصوں میں بٹا ہوا ہے تاکہ آپ سن کر، بول کر، اور مشق کر کے مکمل اعتماد حاصل کریں۔',
         tryItHint:
-          'You can click any step tab in this stepper to preview upcoming activities anytime.',
+          'Click any step tab in this stepper to preview upcoming beats without losing progress.',
         targetSelector: '[data-tour="lesson-stepper"]',
         fallbackSelector: '.stepper-connected',
       },
       {
         id: 'lesson-criteria',
         eyebrow: 'Clear Mastery Feedback',
-        title: 'Watch Step Goals Turn Emerald Green',
-        body: 'No guessing what is needed to pass! This live checklist shows the exact goals for the current step and shifts from red to orange to dark emerald green as you complete each requirement.',
+        title: 'Live Step Goals & Red-to-Dark-Green Mastery Bar',
+        body: 'Never guess what is required to pass a step — this live bar spells out each exact goal and turns dark emerald green as you complete it.',
+        highlights: [
+          'Exact Pass Counts: shows live spoken seconds, model listens, or grammar/writing targets',
+          'Individual Goal Chips: each chip flips green the moment you satisfy that requirement',
+          'Honest Coaching Feedback: unmet goals tell you clearly what to try next',
+        ],
         urduBody:
           'یہ بار آپ کو بتاتی ہے کہ موجودہ مرحلہ مکمل کرنے کے لیے کیا ضروری ہے؛ جیسے جیسے آپ ہدف پورے کریں گے یہ سبز ہوتی جائے گی۔',
         tryItHint:
-          'Check the goal chips here before tapping Record or Check My Answers.',
+          'Glance at the goal chips here before tapping Record or Check My Answers.',
         targetSelector: '[role="region"][aria-label="Step mastery criteria"]',
         fallbackSelector: '[data-tour="lesson-stage-shell"]',
       },
       {
+        id: 'lesson-speaking-tools',
+        eyebrow: 'Inside Concept & Speaking Beats',
+        title: 'Inside Concept & Speaking Beats (Slips, L1 Traps & Frames)',
+        body: 'Each stage inside this workspace equips you with targeted speaking scaffolds built specifically for Pakistani English learners.',
+        highlights: [
+          'Concept Beat contrasts Common Slips vs. Natural English + Urdu-to-English L1 Trap cards',
+          'Rehearsal Beat gives you a Sentence Starter, 3-Step Speaking Frame & Echo Shadow Lines',
+          'Target-Word chips light up emerald green automatically when heard in your speech',
+        ],
+        urduBody:
+          'اس حصے میں عام اردو سے انگریزی غلطیوں کی اصلاح، تین نکاتی بولنے کا فریم، اور ہدف الفاظ کے چپس شامل ہیں جو بولنے پر خود سبز ہو جاتے ہیں۔',
+        tryItHint:
+          'Try listening to the model audio or tapping Record right inside this main lesson stage.',
+        targetSelector: '[data-tour="lesson-stage-shell"]',
+        fallbackSelector: '.lesson-stage-shell',
+      },
+      {
         id: 'lesson-coach',
         eyebrow: 'Calm Pace & Urdu Hints',
-        title: 'Adjust Coach Speed & Hear Model Lines',
-        body: 'Need English spoken a little slower while you learn a new pattern? Switch the Coach Dock to 0.85x Calm speed or open the coach hint anytime to listen as many times as you like.',
+        title: 'Lesson Coach Dock & 0.85x Calm Audio Speed',
+        body: 'Need English spoken a bit slower while learning a new expression? Adjust the coach voice speed and replay tips as many times as you like.',
+        highlights: [
+          'Switch between 0.85x Calm, 1.0x Natural & 1.15x Brisk coach speech',
+          'Replay the current step’s spoken explanation as many times as needed',
+          'Open the step-scoped Nastaliq Urdu Coach Hint whenever a pattern feels tricky',
+        ],
         urduBody:
-          'اگر انگریزی آواز تیز لگے تو یہاں سے 0.85x سست رفتار منتخب کریں اور ماڈل جملے جتنی بار چاہیں سنیں۔',
+          'اگر انگریزی آواز تیز لگے تو یہاں سے 0.85x سست رفتار منتخب کریں اور کوچ کی وضاحت جتنی بار چاہیں سنیں۔',
         tryItHint:
           'Try tapping 0.85x Calm on the Coach Dock if you prefer slower, crystal-clear English.',
         targetSelector: '.coach-dock, .lesson-coach-dock',
@@ -289,10 +695,15 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'lesson-transport',
         eyebrow: 'Preview vs. Mastery',
-        title: 'Advance Only When Ready — Or Preview Freely',
-        body: 'When you pass a step’s goals, Continue lights up and saves your progress automatically. You can always step back to rehearse again without losing your earned mastery.',
+        title: 'Flexible Previewing & +50 XP Milestone Handoff',
+        body: 'Move forward or backward across steps smoothly — mastery saves automatically as each step turns green.',
+        highlights: [
+          'Preview upcoming steps freely or complete current goals to lock in green mastery',
+          'Step back anytime to rehearse again without losing already-earned XP',
+          'Finishing all 4 active steps awards your +50 Fluency XP Lesson Milestone on Step 5',
+        ],
         urduBody:
-          'مرحلہ مکمل ہوتے ہی آپ کی پیشرفت محفوظ ہو جاتی ہے اور Continue بٹن فعال ہو جاتا ہے۔ آپ کسی بھی وقت پچھلے مرحلے پر جا کر دہرائی کر سکتے ہیں۔',
+          'مرحلہ مکمل ہوتے ہی آپ کی پیشرفت محفوظ ہو جاتی ہے اور چاروں مراحل مکمل کرنے پر پانچویں مرحلے میں +50 Fluency XP ملتا ہے۔',
         tryItHint:
           'Complete the current step activity, then click Continue here to move forward.',
         targetSelector: '[data-tour="lesson-transport"]',
@@ -303,18 +714,23 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
 
   'speaking-studio': {
     routeKey: 'speaking-studio',
-    tourTitle: 'Speaking Studio & Partner Lab Guide',
+    tourTitle: '1-on-1 AI Speaking Studio Guide',
     tourBadge: 'Speaking Studio',
     steps: [
       {
         id: 'studio-mode',
         eyebrow: 'Solo or Co-Op Lab Mode',
         title: 'Switch Between 1-on-1 AI Coach & 2-Up Partner Lab',
-        body: 'Use 1-on-1 AI Coach for natural back-and-forth conversation practice, or switch to 2-Up Partner Lab when two classmates share one school computer and pass the speaking baton across 4 rounds.',
+        body: 'Practice solo in natural back-and-forth AI dialogue, or switch to 2-Up Partner Lab when two classmates share one school workstation.',
+        highlights: [
+          '1-on-1 AI Coach: real-time back-and-forth voice conversation with follow-up questions',
+          '2-Up Partner Lab: dedicated 4-round side-by-side co-op arena for two classmates at one PC',
+          'Switching modes keeps your chosen topic loaded and automatically opens the matching tour',
+        ],
         urduBody:
           'اکیلے گفتگو کے لیے 1-on-1 اے آئی کوچ چنیں، یا ایک کمپیوٹر پر ساتھی کے ساتھ باری باری بولنے کے لیے 2-Up پارٹنر لیب منتخب کریں۔',
         tryItHint:
-          'Switch modes here anytime — your topic stays loaded and ready.',
+          'Switch between 1-on-1 AI Coach and 2-Up Partner Lab here anytime.',
         targetSelector: '[data-tour="studio-mode-switch"]',
         fallbackSelector: '[aria-label="Speaking Studio Mode"]',
       },
@@ -322,37 +738,162 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'studio-audio',
         eyebrow: 'Headset & Pacing Controls',
         title: 'Test Mic & Speakers + Set 0.85x Calm Coach',
-        body: 'In a busy school computer lab, run Mic & Speakers Check first to verify your headset works cleanly. Set the coach voice to 0.85x if you want extra time to catch every word.',
+        body: 'Verify your lab headset before speaking and tune the AI Coach voice speed so every question is effortless to follow.',
+        highlights: [
+          'Mic & Speakers Check: 10-second workstation check confirms audio input and shows ✓ Mic Ready',
+          '3 Coach Speeds: switch between 0.85x Calm, 1.0x Natural, and 1.15x Energetic anytime',
+          'Live Verified Timer: tracks real spoken seconds verified in this session',
+        ],
         urduBody:
           'اسکول لیب میں بولنے سے پہلے Mic & Speakers چیک کریں اور اگر آواز آہستہ سننی ہو تو 0.85x رفتار منتخب کریں۔',
         tryItHint:
-          'Click Mic & Speakers Check right here if this is your first turn at this workstation.',
+          'Click Mic & Speakers Check right here if this is your first turn at this computer.',
         targetSelector: '[data-tour="studio-audio-controls"]',
         fallbackSelector: '.studio-top-hud-right',
       },
       {
+        id: 'studio-topic-hints',
+        eyebrow: 'Mission & Starter Cues',
+        title: 'Choose Your Topic, Mic Mode & Suggested Hint Chips',
+        body: 'Use the left cue deck to pick a curated topic before Turn 1, set Click vs. Hold to Speak, or tap starter phrases for instant ideas.',
+        highlights: [
+          'Topic Switcher: pick from stage-curated school topics before your first spoken turn',
+          'Suggested Hint Chips: tap any starter cue to hear natural phrasing aloud',
+          'Lab Mic Controls: choose Click to Speak or Hold to Speak for noisy computer labs',
+        ],
+        urduBody:
+          'بائیں پینل سے موضوع بدلیں، شور والی لیب کے لیے Hold to Speak چنیں، یا بولنے کا آغاز کرنے کے لیے Hint چپس سنیں۔',
+        tryItHint:
+          'Try tapping a Suggested Hint chip on the left if you want a calm sentence starter.',
+        targetSelector: '.studio-context-rail',
+        fallbackSelector: '[data-tour="studio-stage"]',
+      },
+      {
         id: 'studio-mic',
         eyebrow: 'Natural Voice Turns',
-        title: 'Click or Hold to Speak Naturally',
-        body: 'Tap the microphone button (or switch to Hold to Speak), answer in 2–4 natural sentences, and stop when done. SpeakUp verifies your real voice, adds your transcript, and replies like a supportive coach.',
+        title: 'Click or Hold to Speak Naturally (+20 XP)',
+        body: 'Speak 2–4 relaxed sentences into your headset; SpeakUp transcribes your verified voice, replies warmly, and lets you replay your own audio.',
+        highlights: [
+          'Press once to start recording and again to stop (or hold in Hold to Speak mode)',
+          'Live transcript appends to the conversation stream with a Play your recorded voice button',
+          'Wi-Fi Resilience: if school Wi-Fi blips, your recording is preserved for 1-click retry',
+        ],
         urduBody:
           'مائیکروفون بٹن دبا کر قدرتی انداز میں دو سے چار جملے بولیں۔ SpeakUp آپ کی آواز سن کر حوصلہ افزا جواب دے گا۔',
         tryItHint:
           'Click the microphone button when ready — you can replay your own voice after every turn.',
         targetSelector: '.studio-mic-btn',
-        fallbackSelector: '.partner-arena-banner',
+        fallbackSelector: '[data-tour="studio-stage"]',
       },
       {
         id: 'studio-feedback',
         eyebrow: '6-Skill Fluency Radar',
         title: 'Unlock Your 6-Skill Feedback After 1+ Turns',
-        body: 'Even a single spoken turn unlocks your personalized 6-Skill Fluency Feedback report with clear sentence upgrades and bonus retry XP. Aim for 2–4 turns for the richest coaching.',
+        body: 'Even a single spoken turn unlocks your personalized 6-Skill Fluency Radar report with clear sentence upgrades and bonus retry XP.',
+        highlights: [
+          'Unlocks immediately after Turn 1 — aim for 2–4 turns for the richest rubric insights',
+          'Evaluates Clarity, Grammar, Vocabulary, Sentence Structure, Fluency & Staying on Topic',
+          'Includes Voice-Duel retry cards so you can say upgraded sentences aloud for bonus XP',
+        ],
         urduBody:
           'صرف ایک باری بولنے کے بعد ہی آپ View Feedback دبا کر اپنی چھ مہارتوں کی تفصیلی رپورٹ اور بہتری کے مشورے دیکھ سکتے ہیں۔',
         tryItHint:
-          'After finishing at least one spoken turn, tap View Feedback in the top bar.',
+          'After finishing at least one spoken turn, tap View Feedback at the bottom dock.',
         targetSelector: '[data-tour="studio-stage"]',
         fallbackSelector: '.studio-shell-stack',
+      },
+    ],
+  },
+
+  'speaking-partner': {
+    routeKey: 'speaking-partner',
+    tourTitle: '2-Up Classmate Partner Co-Op Guide',
+    tourBadge: '2-Up Partner Lab',
+    steps: [
+      {
+        id: 'partner-header',
+        eyebrow: 'Side-by-Side Co-Op Lab',
+        title: 'Welcome to 2-Up Classmate Partner Co-Op!',
+        body: 'Turn one shared school computer into a lively two-student speaking arena where classmates listen closely and build on each other’s ideas.',
+        highlights: [
+          'Designed for 2 classmates sitting side-by-side at 1 school computer or laptop',
+          'Shared speaking prompt keeps both students focused on one collaborative topic',
+          'Live counter tracks 0 / 4 verified spoken rounds toward your Co-Op Trophy',
+        ],
+        urduBody:
+          'یہ کوآپ موڈ خاص طور پر دو ہم جماعتوں کے لیے بنایا گیا ہے جو ایک کمپیوٹر پر ساتھ بیٹھ کر چار منظم راؤنڈز میں انگریزی گفتگو کرتے ہیں۔',
+        tryItHint:
+          'Read the shared topic prompt together here before entering both classmate names.',
+        targetSelector: '[data-tour="partner-arena-header"]',
+        fallbackSelector: '.partner-arena-banner',
+      },
+      {
+        id: 'partner-names',
+        eyebrow: 'Personalize Both Seats',
+        title: 'Enter Student 1 & Student 2 Names First',
+        body: 'Type both classmates’ first names into these badges so SpeakUp calls out whose turn it is on every round and transcript card.',
+        highlights: [
+          'Type both classmates’ names right inside these two badges',
+          'Every round pill, microphone button, and verified transcript updates with your names live',
+          'Names and round progress stay preserved if you peek at 1-on-1 AI Coach mode',
+        ],
+        urduBody:
+          'ان دونوں خانوں میں Student 1 اور Student 2 کے نام درج کریں تاکہ ہر راؤنڈ اور مائیک بٹن پر درست نام دکھائی دے۔',
+        tryItHint:
+          'Click inside Student 1 and Student 2 right now to enter both classmates’ names.',
+        targetSelector: '[data-tour="partner-name-inputs"]',
+        fallbackSelector: '.partner-name-pills',
+      },
+      {
+        id: 'partner-rounds',
+        eyebrow: '4-Round Turn Structure',
+        title: 'The 4-Round Speaking Baton (R1 → R4)',
+        body: 'Every co-op session guides both classmates through four alternating rounds so neither student runs out of things to say.',
+        highlights: [
+          'R1 (Student 1): Open the topic with your main idea in 2–3 clear sentences',
+          'R2 (Student 2): Paraphrase one point from Student 1 and ask a polite Why or How question',
+          'R3 (Student 1) & R4 (Student 2): Share a concrete example, then summarize both views together',
+        ],
+        urduBody:
+          'چار راؤنڈز دونوں ساتھیوں کو ترتیب سے موقع دیتے ہیں: راؤنڈ 1 آغاز، راؤنڈ 2 سوال، راؤنڈ 3 مثال، اور راؤنڈ 4 مشترکہ خلاصہ۔',
+        tryItHint:
+          'You can also click any R1–R4 pill here to review or jump directly to a specific round.',
+        targetSelector: '[data-tour="partner-rounds-strip"]',
+        fallbackSelector: '.partner-rounds-strip',
+      },
+      {
+        id: 'partner-baton',
+        eyebrow: 'Holds the Mic Card',
+        title: 'Active "Holds the Mic" Card, Starter Audio & Passing the Mic',
+        body: 'The highlighted emerald card shows who currently holds the microphone while the waiting partner listens for one detail to build on next.',
+        highlights: [
+          'Tap Hear Starter Example to listen to a natural model sentence before recording',
+          'Click Record Round, speak clearly into the shared headset, and view your verified transcript',
+          'Tap Pass Mic to Partner -> so the waiting classmate takes the next round',
+        ],
+        urduBody:
+          'جس کارڈ پر Holds the Mic لکھا ہو وہ طالب علم بولے گا: پہلے Hear Starter Example سنیں، پھر Record Round دبائیں اور مکمل ہونے پر Pass Mic to Partner کریں۔',
+        tryItHint:
+          'Try tapping Hear Starter Example or Record Round 1 on the highlighted partner card.',
+        targetSelector: '[data-tour="partner-active-baton"]',
+        fallbackSelector: '.partner-baton-card.has-baton',
+      },
+      {
+        id: 'partner-footer',
+        eyebrow: 'Co-Op Trophy & Individual Rubric',
+        title: '4/4 Co-Op Trophy, Pair Reset & Individual AI Rubric',
+        body: 'Finish all four rounds to celebrate together, reset cleanly for the next pair of classmates, or switch into 1-on-1 AI Coach for individual scoring.',
+        highlights: [
+          'Verify all 4 rounds to unlock the celebratory 4/4 Co-Op Trophy banner',
+          'Tap Reset Pair Rounds when a new pair of students sits down at the workstation',
+          'Click Continue with 1-on-1 AI Coach to earn your individual 6-Skill Fluency Radar',
+        ],
+        urduBody:
+          'چاروں راؤنڈز مکمل کر کے Co-Op ٹرافی جیتیں، نئی جوڑی کے لیے Reset Pair Rounds دبائیں یا انفرادی رپورٹ کے لیے 1-on-1 کوچ کھولیں۔',
+        tryItHint:
+          'Use Reset Pair Rounds for a new pair or Continue with 1-on-1 AI Coach when finished.',
+        targetSelector: '[data-tour="partner-footer-handoff"]',
+        fallbackSelector: '.partner-stage-footer',
       },
     ],
   },
@@ -366,7 +907,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'vocab-unit',
         eyebrow: '221 Spoken Curriculum Words',
         title: 'Filter Across All 20 Units Without Losing Your Lesson',
-        body: 'Explore all 221 high-impact words across every stage! Filtering by unit here lets you drill vocabulary for any topic without changing your active unit on Today’s Studio.',
+        body: 'Explore all 221 high-impact spoken words across every stage without changing your active unit on Today’s Studio.',
+        highlights: [
+          'Stage-Grouped Unit Picker: focus on one unit’s vocabulary or browse all 20 units at once',
+          'Live Search & Status Filters: filter by All, Needs Practice, or Verified pronunciation',
+          'Zero Disruption: drilling words here never resets your active lesson progress',
+        ],
         urduBody:
           'یہاں آپ تمام 20 یونٹس کے 221 اہم الفاظ کی مشق کر سکتے ہیں، اور اس سے آپ کا فعال سبق تبدیل نہیں ہوتا۔',
         tryItHint:
@@ -378,11 +924,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'vocab-view',
         eyebrow: 'Card Deck or Full Grid',
         title: 'Study One Card at a Time or Scan the Grid',
-        body: 'Use Card Deck for focused 3D flashcard flipping and pronunciation checks, or switch to Grid View when you want to skim meanings, IPA guides, and Nastaliq Urdu translations quickly.',
+        body: 'Choose between an interactive single-card flashcard stage or a full scannable grid depending on how you prefer to study.',
+        highlights: [
+          'Flashcard Deck: focused 1-card view with Recall Flip Challenge & ← / → keyboard navigation',
+          'All Cards Grid: skim meanings, IPA guides, and Nastaliq Urdu translations side-by-side',
+          'Shuffle Deck: randomize card order anytime to test true spoken recall',
+        ],
         urduBody:
-          'ایک ایک لفظ پر توجہ دینے کے لیے Card Deck استعمال کریں، یا تمام الفاظ ایک ساتھ دیکھنے کے لیے Grid View کھولیں۔',
+          'ایک ایک لفظ پر توجہ دینے کے لیے Flashcard Deck استعمال کریں، یا تمام الفاظ ایک ساتھ دیکھنے کے لیے All Cards Grid کھولیں۔',
         tryItHint:
-          'Switch between Card Deck and Grid View here to pick your favorite study style.',
+          'Switch between Flashcard Deck and All Cards Grid here to pick your favorite study style.',
         targetSelector: '[data-tour="vocab-view-switcher"]',
         fallbackSelector: '.deck-view-switcher',
       },
@@ -390,11 +941,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'vocab-deck',
         eyebrow: 'Hear, Flip & Say It Aloud',
         title: 'Flip for Urdu & IPA, Then Verify Your Pronunciation',
-        body: 'Listen to the model pronunciation, flip the card to check the IPA sound guide, Nastaliq Urdu meaning, and example sentence, then tap the microphone to say the word aloud for verified mastery.',
+        body: 'Follow the 3-beat vocabulary loop on every card to turn passive words into confident spoken vocabulary.',
+        highlights: [
+          'Dual-Speed Audio: listen at 0.85x Slow, 1.0x Natural, or hear the full example sentence',
+          'IPA + Nastaliq Urdu: reveal phonetic guidance and natural Urdu meaning on every card',
+          'Say It Aloud (+5 XP): verify your spoken pronunciation with the microphone',
+        ],
         urduBody:
           'پہلے لفظ کا تلفظ سنیں، کارڈ پلٹ کر اردو معنی اور مثال دیکھیں، اور پھر مائیک دبا کر خود بول کر تصدیق کریں۔',
         tryItHint:
-          'Tap Listen to hear the word, click the card to flip it, then try Say It Aloud.',
+          'Tap Listen to hear the word, flip the card if in Recall mode, then try Say It Aloud.',
         targetSelector: '[data-tour="vocab-stage"]',
         fallbackSelector: '.vocab-deck-stage',
       },
@@ -410,7 +966,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'gym-unit',
         eyebrow: 'Independent Practice Lab',
         title: 'Train Any Unit Without Disturbing Your Active Lesson',
-        body: 'Skill Gym is your safe workout room: pick any of the 20 units here to sharpen grammar patterns or paragraph writing while your Today’s Studio lesson stays untouched.',
+        body: 'Skill Gym is your zero-penalty workout room: pick any of the 20 units here to sharpen grammar patterns or paragraph writing.',
+        highlights: [
+          'All 20 Units Open: choose any unit from Foundation through Advanced to drill right away',
+          'Zero-Penalty Star Streak: build accuracy momentum without risking lesson locks',
+          'Safe Sandbox: your Today’s Studio active lesson stays completely untouched',
+        ],
         urduBody:
           'اسکل جم آپ کی آزاد مشق کی جگہ ہے؛ یہاں کسی بھی یونٹ کی گرامر یا لکھائی کی مشق کریں، آپ کا مرکزی سبق محفوظ رہے گا۔',
         tryItHint:
@@ -422,11 +983,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'gym-mode',
         eyebrow: 'Grammar & Guided Writing',
         title: 'Switch Between Word-Tile Grammar & Guided Writing',
-        body: 'In Grammar mode, tap crisp word tiles to fill sentence slots and spot real-world slips. In Guided Writing mode, live keyword lights turn green as you weave target unit vocabulary into your paragraph.',
+        body: 'Train sentence accuracy with tactile word-tile blanks or strengthen structured paragraphs with live keyword coaching.',
+        highlights: [
+          'Grammar Pattern Gym: snap crisp word tiles into sentence blanks and review clear explanations',
+          'Guided Writing Studio: watch target unit keywords light up emerald green live as you write',
+          'Auto-Saving Drafts: your writing draft saves automatically while you polish your ideas',
+        ],
         urduBody:
           'گرامر موڈ میں درست الفاظ کے ٹائل چن کر جملے مکمل کریں، اور رائٹنگ موڈ میں اہم الفاظ استعمال کر کے پیراگراف کی لائٹس سبز کریں۔',
         tryItHint:
-          'Use these mode tabs to switch between Grammar Drills and Guided Writing.',
+          'Use these mode tabs to switch between Grammar Pattern Gym and Guided Writing Studio.',
         targetSelector: '[data-tour="gym-mode-tabs"]',
         fallbackSelector: '[aria-label="Skill Gym practice mode"]',
       },
@@ -434,7 +1000,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'gym-layout',
         eyebrow: 'Focused Deck or Full Sheet',
         title: 'Practice Card-by-Card or on One Full Sheet',
-        body: 'Use Card Deck to tackle one grammar puzzle at a time with keyboard-friendly focus, or choose Full Sheet when you prefer seeing all 5 questions together before checking.',
+        body: 'Pick the grammar layout that feels calmest and clearest for your eyes.',
+        highlights: [
+          'Card Deck: focus on one sentence puzzle at a time with Q1–Q5 jumper pills',
+          'Full Sheet: view all 5 grammar questions together before clicking Check Extra Drill',
+          'Instant Color Feedback: see exact green matches and natural-form fixes after checking',
+        ],
         urduBody:
           'ایک وقت میں ایک سوال حل کرنے کے لیے Card Deck یا پانچوں سوالات ایک ساتھ دیکھنے کے لیے Full Sheet منتخب کریں۔',
         tryItHint:
@@ -446,11 +1017,16 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'gym-drill',
         eyebrow: 'Endless Fresh Practice',
         title: 'Generate Fresh 5-Question Drills Anytime',
-        body: 'Finished a drill and want another round? Tap Generate Fresh Drill to get a brand-new set of 5 contextual questions (or a fresh writing prompt) tailored to the selected unit.',
+        body: 'Never run out of practice rounds — generate a fresh 5-question grammar set or a brand-new writing prompt tailored to your selected unit.',
+        highlights: [
+          'Fresh 5-Question Sets: generates new contextual sentences aligned to the chosen unit’s skills',
+          'Fresh Writing Prompts: creates a new paragraph mission with updated rubric keywords',
+          'Unit Default Reset: return to the curated core unit drill anytime in one click',
+        ],
         urduBody:
           'مشق مکمل ہونے کے بعد Generate Fresh Drill دبا کر اسی یونٹ کے پانچ نئے سوالات فوراً حاصل کریں۔',
         tryItHint:
-          'Click Generate Fresh Drill whenever you want a new set of practice items.',
+          'Click Generate Fresh Drill whenever you want a brand-new set of practice items.',
         targetSelector: '[data-tour="gym-fresh-drill"]',
         fallbackSelector: '.btn-feature-gold',
       },
@@ -466,7 +1042,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'feedback-rubric',
         eyebrow: 'Clarity Over Accent',
         title: 'Understand Your 6-Skill Spoken Rubric',
-        body: 'SpeakUp scores clarity, grammar, vocabulary, sentence structure, pacing, and staying on topic — never punishing your natural Pakistani English accent. Focus on the lowest bar first for the fastest gain.',
+        body: 'SpeakUp scores clarity, grammar, vocabulary, sentence structure, pacing, and staying on topic — welcoming your natural Pakistani English accent.',
+        highlights: [
+          '6-Axis Fluency Radar: visualize your strongest skill and your #1 Focus Next area instantly',
+          'Color-Graded Bars: Red -> Orange -> Light Green -> Dark Green bands highlight exact growth',
+          'Accent-Neutral Scoring: focuses on clear, steady communication rather than imitating foreign accents',
+        ],
         urduBody:
           'SpeakUp آپ کے لہجے کے بجائے واضح تلفظ، گرامر، اور روانی کو پرکھتا ہے۔ سب سے کم اسکور والی مہارت پر پہلے توجہ دیں۔',
         tryItHint:
@@ -478,7 +1059,11 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'feedback-filter',
         eyebrow: 'Focused Retry Queue',
         title: 'Filter Down to Sentences That Still Need a Retry',
-        body: 'Switch between All Cards and Needs Retry so you can concentrate only on sentences you have not yet practiced aloud, turning every coaching card into mastered fluency.',
+        body: 'Isolate unpracticed coaching cards quickly so you can turn every spoken upgrade into verified fluency.',
+        highlights: [
+          'All Cards vs. Needs Retry: focus strictly on sentences you have not yet practiced aloud',
+          'Live Completion Counter: tracks how many coaching retries you have mastered in this session',
+        ],
         urduBody:
           'Needs Retry فلٹر کی مدد سے صرف ان جملوں پر توجہ دیں جن کی آواز میں دہرائی ابھی باقی ہے۔',
         tryItHint:
@@ -490,7 +1075,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'feedback-retry',
         eyebrow: 'Learn by Saying It Better',
         title: 'Compare, Listen & Record a Quick Voice Retry',
-        body: 'Compare “1. What You Said” with “2. Try Saying It Like This”, listen to the natural model, and record a short voice retry right inside the card to earn bonus Fluency XP immediately.',
+        body: 'See the exact upgrade from your spoken turn, listen at slow or natural speed, and say the improved sentence aloud for bonus XP.',
+        highlights: [
+          'Side-by-Side Comparison: contrasts "1. What You Said" with "2. Try Saying It Like This"',
+          'Dual-Speed Model Audio: hear the natural version at 0.85x Slow or 1.0x Natural pace',
+          'Bonus Fluency XP: recording the retry turns the card emerald green immediately',
+        ],
         urduBody:
           'اپنے کہے ہوئے جملے کا بہتر جملے سے موازنہ کریں، ماڈل آواز سنیں، اور کارڈ کے اندر دوبارہ بول کر اضافی Fluency XP حاصل کریں۔',
         tryItHint:
@@ -510,7 +1100,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'progress-summary',
         eyebrow: 'Your Speaking Passport',
         title: 'Track Overall Mastery & Printable Reports',
-        body: 'Your Mastery Passport brings together overall path progress, Fluency XP, and milestone stamps across all 20 units. You can press Ctrl+P anytime to print a clean A4 Progress Report for teachers or parents.',
+        body: 'Your Mastery Passport gathers overall path mastery, Fluency XP, and earned milestone badges across all 20 units in one clean overview.',
+        highlights: [
+          'Live Overall Mastery Ring & KPI Strip: tracks total progress, XP, and open units',
+          '5 Milestone Badges: unlock deterministic fluency badges as you complete lessons and speaking sessions',
+          'Clean A4 Print Report: press Ctrl+P anytime for a crisp teacher/parent progress sheet',
+        ],
         urduBody:
           'یہ آپ کا مہارت پاسپورٹ ہے جہاں تمام 20 یونٹس کی مجموعی پیشرفت اور اعزازات جمع ہوتے ہیں۔ آپ Ctrl+P سے صاف رپورٹ پرنٹ بھی کر سکتے ہیں۔',
         tryItHint:
@@ -522,7 +1117,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'progress-competencies',
         eyebrow: '5 Balanced Language Skills',
         title: 'Read Your 5 English Competency Bars',
-        body: 'Watch Speaking, Writing & Grammar, Listening, Vocabulary, and Reading grow together on the pentagon chart and color-graded progress bars — every bar shifts from red to dark green as you master real work.',
+        body: 'Watch Speaking, Writing & Grammar, Listening, Vocabulary, and Reading grow together from verified work across the platform.',
+        highlights: [
+          '5-Competency Pentagon Chart: spot skill balance across all five English domains at a glance',
+          '4-Band Progress Bars: shift from Red -> Orange -> Light Green -> Dark Green with real practice',
+          'Actionable Next Step: pick your lowest bar to decide which studio to visit next',
+        ],
         urduBody:
           'یہاں پانچ بنیادی انگریزی مہارتیں ایک ساتھ نظر آتی ہیں جو آپ کی حقیقی مشق کے ساتھ سرخ سے گہرے سبز رنگ میں بدلتی ہیں۔',
         tryItHint:
@@ -534,7 +1134,11 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'progress-units',
         eyebrow: 'Per-Unit Passport Grid',
         title: 'Filter All 20 Units & Jump Back to Any Stage',
-        body: 'Filter the 20-unit passport by stage to see exact unit completion rings, review completed units, or click Focus Today to pin any unit directly onto your Today’s Studio workspace.',
+        body: 'Inspect every unit’s completion percentage across all four stages and jump straight back into any unit.',
+        highlights: [
+          'Stage Filter Pills: view all 20 units or narrow down to Foundation, Developing, Intermediate, or Advanced',
+          '1-Click Unit Return: open any unit classroom or pin it onto Today’s Studio with Focus Today',
+        ],
         urduBody:
           'کسی بھی مرحلے کے مطابق یونٹس کو فلٹر کریں اور ایک کلک میں یونٹ کھولیں یا اسے آج کے اسٹوڈیو میں منتخب کریں۔',
         tryItHint:
@@ -554,7 +1158,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'placement-hero',
         eyebrow: 'Stress-Free Starting Recommendation',
         title: '3 Short Voice Prompts (+30 Fluency XP)',
-        body: 'Answer 3 short everyday questions aloud so SpeakUp can recommend whether Foundation, Developing, or Intermediate fits you best — and earn +30 bonus Fluency XP. Remember, all 20 units remain unlocked regardless!',
+        body: 'Answer three relaxed everyday questions aloud so SpeakUp can recommend your ideal starting stage — while keeping all 20 units open.',
+        highlights: [
+          '3 Graduated Prompts: takes about 3 minutes and awards +30 bonus Fluency XP',
+          'Personalized Stage Recommendation: highlights Foundation, Developing, or Intermediate as your active start',
+          '100% Open Access: all 20 units remain unlocked regardless of your recommendation',
+        ],
         urduBody:
           'تین مختصر سوالات کے جواب آواز میں دیں تاکہ SpeakUp آپ کے لیے بہترین آغاز تجویز کرے اور آپ کو +30 XP ملے۔ تمام 20 یونٹس ہر حال میں کھلے رہیں گے۔',
         tryItHint:
@@ -566,7 +1175,12 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'placement-recorder',
         eyebrow: 'Speak Naturally for 15–30s',
         title: 'Record, Review Your Voice & Re-Record Anytime',
-        body: 'Click the microphone and speak 2–4 relaxed sentences using the sentence starter if helpful. You can play back your recording or tap Record Again as many times as you want before moving on.',
+        body: 'Speak 2–4 natural sentences per prompt using the starter cues if helpful — you can listen back and re-record before submitting.',
+        highlights: [
+          '1-Click Start & Stop Recording with instant verified duration feedback',
+          'Re-Record Freely: try any prompt again before moving to the next question',
+          'Honest 3-Bar Skill Preview: see Fluency, Grammar & Vocabulary range at the finish',
+        ],
         urduBody:
           'مائیک دبا کر سکون سے دو سے چار جملے بولیں۔ آگے بڑھنے سے پہلے آپ اپنی آواز سن سکتے ہیں یا دوبارہ ریکارڈ کر سکتے ہیں۔',
         tryItHint:
@@ -578,7 +1192,11 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         id: 'placement-skip',
         eyebrow: 'No Headset? Zero Pressure',
         title: 'Skip Anytime & Start Fresh at Unit 1',
-        body: 'Don’t have a working microphone today or prefer to start from Unit 1 right away? Tap Skip Check & Start at Unit 1 — you can still explore every stage and all 20 units freely.',
+        body: 'No headset available right now, or prefer starting right at Unit 1? Skip smoothly with zero penalty.',
+        highlights: [
+          'Skip Check & Start at Unit 1 returns you immediately to Today’s Studio',
+          'All 20 units and every guided walkthrough remain 100% available',
+        ],
         urduBody:
           'اگر آج ہیڈسیٹ دستیاب نہ ہو یا آپ سیدھا یونٹ 1 سے شروع کرنا چاہیں تو یہاں سے یہ چیک اسکیپ کر سکتے ہیں۔',
         tryItHint:

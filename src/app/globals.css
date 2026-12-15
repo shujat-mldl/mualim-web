@@ -7163,7 +7163,8 @@ select.form-select:not(.game-unit-select) {
   .contextual-tour-primary-btn:active:not(:disabled) {
     transform: none !important;
   }
-  .tour-spotlight-ring {
+  .tour-spotlight-ring,
+  .tour-leader-arrow-path {
     animation: none !important;
     transition: none !important;
   }
@@ -7195,6 +7196,15 @@ select.form-select:not(.game-unit-select) {
   }
 }
 
+@keyframes tourArrowDashFlow {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .tour-spotlight-ring {
   position: fixed;
   z-index: 78;
@@ -7209,12 +7219,73 @@ select.form-select:not(.game-unit-select) {
   animation: tourSpotlightPulse 2.4s ease-in-out infinite;
 }
 
+.tour-leader-arrow-svg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 78;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tour-leader-arrow-path {
+  animation: tourArrowDashFlow 1.4s linear infinite;
+}
+
+.tour-target-pointer-tag {
+  position: fixed;
+  z-index: 79;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+  border: 2px solid #D97706;
+  color: #78350F;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 6px 14px rgba(120, 53, 15, 0.18),
+    0 3px 0 #B45309;
+  white-space: nowrap;
+}
+
+.tour-target-pointer-tag.is-top::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  bottom: -9px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid #D97706;
+}
+
+.tour-target-pointer-tag.is-bottom::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: -9px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 8px solid #D97706;
+}
+
 .contextual-tour-dock {
   position: fixed;
   z-index: 79;
-  width: min(380px, calc(100vw - 24px));
+  width: min(392px, calc(100vw - 24px));
   max-height: calc(100vh - 96px);
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   pointer-events: auto;
   border-radius: 20px;
   background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF8 100%);
@@ -7222,7 +7293,7 @@ select.form-select:not(.game-unit-select) {
   box-shadow:
     0 18px 42px rgba(4, 72, 60, 0.24),
     0 4px 0 #04483C;
-  padding: 16px 18px 14px;
+  padding: 15px 18px 13px;
   color: #0F172A;
 }
 
@@ -7246,6 +7317,7 @@ select.form-select:not(.game-unit-select) {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .contextual-tour-identity {
@@ -7312,13 +7384,46 @@ select.form-select:not(.game-unit-select) {
   border-radius: 999px;
   background: #E2E8F0;
   overflow: hidden;
-  margin: 12px 0 11px;
+  margin: 11px 0 10px;
+  flex-shrink: 0;
 }
 
 .contextual-tour-body-wrap {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.contextual-tour-highlights {
+  list-style: none;
+  margin: 2px 0;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #F0FDF4;
+  border: 1.5px solid #A7F3D0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contextual-tour-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: #1E293B;
+  font-weight: 600;
+}
+
+.contextual-tour-highlight-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #0F766E;
 }
 
 .contextual-tour-eyebrow {
@@ -7365,9 +7470,10 @@ select.form-select:not(.game-unit-select) {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 12px;
+  padding-top: 11px;
   border-top: 1.5px solid #E2E8F0;
+  flex-shrink: 0;
 }
 
 .contextual-tour-footer-left,
@@ -7908,6 +8014,8 @@ select.form-select:not(.game-unit-select) {
   .today-analytics-backdrop,
   .modal-backdrop,
   .studio-mic-btn,
+  .tour-leader-arrow-svg,
+  .tour-target-pointer-tag,
   .progressive-subguide-strip,
   .tour-spotlight-ring,
   .contextual-tour-dock,

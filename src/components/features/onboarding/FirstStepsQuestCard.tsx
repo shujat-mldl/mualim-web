@@ -26,6 +26,7 @@ import {
   isStarterQuestDismissedInSession,
   subscribeOnboardingState,
 } from '@/lib/onboarding/onboarding-state';
+import { getOnboardingTourForRoute } from '@/lib/onboarding/tour-registry';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -157,6 +158,7 @@ export function FirstStepsQuestCard({
     dismissStarterQuestForSession(student.id);
   };
 
+  const todayStepCount = getOnboardingTourForRoute('today').steps.length;
   const thirdWinHref = showPlacementInvite ? '/placement' : '/learning-path';
   const thirdWinCta = showPlacementInvite
     ? 'Take 3-Min Voice Check (+30 XP)'
@@ -187,7 +189,7 @@ export function FirstStepsQuestCard({
             }
           >
             <Sparkles size={16} aria-hidden="true" />
-            <span>Start 4-Step Page Tour</span>
+            <span>Start {todayStepCount}-Step Page Tour</span>
           </button>
 
           <button

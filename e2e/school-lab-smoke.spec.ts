@@ -798,29 +798,42 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     });
 
     await expect(starterQuestHeading).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Start 7-Step Page Tour' })
+    ).toBeVisible();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 4');
+    await expect(tourDock).toContainText('Step 1 of 7');
+    await expect(page.locator('.tour-leader-arrow-svg')).toBeVisible();
+    await expect(page.locator('.tour-target-pointer-tag')).toBeVisible();
 
-    // 2. Non-blocking Learn-by-Doing proof: interact directly with unit selector while tour is open
+    // 2. Non-blocking Learn-by-Doing proof: interact directly with unit selector while tour + SVG arrow are open
     const lessonSpine = page.locator('.today-lesson-spine-card');
     await page.getByLabel('Select study unit').selectOption('u2');
     await expect(lessonSpine).toContainText(/Unit 2:/);
     await expect(tourDock).toBeVisible();
 
-    // 3. Step through all 4 steps and finish the tour for the current sitting
+    // 3. Step through all 7 detailed steps (verifying 2-Up Partner & Inside-Unit 5-Lesson Spine steps) and finish
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 2 of 4');
+    await expect(tourDock).toContainText('Step 2 of 7');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 3 of 4');
+    await expect(tourDock).toContainText('Step 3 of 7');
+    await expect(tourDock).toContainText('2-Up Classmate Partner Co-Op Arena');
     await tourDock.getByRole('button', { name: 'Next Step →' }).click();
-    await expect(tourDock).toContainText('Step 4 of 4');
+    await expect(tourDock).toContainText('Step 4 of 7');
+    await expect(tourDock).toContainText('Inside Your Unit: The 5-Lesson Spine');
+    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
+    await expect(tourDock).toContainText('Step 5 of 7');
+    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
+    await expect(tourDock).toContainText('Step 6 of 7');
+    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
+    await expect(tourDock).toContainText('Step 7 of 7');
     await tourDock.getByRole('button', { name: 'Finish Guide ✓' }).click();
     await expect(tourDock).toBeHidden();
 
-    // 4. Topbar Guide launcher replays the page tour cleanly from Step 1 of 4
+    // 4. Topbar Guide launcher replays the 7-step page tour cleanly from Step 1 of 7
     await page.getByRole('button', { name: 'Open page guide' }).click();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 4');
+    await expect(tourDock).toContainText('Step 1 of 7');
 
     // 5. Dismiss both tour and starter quest, then verify sign-out session reset brings both back automatically
     await tourDock.getByRole('button', { name: 'Skip Guide' }).click();
@@ -836,9 +849,14 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await page.goto('/dashboard?onboarding=1');
     await expect(starterQuestHeading).toBeVisible();
     await expect(tourDock).toBeVisible();
-    await expect(tourDock).toContainText('Step 1 of 4');
+    await expect(tourDock).toContainText('Step 1 of 7');
 
-    // 6. Deep Lesson Sub-Beat Progressive Disclosure (/lessons/u5-l1?onboarding=1)
+    // 6. Unit Classroom 6-Step Inside-Unit Guide (/units/u1?onboarding=1)
+    await page.goto('/units/u1?onboarding=1');
+    await expect(tourDock).toBeVisible();
+    await expect(tourDock).toContainText('Unit Classroom · Step 1 of 6');
+
+    // 7. Deep Lesson Sub-Beat Progressive Disclosure (/lessons/u5-l1?onboarding=1)
     await page.goto('/lessons/u5-l1?onboarding=1');
     const lessonGuide = page.getByRole('region', {
       name: 'Lesson step progressive guide',
@@ -854,7 +872,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(lessonGuide).toContainText('Step 4');
     await expect(lessonGuide).toContainText('two quick parts');
 
-    // 7. Turn- & Mode-Aware Speaking Studio Progressive Disclosure (/speaking-studio?onboarding=1)
+    // 8. Speaking Studio Progressive Disclosure + Dedicated 5-Step 2-Up Partner Lab Tour (/speaking-studio?onboarding=1)
     await page.goto('/speaking-studio?onboarding=1');
     const studioGuide = page.getByRole('region', {
       name: 'Speaking studio progressive guide',
@@ -866,5 +884,15 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(studioGuide).toContainText(
       '2-Up Classmate Partner Co-Op Guide'
     );
+
+    await page.getByRole('button', { name: 'Open page guide' }).click();
+    await expect(tourDock).toBeVisible();
+    await expect(tourDock).toContainText('2-Up Partner Lab · Step 1 of 5');
+    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
+    await expect(tourDock).toContainText('Step 2 of 5');
+    await expect(tourDock).toContainText('Student 1 & Student 2 Names');
+    await tourDock.getByRole('button', { name: 'Next Step →' }).click();
+    await expect(tourDock).toContainText('Step 3 of 5');
+    await expect(tourDock).toContainText('4-Round Speaking Baton');
   });
 });

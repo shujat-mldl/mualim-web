@@ -999,7 +999,11 @@ export function SpeakingStudioClient({
   );
 
   return (
-    <div className="studio-shell-stack" data-tour="studio-stage">
+    <div
+      className="studio-shell-stack"
+      data-tour="studio-stage"
+      data-studio-mode={studioMode}
+    >
       {/* Top Studio Mode & Playback Bar */}
       <div className="studio-top-hud">
         <div className="studio-top-hud-left">
