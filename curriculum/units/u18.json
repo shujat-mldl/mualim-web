@@ -6,7 +6,7 @@
   "focusSkills": "Speaking, Persuasive Structure & Social Impact",
   "summary": "Design and pitch practical community ventures—from solar repair kiosks to textbook exchanges—using persuasive framing, clear impact metrics, and confident Q&A.",
   "whyItMatters": "Pitching an idea concisely with real social impact prepares you for youth competitions, university showcases, and community leadership.",
-  "speakingTargetMin": 42,
+  "speakingTargetMin": 66,
   "objectives": [
     "Pitch a community initiative in 2–3 minutes using Problem -> Solution -> Measurable Impact -> Call to Action.",
     "Defend feasibility, cost, and sustainability calmly during panel Q&A.",
@@ -78,6 +78,30 @@
       "ipa": "/rɪˈzɔːs.fəl/",
       "urdu": "ذہین اور وسائل کا بہتر استعمال کرنے والا",
       "ex": "Resourceful founders test simple solutions before asking for large grants."
+    },
+    {
+      "word": "sustainable",
+      "ipa": "/səˈsteɪ.nə.bəl/",
+      "urdu": "پائیدار / دیرپا",
+      "ex": "Training two junior co-leads each term keeps our textbook cooperative sustainable long after seniors graduate."
+    },
+    {
+      "word": "accountability",
+      "ipa": "/əˌkaʊn.təˈbɪl.ə.ti/",
+      "urdu": "جوابدہی",
+      "ex": "Publishing monthly receipts on the school noticeboard ensures transparent financial accountability."
+    },
+    {
+      "word": "trade-off",
+      "ipa": "/ˈtreɪd.ɒf/",
+      "urdu": "توازن / ایک فائدے کے بدلے دوسری رعایت",
+      "ex": "Our mentors praised how honestly we weighed the trade-off between faster growth and strict quality checks."
+    },
+    {
+      "word": "scale up",
+      "ipa": "/skeɪl ʌp/",
+      "urdu": "دائرہ کار وسیع کرنا",
+      "ex": "Once the Faisalabad pilot runs smoothly for one term, we plan to scale up to five neighbouring schools."
     }
   ],
   "requiresCheckpoint": false,
@@ -221,63 +245,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Weekend coding circles help ______ the gap for students using a computer for the first time.",
+            "prompt": "1. After testing our simple prototype, our Karachi team plans to ______ a student-led social venture.",
             "opts": [
-              "bridge",
               "do",
-              "prepone"
+              "launch",
+              "doing"
             ],
-            "ans": "bridge",
-            "category": "structure",
-            "explanation": "The natural idiom is \"bridge the gap\", meaning to connect two groups or remove a barrier."
+            "ans": "launch",
+            "category": "error_spot",
+            "explanation": "Entrepreneurship English pairs \"launch\" (or \"build\") with \"a venture/startup\", never \"do a startup\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Last autumn our team ______ a working solar-lamp prototype across twelve households.",
+            "prompt": "2. Our campus cooperative ______ families save sixty percent on annual textbooks by organizing verified swaps.",
             "opts": [
-              "piloted",
-              "piloting",
-              "pilot"
+              "is basically for helping",
+              "helping",
+              "helps"
             ],
-            "ans": "piloted",
-            "category": "tense",
-            "explanation": "\"Last autumn\" signals a completed past milestone, so use simple past \"piloted\"."
+            "ans": "helps",
+            "category": "structure",
+            "explanation": "Direct active verbs (\"helps families save...\") give value propositions punch and clarity."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the crispest connector to explain HOW your prototype solves a problem:",
+            "prompt": "3. Weekend digital-literacy workshops help ______ the gap for students using computers for the first time.",
             "opts": [
-              "Our venture reduces plastic waste unless providing durable canvas book bags.",
-              "Our venture reduces plastic waste although providing durable canvas book bags.",
-              "Our venture reduces plastic waste by providing durable canvas book bags."
+              "bridge",
+              "walk",
+              "say"
             ],
-            "ans": "Our venture reduces plastic waste by providing durable canvas book bags.",
-            "category": "connector",
-            "explanation": "\"By + -ing\" cleanly states the exact mechanism behind your value proposition."
+            "ans": "bridge",
+            "category": "collocation",
+            "explanation": "\"Bridge the gap\" is the classic social-impact collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which value-proposition sentence sounds sharp and persuasive without weak fillers?",
+            "prompt": "4. Textbooks cost thousands of rupees each spring; ______, a peer-run swap platform cuts waste and expense.",
             "opts": [
-              "Our project is basically for help students save book money.",
-              "Our venture helps students cut textbook costs by sixty percent through peer exchanges.",
-              "Our project is basically for helping students with expensive textbooks."
+              "unless",
+              "consequently",
+              "although"
             ],
-            "ans": "Our venture helps students cut textbook costs by sixty percent through peer exchanges.",
-            "category": "error_spot",
-            "explanation": "Cut \"is basically for helping\" and lead with a strong active verb (\"helps ... by ...\")."
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" connects a real family pain point smoothly to your scalable solution."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses an accurate entrepreneurial verb?",
+            "prompt": "5. Which one-sentence value proposition opens a Youth Entrepreneurship Pitch with the highest polish?",
             "opts": [
-              "Next term we want to making a startup for solar repairs.",
-              "Next term we want to do a startup for solar repairs.",
-              "Next term we want to launch a social venture for solar repairs."
+              "Our project is basically for doing a startup that helps lots of people maybe.",
+              "Buy our books because everyone needs cheap stuff.",
+              "Our social venture helps Karachi students save half their textbook budget by running a quality-checked campus swap prototype."
             ],
-            "ans": "Next term we want to launch a social venture for solar repairs.",
-            "category": "error_spot",
-            "explanation": "Use \"launch\", \"build\", or \"start\" — never \"do a startup\"."
+            "ans": "Our social venture helps Karachi students save half their textbook budget by running a quality-checked campus swap prototype.",
+            "category": "register",
+            "explanation": "Audience + measurable benefit + concrete mechanism defines an investor-ready value proposition."
           }
         ],
         "writingPrompt": "Write a compelling 75–115 word opening pitch paragraph for a Karachi youth innovation incubator introducing a real community problem, a sharp value proposition, and why your prototype is scalable.",
@@ -295,7 +319,35 @@
           "Open with one vivid, measurable community pain point.",
           "Write an active value proposition (\"helps X solve Y by...\") with zero \"basically for helping\".",
           "Use \"launch / build a venture\" (never \"do a startup\") and explain why the model is scalable."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u8",
+          "prompt": "Bridge from Unit 17: carry the empathetic clarity of respectful debate into a crisp one-sentence social-venture value proposition for Karachi’s Innovation Lab.",
+          "answerHint": "Try \"Our social venture helps Karachi families save on textbooks by coordinating a peer-led campus swap prototype that scales easily.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "launch a social venture",
+            "linkingGuide": "LAWNCH uh SOH-shul VEN-cher",
+            "ipa": "/lɔːntʃ ə ˈsəʊ.ʃəl ˈven.tʃər/",
+            "tip": "Use dynamic verb \"launch a venture\" (never \"do a startup\") with confident upward energy."
+          },
+          {
+            "phrase": "our venture helps students by",
+            "linkingGuide": "our VEN-cher HELPS STYOO-dunts by",
+            "ipa": "/ˈaʊ.ər ˈven.tʃər helps ˈstjuː.dənts baɪ/",
+            "tip": "Replace wordy \"is basically for helping\" with crisp direct \"helps students by + -ing\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "At a Karachi youth incubator kickoff when tightening a pitch opener live:",
+          "phrases": [
+            "Let me state our value proposition more concisely: our venture helps students lower textbook costs by running a verified swap.",
+            "Sorry — after testing our prototype, we plan to launch a social venture, not \"do a startup\".",
+            "To bridge the gap for first-year families, every swapped set stays affordable and quality-checked."
+          ],
+          "urduTip": "پچ کا آغاز مختصر اور جاندار رکھیں: \"Our venture helps [group] by...\" اور \"launch a social venture\" بولیں۔"
+        }
       }
     },
     {
@@ -437,63 +489,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Selling eighty recycled notebooks allows our student cooperative to ______ even within six weeks.",
+            "prompt": "1. If our Faisalabad cooperative ______ modest seed funding, we would expand across four local schools.",
             "opts": [
-              "break",
-              "do",
-              "reach"
+              "received",
+              "would get",
+              "will receive"
             ],
-            "ans": "break",
-            "category": "structure",
-            "explanation": "The financial idiom \"break even\" means covering all costs so you neither lose nor make a profit yet."
+            "ans": "received",
+            "category": "tense",
+            "explanation": "Second conditional pairs simple past in the \"if\"-clause (\"received\") with \"would + verb\" in the result."
           },
           {
             "id": "q2",
-            "prompt": "2. If we ______ with two local Faisalabad workshops, we could cut fabric costs by twenty percent.",
+            "prompt": "2. With steady campus tote-bag revenue, our student team will ______ the seed grant within three months.",
             "opts": [
-              "partnered",
-              "would partner",
-              "partnering"
+              "return back",
+              "repay",
+              "returning back"
             ],
-            "ans": "partnered",
-            "category": "tense",
-            "explanation": "Second conditional pairs \"If + simple past\" (\"partnered\") with \"could / would + base verb\"."
+            "ans": "repay",
+            "category": "error_spot",
+            "explanation": "Use concise \"repay\" (or \"return\") — never redundant \"return back\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the cleanest sentence expressing measurable impact for community stakeholders:",
+            "prompt": "3. Keeping unit production under 400 rupees allows the social venture to ______ even in month two.",
             "opts": [
-              "Although, our venture reduces single-use plastic waste across 120 local households.",
-              "Unless, our venture reduces single-use plastic waste across 120 local households.",
-              "Consequently, our venture reduces single-use plastic waste across 120 local households."
+              "say",
+              "make",
+              "break"
             ],
-            "ans": "Consequently, our venture reduces single-use plastic waste across 120 local households.",
-            "category": "connector",
-            "explanation": "\"Consequently\" cleanly connects your business mechanism to its quantified impact."
+            "ans": "break",
+            "category": "collocation",
+            "explanation": "\"Break even\" is the essential financial viability idiom meaning revenues match costs."
           },
           {
             "id": "q4",
-            "prompt": "4. Which second-conditional sentence uses the right verb forms in both clauses?",
+            "prompt": "4. Modest tote sales cover material expenses; ______, every surplus rupee funds free primary notebooks.",
             "opts": [
-              "If we would receive seed funding, we would expand to five schools.",
-              "If we received seed funding, we would expand to five schools.",
-              "If we would get seed funding, we will expand to five schools."
+              "furthermore",
+              "unless",
+              "although"
             ],
-            "ans": "If we received seed funding, we would expand to five schools.",
-            "category": "error_spot",
-            "explanation": "Keep \"would\" out of the \"if\" clause: use simple past (\"received\") after \"if\" and \"would expand\" in the main clause."
+            "ans": "furthermore",
+            "category": "connector",
+            "explanation": "\"Furthermore\" links financial sustainability directly to measurable social impact."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence states loan repayment in crisp financial English?",
+            "prompt": "5. Keeping costs lean makes the student cooperative financially ______ without relying on endless donations.",
             "opts": [
-              "Our cooperative will repay back the seed grant in three months.",
-              "Our cooperative will return back the seed grant in three months.",
-              "Our cooperative will repay the seed grant in three months."
+              "viably",
+              "viable",
+              "viableness"
             ],
-            "ans": "Our cooperative will repay the seed grant in three months.",
-            "category": "error_spot",
-            "explanation": "Use \"repay\" cleanly with zero redundant \"back\"."
+            "ans": "viable",
+            "category": "structure",
+            "explanation": "Adjective \"viable\" cleanly completes \"makes + object + financially viable\"."
           }
         ],
         "writingPrompt": "Write an 80–120 word financial and impact brief for Faisalabad school stakeholders explaining unit costs, revenue, break-even timeline, measurable impact, and one second-conditional growth plan.",
@@ -511,7 +563,30 @@
           "Check every second conditional: \"If + simple past, ... would / could + base verb\" (zero \"If we would...\").",
           "Write \"repay the seed grant\" cleanly (never \"return back\" or \"repay back\").",
           "Include concrete cost, break-even, and measurable impact figures."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "IF we received seed funding, ↗ / we WOULD expand ↘",
+            "linkingGuide": "IF wee rih-SEEVD SEED FUN-ding ↗ / wee wud ik-SPAND ↘",
+            "ipa": "/ɪf wiː rɪˈsiːvd siːd ˈfʌn.dɪŋ wiː wʊd ɪkˈspænd/",
+            "tip": "Use past simple (\"received\") in the \"if\"-clause and \"would + base verb\" in the main result — never \"If we would get\"."
+          },
+          {
+            "phrase": "repay the seed grant",
+            "linkingGuide": "rih-PAY thuh SEED GRANT",
+            "ipa": "/rɪˈpeɪ ðə siːd ɡrɑːnt/",
+            "tip": "Say \"repay\" directly — never redundant \"return back\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a Faisalabad cooperative budget review when fixing a second-conditional or repayment verb:",
+          "phrases": [
+            "Sorry — if we received seed funding, we would expand across Faisalabad (using simple past after \"if\").",
+            "Let me phrase that cleanly: our eco-bag cooperative will repay the seed grant in three months, not \"return back\".",
+            "Keeping unit costs modest ensures we break even by month two and stay financially viable."
+          ],
+          "urduTip": "دوسرے مشروط جملے میں \"If\" کے ساتھ ماضی مطلق (\"If we received...\") اور رقم واپسی کے لیے \"repay\" بولیں۔"
+        }
       }
     },
     {
@@ -621,22 +696,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "prototype",
-            "stressGuide": "PROH-tuh-type",
-            "ipa": "/ˈprəʊ.tə.taɪp/",
-            "tip": "Stress PROH cleanly and keep all three syllables steady."
-          },
-          {
             "word": "impact",
             "stressGuide": "IM-pakt",
             "ipa": "/ˈɪm.pækt/",
-            "tip": "As a noun (\"measurable impact\"), stress IM crisply at the opening."
+            "tip": "Hit the opening syllable \"IM\" cleanly on the noun (\"lasting community IM-pact\")."
           },
           {
             "word": "resourceful",
-            "stressGuide": "ri-ZORS-ful",
+            "stressGuide": "rih-SORS-ful",
             "ipa": "/rɪˈzɔːs.fəl/",
-            "tip": "Lift your voice onto ZORS in the middle syllable."
+            "tip": "Stress the middle syllable \"SORS\" smoothly when highlighting lean problem-solving."
+          },
+          {
+            "word": "potential",
+            "stressGuide": "puh-TEN-shul",
+            "ipa": "/pəˈten.ʃəl/",
+            "tip": "Lift \"TEN\" calmly instead of overclaiming \"100 percent guaranteed success\"."
           }
         ],
         "shadowLines": [
@@ -653,63 +728,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. ______ founders test small prototypes and gather honest user feedback before scaling.",
+            "prompt": "1. Rather than claiming zero rivals, our approach ______ from commercial shops by training campus technicians.",
             "opts": [
-              "Resourceful",
-              "Sensational",
-              "Misleading"
+              "differing",
+              "is having different",
+              "differs"
             ],
-            "ans": "Resourceful",
-            "category": "structure",
-            "explanation": "\"Resourceful\" describes founders who solve challenges creatively with practical available means."
+            "ans": "differs",
+            "category": "error_spot",
+            "explanation": "Use precise simple present \"differs from\" to explain competitive positioning calmly."
           },
           {
             "id": "q2",
-            "prompt": "2. During last month's pilot, our student kiosk ______ twenty-eight broken study lamps.",
+            "prompt": "2. Our initial forty-student pilot results suggest strong ______ for lasting neighbourhood impact.",
             "opts": [
-              "repairing",
-              "repaired",
-              "repairs"
+              "potential",
+              "100 percent guarantee",
+              "guarantees"
             ],
-            "ans": "repaired",
-            "category": "tense",
-            "explanation": "\"During last month's pilot\" marks a completed past test, requiring simple past \"repaired\"."
+            "ans": "potential",
+            "category": "collocation",
+            "explanation": "\"Suggest strong potential\" signals disciplined, trustworthy founder judgement."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the most poised transition to acknowledge existing options before explaining your advantage:",
+            "prompt": "3. ______ founders validate a cardboard prototype early before requesting major seed grants.",
             "opts": [
-              "While commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
-              "Because commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
-              "While commercial shops serve downtown homes, but our campus kiosk differs by training students directly."
+              "Careless",
+              "Resourceful",
+              "Noisy"
             ],
-            "ans": "While commercial shops serve downtown homes, our campus kiosk differs by training students directly.",
-            "category": "connector",
-            "explanation": "\"While\" gracefully acknowledges alternatives without pairing with \"but\"."
+            "ans": "Resourceful",
+            "category": "collocation",
+            "explanation": "\"Resourceful founders\" describes pragmatic, inventive youth leaders."
           },
           {
             "id": "q4",
-            "prompt": "4. Which Q&A reply addresses competition credibly?",
+            "prompt": "4. Local repair shops charge high travel fees; ______, our campus kiosk serves learners right after class.",
             "opts": [
-              "We have zero competitors and nobody can copy us.",
-              "Our approach differs from existing options because we operate inside schools at material cost.",
-              "We are having zero competitors anywhere in the city."
+              "because of",
+              "unless",
+              "by contrast"
             ],
-            "ans": "Our approach differs from existing options because we operate inside schools at material cost.",
-            "category": "error_spot",
-            "explanation": "Credible founders acknowledge existing alternatives and articulate clearly how their model differs."
+            "ans": "by contrast",
+            "category": "connector",
+            "explanation": "\"By contrast\" spotlights your social venture’s clear community advantage."
           },
           {
             "id": "q5",
-            "prompt": "5. Which forecast sounds grounded and trustworthy to a mentor jury?",
+            "prompt": "5. Which Islamabad mentor-panel reply demonstrates the highest founder maturity?",
             "opts": [
-              "This venture is 100 percent guaranteed success with zero risk.",
-              "We guarantee 100 percent revenue immediately.",
-              "Our three-week pilot results suggest strong potential for measurable community impact."
+              "While commercial repair shops exist downtown, our approach differs by offering affordable campus service, and our pilot suggests strong potential.",
+              "We are having zero competitors and 100 percent guaranteed success!",
+              "Nobody else is smart enough to build this prototype."
             ],
-            "ans": "Our three-week pilot results suggest strong potential for measurable community impact.",
-            "category": "error_spot",
-            "explanation": "Measured language grounded in pilot evidence builds far stronger credibility than absolute guarantees."
+            "ans": "While commercial repair shops exist downtown, our approach differs by offering affordable campus service, and our pilot suggests strong potential.",
+            "category": "register",
+            "explanation": "Respecting existing options and backing claims with measured pilot evidence wins panels."
           }
         ],
         "writingPrompt": "Write an 80–120 word Q&A preparation brief for an Islamabad Youth Impact panel explaining how your social venture differs from existing alternatives, citing pilot results calmly, and outlining your quality-control plan.",
@@ -727,7 +802,30 @@
           "Explain how your approach differs from existing options (never claim \"zero competitors\").",
           "Ground expectations in pilot evidence (\"Our pilot results suggest strong potential\", never \"100% guaranteed\").",
           "Include one concrete quality or volunteer-continuity safeguard."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "our approach differs from",
+            "linkingGuide": "our uh-PROHCH DIF-erz frum",
+            "ipa": "/ˈaʊ.ər əˈprəʊtʃ ˈdɪf.əz frɒm/",
+            "tip": "Replace naive \"we have zero competitors\" with sharp, respectful \"our approach differs from existing options because...\""
+          },
+          {
+            "phrase": "suggest strong potential",
+            "linkingGuide": "suh-JEST STRONG puh-TEN-shul",
+            "ipa": "/səˈdʒest strɒŋ pəˈten.ʃəl/",
+            "tip": "Hedging claims with \"pilot results suggest strong potential\" instantly boosts mentor trust."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "On stage in Islamabad when a mentor challenges your competitor claim or optimistic forecast:",
+          "phrases": [
+            "Fair challenge — rather than claiming zero competitors, our approach differs because students handle campus repairs directly.",
+            "Let me qualify that forecast carefully: our pilot results suggest strong potential rather than guaranteed perfection.",
+            "Being resourceful lets us test small improvements weekly while keeping every stakeholder informed."
+          ],
+          "urduTip": "جج کے سخت سوال پر مبالغے کے بجائے کہیں: \"Our pilot results suggest strong potential, and our approach differs because...\""
+        }
       }
     },
     {
@@ -837,22 +935,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "scalable",
-            "stressGuide": "SKAY-luh-bul",
-            "ipa": "/ˈskeɪ.lə.bəl/",
-            "tip": "Stress SKAY crisply right at the beginning."
+            "word": "executive",
+            "stressGuide": "ig-ZEK-yuh-tiv",
+            "ipa": "/ɪɡˈzek.jʊ.tɪv/",
+            "tip": "Hit \"ZEK\" sharply when referring to a concise one-paragraph executive summary."
           },
           {
-            "word": "viable",
-            "stressGuide": "VY-uh-bul",
-            "ipa": "/ˈvaɪ.ə.bəl/",
-            "tip": "Place clear emphasis on VY and relax \"uh-bul\"."
+            "word": "cooperative",
+            "stressGuide": "koh-OP-er-uh-tiv",
+            "ipa": "/kəʊˈɒp.ər.ə.tɪv/",
+            "tip": "Stress \"OP\" clearly when describing shared student-run enterprises."
           },
           {
-            "word": "stakeholder",
-            "stressGuide": "STAYK-hohl-der",
-            "ipa": "/ˈsteɪkˌhəʊl.dər/",
-            "tip": "Keep STAYK strong and pronounce the compound cleanly."
+            "word": "budget",
+            "stressGuide": "BUJ-it",
+            "ipa": "/ˈbʌdʒ.ɪt/",
+            "tip": "Keep \"BUJ\" crisp and direct when explaining financial discipline."
           }
         ],
         "shadowLines": [
@@ -869,63 +967,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. The display table stood right ______ the main auditorium entrance during Demo Day.",
+            "prompt": "1. ______ lowering textbook costs for Lahore families, our cooperative saves eighty kilograms of paper.",
             "opts": [
-              "besides",
-              "consequently",
-              "beside"
+              "Beside",
+              "Besides",
+              "Beside of"
             ],
-            "ans": "beside",
-            "category": "structure",
-            "explanation": "Use \"beside\" (without \"-s\") for physical location meaning \"next to\"."
+            "ans": "Besides",
+            "category": "error_spot",
+            "explanation": "\"Besides\" means \"in addition to\"; \"beside\" means physically \"next to\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Each student founder ______ one clear section of the executive summary before submission.",
+            "prompt": "2. Every campus ______ — students, parents, and librarians alike — benefits from organized book swaps.",
             "opts": [
-              "reviewing",
-              "reviews",
-              "review"
+              "stakeholders benefit",
+              "stakeholder benefit",
+              "stakeholder benefits"
             ],
-            "ans": "reviews",
-            "category": "tense",
-            "explanation": "\"Each student founder\" is singular and takes present simple \"reviews\"."
+            "ans": "stakeholder benefits",
+            "category": "structure",
+            "explanation": "\"Every + singular noun\" requires a singular verb (\"stakeholder benefits\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the strongest closing call to action for an executive grant summary:",
+            "prompt": "3. Writing a concise one-paragraph ______ summary helps busy grant reviewers grasp your model rapidly.",
             "opts": [
-              "We demand funding right away because we want to do a startup.",
-              "We respectfully request a 15,000-rupee revolving grant to launch our Lahore pilot this October.",
-              "Please give us a lot of money soon whenever you can."
+              "executive",
+              "noisy",
+              "endless"
             ],
-            "ans": "We respectfully request a 15,000-rupee revolving grant to launch our Lahore pilot this October.",
-            "category": "connector",
-            "explanation": "A strong call to action is polite, exact about the amount, and tied to a concrete milestone."
+            "ans": "executive",
+            "category": "collocation",
+            "explanation": "\"Executive summary\" is the exact business and social-enterprise collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence uses \"Besides\" accurately to introduce an additional benefit?",
+            "prompt": "4. The pilot requires minimal seed money; ______, modest tote sales cover printing within eight weeks.",
             "opts": [
-              "Besides lowering family costs, our venture reduces campus paper waste.",
-              "Besides of lowering family costs, our venture reduces campus paper waste.",
-              "Beside lowering family costs, our venture reduces campus paper waste."
+              "unless",
+              "moreover",
+              "although"
             ],
-            "ans": "Besides lowering family costs, our venture reduces campus paper waste.",
-            "category": "error_spot",
-            "explanation": "Use \"Besides\" (with \"-s\" and no \"of\") to mean \"in addition to\"."
+            "ans": "moreover",
+            "category": "connector",
+            "explanation": "\"Moreover\" reinforces financial viability inside a tight grant paragraph."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence has accurate singular agreement after \"Every / Each\"?",
+            "prompt": "5. Last spring our Lahore student team ______ a prototype book-swap stall across three senior sections.",
             "opts": [
-              "Every stakeholders benefits from our recycled-notebook venture.",
-              "Each stakeholders benefit from our recycled-notebook venture.",
-              "Every stakeholder benefits from our recycled-notebook venture."
+              "piloting",
+              "pilot",
+              "piloted"
             ],
-            "ans": "Every stakeholder benefits from our recycled-notebook venture.",
-            "category": "error_spot",
-            "explanation": "Pair \"Every\" or \"Each\" with a singular noun (\"stakeholder\") and a singular verb (\"benefits\")."
+            "ans": "piloted",
+            "category": "tense",
+            "explanation": "\"Last spring\" requires simple past tense \"piloted\"."
           }
         ],
         "writingPrompt": "Write a crisp 85–120 word Executive Pitch Summary for a Lahore School Seed-Grant Fund pitching a student social venture. Include Problem, Solution, \"Besides...\", \"Every stakeholder benefits\", break-even viability, and a specific call to action.",
@@ -943,17 +1041,530 @@
           "Verify \"Besides + -ing\" (with \"-s\") for added benefits and \"Every stakeholder benefits\" (singular).",
           "Cover all 5 executive elements cleanly in 85–120 words: Problem, Solution, Viability, Impact, Call to Action.",
           "Check financial accuracy (\"repay\", \"break even\", \"modest revenue\") with zero hype."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "besides lowering costs",
+            "linkingGuide": "bih-SYDZ LOH-er-ing KOSTS",
+            "ipa": "/bɪˈsaɪdz ˈləʊ.ər.ɪŋ kɒsts/",
+            "tip": "Sound out the final \"-s\" on \"besides\" (= \"in addition to\"), distinct from \"beside\" (= \"next to\")."
+          },
+          {
+            "phrase": "every stakeholder benefits",
+            "linkingGuide": "EV-ree STAYK-hohl-der BEN-ih-fits",
+            "ipa": "/ˈev.ri ˈsteɪkˌhəʊl.dər ˈben.ɪ.fɪts/",
+            "tip": "Keep \"stakeholder\" singular and verb \"benefits\" singular right after \"every\" (never \"each stakeholders\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When polishing a one-paragraph Lahore seed-grant executive summary:",
+          "phrases": [
+            "Sorry — besides lowering costs (with \"-s\"), our venture saves eighty kilograms of paper each term.",
+            "Let me fix subject agreement: every stakeholder benefits from this swap, keeping \"stakeholder\" singular.",
+            "Combining clear costs, revenue discipline, and social impact makes an executive summary persuasive."
+          ],
+          "urduTip": "\"علاوہ ازیں\" کے لیے ہمیشہ \"Besides\" (آخر میں s) اور \"every/each\" کے بعد واحد اسم (\"every stakeholder benefits\") لکھیں۔"
+        }
       }
     },
     {
       "id": "u18-l5",
       "unitId": "u18",
       "orderIndex": 5,
-      "title": "Unit 18 Persuasive Pitching & Impact Checkpoint",
-      "lessonType": "checkpoint",
+      "title": "Addressing Risks, Trade-Offs & Tough Mentor Objections",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Answer tough investor and mentor objections honestly — naming real operational trade-offs (\"trade-off\"), proving transparent financial accountability (\"accountability\"), and showing how leadership succession keeps a student venture sustainable and viable.",
+        "whyMatters": "Experienced mentors immediately distrust founders who claim \"zero risks\"; naming one trade-off transparently alongside a concrete safeguard turns scepticism into genuine sponsorship.",
+        "urduIntro": "اس سبق میں آپ مینٹرز کے مشکل اعتراضات، عملی توازن (trade-off)، مالی جوابدہی (accountability) اور منصوبے کی طویل مدتی پائیداری کا دیانتدارانہ اور پُراعتماد جواب دینا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Social Impact Incubator — Lahore",
+          "role": "Student Venture Founder addressing tough mentor objections about volunteer turnover, supply delays, and cash accountability during a seed-grant review",
+          "goal": "Respond transparently and persuasively using \"trade-off\", \"accountability\", \"sustainable\", and \"viable\" without defensive overclaiming."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two classic pitch-defense slips (\"no any risks\", \"keep strict checking on money\"), then reveal investor-ready English:",
+          "slipSentence": "There are no any risks in our model, and we will keep strict checking on money every week.",
+          "correctedSentence": "Every venture carries a practical trade-off; to stay viable and sustainable, we maintain transparent financial accountability through monthly faculty-signed audits.",
+          "why": "Avoid double negative \"no any\" and unrealistic \"zero risk\" claims; replace \"keep strict checking on money\" with concise \"maintain transparent financial accountability\"."
+        },
+        "conceptTitle": "Transparent Risk Mitigation & Accountability",
+        "conceptLead": "Turn every tough mentor objection into proof of readiness: welcome the risk openly, explain the trade-off calmly, and state the exact accountability system that keeps your venture sustainable.",
+        "urduConcept": "کسی بھی اعتراض پر دفاعی ہونے کے بجائے عملی توازن (trade-off) تسلیم کریں اور واضح مالی و تنظیمی جوابدہی (accountability) کا نظام بیان کریں۔",
+        "keyRules": [
+          {
+            "title": "Acknowledge One Real Trade-Off Openly",
+            "rule": "Never claim \"There are no risks\"; say \"We consciously chose a slower rollout — that trade-off protects quality and sustainability.\"",
+            "example": "Limiting our first cohort to sixty kits is a deliberate trade-off that guarantees high quality control."
+          },
+          {
+            "title": "Use \"Transparent Financial Accountability\"",
+            "rule": "Replace vague \"strict checking on money\" with concrete governance (\"transparent financial accountability via dual-signed monthly ledgers\").",
+            "example": "Posting faculty-verified receipts on our noticeboard builds total financial accountability."
+          },
+          {
+            "title": "Prove Long-Term Sustainability Beyond Senior Graduation",
+            "rule": "Address volunteer turnover directly by pairing each senior founder with a junior co-lead so the venture stays viable next year.",
+            "example": "Training junior co-leads each term keeps our solar-repair venture sustainable after we graduate."
+          }
+        ],
+        "badExample": "\"There are no any risks in our model! Trust us, we will keep strict checking on money somehow.\"",
+        "goodExample": "\"Thank you for raising succession risk — every student venture faces that trade-off. To stay viable and sustainable, we pair every senior lead with a junior apprentice and publish faculty-audited ledgers for full accountability.\"",
+        "examples": [
+          {
+            "sentence": "Growing steadily rather than rushing ten campuses at once is a smart trade-off that protects product quality.",
+            "tip": "Framing caution as a deliberate trade-off shows executive judgment."
+          },
+          {
+            "sentence": "Dual-signed monthly ledgers establish transparent financial accountability for every parent and donor.",
+            "tip": "Concrete safeguards beat vague promises every time."
+          },
+          {
+            "sentence": "Mentoring ninth-grade co-leads guarantees the cooperative stays viable and sustainable across future school years.",
+            "tip": "Directly answers mentors’ #1 worry about student-run clubs."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "There are no any risks in our model",
+            "naturalEnglish": "Every venture carries a practical trade-off; here is how we manage quality and accountability",
+            "urduHint": "\"no any\" گرامر میں غلط ہے، اور کاروباری خطرات تسلیم کر کے ان کا حل بتانا اعتماد بڑھاتا ہے۔",
+            "explanation": "Remove double negative \"no any\" and demonstrate realistic risk planning."
+          },
+          {
+            "commonSlip": "We will keep strict checking on money",
+            "naturalEnglish": "We maintain transparent financial accountability through monthly audits",
+            "urduHint": "مالی شفافیت کے لیے \"transparent financial accountability\" معیاری پیشہ ورانہ اصطلاح ہے۔",
+            "explanation": "\"Maintain transparent financial accountability\" is crisp, formal governance English."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Mentor Bilquis",
+            "line": "Your Lahore textbook cooperative looks promising, yet I have two tough objections: what happens when senior founders graduate, and how do you protect cash funds?",
+            "highlight": "two tough objections",
+            "urduGloss": "لاہور کی تمہاری ٹیکسٹ بک کوآپریٹو امید افزا لگتی ہے، لیکن میرے دو سخت اعتراضات ہیں: سینئر بانیوں کے فارغ ہونے پر کیا ہوگا اور فنڈز کا تحفظ کیسے ہوگا؟"
+          },
+          {
+            "speaker": "Farhan",
+            "line": "Thank you for raising both points directly — every student venture faces a real trade-off between rapid expansion and reliable continuity.",
+            "highlight": "a real trade-off between rapid expansion and reliable continuity",
+            "urduGloss": "دونوں نکات براہِ راست اٹھانے کا شکریہ — ہر طلبہ منصوبے کو تیز وسعت اور مستحکم تسلسل کے درمیان عملی توازن کا سامنا ہوتا ہے۔"
+          },
+          {
+            "speaker": "Mentor Bilquis",
+            "line": "Good awareness! So specifically, how will your team keep the cooperative sustainable once exam season or graduation arrives?",
+            "highlight": "keep the cooperative sustainable",
+            "urduGloss": "بہترین آگاہی! تو خاص طور پر امتحانات یا گریجویشن کے بعد آپ کی ٹیم اسے پائیدار کیسے رکھے گی؟"
+          },
+          {
+            "speaker": "Farhan",
+            "line": "Each senior coordinator shadows a junior co-lead from day one, documenting every book-grading step in a simple handbook so the operation remains viable every year.",
+            "highlight": "remains viable every year",
+            "urduGloss": "ہر سینئر کوآرڈینیٹر پہلے دن سے ایک جونیئر شریک رہنما کو تربیت دیتا ہے اور کتابوں کی جانچ کے مراحل کتابچے میں درج کرتا ہے تاکہ نظام ہر سال قابلِ عمل رہے۔"
+          },
+          {
+            "speaker": "Mentor Bilquis",
+            "line": "Smart succession planning! And regarding financial accountability, how will parents and school sponsors verify every rupee collected?",
+            "highlight": "regarding financial accountability",
+            "urduGloss": "عمدہ جانشینی کا منصوبہ! اور مالی جوابدہی کے حوالے سے والدین اور سرپرست ہر روپے کی تصدیق کیسے کریں گے؟"
+          },
+          {
+            "speaker": "Farhan",
+            "line": "We maintain transparent financial accountability by issuing numbered receipts and posting a faculty-signed monthly ledger on the library board — zero guesswork.",
+            "highlight": "maintain transparent financial accountability",
+            "urduGloss": "ہم نمبر شدہ رسیدیں جاری کر کے اور لائبریری بورڈ پر استاد کے دستخط شدہ ماہانہ کھاتے آویزاں کر کے مکمل مالی جوابدہی برقرار رکھتے ہیں — کوئی ابہام نہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "sustainable",
+            "stressGuide": "suh-STAY-nuh-bul",
+            "ipa": "/səˈsteɪ.nə.bəl/",
+            "tip": "Hit \"STAY\" cleanly when explaining long-term operational endurance."
+          },
+          {
+            "word": "accountability",
+            "stressGuide": "uh-kown-tuh-BIL-uh-tee",
+            "ipa": "/əˌkaʊn.təˈbɪl.ə.ti/",
+            "tip": "Place primary stress sharply on \"BIL\" across all six crisp syllables."
+          },
+          {
+            "word": "objection",
+            "stressGuide": "ub-JEK-shun",
+            "ipa": "/əbˈdʒek.ʃən/",
+            "tip": "Lift \"JEK\" calmly when welcoming a tough mentor challenge."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "transparent financial accountability",
+            "linkingGuide": "tran-SPAR-unt fy-NAN-shul uh-kown-tuh-BIL-uh-tee",
+            "ipa": "/trænˈspær.ənt faɪˈnæn.ʃəl əˌkaʊn.təˈbɪl.ə.ti/",
+            "tip": "Pace the three heavy beats (\"SPAR\", \"NAN\", \"BIL\") steadily so investors hear total control."
+          },
+          {
+            "phrase": "deliberate trade-off",
+            "linkingGuide": "dih-LIB-er-it TRAYD-off",
+            "ipa": "/dɪˈlɪb.ər.ət ˈtreɪd.ɒf/",
+            "tip": "Link \"trade-off\" tightly with primary stress on \"TRADE\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In an incubator review when correcting an overconfident \"zero risk\" slip:",
+          "phrases": [
+            "Let me rephrase that honestly — rather than claiming zero risk, we weighed the trade-off between speed and quality.",
+            "To ensure transparent financial accountability, our faculty advisor co-signs every monthly receipt summary.",
+            "That deliberate safeguard keeps our student cooperative both viable today and sustainable next year."
+          ],
+          "urduTip": "دیانتداری سے خطرے کا اعتراف اور حل بتانے کے لیے کہیں: \"Rather than claiming zero risk, we weighed the trade-off...\""
+        },
+        "shadowLines": [
+          "Weighing the trade-off between rapid expansion and strict quality keeps our venture viable.",
+          "Faculty-signed monthly ledgers ensure transparent financial accountability and long-term sustainability."
+        ],
+        "speakPrompt": "Respond aloud for 60 seconds at Lahore’s Social Impact Incubator to a mentor who raises two tough objections: senior-founder graduation and cash oversight. Acknowledge the trade-off openly, explain your junior succession model, and specify how transparent financial accountability keeps the venture viable and sustainable.",
+        "speakStarter": "\"Thank you for raising both thoughtful objections. Every student venture faces a real trade-off between ______. To keep our model viable and sustainable after graduation, we ______. Regarding financial accountability, we ______.\"",
+        "speakingFrame": [
+          "Welcome the objection calmly and name the real operational trade-off.",
+          "Explain junior co-lead succession to prove long-term sustainability.",
+          "Detail concrete governance (\"transparent financial accountability via monthly audits\")."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Every serious social venture weighs the practical ______ between rapid expansion and strict quality checks.",
+            "opts": [
+              "trade-off",
+              "rumour",
+              "headline"
+            ],
+            "ans": "trade-off",
+            "category": "collocation",
+            "explanation": "\"Practical trade-off\" names the realistic balance between two competing priorities."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Publishing faculty-signed monthly ledgers guarantees transparent financial ______ for every sponsor.",
+            "opts": [
+              "checking on money",
+              "accountability",
+              "money checking"
+            ],
+            "ans": "accountability",
+            "category": "error_spot",
+            "explanation": "\"Transparent financial accountability\" replaces awkward \"strict checking on money\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Pairing senior coordinators with junior apprentices keeps the campus venture ______ across school years.",
+            "opts": [
+              "sustain",
+              "sustainably",
+              "sustainable"
+            ],
+            "ans": "sustainable",
+            "category": "structure",
+            "explanation": "Adjective \"sustainable\" cleanly completes \"keeps + object + adjective\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Limiting month one to sixty kits slows early growth; ______, it guarantees every family receives spotless books.",
+            "opts": [
+              "nevertheless",
+              "unless",
+              "because of"
+            ],
+            "ans": "nevertheless",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" defends a smart quality trade-off calmly."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which founder reply turns a mentor’s tough risk objection into genuine credibility?",
+            "opts": [
+              "There are no any risks in our model — we will keep strict checking on money!",
+              "Thank you for flagging succession and fund oversight — we weighed that trade-off by training junior co-leads and posting faculty-audited monthly ledgers for full accountability.",
+              "Other teams have bigger risks than we do."
+            ],
+            "ans": "Thank you for flagging succession and fund oversight — we weighed that trade-off by training junior co-leads and posting faculty-audited monthly ledgers for full accountability.",
+            "category": "register",
+            "explanation": "Calm transparency plus verifiable governance safeguards builds immediate investor confidence."
+          }
+        ],
+        "writingPrompt": "Write an 86–106 word Lahore Social Impact Incubator risk-mitigation memo addressing mentor objections about graduation succession and cash safety using \"trade-off\", \"accountability\", \"sustainable\", and \"viable\".",
+        "writingPlaceholder": "Example: During our Lahore Social Impact Incubator review, mentors raised two essential objections regarding leadership continuity and fund oversight...",
+        "writingSample": "During our Lahore Social Impact Incubator review, mentors raised two essential objections regarding leadership continuity and cash oversight. Rather than claiming zero risk, our team acknowledged the practical trade-off between expanding quickly and safeguarding operational reliability. To keep our textbook cooperative viable and sustainable after senior founders graduate, every coordinator mentors a junior co-lead from week one using a documented operations handbook. Furthermore, we maintain transparent financial accountability by issuing numbered receipts and posting faculty-signed monthly ledgers on the library noticeboard. Addressing these objections openly transformed mentor scepticism into enthusiastic seed-grant endorsement.",
+        "rubricKeywords": [
+          "trade-off",
+          "accountability",
+          "sustainable",
+          "viable",
+          "objections",
+          "mentors"
+        ],
+        "writingChecklist": [
+          "Acknowledge one genuine trade-off honestly instead of claiming zero risk.",
+          "Include \"transparent financial accountability\" accurately.",
+          "Explain how junior succession keeps the venture viable and sustainable."
+        ]
+      }
+    },
+    {
+      "id": "u18-l6",
+      "unitId": "u18",
+      "orderIndex": 6,
+      "title": "Role-Play: Partnering With a Local School for a Pilot Launch",
+      "lessonType": "roleplay",
       "totalMin": 16,
       "speakingMin": 10,
+      "content": {
+        "whatToDo": "Lead a poised 6-turn stakeholder roundtable role-play in Faisalabad negotiating a win-win 6-week pilot launch with a local principal and parent representative — balancing prototype testing, stakeholder needs, and responsible plans to scale up.",
+        "whyMatters": "Real community entrepreneurship depends on local partnerships: listening to every stakeholder and pitching a low-risk pilot before scaling up wins real institutional doors.",
+        "urduIntro": "فیصل آباد میں کمیونٹی اسٹیک ہولڈرز کے ساتھ چھ جملوں کے تیز رفتار مکالمے میں چھ ہفتے کے پائلٹ لانچ، شراکت داری اور ذمہ دارانہ وسعت (scale up) پر مذاکرات کی مشق کریں۔",
+        "scenario": {
+          "setting": "Community Stakeholder Roundtable — Faisalabad",
+          "role": "Student Co-Founder negotiating a low-risk 6-week campus pilot of a solar-lamp and study-kit lending cooperative with a neighbouring school principal and parent representative",
+          "goal": "Build trust and close a pilot agreement using \"stakeholder\", \"prototype\", \"scale up\", \"bridge the gap\", and \"impact\" cleanly."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two awkward partnership phrases (\"do a partnership\", \"scale up fastly\"), then reveal executive negotiation English:",
+          "slipSentence": "We want to do a partnership with your campus so after pilot we can scale up fastly.",
+          "correctedSentence": "We would love to partner with your campus on a low-risk six-week pilot; once our prototype proves viable, we plan to scale up responsibly.",
+          "why": "Use crisp active verb \"partner with\" (not \"do a partnership\") and adverb \"responsibly\" or \"rapidly\" — \"fastly\" is not a standard English word!"
+        },
+        "conceptTitle": "Fluency Sprint: Win-Win Stakeholder Partnerships",
+        "conceptLead": "Earn local partners in three measured moves: frame the shared impact for every stakeholder, propose a low-risk prototype pilot first, and commit to scaling up responsibly only after measurable results.",
+        "urduConcept": "مقامی شراکت داری جیتنے کے لیے تمام متعلقہ افراد (stakeholders) کا مشترکہ فائدہ بیان کریں، کم خطرے والا پائلٹ تجویز کریں اور \"partner with\" و \"scale up responsibly\" استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "Use Active Verb \"Partner With\" — Never \"Do a Partnership\"",
+            "rule": "Say \"We would love to partner with your campus\" or \"form a partnership with\" — never \"do a partnership\".",
+            "example": "Our cooperative hopes to partner with two Faisalabad community schools for a six-week pilot."
+          },
+          {
+            "title": "Never Say \"Fastly\" — Use \"Responsibly\" or \"Steadily\"",
+            "rule": "The adverb of \"fast\" is simply \"fast\" (no \"-ly\"); in ventures, \"scale up responsibly\" sounds far more mature.",
+            "example": "Once parent feedback confirms strong impact, we aim to scale up responsibly to neighbouring campuses."
+          },
+          {
+            "title": "Show What Every Stakeholder Gains Immediately",
+            "rule": "Address teachers, parents, and students explicitly so nobody feels burdened by extra work.",
+            "example": "Because our student fellows manage lending logs, every stakeholder enjoys clear impact with zero added teacher workload."
+          }
+        ],
+        "badExample": "\"We want to do a partnership with your school today so we can scale up fastly next month!\"",
+        "goodExample": "\"We would love to partner with your Faisalabad campus on a low-risk six-week pilot of our solar study-kit prototype; once every stakeholder verifies real impact, we can scale up responsibly.\"",
+        "examples": [
+          {
+            "sentence": "Partnering with a local parent committee helps our prototype bridge the gap for evening learners during load-shedding.",
+            "tip": "Name the concrete human impact right inside your partnership pitch."
+          },
+          {
+            "sentence": "Testing twenty kits for six weeks lets every stakeholder evaluate impact before we scale up responsibly.",
+            "tip": "Low-risk pilots remove fear of commitment for school heads."
+          },
+          {
+            "sentence": "Our student fellows handle weekly battery maintenance so faculty stakeholders carry zero extra burden.",
+            "tip": "Anticipating partner workload wins rapid approval."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "We want to do a partnership with your campus",
+            "naturalEnglish": "We would love to partner with your campus on a low-risk six-week pilot",
+            "urduHint": "شراکت داری کے لیے \"partner with\" قدرتی اور باوقار فعل ہے، \"do a partnership\" غلط ہے۔",
+            "explanation": "Use active verb \"partner with [organization]\" rather than \"do a partnership\"."
+          },
+          {
+            "commonSlip": "After pilot we will scale up fastly",
+            "naturalEnglish": "Once the pilot proves viable, we plan to scale up responsibly",
+            "urduHint": "انگریزی میں \"fastly\" کوئی لفظ نہیں؛ \"scale up responsibly\" یا \"steadily\" استعمال کریں۔",
+            "explanation": "\"Fastly\" is non-standard; \"scale up responsibly\" also communicates disciplined growth."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Amna",
+            "line": "Thank you for hosting our Faisalabad roundtable! We would love to partner with your campus on a six-week pilot of our solar study-lamp prototype to bridge the gap during evening outages.",
+            "highlight": "partner with your campus on a six-week pilot",
+            "urduGloss": "فیصل آباد گول میز نشست کی میزبانی کا شکریہ! شام کی لوڈشیڈنگ کا خلا پُر کرنے کے لیے ہم آپ کے کیمپس کے ساتھ چھ ہفتے کے سولر لیمپ پائلٹ پر شراکت داری چاہتے ہیں۔"
+          },
+          {
+            "speaker": "Principal Tariq",
+            "line": "Bridging that evening study gap definitely matters to our families; still, my faculty already has full timetables — what extra work would this prototype place on teachers?",
+            "highlight": "what extra work would this prototype place on teachers",
+            "urduGloss": "شام کی پڑھائی کا یہ خلا پُر کرنا واقعی ہمارے خاندانوں کے لیے اہم ہے؛ پھر بھی میرے اساتذہ کا شیڈول پہلے ہی مصروف ہے — اس سے اساتذہ پر کتنا اضافی بوجھ پڑے گا؟"
+          },
+          {
+            "speaker": "Amna",
+            "line": "Zero daily workload for teachers, Sir — our trained student fellows run the Friday check-out desk and weekly battery checks, while one librarian simply signs our monthly accountability sheet.",
+            "highlight": "Zero daily workload for teachers",
+            "urduGloss": "اساتذہ پر روزانہ کوئی اضافی بوجھ نہیں ہوگا سر — ہمارے تربیت یافتہ طلبہ جمعے کو تقسیم اور بیٹری چیک سنبھالیں گے، جبکہ لائبریرین صرف ماہانہ شیٹ پر دستخط کریں گے۔"
+          },
+          {
+            "speaker": "Parent Rep",
+            "line": "As a parent stakeholder, I appreciate that clarity! How will you measure real impact during the six-week pilot before asking other schools to join?",
+            "highlight": "measure real impact during the six-week pilot",
+            "urduGloss": "والدین کی نمائندہ کے طور پر میں اس وضاحت کی قدر کرتی ہوں! دوسرے اسکولوں کو شامل کرنے سے پہلے آپ چھ ہفتوں میں اصل اثر کیسے ناپیں گی؟"
+          },
+          {
+            "speaker": "Amna",
+            "line": "Each participating family logs weekly evening reading minutes on a simple card; only once those results prove viable and beneficial do we plan to scale up responsibly to three neighbouring campuses.",
+            "highlight": "scale up responsibly to three neighbouring campuses",
+            "urduGloss": "ہر شریک خاندان ایک سادہ کارڈ پر شام کے مطالعے کے منٹ درج کرے گا؛ جب نتائج قابلِ عمل اور مفید ثابت ہوں تب ہی ہم ذمہ داری سے تین قریبی کیمپسز تک وسعت دیں گے۔"
+          },
+          {
+            "speaker": "Principal Tariq",
+            "line": "Thoughtful governance, clear stakeholder care, and zero hidden risk — count our campus in for Monday’s pilot launch!",
+            "highlight": "count our campus in for Monday’s pilot launch",
+            "urduGloss": "عمدہ انتظام، تمام فریقوں کا خیال اور کوئی پوشیدہ خطرہ نہیں — پیر کے پائلٹ لانچ کے لیے ہمارے کیمپس کو شامل سمجھیں!"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "roundtable",
+            "stressGuide": "ROWND-tay-bul",
+            "ipa": "/ˈraʊndˌteɪ.bəl/",
+            "tip": "Hit \"ROUND\" firmly to set a collaborative stakeholder-meeting tone."
+          },
+          {
+            "word": "partnership",
+            "stressGuide": "PART-ner-ship",
+            "ipa": "/ˈpɑːt.nə.ʃɪp/",
+            "tip": "Stress the opening \"PART\" clearly when proposing win-win collaboration."
+          },
+          {
+            "word": "pilot",
+            "stressGuide": "PY-lut",
+            "ipa": "/ˈpaɪ.lət/",
+            "tip": "Hold the bright \"PY\" vowel cleanly to spotlight a low-risk test launch."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "scale up responsibly",
+            "linkingGuide": "SKAYL-up rih-SPON-suh-blee",
+            "ipa": "/skeɪl ʌp rɪˈspɒn.sə.bli/",
+            "tip": "Link \"scale-up\" cleanly and hit \"SPON\" steadily to convey thoughtful growth."
+          },
+          {
+            "phrase": "bridge the gap",
+            "linkingGuide": "BRIJ thuh GAP",
+            "ipa": "/brɪdʒ ðə ɡæp/",
+            "tip": "Give equal crisp weight to \"BRIDGE\" and \"GAP\" for persuasive social-impact cadence."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "At a stakeholder roundtable when reassuring a busy principal or correcting \"do a partnership\":",
+          "phrases": [
+            "Sorry — we would love to partner with your campus (not \"do a partnership\") on a low-risk six-week pilot.",
+            "To reassure faculty stakeholders directly, our student fellows manage every lending and charging step.",
+            "Only after verified results prove real impact will we scale up responsibly to additional campuses."
+          ],
+          "urduTip": "اسکول سربراہ کو مطمئن کرنے کے لیے کہیں: \"To reassure faculty stakeholders directly, our student fellows manage every lending step.\""
+        },
+        "shadowLines": [
+          "We would love to partner with your campus on a low-risk six-week pilot to bridge the study gap.",
+          "Once every stakeholder verifies measurable impact, we plan to scale up responsibly across Faisalabad."
+        ],
+        "speakPrompt": "Deliver a 60-second partnership pitch at a Faisalabad Community Stakeholder Roundtable. Invite a local school to partner on a 6-week prototype pilot, explain how it bridges the gap with zero added teacher burden, and confirm how you will measure impact before scaling up responsibly.",
+        "speakStarter": "\"Thank you for joining our roundtable. We would love to partner with ______ on a six-week pilot of our ______ prototype to bridge the gap for ______. Because our fellows handle ______, every stakeholder sees measurable impact before we scale up responsibly.\"",
+        "speakingFrame": [
+          "Propose a low-risk pilot cleanly (\"partner with your campus on a six-week pilot\").",
+          "Reassure busy stakeholders (\"zero added teacher workload\", \"bridge the gap\").",
+          "Tie future growth to verified impact (\"scale up responsibly once viable\")."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. We would love to ______ with two Faisalabad community schools on a six-week solar-lamp pilot.",
+            "opts": [
+              "do a partnership",
+              "partnering",
+              "partner"
+            ],
+            "ans": "partner",
+            "category": "error_spot",
+            "explanation": "Use active verb \"partner with\" cleanly — never \"do a partnership with\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Once our twenty-kit prototype proves measurable impact, our team plans to scale up ______.",
+            "opts": [
+              "responsibly",
+              "fastly",
+              "quicklier"
+            ],
+            "ans": "responsibly",
+            "category": "error_spot",
+            "explanation": "\"Fastly\" is not a standard English word; \"scale up responsibly\" is precise executive language."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Listening closely to every parent and faculty ______ prevents blind spots during a pilot launch.",
+            "opts": [
+              "headline",
+              "stakeholder",
+              "rumour"
+            ],
+            "ans": "stakeholder",
+            "category": "collocation",
+            "explanation": "\"Parent and faculty stakeholder\" captures every group affected by a community venture."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Our fellows manage weekly charging logs; ______, teachers experience zero added administrative burden.",
+            "opts": [
+              "although",
+              "unless",
+              "consequently"
+            ],
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" highlights the practical benefit for busy partner principals."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which roundtable closing invites a principal into a school partnership most diplomatically?",
+            "opts": [
+              "If a low-risk six-week pilot aligns with your goals, we would be honoured to partner with your campus and review impact together before scaling up.",
+              "Sign our paper today so we can scale up fastly next week!",
+              "Other principals already agreed, so you should too."
+            ],
+            "ans": "If a low-risk six-week pilot aligns with your goals, we would be honoured to partner with your campus and review impact together before scaling up.",
+            "category": "register",
+            "explanation": "Respecting institutional alignment and proposing shared pilot review exemplifies executive poise."
+          }
+        ],
+        "writingPrompt": "Write an 86–106 word Faisalabad partnership follow-up brief summarizing your stakeholder roundtable, the six-week solar-kit prototype pilot, how it bridges the study gap, and how you will measure impact before scaling up responsibly.",
+        "writingPlaceholder": "Example: Following our constructive Community Stakeholder Roundtable in Faisalabad, our social venture is honoured to partner with Model High School on a six-week pilot...",
+        "writingSample": "Following our constructive Community Stakeholder Roundtable in Faisalabad, our social venture is honoured to partner with a local community campus on a low-risk six-week pilot. Deploying twenty solar study-lamp prototypes helps bridge the gap for evening learners facing frequent power outages while adding zero daily workload for busy teachers. Student fellows manage every Friday distribution check, and each participating family logs reading hours so every stakeholder can verify genuine impact objectively. Only once six-week pilot metrics prove financially viable and sustainable will our cooperative scale up responsibly to three neighbouring campuses.",
+        "rubricKeywords": [
+          "stakeholder",
+          "prototype",
+          "scale",
+          "bridge",
+          "impact",
+          "pilot"
+        ],
+        "writingChecklist": [
+          "Use \"partner with\" and \"scale up responsibly\" cleanly (no \"do a partnership\" or \"fastly\").",
+          "Address how your pilot bridges the gap while caring for every stakeholder.",
+          "Tie scaling up directly to verified pilot impact."
+        ]
+      }
+    },
+    {
+      "id": "u18-l7",
+      "unitId": "u18",
+      "orderIndex": 7,
+      "title": "Unit 18 Persuasive Pitching & Impact Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 18,
+      "speakingMin": 12,
       "content": {
         "whatToDo": "Deliver a poised 2–3 minute end-to-end venture pitch at Sialkot Community Changemakers Demo Day uniting problem hook, prototype viability, impact metrics, and clean verb-preposition precision.",
         "whyMatters": "Presenting a full persuasive pitch calmly and defending it with evidence equips you for university competitions, youth fellowships, and community leadership.",
@@ -1053,22 +1664,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "venture",
-            "stressGuide": "VEN-cher",
-            "ipa": "/ˈven.tʃər/",
-            "tip": "Stress VEN sharply and finish smoothly on \"cher\"."
+            "word": "accountability",
+            "stressGuide": "uh-kown-tuh-BIL-uh-tee",
+            "ipa": "/əˌkaʊn.təˈbɪl.ə.ti/",
+            "tip": "Hit \"BIL\" cleanly as you assure Sialkot Demo Day sponsors of transparent governance."
+          },
+          {
+            "word": "sustainable",
+            "stressGuide": "suh-STAY-nuh-bul",
+            "ipa": "/səˈsteɪ.nə.bəl/",
+            "tip": "Stress \"STAY\" firmly when highlighting multi-year community endurance."
           },
           {
             "word": "scalable",
             "stressGuide": "SKAY-luh-bul",
             "ipa": "/ˈskeɪ.lə.bəl/",
-            "tip": "Keep SKAY bright and clear at the start."
-          },
-          {
-            "word": "resourceful",
-            "stressGuide": "ri-ZORS-ful",
-            "ipa": "/rɪˈzɔːs.fəl/",
-            "tip": "Lift stress cleanly onto ZORS in the middle."
+            "tip": "Hold \"SKAY\" crisply when describing district-wide expansion potential."
           }
         ],
         "shadowLines": [
@@ -1085,63 +1696,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence uses \"Besides\" and singular \"Every\" accurately?",
+            "prompt": "1. After validating our Sialkot pilot, we aim ______ scale this book-swap venture across five campuses.",
             "opts": [
-              "Beside cutting costs, each stakeholders benefit from our prototype.",
-              "Besides cutting costs, every stakeholder benefits from our prototype.",
-              "Besides cutting costs, every stakeholders benefits from our prototype."
+              "on scaling",
+              "to",
+              "for"
             ],
-            "ans": "Besides cutting costs, every stakeholder benefits from our prototype.",
-            "category": "structure",
-            "explanation": "Use \"Besides\" (with \"-s\") for \"in addition to\" and singular \"every stakeholder benefits\"."
+            "ans": "to",
+            "category": "error_spot",
+            "explanation": "Always follow \"aim\" with infinitive \"to + base verb\" (\"aim to scale\"), never \"aim on scaling\"."
           },
           {
             "id": "q2",
-            "prompt": "2. If we ______ a revolving alumni grant, we would train twenty student technicians and repay the fund in one term.",
+            "prompt": "2. Our student clean-energy cooperative ______ a meaningful impact on sixty neighbourhood households.",
             "opts": [
-              "would receive",
-              "receiving",
-              "received"
+              "gives",
+              "giving",
+              "has"
             ],
-            "ans": "received",
-            "category": "tense",
-            "explanation": "Second conditional pairs \"If + simple past\" (\"received\") with \"would + base verb\"."
+            "ans": "has",
+            "category": "collocation",
+            "explanation": "Standard impact English uses \"has a meaningful impact on [group]\" (never \"gives an impact to\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the most credible Q&A line for a Demo Day panel:",
+            "prompt": "3. Pairing modest tote revenue with monthly audited ledgers proves both financial ______ and transparency.",
             "opts": [
-              "We are having zero competitors and 100 percent guaranteed success.",
-              "Our pilot results suggest strong demand, and our model differs from commercial shops by training students.",
-              "Our project is basically for helping people and we want to do a startup."
+              "accountability",
+              "noise",
+              "rumour"
             ],
-            "ans": "Our pilot results suggest strong demand, and our model differs from commercial shops by training students.",
-            "category": "connector",
-            "explanation": "Measured pilot evidence and clear differentiation persuade judges far better than hype."
+            "ans": "accountability",
+            "category": "collocation",
+            "explanation": "\"Financial accountability\" reinforces sponsor confidence at Demo Day."
           },
           {
             "id": "q4",
-            "prompt": "4. Which scaling statement uses \"aim\" accurately?",
+            "prompt": "4. Early hardware costs require seed grants; ______, our cooperative breaks even within three months.",
             "opts": [
-              "We aim on scaling our solar-repair venture to six schools.",
-              "We aim for scale our solar-repair venture to six schools.",
-              "We aim to scale our solar-repair venture to six schools."
+              "unless",
+              "however",
+              "because of"
             ],
-            "ans": "We aim to scale our solar-repair venture to six schools.",
-            "category": "error_spot",
-            "explanation": "Always follow \"aim\" with \"to + base verb\" (\"aim to scale\", \"aim to reach\")."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" balances upfront funding needs cleanly with rapid break-even discipline."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence describes community impact using natural English collocations?",
+            "prompt": "5. Which Demo Day closing pitch invites community sponsors with peak Advanced poise?",
             "opts": [
-              "Our cooperative has a meaningful impact on Sialkot families.",
-              "Our cooperative gives a big impact to Sialkot families.",
-              "Our cooperative makes a big impact to Sialkot families."
+              "Give us seed money fast because our startup gives big impact to everyone.",
+              "Zero risks exist, so invest right now.",
+              "We aim to scale this resourceful venture responsibly across Sialkot — with transparent accountability, your partnership will have a lasting impact on student families."
             ],
-            "ans": "Our cooperative has a meaningful impact on Sialkot families.",
-            "category": "error_spot",
-            "explanation": "Pair \"impact\" with \"have / make\" and the preposition \"on\" (\"has a meaningful impact on\")."
+            "ans": "We aim to scale this resourceful venture responsibly across Sialkot — with transparent accountability, your partnership will have a lasting impact on student families.",
+            "category": "register",
+            "explanation": "Clean collocations, realistic governance, and inspiring vision close Unit 18 seamlessly."
           }
         ],
         "writingPrompt": "Write a polished 85–120 word Demo Day closing pitch summarizing your community venture in Sialkot: problem hook, prototype viability, measurable impact (\"has a meaningful impact on\"), scaling goal (\"aim to scale\"), and exact call to action.",
@@ -1159,7 +1770,35 @@
           "Verify \"aim to scale\" (no \"aim on scaling\") and \"has a meaningful impact on\" (no \"gives ... to\").",
           "Check second-conditional accuracy (\"If we received..., we would...\") and \"Besides\" + singular \"every stakeholder\".",
           "End with a concrete, realistic call to action backed by pilot proof."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u8",
+          "prompt": "Bridge from Unit 17: bring principled concession and empathetic poise from parliamentary debate into your 3-minute Sialkot Changemakers Demo Day venture pitch.",
+          "answerHint": "Try \"We openly concede that early supply planning requires discipline; next year we aim to scale this clean-energy venture responsibly so it has a meaningful impact on local families.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "aim to scale",
+            "linkingGuide": "AYM tuh SKAYL",
+            "ipa": "/eɪm tə skeɪl/",
+            "tip": "Always pair \"aim\" with \"to + base verb\" (\"aim to scale\"), never \"aim on scaling\"."
+          },
+          {
+            "phrase": "has a meaningful impact on",
+            "linkingGuide": "haz-uh MEE-ning-ful IM-pakt on",
+            "ipa": "/hæz ə ˈmiː.nɪŋ.fəl ˈɪm.pækt ɒn/",
+            "tip": "Say \"has a meaningful impact on families\" — never \"gives a big impact to\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "At Sialkot Demo Day if you catch a preposition slip during your closing call to action:",
+          "phrases": [
+            "Sorry — next year we aim to scale this venture responsibly (not \"aim on scaling\").",
+            "Let me phrase that impact cleanly: this solar cooperative has a meaningful impact on local families.",
+            "With junior co-leads and monthly audits, our social venture stays sustainable, viable, and accountable."
+          ],
+          "urduTip": "ہمیشہ \"aim to scale\" (بغیر on) اور \"has a meaningful impact on\" (بغیر gives ... to) بولیں۔"
+        }
       }
     }
   ]

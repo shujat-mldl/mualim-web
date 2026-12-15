@@ -6,7 +6,7 @@
   "focusSkills": "Reading, Writing & Vocabulary",
   "summary": "Read non-fiction articles critically, spot the author’s main argument, and summarize key points in your own words.",
   "whyItMatters": "Strengthens deep reading comprehension and concise academic writing.",
-  "speakingTargetMin": 36,
+  "speakingTargetMin": 64,
   "objectives": [
     "Identify an author’s main claim and supporting evidence.",
     "Paraphrase a passage accurately without copying sentences word-for-word."
@@ -77,6 +77,30 @@
       "ipa": "/pɔɪnt aʊt/",
       "urdu": "نشان دہی کرنا",
       "ex": "The author points out that rainwater harvesting lowers summer irrigation costs."
+    },
+    {
+      "word": "implication",
+      "ipa": "/ˌɪm.plɪˈkeɪ.ʃən/",
+      "urdu": "مضمرات / نتیجہ خیز اثر",
+      "ex": "Our research seminar examined the practical implication of hotter urban summers for school timetables."
+    },
+    {
+      "word": "distinguish",
+      "ipa": "/dɪˈstɪŋ.ɡwɪʃ/",
+      "urdu": "فرق واضح کرنا",
+      "ex": "Strong readers distinguish verified statistical trends from an author’s personal interpretation."
+    },
+    {
+      "word": "credible",
+      "ipa": "/ˈkred.ə.bəl/",
+      "urdu": "معتبر / قابلِ اعتماد",
+      "ex": "Citing peer-reviewed municipal records makes your synthesis far more credible."
+    },
+    {
+      "word": "boil down to",
+      "ipa": "/bɔɪl daʊn tuː/",
+      "urdu": "اصل نکتے یا خلاصے پر آنا",
+      "ex": "Both Lahore energy articles ultimately boil down to balancing upfront cost against long-term savings."
     }
   ],
   "requiresCheckpoint": true,
@@ -211,7 +235,7 @@
           "In summary, the article demonstrates that urban canopy is an effective cooling strategy."
         ],
         "speakPrompt": "Your partner says the article shows that planting trees reduces city heat. Paraphrase their point and add one piece of evidence you noticed.",
-        "speakStarter": "\"So you believe that planting trees reduces heat — could we also note that the survey recorded a 15 % temperature drop?\"",
+        "speakStarter": "\"In this Lahore non-fiction article, the author argues that ______. Strong evidence supports this central claim because ______, which implies ______.\"",
         "speakingFrame": [
           "1. Acknowledge the claim: \"So you believe that...\"",
           "2. Add supporting evidence: \"could we also note that...\"",
@@ -220,68 +244,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses an academic verb to introduce a claim?",
+            "prompt": "1. In the Lahore urban-forestry article, the author ______ that native shade trees lower midday street heat.",
             "opts": [
-              "The article tells that trees help.",
-              "The author argues that trees cool streets.",
-              "The writer says that trees are good."
+              "argues",
+              "tells",
+              "telling"
             ],
-            "ans": "The author argues that trees cool streets.",
-            "category": "structure",
-            "explanation": "\"Argues\" is the appropriate academic verb for stating a main claim."
+            "ans": "argues",
+            "category": "error_spot",
+            "explanation": "Academic summaries use analytical reporting verbs (\"argues\", \"states\"), never \"tells that\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the sentence with the correct singular form of the word for proof:",
+            "prompt": "2. Strong thermometer ______ from three shaded streets supports the researcher’s central claim.",
             "opts": [
-              "Strong evidences supports the finding.",
-              "Strong evidences support the finding.",
-              "Strong evidence supports the finding."
+              "evidences",
+              "evidence",
+              "an evidence"
             ],
-            "ans": "Strong evidence supports the finding.",
-            "category": "error_spot",
-            "explanation": "\"Evidence\" is uncountable, so it stays singular and pairs with \"supports\"."
+            "ans": "evidence",
+            "category": "structure",
+            "explanation": "\"Evidence\" is strictly uncountable and takes singular agreement (\"supports\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best links a claim with its supporting data?",
+            "prompt": "3. Careful readers always distinguish an author’s central ______ from the statistical data supporting it.",
             "opts": [
-              "Thus",
-              "However",
-              "Furthermore"
+              "headline",
+              "rumour",
+              "claim"
             ],
-            "ans": "Thus",
-            "category": "connector",
-            "explanation": "\"Thus\" signals a result or conclusion that follows from the preceding evidence."
+            "ans": "claim",
+            "category": "collocation",
+            "explanation": "\"Central claim\" is the foundational academic reading collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common slip of using \"tells\" for an academic claim?",
+            "prompt": "4. Shaded lanes stayed three degrees cooler; ______, students walked home with far less heat fatigue.",
             "opts": [
-              "The author tells that trees cool streets.",
-              "The author mentions that trees cool streets.",
-              "The author states that trees cool streets."
+              "consequently",
+              "unless",
+              "although"
             ],
-            "ans": "The author states that trees cool streets.",
-            "category": "error_spot",
-            "explanation": "In academic writing, \"states\" or \"argues\" is preferred over \"tells\"."
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" links empirical cooling data directly to its everyday human benefit."
           },
           {
             "id": "q5",
-            "prompt": "5. Which request sounds natural when you need the source of a statistic?",
+            "prompt": "5. Which seminar remark models the strongest academic register when presenting a reading analysis?",
             "opts": [
-              "Give me the evidence now.",
-              "Could you share the evidence for that statistic?",
-              "Show me evidences."
+              "This writer tells cool stuff and his evidences prove everything 100 percent.",
+              "The author argues that native urban shade reduces pavement heat, and strong multi-street evidence supports that claim.",
+              "Read the long sheet yourself because summarizing is boring."
             ],
-            "ans": "Could you share the evidence for that statistic?",
-            "category": "structure",
-            "explanation": "Using a polite modal \"Could you\" and singular \"evidence\" makes the request natural."
+            "ans": "The author argues that native urban shade reduces pavement heat, and strong multi-street evidence supports that claim.",
+            "category": "register",
+            "explanation": "Measured reporting verbs (\"argues\", \"supports\") and uncountable \"evidence\" mark Advanced academic voice."
           }
         ],
         "writingPrompt": "Write a 45–90 word paragraph summarising the article’s main claim about urban trees and at least two pieces of evidence the author uses.",
         "writingPlaceholder": "Example: The article argues that increasing tree canopy lowers street temperatures. It cites a 15 % temperature drop in tree-rich neighborhoods and notes reduced energy use for cooling in those areas...",
-        "writingSample": "To summarize the Lahore library article in my own words, the author’s main claim is that expanding the urban tree canopy significantly cools city streets. To support this argument, the writer presents two concrete pieces of evidence: a neighbourhood survey recording fifteen percent lower afternoon heat and a municipal report showing reduced classroom air-conditioning use. Paraphrasing both data points clearly demonstrates why urban forestry is a cost-effective cooling strategy.",
+        "writingSample": "In our Lahore senior library seminar, we analyzed a compelling non-fiction article examining how expanded urban tree canopy cools dense neighbourhoods during May heatwaves. The author argues that planting native shade trees along school routes lowers midday pavement heat significantly and reduces daytime fan demand. Strong empirical evidence from three Lahore street-temperature logs supports this central claim, showing shaded lanes averaged three degrees cooler than bare asphalt corridors. In my own summary, paraphrasing these figures concisely demonstrates how verifiable urban evidence strengthens a persuasive environmental argument without relying on exaggeration.",
         "rubricKeywords": [
           "claim",
           "evidence",
@@ -294,7 +318,35 @@
           "State the author’s main claim using an academic verb (argues, states, demonstrates).",
           "Include at least two specific pieces of evidence with accurate singular \"evidence\" usage.",
           "Paraphrase in your own words without copying any original sentence; keep the paragraph within 45–90 words."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u17",
+          "prompt": "Bridge from Intermediate Unit 15: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on Lahore’s urban tree canopy.",
+          "answerHint": "Try \"The author argues that expanding urban tree canopy lowers summer heat, and strong evidence from Lahore street thermometers supports that claim.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "AN-a-lyze vs. a-NAL-y-sis",
+            "linkingGuide": "AN-uh-lyz vs. uh-NAL-ih-sis",
+            "ipa": "/ˈæn.ə.laɪz/ vs. /əˈnæl.ə.sɪs/",
+            "tip": "Shift primary stress from syllable 1 in verb \"AN-alyze\" to syllable 2 in noun \"a-NAL-ysis\"."
+          },
+          {
+            "phrase": "strong evidence supports",
+            "linkingGuide": "STRONG EV-ih-duns suh-PORTS",
+            "ipa": "/strɒŋ ˈev.ɪ.dəns səˈpɔːts/",
+            "tip": "Keep \"evidence\" uncountable with singular verb \"supports\" (never \"strong evidences prove\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In a senior reading seminar when tightening an attribution verb or qualifying how strongly data supports a claim:",
+          "phrases": [
+            "Sorry — the author argues that urban shade cools roads, using academic verb \"argues\" rather than \"tells\".",
+            "Let me qualify that carefully: strong evidence supports this claim, rather than claiming it proves every city case.",
+            "To distinguish claim from evidence, the cooling goal is the claim while the three-degree sensor reading is the evidence."
+          ],
+          "urduTip": "تحقیقی مضمون بیان کرتے وقت \"The author argues that...\" اور غیر قابلِ شمار \"strong evidence supports...\" بولیں۔"
+        }
       }
     },
     {
@@ -405,21 +457,21 @@
         "pronunciationFocus": [
           {
             "word": "paraphrase",
-            "stressGuide": "par-a-PHRASE",
-            "ipa": "/ˌpærəˈfreɪz/",
-            "tip": "Stress the second syllable; keep the initial \"par\" light."
-          },
-          {
-            "word": "evidence",
-            "stressGuide": "EV-i-dence",
-            "ipa": "/ˈevɪdəns/",
-            "tip": "Strong stress on the first syllable, clear \"v\" sound."
+            "stressGuide": "PAR-uh-frayz",
+            "ipa": "/ˈpær.ə.freɪz/",
+            "tip": "Hit the opening \"PAR\" crisply and glide smoothly into \"-frayz\"."
           },
           {
             "word": "accurate",
-            "stressGuide": "AC-cu-rate",
-            "ipa": "/ˈækjʊrət/",
-            "tip": "Stress the first syllable and pronounce the \"c\" as a hard \"k\"."
+            "stressGuide": "AK-yuh-rit",
+            "ipa": "/ˈæk.jʊ.rət/",
+            "tip": "Stress \"AK\" cleanly to emphasize preserving exact figures while rewriting syntax."
+          },
+          {
+            "word": "analysis",
+            "stressGuide": "uh-NAL-ih-sis",
+            "ipa": "/əˈnæl.ə.sɪs/",
+            "tip": "Notice the stress shift onto \"NAL\" (contrasting with verb \"AN-alyze\")."
           }
         ],
         "shadowLines": [
@@ -427,7 +479,7 @@
           "Evidence suggests that community gardens can improve local air quality."
         ],
         "speakPrompt": "Your partner just summarized a paragraph about rainwater harvesting. Paraphrase their main claim and one piece of evidence, then add a brief personal observation.",
-        "speakStarter": "\"So you’re saying that rainwater harvesting can lower water bills — the data shows a 15 % saving, right? I think...\"",
+        "speakStarter": "\"Compared to last year, this year’s Islamabad climate brief shows ______. Paraphrasing in my own words, the main reason is that ______ rather than ______.\"",
         "speakingFrame": [
           "1. Restate the partner’s claim using a synonym and different structure.",
           "2. Re-express one supporting evidence with fresh wording.",
@@ -436,68 +488,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a synonym for \"shows\" without changing meaning?",
+            "prompt": "1. The main reason summer water storage improved is ______ engineers sealed leaking canals early.",
             "opts": [
-              "The chart displays a rise in temperature.",
-              "The chart indicates a rise in temperature.",
-              "The chart shows a rise in temperature."
+              "because",
+              "because of",
+              "that"
             ],
-            "ans": "The chart indicates a rise in temperature.",
-            "category": "connector",
-            "explanation": "\"Indicates\" is a suitable synonym for \"shows\" and keeps the meaning intact."
+            "ans": "that",
+            "category": "error_spot",
+            "explanation": "Avoid redundant \"the reason is because\"; formal English requires \"the reason is that...\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the sentence that avoids copying a phrase of five or more words from the source:",
+            "prompt": "2. Compared to last year, ______ reservoir levels remained remarkably steady through May.",
             "opts": [
-              "The article states that water pollution is a serious issue, and it needs action.",
-              "The article states that water pollution is a serious issue, which requires immediate measures.",
-              "The article states that water pollution is a serious issue."
+              "this year’s",
+              "than this year’s",
+              "than this year"
             ],
-            "ans": "The article states that water pollution is a serious issue, which requires immediate measures.",
-            "category": "error_spot",
-            "explanation": "Re-phrasing with a relative clause changes the structure and avoids a long copied phrase."
+            "ans": "this year’s",
+            "category": "structure",
+            "explanation": "\"Compared to X, Y...\" never takes \"than\" after the comma."
           },
           {
             "id": "q3",
-            "prompt": "3. Which option correctly changes an active sentence to passive while keeping the meaning?",
+            "prompt": "3. Strong academic writers ______ key passages by altering both sentence structure and vocabulary.",
             "opts": [
-              "Researchers have discovered new evidence.",
-              "Researchers discovered new evidence.",
-              "New evidence was discovered by researchers."
+              "copy",
+              "paraphrase",
+              "shout"
             ],
-            "ans": "New evidence was discovered by researchers.",
-            "category": "structure",
-            "explanation": "Passive form moves the object to the subject position and adds \"by\"."
+            "ans": "paraphrase",
+            "category": "collocation",
+            "explanation": "\"Paraphrase key passages\" is the exact academic writing skill."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common slip \"The reason is because\"?",
+            "prompt": "4. Changing two words keeps the original syntax; ______, rebuilding the clause produces a genuine paraphrase.",
             "opts": [
-              "The reason because the river level fell.",
-              "The reason is because the river level fell.",
-              "The reason is that the river level fell."
+              "because of",
+              "unless",
+              "by contrast"
             ],
-            "ans": "The reason is that the river level fell.",
-            "category": "error_spot",
-            "explanation": "Replace the redundant \"because\" with \"that\" after \"reason is\"."
+            "ans": "by contrast",
+            "category": "connector",
+            "explanation": "\"By contrast\" distinguishes shallow word-swapping from authentic paraphrasing."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version correctly fixes the comparative error \"Compared to last year than this year\"?",
+            "prompt": "5. Last Monday our Islamabad cohort ______ three environmental policy briefs into crisp 90-word summaries.",
             "opts": [
-              "Compared to last year, this year...",
-              "Compared to last year than this year, rainfall increased.",
-              "Compared to last year, this year rainfall increased."
+              "condensed",
+              "condense",
+              "condensing"
             ],
-            "ans": "Compared to last year, this year...",
-            "category": "error_spot",
-            "explanation": "Remove the extra \"than\"; \"Compared to\" already makes the comparison."
+            "ans": "condensed",
+            "category": "tense",
+            "explanation": "\"Last Monday\" calls for simple past tense \"condensed\"."
           }
         ],
         "writingPrompt": "Write a concise 60-80 word paragraph summarising the main claim and two pieces of evidence from a non-fiction article on clean water, using your own wording.",
         "writingPlaceholder": "Example: The article argues that installing filtration systems reduces disease. It cites a 30 % drop in infections and mentions improved community health as evidence...",
-        "writingSample": "To summarize the clean-water article accurately, the author’s central claim is that community filtration plants substantially reduce waterborne illness. Rather than copying sentences word-for-word, I paraphrased two pieces of concrete evidence using fresh sentence structure: local clinics recorded a thirty percent drop in infections after installation, and surveyed families reported steadier school attendance. Restating verified statistics accurately proves genuine understanding of non-fiction reporting.",
+        "writingSample": "During our Islamabad climate reading seminar, we practiced paraphrasing a dense hydrology article in our own words without distorting its accurate numerical evidence. Rather than swapping only two adjectives, we restructured entire clauses so the summary read smoothly while preserving the author’s central claim. Specifically, the reason reservoir storage improved this season is that municipal engineers repaired canal linings before summer began. Compared to last year, this year’s clean-water reserve lasted six weeks longer across northern neighbourhoods. Mastering fresh sentence structure proves genuine comprehension and eliminates accidental copying in academic reports.",
         "rubricKeywords": [
           "paraphrase",
           "evidence",
@@ -510,7 +562,30 @@
           "Use at least two synonyms for key verbs (e.g., \"indicates\", \"shows\").",
           "Make sure no phrase of five or more words is copied directly from the source.",
           "Include the main claim and exactly two pieces of evidence, and keep the paragraph within the word limit."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "the reason is that",
+            "linkingGuide": "thuh REE-zun iz thut",
+            "ipa": "/ðə ˈriː.zən ɪz ðæt/",
+            "tip": "Link \"reason-is-that\" cleanly — never double up cause words (\"the reason is because\")."
+          },
+          {
+            "phrase": "compared to last year, ↗ this year ↘",
+            "linkingGuide": "kum-PAIRD tuh LAST YEER ↗ / THIS YEER ↘",
+            "ipa": "/kəmˈpeəd tə lɑːst jɪər ðɪs jɪər/",
+            "tip": "Pause cleanly at the comma after \"last year\" — never insert \"than\" (\"compared to last year than this year\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During an Islamabad reading seminar when refining a paraphrase to avoid copying phrases or \"reason is because\":",
+          "phrases": [
+            "Let me paraphrase that in fresh structure: the reason is that monsoon rainfall arrived late, not \"the reason is because\".",
+            "Sorry — compared to last year, this year’s reservoir level stayed higher, dropping the extra \"than\".",
+            "To keep my paraphrase accurate, I preserved the exact percentage while changing both syntax and vocabulary."
+          ],
+          "urduTip": "\"The reason is that...\" بولیں (\"because\" نہیں)، اور \"Compared to last year,\" کے بعد \"than\" نہ لگائیں۔"
+        }
       }
     },
     {
@@ -620,22 +695,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "evidence",
-            "stressGuide": "EV-i-dence",
-            "ipa": "/ˈev.ɪ.dəns/",
-            "tip": "Stress the first syllable strongly, keep the ending light."
-          },
-          {
             "word": "summary",
-            "stressGuide": "SUM-ma-ry",
-            "ipa": "/ˈsʌm.ə.ri/",
-            "tip": "Place the main stress on \"SUM\" and glide smoothly into \"mary\"."
+            "stressGuide": "SUM-uh-ree",
+            "ipa": "/ˈsʌm.ər.i/",
+            "tip": "Hit \"SUM\" briskly when opening your reading-circle overview."
           },
           {
             "word": "significant",
-            "stressGuide": "sig-NIF-i-cant",
+            "stressGuide": "sig-NIF-ih-kunt",
             "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
-            "tip": "Emphasize the middle \"NIF\" and keep the final \"cant\" soft."
+            "tip": "Lift \"NIF\" sharply to spotlight major village electricity gains."
+          },
+          {
+            "word": "microgrid",
+            "stressGuide": "MY-kroh-grid",
+            "ipa": "/ˈmaɪ.krəʊ.ɡrɪd/",
+            "tip": "Stress \"MY\" clearly when introducing local community power networks."
           }
         ],
         "shadowLines": [
@@ -643,7 +718,7 @@
           "According to the data, 78 % of households experienced fewer outages after installation."
         ],
         "speakPrompt": "Explain the main point of the solar micro-grid article to your reading-circle peers, cite two pieces of evidence, and answer a follow-up question.",
-        "speakStarter": "\"The article says ______. The chart shows ______, and the survey reports ______. In response to the question, ______.\"",
+        "speakStarter": "\"Let me describe the Gilgit microgrid summary concisely. First, the author’s claim is ______. What does the chart show about economic uplift? Specifically, the evidence indicates ______.\"",
         "speakingFrame": [
           "1. State the main claim clearly: \"The article argues that ______.\"",
           "2. Cite two pieces of evidence: \"According to the chart, ______, and the survey indicates ______.\"",
@@ -652,68 +727,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the sentence that correctly introduces evidence:",
+            "prompt": "1. Before we move to slide two, what ______ the author mean by \"local economic uplift\"?",
             "opts": [
-              "The data showing many villages have power.",
-              "The data shows that many villages have power.",
-              "The data show that many villages have power."
+              "is",
+              "does",
+              "the author"
             ],
-            "ans": "The data show that many villages have power.",
+            "ans": "does",
             "category": "error_spot",
-            "explanation": "When \"data\" is plural, use the plural verb \"show\"."
+            "explanation": "Present-simple direct questions require auxiliary \"does\" before singular subject \"the author\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Which connector best links a summary to supporting evidence?",
+            "prompt": "2. Let me briefly ______ the Gilgit solar-output chart before inviting reading-circle questions.",
             "opts": [
-              "however",
-              "therefore",
-              "but"
+              "describe about",
+              "describing about",
+              "describe"
             ],
-            "ans": "therefore",
-            "category": "connector",
-            "explanation": "\"Therefore\" signals a logical result, linking claim to evidence."
+            "ans": "describe",
+            "category": "structure",
+            "explanation": "Transitive verb \"describe\" takes its object directly (\"describe the chart\"), never \"describe about\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Fill in the correct past tense verb: Yesterday the team ______ the article’s main points to the class.",
+            "prompt": "3. Community solar microgrids produced a ______ rise in evening study hours across mountain villages.",
             "opts": [
-              "summarized",
-              "summarising",
-              "summarise"
+              "significant",
+              "careless",
+              "noisy"
             ],
-            "ans": "summarized",
-            "category": "tense",
-            "explanation": "Past simple \"summarized\" matches the completed action yesterday."
+            "ans": "significant",
+            "category": "collocation",
+            "explanation": "\"Significant rise\" is crisp academic trend vocabulary."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common question-form slip?",
+            "prompt": "4. Solar installation required careful planning; ______, monthly household fuel bills fell almost immediately.",
             "opts": [
-              "What the author does mean here?",
-              "What does the author mean here?",
-              "What the author means here is clear."
+              "unless",
+              "nevertheless",
+              "because of"
             ],
-            "ans": "What does the author mean here?",
-            "category": "error_spot",
-            "explanation": "Add the auxiliary \"does\" to form a proper question."
+            "ans": "nevertheless",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" contrasts upfront effort cleanly with swift financial relief."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence corrects the preposition error in this common phrasing slip?",
+            "prompt": "5. Which reading-circle response answers a peer’s chart question with the best academic clarity?",
             "opts": [
-              "Let me describe the chart in detail.",
-              "Let me describe about the chart.",
-              "Let me describe about the chart in detail."
+              "What the chart means is obvious, just look at the bars.",
+              "Let me describe about random numbers quickly.",
+              "Great question — let me describe the chart concisely: once microgrids launched, evening workshop income rose by thirty percent."
             ],
-            "ans": "Let me describe the chart in detail.",
-            "category": "error_spot",
-            "explanation": "Remove \"about\" after \"describe\"; the verb already implies the object."
+            "ans": "Great question — let me describe the chart concisely: once microgrids launched, evening workshop income rose by thirty percent.",
+            "category": "register",
+            "explanation": "Welcoming the question and summarizing exact evidence without \"describe about\" models seminar fluency."
           }
         ],
         "writingPrompt": "Write a 45–90 word paragraph summarizing the article on solar micro-grids, include two pieces of evidence, and answer the question: \"What does the author mean by economic uplift?\"",
         "writingPlaceholder": "Example: The article claims that solar micro-grids improve electricity access. The chart shows...",
-        "writingSample": "In our Karachi reading circle, I summarized an article whose main claim is that solar microgrids deliver dependable electricity to northern villages in Gilgit. Two pieces of evidence back this argument: seventy-eight percent of connected households saw thirty percent fewer outages, and eighty-five percent of residents felt safer after dusk. When peers asked me to clarify \"economic uplift\", I explained that steady power keeps local workshops open longer and raises family income.",
+        "writingSample": "In our Karachi non-fiction reading circle, we summarized a field report on community solar microgrids operating across northern Gilgit valleys. The author’s central claim is that reliable village microgrids generate significant economic uplift alongside cleaner evening lighting for students. Concrete household evidence clarifies this impact: once battery-backed solar power replaced expensive kerosene lamps, family workshops extended productive work hours and study time rose noticeably. Describing the savings chart concisely helped our reading group understand how clean decentralized electricity supports both academic focus and local small-business resilience across remote mountain towns.",
         "rubricKeywords": [
           "summary",
           "evidence",
@@ -725,8 +800,31 @@
         "writingChecklist": [
           "Begin with the author’s main claim in your own words.",
           "Include at least two specific pieces of evidence (numbers or chart references).",
-          "Answer the \"economic uplift\" question using evidence and avoid L1 slips like missing \"does\" or extra \"about\"."
-        ]
+          "Answer the \"economic uplift\" question using evidence and avoid common speaking slips like missing \"does\" or extra \"about\"."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "what does the author mean",
+            "linkingGuide": "WUT duz thee AW-ther MEEN",
+            "ipa": "/wʌt dʌz ðiː ˈɔː.θər miːn/",
+            "tip": "Include auxiliary \"does\" cleanly in direct questions (\"What does the author mean?\", never \"What the author means?\")."
+          },
+          {
+            "phrase": "describe the chart",
+            "linkingGuide": "dih-SKRYB thuh CHART",
+            "ipa": "/dɪˈskraɪb ðə tʃɑːt/",
+            "tip": "Go directly from \"describe\" to \"the chart\" — never insert \"about\" (\"describe about\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In a Karachi reading circle when clarifying a dense chart or fixing a question slip:",
+          "phrases": [
+            "Sorry — what does the author mean by \"economic uplift\"? Let me describe the chart directly, without \"about\".",
+            "To clarify that significant jump, evening solar microgrid power lets small Gilgit workshops stay open three extra hours.",
+            "Does that brief summary make the connection between clean energy and household income clear?"
+          ],
+          "urduTip": "براہِ راست سوال میں \"What does the author mean...?\" اور \"describe\" کے بعد بغیر \"about\" کے اسم بولیں۔"
+        }
       }
     },
     {
@@ -837,21 +935,21 @@
         "pronunciationFocus": [
           {
             "word": "objective",
-            "stressGuide": "ob-JEC-tive",
-            "ipa": "/əbˈdʒɛk.tɪv/",
-            "tip": "Stress the second syllable JEC; keep the final \"tive\" light."
+            "stressGuide": "ub-JEK-tiv",
+            "ipa": "/əbˈdʒek.tɪv/",
+            "tip": "Hit \"JEK\" firmly to underscore neutral, bias-free academic digests."
           },
           {
             "word": "concise",
-            "stressGuide": "con-CISE",
+            "stressGuide": "kun-SYCE",
             "ipa": "/kənˈsaɪs/",
-            "tip": "Strong stress on CISE; the opening \"con\" is short."
+            "tip": "Stress \"SYCE\" cleanly with a crisp voiceless \"/s/\" ending."
           },
           {
-            "word": "evidence",
-            "stressGuide": "EV-i-dence",
-            "ipa": "/ˈev.ɪ.dəns/",
-            "tip": "Primary stress on EV; clear \"dence\" at the end."
+            "word": "research",
+            "stressGuide": "rih-SURCH",
+            "ipa": "/rɪˈsɜːtʃ/",
+            "tip": "Keep uncountable \"research\" singular (\"recent research shows\", never \"researches\")."
           }
         ],
         "shadowLines": [
@@ -859,7 +957,7 @@
           "Consequently, the author highlights that government incentives are boosting renewable growth."
         ],
         "speakPrompt": "Your editor asks you to turn a 300-word article on water conservation into a 70-word objective summary for the newsletter.",
-        "speakStarter": "\"The article states that...\" Begin with the main claim, then add evidence using neutral connectors.",
+        "speakStarter": "\"Despite ______, recent research shows that ______. Summarizing objectively for our Hyderabad newsletter, the concise evidence points to ______.\"",
         "speakingFrame": [
           "1. Identify the main claim and evidence: \"The article states that...\"",
           "2. Connect ideas with linking phrases: \"However...\", \"Consequently...\"",
@@ -868,68 +966,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase correctly introduces evidence in an objective summary?",
+            "prompt": "1. ______ high initial equipment prices, rooftop solar installations grew rapidly across Sindh.",
             "opts": [
-              "I think the data shows",
-              "The article says that",
-              "According to the study"
+              "Despite",
+              "Despite of",
+              "Although of"
             ],
-            "ans": "According to the study",
-            "category": "connector",
-            "explanation": "\"According to the study\" is a neutral way to cite evidence without personal bias."
+            "ans": "Despite",
+            "category": "error_spot",
+            "explanation": "Use \"Despite + noun phrase\" directly — never \"Despite of\" (or use \"In spite of\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct past tense form for the verb in this sentence: \"The report ___ (show) a rise in solar installations last year.\"",
+            "prompt": "2. Recent academic ______ shows that shaded schoolyards lower indoor classroom heat measurably.",
             "opts": [
-              "showed",
-              "shows",
-              "showing"
+              "researches prove",
+              "research shows",
+              "a research show"
             ],
-            "ans": "showed",
-            "category": "tense",
-            "explanation": "Past simple \"showed\" matches the time reference \"last year\"."
+            "ans": "research shows",
+            "category": "structure",
+            "explanation": "\"Research\" is uncountable and takes singular verb \"shows\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Which sentence uses a proper linking phrase for contrast?",
+            "prompt": "3. Editors trimmed repetitive adjectives to produce a ______ newsletter digest under ninety-five words.",
             "opts": [
-              "The costs are high; but adoption is increasing.",
-              "The costs are high, and adoption is increasing.",
-              "The costs are high; however, adoption is increasing."
+              "loud",
+              "bloated",
+              "concise"
             ],
-            "ans": "The costs are high; however, adoption is increasing.",
-            "category": "connector",
-            "explanation": "\"however\" correctly signals contrast in a formal summary."
+            "ans": "concise",
+            "category": "collocation",
+            "explanation": "\"Concise digest\" describes a tight, information-dense academic summary."
           },
           {
             "id": "q4",
-            "prompt": "4. Which version avoids the preposition slip in the sentence?",
+            "prompt": "4. Solar arrays cut generator fuel costs; ______, they eliminate disruptive exhaust noise beside classrooms.",
             "opts": [
-              "Despite of high costs, solar grew rapidly.",
-              "Despite high costs, solar grew rapidly.",
-              "Despite high costs, solar grew rapidly, despite of."
+              "furthermore",
+              "unless",
+              "although"
             ],
-            "ans": "Despite high costs, solar grew rapidly.",
-            "category": "error_spot",
-            "explanation": "Remove \"of\" after \"Despite\"; the correct phrase is \"Despite high costs\"."
+            "ans": "furthermore",
+            "category": "connector",
+            "explanation": "\"Furthermore\" stacks a second verifiable benefit smoothly in objective writing."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly fixes the research noun error?",
+            "prompt": "5. Last quarter our Hyderabad science desk ______ four concise energy summaries for the student gazette.",
             "opts": [
-              "Recent researches prove that the market expands.",
-              "Recent research shows that the market expands.",
-              "Recent research prove that the market expands."
+              "publish",
+              "published",
+              "publishing"
             ],
-            "ans": "Recent research shows that the market expands.",
-            "category": "error_spot",
-            "explanation": "Use singular \"research\" with \"shows\" for a neutral academic tone."
+            "ans": "published",
+            "category": "tense",
+            "explanation": "\"Last quarter\" requires simple past tense \"published\"."
           }
         ],
         "writingPrompt": "Write a 60-100 word objective summary of a recent article on solar energy growth, mentioning the main claim and at least two pieces of evidence.",
         "writingPlaceholder": "Example: The article claims that solar adoption is rising despite high costs. It cites a 20% sales increase and notes recent research shows the market will double by 2030...",
-        "writingSample": "This concise, objective summary outlines a recent article on rapid solar energy growth across Pakistan. Despite high initial installation costs, the writer notes a twenty percent rise in household adoption and cites recent research predicting that renewable capacity will double by 2030. Supported by concrete utility evidence and policy incentives, the report concludes neutrally that long-term solar investment lowers energy strain without adding personal opinion.",
+        "writingSample": "For our Hyderabad school newsletter science digest, we condensed a detailed clean-energy briefing into a concise, objective summary. Despite high initial panel prices five years ago, recent research shows that community solar installations have grown steadily across southern districts because long-term maintenance costs remain low. Independent grid evidence indicates that participating schools cut daytime diesel spending substantially while keeping science labs cool during peak afternoon heat. Maintaining neutral attribution and omitting personal exaggeration ensures student readers absorb the verified research findings quickly and evaluate regional energy choices with clarity.",
         "rubricKeywords": [
           "objective",
           "concise",
@@ -941,18 +1039,525 @@
         "writingChecklist": [
           "Include the main claim and at least two supporting pieces of evidence.",
           "Use neutral linking phrases (e.g., however, consequently) and avoid personal opinions.",
-          "Keep the word count between 60 and 100 words and check for the two L1 trap corrections."
-        ]
+          "Keep the word count between 60 and 100 words and check for the two Urdu-to-English trap corrections."
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "despite high initial costs",
+            "linkingGuide": "dih-SPYT HY ih-NISH-ul KOSTS",
+            "ipa": "/dɪˈspaɪt haɪ ɪˈnɪʃ.əl kɒsts/",
+            "tip": "Go straight from \"despite\" to the noun phrase — never add \"of\" (\"despite of\")."
+          },
+          {
+            "phrase": "recent research shows",
+            "linkingGuide": "REE-sunt rih-SURCH SHOHZ",
+            "ipa": "/ˈriː.sənt rɪˈsɜːtʃ ʃəʊz/",
+            "tip": "Keep uncountable \"research\" paired with singular verb \"shows\" (never \"researches prove\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In the Hyderabad media room when editing an objective science digest:",
+          "phrases": [
+            "Sorry — despite high upfront costs (without \"of\"), solar adoption expanded steadily across Sindh.",
+            "Let me fix that noun: recent research shows clear savings, keeping \"research\" strictly uncountable.",
+            "Cutting personal adjectives keeps our newsletter summary concise, accurate, and thoroughly objective."
+          ],
+          "urduTip": "\"Despite\" کے بعد کبھی \"of\" نہیں آتا، اور \"research\" غیر قابلِ شمار ہے (\"recent research shows\")۔"
+        }
       }
     },
     {
       "id": "u7-l5",
       "unitId": "u7",
       "orderIndex": 5,
-      "title": "Unit 7 Analytical Reading & Summary Checkpoint",
-      "lessonType": "checkpoint",
+      "title": "Synthesizing Two Articles When Authors Disagree",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Synthesize two credible non-fiction articles that reach different conclusions on school solar subsidies — distinguishing where both authors agree, what practical implication divides them, and what the debate ultimately boils down to.",
+        "whyMatters": "University seminars rarely give you one textbook answer; synthesizing two opposing credible sources fairly without oversimplifying is the heart of Advanced analytical literacy.",
+        "urduIntro": "اس سبق میں آپ دو مختلف مگر معتبر مضامین کا تقابلی تجزیہ کر کے ان کے مشترکہ نکات، عملی مضمرات (implications) اور اصل اختلاف کا نچوڑ بیان کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "University-Prep Research Seminar — Lahore",
+          "role": "Seminar Discussant synthesizing Article A (prioritizing upfront municipal solar budgets) and Article B (prioritizing five-year electricity savings) for classmates",
+          "goal": "Compare both credible articles neutrally using \"distinguish\", \"implication\", \"credible\", and \"boil down to\" with crisp concession subordination."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two awkward synthesis slips (\"telling opposite things\", \"is depending on\"), then reveal Advanced seminar English:",
+          "slipSentence": "Both authors are telling opposite things, and the implication is depending on city budget.",
+          "correctedSentence": "While Author A emphasizes upfront installation cost, Author B highlights five-year electricity savings — ultimately, the practical implication boils down to municipal funding timelines.",
+          "why": "Replace vague \"telling opposite things\" with contrastive \"While Author A emphasizes..., Author B highlights...\" and keep stative \"depends on\" (or \"boils down to\") in simple present."
+        },
+        "conceptTitle": "Cross-Source Synthesis: Common Ground vs. Core Divide",
+        "conceptLead": "Synthesize two disagreeing texts in three poised moves: distinguish shared facts from differing priorities, state each article’s practical implication fairly, and show what the disagreement boils down to.",
+        "urduConcept": "دو مختلف تحریروں کو یکجا کرنے کے لیے پہلے مشترکہ حقائق الگ کریں، پھر ہر ایک کے عملی اثرات (implications) واضح کریں اور اصل بنیادی فرق بیان کریں۔",
+        "keyRules": [
+          {
+            "title": "Use Contrastive Clauses (\"While Author A..., Author B...\")",
+            "rule": "Put both viewpoints in one balanced academic sentence rather than writing disconnected summaries.",
+            "example": "While Dr. Malik questions first-year capital costs, Dr. Qureshi demonstrates credible five-year savings."
+          },
+          {
+            "title": "Distinguish Verified Data From Policy Implications",
+            "rule": "Show where both credible authors accept the same numbers yet draw different practical implications.",
+            "example": "Both reports cite identical power rates; however, we must distinguish shared data from their policy implications."
+          },
+          {
+            "title": "Distill the Core Divide With \"Boil Down To\"",
+            "rule": "Synthesize complex debates memorably by naming the central tension (\"Ultimately, their disagreement boils down to...\").",
+            "example": "Ultimately, both articles boil down to whether cities prioritize short-term cash flow or long-term resilience."
+          }
+        ],
+        "badExample": "\"Both authors are telling opposite things about solar schools. The implication is depending on budget, so one must be wrong.\"",
+        "goodExample": "\"Both credible articles agree solar cuts daytime bills; however, while Author A stresses upfront capital constraints, Author B highlights five-year savings — so their disagreement boils down to funding horizons.\"",
+        "examples": [
+          {
+            "sentence": "Strong readers distinguish shared numerical evidence from the differing policy implications each author draws.",
+            "tip": "Use \"distinguish A from B\" for sharp analytical framing."
+          },
+          {
+            "sentence": "Although both economists cite credible municipal records, their disagreement ultimately boils down to short-term budget limits.",
+            "tip": "\"Boils down to\" distills dense comparisons into one memorable point."
+          },
+          {
+            "sentence": "The practical implication depends on whether schools can partner with alumni grants for initial hardware.",
+            "tip": "Keep stative \"depends on\" cleanly in simple present."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Both authors are telling opposite things",
+            "naturalEnglish": "While Author A emphasizes upfront cost, Author B highlights long-term savings",
+            "urduHint": "دو مصنفین کا موازنہ کرنے کے لیے \"While Author A emphasizes..., Author B highlights...\" زیادہ علمی اور واضح انداز ہے۔",
+            "explanation": "Naming each author’s exact emphasis with \"While...\" replaces vague \"telling opposite things\" with analytical precision."
+          },
+          {
+            "commonSlip": "The implication is depending on budget",
+            "naturalEnglish": "The practical implication depends on municipal funding",
+            "urduHint": "\"depend\" حالت بیان کرنے والا فعل ہے، اس لیے ہمیشہ \"depends on\" (حال مطلق) بولیں۔",
+            "explanation": "Stative verb \"depend\" rarely takes continuous \"-ing\" (\"depends on\", not \"is depending on\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Noor",
+            "line": "In our Lahore university-prep seminar, both energy articles look credible, yet I am unsure how to synthesize them when their recommendations clash.",
+            "highlight": "how to synthesize them when their recommendations clash",
+            "urduGloss": "ہمارے لاہور یونیورسٹی پریپ سیمینار میں توانائی کے دونوں مضامین معتبر لگتے ہیں، مگر جب ان کی سفارشات مختلف ہوں تو انہیں یکجا کیسے کریں؟"
+          },
+          {
+            "speaker": "Hassan",
+            "line": "Start by noting where they agree — both studies accept the same electricity data, so we should distinguish verified facts from policy implications.",
+            "highlight": "distinguish verified facts from policy implications",
+            "urduGloss": "پہلے ان نکات سے شروع کرو جہاں دونوں متفق ہیں — دونوں مطالعات بجلی کے ایک ہی اعداد و شمار مانتے ہیں، اس لیے ہمیں حقائق کو پالیسی مضمرات سے الگ کرنا چاہیے۔"
+          },
+          {
+            "speaker": "Noor",
+            "line": "That clicks! While Dr. Malik cautions that upfront installation strains annual budgets, Dr. Qureshi argues that five-year fuel savings outweigh initial spending.",
+            "highlight": "While Dr. Malik cautions that upfront installation",
+            "urduGloss": "بات سمجھ آ گئی! جہاں ڈاکٹر ملک خبردار کرتے ہیں کہ ابتدائی لاگت سالانہ بجٹ پر بوجھ ڈالتی ہے، وہیں ڈاکٹر قریشی دلیل دیتے ہیں کہ پانچ سال کی بچت ابتدائی خرچ سے زیادہ ہے۔"
+          },
+          {
+            "speaker": "Hassan",
+            "line": "Exactly — notice how their entire disagreement boils down to short-term cash flow versus long-term resilience rather than disputing clean-energy science.",
+            "highlight": "boils down to short-term cash flow versus long-term resilience",
+            "urduGloss": "بالکل — دیکھو کہ ان کا پورا اختلاف صاف توانائی کی سائنس پر نہیں بلکہ مختصر مدتی بجٹ بمقابلہ طویل مدتی پائیداری پر آ کر رکتا ہے۔"
+          },
+          {
+            "speaker": "Noor",
+            "line": "And the practical implication depends on phased financing — if schools pilot two classrooms first, both authors’ core priorities are respected.",
+            "highlight": "the practical implication depends on phased financing",
+            "urduGloss": "اور عملی نتیجہ مرحلہ وار مالی انتظام پر منحصر ہے — اگر اسکول پہلے دو کمروں میں پائلٹ کریں تو دونوں مصنفین کی بنیادی ترجیحات پوری ہو جاتی ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "implication",
+            "stressGuide": "im-plih-KAY-shun",
+            "ipa": "/ˌɪm.plɪˈkeɪ.ʃən/",
+            "tip": "Hit \"KAY\" sharply when naming the practical consequence of an author’s findings."
+          },
+          {
+            "word": "distinguish",
+            "stressGuide": "dih-STING-gwish",
+            "ipa": "/dɪˈstɪŋ.ɡwɪʃ/",
+            "tip": "Stress the middle syllable \"STING\" crisply without dropping the soft \"-gwish\"."
+          },
+          {
+            "word": "credible",
+            "stressGuide": "KRED-ih-bul",
+            "ipa": "/ˈkred.ə.bəl/",
+            "tip": "Land cleanly on \"KRED\" when evaluating reliable scholarly sources."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "WHILE upfront cost is high, ↗ / long-term savings grow ↘",
+            "linkingGuide": "WYL up-FRUNT KOST iz HY ↗ / LONG-turm SAY-vingz GROH ↘",
+            "ipa": "/waɪl ˌʌpˈfrʌnt kɒst ɪz haɪ lɒŋ tɜːm ˈseɪ.vɪŋz ɡrəʊ/",
+            "tip": "Use a poised rising lift at the end of the \"While\"-clause, then land steadily on the contrasting claim."
+          },
+          {
+            "phrase": "boils down to",
+            "linkingGuide": "BOYLZ DOWN tuh",
+            "ipa": "/bɔɪlz daʊn tə/",
+            "tip": "Stress \"BOILS\" and \"DOWN\" cleanly before naming the single core divide."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In a research seminar when clarifying that two disagreeing sources can both be credible:",
+          "phrases": [
+            "To clarify, neither article is weak — both cite credible data, though their disagreement boils down to budget timelines.",
+            "Sorry — the practical implication depends on municipal funding, using simple present \"depends on\".",
+            "Let me distinguish what both authors agree on before comparing where their recommendations diverge."
+          ],
+          "urduTip": "سیمینار میں وضاحت کے لیے کہیں: \"To clarify, neither article is weak — both cite credible data, though their disagreement boils down to...\""
+        },
+        "shadowLines": [
+          "While Author A stresses upfront cost, Author B highlights five-year electricity savings from credible municipal logs.",
+          "Distinguishing shared data from policy implications shows what their disagreement truly boils down to."
+        ],
+        "speakPrompt": "Deliver a 60-second synthesis in a Lahore University-Prep Research Seminar comparing two credible articles that disagree on funding school solar panels. Distinguish shared facts from differing policy implications, explain what the debate boils down to, and state one balanced takeaway.",
+        "speakStarter": "\"Both credible articles agree on ______, so we must distinguish shared data from policy implications. While Author A emphasizes ______, Author B highlights ______. Ultimately, their debate boils down to ______, and the practical implication depends on ______.\"",
+        "speakingFrame": [
+          "Establish common ground across both credible sources first.",
+          "Contrast both authors inside one balanced \"While...\" sentence.",
+          "Distill what the divide boils down to and state the practical implication cleanly."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Careful researchers always ______ shared numerical data from each author’s personal policy recommendation.",
+            "opts": [
+              "tell",
+              "confuse",
+              "distinguish"
+            ],
+            "ans": "distinguish",
+            "category": "collocation",
+            "explanation": "\"Distinguish A from B\" is the standard analytical comparison verb."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. The practical ______ of both Lahore solar studies depends on phased district financing.",
+            "opts": [
+              "implication",
+              "rumour",
+              "headline"
+            ],
+            "ans": "implication",
+            "category": "collocation",
+            "explanation": "\"Practical implication\" names the real-world consequence of research findings."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Whether a school installs panels this term ______ on modest alumni seed funding.",
+            "opts": [
+              "is depending",
+              "depends",
+              "depending"
+            ],
+            "ans": "depends",
+            "category": "error_spot",
+            "explanation": "Stative verb \"depend\" uses simple present (\"depends on\"), never continuous \"is depending\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. ______ Author A emphasizes upfront capital costs, Author B prioritizes five-year fuel savings.",
+            "opts": [
+              "Unless",
+              "Because of",
+              "While"
+            ],
+            "ans": "While",
+            "category": "connector",
+            "explanation": "\"While\" opens a refined academic contrast clause comparing two authors fairly."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which seminar synthesis summarizes two disagreeing credible authors with the strongest fairness?",
+            "opts": [
+              "Both credible articles cite identical power rates; however, while Author A stresses upfront budgets, Author B highlights five-year savings — so the debate boils down to funding timelines.",
+              "Both authors are telling opposite things so one article must be totally fake.",
+              "Ignore Author A because Author B sounds nicer."
+            ],
+            "ans": "Both credible articles cite identical power rates; however, while Author A stresses upfront budgets, Author B highlights five-year savings — so the debate boils down to funding timelines.",
+            "category": "register",
+            "explanation": "Respecting shared data before isolating the core funding tension exemplifies Advanced synthesis."
+          }
+        ],
+        "writingPrompt": "Write an 86–106 word analytical synthesis comparing two credible energy articles that disagree on school solar budgets, using \"distinguish\", \"implication\", \"credible\", and \"boil down to\".",
+        "writingPlaceholder": "Example: Synthesizing two credible Lahore energy articles requires distinguishing shared empirical data from differing policy implications...",
+        "writingSample": "Synthesizing two credible Lahore energy articles requires distinguishing shared empirical evidence from differing policy implications. Both researchers cite identical municipal meter logs showing daytime solar panels lower classroom power bills significantly. However, while Dr. Malik cautions that upfront installation strains annual school budgets, Dr. Qureshi emphasizes that five-year fuel savings outweigh initial spending. Ultimately, their disagreement boils down to short-term cash flow versus long-term resilience rather than disputing renewable science. The practical implication depends on phased financing: piloting two classrooms first respects fiscal discipline while verifying long-term savings fairly for every district stakeholder.",
+        "rubricKeywords": [
+          "credible",
+          "distinguish",
+          "implication",
+          "boils",
+          "evidence",
+          "phased"
+        ],
+        "writingChecklist": [
+          "Identify shared evidence across both credible articles before contrasting them.",
+          "Use \"While Author A..., Author B...\" and \"boils down to\" accurately.",
+          "Keep stative verbs (\"depends on\") in simple present without continuous slips."
+        ]
+      }
+    },
+    {
+      "id": "u7-l6",
+      "unitId": "u7",
+      "orderIndex": 6,
+      "title": "Role-Play: Co-Presenting a 2-Minute Research Brief & Defending Sources",
+      "lessonType": "roleplay",
       "totalMin": 16,
       "speakingMin": 10,
+      "content": {
+        "whatToDo": "Execute a crisp 6-turn academic colloquium role-play in Islamabad — co-presenting a 2-minute reading brief with a partner and defending your source credibility and paraphrased evidence cleanly under moderator questioning.",
+        "whyMatters": "Defending citations live at a colloquium tests true reading mastery: when you can paraphrase an argument concisely and explain why a source is credible without reading off notes, listeners trust your analysis.",
+        "urduIntro": "اسلام آباد میں انٹر کالجیٹ ریڈنگ کولوکوئم کے چھ جملوں کے تیز رفتار مکالمے میں دو منٹ کا تحقیقی خلاصہ مشترکہ طور پر پیش کرنے اور ذرائع کے اعتبار (credibility) کا دفاع کرنے کی مشق کریں۔",
+        "scenario": {
+          "setting": "Inter-Collegiate Reading Colloquium — Islamabad",
+          "role": "Co-Presenters defending a concise 2-minute brief on urban rainwater recharge before a faculty moderator asking tough source-credibility questions",
+          "goal": "Present and defend paraphrased findings fluently using \"evidence\", \"claim\", \"paraphrase\", \"concise\", and \"significant\" without uncountable or preposition slips."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two classic colloquium slips (\"many evidences\", \"paraphrase about\"), then reveal crisp scholarly English:",
+          "slipSentence": "Let me paraphrase about his claim first — this study has many evidences proving groundwater rose.",
+          "correctedSentence": "Let me paraphrase his central claim concisely — this peer-reviewed study presents credible evidence showing significant groundwater recovery.",
+          "why": "Transitive verb \"paraphrase\" takes no \"about\", and uncountable \"evidence\" never takes \"many\" or \"-s\"."
+        },
+        "conceptTitle": "Fluency Sprint: Co-Presenting & Defending Source Credibility",
+        "conceptLead": "Deliver a tight academic tag-team: hand off cleanly to your co-presenter, paraphrase claims directly without \"about\", cite transparent dates and peer-reviewed evidence, and qualify claims calmly.",
+        "urduConcept": "مشترکہ تحقیقی پیشکش میں ہموار باری بدلیں، \"paraphrase\" کے بعد \"about\" نہ لگائیں، اور مستند شواہد (credible evidence) کا پُراعتماد دفاع کریں۔",
+        "keyRules": [
+          {
+            "title": "Use Direct Object After \"Paraphrase\" & \"Cite\"",
+            "rule": "Say \"Let me paraphrase the author’s claim\" — never \"paraphrase about the claim\".",
+            "example": "To paraphrase the Islamabad hydrology report concisely, rooftop recharge wells raised local water tables."
+          },
+          {
+            "title": "Defend Sources Using Publication Rigour, Not Adjectives",
+            "rule": "Instead of saying \"It is a very good website\", explain why it is credible (\"published by a university engineering department with three-year sensor logs\").",
+            "example": "We selected this study because it cites three years of verified borehole evidence from public universities."
+          },
+          {
+            "title": "Hand Off Seamlessly Between Co-Presenters",
+            "rule": "Use crisp academic handoffs (\"Building on Zainab’s paraphrase, let me address the significant evidence behind...\").",
+            "example": "Building on Hamza’s overview of the central claim, I will outline two significant findings and our citations."
+          }
+        ],
+        "badExample": "\"Let me paraphrase about his claim — this paper has many evidences and is 100 percent true, next slide!\"",
+        "goodExample": "\"To paraphrase the author’s central claim concisely, rooftop recharge pits raise local water tables — and we chose this study because its three-year university sensor evidence is thoroughly credible.\"",
+        "examples": [
+          {
+            "sentence": "Let me paraphrase the hydrologist’s central claim concisely before my partner reviews the borehole evidence.",
+            "tip": "Smooth tag-team signposting shows prepared academic teamwork."
+          },
+          {
+            "sentence": "Rather than relying on anonymous blogs, our brief cites credible university evidence published last year.",
+            "tip": "Concrete citation criteria answer moderator scepticism immediately."
+          },
+          {
+            "sentence": "Both sources point to a significant drop in summer tanker reliance once schools install recharge wells.",
+            "tip": "Pair \"significant\" cleanly with measured \"point to\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "This author has many evidences",
+            "naturalEnglish": "This study presents credible, verifiable evidence",
+            "urduHint": "\"evidence\" ہمیشہ غیر قابلِ شمار ہے، اس لیے \"credible evidence\" بولیں۔",
+            "explanation": "Never pluralize \"evidence\" or pair it with countable \"many\"."
+          },
+          {
+            "commonSlip": "Let me paraphrase about his claim",
+            "naturalEnglish": "Let me paraphrase his central claim concisely",
+            "urduHint": "\"paraphrase\" براہِ راست مفعول لیتا ہے، اس کے بعد \"about\" لگانا غلط ہے۔",
+            "explanation": "Use transitive \"paraphrase [object]\" directly without \"about\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zainab",
+            "line": "Good afternoon, Islamabad Colloquium! To paraphrase the central claim of our two hydrology studies concisely, rooftop rainwater recharge wells restore campus groundwater steadily.",
+            "highlight": "paraphrase the central claim of our two hydrology studies concisely",
+            "urduGloss": "السلام علیکم اسلام آباد کولوکوئم! ہمارے دو آبی مطالعات کے مرکزی دعوے کا مختصر خلاصہ یہ ہے کہ چھتوں کے بارشی پانی کے کنویں زیرِ زمین پانی بحال کرتے ہیں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Building on Zainab’s overview, three years of municipal monitoring provide significant evidence: participating Islamabad colleges cut summer water-tanker deliveries by nearly forty percent.",
+            "highlight": "provide significant evidence",
+            "urduGloss": "زینب کے تعارف کو آگے بڑھاتے ہوئے، تین سال کی میونسپل مانیٹرنگ نمایاں ثبوت دیتی ہے: شریک اسلام آباد کالجوں نے گرمیوں میں واٹر ٹینکر چالیس فیصد کم کیے۔"
+          },
+          {
+            "speaker": "Moderator",
+            "line": "Very concise delivery! Could you defend the credibility of that forty-percent citation — was it self-reported by one school or verified independently?",
+            "highlight": "defend the credibility of that forty-percent citation",
+            "urduGloss": "بہت جامع پیشکش! کیا آپ اس چالیس فیصد حوالے کے اعتبار کا دفاع کر سکتے ہیں — کیا یہ ایک اسکول کا دعویٰ تھا یا آزادانہ تصدیق شدہ؟"
+          },
+          {
+            "speaker": "Zainab",
+            "line": "Thank you for asking — we specifically filtered out unverified news blogs and cited a peer-reviewed engineering bulletin backed by public meter receipts.",
+            "highlight": "cited a peer-reviewed engineering bulletin",
+            "urduGloss": "پوچھنے کا شکریہ — ہم نے غیر مصدقہ بلاگز کو الگ کر کے ایک مستند انجینئرنگ بلیٹن کا حوالہ دیا جس کی بنیاد سرکاری میٹر رسیدیں ہیں۔"
+          },
+          {
+            "speaker": "Bilal",
+            "line": "Furthermore, we compared it against a second independent district water study that documented a similar significant rebound after monsoon filtration.",
+            "highlight": "a similar significant rebound",
+            "urduGloss": "مزید برآں، ہم نے اس کا موازنہ ایک دوسرے آزاد ضلعی آبی مطالعے سے کیا جس نے مون سون فلٹریشن کے بعد ایسی ہی نمایاں بحالی ریکارڈ کی۔"
+          },
+          {
+            "speaker": "Moderator",
+            "line": "Impressive academic rigour — pairing a clear paraphrase with two transparent citations gives your entire research brief unmistakable credibility.",
+            "highlight": "unmistakable credibility",
+            "urduGloss": "متاثر کن علمی معیار — واضح خلاصے کے ساتھ دو شفاف حوالوں نے آپ کے پورے تحقیقی مقالے کو غیر معمولی اعتبار بخشا ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "colloquium",
+            "stressGuide": "kuh-LOH-kwee-um",
+            "ipa": "/kəˈləʊ.kwi.əm/",
+            "tip": "Hit \"LOH\" smoothly and glide cleanly through \"-kwee-um\"."
+          },
+          {
+            "word": "citation",
+            "stressGuide": "sy-TAY-shun",
+            "ipa": "/saɪˈteɪ.ʃən/",
+            "tip": "Stress \"TAY\" crisply when naming an academic source reference."
+          },
+          {
+            "word": "clarify",
+            "stressGuide": "KLAR-ih-fy",
+            "ipa": "/ˈklær.ɪ.faɪ/",
+            "tip": "Stress the opening \"KLAR\" firmly when unpacking evidence live."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "building on her overview",
+            "linkingGuide": "BIL-ding on her OH-ver-vyoo",
+            "ipa": "/ˈbɪl.dɪŋ ɒn hɜːr ˈəʊ.və.vjuː/",
+            "tip": "Use smooth upward warmth on your partner’s name so co-presenting feels unified."
+          },
+          {
+            "phrase": "peer-reviewed evidence",
+            "linkingGuide": "PEER-rih-vyood EV-ih-duns",
+            "ipa": "/ˌpɪə.rɪˈvjuːd ˈev.ɪ.dəns/",
+            "tip": "Land cleanly on \"PEER\", \"VYOOD\", and \"EV-\" to project academic rigour."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During colloquium Q&A if a moderator presses on a citation detail or you catch a verb slip:",
+          "phrases": [
+            "Let me clarify our exact citation: those figures come from a peer-reviewed engineering bulletin, not a blog.",
+            "Sorry — let me paraphrase the central claim directly, without \"about\", in one concise sentence.",
+            "While our two sources focus on northern districts, their verified evidence offers a credible model for other cities."
+          ],
+          "urduTip": "حوالے کی وضاحت کے لیے اعتماد سے کہیں: \"Let me clarify our exact citation: those figures come from...\""
+        },
+        "shadowLines": [
+          "To paraphrase the author’s central claim concisely, rooftop recharge wells restore groundwater steadily.",
+          "Cross-checking two peer-reviewed citations provides credible, significant evidence for our research brief."
+        ],
+        "speakPrompt": "Deliver a 60-second co-presenter defense at the Islamabad Inter-Collegiate Reading Colloquium. Paraphrase the central claim of a rainwater-recharge report concisely, hand off or build on your partner’s point, and defend why your peer-reviewed evidence is credible.",
+        "speakStarter": "\"To paraphrase the central claim concisely, ______. Building on that summary, two peer-reviewed citations provide significant evidence that ______. We selected these sources because ______.\"",
+        "speakingFrame": [
+          "Paraphrase the central claim directly and concisely (no \"paraphrase about\").",
+          "Cite concrete, verifiable evidence (\"significant drop/rebound\").",
+          "Defend source credibility transparently using publication criteria."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Let me briefly ______ the author’s central claim before my partner reviews the water-table data.",
+            "opts": [
+              "paraphrase about",
+              "paraphrase",
+              "paraphrasing about"
+            ],
+            "ans": "paraphrase",
+            "category": "error_spot",
+            "explanation": "Transitive verb \"paraphrase\" takes its direct object cleanly without \"about\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Three years of municipal borehole logs provide ______ evidence supporting rooftop recharge wells.",
+            "opts": [
+              "many credible",
+              "credibles",
+              "credible"
+            ],
+            "ans": "credible",
+            "category": "collocation",
+            "explanation": "\"Credible evidence\" pairs cleanly with uncountable \"evidence\" (never \"many\")."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Participating Islamabad colleges achieved a ______ reduction in summer water-tanker spending.",
+            "opts": [
+              "significant",
+              "noisy",
+              "empty"
+            ],
+            "ans": "significant",
+            "category": "collocation",
+            "explanation": "\"Significant reduction\" is precise academic impact phrasing."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. We excluded anonymous social posts; ______, we cited two independent university engineering bulletins.",
+            "opts": [
+              "unless",
+              "instead",
+              "because of"
+            ],
+            "ans": "instead",
+            "category": "connector",
+            "explanation": "\"Instead\" contrasts rejected weak sources directly with rigorous citations."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which colloquium answer best defends a source citation when questioned by a faculty moderator?",
+            "opts": [
+              "This website has many evidences and everyone online says it is true.",
+              "Do not question our numbers because we read fast.",
+              "Thank you for asking — we specifically cited a peer-reviewed engineering bulletin verified by public meter records and cross-checked it with a district report."
+            ],
+            "ans": "Thank you for asking — we specifically cited a peer-reviewed engineering bulletin verified by public meter records and cross-checked it with a district report.",
+            "category": "register",
+            "explanation": "Transparent methodology and cross-checked peer review prove scholarly maturity."
+          }
+        ],
+        "writingPrompt": "Write an 86–106 word Islamabad Reading Colloquium brief paraphrasing a rainwater-recharge study’s central claim concisely, citing significant verified evidence, and explaining why your sources are credible.",
+        "writingPlaceholder": "Example: For our Islamabad Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining campus rainwater recharge...",
+        "writingSample": "For our Islamabad Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining rooftop rainwater recharge across urban colleges. To paraphrase their central claim concisely, filtering monsoon runoff into lined campus wells restores groundwater levels steadily and reduces summer water-tanker reliance. Three years of peer-reviewed municipal borehole logs provide significant evidence supporting this finding, with participating campuses cutting dry-season deliveries by nearly forty percent. When our faculty moderator asked us to clarify our citations, explaining how we filtered out unverified blogs and cross-checked official engineering bulletins defended our brief’s credibility persuasively.",
+        "rubricKeywords": [
+          "paraphrase",
+          "claim",
+          "evidence",
+          "significant",
+          "concise",
+          "credibility"
+        ],
+        "writingChecklist": [
+          "Use transitive \"paraphrase [claim]\" and uncountable \"evidence\" accurately.",
+          "Include specific, verifiable evidence supporting the study’s central claim.",
+          "Explain transparently why the chosen citations are credible."
+        ]
+      }
+    },
+    {
+      "id": "u7-l7",
+      "unitId": "u7",
+      "orderIndex": 7,
+      "title": "Unit 16 Analytical Reading & Synthesis Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 18,
+      "speakingMin": 12,
       "content": {
         "whatToDo": "Practice synthesizing an author’s main claim and two pieces of evidence into a concise spoken and written summary.",
         "whyMatters": "Summarizing shows you understood the reading, helps you recall key ideas, and lets you share them clearly with classmates.",
@@ -1053,21 +1658,21 @@
         "pronunciationFocus": [
           {
             "word": "evidence",
-            "stressGuide": "EV-i-dence",
+            "stressGuide": "EV-ih-duns",
             "ipa": "/ˈev.ɪ.dəns/",
-            "tip": "Stress the first syllable strongly; keep the final \"-ence\" light."
+            "tip": "Hit \"EV\" crisply as you anchor your checkpoint synthesis."
           },
           {
-            "word": "paraphrase",
-            "stressGuide": "PAR-a-phrase",
-            "ipa": "/ˈpær.ə.freɪz/",
-            "tip": "Emphasize the first syllable, glide smoothly into the \"-phrase\" part."
+            "word": "implication",
+            "stressGuide": "im-plih-KAY-shun",
+            "ipa": "/ˌɪm.plɪˈkeɪ.ʃən/",
+            "tip": "Stress \"KAY\" cleanly when articulating real-world takeaways."
           },
           {
-            "word": "objective",
-            "stressGuide": "ob-JEC-tive",
-            "ipa": "/əbˈdʒek.tɪv/",
-            "tip": "Stress the second syllable \"JEC\" and keep the ending crisp."
+            "word": "distinguish",
+            "stressGuide": "dih-STING-gwish",
+            "ipa": "/dɪˈstɪŋ.ɡwɪʃ/",
+            "tip": "Lift \"STING\" firmly when separating shared facts from author viewpoints."
           }
         ],
         "shadowLines": [
@@ -1075,7 +1680,7 @@
           "In short, better irrigation and rain-water harvesting together save a significant amount of water."
         ],
         "speakPrompt": "Summarize the article’s claim and two pieces of evidence in a concise spoken paragraph for your peers.",
-        "speakStarter": "\"The author claims that ______, and the evidence shows ______ and ______, so overall ______.\"",
+        "speakStarter": "\"One of the main reasons our Quetta reading brief stands out is ______. Paraphrasing both credible articles concisely, the central claim is ______, and the practical implication depends on ______.\"",
         "speakingFrame": [
           "1. State the main claim clearly: \"The author claims that ______.\"",
           "2. Present two evidence points using signal phrases: \"For example, ______; additionally, ______.\"",
@@ -1084,68 +1689,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a signal phrase for evidence?",
+            "prompt": "1. One of the main ______ Balochistan orchards store snowmelt is to protect summer irrigation.",
             "opts": [
-              "For example, the study shows that water use fell.",
-              "The study shows that water use fell.",
-              "It is showing that water use fell."
+              "reasons",
+              "reason",
+              "reasoning"
             ],
-            "ans": "For example, the study shows that water use fell.",
-            "category": "connector",
-            "explanation": "\"For example\" signals that the following clause is supporting evidence."
+            "ans": "reasons",
+            "category": "error_spot",
+            "explanation": "\"One of the + superlative/main\" always takes a plural noun (\"reasons\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct past-simple form to describe the study’s finding.",
+            "prompt": "2. Successful orchard conservation in Quetta ______ on seasonal winter rainfall and drip maintenance.",
             "opts": [
-              "reducing",
-              "reduced",
-              "reduce"
+              "is depending",
+              "depends",
+              "depending"
             ],
-            "ans": "reduced",
+            "ans": "depends",
             "category": "tense",
-            "explanation": "Past simple \"reduced\" matches the completed action described in the article."
+            "explanation": "Stative verb \"depend\" uses simple present (\"depends on\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Which version avoids a redundancy when introducing the claim?",
+            "prompt": "3. Restating complex arguments in your own words without copying syntax proves ______ comprehension.",
             "opts": [
-              "The author claims that...",
-              "The author says that the claim is that...",
-              "The author is claiming that..."
+              "empty",
+              "noisy",
+              "genuine"
             ],
-            "ans": "The author claims that...",
-            "category": "structure",
-            "explanation": "\"Claims that\" directly states the argument without extra words."
+            "ans": "genuine",
+            "category": "collocation",
+            "explanation": "\"Genuine comprehension\" is crisp academic evaluation language."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common noun-number slip?",
+            "prompt": "4. Both articles agree water conservation is urgent; ______, they differ on which financing model scales fastest.",
             "opts": [
-              "One of the main reason is that water scarcity is rising.",
-              "One of the main reasons is that water scarcity is rising.",
-              "One of the main reason are that water scarcity is rising."
+              "however",
+              "unless",
+              "because of"
             ],
-            "ans": "One of the main reasons is that water scarcity is rising.",
-            "category": "error_spot",
-            "explanation": "After \"one of the\" the noun must be plural; \"reasons\" is correct."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" pivots smoothly from shared agreement to analytical divergence."
           },
           {
             "id": "q5",
-            "prompt": "5. Which version sounds natural for expressing dependence on rainfall?",
+            "prompt": "5. Which closing statement exemplifies Advanced academic poise at a Reading Colloquium?",
             "opts": [
-              "It is depending on local rainfall.",
-              "It depend on local rainfall.",
-              "It depends on local rainfall."
+              "One of the main reason I finished is that both papers tell good things.",
+              "By distinguishing verified evidence from differing policy implications, concise synthesis empowers students to evaluate complex debates objectively.",
+              "Reading long articles takes too much time anyway."
             ],
-            "ans": "It depends on local rainfall.",
-            "category": "error_spot",
-            "explanation": "\"Depends\" is the correct simple present form; the progressive \"is depending\" is unnecessary."
+            "ans": "By distinguishing verified evidence from differing policy implications, concise synthesis empowers students to evaluate complex debates objectively.",
+            "category": "register",
+            "explanation": "Elevated precision and concise synthesis conclude Unit 16 at full Advanced mastery."
           }
         ],
         "writingPrompt": "Write a 45-70 word spoken-style paragraph summarizing the article’s main claim and two pieces of evidence, using your own words.",
         "writingPlaceholder": "Example: The author argues that ... The study shows ... and ... In short, ...",
-        "writingSample": "When speaking concisely to summarize the article at our Quetta reading colloquium, I highlighted the author’s central claim that smarter farm irrigation sharply reduces water waste. Paraphrasing the study cleanly in my own words, I cited two pieces of concrete evidence: drip irrigation cut field losses by twenty percent, and rainwater harvesting lowered seasonal consumption by fifteen percent. Together, these verified figures offer a practical conservation roadmap.",
+        "writingSample": "At Quetta’s Inter-School Academic Reading Colloquium, synthesizing non-fiction articles required balancing objective accuracy with concise paraphrasing. One of the main reasons careful synthesis matters is that credible studies often reach different recommendations even while sharing identical regional data. In our climate reading brief, we identified the author’s central claim clearly, paraphrased two concrete pieces of hydrological evidence in our own words, and noted that orchard conservation ultimately depends on local winter rainfall. Speaking clearly from concise bullet notes rather than memorized scripts proved genuine analytical mastery across reading, writing, and academic discussion.",
         "rubricKeywords": [
           "claim",
           "evidence",
@@ -1158,7 +1763,35 @@
           "Include the author’s main claim at the start of your paragraph.",
           "Present exactly two pieces of evidence, each introduced with a signal phrase.",
           "Paraphrase the evidence using different wording and keep the total under 80 words."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u17",
+          "prompt": "Bridge from Intermediate Unit 15: bring your objective newsroom fact-checking mindset into Quetta’s Academic Reading Colloquium to synthesize two credible claims cleanly.",
+          "answerHint": "Try \"One of the main reasons this synthesis holds credibility is that both objective studies verify local rainfall evidence before drawing practical implications.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "one of the main reasons",
+            "linkingGuide": "WUN uv thuh MAYN REE-zunz",
+            "ipa": "/wʌn əv ðə meɪn ˈriː.zənz/",
+            "tip": "Always keep the noun plural after \"one of the main...\" (\"reasons\", never \"reason\")."
+          },
+          {
+            "phrase": "it depends on local rainfall",
+            "linkingGuide": "it dih-PENDZ on LOH-kul RAYN-fawl",
+            "ipa": "/ɪt dɪˈpendz ɒn ˈləʊ.kəl ˈreɪn.fɔːl/",
+            "tip": "Keep stative \"depends on\" crisp in simple present (never \"is depending on\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 16 Academic Reading Checkpoint if you spot a plural or stative-verb slip:",
+          "phrases": [
+            "Sorry — one of the main reasons recharge varies is geology, keeping \"reasons\" plural.",
+            "Let me phrase that concisely: long-term storage depends on local rainfall, not \"is depending on\".",
+            "To close my synthesis, distinguishing verifiable evidence from author bias turns reading into clear independent thinking."
+          ],
+          "urduTip": "\"one of the main\" کے بعد جمع اسم (\"reasons\") اور \"depends on\" ہمیشہ حال مطلق میں بولیں۔"
+        }
       }
     }
   ]

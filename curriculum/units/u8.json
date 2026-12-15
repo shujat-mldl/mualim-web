@@ -6,7 +6,7 @@
   "focusSkills": "Speaking, Vocabulary & Critical Thinking",
   "summary": "Use natural everyday expressions, support peers empathetically, and defend balanced arguments calmly in extended debate.",
   "whyItMatters": "Helps you move from prepared answers to fluent, independent English conversation.",
-  "speakingTargetMin": 44,
+  "speakingTargetMin": 66,
   "objectives": [
     "Use everyday English expressions naturally in conversation.",
     "Respond politely to a counter-argument during a structured debate."
@@ -77,6 +77,30 @@
       "ipa": "/rɪˈspekt.fəl.i ˌdɪs.əˈɡriː/",
       "urdu": "ادب سے اختلاف کرنا",
       "ex": "Strong debaters respectfully disagree with an idea without ever attacking a person."
+    },
+    {
+      "word": "concede",
+      "ipa": "/kənˈsiːd/",
+      "urdu": "جزوی طور پر تسلیم کرنا",
+      "ex": "In parliamentary debate, it is wise to concede an opponent’s strongest detail before rebutting."
+    },
+    {
+      "word": "rebuttal",
+      "ipa": "/rɪˈbʌt.əl/",
+      "urdu": "مدلل جوابی دلیل",
+      "ex": "A focused rebuttal addresses the logic of a claim calmly rather than raising your voice."
+    },
+    {
+      "word": "burnout",
+      "ipa": "/ˈbɜːn.aʊt/",
+      "urdu": "شدید ذہنی و جسمانی تھکن",
+      "ex": "Scheduling rest days prevents exam-season burnout and protects sustained academic focus."
+    },
+    {
+      "word": "find middle ground",
+      "ipa": "/faɪnd ˈmɪd.əl ɡraʊnd/",
+      "urdu": "درمیانی متوازن راستہ نکالنا",
+      "ex": "Student debaters in Karachi helped both houses find middle ground on guided tablet use."
     }
   ],
   "requiresCheckpoint": true,
@@ -211,7 +235,7 @@
           "We’re on the same page about needing more revision time, and we could also review past papers together."
         ],
         "speakPrompt": "Your friend suggests studying all subjects at once. Paraphrase their idea, add a calming phrase, and suggest a step-by-step plan.",
-        "speakStarter": "\"So you think we should study everything together — take a breather, and then we could tackle each subject step by step.\"",
+        "speakStarter": "\"I know you are feeling quite stressed before exams — let us take a breather for ten minutes, get on the same page, and tackle ______ step by step.\"",
         "speakingFrame": [
           "1. Acknowledge & paraphrase: \"So you suggest we study all subjects together...\"",
           "2. Add a calming expression: \"Take a breather, then...\"",
@@ -220,68 +244,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence uses a natural calming expression?",
+            "prompt": "1. Before Friday’s physics mock exam, several classmates admitted feeling quite ______.",
             "opts": [
-              "Take a breather — let’s stretch for a minute.",
-              "I need a break now.",
-              "Stop talking."
+              "having too much tension",
+              "tensioned",
+              "stressed"
             ],
-            "ans": "Take a breather — let’s stretch for a minute.",
-            "category": "structure",
-            "explanation": "\"Take a breather\" is a common idiom to suggest a short pause."
+            "ans": "stressed",
+            "category": "error_spot",
+            "explanation": "Natural English says \"feeling stressed / overwhelmed\", never \"having too much tension\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct verb form to complete: \"We ___ hard for the upcoming exams.\"",
+            "prompt": "2. If our team wants to shine in the inter-house debate, we must ______ hard all week.",
             "opts": [
-              "working",
               "work",
-              "worked"
+              "do hard",
+              "making"
             ],
             "ans": "work",
-            "category": "tense",
-            "explanation": "Use the base form \"work\" with the modal \"must\" implied; \"We must work hard\"."
+            "category": "structure",
+            "explanation": "Use verb + adverb (\"work hard\"), not \"do hard work\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best links agreement to a new suggestion?",
+            "prompt": "3. After ninety minutes of intense revision, stepping outside to ______ a breather refreshes your focus.",
             "opts": [
-              "However",
-              "Because",
-              "Building on that"
+              "make",
+              "take",
+              "say"
             ],
-            "ans": "Building on that",
-            "category": "connector",
-            "explanation": "\"Building on that\" smoothly adds a new idea after agreeing."
+            "ans": "take",
+            "category": "collocation",
+            "explanation": "\"Take a breather\" is the natural idiom meaning take a short restorative break."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common phrasing slip about stress?",
+            "prompt": "4. The syllabus looked enormous at first; ______, breaking it step by step made every chapter manageable.",
             "opts": [
-              "I am having too much tension before the test.",
-              "I am having tension a lot before the test.",
-              "I am feeling quite stressed before the test."
+              "because of",
+              "unless",
+              "however"
             ],
-            "ans": "I am feeling quite stressed before the test.",
-            "category": "error_spot",
-            "explanation": "Replace the literal \"having too much tension\" with \"feeling quite stressed\" for natural English."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" pivots smoothly from initial overwhelm to practical relief."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly expresses the natural phrasing for working hard?",
+            "prompt": "5. Which peer response uses the most natural, supportive everyday English during exam week?",
             "opts": [
-              "We must work hard for the project.",
-              "We must do hard work for the project.",
-              "We must do hard workly for the project."
+              "It makes sense to feel overwhelmed right now — let us take a breather and get on the same page step by step.",
+              "Why are you having tension? Just do hard work silently.",
+              "Exams are easy for smart people, stop worrying."
             ],
-            "ans": "We must work hard for the project.",
-            "category": "error_spot",
-            "explanation": "Use \"work hard\"; the verb \"work\" already conveys effort, so \"do hard work\" is redundant."
+            "ans": "It makes sense to feel overwhelmed right now — let us take a breather and get on the same page step by step.",
+            "category": "register",
+            "explanation": "Natural idioms combined with empathy immediately reassure a stressed classmate."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing a study-break conversation where you used everyday expressions to stay calm and helped a friend plan a step-by-step revision schedule.",
         "writingPlaceholder": "Example: During the break we said \"take a breather\" and then decided to review math first, followed by physics...",
-        "writingSample": "During our short break in the courtyard, I said, \"Take a breather — a quick walk will clear our heads.\" We agreed we were on the same page about needing more practice, then planned to cover math step by step, followed by physics, and finally chemistry. I admitted I was feeling quite stressed about the chemistry chapter, and we all promised to work hard together for the upcoming exams.",
+        "writingSample": "During mid-term week on our shaded Lahore courtyard bench, my study partner admitted she was feeling quite stressed about four overlapping revision tests. Rather than rushing straight back into textbooks, I suggested we take a breather for ten minutes and get on the same page about a calmer evening routine. We agreed that although we must work hard before exams, tackling one tough chapter step by step builds far steadier confidence than panicking at midnight. Using warm, everyday expressions immediately lifted the stress and helped both of us return to class focused and refreshed.",
         "rubricKeywords": [
           "breather",
           "stress",
@@ -293,8 +317,36 @@
         "writingChecklist": [
           "Start with the setting and who you were speaking with.",
           "Include at least two everyday expressions (e.g., \"take a breather\", \"on the same page\").",
-          "Show the step-by-step plan and use the corrected L1 phrases (\"feeling stressed\", \"work hard\")."
-        ]
+          "Show the step-by-step plan and use the corrected Urdu-to-English phrases (\"feeling stressed\", \"work hard\")."
+        ],
+        "spiralReview": {
+          "fromUnitId": "u7",
+          "prompt": "Bridge from Unit 16: notice how academic reading relies on concise evidence, whereas supportive peer conversation blends natural everyday expressions (\"take a breather\", \"step by step\") with calm tone.",
+          "answerHint": "Try \"Even though we must work hard before finals, let us take a breather on the courtyard bench and plan our revision step by step.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "take a breather",
+            "linkingGuide": "TAYK-uh BREE-ther",
+            "ipa": "/teɪk ə ˈbriː.ðər/",
+            "tip": "Link \"take-a\" smoothly with a soft voiced \"th\" in \"breather\" for warm conversational rhythm."
+          },
+          {
+            "phrase": "we must work hard",
+            "linkingGuide": "wee must WURK HARD",
+            "ipa": "/wiː mʌst wɜːk hɑːd/",
+            "tip": "Say \"work hard\" directly — never \"do hard work\" (\"work\" is already a strong verb!)."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a Lahore courtyard study break when swapping awkward literal translations for natural English expressions:",
+          "phrases": [
+            "Sorry — I meant \"I am feeling quite stressed\", not \"having too much tension\".",
+            "Let me phrase that naturally: we must work hard step by step (not \"do hard work\") while protecting rest.",
+            "Are we on the same page about taking a ten-minute breather before starting chemistry?"
+          ],
+          "urduTip": "\"tension\" کے بجائے \"feeling quite stressed / overwhelmed\" اور \"do hard work\" کے بجائے \"work hard\" بولیں۔"
+        }
       }
     },
     {
@@ -427,7 +479,7 @@
           "You really ought to get a good night’s sleep so you’ll feel more confident tomorrow."
         ],
         "speakPrompt": "Your classmate worries they’ll forget their arguments during the debate. Respond empathetically and suggest one calming step.",
-        "speakStarter": "\"It makes sense that you feel ___; you might try ___ to help you feel more ___.\"",
+        "speakStarter": "\"It makes complete sense that you feel nervous before ______. Try not to worry — you really ought to ______, and we could rehearse ______ together step by step.\"",
         "speakingFrame": [
           "1. Acknowledge the feeling: \"It makes sense that you feel ___\"",
           "2. Offer a gentle suggestion with a soft modal: \"You might try ___\"",
@@ -436,68 +488,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase best validates a peer’s feeling?",
+            "prompt": "1. Before tomorrow’s oral showcase, you really ______ to get eight hours of restful sleep.",
             "opts": [
-              "You are wrong about feeling nervous",
-              "It makes sense that you feel anxious",
-              "Stop feeling that way"
+              "should must",
+              "ought",
+              "must should"
             ],
-            "ans": "It makes sense that you feel anxious",
-            "category": "structure",
-            "explanation": "The phrase acknowledges the emotion politely without judgment."
+            "ans": "ought",
+            "category": "error_spot",
+            "explanation": "Never stack two modals (\"should must\"); use either \"should sleep\" or \"ought to sleep\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct soft modal sentence for a suggestion:",
+            "prompt": "2. Warm peer feedback helps ______ nervous ninth-graders minutes before walking onto the stage.",
             "opts": [
-              "You might try breathing exercises now",
-              "You must try breathing exercises now",
-              "You should must try breathing exercises now"
+              "shout",
+              "argue",
+              "reassure"
             ],
-            "ans": "You might try breathing exercises now",
-            "category": "connector",
-            "explanation": "\"You might\" offers a gentle, non-imperative suggestion."
+            "ans": "reassure",
+            "category": "collocation",
+            "explanation": "\"Reassure nervous speakers\" is the exact supportive mentoring collocation."
           },
           {
             "id": "q3",
-            "prompt": "3. Which verb form completes the sentence about past preparation?",
+            "prompt": "3. An ______ listener validates a friend’s feelings first before offering one gentle suggestion.",
             "opts": [
-              "collaborate",
-              "collaborating",
-              "collaborated"
+              "empathetic",
+              "careless",
+              "noisy"
             ],
-            "ans": "collaborated",
-            "category": "tense",
-            "explanation": "Past simple \"collaborated\" matches the past time reference."
+            "ans": "empathetic",
+            "category": "structure",
+            "explanation": "Adjective \"empathetic\" cleanly modifies \"listener\" after \"An\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common preposition slip in this everyday phrase?",
+            "prompt": "4. Speaking onstage can feel daunting at first; ______, practicing aloud with a friend builds calm poise.",
             "opts": [
-              "Try not to worry the debate",
-              "Try not to worry about the debate",
-              "Try not to worry"
+              "unless",
+              "nevertheless",
+              "because of"
             ],
-            "ans": "Try not to worry",
-            "category": "error_spot",
-            "explanation": "\"Worry\" does not take a preposition; adding \"about\" repeats the meaning."
+            "ans": "nevertheless",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" balances honest acknowledgement of nerves with encouraging reassurance."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly uses the recommended phrasing to avoid a double-modal slip?",
+            "prompt": "5. Which mentoring response best replaces \"Don’t take tension\" with genuine empathy?",
             "opts": [
-              "You should must sleep early before the debate",
-              "You really ought to sleep early before the debate",
-              "You ought must sleep early before the debate"
+              "Don’t take tension — everyone passes easily.",
+              "You should must memorize every word tonight.",
+              "It makes complete sense to feel nervous before speaking onstage; try not to worry, and let us rehearse your opening hook step by step."
             ],
-            "ans": "You really ought to sleep early before the debate",
-            "category": "error_spot",
-            "explanation": "Use a single modal \"ought to\" with an intensifier; avoid the redundant \"should must\"."
+            "ans": "It makes complete sense to feel nervous before speaking onstage; try not to worry, and let us rehearse your opening hook step by step.",
+            "category": "register",
+            "explanation": "Validating emotions before proposing one concrete rehearsal step defines empathetic register."
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing how you helped a classmate feel calmer before a debate, using an empathetic validation and one gentle suggestion.",
         "writingPlaceholder": "Example: My friend was nervous about the debate, so I said ...",
-        "writingSample": "Before our Islamabad oral presentation, my classmate felt anxious about forgetting her key points. Using empathetic language, I paused to validate her worry calmly: \"It makes complete sense to feel nervous before speaking to a large hall.\" Next, I softened my advice with a polite modal and suggested taking a short breather, reviewing three bullet cues, and sleeping early. By morning, she felt calm, reassured, and ready to present.",
+        "writingSample": "Before last Thursday’s oral presentation showcase in Islamabad, a younger mentee felt deeply overwhelmed about forgetting her opening lines onstage. Rather than brushing off her nerves, I leaned on calm empathy to validate how completely natural pre-speech butterflies feel even for experienced debaters. Next, I used gentle soft modal suggestions: \"Try not to worry — you really ought to sleep early tonight, and we could practice your three bullet cards step by step after lunch.\" Hearing that warm, practical reassurance helped her walk onto the auditorium stage smiling, balanced, and poised.",
         "rubricKeywords": [
           "empathy",
           "validate",
@@ -510,7 +562,30 @@
           "Include an empathetic validation phrase (e.g., \"It makes sense that you feel...\").",
           "Use one soft modal suggestion (e.g., \"you might try...\").",
           "Check that no preposition follows \"worry\" and that only one modal appears in the recommendation."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "try not to worry",
+            "linkingGuide": "TRY not tuh WUR-ee",
+            "ipa": "/traɪ nɒt tə ˈwʌr.i/",
+            "tip": "Replace \"Don’t take tension\" with warm, reassuring \"Try not to worry — we can break it down.\""
+          },
+          {
+            "phrase": "you really ought to",
+            "linkingGuide": "yoo REEL-ee AWT tuh",
+            "ipa": "/juː ˈrɪə.li ɔːt tə/",
+            "tip": "Use one clean modal (\"should\" or \"ought to\") — never double modals (\"should must\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In an Islamabad study room when reassuring a nervous speaker before an oral presentation:",
+          "phrases": [
+            "Sorry — instead of saying \"Don’t take tension\", let me say: try not to worry, it makes total sense to feel butterflies before speaking.",
+            "Let me soften that advice: you really ought to sleep by ten tonight (not \"should must\"), so your voice stays steady.",
+            "Would running through your opening hook once together help reassure you before assembly?"
+          ],
+          "urduTip": "دوست کو تسلی دینے کے لیے \"Don’t take tension\" کے بجائے \"Try not to worry\" اور دوہرے modal (\"should must\") سے بچیں۔"
+        }
       }
     },
     {
@@ -643,7 +718,7 @@
           "Even though it helps, it can still distract students if not monitored carefully."
         ],
         "speakPrompt": "Your opponent says tablets cause distraction. Concede the valid point and give a calm rebuttal supporting limited use.",
-        "speakStarter": "\"While I appreciate that tablets can distract, I respectfully disagree because...\"",
+        "speakStarter": "\"While I appreciate my opponent’s point about ______, I respectfully disagree because ______. Even though digital tools help ______, they can still ______ unless we keep balance.\"",
         "speakingFrame": [
           "1. Acknowledge the opponent’s valid point: \"While I appreciate that...\"",
           "2. State your respectful disagreement: \"I respectfully disagree with...\"",
@@ -652,68 +727,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the most polite way to express disagreement in a debate:",
+            "prompt": "1. While I appreciate my opponent’s thorough preparation, I respectfully ______ with that conclusion.",
             "opts": [
-              "I don't like that at all",
-              "I totally disagree with that",
-              "I respectfully disagree with that"
+              "disagree",
+              "am disagree",
+              "am totally disagree"
             ],
-            "ans": "I respectfully disagree with that",
-            "category": "structure",
-            "explanation": "Adding \"respectfully\" keeps the tone courteous while still showing opposition."
+            "ans": "disagree",
+            "category": "error_spot",
+            "explanation": "\"Disagree\" is a full action verb — say \"I respectfully disagree\", never \"I am disagree\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Which sentence correctly uses \"while\" to concede a point?",
+            "prompt": "2. Even though study tablets accelerate lookup speed, they ______ distract unfocused learners during class.",
             "opts": [
-              "While I appreciate that tablets help, they also cause distraction.",
-              "While I appreciate that tablets help, it can still distract students.",
-              "While I appreciate that tablets help, however it distracts."
+              "still can",
+              "can still",
+              "but can"
             ],
-            "ans": "While I appreciate that tablets help, they also cause distraction.",
-            "category": "error_spot",
-            "explanation": "\"While...\" introduces a concession; the second clause should be a simple statement, not a modal phrase."
+            "ans": "can still",
+            "category": "structure",
+            "explanation": "After \"Even though...\", avoid \"but\"; place \"still\" neatly between modal and base verb (\"can still distract\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Fill in the blank: \"Even though it helps, ___ still distract students.\"",
+            "prompt": "3. A disciplined debater acknowledges one fair point briefly before delivering a sharp ______.",
             "opts": [
-              "it may",
-              "it can",
-              "it will"
+              "tiredness",
+              "rumour",
+              "rebuttal"
             ],
-            "ans": "it can",
-            "category": "tense",
-            "explanation": "\"Can\" expresses possibility, matching the contrast introduced by \"Even though\"."
+            "ans": "rebuttal",
+            "category": "collocation",
+            "explanation": "\"Deliver a sharp rebuttal\" is standard parliamentary debate phrasing."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common preposition slip?",
+            "prompt": "4. Digital quizzes give immediate feedback; ______, unchecked notifications fragment deep reading concentration.",
             "opts": [
-              "I respectfully disagree with that",
-              "I am totally disagree with that",
-              "I disagree with that totally"
+              "however",
+              "unless",
+              "because of"
             ],
-            "ans": "I respectfully disagree with that",
-            "category": "error_spot",
-            "explanation": "\"Disagree\" does not need \"totally\" and needs a polite adverb before it."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" cleanly introduces the opposing trade-off in a structured debate."
           },
           {
             "id": "q5",
-            "prompt": "5. Choose the sentence that correctly fixes the slip \"Even though it helps, still it distracts\":",
+            "prompt": "5. Which parliamentary debate rebuttal addresses an opponent with the highest poise and respect?",
             "opts": [
-              "Even though it helps, it still distracts",
-              "Even though it helps, still it distracts students",
-              "Even though it helps, it can still distract students"
+              "I am totally disagree because your side makes zero sense!",
+              "While I appreciate the honourable speaker’s point on quick research, I respectfully disagree because unguided screens reduce sustained focus.",
+              "Even though you spoke loudly, but I am right."
             ],
-            "ans": "Even though it helps, it can still distract students",
-            "category": "error_spot",
-            "explanation": "Use \"it can still\" to make the sentence grammatical and natural."
+            "ans": "While I appreciate the honourable speaker’s point on quick research, I respectfully disagree because unguided screens reduce sustained focus.",
+            "category": "register",
+            "explanation": "Courteous concession followed by calm evidence-based rebuttal wins both judges and audiences."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a debate you participated in, mentioning how you acknowledged an opponent’s point and gave a calm rebuttal.",
         "writingPlaceholder": "Example: In our house debate on tablets, I said, \"While I appreciate...\" and then suggested a balanced guideline...",
-        "writingSample": "In our inter-house debate on digital study tools, I acknowledged that tablets can increase student engagement, but I respectfully disagreed that they always improve learning. I suggested setting clear usage rules and a short teacher training session to balance the benefits with potential distractions. This approach kept the discussion constructive and helped our house win the argument.",
+        "writingSample": "During our Karachi inter-house parliamentary debate on classroom tablets, handling strong counterarguments calmly proved far more persuasive than raising our voices. Whenever the opposing speaker cited faster online research, I began by acknowledging that valid benefit with genuine respect before presenting my focused rebuttal. Specifically, even though a digital tablet helps learners look up definitions rapidly, it can still distract students during deep reading unless schools establish clear balance guidelines. Concluding with a respectful compromise—pairing timed digital lookup blocks with distraction-free print reading—won unanimous praise from the judges.",
         "rubricKeywords": [
           "acknowledge",
           "respect",
@@ -726,7 +801,30 @@
           "Start by naming the debate topic and your house team.",
           "Include a concession phrase (e.g., \"While I appreciate that...\") and a respectful disagreement.",
           "End with a balanced solution or suggestion that shows critical thinking."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "I respectfully disagree",
+            "linkingGuide": "y rih-SPEKT-ful-ee dis-uh-GREE",
+            "ipa": "/aɪ rɪˈspekt.fəl.i ˌdɪs.əˈɡriː/",
+            "tip": "Use simple verb \"disagree\" directly — never \"I am totally disagree\"."
+          },
+          {
+            "phrase": "even though it helps, ↗ it can still distract ↘",
+            "linkingGuide": "EE-vun thoh it HELPS ↗ / it kun STIL dih-STRAKT ↘",
+            "ipa": "/ˈiː.vən ðəʊ ɪt helps ɪt kæn stɪl dɪˈstrækt/",
+            "tip": "Place \"still\" naturally inside the verb phrase (\"can still distract\") rather than starting the clause with \"still it...\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During Karachi inter-house parliamentary debate when sharpening a rebuttal cleanly:",
+          "phrases": [
+            "Sorry — I respectfully disagree with that claim, using simple present \"disagree\" without \"am\".",
+            "Let me phrase that contrast cleanly: even though tablets speed up research, they can still distract readers without clear limits.",
+            "To acknowledge your strongest detail first, digital dictionaries do save time — yet focused print reading protects deeper concentration."
+          ],
+          "urduTip": "\"I am disagree\" غلط ہے؛ ہمیشہ \"I respectfully disagree\" کہیں اور \"Even though\" کے فوراً بعد \"still\" یا \"but\" نہ لگائیں۔"
+        }
       }
     },
     {
@@ -859,7 +957,7 @@
           "Consequently, limiting screen time can boost overall wellbeing in school."
         ],
         "speakPrompt": "Debate with a partner about daily screen-time limits. Use while, nevertheless, and consequently to weigh both sides.",
-        "speakStarter": "\"While some argue that screens are essential, nevertheless we must consider health impacts, consequently we could set a 2-hour limit.\"",
+        "speakStarter": "\"While educational apps support ______, on the other hand late-night screens ______. Nevertheless, ______; consequently, fewer students feel exhausted when schools promote ______.\"",
         "speakingFrame": [
           "1. State the first viewpoint with \"while\".",
           "2. Add a concession using \"nevertheless\".",
@@ -868,68 +966,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses \"while\" to show contrast?",
+            "prompt": "1. Online tutorials clarify math steps; on the other ______, late-night screens strain tired eyes.",
             "opts": [
-              "Many students love phones while they love studying.",
-              "Many students love phones, while they often stay up late.",
-              "Many students love phones, while they love studying."
+              "side",
+              "way",
+              "hand"
             ],
-            "ans": "Many students love phones, while they often stay up late.",
-            "category": "structure",
-            "explanation": "\"While\" introduces a contrasting clause; the sentence shows two opposing ideas."
+            "ans": "hand",
+            "category": "error_spot",
+            "explanation": "The standard English contrast idiom is \"on the other hand\", never \"on the other side\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct form for a concession after acknowledging a point:",
+            "prompt": "2. During busy test weeks, ______ students protect a full eight hours of sleep than they should.",
             "opts": [
-              "Screens cause eye strain, nevertheless they are useful.",
-              "Screens cause eye strain, nevertheless, they are useful.",
-              "Screens cause eye strain, nevertheless is useful."
+              "fewer",
+              "less",
+              "much"
             ],
-            "ans": "Screens cause eye strain, nevertheless they are useful.",
-            "category": "connector",
-            "explanation": "\"Nevertheless\" is placed directly before the new clause without extra commas."
+            "ans": "fewer",
+            "category": "structure",
+            "explanation": "Plural countable noun \"students\" requires \"fewer\", not \"less\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Which option correctly uses \"consequently\" to link cause and effect?",
+            "prompt": "3. Setting a calm evening screen curfew protects student ______ throughout demanding exam terms.",
             "opts": [
-              "Students skip sleep, consequently their grades drop.",
-              "Students skip sleep consequently their grades drop.",
-              "Students skip sleep, consequently, their grades drop."
+              "rumour",
+              "wellbeing",
+              "deadline"
             ],
-            "ans": "Students skip sleep, consequently their grades drop.",
-            "category": "connector",
-            "explanation": "A single comma before \"consequently\" is sufficient; no extra comma after."
+            "ans": "wellbeing",
+            "category": "collocation",
+            "explanation": "\"Protect student wellbeing\" is a crisp Advanced civic and health collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common phrasing slip about contrast phrasing?",
+            "prompt": "4. Late scrolling delays deep sleep; ______, morning focus drops sharply in first-period labs.",
             "opts": [
-              "On the other side, screens tire eyes.",
-              "On the other side screens tire eyes.",
-              "On the other hand, screens tire our eyes."
+              "although",
+              "unless",
+              "consequently"
             ],
-            "ans": "On the other hand, screens tire our eyes.",
-            "category": "error_spot",
-            "explanation": "Use the idiomatic \"on the other hand\" and include the possessive \"our\"."
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" signals a direct cause-effect outcome in formal argument paragraphs."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly fixes the countable noun slip?",
+            "prompt": "5. Last term Peshawar prefects ______ a voluntary nine-o’clock digital-curfew challenge across five classes.",
             "opts": [
-              "Less students sleep eight hours each night.",
-              "Fewer students sleep eight hours each night.",
-              "Less students sleep eight hour each night."
+              "launched",
+              "launch",
+              "launching"
             ],
-            "ans": "Fewer students sleep eight hours each night.",
-            "category": "error_spot",
-            "explanation": "\"Fewer\" is used with countable nouns like \"students\"; the verb phrase remains unchanged."
+            "ans": "launched",
+            "category": "tense",
+            "explanation": "\"Last term\" requires simple past tense \"launched\"."
           }
         ],
         "writingPrompt": "Write a 45–90 word paragraph weighing the benefits and drawbacks of daily screen-time for students, using while, nevertheless, and consequently.",
         "writingPlaceholder": "Example: While many students enjoy online games, nevertheless they can strain their eyes, consequently ...",
-        "writingSample": "While educational apps and online research tools help students review lessons efficiently, excessive evening screen time can strain eyes and disrupt healthy sleep. Nevertheless, banning devices completely ignores their real classroom value; consequently, families and schools need a thoughtful balance. Setting a reasonable two-hour evening limit and encouraging outdoor breaks protects student wellbeing, sharpens morning concentration, and supports healthier daily study habits across our campus.",
+        "writingSample": "In Peshawar’s student wellbeing bulletin, our editorial board weighed healthy screen-time balance carefully. While educational apps and recorded lessons clearly help learners revise difficult formulas independently, on the other hand unchecked late-night scrolling tires eyes and disrupts deep restorative sleep. Consequently, fewer students consistently get eight restful hours during intense exam weeks, which lowers morning concentration. Nevertheless, banning helpful study devices completely is neither realistic nor necessary. Setting a simple family screen curfew one hour before bedtime protects student wellbeing while keeping purposeful daytime digital tools productive and balanced.",
         "rubricKeywords": [
           "while",
           "nevertheless",
@@ -942,17 +1040,524 @@
           "Include both sides of the issue using the three target connectors.",
           "Use accurate countable-noun language (e.g., \"fewer students\").",
           "Maintain consistent verb tense throughout the paragraph."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "on the other hand",
+            "linkingGuide": "on thee UTH-er HAND",
+            "ipa": "/ɒn ðiː ˈʌð.ər hænd/",
+            "tip": "Always use the exact English idiom \"on the other hand\" (never \"on the other side\")."
+          },
+          {
+            "phrase": "fewer students sleep eight hours",
+            "linkingGuide": "FYOO-er STYOO-dunts SLEEP ayt OURZ",
+            "ipa": "/ˈfjuː.ər ˈstjuː.dənts sliːp eɪt ˈaʊəz/",
+            "tip": "Use \"fewer\" with plural countable \"students\" (never \"less students\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In the Peshawar school library when editing a balanced screen-time essay for precision:",
+          "phrases": [
+            "Sorry — on the other hand (not \"on the other side\"), late-night screens strain our eyes and delay rest.",
+            "Let me fix that quantifier: fewer students sleep eight hours during finals, since \"students\" is countable.",
+            "Weaving \"while\", \"nevertheless\", and \"consequently\" gives our wellbeing position piece genuine balance."
+          ],
+          "urduTip": "مخالف پہلو کے لیے ہمیشہ \"On the other hand\" اور گنے جانے والے \"students\" کے لیے \"fewer students\" لکھیں۔"
+        }
       }
     },
     {
       "id": "u8-l5",
       "unitId": "u8",
       "orderIndex": 5,
-      "title": "Unit 8 Fluency & Structured Debate Checkpoint",
-      "lessonType": "checkpoint",
+      "title": "Steelmanning Opposing Views & Making Principled Concessions",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Master the highest form of parliamentary persuasion: steelmanning your opponent’s strongest argument fairly, making a principled concession (\"concede\"), delivering a surgical rebuttal (\"rebuttal\"), and proposing realistic middle ground (\"find middle ground\").",
+        "whyMatters": "Attacking a weak caricature of the other side convinces nobody; when you represent your opponent’s best perspective accurately before rebutting, judges recognize true intellectual maturity.",
+        "urduIntro": "اس سبق میں آپ مخالف فریق کے مضبوط ترین نکتے کو دیانتداری سے تسلیم کرنے (concede)، مدلل جوابی دلیل (rebuttal) دینے اور متوازن درمیانی راستہ (middle ground) نکالنے کا فن سیکھیں گے۔",
+        "scenario": {
+          "setting": "Campus Parliamentary Debate Society — Karachi",
+          "role": "Deputy Speaker debating whether schools should shorten daily homework in favour of community sports and speaking clubs",
+          "goal": "Steelman the opposing perspective fairly, concede one valid point, deliver a crisp rebuttal, and propose middle ground using \"concede\", \"rebuttal\", \"perspective\", and \"find middle ground\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two classic debate slips (\"Although..., but...\" and dismissive \"zero logic\"), then reveal championship parliamentary English:",
+          "slipSentence": "Although you have a point, but your side has zero logic on homework!",
+          "correctedSentence": "Although I gladly concede that structured homework reinforces exam practice, my rebuttal focuses on the wider trade-off — and both houses can find middle ground through quality over volume.",
+          "why": "Never use \"but\" after \"Although...\", and replace personal dismissal (\"zero logic\") with a principled concession + focused rebuttal."
+        },
+        "conceptTitle": "Steelman -> Concede -> Rebut -> Find Middle Ground",
+        "conceptLead": "Build unbeatable debate credibility in four crisp beats: articulate the best version of your opponent’s perspective, concede what is genuinely true, deliver your evidence-backed rebuttal, and offer principled middle ground.",
+        "urduConcept": "بہترین مناظرے کے چار مراحل: مخالف نکتۂ نظر کو دیانتداری سے بیان کریں، جائز بات تسلیم کریں (concede)، مضبوط جوابی دلیل (rebuttal) دیں اور متوازن حل تجویز کریں۔",
+        "keyRules": [
+          {
+            "title": "Never Pair \"Although\" With \"But\" in the Same Sentence",
+            "rule": "Write \"Although I concede that drills build accuracy, excessive nightly homework causes fatigue\" — never \"Although..., but...\".",
+            "example": "Although I concede that daily practice sharpens math fluency, four hours of nightly drills triggers exhaustion."
+          },
+          {
+            "title": "Steelman Before You Rebut",
+            "rule": "State the strongest, fairest version of your opponent’s case (\"At its strongest, the opposing perspective argues...\") so your rebuttal carries real weight.",
+            "example": "At its strongest, the opposing perspective rightly values consistent exam preparation; nevertheless, quality feedback beats sheer quantity."
+          },
+          {
+            "title": "Propose Principled Middle Ground",
+            "rule": "Close polarized debates by showing how both sides can find middle ground without sacrificing core standards.",
+            "example": "Both sides can find middle ground by capping nightly worksheets at forty focused minutes and adding speaking practice."
+          }
+        ],
+        "badExample": "\"Although you have a tiny point, but your whole argument has zero logic and should be rejected.\"",
+        "goodExample": "\"Although I gladly concede that consistent practice strengthens math recall, my rebuttal is that endless late-night worksheets erode alertness — so both sides can find middle ground through shorter, high-feedback assignments.\"",
+        "examples": [
+          {
+            "sentence": "I willingly concede that regular practice sharpens exam speed; nevertheless, sleep-deprived students retain far less.",
+            "tip": "Use \"willingly concede\" + \"nevertheless\" for championship cadence."
+          },
+          {
+            "sentence": "A principled rebuttal challenges the underlying evidence rather than mocking an opponent’s perspective.",
+            "tip": "Keep critique aimed squarely at ideas, never speakers."
+          },
+          {
+            "sentence": "Replacing repetitive copying with shorter analytical tasks lets both houses find middle ground effortlessly.",
+            "tip": "Concrete synthesis makes you sound like a natural leader."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Although you have a point, but I reject it",
+            "naturalEnglish": "Although I concede that point, the stronger evidence suggests...",
+            "urduHint": "\"Although\" کے ساتھ اسی جملے میں کبھی \"but\" نہیں لگتا۔",
+            "explanation": "In English, one contrast conjunction (\"Although\") links both clauses; adding \"but\" is ungrammatical."
+          },
+          {
+            "commonSlip": "Your side has zero logic",
+            "naturalEnglish": "While I respect that perspective, let us examine the wider trade-off",
+            "urduHint": "سخت ذاتی تنقید کے بجائے مخالف نکتۂ نظر کا احترام کرتے ہوئے وسیع تر پہلو پیش کریں۔",
+            "explanation": "Respectful framing keeps parliamentary debate intellectually rigorous and persuasive."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Khadija",
+            "line": "In tonight’s Karachi Parliamentary Debate round, the opposition argues that cutting daily homework could weaken students’ exam discipline.",
+            "highlight": "weaken students’ exam discipline",
+            "urduGloss": "آج رات کراچی پارلیمانی مناظرے میں مخالف ٹیم دلیل دیتی ہے کہ روزانہ ہوم ورک کم کرنے سے طلبہ کا امتحانی نظم کمزور ہو سکتا ہے۔"
+          },
+          {
+            "speaker": "Arsalan",
+            "line": "Rather than dismissing their case, let us steelman it first — we should openly concede that steady independent practice reinforces challenging math and writing skills.",
+            "highlight": "openly concede that steady independent practice",
+            "urduGloss": "ان کے مؤقف کو مسترد کرنے کے بجائے آؤ پہلے اس کے مضبوط پہلو کو تسلیم کریں — ہمیں کھلے دل سے ماننا چاہیے کہ مستقل مشق ریاضی اور تحریر کی مہارتیں پختہ کرتی ہے۔"
+          },
+          {
+            "speaker": "Khadija",
+            "line": "Brilliant — once I concede that valid perspective, how do I pivot into my rebuttal without slipping into \"Although..., but...\"?",
+            "highlight": "pivot into my rebuttal",
+            "urduGloss": "شاندار — جب میں وہ درست نکتہ تسلیم کر لوں تو \"Although..., but...\" کی غلطی کیے بغیر اپنی جوابی دلیل کی طرف کیسے بڑھوں؟"
+          },
+          {
+            "speaker": "Arsalan",
+            "line": "Try a clean comma pause: \"Although I concede that focused practice matters, three hours of repetitive copying drains sleep and weakens classroom curiosity.\"",
+            "highlight": "Although I concede that focused practice matters",
+            "urduGloss": "مختصر وقفے کے ساتھ یوں بولو: \"اگرچہ میں تسلیم کرتا ہوں کہ بامقصد مشق اہم ہے، لیکن تین گھنٹے کی تکراری نقل نیند اور تجسس کو کمزور کر دیتی ہے۔\""
+          },
+          {
+            "speaker": "Khadija",
+            "line": "That sounds so principled! Then I can close by inviting both houses to find middle ground: shorter, high-feedback assignments that protect evening wellbeing and club leadership.",
+            "highlight": "find middle ground",
+            "urduGloss": "یہ بے حد بااصول لگتا ہے! پھر میں دونوں فریقوں کو درمیانی راستہ نکالنے کی دعوت دے سکتی ہوں: مختصر مگر معیاری اسائنمنٹس جو شام کی تندرستی اور کلب قیادت دونوں کو محفوظ رکھیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "concede",
+            "stressGuide": "kun-SEED",
+            "ipa": "/kənˈsiːd/",
+            "tip": "Keep \"kun-\" quick and hold the long clear \"SEED\" vowel."
+          },
+          {
+            "word": "rebuttal",
+            "stressGuide": "rih-BUT-ul",
+            "ipa": "/rɪˈbʌt.əl/",
+            "tip": "Hit the middle syllable \"BUT\" crisply when signaling your counter-argument."
+          },
+          {
+            "word": "principled",
+            "stressGuide": "PRIN-suh-puld",
+            "ipa": "/ˈprɪn.sə.pəld/",
+            "tip": "Stress the opening \"PRIN\" cleanly to convey ethical debate leadership."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "ALTHOUGH I concede that point, ↗ / the wider evidence shows ↘",
+            "linkingGuide": "awl-THOH y kun-SEED that POYNT ↗ / thuh WY-der EV-ih-duns SHOHZ ↘",
+            "ipa": "/ɔːlˈðəʊ aɪ kənˈsiːd ðæt pɔɪnt ðə ˈwaɪ.dər ˈev.ɪ.dəns ʃəʊz/",
+            "tip": "Lift gently at the comma after your concession, then drop steadily into your rebuttal with zero \"but\"."
+          },
+          {
+            "phrase": "find middle ground",
+            "linkingGuide": "FYND MID-ul GROWND",
+            "ipa": "/faɪnd ˈmɪd.əl ɡraʊnd/",
+            "tip": "Deliver all three beats evenly so your compromise invitation sounds warm and statesmanlike."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "Mid-debate if you accidentally start a sentence with \"Although..., but...\" or want to restate an opponent’s view more fairly:",
+          "phrases": [
+            "Let me restate the opposing perspective at its strongest before offering my rebuttal.",
+            "Sorry — although I gladly concede that practice matters, excessive volume lowers retention (dropping \"but\").",
+            "Ultimately, both benches can find middle ground by prioritizing thoughtful feedback over worksheet length."
+          ],
+          "urduTip": "مناظرے میں توازن برقرار رکھنے کے لیے کہیں: \"Let me restate the opposing perspective at its strongest before offering my rebuttal.\""
+        },
+        "shadowLines": [
+          "Although I gladly concede that regular practice strengthens accuracy, excessive nightly worksheets erode rest.",
+          "Delivering a principled rebuttal lets both houses find middle ground on shorter, higher-quality assignments."
+        ],
+        "speakPrompt": "Deliver a 60-second Karachi Parliamentary Debate speech steelmanning your opponent’s case for daily homework. Open with a principled concession (\"Although I concede...\"), pivot cleanly into a calm rebuttal without \"but\", and invite both sides to find middle ground.",
+        "speakStarter": "\"At its strongest, the opposing perspective highlights ______. Although I gladly concede ______, my rebuttal focuses on ______. Ultimately, both houses can find middle ground by ______.\"",
+        "speakingFrame": [
+          "Steelman your opponent’s strongest argument fairly.",
+          "Make a clean concession (\"Although I concede..., [no but] my rebuttal is...\").",
+          "Close by offering realistic, principled middle ground."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Although I willingly ______ that regular drills build speed, marathon worksheets exhaust learners.",
+            "opts": [
+              "but concede",
+              "concede",
+              "conceding"
+            ],
+            "ans": "concede",
+            "category": "error_spot",
+            "explanation": "Use base verb \"concede\" cleanly and never add \"but\" after \"Although\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Delivering a calm, evidence-backed ______ impresses Karachi debate judges far more than shouting.",
+            "opts": [
+              "fatigue",
+              "headline",
+              "rebuttal"
+            ],
+            "ans": "rebuttal",
+            "category": "collocation",
+            "explanation": "\"Evidence-backed rebuttal\" is the premier parliamentary debate collocation."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Replacing lengthy copying with targeted problem sets helps both benches find ______ ground.",
+            "opts": [
+              "middle",
+              "heavy",
+              "empty"
+            ],
+            "ans": "middle",
+            "category": "collocation",
+            "explanation": "\"Find middle ground\" is the natural idiom for reaching balanced compromise."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. ______ we respect the goal of high exam standards, protecting student sleep sustains deeper memory.",
+            "opts": [
+              "Because of",
+              "While",
+              "Unless"
+            ],
+            "ans": "While",
+            "category": "connector",
+            "explanation": "\"While\" opens a principled concession clause before your main rebuttal."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which parliamentary floor speech models genuine steelmanning and respectful concession?",
+            "opts": [
+              "Although you talked a lot, but your side has zero logic!",
+              "Ignore the opposing perspective because our team wants less work.",
+              "At its strongest, the opposition rightly values steady exam practice; although I concede that point, shorter high-feedback tasks protect wellbeing and let us find middle ground."
+            ],
+            "ans": "At its strongest, the opposition rightly values steady exam practice; although I concede that point, shorter high-feedback tasks protect wellbeing and let us find middle ground.",
+            "category": "register",
+            "explanation": "Steelmanning + concession + middle ground represents the pinnacle of respectful Advanced debate."
+          }
+        ],
+        "writingPrompt": "Write an 86–106 word parliamentary debate speech excerpt for Karachi’s Debate Society steelmanning the value of homework, making a principled concession, delivering a calm rebuttal, and proposing middle ground.",
+        "writingPlaceholder": "Example: At its strongest, the opposing bench in our Karachi parliamentary debate rightly argues that consistent home practice reinforces challenging subjects...",
+        "writingSample": "At its strongest, the opposing bench in our Karachi parliamentary debate rightly values how consistent independent practice reinforces challenging math and language skills. Although I gladly concede that thoughtful homework sharpens exam fluency, my principled rebuttal focuses on the real human trade-off of sheer volume. When students spend three late hours copying repetitive notes, chronic exhaustion erodes both classroom curiosity and long-term retention. Respecting the opposition’s perspective does not require accepting overload; instead, both houses can find middle ground by adopting focused forty-minute tasks backed by meaningful teacher feedback and healthy evening rest.",
+        "rubricKeywords": [
+          "concede",
+          "rebuttal",
+          "perspective",
+          "middle",
+          "principled",
+          "wellbeing"
+        ],
+        "writingChecklist": [
+          "Steelman your opponent’s best perspective before making your concession.",
+          "Avoid \"Although..., but...\" errors and personal dismissals.",
+          "Close with realistic middle ground balancing academic standards and wellbeing."
+        ]
+      }
+    },
+    {
+      "id": "u8-l6",
+      "unitId": "u8",
+      "orderIndex": 6,
+      "title": "Role-Play: Debate Cross-Examination on Academic Pressure & Burnout",
+      "lessonType": "roleplay",
       "totalMin": 16,
       "speakingMin": 10,
+      "content": {
+        "whatToDo": "Navigate a brisk 6-turn live debate cross-examination at Peshawar’s Youth Wellbeing Forum — fielding rapid pointed questions on coaching-centre hours versus student burnout with calm empathy, precise verbs, and balanced counterarguments.",
+        "whyMatters": "Cross-examination is the ultimate test of spontaneous English fluency: staying empathetic and articulate under sharp questioning proves genuine Advanced command.",
+        "urduIntro": "پشاور یوتھ ویل بیئنگ فورم میں چھ جملوں کے تیز رفتار جرح (cross-examination) مکالمے میں تعلیمی دباؤ اور ذہنی تھکن (burnout) پر پُراعتماد، ہمدردانہ اور مدلل جوابات دینے کی مشق کریں۔",
+        "scenario": {
+          "setting": "Youth Wellbeing Forum — Peshawar",
+          "role": "Lead Panel Debater defending balanced school hours and rest periods during sharp cross-examination from an opponent advocating extra evening academies",
+          "goal": "Respond spontaneously under cross-examination using \"burnout\", \"wellbeing\", \"counterargument\", \"empathetic\", and \"respectfully disagree\" cleanly."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two classic cross-examination slips (\"making burnout\", \"am disagreeing completely\"), then reveal poised forum English:",
+          "slipSentence": "I am disagreeing completely — long coaching hours are making burnout for every student.",
+          "correctedSentence": "I respectfully disagree with that assumption — excessive evening coaching hours contribute directly to student burnout and erode sustained learning.",
+          "why": "Use crisp simple present \"respectfully disagree\" (not \"am disagreeing\") and precise verb \"contribute to burnout\" (not \"making burnout\")."
+        },
+        "conceptTitle": "Fluency Sprint: Staying Composed Under Cross-Examination",
+        "conceptLead": "Hold the floor gracefully during rapid questioning: validate the concern behind your opponent’s question, use precise causal verbs (\"contribute to burnout\"), and turn sharp counterarguments back to long-term wellbeing.",
+        "urduConcept": "تیز رفتار سوالات کے دوران پرسکون رہیں: سوال کے پیچھے موجود فکر کو سمجھیں، درست فعل (\"contribute to burnout\") استعمال کریں اور گفتگو کو طویل مدتی تندرستی کی طرف موڑیں۔",
+        "keyRules": [
+          {
+            "title": "Use Precise Verbs With \"Burnout\" (\"Contribute To\", \"Prevent\")",
+            "rule": "Say \"Excessive evening hours contribute to student burnout\" or \"Rest prevents burnout\" — never \"making burnout\".",
+            "example": "Uninterrupted ten-hour study schedules contribute to exam-season burnout and lower recall."
+          },
+          {
+            "title": "Keep \"Respectfully Disagree\" Crisp in Simple Present",
+            "rule": "Say \"I respectfully disagree with that assumption\" — never \"I am disagreeing completely\".",
+            "example": "While I share your desire for strong grades, I respectfully disagree with the assumption that longer hours equal deeper learning."
+          },
+          {
+            "title": "Answer Cross-Examination Directly Before Expanding",
+            "rule": "Give a crisp one-line answer first (\"No — rest actually raises productivity\"), then add your empathetic counterargument.",
+            "example": "Not at all — protecting one rest evening prevents burnout and helps learners absorb complex concepts faster."
+          }
+        ],
+        "badExample": "\"I am disagreeing completely! Extra academies are making burnout and your counterargument is wrong.\"",
+        "goodExample": "\"I hear why families worry about tough competition; however, I respectfully disagree that endless evening coaching helps — chronic overload contributes to student burnout and harms both wellbeing and memory.\"",
+        "examples": [
+          {
+            "sentence": "Excessive evening tuition schedules contribute directly to student burnout before final board months.",
+            "tip": "Measured academic causality sounds far stronger than emotional hyperbole."
+          },
+          {
+            "sentence": "I respectfully disagree with the claim that taking one weekly breather reduces academic ambition.",
+            "tip": "Directly name the assumption you are challenging."
+          },
+          {
+            "sentence": "An empathetic school policy supports ambitious learners while guarding against quiet burnout.",
+            "tip": "Show that ambition and wellbeing reinforce each other."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Long coaching hours are making burnout",
+            "naturalEnglish": "Excessive coaching hours contribute to student burnout",
+            "urduHint": "ذہنی تھکن کا سبب بیان کرنے کے لیے \"contribute to burnout\" یا \"lead to burnout\" درست انگریزی ہے۔",
+            "explanation": "Use precise academic verb \"contribute to\" (or \"lead to\") rather than informal \"making\"."
+          },
+          {
+            "commonSlip": "I am disagreeing completely with your claim",
+            "naturalEnglish": "I respectfully disagree with that assumption because...",
+            "urduHint": "اختلاف ظاہر کرنے کے لیے ہمیشہ \"I respectfully disagree with...\" (حال مطلق) بولیں۔",
+            "explanation": "Simple present \"respectfully disagree\" is concise, poised, and standard in formal debate."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Questioner",
+            "line": "During cross-examination here in Peshawar, let me ask directly: if students skip evening coaching academies to rest, won’t they fall behind top-scoring peers?",
+            "highlight": "won’t they fall behind top-scoring peers",
+            "urduGloss": "پشاور میں جرح کے دوران میرا براہِ راست سوال ہے: اگر طلبہ آرام کے لیے شام کی کوچنگ اکیڈمیاں چھوڑ دیں تو کیا وہ نمایاں طلبہ سے پیچھے نہیں رہ جائیں گے؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Thank you for raising a real family worry; however, I respectfully disagree with the assumption that extra tired hours automatically produce higher scores.",
+            "highlight": "I respectfully disagree with the assumption",
+            "urduGloss": "والدین کی ایک حقیقی فکر اٹھانے کا شکریہ؛ تاہم میں اس مفروضے سے ادب سے اختلاف کرتی ہوں کہ تھکن بھرے اضافی گھنٹے خودکار طور پر بہتر نمبر دیتے ہیں۔"
+          },
+          {
+            "speaker": "Questioner",
+            "line": "Yet my counterargument is simple: competitive exams cover massive syllabi — surely disciplined extra practice beats leisure time?",
+            "highlight": "competitive exams cover massive syllabi",
+            "urduGloss": "پھر بھی میری جوابی دلیل سادہ ہے: مسابقتی امتحانات کا نصاب بہت وسیع ہے — یقیناً باقاعدہ اضافی مشق فراغت سے بہتر ہے؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Disciplined daytime practice absolutely matters, and I concede that point; nevertheless, pushing learners past ten hours daily contributes to severe burnout and foggy recall.",
+            "highlight": "contributes to severe burnout and foggy recall",
+            "urduGloss": "دن کے وقت منظم مشق یقیناً اہم ہے اور میں یہ بات تسلیم کرتی ہوں؛ اس کے باوجود روزانہ دس گھنٹے سے زیادہ بوجھ شدید ذہنی تھکن اور کمزور یادداشت کا باعث بنتا ہے۔"
+          },
+          {
+            "speaker": "Questioner",
+            "line": "So what empathetic solution protects student wellbeing without lowering high academic standards across Peshawar schools?",
+            "highlight": "protects student wellbeing without lowering high academic standards",
+            "urduGloss": "تو پھر کون سا ہمدردانہ حل پشاور کے اسکولوں میں بلند تعلیمی معیار کم کیے بغیر طلبہ کی تندرستی کا تحفظ کرتا ہے؟"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Focused peer study circles during school hours paired with one screen-free rest evening weekly — preventing burnout actually raises sustained academic performance all year.",
+            "highlight": "preventing burnout actually raises sustained academic performance",
+            "urduGloss": "اسکول کے اوقات میں بامقصد ہم جماعت مطالعاتی حلقے اور ہفتے میں ایک اسکرین فری آرام دہ شام — ذہنی تھکن سے بچاؤ اصل میں سال بھر پائیدار تعلیمی کارکردگی بڑھاتا ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "burnout",
+            "stressGuide": "BURN-out",
+            "ipa": "/ˈbɜːn.aʊt/",
+            "tip": "Hit \"BURN\" firmly to emphasize the real cost of chronic overload."
+          },
+          {
+            "word": "examination",
+            "stressGuide": "ig-zam-ih-NAY-shun",
+            "ipa": "/ɪɡˌzæm.ɪˈneɪ.ʃən/",
+            "tip": "Place primary stress sharply on \"NAY\" in five-syllable cross-examination."
+          },
+          {
+            "word": "pressure",
+            "stressGuide": "PRESH-er",
+            "ipa": "/ˈpreʃ.ər/",
+            "tip": "Keep \"PRESH\" crisp and soften the trailing \"-er\"."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "contribute to student burnout",
+            "linkingGuide": "kun-TRIB-yoot tuh STYOO-dunt BURN-out",
+            "ipa": "/kənˈtrɪb.juːt tə ˈstjuː.dənt ˈbɜːn.aʊt/",
+            "tip": "Land cleanly on \"TRIB\" and \"BURN\" to frame cause and effect with calm authority."
+          },
+          {
+            "phrase": "not at all — in fact",
+            "linkingGuide": "NOT-at-AWL / in FAKT",
+            "ipa": "/nɒt æt ɔːl ɪn fækt/",
+            "tip": "Link \"not-at-all\" smoothly as a poised cross-examination opener before giving your counterargument."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "Under sharp cross-examination if an opponent tries to corner you with a yes/no trap:",
+          "phrases": [
+            "That is a fair question, though I respectfully disagree with framing wellbeing and high standards as opposites.",
+            "Sorry — excessive hours contribute to burnout (not \"make burnout\"), which undermines the very scores families care about.",
+            "Let me bring both perspectives together: an empathetic weekly rest routine sustains sharper focus."
+          ],
+          "urduTip": "سخت سوال پر توازن سے جواب دیں: \"I respectfully disagree with framing wellbeing and high standards as opposites.\""
+        },
+        "shadowLines": [
+          "I respectfully disagree with the assumption that marathon coaching hours automatically raise exam scores.",
+          "Excessive daily academic pressure contributes to student burnout, whereas balanced rest protects sustained wellbeing."
+        ],
+        "speakPrompt": "Handle a 60-second cross-examination round at Peshawar’s Youth Wellbeing Forum. Respond calmly to a tough counterargument favouring late-night coaching, explain how chronic pressure contributes to burnout, and pitch an empathetic policy that protects wellbeing and strong academic results.",
+        "speakStarter": "\"Thank you for that pointed counterargument; however, I respectfully disagree with the assumption that ______. Excessive academic pressure contributes directly to student burnout. An empathetic solution that protects wellbeing while keeping standards high is ______.\"",
+        "speakingFrame": [
+          "Acknowledge the family worry behind the question without getting defensive.",
+          "Respectfully disagree and link chronic overload to burnout accurately (\"contribute to burnout\").",
+          "Pivot to an empathetic, high-standard solution proving rest boosts sustained results."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Chronic ten-hour study days ______ directly to student burnout and reduced memory recall.",
+            "opts": [
+              "contribute",
+              "make",
+              "making"
+            ],
+            "ans": "contribute",
+            "category": "error_spot",
+            "explanation": "Use precise academic verb \"contribute to [outcome]\" rather than \"make burnout\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. While I share your ambition for strong grades, I respectfully ______ with that assumption.",
+            "opts": [
+              "am disagreeing",
+              "disagree",
+              "disagreed yesterday"
+            ],
+            "ans": "disagree",
+            "category": "tense",
+            "explanation": "Formal live rebuttals use crisp simple present \"respectfully disagree\"."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Protecting one weekly rest evening prevents exam-season ______ and sustains deep classroom focus.",
+            "opts": [
+              "budget",
+              "headline",
+              "burnout"
+            ],
+            "ans": "burnout",
+            "category": "collocation",
+            "explanation": "\"Prevents exam-season burnout\" is exact wellbeing and academic vocabulary."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Competitive syllabi feel demanding; ______, rested minds absorb complex science concepts far faster.",
+            "opts": [
+              "nevertheless",
+              "unless",
+              "because of"
+            ],
+            "ans": "nevertheless",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" holds firm on the power of rest despite demanding exam syllabi."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which cross-examination reply stays most empathetic and persuasive under rapid questioning?",
+            "opts": [
+              "I am disagreeing completely because academies are making burnout everywhere!",
+              "I appreciate why families value competitive preparation; however, I respectfully disagree that exhausted evening hours help, since preventing burnout actually strengthens memory.",
+              "Skip the question because I already spoke."
+            ],
+            "ans": "I appreciate why families value competitive preparation; however, I respectfully disagree that exhausted evening hours help, since preventing burnout actually strengthens memory.",
+            "category": "register",
+            "explanation": "Empathy for families paired with a calm evidence-led rebuttal excels in live cross-examination."
+          }
+        ],
+        "writingPrompt": "Write an 86–106 word Peshawar Youth Wellbeing Forum reflection summarizing your cross-examination defense on academic pressure, explaining how excessive hours contribute to burnout and proposing an empathetic balance.",
+        "writingPlaceholder": "Example: During live cross-examination at Peshawar’s Youth Wellbeing Forum, our opposing speaker raised a compelling counterargument about competitive exam syllabi...",
+        "writingSample": "During live cross-examination at Peshawar’s Youth Wellbeing Forum, the opposing speaker raised a compelling counterargument asking whether skipping late coaching centres risks lower grades. While I openly appreciated why families care deeply about competitive preparation, I respectfully disagreed with the assumption that exhausted evening hours automatically improve retention. Chronic academic pressure contributes directly to student burnout, draining both wellbeing and morning focus. Offering an empathetic alternative—structured daytime peer circles paired with one screen-free rest evening weekly—demonstrated that preventing burnout strengthens sustained memory and honours high academic ambition simultaneously.",
+        "rubricKeywords": [
+          "burnout",
+          "wellbeing",
+          "counterargument",
+          "empathetic",
+          "respectfully",
+          "pressure"
+        ],
+        "writingChecklist": [
+          "Use \"contribute to burnout\" and \"respectfully disagree\" accurately.",
+          "Address an opposing counterargument calmly without personal attack.",
+          "Show how empathetic rest habits sustain both wellbeing and strong academic results."
+        ]
+      }
+    },
+    {
+      "id": "u8-l7",
+      "unitId": "u8",
+      "orderIndex": 7,
+      "title": "Unit 17 Structured Debate & Empathetic Oracy Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 18,
+      "speakingMin": 12,
       "content": {
         "whatToDo": "Practice delivering a balanced 2–3 minute argument, respond calmly to a counter-argument, and close with an empathetic reflection.",
         "whyMatters": "It builds confidence in public speaking, teaches respectful disagreement, and encourages caring peer support.",
@@ -1052,22 +1657,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "perspective",
-            "stressGuide": "per-SPECT-ive",
-            "ipa": "/pərˈspɛktɪv/",
-            "tip": "Strong stress on SPECT, keep the ending light."
+            "word": "concede",
+            "stressGuide": "kun-SEED",
+            "ipa": "/kənˈsiːd/",
+            "tip": "Hit \"SEED\" cleanly when acknowledging a strong opposing detail."
           },
           {
-            "word": "counterargument",
-            "stressGuide": "COUN-ter-AR-gument",
-            "ipa": "/ˈkaʊntərˌɑːrɡjuːmənt/",
-            "tip": "Stress the first syllable of COUNTER and the second of AR."
+            "word": "rebuttal",
+            "stressGuide": "rih-BUT-ul",
+            "ipa": "/rɪˈbʌt.əl/",
+            "tip": "Stress \"BUT\" sharply as you pivot into your evidence-led answer."
           },
           {
-            "word": "empathetic",
-            "stressGuide": "em-pa-THET-ic",
-            "ipa": "/ˌem.pəˈθet.ɪk/",
-            "tip": "Place main stress on THET and keep the first two syllables light."
+            "word": "wellbeing",
+            "stressGuide": "wel-BEE-ing",
+            "ipa": "/ˌwelˈbiː.ɪŋ/",
+            "tip": "Land warmly on \"BEE\" when closing your capstone debate speech."
           }
         ],
         "shadowLines": [
@@ -1075,7 +1680,7 @@
           "I understand your concern, but the data shows a different trend."
         ],
         "speakPrompt": "Your teacher has asked you to argue for a new student wellness program. Present your point, respond to a counter-argument, and finish with an empathetic note.",
-        "speakStarter": "\"In my view, we should ______. I understand your concern, but ______. Let’s ______.\"",
+        "speakStarter": "\"In my opinion, as we discuss wellbeing today, we must consider every perspective. Although I concede ______, my counterargument is ______. Adopting an empathetic middle ground supports ______.\"",
         "speakingFrame": [
           "1. Open with a clear statement: \"In my view, we should ______.\"",
           "2. Respond politely: \"I understand your concern, but ______.\"",
@@ -1084,68 +1689,68 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase best starts a balanced argument?",
+            "prompt": "1. ______ my opinion, structured peer mentoring should begin during the first week of term.",
             "opts": [
-              "I think we should start the program next year.",
-              "In my view, we should start the program next year.",
-              "Let us discuss wellbeing next year."
+              "According to",
+              "On",
+              "In"
             ],
-            "ans": "In my view, we should start the program next year.",
-            "category": "structure",
-            "explanation": "A concise opening that states your main point."
+            "ans": "In",
+            "category": "error_spot",
+            "explanation": "Always use \"In my opinion\" — reserve \"According to...\" for outside reports or other people."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct polite response to a counter-argument:",
+            "prompt": "2. Tonight our Lahore showcase panellists will ______ student wellbeing and balanced study habits.",
             "opts": [
-              "I disagree with you.",
-              "I understand your concern, but the data shows a different trend.",
-              "Stop arguing now."
+              "discuss",
+              "discuss on",
+              "discussing about"
             ],
-            "ans": "I understand your concern, but the data shows a different trend.",
-            "category": "connector",
-            "explanation": "Acknowledges the opponent before rebutting."
+            "ans": "discuss",
+            "category": "structure",
+            "explanation": "Transitive verb \"discuss\" takes its direct object without \"on\" or \"about\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Which sentence uses a natural closing phrase?",
+            "prompt": "3. Listening closely to an opposing ______ makes every subsequent rebuttal sharper and fairer.",
             "opts": [
-              "According to my opinion, we should start the program next year.",
-              "Let us discuss wellbeing next year.",
-              "Let’s work together to create a supportive environment for every student."
+              "fatigue",
+              "perspective",
+              "rumour"
             ],
-            "ans": "Let’s work together to create a supportive environment for every student.",
-            "category": "structure",
-            "explanation": "A caring closing invites collaboration."
+            "ans": "perspective",
+            "category": "collocation",
+            "explanation": "\"Opposing perspective\" is core Advanced debate vocabulary."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids a common phrasing slip?",
+            "prompt": "4. Exam preparation requires steady focus; ______, ignoring student burnout reduces long-term recall.",
             "opts": [
-              "According to my opinion, we should start the program next year.",
-              "Let us discuss on wellbeing.",
-              "In my opinion, we should start the program next year."
+              "because of",
+              "unless",
+              "nevertheless"
             ],
-            "ans": "In my opinion, we should start the program next year.",
-            "category": "error_spot",
-            "explanation": "Use \"In my opinion\" instead of \"According to my opinion\" for natural speech."
+            "ans": "nevertheless",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" holds both academic ambition and wellbeing in poised balance."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence corrects a preposition error?",
+            "prompt": "5. Which capstone debate closing unites both opposing benches with true Advanced poise?",
             "opts": [
-              "Let us discuss wellbeing.",
-              "Let us discuss on wellbeing.",
-              "Let us discussing about wellbeing."
+              "In my opinion, as we discuss wellbeing together, finding principled middle ground honours both high academic standards and healthy student rest.",
+              "According to my opinion, our house crushed your weak ideas.",
+              "Let us discuss on random points until the bell rings."
             ],
-            "ans": "Let us discuss wellbeing.",
-            "category": "error_spot",
-            "explanation": "Drop \"on\" after \"discuss\" to keep the phrase natural."
+            "ans": "In my opinion, as we discuss wellbeing together, finding principled middle ground honours both high academic standards and healthy student rest.",
+            "category": "register",
+            "explanation": "Clean idioms, zero preposition traps, and statesmanlike synthesis crown Unit 17."
           }
         ],
         "writingPrompt": "Write 3–4 sentences summarizing a debate you participated in, including your opening statement, a counter-argument you addressed, and an empathetic closing.",
         "writingPlaceholder": "Example: I opened the debate by saying that student counseling should be mandatory. My opponent argued that the budget was too tight, but I responded that a small investment can yield large benefits. I closed by inviting everyone to support the program together.",
-        "writingSample": "I opened the debate by saying that student counseling should be mandatory in all schools. My opponent argued that the budget was too tight, but I responded that a small investment can yield large benefits. I closed by inviting everyone to support the program together, emphasizing that we all share the responsibility of creating a supportive environment.",
+        "writingSample": "At Lahore’s Capstone Debate Showcase, discussing student wellbeing reminded our entire auditorium that persuasive eloquence thrives on empathy rather than volume. In my opinion, strong speakers argue most convincingly when they steelman an opposing perspective fairly and concede valid details before delivering a focused counterargument. Although rigorous exam timetables demand steady discipline, ignoring chronic burnout ultimately undermines classroom learning. By weighing both sides with calm evidence, supporting peers empathetically, and inviting rival benches to find practical middle ground, our debate cohort proved that respectful dialogue strengthens both academic excellence and campus community.",
         "rubricKeywords": [
           "perspective",
           "counterargument",
@@ -1158,7 +1763,35 @@
           "Start with a clear opening statement.",
           "Use a polite counter-response that acknowledges the opponent’s point.",
           "Finish with an empathetic invitation for collaboration."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u7",
+          "prompt": "Bridge from Unit 16: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute Lahore debate speech on student wellbeing.",
+          "answerHint": "Try \"In my opinion, let us discuss wellbeing honestly: credible research shows balanced rest prevents burnout, and although I concede exam pressure is real, middle ground serves everyone.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "in my opinion",
+            "linkingGuide": "in my uh-PIN-yun",
+            "ipa": "/ɪn maɪ əˈpɪn.jən/",
+            "tip": "Always say \"In my opinion\" — never \"According to my opinion\"."
+          },
+          {
+            "phrase": "let us discuss wellbeing",
+            "linkingGuide": "let-us dih-SKUS wel-BEE-ing",
+            "ipa": "/let ʌs dɪˈskʌs ˌwelˈbiː.ɪŋ/",
+            "tip": "Go directly from \"discuss\" to \"wellbeing\" — never insert \"on\" or \"about\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 3-minute Unit 17 Debate Showcase in Lahore if you catch an opener or preposition slip:",
+          "phrases": [
+            "Sorry — in my opinion (not \"according to my opinion\"), both study ambition and evening rest belong together.",
+            "Let me phrase that directly: as we discuss student wellbeing (without \"on\"), let us respect every perspective.",
+            "To close with principled middle ground, empathetic listening and evidence-backed rebuttal elevate every debate."
+          ],
+          "urduTip": "اپنی رائے کے لیے ہمیشہ \"In my opinion\" اور \"discuss\" کے ساتھ بغیر \"on/about\" کے موضوع بولیں۔"
+        }
       }
     }
   ]

@@ -6,7 +6,7 @@
   "focusSkills": "Speaking, Analytical Reasoning & Academic Precision",
   "summary": "Interpret charts, survey tables, and environmental data aloud, explain cause-and-effect chains carefully, and qualify claims like a young researcher.",
   "whyItMatters": "Explaining data trends accurately without overclaiming is a hallmark of Advanced academic and professional English.",
-  "speakingTargetMin": 42,
+  "speakingTargetMin": 66,
   "objectives": [
     "Describe trends in charts and survey tables accurately using precise verbs (\"rose steadily\", \"declined sharply\", \"remained stable\").",
     "Distinguish correlation from cause-and-effect using careful hedging (\"suggests\", \"contributes to\", \"is linked to\").",
@@ -78,6 +78,30 @@
       "ipa": "/ˌmeθ.əˈdɒl.ə.dʒi/",
       "urdu": "تحقیقی طریقہ کار",
       "ex": "State your survey methodology clearly so classmates know how data was gathered."
+    },
+    {
+      "word": "limitation",
+      "ipa": "/ˌlɪm.ɪˈteɪ.ʃən/",
+      "urdu": "تحقیق کی حدود یا کمی",
+      "ex": "Acknowledging one sample limitation openly makes an academic presentation far more credible."
+    },
+    {
+      "word": "plausible",
+      "ipa": "/ˈplɔː.zə.bəl/",
+      "urdu": "معقول / قرینِ قیاس",
+      "ex": "Seasonal exam schedules offer a plausible explanation for the brief dip in library visits."
+    },
+    {
+      "word": "discrepancy",
+      "ipa": "/dɪˈskrep.ən.si/",
+      "urdu": "اعداد و شمار میں فرق یا تضاد",
+      "ex": "Our science team spotted a clear discrepancy between morning and afternoon thermometer logs."
+    },
+    {
+      "word": "rule out",
+      "ipa": "/ruːl aʊt/",
+      "urdu": "امکان خارج کرنا",
+      "ex": "Testing sensor calibration let researchers rule out faulty wiring as the cause of the outlier."
     }
   ],
   "requiresCheckpoint": true,
@@ -221,63 +245,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Cooling fans and lab desktops account ______ nearly sixty percent of our campus electricity load.",
+            "prompt": "1. The five-year Lahore campus bar graph ______ that rooftop solar output increased steadily.",
             "opts": [
-              "of",
-              "for",
-              "to"
+              "shows",
+              "is showing",
+              "showing"
             ],
-            "ans": "for",
-            "category": "structure",
-            "explanation": "The academic phrasal verb \"account for\" means to make up a proportion or explain a cause."
+            "ans": "shows",
+            "category": "error_spot",
+            "explanation": "Describing visual charts uses simple present (\"The graph shows...\"), not continuous."
           },
           {
             "id": "q2",
-            "prompt": "2. Monthly rainfall figures ______ sharply between dry winter weeks and monsoon peaks.",
+            "prompt": "2. Rather than proving one rigid guess, our student survey data ______ a clear positive pattern.",
             "opts": [
-              "fluctuate",
-              "fluctuating",
-              "fluctuates"
+              "are proving",
+              "suggests",
+              "proving"
             ],
-            "ans": "fluctuate",
-            "category": "tense",
-            "explanation": "Plural subject \"Monthly rainfall figures\" takes present simple \"fluctuate\"."
+            "ans": "suggests",
+            "category": "collocation",
+            "explanation": "\"Survey data suggests\" models disciplined academic hedging."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best opening phrase to summarize a chart before listing individual figures:",
+            "prompt": "3. Monthly rainfall totals ______ sharply between dry Punjab winters and peak August monsoons.",
             "opts": [
-              "Overall, the chart illustrates a steady decline in daytime energy waste.",
-              "Unless the chart illustrates a steady decline in daytime energy waste.",
-              "First of all, 22 then 19 then 18 then 14."
+              "fluctuating",
+              "fluctuates",
+              "fluctuate"
             ],
-            "ans": "Overall, the chart illustrates a steady decline in daytime energy waste.",
-            "category": "connector",
-            "explanation": "Academic chart descriptions always start with an \"Overall\" trend sentence before zooming into details."
+            "ans": "fluctuate",
+            "category": "tense",
+            "explanation": "Plural subject \"Monthly rainfall totals\" agrees with base verb \"fluctuate\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence uses the right tense to describe what a bar chart displays?",
+            "prompt": "4. Cooling fans and computer labs account for sixty percent of power; ______, afternoon efficiency matters most.",
             "opts": [
-              "The bar graph is showing that library borrowing increased last term.",
-              "The bar graph showing that library borrowing increased last term.",
-              "The bar graph shows that library borrowing increased last term."
+              "consequently",
+              "unless",
+              "although"
             ],
-            "ans": "The bar graph shows that library borrowing increased last term.",
-            "category": "error_spot",
-            "explanation": "Use present simple (\"shows\", \"displays\") to refer to what a graph presents."
+            "ans": "consequently",
+            "category": "connector",
+            "explanation": "\"Consequently\" draws an analytical takeaway directly from chart proportions."
           },
           {
             "id": "q5",
-            "prompt": "5. Which interpretation uses measured, scholarly academic phrasing?",
+            "prompt": "5. Which chart overview opens a student data presentation with true academic restraint?",
             "opts": [
-              "The data prove my guess 100 percent.",
-              "The data are proving my guess completely.",
-              "The data suggests a clear pattern linking quiet rooms with longer reading sessions."
+              "This graph is showing my guess is 100 percent proven forever.",
+              "Overall, the bar graph shows a steady upward trend in daily reading hours, suggesting a meaningful link with writing clarity.",
+              "Just stare at the colourful lines yourself."
             ],
-            "ans": "The data suggests a clear pattern linking quiet rooms with longer reading sessions.",
-            "category": "error_spot",
-            "explanation": "Careful researchers hedge with \"suggests\", \"indicates\", or \"points to\" instead of saying small surveys \"prove a guess\"."
+            "ans": "Overall, the bar graph shows a steady upward trend in daily reading hours, suggesting a meaningful link with writing clarity.",
+            "category": "register",
+            "explanation": "Overview first + simple present \"shows\" + measured \"suggesting\" defines Advanced data register."
           }
         ],
         "writingPrompt": "Write an 80–120 word academic summary interpreting a three-term Lahore campus survey chart on student reading hours or electricity savings, covering the overall trend, key highs/fluctuations, and a measured conclusion.",
@@ -295,7 +319,35 @@
           "Use present simple for chart references (\"The graph shows...\") and past simple for completed changes (\"declined sharply\").",
           "Avoid claiming data \"proves a guess\" — hedge accurately with \"suggests\", \"indicates\", or \"points to\".",
           "Follow Overview -> Key Extremes / Share -> Measured Interpretation cleanly."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u18",
+          "prompt": "Bridge from Unit 18: take the measured pilot metrics from your entrepreneurship pitch and interpret multi-term chart trends objectively in Lahore’s data lab.",
+          "answerHint": "Try \"The five-year bar graph shows a steady upward trend in campus solar adoption, and this survey data suggests a significant drop in afternoon diesel use.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "the graph shows that",
+            "linkingGuide": "thuh GRAF SHOHZ thut",
+            "ipa": "/ðə ɡrɑːf ʃəʊz ðæt/",
+            "tip": "Use crisp simple present \"shows\" (never \"is showing\") when describing charts and tables."
+          },
+          {
+            "phrase": "this survey data suggests",
+            "linkingGuide": "this SUR-vay DAY-tuh suh-JESTS",
+            "ipa": "/ðɪs ˈsɜː.veɪ ˈdeɪ.tə səˈdʒests/",
+            "tip": "Use cautious academic hedging (\"suggests\" / \"indicates\") instead of overstated \"are proving my guess\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In a Lahore computer lab data briefing when fixing continuous chart verbs or overstated \"prove\":",
+          "phrases": [
+            "Sorry — the bar graph shows (not \"is showing\") that rooftop solar usage rose steadily last year.",
+            "Let me hedge that conclusion carefully: this survey data suggests a clear pattern rather than proving a universal law.",
+            "Notice how summer readings fluctuate slightly while overall annual reading hours remain on an upward trend."
+          ],
+          "urduTip": "گراف بیان کرتے وقت ہمیشہ حال مطلق (\"The graph shows...\") اور محتاط علمی زبان (\"suggests a clear pattern\") استعمال کریں۔"
+        }
       }
     },
     {
@@ -437,63 +489,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Shaded footpaths are one key contributing ______ behind cooler afternoon neighbourhood temperatures.",
+            "prompt": "1. ______ May temperatures climbed rapidly in Multan, afternoon campus cooling demand rose sharply.",
             "opts": [
-              "stakeholder",
-              "headline",
-              "factor"
+              "Due to",
+              "Because of",
+              "Because"
             ],
-            "ans": "factor",
-            "category": "structure",
-            "explanation": "A \"contributing factor\" is one of several causes working together to produce an effect."
+            "ans": "Because",
+            "category": "error_spot",
+            "explanation": "Use \"Because\" before a full clause (\"temperatures climbed\"); use \"Due to\" before a noun phrase."
           },
           {
             "id": "q2",
-            "prompt": "2. Reflective white roof paint ______ to lower indoor classroom temperatures during hot Multan summers.",
+            "prompt": "2. Sparse courtyard tree cover often results ______ noticeably higher afternoon classroom temperatures.",
             "opts": [
-              "tends",
-              "tend",
-              "tending"
+              "in",
+              "into",
+              "to"
             ],
-            "ans": "tends",
-            "category": "tense",
-            "explanation": "Singular uncountable subject \"Reflective white roof paint\" pairs with present simple \"tends to\"."
+            "ans": "in",
+            "category": "structure",
+            "explanation": "Always pair \"result\" with preposition \"in\" (\"results in higher temperatures\"), never \"into\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the strongest academic transition linking a cause to its logical outcome:",
+            "prompt": "3. Shaded walkways represent one key contributing ______ behind cooler micro-climates on campus.",
             "opts": [
-              "Tree canopy expanded along the footpath; although, surface temperatures dropped by three degrees.",
-              "Tree canopy expanded along the footpath; unless, surface temperatures dropped by three degrees.",
-              "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees."
+              "headline",
+              "factor",
+              "rumour"
             ],
-            "ans": "Tree canopy expanded along the footpath; consequently, surface temperatures dropped by three degrees.",
-            "category": "connector",
-            "explanation": "\"Consequently\" cleanly signals a formal cause-and-effect link."
+            "ans": "factor",
+            "category": "collocation",
+            "explanation": "\"Contributing factor\" expresses nuanced multi-cause academic reasoning."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence uses \"Because\" or \"Due to\" with accurate grammar?",
+            "prompt": "4. Two variables move together on our chart; ______, correlation alone does not guarantee direct causation.",
             "opts": [
-              "Due to temperatures rose sharply, water demand grew.",
-              "Because temperatures rose sharply, water demand grew.",
-              "Because of temperatures rose sharply, water demand grew."
+              "because of",
+              "unless",
+              "nevertheless"
             ],
-            "ans": "Because temperatures rose sharply, water demand grew.",
-            "category": "error_spot",
-            "explanation": "Use \"Because\" before a full clause (\"temperatures rose\") and reserve \"Due to\" for noun phrases (\"Due to rising temperatures\")."
+            "ans": "nevertheless",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" flags the critical scholarly boundary between correlation and causation."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence pairs \"result\" with the right preposition?",
+            "prompt": "5. Last summer Multan biology students ______ hourly shade temperatures across six campus courtyards.",
             "opts": [
-              "Trapped courtyard heat results in higher afternoon electricity bills.",
-              "Trapped courtyard heat results into higher afternoon electricity bills.",
-              "Trapped courtyard heat results to higher afternoon electricity bills."
+              "recorded",
+              "record",
+              "recording"
             ],
-            "ans": "Trapped courtyard heat results in higher afternoon electricity bills.",
-            "category": "error_spot",
-            "explanation": "Always write \"results in [outcome]\", never \"results into\"."
+            "ans": "recorded",
+            "category": "tense",
+            "explanation": "\"Last summer\" calls for simple past tense \"recorded\"."
           }
         ],
         "writingPrompt": "Write an 85–120 word environmental science seminar brief analyzing how urban tree canopy, surface materials, and afternoon heat interact in Multan, using \"Due to + noun\" or \"Because\", \"results in\", \"consequently\", and careful hedging.",
@@ -511,7 +563,30 @@
           "Check \"Due to + noun phrase\" vs. \"Because + subject + verb\" (zero \"Due to temperatures rose\").",
           "Verify \"results in\" (never \"results into\") and formal connector \"consequently\".",
           "Hedge responsibly (\"tends to\", \"contributing factor\", \"correlation\") instead of claiming a single cause."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "METH-od vs. meth-od-OL-o-gy",
+            "linkingGuide": "METH-ud vs. meth-uh-DOL-uh-jee",
+            "ipa": "/ˈmeθ.əd/ vs. /ˌmeθ.əˈdɒl.ə.dʒi/",
+            "tip": "Shift stress sharply onto \"DOL\" in five-syllable \"meth-od-OL-ogy\"."
+          },
+          {
+            "phrase": "results in higher costs",
+            "linkingGuide": "rih-ZULTS-in HY-er KOSTS",
+            "ipa": "/rɪˈzʌlts ɪn ˈhaɪ.ər kɒsts/",
+            "tip": "Link \"results-in\" directly — never say \"results into\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In Multan’s science wing when fixing \"Due to + clause\" or \"results into\":",
+          "phrases": [
+            "Sorry — because summer temperatures rose rapidly (not \"Due to temperatures rose\"), water demand grew.",
+            "Let me tighten that preposition: limited campus shade results in higher cooling costs, not \"results into\".",
+            "We should also note that shade is one contributing factor rather than the sole cause."
+          ],
+          "urduTip": "\"Due to\" کے بعد صرف اسم آتا ہے (Due to rising temperatures) جبکہ پورے جملے کے ساتھ \"Because\" اور \"results in\" بولیں۔"
+        }
       }
     },
     {
@@ -621,22 +696,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "correlation",
-            "stressGuide": "kor-uh-LAY-shun",
-            "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
-            "tip": "Stress LAY cleanly in the third syllable."
+            "word": "symposium",
+            "stressGuide": "sim-POH-zee-um",
+            "ipa": "/sɪmˈpəʊ.zi.əm/",
+            "tip": "Hit \"POH\" smoothly when welcoming peers to an inter-school research forum."
           },
           {
-            "word": "methodology",
-            "stressGuide": "meth-uh-DOL-uh-jee",
-            "ipa": "/ˌmeθ.əˈdɒl.ə.dʒi/",
-            "tip": "Keep main stress crisp on DOL in the middle."
+            "word": "clarify",
+            "stressGuide": "KLAR-ih-fy",
+            "ipa": "/ˈklær.ɪ.faɪ/",
+            "tip": "Stress \"KLAR\" warmly when asking a colleague to unpack a slide figure."
           },
           {
-            "word": "significant",
-            "stressGuide": "sig-NIF-i-kunt",
-            "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
-            "tip": "Place clear emphasis on NIF and finish softly on \"kunt\"."
+            "word": "sample",
+            "stressGuide": "SAM-pul",
+            "ipa": "/ˈsɑːm.pəl/",
+            "tip": "Keep \"SAM\" clean when discussing survey size and participant reach."
           }
         ],
         "shadowLines": [
@@ -653,63 +728,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Always describe your survey ______ clearly so peers understand how responses were collected.",
+            "prompt": "1. Could you kindly clarify what this highlighted figure ______ on your Islamabad transit slide?",
             "opts": [
-              "methodology",
-              "headline",
-              "noticeboard"
+              "does it represent",
+              "represents",
+              "representing"
             ],
-            "ans": "methodology",
-            "category": "structure",
-            "explanation": "\"Methodology\" refers to the systematic procedure used to gather and analyze research data."
+            "ans": "represents",
+            "category": "error_spot",
+            "explanation": "Embedded indirect questions keep statement order (\"what this figure represents\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Last Friday our symposium panel ______ two helpful ways to expand our water-quality sample.",
+            "prompt": "2. Because this preliminary clean-water study ______ a small sample size, further testing is valuable.",
             "opts": [
-              "suggested",
-              "suggesting",
-              "suggest"
+              "is having",
+              "having",
+              "has"
             ],
-            "ans": "suggested",
+            "ans": "has",
             "category": "tense",
-            "explanation": "\"Last Friday\" marks a completed past session, requiring simple past \"suggested\"."
+            "explanation": "Stative description uses simple present \"has a small sample size\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the most constructive seminar question probing an alternative explanation:",
+            "prompt": "3. Explaining your survey ______ clearly helps peer reviewers trust how responses were collected.",
             "opts": [
-              "Why did you didn't measure rainfall in your weak survey?",
-              "Could seasonal rainfall also be a contributing factor behind that October drop?",
-              "Your graph is completely wrong because you forgot rainfall."
+              "methodology",
+              "fatigue",
+              "rumour"
             ],
-            "ans": "Could seasonal rainfall also be a contributing factor behind that October drop?",
-            "category": "connector",
-            "explanation": "Polite modal questions invite collaborative refinement instead of putting presenters on the defensive."
+            "ans": "methodology",
+            "category": "collocation",
+            "explanation": "\"Survey methodology\" is the core academic research term."
           },
           {
             "id": "q4",
-            "prompt": "4. Which methodology critique uses accurate verb and article grammar?",
+            "prompt": "4. Bus frequency improved noticeably; ______, could exam holidays also account for lighter morning traffic?",
             "opts": [
-              "Your transit survey having a small sample size.",
-              "Your transit survey has a small sample size.",
-              "Your transit survey is having small sample."
+              "unless",
+              "however",
+              "because of"
             ],
-            "ans": "Your transit survey has a small sample size.",
-            "category": "error_spot",
-            "explanation": "Use simple present \"has\" with the article \"a\": \"has a small sample size\"."
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" introduces a constructive alternative hypothesis diplomatically."
           },
           {
             "id": "q5",
-            "prompt": "5. Which polite indirect seminar question uses correct statement word order?",
+            "prompt": "5. Which peer-critique question maintains the warmest, sharpest research symposium register?",
             "opts": [
-              "Could you clarify what does this figure represent?",
-              "I want to ask what does this number mean?",
-              "Could you clarify what this figure represents?"
+              "Your survey is having tiny sample, so your data is useless.",
+              "I want to ask what does this weird dot mean right now.",
+              "Thank you for a clear presentation — could you clarify what this slide-four figure represents and whether another contributing factor might explain it?"
             ],
-            "ans": "Could you clarify what this figure represents?",
-            "category": "error_spot",
-            "explanation": "Inside an indirect question starting with \"Could you clarify\", omit \"does\" and use statement order (\"what this figure represents\")."
+            "ans": "Thank you for a clear presentation — could you clarify what this slide-four figure represents and whether another contributing factor might explain it?",
+            "category": "register",
+            "explanation": "Appreciative opening + indirect syntax + collaborative inquiry exemplifies scholarly critique."
           }
         ],
         "writingPrompt": "Write an 80–120 word peer-review feedback note for a classmate's Islamabad Student Research Symposium talk on clean water or transit, praising one strength, asking a clean indirect clarification question, and recommending a methodology upgrade.",
@@ -727,7 +802,30 @@
           "Write \"has a small sample size\" (never \"is having small sample\").",
           "Use statement order after \"Could you clarify...\" (\"what this figure represents\", zero \"does\").",
           "Keep feedback collaborative: open with a genuine strength before suggesting a methodology improvement."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "could you clarify what this figure represents",
+            "linkingGuide": "kud-yoo KLAR-ih-fy wut this FIG-yer rep-rih-ZENTS",
+            "ipa": "/kʊd juː ˈklær.ɪ.faɪ wɒt ðɪs ˈfɪɡ.jər ˌrep.rɪˈzents/",
+            "tip": "Keep indirect question word order smooth (\"what this figure represents\", never \"what does this figure represent\")."
+          },
+          {
+            "phrase": "has a small sample size",
+            "linkingGuide": "haz-uh SMAWL SAM-pul SYZ",
+            "ipa": "/hæz ə smɔːl ˈsɑːm.pəl saɪz/",
+            "tip": "Use crisp simple present \"has a small sample size\" (never \"is having small sample\")."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "At Islamabad’s Student Research Symposium when asking a constructive methodological question:",
+          "phrases": [
+            "Could you clarify what this figure represents on slide four — using polite indirect word order?",
+            "Sorry — since your survey has a small sample size (not \"is having small sample\"), could a wider cohort test the pattern?",
+            "Thank you for explaining your methodology so transparently; that clarifies the correlation completely."
+          ],
+          "urduTip": "علمی سمپوزیم میں شائستہ سوال کے لیے \"Could you clarify what this figure represents?\" بولیں۔"
+        }
       }
     },
     {
@@ -837,22 +935,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "consequently",
-            "stressGuide": "KON-si-kwunt-lee",
-            "ipa": "/ˈkɒn.sɪ.kwənt.li/",
-            "tip": "Stress KON clearly at the start without rushing the final \"lee\"."
-          },
-          {
-            "word": "fluctuate",
-            "stressGuide": "FLUK-choo-ayt",
-            "ipa": "/ˈflʌk.tʃu.eɪt/",
-            "tip": "Keep FLUK sharp and glide cleanly into \"choo-ayt\"."
-          },
-          {
             "word": "steady",
             "stressGuide": "STED-ee",
             "ipa": "/ˈsted.i/",
-            "tip": "Short, clear \"e\" sound on STED (like \"red\"), never stretched like \"steed\"."
+            "tip": "Hit \"STED\" crisply when describing consistent multi-week data patterns."
+          },
+          {
+            "word": "conclusion",
+            "stressGuide": "kun-KLOO-zhun",
+            "ipa": "/kənˈkluː.ʒən/",
+            "tip": "Lift \"KLOO\" smoothly with a soft voiced \"zh\" before \"-un\"."
+          },
+          {
+            "word": "analytical",
+            "stressGuide": "an-uh-LIT-ih-kul",
+            "ipa": "/ˌæn.əˈlɪt.ɪ.kəl/",
+            "tip": "Place primary stress sharply on \"LIT\" in five-syllable academic writing."
           }
         ],
         "shadowLines": [
@@ -869,63 +967,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Heavy traffic jams have a noticeable ______ on first-period student punctuality.",
+            "prompt": "1. Heavy morning traffic across Hyderabad often ______ student alertness during first-period classes.",
             "opts": [
-              "effect",
-              "affect",
-              "affected"
+              "affects",
+              "affects on",
+              "affecting on"
             ],
-            "ans": "effect",
-            "category": "structure",
-            "explanation": "After an article + adjective (\"a noticeable _____\") and before \"on\", use the noun \"effect\"."
+            "ans": "affects",
+            "category": "error_spot",
+            "explanation": "Transitive verb \"affect\" takes its object directly (\"affects alertness\"), never \"affects on\"."
           },
           {
             "id": "q2",
-            "prompt": "2. When bus routes became more punctual last term, morning tardiness ______ by nearly half.",
+            "prompt": "2. In conclusion, the evidence ______ that shorter commutes may support steadier morning focus.",
             "opts": [
-              "drops",
-              "dropped",
-              "dropping"
+              "proves definitely",
+              "suggests",
+              "definitely proving"
             ],
-            "ans": "dropped",
-            "category": "tense",
-            "explanation": "\"Last term\" marks a finished past change, requiring simple past \"dropped\"."
+            "ans": "suggests",
+            "category": "collocation",
+            "explanation": "\"The evidence suggests that...\" is the gold-standard academic hedging frame."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the cleanest connector introducing a second reinforcing analytical point:",
+            "prompt": "3. Researchers should collect a balanced dataset before trying to ______ a firm causal conclusion.",
             "opts": [
-              "Unless, noisy rides reduce quiet reading time before assembly.",
-              "Because of, noisy rides reduce quiet reading time before assembly.",
-              "Moreover, noisy rides reduce quiet reading time before assembly."
+              "say",
+              "do",
+              "draw"
             ],
-            "ans": "Moreover, noisy rides reduce quiet reading time before assembly.",
-            "category": "connector",
-            "explanation": "\"Moreover\" adds a formal supporting point cleanly in academic prose."
+            "ans": "draw",
+            "category": "collocation",
+            "explanation": "\"Draw a conclusion\" is the exact scholarly verb-noun collocation."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence uses the verb \"affect\" accurately?",
+            "prompt": "4. Commute length varies across districts; ______, sleep schedules also influence morning concentration.",
             "opts": [
-              "Moreover, long morning commutes also affect classroom focus.",
-              "Moreover, long morning commutes also affect to classroom focus.",
-              "Moreover, long morning commutes also affect on classroom focus."
+              "moreover",
+              "unless",
+              "because of"
             ],
-            "ans": "Moreover, long morning commutes also affect classroom focus.",
-            "category": "error_spot",
-            "explanation": "Place the direct object straight after the verb \"affect\" with zero \"on\"."
+            "ans": "moreover",
+            "category": "connector",
+            "explanation": "\"Moreover\" adds a second contributing variable smoothly."
           },
           {
             "id": "q5",
-            "prompt": "5. Which closing line reflects measured, evidence-backed academic style?",
+            "prompt": "5. Weekly attendance logs showed ______ improvement once reliable school shuttle buses began running.",
             "opts": [
-              "In conclusion, we can say that definitely traffic ruins all exam scores.",
-              "In conclusion, the evidence suggests that reliable transport supports steadier morning concentration.",
-              "In conclusion, we definitely prove that buses decide everything."
+              "steadily",
+              "steady",
+              "steadiness"
             ],
-            "ans": "In conclusion, the evidence suggests that reliable transport supports steadier morning concentration.",
-            "category": "error_spot",
-            "explanation": "Anchor formal conclusions in evidence with \"the evidence suggests that...\" rather than conversational \"definitely\"."
+            "ans": "steady",
+            "category": "structure",
+            "explanation": "Adjective \"steady\" modifies noun \"improvement\" cleanly."
           }
         ],
         "writingPrompt": "Write an 85–120 word evidence-backed cause-and-effect brief on how student commute duration affects morning study focus in Hyderabad, synthesizing two survey metrics, \"affects\" cleanly, \"consequently\", and an evidence-led conclusion.",
@@ -943,17 +1041,524 @@
           "Verify \"affects [noun]\" with zero \"on\" (reserve \"on\" strictly for \"an effect on\").",
           "Close with \"In conclusion, the evidence suggests that...\" (avoid \"we can say that definitely\").",
           "Synthesize two clear data points, a cause-effect link (\"consequently\"), and one alternative factor."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "affects student focus",
+            "linkingGuide": "uh-FEKTS STYOO-dunt FOH-kus",
+            "ipa": "/əˈfekts ˈstjuː.dənt ˈfəʊ.kəs/",
+            "tip": "Go straight from verb \"affects\" to \"student focus\" — never insert \"on\" (\"affects on\")."
+          },
+          {
+            "phrase": "the evidence suggests that",
+            "linkingGuide": "thee EV-ih-duns suh-JESTS thut",
+            "ipa": "/ðiː ˈev.ɪ.dəns səˈdʒests ðæt/",
+            "tip": "Replace absolute \"we can say that definitely\" with disciplined academic \"the evidence suggests that\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "In a Hyderabad library while tightening a cause-and-effect brief on student commute lengths:",
+          "phrases": [
+            "Sorry — heavy morning traffic affects student focus directly, without \"on\" after \"affects\".",
+            "Let me replace \"definitely lowers scores\" with careful hedging: \"the evidence suggests longer commutes may lower alertness.\"",
+            "Weighing steady data alongside commute fluctuations makes our analytical conclusion truly balanced."
+          ],
+          "urduTip": "فعل \"affect\" کے بعد کبھی \"on\" نہیں لگتا، اور علمی نتیجے میں \"definitely\" کے بجائے \"the evidence suggests that...\" لکھیں۔"
+        }
       }
     },
     {
       "id": "u19-l5",
       "unitId": "u19",
       "orderIndex": 5,
-      "title": "Unit 19 Academic Data & Cause-Effect Checkpoint",
-      "lessonType": "checkpoint",
+      "title": "Acknowledging Sample Limitations & Avoiding Overgeneralization",
+      "lessonType": "standard",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice the hallmark of senior academic honesty: stating sample limitations transparently (\"limitation\"), proposing plausible alternative causes (\"plausible\"), inspecting data discrepancies (\"discrepancy\"), and explaining what factors we cannot yet rule out (\"rule out\").",
+        "whyMatters": "Overgeneralizing a 40-student survey to an entire country destroys scholarly trust; naming one limitation openly makes your conclusions dramatically more convincing.",
+        "urduIntro": "اس سبق میں آپ تحقیق کی حدود (limitation) کو دیانتداری سے بیان کرنا، معقول متبادل وجوہات (plausible) جانچنا اور اعداد و شمار کے فرق (discrepancy) کو علمی احتیاط سے واضح کرنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Environmental Data Seminar — Islamabad",
+          "role": "Student Researcher presenting a 60-household rainwater-harvesting survey while transparently acknowledging single-neighbourhood limitations and a small thermometer discrepancy",
+          "goal": "Avoid overgeneralization using \"limitation\", \"plausible\", \"discrepancy\", and \"rule out\" cleanly."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot the overgeneralization and wrong phrasal particle (\"rule off\"), then reveal rigorous seminar English:",
+          "slipSentence": "This single-campus survey proves 100 percent for every city, though we cannot rule off weather factors.",
+          "correctedSentence": "While these findings suggest a clear local trend, one limitation is our single-campus sample, and we cannot rule out seasonal weather as a plausible contributing factor.",
+          "why": "Replace sweeping \"proves 100 percent for every city\" with measured scope (\"one limitation is our single-campus sample\"), and use exact phrasal verb \"rule out\" (never \"rule off\")."
+        },
+        "conceptTitle": "Intellectual Humility: Scope, Limitations & Discrepancies",
+        "conceptLead": "Guard every academic claim with three scholarly tools: name your sample limitation explicitly, offer one plausible explanation for any data discrepancy, and state clearly what you can or cannot rule out.",
+        "urduConcept": "تحقیق میں حد سے زیادہ عمومی دعووں سے بچیں: سیمپل کی محدودیت (limitation) بیان کریں، اعداد کے تضاد کی معقول وجہ (plausible) دیں اور \"rule out\" درست استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "State One Explicit Sample Limitation Before Concluding",
+            "rule": "Say \"One limitation of our study is that all sixty respondents came from one Islamabad sector\" so listeners see your analytical discipline.",
+            "example": "While the cooling trend is encouraging, one limitation is our relatively narrow two-week observation window."
+          },
+          {
+            "title": "Use Exact Phrasal Verb \"Rule Out\" (Never \"Rule Off\")",
+            "rule": "\"Rule out\" means scientifically eliminate an alternative possibility (\"We cannot rule out exam-week stress\").",
+            "example": "Recalibrating both digital gauges allowed our lab group to rule out equipment error."
+          },
+          {
+            "title": "Inspect Every Discrepancy With a Plausible Hypothesis",
+            "rule": "Never hide an odd number; point out the discrepancy openly and offer a plausible explanation.",
+            "example": "A plausible reason for the two-degree discrepancy is that Sensor B sat near a sunlit concrete wall."
+          }
+        ],
+        "badExample": "\"Our forty-student survey proves 100 percent for all Pakistani cities, and we cannot rule off rain.\"",
+        "goodExample": "\"While our survey indicates a clear local trend, one limitation is our single-campus sample; furthermore, we cannot rule out seasonal wind as a plausible explanation for the afternoon discrepancy.\"",
+        "examples": [
+          {
+            "sentence": "Acknowledging one sample limitation openly makes an analytical seminar talk far more trustworthy.",
+            "tip": "Naming limits signals maturity, not weakness."
+          },
+          {
+            "sentence": "Testing sensor calibration let our team rule out hardware failure as the cause of the discrepancy.",
+            "tip": "Use \"rule out [cause]\" with clean scientific precision."
+          },
+          {
+            "sentence": "Higher midday shade offers a plausible explanation for why courtyard readings diverged by two degrees.",
+            "tip": "\"Plausible explanation\" avoids rigid overclaiming."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "This proves 100 percent for every city",
+            "naturalEnglish": "While these results suggest a clear local trend, one limitation is our single-campus sample",
+            "urduHint": "ایک محدود سروے سے پورے ملک کا دعویٰ کرنے کے بجائے سیمپل کی حدود واضح کریں۔",
+            "explanation": "Academic English qualifies generalizability by explicitly naming sample scope and limitations."
+          },
+          {
+            "commonSlip": "We cannot rule off weather factors",
+            "naturalEnglish": "We cannot rule out seasonal weather as a plausible contributing factor",
+            "urduHint": "امکان خارج کرنے کے لیے ہمیشہ \"rule out\" بولیں، \"rule off\" غلط ہے۔",
+            "explanation": "The exact English phrasal verb meaning eliminate a possibility is \"rule out\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Dr. Kamran",
+            "line": "Your Islamabad environmental seminar slides are crisp, Hira — still, can we safely apply your sixty-household rainwater survey to coastal Karachi too?",
+            "highlight": "safely apply your sixty-household rainwater survey",
+            "urduGloss": "اسلام آباد کے ماحولیاتی سیمینار کی تمہاری سلائیڈز عمدہ ہیں حرا — پھر بھی کیا ہم ساٹھ گھروں کا یہ سروے ساحلی کراچی پر بھی لاگو کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Hira",
+            "line": "Thank you for flagging generalizability — while our findings suggest a clear local trend, one important limitation is that our sample covered only two hilly Islamabad sectors.",
+            "highlight": "one important limitation is that our sample covered only two hilly Islamabad sectors",
+            "urduGloss": "عمومی اطلاق کی نشاندہی کا شکریہ — اگرچہ ہمارے نتائج مقامی رجحان دکھاتے ہیں، ایک اہم حد یہ ہے کہ ہمارا سیمپل صرف اسلام آباد کے دو سیکٹرز تک محدود تھا۔"
+          },
+          {
+            "speaker": "Dr. Kamran",
+            "line": "Very transparent! I also noticed a slight discrepancy between your Tuesday and Thursday roof-runoff gauges — what caused that gap?",
+            "highlight": "noticed a slight discrepancy",
+            "urduGloss": "بہت شفاف جواب! میں نے منگل اور جمعرات کے بارشی پانی کے پیمائشی آلات میں بھی تھوڑا فرق دیکھا — اس کی کیا وجہ تھی؟"
+          },
+          {
+            "speaker": "Hira",
+            "line": "We inspected the gauges immediately and ruled out a sensor fault; a plausible explanation for the discrepancy is that fallen leaves partially blocked Gutter B on Tuesday.",
+            "highlight": "ruled out a sensor fault; a plausible explanation for the discrepancy",
+            "urduGloss": "ہم نے فوراً آلات چیک کیے اور سینسر کی خرابی کا امکان خارج کر دیا؛ اس فرق کی ایک معقول وجہ یہ ہے کہ منگل کو گرتے پتوں نے پرنالہ جزوی بند کر دیا تھا۔"
+          },
+          {
+            "speaker": "Dr. Kamran",
+            "line": "That is exemplary research thinking — naming limitations, testing discrepancies, and refusing to overgeneralize makes every conclusion far more credible.",
+            "highlight": "naming limitations, testing discrepancies, and refusing to overgeneralize",
+            "urduGloss": "یہ مثالی تحقیقی سوچ ہے — حدود تسلیم کرنا، تضادات کی جانچ اور مبالغہ آرائی سے بچنا ہر نتیجے کو کہیں زیادہ معتبر بنا دیتا ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "limitation",
+            "stressGuide": "lim-ih-TAY-shun",
+            "ipa": "/ˌlɪm.ɪˈteɪ.ʃən/",
+            "tip": "Hit \"TAY\" crisply when framing the honest boundary of a study."
+          },
+          {
+            "word": "plausible",
+            "stressGuide": "PLAW-zuh-bul",
+            "ipa": "/ˈplɔː.zə.bəl/",
+            "tip": "Hold \"PLAW\" cleanly to signal a reasonable, testable explanation."
+          },
+          {
+            "word": "discrepancy",
+            "stressGuide": "dih-SKREP-un-see",
+            "ipa": "/dɪˈskrep.ən.si/",
+            "tip": "Stress the second syllable \"SKREP\" sharply when flagging a data mismatch."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "cannot rule out",
+            "linkingGuide": "KAN-ot ROOL-out",
+            "ipa": "/ˈkæn.ɒt ruːl aʊt/",
+            "tip": "Link \"rule-out\" tightly (never \"rule off\") with steady emphasis on \"RULE\"."
+          },
+          {
+            "phrase": "one important limitation",
+            "linkingGuide": "WUN im-POR-tunt lim-ih-TAY-shun",
+            "ipa": "/wʌn ɪmˈpɔː.tənt ˌlɪm.ɪˈteɪ.ʃən/",
+            "tip": "Deliver this phrase calmly and evenly so honesty sounds confident, not apologetic."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During an academic data seminar when catching an overgeneralization or \"rule off\" slip:",
+          "phrases": [
+            "Let me qualify that scope — one limitation of our study is that it reflects two sectors, not the whole province.",
+            "Sorry — we cannot rule out seasonal wind (not \"rule off\") as a plausible contributing factor.",
+            "Highlighting that small discrepancy transparently helps future student researchers tighten collection methods."
+          ],
+          "urduTip": "دعوے کو محتاط بنانے کے لیے کہیں: \"Let me qualify that scope — one limitation of our study is...\""
+        },
+        "shadowLines": [
+          "While these findings suggest a clear local trend, one key limitation is our narrow sample size.",
+          "Recalibrating the meters allowed us to rule out wiring faults and find a plausible cause for the discrepancy."
+        ],
+        "speakPrompt": "Speak for 60 seconds in an Islamabad Environmental Data Seminar presenting a 60-household rainwater study while refusing to overgeneralize. Name one explicit sample limitation, explain how you ruled out a sensor fault, and offer a plausible explanation for one data discrepancy.",
+        "speakStarter": "\"While our survey suggests a clear local trend in ______, one important limitation is ______. Furthermore, we noticed a slight discrepancy between ______; after calibrating meters to rule out ______, a plausible explanation is ______.\"",
+        "speakingFrame": [
+          "Qualify scope clearly (\"While our survey suggests..., one limitation is...\").",
+          "Use \"rule out\" cleanly to show what alternative cause you eliminated.",
+          "Offer one plausible, testable explanation for the observed discrepancy."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Calibrating both gauges allowed our Islamabad team to rule ______ faulty wiring immediately.",
+            "opts": [
+              "off",
+              "away",
+              "out"
+            ],
+            "ans": "out",
+            "category": "error_spot",
+            "explanation": "The exact scientific phrasal verb meaning eliminate a possibility is \"rule out\"."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Blocked rooftop gutters offered a ______ explanation for the Tuesday runoff drop.",
+            "opts": [
+              "plausible",
+              "noisy",
+              "careless"
+            ],
+            "ans": "plausible",
+            "category": "collocation",
+            "explanation": "\"Plausible explanation\" is crisp academic hypothesis vocabulary."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Researchers flagged a two-degree ______ between the shaded courtyard sensor and the roof log.",
+            "opts": [
+              "headline",
+              "discrepancy",
+              "budget"
+            ],
+            "ans": "discrepancy",
+            "category": "collocation",
+            "explanation": "\"Discrepancy\" precisely names an unexpected gap or mismatch between measurements."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. ______ our data indicates strong local savings, one clear limitation is our narrow two-sector sample.",
+            "opts": [
+              "Unless",
+              "Because of",
+              "While"
+            ],
+            "ans": "While",
+            "category": "connector",
+            "explanation": "\"While\" frames local findings alongside honest scope boundaries cleanly."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which seminar statement best avoids overgeneralizing a 60-household Islamabad study?",
+            "opts": [
+              "While these sixty responses suggest a promising local pattern, one limitation is our single-city sample, so we cannot rule out regional climate differences.",
+              "This survey proves 100 percent for every single Pakistani city forever!",
+              "Ignore the weird Tuesday discrepancy so our slide looks neat."
+            ],
+            "ans": "While these sixty responses suggest a promising local pattern, one limitation is our single-city sample, so we cannot rule out regional climate differences.",
+            "category": "register",
+            "explanation": "Transparent limitations and measured hedging epitomize Advanced academic scholarship."
+          }
+        ],
+        "writingPrompt": "Write an 86–106 word Islamabad Environmental Data Seminar reflection explaining how your team acknowledged a sample limitation, ruled out sensor error, and gave a plausible reason for a measurement discrepancy without overgeneralizing.",
+        "writingPlaceholder": "Example: Presenting our sixty-household rainwater survey at Islamabad’s Environmental Data Seminar taught our team why honest boundaries strengthen scholarship...",
+        "writingSample": "Presenting our sixty-household rainwater survey at Islamabad’s Environmental Data Seminar demonstrated why disciplined academic hedging strengthens credibility. While our findings suggest a steady local drop in dry-season tanker reliance, we explicitly acknowledged one key limitation: respondents lived in just two northern sectors, so overgeneralizing to coastal cities would be premature. When judges noticed a slight Tuesday runoff discrepancy, we explained how sensor recalibration allowed us to rule out wiring faults while leaf blockage remained a plausible contributing factor. Naming limitations openly rather than exaggerating certainty earned respect for our entire analytical brief.",
+        "rubricKeywords": [
+          "limitation",
+          "plausible",
+          "discrepancy",
+          "rule",
+          "suggest",
+          "contributing"
+        ],
+        "writingChecklist": [
+          "State one explicit sample limitation to avoid overgeneralization.",
+          "Use \"rule out\" accurately (never \"rule off\").",
+          "Offer a plausible explanation for an observed data discrepancy."
+        ]
+      }
+    },
+    {
+      "id": "u19-l6",
+      "unitId": "u19",
+      "orderIndex": 6,
+      "title": "Role-Play: Defending Survey Methodology & Explaining Outliers",
+      "lessonType": "roleplay",
       "totalMin": 16,
       "speakingMin": 10,
+      "content": {
+        "whatToDo": "Defend your Multan Science & Economics research poster in a brisk 6-turn Q&A with a visiting judge — explaining survey methodology clearly, accounting for one surprising outlier without erasing it, and distinguishing correlation from causation before drawing a measured conclusion.",
+        "whyMatters": "Real university poster defenses never follow a script: calmly accounting for unexpected outliers and defending methodology proves deep independent reasoning.",
+        "urduIntro": "ملتان سائنس اینڈ اکنامکس پوسٹر ڈیفنس میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے اپنے تحقیقی طریقۂ کار (methodology) کا دفاع کرنے اور غیر معمولی ڈیٹا نکتے (outlier) کی منطقی وضاحت کی مشق کریں۔",
+        "scenario": {
+          "setting": "Science & Economics Poster Defense — Multan",
+          "role": "Lead Student Researcher defending a campus electricity-and-study-hours poster when a judge spots one dramatic May outlier and questions whether correlation implies causation",
+          "goal": "Defend methodology and explain outliers fluently using \"methodology\", \"correlation\", \"contributing factor\", \"account for\", and \"draw a conclusion\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two weak research-defense habits (\"just a mistake\", \"correlation means direct cause\"), then reveal sharp poster-defense English:",
+          "slipSentence": "That strange dot is just a mistake, and our correlation means direct cause between solar power and scores.",
+          "correctedSentence": "Rather than dismissing that outlier as a mistake, a plausible contributing factor accounts for it during exam week — and correlation highlights a link before we draw a causal conclusion.",
+          "why": "Never erase or hand-wave outliers as \"just a mistake\"; account for them transparently and maintain the strict distinction between correlation and causation."
+        },
+        "conceptTitle": "Fluency Sprint: Defending Methodology & Outliers Live",
+        "conceptLead": "Handle sharp poster-defense questions with three academic moves: trace your methodology cleanly, explain what contributing factor accounts for the outlier, and draw a measured conclusion separating correlation from causation.",
+        "urduConcept": "پوسٹر ڈیفنس میں اعتماد سے طریقۂ کار (methodology) بیان کریں، غیر معمولی نکتے (outlier) کی معقول وجہ (\"accounts for\") واضح کریں اور باہمی تعلق کو براہِ راست سبب قرار دینے سے گریز کریں۔",
+        "keyRules": [
+          {
+            "title": "Account For Outliers — Never Erase or Dismiss Them",
+            "rule": "Say \"Exam-week evening assemblies likely account for that May outlier\" instead of \"That strange dot is just a mistake.\"",
+            "example": "Two evening debate rehearsals likely account for the sudden power spike on May 14."
+          },
+          {
+            "title": "Keep Correlation Distinct From Direct Causation",
+            "rule": "Say \"Our chart shows a strong correlation; however, we verify methodology carefully before drawing a causal conclusion.\"",
+            "example": "While cooler rooms show a clear correlation with alertness, hydration and sleep remain contributing factors."
+          },
+          {
+            "title": "Use \"Draw a Measured Conclusion\"",
+            "rule": "Frame final poster takeaways conservatively (\"Based on our methodology, we draw a measured conclusion that...\").",
+            "example": "Accounting for that outlier allows us to draw a measured, transparent conclusion."
+          }
+        ],
+        "badExample": "\"Ignore that strange dot, it is just a mistake — our correlation proves 100 percent direct cause!\"",
+        "goodExample": "\"Great eye spotting that May outlier — two evening assembly rehearsals likely account for the spike; furthermore, our methodology notes correlation carefully before drawing any causal conclusion.\"",
+        "examples": [
+          {
+            "sentence": "An unexpected evening auditorium rehearsal accounts for the single May electricity outlier on our poster.",
+            "tip": "Use phrasal verb \"account for\" to explain anomalies transparently."
+          },
+          {
+            "sentence": "Our poster methodology explicitly separates observed correlation from proven direct causation.",
+            "tip": "Judges immediately respect rigorous scientific boundaries."
+          },
+          {
+            "sentence": "Weighing every contributing factor lets student researchers draw a measured, defensible conclusion.",
+            "tip": "Conclude with disciplined balance."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "That strange dot is just a mistake",
+            "naturalEnglish": "That outlier likely reflects a plausible contributing factor during exam week",
+            "urduHint": "غیر معمولی نکتے کو محض غلطی کہنے کے بجائے \"outlier\" کہیں اور اس کی ممکنہ وجہ بیان کریں۔",
+            "explanation": "Scientific transparency investigates outliers rather than brushing them aside."
+          },
+          {
+            "commonSlip": "Correlation means direct cause",
+            "naturalEnglish": "Correlation highlights a link, though we must verify methodology before drawing a causal conclusion",
+            "urduHint": "دو چیزوں کا باہمی تعلق (correlation) ہمیشہ براہِ راست سبب ثابت نہیں کرتا — احتیاط سے نتیجہ اخذ کریں۔",
+            "explanation": "Distinguishing correlation from causation is a universal benchmark of Advanced analytical discourse."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Judge Prof. Malik",
+            "line": "Impressive Multan poster design! Looking closely at your scatter plot, though, one single May dot jumps way above every other school week — why didn’t you remove it?",
+            "highlight": "one single May dot jumps way above every other school week",
+            "urduGloss": "ملتان پوسٹر کا ڈیزائن شاندار ہے! لیکن تمہارے گراف میں مئی کا ایک نکتہ باقی تمام ہفتوں سے کافی اوپر ہے — تم نے اسے ہٹایا کیوں نہیں؟"
+          },
+          {
+            "speaker": "Daniyal",
+            "line": "Thank you for examining our plot closely, Professor — our methodology keeps every verified reading visible rather than hiding an awkward outlier.",
+            "highlight": "our methodology keeps every verified reading visible",
+            "urduGloss": "ہمارے گراف کا باریک بینی سے جائزہ لینے کا شکریہ پروفیسر — ہمارا تحقیقی طریقۂ کار کسی غیر معمولی نکتے کو چھپانے کے بجائے ہر مستند ریڈنگ برقرار رکھتا ہے۔"
+          },
+          {
+            "speaker": "Judge Prof. Malik",
+            "line": "I respect that honesty! So what plausible contributing factor actually accounts for that sudden May electricity jump?",
+            "highlight": "accounts for that sudden May electricity jump",
+            "urduGloss": "میں اس دیانتداری کی قدر کرتا ہوں! تو پھر مئی میں بجلی کے اس اچانک اضافے کی کون سی معقول وجہ ہے؟"
+          },
+          {
+            "speaker": "Daniyal",
+            "line": "We checked campus logbooks and ruled out a meter error — two evening graduation rehearsals in the main hall during a 45-degree heatwave account for that single outlier.",
+            "highlight": "account for that single outlier",
+            "urduGloss": "ہم نے کیمپس لاگ بُک چیک کی اور میٹر کی خرابی کا امکان خارج کیا — 45 ڈگری گرمی میں ہال کی دو شام کی ریہرسلیں اس ایک نکتے کی وجہ بنیں۔"
+          },
+          {
+            "speaker": "Judge Prof. Malik",
+            "line": "Crisp detective work! Finally, does the strong correlation on your poster mean cooler classrooms directly caused higher math scores?",
+            "highlight": "does the strong correlation on your poster mean",
+            "urduGloss": "عمدہ تحقیق! آخر میں کیا آپ کے پوسٹر پر مضبوط باہمی تعلق کا مطلب یہ ہے کہ ٹھنڈے کمروں نے براہِ راست ریاضی کے نمبر بڑھا دیے؟"
+          },
+          {
+            "speaker": "Daniyal",
+            "line": "Not directly on its own — correlation highlights a meaningful link, yet teacher pacing and sleep remain contributing factors, so we draw a measured conclusion recommending shaded labs alongside wider follow-up testing.",
+            "highlight": "we draw a measured conclusion",
+            "urduGloss": "تنہا براہِ راست نہیں — باہمی تعلق ایک اہم ربط دکھاتا ہے، مگر اساتذہ کی رفتار اور نیند بھی معاون عناصر ہیں، اس لیے ہم محتاط نتیجہ اخذ کرتے ہوئے سایہ دار لیبز اور مزید جانچ کی سفارش کرتے ہیں۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "outlier",
+            "stressGuide": "OWT-ly-er",
+            "ipa": "/ˈaʊt.laɪ.ər/",
+            "tip": "Hit \"OUT\" clearly when naming a data point far from the main cluster."
+          },
+          {
+            "word": "contributing",
+            "stressGuide": "kun-TRIB-yoo-ting",
+            "ipa": "/kənˈtrɪb.juː.tɪŋ/",
+            "tip": "Place primary stress sharply on \"TRIB\" (never \"CON-trib-yoo-ting\")."
+          },
+          {
+            "word": "defense",
+            "stressGuide": "dih-FENS",
+            "ipa": "/dɪˈfens/",
+            "tip": "Lift the second syllable \"FENS\" crisply when describing an oral poster defense."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "account for that outlier",
+            "linkingGuide": "uh-KOWNT fer that OWT-ly-er",
+            "ipa": "/əˈkaʊnt fə ðæt ˈaʊt.laɪ.ər/",
+            "tip": "Keep \"for\" light (\"fer\") so \"KOWNT\" and \"OUT-lier\" anchor your explanation clearly."
+          },
+          {
+            "phrase": "draw a measured conclusion",
+            "linkingGuide": "DRAW uh MEZH-erd kun-KLOO-zhun",
+            "ipa": "/drɔː ə ˈmeʒ.əd kənˈkluː.ʒən/",
+            "tip": "Pace all three main stresses evenly to sound calm and scholarly under judge questioning."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During a poster defense if you catch yourself overstating correlation as direct cause:",
+          "phrases": [
+            "Let me refine that claim carefully — our methodology documents a strong correlation rather than proving sole causation.",
+            "Rather than dismissing that outlier as a mistake, two evening hall rehearsals account for the spike transparently.",
+            "Accounting for every contributing factor lets us draw a measured, credible conclusion."
+          ],
+          "urduTip": "دعوے کو علمی طور پر دُرست کرنے کے لیے کہیں: \"Let me refine that claim carefully — our methodology documents a strong correlation...\""
+        },
+        "shadowLines": [
+          "Two evening hall rehearsals during a heatwave account for that single May outlier transparently.",
+          "Because correlation alone cannot prove causation, we verify methodology before drawing a measured conclusion."
+        ],
+        "speakPrompt": "Deliver a 60-second poster defense at Multan’s Science & Economics Symposium. Explain why your methodology kept a dramatic May outlier visible, state what contributing factor accounts for it, and distinguish correlation from causation as you draw a measured conclusion.",
+        "speakStarter": "\"Our methodology keeps every verified reading visible rather than erasing an outlier. Checking campus logs showed that ______ accounts for that spike. While our chart shows a clear correlation, ______ remain contributing factors, so we draw a measured conclusion that ______.\"",
+        "speakingFrame": [
+          "Defend transparent methodology (keeping verified outliers visible).",
+          "Use \"account for\" to explain the plausible contributing factor behind the spike.",
+          "Separate correlation from causation and draw a measured conclusion."
+        ],
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Two evening hall rehearsals during a May heatwave likely ______ for the single electricity outlier.",
+            "opts": [
+              "make",
+              "account",
+              "tell"
+            ],
+            "ans": "account",
+            "category": "collocation",
+            "explanation": "\"Account for [an anomaly/percentage]\" is exact analytical English."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Strong ______ between cooler rooms and alertness highlights a link without proving sole causation.",
+            "opts": [
+              "headline",
+              "rumour",
+              "correlation"
+            ],
+            "ans": "correlation",
+            "category": "collocation",
+            "explanation": "\"Correlation\" accurately describes two variables moving together."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Reviewing our sample methodology carefully lets researchers ______ a measured, defensible conclusion.",
+            "opts": [
+              "draw",
+              "make sure definitely",
+              "drawing"
+            ],
+            "ans": "draw",
+            "category": "error_spot",
+            "explanation": "Use crisp academic verb \"draw a conclusion\" cleanly after \"lets researchers\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. The May reading jumped far above trend; ______, keeping it visible preserved total research integrity.",
+            "opts": [
+              "unless",
+              "nevertheless",
+              "because of"
+            ],
+            "ans": "nevertheless",
+            "category": "connector",
+            "explanation": "\"Nevertheless\" defends scientific honesty even when an outlier looks messy."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which poster-defense answer responds most professionally when a judge spots an unusual data outlier?",
+            "opts": [
+              "Ignore that strange dot — it is probably just a random mistake.",
+              "Our correlation already proves direct cause so one dot does not matter.",
+              "Thank you for noticing that outlier — our methodology keeps verified logs intact, and checking campus records confirmed two evening hall rehearsals account for the spike."
+            ],
+            "ans": "Thank you for noticing that outlier — our methodology keeps verified logs intact, and checking campus records confirmed two evening hall rehearsals account for the spike.",
+            "category": "register",
+            "explanation": "Investigating and transparently accounting for outliers earns top academic defense marks."
+          }
+        ],
+        "writingPrompt": "Write an 86–106 word Multan poster-defense summary explaining how you defended your survey methodology, accounted for a May electricity outlier transparently, and separated correlation from causation before drawing a measured conclusion.",
+        "writingPlaceholder": "Example: During Multan’s Science & Economics Poster Defense, a visiting professor asked why our team kept a dramatic May electricity outlier visible...",
+        "writingSample": "During Multan’s Science & Economics Poster Defense, a visiting judge asked why our team kept a dramatic May electricity outlier visible rather than deleting it. I explained that transparent methodology preserves every verified reading, and cross-checking campus logbooks confirmed that two evening graduation rehearsals during a severe heatwave account for that single spike. When asked whether cooler rooms directly raised test scores, I noted that correlation highlights a meaningful link while sleep and teacher pacing remain contributing factors. Accounting for outliers honestly allowed us to draw a measured, defensible conclusion recommending wider multi-campus follow-up studies.",
+        "rubricKeywords": [
+          "methodology",
+          "correlation",
+          "contributing",
+          "account",
+          "conclusion",
+          "outlier"
+        ],
+        "writingChecklist": [
+          "Defend transparent methodology without dismissing outliers as \"just mistakes\".",
+          "Use \"account for\" to explain the plausible contributing factor behind the spike.",
+          "Separate correlation from causation and draw a measured conclusion."
+        ]
+      }
+    },
+    {
+      "id": "u19-l7",
+      "unitId": "u19",
+      "orderIndex": 7,
+      "title": "Unit 19 Academic Data & Cause-Effect Checkpoint",
+      "lessonType": "checkpoint",
+      "totalMin": 18,
+      "speakingMin": 12,
       "content": {
         "whatToDo": "Lead a structured 2–3 minute analytical data briefing in Karachi combining trend interpretation, multi-factor cause-effect hedging, and clean \"increase in\" + single-connector syntax.",
         "whyMatters": "Delivering an evidence-backed analytical talk with exact prepositions and disciplined hedging prepares you for university seminars and the Unit 20 Capstone.",
@@ -1053,22 +1658,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "correlation",
-            "stressGuide": "kor-uh-LAY-shun",
-            "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
-            "tip": "Stress LAY cleanly in the third syllable."
-          },
-          {
-            "word": "consequently",
-            "stressGuide": "KON-si-kwunt-lee",
-            "ipa": "/ˈkɒn.sɪ.kwənt.li/",
-            "tip": "Place crisp stress on KON right at the opening."
-          },
-          {
             "word": "methodology",
             "stressGuide": "meth-uh-DOL-uh-jee",
             "ipa": "/ˌmeθ.əˈdɒl.ə.dʒi/",
-            "tip": "Lift your voice clearly onto DOL in the middle."
+            "tip": "Hit \"DOL\" sharply as you anchor your checkpoint research overview."
+          },
+          {
+            "word": "limitation",
+            "stressGuide": "lim-ih-TAY-shun",
+            "ipa": "/ˌlɪm.ɪˈteɪ.ʃən/",
+            "tip": "Stress \"TAY\" calmly to signal honest academic scope."
+          },
+          {
+            "word": "discrepancy",
+            "stressGuide": "dih-SKREP-un-see",
+            "ipa": "/dɪˈskrep.ən.si/",
+            "tip": "Stress \"SKREP\" crisply when accounting for measurement gaps."
           }
         ],
         "shadowLines": [
@@ -1085,63 +1690,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which analytical pair uses \"affect\" and \"results\" with accurate prepositions?",
+            "prompt": "1. Over the past three years, there has been a rapid increase ______ solar adoption across Karachi schools.",
             "opts": [
-              "High heat affects classroom focus and results in higher cooling costs.",
-              "High heat affects classroom focus and results into higher cooling costs.",
-              "High heat affects on classroom focus and results into higher cooling costs."
+              "in",
+              "of",
+              "to"
             ],
-            "ans": "High heat affects classroom focus and results in higher cooling costs.",
-            "category": "structure",
-            "explanation": "Drop \"on\" after \"affects\" and pair \"results\" strictly with \"in\"."
+            "ans": "in",
+            "category": "error_spot",
+            "explanation": "Always use \"an increase in [topic]\" (reserve \"of\" for a specific number: \"an increase of 20%\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Could you clarify what this survey percentage ______ across winter versus summer months?",
+            "prompt": "2. Because of limited tree canopy along main corridors, ______ heat up dramatically by midday.",
             "opts": [
-              "representing",
-              "does represent",
-              "represents"
+              "so unshaded streets",
+              "unshaded streets",
+              "therefore streets"
             ],
-            "ans": "represents",
-            "category": "tense",
-            "explanation": "Keep statement word order inside indirect questions (\"what this percentage represents\")."
+            "ans": "unshaded streets",
+            "category": "structure",
+            "explanation": "Never pair \"Because / Because of\" with \"so\" inside the same sentence."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the cleanest academic sentence distinguishing correlation from absolute proof:",
+            "prompt": "3. Explaining one sample ______ openly protects young researchers against premature overgeneralization.",
             "opts": [
-              "Due to the sample is modest, so the data suggests a correlation.",
-              "Although the sample is modest, the data suggests a significant correlation between shade and lower bills.",
-              "Although the sample is modest, but the data are proving my guess completely."
+              "headline",
+              "rumour",
+              "limitation"
             ],
-            "ans": "Although the sample is modest, the data suggests a significant correlation between shade and lower bills.",
-            "category": "connector",
-            "explanation": "Single contrast connector (\"Although\" without \"but\") paired with measured verb \"suggests\"."
+            "ans": "limitation",
+            "category": "collocation",
+            "explanation": "\"Sample limitation\" is fundamental academic precision vocabulary."
           },
           {
             "id": "q4",
-            "prompt": "4. Which trend statement uses the right preposition after \"increase\"?",
+            "prompt": "4. Rooftop arrays cut daytime fuel bills; ______, schools still investigate any monthly meter discrepancy.",
             "opts": [
-              "There has been a rapid increase about solar use across Karachi schools.",
-              "There is a rapid increase of solar use across Karachi schools.",
-              "There has been a rapid increase in solar use across Karachi schools."
+              "meanwhile",
+              "unless",
+              "because of"
             ],
-            "ans": "There has been a rapid increase in solar use across Karachi schools.",
-            "category": "error_spot",
-            "explanation": "Use \"increase in [topic]\" (\"increase in solar use\"), saving \"of\" for exact quantities (\"an increase of 25%\")."
+            "ans": "meanwhile",
+            "category": "connector",
+            "explanation": "\"Meanwhile\" connects positive adoption trends with ongoing analytical vigilance."
           },
           {
             "id": "q5",
-            "prompt": "5. Which cause-effect sentence avoids doubling \"Because of\" with \"so\"?",
+            "prompt": "5. Which Karachi briefing closing demonstrates full Advanced mastery of data interpretation?",
             "opts": [
-              "Because of shade is limited, so coastal courtyards heat up rapidly.",
-              "Because of limited shade, coastal courtyards heat up rapidly.",
-              "Because of limited shade, so coastal courtyards heat up rapidly."
+              "Because of solar, so everything is proven 100 percent for every school.",
+              "Overall, our methodology indicates a rapid increase in solar adoption; while noting our single-district limitation, the evidence suggests substantial long-term savings.",
+              "Forget checking any discrepancy because our chart looks upward."
             ],
-            "ans": "Because of limited shade, coastal courtyards heat up rapidly.",
-            "category": "error_spot",
-            "explanation": "Use \"Because of + noun phrase\" on its own without adding \"so\" in the result clause."
+            "ans": "Overall, our methodology indicates a rapid increase in solar adoption; while noting our single-district limitation, the evidence suggests substantial long-term savings.",
+            "category": "register",
+            "explanation": "Accurate prepositions, explicit scope limits, and hedged evidence crown Unit 19."
           }
         ],
         "writingPrompt": "Write a polished 85–120 word Young Researchers analytical brief synthesizing a Karachi campus trend (solar adoption, shade, or energy savings), transparent methodology, clean cause-effect chains, and a hedged conclusion.",
@@ -1159,7 +1764,35 @@
           "Verify \"increase in [topic]\" (no \"increase of\"), \"Because of + noun\" (no \"so\"), and \"results in\" (no \"into\").",
           "Check \"affects [noun]\" (no \"on\"), \"has a modest sample size\", and \"The graph shows\".",
           "Conclude with measured, evidence-led hedging (\"In conclusion, the evidence suggests that...\")."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u18",
+          "prompt": "Bridge from Unit 18: apply your transparent venture accountability mindset to present an objective Karachi analytical briefing acknowledging both rapid solar growth and clear sample limitations.",
+          "answerHint": "Try \"There has been a rapid increase in solar use across Karachi schools; because of limited shade, unshaded streets heat up fast, though our methodology notes one sample limitation.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "rapid increase in solar use",
+            "linkingGuide": "RAP-id IN-krees in SOH-ler YOOS",
+            "ipa": "/ˈræp.ɪd ˈɪn.kriːs ɪn ˈsəʊ.lər juːs/",
+            "tip": "Pair \"increase\" with preposition \"in\" before the topic (\"increase in solar use\", never \"increase of\")."
+          },
+          {
+            "phrase": "because of limited shade, ↗ streets heat up ↘",
+            "linkingGuide": "bih-KUZ uv LIM-ih-tid SHAYD ↗ / STREETS HEET UP ↘",
+            "ipa": "/bɪˈkɒz əv ˈlɪm.ɪ.tɪd ʃeɪd striːts hiːt ʌp/",
+            "tip": "Never follow \"Because of...\" with \"so\" in the same sentence — pause cleanly at the comma."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 3-minute Unit 19 Karachi Analytical Briefing if you catch a preposition or double-conjunction slip:",
+          "phrases": [
+            "Sorry — there has been a rapid increase in solar use (using \"in\" rather than \"of\").",
+            "Let me tighten that causal sentence: because of limited shade, neighbourhood streets heat up fast (dropping \"so\").",
+            "In closing, naming sample limitations and accounting for discrepancies honestly makes our conclusions trustworthy."
+          ],
+          "urduTip": "\"increase in\" (of نہیں) اور \"Because of...\" کے ساتھ اسی جملے میں کبھی \"so\" نہ لگائیں۔"
+        }
       }
     }
   ]

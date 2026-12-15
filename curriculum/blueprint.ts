@@ -3730,7 +3730,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Read non-fiction articles critically, spot the author’s main argument, and summarize key points in your own words.',
     whyItMatters:
       'Strengthens deep reading comprehension and concise academic writing.',
-    speakingTargetMin: 36,
+    speakingTargetMin: 64,
     objectives: [
       'Identify an author’s main claim and supporting evidence.',
       'Paraphrase a passage accurately without copying sentences word-for-word.',
@@ -3802,6 +3802,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'نشان دہی کرنا',
         ex: 'The author points out that rainwater harvesting lowers summer irrigation costs.',
       },
+      {
+        word: 'implication',
+        ipa: '/ˌɪm.plɪˈkeɪ.ʃən/',
+        urdu: 'مضمرات / نتیجہ خیز اثر',
+        ex: 'Our research seminar examined the practical implication of hotter urban summers for school timetables.',
+      },
+      {
+        word: 'distinguish',
+        ipa: '/dɪˈstɪŋ.ɡwɪʃ/',
+        urdu: 'فرق واضح کرنا',
+        ex: 'Strong readers distinguish verified statistical trends from an author’s personal interpretation.',
+      },
+      {
+        word: 'credible',
+        ipa: '/ˈkred.ə.bəl/',
+        urdu: 'معتبر / قابلِ اعتماد',
+        ex: 'Citing peer-reviewed municipal records makes your synthesis far more credible.',
+      },
+      {
+        word: 'boil down to',
+        ipa: '/bɔɪl daʊn tuː/',
+        urdu: 'اصل نکتے یا خلاصے پر آنا',
+        ex: 'Both Lahore energy articles ultimately boil down to balancing upfront cost against long-term savings.',
+      },
     ],
     requiresCheckpoint: true,
     lessons: [
@@ -3841,7 +3865,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"The reason is because rainfall dropped" -> "The reason is that rainfall dropped"',
           '"Compared to last year than this year" -> "Compared to last year, this year..."',
         ],
-        pronunciationWords: ['paraphrase', 'evidence', 'accurate'],
+        pronunciationWords: ['paraphrase', 'accurate', 'analysis'],
       },
       {
         id: 'u7-l3',
@@ -3860,7 +3884,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"What the author means here?" -> "What does the author mean here?"',
           '"Let me describe about the chart" -> "Let me describe the chart"',
         ],
-        pronunciationWords: ['evidence', 'summary', 'significant'],
+        pronunciationWords: ['summary', 'significant', 'microgrid'],
       },
       {
         id: 'u7-l4',
@@ -3874,31 +3898,69 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         pakistaniContext:
           'Preparing an Objective Science Digest for the School Newsletter — Media Room, Hyderabad',
         targetLanguageFocus:
-          'Condensing a multi-point passage into a neutral 60–100 word summary using concise linking phrases and objective reporting tone.',
+          'Condensing a multi-point passage into a neutral 86–108 word summary using concise linking phrases and objective reporting tone.',
         l1TrapsFocus: [
           '"Despite of high costs, solar grew" -> "Despite high costs, solar grew"',
           '"Recent researches prove that..." -> "Recent research shows that..."',
         ],
-        pronunciationWords: ['objective', 'concise', 'evidence'],
+        pronunciationWords: ['objective', 'concise', 'research'],
       },
       {
         id: 'u7-l5',
         unitId: 'u7',
         orderIndex: 5,
-        title: 'Unit 7 Analytical Reading & Summary Checkpoint',
-        lessonType: 'checkpoint',
+        title: 'Synthesizing Two Articles When Authors Disagree',
+        lessonType: 'standard',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Cross-Source Synthesis & Academic Nuance',
+        pakistaniContext:
+          'University-Prep Research Seminar — Lahore',
+        targetLanguageFocus:
+          'Comparing two conflicting energy-policy articles cleanly using "distinguish", "implication", "credible", and "boil down to" without taking a biased side prematurely.',
+        l1TrapsFocus: [
+          '"Both authors are telling opposite things" -> "While Author A emphasizes upfront cost, Author B highlights long-term savings"',
+          '"The implication is depending on budget" -> "The practical implication depends on municipal funding"',
+        ],
+        pronunciationWords: ['implication', 'distinguish', 'credible'],
+      },
+      {
+        id: 'u7-l6',
+        unitId: 'u7',
+        orderIndex: 6,
+        title: 'Role-Play: Co-Presenting a 2-Minute Research Brief & Defending Sources',
+        lessonType: 'roleplay',
         totalMin: 16,
         speakingMin: 10,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext:
+          'Inter-Collegiate Reading Colloquium — Islamabad',
+        targetLanguageFocus:
+          'Co-presenting a crisp two-source reading brief and defending source credibility live using "evidence", "claim", "paraphrase", "concise", and "significant".',
+        l1TrapsFocus: [
+          '"This author has many evidences" -> "This study presents credible, verifiable evidence"',
+          '"Let me paraphrase about his claim" -> "Let me paraphrase his central claim concisely"',
+        ],
+        pronunciationWords: ['colloquium', 'citation', 'clarify'],
+      },
+      {
+        id: 'u7-l7',
+        unitId: 'u7',
+        orderIndex: 7,
+        title: 'Unit 16 Analytical Reading & Synthesis Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 18,
+        speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Inter-School Academic Reading Colloquium — Main Auditorium, Quetta',
         targetLanguageFocus:
-          'Synthesizing an author’s main claim, two concrete pieces of evidence, and a concise paraphrased spoken + written summary.',
+          'Synthesizing two credible claims, concrete evidence, practical implications, and a concise paraphrased spoken + written summary.',
         l1TrapsFocus: [
           '"One of the main reason is..." -> "One of the main reasons is..."',
           '"It is depending on local rainfall" -> "It depends on local rainfall"',
         ],
-        pronunciationWords: ['evidence', 'paraphrase', 'objective'],
+        pronunciationWords: ['evidence', 'implication', 'distinguish'],
       },
     ],
   },
@@ -3913,7 +3975,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Use natural everyday expressions, support peers empathetically, and defend balanced arguments calmly in extended debate.',
     whyItMatters:
       'Helps you move from prepared answers to fluent, independent English conversation.',
-    speakingTargetMin: 44,
+    speakingTargetMin: 66,
     objectives: [
       'Use everyday English expressions naturally in conversation.',
       'Respond politely to a counter-argument during a structured debate.',
@@ -3984,6 +4046,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         ipa: '/rɪˈspekt.fəl.i ˌdɪs.əˈɡriː/',
         urdu: 'ادب سے اختلاف کرنا',
         ex: 'Strong debaters respectfully disagree with an idea without ever attacking a person.',
+      },
+      {
+        word: 'concede',
+        ipa: '/kənˈsiːd/',
+        urdu: 'جزوی طور پر تسلیم کرنا',
+        ex: 'In parliamentary debate, it is wise to concede an opponent’s strongest detail before rebutting.',
+      },
+      {
+        word: 'rebuttal',
+        ipa: '/rɪˈbʌt.əl/',
+        urdu: 'مدلل جوابی دلیل',
+        ex: 'A focused rebuttal addresses the logic of a claim calmly rather than raising your voice.',
+      },
+      {
+        word: 'burnout',
+        ipa: '/ˈbɜːn.aʊt/',
+        urdu: 'شدید ذہنی و جسمانی تھکن',
+        ex: 'Scheduling rest days prevents exam-season burnout and protects sustained academic focus.',
+      },
+      {
+        word: 'find middle ground',
+        ipa: '/faɪnd ˈmɪd.əl ɡraʊnd/',
+        urdu: 'درمیانی متوازن راستہ نکالنا',
+        ex: 'Student debaters in Karachi helped both houses find middle ground on guided tablet use.',
       },
     ],
     requiresCheckpoint: true,
@@ -4068,20 +4154,58 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         id: 'u8-l5',
         unitId: 'u8',
         orderIndex: 5,
-        title: 'Unit 8 Fluency & Structured Debate Checkpoint',
-        lessonType: 'checkpoint',
+        title: 'Steelmanning Opposing Views & Making Principled Concessions',
+        lessonType: 'standard',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Advanced Parliamentary Concession & Rebuttal',
+        pakistaniContext:
+          'Campus Parliamentary Debate Society — Karachi',
+        targetLanguageFocus:
+          'Restating an opponent’s strongest case fairly before delivering a measured rebuttal and finding middle ground using "concede", "rebuttal", "perspective", and "find middle ground".',
+        l1TrapsFocus: [
+          '"Although you have a point, but I reject it" -> "Although I concede that point, the stronger evidence suggests..."',
+          '"Your side has zero logic" -> "While I respect that perspective, let us examine the wider trade-off"',
+        ],
+        pronunciationWords: ['concede', 'rebuttal', 'principled'],
+      },
+      {
+        id: 'u8-l6',
+        unitId: 'u8',
+        orderIndex: 6,
+        title: 'Role-Play: Debate Cross-Examination on Academic Pressure & Burnout',
+        lessonType: 'roleplay',
         totalMin: 16,
         speakingMin: 10,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext:
+          'Youth Wellbeing Forum — Peshawar',
+        targetLanguageFocus:
+          'Navigating rapid 6-turn debate cross-examination calmly on study hours vs. student burnout using "burnout", "wellbeing", "counterargument", "empathetic", and "respectfully disagree".',
+        l1TrapsFocus: [
+          '"Long coaching hours are making burnout" -> "Excessive coaching hours contribute to student burnout"',
+          '"I am disagreeing completely with your claim" -> "I respectfully disagree with that assumption because..."',
+        ],
+        pronunciationWords: ['burnout', 'examination', 'pressure'],
+      },
+      {
+        id: 'u8-l7',
+        unitId: 'u8',
+        orderIndex: 7,
+        title: 'Unit 17 Structured Debate & Empathetic Oracy Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 18,
+        speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Capstone Debate & Peer Feedback Showcase — School Auditorium, Lahore',
         targetLanguageFocus:
-          'Delivering an independent 2–3 minute balanced argument, responding calmly to a counter-argument, and closing with an empathetic reflection.',
+          'Delivering an independent 2–3 minute balanced argument with principled concessions, calm rebuttal, and empathetic wellbeing reflection.',
         l1TrapsFocus: [
           '"According to my opinion" -> "In my opinion"',
           '"Let us discuss on wellbeing" -> "Let us discuss wellbeing"',
         ],
-        pronunciationWords: ['perspective', 'counterargument', 'empathetic'],
+        pronunciationWords: ['concede', 'rebuttal', 'wellbeing'],
       },
     ],
   },
@@ -4096,7 +4220,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Design and pitch practical community ventures—from solar repair kiosks to textbook exchanges—using persuasive framing, clear impact metrics, and confident Q&A.',
     whyItMatters:
       'Pitching an idea concisely with real social impact prepares you for youth competitions, university showcases, and community leadership.',
-    speakingTargetMin: 42,
+    speakingTargetMin: 66,
     objectives: [
       'Pitch a community initiative in 2–3 minutes using Problem -> Solution -> Measurable Impact -> Call to Action.',
       'Defend feasibility, cost, and sustainability calmly during panel Q&A.',
@@ -4169,6 +4293,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'ذہین اور وسائل کا بہتر استعمال کرنے والا',
         ex: 'Resourceful founders test simple solutions before asking for large grants.',
       },
+      {
+        word: 'sustainable',
+        ipa: '/səˈsteɪ.nə.bəl/',
+        urdu: 'پائیدار / دیرپا',
+        ex: 'Training two junior co-leads each term keeps our textbook cooperative sustainable long after seniors graduate.',
+      },
+      {
+        word: 'accountability',
+        ipa: '/əˌkaʊn.təˈbɪl.ə.ti/',
+        urdu: 'جوابدہی',
+        ex: 'Publishing monthly receipts on the school noticeboard ensures transparent financial accountability.',
+      },
+      {
+        word: 'trade-off',
+        ipa: '/ˈtreɪd.ɒf/',
+        urdu: 'توازن / ایک فائدے کے بدلے دوسری رعایت',
+        ex: 'Our mentors praised how honestly we weighed the trade-off between faster growth and strict quality checks.',
+      },
+      {
+        word: 'scale up',
+        ipa: '/skeɪl ʌp/',
+        urdu: 'دائرہ کار وسیع کرنا',
+        ex: 'Once the Faisalabad pilot runs smoothly for one term, we plan to scale up to five neighbouring schools.',
+      },
     ],
     requiresCheckpoint: false,
     lessons: [
@@ -4227,7 +4375,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"We are having zero competitors" -> "Our approach differs from existing options because..."',
           '"This idea is 100 percent guaranteed success" -> "Our pilot results suggest strong potential"',
         ],
-        pronunciationWords: ['prototype', 'impact', 'resourceful'],
+        pronunciationWords: ['impact', 'resourceful', 'potential'],
       },
       {
         id: 'u18-l4',
@@ -4241,31 +4389,69 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         pakistaniContext:
           'Submitting a One-Paragraph Venture Proposal for a School Seed-Grant Fund — Lahore',
         targetLanguageFocus:
-          'Blending persuasive precision with realistic evidence in an 80–120 word executive summary suitable for mentors and school leaders.',
+          'Blending persuasive precision with realistic evidence in an 86–108 word executive summary suitable for mentors and school leaders.',
         l1TrapsFocus: [
           '"Beside lowering costs, it saves paper" -> "Besides lowering costs, it saves paper"',
           '"Each stakeholders benefit from it" -> "Every stakeholder benefits from it"',
         ],
-        pronunciationWords: ['scalable', 'viable', 'stakeholder'],
+        pronunciationWords: ['executive', 'cooperative', 'budget'],
       },
       {
         id: 'u18-l5',
         unitId: 'u18',
         orderIndex: 5,
-        title: 'Unit 18 Persuasive Pitching & Impact Checkpoint',
-        lessonType: 'checkpoint',
+        title: 'Addressing Risks, Trade-Offs & Tough Mentor Objections',
+        lessonType: 'standard',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Risk Mitigation & Transparent Trade-Off Framing',
+        pakistaniContext:
+          'Social Impact Incubator — Lahore',
+        targetLanguageFocus:
+          'Responding honestly to tough mentor questions about supply risks, succession, and budget trade-offs using "trade-off", "accountability", "sustainable", and "viable".',
+        l1TrapsFocus: [
+          '"There are no any risks in our model" -> "Every venture carries a practical trade-off; here is how we manage quality and accountability"',
+          '"We will keep strict checking on money" -> "We maintain transparent financial accountability through monthly audits"',
+        ],
+        pronunciationWords: ['sustainable', 'accountability', 'objection'],
+      },
+      {
+        id: 'u18-l6',
+        unitId: 'u18',
+        orderIndex: 6,
+        title: 'Role-Play: Partnering With a Local School for a Pilot Launch',
+        lessonType: 'roleplay',
         totalMin: 16,
         speakingMin: 10,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext:
+          'Community Stakeholder Roundtable — Faisalabad',
+        targetLanguageFocus:
+          'Negotiating a win-win 6-week pilot launch with a local school head and parent association using "stakeholder", "prototype", "scale up", "bridge the gap", and "impact".',
+        l1TrapsFocus: [
+          '"We want to do a partnership with your campus" -> "We would love to partner with your campus on a low-risk six-week pilot"',
+          '"After pilot we will scale up fastly" -> "Once the pilot proves viable, we plan to scale up responsibly"',
+        ],
+        pronunciationWords: ['roundtable', 'partnership', 'pilot'],
+      },
+      {
+        id: 'u18-l7',
+        unitId: 'u18',
+        orderIndex: 7,
+        title: 'Unit 18 Persuasive Pitching & Impact Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 18,
+        speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Community Changemakers Demo Day — Main Hall, Sialkot',
         targetLanguageFocus:
-          'Delivering a confident 2–3 minute end-to-end venture pitch with clear impact metrics, persuasive signposting, and poised Q&A handling.',
+          'Delivering a confident 2–3 minute end-to-end venture pitch with clear impact metrics, transparent accountability, and poised Q&A handling.',
         l1TrapsFocus: [
           '"We aim on scaling this project" -> "We aim to scale this project"',
           '"It gives a big impact to families" -> "It has a meaningful impact on families"',
         ],
-        pronunciationWords: ['venture', 'scalable', 'resourceful'],
+        pronunciationWords: ['accountability', 'sustainable', 'scalable'],
       },
     ],
   },
@@ -4280,7 +4466,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Interpret charts, survey tables, and environmental data aloud, explain cause-and-effect chains carefully, and qualify claims like a young researcher.',
     whyItMatters:
       'Explaining data trends accurately without overclaiming is a hallmark of Advanced academic and professional English.',
-    speakingTargetMin: 42,
+    speakingTargetMin: 66,
     objectives: [
       'Describe trends in charts and survey tables accurately using precise verbs ("rose steadily", "declined sharply", "remained stable").',
       'Distinguish correlation from cause-and-effect using careful hedging ("suggests", "contributes to", "is linked to").',
@@ -4353,6 +4539,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'تحقیقی طریقہ کار',
         ex: 'State your survey methodology clearly so classmates know how data was gathered.',
       },
+      {
+        word: 'limitation',
+        ipa: '/ˌlɪm.ɪˈteɪ.ʃən/',
+        urdu: 'تحقیق کی حدود یا کمی',
+        ex: 'Acknowledging one sample limitation openly makes an academic presentation far more credible.',
+      },
+      {
+        word: 'plausible',
+        ipa: '/ˈplɔː.zə.bəl/',
+        urdu: 'معقول / قرینِ قیاس',
+        ex: 'Seasonal exam schedules offer a plausible explanation for the brief dip in library visits.',
+      },
+      {
+        word: 'discrepancy',
+        ipa: '/dɪˈskrep.ən.si/',
+        urdu: 'اعداد و شمار میں فرق یا تضاد',
+        ex: 'Our science team spotted a clear discrepancy between morning and afternoon thermometer logs.',
+      },
+      {
+        word: 'rule out',
+        ipa: '/ruːl aʊt/',
+        urdu: 'امکان خارج کرنا',
+        ex: 'Testing sensor calibration let researchers rule out faulty wiring as the cause of the outlier.',
+      },
     ],
     requiresCheckpoint: true,
     lessons: [
@@ -4411,7 +4621,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"Your survey is having small sample" -> "Your survey has a small sample size"',
           '"I want to ask what does this number mean?" -> "Could you clarify what this figure represents?"',
         ],
-        pronunciationWords: ['correlation', 'methodology', 'significant'],
+        pronunciationWords: ['symposium', 'clarify', 'sample'],
       },
       {
         id: 'u19-l4',
@@ -4425,31 +4635,69 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         pakistaniContext:
           'Preparing an Analytical Brief on Student Commute & Study Focus — Library, Hyderabad',
         targetLanguageFocus:
-          'Synthesizing two data points, one primary cause-effect mechanism, and a measured conclusion in an 80–120 word analytical paragraph.',
+          'Synthesizing two data points, one primary cause-effect mechanism, and a measured conclusion in an 86–108 word analytical paragraph.',
         l1TrapsFocus: [
           '"Moreover, it also affects on focus" -> "Moreover, it affects focus"',
           '"In conclusion, we can say that definitely..." -> "In conclusion, the evidence suggests that..."',
         ],
-        pronunciationWords: ['consequently', 'fluctuate', 'steady'],
+        pronunciationWords: ['steady', 'conclusion', 'analytical'],
       },
       {
         id: 'u19-l5',
         unitId: 'u19',
         orderIndex: 5,
-        title: 'Unit 19 Academic Data & Cause-Effect Checkpoint',
-        lessonType: 'checkpoint',
+        title: 'Acknowledging Sample Limitations & Avoiding Overgeneralization',
+        lessonType: 'standard',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Methodological Rigour & Measured Academic Hedging',
+        pakistaniContext:
+          'Environmental Data Seminar — Islamabad',
+        targetLanguageFocus:
+          'Qualifying findings transparently by stating sample limitations, testing plausible alternative explanations, and spotting discrepancies using "limitation", "plausible", "discrepancy", and "rule out".',
+        l1TrapsFocus: [
+          '"This proves 100 percent for every city" -> "While these results suggest a clear local trend, one limitation is our single-campus sample"',
+          '"We cannot rule off weather factors" -> "We cannot rule out seasonal weather as a plausible contributing factor"',
+        ],
+        pronunciationWords: ['limitation', 'plausible', 'discrepancy'],
+      },
+      {
+        id: 'u19-l6',
+        unitId: 'u19',
+        orderIndex: 6,
+        title: 'Role-Play: Defending Survey Methodology & Explaining Outliers',
+        lessonType: 'roleplay',
         totalMin: 16,
         speakingMin: 10,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext:
+          'Science & Economics Poster Defense — Multan',
+        targetLanguageFocus:
+          'Defending a research poster calmly under live judge questioning — explaining an anomalous outlier, distinguishing correlation from causation, and qualifying conclusions using "methodology", "correlation", "contributing factor", "account for", and "draw a conclusion".',
+        l1TrapsFocus: [
+          '"That strange dot is just a mistake" -> "That outlier likely reflects a plausible contributing factor during exam week"',
+          '"Correlation means direct cause" -> "Correlation highlights a link, though we must verify methodology before drawing a causal conclusion"',
+        ],
+        pronunciationWords: ['outlier', 'contributing', 'defense'],
+      },
+      {
+        id: 'u19-l7',
+        unitId: 'u19',
+        orderIndex: 7,
+        title: 'Unit 19 Academic Data & Cause-Effect Checkpoint',
+        lessonType: 'checkpoint',
+        totalMin: 18,
+        speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Young Researchers Analytical Briefing — Conference Room, Karachi',
         targetLanguageFocus:
-          'Delivering a structured 2–3 minute data interpretation and cause-effect synthesis with accurate hedging, trend vocabulary, and clear signposting.',
+          'Delivering a structured 2–3 minute data interpretation and cause-effect synthesis with accurate hedging, sample limitations, and clear signposting.',
         l1TrapsFocus: [
           '"There is a rapid increase of solar use" -> "There has been a rapid increase in solar use"',
           '"Because of lack of shade, so streets heat up" -> "Because of limited shade, streets heat up"',
         ],
-        pronunciationWords: ['correlation', 'consequently', 'methodology'],
+        pronunciationWords: ['methodology', 'limitation', 'discrepancy'],
       },
     ],
   },
@@ -4464,7 +4712,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Bring every SpeakUp by Mualim skill together—moderating panel discussions, synthesizing diverse viewpoints, responding spontaneously, and communicating with calm authority.',
     whyItMatters:
       'Completing this capstone proves you can lead discussions, synthesize complex ideas, and speak fluent, independent English in any real-world setting.',
-    speakingTargetMin: 46,
+    speakingTargetMin: 68,
     objectives: [
       'Moderate or contribute to a multi-speaker panel by bridging viewpoints and keeping discussion focused.',
       'Synthesize evidence, counter-arguments, and real-world constraints spontaneously without memorized scripts.',
@@ -4543,6 +4791,24 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'نقطۂ نظر',
         ex: 'Hearing a rural student’s perspective enriched the entire education panel.',
       },
+      {
+        word: 'actionable',
+        ipa: '/ˈæk.ʃən.ə.bəl/',
+        urdu: 'قابلِ عمل اقدامات پر مبنی',
+        ex: 'Every Islamabad youth roundtable concludes with three actionable steps schools can pilot Monday.',
+      },
+      {
+        word: 'facilitate',
+        ipa: '/fəˈsɪl.ɪ.teɪt/',
+        urdu: 'گفتگو یا عمل کو سہل بنانا',
+        ex: 'Skilled student moderators facilitate balanced turns so every region’s perspective is heard.',
+      },
+      {
+        word: 'follow through',
+        ipa: '/ˈfɒl.əʊ θruː/',
+        urdu: 'عملی تکمیل تک پہنچانا',
+        ex: 'Great policy panels assign clear timelines so committees follow through on every recommendation.',
+      },
     ],
     requiresCheckpoint: true,
     lessons: [
@@ -4601,7 +4867,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"Please give your views regarding about water" -> "Could you share your perspective on water resilience?"',
           '"We are running short of time, so finish fast" -> "Mindful of our time, could you share one closing takeaway?"',
         ],
-        pronunciationWords: ['moderate', 'spontaneous', 'consensus'],
+        pronunciationWords: ['moderate', 'spontaneous', 'resilience'],
       },
       {
         id: 'u20-l4',
@@ -4615,31 +4881,69 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         pakistaniContext:
           'Publishing the Student Summit Closing Communique — Media Centre, Peshawar',
         targetLanguageFocus:
-          'Distilling multiple stakeholder viewpoints, shared evidence, and one realistic long-term action into a cohesive 90–120 word synthesis.',
+          'Distilling multiple stakeholder viewpoints, shared evidence, and one realistic long-term action into a cohesive 86–108 word synthesis.',
         l1TrapsFocus: [
           '"Not only it saves energy, but also reduces cost" -> "Not only does it save energy, but it also reduces costs"',
           '"All panellists were agreed on this" -> "All panellists agreed on this"',
         ],
-        pronunciationWords: ['synthesize', 'coherent', 'takeaway'],
+        pronunciationWords: ['communique', 'takeaway', 'policy'],
       },
       {
         id: 'u20-l5',
         unitId: 'u20',
         orderIndex: 5,
+        title: 'Turning Multi-Stakeholder Debate Into Actionable Recommendations',
+        lessonType: 'standard',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Consensus Facilitation & Actionable Policy Synthesis',
+        pakistaniContext:
+          'Youth Policy Roundtable — Islamabad',
+        targetLanguageFocus:
+          'Distilling diverse student, parent, and teacher debates into concise, actionable recommendations with clear owners using "actionable", "facilitate", "consensus", and "follow through".',
+        l1TrapsFocus: [
+          '"Everyone gave good speeches, so we are done" -> "To facilitate real follow-through, let us translate our consensus into two actionable recommendations"',
+          '"We reached on a consensus" -> "We reached consensus on a feasible three-month roadmap"',
+        ],
+        pronunciationWords: ['actionable', 'facilitate', 'recommendation'],
+      },
+      {
+        id: 'u20-l6',
+        unitId: 'u20',
+        orderIndex: 6,
+        title: 'Role-Play: Handling Live Audience Q&A & Redirecting Tangents Diplomatically',
+        lessonType: 'roleplay',
+        totalMin: 16,
+        speakingMin: 10,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext:
+          'Annual SpeakUp Town-Hall Stage — Lahore',
+        targetLanguageFocus:
+          'Moderating live town-hall Q&A with poised spontaneity — thanking an off-topic questioner graciously, redirecting tangents back to the panel theme, and synthesizing common ground using "moderate", "diplomatic", "spontaneous", "common ground", and "synthesize".',
+        l1TrapsFocus: [
+          '"Your question is off topic, sit down please" -> "Thank you for raising that point — to keep our panel focused on student speaking fluency, let us connect it back to..."',
+          '"Let us finish fast because time is over" -> "Mindful of our schedule, let me synthesize the common ground we heard tonight"',
+        ],
+        pronunciationWords: ['tangent', 'redirect', 'audience'],
+      },
+      {
+        id: 'u20-l7',
+        unitId: 'u20',
+        orderIndex: 7,
         title: 'Unit 20 SpeakUp by Mualim Capstone Fluency Showcase',
         lessonType: 'checkpoint',
-        totalMin: 18,
-        speakingMin: 11,
+        totalMin: 19,
+        speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'National SpeakUp by Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link',
         targetLanguageFocus:
-          'Delivering an independent 3-minute capstone synthesis weaving personal reflection, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.',
+          'Delivering an independent 3-minute capstone synthesis weaving personal reflection, balanced evidence, spontaneous Q&A poise, and actionable follow-through.',
         l1TrapsFocus: [
           '"Despite of facing challenges, we succeeded" -> "Despite facing challenges, we succeeded"',
           '"Looking forward for using English confidently" -> "I look forward to using English confidently"',
         ],
-        pronunciationWords: ['synthesize', 'spontaneous', 'diplomatic'],
+        pronunciationWords: ['synthesize', 'actionable', 'facilitate'],
       },
     ],
   },
