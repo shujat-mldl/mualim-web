@@ -47,9 +47,9 @@ export const PARTNER_SCHOOL_SEED = {
 } as const;
 
 /**
- * Unified 100-lesson curriculum blueprint (20 units x 5 lessons, 5 units per stage).
- * Preserves all 8 existing unit IDs/metadata (`u1`–`u8`), all existing lesson IDs,
- * and the verified flagship `u1-l1` lesson while scaling cleanly to 20 units.
+ * Unified curriculum blueprint (20 units across 4 stages; 7-lesson Four-Strands
+ * arcs on Foundation units and 5-lesson arcs expanding across upper stages).
+ * Preserves all existing unit IDs/metadata and the verified flagship `u1-l1` lesson.
  */
 export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
   {
@@ -63,7 +63,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Listen closely to classmates, take turns politely, and share everyday school experiences.',
     whyItMatters:
       'Clear everyday conversation builds the confidence you need before giving longer talks.',
-    speakingTargetMin: 34,
+    speakingTargetMin: 56,
     objectives: [
       'Listen to a partner and repeat their main point in your own words.',
       'Use polite phrases to join or guide a group discussion.',
@@ -136,6 +136,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'متفق / ہم خیال',
         ex: 'A quick summary keeps every group member on the same page before rehearsals.',
       },
+      {
+        word: 'compromise',
+        ipa: '/ˈkɒm.prə.maɪz/',
+        urdu: 'باہمی رضامندی / درمیانی راستہ',
+        ex: 'Our poster club reached a fair compromise that combined both design ideas.',
+      },
+      {
+        word: 'encourage',
+        ipa: '/ɪnˈkʌr.ɪdʒ/',
+        urdu: 'حوصلہ افزائی کرنا',
+        ex: 'Good teammates encourage quieter classmates to share their ideas aloud.',
+      },
+      {
+        word: 'follow up',
+        ipa: '/ˈfɒl.əʊ ʌp/',
+        urdu: 'دوبارہ رابطہ یا جائزہ لینا',
+        ex: 'Let us follow up after break to check whether our display charts are ready.',
+      },
+      {
+        word: 'sum up',
+        ipa: '/sʌm ʌp/',
+        urdu: 'خلاصہ بیان کرنا',
+        ex: 'Could you sum up our three teamwork goals before the teacher arrives?',
+      },
     ],
     requiresCheckpoint: false,
     lessons: [
@@ -175,7 +199,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"I am not understanding" -> "I do not understand"',
           '"She told to me" -> "She told me"',
         ],
-        pronunciationWords: ['contribute', 'teammate', 'clarify'],
+        pronunciationWords: ['paraphrase', 'teammate', 'politely'],
       },
       {
         id: 'u1-l3',
@@ -194,7 +218,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"explain me this step" -> "explain this step to me"',
           '"reply back quickly" -> "reply quickly"',
         ],
-        pronunciationWords: ['collaborate', 'exhibition', 'materials'],
+        pronunciationWords: ['exhibition', 'materials', 'divide'],
       },
       {
         id: 'u1-l4',
@@ -213,26 +237,63 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"doing a mistake" -> "making a mistake"',
           '"on yesterday" -> "yesterday"',
         ],
-        pronunciationWords: ['progress', 'collaborate', 'schedule'],
+        pronunciationWords: ['progress', 'schedule', 'summary'],
       },
       {
         id: 'u1-l5',
         unitId: 'u1',
         orderIndex: 5,
+        title: 'Polite Disagreement & Encouraging Quieter Teammates',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Pragmatics, Polite Disagreement & Inclusive Turn-Taking',
+        pakistaniContext: 'School Poster Club — Activity Room, Quetta',
+        targetLanguageFocus:
+          'Contrasting blunt rejections with respectful partial agreement ("I see your point about ______, and could we also try ______?") and inviting quieter peers.',
+        l1TrapsFocus: [
+          '"I am agree with you" -> "I agree with you"',
+          '"Listen my point" -> "Please listen to my point"',
+        ],
+        pronunciationWords: ['compromise', 'encourage', 'disagree'],
+      },
+      {
+        id: 'u1-l6',
+        unitId: 'u1',
+        orderIndex: 6,
+        title: 'Role-Play: Solving a Last-Minute Presentation Hiccup',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext:
+          'Classroom Projector & Chart Setup — Assembly Block, Peshawar',
+        targetLanguageFocus:
+          'Reassigning tasks calmly under time pressure using "divide tasks", "follow up", "sum up", and "on the same page".',
+        l1TrapsFocus: [
+          '"Don’t take tension" -> "Stay calm, we can handle this"',
+          '"Who will do starting?" -> "Who will introduce our topic first?"',
+        ],
+        pronunciationWords: ['projector', 'rehearse', 'solution'],
+      },
+      {
+        id: 'u1-l7',
+        unitId: 'u1',
+        orderIndex: 7,
         title: 'Unit 1 Speaking & Teamwork Checkpoint',
         lessonType: 'checkpoint',
-        totalMin: 16,
-        speakingMin: 10,
+        totalMin: 17,
+        speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Inter-House Teamwork Showcase — School Assembly Hall, Lahore',
         targetLanguageFocus:
-          'Delivering a calm 2-minute reflection combining paraphrasing, polite turn-taking, and Unit 1 vocabulary accurately.',
+          'Delivering a calm 2-minute reflection combining paraphrasing, polite disagreement, compromise, and Unit 1 vocabulary accurately.',
         l1TrapsFocus: [
           '"more better teamwork" -> "much better teamwork"',
           '"listening our partner" -> "listening to our partner"',
         ],
-        pronunciationWords: ['collaborate', 'contribute', 'clarify'],
+        pronunciationWords: ['collaborate', 'compromise', 'encourage'],
       },
     ],
   },
@@ -247,7 +308,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Describe your school-day routine with clear time expressions and make polite classroom requests naturally.',
     whyItMatters:
       'Talking smoothly about daily habits and making polite requests is the foundation of everyday English fluency.',
-    speakingTargetMin: 34,
+    speakingTargetMin: 56,
     objectives: [
       'Describe morning, school, and evening routines using accurate present-simple verbs and time phrases.',
       'Make and respond to polite requests using "Could you...", "May I...", and "Would you mind...".',
@@ -320,6 +381,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'معاف کیجیے',
         ex: 'Excuse me, Miss Sana, could you repeat the page number please?',
       },
+      {
+        word: 'prioritize',
+        ipa: '/praɪˈɒr.ɪ.taɪz/',
+        urdu: 'ترجیح دینا',
+        ex: 'We prioritize our hardest math problems before taking an evening break.',
+      },
+      {
+        word: 'appointment',
+        ipa: '/əˈpɔɪnt.mənt/',
+        urdu: 'طے شدہ ملاقات / وقت',
+        ex: 'Please book a short appointment with the lab coordinator before Friday.',
+      },
+      {
+        word: 'in advance',
+        ipa: '/ɪn ədˈvɑːns/',
+        urdu: 'پہلے سے / پیشگی',
+        ex: 'Informing your teacher in advance shows maturity and respect.',
+      },
+      {
+        word: 'catch up',
+        ipa: '/kætʃ ʌp/',
+        urdu: 'پچھلا کام پورا کرنا',
+        ex: 'After missing Tuesday class, Bilal stayed twenty minutes to catch up on notes.',
+      },
     ],
     requiresCheckpoint: false,
     lessons: [
@@ -378,7 +463,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"What is the time in your watch?" -> "What time is it by your watch?"',
           '"I came late because traffic" -> "I arrived late because of the traffic"',
         ],
-        pronunciationWords: ['schedule', 'punctual', 'apologize'],
+        pronunciationWords: ['apologize', 'traffic', 'afternoon'],
       },
       {
         id: 'u9-l4',
@@ -397,26 +482,62 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"In Sunday I visit my grandparents" -> "On Sunday I visit my grandparents"',
           '"She go to coaching at four" -> "She goes to study club at four"',
         ],
-        pronunciationWords: ['routine', 'evening', 'manage'],
+        pronunciationWords: ['evening', 'manage', 'weekend'],
       },
       {
         id: 'u9-l5',
         unitId: 'u9',
         orderIndex: 5,
+        title: 'Polite Tone & Register: Peers, Teachers & Elders',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Social Register, Polite Requests & Respectful Modals',
+        pakistaniContext: 'School Staffroom & Library Desk, Islamabad',
+        targetLanguageFocus:
+          'Matching request politeness to social relationship ("Can I borrow..." with a peer vs. "Excuse me, Madam, may I request..." with a teacher).',
+        l1TrapsFocus: [
+          '"I want two days leave" -> "May I request two days’ leave?"',
+          '"Tell me the time" -> "Could you please tell me the time?"',
+        ],
+        pronunciationWords: ['appointment', 'advance', 'request'],
+      },
+      {
+        id: 'u9-l6',
+        unitId: 'u9',
+        orderIndex: 6,
+        title: 'Role-Play: Rearranging a Busy Study & Sports Afternoon',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext: 'School Canteen Table, Gujranwala',
+        targetLanguageFocus:
+          'Negotiating a balanced afternoon timetable using "prioritize", "catch up", "manage time", and "take a break".',
+        l1TrapsFocus: [
+          '"I am having test tomorrow" -> "I have a test tomorrow"',
+          '"Prepone the study session" -> "Move our study session earlier"',
+        ],
+        pronunciationWords: ['prioritize', 'balance', 'revision'],
+      },
+      {
+        id: 'u9-l7',
+        unitId: 'u9',
+        orderIndex: 7,
         title: 'Unit 2 Daily Routines & Polite Requests Checkpoint',
         lessonType: 'checkpoint',
-        totalMin: 16,
-        speakingMin: 10,
+        totalMin: 17,
+        speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Student Time-Management Sharing Circle — Activity Hall, Rawalpindi',
         targetLanguageFocus:
-          'Presenting a fluent 2-minute overview of a balanced school day while weaving in two polite classroom requests naturally.',
+          'Presenting a fluent 2-minute overview of a balanced school day while weaving in polite requests and Unit 2 vocabulary naturally.',
         l1TrapsFocus: [
           '"Every days I read for twenty minutes" -> "Every day I read for twenty minutes"',
           '"Please open the light" -> "Please turn on the light"',
         ],
-        pronunciationWords: ['punctual', 'courteous', 'schedule'],
+        pronunciationWords: ['punctual', 'courteous', 'prioritize'],
       },
     ],
   },
@@ -431,7 +552,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Introduce family members, teachers, and neighbourhood helpers with warm personality words and accurate details.',
     whyItMatters:
       'Knowing how to describe people respectfully helps you introduce friends, appreciate mentors, and speak warmly in any conversation.',
-    speakingTargetMin: 34,
+    speakingTargetMin: 56,
     objectives: [
       'Describe a person’s appearance, daily role, and character traits using clear adjectives.',
       'Explain how family members and community helpers support local neighbourhoods.',
@@ -504,6 +625,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'محنتی',
         ex: 'Hardworking shopkeepers open early every morning to serve our street.',
       },
+      {
+        word: 'thoughtful',
+        ipa: '/ˈθɔːt.fəl/',
+        urdu: 'خیال رکھنے والا',
+        ex: 'Our thoughtful school librarian saves extra reference books for exam week.',
+      },
+      {
+        word: 'compassionate',
+        ipa: '/kəmˈpæʃ.ən.ət/',
+        urdu: 'ہمدرد / شفیق',
+        ex: 'The compassionate clinic nurse speaks calmly to nervous younger patients.',
+      },
+      {
+        word: 'role model',
+        ipa: '/ˈrəʊl ˌmɒd.əl/',
+        urdu: 'مثالی شخصیت',
+        ex: 'My science teacher is a true role model because she treats every student fairly.',
+      },
+      {
+        word: 'count on',
+        ipa: '/kaʊnt ɒn/',
+        urdu: 'بھروسہ کرنا',
+        ex: 'Every family on our street knows they can count on Uncle Salim for help.',
+      },
     ],
     requiresCheckpoint: false,
     lessons: [
@@ -562,7 +707,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"What is your good name?" -> "May I ask your name? / Could you introduce yourself?"',
           '"Since how many years you work here?" -> "How long have you worked here?"',
         ],
-        pronunciationWords: ['neighbourhood', 'dedicated', 'generous'],
+        pronunciationWords: ['neighbourhood', 'volunteer', 'community'],
       },
       {
         id: 'u10-l4',
@@ -581,26 +726,62 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"He is very much hardworking" -> "He is very hardworking"',
           '"She always helps to everyone" -> "She always helps everyone"',
         ],
-        pronunciationWords: ['hardworking', 'mentor', 'cheerful'],
+        pronunciationWords: ['hardworking', 'respectful', 'admire'],
       },
       {
         id: 'u10-l5',
         unitId: 'u10',
         orderIndex: 5,
+        title: 'Expressing Specific Appreciation & Thanking Helpers',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Warm Pragmatics, Gratitude & Character Collocations',
+        pakistaniContext: 'School Library & Community Clinic Visit, Bahawalpur',
+        targetLanguageFocus:
+          'Backing warm compliments with specific real actions using "thoughtful", "compassionate", "count on", and "lend a hand".',
+        l1TrapsFocus: [
+          '"Thank you for your cooperations" -> "Thank you for your support and patience"',
+          '"She is very nice nature" -> "She has a very kind and patient nature"',
+        ],
+        pronunciationWords: ['thoughtful', 'compassionate', 'appreciate'],
+      },
+      {
+        id: 'u10-l6',
+        unitId: 'u10',
+        orderIndex: 6,
+        title: 'Role-Play: Welcoming a New Neighbour to Your Street',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext: 'Residential Courtyard, Hyderabad',
+        targetLanguageFocus:
+          'Warmly introducing helpful neighbours and local shopkeepers using "neighbourhood", "dependable", "role model", and "cheerful".',
+        l1TrapsFocus: [
+          '"Where are you putting up?" -> "Which street did your family move from?"',
+          '"He is my real brother" -> "He is my older brother"',
+        ],
+        pronunciationWords: ['courtyard', 'welcome', 'neighbour'],
+      },
+      {
+        id: 'u10-l7',
+        unitId: 'u10',
+        orderIndex: 7,
         title: 'Unit 3 People & Community Helpers Checkpoint',
         lessonType: 'checkpoint',
-        totalMin: 16,
-        speakingMin: 10,
+        totalMin: 17,
+        speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Community Gratitude Assembly — School Auditorium, Sialkot',
         targetLanguageFocus:
-          'Delivering a warm 2-minute spoken portrait using accurate articles, descriptive collocations, and concrete examples.',
+          'Delivering a warm 2-minute spoken portrait using accurate articles, descriptive collocations, and concrete appreciation examples.',
         l1TrapsFocus: [
           '"She is elder than me" -> "She is older than me"',
           '"Everyone respect our librarian" -> "Everyone respects our librarian"',
         ],
-        pronunciationWords: ['dependable', 'neighbourhood', 'patient'],
+        pronunciationWords: ['dependable', 'compassionate', 'thoughtful'],
       },
     ],
   },
@@ -615,7 +796,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Form clear Wh- and Yes/No questions, ask for directions around campus, and get help at school offices or libraries.',
     whyItMatters:
       'Accurate question structure removes hesitation whenever you need information in class, libraries, or new places.',
-    speakingTargetMin: 34,
+    speakingTargetMin: 56,
     objectives: [
       'Form accurate Yes/No and Wh- questions with correct auxiliary word order ("do", "does", "is", "can").',
       'Give and follow step-by-step campus directions using clear location phrases.',
@@ -688,6 +869,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'اسکول کا احاطہ',
         ex: 'Senior prefects welcomed new learners with a guided tour of the campus.',
       },
+      {
+        word: 'reception',
+        ipa: '/rɪˈsep.ʃən/',
+        urdu: 'استقبالیہ دفتر',
+        ex: 'Visitors sign the guest register at the school reception near the main gate.',
+      },
+      {
+        word: 'deadline',
+        ipa: '/ˈded.laɪn/',
+        urdu: 'آخری تاریخ',
+        ex: 'Could you confirm whether the science club registration deadline is Thursday?',
+      },
+      {
+        word: 'confirm',
+        ipa: '/kənˈfɜːm/',
+        urdu: 'تصدیق کرنا',
+        ex: 'Always confirm the room number aloud before guiding visitors upstairs.',
+      },
+      {
+        word: 'point out',
+        ipa: '/pɔɪnt aʊt/',
+        urdu: 'نشاندہی کرنا',
+        ex: 'The student guide will point out each exhibition hall along the courtyard.',
+      },
     ],
     requiresCheckpoint: false,
     lessons: [
@@ -746,7 +951,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"Could you tell me where is the form?" -> "Could you tell me where the form is?"',
           '"How much books can I issue?" -> "How many books can I borrow?"',
         ],
-        pronunciationWords: ['inquire', 'campus', 'register'],
+        pronunciationWords: ['campus', 'library', 'borrow'],
       },
       {
         id: 'u11-l4',
@@ -765,26 +970,62 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"You can ask from the prefect" -> "You can ask the prefect"',
           '"In the second floor is the lab" -> "The lab is on the second floor"',
         ],
-        pronunciationWords: ['landmark', 'corridor', 'noticeboard'],
+        pronunciationWords: ['landmark', 'staircase', 'orientation'],
       },
       {
         id: 'u11-l5',
         unitId: 'u11',
         orderIndex: 5,
+        title: 'Polite Indirect Questions & Confirming Deadlines',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Indirect Question Word Order & Polite Register',
+        pakistaniContext: 'Science Club Registration Desk, Sialkot',
+        targetLanguageFocus:
+          'Mastering statement word order inside polite indirect questions ("Could you tell me when the deadline is?") using "reception", "deadline", "confirm", and "double-check".',
+        l1TrapsFocus: [
+          '"Do you know where is the reception?" -> "Do you know where the reception is?"',
+          '"What is the last date of form?" -> "When is the registration deadline?"',
+        ],
+        pronunciationWords: ['reception', 'deadline', 'confirm'],
+      },
+      {
+        id: 'u11-l6',
+        unitId: 'u11',
+        orderIndex: 6,
+        title: 'Role-Play: Guiding Visitors on Annual Exhibition Day',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext: 'Main Campus Gate & Science Block, Sargodha',
+        targetLanguageFocus:
+          'Giving live step-by-step campus wayfinding and landmark confirmations using "straight ahead", "opposite", "point out", and "landmark".',
+        l1TrapsFocus: [
+          '"Go straight and turn from left side" -> "Walk straight ahead and turn left at the library"',
+          '"You will reach on the hall" -> "You will reach the main hall"',
+        ],
+        pronunciationWords: ['auditorium', 'exhibition', 'straight'],
+      },
+      {
+        id: 'u11-l7',
+        unitId: 'u11',
+        orderIndex: 7,
         title: 'Unit 4 Navigating School Life Checkpoint',
         lessonType: 'checkpoint',
-        totalMin: 16,
-        speakingMin: 10,
+        totalMin: 17,
+        speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Campus Ambassador Welcome Walkthrough — Main Courtyard, Multan',
         targetLanguageFocus:
-          'Asking three accurate follow-up questions and giving clear step-by-step campus directions during a 2-minute spoken guide.',
+          'Asking accurate direct and indirect questions, confirming deadlines, and giving clear step-by-step campus directions during a 2-minute spoken guide.',
         l1TrapsFocus: [
           '"Why you are going to the lab?" -> "Why are you going to the lab?"',
           '"Walk till the end and turn right side" -> "Walk to the end and turn right"',
         ],
-        pronunciationWords: ['opposite', 'adjacent', 'campus'],
+        pronunciationWords: ['reception', 'deadline', 'opposite'],
       },
     ],
   },
@@ -799,7 +1040,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
       'Retell school matches, rainy-day adventures, and memorable weekend events in clear chronological order using simple past verbs.',
     whyItMatters:
       'Telling everyday stories smoothly in the past tense prepares you to move confidently from Foundation into Developing fluency.',
-    speakingTargetMin: 36,
+    speakingTargetMin: 58,
     objectives: [
       'Use regular and high-frequency irregular past-simple verbs accurately while telling a story.',
       'Organize everyday events with clear beginning, middle, and ending markers ("first", "suddenly", "in the end").',
@@ -872,6 +1113,30 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         urdu: 'حاصل کردہ سبق',
         ex: 'My biggest lesson learned was to test the microphone ten minutes early.',
       },
+      {
+        word: 'relieved',
+        ipa: '/rɪˈliːvd/',
+        urdu: 'پُرسکون / مطمئن',
+        ex: 'Everyone felt relieved when the backup projector worked smoothly before assembly.',
+      },
+      {
+        word: 'overcome',
+        ipa: '/ˌəʊ.vəˈkʌm/',
+        urdu: 'قابو پانا',
+        ex: 'Our class worked together calmly to overcome the unexpected power outage.',
+      },
+      {
+        word: 'meanwhile',
+        ipa: '/ˈmiːn.waɪl/',
+        urdu: 'اِسی دوران',
+        ex: 'I organized the cue cards; meanwhile, Bilal checked the stage microphone.',
+      },
+      {
+        word: 'look back on',
+        ipa: '/lʊk bæk ɒn/',
+        urdu: 'ماضی کو یاد کرنا',
+        ex: 'When I look back on our sports day, I still smile about our teamwork.',
+      },
     ],
     requiresCheckpoint: true,
     lessons: [
@@ -930,7 +1195,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"I enjoyed a lot at the book fair" -> "I enjoyed the book fair a lot / I had a great time"',
           '"Then I told him that come with me" -> "Then I asked him to come with me"',
         ],
-        pronunciationWords: ['memorable', 'suddenly', 'proud'],
+        pronunciationWords: ['suddenly', 'proud', 'weekend'],
       },
       {
         id: 'u12-l4',
@@ -949,26 +1214,62 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
           '"In last week our team won" -> "Last week our team won"',
           '"We were very much happy" -> "We were very happy"',
         ],
-        pronunciationWords: ['celebrate', 'unexpected', 'memorable'],
+        pronunciationWords: ['chronological', 'turning', 'finally'],
       },
       {
         id: 'u12-l5',
         unitId: 'u12',
         orderIndex: 5,
-        title: 'Unit 5 Foundation Stage Storytelling Checkpoint',
+        title: 'Active Listening Reactions & Follow-Up Story Questions',
+        lessonType: 'standard',
+        totalMin: 14,
+        speakingMin: 8,
+        arcRole: 'Empathetic Listener Reactions & Past-Tense Follow-Up Questions',
+        pakistaniContext: 'Classroom Morning Circle, Abbottabad',
+        targetLanguageFocus:
+          'Reacting warmly with curiosity and empathy ("Really? What happened next?", "You must have felt so relieved!") using "relieved", "meanwhile", and "unexpected".',
+        l1TrapsFocus: [
+          '"Why you did not called anyone?" -> "Why didn’t you call anyone?"',
+          '"Then what was happened?" -> "Then what happened next?"',
+        ],
+        pronunciationWords: ['relieved', 'meanwhile', 'happened'],
+      },
+      {
+        id: 'u12-l6',
+        unitId: 'u12',
+        orderIndex: 6,
+        title: 'Role-Play: How Our Team Overcame an Unexpected Setback',
+        lessonType: 'roleplay',
+        totalMin: 15,
+        speakingMin: 9,
+        arcRole: 'Strand-4 Fluency Sprint Roleplay',
+        pakistaniContext: 'Morning Assembly Rehearsal, Gilgit',
+        targetLanguageFocus:
+          'Collaboratively recounting a setback and solution in the past tense using "overcome", "turning point", "look back on", and "lesson learned".',
+        l1TrapsFocus: [
+          '"We did hardwork and won" -> "We worked hard together and succeeded"',
+          '"In last everything became fine" -> "In the end, everything worked out smoothly"',
+        ],
+        pronunciationWords: ['overcome', 'rehearsal', 'teamwork'],
+      },
+      {
+        id: 'u12-l7',
+        unitId: 'u12',
+        orderIndex: 7,
+        title: 'Unit 5 Foundation Stage Storytelling & Oracy Checkpoint',
         lessonType: 'checkpoint',
-        totalMin: 16,
-        speakingMin: 10,
+        totalMin: 18,
+        speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
           'Foundation Stage Story Circle — School Auditorium, Hyderabad',
         targetLanguageFocus:
-          'Delivering a polished 2-minute chronological story with consistent simple past verbs, vivid feelings, and a clear ending reflection.',
+          'Delivering a polished 2-minute chronological story with consistent simple past verbs, vivid feelings, listener interaction, and a clear ending reflection.',
         l1TrapsFocus: [
           '"She didn’t forgot her lines" -> "She didn’t forget her lines"',
           '"After that we returned back home" -> "After that we returned home"',
         ],
-        pronunciationWords: ['memorable', 'unexpected', 'celebrate'],
+        pronunciationWords: ['memorable', 'relieved', 'overcome'],
       },
     ],
   },

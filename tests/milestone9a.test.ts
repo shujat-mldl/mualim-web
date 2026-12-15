@@ -174,17 +174,33 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
     assert.equal(lessonIds.size, blueprintLessonCount);
   });
 
-  it('gives every unit (u1..u20) 10-12 rich vocab items and the 5-lesson arc on u9..u20', () => {
+  it('gives every unit (u1..u20) 10-16 rich vocab items (15 on Foundation) and valid 5-lesson or 7-lesson arcs', () => {
     assert.equal(CURRICULUM_BLUEPRINT.length, 20);
+    const foundationUnitIds = new Set(['u1', 'u9', 'u10', 'u11', 'u12']);
     const newUnitIds = new Set(
       Array.from({ length: 12 }, (_, i) => `u${i + 9}`)
     );
 
+    let foundationLessonsCount = 0;
+
     for (const unit of CURRICULUM_BLUEPRINT) {
       assert.ok(
-        unit.vocab.length >= 10 && unit.vocab.length <= 12,
-        `${unit.id} must define 10-12 vocab items (found ${unit.vocab.length})`
+        unit.vocab.length >= 10 && unit.vocab.length <= 16,
+        `${unit.id} must define 10-16 vocab items (found ${unit.vocab.length})`
       );
+      if (foundationUnitIds.has(unit.id)) {
+        assert.equal(
+          unit.vocab.length,
+          15,
+          `Foundation unit ${unit.id} must define exactly 15 vocab items (found ${unit.vocab.length})`
+        );
+        assert.equal(
+          unit.lessons.length,
+          7,
+          `Foundation unit ${unit.id} must define exactly 7 lessons (found ${unit.lessons.length})`
+        );
+        foundationLessonsCount += unit.lessons.length;
+      }
 
       const seenWords = new Set<string>();
       for (const item of unit.vocab) {
@@ -210,7 +226,21 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
         seenWords.add(normalizedWord);
       }
 
-      if (newUnitIds.has(unit.id)) {
+      if (unit.lessons.length === 7) {
+        assert.deepEqual(
+          unit.lessons.map((l) => l.lessonType),
+          [
+            'standard',
+            'standard',
+            'roleplay',
+            'standard',
+            'standard',
+            'roleplay',
+            'checkpoint',
+          ],
+          `${unit.id} must follow 7-lesson arc: standard -> standard -> roleplay -> standard -> standard -> roleplay -> checkpoint`
+        );
+      } else if (newUnitIds.has(unit.id)) {
         assert.deepEqual(
           unit.lessons.map((l) => l.lessonType),
           ['standard', 'standard', 'roleplay', 'standard', 'checkpoint'],
@@ -218,6 +248,17 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
         );
       }
     }
+
+    assert.equal(
+      foundationLessonsCount,
+      35,
+      'Expected 35 Foundation lessons across u1, u9, u10, u11, u12'
+    );
+    assert.equal(
+      ALL_BLUEPRINT_LESSONS.length,
+      110,
+      'Expected 110 total curriculum lessons after Phase 2 Foundation expansion'
+    );
   });
 
   it('contains zero forbidden exam-board/grade strings anywhere in curriculum/blueprint.ts', () => {
@@ -360,7 +401,10 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
             `${lesson.id} trap urduHint`
           );
         }
-        assert.equal(c.modelDialogue.length, 5, `${lesson.id} 5 turns`);
+        assert.ok(
+          c.modelDialogue.length >= 5 && c.modelDialogue.length <= 7,
+          `${lesson.id} must have 5-7 dialogue turns (found ${c.modelDialogue.length})`
+        );
         for (let i = 0; i < c.modelDialogue.length; i += 1) {
           const turn = c.modelDialogue[i];
           assert.ok(turn);
@@ -447,11 +491,18 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
       );
       seenDiskOrderIndices.add(unit.orderIndex);
 
-      // 2. Every unit JSON has 10-12 vocab items matching blueprint
+      // 2. Every unit JSON has 10-16 vocab items matching blueprint (15 on Foundation)
       assert.ok(
-        unit.vocab.length >= 10 && unit.vocab.length <= 12,
-        `${bp.id}.json must contain 10-12 vocab items (found ${unit.vocab.length})`
+        unit.vocab.length >= 10 && unit.vocab.length <= 16,
+        `${bp.id}.json must contain 10-16 vocab items (found ${unit.vocab.length})`
       );
+      if (['u1', 'u9', 'u10', 'u11', 'u12'].includes(bp.id)) {
+        assert.equal(
+          unit.vocab.length,
+          15,
+          `Foundation unit ${bp.id}.json must contain exactly 15 vocab items`
+        );
+      }
       assert.deepEqual(unit.vocab, bp.vocab);
 
       for (const lesson of unit.lessons) {
@@ -596,5 +647,135 @@ describe('Milestone 9A — 20-Unit Blueprint, Stage-Scoped Unit Strip & Seeder',
         }
       }
     }
+  });
+
+  it('Phase 2 Foundation Pedagogical Depth: enforces connectedSpeech, conversationalRepair, spiralReview, 15+ distinct pron words, 6-category grammar & puzzle blanks across all 35 Foundation lessons', () => {
+    const FOUNDATION_UNITS = [
+      { id: 'u1', spiralFrom: null },
+      { id: 'u9', spiralFrom: 'u1' },
+      { id: 'u10', spiralFrom: 'u9' },
+      { id: 'u11', spiralFrom: 'u10' },
+      { id: 'u12', spiralFrom: 'u11' },
+    ] as const;
+
+    const REQUIRED_CATEGORIES = [
+      'structure',
+      'tense',
+      'connector',
+      'error_spot',
+      'collocation',
+      'register',
+    ] as const;
+
+    let totalFoundationLessons = 0;
+
+    for (const entry of FOUNDATION_UNITS) {
+      const unit = JSON.parse(
+        readFileSync(
+          new URL(`../curriculum/units/${entry.id}.json`, import.meta.url),
+          'utf8'
+        )
+      ) as {
+        id: string;
+        vocab: unknown[];
+        lessons: Array<{
+          id: string;
+          orderIndex: number;
+          content: {
+            speakStarter: string;
+            connectedSpeech?: Array<{ phrase: string; linkingGuide: string; tip: string }>;
+            conversationalRepair?: { situation: string; phrases: string[] };
+            spiralReview?: { fromUnitId: string; prompt: string; answerHint: string };
+            pronunciationFocus: Array<{ word: string }>;
+            grammarQs: Array<{ id: string; prompt: string; category?: string }>;
+          };
+        }>;
+      };
+
+      assert.equal(unit.vocab.length, 15, `${entry.id} must have 15 vocab items`);
+      assert.equal(unit.lessons.length, 7, `${entry.id} must have 7 lessons`);
+
+      const distinctPronL1L6 = new Set<string>();
+      const categoryCounts = new Map<string, number>();
+
+      for (const lesson of unit.lessons) {
+        totalFoundationLessons += 1;
+        const c = lesson.content;
+
+        // 1. Every Foundation lesson defines >= 2 connectedSpeech items and >= 2 conversationalRepair phrases
+        assert.ok(
+          Array.isArray(c.connectedSpeech) && c.connectedSpeech.length >= 2,
+          `${lesson.id} must define >= 2 connectedSpeech items`
+        );
+        assert.ok(
+          c.conversationalRepair &&
+            Array.isArray(c.conversationalRepair.phrases) &&
+            c.conversationalRepair.phrases.length >= 2,
+          `${lesson.id} must define conversationalRepair with >= 2 phrases`
+        );
+
+        // 2. L1 and L7 of u9..u12 define valid spiralReview from the prior unit
+        if (entry.spiralFrom && (lesson.orderIndex === 1 || lesson.orderIndex === 7)) {
+          assert.ok(c.spiralReview, `${lesson.id} must define spiralReview`);
+          assert.equal(
+            c.spiralReview.fromUnitId,
+            entry.spiralFrom,
+            `${lesson.id} spiralReview.fromUnitId must be ${entry.spiralFrom}`
+          );
+          assert.ok(c.spiralReview.prompt.trim().length > 0);
+          assert.ok(c.spiralReview.answerHint.trim().length > 0);
+        }
+
+        // 3. Collect distinct pronunciationFocus words across L1..L6
+        if (lesson.orderIndex >= 1 && lesson.orderIndex <= 6) {
+          for (const item of c.pronunciationFocus) {
+            distinctPronL1L6.add(item.word.trim().toLowerCase());
+          }
+        }
+
+        // 4. Collect grammar categories & check >= 2 fill-in-the-blank prompts on every lesson except flagship u1-l1
+        let blankPrompts = 0;
+        for (const q of c.grammarQs) {
+          if (q.category) {
+            categoryCounts.set(q.category, (categoryCounts.get(q.category) ?? 0) + 1);
+          }
+          if (/_{4,}/.test(q.prompt)) {
+            blankPrompts += 1;
+          }
+        }
+        if (lesson.id !== 'u1-l1') {
+          assert.ok(
+            blankPrompts >= 2,
+            `${lesson.id} must have >= 2 fill-in-the-blank (____+) grammar prompts (found ${blankPrompts})`
+          );
+          assert.ok(
+            /_{4,}/.test(c.speakStarter),
+            `${lesson.id} speakStarter must include ____+ fill-in slot`
+          );
+        }
+      }
+
+      assert.ok(
+        distinctPronL1L6.size >= 15,
+        `${entry.id} L1-L6 must feature >= 15 distinct pronunciationFocus words (found ${distinctPronL1L6.size})`
+      );
+
+      for (const cat of REQUIRED_CATEGORIES) {
+        assert.ok(
+          (categoryCounts.get(cat) ?? 0) >= 1,
+          `${entry.id} must cover grammar category "${cat}"`
+        );
+      }
+      assert.ok(
+        (categoryCounts.get('collocation') ?? 0) >= 4,
+        `${entry.id} must have >= 4 collocation grammarQs`
+      );
+      assert.ok(
+        (categoryCounts.get('register') ?? 0) >= 4,
+        `${entry.id} must have >= 4 register grammarQs`
+      );
+    }
+
+    assert.equal(totalFoundationLessons, 35);
   });
 });

@@ -6,7 +6,7 @@
   "focusSkills": "Speaking, Narrative Flow & Past Tense",
   "summary": "Retell school matches, rainy-day adventures, and memorable weekend events in clear chronological order using simple past verbs.",
   "whyItMatters": "Telling everyday stories smoothly in the past tense prepares you to move confidently from Foundation into Developing fluency.",
-  "speakingTargetMin": 36,
+  "speakingTargetMin": 58,
   "objectives": [
     "Use regular and high-frequency irregular past-simple verbs accurately while telling a story.",
     "Organize everyday events with clear beginning, middle, and ending markers (\"first\", \"suddenly\", \"in the end\").",
@@ -78,6 +78,30 @@
       "ipa": "/ˈles.ən lɜːnd/",
       "urdu": "حاصل کردہ سبق",
       "ex": "My biggest lesson learned was to test the microphone ten minutes early."
+    },
+    {
+      "word": "relieved",
+      "ipa": "/rɪˈliːvd/",
+      "urdu": "پُرسکون / مطمئن",
+      "ex": "Everyone felt relieved when the backup projector worked smoothly before assembly."
+    },
+    {
+      "word": "overcome",
+      "ipa": "/ˌəʊ.vəˈkʌm/",
+      "urdu": "قابو پانا",
+      "ex": "Our class worked together calmly to overcome the unexpected power outage."
+    },
+    {
+      "word": "meanwhile",
+      "ipa": "/ˈmiːn.waɪl/",
+      "urdu": "اِسی دوران",
+      "ex": "I organized the cue cards; meanwhile, Bilal checked the stage microphone."
+    },
+    {
+      "word": "look back on",
+      "ipa": "/lʊk bæk ɒn/",
+      "urdu": "ماضی کو یاد کرنا",
+      "ex": "When I look back on our sports day, I still smile about our teamwork."
     }
   ],
   "requiresCheckpoint": true,
@@ -229,55 +253,55 @@
             ],
             "ans": "gathered",
             "category": "tense",
-            "explanation": "\"Last Friday\" signals a finished past event, so use simple past \"gathered\"."
+            "explanation": "\"Last Friday\" calls for the simple past verb \"gathered\" (pronounced with a soft /d/ ending)."
           },
           {
             "id": "q2",
-            "prompt": "2. Which word describes a day so special you will remember it for years?",
+            "prompt": "2. Our classmates stood beside the track to ______ on every sprinter in the relay.",
             "opts": [
-              "memorable",
-              "adjacent",
-              "courteous"
+              "cheer",
+              "make",
+              "do"
             ],
-            "ans": "memorable",
-            "category": "structure",
-            "explanation": "\"Memorable\" means worth remembering clearly."
+            "ans": "cheer",
+            "category": "collocation",
+            "explanation": "\"Cheer on [someone]\" is the lively phrasal verb for encouraging competitors."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best connector to show what happened right after the race:",
+            "prompt": "3. Which opening line sets a friendly, engaging tone for a class storytelling circle?",
             "opts": [
-              "Afterward, both teams shook hands and celebrated with cold lemonade.",
-              "Unless, both teams shook hands and celebrated with cold lemonade.",
-              "Although, both teams shook hands and celebrated with cold lemonade."
+              "Listen now, I tell sports story.",
+              "Last Friday morning, our class shared one of the most memorable sports days of the term.",
+              "Yesterday night we were went ground."
             ],
-            "ans": "Afterward, both teams shook hands and celebrated with cold lemonade.",
-            "category": "connector",
-            "explanation": "\"Afterward\" cleanly links the race to the celebration that followed."
+            "ans": "Last Friday morning, our class shared one of the most memorable sports days of the term.",
+            "category": "register",
+            "explanation": "A clear past time phrase and vivid adjective hook listeners warmly right away."
           },
           {
             "id": "q4",
-            "prompt": "4. Which time expression sounds completely natural in English?",
+            "prompt": "4. First the relay teams lined up; ______, the whistle blew and everyone cheered.",
             "opts": [
-              "Yesterday night it rained heavily.",
-              "In yesterday night it rained heavily.",
-              "Last night it rained heavily."
+              "then",
+              "unless",
+              "although"
             ],
-            "ans": "Last night it rained heavily.",
-            "category": "error_spot",
-            "explanation": "Always say \"Last night\" rather than \"Yesterday night\"."
+            "ans": "then",
+            "category": "connector",
+            "explanation": "\"Then\" moves a chronological story smoothly from setting to action."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses the past simple of \"go\" accurately?",
+            "prompt": "5. Which sentence avoids the slips \"yesterday night\" and \"were went\"?",
             "opts": [
-              "Early on Friday we were went to the school stadium.",
-              "Early on Friday we went to the school stadium.",
-              "Early on Friday we was went to the school stadium."
+              "Yesterday night we were went to the stadium.",
+              "Last night we were went to the stadium.",
+              "Last night our family went to the Faisalabad sports ground."
             ],
-            "ans": "Early on Friday we went to the school stadium.",
+            "ans": "Last night our family went to the Faisalabad sports ground.",
             "category": "error_spot",
-            "explanation": "Use \"went\" directly in simple past without adding \"was\" or \"were\"."
+            "explanation": "Say \"Last night\" (never \"yesterday night\") and simple past \"went\" (never \"were went\")."
           }
         ],
         "writingPrompt": "Write a vivid 50–95 word opening paragraph setting the scene of a memorable school match, assembly, or sports morning using clean simple-past verbs.",
@@ -295,7 +319,35 @@
           "Use \"last night\" (never \"yesterday night\") for any previous-night detail.",
           "Keep simple past verbs clean (\"we went\", \"we gathered\") with no extra \"were\".",
           "Include When, Who, Where, and at least one feeling word (excited, nervous, proud)."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u11",
+          "prompt": "Quick recall from Unit 4: how do you set a clear campus location when opening a past story?",
+          "answerHint": "Try \"Last Friday morning our class gathered on the sports ground opposite the main pavilion.\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "cheered on",
+            "linkingGuide": "CHEERD-on",
+            "ipa": "/tʃɪəd ɒn/",
+            "tip": "Link the crisp \"/d/\" past ending of \"cheered\" directly into \"on\" with steady energy."
+          },
+          {
+            "phrase": "last Friday morning",
+            "linkingGuide": "lahst FRY-day MOR-ning",
+            "ipa": "/lɑːst ˈfraɪ.deɪ ˈmɔː.nɪŋ/",
+            "tip": "Keep \"last\" light and smooth before stressing \"FRI-day MOR-ning\" to open your story cleanly."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you slip into present tense while starting a past story and fix it immediately:",
+          "phrases": [
+            "Sorry — we went to the sports ground, not \"we go\"!",
+            "Let me start from the beginning so the setting is clear.",
+            "Actually, that happened last Friday morning, right after assembly."
+          ],
+          "urduTip": "ماضی کا واقعہ سناتے وقت اگر حال کا فعل نکل جائے تو فوراً \"Sorry — we went...\" کہہ کر درست کر لیں۔"
+        }
       }
     },
     {
@@ -439,61 +491,61 @@
             "id": "q1",
             "prompt": "1. Yesterday Zainab ______ calmly without reading notes during the indoor assembly.",
             "opts": [
-              "speaking",
+              "speak",
               "spoke",
-              "speaked"
+              "speaking"
             ],
             "ans": "spoke",
             "category": "tense",
-            "explanation": "\"Speak\" is an irregular verb whose past simple is \"spoke\"."
+            "explanation": "The irregular simple past form of \"speak\" is \"spoke\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Even when the power went out, our class ______ lose focus.",
+            "prompt": "2. Even when the power flickered out, our class ______ lose focus.",
             "opts": [
-              "wasn't",
-              "didn't",
-              "don't"
+              "didn’t",
+              "didn’t lost",
+              "wasn’t"
             ],
-            "ans": "didn't",
+            "ans": "didn’t",
             "category": "structure",
-            "explanation": "Use \"didn't + base verb\" (\"didn't lose\") to form a simple-past negative."
+            "explanation": "Past simple negatives always use \"didn’t + base verb\" (\"didn’t lose\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best phrase to introduce a sudden twist in a story:",
+            "prompt": "3. All of a ______, heavy rain poured across the Peshawar courtyard right before assembly.",
             "opts": [
-              "All of a sudden, heavy rain poured onto the courtyard.",
-              "On time, heavy rain poured onto the courtyard.",
-              "Every day, heavy rain poured onto the courtyard."
+              "fast",
+              "sudden",
+              "quick"
             ],
-            "ans": "All of a sudden, heavy rain poured onto the courtyard.",
-            "category": "connector",
-            "explanation": "\"All of a sudden\" naturally signals an unexpected turning point."
+            "ans": "sudden",
+            "category": "collocation",
+            "explanation": "\"All of a sudden\" is the fixed English storytelling idiom for an unexpected twist."
           },
           {
             "id": "q4",
-            "prompt": "4. Which negative past sentence uses the right verb form?",
+            "prompt": "4. We felt nervous at first, ______ our teacher smiled and kept everyone calm.",
             "opts": [
-              "We didn't bring umbrellas to assembly.",
-              "We didn't brought umbrellas to assembly.",
-              "We didn't bringing umbrellas to assembly."
+              "yet",
+              "because of",
+              "during"
             ],
-            "ans": "We didn't bring umbrellas to assembly.",
-            "category": "error_spot",
-            "explanation": "Always follow \"didn't\" with the base verb (\"bring\"), never the past form (\"brought\")."
+            "ans": "yet",
+            "category": "connector",
+            "explanation": "\"Yet\" smoothly contrasts initial nerves with a calm recovery."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses the correct irregular past tense of \"catch\"?",
+            "prompt": "5. Which sentence avoids the slips \"didn’t brought\" and \"catched\"?",
             "opts": [
-              "He catched the falling poster cleanly.",
-              "He catch the falling poster cleanly yesterday.",
-              "He caught the falling poster cleanly."
+              "We didn’t brought umbrellas, yet Bilal catched the falling banner.",
+              "We didn’t bring umbrellas, yet Bilal caught the falling banner cleanly.",
+              "We did not brought umbrellas and Bilal caught it."
             ],
-            "ans": "He caught the falling poster cleanly.",
+            "ans": "We didn’t bring umbrellas, yet Bilal caught the falling banner cleanly.",
             "category": "error_spot",
-            "explanation": "The irregular past form of \"catch\" is \"caught\", never \"catched\"."
+            "explanation": "Use \"didn’t bring\" (base verb) and irregular past \"caught\"."
           }
         ],
         "writingPrompt": "Write a 50–95 word story about an unexpected rainy-day or classroom surprise using at least three irregular past verbs (brought, caught, felt, spoke, won) and one \"didn't\" sentence.",
@@ -511,7 +563,30 @@
           "Verify every \"didn't\" is followed by a base verb (\"didn't bring\", \"didn't expect\").",
           "Check irregular past verbs (brought, caught, felt, spoke, won) with zero \"-ed\" slips like \"catched\".",
           "Use \"all of a sudden\" and \"in the end\" to guide your reader smoothly."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "didn’t bring",
+            "linkingGuide": "DID-unt bring",
+            "ipa": "/ˈdɪd.ənt brɪŋ/",
+            "tip": "Keep \"didn’t\" crisp and always follow it with the base verb (\"bring\", never \"brought\")."
+          },
+          {
+            "phrase": "all of a sudden",
+            "linkingGuide": "AWL-uv-uh SUD-un",
+            "ipa": "/ɔːl əv ə ˈsʌd.ən/",
+            "tip": "Blend \"all of a\" lightly into one beat before emphasizing \"SUD-den\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you catch yourself saying an irregular past slip like \"catched\" or \"didn’t brought\":",
+          "phrases": [
+            "Oops, I meant \"caught\", not \"catched\" — he caught the umbrella just in time!",
+            "Let me say that negative cleanly: we didn’t bring our raincoats.",
+            "Give me a second to recall the exact order of what happened next."
+          ],
+          "urduTip": "بے قاعدہ فعل (irregular verb) غلط نکل جائے تو فوراً مسکرا کر \"Oops, I meant caught...\" کہہ کر درست کریں۔"
+        }
       }
     },
     {
@@ -621,22 +696,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "memorable",
-            "stressGuide": "MEM-uh-ruh-bul",
-            "ipa": "/ˈmem.ər.ə.bəl/",
-            "tip": "Keep strong stress on MEM so the four syllables flow smoothly."
-          },
-          {
             "word": "suddenly",
             "stressGuide": "SUD-un-lee",
             "ipa": "/ˈsʌd.ən.li/",
-            "tip": "Stress SUD crisply at the beginning and soften \"un\"."
+            "tip": "Stress the first syllable \"SUD\" brightly to signal a surprise turn in your story."
           },
           {
             "word": "proud",
             "stressGuide": "PROWD",
             "ipa": "/praʊd/",
-            "tip": "Open smoothly from \"pr\" into a round \"ow\" and crisp final \"d\"."
+            "tip": "Release the final \"d\" clearly so listeners hear the warm emotion."
+          },
+          {
+            "word": "weekend",
+            "stressGuide": "WEEK-end",
+            "ipa": "/ˌwiːkˈend/",
+            "tip": "Keep both syllables crisp when opening a Monday catch-up story."
           }
         ],
         "shadowLines": [
@@ -653,31 +728,43 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which warm response keeps a friend’s weekend story going naturally?",
+            "prompt": "1. Which warm reaction shows active listening when a friend tells a weekend story?",
             "opts": [
-              "Stop now, that is enough.",
-              "Tell me nothing else.",
-              "Really? What happened next?"
+              "Stop talking, tell only the ending.",
+              "That sounds wonderful! What happened next at the book fair?",
+              "Okay, whatever."
             ],
-            "ans": "Really? What happened next?",
-            "category": "structure",
-            "explanation": "Warm follow-up reactions show genuine interest and invite the next part of the story."
+            "ans": "That sounds wonderful! What happened next at the book fair?",
+            "category": "register",
+            "explanation": "Warm reactions + curious follow-up questions keep peer conversations lively and polite."
           },
           {
             "id": "q2",
-            "prompt": "2. At the book fair my parents ______ proud when my brother answered the quiz.",
+            "prompt": "2. We ______ a great time browsing science books with our cousins on Sunday.",
             "opts": [
-              "feeling",
-              "felt",
-              "feel"
+              "had",
+              "did",
+              "made"
             ],
-            "ans": "felt",
-            "category": "tense",
-            "explanation": "Use irregular past simple \"felt\" to match the past-tense story."
+            "ans": "had",
+            "category": "collocation",
+            "explanation": "\"Have a great time\" (past: \"had a great time\") is the natural English expression."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best linking word: \"A quiz began on stage, ______ I invited my brother to join.\"",
+            "prompt": "3. At the book fair my parents ______ proud when my brother answered the quiz.",
+            "opts": [
+              "feel",
+              "felt",
+              "feeling"
+            ],
+            "ans": "felt",
+            "category": "tense",
+            "explanation": "The irregular simple past form of \"feel\" is \"felt\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. A quiz started on stage, ______ I invited my younger brother to join.",
             "opts": [
               "so",
               "unless",
@@ -685,31 +772,19 @@
             ],
             "ans": "so",
             "category": "connector",
-            "explanation": "\"So\" connects the event (a quiz began) directly to your reaction (inviting your brother)."
-          },
-          {
-            "id": "q4",
-            "prompt": "4. Which sentence uses the verb \"enjoy\" accurately?",
-            "opts": [
-              "I enjoyed the Lahore book fair a lot.",
-              "I enjoyed very much at there.",
-              "I enjoyed a lot at the Lahore book fair."
-            ],
-            "ans": "I enjoyed the Lahore book fair a lot.",
-            "category": "error_spot",
-            "explanation": "\"Enjoy\" always needs a direct object (\"the Lahore book fair\" or \"ourselves\"); otherwise say \"I had a great time\"."
+            "explanation": "\"So\" cleanly connects the sudden quiz to your immediate action."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly reports asking a cousin to join you?",
+            "prompt": "5. Which sentence avoids the slip \"enjoyed a lot\" without an object?",
             "opts": [
-              "Then I asked to him that come with me.",
-              "Then I told him that come with me to the stall.",
-              "Then I asked him to come with me to the stall."
+              "We enjoyed a lot at the Lahore book fair.",
+              "We enjoyed the Lahore book fair a lot and met two local authors.",
+              "We enjoyed very much at fair."
             ],
-            "ans": "Then I asked him to come with me to the stall.",
+            "ans": "We enjoyed the Lahore book fair a lot and met two local authors.",
             "category": "error_spot",
-            "explanation": "Report a request with \"asked [person] to [base verb]\", never \"told him that come\"."
+            "explanation": "\"Enjoy\" needs an object (\"enjoyed the book fair a lot\" or \"enjoyed ourselves\")."
           }
         ],
         "writingPrompt": "Write a lively 55–100 word recount of a memorable weekend outing with family or friends, including what you enjoyed, one turning point, and how you felt in the end.",
@@ -727,7 +802,30 @@
           "Make sure \"enjoyed\" has a clear object (or use \"had a great time\").",
           "Use \"asked [someone] to [verb]\" cleanly without \"that come\".",
           "Include a clear turning point (\"Suddenly...\") and closing feeling (\"proud\", \"happy\")."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "had a great time",
+            "linkingGuide": "HAD-uh GRAYT tyme",
+            "ipa": "/hæd ə ɡreɪt taɪm/",
+            "tip": "Link \"had\" smoothly into weak \"a\" before landing brightly on \"GREAT time\"."
+          },
+          {
+            "phrase": "in the end",
+            "linkingGuide": "in-thee END",
+            "ipa": "/ɪn ði end/",
+            "tip": "Use \"thee\" before vowel-start \"end\" to wrap up a weekend story smoothly."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When chatting with a friend about your weekend and keeping the conversation two-way:",
+          "phrases": [
+            "Oh, wait — before I finish, I forgot the funniest detail from the book fair!",
+            "Let me put that better: I had a great time at the Lahore book fair.",
+            "How about your weekend — did anything unexpected happen to you?"
+          ],
+          "urduTip": "اپنا واقعہ سنانے کے بعد \"How about your weekend?\" پوچھ کر دوست کو بھی گفتگو میں شامل کریں۔"
+        }
       }
     },
     {
@@ -837,22 +935,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "celebrate",
-            "stressGuide": "SEL-uh-brayt",
-            "ipa": "/ˈsel.ɪ.breɪt/",
-            "tip": "Stress SEL cleanly and let \"brayt\" ring clearly at the end."
+            "word": "chronological",
+            "stressGuide": "kron-uh-LOJ-ih-kul",
+            "ipa": "/ˌkrɒn.əˈlɒdʒ.ɪ.kəl/",
+            "tip": "Stress \"LOJ\" strongly and pronounce the opening \"ch\" like a crisp \"k\"."
           },
           {
-            "word": "unexpected",
-            "stressGuide": "un-ik-SPEK-tid",
-            "ipa": "/ˌʌn.ɪkˈspek.tɪd/",
-            "tip": "Give strong stress to SPEK and finish lightly on \"tid\"."
+            "word": "turning",
+            "stressGuide": "TUR-ning",
+            "ipa": "/ˈtɜː.nɪŋ/",
+            "tip": "Stress \"TUR\" clearly in the key story phrase \"turning point\"."
           },
           {
-            "word": "memorable",
-            "stressGuide": "MEM-uh-ruh-bul",
-            "ipa": "/ˈmem.ər.ə.bəl/",
-            "tip": "Emphasize MEM clearly at the beginning."
+            "word": "finally",
+            "stressGuide": "FY-nuh-lee",
+            "ipa": "/ˈfaɪ.nəl.i/",
+            "tip": "Stress \"FY\" cleanly when introducing the closing step of your story."
           }
         ],
         "shadowLines": [
@@ -869,15 +967,15 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase introduces the key middle moment when a story changes direction?",
+            "prompt": "1. The key middle moment when a story changes direction is called the ______ point.",
             "opts": [
-              "The turning point came when...",
-              "Excuse me, where is...",
-              "Every day we wake up when..."
+              "turning",
+              "making",
+              "walking"
             ],
-            "ans": "The turning point came when...",
-            "category": "structure",
-            "explanation": "\"The turning point came when...\" signals the dramatic shift in a 3-part story."
+            "ans": "turning",
+            "category": "collocation",
+            "explanation": "\"Turning point\" is the exact narrative phrase for the pivotal shift in a story."
           },
           {
             "id": "q2",
@@ -889,43 +987,43 @@
             ],
             "ans": "stayed",
             "category": "tense",
-            "explanation": "Keep the entire narrative consistently in simple past: \"went\" -> \"stayed\" -> \"answered\"."
+            "explanation": "\"Went dark\" sets past time, so keep simple past \"stayed\" consistently."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best closing connector for the final sentence of your story:",
+            "prompt": "3. ______, both teams shook hands and shared cold lemonade in the courtyard.",
             "opts": [
-              "Because the end, we won the trophy and learned to trust teamwork.",
-              "Although the end, we won the trophy and learned to trust teamwork.",
-              "In the end, we won the trophy and learned to trust teamwork."
+              "In the end",
+              "Because of",
+              "Unless"
             ],
-            "ans": "In the end, we won the trophy and learned to trust teamwork.",
+            "ans": "In the end",
             "category": "connector",
-            "explanation": "\"In the end\" smoothly signals your story’s resolution and takeaway."
+            "explanation": "\"In the end\" cleanly signals the final resolution of a story."
           },
           {
             "id": "q4",
-            "prompt": "4. Which opening time phrase is grammatically clean?",
+            "prompt": "4. Which opening sentence avoids the slip \"In last week\" and \"very much happy\"?",
             "opts": [
-              "Last week our team won the inter-house quiz.",
-              "On last week our team won the inter-house quiz.",
-              "In last week our team won the inter-house quiz."
+              "In last week our class won and felt very much happy.",
+              "Last week our class won the quiz and felt very happy.",
+              "On last week we were very much happy."
             ],
-            "ans": "Last week our team won the inter-house quiz.",
+            "ans": "Last week our class won the quiz and felt very happy.",
             "category": "error_spot",
-            "explanation": "Drop \"in\" or \"on\" directly before \"last week\", \"last month\", or \"last Friday\"."
+            "explanation": "Drop \"in\" before \"last week\" and use \"very happy\" (not \"very much happy\")."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence expresses happiness cleanly?",
+            "prompt": "5. Our biggest ______ learned was to test the microphone ten minutes before assembly.",
             "opts": [
-              "We were much happy when the results were announced.",
-              "We were very much happy when the results were announced.",
-              "We were very happy when the results were announced."
+              "lesson",
+              "book",
+              "paper"
             ],
-            "ans": "We were very happy when the results were announced.",
-            "category": "error_spot",
-            "explanation": "Use \"very happy\" (never \"very much happy\") before an adjective."
+            "ans": "lesson",
+            "category": "structure",
+            "explanation": "\"Lesson learned\" is the clear closing expression for a reflection."
           }
         ],
         "writingPrompt": "Write a structured 60–105 word school wall-magazine report with a clear Setting (\"Last week...\"), Turning Point, and Lesson Learned.",
@@ -943,17 +1041,524 @@
           "Follow all three beats cleanly: Setting -> Turning Point -> Ending & Lesson Learned.",
           "Write \"Last week\" (no \"In\") and \"very happy / very proud\" (no \"very much\").",
           "Keep every past verb consistent across the entire paragraph."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "turning point",
+            "linkingGuide": "TUR-ning poynt",
+            "ipa": "/ˈtɜː.nɪŋ pɔɪnt/",
+            "tip": "Glide cleanly from \"-ing\" into \"point\" to highlight the middle shift in your story."
+          },
+          {
+            "phrase": "lesson learned",
+            "linkingGuide": "LES-un lurnd",
+            "ipa": "/ˈles.ən lɜːnd/",
+            "tip": "Keep the final \"-d\" in \"learned\" crisp as you deliver your closing takeaway."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When structuring a 3-part story aloud and making sure the ending reflects what you learned:",
+          "phrases": [
+            "Now let me move to the turning point of our story.",
+            "To sum up the lesson learned, staying calm helped our whole class.",
+            "Wait — let me keep my verbs in the past tense: we celebrated together."
+          ],
+          "urduTip": "کہانی کے درمیانی موڑ پر پہنچتے وقت \"Now let me move to the turning point...\" کہہ کر سامع کی توجہ حاصل کریں۔"
+        }
       }
     },
     {
       "id": "u12-l5",
       "unitId": "u12",
       "orderIndex": 5,
-      "title": "Unit 5 Foundation Stage Storytelling Checkpoint",
+      "title": "Active Listening Reactions & Follow-Up Story Questions",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice reacting warmly with empathy and curiosity while a classmate tells a story, and asking accurate past-tense follow-up questions.",
+        "whyMatters": "Great conversations need active listeners as much as strong storytellers — warm reactions and crisp follow-up questions keep English flowing naturally.",
+        "urduIntro": "اس سبق میں آپ ساتھی کی کہانی سنتے ہوئے ہمدردانہ ردِعمل دینا اور ماضی کے درست فالو اپ سوالات پوچھنا سیکھیں گے۔",
+        "scenario": {
+          "setting": "Classroom Morning Circle, Abbottabad",
+          "role": "Engaged classmate listening to a friend’s rainy-day story and asking warm follow-up questions",
+          "goal": "React naturally with empathy (\"Really? What happened next?\", \"You must have felt so relieved!\") using \"relieved\", \"meanwhile\", and \"unexpected\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two common past-question slips when reacting to a friend’s story, then reveal the natural English version:",
+          "slipSentence": "Oh no! Then what was happened? Why you did not called anyone?",
+          "correctedSentence": "Oh no! Then what happened next? Why didn’t you call anyone for help?",
+          "why": "Say \"What happened next?\" (never \"what was happened\") and \"Why didn’t you call...?\" (aux \"didn’t\" before subject + base verb \"call\")."
+        },
+        "conceptTitle": "React With Empathy First, Then Ask One Clean Past Question",
+        "conceptLead": "Show your classmate you are truly listening by pairing a warm feeling phrase with an accurate question:",
+        "urduConcept": "کہانی سنتے وقت پہلے ہمدردی یا حیرت کا اظہار کریں اور پھر ماضی کے درست سوال سے بات کو آگے بڑھائیں۔",
+        "keyRules": [
+          {
+            "title": "Use \"What Happened?\" — Never \"What Was Happened?\"",
+            "rule": "\"Happen\" is an active verb, so ask \"What happened next?\" without \"was\".",
+            "example": "Really? What happened next when the school bus stopped in the rain?"
+          },
+          {
+            "title": "Keep \"Did / Didn’t + Subject + Base Verb\"",
+            "rule": "Place \"did\" or \"didn’t\" before the subject and keep the main verb in base form.",
+            "example": "Why didn’t you call the school office right away?"
+          },
+          {
+            "title": "Show Warm Empathy With \"Relieved\" & \"Meanwhile\"",
+            "rule": "Mirror your friend’s feelings (\"You must have felt so relieved!\") and track parallel actions with \"meanwhile\".",
+            "example": "You must have felt so relieved when the backup van arrived — meanwhile, your teacher waited at the gate!"
+          }
+        ],
+        "badExample": "\"Then what was happened? Why you did not called your father?\"",
+        "goodExample": "\"Really? What happened next? You must have felt so relieved when help arrived — why didn’t you call from the shop?\"",
+        "examples": [
+          {
+            "sentence": "Really? What happened next after that unexpected power cut in Abbottabad?",
+            "tip": "Natural curiosity reaction + clean \"What happened next?\"."
+          },
+          {
+            "sentence": "You must have felt so relieved when the rain finally stopped!",
+            "tip": "Warm empathetic reaction using the unit word \"relieved\"."
+          },
+          {
+            "sentence": "Why didn’t you call the driver? Meanwhile, our whole class was checking the corridor!",
+            "tip": "Clean negative past question + smooth parallel connector \"meanwhile\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Why you did not called anyone when the van broke down?",
+            "naturalEnglish": "Why didn’t you call anyone when the van broke down?",
+            "urduHint": "ماضی کے منفی سوال میں \"didn’t\" فاعل سے پہلے اور فعل کی پہلی حالت (\"call\") آتی ہے۔",
+            "explanation": "Always invert \"didn’t\" before the subject (\"Why didn’t you...\") and keep the base verb (\"call\", not \"called\")."
+          },
+          {
+            "commonSlip": "Oh! Then what was happened after the whistle?",
+            "naturalEnglish": "Oh! Then what happened next after the whistle?",
+            "urduHint": "\"happen\" کے ساتھ \"was\" نہیں لگاتے؛ سیدھا \"What happened next?\" بولیں۔",
+            "explanation": "\"Happen\" is never passive in English — always say \"What happened?\", never \"What was happened?\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Amina",
+            "line": "Guess what happened on my way to our Abbottabad campus yesterday — our school van got stuck in an unexpected hailstorm!",
+            "highlight": "an unexpected hailstorm",
+            "urduGloss": "اندازہ لگاؤ کل ایبٹ آباد کیمپس آتے ہوئے کیا ہوا — ہماری اسکول وین غیر متوقع ژالہ باری میں پھنس گئی!"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Really? What happened next? Did everyone stay safe inside the van?",
+            "highlight": "What happened next",
+            "urduGloss": "سچ؟ پھر آگے کیا ہوا؟ کیا سب وین کے اندر محفوظ رہے؟"
+          },
+          {
+            "speaker": "Amina",
+            "line": "Yes, the driver parked calmly under a wide petrol-station roof; meanwhile, our senior prefect messaged the school office.",
+            "highlight": "meanwhile, our senior prefect",
+            "urduGloss": "جی، ڈرائیور نے سکون سے پیٹرول پمپ کی چھت تلے وین روک لی؛ اِسی دوران ہمارے سینئر پریفیکٹ نے اسکول دفتر کو پیغام بھیج دیا۔"
+          },
+          {
+            "speaker": "Sana",
+            "line": "Smart thinking! Why didn’t you call home right away, or was the mobile signal weak in the storm?",
+            "highlight": "Why didn’t you call",
+            "urduGloss": "عقل مندی کی بات ہے! آپ نے فوراً گھر فون کیوں نہیں کیا، یا طوفان میں سگنل کمزور تھے؟"
+          },
+          {
+            "speaker": "Amina",
+            "line": "The signal dropped for ten minutes, so we felt so relieved when the sky cleared and we reached school before second period.",
+            "highlight": "felt so relieved",
+            "urduGloss": "دس منٹ کے لیے سگنل چلے گئے تھے، اس لیے جب آسمان صاف ہوا اور ہم دوسرے پیریڈ سے پہلے اسکول پہنچے تو سب نے بہت سکون محسوس کیا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "relieved",
+            "stressGuide": "rih-LEEVD",
+            "ipa": "/rɪˈliːvd/",
+            "tip": "Hold the long \"EE\" vowel in \"LEEVD\" and finish with a soft \"/d/\" (not two syllables \"-ed\")."
+          },
+          {
+            "word": "meanwhile",
+            "stressGuide": "MEEN-wyle",
+            "ipa": "/ˈmiːn.waɪl/",
+            "tip": "Keep the long \"EE\" in \"MEEN\" and glide cleanly into \"wyle\"."
+          },
+          {
+            "word": "happened",
+            "stressGuide": "HAP-und",
+            "ipa": "/ˈhæp.ənd/",
+            "tip": "Say \"happened\" smoothly in two beats (\"HAP-und\"), never \"hap-pen-ed\"."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "what happened next",
+            "linkingGuide": "wot HAP-und nekst",
+            "ipa": "/wɒt ˈhæp.ənd nekst/",
+            "tip": "Let the crisp \"-d\" of \"happened\" glide smoothly into \"next\" with genuine curiosity."
+          },
+          {
+            "phrase": "why didn’t you",
+            "linkingGuide": "wy DID-un-choo",
+            "ipa": "/waɪ ˈdɪd.ənt juː/",
+            "tip": "Blend \"didn’t\" + \"you\" lightly into \"did-un-choo\" for natural spoken rhythm."
+          }
+        ],
+        "shadowLines": [
+          "Really? What happened next when that unexpected hailstorm hit the road?",
+          "You must have felt so relieved when the sky cleared — meanwhile, your teacher waited calmly."
+        ],
+        "speakPrompt": "React warmly to a classmate’s unexpected rainy-day story using empathetic phrasing and two clean past-tense follow-up questions.",
+        "speakStarter": "\"Really? What happened next when ______? You must have felt so ______! Why didn’t you ______?\"",
+        "speakingFrame": [
+          "1. React warmly with surprise or empathy (\"Really? / You must have felt so relieved!\").",
+          "2. Ask a clean follow-up question (\"What happened next? / Why didn’t you...?\").",
+          "3. Connect a parallel detail smoothly using \"meanwhile\"."
+        ],
+        "conversationalRepair": {
+          "situation": "When you want to check a story detail kindly without interrupting your friend’s flow:",
+          "phrases": [
+            "Sorry to jump in — did that happen before or after morning assembly?",
+            "Wait, let me ask that cleanly: what happened right after the rain stopped?",
+            "Please keep going — I want to hear how you felt in the end!"
+          ],
+          "urduTip": "دوست کی کہانی میں شائستگی سے سوال پوچھنے کے لیے \"Sorry to jump in...\" کہہ کر اجازت لیں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which reaction sounds most empathetic and encouraging when a classmate finishes a tense story?",
+            "opts": [
+              "That story was too slow.",
+              "You must have felt so relieved when everyone reached campus safely!",
+              "Why did you even tell that?"
+            ],
+            "ans": "You must have felt so relieved when everyone reached campus safely!",
+            "category": "register",
+            "explanation": "Mirroring your classmate’s relief shows warm, respectful active listening."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. The driver parked safely under the roof; ______, our prefect messaged the school office.",
+            "opts": [
+              "meanwhile",
+              "unless",
+              "because of"
+            ],
+            "ans": "meanwhile",
+            "category": "connector",
+            "explanation": "\"Meanwhile\" connects two actions happening at the same time in a story."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Everyone ______ so relieved when the unexpected hailstorm finally cleared.",
+            "opts": [
+              "did",
+              "made",
+              "felt"
+            ],
+            "ans": "felt",
+            "category": "collocation",
+            "explanation": "\"Feel relieved\" (past: \"felt relieved\") is the natural English emotion collocation."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Why ______ you call the school office as soon as the van stopped?",
+            "opts": [
+              "didn’t",
+              "wasn’t",
+              "don’t"
+            ],
+            "ans": "didn’t",
+            "category": "structure",
+            "explanation": "Past-tense negative questions use \"didn’t\" + subject + base verb (\"didn’t you call\")."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which follow-up question avoids the slip \"what was happened\"?",
+            "opts": [
+              "Then what was happened after the rain started?",
+              "Then what happened next after the rain started?",
+              "Then what did happened after the rain started?"
+            ],
+            "ans": "Then what happened next after the rain started?",
+            "category": "error_spot",
+            "explanation": "Ask \"What happened next?\" without \"was\" or \"did\"."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words recounting a morning-circle story exchange in Abbottabad where you reacted warmly and asked follow-up questions using \"relieved\", \"meanwhile\", and \"unexpected\".",
+        "writingPlaceholder": "Example: During our morning circle in Abbottabad, my classmate told us about an unexpected hailstorm...",
+        "writingSample": "During our classroom morning circle in Abbottabad, my classmate told us about an unexpected hailstorm that delayed her school van. I listened closely and asked, \"Really? What happened next?\" She explained that the driver parked safely under a shelter; meanwhile, their senior prefect messaged the school office. When I asked why they didn’t call home immediately, she smiled and said the signal had dropped briefly. Everyone felt so relieved when they arrived safely.",
+        "rubricKeywords": [
+          "relieved",
+          "meanwhile",
+          "unexpected",
+          "happened",
+          "call",
+          "story"
+        ],
+        "writingChecklist": [
+          "Include one empathetic reaction (\"You must have felt so relieved!\").",
+          "Use \"What happened next?\" or \"Why didn’t you...?\" accurately.",
+          "Include \"meanwhile\" to link two simultaneous story actions."
+        ]
+      }
+    },
+    {
+      "id": "u12-l6",
+      "unitId": "u12",
+      "orderIndex": 6,
+      "title": "Role-Play: How Our Team Overcame an Unexpected Setback",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Co-tell a vivid 6-turn story with a classmate about how your school team stayed calm, overcame a surprise rehearsal setback, and succeeded together.",
+        "whyMatters": "Retelling how you overcame a challenge is one of the highest-value real-world speaking tasks for assemblies, competitions, and future interviews.",
+        "urduIntro": "اس رول پلے میں آپ ساتھی کے ساتھ مل کر سنائیں گے کہ کس طرح آپ کی ٹیم نے ریہرسل کے دوران اچانک آنے والی مشکل پر قابو پایا اور کامیابی حاصل کی۔",
+        "scenario": {
+          "setting": "Morning Assembly Rehearsal, Gilgit",
+          "role": "Co-Storyteller recounting a team recovery with your classmate after a successful assembly",
+          "goal": "Retell the setback, turning point, and takeaway smoothly using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two common everyday English slips in this recovery story, then reveal the natural English version:",
+          "slipSentence": "We did hardwork together, and in last everything became fine.",
+          "correctedSentence": "We worked hard together to overcome the setback, and in the end everything worked out smoothly.",
+          "why": "Use the verb phrase \"worked hard\" (never \"did hardwork\") and the idiom \"in the end\" (never \"in last\")."
+        },
+        "conceptTitle": "Setback -> Turning Point -> Look Back on the Lesson Learned",
+        "conceptLead": "Tell a memorable team recovery story cleanly across three beats:",
+        "urduConcept": "مشکل پر قابو پانے کی کہانی تین واضح حصوں میں سنائیں: اچانک رکاوٹ، اہم موڑ، اور آخر میں حاصل کردہ سبق۔",
+        "keyRules": [
+          {
+            "title": "Say \"Worked Hard\" — Never \"Did Hardwork\"",
+            "rule": "\"Work hard\" is a strong English verb + adverb collocation (\"We worked hard together\").",
+            "example": "Our Gilgit assembly team worked hard together to overcome the mic failure."
+          },
+          {
+            "title": "Close With \"In the End\" — Never \"In Last\"",
+            "rule": "Use \"In the end\" to wrap up how everything worked out.",
+            "example": "In the end, every speaker projected clearly and the hall applauded warmly."
+          },
+          {
+            "title": "Reflect Warmly With \"Look Back On\"",
+            "rule": "Use \"When I look back on...\" to connect a past memory to your \"lesson learned\".",
+            "example": "When I look back on that morning, my biggest lesson learned is to rehearse backup plans."
+          }
+        ],
+        "badExample": "\"We did hardwork and in last everything became fine.\"",
+        "goodExample": "\"We worked hard together to overcome the sudden mic failure, and in the end everything worked out smoothly — when I look back on it, I feel proud.\"",
+        "examples": [
+          {
+            "sentence": "Our rehearsal faced an unexpected setback, yet we worked hard together to overcome it.",
+            "tip": "Uses \"worked hard\" and \"overcome\" accurately in past context."
+          },
+          {
+            "sentence": "The turning point came when our teammate calmly handed out printed cue cards.",
+            "tip": "Highlights the exact shift from worry to teamwork."
+          },
+          {
+            "sentence": "In the end everything worked out smoothly, and when I look back on it I feel proud of our lesson learned.",
+            "tip": "Weaves \"in the end\", \"look back on\", and \"lesson learned\" cleanly."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Our team did hardwork and won the assembly prize.",
+            "naturalEnglish": "Our team worked hard together and succeeded.",
+            "urduHint": "\"did hardwork\" کی بجائے انگریزی میں \"worked hard\" استعمال کرتے ہیں۔",
+            "explanation": "Use the verb \"work\" + adverb \"hard\" (\"worked hard\"), never \"do hardwork\"."
+          },
+          {
+            "commonSlip": "In last everything became fine and we celebrated.",
+            "naturalEnglish": "In the end, everything worked out smoothly and we celebrated.",
+            "urduHint": "کہانی کے اختتام پر \"In last\" نہیں بلکہ \"In the end\" یا \"Finally\" بولیں۔",
+            "explanation": "\"In the end\" (or \"Finally\") is the accurate English idiom for the conclusion of an event."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Rehan",
+            "line": "When I look back on our Gilgit morning assembly rehearsal, I still cannot believe how calmly our team handled that setback!",
+            "highlight": "When I look back on",
+            "urduGloss": "جب میں گلگت کی صبح کی اسمبلی ریہرسل کو یاد کرتا ہوں تو اب بھی یقین نہیں آتا کہ ہماری ٹیم نے اس رکاوٹ کو کتنے سکون سے سنبھالا!"
+          },
+          {
+            "speaker": "Samiya",
+            "line": "Me too! All of a sudden the stage microphone cut out five minutes before guests entered the hall.",
+            "highlight": "All of a sudden",
+            "urduGloss": "مجھے بھی! مہمانوں کے ہال میں آنے سے پانچ منٹ پہلے اچانک اسٹیج کا مائیکروفون بند ہو گیا۔"
+          },
+          {
+            "speaker": "Rehan",
+            "line": "Everyone looked nervous at first, yet the turning point came when you suggested stepping forward and speaking clearly together.",
+            "highlight": "the turning point came",
+            "urduGloss": "شروع میں سب گھبرا گئے، لیکن اہم موڑ تب آیا جب تم نے آگے بڑھ کر واضح آواز میں بولنے کا مشورہ دیا۔"
+          },
+          {
+            "speaker": "Samiya",
+            "line": "Yes, and meanwhile you checked the backup speaker cable and encouraged our youngest teammate before her lines.",
+            "highlight": "meanwhile you checked",
+            "urduGloss": "جی، اور اِسی دوران تم نے بیک اپ اسپیکر کی تار چیک کی اور ہماری سب سے چھوٹی ساتھی کی حوصلہ افزائی کی۔"
+          },
+          {
+            "speaker": "Rehan",
+            "line": "We worked hard together to overcome the delay, and in the end everything worked out smoothly with warm applause!",
+            "highlight": "worked hard together to overcome",
+            "urduGloss": "ہم نے مل کر محنت سے اس رکاوٹ پر قابو پایا، اور آخر کار سب کچھ بخوبی مکمل ہوا اور خوب تالیاں بجیں!"
+          },
+          {
+            "speaker": "Samiya",
+            "line": "Our biggest lesson learned was that calm teamwork always helps a group overcome unexpected surprises.",
+            "highlight": "Our biggest lesson learned",
+            "urduGloss": "ہمارا سب سے بڑا سبق یہ تھا کہ پُرسکون ٹیم ورک ہمیشہ غیر متوقع مشکلات پر قابو پانے میں مدد دیتا ہے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "overcome",
+            "stressGuide": "oh-ver-KUM",
+            "ipa": "/ˌəʊ.vəˈkʌm/",
+            "tip": "Place primary stress on the final syllable \"KUM\" cleanly."
+          },
+          {
+            "word": "rehearsal",
+            "stressGuide": "rih-HUR-sul",
+            "ipa": "/rɪˈhɜː.səl/",
+            "tip": "Stress the middle syllable \"HUR\" smoothly and keep \"-sul\" gentle."
+          },
+          {
+            "word": "teamwork",
+            "stressGuide": "TEEM-wurk",
+            "ipa": "/ˈtiːm.wɜːk/",
+            "tip": "Hold the clear \"EE\" in \"TEEM\" and keep both parts balanced."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "look back on",
+            "linkingGuide": "LUK bak-on",
+            "ipa": "/lʊk bæk ɒn/",
+            "tip": "Link the crisp \"k\" of \"back\" straight into \"on\" as one smooth reflective phrase."
+          },
+          {
+            "phrase": "worked out smoothly",
+            "linkingGuide": "WURKT-owt SMOOTH-lee",
+            "ipa": "/wɜːkt aʊt ˈsmuːð.li/",
+            "tip": "Notice the \"-ed\" in \"worked\" sounds like a crisp \"/t/\" gliding right into \"out\"."
+          }
+        ],
+        "shadowLines": [
+          "We worked hard together to overcome the sudden setback, and in the end everything worked out smoothly.",
+          "When I look back on our Gilgit rehearsal, our biggest lesson learned was staying calm as a team."
+        ],
+        "speakPrompt": "Retell how you and a classmate worked hard together to overcome a sudden rehearsal or class setback, ending with your lesson learned.",
+        "speakStarter": "\"When I look back on ______, the turning point came when ______. We worked hard to overcome ______, and in the end ______.\"",
+        "speakingFrame": [
+          "1. Open reflectively and name the unexpected setback (\"When I look back on...\").",
+          "2. Describe the turning point and how your team worked hard to overcome it.",
+          "3. Close cleanly with \"In the end...\" and your \"lesson learned\"."
+        ],
+        "conversationalRepair": {
+          "situation": "When co-telling a story with a friend and handing the microphone smoothly to them:",
+          "phrases": [
+            "Wait — let me hand it to you for the turning point since you spotted the backup cable!",
+            "Actually, I meant \"worked hard\", not \"did hardwork\" — we really pulled together.",
+            "To wrap up our part, when we look back on it, we feel truly proud."
+          ],
+          "urduTip": "دوست کے ساتھ مل کر کہانی سناتے ہوئے اگلے حصے کے لیے \"let me hand it to you...\" سے باری منتقل کریں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. When I ______ back on our Gilgit assembly rehearsal, I still smile with pride.",
+            "opts": [
+              "see",
+              "look",
+              "watch"
+            ],
+            "ans": "look",
+            "category": "collocation",
+            "explanation": "\"Look back on [a memory]\" is the natural phrasal verb for reflecting on the past."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Our class stayed calm and worked hard together to ______ the unexpected setback.",
+            "opts": [
+              "overcome",
+              "overtook",
+              "overgoing"
+            ],
+            "ans": "overcome",
+            "category": "collocation",
+            "explanation": "\"Overcome a setback/challenge\" is a crisp, high-impact English collocation."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which closing remark uses the warmest, most encouraging tone when crediting your team?",
+            "opts": [
+              "I saved everyone by myself.",
+              "We worked hard together, and I am so proud of how every teammate stayed calm.",
+              "Nobody else helped me at all."
+            ],
+            "ans": "We worked hard together, and I am so proud of how every teammate stayed calm.",
+            "category": "register",
+            "explanation": "Sharing credit warmly models respectful, collaborative speaking register."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Yesterday our rehearsal team ______ out a backup plan in less than three minutes.",
+            "opts": [
+              "works",
+              "working",
+              "worked"
+            ],
+            "ans": "worked",
+            "category": "tense",
+            "explanation": "\"Yesterday\" signals simple past \"worked\" (pronounced /wɜːkt/)."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence avoids the slips \"did hardwork\" and \"in last\"?",
+            "opts": [
+              "We did hardwork together, and in last everything became fine.",
+              "We worked hard together, and in the end everything worked out smoothly.",
+              "We worked hardwork and in last we succeeded."
+            ],
+            "ans": "We worked hard together, and in the end everything worked out smoothly.",
+            "category": "error_spot",
+            "explanation": "Use \"worked hard\" and \"in the end\" in standard English."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words recounting how your team in Gilgit overcame an unexpected rehearsal setback using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\".",
+        "writingPlaceholder": "Example: When I look back on our morning assembly rehearsal in Gilgit, I feel proud of how our team worked together...",
+        "writingSample": "When I look back on our morning assembly rehearsal in Gilgit, I still feel proud of our teamwork. Five minutes before guests arrived, the stage microphone suddenly failed. The turning point came when our teammate calmly shared printed cue cards while another checked the backup cable. We worked hard together to overcome the unexpected setback, and in the end everything worked out smoothly with warm applause. Our biggest lesson learned was staying calm under pressure.",
+        "rubricKeywords": [
+          "overcome",
+          "turning",
+          "look",
+          "lesson",
+          "end",
+          "teamwork"
+        ],
+        "writingChecklist": [
+          "Describe the setback, the turning point, and how your team overcame it.",
+          "Use \"worked hard\", \"in the end\", and \"look back on\" cleanly.",
+          "Avoid \"did hardwork\" and \"in last\"."
+        ]
+      }
+    },
+    {
+      "id": "u12-l7",
+      "unitId": "u12",
+      "orderIndex": 7,
+      "title": "Unit 5 Foundation Stage Storytelling & Oracy Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 18,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Deliver a polished 2-minute chronological story for the Foundation Stage Story Circle using consistent simple-past verbs, vivid emotions, and a meaningful closing reflection.",
         "whyMatters": "Completing this Foundation Stage capstone proves you can speak clearly in full stories and are ready to step into the Developing stage.",
@@ -1054,21 +1659,21 @@
         "pronunciationFocus": [
           {
             "word": "memorable",
-            "stressGuide": "MEM-uh-ruh-bul",
+            "stressGuide": "MEM-er-uh-bul",
             "ipa": "/ˈmem.ər.ə.bəl/",
-            "tip": "Keep strong stress on MEM and flow smoothly through the remaining syllables."
+            "tip": "Stress the first syllable \"MEM\" warmly as you open your Foundation capstone story."
           },
           {
-            "word": "unexpected",
-            "stressGuide": "un-ik-SPEK-tid",
-            "ipa": "/ˌʌn.ɪkˈspek.tɪd/",
-            "tip": "Lift your voice onto SPEK clearly."
+            "word": "relieved",
+            "stressGuide": "rih-LEEVD",
+            "ipa": "/rɪˈliːvd/",
+            "tip": "Stress \"LEEVD\" smoothly in two beats to convey genuine emotion."
           },
           {
-            "word": "celebrate",
-            "stressGuide": "SEL-uh-brayt",
-            "ipa": "/ˈsel.ɪ.breɪt/",
-            "tip": "Stress SEL cleanly and pronounce \"brayt\" distinctly."
+            "word": "overcome",
+            "stressGuide": "oh-ver-KUM",
+            "ipa": "/ˌəʊ.vəˈkʌm/",
+            "tip": "Land cleanly on \"KUM\" as you describe how your team succeeded."
           }
         ],
         "shadowLines": [
@@ -1085,19 +1690,19 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which past-tense opening is clean and natural?",
+            "prompt": "1. When I ______ back on our Hyderabad story circle, I feel truly proud of our class.",
             "opts": [
-              "In yesterday night we were went to the school hall.",
-              "On last Friday we were went to the school hall.",
-              "Last Friday we went to the school hall in Hyderabad."
+              "look",
+              "watch",
+              "saw"
             ],
-            "ans": "Last Friday we went to the school hall in Hyderabad.",
-            "category": "structure",
-            "explanation": "Omit \"in / on\" before \"last Friday\" and use \"went\" directly without \"were\"."
+            "ans": "look",
+            "category": "collocation",
+            "explanation": "\"Look back on [an event]\" expresses warm reflection cleanly."
           },
           {
             "id": "q2",
-            "prompt": "2. Yesterday our teammates ______ the fallen banner before it touched the floor.",
+            "prompt": "2. Yesterday our teammates ______ the fallen banner before it touched the wet floor.",
             "opts": [
               "catch",
               "caught",
@@ -1105,48 +1710,48 @@
             ],
             "ans": "caught",
             "category": "tense",
-            "explanation": "Use the irregular simple past \"caught\" for yesterday’s action."
+            "explanation": "The irregular simple past form of \"catch\" is \"caught\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best connector to link a nervous start with a proud finish:",
+            "prompt": "3. Which closing question politely invites your audience into the story circle?",
             "opts": [
-              "Although we felt nervous backstage, we spoke steadily in the end.",
-              "Because we felt nervous backstage, we spoke steadily in the end.",
-              "Although we felt nervous backstage, but we spoke steadily in the end."
+              "My story is over, stop listening.",
+              "Thank you for listening — have you ever overcome an unexpected surprise at school too?",
+              "Now you must clap loudly."
             ],
-            "ans": "Although we felt nervous backstage, we spoke steadily in the end.",
-            "category": "connector",
-            "explanation": "Use \"Although\" cleanly on its own without adding \"but\" in the second clause."
+            "ans": "Thank you for listening — have you ever overcome an unexpected surprise at school too?",
+            "category": "register",
+            "explanation": "Thanking listeners and asking an inviting question closes a talk with polished oracy."
           },
           {
             "id": "q4",
-            "prompt": "4. Which negative past sentence uses the correct verb form?",
+            "prompt": "4. Even though Zainab felt nervous at first, she ______ forget a single line.",
             "opts": [
-              "Zainab didn't forgetting her lines during the play.",
-              "Zainab didn't forgot her lines during the play.",
-              "Zainab didn't forget her lines during the play."
+              "didn’t forgot",
+              "wasn’t",
+              "didn’t"
             ],
-            "ans": "Zainab didn't forget her lines during the play.",
+            "ans": "didn’t",
             "category": "error_spot",
-            "explanation": "Always pair \"didn't\" with the base verb \"forget\"."
+            "explanation": "Always pair \"didn’t\" with the base verb (\"didn’t forget\", never \"didn’t forgot\")."
           },
           {
             "id": "q5",
-            "prompt": "5. Which closing sentence avoids redundant wording?",
+            "prompt": "5. Which closing sentence avoids redundant wording after \"returned\"?",
             "opts": [
-              "After celebrating with our teachers, we returned home.",
-              "After celebrating with our teachers, we returned back to home.",
-              "After celebrating with our teachers, we returned back home."
+              "After the showcase we returned back home feeling relieved.",
+              "After the showcase we returned home feeling relieved and proud.",
+              "After showcase we were returned back home."
             ],
-            "ans": "After celebrating with our teachers, we returned home.",
-            "category": "error_spot",
-            "explanation": "\"Return\" already means \"go back\", so drop \"back\" and write \"returned home\"."
+            "ans": "After the showcase we returned home feeling relieved and proud.",
+            "category": "structure",
+            "explanation": "\"Return\" already means \"go back\", so say \"returned home\", never \"returned back home\"."
           }
         ],
         "writingPrompt": "Write a polished 65–115 word Foundation Stage capstone story recounting a memorable event from start to finish, including an unexpected turning point, vivid feelings, and your lesson learned.",
         "writingPlaceholder": "Example: Last month our class staged a short clean-water play in Hyderabad. Everyone felt excited yet a little nervous...",
-        "writingSample": "Last month our class performed a short clean-water play in our school auditorium in Hyderabad. Everyone felt excited yet slightly nervous as parents gathered in the hall. All of a sudden, an unexpected gust of wind knocked down our painted river banner. Fortunately, Bilal caught the wooden frame quickly, and classmates cheered on Zainab from the wings so she didn't forget a single line. We enjoyed the applause so much that we stayed afterward to celebrate with our teachers. In the end we returned home feeling very proud, and our biggest lesson learned was that calm teamwork saves any moment.",
+        "writingSample": "Last Friday our school held a memorable storytelling showcase in the Hyderabad auditorium. All of a sudden, an unexpected gust of wind shook the stage banner right before my turn, yet two teammates quickly caught it before it fell. Even though I felt nervous at first, I didn’t forget a single line and spoke steadily. Afterward, we stayed to celebrate with lemonade and returned home feeling relieved. My biggest lesson learned was that calm teamwork helps us overcome any surprise.",
         "rubricKeywords": [
           "memorable",
           "unexpected",
@@ -1159,7 +1764,35 @@
           "Verify every negative past verb uses \"didn't + base verb\" (didn't forget, didn't panic).",
           "Check that you wrote \"returned home\" (not \"returned back\") and \"Last month\" (no \"In\").",
           "Include a clear beginning, unexpected turning point, and closing lesson learned."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u11",
+          "prompt": "Bridge from Unit 4: how can you combine a clear campus landmark with a past-tense story and a listener follow-up question?",
+          "answerHint": "Try \"Last Friday we met opposite the science block, overcame a sudden rainstorm, and felt relieved — what about your most memorable day?\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "returned home",
+            "linkingGuide": "rih-TURND hohm",
+            "ipa": "/rɪˈtɜːnd həʊm/",
+            "tip": "Move straight from \"returned\" into \"home\" — never insert \"back\" in between!"
+          },
+          {
+            "phrase": "didn’t forget",
+            "linkingGuide": "DID-unt fer-GET",
+            "ipa": "/ˈdɪd.ənt fəˈɡet/",
+            "tip": "Keep \"didn’t\" crisp followed by base verb \"forget\" with stress on \"GET\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your Foundation Stage Capstone Story if you need a calm pause before the ending:",
+          "phrases": [
+            "Let me pause one second so I share the turning point clearly.",
+            "Actually, I meant to say she didn’t forget her lines — she spoke with confidence!",
+            "When I look back on the whole Foundation Stage, that day taught me my best lesson."
+          ],
+          "urduTip": "فاؤنڈیشن مرحلے کے آخری چیک پوائنٹ میں اگر کوئی جملہ بدلنا ہو تو اعتماد سے \"Actually, I meant...\" کہہ کر درست کریں۔"
+        }
       }
     }
   ]

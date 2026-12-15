@@ -6,7 +6,7 @@
   "focusSkills": "Speaking & Listening",
   "summary": "Listen closely to classmates, take turns politely, and share everyday school experiences.",
   "whyItMatters": "Clear everyday conversation builds the confidence you need before giving longer talks.",
-  "speakingTargetMin": 34,
+  "speakingTargetMin": 56,
   "objectives": [
     "Listen to a partner and repeat their main point in your own words.",
     "Use polite phrases to join or guide a group discussion.",
@@ -78,6 +78,30 @@
       "ipa": "/ɒn ðə seɪm peɪdʒ/",
       "urdu": "متفق / ہم خیال",
       "ex": "A quick summary keeps every group member on the same page before rehearsals."
+    },
+    {
+      "word": "compromise",
+      "ipa": "/ˈkɒm.prə.maɪz/",
+      "urdu": "باہمی رضامندی / درمیانی راستہ",
+      "ex": "Our poster club reached a fair compromise that combined both design ideas."
+    },
+    {
+      "word": "encourage",
+      "ipa": "/ɪnˈkʌr.ɪdʒ/",
+      "urdu": "حوصلہ افزائی کرنا",
+      "ex": "Good teammates encourage quieter classmates to share their ideas aloud."
+    },
+    {
+      "word": "follow up",
+      "ipa": "/ˈfɒl.əʊ ʌp/",
+      "urdu": "دوبارہ رابطہ یا جائزہ لینا",
+      "ex": "Let us follow up after break to check whether our display charts are ready."
+    },
+    {
+      "word": "sum up",
+      "ipa": "/sʌm ʌp/",
+      "urdu": "خلاصہ بیان کرنا",
+      "ex": "Could you sum up our three teamwork goals before the teacher arrives?"
     }
   ],
   "requiresCheckpoint": false,
@@ -295,7 +319,30 @@
           "Open with a clear time and teamwork setting (who you worked with and on what project).",
           "Use at least 2 Unit 1 words (collaborate, contribute, clarify) with consistent verb tenses.",
           "Check that you wrote \"discuss [topic]\" (not \"discuss about\") and close with one takeaway."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "could we also",
+            "linkingGuide": "could-wee AWL-so",
+            "ipa": "/kʊd wiː ˈɔːl.səʊ/",
+            "tip": "Glide smoothly from \"could\" into \"we\" without pausing, then lift your voice gently on \"also\"."
+          },
+          {
+            "phrase": "what you meant",
+            "linkingGuide": "what-choo MENT",
+            "ipa": "/wɒtʃuː ment/",
+            "tip": "In natural classroom English, \"what\" + \"you\" links softly into \"what-choo\" while keeping \"meant\" crisp."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you want to check you understood a teammate or need 2 seconds to organize your thought:",
+          "phrases": [
+            "Just to make sure I followed you, do you mean we start with the diagram?",
+            "Let me think for a second about how to add to that.",
+            "Could you say that second part once more slowly?"
+          ],
+          "urduTip": "اگر ساتھی کی بات پوری طرح سمجھ نہ آئے تو گھبرانے کے بجائے شائستہ انداز میں دوبارہ پوچھیں۔"
+        }
       }
     },
     {
@@ -405,22 +452,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "contribute",
-            "stressGuide": "con-TRIB-ute",
-            "ipa": "/kənˈtrɪb.juːt/",
-            "tip": "Stress the middle syllable TRIB for clear pronunciation."
+            "word": "paraphrase",
+            "stressGuide": "PAR-uh-frayz",
+            "ipa": "/ˈpær.ə.freɪz/",
+            "tip": "Stress the first syllable \"PAR\" and keep the final \"-z\" sound gentle and clear."
           },
           {
             "word": "teammate",
-            "stressGuide": "TEAM-mate",
+            "stressGuide": "TEEM-mayt",
             "ipa": "/ˈtiːm.meɪt/",
-            "tip": "Give a strong stress on TEAM and keep the second syllable light."
+            "tip": "Hold the long \"ee\" vowel in \"TEEM\" and release the final \"t\" lightly."
           },
           {
-            "word": "clarify",
-            "stressGuide": "CLAR-i-fy",
-            "ipa": "/ˈklær.ɪ.faɪ/",
-            "tip": "Emphasize CLAR and finish with a crisp \"fy\"."
+            "word": "politely",
+            "stressGuide": "puh-LYTE-lee",
+            "ipa": "/pəˈlaɪt.li/",
+            "tip": "Lift the middle syllable \"LYTE\" so the word flows smoothly in group requests."
           }
         ],
         "shadowLines": [
@@ -437,63 +484,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase politely asks a classmate to explain something again?",
+            "prompt": "1. ______ you like to share your thoughts on the diagram next?",
             "opts": [
-              "Explain it now.",
-              "Could you clarify that, please?",
-              "Can you explain that?"
+              "Are",
+              "Does",
+              "Would"
             ],
-            "ans": "Could you clarify that, please?",
-            "category": "structure",
-            "explanation": "Using \"Could you clarify...\" adds politeness and a request for more detail."
+            "ans": "Would",
+            "category": "register",
+            "explanation": "\"Would you like to...\" is a warm, courteous way to invite a quieter classmate into the discussion."
           },
           {
             "id": "q2",
-            "prompt": "2. Yesterday our team ______ the ecosystem poster together.",
+            "prompt": "2. Good teammates always ______ turns so every voice is heard fairly.",
             "opts": [
-              "collaborate",
-              "collaborating",
-              "collaborated"
+              "do",
+              "make",
+              "take"
             ],
-            "ans": "collaborated",
-            "category": "tense",
-            "explanation": "Past simple \"collaborated\" matches the past time marker \"Yesterday\"."
+            "ans": "take",
+            "category": "collocation",
+            "explanation": "In natural English, \"take turns\" is the standard collocation (not \"do turns\" or \"make turns\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best connector to add your idea after a teammate speaks:",
+            "prompt": "3. Yesterday our biology group ______ the ecosystem poster together.",
             "opts": [
-              "Building on your idea, we could add a pond.",
-              "Your idea is wrong, we need a pond.",
-              "I don't care, add a pond."
+              "prepares",
+              "preparing",
+              "prepared"
             ],
-            "ans": "Building on your idea, we could add a pond.",
-            "category": "connector",
-            "explanation": "\"Building on your idea\" smoothly links your suggestion to the partner’s point."
+            "ans": "prepared",
+            "category": "tense",
+            "explanation": "\"Yesterday\" signals a finished past action, so use the simple past verb \"prepared\"."
           },
           {
             "id": "q4",
             "prompt": "4. Which sentence avoids the common phrasing slip \"I am not understanding\"?",
             "opts": [
-              "I not understand the task.",
-              "I am not understanding the task.",
-              "I do not understand the task."
+              "I am not understanding the label.",
+              "I no understand the label.",
+              "I do not understand the label yet — could you clarify?"
             ],
-            "ans": "I do not understand the task.",
+            "ans": "I do not understand the label yet — could you clarify?",
             "category": "error_spot",
-            "explanation": "The correct form is \"I do not understand\"; the progressive form is not used here."
+            "explanation": "Use simple present \"do not understand\" (not progressive \"am not understanding\") for comprehension."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly uses the verb \"tell\" without the extra preposition?",
+            "prompt": "5. Which sentence uses the verb \"tell\" accurately without an extra preposition?",
             "opts": [
-              "She told me the deadline.",
-              "She told me to the deadline.",
-              "She told to me the deadline."
+              "Zainab told at me her idea before we drew the chart.",
+              "Zainab told to me her idea before we drew the chart.",
+              "Zainab told me her idea before we drew the chart."
             ],
-            "ans": "She told me the deadline.",
-            "category": "error_spot",
-            "explanation": "\"Tell\" takes a direct object; the preposition \"to\" is unnecessary."
+            "ans": "Zainab told me her idea before we drew the chart.",
+            "category": "structure",
+            "explanation": "\"Tell\" is followed directly by the person (\"told me\"), never \"told to me\"."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a group activity in class where you invited a quieter classmate to speak, repeated their idea, and added your suggestion.",
@@ -511,7 +558,30 @@
           "Start by naming the activity, setting, and who you invited to speak.",
           "Include at least one paraphrase of the classmate’s main point and one of the target words (invite, clarify, contribute).",
           "End with a polite hand-off phrase such as \"What do you think, …?\""
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "would you like to",
+            "linkingGuide": "wood-joo LYKE-tuh",
+            "ipa": "/wʊdʒuː laɪk tə/",
+            "tip": "Blend \"would\" + \"you\" smoothly into \"wood-joo\" and soften \"to\" to a quick \"tuh\" before the verb."
+          },
+          {
+            "phrase": "take turns",
+            "linkingGuide": "TAYK TURNZ",
+            "ipa": "/teɪk tɜːnz/",
+            "tip": "Link the crisp \"k\" of \"take\" directly into \"turns\" with steady, warm tone."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When two classmates begin speaking at the same time during group work:",
+          "phrases": [
+            "Sorry, please go ahead first — I can share mine right after.",
+            "Wait a moment, let me rephrase that more clearly.",
+            "Did you want to finish your thought before we move on?"
+          ],
+          "urduTip": "اگر دو ساتھی ایک ساتھ بول پڑیں تو مسکرا کر پہلے دوسرے کو موقع دیں۔"
+        }
       }
     },
     {
@@ -615,28 +685,28 @@
           {
             "speaker": "Hina",
             "line": "Great, then if you prepare the demo, I can arrange the display lights and we’ll be ready by Friday.",
-            "highlight": "If you prepare the demo, I can arrange",
+            "highlight": "if you prepare the demo, I can arrange",
             "urduGloss": "زبردست، اگر آپ ڈیمو تیار کر دیں تو میں لائٹس لگاؤں گی اور ہم جمعہ تک تیار ہوں گے۔"
           }
         ],
         "pronunciationFocus": [
           {
-            "word": "collaborate",
-            "stressGuide": "col-LAB-o-rate",
-            "ipa": "/kəˈlæb.ə.reɪt/",
-            "tip": "Stress the second syllable LAB and keep the ending light."
-          },
-          {
             "word": "exhibition",
-            "stressGuide": "ex-hi-BI-tion",
-            "ipa": "/ˌɛk.sɪˈbɪʃ.ən/",
-            "tip": "Strong stress on BI, the first syllable is lighter."
+            "stressGuide": "ek-suh-BISH-un",
+            "ipa": "/ˌek.sɪˈbɪʃ.ən/",
+            "tip": "Lift the third syllable \"BISH\" strongly and keep the ending soft."
           },
           {
             "word": "materials",
-            "stressGuide": "ma-TE-ri-als",
+            "stressGuide": "muh-TEER-ee-ulz",
             "ipa": "/məˈtɪə.ri.əlz/",
-            "tip": "Emphasize the second syllable TE, finish with a clear s."
+            "tip": "Stress \"TEER\" clearly so listeners hear all four beats smoothly."
+          },
+          {
+            "word": "divide",
+            "stressGuide": "dih-VYDE",
+            "ipa": "/dɪˈvaɪd/",
+            "tip": "Place clear stress on the second syllable \"VYDE\" when assigning tasks."
           }
         ],
         "shadowLines": [
@@ -644,7 +714,7 @@
           "Could you explain this step to me, please?"
         ],
         "speakPrompt": "Your partner suggests using recycled cardboard for the booth. Paraphrase their idea, confirm the material, and suggest who will build the frame.",
-        "speakStarter": "\"So you think we should use recycled cardboard — could you bring the sheets, and I can build the frame?\"",
+        "speakStarter": "\"So you suggest using ______ for our booth — if you prepare ______, I can build ______.\"",
         "speakingFrame": [
           "1. Paraphrase the partner’s suggestion: \"So you think we should...\"",
           "2. Confirm or add a detail with a polite request: \"Could you...\" or \"May I...\"",
@@ -653,63 +723,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence correctly uses a polite request for help?",
+            "prompt": "1. Before Friday, let us ______ tasks fairly so no one feels overloaded.",
             "opts": [
-              "Can you bring the markers?",
-              "Bring the markers now.",
-              "Could you bring the markers, please?"
+              "break",
+              "cut",
+              "divide"
             ],
-            "ans": "Could you bring the markers, please?",
-            "category": "structure",
-            "explanation": "Using \"Could you...\" with \"please\" makes the request polite and appropriate in teamwork."
+            "ans": "divide",
+            "category": "collocation",
+            "explanation": "\"Divide tasks\" is the natural teamwork collocation for sharing project jobs."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the sentence that correctly shows a fair division of tasks:",
+            "prompt": "2. ______ you bring the coloured markers tomorrow, I can prepare the title banner.",
             "opts": [
-              "If you prepare the poster, I will set up the lights.",
-              "If you prepare the poster, I can set up the lights.",
-              "If you prepared the poster, I set up the lights."
+              "During",
+              "Because of",
+              "If"
             ],
-            "ans": "If you prepare the poster, I can set up the lights.",
-            "category": "tense",
-            "explanation": "The conditional \"If you prepare... I can...\" pairs present simple with modal \"can\" for future ability."
+            "ans": "If",
+            "category": "connector",
+            "explanation": "\"If\" cleanly links a teammate’s contribution to your matching task."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best links a new idea to a partner’s suggestion?",
+            "prompt": "3. Which polite request sounds best when asking a teammate for help with the booth?",
             "opts": [
-              "But I think",
-              "So anyway",
-              "Building on your idea"
+              "Bring the cardboard right now!",
+              "You must carry the stand yourself.",
+              "Could you please bring the recycled cardboard tomorrow morning?"
             ],
-            "ans": "Building on your idea",
-            "category": "connector",
-            "explanation": "\"Building on your idea\" smoothly adds your contribution while respecting the partner’s point."
+            "ans": "Could you please bring the recycled cardboard tomorrow morning?",
+            "category": "register",
+            "explanation": "\"Could you please...\" keeps teamwork respectful and cooperative instead of bossy."
           },
           {
             "id": "q4",
             "prompt": "4. Which sentence avoids the common phrasing slip \"explain me this step\"?",
             "opts": [
-              "Explain this step to me, please.",
-              "Explain me this step, please.",
-              "Explain this step please."
+              "Could you explaining me this step once more?",
+              "Could you explain me this step once more?",
+              "Could you explain this step to me once more?"
             ],
-            "ans": "Explain this step to me, please.",
+            "ans": "Could you explain this step to me once more?",
             "category": "error_spot",
-            "explanation": "The correct order is \"explain ... to me\"; the indirect object follows the verb phrase."
+            "explanation": "Always use \"explain [something] to [someone]\" — never \"explain me\"."
           },
           {
             "id": "q5",
-            "prompt": "5. Which request sounds natural and avoids the slip \"reply back quickly\"?",
+            "prompt": "5. Last Tuesday our team ______ all the labels before the science fair rehearsal.",
             "opts": [
-              "Reply quickly when you have the answer.",
-              "Please reply quickly when you have the answer.",
-              "Reply back quickly when you have the answer."
+              "finishes",
+              "finishing",
+              "finished"
             ],
-            "ans": "Please reply quickly when you have the answer.",
-            "category": "error_spot",
-            "explanation": "\"Reply\" already means to respond, so omit \"back\" and add a polite opener \"Please\"."
+            "ans": "finished",
+            "category": "tense",
+            "explanation": "\"Last Tuesday\" refers to a completed past time, requiring simple past \"finished\"."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how your group planned the science-fair booth, who prepared each part, and how you clarified any doubts.",
@@ -727,7 +797,30 @@
           "Restate the main planning idea at the start.",
           "Include at least two Unit-1 vocabulary words with correct verb forms.",
           "Show a clear division of tasks and one instance of \"clarify\" or \"explain\"."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "divide tasks",
+            "linkingGuide": "dih-VYDE tasks",
+            "ipa": "/dɪˈvaɪd tɑːsks/",
+            "tip": "Say \"divide\" smoothly into \"tasks\" and make sure the final \"-sks\" cluster stays clear."
+          },
+          {
+            "phrase": "if you bring",
+            "linkingGuide": "if-yoo BRING",
+            "ipa": "/ɪf juː brɪŋ/",
+            "tip": "Keep \"if you\" light and fast so the action word \"bring\" stands out cleanly."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you forget the English word for a science fair item mid-sentence:",
+          "phrases": [
+            "Give me a second — I mean the clear plastic sheet for the display.",
+            "Let me explain that another way so we stay on the same page.",
+            "Could you clarify which materials you are bringing tomorrow?"
+          ],
+          "urduTip": "اگر کسی چیز کا انگریزی نام یاد نہ آئے تو آسان الفاظ میں اس کی وضاحت کر دیں۔"
+        }
       }
     },
     {
@@ -838,21 +931,21 @@
         "pronunciationFocus": [
           {
             "word": "progress",
-            "stressGuide": "PRO-gress",
-            "ipa": "/ˈprəʊɡrɛs/",
-            "tip": "Stress the first syllable and keep the second light."
-          },
-          {
-            "word": "collaborate",
-            "stressGuide": "col-LAB-o-rate",
-            "ipa": "/kəˈlæb.ə.reɪt/",
-            "tip": "Emphasize the middle \"LAB\" and glide into the ending."
+            "stressGuide": "PROH-gres",
+            "ipa": "/ˈprəʊ.ɡres/",
+            "tip": "As a noun (\"a progress update\"), stress the first syllable \"PROH\"."
           },
           {
             "word": "schedule",
-            "stressGuide": "SCHED-ule",
-            "ipa": "/ˈʃɛdjuːl/",
-            "tip": "Strong stress on \"SCHED\"; the \"ule\" is soft."
+            "stressGuide": "SHED-yool",
+            "ipa": "/ˈʃed.juːl/",
+            "tip": "Keep the two beats crisp and clear when giving timeline updates."
+          },
+          {
+            "word": "summary",
+            "stressGuide": "SUM-uh-ree",
+            "ipa": "/ˈsʌm.ə.ri/",
+            "tip": "Stress the first syllable \"SUM\" and let the last two syllables stay light."
           }
         ],
         "shadowLines": [
@@ -860,7 +953,7 @@
           "Could we schedule a brief meeting tomorrow to clarify the next steps?"
         ],
         "speakPrompt": "Your partner reports that the group finished the coding module and found a bug. Summarize their report and suggest one next step.",
-        "speakStarter": "\"So you finished the coding module and found a bug — could we ...?\"",
+        "speakStarter": "\"So far our team has finished ______. Next, ______ will complete ______ before ______.\"",
         "speakingFrame": [
           "1. Paraphrase the completed work: \"You finished ... and ...\"",
           "2. Add a polite suggestion: \"Could we ...?\"",
@@ -869,63 +962,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase correctly repeats a teammate’s completed task?",
+            "prompt": "1. Quick team meetings keep every student on the same ______.",
             "opts": [
-              "You did finished the report",
-              "You have finished the report",
-              "You finished the report"
+              "book",
+              "note",
+              "page"
             ],
-            "ans": "You have finished the report",
-            "category": "structure",
-            "explanation": "Present perfect \"have finished\" shows the action is complete and relevant now."
+            "ans": "page",
+            "category": "collocation",
+            "explanation": "\"On the same page\" is a natural English idiom meaning everyone shares the same plan."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the correct past tense verb for a mistake made yesterday.",
+            "prompt": "2. Yesterday we ______ a small wiring mistake, and then we fixed it together.",
             "opts": [
-              "make",
+              "did",
               "making",
               "made"
             ],
             "ans": "made",
-            "category": "tense",
-            "explanation": "Past simple \"made\" matches the time word \"yesterday\"."
+            "category": "collocation",
+            "explanation": "Use \"make a mistake\" (past: \"made a mistake\"), never \"do a mistake\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector smoothly adds a new idea after a teammate’s point?",
+            "prompt": "3. First, we tested the circuit; ______, we labelled every part neatly.",
             "opts": [
-              "Building on that",
-              "Because of that",
-              "But we should"
+              "although",
+              "because",
+              "next"
             ],
-            "ans": "Building on that",
+            "ans": "next",
             "category": "connector",
-            "explanation": "\"Building on that\" links your suggestion to the previous statement politely."
+            "explanation": "\"Next\" smoothly sequences the second step in a progress update."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the common slip \"doing a mistake\"?",
+            "prompt": "4. Which sentence reports yesterday’s update cleanly without an extra preposition?",
             "opts": [
-              "We are doing a mistake in the code",
-              "We do a mistake in the code",
-              "We made a mistake in the code"
+              "On yesterday we checked the slides.",
+              "In yesterday we checked the slides.",
+              "Yesterday we checked the slides and fixed two typos."
             ],
-            "ans": "We made a mistake in the code",
+            "ans": "Yesterday we checked the slides and fixed two typos.",
             "category": "error_spot",
-            "explanation": "The idiomatic expression is \"make a mistake\"; use past tense \"made\" for completed error."
+            "explanation": "Do not place \"on\" or \"in\" before \"yesterday\", \"today\", or \"tomorrow\"."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly uses the time expression without \"on\"?",
+            "prompt": "5. By the end of third period, our team ______ ready for the lab demo.",
             "opts": [
-              "We will finish the test yesterday",
-              "We will finish the test on yesterday",
-              "We will finish the test on tomorrow"
+              "was",
+              "were",
+              "being"
             ],
-            "ans": "We will finish the test yesterday",
-            "category": "error_spot",
-            "explanation": "Time words like \"yesterday\" stand alone; do not precede them with \"on\"."
+            "ans": "was",
+            "category": "tense",
+            "explanation": "\"Our team\" as a single unit takes the singular past verb \"was\"."
           }
         ],
         "writingPrompt": "Write a 4-sentence paragraph reporting your group’s progress on a school project, mentioning what each member completed, what still needs to be done, and one next step.",
@@ -943,17 +1036,524 @@
           "State the time and what the group has already completed.",
           "Include at least two Unit 1 vocabulary words (collaborate, contribute, clarify) with correct verb forms.",
           "Use \"yesterday\" without \"on\" and avoid \"doing a mistake\" by saying \"made a mistake\"."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "on the same page",
+            "linkingGuide": "on-thuh SAYM payj",
+            "ipa": "/ɒn ðə seɪm peɪdʒ/",
+            "tip": "Keep \"on the\" soft and quick, then land clearly on \"SAME page\"."
+          },
+          {
+            "phrase": "sum up",
+            "linkingGuide": "SUM-up",
+            "ipa": "/sʌm ʌp/",
+            "tip": "Connect the final \"m\" of \"sum\" directly into \"up\" so the phrasal verb sounds like one smooth unit."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you lose track of a detail while giving a team progress update to your teacher:",
+          "phrases": [
+            "Let me check my notes for one second so I give the exact update.",
+            "To put it more simply, we finished two steps and have one left.",
+            "Actually, I meant to say Tuesday afternoon rather than Monday."
+          ],
+          "urduTip": "رپورٹ دیتے وقت اگر تاریخ یا تفصیل بدل جائے تو آرام سے \"Actually, I meant...\" کہہ کر درست کریں۔"
+        }
       }
     },
     {
       "id": "u1-l5",
       "unitId": "u1",
       "orderIndex": 5,
+      "title": "Polite Disagreement & Encouraging Quieter Teammates",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice disagreeing politely with a partner’s idea, suggesting a fair compromise, and encouraging quieter classmates to speak.",
+        "whyMatters": "Real teamwork means handling different opinions calmly without shutting anyone down.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ شائستہ انداز میں اختلاف کیسے کریں، درمیانی راستہ کیسے نکالیں، اور خاموش ساتھیوں کی حوصلہ افزائی کیسے کریں۔",
+        "scenario": {
+          "setting": "School Poster Club — Activity Room, Quetta",
+          "role": "Team Member designing a Clean Water Awareness poster with two classmates",
+          "goal": "Acknowledge a partner’s design idea, offer a respectful compromise, and invite a quiet classmate to add their suggestion."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot why this group comment sounds rude and ungrammatical, then reveal the natural English version:",
+          "slipSentence": "No, that is wrong! I am agree with Ali, so listen my point instead.",
+          "correctedSentence": "I see your point about bright colours, and I agree with Ali too — could we compromise and hear Sana’s idea as well?",
+          "why": "Say \"I agree\" (never \"I am agree\") and \"listen to my point\" (never \"listen my point\"), while acknowledging your partner first."
+        },
+        "conceptTitle": "Acknowledge First, Compromise Calmly & Invite Quiet Voices",
+        "conceptLead": "Replace blunt rejections with respectful partial agreement and warm invitations:",
+        "urduConcept": "سیدھا انکار کرنے کے بجائے پہلے ساتھی کے نقطے کو سراہیں، پھر شائستگی سے درمیانی راستہ تجویز کریں اور خاموش ساتھی سے رائے پوچھیں۔",
+        "keyRules": [
+          {
+            "title": "Soften Disagreement With Partial Agreement",
+            "rule": "Start by naming one useful part of your teammate’s idea before offering a different option.",
+            "example": "I see your point about big letters, and could we also add a clear water diagram?"
+          },
+          {
+            "title": "Reach a Fair Compromise Together",
+            "rule": "Use \"build on\" and \"compromise\" to combine the best pieces of two ideas.",
+            "example": "Building on both ideas, let us put the diagram in the centre and the tips below."
+          },
+          {
+            "title": "Encourage Quieter Teammates Warmly",
+            "rule": "Invite quiet classmates by name with an open, friendly question.",
+            "example": "Hina, we would love to hear your view — what title do you think fits best?"
+          }
+        ],
+        "badExample": "\"No, your poster idea is boring. I am agree with my own plan.\"",
+        "goodExample": "\"I see your point about keeping the poster simple, and could we also try adding one colourful chart as a compromise?\"",
+        "examples": [
+          {
+            "sentence": "I see your point about saving space, and could we also include one short Urdu slogan?",
+            "tip": "Balances polite disagreement with a constructive alternative."
+          },
+          {
+            "sentence": "Tariq, you have great design ideas — would you like to encourage us with a title suggestion?",
+            "tip": "Invites a quieter teammate respectfully."
+          },
+          {
+            "sentence": "I agree with part of your plan, so let us find a compromise that works for everyone.",
+            "tip": "Uses \"I agree\" accurately and introduces \"compromise\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I am agree with you on this design.",
+            "naturalEnglish": "I agree with you on this design.",
+            "urduHint": "\"agree\" خود ایک فعل (verb) ہے، اس کے ساتھ \"am\" نہیں لگاتے۔",
+            "explanation": "In English, \"agree\" is a main verb, so say \"I agree\" or \"I do not agree\", never \"I am agree\"."
+          },
+          {
+            "commonSlip": "Please listen my point before deciding.",
+            "naturalEnglish": "Please listen to my point before deciding.",
+            "urduHint": "انگریزی میں \"listen\" کے بعد ہمیشہ \"to\" آتا ہے۔",
+            "explanation": "Always pair \"listen\" with \"to\" before an object (\"listen to my point\", \"listen to your teammate\")."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Zoya",
+            "line": "I think our Clean Water poster should be filled only with written facts so judges read every detail.",
+            "highlight": "only with written facts",
+            "urduGloss": "میرے خیال میں ہمارے پوسٹر پر صرف تحریری معلومات ہونی چاہئیں تاکہ جج ہر تفصیل پڑھیں۔"
+          },
+          {
+            "speaker": "Kamran",
+            "line": "I see your point about clear facts, Zoya, and I agree they matter — could we compromise by adding one simple drawing too?",
+            "highlight": "could we compromise",
+            "urduGloss": "زویا، میں آپ کی واضح معلومات والی بات سمجھتا ہوں — کیا ہم درمیانی راستہ نکال کر ایک سادہ تصویر بھی شامل کر سکتے ہیں؟"
+          },
+          {
+            "speaker": "Zoya",
+            "line": "That makes sense because visitors notice pictures from across the room. Please listen to my idea for the headline next.",
+            "highlight": "Please listen to my idea",
+            "urduGloss": "یہ بات درست ہے کیونکہ مہمان دور سے تصاویر دیکھتے ہیں۔ اب براہِ کرم عنوان کے لیے میرا خیال سنیں۔"
+          },
+          {
+            "speaker": "Kamran",
+            "line": "Of course! Before we choose, let us encourage Mahnoor to share her thoughts too. Mahnoor, what do you think?",
+            "highlight": "encourage Mahnoor",
+            "urduGloss": "بالکل! فیصلہ کرنے سے پہلے آئیے ماہ نور کی بھی حوصلہ افزائی کریں۔ ماہ نور، آپ کا کیا خیال ہے؟"
+          },
+          {
+            "speaker": "Zoya",
+            "line": "Yes, building on Mahnoor’s layout idea will make our Quetta poster club entry much stronger.",
+            "highlight": "building on",
+            "urduGloss": "جی ہاں، ماہ نور کے لے آؤٹ کو آگے بڑھانے سے ہمارا پوسٹر اور بھی مضبوط ہو جائے گا۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "compromise",
+            "stressGuide": "KOM-pruh-myze",
+            "ipa": "/ˈkɒm.prə.maɪz/",
+            "tip": "Stress the first syllable \"KOM\" and glide smoothly into \"myze\" at the end."
+          },
+          {
+            "word": "encourage",
+            "stressGuide": "in-KUR-ij",
+            "ipa": "/ɪnˈkʌr.ɪdʒ/",
+            "tip": "Stress the middle syllable \"KUR\" strongly with a soft \"-ij\" ending."
+          },
+          {
+            "word": "disagree",
+            "stressGuide": "dis-uh-GREE",
+            "ipa": "/ˌdɪs.əˈɡriː/",
+            "tip": "Land cleanly on the final syllable \"GREE\" with a calm, friendly voice."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "I see your point",
+            "linkingGuide": "eye SEE yer POYNT",
+            "ipa": "/aɪ siː jɔː pɔɪnt/",
+            "tip": "Soften \"your\" to a quick \"yer\" and stress \"SEE\" and \"POINT\" warmly."
+          },
+          {
+            "phrase": "build on that",
+            "linkingGuide": "BILD-on that",
+            "ipa": "/bɪld ɒn ðæt/",
+            "tip": "Link the final \"d\" of \"build\" straight into \"on\" so the phrase flows naturally."
+          }
+        ],
+        "shadowLines": [
+          "I see your point about facts, and could we also try adding one simple diagram as a compromise?",
+          "Before we finalize the poster, let us encourage our quieter teammate to share an idea too."
+        ],
+        "speakPrompt": "Practice disagreeing politely with a partner’s poster idea, offering one compromise, and encouraging a quieter classmate to speak.",
+        "speakStarter": "\"I see your point about ______, and could we also try ______? ______, would you like to share ______?\"",
+        "speakingFrame": [
+          "1. Acknowledge one good piece of your partner’s idea (\"I see your point about...\").",
+          "2. Suggest a fair compromise (\"Could we also try... / Building on your idea...\").",
+          "3. Invite a quieter classmate warmly by name (\"Would you like to add...?\")."
+        ],
+        "conversationalRepair": {
+          "situation": "When a disagreement starts sounding tense and you want to keep teamwork calm:",
+          "phrases": [
+            "I did not mean to dismiss your idea — let me say that more politely.",
+            "Let us pause for a second and hear everyone’s view fairly.",
+            "Could we test both ideas briefly before we decide?"
+          ],
+          "urduTip": "اگر بحث تیز لگنے لگے تو نرمی سے معذرت کر کے بات کو پرسکون انداز میں دوبارہ بیان کریں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which sentence disagrees most respectfully with a classmate’s poster layout?",
+            "opts": [
+              "I see your point about the font, and could we also add a small chart?",
+              "Your layout is wrong, so stop drawing now.",
+              "Nobody likes this font, change it immediately."
+            ],
+            "ans": "I see your point about the font, and could we also add a small chart?",
+            "category": "register",
+            "explanation": "Acknowledging your partner’s point first keeps disagreement polite and constructive."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. After hearing both opinions, our poster club reached a fair ______.",
+            "opts": [
+              "noise",
+              "mistake",
+              "compromise"
+            ],
+            "ans": "compromise",
+            "category": "collocation",
+            "explanation": "\"Reach a fair compromise\" is the natural English collocation for combining two viewpoints."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. ______ on your suggestion, we can place the clean-water tips at the bottom.",
+            "opts": [
+              "Build",
+              "Built",
+              "Building"
+            ],
+            "ans": "Building",
+            "category": "structure",
+            "explanation": "Start the participial opening phrase with \"Building on your suggestion...\"."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. I like your slogan, ______ I think a clear drawing will catch more eyes.",
+            "opts": [
+              "however",
+              "because of",
+              "during"
+            ],
+            "ans": "however",
+            "category": "connector",
+            "explanation": "\"However\" introduces a polite contrast smoothly after agreeing with the first part."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence avoids the common slips \"I am agree\" and \"listen my point\"?",
+            "opts": [
+              "I am agree with Sana, please listen my point.",
+              "I agreeing with Sana, please listen my point too.",
+              "I agree with Sana, and please listen to my point too."
+            ],
+            "ans": "I agree with Sana, and please listen to my point too.",
+            "category": "error_spot",
+            "explanation": "Use \"I agree\" (without \"am\") and \"listen to my point\" (with \"to\")."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words describing a time your school group had two different ideas, how you disagreed politely, reached a compromise, and encouraged a quieter teammate.",
+        "writingPlaceholder": "Example: During our poster club meeting in Quetta, two teammates disagreed about the layout. First, I said I saw their point...",
+        "writingSample": "During our poster club meeting in Quetta, two teammates disagreed about whether to use long paragraphs or a large drawing. Instead of arguing, I said I saw their point about sharing clear facts and asked if we could reach a fair compromise. Next, we decided to encourage our quieter teammate Hina to suggest a headline. By listening to everyone politely and building on each idea, our group finished a bright, well-organized poster that everyone felt proud to present.",
+        "rubricKeywords": [
+          "compromise",
+          "encourage",
+          "teammate",
+          "polite",
+          "build",
+          "listen"
+        ],
+        "writingChecklist": [
+          "Include one polite disagreement or compromise phrase.",
+          "Mention how you encouraged a quieter teammate to contribute.",
+          "Use \"I agree\" and \"listen to\" accurately without extra words."
+        ]
+      }
+    },
+    {
+      "id": "u1-l6",
+      "unitId": "u1",
+      "orderIndex": 6,
+      "title": "Role-Play: Solving a Last-Minute Presentation Hiccup",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Practice speaking calmly and quickly in a 6-turn role-play where two teammates solve a projector and chart delay right before presenting.",
+        "whyMatters": "Real school presentations often bring small surprises — calm teamwork phrases help you adapt smoothly under pressure.",
+        "urduIntro": "اس رول پلے میں آپ پریزنٹیشن سے عین پہلے آنے والی کسی مشکل کو پُرسکون انداز میں حل کرنے اور کام دوبارہ تقسیم کرنے کی مشق کریں گے۔",
+        "scenario": {
+          "setting": "Classroom Projector & Chart Setup — Assembly Block, Peshawar",
+          "role": "Co-Presenter adjusting roles with your teammate five minutes before the talk",
+          "goal": "Stay calm when the display charts arrive late, divide tasks clearly, agree to follow up, and sum up the backup plan."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two common Urdu-to-English slips under time pressure, then reveal the natural English version:",
+          "slipSentence": "Don’t take tension! Who will do starting while I bring the chart?",
+          "correctedSentence": "Stay calm, we can handle this! Who will introduce our topic first while I fetch the chart?",
+          "why": "Use \"Stay calm, we can handle this\" instead of \"Don’t take tension\", and \"introduce our topic first\" instead of \"do starting\"."
+        },
+        "conceptTitle": "Stay Calm, Reassign Fast & Sum Up the Backup Plan",
+        "conceptLead": "Keep last-minute teamwork steady with three practical phrases:",
+        "urduConcept": "آخری لمحے کی مشکل میں گھبرانے کے بجائے تین واضح جملوں سے کام بانٹیں اور منصوبے کا خلاصہ بیان کریں۔",
+        "keyRules": [
+          {
+            "title": "Reassure Before Reassigning",
+            "rule": "Open with a calm phrase like \"Stay calm, we can handle this\" so your partner focuses on solutions.",
+            "example": "Stay calm, we can handle this — we still have five minutes."
+          },
+          {
+            "title": "Divide Tasks With Action Verbs",
+            "rule": "Use clear action verbs (\"introduce\", \"set up\", \"follow up\") instead of vague \"do\" phrases.",
+            "example": "If you introduce our topic first, I will set up the backup chart right away."
+          },
+          {
+            "title": "Sum Up to Stay on the Same Page",
+            "rule": "Close with a 1-sentence recap using \"sum up\" and \"on the same page\".",
+            "example": "To sum up, you open the talk and I explain the model — are we on the same page?"
+          }
+        ],
+        "badExample": "\"Don’t take tension, you do starting and I do chart.\"",
+        "goodExample": "\"Stay calm, we can handle this! Let us divide tasks: you introduce our topic first, and I will set up the charts so we stay on the same page.\"",
+        "examples": [
+          {
+            "sentence": "Stay calm, we can handle this — let us divide tasks and use the whiteboard first.",
+            "tip": "Calm reassurance paired with a concrete backup plan."
+          },
+          {
+            "sentence": "Could you follow up with the lab assistant while I test the microphone?",
+            "tip": "Uses \"follow up\" naturally in a time-sensitive task."
+          },
+          {
+            "sentence": "To sum up our new order, you open the talk and I share the final result.",
+            "tip": "Confirms roles concisely before stepping on stage."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Don’t take tension about the late projector.",
+            "naturalEnglish": "Stay calm, we can handle this projector delay.",
+            "urduHint": "\"ٹینشن مت لو\" کے لیے انگریزی میں \"Stay calm\" یا \"Do not worry\" کہا جاتا ہے۔",
+            "explanation": "English speakers say \"Stay calm\", \"Do not worry\", or \"We can handle this\" instead of \"Don’t take tension\"."
+          },
+          {
+            "commonSlip": "Who will do starting when the teacher calls us?",
+            "naturalEnglish": "Who will introduce our topic first when the teacher calls us?",
+            "urduHint": "\"do starting\" کی بجائے \"start\" یا \"introduce our topic first\" بولیں۔",
+            "explanation": "Use a direct action verb (\"start\", \"open the talk\", or \"introduce our topic first\") rather than \"do starting\"."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Hamza",
+            "line": "Oh no, the projector cable is loose and our printed charts are still at the photocopy room!",
+            "highlight": "projector cable is loose",
+            "urduGloss": "اوہ، پروجیکٹر کی تار ڈھیلی ہے اور ہمارے چارٹس ابھی فوٹو کاپی روم میں ہیں!"
+          },
+          {
+            "speaker": "Areeba",
+            "line": "Stay calm, we can handle this! Let us divide tasks right now so we do not lose a minute.",
+            "highlight": "Stay calm, we can handle this",
+            "urduGloss": "پُرسکون رہو، ہم اسے سنبھال سکتے ہیں! آئیے فوراً کام تقسیم کر لیں تاکہ ایک منٹ بھی ضائع نہ ہو۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Good plan. I can follow up with the lab assistant to fetch the charts — who will introduce our topic first?",
+            "highlight": "follow up",
+            "urduGloss": "اچھا منصوبہ ہے۔ میں لیب اسسٹنٹ سے چارٹس کے لیے رابطہ کرتا ہوں — پہلے موضوع کون شروع کرے گا؟"
+          },
+          {
+            "speaker": "Areeba",
+            "line": "I will introduce our topic first using three neat points on the whiteboard while you bring the charts.",
+            "highlight": "introduce our topic first",
+            "urduGloss": "جب تک تم چارٹس لاؤ گے، میں وائٹ بورڈ پر تین واضح نکات کے ساتھ موضوع کا آغاز کروں گی۔"
+          },
+          {
+            "speaker": "Hamza",
+            "line": "Perfect! Once I return, I will hold up the diagram and explain our test results clearly.",
+            "highlight": "explain our test results",
+            "urduGloss": "بہترین! واپس آتے ہی میں ڈایاگرام دکھا کر ہمارے تجربے کے نتائج واضح طور پر بیان کروں گا۔"
+          },
+          {
+            "speaker": "Areeba",
+            "line": "Let me sum up quickly so we are on the same page: I open on the board, you bring the charts, and we finish together.",
+            "highlight": "sum up",
+            "urduGloss": "آئیے مختصراً خلاصہ کر لیں تاکہ ہم ہم خیال رہیں: میں بورڈ سے شروع کروں گی، تم چارٹس لاؤ گے، اور ہم مل کر مکمل کریں گے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "projector",
+            "stressGuide": "pruh-JEK-ter",
+            "ipa": "/prəˈdʒek.tər/",
+            "tip": "Stress the middle syllable \"JEK\" clearly with a crisp \"k\" sound."
+          },
+          {
+            "word": "rehearse",
+            "stressGuide": "rih-HURS",
+            "ipa": "/rɪˈhɜːs/",
+            "tip": "Stress the second syllable \"HURS\" smoothly when talking about practice runs."
+          },
+          {
+            "word": "solution",
+            "stressGuide": "suh-LOO-shun",
+            "ipa": "/səˈluː.ʃən/",
+            "tip": "Hold the long \"LOO\" vowel in the middle syllable and soften \"-shun\"."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "follow up with",
+            "linkingGuide": "FOL-oh-up with",
+            "ipa": "/ˈfɒl.əʊ ʌp wɪð/",
+            "tip": "Glide cleanly from \"follow\" into \"up\" with a gentle connecting \"w\" sound."
+          },
+          {
+            "phrase": "we can handle it",
+            "linkingGuide": "wee-kun HAN-dul-it",
+            "ipa": "/wiː kən ˈhæn.dəl ɪt/",
+            "tip": "Keep \"we can\" light (\"wee-kun\") and link \"handle\" directly into \"it\"."
+          }
+        ],
+        "shadowLines": [
+          "Stay calm, we can handle this — if you follow up on the charts, I will introduce our topic first.",
+          "To sum up our backup plan, we are on the same page and ready to rehearse once more."
+        ],
+        "speakPrompt": "Act out a calm 30-second solution with your partner when a projector or chart arrives late before your Peshawar class presentation.",
+        "speakStarter": "\"Stay calm, we can handle this! If you follow up on ______, I will ______. To sum up, ______.\"",
+        "speakingFrame": [
+          "1. Reassure your teammate calmly (\"Stay calm, we can handle this!\").",
+          "2. Divide the backup tasks clearly (\"If you follow up on..., I will introduce...\").",
+          "3. Sum up the plan so both partners stay on the same page."
+        ],
+        "conversationalRepair": {
+          "situation": "When you speak quickly under time pressure and need to clarify a reassigned role:",
+          "phrases": [
+            "Wait — let me repeat my part quickly so we do not mix up the order.",
+            "Just to confirm, are you opening the talk while I set up the chart?",
+            "Give me one second to check the cue cards."
+          ],
+          "urduTip": "جلدی میں ترتیب بھولنے لگے تو فوراً \"Just to confirm...\" کہہ کر اپنا حصہ پکا کر لیں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Could you ______ up with the lab assistant about our printed charts?",
+            "opts": [
+              "make",
+              "take",
+              "follow"
+            ],
+            "ans": "follow",
+            "category": "collocation",
+            "explanation": "\"Follow up with [someone]\" is the natural phrasal verb for checking on a pending task."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Before stepping onto the stage, let us ______ up our three backup steps.",
+            "opts": [
+              "add",
+              "join",
+              "sum"
+            ],
+            "ans": "sum",
+            "category": "collocation",
+            "explanation": "\"Sum up\" means to give a brief, clear summary of the main points."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which reassuring response sounds calm and respectful to a worried teammate?",
+            "opts": [
+              "Why did you ruin everything right now?",
+              "Stop talking and fix the cable yourself.",
+              "Stay calm, we can handle this together if we divide tasks."
+            ],
+            "ans": "Stay calm, we can handle this together if we divide tasks.",
+            "category": "register",
+            "explanation": "Encouraging, solution-focused tone keeps your teammate calm and confident."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Last week our class ______ calmly when the projector bulb failed.",
+            "opts": [
+              "adapted",
+              "adapts",
+              "adapting"
+            ],
+            "ans": "adapted",
+            "category": "tense",
+            "explanation": "\"Last week\" requires simple past tense \"adapted\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence avoids the common slips \"Don’t take tension\" and \"do starting\"?",
+            "opts": [
+              "Don’t take tension, I will do starting right now.",
+              "Do not take tension while I start the topic.",
+              "Stay calm, we can handle this — I will introduce our topic first."
+            ],
+            "ans": "Stay calm, we can handle this — I will introduce our topic first.",
+            "category": "error_spot",
+            "explanation": "Replace \"Don’t take tension\" with \"Stay calm\" and \"do starting\" with \"introduce our topic first\"."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words recounting how you and a classmate stayed calm and solved a last-minute hiccup before a presentation using \"divide tasks\", \"follow up\", and \"sum up\".",
+        "writingPlaceholder": "Example: Five minutes before our Peshawar assembly talk, the projector cable stopped working. First, I told my teammate to stay calm...",
+        "writingSample": "Five minutes before our assembly talk in Peshawar, the projector stopped working and our printed charts were still downstairs. First, I told my teammate to stay calm because we could handle the hiccup together. Next, we chose to divide tasks quickly: he ran to follow up with the lab assistant while I wrote three clean points on the whiteboard to introduce our topic first. Before the teacher called us, we paused to sum up the plan so both teammates stayed on the same page.",
+        "rubricKeywords": [
+          "divide",
+          "follow",
+          "sum",
+          "teammate",
+          "page",
+          "solution"
+        ],
+        "writingChecklist": [
+          "Describe the presentation hiccup and your calm backup solution.",
+          "Use \"divide tasks\", \"follow up\", or \"sum up\" naturally.",
+          "Avoid \"take tension\" and \"do starting\" in your sentences."
+        ]
+      }
+    },
+    {
+      "id": "u1-l7",
+      "unitId": "u1",
+      "orderIndex": 7,
       "title": "Unit 1 Speaking & Teamwork Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 17,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Practice delivering a calm 2-minute reflection on a recent teamwork experience, using paraphrasing, polite turn-taking phrases, and the Unit 1 vocabulary.",
         "whyMatters": "A clear, courteous reflection shows you listened, understood your partner, and can guide the group forward – essential for effective teamwork in school and beyond.",
@@ -1054,21 +1654,21 @@
         "pronunciationFocus": [
           {
             "word": "collaborate",
-            "stressGuide": "col-LAB-o-rate",
+            "stressGuide": "kuh-LAB-uh-rayt",
             "ipa": "/kəˈlæb.ə.reɪt/",
-            "tip": "Stress the middle syllable LAB and keep the ending light."
+            "tip": "Stress the second syllable \"LAB\" clearly as you reflect on teamwork."
           },
           {
-            "word": "contribute",
-            "stressGuide": "con-TRIB-ute",
-            "ipa": "/kənˈtrɪb.juːt/",
-            "tip": "Emphasize the TRIB part; the final \"ute\" is softer."
+            "word": "compromise",
+            "stressGuide": "KOM-pruh-myze",
+            "ipa": "/ˈkɒm.prə.maɪz/",
+            "tip": "Stress the first syllable \"KOM\" and keep the rhythm crisp."
           },
           {
-            "word": "clarify",
-            "stressGuide": "CLAR-i-fy",
-            "ipa": "/ˈklær.ɪ.faɪ/",
-            "tip": "Strong stress on CLAR, crisp \"fy\" at the end."
+            "word": "encourage",
+            "stressGuide": "in-KUR-ij",
+            "ipa": "/ɪnˈkʌr.ɪdʒ/",
+            "tip": "Stress the middle syllable \"KUR\" warmly during your checkpoint reflection."
           }
         ],
         "shadowLines": [
@@ -1085,63 +1685,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which phrase politely asks for a teammate’s idea again?",
+            "prompt": "1. Before finishing our talk, let us ______ up our three teamwork lessons.",
             "opts": [
-              "Can you repeat your idea?",
-              "Could you repeat your idea, please?",
-              "Repeat that now."
+              "sum",
+              "do",
+              "make"
             ],
-            "ans": "Could you repeat your idea, please?",
-            "category": "structure",
-            "explanation": "Using \"Could you... please?\" adds politeness while requesting clarification."
+            "ans": "sum",
+            "category": "collocation",
+            "explanation": "\"Sum up\" is the standard phrasal verb for closing with a concise summary."
           },
           {
             "id": "q2",
-            "prompt": "2. Yesterday our group ______ a short video and a handout for the showcase.",
+            "prompt": "2. Yesterday our group ______ a short demo and encouraged every teammate to speak.",
             "opts": [
-              "collaborated",
-              "collaborate",
-              "collaborating"
+              "prepares",
+              "preparing",
+              "prepared"
             ],
-            "ans": "collaborated",
+            "ans": "prepared",
             "category": "tense",
-            "explanation": "Past simple \"collaborated\" matches the time marker \"Yesterday\"."
+            "explanation": "\"Yesterday\" signals a completed past action, requiring simple past \"prepared\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best connector to add your suggestion after a teammate’s point:",
+            "prompt": "3. Which phrasing shows the most respectful register when inviting feedback at the showcase?",
             "opts": [
-              "I don’t care about a summary.",
-              "Building on that, we could add a summary.",
-              "Your idea is wrong, we need a summary."
+              "Tell me if you liked it right now.",
+              "Give your opinion fast.",
+              "Would you like to share any questions or suggestions on our project?"
             ],
-            "ans": "Building on that, we could add a summary.",
-            "category": "connector",
-            "explanation": "\"Building on that\" smoothly links your addition to the previous idea."
+            "ans": "Would you like to share any questions or suggestions on our project?",
+            "category": "register",
+            "explanation": "\"Would you like to share...\" invites questions politely and professionally."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids the \"more better\" slip?",
+            "prompt": "4. Listening carefully to every partner leads to ______ teamwork.",
             "opts": [
-              "Our teamwork was better more after the changes.",
-              "Our teamwork was more better after the changes.",
-              "Our teamwork was much better after the changes."
+              "much better",
+              "more better",
+              "most better"
             ],
-            "ans": "Our teamwork was much better after the changes.",
+            "ans": "much better",
             "category": "error_spot",
-            "explanation": "Replace the incorrect \"more better\" with the correct comparative phrase \"much better\"."
+            "explanation": "Never combine \"more\" with \"better\"; use \"much better\" for strong emphasis."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly uses the preposition after \"listen\"?",
+            "prompt": "5. Which sentence correctly pairs \"listen\" with its required preposition?",
             "opts": [
-              "We were listening for our partner’s feedback.",
-              "We were listening our partner’s feedback.",
-              "We were listening to our partner’s feedback."
+              "We always listen our partner before speaking.",
+              "We always listening our partner before speaking.",
+              "We always listen to our partner before speaking."
             ],
-            "ans": "We were listening to our partner’s feedback.",
-            "category": "error_spot",
-            "explanation": "The verb \"listen\" requires the preposition \"to\" before the object."
+            "ans": "We always listen to our partner before speaking.",
+            "category": "structure",
+            "explanation": "Always use \"listen to [person/idea]\" in standard English."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a recent group project, paraphrase a teammate’s contribution, add one polite suggestion, and end with a short reflection on the teamwork result.",
@@ -1159,7 +1759,30 @@
           "Begin with who, what, and where you worked (team, project, setting).",
           "Include at least two Unit 1 vocabulary words (collaborate, contribute, clarify) used correctly.",
           "Check that you avoided \"more better\" and used \"listen to\" correctly."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "listen to each other",
+            "linkingGuide": "LIS-un too-ee-CHUTH-er",
+            "ipa": "/ˈlɪs.ən tuː iːtʃ ˈʌð.ər/",
+            "tip": "Keep the silent \"t\" in \"listen\" silent and blend \"each other\" smoothly."
+          },
+          {
+            "phrase": "to sum up",
+            "linkingGuide": "tuh SUM-up",
+            "ipa": "/tə sʌm ʌp/",
+            "tip": "Use a light \"tuh\" before landing clearly on \"SUM-up\" to signal your closing reflection."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your 2-minute Unit 1 Checkpoint if you pause or want to rephrase a reflection:",
+          "phrases": [
+            "Let me pause for a moment and sum up my main teamwork example.",
+            "What I mean is that we compromised so everyone could contribute.",
+            "Could I clarify one more detail about how we divided tasks?"
+          ],
+          "urduTip": "چیک پوائنٹ بولتے وقت اگر وقفہ آ جائے تو \"What I mean is...\" کہہ کر اعتماد سے جاری رکھیں۔"
+        }
       }
     }
   ]

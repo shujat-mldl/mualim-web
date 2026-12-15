@@ -12,7 +12,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking & Listening",
     "summary": "Listen closely to classmates, take turns politely, and share everyday school experiences.",
     "whyItMatters": "Clear everyday conversation builds the confidence you need before giving longer talks.",
-    "speakingTargetMin": 34,
+    "speakingTargetMin": 56,
     "objectives": [
       "Listen to a partner and repeat their main point in your own words.",
       "Use polite phrases to join or guide a group discussion.",
@@ -84,6 +84,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ɒn ðə seɪm peɪdʒ/",
         "urdu": "متفق / ہم خیال",
         "ex": "A quick summary keeps every group member on the same page before rehearsals."
+      },
+      {
+        "word": "compromise",
+        "ipa": "/ˈkɒm.prə.maɪz/",
+        "urdu": "باہمی رضامندی / درمیانی راستہ",
+        "ex": "Our poster club reached a fair compromise that combined both design ideas."
+      },
+      {
+        "word": "encourage",
+        "ipa": "/ɪnˈkʌr.ɪdʒ/",
+        "urdu": "حوصلہ افزائی کرنا",
+        "ex": "Good teammates encourage quieter classmates to share their ideas aloud."
+      },
+      {
+        "word": "follow up",
+        "ipa": "/ˈfɒl.əʊ ʌp/",
+        "urdu": "دوبارہ رابطہ یا جائزہ لینا",
+        "ex": "Let us follow up after break to check whether our display charts are ready."
+      },
+      {
+        "word": "sum up",
+        "ipa": "/sʌm ʌp/",
+        "urdu": "خلاصہ بیان کرنا",
+        "ex": "Could you sum up our three teamwork goals before the teacher arrives?"
       }
     ],
     "requiresCheckpoint": false,
@@ -302,7 +326,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Open with a clear time and teamwork setting (who you worked with and on what project).",
             "Use at least 2 Unit 1 words (collaborate, contribute, clarify) with consistent verb tenses.",
             "Check that you wrote \"discuss [topic]\" (not \"discuss about\") and close with one takeaway."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "could we also",
+              "linkingGuide": "could-wee AWL-so",
+              "ipa": "/kʊd wiː ˈɔːl.səʊ/",
+              "tip": "Glide smoothly from \"could\" into \"we\" without pausing, then lift your voice gently on \"also\"."
+            },
+            {
+              "phrase": "what you meant",
+              "linkingGuide": "what-choo MENT",
+              "ipa": "/wɒtʃuː ment/",
+              "tip": "In natural classroom English, \"what\" + \"you\" links softly into \"what-choo\" while keeping \"meant\" crisp."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you want to check you understood a teammate or need 2 seconds to organize your thought:",
+            "phrases": [
+              "Just to make sure I followed you, do you mean we start with the diagram?",
+              "Let me think for a second about how to add to that.",
+              "Could you say that second part once more slowly?"
+            ],
+            "urduTip": "اگر ساتھی کی بات پوری طرح سمجھ نہ آئے تو گھبرانے کے بجائے شائستہ انداز میں دوبارہ پوچھیں۔"
+          }
         }
       },
       {
@@ -413,22 +460,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "contribute",
-              "stressGuide": "con-TRIB-ute",
-              "ipa": "/kənˈtrɪb.juːt/",
-              "tip": "Stress the middle syllable TRIB for clear pronunciation."
+              "word": "paraphrase",
+              "stressGuide": "PAR-uh-frayz",
+              "ipa": "/ˈpær.ə.freɪz/",
+              "tip": "Stress the first syllable \"PAR\" and keep the final \"-z\" sound gentle and clear."
             },
             {
               "word": "teammate",
-              "stressGuide": "TEAM-mate",
+              "stressGuide": "TEEM-mayt",
               "ipa": "/ˈtiːm.meɪt/",
-              "tip": "Give a strong stress on TEAM and keep the second syllable light."
+              "tip": "Hold the long \"ee\" vowel in \"TEEM\" and release the final \"t\" lightly."
             },
             {
-              "word": "clarify",
-              "stressGuide": "CLAR-i-fy",
-              "ipa": "/ˈklær.ɪ.faɪ/",
-              "tip": "Emphasize CLAR and finish with a crisp \"fy\"."
+              "word": "politely",
+              "stressGuide": "puh-LYTE-lee",
+              "ipa": "/pəˈlaɪt.li/",
+              "tip": "Lift the middle syllable \"LYTE\" so the word flows smoothly in group requests."
             }
           ],
           "shadowLines": [
@@ -445,63 +492,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which phrase politely asks a classmate to explain something again?",
+              "prompt": "1. ______ you like to share your thoughts on the diagram next?",
               "opts": [
-                "Explain it now.",
-                "Could you clarify that, please?",
-                "Can you explain that?"
+                "Are",
+                "Does",
+                "Would"
               ],
-              "ans": "Could you clarify that, please?",
-              "category": "structure",
-              "explanation": "Using \"Could you clarify...\" adds politeness and a request for more detail."
+              "ans": "Would",
+              "category": "register",
+              "explanation": "\"Would you like to...\" is a warm, courteous way to invite a quieter classmate into the discussion."
             },
             {
               "id": "q2",
-              "prompt": "2. Yesterday our team ______ the ecosystem poster together.",
+              "prompt": "2. Good teammates always ______ turns so every voice is heard fairly.",
               "opts": [
-                "collaborate",
-                "collaborating",
-                "collaborated"
+                "do",
+                "make",
+                "take"
               ],
-              "ans": "collaborated",
-              "category": "tense",
-              "explanation": "Past simple \"collaborated\" matches the past time marker \"Yesterday\"."
+              "ans": "take",
+              "category": "collocation",
+              "explanation": "In natural English, \"take turns\" is the standard collocation (not \"do turns\" or \"make turns\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to add your idea after a teammate speaks:",
+              "prompt": "3. Yesterday our biology group ______ the ecosystem poster together.",
               "opts": [
-                "Building on your idea, we could add a pond.",
-                "Your idea is wrong, we need a pond.",
-                "I don't care, add a pond."
+                "prepares",
+                "preparing",
+                "prepared"
               ],
-              "ans": "Building on your idea, we could add a pond.",
-              "category": "connector",
-              "explanation": "\"Building on your idea\" smoothly links your suggestion to the partner’s point."
+              "ans": "prepared",
+              "category": "tense",
+              "explanation": "\"Yesterday\" signals a finished past action, so use the simple past verb \"prepared\"."
             },
             {
               "id": "q4",
               "prompt": "4. Which sentence avoids the common phrasing slip \"I am not understanding\"?",
               "opts": [
-                "I not understand the task.",
-                "I am not understanding the task.",
-                "I do not understand the task."
+                "I am not understanding the label.",
+                "I no understand the label.",
+                "I do not understand the label yet — could you clarify?"
               ],
-              "ans": "I do not understand the task.",
+              "ans": "I do not understand the label yet — could you clarify?",
               "category": "error_spot",
-              "explanation": "The correct form is \"I do not understand\"; the progressive form is not used here."
+              "explanation": "Use simple present \"do not understand\" (not progressive \"am not understanding\") for comprehension."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly uses the verb \"tell\" without the extra preposition?",
+              "prompt": "5. Which sentence uses the verb \"tell\" accurately without an extra preposition?",
               "opts": [
-                "She told me the deadline.",
-                "She told me to the deadline.",
-                "She told to me the deadline."
+                "Zainab told at me her idea before we drew the chart.",
+                "Zainab told to me her idea before we drew the chart.",
+                "Zainab told me her idea before we drew the chart."
               ],
-              "ans": "She told me the deadline.",
-              "category": "error_spot",
-              "explanation": "\"Tell\" takes a direct object; the preposition \"to\" is unnecessary."
+              "ans": "Zainab told me her idea before we drew the chart.",
+              "category": "structure",
+              "explanation": "\"Tell\" is followed directly by the person (\"told me\"), never \"told to me\"."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing a group activity in class where you invited a quieter classmate to speak, repeated their idea, and added your suggestion.",
@@ -519,7 +566,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Start by naming the activity, setting, and who you invited to speak.",
             "Include at least one paraphrase of the classmate’s main point and one of the target words (invite, clarify, contribute).",
             "End with a polite hand-off phrase such as \"What do you think, …?\""
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "would you like to",
+              "linkingGuide": "wood-joo LYKE-tuh",
+              "ipa": "/wʊdʒuː laɪk tə/",
+              "tip": "Blend \"would\" + \"you\" smoothly into \"wood-joo\" and soften \"to\" to a quick \"tuh\" before the verb."
+            },
+            {
+              "phrase": "take turns",
+              "linkingGuide": "TAYK TURNZ",
+              "ipa": "/teɪk tɜːnz/",
+              "tip": "Link the crisp \"k\" of \"take\" directly into \"turns\" with steady, warm tone."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When two classmates begin speaking at the same time during group work:",
+            "phrases": [
+              "Sorry, please go ahead first — I can share mine right after.",
+              "Wait a moment, let me rephrase that more clearly.",
+              "Did you want to finish your thought before we move on?"
+            ],
+            "urduTip": "اگر دو ساتھی ایک ساتھ بول پڑیں تو مسکرا کر پہلے دوسرے کو موقع دیں۔"
+          }
         }
       },
       {
@@ -624,28 +694,28 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "speaker": "Hina",
               "line": "Great, then if you prepare the demo, I can arrange the display lights and we’ll be ready by Friday.",
-              "highlight": "If you prepare the demo, I can arrange",
+              "highlight": "if you prepare the demo, I can arrange",
               "urduGloss": "زبردست، اگر آپ ڈیمو تیار کر دیں تو میں لائٹس لگاؤں گی اور ہم جمعہ تک تیار ہوں گے۔"
             }
           ],
           "pronunciationFocus": [
             {
-              "word": "collaborate",
-              "stressGuide": "col-LAB-o-rate",
-              "ipa": "/kəˈlæb.ə.reɪt/",
-              "tip": "Stress the second syllable LAB and keep the ending light."
-            },
-            {
               "word": "exhibition",
-              "stressGuide": "ex-hi-BI-tion",
-              "ipa": "/ˌɛk.sɪˈbɪʃ.ən/",
-              "tip": "Strong stress on BI, the first syllable is lighter."
+              "stressGuide": "ek-suh-BISH-un",
+              "ipa": "/ˌek.sɪˈbɪʃ.ən/",
+              "tip": "Lift the third syllable \"BISH\" strongly and keep the ending soft."
             },
             {
               "word": "materials",
-              "stressGuide": "ma-TE-ri-als",
+              "stressGuide": "muh-TEER-ee-ulz",
               "ipa": "/məˈtɪə.ri.əlz/",
-              "tip": "Emphasize the second syllable TE, finish with a clear s."
+              "tip": "Stress \"TEER\" clearly so listeners hear all four beats smoothly."
+            },
+            {
+              "word": "divide",
+              "stressGuide": "dih-VYDE",
+              "ipa": "/dɪˈvaɪd/",
+              "tip": "Place clear stress on the second syllable \"VYDE\" when assigning tasks."
             }
           ],
           "shadowLines": [
@@ -653,7 +723,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Could you explain this step to me, please?"
           ],
           "speakPrompt": "Your partner suggests using recycled cardboard for the booth. Paraphrase their idea, confirm the material, and suggest who will build the frame.",
-          "speakStarter": "\"So you think we should use recycled cardboard — could you bring the sheets, and I can build the frame?\"",
+          "speakStarter": "\"So you suggest using ______ for our booth — if you prepare ______, I can build ______.\"",
           "speakingFrame": [
             "1. Paraphrase the partner’s suggestion: \"So you think we should...\"",
             "2. Confirm or add a detail with a polite request: \"Could you...\" or \"May I...\"",
@@ -662,63 +732,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence correctly uses a polite request for help?",
+              "prompt": "1. Before Friday, let us ______ tasks fairly so no one feels overloaded.",
               "opts": [
-                "Can you bring the markers?",
-                "Bring the markers now.",
-                "Could you bring the markers, please?"
+                "break",
+                "cut",
+                "divide"
               ],
-              "ans": "Could you bring the markers, please?",
-              "category": "structure",
-              "explanation": "Using \"Could you...\" with \"please\" makes the request polite and appropriate in teamwork."
+              "ans": "divide",
+              "category": "collocation",
+              "explanation": "\"Divide tasks\" is the natural teamwork collocation for sharing project jobs."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence that correctly shows a fair division of tasks:",
+              "prompt": "2. ______ you bring the coloured markers tomorrow, I can prepare the title banner.",
               "opts": [
-                "If you prepare the poster, I will set up the lights.",
-                "If you prepare the poster, I can set up the lights.",
-                "If you prepared the poster, I set up the lights."
+                "During",
+                "Because of",
+                "If"
               ],
-              "ans": "If you prepare the poster, I can set up the lights.",
-              "category": "tense",
-              "explanation": "The conditional \"If you prepare... I can...\" pairs present simple with modal \"can\" for future ability."
+              "ans": "If",
+              "category": "connector",
+              "explanation": "\"If\" cleanly links a teammate’s contribution to your matching task."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector best links a new idea to a partner’s suggestion?",
+              "prompt": "3. Which polite request sounds best when asking a teammate for help with the booth?",
               "opts": [
-                "But I think",
-                "So anyway",
-                "Building on your idea"
+                "Bring the cardboard right now!",
+                "You must carry the stand yourself.",
+                "Could you please bring the recycled cardboard tomorrow morning?"
               ],
-              "ans": "Building on your idea",
-              "category": "connector",
-              "explanation": "\"Building on your idea\" smoothly adds your contribution while respecting the partner’s point."
+              "ans": "Could you please bring the recycled cardboard tomorrow morning?",
+              "category": "register",
+              "explanation": "\"Could you please...\" keeps teamwork respectful and cooperative instead of bossy."
             },
             {
               "id": "q4",
               "prompt": "4. Which sentence avoids the common phrasing slip \"explain me this step\"?",
               "opts": [
-                "Explain this step to me, please.",
-                "Explain me this step, please.",
-                "Explain this step please."
+                "Could you explaining me this step once more?",
+                "Could you explain me this step once more?",
+                "Could you explain this step to me once more?"
               ],
-              "ans": "Explain this step to me, please.",
+              "ans": "Could you explain this step to me once more?",
               "category": "error_spot",
-              "explanation": "The correct order is \"explain ... to me\"; the indirect object follows the verb phrase."
+              "explanation": "Always use \"explain [something] to [someone]\" — never \"explain me\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which request sounds natural and avoids the slip \"reply back quickly\"?",
+              "prompt": "5. Last Tuesday our team ______ all the labels before the science fair rehearsal.",
               "opts": [
-                "Reply quickly when you have the answer.",
-                "Please reply quickly when you have the answer.",
-                "Reply back quickly when you have the answer."
+                "finishes",
+                "finishing",
+                "finished"
               ],
-              "ans": "Please reply quickly when you have the answer.",
-              "category": "error_spot",
-              "explanation": "\"Reply\" already means to respond, so omit \"back\" and add a polite opener \"Please\"."
+              "ans": "finished",
+              "category": "tense",
+              "explanation": "\"Last Tuesday\" refers to a completed past time, requiring simple past \"finished\"."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing how your group planned the science-fair booth, who prepared each part, and how you clarified any doubts.",
@@ -736,7 +806,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Restate the main planning idea at the start.",
             "Include at least two Unit-1 vocabulary words with correct verb forms.",
             "Show a clear division of tasks and one instance of \"clarify\" or \"explain\"."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "divide tasks",
+              "linkingGuide": "dih-VYDE tasks",
+              "ipa": "/dɪˈvaɪd tɑːsks/",
+              "tip": "Say \"divide\" smoothly into \"tasks\" and make sure the final \"-sks\" cluster stays clear."
+            },
+            {
+              "phrase": "if you bring",
+              "linkingGuide": "if-yoo BRING",
+              "ipa": "/ɪf juː brɪŋ/",
+              "tip": "Keep \"if you\" light and fast so the action word \"bring\" stands out cleanly."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you forget the English word for a science fair item mid-sentence:",
+            "phrases": [
+              "Give me a second — I mean the clear plastic sheet for the display.",
+              "Let me explain that another way so we stay on the same page.",
+              "Could you clarify which materials you are bringing tomorrow?"
+            ],
+            "urduTip": "اگر کسی چیز کا انگریزی نام یاد نہ آئے تو آسان الفاظ میں اس کی وضاحت کر دیں۔"
+          }
         }
       },
       {
@@ -848,21 +941,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "progress",
-              "stressGuide": "PRO-gress",
-              "ipa": "/ˈprəʊɡrɛs/",
-              "tip": "Stress the first syllable and keep the second light."
-            },
-            {
-              "word": "collaborate",
-              "stressGuide": "col-LAB-o-rate",
-              "ipa": "/kəˈlæb.ə.reɪt/",
-              "tip": "Emphasize the middle \"LAB\" and glide into the ending."
+              "stressGuide": "PROH-gres",
+              "ipa": "/ˈprəʊ.ɡres/",
+              "tip": "As a noun (\"a progress update\"), stress the first syllable \"PROH\"."
             },
             {
               "word": "schedule",
-              "stressGuide": "SCHED-ule",
-              "ipa": "/ˈʃɛdjuːl/",
-              "tip": "Strong stress on \"SCHED\"; the \"ule\" is soft."
+              "stressGuide": "SHED-yool",
+              "ipa": "/ˈʃed.juːl/",
+              "tip": "Keep the two beats crisp and clear when giving timeline updates."
+            },
+            {
+              "word": "summary",
+              "stressGuide": "SUM-uh-ree",
+              "ipa": "/ˈsʌm.ə.ri/",
+              "tip": "Stress the first syllable \"SUM\" and let the last two syllables stay light."
             }
           ],
           "shadowLines": [
@@ -870,7 +963,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Could we schedule a brief meeting tomorrow to clarify the next steps?"
           ],
           "speakPrompt": "Your partner reports that the group finished the coding module and found a bug. Summarize their report and suggest one next step.",
-          "speakStarter": "\"So you finished the coding module and found a bug — could we ...?\"",
+          "speakStarter": "\"So far our team has finished ______. Next, ______ will complete ______ before ______.\"",
           "speakingFrame": [
             "1. Paraphrase the completed work: \"You finished ... and ...\"",
             "2. Add a polite suggestion: \"Could we ...?\"",
@@ -879,63 +972,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which phrase correctly repeats a teammate’s completed task?",
+              "prompt": "1. Quick team meetings keep every student on the same ______.",
               "opts": [
-                "You did finished the report",
-                "You have finished the report",
-                "You finished the report"
+                "book",
+                "note",
+                "page"
               ],
-              "ans": "You have finished the report",
-              "category": "structure",
-              "explanation": "Present perfect \"have finished\" shows the action is complete and relevant now."
+              "ans": "page",
+              "category": "collocation",
+              "explanation": "\"On the same page\" is a natural English idiom meaning everyone shares the same plan."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the correct past tense verb for a mistake made yesterday.",
+              "prompt": "2. Yesterday we ______ a small wiring mistake, and then we fixed it together.",
               "opts": [
-                "make",
+                "did",
                 "making",
                 "made"
               ],
               "ans": "made",
-              "category": "tense",
-              "explanation": "Past simple \"made\" matches the time word \"yesterday\"."
+              "category": "collocation",
+              "explanation": "Use \"make a mistake\" (past: \"made a mistake\"), never \"do a mistake\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector smoothly adds a new idea after a teammate’s point?",
+              "prompt": "3. First, we tested the circuit; ______, we labelled every part neatly.",
               "opts": [
-                "Building on that",
-                "Because of that",
-                "But we should"
+                "although",
+                "because",
+                "next"
               ],
-              "ans": "Building on that",
+              "ans": "next",
               "category": "connector",
-              "explanation": "\"Building on that\" links your suggestion to the previous statement politely."
+              "explanation": "\"Next\" smoothly sequences the second step in a progress update."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the common slip \"doing a mistake\"?",
+              "prompt": "4. Which sentence reports yesterday’s update cleanly without an extra preposition?",
               "opts": [
-                "We are doing a mistake in the code",
-                "We do a mistake in the code",
-                "We made a mistake in the code"
+                "On yesterday we checked the slides.",
+                "In yesterday we checked the slides.",
+                "Yesterday we checked the slides and fixed two typos."
               ],
-              "ans": "We made a mistake in the code",
+              "ans": "Yesterday we checked the slides and fixed two typos.",
               "category": "error_spot",
-              "explanation": "The idiomatic expression is \"make a mistake\"; use past tense \"made\" for completed error."
+              "explanation": "Do not place \"on\" or \"in\" before \"yesterday\", \"today\", or \"tomorrow\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly uses the time expression without \"on\"?",
+              "prompt": "5. By the end of third period, our team ______ ready for the lab demo.",
               "opts": [
-                "We will finish the test yesterday",
-                "We will finish the test on yesterday",
-                "We will finish the test on tomorrow"
+                "was",
+                "were",
+                "being"
               ],
-              "ans": "We will finish the test yesterday",
-              "category": "error_spot",
-              "explanation": "Time words like \"yesterday\" stand alone; do not precede them with \"on\"."
+              "ans": "was",
+              "category": "tense",
+              "explanation": "\"Our team\" as a single unit takes the singular past verb \"was\"."
             }
           ],
           "writingPrompt": "Write a 4-sentence paragraph reporting your group’s progress on a school project, mentioning what each member completed, what still needs to be done, and one next step.",
@@ -953,17 +1046,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "State the time and what the group has already completed.",
             "Include at least two Unit 1 vocabulary words (collaborate, contribute, clarify) with correct verb forms.",
             "Use \"yesterday\" without \"on\" and avoid \"doing a mistake\" by saying \"made a mistake\"."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "on the same page",
+              "linkingGuide": "on-thuh SAYM payj",
+              "ipa": "/ɒn ðə seɪm peɪdʒ/",
+              "tip": "Keep \"on the\" soft and quick, then land clearly on \"SAME page\"."
+            },
+            {
+              "phrase": "sum up",
+              "linkingGuide": "SUM-up",
+              "ipa": "/sʌm ʌp/",
+              "tip": "Connect the final \"m\" of \"sum\" directly into \"up\" so the phrasal verb sounds like one smooth unit."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you lose track of a detail while giving a team progress update to your teacher:",
+            "phrases": [
+              "Let me check my notes for one second so I give the exact update.",
+              "To put it more simply, we finished two steps and have one left.",
+              "Actually, I meant to say Tuesday afternoon rather than Monday."
+            ],
+            "urduTip": "رپورٹ دیتے وقت اگر تاریخ یا تفصیل بدل جائے تو آرام سے \"Actually, I meant...\" کہہ کر درست کریں۔"
+          }
         }
       },
       {
         "id": "u1-l5",
         "unitId": "u1",
         "orderIndex": 5,
+        "title": "Polite Disagreement & Encouraging Quieter Teammates",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice disagreeing politely with a partner’s idea, suggesting a fair compromise, and encouraging quieter classmates to speak.",
+          "whyMatters": "Real teamwork means handling different opinions calmly without shutting anyone down.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ شائستہ انداز میں اختلاف کیسے کریں، درمیانی راستہ کیسے نکالیں، اور خاموش ساتھیوں کی حوصلہ افزائی کیسے کریں۔",
+          "scenario": {
+            "setting": "School Poster Club — Activity Room, Quetta",
+            "role": "Team Member designing a Clean Water Awareness poster with two classmates",
+            "goal": "Acknowledge a partner’s design idea, offer a respectful compromise, and invite a quiet classmate to add their suggestion."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot why this group comment sounds rude and ungrammatical, then reveal the natural English version:",
+            "slipSentence": "No, that is wrong! I am agree with Ali, so listen my point instead.",
+            "correctedSentence": "I see your point about bright colours, and I agree with Ali too — could we compromise and hear Sana’s idea as well?",
+            "why": "Say \"I agree\" (never \"I am agree\") and \"listen to my point\" (never \"listen my point\"), while acknowledging your partner first."
+          },
+          "conceptTitle": "Acknowledge First, Compromise Calmly & Invite Quiet Voices",
+          "conceptLead": "Replace blunt rejections with respectful partial agreement and warm invitations:",
+          "urduConcept": "سیدھا انکار کرنے کے بجائے پہلے ساتھی کے نقطے کو سراہیں، پھر شائستگی سے درمیانی راستہ تجویز کریں اور خاموش ساتھی سے رائے پوچھیں۔",
+          "keyRules": [
+            {
+              "title": "Soften Disagreement With Partial Agreement",
+              "rule": "Start by naming one useful part of your teammate’s idea before offering a different option.",
+              "example": "I see your point about big letters, and could we also add a clear water diagram?"
+            },
+            {
+              "title": "Reach a Fair Compromise Together",
+              "rule": "Use \"build on\" and \"compromise\" to combine the best pieces of two ideas.",
+              "example": "Building on both ideas, let us put the diagram in the centre and the tips below."
+            },
+            {
+              "title": "Encourage Quieter Teammates Warmly",
+              "rule": "Invite quiet classmates by name with an open, friendly question.",
+              "example": "Hina, we would love to hear your view — what title do you think fits best?"
+            }
+          ],
+          "badExample": "\"No, your poster idea is boring. I am agree with my own plan.\"",
+          "goodExample": "\"I see your point about keeping the poster simple, and could we also try adding one colourful chart as a compromise?\"",
+          "examples": [
+            {
+              "sentence": "I see your point about saving space, and could we also include one short Urdu slogan?",
+              "tip": "Balances polite disagreement with a constructive alternative."
+            },
+            {
+              "sentence": "Tariq, you have great design ideas — would you like to encourage us with a title suggestion?",
+              "tip": "Invites a quieter teammate respectfully."
+            },
+            {
+              "sentence": "I agree with part of your plan, so let us find a compromise that works for everyone.",
+              "tip": "Uses \"I agree\" accurately and introduces \"compromise\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "I am agree with you on this design.",
+              "naturalEnglish": "I agree with you on this design.",
+              "urduHint": "\"agree\" خود ایک فعل (verb) ہے، اس کے ساتھ \"am\" نہیں لگاتے۔",
+              "explanation": "In English, \"agree\" is a main verb, so say \"I agree\" or \"I do not agree\", never \"I am agree\"."
+            },
+            {
+              "commonSlip": "Please listen my point before deciding.",
+              "naturalEnglish": "Please listen to my point before deciding.",
+              "urduHint": "انگریزی میں \"listen\" کے بعد ہمیشہ \"to\" آتا ہے۔",
+              "explanation": "Always pair \"listen\" with \"to\" before an object (\"listen to my point\", \"listen to your teammate\")."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Zoya",
+              "line": "I think our Clean Water poster should be filled only with written facts so judges read every detail.",
+              "highlight": "only with written facts",
+              "urduGloss": "میرے خیال میں ہمارے پوسٹر پر صرف تحریری معلومات ہونی چاہئیں تاکہ جج ہر تفصیل پڑھیں۔"
+            },
+            {
+              "speaker": "Kamran",
+              "line": "I see your point about clear facts, Zoya, and I agree they matter — could we compromise by adding one simple drawing too?",
+              "highlight": "could we compromise",
+              "urduGloss": "زویا، میں آپ کی واضح معلومات والی بات سمجھتا ہوں — کیا ہم درمیانی راستہ نکال کر ایک سادہ تصویر بھی شامل کر سکتے ہیں؟"
+            },
+            {
+              "speaker": "Zoya",
+              "line": "That makes sense because visitors notice pictures from across the room. Please listen to my idea for the headline next.",
+              "highlight": "Please listen to my idea",
+              "urduGloss": "یہ بات درست ہے کیونکہ مہمان دور سے تصاویر دیکھتے ہیں۔ اب براہِ کرم عنوان کے لیے میرا خیال سنیں۔"
+            },
+            {
+              "speaker": "Kamran",
+              "line": "Of course! Before we choose, let us encourage Mahnoor to share her thoughts too. Mahnoor, what do you think?",
+              "highlight": "encourage Mahnoor",
+              "urduGloss": "بالکل! فیصلہ کرنے سے پہلے آئیے ماہ نور کی بھی حوصلہ افزائی کریں۔ ماہ نور، آپ کا کیا خیال ہے؟"
+            },
+            {
+              "speaker": "Zoya",
+              "line": "Yes, building on Mahnoor’s layout idea will make our Quetta poster club entry much stronger.",
+              "highlight": "building on",
+              "urduGloss": "جی ہاں، ماہ نور کے لے آؤٹ کو آگے بڑھانے سے ہمارا پوسٹر اور بھی مضبوط ہو جائے گا۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "compromise",
+              "stressGuide": "KOM-pruh-myze",
+              "ipa": "/ˈkɒm.prə.maɪz/",
+              "tip": "Stress the first syllable \"KOM\" and glide smoothly into \"myze\" at the end."
+            },
+            {
+              "word": "encourage",
+              "stressGuide": "in-KUR-ij",
+              "ipa": "/ɪnˈkʌr.ɪdʒ/",
+              "tip": "Stress the middle syllable \"KUR\" strongly with a soft \"-ij\" ending."
+            },
+            {
+              "word": "disagree",
+              "stressGuide": "dis-uh-GREE",
+              "ipa": "/ˌdɪs.əˈɡriː/",
+              "tip": "Land cleanly on the final syllable \"GREE\" with a calm, friendly voice."
+            }
+          ],
+          "shadowLines": [
+            "I see your point about facts, and could we also try adding one simple diagram as a compromise?",
+            "Before we finalize the poster, let us encourage our quieter teammate to share an idea too."
+          ],
+          "speakPrompt": "Practice disagreeing politely with a partner’s poster idea, offering one compromise, and encouraging a quieter classmate to speak.",
+          "speakStarter": "\"I see your point about ______, and could we also try ______? ______, would you like to share ______?\"",
+          "speakingFrame": [
+            "1. Acknowledge one good piece of your partner’s idea (\"I see your point about...\").",
+            "2. Suggest a fair compromise (\"Could we also try... / Building on your idea...\").",
+            "3. Invite a quieter classmate warmly by name (\"Would you like to add...?\")."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Which sentence disagrees most respectfully with a classmate’s poster layout?",
+              "opts": [
+                "I see your point about the font, and could we also add a small chart?",
+                "Your layout is wrong, so stop drawing now.",
+                "Nobody likes this font, change it immediately."
+              ],
+              "ans": "I see your point about the font, and could we also add a small chart?",
+              "category": "register",
+              "explanation": "Acknowledging your partner’s point first keeps disagreement polite and constructive."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. After hearing both opinions, our poster club reached a fair ______.",
+              "opts": [
+                "noise",
+                "mistake",
+                "compromise"
+              ],
+              "ans": "compromise",
+              "category": "collocation",
+              "explanation": "\"Reach a fair compromise\" is the natural English collocation for combining two viewpoints."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. ______ on your suggestion, we can place the clean-water tips at the bottom.",
+              "opts": [
+                "Build",
+                "Built",
+                "Building"
+              ],
+              "ans": "Building",
+              "category": "structure",
+              "explanation": "Start the participial opening phrase with \"Building on your suggestion...\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. I like your slogan, ______ I think a clear drawing will catch more eyes.",
+              "opts": [
+                "however",
+                "because of",
+                "during"
+              ],
+              "ans": "however",
+              "category": "connector",
+              "explanation": "\"However\" introduces a polite contrast smoothly after agreeing with the first part."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence avoids the common slips \"I am agree\" and \"listen my point\"?",
+              "opts": [
+                "I am agree with Sana, please listen my point.",
+                "I agreeing with Sana, please listen my point too.",
+                "I agree with Sana, and please listen to my point too."
+              ],
+              "ans": "I agree with Sana, and please listen to my point too.",
+              "category": "error_spot",
+              "explanation": "Use \"I agree\" (without \"am\") and \"listen to my point\" (with \"to\")."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words describing a time your school group had two different ideas, how you disagreed politely, reached a compromise, and encouraged a quieter teammate.",
+          "writingPlaceholder": "Example: During our poster club meeting in Quetta, two teammates disagreed about the layout. First, I said I saw their point...",
+          "writingSample": "During our poster club meeting in Quetta, two teammates disagreed about whether to use long paragraphs or a large drawing. Instead of arguing, I said I saw their point about sharing clear facts and asked if we could reach a fair compromise. Next, we decided to encourage our quieter teammate Hina to suggest a headline. By listening to everyone politely and building on each idea, our group finished a bright, well-organized poster that everyone felt proud to present.",
+          "rubricKeywords": [
+            "compromise",
+            "encourage",
+            "teammate",
+            "polite",
+            "build",
+            "listen"
+          ],
+          "writingChecklist": [
+            "Include one polite disagreement or compromise phrase.",
+            "Mention how you encouraged a quieter teammate to contribute.",
+            "Use \"I agree\" and \"listen to\" accurately without extra words."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "I see your point",
+              "linkingGuide": "eye SEE yer POYNT",
+              "ipa": "/aɪ siː jɔː pɔɪnt/",
+              "tip": "Soften \"your\" to a quick \"yer\" and stress \"SEE\" and \"POINT\" warmly."
+            },
+            {
+              "phrase": "build on that",
+              "linkingGuide": "BILD-on that",
+              "ipa": "/bɪld ɒn ðæt/",
+              "tip": "Link the final \"d\" of \"build\" straight into \"on\" so the phrase flows naturally."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When a disagreement starts sounding tense and you want to keep teamwork calm:",
+            "phrases": [
+              "I did not mean to dismiss your idea — let me say that more politely.",
+              "Let us pause for a second and hear everyone’s view fairly.",
+              "Could we test both ideas briefly before we decide?"
+            ],
+            "urduTip": "اگر بحث تیز لگنے لگے تو نرمی سے معذرت کر کے بات کو پرسکون انداز میں دوبارہ بیان کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u1-l6",
+        "unitId": "u1",
+        "orderIndex": 6,
+        "title": "Role-Play: Solving a Last-Minute Presentation Hiccup",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice speaking calmly and quickly in a 6-turn role-play where two teammates solve a projector and chart delay right before presenting.",
+          "whyMatters": "Real school presentations often bring small surprises — calm teamwork phrases help you adapt smoothly under pressure.",
+          "urduIntro": "اس رول پلے میں آپ پریزنٹیشن سے عین پہلے آنے والی کسی مشکل کو پُرسکون انداز میں حل کرنے اور کام دوبارہ تقسیم کرنے کی مشق کریں گے۔",
+          "scenario": {
+            "setting": "Classroom Projector & Chart Setup — Assembly Block, Peshawar",
+            "role": "Co-Presenter adjusting roles with your teammate five minutes before the talk",
+            "goal": "Stay calm when the display charts arrive late, divide tasks clearly, agree to follow up, and sum up the backup plan."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common Urdu-to-English slips under time pressure, then reveal the natural English version:",
+            "slipSentence": "Don’t take tension! Who will do starting while I bring the chart?",
+            "correctedSentence": "Stay calm, we can handle this! Who will introduce our topic first while I fetch the chart?",
+            "why": "Use \"Stay calm, we can handle this\" instead of \"Don’t take tension\", and \"introduce our topic first\" instead of \"do starting\"."
+          },
+          "conceptTitle": "Stay Calm, Reassign Fast & Sum Up the Backup Plan",
+          "conceptLead": "Keep last-minute teamwork steady with three practical phrases:",
+          "urduConcept": "آخری لمحے کی مشکل میں گھبرانے کے بجائے تین واضح جملوں سے کام بانٹیں اور منصوبے کا خلاصہ بیان کریں۔",
+          "keyRules": [
+            {
+              "title": "Reassure Before Reassigning",
+              "rule": "Open with a calm phrase like \"Stay calm, we can handle this\" so your partner focuses on solutions.",
+              "example": "Stay calm, we can handle this — we still have five minutes."
+            },
+            {
+              "title": "Divide Tasks With Action Verbs",
+              "rule": "Use clear action verbs (\"introduce\", \"set up\", \"follow up\") instead of vague \"do\" phrases.",
+              "example": "If you introduce our topic first, I will set up the backup chart right away."
+            },
+            {
+              "title": "Sum Up to Stay on the Same Page",
+              "rule": "Close with a 1-sentence recap using \"sum up\" and \"on the same page\".",
+              "example": "To sum up, you open the talk and I explain the model — are we on the same page?"
+            }
+          ],
+          "badExample": "\"Don’t take tension, you do starting and I do chart.\"",
+          "goodExample": "\"Stay calm, we can handle this! Let us divide tasks: you introduce our topic first, and I will set up the charts so we stay on the same page.\"",
+          "examples": [
+            {
+              "sentence": "Stay calm, we can handle this — let us divide tasks and use the whiteboard first.",
+              "tip": "Calm reassurance paired with a concrete backup plan."
+            },
+            {
+              "sentence": "Could you follow up with the lab assistant while I test the microphone?",
+              "tip": "Uses \"follow up\" naturally in a time-sensitive task."
+            },
+            {
+              "sentence": "To sum up our new order, you open the talk and I share the final result.",
+              "tip": "Confirms roles concisely before stepping on stage."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Don’t take tension about the late projector.",
+              "naturalEnglish": "Stay calm, we can handle this projector delay.",
+              "urduHint": "\"ٹینشن مت لو\" کے لیے انگریزی میں \"Stay calm\" یا \"Do not worry\" کہا جاتا ہے۔",
+              "explanation": "English speakers say \"Stay calm\", \"Do not worry\", or \"We can handle this\" instead of \"Don’t take tension\"."
+            },
+            {
+              "commonSlip": "Who will do starting when the teacher calls us?",
+              "naturalEnglish": "Who will introduce our topic first when the teacher calls us?",
+              "urduHint": "\"do starting\" کی بجائے \"start\" یا \"introduce our topic first\" بولیں۔",
+              "explanation": "Use a direct action verb (\"start\", \"open the talk\", or \"introduce our topic first\") rather than \"do starting\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Hamza",
+              "line": "Oh no, the projector cable is loose and our printed charts are still at the photocopy room!",
+              "highlight": "projector cable is loose",
+              "urduGloss": "اوہ، پروجیکٹر کی تار ڈھیلی ہے اور ہمارے چارٹس ابھی فوٹو کاپی روم میں ہیں!"
+            },
+            {
+              "speaker": "Areeba",
+              "line": "Stay calm, we can handle this! Let us divide tasks right now so we do not lose a minute.",
+              "highlight": "Stay calm, we can handle this",
+              "urduGloss": "پُرسکون رہو، ہم اسے سنبھال سکتے ہیں! آئیے فوراً کام تقسیم کر لیں تاکہ ایک منٹ بھی ضائع نہ ہو۔"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Good plan. I can follow up with the lab assistant to fetch the charts — who will introduce our topic first?",
+              "highlight": "follow up",
+              "urduGloss": "اچھا منصوبہ ہے۔ میں لیب اسسٹنٹ سے چارٹس کے لیے رابطہ کرتا ہوں — پہلے موضوع کون شروع کرے گا؟"
+            },
+            {
+              "speaker": "Areeba",
+              "line": "I will introduce our topic first using three neat points on the whiteboard while you bring the charts.",
+              "highlight": "introduce our topic first",
+              "urduGloss": "جب تک تم چارٹس لاؤ گے، میں وائٹ بورڈ پر تین واضح نکات کے ساتھ موضوع کا آغاز کروں گی۔"
+            },
+            {
+              "speaker": "Hamza",
+              "line": "Perfect! Once I return, I will hold up the diagram and explain our test results clearly.",
+              "highlight": "explain our test results",
+              "urduGloss": "بہترین! واپس آتے ہی میں ڈایاگرام دکھا کر ہمارے تجربے کے نتائج واضح طور پر بیان کروں گا۔"
+            },
+            {
+              "speaker": "Areeba",
+              "line": "Let me sum up quickly so we are on the same page: I open on the board, you bring the charts, and we finish together.",
+              "highlight": "sum up",
+              "urduGloss": "آئیے مختصراً خلاصہ کر لیں تاکہ ہم ہم خیال رہیں: میں بورڈ سے شروع کروں گی، تم چارٹس لاؤ گے، اور ہم مل کر مکمل کریں گے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "projector",
+              "stressGuide": "pruh-JEK-ter",
+              "ipa": "/prəˈdʒek.tər/",
+              "tip": "Stress the middle syllable \"JEK\" clearly with a crisp \"k\" sound."
+            },
+            {
+              "word": "rehearse",
+              "stressGuide": "rih-HURS",
+              "ipa": "/rɪˈhɜːs/",
+              "tip": "Stress the second syllable \"HURS\" smoothly when talking about practice runs."
+            },
+            {
+              "word": "solution",
+              "stressGuide": "suh-LOO-shun",
+              "ipa": "/səˈluː.ʃən/",
+              "tip": "Hold the long \"LOO\" vowel in the middle syllable and soften \"-shun\"."
+            }
+          ],
+          "shadowLines": [
+            "Stay calm, we can handle this — if you follow up on the charts, I will introduce our topic first.",
+            "To sum up our backup plan, we are on the same page and ready to rehearse once more."
+          ],
+          "speakPrompt": "Act out a calm 30-second solution with your partner when a projector or chart arrives late before your Peshawar class presentation.",
+          "speakStarter": "\"Stay calm, we can handle this! If you follow up on ______, I will ______. To sum up, ______.\"",
+          "speakingFrame": [
+            "1. Reassure your teammate calmly (\"Stay calm, we can handle this!\").",
+            "2. Divide the backup tasks clearly (\"If you follow up on..., I will introduce...\").",
+            "3. Sum up the plan so both partners stay on the same page."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Could you ______ up with the lab assistant about our printed charts?",
+              "opts": [
+                "make",
+                "take",
+                "follow"
+              ],
+              "ans": "follow",
+              "category": "collocation",
+              "explanation": "\"Follow up with [someone]\" is the natural phrasal verb for checking on a pending task."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Before stepping onto the stage, let us ______ up our three backup steps.",
+              "opts": [
+                "add",
+                "join",
+                "sum"
+              ],
+              "ans": "sum",
+              "category": "collocation",
+              "explanation": "\"Sum up\" means to give a brief, clear summary of the main points."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which reassuring response sounds calm and respectful to a worried teammate?",
+              "opts": [
+                "Why did you ruin everything right now?",
+                "Stop talking and fix the cable yourself.",
+                "Stay calm, we can handle this together if we divide tasks."
+              ],
+              "ans": "Stay calm, we can handle this together if we divide tasks.",
+              "category": "register",
+              "explanation": "Encouraging, solution-focused tone keeps your teammate calm and confident."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last week our class ______ calmly when the projector bulb failed.",
+              "opts": [
+                "adapted",
+                "adapts",
+                "adapting"
+              ],
+              "ans": "adapted",
+              "category": "tense",
+              "explanation": "\"Last week\" requires simple past tense \"adapted\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence avoids the common slips \"Don’t take tension\" and \"do starting\"?",
+              "opts": [
+                "Don’t take tension, I will do starting right now.",
+                "Do not take tension while I start the topic.",
+                "Stay calm, we can handle this — I will introduce our topic first."
+              ],
+              "ans": "Stay calm, we can handle this — I will introduce our topic first.",
+              "category": "error_spot",
+              "explanation": "Replace \"Don’t take tension\" with \"Stay calm\" and \"do starting\" with \"introduce our topic first\"."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words recounting how you and a classmate stayed calm and solved a last-minute hiccup before a presentation using \"divide tasks\", \"follow up\", and \"sum up\".",
+          "writingPlaceholder": "Example: Five minutes before our Peshawar assembly talk, the projector cable stopped working. First, I told my teammate to stay calm...",
+          "writingSample": "Five minutes before our assembly talk in Peshawar, the projector stopped working and our printed charts were still downstairs. First, I told my teammate to stay calm because we could handle the hiccup together. Next, we chose to divide tasks quickly: he ran to follow up with the lab assistant while I wrote three clean points on the whiteboard to introduce our topic first. Before the teacher called us, we paused to sum up the plan so both teammates stayed on the same page.",
+          "rubricKeywords": [
+            "divide",
+            "follow",
+            "sum",
+            "teammate",
+            "page",
+            "solution"
+          ],
+          "writingChecklist": [
+            "Describe the presentation hiccup and your calm backup solution.",
+            "Use \"divide tasks\", \"follow up\", or \"sum up\" naturally.",
+            "Avoid \"take tension\" and \"do starting\" in your sentences."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "follow up with",
+              "linkingGuide": "FOL-oh-up with",
+              "ipa": "/ˈfɒl.əʊ ʌp wɪð/",
+              "tip": "Glide cleanly from \"follow\" into \"up\" with a gentle connecting \"w\" sound."
+            },
+            {
+              "phrase": "we can handle it",
+              "linkingGuide": "wee-kun HAN-dul-it",
+              "ipa": "/wiː kən ˈhæn.dəl ɪt/",
+              "tip": "Keep \"we can\" light (\"wee-kun\") and link \"handle\" directly into \"it\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you speak quickly under time pressure and need to clarify a reassigned role:",
+            "phrases": [
+              "Wait — let me repeat my part quickly so we do not mix up the order.",
+              "Just to confirm, are you opening the talk while I set up the chart?",
+              "Give me one second to check the cue cards."
+            ],
+            "urduTip": "جلدی میں ترتیب بھولنے لگے تو فوراً \"Just to confirm...\" کہہ کر اپنا حصہ پکا کر لیں۔"
+          }
+        }
+      },
+      {
+        "id": "u1-l7",
+        "unitId": "u1",
+        "orderIndex": 7,
         "title": "Unit 1 Speaking & Teamwork Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 17,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Practice delivering a calm 2-minute reflection on a recent teamwork experience, using paraphrasing, polite turn-taking phrases, and the Unit 1 vocabulary.",
@@ -1065,21 +1667,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "collaborate",
-              "stressGuide": "col-LAB-o-rate",
+              "stressGuide": "kuh-LAB-uh-rayt",
               "ipa": "/kəˈlæb.ə.reɪt/",
-              "tip": "Stress the middle syllable LAB and keep the ending light."
+              "tip": "Stress the second syllable \"LAB\" clearly as you reflect on teamwork."
             },
             {
-              "word": "contribute",
-              "stressGuide": "con-TRIB-ute",
-              "ipa": "/kənˈtrɪb.juːt/",
-              "tip": "Emphasize the TRIB part; the final \"ute\" is softer."
+              "word": "compromise",
+              "stressGuide": "KOM-pruh-myze",
+              "ipa": "/ˈkɒm.prə.maɪz/",
+              "tip": "Stress the first syllable \"KOM\" and keep the rhythm crisp."
             },
             {
-              "word": "clarify",
-              "stressGuide": "CLAR-i-fy",
-              "ipa": "/ˈklær.ɪ.faɪ/",
-              "tip": "Strong stress on CLAR, crisp \"fy\" at the end."
+              "word": "encourage",
+              "stressGuide": "in-KUR-ij",
+              "ipa": "/ɪnˈkʌr.ɪdʒ/",
+              "tip": "Stress the middle syllable \"KUR\" warmly during your checkpoint reflection."
             }
           ],
           "shadowLines": [
@@ -1096,63 +1698,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which phrase politely asks for a teammate’s idea again?",
+              "prompt": "1. Before finishing our talk, let us ______ up our three teamwork lessons.",
               "opts": [
-                "Can you repeat your idea?",
-                "Could you repeat your idea, please?",
-                "Repeat that now."
+                "sum",
+                "do",
+                "make"
               ],
-              "ans": "Could you repeat your idea, please?",
-              "category": "structure",
-              "explanation": "Using \"Could you... please?\" adds politeness while requesting clarification."
+              "ans": "sum",
+              "category": "collocation",
+              "explanation": "\"Sum up\" is the standard phrasal verb for closing with a concise summary."
             },
             {
               "id": "q2",
-              "prompt": "2. Yesterday our group ______ a short video and a handout for the showcase.",
+              "prompt": "2. Yesterday our group ______ a short demo and encouraged every teammate to speak.",
               "opts": [
-                "collaborated",
-                "collaborate",
-                "collaborating"
+                "prepares",
+                "preparing",
+                "prepared"
               ],
-              "ans": "collaborated",
+              "ans": "prepared",
               "category": "tense",
-              "explanation": "Past simple \"collaborated\" matches the time marker \"Yesterday\"."
+              "explanation": "\"Yesterday\" signals a completed past action, requiring simple past \"prepared\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to add your suggestion after a teammate’s point:",
+              "prompt": "3. Which phrasing shows the most respectful register when inviting feedback at the showcase?",
               "opts": [
-                "I don’t care about a summary.",
-                "Building on that, we could add a summary.",
-                "Your idea is wrong, we need a summary."
+                "Tell me if you liked it right now.",
+                "Give your opinion fast.",
+                "Would you like to share any questions or suggestions on our project?"
               ],
-              "ans": "Building on that, we could add a summary.",
-              "category": "connector",
-              "explanation": "\"Building on that\" smoothly links your addition to the previous idea."
+              "ans": "Would you like to share any questions or suggestions on our project?",
+              "category": "register",
+              "explanation": "\"Would you like to share...\" invites questions politely and professionally."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids the \"more better\" slip?",
+              "prompt": "4. Listening carefully to every partner leads to ______ teamwork.",
               "opts": [
-                "Our teamwork was better more after the changes.",
-                "Our teamwork was more better after the changes.",
-                "Our teamwork was much better after the changes."
+                "much better",
+                "more better",
+                "most better"
               ],
-              "ans": "Our teamwork was much better after the changes.",
+              "ans": "much better",
               "category": "error_spot",
-              "explanation": "Replace the incorrect \"more better\" with the correct comparative phrase \"much better\"."
+              "explanation": "Never combine \"more\" with \"better\"; use \"much better\" for strong emphasis."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly uses the preposition after \"listen\"?",
+              "prompt": "5. Which sentence correctly pairs \"listen\" with its required preposition?",
               "opts": [
-                "We were listening for our partner’s feedback.",
-                "We were listening our partner’s feedback.",
-                "We were listening to our partner’s feedback."
+                "We always listen our partner before speaking.",
+                "We always listening our partner before speaking.",
+                "We always listen to our partner before speaking."
               ],
-              "ans": "We were listening to our partner’s feedback.",
-              "category": "error_spot",
-              "explanation": "The verb \"listen\" requires the preposition \"to\" before the object."
+              "ans": "We always listen to our partner before speaking.",
+              "category": "structure",
+              "explanation": "Always use \"listen to [person/idea]\" in standard English."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing a recent group project, paraphrase a teammate’s contribution, add one polite suggestion, and end with a short reflection on the teamwork result.",
@@ -1170,7 +1772,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Begin with who, what, and where you worked (team, project, setting).",
             "Include at least two Unit 1 vocabulary words (collaborate, contribute, clarify) used correctly.",
             "Check that you avoided \"more better\" and used \"listen to\" correctly."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "listen to each other",
+              "linkingGuide": "LIS-un too-ee-CHUTH-er",
+              "ipa": "/ˈlɪs.ən tuː iːtʃ ˈʌð.ər/",
+              "tip": "Keep the silent \"t\" in \"listen\" silent and blend \"each other\" smoothly."
+            },
+            {
+              "phrase": "to sum up",
+              "linkingGuide": "tuh SUM-up",
+              "ipa": "/tə sʌm ʌp/",
+              "tip": "Use a light \"tuh\" before landing clearly on \"SUM-up\" to signal your closing reflection."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your 2-minute Unit 1 Checkpoint if you pause or want to rephrase a reflection:",
+            "phrases": [
+              "Let me pause for a moment and sum up my main teamwork example.",
+              "What I mean is that we compromised so everyone could contribute.",
+              "Could I clarify one more detail about how we divided tasks?"
+            ],
+            "urduTip": "چیک پوائنٹ بولتے وقت اگر وقفہ آ جائے تو \"What I mean is...\" کہہ کر اعتماد سے جاری رکھیں۔"
+          }
         }
       }
     ]
@@ -1183,7 +1808,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Listening & Everyday Politeness",
     "summary": "Describe your school-day routine with clear time expressions and make polite classroom requests naturally.",
     "whyItMatters": "Talking smoothly about daily habits and making polite requests is the foundation of everyday English fluency.",
-    "speakingTargetMin": 34,
+    "speakingTargetMin": 56,
     "objectives": [
       "Describe morning, school, and evening routines using accurate present-simple verbs and time phrases.",
       "Make and respond to polite requests using \"Could you...\", \"May I...\", and \"Would you mind...\".",
@@ -1255,6 +1880,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ɪkˈskjuːz miː/",
         "urdu": "معاف کیجیے",
         "ex": "Excuse me, Miss Sana, could you repeat the page number please?"
+      },
+      {
+        "word": "prioritize",
+        "ipa": "/praɪˈɒr.ɪ.taɪz/",
+        "urdu": "ترجیح دینا",
+        "ex": "We prioritize our hardest math problems before taking an evening break."
+      },
+      {
+        "word": "appointment",
+        "ipa": "/əˈpɔɪnt.mənt/",
+        "urdu": "طے شدہ ملاقات / وقت",
+        "ex": "Please book a short appointment with the lab coordinator before Friday."
+      },
+      {
+        "word": "in advance",
+        "ipa": "/ɪn ədˈvɑːns/",
+        "urdu": "پہلے سے / پیشگی",
+        "ex": "Informing your teacher in advance shows maturity and respect."
+      },
+      {
+        "word": "catch up",
+        "ipa": "/kætʃ ʌp/",
+        "urdu": "پچھلا کام پورا کرنا",
+        "ex": "After missing Tuesday class, Bilal stayed twenty minutes to catch up on notes."
       }
     ],
     "requiresCheckpoint": false,
@@ -1399,7 +2048,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Morning assembly always starts ______ half past seven.",
+              "prompt": "1. Morning assembly always starts ______ half past seven sharp.",
               "opts": [
                 "at",
                 "in",
@@ -1407,55 +2056,55 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "at",
               "category": "structure",
-              "explanation": "Use \"at\" before exact clock times such as \"at half past seven\" or \"at 8:00\"."
+              "explanation": "Use \"at\" before exact clock times like \"at half past seven\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence with the correct position of \"usually\":",
+              "prompt": "2. After third period, our class gets fifteen minutes to ______ a break in the courtyard.",
               "opts": [
-                "I usually review my notes after dinner.",
-                "Usually I am punctual for class.",
-                "I review usually my notes after dinner."
+                "do",
+                "make",
+                "take"
               ],
-              "ans": "I usually review my notes after dinner.",
-              "category": "structure",
-              "explanation": "Place frequency adverbs like \"usually\" directly before the main action verb (\"usually review\")."
+              "ans": "take",
+              "category": "collocation",
+              "explanation": "\"Take a break\" is the natural English collocation for a short rest."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector best shows the next step in your afternoon routine?",
+              "prompt": "3. First I review my Urdu notes; ______, I pack my geometry box for tomorrow.",
               "opts": [
-                "Because lunch, I take a short break before homework.",
-                "After lunch, I take a short break before homework.",
-                "Although lunch, I take a short break before homework."
+                "during",
+                "next",
+                "because"
               ],
-              "ans": "After lunch, I take a short break before homework.",
+              "ans": "next",
               "category": "connector",
-              "explanation": "\"After\" clearly links two actions in daily time sequence."
+              "explanation": "\"Next\" cleanly connects consecutive steps in a daily routine."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence avoids an unnecessary extra time word?",
+              "prompt": "4. Which sentence avoids the redundant extra word in a morning time phrase?",
               "opts": [
-                "My school van arrives at 7 o'clock in the morning time.",
-                "My school van arrives at 7 o'clock in the morning.",
-                "My school van arrives at 7 o'clock morning time."
+                "I wake up at 6 o’clock in the morning time.",
+                "I wake up at 6 o’clock in the morning.",
+                "I wake up on 6 o’clock morning time."
               ],
-              "ans": "My school van arrives at 7 o'clock in the morning.",
+              "ans": "I wake up at 6 o’clock in the morning.",
               "category": "error_spot",
-              "explanation": "Say \"in the morning\" without adding \"time\", because \"morning\" already names the time of day."
+              "explanation": "Never add \"time\" after \"morning\"; say \"in the morning\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses the right verb tense for a daily habit?",
+              "prompt": "5. Which sentence uses the right tense for a regular weekday habit?",
               "opts": [
-                "I waking up at six every school morning.",
-                "I am waking up at six every school morning.",
-                "I wake up at six every school morning."
+                "I am waking up early every school morning.",
+                "I waking up early every school morning.",
+                "I usually wake up early every school morning."
               ],
-              "ans": "I wake up at six every school morning.",
+              "ans": "I usually wake up early every school morning.",
               "category": "tense",
-              "explanation": "Daily habits require present simple (\"I wake up\"), not present continuous (\"I am waking up\")."
+              "explanation": "Use simple present (\"usually wake up\") for repeated daily habits."
             }
           ],
           "writingPrompt": "Write a clear 45–90 word paragraph describing your school-day routine from morning to evening.",
@@ -1473,7 +2122,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use present-simple verbs (wake up, arrive, study) consistently for daily habits.",
             "Include at least two clear clock times with \"at\" and avoid writing \"morning time\".",
             "Use at least 2 Unit 2 words such as routine, punctual, schedule, or manage time."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u1",
+            "prompt": "Quick recall from Unit 1: how do you paraphrase a classmate’s idea politely before adding your own?",
+            "answerHint": "Start with \"So you suggest...\" or \"If I understood correctly...\" and add with \"could we also...\"."
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "wake up at",
+              "linkingGuide": "WAYK-up-ut",
+              "ipa": "/weɪk ʌp ət/",
+              "tip": "Link \"wake\" + \"up\" + weak \"at\" smoothly so your morning time phrase flows without choppy stops."
+            },
+            {
+              "phrase": "half past seven",
+              "linkingGuide": "HAHF-pahst SEV-un",
+              "ipa": "/hɑːf pɑːst ˈsev.ən/",
+              "tip": "Keep the \"l\" in \"half\" silent and glide steadily into \"seven\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you mix up a time or habit while describing your school day aloud:",
+            "phrases": [
+              "Sorry, I meant half past seven, not seven o’clock.",
+              "Let me think for a second about what I usually do right after lunch.",
+              "To say that more clearly, I finish homework before dinner."
+            ],
+            "urduTip": "اگر وقت بتاتے ہوئے غلطی ہو جائے تو \"Sorry, I meant...\" کہہ کر فوراً درست وقت بتائیں۔"
+          }
         }
       },
       {
@@ -1616,63 +2293,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Choose the most courteous way to ask a teacher to repeat a page number:",
+              "prompt": "1. Which phrasing is the most courteous way to ask your teacher to repeat a page number?",
               "opts": [
-                "Tell the page number again.",
-                "Excuse me, Miss Sana, could you repeat the page number please?",
-                "Give me the page number now."
+                "Tell the page number again!",
+                "Excuse me, Miss Sana, could you please repeat the page number?",
+                "Say page number fast."
               ],
-              "ans": "Excuse me, Miss Sana, could you repeat the page number please?",
-              "category": "structure",
-              "explanation": "Starting with \"Excuse me\" and using \"could you... please\" shows clear classroom politeness."
+              "ans": "Excuse me, Miss Sana, could you please repeat the page number?",
+              "category": "register",
+              "explanation": "Opening with \"Excuse me\" and \"could you please\" creates respectful classroom tone."
             },
             {
               "id": "q2",
-              "prompt": "2. Would you mind ______ your notes with me for five minutes?",
+              "prompt": "2. Would you mind ______ your science notes with me for five minutes?",
               "opts": [
                 "share",
-                "to share",
+                "shared",
                 "sharing"
               ],
               "ans": "sharing",
               "category": "structure",
-              "explanation": "Always follow \"Would you mind\" with the \"-ing\" verb form (\"sharing\", \"lending\", \"checking\")."
+              "explanation": "\"Would you mind\" is always followed by a verb ending in \"-ing\" (\"sharing\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector links your request smoothly to your reason?",
+              "prompt": "3. May I ______ your geometry compass until the end of this math exercise?",
               "opts": [
-                "Could you lend me a ruler although I forgot my geometry box?",
-                "Could you lend me a ruler because I forgot my geometry box?",
-                "Could you lend me a ruler unless I forgot my geometry box?"
+                "borrow",
+                "lend",
+                "give"
               ],
-              "ans": "Could you lend me a ruler because I forgot my geometry box?",
-              "category": "connector",
-              "explanation": "\"Because\" clearly introduces the reason why you are making the request."
+              "ans": "borrow",
+              "category": "collocation",
+              "explanation": "You \"borrow\" something from someone; they \"lend\" it to you."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence replaces a blunt command with a polite request?",
+              "prompt": "4. Could you lend me a blue pen ______ mine just ran out of ink?",
               "opts": [
-                "Could I please borrow your ruler for a moment?",
-                "Give me your ruler right now.",
-                "You give me your ruler quickly."
+                "because",
+                "however",
+                "during"
               ],
-              "ans": "Could I please borrow your ruler for a moment?",
-              "category": "error_spot",
-              "explanation": "Avoid blunt \"Give me\" commands; \"Could I please borrow...\" is warm and respectful."
+              "ans": "because",
+              "category": "connector",
+              "explanation": "\"Because\" connects your polite request directly to its clear reason."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses \"borrow\" and \"lend\" accurately?",
+              "prompt": "5. Which sentence uses \"lend\" accurately without confusing it with \"borrow\"?",
               "opts": [
-                "Can you lend me a blue pen until the end of class?",
-                "Can you borrow me a blue pen until the end of class?",
-                "May I lend your blue pen until the end of class?"
+                "Can you lend me a spare pencil for this quiz?",
+                "Can you borrow me a spare pencil for this quiz?",
+                "Can you borrowing me a spare pencil for this quiz?"
               ],
-              "ans": "Can you lend me a blue pen until the end of class?",
+              "ans": "Can you lend me a spare pencil for this quiz?",
               "category": "error_spot",
-              "explanation": "Use \"lend me\" when asking someone to give you an item temporarily; use \"May I borrow\" when you are taking it."
+              "explanation": "Say \"Can you lend me...\" (give temporarily) or \"May I borrow...\" (receive temporarily)."
             }
           ],
           "writingPrompt": "Write a polite 45–90 word note or dialogue asking a classmate to lend you two study items and offering to help them in return.",
@@ -1690,7 +2367,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Open with \"Excuse me\" and avoid blunt commands like \"Give me\".",
             "Use both \"borrow\" (when you take) and \"lend\" (when a classmate gives) accurately.",
             "Include when you will return the items and thank your partner politely."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "could you lend me",
+              "linkingGuide": "could-joo LEND-mee",
+              "ipa": "/kʊdʒuː lend miː/",
+              "tip": "Link \"could\" + \"you\" softly into \"could-joo\" with a friendly rising tone at the end of the request."
+            },
+            {
+              "phrase": "would you mind",
+              "linkingGuide": "wood-joo MYND",
+              "ipa": "/wʊdʒuː maɪnd/",
+              "tip": "Blend \"would you\" lightly and stress \"MIND\" smoothly before an \"-ing\" verb."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When a classmate or teacher did not hear your polite request clearly:",
+            "phrases": [
+              "Excuse me — let me ask that a bit more clearly.",
+              "I meant to ask if I could borrow your ruler for five minutes.",
+              "No problem at all if you are still using it right now!"
+            ],
+            "urduTip": "اگر سامنے والے کو درخواست صاف سنائی نہ دے تو مسکرا کر دوبارہ شائستہ الفاظ میں پوچھیں۔"
+          }
         }
       },
       {
@@ -1801,22 +2501,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "schedule",
-              "stressGuide": "SHED-yool",
-              "ipa": "/ˈʃed.juːl/",
-              "tip": "Place clear emphasis on the first syllable SHED and keep the second syllable smooth."
-            },
-            {
-              "word": "punctual",
-              "stressGuide": "PUNK-chu-al",
-              "ipa": "/ˈpʌŋk.tʃu.əl/",
-              "tip": "Pronounce PUNK strongly and release the \"tual\" ending gently."
-            },
-            {
               "word": "apologize",
-              "stressGuide": "uh-POL-uh-jize",
+              "stressGuide": "uh-POL-uh-jyze",
               "ipa": "/əˈpɒl.ə.dʒaɪz/",
-              "tip": "Lift your stress onto the second syllable POL, not the first syllable."
+              "tip": "Stress the second syllable \"POL\" clearly and keep the opening \"uh\" soft."
+            },
+            {
+              "word": "traffic",
+              "stressGuide": "TRAF-ik",
+              "ipa": "/ˈtræf.ɪk/",
+              "tip": "Stress the first syllable \"TRAF\" crisply when explaining a bus delay."
+            },
+            {
+              "word": "afternoon",
+              "stressGuide": "ahf-ter-NOON",
+              "ipa": "/ˌɑːf.təˈnuːn/",
+              "tip": "Place primary stress on the final syllable \"NOON\" when setting a study slot."
             }
           ],
           "shadowLines": [
@@ -1833,63 +2533,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence politely asks to move a study session to a new time?",
+              "prompt": "1. Because the rain slowed our bus, we began to ______ late for first period.",
               "opts": [
-                "We change the time to two o'clock.",
-                "Change the study schedule right now.",
-                "Could we reschedule our study session for two o'clock?"
+                "make",
+                "run",
+                "do"
               ],
-              "ans": "Could we reschedule our study session for two o'clock?",
-              "category": "structure",
-              "explanation": "\"Could we reschedule... for [time]?\" is polite, clear, and natural."
+              "ans": "run",
+              "category": "collocation",
+              "explanation": "\"Run late\" is the natural English expression for falling behind schedule."
             },
             {
               "id": "q2",
-              "prompt": "2. Yesterday morning our school van ______ fifteen minutes late in the rain.",
+              "prompt": "2. Yesterday the school van ______ ten minutes late because of road repairs.",
               "opts": [
-                "arrive",
+                "arrives",
                 "arriving",
                 "arrived"
               ],
               "ans": "arrived",
               "category": "tense",
-              "explanation": "Use past simple \"arrived\" because the delay happened \"Yesterday morning\"."
+              "explanation": "\"Yesterday\" signals a completed past event, so use simple past \"arrived\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best linking phrase: \"Assembly starts soon, ______ let us meet after lunch.\"",
+              "prompt": "3. Which polite apology sounds best when entering a study session five minutes late?",
               "opts": [
-                "although",
-                "so",
-                "because"
+                "I am late, start again for me.",
+                "I apologize for running late because of the rain — may I join quietly?",
+                "Traffic was bad, not my fault."
               ],
-              "ans": "so",
-              "category": "connector",
-              "explanation": "\"So\" connects a cause (assembly starts soon) to the logical result (meeting after lunch)."
+              "ans": "I apologize for running late because of the rain — may I join quietly?",
+              "category": "register",
+              "explanation": "A calm apology with \"may I join quietly\" shows respect for your teacher and peers."
             },
             {
               "id": "q4",
-              "prompt": "4. Which question asks for the time accurately?",
+              "prompt": "4. I arrived late ______ the heavy rain near the main bus stop.",
               "opts": [
-                "What time is it by your watch?",
-                "What is the time in your watch?",
-                "What time is on inside your watch?"
+                "because of",
+                "although",
+                "next"
               ],
-              "ans": "What time is it by your watch?",
-              "category": "error_spot",
-              "explanation": "Use \"by your watch\" — never \"in your watch\" — when asking someone the time."
+              "ans": "because of",
+              "category": "connector",
+              "explanation": "Use \"because of\" directly before a noun phrase (\"the heavy rain\")."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly explains a delay using a noun phrase?",
+              "prompt": "5. Which question asks for the exact time in natural English?",
               "opts": [
-                "I arrived late because of the heavy traffic.",
-                "I arrived late because of the bus broke down.",
-                "I arrived late because traffic."
+                "What time is it by your watch?",
+                "What is the time in your watch?",
+                "What time have inside your watch?"
               ],
-              "ans": "I arrived late because of the heavy traffic.",
+              "ans": "What time is it by your watch?",
               "category": "error_spot",
-              "explanation": "Place \"because of\" before a noun phrase (\"the heavy traffic\"); use \"because\" alone before a full clause."
+              "explanation": "Use \"What time is it by your watch?\" rather than \"in your watch\"."
             }
           ],
           "writingPrompt": "Write a 50–95 word polite message to your study partner apologizing for running late, explaining the cause, and proposing a clear rescheduled time.",
@@ -1907,7 +2607,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Begin with a calm apology (\"I apologize for running late...\").",
             "Use \"because of\" accurately before a noun phrase such as \"the heavy rain\" or \"the traffic\".",
             "Propose a specific rescheduled time and promise to arrive on time."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "because of the traffic",
+              "linkingGuide": "bih-KUZ-uv thuh TRAF-ik",
+              "ipa": "/bɪˈkɒz əv ðə ˈtræf.ɪk/",
+              "tip": "Link \"because\" + \"of\" smoothly and keep \"the\" light before stressing \"TRAF-fic\"."
+            },
+            {
+              "phrase": "on time",
+              "linkingGuide": "on TYME",
+              "ipa": "/ɒn taɪm/",
+              "tip": "Keep \"on\" short and land steadily on \"TIME\" to show punctuality."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you arrive late and want to apologize calmly and confirm a new meeting time:",
+            "phrases": [
+              "I am really sorry for running late — could we quickly confirm our new slot?",
+              "Let me check my timetable for a second before I suggest a time.",
+              "Did you say half past three or quarter to four?"
+            ],
+            "urduTip": "دیر سے پہنچنے پر گھبرانے کے بجائے مختصر معذرت کریں اور اگلے وقت کی تصدیق کر لیں۔"
+          }
         }
       },
       {
@@ -2018,22 +2741,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "routine",
-              "stressGuide": "roo-TEEN",
-              "ipa": "/ruːˈtiːn/",
-              "tip": "Keep \"roo\" short and stress TEEN clearly at the end."
-            },
-            {
               "word": "evening",
               "stressGuide": "EEV-ning",
               "ipa": "/ˈiːv.nɪŋ/",
-              "tip": "Pronounce it in two smooth syllables (EEV-ning), not three."
+              "tip": "Say \"evening\" smoothly in two beats (\"EEV-ning\"), not three choppy syllables."
             },
             {
               "word": "manage",
               "stressGuide": "MAN-ij",
               "ipa": "/ˈmæn.ɪdʒ/",
-              "tip": "Stress MAN clearly and finish with a crisp \"ij\" sound."
+              "tip": "Stress the first syllable \"MAN\" and keep the ending soft (\"-ij\")."
+            },
+            {
+              "word": "weekend",
+              "stressGuide": "WEEK-end",
+              "ipa": "/ˌwiːkˈend/",
+              "tip": "Keep both vowels crisp so listeners hear the contrast with \"weekday\"."
             }
           ],
           "shadowLines": [
@@ -2050,63 +2773,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Every evening my brother ______ his uniform before going to sleep.",
+              "prompt": "1. Writing a daily checklist helps students ______ time calmly during exams.",
               "opts": [
-                "prepares",
-                "prepare",
-                "preparing"
+                "manage",
+                "carry",
+                "hold"
               ],
-              "ans": "prepares",
-              "category": "tense",
-              "explanation": "With a singular third-person subject (\"my brother\"), add \"-s\" to the present-simple verb (\"prepares\")."
+              "ans": "manage",
+              "category": "collocation",
+              "explanation": "\"Manage time\" is the standard English collocation for planning hours wisely."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the best sequence word: \"First I finish my quiz. ______, I organize my study desk.\"",
+              "prompt": "2. On weekdays I wake up at six; ______, on Sunday I sleep until eight.",
               "opts": [
-                "Although",
-                "Unless",
-                "Afterward"
+                "because",
+                "however",
+                "first"
               ],
-              "ans": "Afterward",
+              "ans": "however",
               "category": "connector",
-              "explanation": "\"Afterward\" smoothly introduces the next step in a sequence of daily activities."
+              "explanation": "\"However\" signals a clear contrast between weekday and weekend routines."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector shows a clear contrast between weekdays and Sunday?",
+              "prompt": "3. Every afternoon my sister ______ to the library study club at four.",
               "opts": [
-                "On weekdays I wake up early; first on Sunday I sleep until eight.",
-                "On weekdays I wake up early; however, on Sunday I sleep until eight.",
-                "On weekdays I wake up early; because on Sunday I sleep until eight."
+                "go",
+                "going",
+                "goes"
               ],
-              "ans": "On weekdays I wake up early; however, on Sunday I sleep until eight.",
-              "category": "connector",
-              "explanation": "\"However\" highlights the difference between your weekday and weekend schedules."
+              "ans": "goes",
+              "category": "tense",
+              "explanation": "Third-person singular (\"my sister\") takes \"-es\" in the present simple: \"goes\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence uses the right preposition before a day of the week?",
+              "prompt": "4. Which sentence uses the correct preposition before a day of the week?",
               "opts": [
-                "On Sunday I visit my grandparents in Multan.",
-                "In Sunday I visit my grandparents in Multan.",
-                "At Sunday I visit my grandparents in Multan."
+                "In Sunday our family visits my grandparents.",
+                "On Sunday our family visits my grandparents.",
+                "At Sunday our family visits my grandparents."
               ],
-              "ans": "On Sunday I visit my grandparents in Multan.",
+              "ans": "On Sunday our family visits my grandparents.",
               "category": "error_spot",
-              "explanation": "Always use \"on\" before days of the week (\"on Sunday\", \"on Tuesday\")."
+              "explanation": "Always use \"on\" before days of the week (\"on Sunday\", \"on Friday\")."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses accurate third-person present simple?",
+              "prompt": "5. First we finish homework; afterward we play cricket; ______, we eat dinner together.",
               "opts": [
-                "She going to study club at four every afternoon.",
-                "She goes to study club at four every afternoon.",
-                "She go to study club at four every afternoon."
+                "finally",
+                "although",
+                "unless"
               ],
-              "ans": "She goes to study club at four every afternoon.",
-              "category": "error_spot",
-              "explanation": "Add \"-es\" to \"go\" for he/she/it in present simple: \"She goes\"."
+              "ans": "finally",
+              "category": "structure",
+              "explanation": "\"Finally\" closes a three-step routine sequence cleanly."
             }
           ],
           "writingPrompt": "Write a 55–100 word paragraph comparing your weekday school routine with your weekend routine, including at least one family member’s habit.",
@@ -2124,17 +2847,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"on\" accurately with days of the week (on weekdays, on Sunday).",
             "Check every he/she verb (goes, studies, finishes) for the correct \"-s / -es\" ending.",
             "Link your paragraph cleanly using First, Afterward, However, and Finally."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "manage time",
+              "linkingGuide": "MAN-ij tyme",
+              "ipa": "/ˈmæn.ɪdʒ taɪm/",
+              "tip": "Glide smoothly from the soft \"j\" at the end of \"manage\" straight into \"time\"."
+            },
+            {
+              "phrase": "on Sunday morning",
+              "linkingGuide": "on SUN-day MOR-ning",
+              "ipa": "/ɒn ˈsʌn.deɪ ˈmɔː.nɪŋ/",
+              "tip": "Keep \"on\" quick and light before stressing \"SUN-day\" and \"MOR-ning\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you want to correct a day or compare weekday vs. weekend habits more clearly:",
+            "phrases": [
+              "Actually, on Sundays I wake up later — let me contrast that with Mondays.",
+              "Let me think for a second about my favourite weekend habit.",
+              "To sum up the difference, my weekdays are busier than my weekends."
+            ],
+            "urduTip": "اگر ہفتے کے دن اور اتوار کے معمول میں فرق واضح کرنا ہو تو \"Actually, on Sundays...\" استعمال کریں۔"
+          }
         }
       },
       {
         "id": "u9-l5",
         "unitId": "u9",
         "orderIndex": 5,
+        "title": "Polite Tone & Register: Peers, Teachers & Elders",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice adjusting your request tone cleanly depending on whether you are speaking to a close classmate, a teacher, or a school elder.",
+          "whyMatters": "Knowing how to shift between friendly peer tone and respectful formal tone earns instant trust in school offices, interviews, and community settings.",
+          "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ہم جماعت، استاد، اور بزرگوں کے ساتھ بات کرتے ہوئے درخواست کے شائستہ انداز (Tone) میں مناسب فرق کیسے رکھا جائے۔",
+          "scenario": {
+            "setting": "School Staffroom & Library Desk, Islamabad",
+            "role": "Student requesting leave in advance and booking a brief teacher appointment",
+            "goal": "Match your request phrasing smoothly to your listener using \"May I request...\", \"Could you please...\", \"in advance\", and \"appointment\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot why these two requests sound too abrupt for a school staffroom, then reveal the courteous English versions:",
+            "slipSentence": "Madam, I want two days leave. Also tell me the time of library closing.",
+            "correctedSentence": "Excuse me, Madam, may I request two days’ leave in advance? Also, could you please tell me when the library closes?",
+            "why": "Replace demanding \"I want...\" and blunt \"Tell me...\" with respectful modals (\"May I request...\", \"Could you please tell me...\")."
+          },
+          "conceptTitle": "Match Your Politeness Level to Your Listener",
+          "conceptLead": "Friendly peer requests can stay short, while teacher and office requests shine with soft opening modals:",
+          "urduConcept": "دوستوں کے ساتھ مختصر شائستہ جملے کافی ہیں، جبکہ اساتذہ اور بڑوں کے سامنے \"Excuse me\" اور \"May I request\" سے گفتگو زیادہ باوقار لگتی ہے۔",
+          "keyRules": [
+            {
+              "title": "Friendly & Clear With Classmates",
+              "rule": "Use \"Can I borrow...\" or \"Could you lend me...\" when speaking warmly with a peer.",
+              "example": "Can I borrow your highlighter for two minutes, Bilal?"
+            },
+            {
+              "title": "Respectful & Formal With Teachers or Elders",
+              "rule": "Open with \"Excuse me, Sir/Madam\" and soften requests using \"May I request...\" or \"Could I book an appointment...\".",
+              "example": "Excuse me, Sir, may I book a five-minute appointment in advance to review my essay?"
+            },
+            {
+              "title": "Inform Others In Advance",
+              "rule": "Giving notice \"in advance\" shows respect for other people’s schedule.",
+              "example": "I wanted to let you know in advance that I have a clinic appointment on Thursday."
+            }
+          ],
+          "badExample": "\"Sir, I want two days leave. Tell me the time of extra class.\"",
+          "goodExample": "\"Excuse me, Sir, may I request two days’ leave in advance? Could you also please tell me the time of the extra class?\"",
+          "examples": [
+            {
+              "sentence": "Excuse me, Madam, may I request two days’ leave for my cousin’s wedding in advance?",
+              "tip": "Formal, respectful opening suitable for a teacher or coordinator."
+            },
+            {
+              "sentence": "Could you please tell me the time of the library orientation today?",
+              "tip": "Turns a blunt command (\"Tell me the time\") into a courteous question."
+            },
+            {
+              "sentence": "Can we meet after assembly so I can book a quick appointment with our mentor?",
+              "tip": "Uses natural peer tone plus the collocation \"book an appointment\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Madam, I want two days leave from Monday.",
+              "naturalEnglish": "Excuse me, Madam, may I request two days’ leave from Monday?",
+              "urduHint": "استاد سے چھٹی مانگتے وقت \"I want\" سخت لگتا ہے؛ \"May I request...\" بولیں۔",
+              "explanation": "\"I want...\" sounds demanding to a teacher or elder; use \"May I request...\" or \"Could I ask for...\"."
+            },
+            {
+              "commonSlip": "Tell me the time of the lab test.",
+              "naturalEnglish": "Could you please tell me the time of the lab test?",
+              "urduHint": "سیدھے حکم (\"Tell me\") کے بجائے \"Could you please tell me...\" زیادہ شائستہ ہے۔",
+              "explanation": "Adding \"Could you please...\" turns an imperative command into a courteous English request."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Faisal",
+              "line": "Excuse me, Madam, may I speak with you for a moment about next week’s timetable?",
+              "highlight": "Excuse me, Madam, may I",
+              "urduGloss": "معاف کیجیے میڈم، کیا میں اگلے ہفتے کے نظام الاوقات کے بارے میں ایک لمحہ بات کر سکتا ہوں؟"
+            },
+            {
+              "speaker": "Miss Nadia",
+              "line": "Of course, Faisal. Thank you for checking in advance — how can I help you?",
+              "highlight": "checking in advance",
+              "urduGloss": "ضرور فیصل۔ پہلے سے اطلاع دینے کا شکریہ — میں آپ کی کیا مدد کر سکتی ہوں؟"
+            },
+            {
+              "speaker": "Faisal",
+              "line": "May I request one day’s leave this Thursday because I have a family dental appointment in Rawalpindi?",
+              "highlight": "May I request",
+              "urduGloss": "کیا میں جمعرات کو ایک دن کی چھٹی کی درخواست کر سکتا ہوں کیونکہ میرا راولپنڈی میں دانتوں کے ڈاکٹر سے وقت طے ہے؟"
+            },
+            {
+              "speaker": "Miss Nadia",
+              "line": "Thank you for asking so courteously. Please book a short appointment on Friday break to catch up on the worksheet.",
+              "highlight": "book a short appointment",
+              "urduGloss": "اتنے شائستہ انداز میں پوچھنے کا شکریہ۔ براہِ کرم جمعہ کو بریک میں مختصر ملاقات کا وقت طے کر لیں تاکہ کام پورا ہو سکے۔"
+            },
+            {
+              "speaker": "Faisal",
+              "line": "I will certainly do that, Madam. Could you please tell me the time when the library desk opens on Friday?",
+              "highlight": "Could you please tell me the time",
+              "urduGloss": "میں ضرور آؤں گا میڈم۔ کیا آپ براہِ کرم بتا سکتی ہیں کہ جمعہ کو لائبریری ڈیسک کس وقت کھلتا ہے؟"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "appointment",
+              "stressGuide": "uh-POYNT-munt",
+              "ipa": "/əˈpɔɪnt.mənt/",
+              "tip": "Stress the middle syllable \"POYNT\" clearly and keep the final \"-munt\" light."
+            },
+            {
+              "word": "advance",
+              "stressGuide": "ud-VAHNS",
+              "ipa": "/ədˈvɑːns/",
+              "tip": "Lift the second syllable \"VAHNS\" cleanly in the phrase \"in advance\"."
+            },
+            {
+              "word": "request",
+              "stressGuide": "rih-KWEST",
+              "ipa": "/rɪˈkwest/",
+              "tip": "Stress the second syllable \"KWEST\" and release the final \"-st\" crisply."
+            }
+          ],
+          "shadowLines": [
+            "Excuse me, Madam, may I request one day’s leave in advance for a family appointment?",
+            "Could you please tell me the time when our afternoon study club meets?"
+          ],
+          "speakPrompt": "Practice making one friendly request to a classmate and one respectful request to a teacher in advance.",
+          "speakStarter": "\"Excuse me, ______, may I request ______ in advance? Also, could you please tell me ______?\"",
+          "speakingFrame": [
+            "1. Open respectfully (\"Excuse me, Sir/Madam...\").",
+            "2. State your polite request with \"May I request...\" or \"Could I book an appointment...\".",
+            "3. Mention your reason briefly and thank your listener warmly."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Which request uses the most appropriate formal register with a school teacher?",
+              "opts": [
+                "Give me leave for Thursday right now.",
+                "Excuse me, Madam, may I request one day’s leave in advance?",
+                "I want leave on Thursday, okay?"
+              ],
+              "ans": "Excuse me, Madam, may I request one day’s leave in advance?",
+              "category": "register",
+              "explanation": "\"Excuse me, Madam, may I request...\" matches respectful staffroom register."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Please inform your homeroom teacher ______ advance if you must miss lab.",
+              "opts": [
+                "in",
+                "on",
+                "at"
+              ],
+              "ans": "in",
+              "category": "collocation",
+              "explanation": "\"In advance\" is the fixed English expression meaning ahead of time."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Could I ______ a short appointment with the coordinator after assembly?",
+              "opts": [
+                "do",
+                "make",
+                "book"
+              ],
+              "ans": "book",
+              "category": "collocation",
+              "explanation": "\"Book an appointment\" (or \"schedule an appointment\") is natural English."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. I asked my teacher in advance ______ we could plan my makeup worksheet early.",
+              "opts": [
+                "so that",
+                "however",
+                "during"
+              ],
+              "ans": "so that",
+              "category": "connector",
+              "explanation": "\"So that\" cleanly introduces the positive purpose behind giving early notice."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which question avoids the blunt command \"Tell me the time\"?",
+              "opts": [
+                "Tell me the time of assembly.",
+                "Say me the time right now.",
+                "Could you please tell me the time of morning assembly?"
+              ],
+              "ans": "Could you please tell me the time of morning assembly?",
+              "category": "error_spot",
+              "explanation": "\"Could you please tell me...\" softens a direct imperative into a polite question."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words explaining why you spoke politely to a teacher in Islamabad to request leave in advance and book an appointment to catch up on missed notes.",
+          "writingPlaceholder": "Example: Yesterday morning I visited the staffroom in Islamabad to inform my teacher in advance...",
+          "writingSample": "Yesterday morning I visited the staffroom in Islamabad to inform my English teacher in advance about a family dental appointment. Instead of sounding abrupt, I greeted her courteously and asked, \"Excuse me, Madam, may I request one day’s leave?\" She appreciated my polite tone and helped me book a short Friday appointment to catch up on class notes. Adjusting our register with teachers and elders builds mutual respect across the entire school.",
+          "rubricKeywords": [
+            "advance",
+            "appointment",
+            "courteous",
+            "request",
+            "catch",
+            "polite"
+          ],
+          "writingChecklist": [
+            "Include one courteous teacher request using \"May I...\" or \"Could you please...\".",
+            "Use \"in advance\" and \"appointment\" naturally.",
+            "Avoid abrupt commands like \"I want leave\" or \"Tell me\"."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "may I request",
+              "linkingGuide": "may-eye rih-KWEST",
+              "ipa": "/meɪ aɪ rɪˈkwest/",
+              "tip": "Glide lightly from \"may\" into \"I\" with a smooth \"y\" bridge before stressing \"KWEST\"."
+            },
+            {
+              "phrase": "in advance",
+              "linkingGuide": "in-ud-VAHNS",
+              "ipa": "/ɪn ədˈvɑːns/",
+              "tip": "Join \"in\" smoothly to \"advance\" as one crisp rhythm chunk."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you realize a request came out too blunt and want to soften your tone immediately:",
+            "phrases": [
+              "Sorry, let me ask that more politely — could you please help me with this?",
+              "Excuse me, I did not mean to sound rushed.",
+              "Take your time, Madam — I can wait until after your class."
+            ],
+            "urduTip": "اگر محسوس ہو کہ جملہ تھوڑا سخت نکل گیا تو فوراً \"Sorry, let me ask that more politely...\" کہہ کر لہجہ نرم کر لیں۔"
+          }
+        }
+      },
+      {
+        "id": "u9-l6",
+        "unitId": "u9",
+        "orderIndex": 6,
+        "title": "Role-Play: Rearranging a Busy Study & Sports Afternoon",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Hold a lively 6-turn conversation negotiating a packed afternoon timetable so you finish test revision and still enjoy cricket practice.",
+          "whyMatters": "Balancing homework, extra practice, and rest in real-time conversation builds everyday fluency and time-management confidence.",
+          "urduIntro": "اس رول پلے میں آپ امتحان کی تیاری اور کھیل کے وقت میں توازن قائم کرنے کے لیے ساتھی کے ساتھ مصروف دوپہر کا شیڈول طے کرنے کی مشق کریں گے۔",
+          "scenario": {
+            "setting": "School Canteen Table, Gujranwala",
+            "role": "Classmate reorganizing an afternoon study and sports plan during break",
+            "goal": "Negotiate a realistic schedule using \"prioritize\", \"catch up\", \"manage time\", and \"take a break\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common everyday timetable slips, then reveal the natural English version:",
+            "slipSentence": "I am having math test tomorrow, so let us prepone our study session to three.",
+            "correctedSentence": "I have a math test tomorrow, so let us move our study session earlier to three o’clock.",
+            "why": "Say \"I have a test\" (not \"I am having test\") and \"move earlier\" (instead of \"prepone\")."
+          },
+          "conceptTitle": "Prioritize Clearly, Move Times Smoothly & Protect Rest",
+          "conceptLead": "Negotiate busy school afternoons calmly using natural time verbs:",
+          "urduConcept": "مصروف دوپہر کا منصوبہ بناتے وقت ترجیحات طے کریں اور \"move earlier\" اور \"prioritize\" جیسے قدرتی الفاظ استعمال کریں۔",
+          "keyRules": [
+            {
+              "title": "State Fixed Commitments With \"Have\"",
+              "rule": "Use simple present \"I have a test / practice\" rather than \"I am having\".",
+              "example": "I have a science quiz tomorrow morning, so I must revise first."
+            },
+            {
+              "title": "Use \"Move Earlier\" or \"Move Later\"",
+              "rule": "English uses \"move earlier\" / \"bring forward\" instead of \"prepone\".",
+              "example": "Could we move our study session earlier to half past three?"
+            },
+            {
+              "title": "Prioritize & Schedule a Short Break",
+              "rule": "Explain what comes first with \"prioritize\" and show how you will \"catch up\" and \"take a break\".",
+              "example": "Let us prioritize math first, take a break at five, and still play cricket on time."
+            }
+          ],
+          "badExample": "\"I am having test tomorrow, prepone study and cancel rest.\"",
+          "goodExample": "\"I have a math test tomorrow, so let us move our study session earlier, prioritize algebra first, and still take a short break before cricket.\"",
+          "examples": [
+            {
+              "sentence": "I have an English test tomorrow, so I need to prioritize my grammar revision first.",
+              "tip": "Combines accurate \"I have\" with the target verb \"prioritize\"."
+            },
+            {
+              "sentence": "Could we move our study session earlier so we can catch up before cricket practice?",
+              "tip": "Replaces \"prepone\" cleanly and uses \"catch up\"."
+            },
+            {
+              "sentence": "If we manage time well from three to four, we can take a break and reach the field on time.",
+              "tip": "Links cause and result smoothly for a realistic afternoon plan."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "I am having a math test tomorrow morning.",
+              "naturalEnglish": "I have a math test tomorrow morning.",
+              "urduHint": "کسی امتحان یا کلاس کے ہونے کے لیے \"I have...\" استعمال کریں، \"I am having...\" نہیں۔",
+              "explanation": "For scheduled tests, classes, or appointments, use simple present \"I have\", not \"I am having\"."
+            },
+            {
+              "commonSlip": "Can we prepone the study session to three o’clock?",
+              "naturalEnglish": "Can we move our study session earlier to three o’clock?",
+              "urduHint": "عالمی انگریزی میں \"prepone\" کے بجائے \"move earlier\" یا \"bring forward\" استعمال ہوتا ہے۔",
+              "explanation": "\"Move earlier\" or \"bring forward\" is universally understood in clear international English."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Usman",
+              "line": "Saad, I just checked my diary — I have a math test tomorrow, and cricket practice starts at five!",
+              "highlight": "I have a math test tomorrow",
+              "urduGloss": "سعد، میں نے ابھی ڈائری دیکھی — کل میرا ریاضی کا ٹیسٹ ہے، اور کرکٹ پریکٹس پانچ بجے شروع ہوتی ہے!"
+            },
+            {
+              "speaker": "Saad",
+              "line": "No problem! Let us manage time smartly so you do not miss either one. Which topic should you prioritize first?",
+              "highlight": "manage time smartly",
+              "urduGloss": "کوئی مسئلہ نہیں! آئیے وقت کا اچھا استعمال کریں تاکہ دونوں کام ہو جائیں۔ پہلے کس موضوع کو ترجیح دینی ہے؟"
+            },
+            {
+              "speaker": "Usman",
+              "line": "I need to prioritize fractions and catch up on two worksheets I missed on Tuesday.",
+              "highlight": "prioritize fractions and catch up",
+              "urduGloss": "مجھے پہلے کسور کو ترجیح دینی ہے اور منگل کی دو چھوٹی ہوئی ورک شیٹس پوری کرنی ہیں۔"
+            },
+            {
+              "speaker": "Saad",
+              "line": "Then could we move our study session earlier to half past three right here at the library table?",
+              "highlight": "move our study session earlier",
+              "urduGloss": "تو کیا ہم اپنا مطالعہ سیشن پہلے کر کے ساڑھے تین بجے یہیں لائبریری ٹیبل پر رکھ سکتے ہیں؟"
+            },
+            {
+              "speaker": "Usman",
+              "line": "That works great! If we focus hard until four forty-five, we can take a break and grab water.",
+              "highlight": "take a break",
+              "urduGloss": "یہ بہت زبردست ہے! اگر ہم پونے پانچ تک پوری توجہ سے پڑھیں تو تھوڑا آرام کر کے پانی پی سکتے ہیں۔"
+            },
+            {
+              "speaker": "Saad",
+              "line": "Exactly — then we will reach the Gujranwala school field on time and feel calm for tomorrow’s test.",
+              "highlight": "on time",
+              "urduGloss": "بالکل — پھر ہم گوجرانوالہ اسکول کے میدان میں وقت پر پہنچ جائیں گے اور کل کے ٹیسٹ کے لیے پُرسکون ہوں گے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "prioritize",
+              "stressGuide": "pry-OR-ih-tyze",
+              "ipa": "/praɪˈɒr.ɪ.taɪz/",
+              "tip": "Stress the second syllable \"OR\" strongly and glide smoothly into \"-tyze\"."
+            },
+            {
+              "word": "balance",
+              "stressGuide": "BAL-uns",
+              "ipa": "/ˈbæl.əns/",
+              "tip": "Stress the first syllable \"BAL\" clearly with a gentle \"-uns\" ending."
+            },
+            {
+              "word": "revision",
+              "stressGuide": "rih-VIZH-un",
+              "ipa": "/rɪˈvɪʒ.ən/",
+              "tip": "Keep the middle \"zh\" sound smooth and soft, never harsh."
+            }
+          ],
+          "shadowLines": [
+            "I have a math test tomorrow, so could we move our study session earlier to half past three?",
+            "If we prioritize revision first and manage time well, we can still take a break before sports."
+          ],
+          "speakPrompt": "Negotiate a busy afternoon plan with a partner so you prioritize test revision, catch up on notes, and still reach sports practice on time.",
+          "speakStarter": "\"I have ______ tomorrow, so let us move our study session earlier to ______. First I will prioritize ______, and then ______.\"",
+          "speakingFrame": [
+            "1. State your clash clearly using \"I have...\" (\"I have a test tomorrow, and practice at...\").",
+            "2. Propose moving the study slot earlier and say what you will prioritize.",
+            "3. Confirm how you will take a short break and arrive on time."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Before exam week, we ______ our hardest chapters first while our minds are fresh.",
+              "opts": [
+                "prioritize",
+                "borrow",
+                "lend"
+              ],
+              "ans": "prioritize",
+              "category": "collocation",
+              "explanation": "\"Prioritize\" means placing your most important work first."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. After missing one lesson, Bilal stayed twenty minutes to ______ up on his notes.",
+              "opts": [
+                "hold",
+                "catch",
+                "take"
+              ],
+              "ans": "catch",
+              "category": "collocation",
+              "explanation": "\"Catch up on [notes/work]\" is the natural phrasal verb for completing missed work."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which polite suggestion works best when proposing a new study time to a friend?",
+              "opts": [
+                "Come at three sharp, do not argue.",
+                "Could we move our study session earlier to half past three?",
+                "You must study now."
+              ],
+              "ans": "Could we move our study session earlier to half past three?",
+              "category": "register",
+              "explanation": "\"Could we move...\" invites your partner’s agreement respectfully."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Last Friday our group ______ time well and finished both math revision and cricket.",
+              "opts": [
+                "manages",
+                "managing",
+                "managed"
+              ],
+              "ans": "managed",
+              "category": "tense",
+              "explanation": "\"Last Friday\" signals a completed past event, requiring simple past \"managed\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence avoids the slips \"I am having test\" and \"prepone\"?",
+              "opts": [
+                "I have a science test tomorrow, so let us move our study session earlier.",
+                "I am having a science test tomorrow, so let us prepone our session.",
+                "I having science test tomorrow, let us prepone earlier."
+              ],
+              "ans": "I have a science test tomorrow, so let us move our study session earlier.",
+              "category": "error_spot",
+              "explanation": "Use \"I have a test\" and \"move ... earlier\" in clear standard English."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words describing how you and a classmate in Gujranwala rearranged a busy afternoon to prioritize test revision, catch up on worksheets, and still take a break before sports.",
+          "writingPlaceholder": "Example: Yesterday at the canteen table in Gujranwala, I realized I had a math test and cricket practice on the same afternoon...",
+          "writingSample": "Yesterday at the school canteen table in Gujranwala, I realized I have a math test on Wednesday and cricket practice at five. Instead of panicking, my partner and I decided to manage time calmly. First, we chose to move our study session earlier to half past three so I could prioritize fractions and catch up on two missed worksheets. Afterward, we took a quick break for water and still reached the sports ground on time feeling confident.",
+          "rubricKeywords": [
+            "prioritize",
+            "catch",
+            "manage",
+            "break",
+            "schedule",
+            "time"
+          ],
+          "writingChecklist": [
+            "Explain how you moved a study slot earlier and prioritized key work.",
+            "Use \"catch up\", \"manage time\", or \"take a break\" naturally.",
+            "Avoid \"I am having test\" and \"prepone\"."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "catch up on",
+              "linkingGuide": "KATCH-up-on",
+              "ipa": "/kætʃ ʌp ɒn/",
+              "tip": "Link all three short words smoothly so \"catch up on\" sounds like one steady beat."
+            },
+            {
+              "phrase": "move it earlier",
+              "linkingGuide": "MOOV-it UR-lee-er",
+              "ipa": "/muːv ɪt ˈɜː.li.ər/",
+              "tip": "Connect \"move\" straight into \"it\" and lift your voice gently on \"UR-lier\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you need to revise a suggested time while negotiating a schedule with a friend:",
+            "phrases": [
+              "Wait — three o’clock is too tight for me; could we try half past three instead?",
+              "Let me double-check my afternoon timetable for one second.",
+              "So we are revising first and playing right after — did I get that right?"
+            ],
+            "urduTip": "اگر طے کیا گیا وقت مناسب نہ ہو تو \"could we try ... instead?\" کہہ کر نیا وقت تجویز کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u9-l7",
+        "unitId": "u9",
+        "orderIndex": 7,
         "title": "Unit 2 Daily Routines & Polite Requests Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 17,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Combine everything from Unit 2 into a calm 2-minute spoken overview of a balanced school day plus two courteous classroom requests.",
@@ -2236,21 +3468,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "punctual",
-              "stressGuide": "PUNK-chu-al",
+              "stressGuide": "PUNK-choo-ul",
               "ipa": "/ˈpʌŋk.tʃu.əl/",
-              "tip": "Stress PUNK crisply and glide smoothly through \"chu-al\"."
+              "tip": "Stress the first syllable \"PUNK\" clearly as you share your routine."
             },
             {
               "word": "courteous",
               "stressGuide": "KUR-tee-us",
               "ipa": "/ˈkɜː.ti.əs/",
-              "tip": "Keep the first syllable strong and finish softly with \"tee-us\"."
+              "tip": "Keep the opening \"KUR\" smooth and clear when modeling polite tone."
             },
             {
-              "word": "schedule",
-              "stressGuide": "SHED-yool",
-              "ipa": "/ˈʃed.juːl/",
-              "tip": "Keep steady stress on SHED so the word stays crisp in fluent speech."
+              "word": "prioritize",
+              "stressGuide": "pry-OR-ih-tyze",
+              "ipa": "/praɪˈɒr.ɪ.taɪz/",
+              "tip": "Lift \"OR\" cleanly to emphasize how you plan your day."
             }
           ],
           "shadowLines": [
@@ -2267,63 +3499,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which request uses \"lend\" and a polite modal accurately?",
+              "prompt": "1. Before leaving the study hall, please ______ on the hallway light carefully.",
               "opts": [
-                "Give me your notebook now.",
-                "Excuse me, could you lend me your notebook for five minutes?",
-                "Borrow me your notebook quickly."
+                "open",
+                "turn",
+                "start"
               ],
-              "ans": "Excuse me, could you lend me your notebook for five minutes?",
-              "category": "structure",
-              "explanation": "\"Excuse me, could you lend me...\" combines polite framing with the right verb."
+              "ans": "turn",
+              "category": "collocation",
+              "explanation": "In English we \"turn on\" / \"switch on\" lights and fans, never \"open the light\"."
             },
             {
               "id": "q2",
-              "prompt": "2. On weekdays our English study group ______ at four in the afternoon.",
+              "prompt": "2. Which request sounds most courteous when asking a librarian to hold a book in advance?",
               "opts": [
-                "meeting",
-                "meet",
-                "meets"
+                "Keep that book for me tomorrow.",
+                "You should give me that book first.",
+                "Excuse me, Sir, could you please hold this reference book in advance?"
               ],
-              "ans": "meets",
-              "category": "tense",
-              "explanation": "\"Our English study group\" is a singular subject, so present simple takes \"meets\"."
+              "ans": "Excuse me, Sir, could you please hold this reference book in advance?",
+              "category": "register",
+              "explanation": "\"Excuse me, Sir, could you please...\" maintains respectful formal tone."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best linking word: \"Our van ran late ______ the heavy rain.\"",
+              "prompt": "3. Every afternoon our study group ______ twenty minutes to catch up on reading.",
               "opts": [
-                "because of",
-                "although",
-                "because"
+                "spends",
+                "spending",
+                "spend"
               ],
-              "ans": "because of",
-              "category": "connector",
-              "explanation": "Use \"because of\" before a noun phrase (\"the heavy rain\")."
+              "ans": "spends",
+              "category": "tense",
+              "explanation": "\"Our study group\" is singular, so present simple takes \"spends\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence uses \"every\" accurately?",
+              "prompt": "4. Which sentence uses \"every day\" accurately without an extra plural \"-s\"?",
               "opts": [
-                "Every day I practice speaking aloud for fifteen minutes.",
-                "Every days I practice speaking aloud for fifteen minutes.",
-                "Every mornings I practice speaking aloud for fifteen minutes."
+                "Every day I read English aloud for fifteen minutes.",
+                "Every days I read English aloud for fifteen minutes.",
+                "Every daily I read English aloud for fifteen minutes."
               ],
-              "ans": "Every day I practice speaking aloud for fifteen minutes.",
+              "ans": "Every day I read English aloud for fifteen minutes.",
               "category": "error_spot",
-              "explanation": "Always pair \"every\" with a singular noun: \"every day\", \"every morning\"."
+              "explanation": "\"Every\" is always followed by a singular noun (\"every day\", never \"every days\")."
             },
             {
               "id": "q5",
-              "prompt": "5. Which polite request uses the right verb for classroom lights?",
+              "prompt": "5. Our bus arrives at seven fifteen, ______ I always reach morning assembly on time.",
               "opts": [
-                "You open the light right now.",
-                "Could you please turn on the light before we read?",
-                "Please open the light before we read."
+                "unless",
+                "so",
+                "although"
               ],
-              "ans": "Could you please turn on the light before we read?",
-              "category": "error_spot",
-              "explanation": "Use \"turn on\" or \"switch on\" for electrical lights and fans, not \"open\"."
+              "ans": "so",
+              "category": "connector",
+              "explanation": "\"So\" cleanly links your early bus arrival to the positive result."
             }
           ],
           "writingPrompt": "Write a polished 60–110 word reflection summarizing how you manage time across the week and why punctual, courteous habits help your classroom.",
@@ -2341,7 +3573,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"every day\" (singular) and accurate prepositions (at + time, on + day).",
             "Include at least one courteous modal request using \"lend\", \"borrow\", or \"turn on\".",
             "Check that all daily-habit verbs stay consistent in present simple."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u1",
+            "prompt": "Bridge from Unit 1: how can you combine a polite teamwork phrase with a courteous time request in one talk?",
+            "answerHint": "Try \"Building on your timetable idea, could we move our group review earlier so we stay on the same page?\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "turn on the light",
+              "linkingGuide": "TURN-on thuh LYTE",
+              "ipa": "/tɜːn ɒn ðə laɪt/",
+              "tip": "Link \"turn\" straight into \"on\" with no pause, keeping \"the\" soft."
+            },
+            {
+              "phrase": "every day",
+              "linkingGuide": "EV-ree DAY",
+              "ipa": "/ˈev.ri deɪ/",
+              "tip": "Blend \"every\" smoothly into two crisp beats (\"EV-ree\") before stressing \"DAY\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your Unit 2 Checkpoint talk if you pause between describing your routine and making a request:",
+            "phrases": [
+              "Let me pause for one second and move from my morning to my evening routine.",
+              "Actually, let me phrase that classroom request more courteously.",
+              "To sum up my routine, prioritizing early revision keeps every day calm."
+            ],
+            "urduTip": "چیک پوائنٹ کے دوران صبح سے شام کی طرف جاتے وقت \"Let me move from my morning to...\" سے بات جوڑیں۔"
+          }
         }
       }
     ]
@@ -2354,7 +3614,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Descriptive Vocabulary & Listening",
     "summary": "Introduce family members, teachers, and neighbourhood helpers with warm personality words and accurate details.",
     "whyItMatters": "Knowing how to describe people respectfully helps you introduce friends, appreciate mentors, and speak warmly in any conversation.",
-    "speakingTargetMin": 34,
+    "speakingTargetMin": 56,
     "objectives": [
       "Describe a person’s appearance, daily role, and character traits using clear adjectives.",
       "Explain how family members and community helpers support local neighbourhoods.",
@@ -2426,6 +3686,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ˌhɑːdˈwɜː.kɪŋ/",
         "urdu": "محنتی",
         "ex": "Hardworking shopkeepers open early every morning to serve our street."
+      },
+      {
+        "word": "thoughtful",
+        "ipa": "/ˈθɔːt.fəl/",
+        "urdu": "خیال رکھنے والا",
+        "ex": "Our thoughtful school librarian saves extra reference books for exam week."
+      },
+      {
+        "word": "compassionate",
+        "ipa": "/kəmˈpæʃ.ən.ət/",
+        "urdu": "ہمدرد / شفیق",
+        "ex": "The compassionate clinic nurse speaks calmly to nervous younger patients."
+      },
+      {
+        "word": "role model",
+        "ipa": "/ˈrəʊl ˌmɒd.əl/",
+        "urdu": "مثالی شخصیت",
+        "ex": "My science teacher is a true role model because she treats every student fairly."
+      },
+      {
+        "word": "count on",
+        "ipa": "/kaʊnt ɒn/",
+        "urdu": "بھروسہ کرنا",
+        "ex": "Every family on our street knows they can count on Uncle Salim for help."
       }
     ],
     "requiresCheckpoint": false,
@@ -2570,7 +3854,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. My uncle ______ as a civil engineer in Islamabad.",
+              "prompt": "1. My older sister ______ as a primary school teacher in Islamabad.",
               "opts": [
                 "work",
                 "works",
@@ -2578,55 +3862,55 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "works",
               "category": "tense",
-              "explanation": "Use present simple with \"-s\" (\"works\") for a singular third-person subject (\"My uncle\")."
+              "explanation": "Third-person singular (\"My older sister\") takes \"-s\": \"works\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Choose the sentence that pairs \"is\" and \"has\" accurately:",
+              "prompt": "2. Our grandmother has a ______ smile that puts every visitor at ease.",
               "opts": [
-                "My grandmother is patient and is a warm smile.",
-                "My grandmother is patient and has a warm smile.",
-                "My grandmother has patient and is a warm smile."
+                "cheerful",
+                "hardly",
+                "quickly"
               ],
-              "ans": "My grandmother is patient and has a warm smile.",
-              "category": "structure",
-              "explanation": "Use \"is\" before adjectives (\"patient\") and \"has\" before features or possessions (\"a warm smile\")."
+              "ans": "cheerful",
+              "category": "collocation",
+              "explanation": "\"A cheerful smile\" is a natural adjective + noun collocation."
             },
             {
               "id": "q3",
-              "prompt": "3. Which connector links a personality trait to its supporting example?",
+              "prompt": "3. Which introduction sounds warmest and most natural in a classroom circle?",
               "opts": [
-                "My friend is generous because he shares his notes before quizzes.",
-                "My friend is generous unless he shares his notes before quizzes.",
-                "My friend is generous although he shares his notes before quizzes."
+                "I would like to introduce my cousin Tariq, who is cheerful and generous.",
+                "This boy is cousin brother Tariq.",
+                "Look at Tariq, he is my real friend."
               ],
-              "ans": "My friend is generous because he shares his notes before quizzes.",
-              "category": "connector",
-              "explanation": "\"Because\" connects the trait (generous) directly to the proof (sharing notes)."
+              "ans": "I would like to introduce my cousin Tariq, who is cheerful and generous.",
+              "category": "register",
+              "explanation": "\"I would like to introduce...\" is a warm, polite way to introduce someone."
             },
             {
               "id": "q4",
-              "prompt": "4. Which introduction uses the natural English word for a cousin?",
+              "prompt": "4. My mentor is soft-spoken, ______ she explains every problem with great clarity.",
               "opts": [
-                "He is my cousin Tariq.",
-                "He is my cousin brother Tariq.",
-                "He is my real cousin brother Tariq."
+                "yet",
+                "because of",
+                "during"
               ],
-              "ans": "He is my cousin Tariq.",
-              "category": "error_spot",
-              "explanation": "In English, never add \"brother\" or \"sister\" after \"cousin\"."
+              "ans": "yet",
+              "category": "connector",
+              "explanation": "\"Yet\" nicely joins two complementary qualities."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence introduces a sister naturally?",
+              "prompt": "5. Which sentence introduces a relative cleanly without redundant words?",
               "opts": [
-                "Sana is my real sister, and she is very cheerful.",
-                "Sana is real sister of me, and she is very cheerful.",
-                "Sana is my older sister, and she is very cheerful."
+                "He is my cousin brother from Lahore.",
+                "She is my real sister in college.",
+                "He is my cousin from Lahore, and we play badminton together."
               ],
-              "ans": "Sana is my older sister, and she is very cheerful.",
+              "ans": "He is my cousin from Lahore, and we play badminton together.",
               "category": "error_spot",
-              "explanation": "Say \"my sister\" or \"my older/younger sister\" rather than \"real sister\"."
+              "explanation": "Say simply \"cousin\" (never \"cousin brother/sister\") in standard English."
             }
           ],
           "writingPrompt": "Write a warm 45–90 word introduction about one family member or close friend, describing their role and two personality traits with examples.",
@@ -2644,7 +3928,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use natural family terms (\"cousin\", \"older sister\") without \"cousin brother\" or \"real sister\".",
             "Pair \"is\" with adjectives and \"has\" with features accurately.",
             "Support each personality word with one clear everyday example."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u9",
+            "prompt": "Quick recall from Unit 2: how do you mention a family member’s daily routine cleanly in simple present?",
+            "answerHint": "Use third-person \"-s/-es\" (\"My sister wakes up at six and walks to college on time\")."
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "works as a",
+              "linkingGuide": "WURKS-az-uh",
+              "ipa": "/wɜːks æz ə/",
+              "tip": "Blend \"works\" + \"as\" + weak \"a\" smoothly before naming a person’s job."
+            },
+            {
+              "phrase": "close friend",
+              "linkingGuide": "KLOHS frend",
+              "ipa": "/kləʊs frend/",
+              "tip": "Pronounce \"close\" with a crisp \"s\" sound (not \"z\") when meaning dear or near."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you want to clarify how someone is related to you during an introduction:",
+            "phrases": [
+              "Let me clarify — he is my uncle’s son, so he is my cousin.",
+              "Actually, she is my older sister and also my best study partner.",
+              "Give me a second to think of the best word to describe her personality."
+            ],
+            "urduTip": "تعارف کراتے وقت رشتہ واضح کرنے کے لیے \"Let me clarify...\" اعتماد سے استعمال کریں۔"
+          }
         }
       },
       {
@@ -2787,63 +4099,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which word describes a teacher who can always be trusted to keep promises?",
+              "prompt": "1. Many younger students look ______ to our science teacher because she is patient.",
               "opts": [
-                "unexpected",
-                "dependable",
-                "nervous"
+                "up",
+                "on",
+                "at"
               ],
-              "ans": "dependable",
-              "category": "structure",
-              "explanation": "\"Dependable\" means reliable and trustworthy in everyday duties."
+              "ans": "up",
+              "category": "collocation",
+              "explanation": "\"Look up to [someone]\" means to admire and respect them."
             },
             {
               "id": "q2",
-              "prompt": "2. Every morning Uncle Rashid ______ the library doors five minutes early.",
+              "prompt": "2. Our lab mentor is dependable ______ he checks every workstation before class.",
               "opts": [
-                "unlocking",
-                "unlocks",
-                "unlock"
+                "however",
+                "because",
+                "unless"
               ],
-              "ans": "unlocks",
-              "category": "tense",
-              "explanation": "Use third-person present simple \"unlocks\" for a repeated daily habit."
+              "ans": "because",
+              "category": "connector",
+              "explanation": "\"Because\" connects a character adjective directly to its real-life proof."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to link a calm style with firm lab safety:",
+              "prompt": "3. Every morning Uncle Rashid ______ the library reading tables before students arrive.",
               "opts": [
-                "Our lab instructor is soft-spoken, because he is firm about safety goggles.",
-                "Our lab instructor is soft-spoken, so he is firm about safety goggles.",
-                "Our lab instructor is soft-spoken, yet he is firm about safety goggles."
+                "organizing",
+                "organize",
+                "organizes"
               ],
-              "ans": "Our lab instructor is soft-spoken, yet he is firm about safety goggles.",
-              "category": "connector",
-              "explanation": "\"Yet\" gracefully contrasts two complementary traits (gentle voice + strict safety standards)."
+              "ans": "organizes",
+              "category": "tense",
+              "explanation": "Present simple third-person singular takes \"organizes\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence states a person’s job naturally without extra filler?",
+              "prompt": "4. Which sentence describes a relative’s job cleanly without extra wording?",
               "opts": [
-                "My uncle is a doctor.",
                 "My uncle is a doctor by profession.",
-                "My uncle is doctor by his profession."
+                "My uncle is a dedicated doctor at our local clinic.",
+                "My uncle is having a doctor job."
               ],
-              "ans": "My uncle is a doctor.",
+              "ans": "My uncle is a dedicated doctor at our local clinic.",
               "category": "error_spot",
-              "explanation": "\"Doctor\" already names the job, so drop the redundant phrase \"by profession\"."
+              "explanation": "Simply say \"is a doctor\" — adding \"by profession\" is redundant."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence describes a personal quality with the correct verb form?",
+              "prompt": "5. Which sentence accurately uses \"has\" for a lasting personality quality?",
               "opts": [
-                "Miss Sana has a kind heart and great patience.",
-                "Miss Sana is having a kind heart and great patience.",
-                "Miss Sana having a kind heart and great patience."
+                "She is having a very patient nature.",
+                "She having a kind heart.",
+                "She has a kind heart and listens calmly to every student."
               ],
-              "ans": "Miss Sana has a kind heart and great patience.",
-              "category": "error_spot",
-              "explanation": "Use simple present \"has\" (not \"is having\") for qualities and traits."
+              "ans": "She has a kind heart and listens calmly to every student.",
+              "category": "structure",
+              "explanation": "Use simple present \"has\" (not \"is having\") for traits and qualities."
             }
           ],
           "writingPrompt": "Write a 50–95 word Teachers' Day appreciation paragraph about a teacher, librarian, or mentor, highlighting two qualities with real classroom examples.",
@@ -2861,7 +4173,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "State the person’s job concisely without writing \"by profession\".",
             "Use \"has\" (never \"is having\") when describing qualities or strengths.",
             "Include at least two Unit 3 adjectives backed by concrete everyday habits."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "has a kind heart",
+              "linkingGuide": "HAZ-uh KYND hahrt",
+              "ipa": "/hæz ə kaɪnd hɑːt/",
+              "tip": "Connect \"has\" + weak \"a\" cleanly, then emphasize \"KIND heart\"."
+            },
+            {
+              "phrase": "look up to",
+              "linkingGuide": "LUK-up too",
+              "ipa": "/lʊk ʌp tuː/",
+              "tip": "Link \"look\" + \"up\" together as one smooth phrasal verb before \"to\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you describe a trait and realize you should add a real example to back it up:",
+            "phrases": [
+              "Let me give a quick example of why I call her dependable.",
+              "What I mean by patient is that he always checks if everyone understood.",
+              "Actually, \"dedicated\" fits her work even better than \"busy\"."
+            ],
+            "urduTip": "کسی کی خوبی بیان کرنے کے بعد \"Let me give a quick example...\" کہہ کر ایک مختصر مثال ضرور دیں۔"
+          }
         }
       },
       {
@@ -2973,21 +4308,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "neighbourhood",
-              "stressGuide": "NAY-buh-hood",
+              "stressGuide": "NAY-ber-hood",
               "ipa": "/ˈneɪ.bə.hʊd/",
-              "tip": "Stress NAY clearly at the start; the \"gh\" is completely silent."
+              "tip": "Stress \"NAY\" clearly and keep the middle \"ber\" quick and soft."
             },
             {
-              "word": "dedicated",
-              "stressGuide": "DED-i-kay-tid",
-              "ipa": "/ˈded.ɪ.keɪ.tɪd/",
-              "tip": "Emphasize DED strongly and keep the middle vowel crisp."
+              "word": "volunteer",
+              "stressGuide": "vol-un-TEER",
+              "ipa": "/ˌvɒl.ənˈtɪər/",
+              "tip": "Place primary stress on the final syllable \"TEER\"."
             },
             {
-              "word": "generous",
-              "stressGuide": "JEN-uh-rus",
-              "ipa": "/ˈdʒen.ər.əs/",
-              "tip": "Keep it to three smooth syllables (JEN-uh-rus) with stress on JEN."
+              "word": "community",
+              "stressGuide": "kuh-MYOO-nuh-tee",
+              "ipa": "/kəˈmjuː.nə.ti/",
+              "tip": "Lift the second syllable \"MYOO\" cleanly when talking about local helpers."
             }
           ],
           "shadowLines": [
@@ -3004,63 +4339,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Nurse Rubina has served our neighbourhood clinic ______ nine years.",
+              "prompt": "1. Which greeting sounds most natural and respectful when opening a guest interview?",
               "opts": [
-                "since",
-                "for",
-                "from"
+                "What is your good name?",
+                "Assalam-o-Alaikum, thank you for joining us — could you introduce yourself?",
+                "Tell your name and job fast."
               ],
-              "ans": "for",
-              "category": "structure",
-              "explanation": "Use \"for\" with a length of time (\"for nine years\") and \"since\" with a starting point (\"since 2017\")."
+              "ans": "Assalam-o-Alaikum, thank you for joining us — could you introduce yourself?",
+              "category": "register",
+              "explanation": "Natural English uses \"May I ask your name?\" or \"Could you introduce yourself?\", never \"What is your good name?\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Last winter local rescue volunteers ______ blankets to twenty families.",
+              "prompt": "2. Friendly neighbours always ______ a hand whenever an elderly family carries heavy boxes.",
               "opts": [
-                "delivered",
-                "delivering",
-                "deliver"
+                "lend",
+                "make",
+                "do"
               ],
-              "ans": "delivered",
-              "category": "tense",
-              "explanation": "\"Last winter\" marks a finished past event, so use past simple \"delivered\"."
+              "ans": "lend",
+              "category": "collocation",
+              "explanation": "\"Lend a hand\" is a warm English idiom meaning to offer practical help."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the warmest transition before asking your next interview question:",
+              "prompt": "3. How long ______ you worked at this community clinic in Quetta?",
               "opts": [
-                "Whatever, what advice do you have for students?",
-                "Okay finish that — tell me your advice now.",
-                "That sounds truly inspiring — may I ask what advice you have for students?"
+                "are",
+                "did",
+                "have"
               ],
-              "ans": "That sounds truly inspiring — may I ask what advice you have for students?",
-              "category": "connector",
-              "explanation": "Reacting warmly before asking a polite follow-up keeps an interview respectful and natural."
+              "ans": "have",
+              "category": "tense",
+              "explanation": "Use \"How long have you worked...?\" for actions that started in the past and continue today."
             },
             {
               "id": "q4",
-              "prompt": "4. Which question politely asks a guest for their name?",
+              "prompt": "4. First we thanked the clinic nurse; ______, we asked what inspires her daily work.",
               "opts": [
-                "Tell me your good name right now.",
-                "May I ask your name, please?",
-                "What is your good name, sir?"
+                "next",
+                "although",
+                "unless"
               ],
-              "ans": "May I ask your name, please?",
-              "category": "error_spot",
-              "explanation": "Standard English uses \"May I ask your name?\" or \"Could you introduce yourself?\" instead of \"What is your good name?\"."
+              "ans": "next",
+              "category": "connector",
+              "explanation": "\"Next\" smoothly advances a sequence of interview steps."
             },
             {
               "id": "q5",
-              "prompt": "5. Which question correctly asks how long someone has held their role?",
+              "prompt": "5. Which question avoids the phrasing slip \"Since how many years you work here\"?",
               "opts": [
-                "Since how many years you work at this clinic?",
-                "From how many years are you working here?",
-                "How long have you worked at this clinic?"
+                "Since how many years you work here?",
+                "How long have you worked in our neighbourhood?",
+                "From how much years are you working here?"
               ],
-              "ans": "How long have you worked at this clinic?",
+              "ans": "How long have you worked in our neighbourhood?",
               "category": "error_spot",
-              "explanation": "Use \"How long have you worked...?\" to ask about ongoing service clearly."
+              "explanation": "Ask \"How long have you worked...?\" instead of \"Since how many years...\"."
             }
           ],
           "writingPrompt": "Write a 55–100 word school-newsletter summary introducing a community helper you interviewed, sharing how long they have served and why your neighbourhood appreciates them.",
@@ -3078,7 +4413,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "State how long the helper has served using \"has worked / served for [years]\".",
             "Avoid \"good name\" or \"by profession\" in your summary.",
             "Include at least two Unit 3 vocabulary words (dedicated, generous, neighbourhood, lend a hand)."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "may I ask your name",
+              "linkingGuide": "may-eye AHSK yer naym",
+              "ipa": "/meɪ aɪ ɑːsk jɔː neɪm/",
+              "tip": "Soften \"your\" to \"yer\" and keep your voice warm and respectful."
+            },
+            {
+              "phrase": "lend a hand",
+              "linkingGuide": "LEND-uh hand",
+              "ipa": "/lend ə hænd/",
+              "tip": "Link \"lend\" smoothly into weak \"a\" before landing crisply on \"hand\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When interviewing a guest helper and you want to check a detail respectfully:",
+            "phrases": [
+              "Thank you for sharing that — could I ask one quick follow-up question?",
+              "Just to make sure I wrote that accurately, how long have you worked here?",
+              "Let me pause a moment to note down your advice for our school newsletter."
+            ],
+            "urduTip": "مہمان کا انٹرویو لیتے وقت اگلا سوال پوچھنے کے لیے \"could I ask one quick follow-up question?\" بولیں۔"
+          }
         }
       },
       {
@@ -3190,21 +4548,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "hardworking",
-              "stressGuide": "hard-WUR-king",
+              "stressGuide": "hahrd-WUR-king",
               "ipa": "/ˌhɑːdˈwɜː.kɪŋ/",
-              "tip": "Place main stress on WUR while keeping \"hard\" steady and clear."
+              "tip": "Put clear stress on \"WUR\" so the compound adjective sounds energetic and warm."
             },
             {
-              "word": "mentor",
-              "stressGuide": "MEN-tor",
-              "ipa": "/ˈmen.tɔːr/",
-              "tip": "Stress the opening syllable MEN cleanly."
+              "word": "respectful",
+              "stressGuide": "rih-SPEKT-ful",
+              "ipa": "/rɪˈspekt.fəl/",
+              "tip": "Stress the middle syllable \"SPEKT\" and keep \"-ful\" gentle."
             },
             {
-              "word": "cheerful",
-              "stressGuide": "CHEER-ful",
-              "ipa": "/ˈtʃɪə.fəl/",
-              "tip": "Keep CHEER bright and steady and soften the final \"ful\"."
+              "word": "admire",
+              "stressGuide": "ud-MY-er",
+              "ipa": "/ədˈmaɪər/",
+              "tip": "Lift \"MY\" clearly when closing a tribute about someone you respect."
             }
           ],
           "shadowLines": [
@@ -3221,63 +4579,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which closing sentence explains why you admire someone naturally?",
+              "prompt": "1. Our school librarian is a true role ______ because she treats every student fairly.",
               "opts": [
-                "I look up her because she stays patient and generous every day.",
-                "I look up to her because she stays patient and generous every day.",
-                "I look to up her because she stays patient and generous every day."
+                "chart",
+                "model",
+                "copy"
               ],
-              "ans": "I look up to her because she stays patient and generous every day.",
-              "category": "structure",
-              "explanation": "The complete phrasal verb is \"look up to [someone]\"."
+              "ans": "model",
+              "category": "collocation",
+              "explanation": "\"Role model\" is the standard English phrase for a person whose good character inspires others."
             },
             {
               "id": "q2",
-              "prompt": "2. Last month Uncle Saleem ______ three students' bicycles before morning assembly.",
+              "prompt": "2. Our neighbour is very ______ and opens his bookstore early every morning.",
               "opts": [
-                "repaired",
-                "repair",
-                "repairing"
+                "hardworking",
+                "much hardworking",
+                "very much hardworking"
               ],
-              "ans": "repaired",
-              "category": "tense",
-              "explanation": "Use past simple \"repaired\" for an action completed \"Last month\"."
+              "ans": "hardworking",
+              "category": "error_spot",
+              "explanation": "Use \"very\" directly before adjectives (\"very hardworking\"), never \"very much hardworking\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to add a second positive quality:",
+              "prompt": "3. Which sentence uses the verb \"help\" accurately without an extra preposition?",
               "opts": [
-                "She is dependable; moreover, she mentors younger learners after school.",
-                "She is dependable; however, she mentors younger learners after school.",
-                "She is dependable; unless she mentors younger learners after school."
+                "She always helps to everyone on our street.",
+                "She always helps everyone on our street.",
+                "She always helping to everyone on our street."
               ],
-              "ans": "She is dependable; moreover, she mentors younger learners after school.",
-              "category": "connector",
-              "explanation": "\"Moreover\" smoothly adds a second supporting strength to your portrait."
+              "ans": "She always helps everyone on our street.",
+              "category": "structure",
+              "explanation": "In English, \"help\" takes its object directly (\"helps everyone\"), never \"helps to everyone\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence uses the right intensifier before \"hardworking\"?",
+              "prompt": "4. Last winter our community helper ______ clean drinking water during the neighbourhood drive.",
               "opts": [
-                "Our school gardener is too much hardworking.",
-                "Our school gardener is very hardworking.",
-                "Our school gardener is very much hardworking."
+                "organize",
+                "organizes",
+                "organized"
               ],
-              "ans": "Our school gardener is very hardworking.",
-              "category": "error_spot",
-              "explanation": "Use \"very\" (not \"very much\" or \"too much\") directly before positive adjectives like \"hardworking\"."
+              "ans": "organized",
+              "category": "tense",
+              "explanation": "\"Last winter\" requires simple past tense \"organized\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses the verb \"help\" accurately?",
+              "prompt": "5. He is dependable and generous; ______, every family on our lane admires him.",
               "opts": [
-                "She always helps to everyone on our lane.",
-                "She always helping to everyone on our lane.",
-                "She always helps everyone on our lane."
+                "therefore",
+                "unless",
+                "before"
               ],
-              "ans": "She always helps everyone on our lane.",
-              "category": "error_spot",
-              "explanation": "Place the object directly after \"helps\" without \"to\": \"helps everyone\"."
+              "ans": "therefore",
+              "category": "connector",
+              "explanation": "\"Therefore\" links a person’s strong character traits directly to why others admire them."
             }
           ],
           "writingPrompt": "Write a structured 60–105 word portrait of someone you admire for a Community Heroes exhibit. Include who they are, two traits with real examples, and why you look up to them.",
@@ -3295,17 +4653,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Follow the 3-part structure: Who they are -> Two traits with proof -> Why I look up to them.",
             "Check that you wrote \"very [adjective]\" (not \"very much\") and \"helps [person]\" (not \"helps to\").",
             "Include at least three Unit 3 vocabulary words naturally."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "helps everyone",
+              "linkingGuide": "HELPS EV-ree-wun",
+              "ipa": "/helps ˈev.ri.wʌn/",
+              "tip": "Link the final \"s\" of \"helps\" straight into \"everyone\" with no extra preposition in between."
+            },
+            {
+              "phrase": "role model",
+              "linkingGuide": "ROHL mod-ul",
+              "ipa": "/ˈrəʊl ˌmɒd.əl/",
+              "tip": "Hold the clear \"oh\" vowel in \"role\" before moving smoothly into \"model\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When reading your portrait aloud and you want to make a compliment sound more specific:",
+            "phrases": [
+              "Let me add one concrete example of how she supports our street.",
+              "To put it better, he is a true role model for younger learners.",
+              "Sorry, I meant to say she helps everyone calmly, without \"to\"."
+            ],
+            "urduTip": "تعریف کو مزید مؤثر بنانے کے لیے \"Let me add one concrete example...\" کہہ کر حقیقی مثال شامل کریں۔"
+          }
         }
       },
       {
         "id": "u10-l5",
         "unitId": "u10",
         "orderIndex": 5,
+        "title": "Expressing Specific Appreciation & Thanking Helpers",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice thanking teachers, librarians, and clinic staff warmly by naming specific actions rather than generic phrases.",
+          "whyMatters": "Specific appreciation makes helpers feel truly valued and teaches you warm, natural English gratitude expressions.",
+          "urduIntro": "اس سبق میں آپ اساتذہ، لائبریرین اور کمیونٹی کی خدمت کرنے والوں کا مخصوص مثالوں کے ساتھ پُرخلوص شکریہ ادا کرنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "School Library & Community Clinic Visit, Bahawalpur",
+            "role": "Student thank-you speaker appreciating library and clinic staff",
+            "goal": "Express specific gratitude using \"thoughtful\", \"compassionate\", \"count on\", and \"lend a hand\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two unnatural phrasing slips in this thank-you remark, then reveal the natural English version:",
+            "slipSentence": "Thank you for your cooperations, Madam. You are very nice nature to all students.",
+            "correctedSentence": "Thank you for your thoughtful support and patience, Madam. You have such a kind and compassionate nature with every student.",
+            "why": "Use uncountable \"support\" / \"cooperation\" (never plural \"cooperations\") and say \"have a kind nature\" (not \"are nice nature\")."
+          },
+          "conceptTitle": "Thank + Name the Trait + Give One Real Action",
+          "conceptLead": "Great thank-you sentences follow a warm three-part rhythm:",
+          "urduConcept": "شکریہ ادا کرنے کے تین مؤثر حصے: پہلے شکریہ کہیں، پھر خوبی کا نام لیں، اور آخر میں ان کا کوئی حقیقی اچھا عمل بیان کریں۔",
+          "keyRules": [
+            {
+              "title": "Use Uncountable Gratitude Nouns",
+              "rule": "Say \"support\", \"guidance\", \"patience\", or \"cooperation\" (singular, never \"cooperations\").",
+              "example": "Thank you so much for your constant support and guidance this term."
+            },
+            {
+              "title": "Pair \"Have\" With \"Nature\" or \"Heart\"",
+              "rule": "Say \"She has a compassionate nature\" rather than \"She is nice nature\".",
+              "example": "Our clinic nurse has a thoughtful and compassionate nature with nervous children."
+            },
+            {
+              "title": "Show Trust With \"Count On\"",
+              "rule": "Use \"count on [someone]\" to express genuine appreciation for reliable helpers.",
+              "example": "Every learner in Bahawalpur knows we can count on Uncle Tariq to lend a hand."
+            }
+          ],
+          "badExample": "\"Thanks for cooperations, you are very nice nature.\"",
+          "goodExample": "\"Thank you for your thoughtful support and patience — we can always count on you to lend a hand calmly.\"",
+          "examples": [
+            {
+              "sentence": "Thank you for your thoughtful guidance when we prepared our science display in Bahawalpur.",
+              "tip": "Specific gratitude tied to a real school event."
+            },
+            {
+              "sentence": "Nurse Farah has a compassionate nature and always reassures younger visitors.",
+              "tip": "Uses \"has a ... nature\" cleanly with \"compassionate\"."
+            },
+            {
+              "sentence": "We truly appreciate how we can count on our librarian to lend a hand before exams.",
+              "tip": "Combines \"appreciate\", \"count on\", and \"lend a hand\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Thank you very much for your cooperations.",
+              "naturalEnglish": "Thank you very much for your support and patience.",
+              "urduHint": "\"cooperation\" یا \"support\" کے آخر میں \"s\" نہیں لگاتے۔",
+              "explanation": "\"Cooperation\", \"support\", and \"guidance\" are uncountable nouns in English, so never add \"-s\"."
+            },
+            {
+              "commonSlip": "She is very nice nature with our class.",
+              "naturalEnglish": "She has a very kind and patient nature with our class.",
+              "urduHint": "\"nature\" بیان کرنے کے لیے \"has a ... nature\" استعمال کریں، \"is nice nature\" نہیں۔",
+              "explanation": "Use \"has a kind/patient nature\" or \"is very kind\" instead of \"is nice nature\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Mariam",
+              "line": "Assalam-o-Alaikum, Uncle Salim! Before exams begin, our class wanted to thank you for your thoughtful support all term.",
+              "highlight": "thank you for your thoughtful support",
+              "urduGloss": "السلام علیکم سلیم انکل! امتحانات شروع ہونے سے پہلے ہماری کلاس پورے ٹرم میں آپ کی خیال رکھنے والی مدد کا شکریہ ادا کرنا چاہتی ہے۔"
+            },
+            {
+              "speaker": "Uncle Salim",
+              "line": "Wa-Alaikum-Assalam, Mariam! That is very kind of your class — I always enjoy keeping the library quiet and welcoming.",
+              "highlight": "quiet and welcoming",
+              "urduGloss": "وعلیکم السلام مریم! یہ آپ کی کلاس کی مہربانی ہے — مجھے لائبریری کو پُرسکون اور خوشگوار رکھنا اچھا لگتا ہے۔"
+            },
+            {
+              "speaker": "Mariam",
+              "line": "We truly appreciate how you always lend a hand when we search for grammar books or past notes.",
+              "highlight": "always lend a hand",
+              "urduGloss": "ہم اس بات کی دل سے قدر کرتے ہیں کہ جب بھی ہم گرامر کی کتابیں تلاش کریں، آپ فوراً مدد کرتے ہیں۔"
+            },
+            {
+              "speaker": "Uncle Salim",
+              "line": "Seeing Bahawalpur students work so hard makes every morning rewarding for me.",
+              "highlight": "makes every morning rewarding",
+              "urduGloss": "بہاولپور کے طلبہ کو محنت کرتے دیکھ کر میری ہر صبح خوشگوار ہو جاتی ہے۔"
+            },
+            {
+              "speaker": "Mariam",
+              "line": "You have such a compassionate and patient nature, and every student knows we can count on you.",
+              "highlight": "we can count on you",
+              "urduGloss": "آپ کی فطرت بہت ہمدرد اور صابر ہے، اور ہر طالب علم جانتا ہے کہ ہم آپ پر بھروسہ کر سکتے ہیں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "thoughtful",
+              "stressGuide": "THAWT-ful",
+              "ipa": "/ˈθɔːt.fəl/",
+              "tip": "Place your tongue lightly between your teeth for \"th\" and hold the smooth \"AWT\" vowel."
+            },
+            {
+              "word": "compassionate",
+              "stressGuide": "kum-PASH-uh-nut",
+              "ipa": "/kəmˈpæʃ.ən.ət/",
+              "tip": "Stress the second syllable \"PASH\" clearly and keep the last two syllables soft."
+            },
+            {
+              "word": "appreciate",
+              "stressGuide": "uh-PREE-shee-ayt",
+              "ipa": "/əˈpriː.ʃi.eɪt/",
+              "tip": "Lift \"PREE\" strongly and glide smoothly into \"-shee-ayt\"."
+            }
+          ],
+          "shadowLines": [
+            "Thank you for your thoughtful support and patience whenever our class visits the library.",
+            "She has a compassionate nature, and every family knows they can count on her to lend a hand."
+          ],
+          "speakPrompt": "Thank a school librarian, teacher, or community clinic helper by naming two traits and one specific helpful action.",
+          "speakStarter": "\"Thank you so much for your ______ support! You have such a ______ nature, and we can always count on you to ______.\"",
+          "speakingFrame": [
+            "1. Open with warm, specific gratitude (\"Thank you for your thoughtful support...\").",
+            "2. Name a specific trait accurately (\"You have a compassionate/patient nature...\").",
+            "3. Mention one concrete action using \"count on\" or \"lend a hand\"."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Which thank-you message sounds warmest and most respectful to a clinic nurse?",
+              "opts": [
+                "Good job, bye.",
+                "Thank you for your thoughtful care and patience with our community today.",
+                "Thanks for cooperations, Nurse."
+              ],
+              "ans": "Thank you for your thoughtful care and patience with our community today.",
+              "category": "register",
+              "explanation": "Specific appreciation with \"thoughtful care and patience\" creates warm, natural register."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Every student in our library knows they can ______ on Uncle Salim for calm guidance.",
+              "opts": [
+                "count",
+                "add",
+                "drop"
+              ],
+              "ans": "count",
+              "category": "collocation",
+              "explanation": "\"Count on [someone]\" is the natural phrasal verb meaning to rely on or trust them."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Our school counsellor ______ a very compassionate nature with nervous learners.",
+              "opts": [
+                "is",
+                "are",
+                "has"
+              ],
+              "ans": "has",
+              "category": "structure",
+              "explanation": "Pair \"has\" with \"a [adjective] nature\" (\"has a compassionate nature\")."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. We thanked the clinic staff warmly ______ they stayed late to organize first-aid kits.",
+              "opts": [
+                "because",
+                "unless",
+                "however"
+              ],
+              "ans": "because",
+              "category": "connector",
+              "explanation": "\"Because\" connects your gratitude directly to the helper’s specific action."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence avoids the slips \"cooperations\" and \"is nice nature\"?",
+              "opts": [
+                "Thank you for your cooperations, you are very nice nature.",
+                "Thank you for your support and patience — you have a very kind nature.",
+                "Thanks for your cooperations and nice nature."
+              ],
+              "ans": "Thank you for your support and patience — you have a very kind nature.",
+              "category": "error_spot",
+              "explanation": "Use uncountable \"support\" and \"have a kind nature\"."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words thanking a librarian, teacher, or clinic helper in Bahawalpur using \"thoughtful\", \"compassionate\", \"count on\", and one specific helpful action.",
+          "writingPlaceholder": "Example: Last week our class visited the school library in Bahawalpur to thank Uncle Salim for his thoughtful support...",
+          "writingSample": "Last week our class visited the school library in Bahawalpur to thank Uncle Salim for his thoughtful support before exam week. He has a compassionate and patient nature, so younger students never feel shy asking him for help. Whenever someone cannot find a grammar reference book, we know we can count on him to lend a hand calmly. Expressing specific appreciation reminded all of us how deeply dedicated community helpers strengthen our school every single day.",
+          "rubricKeywords": [
+            "thoughtful",
+            "compassionate",
+            "count",
+            "patient",
+            "lend",
+            "appreciate"
+          ],
+          "writingChecklist": [
+            "Thank a real school or community helper with specific detail.",
+            "Use \"thoughtful\", \"compassionate\", and \"count on\" naturally.",
+            "Avoid \"cooperations\" and \"is nice nature\"."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "count on you",
+              "linkingGuide": "KOWNT-on yoo",
+              "ipa": "/kaʊnt ɒn juː/",
+              "tip": "Link the final \"t\" of \"count\" smoothly into \"on\" with warm sincerity."
+            },
+            {
+              "phrase": "thank you for your",
+              "linkingGuide": "THANK-yoo fer-yer",
+              "ipa": "/θæŋk juː fə jɔː/",
+              "tip": "Keep \"for your\" light (\"fer-yer\") so the gratitude noun afterward stands out."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you want to make a brief \"thank you\" sound warmer and more specific aloud:",
+            "phrases": [
+              "What I really appreciate is how calmly you helped our group last week.",
+              "Let me say that better — thank you for your patience and guidance.",
+              "Excuse me, I just wanted to add how much our whole class counts on you."
+            ],
+            "urduTip": "محض \"Thank you\" کے بعد \"What I really appreciate is...\" جوڑ کر شکریہ مزید پُراثر بنائیں۔"
+          }
+        }
+      },
+      {
+        "id": "u10-l6",
+        "unitId": "u10",
+        "orderIndex": 6,
+        "title": "Role-Play: Welcoming a New Neighbour to Your Street",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice a friendly 6-turn welcome conversation introducing helpful neighbours, local shopkeepers, and family members on your street.",
+          "whyMatters": "Warm hospitality is central to Pakistani community life — speaking naturally helps new neighbours and guests feel right at home.",
+          "urduIntro": "اس رول پلے میں آپ اپنے محلے میں نئے آنے والے پڑوسی کا پُرتپاک استقبال کرنے اور محلے کے مددگار لوگوں کا تعارف کرانے کی مشق کریں گے۔",
+          "scenario": {
+            "setting": "Residential Courtyard, Hyderabad",
+            "role": "Welcoming young host greeting a classmate whose family just moved onto your lane",
+            "goal": "Ask friendly questions naturally and introduce trusted local helpers using \"neighbourhood\", \"dependable\", \"role model\", and \"cheerful\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common everyday English slips in this welcome chat, then reveal the natural English version:",
+            "slipSentence": "Welcome! Where were you putting up before? Also meet Hassan, he is my real brother.",
+            "correctedSentence": "Welcome to our street! Which neighbourhood did your family move from? Also, please meet Hassan — he is my older brother.",
+            "why": "Ask \"Which street/neighbourhood did you move from?\" instead of \"Where are you putting up?\", and say \"older/younger brother\" instead of \"real brother\"."
+          },
+          "conceptTitle": "Greet Warmly, Ask Friendly Questions & Share Trusted Helpers",
+          "conceptLead": "Make new neighbours feel welcome with three easy hospitality steps:",
+          "urduConcept": "نئے پڑوسی کو خوش آمدید کہنے کے تین آسان قدم: پُرتپاک سلام کریں، نرم سوال پوچھیں، اور محلے کے قابلِ اعتماد لوگوں کا تعارف کرائیں۔",
+          "keyRules": [
+            {
+              "title": "Ask About Their Move Naturally",
+              "rule": "Say \"Which neighbourhood did your family move from?\" or \"Where did you live before?\" instead of \"putting up\".",
+              "example": "Welcome to Hyderabad! Which neighbourhood did your family move from?"
+            },
+            {
+              "title": "Introduce Siblings Clearly",
+              "rule": "Use \"older brother\", \"younger sister\", or simply \"my brother\" instead of \"real brother\".",
+              "example": "Please meet my older brother Hassan — he plays badminton in the park."
+            },
+            {
+              "title": "Recommend Dependable Local Helpers",
+              "rule": "Share one dependable shopkeeper or neighbour with a cheerful detail.",
+              "example": "Uncle Iqbal at the corner grocery is dependable and always greets families with a cheerful smile."
+            }
+          ],
+          "badExample": "\"Where are you putting up before? Meet my real brother.\"",
+          "goodExample": "\"Welcome to our neighbourhood! Which street did your family move from? Please meet my older brother, and let us show you our dependable local bookshop.\"",
+          "examples": [
+            {
+              "sentence": "Welcome to our neighbourhood in Hyderabad — which street did your family move from?",
+              "tip": "Warm, natural hospitality question."
+            },
+            {
+              "sentence": "Please meet my older brother Danish; he is a cheerful mentor to younger kids on our lane.",
+              "tip": "Uses \"older brother\" cleanly plus unit vocabulary."
+            },
+            {
+              "sentence": "Aunty Rashida next door is a true role model and always lends a hand to new families.",
+              "tip": "Highlights a trusted community helper with concrete warmth."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Where were you putting up before moving here?",
+              "naturalEnglish": "Which street or neighbourhood did your family move from?",
+              "urduHint": "رہائش کے بارے میں پوچھتے وقت \"putting up\" کے بجائے \"move from\" یا \"live\" استعمال کریں۔",
+              "explanation": "\"Where did you live before?\" or \"Which neighbourhood did your family move from?\" sounds warm and natural."
+            },
+            {
+              "commonSlip": "He is my real brother and studies in college.",
+              "naturalEnglish": "He is my older brother and studies in college.",
+              "urduHint": "\"real brother\" کی بجائے انگریزی میں \"brother\" یا \"older/younger brother\" کہا جاتا ہے۔",
+              "explanation": "English distinguishes siblings by \"brother\", \"older brother\", or \"younger brother\" rather than \"real brother\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Sadia",
+              "line": "Assalam-o-Alaikum and welcome to our street! My family lives across the courtyard — which neighbourhood did your family move from?",
+              "highlight": "which neighbourhood did your family move from",
+              "urduGloss": "السلام علیکم اور ہماری گلی میں خوش آمدید! ہمارا گھر صحن کے اُس پار ہے — آپ کا خاندان کس محلے سے منتقل ہوا ہے؟"
+            },
+            {
+              "speaker": "Neha",
+              "line": "Wa-Alaikum-Assalam, thank you so much! We moved here from Latifabad yesterday, and everyone already feels so cheerful.",
+              "highlight": "already feels so cheerful",
+              "urduGloss": "وعلیکم السلام، بہت شکریہ! ہم کل لطیف آباد سے یہاں آئے ہیں، اور یہاں سب لوگ بہت خوش مزاج لگتے ہیں۔"
+            },
+            {
+              "speaker": "Sadia",
+              "line": "You will love this neighbourhood in Hyderabad! Please meet my older brother Bilal — he helps carry heavy books upstairs.",
+              "highlight": "my older brother Bilal",
+              "urduGloss": "آپ کو حیدرآباد کا یہ محلہ بہت پسند آئے گا! میرے بڑے بھائی بلال سے ملیے — وہ بھاری کتابیں اوپر پہنچانے میں مدد کرتے ہیں۔"
+            },
+            {
+              "speaker": "Neha",
+              "line": "Nice to meet you both! Could you tell me which local shopkeeper is most dependable for school stationery?",
+              "highlight": "most dependable",
+              "urduGloss": "آپ دونوں سے مل کر خوشی ہوئی! کیا آپ بتا سکتی ہیں کہ اسکول کی اسٹیشنری کے لیے کون سا دکاندار سب سے قابلِ بھروسہ ہے؟"
+            },
+            {
+              "speaker": "Sadia",
+              "line": "Definitely Uncle Farooq at the corner bookstore — he is a true role model because he opens early and knows every textbook.",
+              "highlight": "a true role model",
+              "urduGloss": "یقیناً کونے والی کتابوں کی دکان پر فاروق انکل — وہ ایک مثالی شخصیت ہیں کیونکہ وہ صبح سویرے دکان کھولتے ہیں اور ہر کتاب جانتے ہیں۔"
+            },
+            {
+              "speaker": "Neha",
+              "line": "That is so helpful! Thank you for lending a hand on our very first day here.",
+              "highlight": "lending a hand",
+              "urduGloss": "یہ بہت مددگار بات ہے! ہمارے پہلے ہی دن مدد کرنے کا بہت شکریہ۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "courtyard",
+              "stressGuide": "KORT-yahrd",
+              "ipa": "/ˈkɔːt.jɑːd/",
+              "tip": "Stress \"KORT\" clearly and keep the transition into \"yard\" smooth."
+            },
+            {
+              "word": "welcome",
+              "stressGuide": "WEL-kum",
+              "ipa": "/ˈwel.kəm/",
+              "tip": "Open with a warm, rounded \"w\" sound and stress \"WEL\" brightly."
+            },
+            {
+              "word": "neighbour",
+              "stressGuide": "NAY-ber",
+              "ipa": "/ˈneɪ.bər/",
+              "tip": "Keep the \"gh\" completely silent so the word flows as \"NAY-ber\"."
+            }
+          ],
+          "shadowLines": [
+            "Welcome to our neighbourhood — which street did your family move from?",
+            "Please meet my older brother, and let us introduce you to our dependable local bookshop."
+          ],
+          "speakPrompt": "Welcome a new neighbour to your courtyard, introduce a sibling or friend, and recommend one dependable helper on your street.",
+          "speakStarter": "\"Welcome to our neighbourhood! Which street did your family move from? Please meet my ______, and you can always count on ______ because ______.\"",
+          "speakingFrame": [
+            "1. Greet the new neighbour warmly and ask where their family moved from.",
+            "2. Introduce a family member clearly (e.g., \"my older brother / younger sister\").",
+            "3. Recommend one dependable or cheerful neighbour/shopkeeper as a local role model."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Uncle Farooq is a dependable ______ model for every young learner on our lane.",
+              "opts": [
+                "rule",
+                "role",
+                "road"
+              ],
+              "ans": "role",
+              "category": "collocation",
+              "explanation": "\"Role model\" is the exact English collocation for someone whose example inspires others."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Which welcome question sounds warmest and most polite to a new neighbour?",
+              "opts": [
+                "Why did you come to this street?",
+                "Where were you putting up before?",
+                "Welcome to our neighbourhood — which street did your family move from?"
+              ],
+              "ans": "Welcome to our neighbourhood — which street did your family move from?",
+              "category": "register",
+              "explanation": "Warm hospitality phrasing avoids awkward idioms and makes newcomers feel comfortable."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Yesterday our new neighbours ______ into the house across our Hyderabad courtyard.",
+              "opts": [
+                "moved",
+                "move",
+                "moving"
+              ],
+              "ans": "moved",
+              "category": "tense",
+              "explanation": "\"Yesterday\" calls for simple past \"moved\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Uncle Farooq opens early ______ students can pick up notebooks before assembly.",
+              "opts": [
+                "although",
+                "so that",
+                "unless"
+              ],
+              "ans": "so that",
+              "category": "connector",
+              "explanation": "\"So that\" cleanly explains the helpful purpose behind opening early."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence introduces a sibling naturally without the \"real brother\" slip?",
+              "opts": [
+                "Please meet Bilal, he is my real brother.",
+                "Please meet Bilal — he is my older brother and loves helping neighbours.",
+                "Bilal is my real cousin brother."
+              ],
+              "ans": "Please meet Bilal — he is my older brother and loves helping neighbours.",
+              "category": "error_spot",
+              "explanation": "Use \"my older brother\" or \"my brother\" instead of \"real brother\"."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words recounting how you welcomed a new neighbour in Hyderabad, introduced a sibling, and recommended a dependable helper or role model on your street.",
+          "writingPlaceholder": "Example: Yesterday morning a cheerful new family moved into our neighbourhood in Hyderabad...",
+          "writingSample": "Yesterday morning a cheerful new family moved into the house across our courtyard in Hyderabad. I greeted our new neighbour warmly and asked which neighbourhood her family had moved from. Next, I introduced my older brother Bilal, who offered to lend a hand with two heavy boxes of textbooks. Before heading inside, we told her about Uncle Farooq at the corner bookstore, a dependable role model whom every family on our street trusts completely.",
+          "rubricKeywords": [
+            "neighbourhood",
+            "cheerful",
+            "dependable",
+            "model",
+            "lend",
+            "welcome"
+          ],
+          "writingChecklist": [
+            "Welcome a new neighbour warmly and ask where they moved from.",
+            "Introduce a sibling clearly without saying \"real brother\".",
+            "Recommend a dependable helper or role model on your street."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "welcome to our street",
+              "linkingGuide": "WEL-kum too-owr STREET",
+              "ipa": "/ˈwel.kəm tuː aʊə striːt/",
+              "tip": "Link \"to\" + \"our\" smoothly into \"too-owr\" with warm, welcoming intonation."
+            },
+            {
+              "phrase": "nice to meet you",
+              "linkingGuide": "NYCE tuh MEE-choo",
+              "ipa": "/naɪs tə miːtʃuː/",
+              "tip": "Soften \"to\" to \"tuh\" and blend \"meet\" + \"you\" naturally into \"mee-choo\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you want to slow down or clarify a neighbour’s name during a warm courtyard chat:",
+            "phrases": [
+              "Sorry, could you repeat your family name once more so I remember it?",
+              "Let me point out the corner bookshop from our gate so it is easy to find.",
+              "Actually, Uncle Farooq opens at seven, not eight — good thing I checked!"
+            ],
+            "urduTip": "کسی نئے پڑوسی کا نام درست یاد رکھنے کے لیے نرمی سے دوبارہ پوچھنا بالکل شائستہ ہے۔"
+          }
+        }
+      },
+      {
+        "id": "u10-l7",
+        "unitId": "u10",
+        "orderIndex": 7,
         "title": "Unit 3 People & Community Helpers Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 17,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver a heartfelt 2-minute spoken tribute celebrating a family member, teacher, or neighbourhood helper using all Unit 3 skills accurately.",
@@ -3407,21 +5274,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "dependable",
-              "stressGuide": "di-PEN-duh-bul",
+              "stressGuide": "dih-PEN-duh-bul",
               "ipa": "/dɪˈpen.də.bəl/",
-              "tip": "Stress PEN clearly so the word stands out naturally in your assembly talk."
+              "tip": "Stress \"PEN\" clearly when highlighting someone your community counts on."
             },
             {
-              "word": "neighbourhood",
-              "stressGuide": "NAY-buh-hood",
-              "ipa": "/ˈneɪ.bə.hʊd/",
-              "tip": "Keep NAY crisp and let the silent \"gh\" glide smoothly."
+              "word": "compassionate",
+              "stressGuide": "kum-PASH-uh-nut",
+              "ipa": "/kəmˈpæʃ.ən.ət/",
+              "tip": "Stress \"PASH\" warmly during your gratitude tribute."
             },
             {
-              "word": "patient",
-              "stressGuide": "PAY-shunt",
-              "ipa": "/ˈpeɪ.ʃənt/",
-              "tip": "Hold a clear PAY sound and finish gently on \"shunt\"."
+              "word": "thoughtful",
+              "stressGuide": "THAWT-ful",
+              "ipa": "/ˈθɔːt.fəl/",
+              "tip": "Keep the opening \"th\" crisp and gentle as you name kind habits."
             }
           ],
           "shadowLines": [
@@ -3438,63 +5305,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which sentence introduces a family member and job cleanly?",
+              "prompt": "1. Every student in our school knows they can ______ on our librarian for honest help.",
               "opts": [
-                "My real cousin is having a nurse job.",
-                "My cousin brother is a nurse by profession.",
-                "My cousin is a dedicated nurse at the local clinic."
+                "count",
+                "fall",
+                "sit"
               ],
-              "ans": "My cousin is a dedicated nurse at the local clinic.",
-              "category": "structure",
-              "explanation": "Use \"cousin\" without \"brother\", state the job directly without \"by profession\", and avoid \"is having\"."
+              "ans": "count",
+              "category": "collocation",
+              "explanation": "\"Count on [someone]\" means to rely on and trust them."
             },
             {
               "id": "q2",
-              "prompt": "2. Our neighbourhood librarian ______ students find reading books for over ten years.",
+              "prompt": "2. Everyone in our neighbourhood ______ our hardworking clinic staff.",
               "opts": [
-                "has helped",
-                "is helping to",
-                "have helped"
+                "respect",
+                "respects",
+                "respecting"
               ],
-              "ans": "has helped",
+              "ans": "respects",
               "category": "tense",
-              "explanation": "Pair singular subject \"librarian\" with present perfect \"has helped\" for an ongoing action over ten years."
+              "explanation": "Indefinite pronoun \"everyone\" is grammatically singular, requiring \"respects\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to link character and community admiration:",
+              "prompt": "3. Which closing line uses the warmest, most respectful register for a school gratitude assembly?",
               "opts": [
-                "He is dependable and generous, although everyone in our lane admires him.",
-                "He is dependable and generous, so everyone in our lane admires him.",
-                "He is dependable and generous, unless everyone in our lane admires him."
+                "Thanks for everything, now I will sit down.",
+                "Thank you for your thoughtful support and kindness — you inspire all of us every day.",
+                "You do your job fine, thanks."
               ],
-              "ans": "He is dependable and generous, so everyone in our lane admires him.",
-              "category": "connector",
-              "explanation": "\"So\" connects his admirable traits to the natural result (everyone admiring him)."
+              "ans": "Thank you for your thoughtful support and kindness — you inspire all of us every day.",
+              "category": "register",
+              "explanation": "Warm, specific gratitude leaves a lasting impression in a community assembly."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence compares two people's ages accurately?",
+              "prompt": "4. My sister is two years ______ than me, yet she always asks for my thoughts too.",
               "opts": [
-                "My sister Nadia is four years elder than me.",
-                "My sister Nadia is four years older than me.",
-                "My sister Nadia is four years more older than me."
+                "elder",
+                "older",
+                "oldest"
               ],
-              "ans": "My sister Nadia is four years older than me.",
+              "ans": "older",
               "category": "error_spot",
-              "explanation": "Always use \"older than\" (never \"elder than\" or \"more older than\") when comparing ages."
+              "explanation": "Before \"than\", always use \"older than\", never \"elder than\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence has accurate subject-verb agreement with \"everyone\"?",
+              "prompt": "5. Our science mentor is soft-spoken; ______, the entire class listens closely when she speaks.",
               "opts": [
-                "Everyone in our school respects our dependable librarian.",
-                "Everyone in our school respect our dependable librarian.",
-                "Everyone in our school are respecting our dependable librarian."
+                "because",
+                "unless",
+                "nevertheless"
               ],
-              "ans": "Everyone in our school respects our dependable librarian.",
-              "category": "error_spot",
-              "explanation": "\"Everyone\" always takes a singular verb (\"respects\", \"appreciates\", \"knows\")."
+              "ans": "nevertheless",
+              "category": "connector",
+              "explanation": "\"Nevertheless\" smoothly links a quiet voice with strong classroom respect."
             }
           ],
           "writingPrompt": "Write a 65–115 word Community Gratitude tribute honouring a family member, teacher, or neighbourhood helper who inspires you.",
@@ -3512,7 +5379,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check that any age comparison uses \"older than\" (not \"elder than\").",
             "Verify singular verbs after \"everyone\" (everyone respects / admires) and no \"to\" after \"helps\".",
             "Include at least three Unit 3 words (dependable, patient, mentor, neighbourhood, generous)."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u9",
+            "prompt": "Bridge from Unit 2: how can you weave a helper’s daily routine into your spoken tribute about them?",
+            "answerHint": "Try \"Every morning at seven, our punctual librarian unlocks the reading room and greets everyone cheerfully.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "older than me",
+              "linkingGuide": "OHL-der thun MEE",
+              "ipa": "/ˈəʊl.dər ðən miː/",
+              "tip": "Soften \"than\" to \"thun\" and link smoothly into \"me\"."
+            },
+            {
+              "phrase": "everyone respects",
+              "linkingGuide": "EV-ree-wun rih-SPEKTS",
+              "ipa": "/ˈev.ri.wʌn rɪˈspekts/",
+              "tip": "Keep the final \"-s\" on \"respects\" crisp and clear after singular \"everyone\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your Unit 3 spoken tribute if you want to refine an adjective or add a memory:",
+            "phrases": [
+              "Let me think of one quick moment that shows how compassionate she is.",
+              "Actually, \"thoughtful\" describes him even more accurately.",
+              "To wrap up my tribute, I look up to her because she helps everyone calmly."
+            ],
+            "urduTip": "تقریر کے دوران مزید بہتر صفت ذہن میں آئے تو \"Actually, thoughtful describes him...\" کہہ کر شامل کریں۔"
+          }
         }
       }
     ]
@@ -3525,7 +5420,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Question Forms & Practical Listening",
     "summary": "Form clear Wh- and Yes/No questions, ask for directions around campus, and get help at school offices or libraries.",
     "whyItMatters": "Accurate question structure removes hesitation whenever you need information in class, libraries, or new places.",
-    "speakingTargetMin": 34,
+    "speakingTargetMin": 56,
     "objectives": [
       "Form accurate Yes/No and Wh- questions with correct auxiliary word order (\"do\", \"does\", \"is\", \"can\").",
       "Give and follow step-by-step campus directions using clear location phrases.",
@@ -3597,6 +5492,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ˈkæm.pəs/",
         "urdu": "اسکول کا احاطہ",
         "ex": "Senior prefects welcomed new learners with a guided tour of the campus."
+      },
+      {
+        "word": "reception",
+        "ipa": "/rɪˈsep.ʃən/",
+        "urdu": "استقبالیہ دفتر",
+        "ex": "Visitors sign the guest register at the school reception near the main gate."
+      },
+      {
+        "word": "deadline",
+        "ipa": "/ˈded.laɪn/",
+        "urdu": "آخری تاریخ",
+        "ex": "Could you confirm whether the science club registration deadline is Thursday?"
+      },
+      {
+        "word": "confirm",
+        "ipa": "/kənˈfɜːm/",
+        "urdu": "تصدیق کرنا",
+        "ex": "Always confirm the room number aloud before guiding visitors upstairs."
+      },
+      {
+        "word": "point out",
+        "ipa": "/pɔɪnt aʊt/",
+        "urdu": "نشاندہی کرنا",
+        "ex": "The student guide will point out each exhibition hall along the courtyard."
       }
     ],
     "requiresCheckpoint": false,
@@ -3741,63 +5660,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. ______ new students need to bring a notebook to the reading club?",
+              "prompt": "1. Where ______ the science club meet every Thursday afternoon?",
               "opts": [
-                "Does",
-                "Is",
-                "Do"
+                "does",
+                "is",
+                "do"
               ],
-              "ans": "Do",
+              "ans": "does",
               "category": "structure",
-              "explanation": "Use \"Do\" with plural subjects (\"new students\") and the base verb \"need\"."
+              "explanation": "Singular subject \"the science club\" requires auxiliary \"does\" before the base verb \"meet\"."
             },
             {
               "id": "q2",
-              "prompt": "2. How ______ I register for the weekend robotics workshop?",
+              "prompt": "2. How can new students ______ up for the weekend robotics workshop?",
               "opts": [
-                "am",
-                "can",
-                "has"
+                "write",
+                "sign",
+                "do"
               ],
-              "ans": "can",
-              "category": "structure",
-              "explanation": "Place \"can\" before the subject \"I\" and the base verb \"register\"."
+              "ans": "sign",
+              "category": "collocation",
+              "explanation": "\"Sign up for [an activity]\" is the natural phrasal verb for joining a club."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best question joining two club details cleanly:",
+              "prompt": "3. Which question sounds most courteous when asking an office clerk for club timings?",
               "opts": [
-                "Where does the club meet, and when does it finish?",
-                "Where does the club meet, although when does it finish?",
-                "Where does the club meet, because when does it finish?"
+                "Tell club time now!",
+                "Excuse me, could you let me know when the reading club starts?",
+                "When club starts? Say quickly."
               ],
-              "ans": "Where does the club meet, and when does it finish?",
-              "category": "connector",
-              "explanation": "\"And\" links two related questions smoothly in a single polite turn."
+              "ans": "Excuse me, could you let me know when the reading club starts?",
+              "category": "register",
+              "explanation": "\"Excuse me, could you let me know...\" opens an office inquiry politely."
             },
             {
               "id": "q4",
-              "prompt": "4. Which direct question has the right English word order?",
+              "prompt": "4. We checked the noticeboard early ______ we would not miss registration.",
               "opts": [
-                "Excuse me, where the library is?",
-                "Excuse me, where is the library?",
-                "Excuse me, where does the library is?"
+                "however",
+                "so that",
+                "during"
               ],
-              "ans": "Excuse me, where is the library?",
-              "category": "error_spot",
-              "explanation": "In a direct question with \"be\", place \"is\" directly after \"where\" and before \"the library\"."
+              "ans": "so that",
+              "category": "connector",
+              "explanation": "\"So that\" links checking the noticeboard to its clear goal."
             },
             {
               "id": "q5",
-              "prompt": "5. Which question uses \"does\" accurately to ask about assembly time?",
+              "prompt": "5. Which Wh- question places the auxiliary verb accurately before the subject?",
               "opts": [
-                "When does the assembly start?",
+                "Where the school library is?",
                 "When the assembly starts?",
-                "When does the assembly starts?"
+                "Where is the school library, and when does assembly start?"
               ],
-              "ans": "When does the assembly start?",
+              "ans": "Where is the school library, and when does assembly start?",
               "category": "error_spot",
-              "explanation": "Use \"does\" before singular subject \"the assembly\" and keep the main verb in base form (\"start\")."
+              "explanation": "Direct English questions place \"is\" or \"does\" directly before the subject."
             }
           ],
           "writingPrompt": "Write a 45–90 word dialogue or message to a club prefect in Karachi asking four clear questions about joining an after-school science or reading club.",
@@ -3815,7 +5734,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Put \"is / are\" before the subject in every direct \"be\" question (\"Where is...\").",
             "Use \"do / does\" + base verb (no \"-s\" on the main verb) in action questions.",
             "Include at least three Unit 4 words such as noticeboard, register, inquire, or sign up."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u10",
+            "prompt": "Quick recall from Unit 3: how do you greet a school helper warmly before asking your first question?",
+            "answerHint": "Open with \"Assalam-o-Alaikum, thank you for your help — could I ask where the science club meets?\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "where does the club meet",
+              "linkingGuide": "WAIR-duz thuh KLUB meet",
+              "ipa": "/weə dʌz ðə klʌb miːt/",
+              "tip": "Link \"where\" + \"does\" smoothly with falling pitch at the end of a Wh- question."
+            },
+            {
+              "phrase": "do we need a notebook",
+              "linkingGuide": "doo-wee NEED-uh NOHT-book",
+              "ipa": "/duː wiː niːd ə ˈnəʊt.bʊk/",
+              "tip": "Let your voice rise gently on \"notebook\" so listeners recognize a friendly Yes/No question."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you ask a question and realize the auxiliary verb came out in the wrong spot:",
+            "phrases": [
+              "Sorry, let me ask that more clearly: when does the assembly start?",
+              "Wait — did you say Room 12 or Room 20? Let me double-check.",
+              "Could you point out the noticeboard for me quickly?"
+            ],
+            "urduTip": "سوال پوچھتے وقت الفاظ کی ترتیب بدل جائے تو آرام سے \"let me ask that more clearly\" کہہ کر درست سوال دہرائیں۔"
+          }
         }
       },
       {
@@ -3958,63 +5905,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. The reading room is adjacent ______ the main staircase.",
+              "prompt": "1. Walk ______ ahead past the shaded water cooler, then turn left at the stairs.",
               "opts": [
-                "of",
-                "from",
-                "to"
+                "flat",
+                "straight",
+                "long"
               ],
-              "ans": "to",
-              "category": "structure",
-              "explanation": "Always pair \"adjacent\" with the preposition \"to\" (\"adjacent to the staircase\")."
+              "ans": "straight",
+              "category": "collocation",
+              "explanation": "\"Walk straight ahead\" is the standard English wayfinding collocation."
             },
             {
               "id": "q2",
-              "prompt": "2. Which word means \"directly across from\" when describing campus rooms?",
+              "prompt": "2. The computer lab is right ______ the chemistry room across the hallway.",
               "opts": [
                 "opposite",
-                "generous",
-                "punctual"
+                "behind of",
+                "on top"
               ],
               "ans": "opposite",
               "category": "structure",
-              "explanation": "\"Opposite\" means facing or directly across from another place."
+              "explanation": "\"Opposite [a place]\" needs no extra \"of\" and shows facing across a corridor."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best sequence connector between two walking directions:",
+              "prompt": "3. First walk past the courtyard; ______, turn right beside the library noticeboard.",
               "opts": [
-                "Walk past the noticeboard, then turn right into the science wing.",
-                "Walk past the noticeboard, although turn right into the science wing.",
-                "Walk past the noticeboard, because turn right into the science wing."
+                "because",
+                "unless",
+                "then"
               ],
-              "ans": "Walk past the noticeboard, then turn right into the science wing.",
+              "ans": "then",
               "category": "connector",
-              "explanation": "\"Then\" clearly links the first walking step to the next turn."
+              "explanation": "\"Then\" sequences clear step-by-step campus directions smoothly."
             },
             {
               "id": "q4",
-              "prompt": "4. Which direction sounds crisp and natural?",
+              "prompt": "4. Which direction avoids the phrasing slip \"take left side\" and \"back side of\"?",
               "opts": [
-                "Go straight and take left side at the courtyard.",
-                "Go straight ahead and turn left at the courtyard.",
-                "Go straight and take the left side turn."
+                "Turn left at the corridor; the lab is behind the assembly hall.",
+                "Take left side and go back side of the hall.",
+                "Go straight side and turn from left."
               ],
-              "ans": "Go straight ahead and turn left at the courtyard.",
+              "ans": "Turn left at the corridor; the lab is behind the assembly hall.",
               "category": "error_spot",
-              "explanation": "Use \"go straight ahead\" and \"turn left\" instead of \"take left side\"."
+              "explanation": "Use crisp standard phrases: \"turn left\" and \"behind the hall\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly describes a room located at the rear of the hall?",
+              "prompt": "5. Which offer sounds most welcoming when guiding visiting parents on Open-House morning?",
               "opts": [
-                "The sports room is back side of the hall.",
-                "The sports room is behind the hall.",
-                "The sports room is on back side from the hall."
+                "Follow me fast, I am busy.",
+                "Good morning! May I guide you to the main hall on the first floor?",
+                "Hall is upstairs, find it yourself."
               ],
-              "ans": "The sports room is behind the hall.",
-              "category": "error_spot",
-              "explanation": "Use the clean preposition \"behind\" rather than \"back side of\"."
+              "ans": "Good morning! May I guide you to the main hall on the first floor?",
+              "category": "register",
+              "explanation": "\"Good morning! May I guide you...\" reflects warm, courteous campus hospitality."
             }
           ],
           "writingPrompt": "Write clear 50–95 word walking directions guiding a visiting parent from your school’s main gate to two campus locations (such as the library and science lab).",
@@ -4032,7 +5979,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"go straight ahead\" and \"turn left / turn right\" (never \"take left side\").",
             "Use \"behind\" (never \"back side of\") alongside \"opposite\" or \"adjacent to\".",
             "Mention at least one clear campus landmark so visitors cannot lose their way."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "straight ahead",
+              "linkingGuide": "STRAYT-uh-HED",
+              "ipa": "/streɪt əˈhed/",
+              "tip": "Link the final \"t\" of \"straight\" smoothly into \"ahead\" without stopping between words."
+            },
+            {
+              "phrase": "on the first floor",
+              "linkingGuide": "on-thuh FURST flor",
+              "ipa": "/ɒn ðə fɜːst flɔːr/",
+              "tip": "Keep \"on the\" light and fast before landing clearly on \"FIRST floor\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When giving campus directions and a visitor looks unsure about a turn:",
+            "phrases": [
+              "Let me break that into two simple steps so it is easy to follow.",
+              "Actually, turn left after the banyan tree, not before it.",
+              "Would you like me to walk with you as far as the main corridor?"
+            ],
+            "urduTip": "راستہ سمجھاتے وقت مہمان الجھن محسوس کریں تو قدم بہ قدم دو آسان حصوں میں دوبارہ بتائیں۔"
+          }
         }
       },
       {
@@ -4143,22 +6113,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "inquire",
-              "stressGuide": "in-KWIRE",
-              "ipa": "/ɪnˈkwaɪər/",
-              "tip": "Stress KWIRE smoothly in the second syllable."
-            },
-            {
               "word": "campus",
               "stressGuide": "KAM-pus",
               "ipa": "/ˈkæm.pəs/",
-              "tip": "Give strong stress to KAM and soften the final \"pus\"."
+              "tip": "Stress the first syllable \"KAM\" cleanly with a soft \"-pus\" ending."
             },
             {
-              "word": "register",
-              "stressGuide": "REJ-i-ster",
-              "ipa": "/ˈredʒ.ɪ.stər/",
-              "tip": "Stress REJ clearly at the start and keep the ending light."
+              "word": "library",
+              "stressGuide": "LYE-bruh-ree",
+              "ipa": "/ˈlaɪ.brər.i/",
+              "tip": "Keep the first \"r\" clear (\"LYE-bruh-ree\") so the word sounds crisp at the office desk."
+            },
+            {
+              "word": "borrow",
+              "stressGuide": "BOR-oh",
+              "ipa": "/ˈbɒr.əʊ/",
+              "tip": "Stress \"BOR\" and round your lips gently for the final \"-oh\"."
             }
           ],
           "shadowLines": [
@@ -4175,63 +6145,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Could you tell me when the school library ______ on Fridays?",
+              "prompt": "1. Before submitting your club card, let us ______-check the room number together.",
               "opts": [
-                "closes",
-                "does close",
-                "close"
+                "double",
+                "two",
+                "again"
               ],
-              "ans": "closes",
-              "category": "structure",
-              "explanation": "After \"Could you tell me when...\", use statement word order with the third-person verb \"closes\"."
+              "ans": "double",
+              "category": "collocation",
+              "explanation": "\"Double-check\" is the natural verb meaning to verify a detail carefully."
             },
             {
               "id": "q2",
-              "prompt": "2. Last week our class ______ twenty new science encyclopedias from the reading room.",
+              "prompt": "2. Yesterday our prefect ______ three new students register at the library counter.",
               "opts": [
-                "borrowing",
-                "borrowed",
-                "borrow"
+                "help",
+                "helping",
+                "helped"
               ],
-              "ans": "borrowed",
+              "ans": "helped",
               "category": "tense",
-              "explanation": "Use past simple \"borrowed\" because \"Last week\" signals a completed past action."
+              "explanation": "\"Yesterday\" signals a completed past action, requiring \"helped\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best linking phrase to confirm an instruction politely:",
+              "prompt": "3. Which phrasing asks a librarian politely about book limits?",
               "opts": [
-                "However double-check, should I submit this form before two o'clock?",
-                "Just to double-check, should I submit this form before two o'clock?",
-                "Because double-check, should I submit this form before two o'clock?"
+                "How much books you give me?",
+                "Excuse me, Sir, could you tell me how many books a student may borrow?",
+                "Give me five books immediately."
               ],
-              "ans": "Just to double-check, should I submit this form before two o'clock?",
-              "category": "connector",
-              "explanation": "\"Just to double-check\" is a warm, natural spoken cue before confirming a detail."
+              "ans": "Excuse me, Sir, could you tell me how many books a student may borrow?",
+              "category": "register",
+              "explanation": "Combines courteous indirect phrasing (\"could you tell me\") with countable \"how many books\"."
             },
             {
               "id": "q4",
-              "prompt": "4. Which indirect question uses the right word order?",
+              "prompt": "4. Please bring your student ID card ______ the librarian can stamp it quickly.",
               "opts": [
-                "Could you tell me where is the library card form?",
-                "Could you tell me where does the library card form is?",
-                "Could you tell me where the library card form is?"
+                "so that",
+                "however",
+                "although"
               ],
-              "ans": "Could you tell me where the library card form is?",
-              "category": "error_spot",
-              "explanation": "Inside an indirect question starting with \"Could you tell me\", place \"is\" after the subject: \"where the form is\"."
+              "ans": "so that",
+              "category": "connector",
+              "explanation": "\"So that\" links bringing the ID card to its practical purpose."
             },
             {
               "id": "q5",
-              "prompt": "5. Which question asks about library book limits accurately?",
+              "prompt": "5. Which indirect question keeps statement word order accurately?",
               "opts": [
-                "How much books can I borrow?",
-                "How much books can I issue?",
-                "How many books can I borrow?"
+                "Could you tell me where is the library form?",
+                "Could you tell me where the library form is?",
+                "Could you tell me is where the library form?"
               ],
-              "ans": "How many books can I borrow?",
+              "ans": "Could you tell me where the library form is?",
               "category": "error_spot",
-              "explanation": "Books are countable, so use \"how many books\", and use \"borrow\" when the student is taking books home."
+              "explanation": "Inside an indirect question, place the subject before the verb (\"where the library form is\")."
             }
           ],
           "writingPrompt": "Write a 50–95 word polite script or note summarizing a short visit to your school library desk, including one indirect question, a \"how many\" question, and a closing confirmation.",
@@ -4249,7 +6219,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use statement order after \"Could you tell me...\" (\"where the form is\").",
             "Write \"how many books can I borrow\" (never \"how much books can I issue\").",
             "Close by double-checking one detail and thanking the staff member politely."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "double-check the room",
+              "linkingGuide": "DUB-ul chek thuh ROOM",
+              "ipa": "/ˌdʌb.əlˈtʃek ðə ruːm/",
+              "tip": "Say \"double-check\" as one steady phrase, softening \"the\" before \"room\"."
+            },
+            {
+              "phrase": "how many books",
+              "linkingGuide": "how MEN-ee BOOKS",
+              "ipa": "/haʊ ˈmen.i bʊks/",
+              "tip": "Stress \"MEN-y\" and \"BOOKS\" clearly for countable library items."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When confirming a library rule or form detail at the school office desk:",
+            "phrases": [
+              "Just to double-check, may I borrow three books for one week?",
+              "Sorry, could you repeat which counter stamps the library card?",
+              "Let me confirm I filled in the right cohort section on this form."
+            ],
+            "urduTip": "لائبریری یا دفتر میں تفصیل پکی کرنے کے لیے \"Just to double-check...\" بہترین شائستہ جملہ ہے۔"
+          }
         }
       },
       {
@@ -4361,21 +6354,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "landmark",
-              "stressGuide": "LAND-mark",
+              "stressGuide": "LAND-mahrk",
               "ipa": "/ˈlænd.mɑːk/",
-              "tip": "Stress LAND firmly at the start and release the \"d\" softly into \"mark\"."
+              "tip": "Stress \"LAND\" clearly when pointing out a memorable campus spot."
             },
             {
-              "word": "corridor",
-              "stressGuide": "KOR-i-dor",
-              "ipa": "/ˈkɒr.ɪ.dɔːr/",
-              "tip": "Keep KOR strong and pronounce all three syllables smoothly."
+              "word": "staircase",
+              "stressGuide": "STAIR-kays",
+              "ipa": "/ˈsteə.keɪs/",
+              "tip": "Hold \"STAIR\" clearly and release the final \"-s\" crisply."
             },
             {
-              "word": "noticeboard",
-              "stressGuide": "NO-tis-bord",
-              "ipa": "/ˈnəʊ.tɪs.bɔːd/",
-              "tip": "Put clear stress on NO and keep \"tis\" light."
+              "word": "orientation",
+              "stressGuide": "or-ee-en-TAY-shun",
+              "ipa": "/ˌɔː.ri.enˈteɪ.ʃən/",
+              "tip": "Lift the fourth syllable \"TAY\" smoothly when welcoming new classmates."
             }
           ],
           "shadowLines": [
@@ -4392,63 +6385,63 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. The tall neem tree near the gate serves as an easy ______ for new students.",
+              "prompt": "1. The science reading room is ______ to the main staircase on the ground floor.",
               "opts": [
-                "routine",
-                "mentor",
-                "landmark"
+                "adjacent",
+                "opposite of",
+                "between"
               ],
-              "ans": "landmark",
-              "category": "structure",
-              "explanation": "A \"landmark\" is a clear, visible feature that helps people recognize where they are."
+              "ans": "adjacent",
+              "category": "collocation",
+              "explanation": "\"Adjacent to [a place]\" means directly beside or next to it."
             },
             {
               "id": "q2",
-              "prompt": "2. Every Monday morning the office staff ______ fresh club flyers on the noticeboard.",
+              "prompt": "2. Every Monday morning the office staff ______ fresh club notices on the noticeboard.",
               "opts": [
-                "pinning",
-                "pinned",
-                "pin"
+                "posts",
+                "post",
+                "posting"
               ],
-              "ans": "pin",
+              "ans": "post",
               "category": "tense",
-              "explanation": "\"Every Monday morning\" signals a regular routine with plural subject \"staff\", so use present simple \"pin\"."
+              "explanation": "Here \"the office staff\" (plural members) takes plural present simple \"post\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to close a welcome guide with helpful reassurance:",
+              "prompt": "3. The computer lab is ______ the second floor right above the library.",
               "opts": [
-                "Finally, because you ever lose your way, simply ask any prefect in a blue badge.",
-                "Finally, if you ever lose your way, simply ask any prefect in a blue badge.",
-                "Finally, although you ever lose your way, simply ask any prefect in a blue badge."
+                "in",
+                "at",
+                "on"
               ],
-              "ans": "Finally, if you ever lose your way, simply ask any prefect in a blue badge.",
-              "category": "connector",
-              "explanation": "\"Finally, if...\" smoothly introduces a final conditional tip for newcomers."
+              "ans": "on",
+              "category": "error_spot",
+              "explanation": "Always use \"on\" with building floors (\"on the first floor\", \"on the second floor\")."
             },
             {
               "id": "q4",
-              "prompt": "4. Which sentence uses the verb \"ask\" accurately?",
+              "prompt": "4. Which sentence uses the verb \"ask\" accurately without an unnecessary preposition?",
               "opts": [
-                "You can ask the prefect for your room number.",
-                "You can asking from the prefect for your room number.",
-                "You can ask from the prefect for your room number."
+                "You can ask the prefect near the gate for directions.",
+                "You can ask from the prefect near the gate for directions.",
+                "You can ask to the prefect near the gate for directions."
               ],
-              "ans": "You can ask the prefect for your room number.",
-              "category": "error_spot",
-              "explanation": "Never add \"from\" after \"ask\" before a person — write \"ask the prefect\"."
+              "ans": "You can ask the prefect near the gate for directions.",
+              "category": "structure",
+              "explanation": "Use \"ask [someone]\" directly (\"ask the prefect\"), never \"ask from\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses the right preposition for a building floor?",
+              "prompt": "5. First check the entrance noticeboard; ______, walk upstairs to your classroom.",
               "opts": [
-                "The computer lab is at inside the second floor.",
-                "The computer lab is on the second floor.",
-                "The computer lab is in the second floor."
+                "although",
+                "finally",
+                "unless"
               ],
-              "ans": "The computer lab is on the second floor.",
-              "category": "error_spot",
-              "explanation": "Always use \"on\" before building floors (\"on the ground floor\", \"on the first floor\", \"on the second floor\")."
+              "ans": "finally",
+              "category": "connector",
+              "explanation": "\"Finally\" smoothly closes a short orientation sequence."
             }
           ],
           "writingPrompt": "Write a friendly 60–105 word New-Student Campus Guide introducing three key locations at your school, one helpful landmark, and where newcomers can ask for help.",
@@ -4466,17 +6459,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"on the ground / first / second floor\" (never \"in the second floor\").",
             "Write \"ask a prefect / teacher\" directly without adding \"from\".",
             "Highlight three distinct campus locations with clear sequence words (First, Next, Finally)."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "ask the prefect",
+              "linkingGuide": "AHSK thuh PREE-fekt",
+              "ipa": "/ɑːsk ðə ˈpriː.fekt/",
+              "tip": "Move directly from \"ask\" to \"the\" — no \"from\" in between!"
+            },
+            {
+              "phrase": "adjacent to the stairs",
+              "linkingGuide": "uh-JAY-sunt tuh-thuh STAIRZ",
+              "ipa": "/əˈdʒeɪ.sənt tə ðə steəz/",
+              "tip": "Keep \"to the\" light (\"tuh-thuh\") so \"adjacent\" and \"stairs\" carry the clear meaning."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When explaining your campus orientation guide aloud and adding a helpful landmark:",
+            "phrases": [
+              "Let me add an easy landmark — look for the tall banyan tree by the gate.",
+              "To make that clearer, the computer lab is on the second floor, not the first.",
+              "Feel free to ask any prefect if you want to double-check a room number."
+            ],
+            "urduTip": "نئے طالب علم کو عمارت سمجھاتے وقت کوئی نمایاں نشان بتانے کے لیے \"Let me add an easy landmark...\" کہیں۔"
+          }
         }
       },
       {
         "id": "u11-l5",
         "unitId": "u11",
         "orderIndex": 5,
+        "title": "Polite Indirect Questions & Confirming Deadlines",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Master statement word order inside polite indirect questions so you can confirm club deadlines and office details clearly at the school reception.",
+          "whyMatters": "Indirect questions (\"Could you tell me when the deadline is?\") sound far more polite and natural than abrupt direct questions in school offices.",
+          "urduIntro": "اس سبق میں آپ شائستہ بالواسطہ سوالات (Indirect Questions) کی درست ترتیب سیکھیں گے تاکہ استقبالیہ دفتر سے آخری تاریخ اور کمرے کی تصدیق کر سکیں۔",
+          "scenario": {
+            "setting": "Science Club Registration Desk, Sialkot",
+            "role": "Student confirming registration deadlines and hall timings at school reception",
+            "goal": "Ask accurate indirect questions using \"reception\", \"deadline\", \"confirm\", and \"double-check\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common indirect-question and vocabulary slips, then reveal the natural English version:",
+            "slipSentence": "Do you know where is the reception? Also, what is the last date of science form?",
+            "correctedSentence": "Excuse me, do you know where the reception is? Also, could you confirm when the science club registration deadline is?",
+            "why": "Keep statement word order inside indirect questions (\"where the reception is\", NOT \"where is the reception\"), and say \"registration deadline\" instead of \"last date of form\"."
+          },
+          "conceptTitle": "Polite Opener + Question Word + Subject + Verb",
+          "conceptLead": "Once you add a polite opener like \"Could you tell me...\" or \"Do you know...\", switch back to normal statement order:",
+          "urduConcept": "\"Could you tell me\" یا \"Do you know\" کے بعد سوالیہ ترتیب نہیں بلکہ سادہ جملے کی ترتیب (فاعل پھر فعل) آتی ہے۔",
+          "keyRules": [
+            {
+              "title": "Keep Subject Before Verb Inside Indirect Questions",
+              "rule": "Say \"Could you tell me when the deadline is?\" — never flip \"is\" before \"the deadline\".",
+              "example": "Do you know where the school reception is?"
+            },
+            {
+              "title": "Use \"Whether\" or \"If\" for Indirect Yes/No Questions",
+              "rule": "Turn \"Is the form due Thursday?\" into \"Could you confirm whether the form is due Thursday?\"",
+              "example": "Could you confirm whether the science lab is open after break?"
+            },
+            {
+              "title": "Use Crisp Office Vocabulary",
+              "rule": "Say \"registration deadline\" and \"confirm\" to sound clear and well-prepared.",
+              "example": "I stopped by the reception to double-check and confirm the registration deadline."
+            }
+          ],
+          "badExample": "\"Do you know where is the reception? What is the last date of form?\"",
+          "goodExample": "\"Excuse me, do you know where the reception is? Could you also confirm when the registration deadline is?\"",
+          "examples": [
+            {
+              "sentence": "Excuse me, do you know where the school reception is located?",
+              "tip": "Clean statement word order (\"where the school reception is\")."
+            },
+            {
+              "sentence": "Could you please confirm when the science club registration deadline is?",
+              "tip": "Uses \"confirm\" and \"registration deadline\" smoothly."
+            },
+            {
+              "sentence": "May I double-check whether we submit the form at reception or in Room 4?",
+              "tip": "Polite indirect Yes/No question using \"whether\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Do you know where is the reception?",
+              "naturalEnglish": "Do you know where the reception is?",
+              "urduHint": "\"Do you know\" کے بعد \"where the reception is\" بولیں — \"is\" کو آخر میں رکھیں۔",
+              "explanation": "Indirect questions already start with a question opener (\"Do you know...\"), so the second clause uses statement word order."
+            },
+            {
+              "commonSlip": "What is the last date of the science club form?",
+              "naturalEnglish": "When is the science club registration deadline?",
+              "urduHint": "\"last date of form\" کے بجائے قدرتی انگریزی میں \"registration deadline\" بولیں۔",
+              "explanation": "\"Registration deadline\" is crisp, natural English used in schools and colleges worldwide."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Bilal",
+              "line": "Excuse me, Sir, do you know where the school reception is? I need to submit my science club card.",
+              "highlight": "where the school reception is",
+              "urduGloss": "معاف کیجیے سر، کیا آپ جانتے ہیں کہ اسکول کا استقبالیہ دفتر کہاں ہے؟ مجھے اپنا سائنس کلب کارڈ جمع کرانا ہے۔"
+            },
+            {
+              "speaker": "Mr. Tariq",
+              "line": "Yes, Bilal — walk straight ahead past the entrance hall, and the reception is on your left.",
+              "highlight": "walk straight ahead",
+              "urduGloss": "جی بلال — داخلی ہال کے پاس سے بالکل سیدھے آگے جائیں، اور استقبالیہ دفتر آپ کے بائیں ہاتھ پر ہے۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "Thank you! Could you also confirm when the science club registration deadline is?",
+              "highlight": "when the science club registration deadline is",
+              "urduGloss": "شکریہ! کیا آپ یہ بھی تصدیق کر سکتے ہیں کہ سائنس کلب کے اندراج کی آخری تاریخ کب ہے؟"
+            },
+            {
+              "speaker": "Mr. Tariq",
+              "line": "The deadline is this Thursday at two o’clock, so it is great that you checked early.",
+              "highlight": "The deadline is this Thursday",
+              "urduGloss": "آخری تاریخ اس جمعرات دو بجے ہے، اس لیے اچھا ہوا کہ آپ نے پہلے ہی پوچھ لیا۔"
+            },
+            {
+              "speaker": "Bilal",
+              "line": "Let me double-check whether I need a parent signature before handing the form in at reception.",
+              "highlight": "double-check whether",
+              "urduGloss": "میں دوبارہ تصدیق کر لوں کہ آیا استقبالیہ پر فارم جمع کرانے سے پہلے والدین کے دستخط درکار ہیں یا نہیں۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "reception",
+              "stressGuide": "rih-SEP-shun",
+              "ipa": "/rɪˈsep.ʃən/",
+              "tip": "Stress the middle syllable \"SEP\" clearly and keep \"-shun\" soft."
+            },
+            {
+              "word": "deadline",
+              "stressGuide": "DED-lyne",
+              "ipa": "/ˈded.laɪn/",
+              "tip": "Stress the first syllable \"DED\" crisply when confirming due dates."
+            },
+            {
+              "word": "confirm",
+              "stressGuide": "kun-FURM",
+              "ipa": "/kənˈfɜːm/",
+              "tip": "Lift the second syllable \"FURM\" smoothly when checking facts."
+            }
+          ],
+          "shadowLines": [
+            "Excuse me, do you know where the school reception is located?",
+            "Could you please confirm when the science club registration deadline is?"
+          ],
+          "speakPrompt": "Ask two polite indirect questions at the Sialkot registration desk to locate reception and confirm a club deadline.",
+          "speakStarter": "\"Excuse me, do you know where ______ is? Also, could you please confirm when ______ is?\"",
+          "speakingFrame": [
+            "1. Open politely (\"Excuse me, Sir/Madam...\").",
+            "2. Ask an indirect location question with statement order (\"do you know where the reception is?\").",
+            "3. Confirm the registration deadline using \"could you confirm when/whether...\"."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Could you please ______ whether the science club form is due on Thursday?",
+              "opts": [
+                "confirm",
+                "tell",
+                "say"
+              ],
+              "ans": "confirm",
+              "category": "collocation",
+              "explanation": "\"Confirm whether...\" is the precise, polite collocation for verifying a deadline."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Excuse me, do you know where the school reception ______?",
+              "opts": [
+                "are",
+                "is",
+                "being"
+              ],
+              "ans": "is",
+              "category": "structure",
+              "explanation": "In an indirect question, the verb \"is\" comes after the subject (\"where the school reception is\")."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which question uses the most polite indirect register at a registration desk?",
+              "opts": [
+                "What is the last date of form?",
+                "Tell me deadline now.",
+                "Excuse me, could you tell me when the registration deadline is?"
+              ],
+              "ans": "Excuse me, could you tell me when the registration deadline is?",
+              "category": "register",
+              "explanation": "\"Excuse me, could you tell me when...\" combines formal courtesy with accurate word order."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. I visited reception early ______ I could double-check the exact deadline.",
+              "opts": [
+                "so that",
+                "however",
+                "unless"
+              ],
+              "ans": "so that",
+              "category": "connector",
+              "explanation": "\"So that\" links visiting early directly to the positive outcome."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence avoids the indirect-question slip \"where is the reception\"?",
+              "opts": [
+                "Do you know where is the reception in this block?",
+                "Do you know where the reception is in this block?",
+                "Do you know is where the reception in this block?"
+              ],
+              "ans": "Do you know where the reception is in this block?",
+              "category": "error_spot",
+              "explanation": "Keep subject before verb inside the embedded clause: \"where the reception is\"."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words describing how you inquired politely at your school reception in Sialkot using indirect questions, \"confirm\", \"deadline\", and \"double-check\".",
+          "writingPlaceholder": "Example: Yesterday morning I walked to the school reception in Sialkot to inquire about our science club...",
+          "writingSample": "Yesterday morning I stopped by the science club registration desk in Sialkot to double-check our application details. First, I asked a senior prefect politely, \"Excuse me, do you know where the reception is?\" Once I reached the counter, I asked the coordinator whether she could confirm when the registration deadline is. She smiled, confirmed that forms are due Thursday at two, and thanked me for asking so courteously in advance.",
+          "rubricKeywords": [
+            "reception",
+            "deadline",
+            "confirm",
+            "double-check",
+            "inquire",
+            "where"
+          ],
+          "writingChecklist": [
+            "Include at least one indirect question with statement word order (\"where the reception is\").",
+            "Use \"confirm\", \"deadline\", and \"double-check\" accurately.",
+            "Avoid \"where is the reception\" inside an indirect question."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "do you know where",
+              "linkingGuide": "doo-yoo NOH wair",
+              "ipa": "/duː juː nəʊ weər/",
+              "tip": "Keep \"do you\" light and fast (\"doo-yoo\") before landing gently on \"KNOW where\"."
+            },
+            {
+              "phrase": "could you confirm",
+              "linkingGuide": "could-joo kun-FURM",
+              "ipa": "/kʊdʒuː kənˈfɜːm/",
+              "tip": "Link \"could\" + \"you\" into \"could-joo\" with a courteous rising tone."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you accidentally invert an indirect question at the office desk and fix it smoothly:",
+            "phrases": [
+              "Sorry, let me ask that cleanly: could you tell me when the deadline is?",
+              "Just to confirm, did you say Thursday at two o’clock?",
+              "Thank you — let me note that down so I do not forget."
+            ],
+            "urduTip": "اگر بالواسطہ سوال میں ترتیب الٹ جائے تو \"let me ask that cleanly\" کہہ کر درست جملہ دہرائیں۔"
+          }
+        }
+      },
+      {
+        "id": "u11-l6",
+        "unitId": "u11",
+        "orderIndex": 6,
+        "title": "Role-Play: Guiding Visitors on Annual Exhibition Day",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Act as a confident campus ambassador in a 6-turn wayfinding role-play, guiding visiting parents smoothly across your school on Exhibition Day.",
+          "whyMatters": "Giving clear, landmark-based directions aloud under real event bustle proves you can navigate everyday conversations effortlessly.",
+          "urduIntro": "اس رول پلے میں آپ سالانہ نمائش کے دن اسکول آنے والے مہمانوں کو نشانیوں کے ساتھ واضح راستہ دکھانے کی مشق کریں گے۔",
+          "scenario": {
+            "setting": "Main Campus Gate & Science Block, Sargodha",
+            "role": "Student Campus Ambassador welcoming visiting parents on Annual Exhibition Day",
+            "goal": "Give crisp step-by-step directions and point out landmarks using \"straight ahead\", \"opposite\", \"point out\", and \"landmark\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common wayfinding preposition slips, then reveal the natural English version:",
+            "slipSentence": "Go straight and turn from left side, then you will reach on the main hall.",
+            "correctedSentence": "Walk straight ahead and turn left at the library; in two minutes you will reach the main hall opposite the courtyard.",
+            "why": "Say \"turn left at [landmark]\" (never \"turn from left side\") and \"reach the main hall\" directly (never \"reach on the hall\")."
+          },
+          "conceptTitle": "Welcome + Give 2–3 Crisp Steps + Point Out One Landmark",
+          "conceptLead": "Visitors remember directions best when you anchor each turn to a visible campus landmark:",
+          "urduConcept": "مہمانوں کو راستہ آسان لگتا ہے جب آپ ہر موڑ کے ساتھ اسکول کی کوئی نمایاں نشانی بتائیں اور \"reach\" کے بعد \"on\" نہ لگائیں۔",
+          "keyRules": [
+            {
+              "title": "Use \"Reach\" Directly Without \"On\" or \"At\"",
+              "rule": "Say \"You will reach the main hall\" or \"You will reach the science block\" directly.",
+              "example": "Walk past the green lawn and you will reach the main auditorium."
+            },
+            {
+              "title": "Anchor Turns to Visible Landmarks",
+              "rule": "Use \"point out\" and a landmark (\"turn left at the library\", \"opposite the fountain\") so guests never get lost.",
+              "example": "Let me point out our easiest landmark: turn left at the tall neem tree."
+            },
+            {
+              "title": "Confirm They Have the Route Clearly",
+              "rule": "Close warmly by checking if they need help finding any other booth.",
+              "example": "Would you also like me to point out where the refreshments table is?"
+            }
+          ],
+          "badExample": "\"Go straight, turn from left side, reach on the hall.\"",
+          "goodExample": "\"Walk straight ahead past the reception, turn left at the library, and you will reach the main hall opposite the courtyard.\"",
+          "examples": [
+            {
+              "sentence": "Walk straight ahead past the main noticeboard, then turn left at the library.",
+              "tip": "Clean, natural two-step walking direction."
+            },
+            {
+              "sentence": "Let me point out a clear landmark: the science block stands directly opposite the garden.",
+              "tip": "Uses \"point out\", \"landmark\", and \"opposite\" smoothly."
+            },
+            {
+              "sentence": "In two minutes you will reach the main auditorium on your right.",
+              "tip": "Uses \"reach\" directly without an extra preposition."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Go straight and turn from left side after the gate.",
+              "naturalEnglish": "Walk straight ahead and turn left at the library.",
+              "urduHint": "\"turn from left side\" کے بجائے مختصر اور درست \"turn left at...\" بولیں۔",
+              "explanation": "Natural English uses \"turn left\" or \"turn left at [landmark]\", never \"turn from left side\"."
+            },
+            {
+              "commonSlip": "Walk two minutes and you will reach on the main hall.",
+              "naturalEnglish": "Walk for two minutes and you will reach the main hall.",
+              "urduHint": "\"reach\" کے بعد \"on\" یا \"to\" نہیں لگتا؛ سیدھا \"reach the main hall\" بولیں۔",
+              "explanation": "\"Reach\" takes its destination directly (\"reach the main hall\", \"reach the science block\")."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Mrs. Malik",
+              "line": "Assalam-o-Alaikum! We just arrived for the Sargodha Annual Science Exhibition — could you tell us where the main auditorium is?",
+              "highlight": "where the main auditorium is",
+              "urduGloss": "السلام علیکم! ہم سرگودھا کی سالانہ سائنس نمائش کے لیے ابھی پہنچے ہیں — کیا آپ بتا سکتے ہیں کہ مرکزی آڈیٹوریم کہاں ہے؟"
+            },
+            {
+              "speaker": "Danial",
+              "line": "Wa-Alaikum-Assalam and welcome to our campus! Walk straight ahead past reception and turn left at the library.",
+              "highlight": "Walk straight ahead",
+              "urduGloss": "وعلیکم السلام اور ہمارے کیمپس میں خوش آمدید! استقبالیہ سے بالکل سیدھے آگے جائیں اور لائبریری کے پاس بائیں مڑیں۔"
+            },
+            {
+              "speaker": "Mrs. Malik",
+              "line": "Thank you! Is there an easy landmark nearby so we know we are on the right path?",
+              "highlight": "an easy landmark nearby",
+              "urduGloss": "شکریہ! کیا قریب کوئی آسان نشانی ہے تاکہ ہمیں پتا چلے کہ ہم صحیح راستے پر ہیں؟"
+            },
+            {
+              "speaker": "Danial",
+              "line": "Yes, let me point out the tall neem tree in the courtyard — once you pass it, you will reach the main hall directly opposite the lawn.",
+              "highlight": "you will reach the main hall",
+              "urduGloss": "جی، میں صحن میں موجود اونچے نیم کے درخت کی نشاندہی کر دوں — اس سے گزرتے ہی آپ لان کے بالکل سامنے مرکزی ہال پہنچ جائیں گے۔"
+            },
+            {
+              "speaker": "Mrs. Malik",
+              "line": "That is wonderfully clear! And do you know where the robotics exhibition booths are set up?",
+              "highlight": "where the robotics exhibition booths are",
+              "urduGloss": "یہ بہت واضح ہے! اور کیا آپ جانتے ہیں کہ روبوٹکس نمائش کے اسٹال کہاں لگے ہیں؟"
+            },
+            {
+              "speaker": "Danial",
+              "line": "They are in the Science Block adjacent to the auditorium — enjoy the exhibition, and please ask any student ambassador if you need help!",
+              "highlight": "adjacent to the auditorium",
+              "urduGloss": "وہ آڈیٹوریم سے ملحقہ سائنس بلاک میں ہیں — نمائش کا لطف اٹھائیں، اور مدد کے لیے کسی بھی طالب علم نمائندے سے پوچھ لیں!"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "auditorium",
+              "stressGuide": "aw-dih-TOR-ee-um",
+              "ipa": "/ˌɔː.dɪˈtɔː.ri.əm/",
+              "tip": "Lift the third syllable \"TOR\" clearly and keep the ending light."
+            },
+            {
+              "word": "exhibition",
+              "stressGuide": "ek-suh-BISH-un",
+              "ipa": "/ˌek.sɪˈbɪʃ.ən/",
+              "tip": "Stress \"BISH\" clearly when guiding parents to display booths."
+            },
+            {
+              "word": "straight",
+              "stressGuide": "STRAYT",
+              "ipa": "/streɪt/",
+              "tip": "Keep the \"gh\" completely silent and hold the clean \"AY\" vowel."
+            }
+          ],
+          "shadowLines": [
+            "Walk straight ahead past the library, and you will reach the main hall opposite the courtyard.",
+            "Let me point out our easiest landmark so your family finds the exhibition booths effortlessly."
+          ],
+          "speakPrompt": "Guide a visiting parent from the main gate to the auditorium and science booths using clear landmarks and natural wayfinding verbs.",
+          "speakStarter": "\"Welcome to our campus! Walk straight ahead past ______, turn left at ______, and you will reach ______ opposite ______.\"",
+          "speakingFrame": [
+            "1. Welcome the visitor warmly at the campus gate.",
+            "2. Give two crisp steps using \"straight ahead\", \"turn left/right at\", and \"reach [place]\".",
+            "3. Point out one visible landmark using \"opposite\" or \"adjacent to\"."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Let me ______ out the tall neem tree so you know exactly where to turn.",
+              "opts": [
+                "point",
+                "tell",
+                "show"
+              ],
+              "ans": "point",
+              "category": "collocation",
+              "explanation": "\"Point out [a landmark]\" is the natural phrasal verb for drawing attention to a spot."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Pass the shaded lawn and you will ______ the main auditorium in two minutes.",
+              "opts": [
+                "reach on",
+                "reach",
+                "reach at"
+              ],
+              "ans": "reach",
+              "category": "error_spot",
+              "explanation": "\"Reach\" takes the destination directly (\"reach the main auditorium\"), never \"reach on\"."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which greeting uses the warmest campus-ambassador register for visiting parents?",
+              "opts": [
+                "What do you want here?",
+                "Welcome to our Sargodha campus! May I help you find the exhibition hall?",
+                "Go look at the board yourself."
+              ],
+              "ans": "Welcome to our Sargodha campus! May I help you find the exhibition hall?",
+              "category": "register",
+              "explanation": "Warm greeting + \"May I help you find...\" creates respectful visitor hospitality."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Yesterday our prefects ______ over forty visiting families to the robotics booths.",
+              "opts": [
+                "guided",
+                "guides",
+                "guiding"
+              ],
+              "ans": "guided",
+              "category": "tense",
+              "explanation": "\"Yesterday\" signals a completed past action, requiring simple past \"guided\"."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. First walk straight ahead past reception; ______, turn left at the library.",
+              "opts": [
+                "unless",
+                "because of",
+                "next"
+              ],
+              "ans": "next",
+              "category": "connector",
+              "explanation": "\"Next\" smoothly sequences the second walking instruction."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words recounting how you guided visiting parents on Exhibition Day in Sargodha using \"straight ahead\", \"point out\", \"landmark\", \"opposite\", and \"reach\".",
+          "writingPlaceholder": "Example: Yesterday morning I volunteered at the main gate in Sargodha to welcome visiting parents on Exhibition Day...",
+          "writingSample": "Yesterday morning I volunteered at the main gate in Sargodha to welcome visiting parents on Annual Exhibition Day. When a family asked where the auditorium is, I greeted them warmly and pointed out the tall neem tree as an easy landmark. First, I told them to walk straight ahead past reception and turn left at the library. Next, I explained that they would reach the main hall directly opposite the courtyard lawn, right adjacent to our robotics booths.",
+          "rubricKeywords": [
+            "straight",
+            "point",
+            "landmark",
+            "opposite",
+            "campus",
+            "exhibition"
+          ],
+          "writingChecklist": [
+            "Guide a visitor clearly using at least one landmark and \"straight ahead\".",
+            "Use \"turn left/right at\" and \"reach [place]\" without extra prepositions.",
+            "Include \"point out\" or \"opposite\" naturally."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "point out the landmark",
+              "linkingGuide": "POYNT-owt thuh LAND-mahrk",
+              "ipa": "/pɔɪnt aʊt ðə ˈlænd.mɑːk/",
+              "tip": "Link \"point\" directly into \"out\" smoothly before naming the landmark."
+            },
+            {
+              "phrase": "turn left at the",
+              "linkingGuide": "TURN left-ut-thuh",
+              "ipa": "/tɜːn left ət ðə/",
+              "tip": "Keep \"at the\" soft (\"ut-thuh\") so \"TURN LEFT\" and the landmark stand out cleanly."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When guiding visitors in a noisy exhibition courtyard and checking they caught your steps:",
+            "phrases": [
+              "Let me point out the library sign from here so you can spot the turn.",
+              "Wait — let me repeat that last step slowly: pass the neem tree, then turn left.",
+              "Would you like me to walk partway with you to the Science Block?"
+            ],
+            "urduTip": "شور کی وجہ سے مہمان کو بات دوبارہ بتانی ہو تو \"Let me repeat that last step slowly\" کہہ کر مدد کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u11-l7",
+        "unitId": "u11",
+        "orderIndex": 7,
         "title": "Unit 4 Navigating School Life Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 17,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Act as a Campus Ambassador in a 2-minute spoken walkthrough: ask three accurate follow-up questions and give clear step-by-step campus directions.",
@@ -4577,22 +7079,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
+              "word": "reception",
+              "stressGuide": "rih-SEP-shun",
+              "ipa": "/rɪˈsep.ʃən/",
+              "tip": "Stress \"SEP\" cleanly when mentioning the front office."
+            },
+            {
+              "word": "deadline",
+              "stressGuide": "DED-lyne",
+              "ipa": "/ˈded.laɪn/",
+              "tip": "Stress \"DED\" crisply when confirming event dates."
+            },
+            {
               "word": "opposite",
               "stressGuide": "OP-uh-zit",
               "ipa": "/ˈɒp.ə.zɪt/",
-              "tip": "Stress OP clearly and avoid turning the ending into \"site\"."
-            },
-            {
-              "word": "adjacent",
-              "stressGuide": "uh-JAY-sunt",
-              "ipa": "/əˈdʒeɪ.sənt/",
-              "tip": "Lift stress onto JAY and keep the opening \"uh\" very light."
-            },
-            {
-              "word": "campus",
-              "stressGuide": "KAM-pus",
-              "ipa": "/ˈkæm.pəs/",
-              "tip": "Place strong stress on KAM so the word sounds bright and natural."
+              "tip": "Keep the opening \"OP\" crisp and clear during your campus walkthrough."
             }
           ],
           "shadowLines": [
@@ -4609,19 +7111,19 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which indirect question politely asks for the school office location?",
+              "prompt": "1. Before registering, please ______ the exact deadline at the school reception.",
               "opts": [
-                "Could you tell me where is the front office?",
-                "Could you tell me where the front office is?",
-                "Could you tell me where does the front office is?"
+                "confirm",
+                "say",
+                "do"
               ],
-              "ans": "Could you tell me where the front office is?",
-              "category": "structure",
-              "explanation": "After \"Could you tell me\", keep statement order: \"where the front office is\"."
+              "ans": "confirm",
+              "category": "collocation",
+              "explanation": "\"Confirm the deadline\" is the crisp, natural English office collocation."
             },
             {
               "id": "q2",
-              "prompt": "2. When ______ our school library open each morning?",
+              "prompt": "2. When ______ our school library open each weekday morning?",
               "opts": [
                 "does",
                 "is",
@@ -4629,48 +7131,48 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "does",
               "category": "tense",
-              "explanation": "Use \"does\" + base verb \"open\" for the singular subject \"our school library\"."
+              "explanation": "Singular \"our school library\" takes present simple auxiliary \"does\" before \"open\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the cleanest sentence linking a floor number and nearby room:",
+              "prompt": "3. Which indirect question politely asks a staff member where the office is?",
               "opts": [
-                "The science lab is in the first floor, back side of the main staircase.",
-                "The science lab is at the first floor, adjacent of the main staircase.",
-                "The science lab is on the first floor, adjacent to the main staircase."
+                "Where is office, tell fast.",
+                "Excuse me, could you tell me where the school office is?",
+                "Could you tell me where is the school office?"
               ],
-              "ans": "The science lab is on the first floor, adjacent to the main staircase.",
-              "category": "structure",
-              "explanation": "Use \"on\" for floors and \"adjacent to\" for neighbouring rooms."
+              "ans": "Excuse me, could you tell me where the school office is?",
+              "category": "register",
+              "explanation": "Combines courteous indirect opener with accurate statement word order."
             },
             {
               "id": "q4",
-              "prompt": "4. Which direct question uses the right English word order?",
+              "prompt": "4. Which direct question places the auxiliary verb before the subject cleanly?",
               "opts": [
-                "Why are you going to the computer lab?",
-                "Why you are going to the computer lab?",
-                "Why do you are going to the computer lab?"
+                "Why are you heading to the science lab right now?",
+                "Why you are heading to the science lab right now?",
+                "Why heading you are to the science lab right now?"
               ],
-              "ans": "Why are you going to the computer lab?",
+              "ans": "Why are you heading to the science lab right now?",
               "category": "error_spot",
-              "explanation": "In a direct present-continuous question, place \"are\" right before \"you\"."
+              "explanation": "In direct questions, place \"are\" before the subject \"you\"."
             },
             {
               "id": "q5",
-              "prompt": "5. Which walking direction uses accurate English phrasing?",
+              "prompt": "5. Walk to the end of the corridor and turn ______ to reach the computer lab.",
               "opts": [
-                "Walk until the end of the corridor and take right side.",
-                "Walk to the end of the corridor and turn right.",
-                "Walk till the end of the corridor and turn right side."
+                "right side",
+                "from right",
+                "right"
               ],
-              "ans": "Walk to the end of the corridor and turn right.",
-              "category": "error_spot",
-              "explanation": "Use \"to the end\" for places (not \"till\") and say simply \"turn right\" (not \"turn right side\")."
+              "ans": "right",
+              "category": "structure",
+              "explanation": "Say simply \"turn right\" (never \"turn right side\" or \"turn from right\")."
             }
           ],
           "writingPrompt": "Write a 65–115 word Campus Ambassador welcome script that asks a newcomer two polite questions, gives step-by-step directions to two rooms, and explains how to sign up for a school club.",
           "writingPlaceholder": "Example: Welcome to our campus in Multan! Where are you heading first, and when does your first class start? To find the library...",
-          "writingSample": "Welcome to our campus in Multan! Which classroom are you looking for first, and when does your science lab start? To reach the library, walk to the end of the entrance corridor and turn right beside the tall mango tree landmark. It is on the ground floor, directly opposite the shaded courtyard. Our chemistry lab is on the first floor, adjacent to the staircase. If you want to sign up for the reading club, check the noticeboard or inquire at the library desk — how many books would you like to borrow this week? Simply ask any prefect if you need to double-check!",
+          "writingSample": "Welcome to our Multan campus! First, check the entrance noticeboard near the reception to confirm club timings and room numbers. Walk to the end of the main corridor and turn right to reach our bright library, which stands directly opposite the courtyard. The computer lab is adjacent to the main staircase on the second floor. Whenever you need help, feel free to inquire at the front office or ask any friendly student prefect.",
           "rubricKeywords": [
             "corridor",
             "opposite",
@@ -4683,7 +7185,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Check every direct question (\"Where are you...\", \"When does...\") for inverted word order.",
             "Use \"walk to the end\", \"turn right/left\", \"on the first floor\", and \"ask a prefect\" accurately.",
             "Include at least four Unit 4 vocabulary words naturally."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u10",
+            "prompt": "Bridge from Unit 3: how can you introduce a dependable school helper while guiding a new student around campus?",
+            "answerHint": "Try \"Right opposite the courtyard is the library, where dependable Uncle Salim always lends a hand.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "walk to the end",
+              "linkingGuide": "WAWK tuh-thee END",
+              "ipa": "/wɔːk tə ði end/",
+              "tip": "Notice \"the\" becomes \"thee\" before vowel-start \"end\" for smooth flow."
+            },
+            {
+              "phrase": "turn right at",
+              "linkingGuide": "TURN RYT-ut",
+              "ipa": "/tɜːn raɪt ət/",
+              "tip": "Link the final \"t\" of \"right\" into light \"at\" without adding \"side\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your Unit 4 Campus Ambassador Checkpoint if you want to verify a route or question:",
+            "phrases": [
+              "Let me pause one second to confirm the floor number for the computer lab.",
+              "To put that route even more simply: straight ahead, then right at the stairs.",
+              "Did I answer your question clearly, or would you like me to double-check reception hours?"
+            ],
+            "urduTip": "رہنمائی مکمل کرنے کے بعد \"Did I answer your question clearly?\" پوچھنا پراعتماد اور شائستہ انداز ہے۔"
+          }
         }
       }
     ]
@@ -4696,7 +7226,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
     "focusSkills": "Speaking, Narrative Flow & Past Tense",
     "summary": "Retell school matches, rainy-day adventures, and memorable weekend events in clear chronological order using simple past verbs.",
     "whyItMatters": "Telling everyday stories smoothly in the past tense prepares you to move confidently from Foundation into Developing fluency.",
-    "speakingTargetMin": 36,
+    "speakingTargetMin": 58,
     "objectives": [
       "Use regular and high-frequency irregular past-simple verbs accurately while telling a story.",
       "Organize everyday events with clear beginning, middle, and ending markers (\"first\", \"suddenly\", \"in the end\").",
@@ -4768,6 +7298,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "ipa": "/ˈles.ən lɜːnd/",
         "urdu": "حاصل کردہ سبق",
         "ex": "My biggest lesson learned was to test the microphone ten minutes early."
+      },
+      {
+        "word": "relieved",
+        "ipa": "/rɪˈliːvd/",
+        "urdu": "پُرسکون / مطمئن",
+        "ex": "Everyone felt relieved when the backup projector worked smoothly before assembly."
+      },
+      {
+        "word": "overcome",
+        "ipa": "/ˌəʊ.vəˈkʌm/",
+        "urdu": "قابو پانا",
+        "ex": "Our class worked together calmly to overcome the unexpected power outage."
+      },
+      {
+        "word": "meanwhile",
+        "ipa": "/ˈmiːn.waɪl/",
+        "urdu": "اِسی دوران",
+        "ex": "I organized the cue cards; meanwhile, Bilal checked the stage microphone."
+      },
+      {
+        "word": "look back on",
+        "ipa": "/lʊk bæk ɒn/",
+        "urdu": "ماضی کو یاد کرنا",
+        "ex": "When I look back on our sports day, I still smile about our teamwork."
       }
     ],
     "requiresCheckpoint": true,
@@ -4920,55 +7474,55 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "gathered",
               "category": "tense",
-              "explanation": "\"Last Friday\" signals a finished past event, so use simple past \"gathered\"."
+              "explanation": "\"Last Friday\" calls for the simple past verb \"gathered\" (pronounced with a soft /d/ ending)."
             },
             {
               "id": "q2",
-              "prompt": "2. Which word describes a day so special you will remember it for years?",
+              "prompt": "2. Our classmates stood beside the track to ______ on every sprinter in the relay.",
               "opts": [
-                "memorable",
-                "adjacent",
-                "courteous"
+                "cheer",
+                "make",
+                "do"
               ],
-              "ans": "memorable",
-              "category": "structure",
-              "explanation": "\"Memorable\" means worth remembering clearly."
+              "ans": "cheer",
+              "category": "collocation",
+              "explanation": "\"Cheer on [someone]\" is the lively phrasal verb for encouraging competitors."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to show what happened right after the race:",
+              "prompt": "3. Which opening line sets a friendly, engaging tone for a class storytelling circle?",
               "opts": [
-                "Afterward, both teams shook hands and celebrated with cold lemonade.",
-                "Unless, both teams shook hands and celebrated with cold lemonade.",
-                "Although, both teams shook hands and celebrated with cold lemonade."
+                "Listen now, I tell sports story.",
+                "Last Friday morning, our class shared one of the most memorable sports days of the term.",
+                "Yesterday night we were went ground."
               ],
-              "ans": "Afterward, both teams shook hands and celebrated with cold lemonade.",
-              "category": "connector",
-              "explanation": "\"Afterward\" cleanly links the race to the celebration that followed."
+              "ans": "Last Friday morning, our class shared one of the most memorable sports days of the term.",
+              "category": "register",
+              "explanation": "A clear past time phrase and vivid adjective hook listeners warmly right away."
             },
             {
               "id": "q4",
-              "prompt": "4. Which time expression sounds completely natural in English?",
+              "prompt": "4. First the relay teams lined up; ______, the whistle blew and everyone cheered.",
               "opts": [
-                "Yesterday night it rained heavily.",
-                "In yesterday night it rained heavily.",
-                "Last night it rained heavily."
+                "then",
+                "unless",
+                "although"
               ],
-              "ans": "Last night it rained heavily.",
-              "category": "error_spot",
-              "explanation": "Always say \"Last night\" rather than \"Yesterday night\"."
+              "ans": "then",
+              "category": "connector",
+              "explanation": "\"Then\" moves a chronological story smoothly from setting to action."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses the past simple of \"go\" accurately?",
+              "prompt": "5. Which sentence avoids the slips \"yesterday night\" and \"were went\"?",
               "opts": [
-                "Early on Friday we were went to the school stadium.",
-                "Early on Friday we went to the school stadium.",
-                "Early on Friday we was went to the school stadium."
+                "Yesterday night we were went to the stadium.",
+                "Last night we were went to the stadium.",
+                "Last night our family went to the Faisalabad sports ground."
               ],
-              "ans": "Early on Friday we went to the school stadium.",
+              "ans": "Last night our family went to the Faisalabad sports ground.",
               "category": "error_spot",
-              "explanation": "Use \"went\" directly in simple past without adding \"was\" or \"were\"."
+              "explanation": "Say \"Last night\" (never \"yesterday night\") and simple past \"went\" (never \"were went\")."
             }
           ],
           "writingPrompt": "Write a vivid 50–95 word opening paragraph setting the scene of a memorable school match, assembly, or sports morning using clean simple-past verbs.",
@@ -4986,7 +7540,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Use \"last night\" (never \"yesterday night\") for any previous-night detail.",
             "Keep simple past verbs clean (\"we went\", \"we gathered\") with no extra \"were\".",
             "Include When, Who, Where, and at least one feeling word (excited, nervous, proud)."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u11",
+            "prompt": "Quick recall from Unit 4: how do you set a clear campus location when opening a past story?",
+            "answerHint": "Try \"Last Friday morning our class gathered on the sports ground opposite the main pavilion.\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "cheered on",
+              "linkingGuide": "CHEERD-on",
+              "ipa": "/tʃɪəd ɒn/",
+              "tip": "Link the crisp \"/d/\" past ending of \"cheered\" directly into \"on\" with steady energy."
+            },
+            {
+              "phrase": "last Friday morning",
+              "linkingGuide": "lahst FRY-day MOR-ning",
+              "ipa": "/lɑːst ˈfraɪ.deɪ ˈmɔː.nɪŋ/",
+              "tip": "Keep \"last\" light and smooth before stressing \"FRI-day MOR-ning\" to open your story cleanly."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you slip into present tense while starting a past story and fix it immediately:",
+            "phrases": [
+              "Sorry — we went to the sports ground, not \"we go\"!",
+              "Let me start from the beginning so the setting is clear.",
+              "Actually, that happened last Friday morning, right after assembly."
+            ],
+            "urduTip": "ماضی کا واقعہ سناتے وقت اگر حال کا فعل نکل جائے تو فوراً \"Sorry — we went...\" کہہ کر درست کر لیں۔"
+          }
         }
       },
       {
@@ -5131,61 +7713,61 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "id": "q1",
               "prompt": "1. Yesterday Zainab ______ calmly without reading notes during the indoor assembly.",
               "opts": [
-                "speaking",
+                "speak",
                 "spoke",
-                "speaked"
+                "speaking"
               ],
               "ans": "spoke",
               "category": "tense",
-              "explanation": "\"Speak\" is an irregular verb whose past simple is \"spoke\"."
+              "explanation": "The irregular simple past form of \"speak\" is \"spoke\"."
             },
             {
               "id": "q2",
-              "prompt": "2. Even when the power went out, our class ______ lose focus.",
+              "prompt": "2. Even when the power flickered out, our class ______ lose focus.",
               "opts": [
-                "wasn't",
-                "didn't",
-                "don't"
+                "didn’t",
+                "didn’t lost",
+                "wasn’t"
               ],
-              "ans": "didn't",
+              "ans": "didn’t",
               "category": "structure",
-              "explanation": "Use \"didn't + base verb\" (\"didn't lose\") to form a simple-past negative."
+              "explanation": "Past simple negatives always use \"didn’t + base verb\" (\"didn’t lose\")."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best phrase to introduce a sudden twist in a story:",
+              "prompt": "3. All of a ______, heavy rain poured across the Peshawar courtyard right before assembly.",
               "opts": [
-                "All of a sudden, heavy rain poured onto the courtyard.",
-                "On time, heavy rain poured onto the courtyard.",
-                "Every day, heavy rain poured onto the courtyard."
+                "fast",
+                "sudden",
+                "quick"
               ],
-              "ans": "All of a sudden, heavy rain poured onto the courtyard.",
-              "category": "connector",
-              "explanation": "\"All of a sudden\" naturally signals an unexpected turning point."
+              "ans": "sudden",
+              "category": "collocation",
+              "explanation": "\"All of a sudden\" is the fixed English storytelling idiom for an unexpected twist."
             },
             {
               "id": "q4",
-              "prompt": "4. Which negative past sentence uses the right verb form?",
+              "prompt": "4. We felt nervous at first, ______ our teacher smiled and kept everyone calm.",
               "opts": [
-                "We didn't bring umbrellas to assembly.",
-                "We didn't brought umbrellas to assembly.",
-                "We didn't bringing umbrellas to assembly."
+                "yet",
+                "because of",
+                "during"
               ],
-              "ans": "We didn't bring umbrellas to assembly.",
-              "category": "error_spot",
-              "explanation": "Always follow \"didn't\" with the base verb (\"bring\"), never the past form (\"brought\")."
+              "ans": "yet",
+              "category": "connector",
+              "explanation": "\"Yet\" smoothly contrasts initial nerves with a calm recovery."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence uses the correct irregular past tense of \"catch\"?",
+              "prompt": "5. Which sentence avoids the slips \"didn’t brought\" and \"catched\"?",
               "opts": [
-                "He catched the falling poster cleanly.",
-                "He catch the falling poster cleanly yesterday.",
-                "He caught the falling poster cleanly."
+                "We didn’t brought umbrellas, yet Bilal catched the falling banner.",
+                "We didn’t bring umbrellas, yet Bilal caught the falling banner cleanly.",
+                "We did not brought umbrellas and Bilal caught it."
               ],
-              "ans": "He caught the falling poster cleanly.",
+              "ans": "We didn’t bring umbrellas, yet Bilal caught the falling banner cleanly.",
               "category": "error_spot",
-              "explanation": "The irregular past form of \"catch\" is \"caught\", never \"catched\"."
+              "explanation": "Use \"didn’t bring\" (base verb) and irregular past \"caught\"."
             }
           ],
           "writingPrompt": "Write a 50–95 word story about an unexpected rainy-day or classroom surprise using at least three irregular past verbs (brought, caught, felt, spoke, won) and one \"didn't\" sentence.",
@@ -5203,7 +7785,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Verify every \"didn't\" is followed by a base verb (\"didn't bring\", \"didn't expect\").",
             "Check irregular past verbs (brought, caught, felt, spoke, won) with zero \"-ed\" slips like \"catched\".",
             "Use \"all of a sudden\" and \"in the end\" to guide your reader smoothly."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "didn’t bring",
+              "linkingGuide": "DID-unt bring",
+              "ipa": "/ˈdɪd.ənt brɪŋ/",
+              "tip": "Keep \"didn’t\" crisp and always follow it with the base verb (\"bring\", never \"brought\")."
+            },
+            {
+              "phrase": "all of a sudden",
+              "linkingGuide": "AWL-uv-uh SUD-un",
+              "ipa": "/ɔːl əv ə ˈsʌd.ən/",
+              "tip": "Blend \"all of a\" lightly into one beat before emphasizing \"SUD-den\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you catch yourself saying an irregular past slip like \"catched\" or \"didn’t brought\":",
+            "phrases": [
+              "Oops, I meant \"caught\", not \"catched\" — he caught the umbrella just in time!",
+              "Let me say that negative cleanly: we didn’t bring our raincoats.",
+              "Give me a second to recall the exact order of what happened next."
+            ],
+            "urduTip": "بے قاعدہ فعل (irregular verb) غلط نکل جائے تو فوراً مسکرا کر \"Oops, I meant caught...\" کہہ کر درست کریں۔"
+          }
         }
       },
       {
@@ -5314,22 +7919,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "memorable",
-              "stressGuide": "MEM-uh-ruh-bul",
-              "ipa": "/ˈmem.ər.ə.bəl/",
-              "tip": "Keep strong stress on MEM so the four syllables flow smoothly."
-            },
-            {
               "word": "suddenly",
               "stressGuide": "SUD-un-lee",
               "ipa": "/ˈsʌd.ən.li/",
-              "tip": "Stress SUD crisply at the beginning and soften \"un\"."
+              "tip": "Stress the first syllable \"SUD\" brightly to signal a surprise turn in your story."
             },
             {
               "word": "proud",
               "stressGuide": "PROWD",
               "ipa": "/praʊd/",
-              "tip": "Open smoothly from \"pr\" into a round \"ow\" and crisp final \"d\"."
+              "tip": "Release the final \"d\" clearly so listeners hear the warm emotion."
+            },
+            {
+              "word": "weekend",
+              "stressGuide": "WEEK-end",
+              "ipa": "/ˌwiːkˈend/",
+              "tip": "Keep both syllables crisp when opening a Monday catch-up story."
             }
           ],
           "shadowLines": [
@@ -5346,31 +7951,43 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which warm response keeps a friend’s weekend story going naturally?",
+              "prompt": "1. Which warm reaction shows active listening when a friend tells a weekend story?",
               "opts": [
-                "Stop now, that is enough.",
-                "Tell me nothing else.",
-                "Really? What happened next?"
+                "Stop talking, tell only the ending.",
+                "That sounds wonderful! What happened next at the book fair?",
+                "Okay, whatever."
               ],
-              "ans": "Really? What happened next?",
-              "category": "structure",
-              "explanation": "Warm follow-up reactions show genuine interest and invite the next part of the story."
+              "ans": "That sounds wonderful! What happened next at the book fair?",
+              "category": "register",
+              "explanation": "Warm reactions + curious follow-up questions keep peer conversations lively and polite."
             },
             {
               "id": "q2",
-              "prompt": "2. At the book fair my parents ______ proud when my brother answered the quiz.",
+              "prompt": "2. We ______ a great time browsing science books with our cousins on Sunday.",
               "opts": [
-                "feeling",
-                "felt",
-                "feel"
+                "had",
+                "did",
+                "made"
               ],
-              "ans": "felt",
-              "category": "tense",
-              "explanation": "Use irregular past simple \"felt\" to match the past-tense story."
+              "ans": "had",
+              "category": "collocation",
+              "explanation": "\"Have a great time\" (past: \"had a great time\") is the natural English expression."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best linking word: \"A quiz began on stage, ______ I invited my brother to join.\"",
+              "prompt": "3. At the book fair my parents ______ proud when my brother answered the quiz.",
+              "opts": [
+                "feel",
+                "felt",
+                "feeling"
+              ],
+              "ans": "felt",
+              "category": "tense",
+              "explanation": "The irregular simple past form of \"feel\" is \"felt\"."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. A quiz started on stage, ______ I invited my younger brother to join.",
               "opts": [
                 "so",
                 "unless",
@@ -5378,31 +7995,19 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "so",
               "category": "connector",
-              "explanation": "\"So\" connects the event (a quiz began) directly to your reaction (inviting your brother)."
-            },
-            {
-              "id": "q4",
-              "prompt": "4. Which sentence uses the verb \"enjoy\" accurately?",
-              "opts": [
-                "I enjoyed the Lahore book fair a lot.",
-                "I enjoyed very much at there.",
-                "I enjoyed a lot at the Lahore book fair."
-              ],
-              "ans": "I enjoyed the Lahore book fair a lot.",
-              "category": "error_spot",
-              "explanation": "\"Enjoy\" always needs a direct object (\"the Lahore book fair\" or \"ourselves\"); otherwise say \"I had a great time\"."
+              "explanation": "\"So\" cleanly connects the sudden quiz to your immediate action."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence correctly reports asking a cousin to join you?",
+              "prompt": "5. Which sentence avoids the slip \"enjoyed a lot\" without an object?",
               "opts": [
-                "Then I asked to him that come with me.",
-                "Then I told him that come with me to the stall.",
-                "Then I asked him to come with me to the stall."
+                "We enjoyed a lot at the Lahore book fair.",
+                "We enjoyed the Lahore book fair a lot and met two local authors.",
+                "We enjoyed very much at fair."
               ],
-              "ans": "Then I asked him to come with me to the stall.",
+              "ans": "We enjoyed the Lahore book fair a lot and met two local authors.",
               "category": "error_spot",
-              "explanation": "Report a request with \"asked [person] to [base verb]\", never \"told him that come\"."
+              "explanation": "\"Enjoy\" needs an object (\"enjoyed the book fair a lot\" or \"enjoyed ourselves\")."
             }
           ],
           "writingPrompt": "Write a lively 55–100 word recount of a memorable weekend outing with family or friends, including what you enjoyed, one turning point, and how you felt in the end.",
@@ -5420,7 +8025,30 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Make sure \"enjoyed\" has a clear object (or use \"had a great time\").",
             "Use \"asked [someone] to [verb]\" cleanly without \"that come\".",
             "Include a clear turning point (\"Suddenly...\") and closing feeling (\"proud\", \"happy\")."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "had a great time",
+              "linkingGuide": "HAD-uh GRAYT tyme",
+              "ipa": "/hæd ə ɡreɪt taɪm/",
+              "tip": "Link \"had\" smoothly into weak \"a\" before landing brightly on \"GREAT time\"."
+            },
+            {
+              "phrase": "in the end",
+              "linkingGuide": "in-thee END",
+              "ipa": "/ɪn ði end/",
+              "tip": "Use \"thee\" before vowel-start \"end\" to wrap up a weekend story smoothly."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When chatting with a friend about your weekend and keeping the conversation two-way:",
+            "phrases": [
+              "Oh, wait — before I finish, I forgot the funniest detail from the book fair!",
+              "Let me put that better: I had a great time at the Lahore book fair.",
+              "How about your weekend — did anything unexpected happen to you?"
+            ],
+            "urduTip": "اپنا واقعہ سنانے کے بعد \"How about your weekend?\" پوچھ کر دوست کو بھی گفتگو میں شامل کریں۔"
+          }
         }
       },
       {
@@ -5531,22 +8159,22 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "pronunciationFocus": [
             {
-              "word": "celebrate",
-              "stressGuide": "SEL-uh-brayt",
-              "ipa": "/ˈsel.ɪ.breɪt/",
-              "tip": "Stress SEL cleanly and let \"brayt\" ring clearly at the end."
+              "word": "chronological",
+              "stressGuide": "kron-uh-LOJ-ih-kul",
+              "ipa": "/ˌkrɒn.əˈlɒdʒ.ɪ.kəl/",
+              "tip": "Stress \"LOJ\" strongly and pronounce the opening \"ch\" like a crisp \"k\"."
             },
             {
-              "word": "unexpected",
-              "stressGuide": "un-ik-SPEK-tid",
-              "ipa": "/ˌʌn.ɪkˈspek.tɪd/",
-              "tip": "Give strong stress to SPEK and finish lightly on \"tid\"."
+              "word": "turning",
+              "stressGuide": "TUR-ning",
+              "ipa": "/ˈtɜː.nɪŋ/",
+              "tip": "Stress \"TUR\" clearly in the key story phrase \"turning point\"."
             },
             {
-              "word": "memorable",
-              "stressGuide": "MEM-uh-ruh-bul",
-              "ipa": "/ˈmem.ər.ə.bəl/",
-              "tip": "Emphasize MEM clearly at the beginning."
+              "word": "finally",
+              "stressGuide": "FY-nuh-lee",
+              "ipa": "/ˈfaɪ.nəl.i/",
+              "tip": "Stress \"FY\" cleanly when introducing the closing step of your story."
             }
           ],
           "shadowLines": [
@@ -5563,15 +8191,15 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which phrase introduces the key middle moment when a story changes direction?",
+              "prompt": "1. The key middle moment when a story changes direction is called the ______ point.",
               "opts": [
-                "The turning point came when...",
-                "Excuse me, where is...",
-                "Every day we wake up when..."
+                "turning",
+                "making",
+                "walking"
               ],
-              "ans": "The turning point came when...",
-              "category": "structure",
-              "explanation": "\"The turning point came when...\" signals the dramatic shift in a 3-part story."
+              "ans": "turning",
+              "category": "collocation",
+              "explanation": "\"Turning point\" is the exact narrative phrase for the pivotal shift in a story."
             },
             {
               "id": "q2",
@@ -5583,43 +8211,43 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "stayed",
               "category": "tense",
-              "explanation": "Keep the entire narrative consistently in simple past: \"went\" -> \"stayed\" -> \"answered\"."
+              "explanation": "\"Went dark\" sets past time, so keep simple past \"stayed\" consistently."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best closing connector for the final sentence of your story:",
+              "prompt": "3. ______, both teams shook hands and shared cold lemonade in the courtyard.",
               "opts": [
-                "Because the end, we won the trophy and learned to trust teamwork.",
-                "Although the end, we won the trophy and learned to trust teamwork.",
-                "In the end, we won the trophy and learned to trust teamwork."
+                "In the end",
+                "Because of",
+                "Unless"
               ],
-              "ans": "In the end, we won the trophy and learned to trust teamwork.",
+              "ans": "In the end",
               "category": "connector",
-              "explanation": "\"In the end\" smoothly signals your story’s resolution and takeaway."
+              "explanation": "\"In the end\" cleanly signals the final resolution of a story."
             },
             {
               "id": "q4",
-              "prompt": "4. Which opening time phrase is grammatically clean?",
+              "prompt": "4. Which opening sentence avoids the slip \"In last week\" and \"very much happy\"?",
               "opts": [
-                "Last week our team won the inter-house quiz.",
-                "On last week our team won the inter-house quiz.",
-                "In last week our team won the inter-house quiz."
+                "In last week our class won and felt very much happy.",
+                "Last week our class won the quiz and felt very happy.",
+                "On last week we were very much happy."
               ],
-              "ans": "Last week our team won the inter-house quiz.",
+              "ans": "Last week our class won the quiz and felt very happy.",
               "category": "error_spot",
-              "explanation": "Drop \"in\" or \"on\" directly before \"last week\", \"last month\", or \"last Friday\"."
+              "explanation": "Drop \"in\" before \"last week\" and use \"very happy\" (not \"very much happy\")."
             },
             {
               "id": "q5",
-              "prompt": "5. Which sentence expresses happiness cleanly?",
+              "prompt": "5. Our biggest ______ learned was to test the microphone ten minutes before assembly.",
               "opts": [
-                "We were much happy when the results were announced.",
-                "We were very much happy when the results were announced.",
-                "We were very happy when the results were announced."
+                "lesson",
+                "book",
+                "paper"
               ],
-              "ans": "We were very happy when the results were announced.",
-              "category": "error_spot",
-              "explanation": "Use \"very happy\" (never \"very much happy\") before an adjective."
+              "ans": "lesson",
+              "category": "structure",
+              "explanation": "\"Lesson learned\" is the clear closing expression for a reflection."
             }
           ],
           "writingPrompt": "Write a structured 60–105 word school wall-magazine report with a clear Setting (\"Last week...\"), Turning Point, and Lesson Learned.",
@@ -5637,17 +8265,526 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Follow all three beats cleanly: Setting -> Turning Point -> Ending & Lesson Learned.",
             "Write \"Last week\" (no \"In\") and \"very happy / very proud\" (no \"very much\").",
             "Keep every past verb consistent across the entire paragraph."
-          ]
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "turning point",
+              "linkingGuide": "TUR-ning poynt",
+              "ipa": "/ˈtɜː.nɪŋ pɔɪnt/",
+              "tip": "Glide cleanly from \"-ing\" into \"point\" to highlight the middle shift in your story."
+            },
+            {
+              "phrase": "lesson learned",
+              "linkingGuide": "LES-un lurnd",
+              "ipa": "/ˈles.ən lɜːnd/",
+              "tip": "Keep the final \"-d\" in \"learned\" crisp as you deliver your closing takeaway."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When structuring a 3-part story aloud and making sure the ending reflects what you learned:",
+            "phrases": [
+              "Now let me move to the turning point of our story.",
+              "To sum up the lesson learned, staying calm helped our whole class.",
+              "Wait — let me keep my verbs in the past tense: we celebrated together."
+            ],
+            "urduTip": "کہانی کے درمیانی موڑ پر پہنچتے وقت \"Now let me move to the turning point...\" کہہ کر سامع کی توجہ حاصل کریں۔"
+          }
         }
       },
       {
         "id": "u12-l5",
         "unitId": "u12",
         "orderIndex": 5,
-        "title": "Unit 5 Foundation Stage Storytelling Checkpoint",
+        "title": "Active Listening Reactions & Follow-Up Story Questions",
+        "lessonType": "standard",
+        "totalMin": 14,
+        "speakingMin": 8,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Practice reacting warmly with empathy and curiosity while a classmate tells a story, and asking accurate past-tense follow-up questions.",
+          "whyMatters": "Great conversations need active listeners as much as strong storytellers — warm reactions and crisp follow-up questions keep English flowing naturally.",
+          "urduIntro": "اس سبق میں آپ ساتھی کی کہانی سنتے ہوئے ہمدردانہ ردِعمل دینا اور ماضی کے درست فالو اپ سوالات پوچھنا سیکھیں گے۔",
+          "scenario": {
+            "setting": "Classroom Morning Circle, Abbottabad",
+            "role": "Engaged classmate listening to a friend’s rainy-day story and asking warm follow-up questions",
+            "goal": "React naturally with empathy (\"Really? What happened next?\", \"You must have felt so relieved!\") using \"relieved\", \"meanwhile\", and \"unexpected\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common past-question slips when reacting to a friend’s story, then reveal the natural English version:",
+            "slipSentence": "Oh no! Then what was happened? Why you did not called anyone?",
+            "correctedSentence": "Oh no! Then what happened next? Why didn’t you call anyone for help?",
+            "why": "Say \"What happened next?\" (never \"what was happened\") and \"Why didn’t you call...?\" (aux \"didn’t\" before subject + base verb \"call\")."
+          },
+          "conceptTitle": "React With Empathy First, Then Ask One Clean Past Question",
+          "conceptLead": "Show your classmate you are truly listening by pairing a warm feeling phrase with an accurate question:",
+          "urduConcept": "کہانی سنتے وقت پہلے ہمدردی یا حیرت کا اظہار کریں اور پھر ماضی کے درست سوال سے بات کو آگے بڑھائیں۔",
+          "keyRules": [
+            {
+              "title": "Use \"What Happened?\" — Never \"What Was Happened?\"",
+              "rule": "\"Happen\" is an active verb, so ask \"What happened next?\" without \"was\".",
+              "example": "Really? What happened next when the school bus stopped in the rain?"
+            },
+            {
+              "title": "Keep \"Did / Didn’t + Subject + Base Verb\"",
+              "rule": "Place \"did\" or \"didn’t\" before the subject and keep the main verb in base form.",
+              "example": "Why didn’t you call the school office right away?"
+            },
+            {
+              "title": "Show Warm Empathy With \"Relieved\" & \"Meanwhile\"",
+              "rule": "Mirror your friend’s feelings (\"You must have felt so relieved!\") and track parallel actions with \"meanwhile\".",
+              "example": "You must have felt so relieved when the backup van arrived — meanwhile, your teacher waited at the gate!"
+            }
+          ],
+          "badExample": "\"Then what was happened? Why you did not called your father?\"",
+          "goodExample": "\"Really? What happened next? You must have felt so relieved when help arrived — why didn’t you call from the shop?\"",
+          "examples": [
+            {
+              "sentence": "Really? What happened next after that unexpected power cut in Abbottabad?",
+              "tip": "Natural curiosity reaction + clean \"What happened next?\"."
+            },
+            {
+              "sentence": "You must have felt so relieved when the rain finally stopped!",
+              "tip": "Warm empathetic reaction using the unit word \"relieved\"."
+            },
+            {
+              "sentence": "Why didn’t you call the driver? Meanwhile, our whole class was checking the corridor!",
+              "tip": "Clean negative past question + smooth parallel connector \"meanwhile\"."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Why you did not called anyone when the van broke down?",
+              "naturalEnglish": "Why didn’t you call anyone when the van broke down?",
+              "urduHint": "ماضی کے منفی سوال میں \"didn’t\" فاعل سے پہلے اور فعل کی پہلی حالت (\"call\") آتی ہے۔",
+              "explanation": "Always invert \"didn’t\" before the subject (\"Why didn’t you...\") and keep the base verb (\"call\", not \"called\")."
+            },
+            {
+              "commonSlip": "Oh! Then what was happened after the whistle?",
+              "naturalEnglish": "Oh! Then what happened next after the whistle?",
+              "urduHint": "\"happen\" کے ساتھ \"was\" نہیں لگاتے؛ سیدھا \"What happened next?\" بولیں۔",
+              "explanation": "\"Happen\" is never passive in English — always say \"What happened?\", never \"What was happened?\"."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Amina",
+              "line": "Guess what happened on my way to our Abbottabad campus yesterday — our school van got stuck in an unexpected hailstorm!",
+              "highlight": "an unexpected hailstorm",
+              "urduGloss": "اندازہ لگاؤ کل ایبٹ آباد کیمپس آتے ہوئے کیا ہوا — ہماری اسکول وین غیر متوقع ژالہ باری میں پھنس گئی!"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Really? What happened next? Did everyone stay safe inside the van?",
+              "highlight": "What happened next",
+              "urduGloss": "سچ؟ پھر آگے کیا ہوا؟ کیا سب وین کے اندر محفوظ رہے؟"
+            },
+            {
+              "speaker": "Amina",
+              "line": "Yes, the driver parked calmly under a wide petrol-station roof; meanwhile, our senior prefect messaged the school office.",
+              "highlight": "meanwhile, our senior prefect",
+              "urduGloss": "جی، ڈرائیور نے سکون سے پیٹرول پمپ کی چھت تلے وین روک لی؛ اِسی دوران ہمارے سینئر پریفیکٹ نے اسکول دفتر کو پیغام بھیج دیا۔"
+            },
+            {
+              "speaker": "Sana",
+              "line": "Smart thinking! Why didn’t you call home right away, or was the mobile signal weak in the storm?",
+              "highlight": "Why didn’t you call",
+              "urduGloss": "عقل مندی کی بات ہے! آپ نے فوراً گھر فون کیوں نہیں کیا، یا طوفان میں سگنل کمزور تھے؟"
+            },
+            {
+              "speaker": "Amina",
+              "line": "The signal dropped for ten minutes, so we felt so relieved when the sky cleared and we reached school before second period.",
+              "highlight": "felt so relieved",
+              "urduGloss": "دس منٹ کے لیے سگنل چلے گئے تھے، اس لیے جب آسمان صاف ہوا اور ہم دوسرے پیریڈ سے پہلے اسکول پہنچے تو سب نے بہت سکون محسوس کیا۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "relieved",
+              "stressGuide": "rih-LEEVD",
+              "ipa": "/rɪˈliːvd/",
+              "tip": "Hold the long \"EE\" vowel in \"LEEVD\" and finish with a soft \"/d/\" (not two syllables \"-ed\")."
+            },
+            {
+              "word": "meanwhile",
+              "stressGuide": "MEEN-wyle",
+              "ipa": "/ˈmiːn.waɪl/",
+              "tip": "Keep the long \"EE\" in \"MEEN\" and glide cleanly into \"wyle\"."
+            },
+            {
+              "word": "happened",
+              "stressGuide": "HAP-und",
+              "ipa": "/ˈhæp.ənd/",
+              "tip": "Say \"happened\" smoothly in two beats (\"HAP-und\"), never \"hap-pen-ed\"."
+            }
+          ],
+          "shadowLines": [
+            "Really? What happened next when that unexpected hailstorm hit the road?",
+            "You must have felt so relieved when the sky cleared — meanwhile, your teacher waited calmly."
+          ],
+          "speakPrompt": "React warmly to a classmate’s unexpected rainy-day story using empathetic phrasing and two clean past-tense follow-up questions.",
+          "speakStarter": "\"Really? What happened next when ______? You must have felt so ______! Why didn’t you ______?\"",
+          "speakingFrame": [
+            "1. React warmly with surprise or empathy (\"Really? / You must have felt so relieved!\").",
+            "2. Ask a clean follow-up question (\"What happened next? / Why didn’t you...?\").",
+            "3. Connect a parallel detail smoothly using \"meanwhile\"."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. Which reaction sounds most empathetic and encouraging when a classmate finishes a tense story?",
+              "opts": [
+                "That story was too slow.",
+                "You must have felt so relieved when everyone reached campus safely!",
+                "Why did you even tell that?"
+              ],
+              "ans": "You must have felt so relieved when everyone reached campus safely!",
+              "category": "register",
+              "explanation": "Mirroring your classmate’s relief shows warm, respectful active listening."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. The driver parked safely under the roof; ______, our prefect messaged the school office.",
+              "opts": [
+                "meanwhile",
+                "unless",
+                "because of"
+              ],
+              "ans": "meanwhile",
+              "category": "connector",
+              "explanation": "\"Meanwhile\" connects two actions happening at the same time in a story."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Everyone ______ so relieved when the unexpected hailstorm finally cleared.",
+              "opts": [
+                "did",
+                "made",
+                "felt"
+              ],
+              "ans": "felt",
+              "category": "collocation",
+              "explanation": "\"Feel relieved\" (past: \"felt relieved\") is the natural English emotion collocation."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Why ______ you call the school office as soon as the van stopped?",
+              "opts": [
+                "didn’t",
+                "wasn’t",
+                "don’t"
+              ],
+              "ans": "didn’t",
+              "category": "structure",
+              "explanation": "Past-tense negative questions use \"didn’t\" + subject + base verb (\"didn’t you call\")."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which follow-up question avoids the slip \"what was happened\"?",
+              "opts": [
+                "Then what was happened after the rain started?",
+                "Then what happened next after the rain started?",
+                "Then what did happened after the rain started?"
+              ],
+              "ans": "Then what happened next after the rain started?",
+              "category": "error_spot",
+              "explanation": "Ask \"What happened next?\" without \"was\" or \"did\"."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words recounting a morning-circle story exchange in Abbottabad where you reacted warmly and asked follow-up questions using \"relieved\", \"meanwhile\", and \"unexpected\".",
+          "writingPlaceholder": "Example: During our morning circle in Abbottabad, my classmate told us about an unexpected hailstorm...",
+          "writingSample": "During our classroom morning circle in Abbottabad, my classmate told us about an unexpected hailstorm that delayed her school van. I listened closely and asked, \"Really? What happened next?\" She explained that the driver parked safely under a shelter; meanwhile, their senior prefect messaged the school office. When I asked why they didn’t call home immediately, she smiled and said the signal had dropped briefly. Everyone felt so relieved when they arrived safely.",
+          "rubricKeywords": [
+            "relieved",
+            "meanwhile",
+            "unexpected",
+            "happened",
+            "call",
+            "story"
+          ],
+          "writingChecklist": [
+            "Include one empathetic reaction (\"You must have felt so relieved!\").",
+            "Use \"What happened next?\" or \"Why didn’t you...?\" accurately.",
+            "Include \"meanwhile\" to link two simultaneous story actions."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "what happened next",
+              "linkingGuide": "wot HAP-und nekst",
+              "ipa": "/wɒt ˈhæp.ənd nekst/",
+              "tip": "Let the crisp \"-d\" of \"happened\" glide smoothly into \"next\" with genuine curiosity."
+            },
+            {
+              "phrase": "why didn’t you",
+              "linkingGuide": "wy DID-un-choo",
+              "ipa": "/waɪ ˈdɪd.ənt juː/",
+              "tip": "Blend \"didn’t\" + \"you\" lightly into \"did-un-choo\" for natural spoken rhythm."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When you want to check a story detail kindly without interrupting your friend’s flow:",
+            "phrases": [
+              "Sorry to jump in — did that happen before or after morning assembly?",
+              "Wait, let me ask that cleanly: what happened right after the rain stopped?",
+              "Please keep going — I want to hear how you felt in the end!"
+            ],
+            "urduTip": "دوست کی کہانی میں شائستگی سے سوال پوچھنے کے لیے \"Sorry to jump in...\" کہہ کر اجازت لیں۔"
+          }
+        }
+      },
+      {
+        "id": "u12-l6",
+        "unitId": "u12",
+        "orderIndex": 6,
+        "title": "Role-Play: How Our Team Overcame an Unexpected Setback",
+        "lessonType": "roleplay",
+        "totalMin": 15,
+        "speakingMin": 9,
+        "grammarQuestionCount": 5,
+        "content": {
+          "whatToDo": "Co-tell a vivid 6-turn story with a classmate about how your school team stayed calm, overcame a surprise rehearsal setback, and succeeded together.",
+          "whyMatters": "Retelling how you overcame a challenge is one of the highest-value real-world speaking tasks for assemblies, competitions, and future interviews.",
+          "urduIntro": "اس رول پلے میں آپ ساتھی کے ساتھ مل کر سنائیں گے کہ کس طرح آپ کی ٹیم نے ریہرسل کے دوران اچانک آنے والی مشکل پر قابو پایا اور کامیابی حاصل کی۔",
+          "scenario": {
+            "setting": "Morning Assembly Rehearsal, Gilgit",
+            "role": "Co-Storyteller recounting a team recovery with your classmate after a successful assembly",
+            "goal": "Retell the setback, turning point, and takeaway smoothly using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\"."
+          },
+          "spotTheSlip": {
+            "prompt": "Spot two common everyday English slips in this recovery story, then reveal the natural English version:",
+            "slipSentence": "We did hardwork together, and in last everything became fine.",
+            "correctedSentence": "We worked hard together to overcome the setback, and in the end everything worked out smoothly.",
+            "why": "Use the verb phrase \"worked hard\" (never \"did hardwork\") and the idiom \"in the end\" (never \"in last\")."
+          },
+          "conceptTitle": "Setback -> Turning Point -> Look Back on the Lesson Learned",
+          "conceptLead": "Tell a memorable team recovery story cleanly across three beats:",
+          "urduConcept": "مشکل پر قابو پانے کی کہانی تین واضح حصوں میں سنائیں: اچانک رکاوٹ، اہم موڑ، اور آخر میں حاصل کردہ سبق۔",
+          "keyRules": [
+            {
+              "title": "Say \"Worked Hard\" — Never \"Did Hardwork\"",
+              "rule": "\"Work hard\" is a strong English verb + adverb collocation (\"We worked hard together\").",
+              "example": "Our Gilgit assembly team worked hard together to overcome the mic failure."
+            },
+            {
+              "title": "Close With \"In the End\" — Never \"In Last\"",
+              "rule": "Use \"In the end\" to wrap up how everything worked out.",
+              "example": "In the end, every speaker projected clearly and the hall applauded warmly."
+            },
+            {
+              "title": "Reflect Warmly With \"Look Back On\"",
+              "rule": "Use \"When I look back on...\" to connect a past memory to your \"lesson learned\".",
+              "example": "When I look back on that morning, my biggest lesson learned is to rehearse backup plans."
+            }
+          ],
+          "badExample": "\"We did hardwork and in last everything became fine.\"",
+          "goodExample": "\"We worked hard together to overcome the sudden mic failure, and in the end everything worked out smoothly — when I look back on it, I feel proud.\"",
+          "examples": [
+            {
+              "sentence": "Our rehearsal faced an unexpected setback, yet we worked hard together to overcome it.",
+              "tip": "Uses \"worked hard\" and \"overcome\" accurately in past context."
+            },
+            {
+              "sentence": "The turning point came when our teammate calmly handed out printed cue cards.",
+              "tip": "Highlights the exact shift from worry to teamwork."
+            },
+            {
+              "sentence": "In the end everything worked out smoothly, and when I look back on it I feel proud of our lesson learned.",
+              "tip": "Weaves \"in the end\", \"look back on\", and \"lesson learned\" cleanly."
+            }
+          ],
+          "l1Traps": [
+            {
+              "commonSlip": "Our team did hardwork and won the assembly prize.",
+              "naturalEnglish": "Our team worked hard together and succeeded.",
+              "urduHint": "\"did hardwork\" کی بجائے انگریزی میں \"worked hard\" استعمال کرتے ہیں۔",
+              "explanation": "Use the verb \"work\" + adverb \"hard\" (\"worked hard\"), never \"do hardwork\"."
+            },
+            {
+              "commonSlip": "In last everything became fine and we celebrated.",
+              "naturalEnglish": "In the end, everything worked out smoothly and we celebrated.",
+              "urduHint": "کہانی کے اختتام پر \"In last\" نہیں بلکہ \"In the end\" یا \"Finally\" بولیں۔",
+              "explanation": "\"In the end\" (or \"Finally\") is the accurate English idiom for the conclusion of an event."
+            }
+          ],
+          "modelDialogue": [
+            {
+              "speaker": "Rehan",
+              "line": "When I look back on our Gilgit morning assembly rehearsal, I still cannot believe how calmly our team handled that setback!",
+              "highlight": "When I look back on",
+              "urduGloss": "جب میں گلگت کی صبح کی اسمبلی ریہرسل کو یاد کرتا ہوں تو اب بھی یقین نہیں آتا کہ ہماری ٹیم نے اس رکاوٹ کو کتنے سکون سے سنبھالا!"
+            },
+            {
+              "speaker": "Samiya",
+              "line": "Me too! All of a sudden the stage microphone cut out five minutes before guests entered the hall.",
+              "highlight": "All of a sudden",
+              "urduGloss": "مجھے بھی! مہمانوں کے ہال میں آنے سے پانچ منٹ پہلے اچانک اسٹیج کا مائیکروفون بند ہو گیا۔"
+            },
+            {
+              "speaker": "Rehan",
+              "line": "Everyone looked nervous at first, yet the turning point came when you suggested stepping forward and speaking clearly together.",
+              "highlight": "the turning point came",
+              "urduGloss": "شروع میں سب گھبرا گئے، لیکن اہم موڑ تب آیا جب تم نے آگے بڑھ کر واضح آواز میں بولنے کا مشورہ دیا۔"
+            },
+            {
+              "speaker": "Samiya",
+              "line": "Yes, and meanwhile you checked the backup speaker cable and encouraged our youngest teammate before her lines.",
+              "highlight": "meanwhile you checked",
+              "urduGloss": "جی، اور اِسی دوران تم نے بیک اپ اسپیکر کی تار چیک کی اور ہماری سب سے چھوٹی ساتھی کی حوصلہ افزائی کی۔"
+            },
+            {
+              "speaker": "Rehan",
+              "line": "We worked hard together to overcome the delay, and in the end everything worked out smoothly with warm applause!",
+              "highlight": "worked hard together to overcome",
+              "urduGloss": "ہم نے مل کر محنت سے اس رکاوٹ پر قابو پایا، اور آخر کار سب کچھ بخوبی مکمل ہوا اور خوب تالیاں بجیں!"
+            },
+            {
+              "speaker": "Samiya",
+              "line": "Our biggest lesson learned was that calm teamwork always helps a group overcome unexpected surprises.",
+              "highlight": "Our biggest lesson learned",
+              "urduGloss": "ہمارا سب سے بڑا سبق یہ تھا کہ پُرسکون ٹیم ورک ہمیشہ غیر متوقع مشکلات پر قابو پانے میں مدد دیتا ہے۔"
+            }
+          ],
+          "pronunciationFocus": [
+            {
+              "word": "overcome",
+              "stressGuide": "oh-ver-KUM",
+              "ipa": "/ˌəʊ.vəˈkʌm/",
+              "tip": "Place primary stress on the final syllable \"KUM\" cleanly."
+            },
+            {
+              "word": "rehearsal",
+              "stressGuide": "rih-HUR-sul",
+              "ipa": "/rɪˈhɜː.səl/",
+              "tip": "Stress the middle syllable \"HUR\" smoothly and keep \"-sul\" gentle."
+            },
+            {
+              "word": "teamwork",
+              "stressGuide": "TEEM-wurk",
+              "ipa": "/ˈtiːm.wɜːk/",
+              "tip": "Hold the clear \"EE\" in \"TEEM\" and keep both parts balanced."
+            }
+          ],
+          "shadowLines": [
+            "We worked hard together to overcome the sudden setback, and in the end everything worked out smoothly.",
+            "When I look back on our Gilgit rehearsal, our biggest lesson learned was staying calm as a team."
+          ],
+          "speakPrompt": "Retell how you and a classmate worked hard together to overcome a sudden rehearsal or class setback, ending with your lesson learned.",
+          "speakStarter": "\"When I look back on ______, the turning point came when ______. We worked hard to overcome ______, and in the end ______.\"",
+          "speakingFrame": [
+            "1. Open reflectively and name the unexpected setback (\"When I look back on...\").",
+            "2. Describe the turning point and how your team worked hard to overcome it.",
+            "3. Close cleanly with \"In the end...\" and your \"lesson learned\"."
+          ],
+          "grammarQs": [
+            {
+              "id": "q1",
+              "prompt": "1. When I ______ back on our Gilgit assembly rehearsal, I still smile with pride.",
+              "opts": [
+                "see",
+                "look",
+                "watch"
+              ],
+              "ans": "look",
+              "category": "collocation",
+              "explanation": "\"Look back on [a memory]\" is the natural phrasal verb for reflecting on the past."
+            },
+            {
+              "id": "q2",
+              "prompt": "2. Our class stayed calm and worked hard together to ______ the unexpected setback.",
+              "opts": [
+                "overcome",
+                "overtook",
+                "overgoing"
+              ],
+              "ans": "overcome",
+              "category": "collocation",
+              "explanation": "\"Overcome a setback/challenge\" is a crisp, high-impact English collocation."
+            },
+            {
+              "id": "q3",
+              "prompt": "3. Which closing remark uses the warmest, most encouraging tone when crediting your team?",
+              "opts": [
+                "I saved everyone by myself.",
+                "We worked hard together, and I am so proud of how every teammate stayed calm.",
+                "Nobody else helped me at all."
+              ],
+              "ans": "We worked hard together, and I am so proud of how every teammate stayed calm.",
+              "category": "register",
+              "explanation": "Sharing credit warmly models respectful, collaborative speaking register."
+            },
+            {
+              "id": "q4",
+              "prompt": "4. Yesterday our rehearsal team ______ out a backup plan in less than three minutes.",
+              "opts": [
+                "works",
+                "working",
+                "worked"
+              ],
+              "ans": "worked",
+              "category": "tense",
+              "explanation": "\"Yesterday\" signals simple past \"worked\" (pronounced /wɜːkt/)."
+            },
+            {
+              "id": "q5",
+              "prompt": "5. Which sentence avoids the slips \"did hardwork\" and \"in last\"?",
+              "opts": [
+                "We did hardwork together, and in last everything became fine.",
+                "We worked hard together, and in the end everything worked out smoothly.",
+                "We worked hardwork and in last we succeeded."
+              ],
+              "ans": "We worked hard together, and in the end everything worked out smoothly.",
+              "category": "error_spot",
+              "explanation": "Use \"worked hard\" and \"in the end\" in standard English."
+            }
+          ],
+          "writingPrompt": "Write 55–90 words recounting how your team in Gilgit overcame an unexpected rehearsal setback using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\".",
+          "writingPlaceholder": "Example: When I look back on our morning assembly rehearsal in Gilgit, I feel proud of how our team worked together...",
+          "writingSample": "When I look back on our morning assembly rehearsal in Gilgit, I still feel proud of our teamwork. Five minutes before guests arrived, the stage microphone suddenly failed. The turning point came when our teammate calmly shared printed cue cards while another checked the backup cable. We worked hard together to overcome the unexpected setback, and in the end everything worked out smoothly with warm applause. Our biggest lesson learned was staying calm under pressure.",
+          "rubricKeywords": [
+            "overcome",
+            "turning",
+            "look",
+            "lesson",
+            "end",
+            "teamwork"
+          ],
+          "writingChecklist": [
+            "Describe the setback, the turning point, and how your team overcame it.",
+            "Use \"worked hard\", \"in the end\", and \"look back on\" cleanly.",
+            "Avoid \"did hardwork\" and \"in last\"."
+          ],
+          "connectedSpeech": [
+            {
+              "phrase": "look back on",
+              "linkingGuide": "LUK bak-on",
+              "ipa": "/lʊk bæk ɒn/",
+              "tip": "Link the crisp \"k\" of \"back\" straight into \"on\" as one smooth reflective phrase."
+            },
+            {
+              "phrase": "worked out smoothly",
+              "linkingGuide": "WURKT-owt SMOOTH-lee",
+              "ipa": "/wɜːkt aʊt ˈsmuːð.li/",
+              "tip": "Notice the \"-ed\" in \"worked\" sounds like a crisp \"/t/\" gliding right into \"out\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "When co-telling a story with a friend and handing the microphone smoothly to them:",
+            "phrases": [
+              "Wait — let me hand it to you for the turning point since you spotted the backup cable!",
+              "Actually, I meant \"worked hard\", not \"did hardwork\" — we really pulled together.",
+              "To wrap up our part, when we look back on it, we feel truly proud."
+            ],
+            "urduTip": "دوست کے ساتھ مل کر کہانی سناتے ہوئے اگلے حصے کے لیے \"let me hand it to you...\" سے باری منتقل کریں۔"
+          }
+        }
+      },
+      {
+        "id": "u12-l7",
+        "unitId": "u12",
+        "orderIndex": 7,
+        "title": "Unit 5 Foundation Stage Storytelling & Oracy Checkpoint",
         "lessonType": "checkpoint",
-        "totalMin": 16,
-        "speakingMin": 10,
+        "totalMin": 18,
+        "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
           "whatToDo": "Deliver a polished 2-minute chronological story for the Foundation Stage Story Circle using consistent simple-past verbs, vivid emotions, and a meaningful closing reflection.",
@@ -5749,21 +8886,21 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "pronunciationFocus": [
             {
               "word": "memorable",
-              "stressGuide": "MEM-uh-ruh-bul",
+              "stressGuide": "MEM-er-uh-bul",
               "ipa": "/ˈmem.ər.ə.bəl/",
-              "tip": "Keep strong stress on MEM and flow smoothly through the remaining syllables."
+              "tip": "Stress the first syllable \"MEM\" warmly as you open your Foundation capstone story."
             },
             {
-              "word": "unexpected",
-              "stressGuide": "un-ik-SPEK-tid",
-              "ipa": "/ˌʌn.ɪkˈspek.tɪd/",
-              "tip": "Lift your voice onto SPEK clearly."
+              "word": "relieved",
+              "stressGuide": "rih-LEEVD",
+              "ipa": "/rɪˈliːvd/",
+              "tip": "Stress \"LEEVD\" smoothly in two beats to convey genuine emotion."
             },
             {
-              "word": "celebrate",
-              "stressGuide": "SEL-uh-brayt",
-              "ipa": "/ˈsel.ɪ.breɪt/",
-              "tip": "Stress SEL cleanly and pronounce \"brayt\" distinctly."
+              "word": "overcome",
+              "stressGuide": "oh-ver-KUM",
+              "ipa": "/ˌəʊ.vəˈkʌm/",
+              "tip": "Land cleanly on \"KUM\" as you describe how your team succeeded."
             }
           ],
           "shadowLines": [
@@ -5780,19 +8917,19 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Which past-tense opening is clean and natural?",
+              "prompt": "1. When I ______ back on our Hyderabad story circle, I feel truly proud of our class.",
               "opts": [
-                "In yesterday night we were went to the school hall.",
-                "On last Friday we were went to the school hall.",
-                "Last Friday we went to the school hall in Hyderabad."
+                "look",
+                "watch",
+                "saw"
               ],
-              "ans": "Last Friday we went to the school hall in Hyderabad.",
-              "category": "structure",
-              "explanation": "Omit \"in / on\" before \"last Friday\" and use \"went\" directly without \"were\"."
+              "ans": "look",
+              "category": "collocation",
+              "explanation": "\"Look back on [an event]\" expresses warm reflection cleanly."
             },
             {
               "id": "q2",
-              "prompt": "2. Yesterday our teammates ______ the fallen banner before it touched the floor.",
+              "prompt": "2. Yesterday our teammates ______ the fallen banner before it touched the wet floor.",
               "opts": [
                 "catch",
                 "caught",
@@ -5800,48 +8937,48 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "caught",
               "category": "tense",
-              "explanation": "Use the irregular simple past \"caught\" for yesterday’s action."
+              "explanation": "The irregular simple past form of \"catch\" is \"caught\"."
             },
             {
               "id": "q3",
-              "prompt": "3. Choose the best connector to link a nervous start with a proud finish:",
+              "prompt": "3. Which closing question politely invites your audience into the story circle?",
               "opts": [
-                "Although we felt nervous backstage, we spoke steadily in the end.",
-                "Because we felt nervous backstage, we spoke steadily in the end.",
-                "Although we felt nervous backstage, but we spoke steadily in the end."
+                "My story is over, stop listening.",
+                "Thank you for listening — have you ever overcome an unexpected surprise at school too?",
+                "Now you must clap loudly."
               ],
-              "ans": "Although we felt nervous backstage, we spoke steadily in the end.",
-              "category": "connector",
-              "explanation": "Use \"Although\" cleanly on its own without adding \"but\" in the second clause."
+              "ans": "Thank you for listening — have you ever overcome an unexpected surprise at school too?",
+              "category": "register",
+              "explanation": "Thanking listeners and asking an inviting question closes a talk with polished oracy."
             },
             {
               "id": "q4",
-              "prompt": "4. Which negative past sentence uses the correct verb form?",
+              "prompt": "4. Even though Zainab felt nervous at first, she ______ forget a single line.",
               "opts": [
-                "Zainab didn't forgetting her lines during the play.",
-                "Zainab didn't forgot her lines during the play.",
-                "Zainab didn't forget her lines during the play."
+                "didn’t forgot",
+                "wasn’t",
+                "didn’t"
               ],
-              "ans": "Zainab didn't forget her lines during the play.",
+              "ans": "didn’t",
               "category": "error_spot",
-              "explanation": "Always pair \"didn't\" with the base verb \"forget\"."
+              "explanation": "Always pair \"didn’t\" with the base verb (\"didn’t forget\", never \"didn’t forgot\")."
             },
             {
               "id": "q5",
-              "prompt": "5. Which closing sentence avoids redundant wording?",
+              "prompt": "5. Which closing sentence avoids redundant wording after \"returned\"?",
               "opts": [
-                "After celebrating with our teachers, we returned home.",
-                "After celebrating with our teachers, we returned back to home.",
-                "After celebrating with our teachers, we returned back home."
+                "After the showcase we returned back home feeling relieved.",
+                "After the showcase we returned home feeling relieved and proud.",
+                "After showcase we were returned back home."
               ],
-              "ans": "After celebrating with our teachers, we returned home.",
-              "category": "error_spot",
-              "explanation": "\"Return\" already means \"go back\", so drop \"back\" and write \"returned home\"."
+              "ans": "After the showcase we returned home feeling relieved and proud.",
+              "category": "structure",
+              "explanation": "\"Return\" already means \"go back\", so say \"returned home\", never \"returned back home\"."
             }
           ],
           "writingPrompt": "Write a polished 65–115 word Foundation Stage capstone story recounting a memorable event from start to finish, including an unexpected turning point, vivid feelings, and your lesson learned.",
           "writingPlaceholder": "Example: Last month our class staged a short clean-water play in Hyderabad. Everyone felt excited yet a little nervous...",
-          "writingSample": "Last month our class performed a short clean-water play in our school auditorium in Hyderabad. Everyone felt excited yet slightly nervous as parents gathered in the hall. All of a sudden, an unexpected gust of wind knocked down our painted river banner. Fortunately, Bilal caught the wooden frame quickly, and classmates cheered on Zainab from the wings so she didn't forget a single line. We enjoyed the applause so much that we stayed afterward to celebrate with our teachers. In the end we returned home feeling very proud, and our biggest lesson learned was that calm teamwork saves any moment.",
+          "writingSample": "Last Friday our school held a memorable storytelling showcase in the Hyderabad auditorium. All of a sudden, an unexpected gust of wind shook the stage banner right before my turn, yet two teammates quickly caught it before it fell. Even though I felt nervous at first, I didn’t forget a single line and spoke steadily. Afterward, we stayed to celebrate with lemonade and returned home feeling relieved. My biggest lesson learned was that calm teamwork helps us overcome any surprise.",
           "rubricKeywords": [
             "memorable",
             "unexpected",
@@ -5854,7 +8991,35 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Verify every negative past verb uses \"didn't + base verb\" (didn't forget, didn't panic).",
             "Check that you wrote \"returned home\" (not \"returned back\") and \"Last month\" (no \"In\").",
             "Include a clear beginning, unexpected turning point, and closing lesson learned."
-          ]
+          ],
+          "spiralReview": {
+            "fromUnitId": "u11",
+            "prompt": "Bridge from Unit 4: how can you combine a clear campus landmark with a past-tense story and a listener follow-up question?",
+            "answerHint": "Try \"Last Friday we met opposite the science block, overcame a sudden rainstorm, and felt relieved — what about your most memorable day?\""
+          },
+          "connectedSpeech": [
+            {
+              "phrase": "returned home",
+              "linkingGuide": "rih-TURND hohm",
+              "ipa": "/rɪˈtɜːnd həʊm/",
+              "tip": "Move straight from \"returned\" into \"home\" — never insert \"back\" in between!"
+            },
+            {
+              "phrase": "didn’t forget",
+              "linkingGuide": "DID-unt fer-GET",
+              "ipa": "/ˈdɪd.ənt fəˈɡet/",
+              "tip": "Keep \"didn’t\" crisp followed by base verb \"forget\" with stress on \"GET\"."
+            }
+          ],
+          "conversationalRepair": {
+            "situation": "During your Foundation Stage Capstone Story if you need a calm pause before the ending:",
+            "phrases": [
+              "Let me pause one second so I share the turning point clearly.",
+              "Actually, I meant to say she didn’t forget her lines — she spoke with confidence!",
+              "When I look back on the whole Foundation Stage, that day taught me my best lesson."
+            ],
+            "urduTip": "فاؤنڈیشن مرحلے کے آخری چیک پوائنٹ میں اگر کوئی جملہ بدلنا ہو تو اعتماد سے \"Actually, I meant...\" کہہ کر درست کریں۔"
+          }
         }
       }
     ]

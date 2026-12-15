@@ -6,7 +6,7 @@
   "focusSkills": "Speaking, Listening & Everyday Politeness",
   "summary": "Describe your school-day routine with clear time expressions and make polite classroom requests naturally.",
   "whyItMatters": "Talking smoothly about daily habits and making polite requests is the foundation of everyday English fluency.",
-  "speakingTargetMin": 34,
+  "speakingTargetMin": 56,
   "objectives": [
     "Describe morning, school, and evening routines using accurate present-simple verbs and time phrases.",
     "Make and respond to polite requests using \"Could you...\", \"May I...\", and \"Would you mind...\".",
@@ -78,6 +78,30 @@
       "ipa": "/ɪkˈskjuːz miː/",
       "urdu": "معاف کیجیے",
       "ex": "Excuse me, Miss Sana, could you repeat the page number please?"
+    },
+    {
+      "word": "prioritize",
+      "ipa": "/praɪˈɒr.ɪ.taɪz/",
+      "urdu": "ترجیح دینا",
+      "ex": "We prioritize our hardest math problems before taking an evening break."
+    },
+    {
+      "word": "appointment",
+      "ipa": "/əˈpɔɪnt.mənt/",
+      "urdu": "طے شدہ ملاقات / وقت",
+      "ex": "Please book a short appointment with the lab coordinator before Friday."
+    },
+    {
+      "word": "in advance",
+      "ipa": "/ɪn ədˈvɑːns/",
+      "urdu": "پہلے سے / پیشگی",
+      "ex": "Informing your teacher in advance shows maturity and respect."
+    },
+    {
+      "word": "catch up",
+      "ipa": "/kætʃ ʌp/",
+      "urdu": "پچھلا کام پورا کرنا",
+      "ex": "After missing Tuesday class, Bilal stayed twenty minutes to catch up on notes."
     }
   ],
   "requiresCheckpoint": false,
@@ -221,7 +245,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Morning assembly always starts ______ half past seven.",
+            "prompt": "1. Morning assembly always starts ______ half past seven sharp.",
             "opts": [
               "at",
               "in",
@@ -229,55 +253,55 @@
             ],
             "ans": "at",
             "category": "structure",
-            "explanation": "Use \"at\" before exact clock times such as \"at half past seven\" or \"at 8:00\"."
+            "explanation": "Use \"at\" before exact clock times like \"at half past seven\"."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the sentence with the correct position of \"usually\":",
+            "prompt": "2. After third period, our class gets fifteen minutes to ______ a break in the courtyard.",
             "opts": [
-              "I usually review my notes after dinner.",
-              "Usually I am punctual for class.",
-              "I review usually my notes after dinner."
+              "do",
+              "make",
+              "take"
             ],
-            "ans": "I usually review my notes after dinner.",
-            "category": "structure",
-            "explanation": "Place frequency adverbs like \"usually\" directly before the main action verb (\"usually review\")."
+            "ans": "take",
+            "category": "collocation",
+            "explanation": "\"Take a break\" is the natural English collocation for a short rest."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector best shows the next step in your afternoon routine?",
+            "prompt": "3. First I review my Urdu notes; ______, I pack my geometry box for tomorrow.",
             "opts": [
-              "Because lunch, I take a short break before homework.",
-              "After lunch, I take a short break before homework.",
-              "Although lunch, I take a short break before homework."
+              "during",
+              "next",
+              "because"
             ],
-            "ans": "After lunch, I take a short break before homework.",
+            "ans": "next",
             "category": "connector",
-            "explanation": "\"After\" clearly links two actions in daily time sequence."
+            "explanation": "\"Next\" cleanly connects consecutive steps in a daily routine."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence avoids an unnecessary extra time word?",
+            "prompt": "4. Which sentence avoids the redundant extra word in a morning time phrase?",
             "opts": [
-              "My school van arrives at 7 o'clock in the morning time.",
-              "My school van arrives at 7 o'clock in the morning.",
-              "My school van arrives at 7 o'clock morning time."
+              "I wake up at 6 o’clock in the morning time.",
+              "I wake up at 6 o’clock in the morning.",
+              "I wake up on 6 o’clock morning time."
             ],
-            "ans": "My school van arrives at 7 o'clock in the morning.",
+            "ans": "I wake up at 6 o’clock in the morning.",
             "category": "error_spot",
-            "explanation": "Say \"in the morning\" without adding \"time\", because \"morning\" already names the time of day."
+            "explanation": "Never add \"time\" after \"morning\"; say \"in the morning\"."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses the right verb tense for a daily habit?",
+            "prompt": "5. Which sentence uses the right tense for a regular weekday habit?",
             "opts": [
-              "I waking up at six every school morning.",
-              "I am waking up at six every school morning.",
-              "I wake up at six every school morning."
+              "I am waking up early every school morning.",
+              "I waking up early every school morning.",
+              "I usually wake up early every school morning."
             ],
-            "ans": "I wake up at six every school morning.",
+            "ans": "I usually wake up early every school morning.",
             "category": "tense",
-            "explanation": "Daily habits require present simple (\"I wake up\"), not present continuous (\"I am waking up\")."
+            "explanation": "Use simple present (\"usually wake up\") for repeated daily habits."
           }
         ],
         "writingPrompt": "Write a clear 45–90 word paragraph describing your school-day routine from morning to evening.",
@@ -295,7 +319,35 @@
           "Use present-simple verbs (wake up, arrive, study) consistently for daily habits.",
           "Include at least two clear clock times with \"at\" and avoid writing \"morning time\".",
           "Use at least 2 Unit 2 words such as routine, punctual, schedule, or manage time."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u1",
+          "prompt": "Quick recall from Unit 1: how do you paraphrase a classmate’s idea politely before adding your own?",
+          "answerHint": "Start with \"So you suggest...\" or \"If I understood correctly...\" and add with \"could we also...\"."
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "wake up at",
+            "linkingGuide": "WAYK-up-ut",
+            "ipa": "/weɪk ʌp ət/",
+            "tip": "Link \"wake\" + \"up\" + weak \"at\" smoothly so your morning time phrase flows without choppy stops."
+          },
+          {
+            "phrase": "half past seven",
+            "linkingGuide": "HAHF-pahst SEV-un",
+            "ipa": "/hɑːf pɑːst ˈsev.ən/",
+            "tip": "Keep the \"l\" in \"half\" silent and glide steadily into \"seven\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you mix up a time or habit while describing your school day aloud:",
+          "phrases": [
+            "Sorry, I meant half past seven, not seven o’clock.",
+            "Let me think for a second about what I usually do right after lunch.",
+            "To say that more clearly, I finish homework before dinner."
+          ],
+          "urduTip": "اگر وقت بتاتے ہوئے غلطی ہو جائے تو \"Sorry, I meant...\" کہہ کر فوراً درست وقت بتائیں۔"
+        }
       }
     },
     {
@@ -437,63 +489,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Choose the most courteous way to ask a teacher to repeat a page number:",
+            "prompt": "1. Which phrasing is the most courteous way to ask your teacher to repeat a page number?",
             "opts": [
-              "Tell the page number again.",
-              "Excuse me, Miss Sana, could you repeat the page number please?",
-              "Give me the page number now."
+              "Tell the page number again!",
+              "Excuse me, Miss Sana, could you please repeat the page number?",
+              "Say page number fast."
             ],
-            "ans": "Excuse me, Miss Sana, could you repeat the page number please?",
-            "category": "structure",
-            "explanation": "Starting with \"Excuse me\" and using \"could you... please\" shows clear classroom politeness."
+            "ans": "Excuse me, Miss Sana, could you please repeat the page number?",
+            "category": "register",
+            "explanation": "Opening with \"Excuse me\" and \"could you please\" creates respectful classroom tone."
           },
           {
             "id": "q2",
-            "prompt": "2. Would you mind ______ your notes with me for five minutes?",
+            "prompt": "2. Would you mind ______ your science notes with me for five minutes?",
             "opts": [
               "share",
-              "to share",
+              "shared",
               "sharing"
             ],
             "ans": "sharing",
             "category": "structure",
-            "explanation": "Always follow \"Would you mind\" with the \"-ing\" verb form (\"sharing\", \"lending\", \"checking\")."
+            "explanation": "\"Would you mind\" is always followed by a verb ending in \"-ing\" (\"sharing\")."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector links your request smoothly to your reason?",
+            "prompt": "3. May I ______ your geometry compass until the end of this math exercise?",
             "opts": [
-              "Could you lend me a ruler although I forgot my geometry box?",
-              "Could you lend me a ruler because I forgot my geometry box?",
-              "Could you lend me a ruler unless I forgot my geometry box?"
+              "borrow",
+              "lend",
+              "give"
             ],
-            "ans": "Could you lend me a ruler because I forgot my geometry box?",
-            "category": "connector",
-            "explanation": "\"Because\" clearly introduces the reason why you are making the request."
+            "ans": "borrow",
+            "category": "collocation",
+            "explanation": "You \"borrow\" something from someone; they \"lend\" it to you."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence replaces a blunt command with a polite request?",
+            "prompt": "4. Could you lend me a blue pen ______ mine just ran out of ink?",
             "opts": [
-              "Could I please borrow your ruler for a moment?",
-              "Give me your ruler right now.",
-              "You give me your ruler quickly."
+              "because",
+              "however",
+              "during"
             ],
-            "ans": "Could I please borrow your ruler for a moment?",
-            "category": "error_spot",
-            "explanation": "Avoid blunt \"Give me\" commands; \"Could I please borrow...\" is warm and respectful."
+            "ans": "because",
+            "category": "connector",
+            "explanation": "\"Because\" connects your polite request directly to its clear reason."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses \"borrow\" and \"lend\" accurately?",
+            "prompt": "5. Which sentence uses \"lend\" accurately without confusing it with \"borrow\"?",
             "opts": [
-              "Can you lend me a blue pen until the end of class?",
-              "Can you borrow me a blue pen until the end of class?",
-              "May I lend your blue pen until the end of class?"
+              "Can you lend me a spare pencil for this quiz?",
+              "Can you borrow me a spare pencil for this quiz?",
+              "Can you borrowing me a spare pencil for this quiz?"
             ],
-            "ans": "Can you lend me a blue pen until the end of class?",
+            "ans": "Can you lend me a spare pencil for this quiz?",
             "category": "error_spot",
-            "explanation": "Use \"lend me\" when asking someone to give you an item temporarily; use \"May I borrow\" when you are taking it."
+            "explanation": "Say \"Can you lend me...\" (give temporarily) or \"May I borrow...\" (receive temporarily)."
           }
         ],
         "writingPrompt": "Write a polite 45–90 word note or dialogue asking a classmate to lend you two study items and offering to help them in return.",
@@ -511,7 +563,30 @@
           "Open with \"Excuse me\" and avoid blunt commands like \"Give me\".",
           "Use both \"borrow\" (when you take) and \"lend\" (when a classmate gives) accurately.",
           "Include when you will return the items and thank your partner politely."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "could you lend me",
+            "linkingGuide": "could-joo LEND-mee",
+            "ipa": "/kʊdʒuː lend miː/",
+            "tip": "Link \"could\" + \"you\" softly into \"could-joo\" with a friendly rising tone at the end of the request."
+          },
+          {
+            "phrase": "would you mind",
+            "linkingGuide": "wood-joo MYND",
+            "ipa": "/wʊdʒuː maɪnd/",
+            "tip": "Blend \"would you\" lightly and stress \"MIND\" smoothly before an \"-ing\" verb."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When a classmate or teacher did not hear your polite request clearly:",
+          "phrases": [
+            "Excuse me — let me ask that a bit more clearly.",
+            "I meant to ask if I could borrow your ruler for five minutes.",
+            "No problem at all if you are still using it right now!"
+          ],
+          "urduTip": "اگر سامنے والے کو درخواست صاف سنائی نہ دے تو مسکرا کر دوبارہ شائستہ الفاظ میں پوچھیں۔"
+        }
       }
     },
     {
@@ -621,22 +696,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "schedule",
-            "stressGuide": "SHED-yool",
-            "ipa": "/ˈʃed.juːl/",
-            "tip": "Place clear emphasis on the first syllable SHED and keep the second syllable smooth."
-          },
-          {
-            "word": "punctual",
-            "stressGuide": "PUNK-chu-al",
-            "ipa": "/ˈpʌŋk.tʃu.əl/",
-            "tip": "Pronounce PUNK strongly and release the \"tual\" ending gently."
-          },
-          {
             "word": "apologize",
-            "stressGuide": "uh-POL-uh-jize",
+            "stressGuide": "uh-POL-uh-jyze",
             "ipa": "/əˈpɒl.ə.dʒaɪz/",
-            "tip": "Lift your stress onto the second syllable POL, not the first syllable."
+            "tip": "Stress the second syllable \"POL\" clearly and keep the opening \"uh\" soft."
+          },
+          {
+            "word": "traffic",
+            "stressGuide": "TRAF-ik",
+            "ipa": "/ˈtræf.ɪk/",
+            "tip": "Stress the first syllable \"TRAF\" crisply when explaining a bus delay."
+          },
+          {
+            "word": "afternoon",
+            "stressGuide": "ahf-ter-NOON",
+            "ipa": "/ˌɑːf.təˈnuːn/",
+            "tip": "Place primary stress on the final syllable \"NOON\" when setting a study slot."
           }
         ],
         "shadowLines": [
@@ -653,63 +728,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which sentence politely asks to move a study session to a new time?",
+            "prompt": "1. Because the rain slowed our bus, we began to ______ late for first period.",
             "opts": [
-              "We change the time to two o'clock.",
-              "Change the study schedule right now.",
-              "Could we reschedule our study session for two o'clock?"
+              "make",
+              "run",
+              "do"
             ],
-            "ans": "Could we reschedule our study session for two o'clock?",
-            "category": "structure",
-            "explanation": "\"Could we reschedule... for [time]?\" is polite, clear, and natural."
+            "ans": "run",
+            "category": "collocation",
+            "explanation": "\"Run late\" is the natural English expression for falling behind schedule."
           },
           {
             "id": "q2",
-            "prompt": "2. Yesterday morning our school van ______ fifteen minutes late in the rain.",
+            "prompt": "2. Yesterday the school van ______ ten minutes late because of road repairs.",
             "opts": [
-              "arrive",
+              "arrives",
               "arriving",
               "arrived"
             ],
             "ans": "arrived",
             "category": "tense",
-            "explanation": "Use past simple \"arrived\" because the delay happened \"Yesterday morning\"."
+            "explanation": "\"Yesterday\" signals a completed past event, so use simple past \"arrived\"."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best linking phrase: \"Assembly starts soon, ______ let us meet after lunch.\"",
+            "prompt": "3. Which polite apology sounds best when entering a study session five minutes late?",
             "opts": [
-              "although",
-              "so",
-              "because"
+              "I am late, start again for me.",
+              "I apologize for running late because of the rain — may I join quietly?",
+              "Traffic was bad, not my fault."
             ],
-            "ans": "so",
-            "category": "connector",
-            "explanation": "\"So\" connects a cause (assembly starts soon) to the logical result (meeting after lunch)."
+            "ans": "I apologize for running late because of the rain — may I join quietly?",
+            "category": "register",
+            "explanation": "A calm apology with \"may I join quietly\" shows respect for your teacher and peers."
           },
           {
             "id": "q4",
-            "prompt": "4. Which question asks for the time accurately?",
+            "prompt": "4. I arrived late ______ the heavy rain near the main bus stop.",
             "opts": [
-              "What time is it by your watch?",
-              "What is the time in your watch?",
-              "What time is on inside your watch?"
+              "because of",
+              "although",
+              "next"
             ],
-            "ans": "What time is it by your watch?",
-            "category": "error_spot",
-            "explanation": "Use \"by your watch\" — never \"in your watch\" — when asking someone the time."
+            "ans": "because of",
+            "category": "connector",
+            "explanation": "Use \"because of\" directly before a noun phrase (\"the heavy rain\")."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence correctly explains a delay using a noun phrase?",
+            "prompt": "5. Which question asks for the exact time in natural English?",
             "opts": [
-              "I arrived late because of the heavy traffic.",
-              "I arrived late because of the bus broke down.",
-              "I arrived late because traffic."
+              "What time is it by your watch?",
+              "What is the time in your watch?",
+              "What time have inside your watch?"
             ],
-            "ans": "I arrived late because of the heavy traffic.",
+            "ans": "What time is it by your watch?",
             "category": "error_spot",
-            "explanation": "Place \"because of\" before a noun phrase (\"the heavy traffic\"); use \"because\" alone before a full clause."
+            "explanation": "Use \"What time is it by your watch?\" rather than \"in your watch\"."
           }
         ],
         "writingPrompt": "Write a 50–95 word polite message to your study partner apologizing for running late, explaining the cause, and proposing a clear rescheduled time.",
@@ -727,7 +802,30 @@
           "Begin with a calm apology (\"I apologize for running late...\").",
           "Use \"because of\" accurately before a noun phrase such as \"the heavy rain\" or \"the traffic\".",
           "Propose a specific rescheduled time and promise to arrive on time."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "because of the traffic",
+            "linkingGuide": "bih-KUZ-uv thuh TRAF-ik",
+            "ipa": "/bɪˈkɒz əv ðə ˈtræf.ɪk/",
+            "tip": "Link \"because\" + \"of\" smoothly and keep \"the\" light before stressing \"TRAF-fic\"."
+          },
+          {
+            "phrase": "on time",
+            "linkingGuide": "on TYME",
+            "ipa": "/ɒn taɪm/",
+            "tip": "Keep \"on\" short and land steadily on \"TIME\" to show punctuality."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you arrive late and want to apologize calmly and confirm a new meeting time:",
+          "phrases": [
+            "I am really sorry for running late — could we quickly confirm our new slot?",
+            "Let me check my timetable for a second before I suggest a time.",
+            "Did you say half past three or quarter to four?"
+          ],
+          "urduTip": "دیر سے پہنچنے پر گھبرانے کے بجائے مختصر معذرت کریں اور اگلے وقت کی تصدیق کر لیں۔"
+        }
       }
     },
     {
@@ -837,22 +935,22 @@
         ],
         "pronunciationFocus": [
           {
-            "word": "routine",
-            "stressGuide": "roo-TEEN",
-            "ipa": "/ruːˈtiːn/",
-            "tip": "Keep \"roo\" short and stress TEEN clearly at the end."
-          },
-          {
             "word": "evening",
             "stressGuide": "EEV-ning",
             "ipa": "/ˈiːv.nɪŋ/",
-            "tip": "Pronounce it in two smooth syllables (EEV-ning), not three."
+            "tip": "Say \"evening\" smoothly in two beats (\"EEV-ning\"), not three choppy syllables."
           },
           {
             "word": "manage",
             "stressGuide": "MAN-ij",
             "ipa": "/ˈmæn.ɪdʒ/",
-            "tip": "Stress MAN clearly and finish with a crisp \"ij\" sound."
+            "tip": "Stress the first syllable \"MAN\" and keep the ending soft (\"-ij\")."
+          },
+          {
+            "word": "weekend",
+            "stressGuide": "WEEK-end",
+            "ipa": "/ˌwiːkˈend/",
+            "tip": "Keep both vowels crisp so listeners hear the contrast with \"weekday\"."
           }
         ],
         "shadowLines": [
@@ -869,63 +967,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Every evening my brother ______ his uniform before going to sleep.",
+            "prompt": "1. Writing a daily checklist helps students ______ time calmly during exams.",
             "opts": [
-              "prepares",
-              "prepare",
-              "preparing"
+              "manage",
+              "carry",
+              "hold"
             ],
-            "ans": "prepares",
-            "category": "tense",
-            "explanation": "With a singular third-person subject (\"my brother\"), add \"-s\" to the present-simple verb (\"prepares\")."
+            "ans": "manage",
+            "category": "collocation",
+            "explanation": "\"Manage time\" is the standard English collocation for planning hours wisely."
           },
           {
             "id": "q2",
-            "prompt": "2. Choose the best sequence word: \"First I finish my quiz. ______, I organize my study desk.\"",
+            "prompt": "2. On weekdays I wake up at six; ______, on Sunday I sleep until eight.",
             "opts": [
-              "Although",
-              "Unless",
-              "Afterward"
+              "because",
+              "however",
+              "first"
             ],
-            "ans": "Afterward",
+            "ans": "however",
             "category": "connector",
-            "explanation": "\"Afterward\" smoothly introduces the next step in a sequence of daily activities."
+            "explanation": "\"However\" signals a clear contrast between weekday and weekend routines."
           },
           {
             "id": "q3",
-            "prompt": "3. Which connector shows a clear contrast between weekdays and Sunday?",
+            "prompt": "3. Every afternoon my sister ______ to the library study club at four.",
             "opts": [
-              "On weekdays I wake up early; first on Sunday I sleep until eight.",
-              "On weekdays I wake up early; however, on Sunday I sleep until eight.",
-              "On weekdays I wake up early; because on Sunday I sleep until eight."
+              "go",
+              "going",
+              "goes"
             ],
-            "ans": "On weekdays I wake up early; however, on Sunday I sleep until eight.",
-            "category": "connector",
-            "explanation": "\"However\" highlights the difference between your weekday and weekend schedules."
+            "ans": "goes",
+            "category": "tense",
+            "explanation": "Third-person singular (\"my sister\") takes \"-es\" in the present simple: \"goes\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence uses the right preposition before a day of the week?",
+            "prompt": "4. Which sentence uses the correct preposition before a day of the week?",
             "opts": [
-              "On Sunday I visit my grandparents in Multan.",
-              "In Sunday I visit my grandparents in Multan.",
-              "At Sunday I visit my grandparents in Multan."
+              "In Sunday our family visits my grandparents.",
+              "On Sunday our family visits my grandparents.",
+              "At Sunday our family visits my grandparents."
             ],
-            "ans": "On Sunday I visit my grandparents in Multan.",
+            "ans": "On Sunday our family visits my grandparents.",
             "category": "error_spot",
-            "explanation": "Always use \"on\" before days of the week (\"on Sunday\", \"on Tuesday\")."
+            "explanation": "Always use \"on\" before days of the week (\"on Sunday\", \"on Friday\")."
           },
           {
             "id": "q5",
-            "prompt": "5. Which sentence uses accurate third-person present simple?",
+            "prompt": "5. First we finish homework; afterward we play cricket; ______, we eat dinner together.",
             "opts": [
-              "She going to study club at four every afternoon.",
-              "She goes to study club at four every afternoon.",
-              "She go to study club at four every afternoon."
+              "finally",
+              "although",
+              "unless"
             ],
-            "ans": "She goes to study club at four every afternoon.",
-            "category": "error_spot",
-            "explanation": "Add \"-es\" to \"go\" for he/she/it in present simple: \"She goes\"."
+            "ans": "finally",
+            "category": "structure",
+            "explanation": "\"Finally\" closes a three-step routine sequence cleanly."
           }
         ],
         "writingPrompt": "Write a 55–100 word paragraph comparing your weekday school routine with your weekend routine, including at least one family member’s habit.",
@@ -943,17 +1041,524 @@
           "Use \"on\" accurately with days of the week (on weekdays, on Sunday).",
           "Check every he/she verb (goes, studies, finishes) for the correct \"-s / -es\" ending.",
           "Link your paragraph cleanly using First, Afterward, However, and Finally."
-        ]
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "manage time",
+            "linkingGuide": "MAN-ij tyme",
+            "ipa": "/ˈmæn.ɪdʒ taɪm/",
+            "tip": "Glide smoothly from the soft \"j\" at the end of \"manage\" straight into \"time\"."
+          },
+          {
+            "phrase": "on Sunday morning",
+            "linkingGuide": "on SUN-day MOR-ning",
+            "ipa": "/ɒn ˈsʌn.deɪ ˈmɔː.nɪŋ/",
+            "tip": "Keep \"on\" quick and light before stressing \"SUN-day\" and \"MOR-ning\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "When you want to correct a day or compare weekday vs. weekend habits more clearly:",
+          "phrases": [
+            "Actually, on Sundays I wake up later — let me contrast that with Mondays.",
+            "Let me think for a second about my favourite weekend habit.",
+            "To sum up the difference, my weekdays are busier than my weekends."
+          ],
+          "urduTip": "اگر ہفتے کے دن اور اتوار کے معمول میں فرق واضح کرنا ہو تو \"Actually, on Sundays...\" استعمال کریں۔"
+        }
       }
     },
     {
       "id": "u9-l5",
       "unitId": "u9",
       "orderIndex": 5,
+      "title": "Polite Tone & Register: Peers, Teachers & Elders",
+      "lessonType": "standard",
+      "totalMin": 14,
+      "speakingMin": 8,
+      "content": {
+        "whatToDo": "Practice adjusting your request tone cleanly depending on whether you are speaking to a close classmate, a teacher, or a school elder.",
+        "whyMatters": "Knowing how to shift between friendly peer tone and respectful formal tone earns instant trust in school offices, interviews, and community settings.",
+        "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ہم جماعت، استاد، اور بزرگوں کے ساتھ بات کرتے ہوئے درخواست کے شائستہ انداز (Tone) میں مناسب فرق کیسے رکھا جائے۔",
+        "scenario": {
+          "setting": "School Staffroom & Library Desk, Islamabad",
+          "role": "Student requesting leave in advance and booking a brief teacher appointment",
+          "goal": "Match your request phrasing smoothly to your listener using \"May I request...\", \"Could you please...\", \"in advance\", and \"appointment\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot why these two requests sound too abrupt for a school staffroom, then reveal the courteous English versions:",
+          "slipSentence": "Madam, I want two days leave. Also tell me the time of library closing.",
+          "correctedSentence": "Excuse me, Madam, may I request two days’ leave in advance? Also, could you please tell me when the library closes?",
+          "why": "Replace demanding \"I want...\" and blunt \"Tell me...\" with respectful modals (\"May I request...\", \"Could you please tell me...\")."
+        },
+        "conceptTitle": "Match Your Politeness Level to Your Listener",
+        "conceptLead": "Friendly peer requests can stay short, while teacher and office requests shine with soft opening modals:",
+        "urduConcept": "دوستوں کے ساتھ مختصر شائستہ جملے کافی ہیں، جبکہ اساتذہ اور بڑوں کے سامنے \"Excuse me\" اور \"May I request\" سے گفتگو زیادہ باوقار لگتی ہے۔",
+        "keyRules": [
+          {
+            "title": "Friendly & Clear With Classmates",
+            "rule": "Use \"Can I borrow...\" or \"Could you lend me...\" when speaking warmly with a peer.",
+            "example": "Can I borrow your highlighter for two minutes, Bilal?"
+          },
+          {
+            "title": "Respectful & Formal With Teachers or Elders",
+            "rule": "Open with \"Excuse me, Sir/Madam\" and soften requests using \"May I request...\" or \"Could I book an appointment...\".",
+            "example": "Excuse me, Sir, may I book a five-minute appointment in advance to review my essay?"
+          },
+          {
+            "title": "Inform Others In Advance",
+            "rule": "Giving notice \"in advance\" shows respect for other people’s schedule.",
+            "example": "I wanted to let you know in advance that I have a clinic appointment on Thursday."
+          }
+        ],
+        "badExample": "\"Sir, I want two days leave. Tell me the time of extra class.\"",
+        "goodExample": "\"Excuse me, Sir, may I request two days’ leave in advance? Could you also please tell me the time of the extra class?\"",
+        "examples": [
+          {
+            "sentence": "Excuse me, Madam, may I request two days’ leave for my cousin’s wedding in advance?",
+            "tip": "Formal, respectful opening suitable for a teacher or coordinator."
+          },
+          {
+            "sentence": "Could you please tell me the time of the library orientation today?",
+            "tip": "Turns a blunt command (\"Tell me the time\") into a courteous question."
+          },
+          {
+            "sentence": "Can we meet after assembly so I can book a quick appointment with our mentor?",
+            "tip": "Uses natural peer tone plus the collocation \"book an appointment\"."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "Madam, I want two days leave from Monday.",
+            "naturalEnglish": "Excuse me, Madam, may I request two days’ leave from Monday?",
+            "urduHint": "استاد سے چھٹی مانگتے وقت \"I want\" سخت لگتا ہے؛ \"May I request...\" بولیں۔",
+            "explanation": "\"I want...\" sounds demanding to a teacher or elder; use \"May I request...\" or \"Could I ask for...\"."
+          },
+          {
+            "commonSlip": "Tell me the time of the lab test.",
+            "naturalEnglish": "Could you please tell me the time of the lab test?",
+            "urduHint": "سیدھے حکم (\"Tell me\") کے بجائے \"Could you please tell me...\" زیادہ شائستہ ہے۔",
+            "explanation": "Adding \"Could you please...\" turns an imperative command into a courteous English request."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Faisal",
+            "line": "Excuse me, Madam, may I speak with you for a moment about next week’s timetable?",
+            "highlight": "Excuse me, Madam, may I",
+            "urduGloss": "معاف کیجیے میڈم، کیا میں اگلے ہفتے کے نظام الاوقات کے بارے میں ایک لمحہ بات کر سکتا ہوں؟"
+          },
+          {
+            "speaker": "Miss Nadia",
+            "line": "Of course, Faisal. Thank you for checking in advance — how can I help you?",
+            "highlight": "checking in advance",
+            "urduGloss": "ضرور فیصل۔ پہلے سے اطلاع دینے کا شکریہ — میں آپ کی کیا مدد کر سکتی ہوں؟"
+          },
+          {
+            "speaker": "Faisal",
+            "line": "May I request one day’s leave this Thursday because I have a family dental appointment in Rawalpindi?",
+            "highlight": "May I request",
+            "urduGloss": "کیا میں جمعرات کو ایک دن کی چھٹی کی درخواست کر سکتا ہوں کیونکہ میرا راولپنڈی میں دانتوں کے ڈاکٹر سے وقت طے ہے؟"
+          },
+          {
+            "speaker": "Miss Nadia",
+            "line": "Thank you for asking so courteously. Please book a short appointment on Friday break to catch up on the worksheet.",
+            "highlight": "book a short appointment",
+            "urduGloss": "اتنے شائستہ انداز میں پوچھنے کا شکریہ۔ براہِ کرم جمعہ کو بریک میں مختصر ملاقات کا وقت طے کر لیں تاکہ کام پورا ہو سکے۔"
+          },
+          {
+            "speaker": "Faisal",
+            "line": "I will certainly do that, Madam. Could you please tell me the time when the library desk opens on Friday?",
+            "highlight": "Could you please tell me the time",
+            "urduGloss": "میں ضرور آؤں گا میڈم۔ کیا آپ براہِ کرم بتا سکتی ہیں کہ جمعہ کو لائبریری ڈیسک کس وقت کھلتا ہے؟"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "appointment",
+            "stressGuide": "uh-POYNT-munt",
+            "ipa": "/əˈpɔɪnt.mənt/",
+            "tip": "Stress the middle syllable \"POYNT\" clearly and keep the final \"-munt\" light."
+          },
+          {
+            "word": "advance",
+            "stressGuide": "ud-VAHNS",
+            "ipa": "/ədˈvɑːns/",
+            "tip": "Lift the second syllable \"VAHNS\" cleanly in the phrase \"in advance\"."
+          },
+          {
+            "word": "request",
+            "stressGuide": "rih-KWEST",
+            "ipa": "/rɪˈkwest/",
+            "tip": "Stress the second syllable \"KWEST\" and release the final \"-st\" crisply."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "may I request",
+            "linkingGuide": "may-eye rih-KWEST",
+            "ipa": "/meɪ aɪ rɪˈkwest/",
+            "tip": "Glide lightly from \"may\" into \"I\" with a smooth \"y\" bridge before stressing \"KWEST\"."
+          },
+          {
+            "phrase": "in advance",
+            "linkingGuide": "in-ud-VAHNS",
+            "ipa": "/ɪn ədˈvɑːns/",
+            "tip": "Join \"in\" smoothly to \"advance\" as one crisp rhythm chunk."
+          }
+        ],
+        "shadowLines": [
+          "Excuse me, Madam, may I request one day’s leave in advance for a family appointment?",
+          "Could you please tell me the time when our afternoon study club meets?"
+        ],
+        "speakPrompt": "Practice making one friendly request to a classmate and one respectful request to a teacher in advance.",
+        "speakStarter": "\"Excuse me, ______, may I request ______ in advance? Also, could you please tell me ______?\"",
+        "speakingFrame": [
+          "1. Open respectfully (\"Excuse me, Sir/Madam...\").",
+          "2. State your polite request with \"May I request...\" or \"Could I book an appointment...\".",
+          "3. Mention your reason briefly and thank your listener warmly."
+        ],
+        "conversationalRepair": {
+          "situation": "When you realize a request came out too blunt and want to soften your tone immediately:",
+          "phrases": [
+            "Sorry, let me ask that more politely — could you please help me with this?",
+            "Excuse me, I did not mean to sound rushed.",
+            "Take your time, Madam — I can wait until after your class."
+          ],
+          "urduTip": "اگر محسوس ہو کہ جملہ تھوڑا سخت نکل گیا تو فوراً \"Sorry, let me ask that more politely...\" کہہ کر لہجہ نرم کر لیں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Which request uses the most appropriate formal register with a school teacher?",
+            "opts": [
+              "Give me leave for Thursday right now.",
+              "Excuse me, Madam, may I request one day’s leave in advance?",
+              "I want leave on Thursday, okay?"
+            ],
+            "ans": "Excuse me, Madam, may I request one day’s leave in advance?",
+            "category": "register",
+            "explanation": "\"Excuse me, Madam, may I request...\" matches respectful staffroom register."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. Please inform your homeroom teacher ______ advance if you must miss lab.",
+            "opts": [
+              "in",
+              "on",
+              "at"
+            ],
+            "ans": "in",
+            "category": "collocation",
+            "explanation": "\"In advance\" is the fixed English expression meaning ahead of time."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Could I ______ a short appointment with the coordinator after assembly?",
+            "opts": [
+              "do",
+              "make",
+              "book"
+            ],
+            "ans": "book",
+            "category": "collocation",
+            "explanation": "\"Book an appointment\" (or \"schedule an appointment\") is natural English."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. I asked my teacher in advance ______ we could plan my makeup worksheet early.",
+            "opts": [
+              "so that",
+              "however",
+              "during"
+            ],
+            "ans": "so that",
+            "category": "connector",
+            "explanation": "\"So that\" cleanly introduces the positive purpose behind giving early notice."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which question avoids the blunt command \"Tell me the time\"?",
+            "opts": [
+              "Tell me the time of assembly.",
+              "Say me the time right now.",
+              "Could you please tell me the time of morning assembly?"
+            ],
+            "ans": "Could you please tell me the time of morning assembly?",
+            "category": "error_spot",
+            "explanation": "\"Could you please tell me...\" softens a direct imperative into a polite question."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words explaining why you spoke politely to a teacher in Islamabad to request leave in advance and book an appointment to catch up on missed notes.",
+        "writingPlaceholder": "Example: Yesterday morning I visited the staffroom in Islamabad to inform my teacher in advance...",
+        "writingSample": "Yesterday morning I visited the staffroom in Islamabad to inform my English teacher in advance about a family dental appointment. Instead of sounding abrupt, I greeted her courteously and asked, \"Excuse me, Madam, may I request one day’s leave?\" She appreciated my polite tone and helped me book a short Friday appointment to catch up on class notes. Adjusting our register with teachers and elders builds mutual respect across the entire school.",
+        "rubricKeywords": [
+          "advance",
+          "appointment",
+          "courteous",
+          "request",
+          "catch",
+          "polite"
+        ],
+        "writingChecklist": [
+          "Include one courteous teacher request using \"May I...\" or \"Could you please...\".",
+          "Use \"in advance\" and \"appointment\" naturally.",
+          "Avoid abrupt commands like \"I want leave\" or \"Tell me\"."
+        ]
+      }
+    },
+    {
+      "id": "u9-l6",
+      "unitId": "u9",
+      "orderIndex": 6,
+      "title": "Role-Play: Rearranging a Busy Study & Sports Afternoon",
+      "lessonType": "roleplay",
+      "totalMin": 15,
+      "speakingMin": 9,
+      "content": {
+        "whatToDo": "Hold a lively 6-turn conversation negotiating a packed afternoon timetable so you finish test revision and still enjoy cricket practice.",
+        "whyMatters": "Balancing homework, extra practice, and rest in real-time conversation builds everyday fluency and time-management confidence.",
+        "urduIntro": "اس رول پلے میں آپ امتحان کی تیاری اور کھیل کے وقت میں توازن قائم کرنے کے لیے ساتھی کے ساتھ مصروف دوپہر کا شیڈول طے کرنے کی مشق کریں گے۔",
+        "scenario": {
+          "setting": "School Canteen Table, Gujranwala",
+          "role": "Classmate reorganizing an afternoon study and sports plan during break",
+          "goal": "Negotiate a realistic schedule using \"prioritize\", \"catch up\", \"manage time\", and \"take a break\"."
+        },
+        "spotTheSlip": {
+          "prompt": "Spot two common everyday timetable slips, then reveal the natural English version:",
+          "slipSentence": "I am having math test tomorrow, so let us prepone our study session to three.",
+          "correctedSentence": "I have a math test tomorrow, so let us move our study session earlier to three o’clock.",
+          "why": "Say \"I have a test\" (not \"I am having test\") and \"move earlier\" (instead of \"prepone\")."
+        },
+        "conceptTitle": "Prioritize Clearly, Move Times Smoothly & Protect Rest",
+        "conceptLead": "Negotiate busy school afternoons calmly using natural time verbs:",
+        "urduConcept": "مصروف دوپہر کا منصوبہ بناتے وقت ترجیحات طے کریں اور \"move earlier\" اور \"prioritize\" جیسے قدرتی الفاظ استعمال کریں۔",
+        "keyRules": [
+          {
+            "title": "State Fixed Commitments With \"Have\"",
+            "rule": "Use simple present \"I have a test / practice\" rather than \"I am having\".",
+            "example": "I have a science quiz tomorrow morning, so I must revise first."
+          },
+          {
+            "title": "Use \"Move Earlier\" or \"Move Later\"",
+            "rule": "English uses \"move earlier\" / \"bring forward\" instead of \"prepone\".",
+            "example": "Could we move our study session earlier to half past three?"
+          },
+          {
+            "title": "Prioritize & Schedule a Short Break",
+            "rule": "Explain what comes first with \"prioritize\" and show how you will \"catch up\" and \"take a break\".",
+            "example": "Let us prioritize math first, take a break at five, and still play cricket on time."
+          }
+        ],
+        "badExample": "\"I am having test tomorrow, prepone study and cancel rest.\"",
+        "goodExample": "\"I have a math test tomorrow, so let us move our study session earlier, prioritize algebra first, and still take a short break before cricket.\"",
+        "examples": [
+          {
+            "sentence": "I have an English test tomorrow, so I need to prioritize my grammar revision first.",
+            "tip": "Combines accurate \"I have\" with the target verb \"prioritize\"."
+          },
+          {
+            "sentence": "Could we move our study session earlier so we can catch up before cricket practice?",
+            "tip": "Replaces \"prepone\" cleanly and uses \"catch up\"."
+          },
+          {
+            "sentence": "If we manage time well from three to four, we can take a break and reach the field on time.",
+            "tip": "Links cause and result smoothly for a realistic afternoon plan."
+          }
+        ],
+        "l1Traps": [
+          {
+            "commonSlip": "I am having a math test tomorrow morning.",
+            "naturalEnglish": "I have a math test tomorrow morning.",
+            "urduHint": "کسی امتحان یا کلاس کے ہونے کے لیے \"I have...\" استعمال کریں، \"I am having...\" نہیں۔",
+            "explanation": "For scheduled tests, classes, or appointments, use simple present \"I have\", not \"I am having\"."
+          },
+          {
+            "commonSlip": "Can we prepone the study session to three o’clock?",
+            "naturalEnglish": "Can we move our study session earlier to three o’clock?",
+            "urduHint": "عالمی انگریزی میں \"prepone\" کے بجائے \"move earlier\" یا \"bring forward\" استعمال ہوتا ہے۔",
+            "explanation": "\"Move earlier\" or \"bring forward\" is universally understood in clear international English."
+          }
+        ],
+        "modelDialogue": [
+          {
+            "speaker": "Usman",
+            "line": "Saad, I just checked my diary — I have a math test tomorrow, and cricket practice starts at five!",
+            "highlight": "I have a math test tomorrow",
+            "urduGloss": "سعد، میں نے ابھی ڈائری دیکھی — کل میرا ریاضی کا ٹیسٹ ہے، اور کرکٹ پریکٹس پانچ بجے شروع ہوتی ہے!"
+          },
+          {
+            "speaker": "Saad",
+            "line": "No problem! Let us manage time smartly so you do not miss either one. Which topic should you prioritize first?",
+            "highlight": "manage time smartly",
+            "urduGloss": "کوئی مسئلہ نہیں! آئیے وقت کا اچھا استعمال کریں تاکہ دونوں کام ہو جائیں۔ پہلے کس موضوع کو ترجیح دینی ہے؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "I need to prioritize fractions and catch up on two worksheets I missed on Tuesday.",
+            "highlight": "prioritize fractions and catch up",
+            "urduGloss": "مجھے پہلے کسور کو ترجیح دینی ہے اور منگل کی دو چھوٹی ہوئی ورک شیٹس پوری کرنی ہیں۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Then could we move our study session earlier to half past three right here at the library table?",
+            "highlight": "move our study session earlier",
+            "urduGloss": "تو کیا ہم اپنا مطالعہ سیشن پہلے کر کے ساڑھے تین بجے یہیں لائبریری ٹیبل پر رکھ سکتے ہیں؟"
+          },
+          {
+            "speaker": "Usman",
+            "line": "That works great! If we focus hard until four forty-five, we can take a break and grab water.",
+            "highlight": "take a break",
+            "urduGloss": "یہ بہت زبردست ہے! اگر ہم پونے پانچ تک پوری توجہ سے پڑھیں تو تھوڑا آرام کر کے پانی پی سکتے ہیں۔"
+          },
+          {
+            "speaker": "Saad",
+            "line": "Exactly — then we will reach the Gujranwala school field on time and feel calm for tomorrow’s test.",
+            "highlight": "on time",
+            "urduGloss": "بالکل — پھر ہم گوجرانوالہ اسکول کے میدان میں وقت پر پہنچ جائیں گے اور کل کے ٹیسٹ کے لیے پُرسکون ہوں گے۔"
+          }
+        ],
+        "pronunciationFocus": [
+          {
+            "word": "prioritize",
+            "stressGuide": "pry-OR-ih-tyze",
+            "ipa": "/praɪˈɒr.ɪ.taɪz/",
+            "tip": "Stress the second syllable \"OR\" strongly and glide smoothly into \"-tyze\"."
+          },
+          {
+            "word": "balance",
+            "stressGuide": "BAL-uns",
+            "ipa": "/ˈbæl.əns/",
+            "tip": "Stress the first syllable \"BAL\" clearly with a gentle \"-uns\" ending."
+          },
+          {
+            "word": "revision",
+            "stressGuide": "rih-VIZH-un",
+            "ipa": "/rɪˈvɪʒ.ən/",
+            "tip": "Keep the middle \"zh\" sound smooth and soft, never harsh."
+          }
+        ],
+        "connectedSpeech": [
+          {
+            "phrase": "catch up on",
+            "linkingGuide": "KATCH-up-on",
+            "ipa": "/kætʃ ʌp ɒn/",
+            "tip": "Link all three short words smoothly so \"catch up on\" sounds like one steady beat."
+          },
+          {
+            "phrase": "move it earlier",
+            "linkingGuide": "MOOV-it UR-lee-er",
+            "ipa": "/muːv ɪt ˈɜː.li.ər/",
+            "tip": "Connect \"move\" straight into \"it\" and lift your voice gently on \"UR-lier\"."
+          }
+        ],
+        "shadowLines": [
+          "I have a math test tomorrow, so could we move our study session earlier to half past three?",
+          "If we prioritize revision first and manage time well, we can still take a break before sports."
+        ],
+        "speakPrompt": "Negotiate a busy afternoon plan with a partner so you prioritize test revision, catch up on notes, and still reach sports practice on time.",
+        "speakStarter": "\"I have ______ tomorrow, so let us move our study session earlier to ______. First I will prioritize ______, and then ______.\"",
+        "speakingFrame": [
+          "1. State your clash clearly using \"I have...\" (\"I have a test tomorrow, and practice at...\").",
+          "2. Propose moving the study slot earlier and say what you will prioritize.",
+          "3. Confirm how you will take a short break and arrive on time."
+        ],
+        "conversationalRepair": {
+          "situation": "When you need to revise a suggested time while negotiating a schedule with a friend:",
+          "phrases": [
+            "Wait — three o’clock is too tight for me; could we try half past three instead?",
+            "Let me double-check my afternoon timetable for one second.",
+            "So we are revising first and playing right after — did I get that right?"
+          ],
+          "urduTip": "اگر طے کیا گیا وقت مناسب نہ ہو تو \"could we try ... instead?\" کہہ کر نیا وقت تجویز کریں۔"
+        },
+        "grammarQs": [
+          {
+            "id": "q1",
+            "prompt": "1. Before exam week, we ______ our hardest chapters first while our minds are fresh.",
+            "opts": [
+              "prioritize",
+              "borrow",
+              "lend"
+            ],
+            "ans": "prioritize",
+            "category": "collocation",
+            "explanation": "\"Prioritize\" means placing your most important work first."
+          },
+          {
+            "id": "q2",
+            "prompt": "2. After missing one lesson, Bilal stayed twenty minutes to ______ up on his notes.",
+            "opts": [
+              "hold",
+              "catch",
+              "take"
+            ],
+            "ans": "catch",
+            "category": "collocation",
+            "explanation": "\"Catch up on [notes/work]\" is the natural phrasal verb for completing missed work."
+          },
+          {
+            "id": "q3",
+            "prompt": "3. Which polite suggestion works best when proposing a new study time to a friend?",
+            "opts": [
+              "Come at three sharp, do not argue.",
+              "Could we move our study session earlier to half past three?",
+              "You must study now."
+            ],
+            "ans": "Could we move our study session earlier to half past three?",
+            "category": "register",
+            "explanation": "\"Could we move...\" invites your partner’s agreement respectfully."
+          },
+          {
+            "id": "q4",
+            "prompt": "4. Last Friday our group ______ time well and finished both math revision and cricket.",
+            "opts": [
+              "manages",
+              "managing",
+              "managed"
+            ],
+            "ans": "managed",
+            "category": "tense",
+            "explanation": "\"Last Friday\" signals a completed past event, requiring simple past \"managed\"."
+          },
+          {
+            "id": "q5",
+            "prompt": "5. Which sentence avoids the slips \"I am having test\" and \"prepone\"?",
+            "opts": [
+              "I have a science test tomorrow, so let us move our study session earlier.",
+              "I am having a science test tomorrow, so let us prepone our session.",
+              "I having science test tomorrow, let us prepone earlier."
+            ],
+            "ans": "I have a science test tomorrow, so let us move our study session earlier.",
+            "category": "error_spot",
+            "explanation": "Use \"I have a test\" and \"move ... earlier\" in clear standard English."
+          }
+        ],
+        "writingPrompt": "Write 55–90 words describing how you and a classmate in Gujranwala rearranged a busy afternoon to prioritize test revision, catch up on worksheets, and still take a break before sports.",
+        "writingPlaceholder": "Example: Yesterday at the canteen table in Gujranwala, I realized I had a math test and cricket practice on the same afternoon...",
+        "writingSample": "Yesterday at the school canteen table in Gujranwala, I realized I have a math test on Wednesday and cricket practice at five. Instead of panicking, my partner and I decided to manage time calmly. First, we chose to move our study session earlier to half past three so I could prioritize fractions and catch up on two missed worksheets. Afterward, we took a quick break for water and still reached the sports ground on time feeling confident.",
+        "rubricKeywords": [
+          "prioritize",
+          "catch",
+          "manage",
+          "break",
+          "schedule",
+          "time"
+        ],
+        "writingChecklist": [
+          "Explain how you moved a study slot earlier and prioritized key work.",
+          "Use \"catch up\", \"manage time\", or \"take a break\" naturally.",
+          "Avoid \"I am having test\" and \"prepone\"."
+        ]
+      }
+    },
+    {
+      "id": "u9-l7",
+      "unitId": "u9",
+      "orderIndex": 7,
       "title": "Unit 2 Daily Routines & Polite Requests Checkpoint",
       "lessonType": "checkpoint",
-      "totalMin": 16,
-      "speakingMin": 10,
+      "totalMin": 17,
+      "speakingMin": 11,
       "content": {
         "whatToDo": "Combine everything from Unit 2 into a calm 2-minute spoken overview of a balanced school day plus two courteous classroom requests.",
         "whyMatters": "Speaking smoothly about daily habits and making polite everyday requests builds real classroom confidence before moving to Unit 3.",
@@ -1054,21 +1659,21 @@
         "pronunciationFocus": [
           {
             "word": "punctual",
-            "stressGuide": "PUNK-chu-al",
+            "stressGuide": "PUNK-choo-ul",
             "ipa": "/ˈpʌŋk.tʃu.əl/",
-            "tip": "Stress PUNK crisply and glide smoothly through \"chu-al\"."
+            "tip": "Stress the first syllable \"PUNK\" clearly as you share your routine."
           },
           {
             "word": "courteous",
             "stressGuide": "KUR-tee-us",
             "ipa": "/ˈkɜː.ti.əs/",
-            "tip": "Keep the first syllable strong and finish softly with \"tee-us\"."
+            "tip": "Keep the opening \"KUR\" smooth and clear when modeling polite tone."
           },
           {
-            "word": "schedule",
-            "stressGuide": "SHED-yool",
-            "ipa": "/ˈʃed.juːl/",
-            "tip": "Keep steady stress on SHED so the word stays crisp in fluent speech."
+            "word": "prioritize",
+            "stressGuide": "pry-OR-ih-tyze",
+            "ipa": "/praɪˈɒr.ɪ.taɪz/",
+            "tip": "Lift \"OR\" cleanly to emphasize how you plan your day."
           }
         ],
         "shadowLines": [
@@ -1085,63 +1690,63 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Which request uses \"lend\" and a polite modal accurately?",
+            "prompt": "1. Before leaving the study hall, please ______ on the hallway light carefully.",
             "opts": [
-              "Give me your notebook now.",
-              "Excuse me, could you lend me your notebook for five minutes?",
-              "Borrow me your notebook quickly."
+              "open",
+              "turn",
+              "start"
             ],
-            "ans": "Excuse me, could you lend me your notebook for five minutes?",
-            "category": "structure",
-            "explanation": "\"Excuse me, could you lend me...\" combines polite framing with the right verb."
+            "ans": "turn",
+            "category": "collocation",
+            "explanation": "In English we \"turn on\" / \"switch on\" lights and fans, never \"open the light\"."
           },
           {
             "id": "q2",
-            "prompt": "2. On weekdays our English study group ______ at four in the afternoon.",
+            "prompt": "2. Which request sounds most courteous when asking a librarian to hold a book in advance?",
             "opts": [
-              "meeting",
-              "meet",
-              "meets"
+              "Keep that book for me tomorrow.",
+              "You should give me that book first.",
+              "Excuse me, Sir, could you please hold this reference book in advance?"
             ],
-            "ans": "meets",
-            "category": "tense",
-            "explanation": "\"Our English study group\" is a singular subject, so present simple takes \"meets\"."
+            "ans": "Excuse me, Sir, could you please hold this reference book in advance?",
+            "category": "register",
+            "explanation": "\"Excuse me, Sir, could you please...\" maintains respectful formal tone."
           },
           {
             "id": "q3",
-            "prompt": "3. Choose the best linking word: \"Our van ran late ______ the heavy rain.\"",
+            "prompt": "3. Every afternoon our study group ______ twenty minutes to catch up on reading.",
             "opts": [
-              "because of",
-              "although",
-              "because"
+              "spends",
+              "spending",
+              "spend"
             ],
-            "ans": "because of",
-            "category": "connector",
-            "explanation": "Use \"because of\" before a noun phrase (\"the heavy rain\")."
+            "ans": "spends",
+            "category": "tense",
+            "explanation": "\"Our study group\" is singular, so present simple takes \"spends\"."
           },
           {
             "id": "q4",
-            "prompt": "4. Which sentence uses \"every\" accurately?",
+            "prompt": "4. Which sentence uses \"every day\" accurately without an extra plural \"-s\"?",
             "opts": [
-              "Every day I practice speaking aloud for fifteen minutes.",
-              "Every days I practice speaking aloud for fifteen minutes.",
-              "Every mornings I practice speaking aloud for fifteen minutes."
+              "Every day I read English aloud for fifteen minutes.",
+              "Every days I read English aloud for fifteen minutes.",
+              "Every daily I read English aloud for fifteen minutes."
             ],
-            "ans": "Every day I practice speaking aloud for fifteen minutes.",
+            "ans": "Every day I read English aloud for fifteen minutes.",
             "category": "error_spot",
-            "explanation": "Always pair \"every\" with a singular noun: \"every day\", \"every morning\"."
+            "explanation": "\"Every\" is always followed by a singular noun (\"every day\", never \"every days\")."
           },
           {
             "id": "q5",
-            "prompt": "5. Which polite request uses the right verb for classroom lights?",
+            "prompt": "5. Our bus arrives at seven fifteen, ______ I always reach morning assembly on time.",
             "opts": [
-              "You open the light right now.",
-              "Could you please turn on the light before we read?",
-              "Please open the light before we read."
+              "unless",
+              "so",
+              "although"
             ],
-            "ans": "Could you please turn on the light before we read?",
-            "category": "error_spot",
-            "explanation": "Use \"turn on\" or \"switch on\" for electrical lights and fans, not \"open\"."
+            "ans": "so",
+            "category": "connector",
+            "explanation": "\"So\" cleanly links your early bus arrival to the positive result."
           }
         ],
         "writingPrompt": "Write a polished 60–110 word reflection summarizing how you manage time across the week and why punctual, courteous habits help your classroom.",
@@ -1159,7 +1764,35 @@
           "Use \"every day\" (singular) and accurate prepositions (at + time, on + day).",
           "Include at least one courteous modal request using \"lend\", \"borrow\", or \"turn on\".",
           "Check that all daily-habit verbs stay consistent in present simple."
-        ]
+        ],
+        "spiralReview": {
+          "fromUnitId": "u1",
+          "prompt": "Bridge from Unit 1: how can you combine a polite teamwork phrase with a courteous time request in one talk?",
+          "answerHint": "Try \"Building on your timetable idea, could we move our group review earlier so we stay on the same page?\""
+        },
+        "connectedSpeech": [
+          {
+            "phrase": "turn on the light",
+            "linkingGuide": "TURN-on thuh LYTE",
+            "ipa": "/tɜːn ɒn ðə laɪt/",
+            "tip": "Link \"turn\" straight into \"on\" with no pause, keeping \"the\" soft."
+          },
+          {
+            "phrase": "every day",
+            "linkingGuide": "EV-ree DAY",
+            "ipa": "/ˈev.ri deɪ/",
+            "tip": "Blend \"every\" smoothly into two crisp beats (\"EV-ree\") before stressing \"DAY\"."
+          }
+        ],
+        "conversationalRepair": {
+          "situation": "During your Unit 2 Checkpoint talk if you pause between describing your routine and making a request:",
+          "phrases": [
+            "Let me pause for one second and move from my morning to my evening routine.",
+            "Actually, let me phrase that classroom request more courteously.",
+            "To sum up my routine, prioritizing early revision keeps every day calm."
+          ],
+          "urduTip": "چیک پوائنٹ کے دوران صبح سے شام کی طرف جاتے وقت \"Let me move from my morning to...\" سے بات جوڑیں۔"
+        }
       }
     }
   ]
