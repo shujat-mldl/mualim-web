@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { getExtraPracticeContentForUnit } from '@/lib/curriculum/fallback-data';
+import { getExtraPracticeContentForUnit } from '@/lib/curriculum/extra-practice';
 import { evaluateGrammarMastery } from '@/lib/curriculum/mastery-rules';
 import {
   countWords,

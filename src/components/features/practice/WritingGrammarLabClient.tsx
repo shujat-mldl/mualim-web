@@ -30,7 +30,7 @@ import { PracticeLabProgressiveGuide } from '@/components/features/onboarding/Pr
 import { PracticeSubNav } from '@/components/features/practice/PracticeSubNav';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
-import { getExtraPracticeContentForUnit } from '@/lib/curriculum/fallback-data';
+import type { PracticeUnitSummary } from '@/lib/curriculum/extra-practice';
 import {
   countWords,
   getWordCountMeta,
@@ -51,7 +51,6 @@ import {
 import { matchSpokenVocabularyWord } from '@/lib/speaking/helpers';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
-  CurriculumUnit,
   ExtraWritingRecord,
   GrammarQuestionCategory,
   ProficiencyStage,
@@ -77,7 +76,7 @@ interface WritingGrammarLabClientProps {
   studentId?: string;
   hasZeroProgress?: boolean;
   initialUrduSupport?: boolean;
-  unlockedUnits: CurriculumUnit[];
+  unlockedUnits: PracticeUnitSummary[];
   initialUnitId: string;
   initialTab: 'grammar' | 'writing';
   initialExtraWritingByUnit: Record<string, ExtraWritingRecord>;
@@ -246,7 +245,7 @@ export function WritingGrammarLabClient({
   }
 
   const uid = selectedUnit.id;
-  const extra = getExtraPracticeContentForUnit(selectedUnit);
+  const extra = selectedUnit.extraPractice;
 
   const activeAiGrammar = aiGrammarByUnit[uid] ?? null;
   const activeGrammarQuestions: Array<{

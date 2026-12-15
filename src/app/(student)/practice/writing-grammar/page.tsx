@@ -1,4 +1,5 @@
 import { WritingGrammarLabClient } from '@/components/features/practice/WritingGrammarLabClient';
+import { toPracticeUnitSummary } from '@/lib/curriculum/extra-practice';
 import { deriveUnitStatuses } from '@/lib/curriculum/progress-logic';
 import { getAllUnitsWithLessons } from '@/lib/curriculum/queries';
 import { loadStudentShellProfile } from '@/lib/dashboard/loader';
@@ -39,12 +40,14 @@ export default async function WritingGrammarPracticePage({
     unlockedUnits.find((u) => unitStatuses[u.id] === 'active') ??
     unlockedUnits[0];
 
+  const practiceUnits = unlockedUnits.map(toPracticeUnitSummary);
+
   return (
     <WritingGrammarLabClient
       studentId={student.id}
       hasZeroProgress={Boolean(student.hasZeroProgress)}
       initialUrduSupport={student.urduSupport}
-      unlockedUnits={unlockedUnits}
+      unlockedUnits={practiceUnits}
       initialUnitId={defaultUnit?.id ?? 'u1'}
       initialTab={tabParam === 'writing' ? 'writing' : 'grammar'}
       initialExtraWritingByUnit={extraWritingByUnit}
