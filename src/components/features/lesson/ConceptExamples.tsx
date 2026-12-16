@@ -15,25 +15,23 @@ import {
   Check,
   Eye,
   EyeOff,
-  Loader2,
   MessageSquare,
   Play,
   Sparkles,
   Square,
-  Volume2,
 } from 'lucide-react';
 import type { CoachRate } from '@/components/features/lesson/LessonCoachDock';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import { evaluateConceptMastery } from '@/lib/curriculum/mastery-rules';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
-import type { TtsVoice } from '@/lib/groq/schemas';
 import { resolveDialogueVoicesForTurns } from '@/lib/speech/normalize-tts';
+import type { SpokenPronunciationHint } from '@/lib/speech/spoken-feedback';
 import {
   getTtsPlaybackSnapshot,
   playDialogueSequence,
-  speakEnglishText,
   stopSpeechPlayback,
   subscribeTtsPlayback,
   type DialogueSequenceController,
@@ -41,7 +39,7 @@ import {
 } from '@/lib/speech/tts';
 import type { LessonContent } from '@/types/domain';
 
-type ConceptBeatId = 'models' | 'slips' | 'dialogue' | 'stress';
+type ConceptBeatId = 'stress' | 'models' | 'slips' | 'dialogue';
 
 interface ConceptBeatDef {
   id: ConceptBeatId;
@@ -102,7 +100,13 @@ export function ConceptExamples({
   onConceptMasteryChange,
 }: ConceptExamplesProps) {
   const { showToast } = useToast();
-  const [activeBeat, setActiveBeat] = useState<ConceptBeatId>('models');
+  const hasStressContent = Boolean(
+    (content.pronunciationFocus && content.pronunciationFocus.length > 0) ||
+      (content.connectedSpeech && content.connectedSpeech.length > 0)
+  );
+  const [activeBeat, setActiveBeat] = useState<ConceptBeatId>(
+    hasStressContent ? 'stress' : 'models'
+  );
   const [activeRuleIndex, setActiveRuleIndex] = useState(0);
   const [revealedSlips, setRevealedSlips] = useState<Record<number, boolean>>(
     {}
@@ -115,6 +119,7 @@ export function ConceptExamples({
   const [listenedCount, setListenedCount] = useState(initialMastered ? 2 : 0);
   const [noSpeakersFallback, setNoSpeakersFallback] = useState(false);
 
+  const listenedCountRef = useRef(initialMastered ? 2 : 0);
   const dialogueControllerRef = useRef<DialogueSequenceController | null>(null);
   const lastReportedPassedRef = useRef<boolean>(initialMastered);
   const ttsSnapshot = useSyncExternalStore(
@@ -123,12 +128,34 @@ export function ConceptExamples({
     getServerTtsSnapshot
   );
 
+  const lessonPronunciationHints = useMemo<SpokenPronunciationHint[]>(
+    () =>
+      (content.pronunciationFocus ?? []).map((item) => ({
+        word: item.word,
+        ipa: item.ipa,
+        stress: item.stressGuide,
+        tip: item.tip,
+      })),
+    [content.pronunciationFocus]
+  );
+
   const availableBeats = useMemo<ConceptBeatDef[]>(() => {
-    const beats: ConceptBeatDef[] = [
-      { id: 'models', label: '1. Rule & Model Voices' },
-    ];
+    const beats: ConceptBeatDef[] = [];
+    if (hasStressContent) {
+      beats.push({
+        id: 'stress',
+        label: '1. Stress & Pronunciation',
+      });
+    }
+    beats.push({
+      id: 'models',
+      label: `${beats.length + 1}. Rule & Model Voices`,
+    });
     if (content.l1Traps && content.l1Traps.length > 0) {
-      beats.push({ id: 'slips', label: '2. Common Speaking Slips' });
+      beats.push({
+        id: 'slips',
+        label: `${beats.length + 1}. Common Speaking Slips`,
+      });
     }
     if (content.modelDialogue && content.modelDialogue.length > 0) {
       beats.push({
@@ -136,28 +163,16 @@ export function ConceptExamples({
         label: `${beats.length + 1}. Karaoke Dialogue`,
       });
     }
-    if (
-      (content.pronunciationFocus && content.pronunciationFocus.length > 0) ||
-      (content.connectedSpeech && content.connectedSpeech.length > 0)
-    ) {
-      beats.push({
-        id: 'stress',
-        label: `${beats.length + 1}. Stress & Pronunciation`,
-      });
-    }
     return beats;
-  }, [
-    content.connectedSpeech,
-    content.l1Traps,
-    content.modelDialogue,
-    content.pronunciationFocus,
-  ]);
+  }, [content.l1Traps, content.modelDialogue, hasStressContent]);
 
   const currentBeatIdx = Math.max(
     0,
     availableBeats.findIndex((beat) => beat.id === activeBeat)
   );
-  const resolvedBeatId = availableBeats[currentBeatIdx]?.id ?? 'models';
+  const resolvedBeatId =
+    availableBeats[currentBeatIdx]?.id ??
+    (hasStressContent ? 'stress' : 'models');
 
   const reportMasteryIfChanged = useCallback(
     (nextListens: number, nextFallback: boolean) => {
@@ -174,6 +189,14 @@ export function ConceptExamples({
     },
     [initialMastered, onConceptMasteryChange]
   );
+
+  const cancelDialogueSequenceOnly = useCallback(() => {
+    if (playingTurnIndex !== null) {
+      dialogueControllerRef.current?.stop();
+      dialogueControllerRef.current = null;
+      setPlayingTurnIndex(null);
+    }
+  }, [playingTurnIndex]);
 
   const stopDialoguePlayback = useCallback(() => {
     dialogueControllerRef.current?.stop();
@@ -204,39 +227,14 @@ export function ConceptExamples({
     [content.modelDialogue]
   );
 
-  function handleHearModel(
-    text: string,
-    rate: number = coachRate,
-    exampleIndex?: number,
-    voice?: TtsVoice
-  ) {
-    const trimmed = text.trim();
-    if (
-      playingTurnIndex === null &&
-      ttsSnapshot.phase !== 'idle' &&
-      ttsSnapshot.activeText === trimmed
-    ) {
-      stopSpeechPlayback();
-      return;
-    }
-
-    stopDialoguePlayback();
-    const spoken = voice
-      ? speakEnglishText(text, rate, voice)
-      : speakEnglishText(text, rate);
-    const nextListens = listenedCount + 1;
+  function recordModelEngagement(exampleIndex?: number) {
+    const nextListens = listenedCountRef.current + 1;
+    listenedCountRef.current = nextListens;
     setListenedCount(nextListens);
     if (exampleIndex !== undefined) {
       setListenedExamples((prev) => ({ ...prev, [exampleIndex]: true }));
     }
     reportMasteryIfChanged(nextListens, noSpeakersFallback);
-
-    if (!spoken) {
-      showToast(
-        'Audio playback is unavailable in this browser — read the model aloud slowly.',
-        'warn'
-      );
-    }
   }
 
   function handleTogglePlayDialogue() {
@@ -270,7 +268,8 @@ export function ConceptExamples({
       }
     );
 
-    const nextListens = Math.max(listenedCount + 2, 2);
+    const nextListens = Math.max(listenedCountRef.current + 2, 2);
+    listenedCountRef.current = nextListens;
     setListenedCount(nextListens);
     reportMasteryIfChanged(nextListens, noSpeakersFallback);
 
@@ -287,7 +286,7 @@ export function ConceptExamples({
 
   function handleToggleNoSpeakersFallback(checked: boolean) {
     setNoSpeakersFallback(checked);
-    reportMasteryIfChanged(listenedCount, checked);
+    reportMasteryIfChanged(listenedCountRef.current, checked);
   }
 
   const effectiveListens = Math.max(listenedCount, initialMastered ? 2 : 0);
@@ -304,10 +303,6 @@ export function ConceptExamples({
   );
 
   const selectedRule = content.keyRules?.[activeRuleIndex] ?? content.keyRules?.[0];
-  const goodExampleActive =
-    playingTurnIndex === null &&
-    ttsSnapshot.phase !== 'idle' &&
-    ttsSnapshot.activeText === content.goodExample.trim();
 
   return (
     <>
@@ -352,7 +347,176 @@ export function ConceptExamples({
         </div>
       ) : null}
 
-      {/* BEAT 1 (DEFAULT): Rule & Model Voices */}
+      {/* BEAT 1 (DEFAULT — PHONOLOGY-FIRST): Stress & Pronunciation Spotlight */}
+      {resolvedBeatId === 'stress' && hasStressContent ? (
+        <div className="beat-deck-panel">
+          <p
+            style={{
+              fontSize: '15.5px',
+              color: '#334155',
+              lineHeight: 1.55,
+              marginBottom: '14px',
+            }}
+          >
+            Warm up on the key stressed words and connected phrases first so
+            full sentences feel smooth and natural.
+          </p>
+
+          {content.pronunciationFocus &&
+          content.pronunciationFocus.length > 0 ? (
+            <>
+              <h3
+                style={{
+                  fontSize: '17.5px',
+                  fontWeight: 800,
+                  marginBottom: '12px',
+                }}
+              >
+                Stress &amp; Pronunciation Spotlight
+              </h3>
+
+              <div
+                className="stress-spotlight-grid"
+                data-tour="step2-stress-spotlight"
+              >
+                {content.pronunciationFocus.map((item) => (
+                  <div key={item.word} className="stress-spotlight-card">
+                    <div className="stress-word-row">
+                      <strong className="stress-word-title">{item.word}</strong>
+                      <span className="mono stress-ipa">{item.ipa}</span>
+                    </div>
+
+                    <div className="stress-guide-banner mono">
+                      {item.stressGuide}
+                    </div>
+
+                    <p
+                      style={{
+                        fontSize: '15.5px',
+                        color: '#1E293B',
+                        lineHeight: 1.55,
+                      }}
+                    >
+                      {item.tip}
+                    </p>
+
+                    <div style={{ marginTop: 'auto' }}>
+                      <InlineListenRepeatRow
+                        key={`stress-word-${item.word}`}
+                        targetText={item.word}
+                        mode="word_or_chunk"
+                        contextLabel={`Word Stress · ${item.word}`}
+                        pronunciationHints={[
+                          {
+                            word: item.word,
+                            ipa: item.ipa,
+                            stress: item.stressGuide,
+                            tip: item.tip,
+                          },
+                        ]}
+                        defaultRate={1.0}
+                        slowLabel="0.85x Slow"
+                        listenLabel="1.0x Natural"
+                        repeatLabel="Say Word"
+                        slowAriaLabel={`Listen to ${item.word} slowly at 0.85x`}
+                        listenAriaLabel={`Listen to ${item.word} at natural speed`}
+                        onListen={() => {
+                          cancelDialogueSequenceOnly();
+                          recordModelEngagement();
+                        }}
+                        onVerified={() => recordModelEngagement()}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : null}
+
+          {content.connectedSpeech && content.connectedSpeech.length > 0 ? (
+            <div
+              data-tour="step2-connected-speech"
+              style={{
+                marginTop:
+                  content.pronunciationFocus &&
+                  content.pronunciationFocus.length > 0
+                    ? '20px'
+                    : '0',
+              }}
+            >
+              <h3
+                style={{
+                  fontSize: '17.5px',
+                  fontWeight: 800,
+                  marginBottom: '12px',
+                  color: '#064E3B',
+                }}
+              >
+                Connected Speech &amp; Natural Rhythm
+              </h3>
+
+              <div className="stress-spotlight-grid">
+                {content.connectedSpeech.map((item) => (
+                  <div key={item.phrase} className="stress-spotlight-card">
+                    <div className="stress-word-row">
+                      <strong className="stress-word-title">
+                        {item.phrase}
+                      </strong>
+                      {item.ipa ? (
+                        <span className="mono stress-ipa">{item.ipa}</span>
+                      ) : null}
+                    </div>
+
+                    <div className="stress-guide-banner mono">
+                      {item.linkingGuide}
+                    </div>
+
+                    <p
+                      style={{
+                        fontSize: '15.5px',
+                        color: '#1E293B',
+                        lineHeight: 1.55,
+                      }}
+                    >
+                      {item.tip}
+                    </p>
+
+                    <div style={{ marginTop: 'auto' }}>
+                      <InlineListenRepeatRow
+                        key={`stress-chunk-${item.phrase}`}
+                        targetText={item.phrase}
+                        mode="word_or_chunk"
+                        contextLabel={`Connected Speech · ${item.phrase}`}
+                        pronunciationHints={[
+                          {
+                            word: item.phrase,
+                            ipa: item.ipa,
+                            stress: item.linkingGuide,
+                            tip: item.tip,
+                          },
+                        ]}
+                        defaultRate={1.0}
+                        slowLabel="0.85x Slow"
+                        listenLabel="1.0x Natural"
+                        repeatLabel="Say Phrase"
+                        slowAriaLabel={`Listen to ${item.phrase} slowly at 0.85x`}
+                        listenAriaLabel={`Listen to ${item.phrase} at natural speed`}
+                        onListen={() => {
+                          cancelDialogueSequenceOnly();
+                          recordModelEngagement();
+                        }}
+                        onVerified={() => recordModelEngagement()}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* BEAT 2: Rule & Model Voices */}
       {resolvedBeatId === 'models' ? (
         <div className="beat-deck-panel">
           <p
@@ -378,30 +542,26 @@ export function ConceptExamples({
             <div className="contrast-card is-natural">
               <div className="contrast-card-top">
                 <span className="contrast-card-label">Natural English</span>
-                <button
-                  type="button"
-                  className={`btn btn-sm ${
-                    goodExampleActive ? 'btn-outline-teal' : 'btn-secondary'
-                  }`}
-                  style={{
-                    padding: '6px 13px',
-                    minHeight: '38px',
-                    fontSize: '14px',
-                    fontWeight: 700,
-                  }}
-                  aria-label="Listen to natural English phrasing"
-                  aria-pressed={goodExampleActive}
-                  onClick={() => handleHearModel(content.goodExample, coachRate)}
-                >
-                  {goodExampleActive ? (
-                    <Square size={12} aria-hidden="true" />
-                  ) : (
-                    <Volume2 size={14} aria-hidden="true" />
-                  )}
-                  <span>{goodExampleActive ? 'Stop' : 'Listen'}</span>
-                </button>
               </div>
               <p className="contrast-card-text">{content.goodExample}</p>
+              <div style={{ marginTop: '10px' }}>
+                <InlineListenRepeatRow
+                  key={`good-example-${content.goodExample}`}
+                  targetText={content.goodExample}
+                  mode="sentence"
+                  compact
+                  defaultRate={coachRate}
+                  contextLabel="Natural English Phrasing"
+                  pronunciationHints={lessonPronunciationHints}
+                  listenAriaLabel="Listen to natural English phrasing"
+                  repeatLabel="Repeat"
+                  onListen={() => {
+                    cancelDialogueSequenceOnly();
+                    recordModelEngagement();
+                  }}
+                  onVerified={() => recordModelEngagement()}
+                />
+              </div>
             </div>
           </div>
 
@@ -437,11 +597,28 @@ export function ConceptExamples({
                 <div className="rule-pill-example">
                   &ldquo;{selectedRule.example}&rdquo;
                 </div>
+                <div style={{ marginTop: '10px' }}>
+                  <InlineListenRepeatRow
+                    key={`rule-${activeRuleIndex}-${selectedRule.example}`}
+                    targetText={selectedRule.example}
+                    mode="sentence"
+                    compact
+                    defaultRate={coachRate}
+                    contextLabel={`Key Rule 0${activeRuleIndex + 1} · ${selectedRule.title}`}
+                    pronunciationHints={lessonPronunciationHints}
+                    repeatLabel="Repeat Example"
+                    onListen={() => {
+                      cancelDialogueSequenceOnly();
+                      recordModelEngagement();
+                    }}
+                    onVerified={() => recordModelEngagement()}
+                  />
+                </div>
               </div>
             </div>
           ) : null}
 
-          {/* Interactive Model Voice Cards (Immediately visible on Beat 1) */}
+          {/* Interactive Model Voice Cards */}
           <div className="model-voices-header">
             <h3 style={{ fontSize: '17.5px', fontWeight: 800, color: '#064E3B' }}>
               Model Voices (Listen &amp; Repeat)
@@ -453,10 +630,6 @@ export function ConceptExamples({
 
           <div className="model-voices-grid" data-tour="step2-model-voices">
             {content.examples.map((example, index) => {
-              const isLoadingExample =
-                playingTurnIndex === null &&
-                ttsSnapshot.phase === 'loading' &&
-                ttsSnapshot.activeText === example.sentence.trim();
               const isPlayingExample =
                 playingTurnIndex === null &&
                 ttsSnapshot.phase === 'playing' &&
@@ -481,39 +654,25 @@ export function ConceptExamples({
                     >
                       {example.sentence}
                     </div>
-                    <button
-                      type="button"
-                      className={`btn ${
-                        isLoadingExample || isPlayingExample
-                          ? 'btn-outline-teal'
-                          : 'btn-secondary'
-                      } btn-sm`}
-                      aria-label={`Listen to model example ${index + 1}`}
-                      aria-pressed={isLoadingExample || isPlayingExample}
-                      onClick={() =>
-                        handleHearModel(example.sentence, coachRate, index)
-                      }
-                    >
-                      {isLoadingExample ? (
-                        <Loader2
-                          size={15}
-                          className="animate-spin"
-                          aria-hidden="true"
-                        />
-                      ) : isPlayingExample ? (
-                        <Square size={13} aria-hidden="true" />
-                      ) : (
-                        <Volume2 size={15} aria-hidden="true" />
-                      )}
-                      <span>
-                        {isLoadingExample
-                          ? 'Loading…'
-                          : isPlayingExample
-                            ? 'Playing'
-                            : 'Listen'}
-                      </span>
-                    </button>
                   </div>
+
+                  <InlineListenRepeatRow
+                    key={`model-ex-${index}-${example.sentence}`}
+                    targetText={example.sentence}
+                    mode="sentence"
+                    compact
+                    defaultRate={coachRate}
+                    contextLabel={`Model Sentence ${index + 1}`}
+                    pronunciationHints={lessonPronunciationHints}
+                    listenAriaLabel={`Listen to model example ${index + 1}`}
+                    repeatAriaLabel={`Repeat model example ${index + 1}`}
+                    repeatLabel="Repeat Sentence"
+                    onListen={() => {
+                      cancelDialogueSequenceOnly();
+                      recordModelEngagement(index);
+                    }}
+                    onVerified={() => recordModelEngagement(index)}
+                  />
 
                   <div className="model-voice-footer">
                     <span className="model-voice-tip">Tip: {example.tip}</span>
@@ -528,32 +687,10 @@ export function ConceptExamples({
               );
             })}
           </div>
-
-          {!conceptMastery.passed || noSpeakersFallback ? (
-            <label className="no-speakers-fallback-row">
-              <input
-                type="checkbox"
-                checked={noSpeakersFallback}
-                onChange={(event) =>
-                  handleToggleNoSpeakersFallback(event.target.checked)
-                }
-                style={{
-                  accentColor: 'var(--teal-600)',
-                  width: '15px',
-                  height: '15px',
-                  flexShrink: 0,
-                }}
-              />
-              <span>
-                My lab PC has no speakers — I read the examples and common slips
-                aloud
-              </span>
-            </label>
-          ) : null}
         </div>
       ) : null}
 
-      {/* BEAT 2: Common Speaking Slips (Interactive Tap-to-Reveal Flip Cards) */}
+      {/* BEAT 3: Common Speaking Slips (Interactive Tap-to-Reveal Flip Cards) */}
       {resolvedBeatId === 'slips' &&
       content.l1Traps &&
       content.l1Traps.length > 0 ? (
@@ -579,10 +716,6 @@ export function ConceptExamples({
           <div className="slips-flip-grid">
             {content.l1Traps.map((trap, idx) => {
               const isRevealed = Boolean(revealedSlips[idx]);
-              const isNaturalPlaying =
-                playingTurnIndex === null &&
-                ttsSnapshot.phase !== 'idle' &&
-                ttsSnapshot.activeText === trap.naturalEnglish.trim();
 
               return (
                 <div
@@ -631,34 +764,29 @@ export function ConceptExamples({
                         <span className="flip-slip-tag is-fix">
                           Say It Naturally
                         </span>
-                        <button
-                          type="button"
-                          className={`btn btn-sm ${
-                            isNaturalPlaying
-                              ? 'btn-outline-teal'
-                              : 'btn-secondary'
-                          }`}
-                          style={{
-                    padding: '6px 13px',
-                    minHeight: '38px',
-                    fontSize: '14px',
-                    fontWeight: 700,
-                  }}
-                          onClick={() =>
-                            handleHearModel(trap.naturalEnglish, coachRate)
-                          }
-                        >
-                          {isNaturalPlaying ? (
-                            <Square size={12} aria-hidden="true" />
-                          ) : (
-                            <Volume2 size={13} aria-hidden="true" />
-                          )}
-                          <span>{isNaturalPlaying ? 'Stop' : 'Hear'}</span>
-                        </button>
                       </div>
 
                       <div className="flip-slip-corrected">
                         &ldquo;{trap.naturalEnglish}&rdquo;
+                      </div>
+
+                      <div style={{ marginTop: '10px' }}>
+                        <InlineListenRepeatRow
+                          key={`slip-${idx}-${trap.naturalEnglish}`}
+                          targetText={trap.naturalEnglish}
+                          mode="sentence"
+                          compact
+                          defaultRate={coachRate}
+                          contextLabel={`Speaking Slip ${idx + 1} · Natural English`}
+                          pronunciationHints={lessonPronunciationHints}
+                          listenLabel="Hear"
+                          repeatLabel="Repeat Fix"
+                          onListen={() => {
+                            cancelDialogueSequenceOnly();
+                            recordModelEngagement();
+                          }}
+                          onVerified={() => recordModelEngagement()}
+                        />
                       </div>
 
                       <p
@@ -682,7 +810,7 @@ export function ConceptExamples({
         </div>
       ) : null}
 
-      {/* BEAT 3: Karaoke Dialogue */}
+      {/* BEAT 4: Karaoke Dialogue */}
       {resolvedBeatId === 'dialogue' &&
       content.modelDialogue &&
       content.modelDialogue.length > 0 ? (
@@ -751,10 +879,6 @@ export function ConceptExamples({
             {content.modelDialogue.map((turn, idx) => {
               const isPrimarySpeaker = turn.speaker === firstSpeaker;
               const isActiveTurn = playingTurnIndex === idx;
-              const isTurnAudioLoading =
-                playingTurnIndex === null &&
-                ttsSnapshot.phase === 'loading' &&
-                ttsSnapshot.activeText === turn.line.trim();
               const isTurnAudioPlaying =
                 playingTurnIndex === null &&
                 ttsSnapshot.phase === 'playing' &&
@@ -775,44 +899,6 @@ export function ConceptExamples({
                     >
                       {turn.speaker}
                     </span>
-
-                    <button
-                      type="button"
-                      className={`btn ${
-                        isTurnAudioLoading || isTurnAudioPlaying
-                          ? 'btn-outline-teal'
-                          : 'btn-ghost'
-                      } btn-sm`}
-                      style={{ padding: '5px 11px', fontSize: '13.5px' }}
-                      aria-label={`Listen to ${turn.speaker} turn ${idx + 1}`}
-                      onClick={() =>
-                        handleHearModel(
-                          turn.line,
-                          coachRate,
-                          undefined,
-                          dialogueTurnVoices[idx]
-                        )
-                      }
-                    >
-                      {isTurnAudioLoading ? (
-                        <Loader2
-                          size={14}
-                          className="animate-spin"
-                          aria-hidden="true"
-                        />
-                      ) : isTurnAudioPlaying ? (
-                        <Square size={12} aria-hidden="true" />
-                      ) : (
-                        <Volume2 size={14} aria-hidden="true" />
-                      )}
-                      <span>
-                        {isTurnAudioLoading
-                          ? 'Loading…'
-                          : isTurnAudioPlaying
-                            ? 'Playing'
-                            : 'Listen'}
-                      </span>
-                    </button>
                   </div>
 
                   <div
@@ -825,6 +911,26 @@ export function ConceptExamples({
                     {renderHighlightedLine(turn.line, turn.highlight)}
                   </div>
 
+                  <div style={{ marginTop: '8px' }}>
+                    <InlineListenRepeatRow
+                      key={`turn-${idx}-${turn.line}`}
+                      targetText={turn.line}
+                      mode="sentence"
+                      compact
+                      voice={dialogueTurnVoices[idx]}
+                      defaultRate={coachRate}
+                      contextLabel={`${turn.speaker} · Dialogue Turn ${idx + 1}`}
+                      pronunciationHints={lessonPronunciationHints}
+                      listenAriaLabel={`Listen to ${turn.speaker} turn ${idx + 1}`}
+                      repeatLabel="Repeat Turn"
+                      onListen={() => {
+                        cancelDialogueSequenceOnly();
+                        recordModelEngagement();
+                      }}
+                      onVerified={() => recordModelEngagement()}
+                    />
+                  </div>
+
                   {urduSupport && showDialogueUrdu && turn.urduGloss ? (
                     <UrduGloss text={turn.urduGloss} />
                   ) : null}
@@ -835,167 +941,26 @@ export function ConceptExamples({
         </div>
       ) : null}
 
-      {/* BEAT 4: Stress & Pronunciation Spotlight */}
-      {resolvedBeatId === 'stress' &&
-      ((content.pronunciationFocus && content.pronunciationFocus.length > 0) ||
-        (content.connectedSpeech && content.connectedSpeech.length > 0)) ? (
-        <div className="beat-deck-panel">
-          {content.pronunciationFocus &&
-          content.pronunciationFocus.length > 0 ? (
-            <>
-              <h3
-                style={{
-                  fontSize: '17.5px',
-                  fontWeight: 800,
-                  marginBottom: '12px',
-                }}
-              >
-                Stress &amp; Pronunciation Spotlight
-              </h3>
-
-              <div className="stress-spotlight-grid">
-                {content.pronunciationFocus.map((item) => {
-                  const isWordActive =
-                    playingTurnIndex === null &&
-                    ttsSnapshot.activeText === item.word.trim() &&
-                    ttsSnapshot.phase !== 'idle';
-
-                  return (
-                    <div key={item.word} className="stress-spotlight-card">
-                      <div className="stress-word-row">
-                        <strong className="stress-word-title">
-                          {item.word}
-                        </strong>
-                        <span className="mono stress-ipa">{item.ipa}</span>
-                      </div>
-
-                      <div className="stress-guide-banner mono">
-                        {item.stressGuide}
-                      </div>
-
-                      <p
-                        style={{
-                          fontSize: '15.5px',
-                          color: '#1E293B',
-                          lineHeight: 1.55,
-                        }}
-                      >
-                        {item.tip}
-                      </p>
-
-                      <div className="stress-audio-actions">
-                        <button
-                          type="button"
-                          className={`btn btn-sm ${
-                            isWordActive ? 'btn-outline-teal' : 'btn-secondary'
-                          }`}
-                          aria-label={`Listen to ${item.word} slowly at 0.85x`}
-                          onClick={() => handleHearModel(item.word, 0.85)}
-                        >
-                          <Volume2 size={13} aria-hidden="true" />
-                          <span>0.85x Slow</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          aria-label={`Listen to ${item.word} at natural speed`}
-                          onClick={() => handleHearModel(item.word, 1.0)}
-                        >
-                          <Volume2 size={13} aria-hidden="true" />
-                          <span>1.0x Natural</span>
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </>
-          ) : null}
-
-          {content.connectedSpeech && content.connectedSpeech.length > 0 ? (
-            <div
-              style={{
-                marginTop:
-                  content.pronunciationFocus &&
-                  content.pronunciationFocus.length > 0
-                    ? '20px'
-                    : '0',
-              }}
-            >
-              <h3
-                style={{
-                  fontSize: '17.5px',
-                  fontWeight: 800,
-                  marginBottom: '12px',
-                  color: '#064E3B',
-                }}
-              >
-                Connected Speech &amp; Natural Rhythm
-              </h3>
-
-              <div className="stress-spotlight-grid">
-                {content.connectedSpeech.map((item) => {
-                  const isPhraseActive =
-                    playingTurnIndex === null &&
-                    ttsSnapshot.activeText === item.phrase.trim() &&
-                    ttsSnapshot.phase !== 'idle';
-
-                  return (
-                    <div key={item.phrase} className="stress-spotlight-card">
-                      <div className="stress-word-row">
-                        <strong className="stress-word-title">
-                          {item.phrase}
-                        </strong>
-                        {item.ipa ? (
-                          <span className="mono stress-ipa">{item.ipa}</span>
-                        ) : null}
-                      </div>
-
-                      <div className="stress-guide-banner mono">
-                        {item.linkingGuide}
-                      </div>
-
-                      <p
-                        style={{
-                          fontSize: '15.5px',
-                          color: '#1E293B',
-                          lineHeight: 1.55,
-                        }}
-                      >
-                        {item.tip}
-                      </p>
-
-                      <div className="stress-audio-actions">
-                        <button
-                          type="button"
-                          className={`btn btn-sm ${
-                            isPhraseActive
-                              ? 'btn-outline-teal'
-                              : 'btn-secondary'
-                          }`}
-                          aria-label={`Listen to ${item.phrase} slowly at 0.85x`}
-                          onClick={() => handleHearModel(item.phrase, 0.85)}
-                        >
-                          <Volume2 size={13} aria-hidden="true" />
-                          <span>0.85x Slow</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          aria-label={`Listen to ${item.phrase} at natural speed`}
-                          onClick={() => handleHearModel(item.phrase, 1.0)}
-                        >
-                          <Volume2 size={13} aria-hidden="true" />
-                          <span>1.0x Natural</span>
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ) : null}
-        </div>
+      {!conceptMastery.passed || noSpeakersFallback ? (
+        <label className="no-speakers-fallback-row">
+          <input
+            type="checkbox"
+            checked={noSpeakersFallback}
+            onChange={(event) =>
+              handleToggleNoSpeakersFallback(event.target.checked)
+            }
+            style={{
+              accentColor: 'var(--teal-600)',
+              width: '15px',
+              height: '15px',
+              flexShrink: 0,
+            }}
+          />
+          <span>
+            My lab PC has no speakers — I read the examples and common slips
+            aloud
+          </span>
+        </label>
       ) : null}
 
       {/* Micro Beat Navigation Bar */}

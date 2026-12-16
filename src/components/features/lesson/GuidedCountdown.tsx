@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import type { CoachRate } from '@/components/features/lesson/LessonCoachDock';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
@@ -38,6 +39,7 @@ import {
   dispatchActiveMediaPing,
   subscribeLabSignOut,
 } from '@/lib/events/student-events';
+import type { SpokenPronunciationHint } from '@/lib/speech/spoken-feedback';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -113,6 +115,17 @@ export function GuidedCountdown({
     subscribeTtsPlayback,
     getTtsPlaybackSnapshot,
     getServerTtsSnapshot
+  );
+
+  const step3PronunciationHints = useMemo<SpokenPronunciationHint[]>(
+    () =>
+      (content.pronunciationFocus ?? []).map((item) => ({
+        word: item.word,
+        ipa: item.ipa,
+        stress: item.stressGuide,
+        tip: item.tip,
+      })),
+    [content.pronunciationFocus]
   );
 
   const targetKeywords = useMemo(() => {
@@ -700,33 +713,10 @@ export function GuidedCountdown({
               </div>
               <p className="mission-ticket-lead">{content.speakPrompt}</p>
 
-              {/* Starter Sentence Preview with Orpheus Audio */}
+              {/* Starter Sentence Preview with Orpheus Audio & Repeat Verification */}
               <div className="starter-preview-box">
                 <div className="starter-preview-head">
                   <span className="kpi-eyebrow">Sentence Starter</span>
-                  <button
-                    type="button"
-                    className={`btn btn-sm ${
-                      starterPreviewActive ? 'btn-outline-teal' : 'btn-secondary'
-                    }`}
-                    style={{
-                      padding: '6px 14px',
-                      minHeight: '40px',
-                      fontSize: '14.5px',
-                      fontWeight: 800,
-                    }}
-                    disabled={isRecording}
-                    onClick={() =>
-                      handleListenCueText(content.speakStarter, coachRate)
-                    }
-                  >
-                    {starterPreviewActive ? (
-                      <Square size={14} aria-hidden="true" />
-                    ) : (
-                      <Volume2 size={15} aria-hidden="true" />
-                    )}
-                    <span>{starterPreviewActive ? 'Stop' : 'Hear Starter'}</span>
-                  </button>
                 </div>
                 <p
                   style={{
@@ -739,6 +729,21 @@ export function GuidedCountdown({
                 >
                   {content.speakStarter}
                 </p>
+                <div style={{ marginTop: '10px' }}>
+                  <InlineListenRepeatRow
+                    key={`starter-${content.speakStarter}`}
+                    targetText={content.speakStarter}
+                    mode="sentence"
+                    compact
+                    disabled={isRecording}
+                    defaultRate={coachRate}
+                    contextLabel="Sentence Starter Warm-Up"
+                    pronunciationHints={step3PronunciationHints}
+                    listenLabel="Hear Starter"
+                    repeatLabel="Repeat Starter"
+                    onListen={stopRehearsalPlayback}
+                  />
+                </div>
               </div>
 
               {/* Fill-in Speaking Frame Steps */}
@@ -790,43 +795,50 @@ export function GuidedCountdown({
                   <div
                     style={{
                       display: 'flex',
-                      flexWrap: 'wrap',
+                      flexDirection: 'column',
                       gap: '8px',
                     }}
                   >
-                    {content.conversationalRepair.phrases.map((phrase) => {
-                      const isPhrasePlaying =
-                        ttsSnapshot.phase !== 'idle' &&
-                        ttsSnapshot.activeText === phrase.trim();
-                      return (
-                        <button
-                          key={phrase}
-                          type="button"
-                          className={`btn btn-sm ${
-                            isPhrasePlaying
-                              ? 'btn-outline-teal'
-                              : 'btn-secondary'
-                          }`}
+                    {content.conversationalRepair.phrases.map((phrase) => (
+                      <div
+                        key={phrase}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          flexWrap: 'wrap',
+                          gap: '8px',
+                          padding: '8px 10px',
+                          borderRadius: '10px',
+                          background: '#FFFFFF',
+                          border: '1px solid #A7F3D0',
+                        }}
+                      >
+                        <span
                           style={{
-                            padding: '6px 12px',
-                            minHeight: '38px',
-                            fontSize: '14px',
+                            fontSize: '14.5px',
                             fontWeight: 700,
-                            textAlign: 'left',
+                            color: '#0F172A',
+                            lineHeight: 1.45,
                           }}
-                          disabled={isRecording}
-                          aria-pressed={isPhrasePlaying}
-                          onClick={() => handleListenCueText(phrase, coachRate)}
                         >
-                          {isPhrasePlaying ? (
-                            <Square size={12} aria-hidden="true" />
-                          ) : (
-                            <Volume2 size={14} aria-hidden="true" />
-                          )}
-                          <span>&ldquo;{phrase}&rdquo;</span>
-                        </button>
-                      );
-                    })}
+                          &ldquo;{phrase}&rdquo;
+                        </span>
+                        <InlineListenRepeatRow
+                          key={`repair-${phrase}`}
+                          targetText={phrase}
+                          mode="sentence"
+                          compact
+                          showSlowButton={false}
+                          disabled={isRecording}
+                          defaultRate={coachRate}
+                          contextLabel="Conversational Repair Phrase"
+                          listenLabel="Hear"
+                          repeatLabel="Repeat"
+                          onListen={stopRehearsalPlayback}
+                        />
+                      </div>
+                    ))}
                   </div>
                 </div>
               ) : null}
@@ -864,12 +876,6 @@ export function GuidedCountdown({
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {content.shadowLines?.map((line, index) => {
-                  const isLineLoading =
-                    ttsSnapshot.phase === 'loading' &&
-                    ttsSnapshot.activeText === line.trim();
-                  const isLinePlaying =
-                    ttsSnapshot.phase === 'playing' &&
-                    ttsSnapshot.activeText === line.trim();
                   const isChecked = Boolean(echoChecked[index]);
 
                   return (
@@ -898,57 +904,28 @@ export function GuidedCountdown({
                       </label>
 
                       <div className="echo-line-btns">
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          style={{
-                            padding: '6px 12px',
-                            minHeight: '38px',
-                            fontSize: '14px',
-                          }}
+                        <InlineListenRepeatRow
+                          key={`echo-${index}-${line}`}
+                          targetText={line}
+                          mode="sentence"
+                          compact
                           disabled={isRecording}
-                          aria-label={`Listen slowly to echo line ${index + 1}`}
-                          onClick={() => handleListenCueText(line, 0.85)}
-                        >
-                          <Volume2 size={14} aria-hidden="true" />
-                          <span>0.85x</span>
-                        </button>
-                        <button
-                          type="button"
-                          className={`btn ${
-                            isLineLoading || isLinePlaying
-                              ? 'btn-outline-teal'
-                              : 'btn-secondary'
-                          } btn-sm`}
-                          style={{
-                            padding: '6px 12px',
-                            minHeight: '38px',
-                            fontSize: '14px',
-                          }}
-                          disabled={isRecording}
-                          aria-label={`Listen to echo model line ${index + 1}`}
-                          aria-pressed={isLineLoading || isLinePlaying}
-                          onClick={() => handleListenCueText(line, coachRate)}
-                        >
-                          {isLineLoading ? (
-                            <Loader2
-                              size={14}
-                              className="animate-spin"
-                              aria-hidden="true"
-                            />
-                          ) : isLinePlaying ? (
-                            <Square size={12} aria-hidden="true" />
-                          ) : (
-                            <Volume2 size={14} aria-hidden="true" />
-                          )}
-                          <span>
-                            {isLineLoading
-                              ? 'Loading…'
-                              : isLinePlaying
-                                ? 'Playing'
-                                : 'Listen'}
-                          </span>
-                        </button>
+                          defaultRate={coachRate}
+                          contextLabel={`Echo & Shadow Line ${index + 1}`}
+                          pronunciationHints={step3PronunciationHints}
+                          slowLabel="0.85x"
+                          listenLabel="Listen"
+                          repeatLabel="Repeat Line"
+                          slowAriaLabel={`Listen slowly to echo line ${index + 1}`}
+                          listenAriaLabel={`Listen to echo model line ${index + 1}`}
+                          onListen={stopRehearsalPlayback}
+                          onVerified={() =>
+                            setEchoChecked((prev) => ({
+                              ...prev,
+                              [index]: true,
+                            }))
+                          }
+                        />
                       </div>
                     </div>
                   );

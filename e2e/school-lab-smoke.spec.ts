@@ -283,11 +283,54 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       .toBe(initialXp + 10);
     expect(transcribeUploads).toHaveLength(1);
 
-    // --- Step 2: Concept & Model Examples (2 model audio listens) ---
+    // --- Step 2: Phonology-First Beat 1 (Stress & Pronunciation) -> Beat 2 (Rule & Model Voices) ---
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(
       page.getByText('Step 2 · Key Concept & Model Examples')
     ).toBeVisible();
+
+    const stressBeatBtn = page.getByRole('button', {
+      name: '1. Stress & Pronunciation',
+    });
+    await expect(stressBeatBtn).toBeVisible();
+    await expect(stressBeatBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.getByRole('button', { name: 'Say Word' }).first()
+    ).toBeVisible();
+
+    const modelsBeatBtn = page.getByRole('button', {
+      name: '2. Rule & Model Voices',
+    });
+    await modelsBeatBtn.click();
+    await expect(modelsBeatBtn).toHaveAttribute('aria-pressed', 'true');
+
+    const repeatModel1Btn = page.getByRole('button', {
+      name: 'Repeat model example 1',
+    });
+    await expect(repeatModel1Btn).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Listen to model example 1' })
+    ).toBeVisible();
+
+    // Exercise whole-sentence Repeat diagnostic feedback modal on Model Sentence 1
+    await repeatModel1Btn.click();
+    await page.waitForTimeout(300);
+    await page.getByRole('button', { name: 'Stop & Check' }).click();
+    await expect(
+      page.getByRole('heading', {
+        name: 'Pronunciation Check · Model Sentence 1',
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('region', { name: 'Word-by-word pronunciation check' })
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(
+      page.getByRole('heading', {
+        name: 'Pronunciation Check · Model Sentence 1',
+      })
+    ).toBeHidden();
+    expect(transcribeUploads).toHaveLength(2);
 
     await page.getByRole('button', { name: 'Listen to model example 1' }).click();
     await page.getByRole('button', { name: 'Listen to model example 2' }).click();
@@ -317,7 +360,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect
       .poll(async () => parseXpCount(await xpPill.textContent()))
       .toBe(initialXp + 30);
-    expect(transcribeUploads).toHaveLength(2);
+    expect(transcribeUploads).toHaveLength(3);
 
     // --- Step 4: Grammar MCQ (honest Crimson fail -> Retry Missed -> Pass) + Writing Lab ---
     await page.getByRole('button', { name: 'Continue' }).click();

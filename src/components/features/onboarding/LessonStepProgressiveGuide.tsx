@@ -123,9 +123,9 @@ function buildLessonSubBeat(props: {
     return {
       badge: 'STEP 1 OF 5 · GOAL & 15-SEC VOICE WARM-UP',
       title: '15-Sec Voice Warm-Up: Flip Spot the Slip, Then Speak',
-      body: 'Read the Mission Briefing (Setting, Role & Goal), tap Reveal Natural Fix on Spot the Slip, then click Record 15-Sec Warm-Up and say 1–2 clear sentences (≥ 5s & ≥ 8 words) for +10 Fluency XP.',
+      body: 'Read the Mission Briefing (Setting, Role & Goal), tap Reveal Natural Fix on Spot the Slip (with optional Hear Natural Fix & Repeat Fix), then click Record 15-Sec Warm-Up and say 1–2 clear sentences (≥ 5s & ≥ 8 words) for +10 Fluency XP.',
       urduBody:
-        'پہلے مشن بریفنگ پڑھیں، Spot the Slip پر Reveal Natural Fix دبا کر درست جملہ سنیں، پھر Record 15-Sec Warm-Up دبا کر 1 سے 2 واضح جملے (کم از کم 5 سیکنڈ) بولیں اور +10 XP کمائیں۔',
+        'پہلے مشن بریفنگ پڑھیں، Spot the Slip پر Reveal Natural Fix دبا کر درست جملہ سنیں یا Repeat Fix سے دہرائیں، پھر Record 15-Sec Warm-Up دبا کر 1 سے 2 واضح جملے (کم از کم 5 سیکنڈ) بولیں اور +10 XP کمائیں۔',
       isMastered: false,
     };
   }
@@ -135,18 +135,18 @@ function buildLessonSubBeat(props: {
       return {
         badge: 'STEP 2 COMPLETE · PATTERNS MASTERED',
         title: 'Step 2 Concept Mastered!',
-        body: 'You heard the natural patterns — explore Common Speaking Slips, Karaoke Dialogue, or Stress & Pronunciation if you like, or click Continue for Step 3.',
+        body: 'Great sound and sentence rhythm — keep practicing across 1. Stress & Pronunciation, 2. Rule & Model Voices, 3. Common Speaking Slips, and 4. Karaoke Dialogue, or click Continue for Step 3.',
         urduBody:
-          'آپ نے قدرتی جملے سن لیے ہیں — مزید مشق کے لیے باقی ذیلی ٹیبز دیکھیں یا نیچے Continue دبا کر 30 سیکنڈ کی گائیڈڈ مشق شروع کریں۔',
+          'بہترین تلفظ اور جملوں کی روانی! چاہیں تو چاروں ذیلی ٹیبز میں مزید سن کر دہرائیں، یا نیچے Continue دبا کر 30 سیکنڈ کی گائیڈڈ مشق شروع کریں۔',
         isMastered: true,
       };
     }
     return {
-      badge: 'STEP 2 OF 5 · KEY CONCEPT & 4 LEARNING TABS',
-      title: 'How to Master Step 2: Listen to 2 Model Examples & Explore 4 Tabs',
-      body: 'Compare Slip to Avoid vs. Natural English, tap Listen on at least 2 model examples (or Play Full Dialogue in Tab 3), and adjust 0.85x Calm pace in the Coach Dock below anytime.',
+      badge: 'STEP 2 OF 5 · PHONOLOGY-FIRST CONCEPT & 4 TABS',
+      title: 'How to Master Step 2: Warm Up on Sounds, Then Repeat 2 Model Examples',
+      body: 'Start on Tab 1 (1. Stress & Pronunciation) to hear and say stressed words & linking phrases, then open Tab 2 (2. Rule & Model Voices) to listen & repeat at least 2 model examples — or explore 3. Common Speaking Slips and 4. Karaoke Dialogue.',
       urduBody:
-        'غلطی اور قدرتی انگریزی کا موازنہ کریں، کم از کم 2 ماڈل مثالیں سنیں (یا ٹیب 3 میں Karaoke Dialogue چلائیں)، اور چاہیں تو نیچے Coach Dock سے 0.85x سست رفتار منتخب کریں۔',
+        'پہلے Tab 1 (1. Stress & Pronunciation) میں اہم الفاظ اور جڑے ہوئے حصے سن کر بولیں، پھر Tab 2 (2. Rule & Model Voices) میں کم از کم 2 ماڈل مثالیں سنیں اور دہرائیں — یا Tab 3 اور Tab 4 میں مزید مشق کریں۔',
       isMastered: false,
     };
   }
@@ -164,10 +164,10 @@ function buildLessonSubBeat(props: {
     }
     return {
       badge: 'STEP 3 OF 5 · 30-SEC GUIDED REHEARSAL',
-      title: 'Use Hear Starter, 3-Step Frame & Live Target Words (+20 XP)',
-      body: 'Tap Hear Starter (or warm up in Echo & Shadow Lines), pick 1–2 Target Words that light up emerald green when heard, record 2–3 calm sentences (≥ 12s & ≥ 20 words), then replay Play My Rehearsal & Compare (Coach → Me) to fine-tune your delivery.',
+      title: 'Use Hear & Repeat Starter, 3-Step Frame & Live Target Words (+20 XP)',
+      body: 'Use Hear Starter / Repeat Starter (or practice Echo & Shadow Lines with Repeat Line), follow the 3-Step Frame, pick 1–2 Target Words that light up emerald green when heard, then record 2–3 calm sentences (≥ 12s & ≥ 20 words) and replay Play My Rehearsal or Compare (Coach → Me).',
       urduBody:
-        'بائیں طرف Hear Starter سنیں (یا Echo & Shadow Lines دہرائیں)، 1 تا 2 ہدف الفاظ چنیں، دائیں طرف 2 سے 3 واضح جملے (کم از کم 12 سیکنڈ) ریکارڈ کریں (+20 XP)، اور پھر Play My Rehearsal اور Compare (Coach → Me) سے اپنی آواز کا موازنہ کریں۔',
+        'بائیں طرف Hear Starter اور Repeat Starter آزمائیں (یا Echo & Shadow Lines دہرائیں)، 3-Step Frame اور 1 تا 2 ہدف الفاظ چنیں، دائیں طرف 2 سے 3 واضح جملے (کم از کم 12 سیکنڈ) ریکارڈ کریں (+20 XP)، اور پھر Play My Rehearsal یا Compare (Coach → Me) چلائیں۔',
       isMastered: false,
     };
   }

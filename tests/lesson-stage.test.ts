@@ -51,11 +51,13 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     );
 
     assert.match(warmup, /SpeakUpCoachAvatar/);
+    assert.match(warmup, /<InlineListenRepeatRow\b/);
     assert.match(warmup, /Record 15-Sec Warm-Up/);
     assert.match(warmup, /Listening to your 15-second warm-up…/);
     assert.match(warmup, /Finish &amp; Verify Warm-Up/);
 
     assert.match(guided, /SpeakUpCoachAvatar/);
+    assert.match(guided, /<InlineListenRepeatRow\b/);
     assert.match(guided, /Start 30-Second Rehearsal/);
     assert.match(guided, /Recording Guided Rehearsal/);
     assert.match(guided, /Finish &amp; Verify Rehearsal/);
@@ -73,20 +75,41 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     assert.match(summary, /\/dashboard\?unit=/);
   });
 
-  it('Step 2 ConceptExamples preserves Milestone 6B dialogue Urdu contract, Beat 1 model examples, and avoids L1 jargon', () => {
+  it('Step 2 ConceptExamples enforces phonology-first beat order, wires InlineListenRepeatRow, preserves Milestone 6B dialogue Urdu contract, and avoids L1 jargon', () => {
     const concept = readRepoFile(
       'src/components/features/lesson/ConceptExamples.tsx'
     );
 
+    assert.match(
+      concept,
+      /useState<ConceptBeatId>\(\s*hasStressContent \? 'stress' : 'models'\s*\)/
+    );
+    const stressLabelIdx = concept.indexOf('1. Stress & Pronunciation');
+    const modelsLabelIdx = concept.indexOf('. Rule & Model Voices');
+    const slipsLabelIdx = concept.indexOf('. Common Speaking Slips');
+    const dialogueLabelIdx = concept.indexOf('. Karaoke Dialogue');
+    assert.ok(stressLabelIdx > 0, 'Must include 1. Stress & Pronunciation beat');
+    assert.ok(
+      stressLabelIdx < modelsLabelIdx &&
+        modelsLabelIdx < slipsLabelIdx &&
+        slipsLabelIdx < dialogueLabelIdx,
+      'Step 2 beats must follow phonology-first order: Stress -> Rule & Model Voices -> Common Speaking Slips -> Karaoke Dialogue'
+    );
+
+    assert.match(concept, /<InlineListenRepeatRow\b/);
+    assert.match(concept, /mode="word_or_chunk"/);
+    assert.match(concept, /mode="sentence"/);
     assert.ok(concept.includes('showDialogueUrdu'));
     assert.ok(concept.includes('aria-pressed={showDialogueUrdu}'));
     assert.ok(concept.includes("'Hide Urdu'"));
     assert.ok(concept.includes("'Show Urdu'"));
     assert.ok(concept.includes('urduSupport && showDialogueUrdu && turn.urduGloss'));
     assert.match(concept, /Listen to model example \$\{index \+ 1\}/);
+    assert.match(concept, /Repeat model example \$\{index \+ 1\}/);
     assert.doesNotMatch(concept, /Hear Model/);
     assert.match(concept, /Common Speaking Slips/);
     assert.doesNotMatch(concept, /['">]\s*L1\s+(Traps|Slips|Errors)/i);
+    assert.doesNotMatch(concept, /#1D4ED8|--cobalt-|\bcobalt\b/i);
   });
 
   it('Step 4 GrammarWritingTabs renders tactile .puzzle-slot blanks, Card Deck / Full Sheet toggle, and accessible option labels', () => {

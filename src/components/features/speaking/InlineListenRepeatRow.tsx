@@ -57,6 +57,10 @@ export interface InlineListenRepeatRowProps {
   listenLabel?: string;
   slowLabel?: string;
   repeatLabel?: string;
+  listenAriaLabel?: string;
+  slowAriaLabel?: string;
+  repeatAriaLabel?: string;
+  disabled?: boolean;
   verifiedLabel?: string;
   xpBadgeText?: string;
   isVerifiedExternal?: boolean;
@@ -111,6 +115,10 @@ export function InlineListenRepeatRow({
   listenLabel = 'Listen',
   slowLabel = '0.85x Slow',
   repeatLabel,
+  listenAriaLabel,
+  slowAriaLabel,
+  repeatAriaLabel,
+  disabled = false,
   verifiedLabel = 'Verified',
   xpBadgeText,
   isVerifiedExternal = false,
@@ -265,7 +273,7 @@ export function InlineListenRepeatRow({
   }, [clearElapsedTimer, micPhase]);
 
   function handleListenClick(which: 'slow' | 'default') {
-    if (isRecording) return;
+    if (disabled || isRecording) return;
     stopSelfAudio();
     const rate = which === 'slow' ? 0.85 : defaultRate;
     const trimmed = targetText.trim();
@@ -281,10 +289,10 @@ export function InlineListenRepeatRow({
     }
 
     setActiveTtsTarget(which);
+    onListen?.(rate);
     const spoken = resolvedVoice
       ? speakEnglishText(trimmed, rate, resolvedVoice)
       : speakEnglishText(trimmed, rate);
-    onListen?.(rate);
 
     if (!spoken) {
       setActiveTtsTarget(null);
@@ -296,7 +304,7 @@ export function InlineListenRepeatRow({
   }
 
   function handleTogglePlaySelf() {
-    if (!studentAudioUrl || isRecording) return;
+    if (disabled || !studentAudioUrl || isRecording) return;
     if (isPlayingSelf) {
       stopSelfAudio();
       return;
@@ -434,7 +442,7 @@ export function InlineListenRepeatRow({
   );
 
   async function handleStartRecording() {
-    if (micPhase !== 'idle') return;
+    if (disabled || micPhase !== 'idle') return;
     stopSpeechPlayback();
     stopSelfAudio();
     setActiveTtsTarget(null);
@@ -501,7 +509,7 @@ export function InlineListenRepeatRow({
   }
 
   function handleRetryUpload() {
-    if (micPhase !== 'idle') return;
+    if (disabled || micPhase !== 'idle') return;
     const lastBlob = recorderRef.current?.getLastBlob();
     if (!lastBlob) {
       setCanRetryUpload(false);
@@ -557,7 +565,10 @@ export function InlineListenRepeatRow({
                 ? 'btn-outline-teal'
                 : 'btn-secondary'
             } listen-repeat-btn`}
-            disabled={isRecording}
+            disabled={disabled || isRecording}
+            aria-label={
+              !isSlowLoading && !isSlowPlaying ? slowAriaLabel : undefined
+            }
             aria-pressed={isSlowLoading || isSlowPlaying}
             onClick={() => handleListenClick('slow')}
           >
@@ -583,7 +594,10 @@ export function InlineListenRepeatRow({
               ? 'btn-outline-teal'
               : 'btn-secondary'
           } listen-repeat-btn`}
-          disabled={isRecording}
+          disabled={disabled || isRecording}
+          aria-label={
+            !isDefaultLoading && !isDefaultPlaying ? listenAriaLabel : undefined
+          }
           aria-pressed={isDefaultLoading || isDefaultPlaying}
           onClick={() => handleListenClick('default')}
         >
@@ -655,7 +669,8 @@ export function InlineListenRepeatRow({
             className={`btn btn-sm listen-repeat-mic-btn ${
               isVerified ? 'btn-secondary' : 'btn-primary'
             }`}
-            disabled={isProcessing}
+            disabled={disabled || isProcessing}
+            aria-label={!isProcessing ? repeatAriaLabel : undefined}
             onClick={() => void handleStartRecording()}
           >
             {isProcessing ? (
@@ -680,6 +695,7 @@ export function InlineListenRepeatRow({
           <button
             type="button"
             className="btn btn-primary btn-sm listen-repeat-btn"
+            disabled={disabled}
             onClick={handleRetryUpload}
           >
             <RefreshCw size={13} aria-hidden="true" />
@@ -704,6 +720,7 @@ export function InlineListenRepeatRow({
             className={`btn btn-sm ${
               isPlayingSelf ? 'btn-outline-teal' : 'btn-ghost'
             } listen-repeat-btn`}
+            disabled={disabled}
             aria-pressed={isPlayingSelf}
             onClick={handleTogglePlaySelf}
           >

@@ -21,11 +21,11 @@ import {
   Square,
   Target,
   UserCheck,
-  Volume2,
   X,
 } from 'lucide-react';
 import type { CoachRate } from '@/components/features/lesson/LessonCoachDock';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
@@ -39,7 +39,6 @@ import { evaluateWarmUpMastery } from '@/lib/curriculum/mastery-rules';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import {
   getTtsPlaybackSnapshot,
-  speakEnglishText,
   stopSpeechPlayback,
   subscribeTtsPlayback,
   type TtsPlaybackSnapshot,
@@ -384,22 +383,6 @@ export function QuickWarmUp({
     }
   }
 
-  function handleHearNaturalFix(sentence: string) {
-    if (isRecording) return;
-    const trimmed = sentence.trim();
-    if (ttsSnapshot.phase !== 'idle' && ttsSnapshot.activeText === trimmed) {
-      stopSpeechPlayback();
-      return;
-    }
-    const spoken = speakEnglishText(trimmed, coachRate);
-    if (!spoken) {
-      showToast(
-        'Audio playback is unavailable in this browser — read the natural English fix aloud.',
-        'warn'
-      );
-    }
-  }
-
   const effectiveEvaluation =
     warmupDone && !lastAttempt
       ? evaluateWarmUpMastery({
@@ -692,34 +675,22 @@ export function QuickWarmUp({
                 <div className="flip-slip-back" role="status">
                   <div className="flip-slip-back-top">
                     <span className="flip-slip-tag is-fix">Natural English</span>
-                    <button
-                      type="button"
-                      className={`btn btn-sm ${
-                        isSlipFixPlaying ? 'btn-outline-teal' : 'btn-secondary'
-                      }`}
-                      style={{
-                        padding: '6px 13px',
-                        minHeight: '38px',
-                        fontSize: '14px',
-                        fontWeight: 700,
-                      }}
-                      disabled={isRecording}
-                      onClick={() =>
-                        handleHearNaturalFix(lc.spotTheSlip!.correctedSentence)
-                      }
-                    >
-                      {isSlipFixPlaying ? (
-                        <Square size={12} aria-hidden="true" />
-                      ) : (
-                        <Volume2 size={13} aria-hidden="true" />
-                      )}
-                      <span>
-                        {isSlipFixPlaying ? 'Stop' : 'Hear Natural Fix'}
-                      </span>
-                    </button>
                   </div>
                   <div className="flip-slip-corrected">
                     &ldquo;{lc.spotTheSlip.correctedSentence}&rdquo;
+                  </div>
+                  <div style={{ marginTop: '10px' }}>
+                    <InlineListenRepeatRow
+                      key={`spot-slip-${lc.spotTheSlip.correctedSentence}`}
+                      targetText={lc.spotTheSlip.correctedSentence}
+                      mode="sentence"
+                      compact
+                      disabled={isRecording}
+                      defaultRate={coachRate}
+                      contextLabel="Spot the Slip · Natural Fix"
+                      listenLabel="Hear Natural Fix"
+                      repeatLabel="Repeat Fix"
+                    />
                   </div>
                   <p
                     style={{
