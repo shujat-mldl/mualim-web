@@ -12,7 +12,12 @@ import {
   evaluateIeltsReadingSet,
   type IeltsReadingQuestionEvaluation,
 } from '@/lib/ielts/reading-evaluator';
-import { checkRateLimit } from '@/lib/rate-limit';
+import {
+  countIeltsDraftWords,
+  type IeltsWritingEvaluationResult,
+} from '@/lib/ielts/writing-evaluator';
+import { gradeIeltsWritingSubmission } from '@/lib/ielts/writing-groq-grader';
+import { checkDistributedRateLimit, checkRateLimit } from '@/lib/rate-limit';
 import {
   createSupabaseServerClient,
   createSupabaseServiceRoleClient,
@@ -45,6 +50,12 @@ const submitReadingMasterySchema = z.object({
   lessonId: z.string().trim().min(1).max(40),
   answers: z.record(z.string().min(1), z.string()),
   proofPicks: z.record(z.string().min(1), z.string().nullable()).optional(),
+  elapsedSec: z.number().int().min(0).max(7200).optional(),
+});
+
+const submitWritingMasterySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  draftText: z.string().trim().min(1).max(12_000),
   elapsedSec: z.number().int().min(0).max(7200).optional(),
 });
 
@@ -96,6 +107,13 @@ export interface SubmitIeltsReadingMasteryResult {
   spellingMortalityCount: number;
   proofVerifiedCount: number;
   itemResults: Record<string, IeltsReadingQuestionEvaluation>;
+  completedStages: number[];
+}
+
+export interface SubmitIeltsWritingMasteryResult {
+  ok: boolean;
+  error?: string;
+  evaluation: IeltsWritingEvaluationResult | null;
   completedStages: number[];
 }
 
@@ -770,6 +788,187 @@ export async function submitIeltsReadingMasteryAction(
     spellingMortalityCount: evalSet.spellingMortalityCount,
     proofVerifiedCount: evalSet.proofVerifiedCount,
     itemResults: evalSet.itemResults,
+    completedStages: finalStages,
+  };
+}
+
+export async function submitIeltsWritingMasteryAction(
+  input: z.input<typeof submitWritingMasterySchema>
+): Promise<SubmitIeltsWritingMasteryResult> {
+  const parsed = submitWritingMasterySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error:
+        parsed.error.issues[0]?.message ?? 'Invalid writing mastery submission.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const { lessonId, draftText, elapsedSec } = parsed.data;
+  const rawWords = countIeltsDraftWords(draftText);
+  if (rawWords < 30) {
+    return {
+      ok: false,
+      error: `Please write at least 30 words before grading your IELTS response (currently ${rawWords} words).`,
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const authored = GENERATED_IELTS_LESSONS_BY_ID[lessonId];
+  if (
+    !authored ||
+    (authored.content.mastery.kind !== 'writing_task1' &&
+      authored.content.mastery.kind !== 'writing_task2')
+  ) {
+    return {
+      ok: false,
+      error: 'Writing mastery stage not found for this lesson.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return {
+      ok: false,
+      error: 'Please sign in to grade and save your IELTS writing response.',
+      evaluation: null,
+      completedStages: [],
+    };
+  }
+
+  if (auth.mode === 'supabase') {
+    const rate = await checkDistributedRateLimit(
+      `ielts-writing:${auth.user.id}`,
+      20,
+      15 * 60_000
+    );
+    if (!rate.allowed) {
+      return {
+        ok: false,
+        error: `Evaluation limit reached. Please wait ${rate.retryAfterSec}s before grading again.`,
+        evaluation: null,
+        completedStages: [],
+      };
+    }
+  }
+
+  const mastery = authored.content.mastery;
+  const evaluation =
+    mastery.kind === 'writing_task1'
+      ? await gradeIeltsWritingSubmission({
+          kind: 'writing_task1',
+          track: mastery.track,
+          genre: mastery.genre,
+          promptText: mastery.prompt,
+          draftText,
+          minWords: mastery.minWords,
+          requiredOverviewTrends: mastery.requiredOverviewTrends,
+          rubricFocusNotes: mastery.rubricFocusNotes,
+        })
+      : await gradeIeltsWritingSubmission({
+          kind: 'writing_task2',
+          genre: mastery.genre,
+          promptText: mastery.prompt,
+          draftText,
+          minWords: mastery.minWords,
+          copiedPromptPhrases: mastery.copiedPromptPhrasesToDiscount,
+          mechanicalLinkerWatchlist: mastery.mechanicalLinkerWatchlist,
+          rubricFocusNotes: mastery.rubricFocusNotes,
+        });
+
+  const scorePct = Math.round((evaluation.overallBand / 9) * 100);
+  const safeElapsedSec = elapsedSec ?? 0;
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewIeltsStore();
+    const current =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyIeltsLessonProgress(lessonId, authored.moduleId);
+    const nextStages = new Set(current.completedStages);
+    if (evaluation.passed) {
+      nextStages.add(3);
+    }
+    const finalStages = normalizeIeltsCompletedStages(Array.from(nextStages));
+    store.progressByLessonId[lessonId] = {
+      ...current,
+      completedStages: finalStages,
+      masteryPassed: Boolean(current.masteryPassed || evaluation.passed),
+      masteryScorePct: Math.max(current.masteryScorePct ?? 0, scorePct),
+      estimatedBand: Math.max(
+        current.estimatedBand ?? 0,
+        evaluation.overallBand
+      ),
+      masteryPayload: {
+        draftText,
+        evaluation,
+        elapsedSec: safeElapsedSec,
+      },
+      updatedAt: new Date().toISOString(),
+    };
+    revalidatePath(`/ielts/lessons/${lessonId}`);
+    revalidatePath('/ielts');
+    return {
+      ok: true,
+      evaluation,
+      completedStages: finalStages,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const { data: existing } = await supabase
+    .from('ielts_lesson_progress')
+    .select(
+      'completed_stages, mastery_passed, mastery_score_pct, estimated_band'
+    )
+    .eq('user_id', user.id)
+    .eq('lesson_id', lessonId)
+    .maybeSingle();
+
+  const nextStages = new Set<number>(
+    normalizeIeltsCompletedStages(existing?.completed_stages ?? [])
+  );
+  const nextMasteryPassed = Boolean(
+    existing?.mastery_passed || evaluation.passed
+  );
+  if (nextMasteryPassed) {
+    nextStages.add(3);
+  }
+  const finalStages = normalizeIeltsCompletedStages(Array.from(nextStages));
+
+  await supabase.from('ielts_lesson_progress').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      module_id: authored.moduleId,
+      completed_stages: finalStages,
+      mastery_passed: nextMasteryPassed,
+      mastery_score_pct: Math.max(existing?.mastery_score_pct ?? 0, scorePct),
+      estimated_band: Math.max(
+        existing?.estimated_band ?? 0,
+        evaluation.overallBand
+      ),
+      mastery_payload: {
+        draftText,
+        evaluation,
+        elapsedSec: safeElapsedSec,
+      } as unknown as Json,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,lesson_id' }
+  );
+
+  await recordServerDailyStreak(user.id);
+  revalidatePath(`/ielts/lessons/${lessonId}`);
+  revalidatePath('/ielts');
+
+  return {
+    ok: true,
+    evaluation,
     completedStages: finalStages,
   };
 }

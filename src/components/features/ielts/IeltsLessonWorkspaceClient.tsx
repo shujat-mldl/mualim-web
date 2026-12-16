@@ -27,6 +27,7 @@ import {
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import { IeltsReadingMasteryStudio } from '@/components/features/ielts/IeltsReadingMasteryStudio';
+import { IeltsWritingMasteryStudio } from '@/components/features/ielts/IeltsWritingMasteryStudio';
 import {
   dispatchFluencyXpUpdate,
   subscribeUrduSupportUpdate,
@@ -1047,7 +1048,11 @@ export function IeltsLessonWorkspaceClient({
               <h2 className="ielts-stage-title">
                 {content.mastery.kind === 'reading'
                   ? 'Split-Pane Reading Simulation & Proof-Span Evidence Audit'
-                  : 'Exam Mechanics Simulator & Readiness Check'}
+                  : content.mastery.kind === 'writing_task1'
+                    ? 'Writing Task 1 Visual Report Workstation (TA · CC · LR · GRA)'
+                    : content.mastery.kind === 'writing_task2'
+                      ? 'Writing Task 2 Essay Workstation (TR · CC · LR · GRA)'
+                      : 'Exam Mechanics Simulator & Readiness Check'}
               </h2>
             </div>
           </div>
@@ -1362,6 +1367,21 @@ export function IeltsLessonWorkspaceClient({
             <IeltsReadingMasteryStudio
               lessonId={slot.id}
               track={slot.track}
+              mastery={content.mastery}
+              spiralBridges={content.overview.spiralBridges}
+              spiralBridgeLookup={spiralBridgeLookup}
+              initialPayload={initialProgress.masteryPayload}
+              isStageCompleted={completedStages.includes(3)}
+              onBackToCore={() => setActiveStageIndex(2)}
+              onMasterySaved={(stages) =>
+                setCompletedStages(normalizeIeltsCompletedStages(stages))
+              }
+              onAdvanceToRecall={() => setActiveStageIndex(4)}
+            />
+          ) : content.mastery.kind === 'writing_task1' ||
+            content.mastery.kind === 'writing_task2' ? (
+            <IeltsWritingMasteryStudio
+              lessonId={slot.id}
               mastery={content.mastery}
               spiralBridges={content.overview.spiralBridges}
               spiralBridgeLookup={spiralBridgeLookup}

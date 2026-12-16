@@ -1,0 +1,643 @@
+import type {
+  IeltsWritingTask1Genre,
+  IeltsWritingTask2Genre,
+} from '../../types/ielts.ts';
+
+/**
+ * Pure, zero-corpus, client-safe IELTS Writing Task 1 & Task 2 analyzer,
+ * copied-prompt word discounter, Academic Overview detector, mechanical-linker
+ * & register scanner, official ceiling enforcer, and deterministic fallback scorer.
+ */
+
+export type IeltsWritingKind = 'writing_task1' | 'writing_task2';
+
+export interface IeltsWritingDraftScanParams {
+  kind: IeltsWritingKind;
+  track?: 'academic' | 'general_training';
+  genre: IeltsWritingTask1Genre | IeltsWritingTask2Genre | string;
+  promptText: string;
+  draftText: string;
+  minWords: 150 | 250;
+  copiedPromptPhrases?: readonly string[];
+  mechanicalLinkerWatchlist?: readonly string[];
+}
+
+export interface IeltsWritingDraftScan {
+  rawWordCount: number;
+  copiedWordCount: number;
+  matchedCopiedPhrases: string[];
+  discountedWordCount: number;
+  meetsNetWordMinimum: boolean;
+  wordDeficit: number;
+  paragraphCount: number;
+  sentenceCount: number;
+  hasClearOverview: boolean;
+  missingOverviewAlert: boolean;
+  detectedMechanicalLinkers: string[];
+  toneWarning: string | null;
+  subordinationCount: number;
+  ceilingWarnings: string[];
+}
+
+export interface IeltsWritingCriteriaBands {
+  first: number;
+  CC: number;
+  LR: number;
+  GRA: number;
+}
+
+export interface IeltsWritingCriteriaNotes {
+  first: string;
+  CC: string;
+  LR: string;
+  GRA: string;
+}
+
+export interface IeltsWritingEvaluationResult {
+  firstCriterionKey: 'TA' | 'TR';
+  criteriaBands: IeltsWritingCriteriaBands;
+  criteriaNotes: IeltsWritingCriteriaNotes;
+  overallBand: number;
+  passed: boolean;
+  scan: IeltsWritingDraftScan;
+  ceilingAlerts: string[];
+  strengths: string[];
+  upgradeActions: string[];
+  evaluatedBy: 'groq_llm' | 'deterministic_rubric';
+}
+
+const DEFAULT_MECHANICAL_LINKERS = [
+  'Firstly',
+  'Secondly',
+  'Thirdly',
+  'Moreover',
+  'Furthermore',
+  'In a nutshell',
+  'Every coin has two sides',
+  'Last but not least',
+  'All in all',
+] as const;
+
+const OVERVIEW_CUE_REGEX =
+  /\b(overall|in general|broadly speaking|as an overall trend|taken as a whole|looking at the overall|main trend|generally speaking|in summary)\b/i;
+
+const MACRO_TREND_REGEX =
+  /\b(trend|shift|transition|overtook|overtake|surged|declined|contracted|highest|lowest|majority|remained stable|flat|contrast|displaced)\b/i;
+
+const SPECULATIVE_OPINION_REGEX =
+  /\b(i think|i believe|in my opinion|because people want|because governments wanted)\b/i;
+
+const FORMAL_CONTRACTION_REGEX =
+  /\b(don't|can't|won't|i'm|it's|didn't|couldn't|wouldn't|shouldn't|isn't|aren't|haven't|hasn't|we're|they're)\b/i;
+
+const FORMAL_SLANG_REGEX = /\b(hey|hi there|cheers|what's up|gonna|wanna)\b/i;
+
+const STIFF_PERSONAL_REGEX =
+  /\b(dear sir or madam|to whom it may concern|yours faithfully|hereby)\b/i;
+
+const SUBORDINATION_REGEX =
+  /\b(although|whereas|while|because|unless|provided that|despite|even though|which|whose|whether|before\s+[a-z]+ing|after\s+[a-z]+ing)\b/gi;
+
+/**
+ * Counts words cleanly using whitespace separation.
+ */
+export function countIeltsDraftWords(draft: string): number {
+  const trimmed = draft.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).filter(Boolean).length;
+}
+
+function normalizeToken(raw: string): string {
+  return raw
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '')
+    .toLowerCase();
+}
+
+function tokenizeNormalized(text: string): string[] {
+  const rawTokens = text.trim().split(/\s+/).filter(Boolean);
+  const out: string[] = [];
+  for (const tok of rawTokens) {
+    const norm = normalizeToken(tok);
+    if (norm.length > 0) {
+      out.push(norm);
+    }
+  }
+  return out;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function detectCopiedPromptSpans(
+  draftText: string,
+  promptText: string,
+  explicitPhrases: readonly string[] = []
+): { copiedWordCount: number; matchedCopiedPhrases: string[] } {
+  const draftTokens = tokenizeNormalized(draftText);
+  if (draftTokens.length === 0) {
+    return { copiedWordCount: 0, matchedCopiedPhrases: [] };
+  }
+
+  const mask = new Array<boolean>(draftTokens.length).fill(false);
+  const matchedSet = new Set<string>();
+
+  // 1. Explicit high-risk copied prompt phrases
+  for (const phrase of explicitPhrases) {
+    const phraseTokens = tokenizeNormalized(phrase);
+    if (phraseTokens.length < 2) continue;
+
+    for (let i = 0; i <= draftTokens.length - phraseTokens.length; i += 1) {
+      let allMatch = true;
+      for (let k = 0; k < phraseTokens.length; k += 1) {
+        if (draftTokens[i + k] !== phraseTokens[k]) {
+          allMatch = false;
+          break;
+        }
+      }
+      if (allMatch) {
+        for (let k = 0; k < phraseTokens.length; k += 1) {
+          mask[i + k] = true;
+        }
+        matchedSet.add(phrase.trim());
+      }
+    }
+  }
+
+  // 2. Any contiguous >= 6-word verbatim n-gram lifted straight from promptText
+  const promptTokens = tokenizeNormalized(promptText);
+  const NGRAM_LEN = 6;
+  if (promptTokens.length >= NGRAM_LEN && draftTokens.length >= NGRAM_LEN) {
+    const promptIndex = new Map<string, number[]>();
+    for (let j = 0; j <= promptTokens.length - NGRAM_LEN; j += 1) {
+      const key = promptTokens.slice(j, j + NGRAM_LEN).join(' ');
+      const list = promptIndex.get(key) ?? [];
+      list.push(j);
+      promptIndex.set(key, list);
+    }
+
+    let i = 0;
+    while (i <= draftTokens.length - NGRAM_LEN) {
+      const key = draftTokens.slice(i, i + NGRAM_LEN).join(' ');
+      const positions = promptIndex.get(key);
+      if (!positions) {
+        i += 1;
+        continue;
+      }
+
+      let bestLen = NGRAM_LEN;
+      for (const startPos of positions) {
+        let len = NGRAM_LEN;
+        while (
+          i + len < draftTokens.length &&
+          startPos + len < promptTokens.length &&
+          draftTokens[i + len] === promptTokens[startPos + len]
+        ) {
+          len += 1;
+        }
+        if (len > bestLen) {
+          bestLen = len;
+        }
+      }
+
+      let hadNewUncoveredToken = false;
+      for (let k = 0; k < bestLen; k += 1) {
+        if (!mask[i + k]) {
+          hadNewUncoveredToken = true;
+        }
+        mask[i + k] = true;
+      }
+
+      if (hadNewUncoveredToken) {
+        matchedSet.add(draftTokens.slice(i, i + bestLen).join(' '));
+      }
+
+      i += bestLen;
+    }
+  }
+
+  let copiedWordCount = 0;
+  for (const flag of mask) {
+    if (flag) copiedWordCount += 1;
+  }
+
+  return {
+    copiedWordCount,
+    matchedCopiedPhrases: Array.from(matchedSet),
+  };
+}
+
+/**
+ * Performs live deterministic diagnostics on any IELTS Writing Task 1 or Task 2 draft.
+ */
+export function scanIeltsWritingDraft(
+  params: IeltsWritingDraftScanParams
+): IeltsWritingDraftScan {
+  const {
+    kind,
+    track,
+    genre,
+    promptText,
+    draftText,
+    minWords,
+    copiedPromptPhrases = [],
+    mechanicalLinkerWatchlist = DEFAULT_MECHANICAL_LINKERS,
+  } = params;
+
+  const rawWordCount = countIeltsDraftWords(draftText);
+  const { copiedWordCount, matchedCopiedPhrases } = detectCopiedPromptSpans(
+    draftText,
+    promptText,
+    copiedPromptPhrases
+  );
+  const discountedWordCount = Math.max(0, rawWordCount - copiedWordCount);
+  const meetsNetWordMinimum = discountedWordCount >= minWords;
+  const wordDeficit = Math.max(0, minWords - discountedWordCount);
+
+  const paragraphs = draftText
+    .trim()
+    .split(/\r?\n+/)
+    .map((p) => p.trim())
+    .filter((p) => countIeltsDraftWords(p) >= 3);
+  const paragraphCount = paragraphs.length;
+
+  const sentences = draftText
+    .trim()
+    .split(/[.!?]+/)
+    .map((s) => s.trim())
+    .filter((s) => countIeltsDraftWords(s) >= 2);
+  const sentenceCount = sentences.length;
+
+  const isAcademicTask1 = kind === 'writing_task1' && track === 'academic';
+  let hasClearOverview = true;
+  if (isAcademicTask1) {
+    const hasOverviewCue = OVERVIEW_CUE_REGEX.test(draftText);
+    const hasZeroNumberSynthesisParagraph =
+      paragraphs.length >= 3 &&
+      [paragraphs[1], paragraphs[paragraphs.length - 1]].some(
+        (para) =>
+          Boolean(para) &&
+          MACRO_TREND_REGEX.test(para!) &&
+          !/\b\d+\s*%/.test(para!) &&
+          !SPECULATIVE_OPINION_REGEX.test(para!)
+      );
+    hasClearOverview = hasOverviewCue || hasZeroNumberSynthesisParagraph;
+  }
+
+  const missingOverviewAlert =
+    isAcademicTask1 && rawWordCount >= 40 && !hasClearOverview;
+
+  const detectedMechanicalLinkers: string[] = [];
+  for (const linker of mechanicalLinkerWatchlist) {
+    const trimmed = linker.trim();
+    if (!trimmed) continue;
+    const pattern = new RegExp(`\\b${escapeRegExp(trimmed)}\\b`, 'i');
+    if (pattern.test(draftText) && !detectedMechanicalLinkers.includes(trimmed)) {
+      detectedMechanicalLinkers.push(trimmed);
+    }
+  }
+
+  let toneWarning: string | null = null;
+  if (genre === 'gt_formal_letter') {
+    const contractionMatch = draftText.match(FORMAL_CONTRACTION_REGEX);
+    const slangMatch = draftText.match(FORMAL_SLANG_REGEX);
+    if (contractionMatch || slangMatch) {
+      const sample = contractionMatch?.[0] ?? slangMatch?.[0] ?? 'informal wording';
+      toneWarning = `Formal GT letter register alert: avoid contractions or casual phrasing such as "${sample}".`;
+    }
+  } else if (genre === 'gt_personal_letter') {
+    const stiffMatch = draftText.match(STIFF_PERSONAL_REGEX);
+    if (stiffMatch) {
+      toneWarning = `Personal GT letter register alert: "${stiffMatch[0]}" is overly bureaucratic for a personal letter to a friend or family member.`;
+    }
+  }
+
+  const subordinationMatches = draftText.match(SUBORDINATION_REGEX) ?? [];
+  const subordinationCount = subordinationMatches.length;
+
+  const ceilingWarnings: string[] = [];
+  if (copiedWordCount > 0) {
+    ceilingWarnings.push(
+      `${copiedWordCount} copied prompt words discounted from your net word count.`
+    );
+  }
+  if (!meetsNetWordMinimum && rawWordCount > 0) {
+    ceilingWarnings.push(
+      `Under-length penalty risk: ${wordDeficit} more net words needed to reach the ${minWords}-word minimum.`
+    );
+  }
+  if (missingOverviewAlert) {
+    ceilingWarnings.push(
+      'Missing Academic Macro Overview: Task Achievement (TA) is capped at Band 5.0 without a clear overarching trend summary.'
+    );
+  }
+  if (rawWordCount >= 60 && paragraphCount < 2) {
+    ceilingWarnings.push(
+      'Single-block wall of text: Coherence & Cohesion (CC) is capped at Band 5.0 without clear paragraphing.'
+    );
+  }
+  if (detectedMechanicalLinkers.length >= 3) {
+    ceilingWarnings.push(
+      `Mechanical linker overuse (${detectedMechanicalLinkers.join(', ')}): Coherence & Cohesion (CC) is capped at Band 6.0.`
+    );
+  }
+  if (toneWarning) {
+    ceilingWarnings.push(toneWarning);
+  }
+
+  return {
+    rawWordCount,
+    copiedWordCount,
+    matchedCopiedPhrases,
+    discountedWordCount,
+    meetsNetWordMinimum,
+    wordDeficit,
+    paragraphCount,
+    sentenceCount,
+    hasClearOverview,
+    missingOverviewAlert,
+    detectedMechanicalLinkers,
+    toneWarning,
+    subordinationCount,
+    ceilingWarnings,
+  };
+}
+
+/**
+ * Clamps a numeric band score to the nearest 0.5 step within [min, max].
+ */
+export function clampHalfBand(raw: number, min = 4.0, max = 9.0): number {
+  if (!Number.isFinite(raw)) return min;
+  const clamped = Math.min(max, Math.max(min, raw));
+  return Math.round(clamped * 2) / 2;
+}
+
+/**
+ * Authoritatively enforces official IELTS Writing ceiling rules on top of raw
+ * deterministic or LLM criterion sub-bands and computes the single-task band.
+ */
+export function enforceIeltsWritingRubricCeilings(params: {
+  kind: IeltsWritingKind;
+  minWords: 150 | 250;
+  rawBands: IeltsWritingCriteriaBands;
+  scan: IeltsWritingDraftScan;
+}): {
+  criteriaBands: IeltsWritingCriteriaBands;
+  overallBand: number;
+  passed: boolean;
+  ceilingAlerts: string[];
+} {
+  const { kind, minWords, rawBands, scan } = params;
+  const firstLabel = kind === 'writing_task1' ? 'TA' : 'TR';
+
+  let first = clampHalfBand(rawBands.first);
+  let CC = clampHalfBand(rawBands.CC);
+  const LR = clampHalfBand(rawBands.LR);
+  const GRA = clampHalfBand(rawBands.GRA);
+
+  const ceilingAlerts: string[] = [];
+
+  if (scan.discountedWordCount < minWords * 0.75) {
+    first = Math.min(first, 5.0);
+    ceilingAlerts.push(
+      `${firstLabel} capped at Band 5.0: net length (${scan.discountedWordCount} words) is severely below the ${minWords}-word minimum.`
+    );
+  } else if (scan.discountedWordCount < minWords) {
+    first = Math.min(first, 5.5);
+    ceilingAlerts.push(
+      `${firstLabel} capped at Band 5.5: net length (${scan.discountedWordCount} words) falls below the ${minWords}-word minimum.`
+    );
+  }
+
+  if (scan.missingOverviewAlert) {
+    first = Math.min(first, 5.0);
+    ceilingAlerts.push(
+      'TA capped at Band 5.0: Academic Writing Task 1 requires a clear Macro Overview synthesizing overarching trends.'
+    );
+  }
+
+  if (scan.paragraphCount < 2) {
+    CC = Math.min(CC, 5.0);
+    ceilingAlerts.push(
+      'CC capped at Band 5.0: organize your response into distinct logical paragraphs rather than a single block of text.'
+    );
+  }
+
+  if (scan.detectedMechanicalLinkers.length >= 3) {
+    CC = Math.min(CC, 6.0);
+    ceilingAlerts.push(
+      `CC capped at Band 6.0: over-reliance on mechanical linkers (${scan.detectedMechanicalLinkers.join(', ')}) reduces cohesion naturalness.`
+    );
+  }
+
+  if (scan.toneWarning) {
+    first = Math.min(first, 6.0);
+    ceilingAlerts.push(scan.toneWarning);
+  }
+
+  const mean = (first + CC + LR + GRA) / 4;
+  // Official IELTS single-task criterion average truncated to nearest lower/exact 0.5
+  const overallBand = Math.floor(mean * 2 + 1e-9) / 2;
+  const passed = overallBand >= 6.5 && scan.meetsNetWordMinimum;
+
+  return {
+    criteriaBands: { first, CC, LR, GRA },
+    overallBand,
+    passed,
+    ceilingAlerts,
+  };
+}
+
+/**
+ * Deterministic 4-criterion IELTS Writing scorer (used directly when offline
+ * or when Groq LLM failover is unavailable, and as a transparent baseline).
+ */
+export function buildDeterministicIeltsWritingEvaluation(
+  params: IeltsWritingDraftScanParams & {
+    requiredOverviewTrends?: readonly string[];
+  }
+): IeltsWritingEvaluationResult {
+  const scan = scanIeltsWritingDraft(params);
+  const firstCriterionKey: 'TA' | 'TR' =
+    params.kind === 'writing_task1' ? 'TA' : 'TR';
+
+  const tokens = tokenizeNormalized(params.draftText);
+  const uniqueRatio =
+    tokens.length > 0 ? new Set(tokens).size / tokens.length : 0;
+  const advancedWordCount = tokens.filter((t) => t.length >= 7).length;
+  const advancedRatio =
+    tokens.length > 0 ? advancedWordCount / tokens.length : 0;
+  const avgWordsPerSentence =
+    scan.sentenceCount > 0 ? scan.rawWordCount / scan.sentenceCount : 0;
+
+  // Estimate baseline TA / TR
+  let rawFirst = 5.5;
+  if (scan.meetsNetWordMinimum) rawFirst += 1.0;
+  if (
+    params.kind === 'writing_task1' &&
+    params.track === 'academic' &&
+    scan.hasClearOverview
+  ) {
+    rawFirst += 0.5;
+  }
+  if (scan.copiedWordCount === 0 && scan.meetsNetWordMinimum) {
+    rawFirst += 0.5;
+  }
+  if (
+    params.kind === 'writing_task1' &&
+    /\d/.test(params.draftText) &&
+    scan.paragraphCount >= 3
+  ) {
+    rawFirst += 0.5;
+  }
+  if (
+    params.kind === 'writing_task2' &&
+    scan.paragraphCount >= 4 &&
+    scan.discountedWordCount >= 265
+  ) {
+    rawFirst += 0.5;
+  }
+
+  // Estimate baseline CC
+  let rawCC = 5.5;
+  if (scan.paragraphCount >= 3) rawCC += 1.0;
+  if (scan.paragraphCount >= 4) rawCC += 0.5;
+  if (scan.detectedMechanicalLinkers.length === 0 && scan.paragraphCount >= 3) {
+    rawCC += 0.5;
+  }
+
+  // Estimate baseline LR
+  let rawLR = 5.5;
+  if (uniqueRatio >= 0.48) rawLR += 0.5;
+  if (uniqueRatio >= 0.56) rawLR += 0.5;
+  if (advancedRatio >= 0.24) rawLR += 0.5;
+  if (advancedRatio >= 0.31 && scan.copiedWordCount === 0) rawLR += 0.5;
+
+  // Estimate baseline GRA
+  let rawGRA = 5.5;
+  if (scan.subordinationCount >= 3) rawGRA += 0.5;
+  if (scan.subordinationCount >= 6) rawGRA += 0.5;
+  if (avgWordsPerSentence >= 14 && avgWordsPerSentence <= 28) rawGRA += 0.5;
+  if (scan.sentenceCount >= 8 && scan.subordinationCount >= 8) rawGRA += 0.5;
+
+  const enforced = enforceIeltsWritingRubricCeilings({
+    kind: params.kind,
+    minWords: params.minWords,
+    rawBands: {
+      first: clampHalfBand(rawFirst, 4.5, 8.5),
+      CC: clampHalfBand(rawCC, 4.5, 8.5),
+      LR: clampHalfBand(rawLR, 4.5, 8.5),
+      GRA: clampHalfBand(rawGRA, 4.5, 8.5),
+    },
+    scan,
+  });
+
+  const { first, CC, LR, GRA } = enforced.criteriaBands;
+
+  const criteriaNotes: IeltsWritingCriteriaNotes = {
+    first:
+      params.kind === 'writing_task1'
+        ? scan.missingOverviewAlert
+          ? 'No clear Macro Overview detected—insert a zero-number "Overall," paragraph immediately after your introduction to lift TA above Band 5.0.'
+          : scan.meetsNetWordMinimum
+            ? `Net length (${scan.discountedWordCount} words) meets the ${params.minWords}-word target with macro trend synthesis present. Verify every key peak, boundary, and comparison figure.`
+            : `Add ${scan.wordDeficit} more net original words while keeping comparisons anchored to the visual data.`
+        : scan.meetsNetWordMinimum
+          ? `Net length (${scan.discountedWordCount} original words${scan.copiedWordCount > 0 ? ` after -${scan.copiedWordCount} copied prompt words` : ''}) satisfies the ${params.minWords}-word floor. Ensure your thesis position remains explicit across both body paragraphs and the conclusion.`
+          : `Expand your analytical reasoning by ${scan.wordDeficit} net words (avoiding verbatim prompt copying) so Task Response clears Band 6.5+.`,
+    CC:
+      scan.paragraphCount < 2
+        ? 'Your draft is a single block of text. Separate into 4 focused paragraphs (Intro, Overview/Body 1, Body 2, Conclusion) to unlock Band 6.5+ Cohesion.'
+        : scan.detectedMechanicalLinkers.length >= 3
+          ? `Reduce mechanical linkers (${scan.detectedMechanicalLinkers.join(', ')}) and use natural referential phrases ("this shift", "such policies") between sentences.`
+          : `${scan.paragraphCount} structured paragraphs detected with clean progression. Strengthen inter-sentence flow by linking each topic sentence back to the core argument or trend.`,
+    LR:
+      scan.copiedWordCount > 0
+        ? `Rebuild the ${scan.copiedWordCount} copied prompt words in fresh syntactic structures and precise academic collocations to raise Lexical Resource.`
+        : `Solid lexical variety (${Math.round(uniqueRatio * 100)}% unique tokens, ${Math.round(advancedRatio * 100)}% multi-syllable academic words). Keep collocations natural and domain-specific.`,
+    GRA:
+      scan.subordinationCount >= 4
+        ? `Good complex sentence range (${scan.subordinationCount} subordinate/contrastive clauses detected). Audit verb tenses, subject-verb agreement, and articles during your final check.`
+        : 'Increase grammatical range by blending contrastive clauses ("whereas", "although", "while") and participial phrases alongside crisp simple sentences.',
+  };
+
+  const strengths: string[] = [];
+  if (scan.meetsNetWordMinimum) {
+    strengths.push(
+      `Met the ${params.minWords}-word floor with ${scan.discountedWordCount} net original words.`
+    );
+  }
+  if (
+    params.kind === 'writing_task1' &&
+    params.track === 'academic' &&
+    scan.hasClearOverview
+  ) {
+    strengths.push(
+      'Included a recognizable Macro Overview summarizing overarching chart trajectories.'
+    );
+  }
+  if (scan.paragraphCount >= 4) {
+    strengths.push(
+      `Organized clearly across ${scan.paragraphCount} logical paragraphs.`
+    );
+  }
+  if (scan.copiedWordCount === 0 && scan.rawWordCount >= 40) {
+    strengths.push(
+      'Avoided verbatim prompt copying so 100% of your draft counts toward your net word score.'
+    );
+  }
+  if (strengths.length === 0) {
+    strengths.push(
+      'Completed an initial timed draft ready for targeted structural and rubric revision.'
+    );
+  }
+
+  const upgradeActions: string[] = [];
+  if (scan.missingOverviewAlert) {
+    upgradeActions.push(
+      'Add a 2-sentence "Overall," paragraph right after your introduction naming the main upward/downward trajectories without listing raw numbers.'
+    );
+  }
+  if (!scan.meetsNetWordMinimum) {
+    upgradeActions.push(
+      `Develop your body paragraphs with ${scan.wordDeficit}+ additional original words explaining exact comparisons or causal mechanisms.`
+    );
+  }
+  if (scan.copiedWordCount > 0) {
+    upgradeActions.push(
+      'Paraphrase flagged prompt strings using clause restructuring so zero words are subtracted from your net count.'
+    );
+  }
+  if (scan.detectedMechanicalLinkers.length > 0) {
+    upgradeActions.push(
+      `Replace formulaic starters (${scan.detectedMechanicalLinkers.slice(0, 3).join(', ')}) with referential ties like "this transition" or "by contrast".`
+    );
+  }
+  if (scan.subordinationCount < 4) {
+    upgradeActions.push(
+      'Combine related short sentences using contrastive subordinators ("whereas", "although", "while") to push GRA toward Band 7.5+.'
+    );
+  }
+  while (upgradeActions.length < 3) {
+    const fallbackTips = [
+      'Compare your paragraph progression against the Band 8.0 Examiner Model after submitting to spot higher-precision collocations.',
+      'Reserve the final 3 minutes strictly for auditing articles, plural nouns, and tense consistency across time markers.',
+      'Anchor every body paragraph around one clear controlling trend or causal mechanism rather than listing multiple undeveloped points.',
+    ];
+    upgradeActions.push(fallbackTips[upgradeActions.length] ?? fallbackTips[0]!);
+  }
+
+  return {
+    firstCriterionKey,
+    criteriaBands: { first, CC, LR, GRA },
+    criteriaNotes,
+    overallBand: enforced.overallBand,
+    passed: enforced.passed,
+    scan,
+    ceilingAlerts: enforced.ceilingAlerts,
+    strengths: strengths.slice(0, 3),
+    upgradeActions: upgradeActions.slice(0, 3),
+    evaluatedBy: 'deterministic_rubric',
+  };
+}

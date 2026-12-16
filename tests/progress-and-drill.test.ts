@@ -266,6 +266,7 @@ describe('Progress Spectrum, 5-Question Drills, Student Terminology & Skill Gym 
       'src/lib/progress/queries.ts',
       'src/lib/ielts/generated-ielts.ts',
       'src/lib/ielts/queries.ts',
+      'src/lib/ielts/writing-groq-grader.ts',
     ]);
 
     const clientEntryFiles = allSrcFiles.filter((file) =>

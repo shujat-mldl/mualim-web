@@ -1,0 +1,221 @@
+{
+  "id": "m4",
+  "orderIndex": 4,
+  "code": "M4",
+  "title": "IELTS Writing Task 2: Essay Architecture, Cohesion & Band 8.0 Range",
+  "paperFocus": "writing_task2",
+  "track": "both",
+  "deliveryWave": 3,
+  "lessons": [
+    {
+      "id": "ielts-m4-l1",
+      "moduleId": "m4",
+      "orderIndex": 1,
+      "title": "Prompt Paraphrasing, Copied-Word Discounting & Clear Thesis Architecture",
+      "paper": "writing_task2",
+      "track": "both",
+      "macroThemeId": "higher_education_equity",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "TR",
+        "LR",
+        "CC"
+      ],
+      "estimatedTotalMin": 44,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 6,
+        "masteryMin": 30,
+        "recallMin": 4
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u7",
+          "coreLessonId": "u7-l2",
+          "prerequisiteSkillLabel": "Rebuilding prompt concepts in original syntax to avoid copied-word penalties"
+        },
+        {
+          "coreUnitId": "u18",
+          "coreLessonId": "u18-l1",
+          "prerequisiteSkillLabel": "Framing a crisp central thesis before expanding supporting arguments"
+        }
+      ],
+      "writingTask2Genres": [
+        "opinion_agree_disagree",
+        "discussion_both_views"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Writing Task 2 — Analytical Essay (40m Allocation · 250+ Net Words)",
+          "timeBudgetLabel": "40m full window (5m plan + 30m draft + 5m cohesion/accuracy audit)",
+          "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+          "targetCriteria": [
+            "TR",
+            "LR",
+            "CC"
+          ],
+          "band6CeilingTrap": "Lifting multi-word strings verbatim from the essay prompt triggers official Copied-Prompt Word Discounting—shrinking a 258-word draft below the 250-word threshold—while opening with hollow announcements ('In this essay I will discuss both sides') and mechanical linkers ('Firstly, Moreover, In a nutshell') stalls TR and CC at Band 6.0.",
+          "band75TargetShift": "Restructure the prompt through syntactic paraphrasing (clause shifting and nominalization rather than clunky synonym swaps), state an explicit qualified position plus two mechanisms in Sentence 2, and link paragraphs through referential pronouns and concept callbacks.",
+          "postU24ScopeNote": "Task 2 assumes solid paragraph grammar from Core Units 1–24 and focuses sharply on examiner Task Response (TR), Cohesion & Coherence (CC), and natural Academic register. Open either Spiral Foundation Bridge below anytime to sharpen paraphrasing or thesis framing.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u7",
+              "coreLessonId": "u7-l2",
+              "prerequisiteSkillLabel": "Rebuilding prompt concepts in original syntax to avoid copied-word penalties"
+            },
+            {
+              "coreUnitId": "u18",
+              "coreLessonId": "u18-l1",
+              "prerequisiteSkillLabel": "Framing a crisp central thesis before expanding supporting arguments"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Architect's Original Blueprint vs. Tracing Paper",
+          "everydayMentalModel": "Imagine an architecture board asking you to design a bridge. If you place tracing paper over the prompt brief and copy whole lines verbatim, the examiners cross out every traced word before counting whether your submission meets the 250-word minimum. Worse, if your opening merely says 'In this document I will talk about bridges,' the board still has no idea what you actually recommend. A Band 8.0 architect reframes the problem in fresh structural language and states a crisp, defensible verdict right in the opening two sentences.",
+          "urduMentalModel": "رائٹنگ ٹاسک 2 میں سوال کے جملے جوں کے توں نقل کرنا ٹریسنگ پیپر کی طرح ہے—امتحانی اصول کے مطابق نقل کیے گئے طویل فقرے آپ کے 250 الفاظ کی گنتی سے منہا کر دیے جاتے ہیں۔ اسی طرح 'اس مضمون میں دونوں پہلو بیان کروں گا' جیسے کھوکھلے جملے Task Response کو بینڈ 6.0 پر روک دیتے ہیں۔ اس کے بجائے جملے کی ساخت بدل کر سوال کا مفہوم اپنے انداز میں لکھیں اور دوسرے ہی جملے میں اپنا واضح اور مدلل موقف بیان کریں۔",
+          "oneLineTakeaway": "Rebuild the prompt through original clause structure so zero copied words are discounted, declare an explicit qualified thesis in Sentence 2, and replace mechanical linkers with natural referencing."
+        },
+        "coreConcept": {
+          "principleTitle": "Syntactic Paraphrasing, Qualified Thesis Framing & Referential Cohesion",
+          "explanation": "Examiners subtract long verbatim phrases lifted from the prompt before assessing word length and lexical range. Many Band 6.0 candidates try to avoid copying by swapping single words with awkward thesaurus substitutes (writing 'tertiary youngsters' instead of 'university students'), which damages Lexical Resource (LR) through unnatural collocation. Band 8.0 writers use Syntactic Paraphrasing: shifting active to passive, converting verbs into noun phrases ('should be funded by the government' -> 'public financing of higher education'), and keeping domain nouns natural. Immediately after that 1-sentence reframe, Sentence 2 must commit to a clear, qualified thesis naming the core mechanisms your two body paragraphs will defend—replacing empty announcements ('I will discuss this issue below'). Inside each body paragraph, use PEEL architecture (Point -> Explanation of causal mechanism -> Specific Example -> Link back to thesis) and cohesive referencing ('this arrangement', 'such fiscal pressure', 'rather than') instead of overused mechanical starters ('Firstly', 'Moreover', 'In a nutshell').",
+          "band6Specimen": {
+            "label": "Band 6.0 Introduction (Copied Prompt String + Hollow Announcement)",
+            "excerpt": "Nowadays, every coin has two sides. Some people argue that university tuition should be completely funded by the government for all domestic students, while others believe graduates ought to pay back a portion of their higher education costs. In this essay, I will discuss both views and give my own opinion in the conclusion.",
+            "weaknessSummary": "Opens with a memorized cliché ('every coin has two sides'), copies 26+ words verbatim from the prompt (discounted from net length), and withholds the writer's actual thesis position until the final paragraph (caps TR around Band 6.0)."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Introduction (Syntactic Paraphrase + Qualified Position Thesis)",
+            "excerpt": "Debates over financing higher education increasingly turn on whether taxpayers should absorb all undergraduate fees or share that burden with future earners. While universal subsidies remove upfront financial barriers, I contend that an income-contingent repayment system—paired with targeted grants for lower-income households—offers a fairer and more fiscally sustainable compromise.",
+            "strengthSummary": "Zero verbatim copied strings, natural idiomatic register ('absorb all undergraduate fees', 'income-contingent repayment'), and an unmistakable qualified thesis previewing both equity and fiscal mechanisms."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "TR",
+              "note": "To reach Band 7.0+ Task Response, your position must be clear from the introduction through the conclusion, every prompt clause must be addressed, and net original words must reach 250+."
+            },
+            {
+              "criterion": "LR",
+              "note": "Prefer natural syntactic restructuring and precise collocations ('fiscal sustainability', 'upfront barriers') over risky thesaurus substitutions that break natural English usage."
+            },
+            {
+              "criterion": "CC",
+              "note": "Anchor each body paragraph with one clear central topic and connect sentences via lexical chains and demonstratives ('this model', 'that trade-off') instead of mechanical signposts at every sentence."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Identify multi-word chunks in the prompt that you must NEVER copy verbatim, then reframe the core debate by changing grammatical subject and clause order.",
+            "Commit to an explicit position in Sentence 2 (agree, disagree, or qualified middle ground) stating the exact two reasons your body paragraphs will prove.",
+            "Build two balanced PEEL body paragraphs (around 90–100 words each) explaining the causal 'how and why' mechanism rather than listing three undeveloped assertions.",
+            "During your final 5-minute audit, verify net word count exceeds 250 after copied-phrase checks and replace repetitive 'Firstly / Moreover / In a nutshell' openers with smooth referential transitions."
+          ],
+          "microCheck": {
+            "prompt": "Compare these two Task 2 opening approaches and select the Band 8.0 strategy:",
+            "awkwardBand6Sentence": "Copy the prompt sentence cleanly so you stay on topic, swap 'students' for 'academic youngsters', and write 'In this essay I will discuss both sides before giving my conclusion.'",
+            "naturalBand8Sentence": "Restructure the prompt's syntax using natural collocations with zero verbatim copying, and declare your qualified thesis position directly in Sentence 2.",
+            "why": "Verbatim prompt phrases are discounted from your 250-word total, awkward thesaurus swaps hurt LR, and hiding your thesis behind an announcement sentence caps Task Response."
+          }
+        },
+        "mastery": {
+          "kind": "writing_task2",
+          "timeLimitMin": 40,
+          "minWords": 250,
+          "genre": "opinion_agree_disagree",
+          "prompt": "Some people argue that university tuition should be completely funded by the government for all domestic students, while others believe graduates ought to pay back a portion of their higher education costs once they enter full-time employment. To what extent do you agree or disagree with state-funded universal tuition?",
+          "copiedPromptPhrasesToDiscount": [
+            "university tuition should be completely funded by the government",
+            "pay back a portion of their higher education costs",
+            "once they enter full-time employment",
+            "state-funded universal tuition"
+          ],
+          "mechanicalLinkerWatchlist": [
+            "Firstly",
+            "Secondly",
+            "Thirdly",
+            "Moreover",
+            "In a nutshell",
+            "Every coin has two sides",
+            "Last but not least"
+          ],
+          "ideaSupportHints": [
+            "Fiscal trade-off mechanism: blanket fee abolition subsidizes affluent families who could contribute, potentially diverting scarce public budgets away from primary schools, rural health, or vocational training.",
+            "Income-contingent repayment mechanism: graduates pay zero upfront fees and contribute only after salaries cross a fair living threshold, protecting access for low-income applicants without regressive debt.",
+            "Targeted public-service grant mechanism: full state scholarships can remain reserved for economically disadvantaged students and shortage professions such as nursing, teaching, and civil engineering."
+          ],
+          "band8ModelEssay": "How nations should finance higher education remains a persistent policy dilemma, pitting blanket public subsidies against models that share expenses with future degree holders. Although removing upfront fees expands opportunity for talented applicants from modest backgrounds, I largely disagree with universal free tuition for every enrollee; instead, an income-contingent graduate contribution system combined with targeted grants achieves stronger social equity and fiscal discipline.\n\nMaking undergraduate study completely free regardless of household wealth carries an unintended regressive effect. Because students from higher-income families are statistically more likely to attend selective universities and move into well-compensated careers, funding their degrees entirely through general taxation transfers public revenue from non-graduate taxpayers to future top earners. Under constrained national budgets, those billions of subsidies inevitably compete with foundational priorities such as early-childhood classrooms, technical apprenticeships, and community healthcare—investments that benefit a far broader share of the population.\n\nA more equitable alternative is to pair zero upfront tuition with income-linked repayments once a graduate's salary crosses a secure threshold. Under this arrangement, no qualified teenager is barred from enrolling because of family savings, yet those who capture substantial lifetime earnings premiums help replenish university laboratories and teaching capacity for the next cohort. At the same time, governments can channel direct non-repayable bursaries toward low-income households and high-need public fields including rural medicine and STEM education, ensuring financial risk never deters socially vital careers.\n\nIn conclusion, while higher education should never be restricted to wealthy households, universal tuition abolition is an imprecise use of public funds. Combining deferred income-based repayments with targeted scholarships protects access while preserving resources for broader social priorities.",
+          "rubricFocusNotes": {
+            "TR": "State a clear, consistent extent of agreement from introduction to conclusion and support both main claims with fully developed causal mechanisms.",
+            "CC": "Maintain clear four-paragraph progression (Intro, Body 1, Body 2, Conclusion) using referential links ('those billions', 'under this arrangement') rather than mechanical templates.",
+            "LR": "Use precise academic collocations ('regressive effect', 'upfront fees', 'income-contingent', 'lifetime earnings premiums') accurately and naturally.",
+            "GRA": "Blend complex subordinate clauses ('Although removing...', 'Because students...') with crisp simple sentences for emphasis and error-free punctuation."
+          }
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 180-Second Task 2 Paraphrase & Thesis Sprint",
+          "timeLimitSec": 180,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m4-l1-r1",
+              "prompt": "What happens if an essay contains 260 raw words, including 18 words copied verbatim straight from the IELTS Writing Task 2 prompt?",
+              "expectedKeyPoints": [
+                "Copied prompt strings are discounted from the examiner word count",
+                "Net count drops to 242 words—below the 250-word minimum"
+              ],
+              "options": [
+                "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+                "Copied prompt words count normally as long as they appear inside the introduction",
+                "Copied words only affect Pronunciation and Speaking, never Writing"
+              ],
+              "answer": "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+              "explanation": "Official IELTS examiners exclude copied rubric/prompt strings from your net word count, which can push borderline drafts under the 250-word floor."
+            },
+            {
+              "id": "m4-l1-r2",
+              "prompt": "Which paraphrasing technique best supports Band 8.0 Lexical Resource without creating awkward vocabulary collocations?",
+              "expectedKeyPoints": [
+                "Syntactic paraphrasing (restructuring clause order and nominalization)",
+                "Preserve natural domain collocations rather than unnatural thesaurus swaps"
+              ],
+              "options": [
+                "Replacing every single noun with a rare dictionary synonym regardless of collocation",
+                "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+                "Copying the prompt verbatim and adding 'In modern society' at the start"
+              ],
+              "answer": "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+              "explanation": "Syntactic paraphrasing eliminates copied strings cleanly while protecting naturalness and lexical precision."
+            },
+            {
+              "id": "m4-l1-r3",
+              "prompt": "Why does writing 'In this essay, I will discuss both sides and give my opinion' limit Task Response on an Opinion essay?",
+              "expectedKeyPoints": [
+                "It announces intent without stating an actual position",
+                "Band 7.0+ requires a clear position throughout the response"
+              ],
+              "options": [
+                "Because it exceeds the two-sentence introduction limit",
+                "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+                "Because personal pronouns are banned in IELTS Writing Task 2"
+              ],
+              "answer": "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+              "explanation": "Band 7.0+ Task Response requires a clear position throughout the response, starting with an explicit thesis in the introduction."
+            }
+          ],
+          "errorGenomeTags": [
+            "task2_copied_prompt_discount",
+            "task2_hollow_thesis_ceiling",
+            "task2_mechanical_linker_overuse"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

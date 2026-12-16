@@ -1190,8 +1190,223 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "line_graph",
           "bar_chart"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "Academic Writing Task 1 — Visual Data Report (20m Hard Stop · 150+ Net Words)",
+            "timeBudgetLabel": "20m strict ceiling (3m analyze + 14m write + 3m verify figures) so Task 2 retains 40m",
+            "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+            "targetCriteria": [
+              "TA",
+              "CC",
+              "LR",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Omitting a clear macro Overview caps Academic Task Achievement (TA) at Band 5.0 regardless of vocabulary polish, while listing every single data point chronologically or speculating about outside causes ('because governments wanted greener energy') depresses both TA and Coherence & Cohesion (CC).",
+            "band75TargetShift": "Write a crisp 1-sentence paraphrased introduction followed immediately by a zero-number 2-sentence Macro Overview naming overarching trajectories and rank crossovers, then group lines into two analytical body paragraphs anchored with exact boundary, peak, and crossover figures.",
+            "postU24ScopeNote": "This module builds directly on your core data-summary and tense accuracy from Units 1–24 and shifts strictly into IELTS Academic TA/CC/LR/GRA scoring architecture. Open either Spiral Foundation Bridge below anytime for a focused core refresher.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u19",
+                "coreLessonId": "u19-l1",
+                "prerequisiteSkillLabel": "Summarizing visual trends, peaks, and key comparisons objectively"
+              },
+              {
+                "coreUnitId": "u3",
+                "coreLessonId": "u3-l1",
+                "prerequisiteSkillLabel": "Maintaining clean past vs. present tense control across time axes"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Drone Helicopter Shot Before Zooming Into Street Corners",
+            "everydayMentalModel": "Think of an Academic Task 1 report like filming a city marathon from a drone before cutting to street-level cameras. If you only show tight close-ups of every runner at kilometer 1, 2, 3, and 4 without ever zooming out to show who overtook the pack and who fell behind, viewers lose the story. The IELTS examiner requires that wide drone shot—your Macro Overview—with zero cluttered street numbers, plus strict journalistic neutrality: report only what the camera sees on the chart, never guess why a runner sped up or slowed down.",
+            "urduMentalModel": "اکیڈمک رائٹنگ ٹاسک 1 کو ڈرون کیمرے کی مثال سے سمجھیں: پہلے پورے گراف کا وسیع منظر (Macro Overview) بغیر اعداد و شمار کے دو واضح جملوں میں بیان کریں کہ کون سا رجحان تیزی سے اوپر گیا اور کون سا نیچے آیا۔ اگر واضح Overview غائب ہو تو ٹاسک اچیومنٹ (TA) بینڈ 5.0 سے آگے نہیں بڑھ سکتا۔ اس کے علاوہ چارٹ سے باہر اپنی رائے یا اسباب کا قیاس ہرگز شامل نہ کریں—صرف نظر آنے والے اعداد و شمار کا منظم موازنہ لکھیں۔",
+            "oneLineTakeaway": "Lead with a zero-number 2-sentence Macro Overview, group trajectories logically across two body paragraphs with exact anchor figures, and exclude every external opinion or unstated cause."
+          },
+          "coreConcept": {
+            "principleTitle": "The 4-Paragraph Academic Visual Blueprint & Trend Collocation Precision",
+            "explanation": "High-scoring Academic Task 1 responses follow a disciplined four-paragraph architecture: (1) Paraphrased Introduction (1 sentence restating chart type, metric unit, categories, and time span in fresh syntax); (2) Macro Overview (2 sentences starting with 'Overall,', synthesizing overarching upward/downward trajectories, highest/lowest leaders, and major rank crossovers without listing raw numbers); (3) Analytical Body Paragraph 1 (grouping rising or dominant trajectories with start, peak, crossover, and final figures); and (4) Analytical Body Paragraph 2 (grouping declining or stable trajectories with explicit comparative language). Lexical Resource (LR) rises from Band 6.0 to Band 8.0 when you vary verb-adverb structures ('rose steeply', 'declined steadily', 'overtook coal') alongside adjective-noun structures ('experienced a pronounced decline', 'recorded a sixfold expansion') while matching verb tense strictly to the horizontal time axis.",
+            "band6Specimen": {
+              "label": "Band 6.0 Report Excerpt (Missing Overview, Mechanical List & Speculation)",
+              "excerpt": "In 2005 coal was 46%, in 2010 it was 39%, in 2015 it was 31%, in 2020 it was 21%, and in 2025 it was 14%. Solar and wind was 7%, then 12%, then 17%, then 30%, then 42%. I think coal fell because pollution is bad for the environment and people prefer cleaner electricity today.",
+              "weaknessSummary": "Lacks a dedicated Macro Overview (caps TA at Band 5.0), reads like a repetitive year-by-year list rather than grouped comparisons (stalls CC), repeats 'was' mechanically (limits LR/GRA), and injects speculative external causes ('because pollution is bad')."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Report Excerpt (Zero-Number Macro Overview & Comparative Synthesis)",
+              "excerpt": "Overall, the twenty-year period witnessed a decisive structural shift from fossil-fuel dominance toward renewables: solar and wind power surged rapidly to overtake every competing source, whereas coal experienced a pronounced, uninterrupted decline. By contrast, hydroelectric output remained remarkably stable throughout, while natural gas peaked mid-period before edging downward.",
+              "strengthSummary": "Delivers an immediate, zero-number Macro Overview capturing every major directional trend and rank crossover, uses natural high-precision collocations ('decisive structural shift', 'uninterrupted decline', 'edging downward'), and stays 100% objective."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TA",
+                "note": "A clear Macro Overview covering main trends and comparisons is mandatory for Band 7.0+ Task Achievement; omitting it triggers an automatic Band 5.0 TA ceiling, and inventing outside causes lowers relevance."
+              },
+              {
+                "criterion": "CC",
+                "note": "Group data by logical trajectory (rising/leading vs. declining/stable) across four clear paragraphs rather than narrating every time tick sequentially."
+              },
+              {
+                "criterion": "LR",
+                "note": "Alternate verb-adverb phrases ('surged sharply', 'tapered off') with nominalized noun phrases ('a sixfold expansion', 'a gradual contraction') while keeping units accurate (% of total electricity)."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Combine comparative clauses ('whereas', 'while', 'accounting for nearly triple the share of') with consistent past-tense control across completed historical intervals."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Spend the first 3 minutes circling start values, end values, peaks, and the exact crossover year before typing a single word.",
+              "Write Paragraph 1 (1-sentence paraphrase of the chart scope) and Paragraph 2 (2-sentence zero-number 'Overall,' synthesis) before touching individual numbers.",
+              "Split body details into two comparative paragraphs—never write a mechanical timeline listing every bar or tick mark separately.",
+              "Finish at minute 17 to audit word count (150+ net words), strip any accidental opinions or 'why' explanations, and verify every reported percentage matches the chart."
+            ],
+            "microCheck": {
+              "prompt": "Which sentence belongs inside a Band 8.0 Academic Task 1 Macro Overview paragraph?",
+              "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which shows people cared less about climate change back then.",
+              "naturalBand8Sentence": "Overall, renewable generation expanded sharply enough to displace coal as the leading electricity source by 2025, whereas hydroelectric power held steady across the entire two-decade span.",
+              "why": "A Band 8.0 Overview synthesizes macro trends and rank changes without cramming raw year-by-year numbers or speculating about unstated public attitudes."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task1",
+            "timeLimitMin": 20,
+            "minWords": 150,
+            "track": "academic",
+            "genre": "line_graph",
+            "prompt": "The line graph illustrates the percentage of total electricity generated from four energy sources across a group of industrialized grids between 2005 and 2025. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+            "visualDataset": {
+              "visualKind": "line",
+              "chartTitle": "Electricity Generation Share by Energy Source (2005–2025)",
+              "unitLabel": "% of total electricity",
+              "categories": [
+                "2005",
+                "2010",
+                "2015",
+                "2020",
+                "2025"
+              ],
+              "series": [
+                {
+                  "name": "Coal",
+                  "values": [
+                    46,
+                    39,
+                    31,
+                    21,
+                    14
+                  ]
+                },
+                {
+                  "name": "Natural Gas",
+                  "values": [
+                    28,
+                    31,
+                    33,
+                    30,
+                    26
+                  ]
+                },
+                {
+                  "name": "Hydroelectric",
+                  "values": [
+                    19,
+                    18,
+                    19,
+                    19,
+                    18
+                  ]
+                },
+                {
+                  "name": "Solar & Wind",
+                  "values": [
+                    7,
+                    12,
+                    17,
+                    30,
+                    42
+                  ]
+                }
+              ]
+            },
+            "requiredOverviewTrends": [
+              "Solar & Wind surged rapidly over the twenty-year period to overtake all competing energy sources and become the largest share by 2025.",
+              "Coal experienced a steep, uninterrupted decline from the dominant electricity source in 2005 to the lowest share by 2025.",
+              "Hydroelectric power remained nearly flat across all five intervals while Natural Gas rose slightly to a 2015 peak before edging downward."
+            ],
+            "band8ModelResponse": "The line graph compares the proportions of total electricity produced by coal, natural gas, hydroelectric power, and solar and wind across industrialized grids at five-year intervals from 2005 to 2025.\n\nOverall, the generation mix underwent a pronounced transition away from coal toward variable renewables: solar and wind expanded dramatically to displace every other source by the end of the period, whereas coal contracted steadily from first place to last. Meanwhile, hydroelectric generation remained almost flat, while natural gas rose modestly to a mid-period peak before declining slightly.\n\nSolar and wind recorded the steepest upward trajectory, climbing sixfold from just 7% in 2005 to 17% in 2015 before accelerating to 30% in 2020 and reaching a commanding 42% in 2025. By contrast, coal followed an inverse path, falling steadily from 46% in 2005 to 31% in 2015 and dropping further to 14% by 2025—exactly one-third of the combined solar and wind share.\n\nThe remaining two sources displayed narrower fluctuations. Natural gas edged upward from 28% in 2005 to a peak of 33% in 2015, briefly becoming the single largest contributor, before easing to 26% in 2025. Hydroelectric output proved the most stable throughout, hovering tightly between 18% and 19% across every recorded benchmark.",
+            "rubricFocusNotes": {
+              "TA": "Include a dedicated zero-number Macro Overview capturing both the renewable surge/crossover and coal's decline, and report accurate key benchmarks without external speculation.",
+              "CC": "Organize logically into 4 paragraphs: Introduction, Overview, Major Reversals (Solar & Wind vs. Coal), and Moderate/Stable Sources (Natural Gas & Hydroelectric).",
+              "LR": "Use precise data-movement collocations ('climbed sixfold', 'commanding share', 'inverse path', 'hovered tightly') rather than repeating 'went up' or 'went down'.",
+              "GRA": "Sustain consistent past-tense reporting paired with participial and contrastive subordination ('before accelerating to', 'whereas coal contracted steadily')."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Task 1 Overview & Precision Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m3-l1-r1",
+                "prompt": "Under official Academic Writing Task 1 descriptors, what happens to your Task Achievement (TA) band if your report omits a clear Macro Overview?",
+                "expectedKeyPoints": [
+                  "Task Achievement is capped at Band 5.0",
+                  "Even strong grammar or vocabulary cannot lift TA past 5.0 without an Overview"
+                ],
+                "options": [
+                  "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
+                  "It reduces TA by only 0.5 bands if every data point is listed accurately",
+                  "There is no penalty as long as the essay exceeds 150 words"
+                ],
+                "answer": "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
+                "explanation": "A clear Macro Overview summarizing major trends and comparisons is an explicit prerequisite for Band 6.0+ and Band 7.0+ Task Achievement."
+              },
+              {
+                "id": "m3-l1-r2",
+                "prompt": "Which detail must NEVER appear inside an Academic Writing Task 1 visual report?",
+                "expectedKeyPoints": [
+                  "External speculation or personal opinions about why trends occurred",
+                  "Report strictly observable chart features and comparisons"
+                ],
+                "options": [
+                  "Comparative ratios between two categories in the final year",
+                  "Speculative outside causes or personal opinions explaining why a trend occurred",
+                  "A zero-number Macro Overview positioned right after the introduction"
+                ],
+                "answer": "Speculative outside causes or personal opinions explaining why a trend occurred",
+                "explanation": "Academic Task 1 is strictly objective data synthesis; unstated causes or opinions hurt Task Achievement."
+              },
+              {
+                "id": "m3-l1-r3",
+                "prompt": "What time cap and net word minimum govern IELTS Writing Task 1 so Task 2's double weight stays protected?",
+                "expectedKeyPoints": [
+                  "Hard stop at 20 minutes",
+                  "Minimum 150 net original words"
+                ],
+                "options": [
+                  "20 minutes maximum · 150+ net words (1/3 of Writing score)",
+                  "30 minutes maximum · 200+ net words (50% of Writing score)",
+                  "15 minutes maximum · 100+ net words (1/4 of Writing score)"
+                ],
+                "answer": "20 minutes maximum · 150+ net words (1/3 of Writing score)",
+                "explanation": "Task 1 carries 1/3 of the Writing paper score, requires at least 150 net words, and must stop at 20 minutes so Task 2 retains its full 40 minutes."
+              }
+            ],
+            "errorGenomeTags": [
+              "task1_missing_overview_cap",
+              "task1_no_outside_speculation",
+              "task1_comparative_grouping"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m3-l2",
@@ -1436,7 +1651,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "isAuthored": false
       }
     ],
-    "authoredLessonCount": 0,
+    "authoredLessonCount": 1,
     "totalSlotCount": 7
   },
   {
@@ -1486,8 +1701,178 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "opinion_agree_disagree",
           "discussion_both_views"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Writing Task 2 — Analytical Essay (40m Allocation · 250+ Net Words)",
+            "timeBudgetLabel": "40m full window (5m plan + 30m draft + 5m cohesion/accuracy audit)",
+            "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+            "targetCriteria": [
+              "TR",
+              "LR",
+              "CC"
+            ],
+            "band6CeilingTrap": "Lifting multi-word strings verbatim from the essay prompt triggers official Copied-Prompt Word Discounting—shrinking a 258-word draft below the 250-word threshold—while opening with hollow announcements ('In this essay I will discuss both sides') and mechanical linkers ('Firstly, Moreover, In a nutshell') stalls TR and CC at Band 6.0.",
+            "band75TargetShift": "Restructure the prompt through syntactic paraphrasing (clause shifting and nominalization rather than clunky synonym swaps), state an explicit qualified position plus two mechanisms in Sentence 2, and link paragraphs through referential pronouns and concept callbacks.",
+            "postU24ScopeNote": "Task 2 assumes solid paragraph grammar from Core Units 1–24 and focuses sharply on examiner Task Response (TR), Cohesion & Coherence (CC), and natural Academic register. Open either Spiral Foundation Bridge below anytime to sharpen paraphrasing or thesis framing.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u7",
+                "coreLessonId": "u7-l2",
+                "prerequisiteSkillLabel": "Rebuilding prompt concepts in original syntax to avoid copied-word penalties"
+              },
+              {
+                "coreUnitId": "u18",
+                "coreLessonId": "u18-l1",
+                "prerequisiteSkillLabel": "Framing a crisp central thesis before expanding supporting arguments"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Architect's Original Blueprint vs. Tracing Paper",
+            "everydayMentalModel": "Imagine an architecture board asking you to design a bridge. If you place tracing paper over the prompt brief and copy whole lines verbatim, the examiners cross out every traced word before counting whether your submission meets the 250-word minimum. Worse, if your opening merely says 'In this document I will talk about bridges,' the board still has no idea what you actually recommend. A Band 8.0 architect reframes the problem in fresh structural language and states a crisp, defensible verdict right in the opening two sentences.",
+            "urduMentalModel": "رائٹنگ ٹاسک 2 میں سوال کے جملے جوں کے توں نقل کرنا ٹریسنگ پیپر کی طرح ہے—امتحانی اصول کے مطابق نقل کیے گئے طویل فقرے آپ کے 250 الفاظ کی گنتی سے منہا کر دیے جاتے ہیں۔ اسی طرح 'اس مضمون میں دونوں پہلو بیان کروں گا' جیسے کھوکھلے جملے Task Response کو بینڈ 6.0 پر روک دیتے ہیں۔ اس کے بجائے جملے کی ساخت بدل کر سوال کا مفہوم اپنے انداز میں لکھیں اور دوسرے ہی جملے میں اپنا واضح اور مدلل موقف بیان کریں۔",
+            "oneLineTakeaway": "Rebuild the prompt through original clause structure so zero copied words are discounted, declare an explicit qualified thesis in Sentence 2, and replace mechanical linkers with natural referencing."
+          },
+          "coreConcept": {
+            "principleTitle": "Syntactic Paraphrasing, Qualified Thesis Framing & Referential Cohesion",
+            "explanation": "Examiners subtract long verbatim phrases lifted from the prompt before assessing word length and lexical range. Many Band 6.0 candidates try to avoid copying by swapping single words with awkward thesaurus substitutes (writing 'tertiary youngsters' instead of 'university students'), which damages Lexical Resource (LR) through unnatural collocation. Band 8.0 writers use Syntactic Paraphrasing: shifting active to passive, converting verbs into noun phrases ('should be funded by the government' -> 'public financing of higher education'), and keeping domain nouns natural. Immediately after that 1-sentence reframe, Sentence 2 must commit to a clear, qualified thesis naming the core mechanisms your two body paragraphs will defend—replacing empty announcements ('I will discuss this issue below'). Inside each body paragraph, use PEEL architecture (Point -> Explanation of causal mechanism -> Specific Example -> Link back to thesis) and cohesive referencing ('this arrangement', 'such fiscal pressure', 'rather than') instead of overused mechanical starters ('Firstly', 'Moreover', 'In a nutshell').",
+            "band6Specimen": {
+              "label": "Band 6.0 Introduction (Copied Prompt String + Hollow Announcement)",
+              "excerpt": "Nowadays, every coin has two sides. Some people argue that university tuition should be completely funded by the government for all domestic students, while others believe graduates ought to pay back a portion of their higher education costs. In this essay, I will discuss both views and give my own opinion in the conclusion.",
+              "weaknessSummary": "Opens with a memorized cliché ('every coin has two sides'), copies 26+ words verbatim from the prompt (discounted from net length), and withholds the writer's actual thesis position until the final paragraph (caps TR around Band 6.0)."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Introduction (Syntactic Paraphrase + Qualified Position Thesis)",
+              "excerpt": "Debates over financing higher education increasingly turn on whether taxpayers should absorb all undergraduate fees or share that burden with future earners. While universal subsidies remove upfront financial barriers, I contend that an income-contingent repayment system—paired with targeted grants for lower-income households—offers a fairer and more fiscally sustainable compromise.",
+              "strengthSummary": "Zero verbatim copied strings, natural idiomatic register ('absorb all undergraduate fees', 'income-contingent repayment'), and an unmistakable qualified thesis previewing both equity and fiscal mechanisms."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "TR",
+                "note": "To reach Band 7.0+ Task Response, your position must be clear from the introduction through the conclusion, every prompt clause must be addressed, and net original words must reach 250+."
+              },
+              {
+                "criterion": "LR",
+                "note": "Prefer natural syntactic restructuring and precise collocations ('fiscal sustainability', 'upfront barriers') over risky thesaurus substitutions that break natural English usage."
+              },
+              {
+                "criterion": "CC",
+                "note": "Anchor each body paragraph with one clear central topic and connect sentences via lexical chains and demonstratives ('this model', 'that trade-off') instead of mechanical signposts at every sentence."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Identify multi-word chunks in the prompt that you must NEVER copy verbatim, then reframe the core debate by changing grammatical subject and clause order.",
+              "Commit to an explicit position in Sentence 2 (agree, disagree, or qualified middle ground) stating the exact two reasons your body paragraphs will prove.",
+              "Build two balanced PEEL body paragraphs (around 90–100 words each) explaining the causal 'how and why' mechanism rather than listing three undeveloped assertions.",
+              "During your final 5-minute audit, verify net word count exceeds 250 after copied-phrase checks and replace repetitive 'Firstly / Moreover / In a nutshell' openers with smooth referential transitions."
+            ],
+            "microCheck": {
+              "prompt": "Compare these two Task 2 opening approaches and select the Band 8.0 strategy:",
+              "awkwardBand6Sentence": "Copy the prompt sentence cleanly so you stay on topic, swap 'students' for 'academic youngsters', and write 'In this essay I will discuss both sides before giving my conclusion.'",
+              "naturalBand8Sentence": "Restructure the prompt's syntax using natural collocations with zero verbatim copying, and declare your qualified thesis position directly in Sentence 2.",
+              "why": "Verbatim prompt phrases are discounted from your 250-word total, awkward thesaurus swaps hurt LR, and hiding your thesis behind an announcement sentence caps Task Response."
+            }
+          },
+          "mastery": {
+            "kind": "writing_task2",
+            "timeLimitMin": 40,
+            "minWords": 250,
+            "genre": "opinion_agree_disagree",
+            "prompt": "Some people argue that university tuition should be completely funded by the government for all domestic students, while others believe graduates ought to pay back a portion of their higher education costs once they enter full-time employment. To what extent do you agree or disagree with state-funded universal tuition?",
+            "copiedPromptPhrasesToDiscount": [
+              "university tuition should be completely funded by the government",
+              "pay back a portion of their higher education costs",
+              "once they enter full-time employment",
+              "state-funded universal tuition"
+            ],
+            "mechanicalLinkerWatchlist": [
+              "Firstly",
+              "Secondly",
+              "Thirdly",
+              "Moreover",
+              "In a nutshell",
+              "Every coin has two sides",
+              "Last but not least"
+            ],
+            "ideaSupportHints": [
+              "Fiscal trade-off mechanism: blanket fee abolition subsidizes affluent families who could contribute, potentially diverting scarce public budgets away from primary schools, rural health, or vocational training.",
+              "Income-contingent repayment mechanism: graduates pay zero upfront fees and contribute only after salaries cross a fair living threshold, protecting access for low-income applicants without regressive debt.",
+              "Targeted public-service grant mechanism: full state scholarships can remain reserved for economically disadvantaged students and shortage professions such as nursing, teaching, and civil engineering."
+            ],
+            "band8ModelEssay": "How nations should finance higher education remains a persistent policy dilemma, pitting blanket public subsidies against models that share expenses with future degree holders. Although removing upfront fees expands opportunity for talented applicants from modest backgrounds, I largely disagree with universal free tuition for every enrollee; instead, an income-contingent graduate contribution system combined with targeted grants achieves stronger social equity and fiscal discipline.\n\nMaking undergraduate study completely free regardless of household wealth carries an unintended regressive effect. Because students from higher-income families are statistically more likely to attend selective universities and move into well-compensated careers, funding their degrees entirely through general taxation transfers public revenue from non-graduate taxpayers to future top earners. Under constrained national budgets, those billions of subsidies inevitably compete with foundational priorities such as early-childhood classrooms, technical apprenticeships, and community healthcare—investments that benefit a far broader share of the population.\n\nA more equitable alternative is to pair zero upfront tuition with income-linked repayments once a graduate's salary crosses a secure threshold. Under this arrangement, no qualified teenager is barred from enrolling because of family savings, yet those who capture substantial lifetime earnings premiums help replenish university laboratories and teaching capacity for the next cohort. At the same time, governments can channel direct non-repayable bursaries toward low-income households and high-need public fields including rural medicine and STEM education, ensuring financial risk never deters socially vital careers.\n\nIn conclusion, while higher education should never be restricted to wealthy households, universal tuition abolition is an imprecise use of public funds. Combining deferred income-based repayments with targeted scholarships protects access while preserving resources for broader social priorities.",
+            "rubricFocusNotes": {
+              "TR": "State a clear, consistent extent of agreement from introduction to conclusion and support both main claims with fully developed causal mechanisms.",
+              "CC": "Maintain clear four-paragraph progression (Intro, Body 1, Body 2, Conclusion) using referential links ('those billions', 'under this arrangement') rather than mechanical templates.",
+              "LR": "Use precise academic collocations ('regressive effect', 'upfront fees', 'income-contingent', 'lifetime earnings premiums') accurately and naturally.",
+              "GRA": "Blend complex subordinate clauses ('Although removing...', 'Because students...') with crisp simple sentences for emphasis and error-free punctuation."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Task 2 Paraphrase & Thesis Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m4-l1-r1",
+                "prompt": "What happens if an essay contains 260 raw words, including 18 words copied verbatim straight from the IELTS Writing Task 2 prompt?",
+                "expectedKeyPoints": [
+                  "Copied prompt strings are discounted from the examiner word count",
+                  "Net count drops to 242 words—below the 250-word minimum"
+                ],
+                "options": [
+                  "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+                  "Copied prompt words count normally as long as they appear inside the introduction",
+                  "Copied words only affect Pronunciation and Speaking, never Writing"
+                ],
+                "answer": "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+                "explanation": "Official IELTS examiners exclude copied rubric/prompt strings from your net word count, which can push borderline drafts under the 250-word floor."
+              },
+              {
+                "id": "m4-l1-r2",
+                "prompt": "Which paraphrasing technique best supports Band 8.0 Lexical Resource without creating awkward vocabulary collocations?",
+                "expectedKeyPoints": [
+                  "Syntactic paraphrasing (restructuring clause order and nominalization)",
+                  "Preserve natural domain collocations rather than unnatural thesaurus swaps"
+                ],
+                "options": [
+                  "Replacing every single noun with a rare dictionary synonym regardless of collocation",
+                  "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+                  "Copying the prompt verbatim and adding 'In modern society' at the start"
+                ],
+                "answer": "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+                "explanation": "Syntactic paraphrasing eliminates copied strings cleanly while protecting naturalness and lexical precision."
+              },
+              {
+                "id": "m4-l1-r3",
+                "prompt": "Why does writing 'In this essay, I will discuss both sides and give my opinion' limit Task Response on an Opinion essay?",
+                "expectedKeyPoints": [
+                  "It announces intent without stating an actual position",
+                  "Band 7.0+ requires a clear position throughout the response"
+                ],
+                "options": [
+                  "Because it exceeds the two-sentence introduction limit",
+                  "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+                  "Because personal pronouns are banned in IELTS Writing Task 2"
+                ],
+                "answer": "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+                "explanation": "Band 7.0+ Task Response requires a clear position throughout the response, starting with an explicit thesis in the introduction."
+              }
+            ],
+            "errorGenomeTags": [
+              "task2_copied_prompt_discount",
+              "task2_hollow_thesis_ceiling",
+              "task2_mechanical_linker_overuse"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m4-l2",
@@ -1771,7 +2156,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "isAuthored": false
       }
     ],
-    "authoredLessonCount": 0,
+    "authoredLessonCount": 1,
     "totalSlotCount": 8
   },
   {
@@ -3204,6 +3589,472 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           "tfng_false_vs_not_given",
           "short_answer_word_limit",
           "reading_proof_span_grounding"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m3-l1": {
+    "id": "ielts-m3-l1",
+    "moduleId": "m3",
+    "orderIndex": 1,
+    "title": "Academic Line Graphs & Bar Charts: The Band 7.5+ Overview & Trend Precision",
+    "paper": "writing_task1",
+    "track": "academic",
+    "macroThemeId": "climate_energy_biodiversity",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TA",
+      "CC",
+      "LR",
+      "GRA"
+    ],
+    "estimatedTotalMin": 33,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 20,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u19",
+        "coreLessonId": "u19-l1",
+        "prerequisiteSkillLabel": "Summarizing visual trends, peaks, and key comparisons objectively"
+      },
+      {
+        "coreUnitId": "u3",
+        "coreLessonId": "u3-l1",
+        "prerequisiteSkillLabel": "Maintaining clean past vs. present tense control across time axes"
+      }
+    ],
+    "writingTask1Genres": [
+      "line_graph",
+      "bar_chart"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "Academic Writing Task 1 — Visual Data Report (20m Hard Stop · 150+ Net Words)",
+        "timeBudgetLabel": "20m strict ceiling (3m analyze + 14m write + 3m verify figures) so Task 2 retains 40m",
+        "scoreWeightLabel": "1/3 of Writing Paper (8.33% of Overall Band) · Equal 25% TA / CC / LR / GRA",
+        "targetCriteria": [
+          "TA",
+          "CC",
+          "LR",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Omitting a clear macro Overview caps Academic Task Achievement (TA) at Band 5.0 regardless of vocabulary polish, while listing every single data point chronologically or speculating about outside causes ('because governments wanted greener energy') depresses both TA and Coherence & Cohesion (CC).",
+        "band75TargetShift": "Write a crisp 1-sentence paraphrased introduction followed immediately by a zero-number 2-sentence Macro Overview naming overarching trajectories and rank crossovers, then group lines into two analytical body paragraphs anchored with exact boundary, peak, and crossover figures.",
+        "postU24ScopeNote": "This module builds directly on your core data-summary and tense accuracy from Units 1–24 and shifts strictly into IELTS Academic TA/CC/LR/GRA scoring architecture. Open either Spiral Foundation Bridge below anytime for a focused core refresher.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u19",
+            "coreLessonId": "u19-l1",
+            "prerequisiteSkillLabel": "Summarizing visual trends, peaks, and key comparisons objectively"
+          },
+          {
+            "coreUnitId": "u3",
+            "coreLessonId": "u3-l1",
+            "prerequisiteSkillLabel": "Maintaining clean past vs. present tense control across time axes"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Drone Helicopter Shot Before Zooming Into Street Corners",
+        "everydayMentalModel": "Think of an Academic Task 1 report like filming a city marathon from a drone before cutting to street-level cameras. If you only show tight close-ups of every runner at kilometer 1, 2, 3, and 4 without ever zooming out to show who overtook the pack and who fell behind, viewers lose the story. The IELTS examiner requires that wide drone shot—your Macro Overview—with zero cluttered street numbers, plus strict journalistic neutrality: report only what the camera sees on the chart, never guess why a runner sped up or slowed down.",
+        "urduMentalModel": "اکیڈمک رائٹنگ ٹاسک 1 کو ڈرون کیمرے کی مثال سے سمجھیں: پہلے پورے گراف کا وسیع منظر (Macro Overview) بغیر اعداد و شمار کے دو واضح جملوں میں بیان کریں کہ کون سا رجحان تیزی سے اوپر گیا اور کون سا نیچے آیا۔ اگر واضح Overview غائب ہو تو ٹاسک اچیومنٹ (TA) بینڈ 5.0 سے آگے نہیں بڑھ سکتا۔ اس کے علاوہ چارٹ سے باہر اپنی رائے یا اسباب کا قیاس ہرگز شامل نہ کریں—صرف نظر آنے والے اعداد و شمار کا منظم موازنہ لکھیں۔",
+        "oneLineTakeaway": "Lead with a zero-number 2-sentence Macro Overview, group trajectories logically across two body paragraphs with exact anchor figures, and exclude every external opinion or unstated cause."
+      },
+      "coreConcept": {
+        "principleTitle": "The 4-Paragraph Academic Visual Blueprint & Trend Collocation Precision",
+        "explanation": "High-scoring Academic Task 1 responses follow a disciplined four-paragraph architecture: (1) Paraphrased Introduction (1 sentence restating chart type, metric unit, categories, and time span in fresh syntax); (2) Macro Overview (2 sentences starting with 'Overall,', synthesizing overarching upward/downward trajectories, highest/lowest leaders, and major rank crossovers without listing raw numbers); (3) Analytical Body Paragraph 1 (grouping rising or dominant trajectories with start, peak, crossover, and final figures); and (4) Analytical Body Paragraph 2 (grouping declining or stable trajectories with explicit comparative language). Lexical Resource (LR) rises from Band 6.0 to Band 8.0 when you vary verb-adverb structures ('rose steeply', 'declined steadily', 'overtook coal') alongside adjective-noun structures ('experienced a pronounced decline', 'recorded a sixfold expansion') while matching verb tense strictly to the horizontal time axis.",
+        "band6Specimen": {
+          "label": "Band 6.0 Report Excerpt (Missing Overview, Mechanical List & Speculation)",
+          "excerpt": "In 2005 coal was 46%, in 2010 it was 39%, in 2015 it was 31%, in 2020 it was 21%, and in 2025 it was 14%. Solar and wind was 7%, then 12%, then 17%, then 30%, then 42%. I think coal fell because pollution is bad for the environment and people prefer cleaner electricity today.",
+          "weaknessSummary": "Lacks a dedicated Macro Overview (caps TA at Band 5.0), reads like a repetitive year-by-year list rather than grouped comparisons (stalls CC), repeats 'was' mechanically (limits LR/GRA), and injects speculative external causes ('because pollution is bad')."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Report Excerpt (Zero-Number Macro Overview & Comparative Synthesis)",
+          "excerpt": "Overall, the twenty-year period witnessed a decisive structural shift from fossil-fuel dominance toward renewables: solar and wind power surged rapidly to overtake every competing source, whereas coal experienced a pronounced, uninterrupted decline. By contrast, hydroelectric output remained remarkably stable throughout, while natural gas peaked mid-period before edging downward.",
+          "strengthSummary": "Delivers an immediate, zero-number Macro Overview capturing every major directional trend and rank crossover, uses natural high-precision collocations ('decisive structural shift', 'uninterrupted decline', 'edging downward'), and stays 100% objective."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TA",
+            "note": "A clear Macro Overview covering main trends and comparisons is mandatory for Band 7.0+ Task Achievement; omitting it triggers an automatic Band 5.0 TA ceiling, and inventing outside causes lowers relevance."
+          },
+          {
+            "criterion": "CC",
+            "note": "Group data by logical trajectory (rising/leading vs. declining/stable) across four clear paragraphs rather than narrating every time tick sequentially."
+          },
+          {
+            "criterion": "LR",
+            "note": "Alternate verb-adverb phrases ('surged sharply', 'tapered off') with nominalized noun phrases ('a sixfold expansion', 'a gradual contraction') while keeping units accurate (% of total electricity)."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Combine comparative clauses ('whereas', 'while', 'accounting for nearly triple the share of') with consistent past-tense control across completed historical intervals."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Spend the first 3 minutes circling start values, end values, peaks, and the exact crossover year before typing a single word.",
+          "Write Paragraph 1 (1-sentence paraphrase of the chart scope) and Paragraph 2 (2-sentence zero-number 'Overall,' synthesis) before touching individual numbers.",
+          "Split body details into two comparative paragraphs—never write a mechanical timeline listing every bar or tick mark separately.",
+          "Finish at minute 17 to audit word count (150+ net words), strip any accidental opinions or 'why' explanations, and verify every reported percentage matches the chart."
+        ],
+        "microCheck": {
+          "prompt": "Which sentence belongs inside a Band 8.0 Academic Task 1 Macro Overview paragraph?",
+          "awkwardBand6Sentence": "In 2005 coal was 46%, gas was 28%, hydro was 19%, and solar was 7%, which shows people cared less about climate change back then.",
+          "naturalBand8Sentence": "Overall, renewable generation expanded sharply enough to displace coal as the leading electricity source by 2025, whereas hydroelectric power held steady across the entire two-decade span.",
+          "why": "A Band 8.0 Overview synthesizes macro trends and rank changes without cramming raw year-by-year numbers or speculating about unstated public attitudes."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task1",
+        "timeLimitMin": 20,
+        "minWords": 150,
+        "track": "academic",
+        "genre": "line_graph",
+        "prompt": "The line graph illustrates the percentage of total electricity generated from four energy sources across a group of industrialized grids between 2005 and 2025. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "visualDataset": {
+          "visualKind": "line",
+          "chartTitle": "Electricity Generation Share by Energy Source (2005–2025)",
+          "unitLabel": "% of total electricity",
+          "categories": [
+            "2005",
+            "2010",
+            "2015",
+            "2020",
+            "2025"
+          ],
+          "series": [
+            {
+              "name": "Coal",
+              "values": [
+                46,
+                39,
+                31,
+                21,
+                14
+              ]
+            },
+            {
+              "name": "Natural Gas",
+              "values": [
+                28,
+                31,
+                33,
+                30,
+                26
+              ]
+            },
+            {
+              "name": "Hydroelectric",
+              "values": [
+                19,
+                18,
+                19,
+                19,
+                18
+              ]
+            },
+            {
+              "name": "Solar & Wind",
+              "values": [
+                7,
+                12,
+                17,
+                30,
+                42
+              ]
+            }
+          ]
+        },
+        "requiredOverviewTrends": [
+          "Solar & Wind surged rapidly over the twenty-year period to overtake all competing energy sources and become the largest share by 2025.",
+          "Coal experienced a steep, uninterrupted decline from the dominant electricity source in 2005 to the lowest share by 2025.",
+          "Hydroelectric power remained nearly flat across all five intervals while Natural Gas rose slightly to a 2015 peak before edging downward."
+        ],
+        "band8ModelResponse": "The line graph compares the proportions of total electricity produced by coal, natural gas, hydroelectric power, and solar and wind across industrialized grids at five-year intervals from 2005 to 2025.\n\nOverall, the generation mix underwent a pronounced transition away from coal toward variable renewables: solar and wind expanded dramatically to displace every other source by the end of the period, whereas coal contracted steadily from first place to last. Meanwhile, hydroelectric generation remained almost flat, while natural gas rose modestly to a mid-period peak before declining slightly.\n\nSolar and wind recorded the steepest upward trajectory, climbing sixfold from just 7% in 2005 to 17% in 2015 before accelerating to 30% in 2020 and reaching a commanding 42% in 2025. By contrast, coal followed an inverse path, falling steadily from 46% in 2005 to 31% in 2015 and dropping further to 14% by 2025—exactly one-third of the combined solar and wind share.\n\nThe remaining two sources displayed narrower fluctuations. Natural gas edged upward from 28% in 2005 to a peak of 33% in 2015, briefly becoming the single largest contributor, before easing to 26% in 2025. Hydroelectric output proved the most stable throughout, hovering tightly between 18% and 19% across every recorded benchmark.",
+        "rubricFocusNotes": {
+          "TA": "Include a dedicated zero-number Macro Overview capturing both the renewable surge/crossover and coal's decline, and report accurate key benchmarks without external speculation.",
+          "CC": "Organize logically into 4 paragraphs: Introduction, Overview, Major Reversals (Solar & Wind vs. Coal), and Moderate/Stable Sources (Natural Gas & Hydroelectric).",
+          "LR": "Use precise data-movement collocations ('climbed sixfold', 'commanding share', 'inverse path', 'hovered tightly') rather than repeating 'went up' or 'went down'.",
+          "GRA": "Sustain consistent past-tense reporting paired with participial and contrastive subordination ('before accelerating to', 'whereas coal contracted steadily')."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Task 1 Overview & Precision Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m3-l1-r1",
+            "prompt": "Under official Academic Writing Task 1 descriptors, what happens to your Task Achievement (TA) band if your report omits a clear Macro Overview?",
+            "expectedKeyPoints": [
+              "Task Achievement is capped at Band 5.0",
+              "Even strong grammar or vocabulary cannot lift TA past 5.0 without an Overview"
+            ],
+            "options": [
+              "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
+              "It reduces TA by only 0.5 bands if every data point is listed accurately",
+              "There is no penalty as long as the essay exceeds 150 words"
+            ],
+            "answer": "Task Achievement is capped at Band 5.0 regardless of vocabulary or grammar quality",
+            "explanation": "A clear Macro Overview summarizing major trends and comparisons is an explicit prerequisite for Band 6.0+ and Band 7.0+ Task Achievement."
+          },
+          {
+            "id": "m3-l1-r2",
+            "prompt": "Which detail must NEVER appear inside an Academic Writing Task 1 visual report?",
+            "expectedKeyPoints": [
+              "External speculation or personal opinions about why trends occurred",
+              "Report strictly observable chart features and comparisons"
+            ],
+            "options": [
+              "Comparative ratios between two categories in the final year",
+              "Speculative outside causes or personal opinions explaining why a trend occurred",
+              "A zero-number Macro Overview positioned right after the introduction"
+            ],
+            "answer": "Speculative outside causes or personal opinions explaining why a trend occurred",
+            "explanation": "Academic Task 1 is strictly objective data synthesis; unstated causes or opinions hurt Task Achievement."
+          },
+          {
+            "id": "m3-l1-r3",
+            "prompt": "What time cap and net word minimum govern IELTS Writing Task 1 so Task 2's double weight stays protected?",
+            "expectedKeyPoints": [
+              "Hard stop at 20 minutes",
+              "Minimum 150 net original words"
+            ],
+            "options": [
+              "20 minutes maximum · 150+ net words (1/3 of Writing score)",
+              "30 minutes maximum · 200+ net words (50% of Writing score)",
+              "15 minutes maximum · 100+ net words (1/4 of Writing score)"
+            ],
+            "answer": "20 minutes maximum · 150+ net words (1/3 of Writing score)",
+            "explanation": "Task 1 carries 1/3 of the Writing paper score, requires at least 150 net words, and must stop at 20 minutes so Task 2 retains its full 40 minutes."
+          }
+        ],
+        "errorGenomeTags": [
+          "task1_missing_overview_cap",
+          "task1_no_outside_speculation",
+          "task1_comparative_grouping"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m4-l1": {
+    "id": "ielts-m4-l1",
+    "moduleId": "m4",
+    "orderIndex": 1,
+    "title": "Prompt Paraphrasing, Copied-Word Discounting & Clear Thesis Architecture",
+    "paper": "writing_task2",
+    "track": "both",
+    "macroThemeId": "higher_education_equity",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "TR",
+      "LR",
+      "CC"
+    ],
+    "estimatedTotalMin": 44,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 6,
+      "masteryMin": 30,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u7",
+        "coreLessonId": "u7-l2",
+        "prerequisiteSkillLabel": "Rebuilding prompt concepts in original syntax to avoid copied-word penalties"
+      },
+      {
+        "coreUnitId": "u18",
+        "coreLessonId": "u18-l1",
+        "prerequisiteSkillLabel": "Framing a crisp central thesis before expanding supporting arguments"
+      }
+    ],
+    "writingTask2Genres": [
+      "opinion_agree_disagree",
+      "discussion_both_views"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Writing Task 2 — Analytical Essay (40m Allocation · 250+ Net Words)",
+        "timeBudgetLabel": "40m full window (5m plan + 30m draft + 5m cohesion/accuracy audit)",
+        "scoreWeightLabel": "2/3 of Writing Paper (16.67% of Overall Band · Double Task 1 Weight)",
+        "targetCriteria": [
+          "TR",
+          "LR",
+          "CC"
+        ],
+        "band6CeilingTrap": "Lifting multi-word strings verbatim from the essay prompt triggers official Copied-Prompt Word Discounting—shrinking a 258-word draft below the 250-word threshold—while opening with hollow announcements ('In this essay I will discuss both sides') and mechanical linkers ('Firstly, Moreover, In a nutshell') stalls TR and CC at Band 6.0.",
+        "band75TargetShift": "Restructure the prompt through syntactic paraphrasing (clause shifting and nominalization rather than clunky synonym swaps), state an explicit qualified position plus two mechanisms in Sentence 2, and link paragraphs through referential pronouns and concept callbacks.",
+        "postU24ScopeNote": "Task 2 assumes solid paragraph grammar from Core Units 1–24 and focuses sharply on examiner Task Response (TR), Cohesion & Coherence (CC), and natural Academic register. Open either Spiral Foundation Bridge below anytime to sharpen paraphrasing or thesis framing.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u7",
+            "coreLessonId": "u7-l2",
+            "prerequisiteSkillLabel": "Rebuilding prompt concepts in original syntax to avoid copied-word penalties"
+          },
+          {
+            "coreUnitId": "u18",
+            "coreLessonId": "u18-l1",
+            "prerequisiteSkillLabel": "Framing a crisp central thesis before expanding supporting arguments"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Architect's Original Blueprint vs. Tracing Paper",
+        "everydayMentalModel": "Imagine an architecture board asking you to design a bridge. If you place tracing paper over the prompt brief and copy whole lines verbatim, the examiners cross out every traced word before counting whether your submission meets the 250-word minimum. Worse, if your opening merely says 'In this document I will talk about bridges,' the board still has no idea what you actually recommend. A Band 8.0 architect reframes the problem in fresh structural language and states a crisp, defensible verdict right in the opening two sentences.",
+        "urduMentalModel": "رائٹنگ ٹاسک 2 میں سوال کے جملے جوں کے توں نقل کرنا ٹریسنگ پیپر کی طرح ہے—امتحانی اصول کے مطابق نقل کیے گئے طویل فقرے آپ کے 250 الفاظ کی گنتی سے منہا کر دیے جاتے ہیں۔ اسی طرح 'اس مضمون میں دونوں پہلو بیان کروں گا' جیسے کھوکھلے جملے Task Response کو بینڈ 6.0 پر روک دیتے ہیں۔ اس کے بجائے جملے کی ساخت بدل کر سوال کا مفہوم اپنے انداز میں لکھیں اور دوسرے ہی جملے میں اپنا واضح اور مدلل موقف بیان کریں۔",
+        "oneLineTakeaway": "Rebuild the prompt through original clause structure so zero copied words are discounted, declare an explicit qualified thesis in Sentence 2, and replace mechanical linkers with natural referencing."
+      },
+      "coreConcept": {
+        "principleTitle": "Syntactic Paraphrasing, Qualified Thesis Framing & Referential Cohesion",
+        "explanation": "Examiners subtract long verbatim phrases lifted from the prompt before assessing word length and lexical range. Many Band 6.0 candidates try to avoid copying by swapping single words with awkward thesaurus substitutes (writing 'tertiary youngsters' instead of 'university students'), which damages Lexical Resource (LR) through unnatural collocation. Band 8.0 writers use Syntactic Paraphrasing: shifting active to passive, converting verbs into noun phrases ('should be funded by the government' -> 'public financing of higher education'), and keeping domain nouns natural. Immediately after that 1-sentence reframe, Sentence 2 must commit to a clear, qualified thesis naming the core mechanisms your two body paragraphs will defend—replacing empty announcements ('I will discuss this issue below'). Inside each body paragraph, use PEEL architecture (Point -> Explanation of causal mechanism -> Specific Example -> Link back to thesis) and cohesive referencing ('this arrangement', 'such fiscal pressure', 'rather than') instead of overused mechanical starters ('Firstly', 'Moreover', 'In a nutshell').",
+        "band6Specimen": {
+          "label": "Band 6.0 Introduction (Copied Prompt String + Hollow Announcement)",
+          "excerpt": "Nowadays, every coin has two sides. Some people argue that university tuition should be completely funded by the government for all domestic students, while others believe graduates ought to pay back a portion of their higher education costs. In this essay, I will discuss both views and give my own opinion in the conclusion.",
+          "weaknessSummary": "Opens with a memorized cliché ('every coin has two sides'), copies 26+ words verbatim from the prompt (discounted from net length), and withholds the writer's actual thesis position until the final paragraph (caps TR around Band 6.0)."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Introduction (Syntactic Paraphrase + Qualified Position Thesis)",
+          "excerpt": "Debates over financing higher education increasingly turn on whether taxpayers should absorb all undergraduate fees or share that burden with future earners. While universal subsidies remove upfront financial barriers, I contend that an income-contingent repayment system—paired with targeted grants for lower-income households—offers a fairer and more fiscally sustainable compromise.",
+          "strengthSummary": "Zero verbatim copied strings, natural idiomatic register ('absorb all undergraduate fees', 'income-contingent repayment'), and an unmistakable qualified thesis previewing both equity and fiscal mechanisms."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "TR",
+            "note": "To reach Band 7.0+ Task Response, your position must be clear from the introduction through the conclusion, every prompt clause must be addressed, and net original words must reach 250+."
+          },
+          {
+            "criterion": "LR",
+            "note": "Prefer natural syntactic restructuring and precise collocations ('fiscal sustainability', 'upfront barriers') over risky thesaurus substitutions that break natural English usage."
+          },
+          {
+            "criterion": "CC",
+            "note": "Anchor each body paragraph with one clear central topic and connect sentences via lexical chains and demonstratives ('this model', 'that trade-off') instead of mechanical signposts at every sentence."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Identify multi-word chunks in the prompt that you must NEVER copy verbatim, then reframe the core debate by changing grammatical subject and clause order.",
+          "Commit to an explicit position in Sentence 2 (agree, disagree, or qualified middle ground) stating the exact two reasons your body paragraphs will prove.",
+          "Build two balanced PEEL body paragraphs (around 90–100 words each) explaining the causal 'how and why' mechanism rather than listing three undeveloped assertions.",
+          "During your final 5-minute audit, verify net word count exceeds 250 after copied-phrase checks and replace repetitive 'Firstly / Moreover / In a nutshell' openers with smooth referential transitions."
+        ],
+        "microCheck": {
+          "prompt": "Compare these two Task 2 opening approaches and select the Band 8.0 strategy:",
+          "awkwardBand6Sentence": "Copy the prompt sentence cleanly so you stay on topic, swap 'students' for 'academic youngsters', and write 'In this essay I will discuss both sides before giving my conclusion.'",
+          "naturalBand8Sentence": "Restructure the prompt's syntax using natural collocations with zero verbatim copying, and declare your qualified thesis position directly in Sentence 2.",
+          "why": "Verbatim prompt phrases are discounted from your 250-word total, awkward thesaurus swaps hurt LR, and hiding your thesis behind an announcement sentence caps Task Response."
+        }
+      },
+      "mastery": {
+        "kind": "writing_task2",
+        "timeLimitMin": 40,
+        "minWords": 250,
+        "genre": "opinion_agree_disagree",
+        "prompt": "Some people argue that university tuition should be completely funded by the government for all domestic students, while others believe graduates ought to pay back a portion of their higher education costs once they enter full-time employment. To what extent do you agree or disagree with state-funded universal tuition?",
+        "copiedPromptPhrasesToDiscount": [
+          "university tuition should be completely funded by the government",
+          "pay back a portion of their higher education costs",
+          "once they enter full-time employment",
+          "state-funded universal tuition"
+        ],
+        "mechanicalLinkerWatchlist": [
+          "Firstly",
+          "Secondly",
+          "Thirdly",
+          "Moreover",
+          "In a nutshell",
+          "Every coin has two sides",
+          "Last but not least"
+        ],
+        "ideaSupportHints": [
+          "Fiscal trade-off mechanism: blanket fee abolition subsidizes affluent families who could contribute, potentially diverting scarce public budgets away from primary schools, rural health, or vocational training.",
+          "Income-contingent repayment mechanism: graduates pay zero upfront fees and contribute only after salaries cross a fair living threshold, protecting access for low-income applicants without regressive debt.",
+          "Targeted public-service grant mechanism: full state scholarships can remain reserved for economically disadvantaged students and shortage professions such as nursing, teaching, and civil engineering."
+        ],
+        "band8ModelEssay": "How nations should finance higher education remains a persistent policy dilemma, pitting blanket public subsidies against models that share expenses with future degree holders. Although removing upfront fees expands opportunity for talented applicants from modest backgrounds, I largely disagree with universal free tuition for every enrollee; instead, an income-contingent graduate contribution system combined with targeted grants achieves stronger social equity and fiscal discipline.\n\nMaking undergraduate study completely free regardless of household wealth carries an unintended regressive effect. Because students from higher-income families are statistically more likely to attend selective universities and move into well-compensated careers, funding their degrees entirely through general taxation transfers public revenue from non-graduate taxpayers to future top earners. Under constrained national budgets, those billions of subsidies inevitably compete with foundational priorities such as early-childhood classrooms, technical apprenticeships, and community healthcare—investments that benefit a far broader share of the population.\n\nA more equitable alternative is to pair zero upfront tuition with income-linked repayments once a graduate's salary crosses a secure threshold. Under this arrangement, no qualified teenager is barred from enrolling because of family savings, yet those who capture substantial lifetime earnings premiums help replenish university laboratories and teaching capacity for the next cohort. At the same time, governments can channel direct non-repayable bursaries toward low-income households and high-need public fields including rural medicine and STEM education, ensuring financial risk never deters socially vital careers.\n\nIn conclusion, while higher education should never be restricted to wealthy households, universal tuition abolition is an imprecise use of public funds. Combining deferred income-based repayments with targeted scholarships protects access while preserving resources for broader social priorities.",
+        "rubricFocusNotes": {
+          "TR": "State a clear, consistent extent of agreement from introduction to conclusion and support both main claims with fully developed causal mechanisms.",
+          "CC": "Maintain clear four-paragraph progression (Intro, Body 1, Body 2, Conclusion) using referential links ('those billions', 'under this arrangement') rather than mechanical templates.",
+          "LR": "Use precise academic collocations ('regressive effect', 'upfront fees', 'income-contingent', 'lifetime earnings premiums') accurately and naturally.",
+          "GRA": "Blend complex subordinate clauses ('Although removing...', 'Because students...') with crisp simple sentences for emphasis and error-free punctuation."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Task 2 Paraphrase & Thesis Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m4-l1-r1",
+            "prompt": "What happens if an essay contains 260 raw words, including 18 words copied verbatim straight from the IELTS Writing Task 2 prompt?",
+            "expectedKeyPoints": [
+              "Copied prompt strings are discounted from the examiner word count",
+              "Net count drops to 242 words—below the 250-word minimum"
+            ],
+            "options": [
+              "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+              "Copied prompt words count normally as long as they appear inside the introduction",
+              "Copied words only affect Pronunciation and Speaking, never Writing"
+            ],
+            "answer": "Examiners discount the copied strings, dropping the net length to 242 words and triggering an under-length Task Response penalty",
+            "explanation": "Official IELTS examiners exclude copied rubric/prompt strings from your net word count, which can push borderline drafts under the 250-word floor."
+          },
+          {
+            "id": "m4-l1-r2",
+            "prompt": "Which paraphrasing technique best supports Band 8.0 Lexical Resource without creating awkward vocabulary collocations?",
+            "expectedKeyPoints": [
+              "Syntactic paraphrasing (restructuring clause order and nominalization)",
+              "Preserve natural domain collocations rather than unnatural thesaurus swaps"
+            ],
+            "options": [
+              "Replacing every single noun with a rare dictionary synonym regardless of collocation",
+              "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+              "Copying the prompt verbatim and adding 'In modern society' at the start"
+            ],
+            "answer": "Restructuring clause grammar and nominalizing concepts while keeping natural academic collocations",
+            "explanation": "Syntactic paraphrasing eliminates copied strings cleanly while protecting naturalness and lexical precision."
+          },
+          {
+            "id": "m4-l1-r3",
+            "prompt": "Why does writing 'In this essay, I will discuss both sides and give my opinion' limit Task Response on an Opinion essay?",
+            "expectedKeyPoints": [
+              "It announces intent without stating an actual position",
+              "Band 7.0+ requires a clear position throughout the response"
+            ],
+            "options": [
+              "Because it exceeds the two-sentence introduction limit",
+              "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+              "Because personal pronouns are banned in IELTS Writing Task 2"
+            ],
+            "answer": "Because it withholds your actual thesis position instead of making your stance clear throughout the essay",
+            "explanation": "Band 7.0+ Task Response requires a clear position throughout the response, starting with an explicit thesis in the introduction."
+          }
+        ],
+        "errorGenomeTags": [
+          "task2_copied_prompt_discount",
+          "task2_hollow_thesis_ceiling",
+          "task2_mechanical_linker_overuse"
         ],
         "spacedIntervalsDays": [
           1,

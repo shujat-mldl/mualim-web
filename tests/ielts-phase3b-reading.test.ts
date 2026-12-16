@@ -220,7 +220,10 @@ describe('IELTS Phase 3B — Reading Precision Evaluator, Proof-Span Highlighter
       unitsDir: resolve(ROOT, 'curriculum/ielts/units'),
       strictAll: false,
     });
-    assert.equal(loaded.authoredSkillLessonCount, 2);
+    assert.ok(
+      loaded.authoredSkillLessonCount >= 2,
+      `Expected at least 2 authored IELTS skill lessons, found ${loaded.authoredSkillLessonCount}`
+    );
 
     const m2Lesson1 = loaded.authoredLessonsById['ielts-m2-l1'];
     assert.ok(m2Lesson1, 'Expected authored lesson ielts-m2-l1');
