@@ -51,12 +51,14 @@ const PHASE3A_RUNTIME_FILES_TO_SCAN = [
   'curriculum/ielts/load-modules.ts',
   'src/lib/ielts/generated-ielts.ts',
   'src/lib/ielts/band-math.ts',
+  'src/lib/ielts/reading-evaluator.ts',
   'src/lib/ielts/queries.ts',
   'src/lib/ielts/actions.ts',
   'src/app/(student)/ielts/page.tsx',
   'src/components/features/ielts/IeltsHubClient.tsx',
   'src/app/(student)/ielts/lessons/[lessonId]/page.tsx',
   'src/components/features/ielts/IeltsLessonWorkspaceClient.tsx',
+  'src/components/features/ielts/IeltsReadingMasteryStudio.tsx',
 ] as const;
 
 export interface IeltsBlueprintValidationReport {

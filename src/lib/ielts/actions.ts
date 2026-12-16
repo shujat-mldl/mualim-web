@@ -8,6 +8,10 @@ import {
   buildEmptyIeltsLessonProgress,
   getDevPreviewIeltsStore,
 } from '@/lib/ielts/queries';
+import {
+  evaluateIeltsReadingSet,
+  type IeltsReadingQuestionEvaluation,
+} from '@/lib/ielts/reading-evaluator';
 import { checkRateLimit } from '@/lib/rate-limit';
 import {
   createSupabaseServerClient,
@@ -35,6 +39,13 @@ const recordStageCompletionSchema = z.object({
 const submitOrientationMasterySchema = z.object({
   lessonId: z.string().trim().min(1).max(40),
   answers: z.record(z.string().min(1), z.string().min(1)),
+});
+
+const submitReadingMasterySchema = z.object({
+  lessonId: z.string().trim().min(1).max(40),
+  answers: z.record(z.string().min(1), z.string()),
+  proofPicks: z.record(z.string().min(1), z.string().nullable()).optional(),
+  elapsedSec: z.number().int().min(0).max(7200).optional(),
 });
 
 const submitRecallSprintSchema = z.object({
@@ -69,6 +80,22 @@ export interface SubmitIeltsOrientationMasteryResult {
   missedItemIds: string[];
   correctByItemId: Record<string, string>;
   repairBridgesByItemId: Record<string, IeltsSpiralBridgeRef>;
+  completedStages: number[];
+}
+
+export interface SubmitIeltsReadingMasteryResult {
+  ok: boolean;
+  error?: string;
+  score: number;
+  total: number;
+  scorePct: number;
+  passed: boolean;
+  estimatedBand: number;
+  missedQuestionIds: string[];
+  wordLimitViolations: number;
+  spellingMortalityCount: number;
+  proofVerifiedCount: number;
+  itemResults: Record<string, IeltsReadingQuestionEvaluation>;
   completedStages: number[];
 }
 
@@ -567,6 +594,182 @@ export async function submitIeltsOrientationMasteryAction(
     missedItemIds,
     correctByItemId,
     repairBridgesByItemId,
+    completedStages: finalStages,
+  };
+}
+
+export async function submitIeltsReadingMasteryAction(
+  input: z.input<typeof submitReadingMasterySchema>
+): Promise<SubmitIeltsReadingMasteryResult> {
+  const emptyFail = (error: string): SubmitIeltsReadingMasteryResult => ({
+    ok: false,
+    error,
+    score: 0,
+    total: 0,
+    scorePct: 0,
+    passed: false,
+    estimatedBand: 5.5,
+    missedQuestionIds: [],
+    wordLimitViolations: 0,
+    spellingMortalityCount: 0,
+    proofVerifiedCount: 0,
+    itemResults: {},
+    completedStages: [],
+  });
+
+  const parsed = submitReadingMasterySchema.safeParse(input);
+  if (!parsed.success) {
+    return emptyFail(
+      parsed.error.issues[0]?.message ?? 'Invalid reading mastery submission.'
+    );
+  }
+
+  const { lessonId, answers, proofPicks, elapsedSec } = parsed.data;
+  const authored = GENERATED_IELTS_LESSONS_BY_ID[lessonId];
+  if (!authored || authored.content.mastery.kind !== 'reading') {
+    return emptyFail('Reading mastery stage not found for this lesson.');
+  }
+
+  const mastery = authored.content.mastery;
+  const evalSet = evaluateIeltsReadingSet(
+    mastery.questions,
+    answers,
+    proofPicks,
+    authored.track
+  );
+
+  const auth = await getAuthenticatedClient();
+  if (auth.mode === 'unauthenticated') {
+    return emptyFail('Please sign in to save your Reading mastery score.');
+  }
+
+  const safeProofPicks = proofPicks ?? {};
+  const safeElapsedSec = elapsedSec ?? 0;
+
+  if (auth.mode === 'dev_preview') {
+    const store = getDevPreviewIeltsStore();
+    const current =
+      store.progressByLessonId[lessonId] ??
+      buildEmptyIeltsLessonProgress(lessonId, authored.moduleId);
+    const nextStages = new Set(current.completedStages);
+    if (evalSet.passed) {
+      nextStages.add(3);
+    }
+    const finalStages = normalizeIeltsCompletedStages(Array.from(nextStages));
+    store.progressByLessonId[lessonId] = {
+      ...current,
+      completedStages: finalStages,
+      masteryPassed: Boolean(current.masteryPassed || evalSet.passed),
+      masteryScorePct: Math.max(current.masteryScorePct ?? 0, evalSet.scorePct),
+      estimatedBand: Math.max(current.estimatedBand ?? 0, evalSet.estimatedBand),
+      masteryPayload: {
+        answers,
+        proofPicks: safeProofPicks,
+        elapsedSec: safeElapsedSec,
+      },
+      updatedAt: new Date().toISOString(),
+    };
+    revalidatePath(`/ielts/lessons/${lessonId}`);
+    revalidatePath('/ielts');
+    return {
+      ok: true,
+      score: evalSet.score,
+      total: evalSet.total,
+      scorePct: evalSet.scorePct,
+      passed: evalSet.passed,
+      estimatedBand: evalSet.estimatedBand,
+      missedQuestionIds: evalSet.missedQuestionIds,
+      wordLimitViolations: evalSet.wordLimitViolations,
+      spellingMortalityCount: evalSet.spellingMortalityCount,
+      proofVerifiedCount: evalSet.proofVerifiedCount,
+      itemResults: evalSet.itemResults,
+      completedStages: finalStages,
+    };
+  }
+
+  const { supabase, user } = auth;
+  const rate = checkRateLimit(
+    `ielts-reading-mastery:${user.id}:${lessonId}`,
+    25,
+    60_000
+  );
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      error: 'Please wait a moment before submitting Reading answers again.',
+      score: evalSet.score,
+      total: evalSet.total,
+      scorePct: evalSet.scorePct,
+      passed: evalSet.passed,
+      estimatedBand: evalSet.estimatedBand,
+      missedQuestionIds: evalSet.missedQuestionIds,
+      wordLimitViolations: evalSet.wordLimitViolations,
+      spellingMortalityCount: evalSet.spellingMortalityCount,
+      proofVerifiedCount: evalSet.proofVerifiedCount,
+      itemResults: evalSet.itemResults,
+      completedStages: [],
+    };
+  }
+
+  const { data: existing } = await supabase
+    .from('ielts_lesson_progress')
+    .select(
+      'completed_stages, mastery_passed, mastery_score_pct, estimated_band'
+    )
+    .eq('user_id', user.id)
+    .eq('lesson_id', lessonId)
+    .maybeSingle();
+
+  const nextStages = new Set<number>(
+    normalizeIeltsCompletedStages(existing?.completed_stages ?? [])
+  );
+  const nextMasteryPassed = Boolean(existing?.mastery_passed || evalSet.passed);
+  if (nextMasteryPassed) {
+    nextStages.add(3);
+  }
+  const finalStages = normalizeIeltsCompletedStages(Array.from(nextStages));
+
+  await supabase.from('ielts_lesson_progress').upsert(
+    {
+      user_id: user.id,
+      lesson_id: lessonId,
+      module_id: authored.moduleId,
+      completed_stages: finalStages,
+      mastery_passed: nextMasteryPassed,
+      mastery_score_pct: Math.max(
+        existing?.mastery_score_pct ?? 0,
+        evalSet.scorePct
+      ),
+      estimated_band: Math.max(
+        existing?.estimated_band ?? 0,
+        evalSet.estimatedBand
+      ),
+      mastery_payload: {
+        answers,
+        proofPicks: safeProofPicks,
+        elapsedSec: safeElapsedSec,
+      } as unknown as Json,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id,lesson_id' }
+  );
+
+  await recordServerDailyStreak(user.id);
+  revalidatePath(`/ielts/lessons/${lessonId}`);
+  revalidatePath('/ielts');
+
+  return {
+    ok: true,
+    score: evalSet.score,
+    total: evalSet.total,
+    scorePct: evalSet.scorePct,
+    passed: evalSet.passed,
+    estimatedBand: evalSet.estimatedBand,
+    missedQuestionIds: evalSet.missedQuestionIds,
+    wordLimitViolations: evalSet.wordLimitViolations,
+    spellingMortalityCount: evalSet.spellingMortalityCount,
+    proofVerifiedCount: evalSet.proofVerifiedCount,
+    itemResults: evalSet.itemResults,
     completedStages: finalStages,
   };
 }

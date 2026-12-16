@@ -526,8 +526,293 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "true_false_not_given",
           "short_answer"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "Academic Reading — Section 1/2 Fact Verification (60m · 3 Sections · 40 Questions)",
+            "timeBudgetLabel": "18m target for this passage set · 0 extra transfer minutes on the 60m exam clock",
+            "scoreWeightLabel": "25% of Overall Band · Academic Band 7.0 ≈ 30/40 (75%) · Band 8.0 ≈ 35/40 (88%)",
+            "targetCriteria": [
+              "RAW_ACCURACY",
+              "SPELLING_WORD_LIMIT",
+              "TIME_PACING"
+            ],
+            "band6CeilingTrap": "Treating plausible real-world assumptions or unstated comparisons as FALSE instead of NOT GIVEN costs 3–5 raw marks per paper, while copying an extra article or modifier past 'NO MORE THAN TWO WORDS' immediately zeroes out an otherwise accurate Short-Answer item.",
+            "band75TargetShift": "Apply the Strict Polarity Test on every statement—underline an explicit textual contradiction to earn FALSE, verify missing quantifiers or unstated comparisons to earn NOT GIVEN, and lift exact verbatim noun phrases that obey the word-limit cap and singular/plural spelling.",
+            "postU24ScopeNote": "This lesson assumes fluent reading comprehension from Core Units 1–24 and targets exam-grade proof-span verification, quantifier discipline, and zero-transfer-time pacing. Open either Spiral Foundation Bridge below anytime for a focused core refresher on separating evidence from inference.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u17",
+                "coreLessonId": "u17-l1",
+                "prerequisiteSkillLabel": "Separating explicit text evidence from unsupported assumptions"
+              },
+              {
+                "coreUnitId": "u7",
+                "coreLessonId": "u7-l1",
+                "prerequisiteSkillLabel": "Locating a writer’s exact factual claim and supporting proof"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Courtroom Evidence Ledger: Contradicted Testimony vs. Missing Testimony",
+            "everydayMentalModel": "Imagine you are a judge reviewing a witness transcript in court. If a lawyer claims the ship sailed at midnight and the transcript explicitly states the ship departed at noon, you stamp FALSE because two facts collide head-on. If the lawyer claims the ship carried more timber than a neighboring cargo vessel, but the transcript never mentions any neighboring vessel or timber weight, you cannot call it a lie—you stamp NOT GIVEN because the evidence ledger is silent. For Short-Answer blanks, act like a court clerk copying an exact quoted phrase within the strict word cap without inventing synonyms or dropping a plural 's'.",
+            "urduMentalModel": "عدالتی گواہی کے رجسٹر کی مثال یاد رکھیں: اگر متن میں دیے گئے بیان کے بالکل برعکس یا متضاد بات واضح طور پر لکھی ہو تو جواب FALSE ہوگا؛ لیکن اگر متن میں اس نکتے، مقدار یا موازنے کا ذکر ہی موجود نہ ہو تو اپنی طرف سے اندازہ لگانے کے بجائے NOT GIVEN منتخب کریں۔ مختصر جوابات (Short-Answer) میں عبارت سے ہو بہو الفاظ لیں، الفاظ کی حد (جیسے دو الفاظ) کی پابندی کریں اور درست ہجے و جمع واحد کا خاص خیال رکھیں۔",
+            "oneLineTakeaway": "FALSE demands a quote that directly contradicts the claim; NOT GIVEN means no quote confirms or contradicts it; Short-Answer demands exact passage wording within the word cap."
+          },
+          "coreConcept": {
+            "principleTitle": "The 4 High-Mortality T/F/NG Modifier Traps & Hyphen-Aware Short-Answer Extraction",
+            "explanation": "IELTS Academic Reading items follow chronological order within each question group and rarely fail candidates on overall topic comprehension—they fail candidates on precision modifiers. Four modifier traps cause the majority of Band 6.0 drops: (1) Quantifier inflation, where 'some', 'certain', or 'a subset of' in the passage is inflated to 'all', 'every', or 'the majority' in the prompt (creating a direct FALSE contradiction); (2) Unstated comparisons, where the passage describes Phenomenon A accurately but never compares its cost, speed, or scale against Phenomenon B (producing NOT GIVEN); (3) Causal leaps, where the passage notes that two trends coincided or reversed direction while the statement asserts direct causation or the opposite effect; and (4) Temporal or modal shifts, where a proposed voluntary trial or pilot project is reframed as a mandatory national policy. On Short-Answer questions, copy exact wording directly from the proof span: official IELTS marking counts hyphenated compounds such as 'salt-tolerant' as one single word, so 'salt-tolerant shoots' cleanly fits 'NO MORE THAN TWO WORDS', whereas adding an unnecessary article ('the salt-tolerant shoots') pushes the count to three words and scores zero.",
+            "band6Specimen": {
+              "label": "Band 6.0 Verification Trace (Inference & Word-Limit Leak)",
+              "excerpt": "The passage explains that mangroves absorb storm waves effectively, so they are obviously cheaper than concrete seawalls—I will mark that TRUE. For Q6 ('NO MORE THAN TWO WORDS'), I wrote 'the salt-tolerant shoots' to be grammatically complete, and for Q7 I wrote 'sediment core' without the final 's'.",
+              "weaknessSummary": "Imports outside world knowledge instead of confirming a textual comparison (missing NOT GIVEN), exceeds the two-word limit by adding 'the' (0 marks), and drops a plural inflection ('sediment core' instead of 'sediment cores', 0 marks)."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Verification Trace (Proof-Span Polarity & Exact Extraction)",
+              "excerpt": "I scan Paragraph B and underline 'only a subset of intertidal plots'—that directly contradicts 'every coastal site', proving FALSE. In Paragraph C, no financial cost comparison with seawalls appears anywhere, confirming NOT GIVEN with zero proof span. For Q6, I lift 'salt-tolerant shoots' verbatim (2 words because 'salt-tolerant' counts as 1), and for Q7 I verify the exact plural noun phrase 'sediment cores'.",
+              "strengthSummary": "Grounds every TRUE/FALSE decision in a verbatim quote, refuses to guess when a comparison is absent, obeys the hyphenated word-counting rule, and preserves exact spelling and plural endings."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "RAW_ACCURACY",
+                "note": "Always isolate the exact modifying word in the prompt (all, every, cheaper than, caused, mandatory) before checking the passage so you test polarity rather than keyword overlap."
+              },
+              {
+                "criterion": "SPELLING_WORD_LIMIT",
+                "note": "Short-Answer items allow zero extra words beyond maxWords and zero spelling or singular/plural tolerance; hyphenated words ('salt-tolerant') count as one word under official IELTS rules."
+              },
+              {
+                "criterion": "TIME_PACING",
+                "note": "Because T/F/NG and Short-Answer sets follow passage order, bracket your search between the previous and next proof spans instead of re-reading from Paragraph A."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Underline the anchor noun and the decisive modifier (quantifier, comparison, cause, or modal verb) in the question before scanning the passage.",
+              "Locate the matching paragraph in chronological order and test strict polarity: same meaning = TRUE, explicit textual opposite = FALSE, absent comparison or unstated scope = NOT GIVEN.",
+              "For Short-Answer items, confirm the exact grammatical slot requested (what substance, tool, or feature) and lift verbatim words straight from the proof span without paraphrasing.",
+              "Run a 5-second mortality check on every typed answer: count words with hyphenated terms as 1 word, strip unneeded articles ('the'/'a') if over maxWords, and verify exact spelling and plural endings."
+            ],
+            "microCheck": {
+              "prompt": "A passage states: 'Researchers tested acoustic mapping across three estuaries to locate buried seagrass roots.' The prompt asks: 'Acoustic mapping proved more affordable than satellite imaging.' Choose the Band 8.0 decision:",
+              "awkwardBand6Sentence": "Mark FALSE because satellite imaging is clearly cheaper than underwater sonar surveys in modern marine research.",
+              "naturalBand8Sentence": "Mark NOT GIVEN because the passage confirms researchers used acoustic mapping, yet never compares its financial cost against satellite imaging.",
+              "why": "Outside background assumptions cannot create a FALSE verdict. Without a verbatim statement comparing affordability between acoustic mapping and satellite imaging, the text is silent—making NOT GIVEN the only evidence-grounded answer."
+            }
+          },
+          "mastery": {
+            "kind": "reading",
+            "timeLimitMin": 18,
+            "passageTitle": "Restoring Coastal Blue-Carbon Ecosystems: Seagrass Meadows and Mangrove Buffers",
+            "paragraphs": [
+              {
+                "label": "A",
+                "text": "Marine ecologists increasingly describe vegetated coastal habitats—chiefly seagrass meadows, tidal salt marshes, and tropical mangrove belts—as blue-carbon ecosystems because of their exceptional capacity to lock organic carbon beneath the seabed. Although these shoreline fringes occupy less than two percent of the global ocean surface, peer-reviewed syntheses estimate that they account for roughly half of all carbon buried in marine sediments worldwide. Unlike terrestrial forests, where fallen timber decomposes rapidly in oxygen-rich air and returns carbon dioxide to the atmosphere within decades, waterlogged coastal soils remain largely anoxic. Once plant litter and trapped organic particles settle into these oxygen-poor mud layers, microbial decay slows dramatically, allowing sequestered carbon to remain stable for centuries or even millennia unless the seabed is physically dredged."
+              },
+              {
+                "label": "B",
+                "text": "Early coastal restoration programs assumed that scattering harvested seeds across bare mudflats would rapidly recreate dense underwater meadows. Yet a ten-year review covering forty-two coastal basins revealed that natural recruitment succeeded at only a subset of intertidal sites where tidal currents remained moderate and bottom sediments were already cohesive. Where high-energy waves scoured the seafloor during winter storms, loosely anchored seedlings were uprooted before their root networks could stabilize the substrate. Consequently, project directors now conduct hydrodynamic velocity surveys prior to planting rather than deploying uniform seeding templates across every bay."
+              },
+              {
+                "label": "C",
+                "text": "To overcome early washout losses, restoration teams in exposed estuaries began pairing biodegradable fiber mats with hand-transplanted salt-tolerant shoots collected from resilient donor beds. Field logs showed that these anchored clusters attenuated near-bed water velocity within a single growing season, creating calm micro-zones that trapped fine silt and encouraged adjacent juvenile fish and shellfish to recolonize the meadow. Equally important, mangrove buffer strips planted landward of the seagrass flats absorbed storm surge energy during seasonal cyclones, reducing shoreline erosion behind the outer barrier without requiring permanent concrete bulkheads."
+              },
+              {
+                "label": "D",
+                "text": "Long-term monitoring, however, highlights that physical replanting fails whenever upstream water quality continues to deteriorate. In several semi-enclosed lagoons, nitrogen-rich agricultural runoff discharged through coastal drainage canals triggered dense seasonal algal blooms across the water surface. Rather than nourishing the submerged meadows, these opaque surface mats intercepted incoming sunlight, sharply reducing photosynthetic rates and causing previously healthy seagrass canopies to thin out over three consecutive summers. Restoration scientists therefore emphasize that watershed nutrient controls must operate alongside marine replanting if canopy recovery is to endure."
+              },
+              {
+                "label": "E",
+                "text": "Quantifying stored carbon accurately poses an equally demanding technical challenge for coastal managers seeking climate-finance verification. Because organic density varies sharply with sediment depth and local river discharge, auditors cannot rely solely on surface vegetation cover to calculate multi-decade carbon stocks. Instead, verification teams extract cylindrical sediment cores from multiple depths across restored plots and measure organic carbon concentrations through dry-combustion spectrometry. Several research consortia have proposed a voluntary open-access ledger so regional authorities can share standardized depth profiles and avoid overstating carbon offsets."
+              },
+              {
+                "label": "F",
+                "text": "Recent advances in remote observation have lowered the labor required to track underwater meadow boundaries across turbid waters where aerial photography often blurs. Coastal survey vessels now deploy high-frequency acoustic mapping mounted beneath shallow-draft hulls to generate centimeter-scale elevation models of canopy height and bare-sand gaps. Combined with periodic diver calibration, these repeatable sonar transects allow conservation agencies to spot early patches of storm damage or anchor scarring months before widespread meadow collapse becomes visible from the shoreline."
+              }
+            ],
+            "questions": [
+              {
+                "id": "m2-l1-q1",
+                "archetype": "true_false_not_given",
+                "prompt": "Vegetated coastal habitats cover a very small fraction of the ocean surface yet store approximately half of all carbon buried in marine sediments globally.",
+                "options": [
+                  "TRUE",
+                  "FALSE",
+                  "NOT GIVEN"
+                ],
+                "acceptedAnswers": [
+                  "TRUE"
+                ],
+                "proofParagraphLabel": "A",
+                "proofQuote": "Although these shoreline fringes occupy less than two percent of the global ocean surface, peer-reviewed syntheses estimate that they account for roughly half of all carbon buried in marine sediments worldwide.",
+                "explanation": "Paragraph A explicitly confirms both clauses: coastal fringes cover under 2% of the ocean surface ('a very small fraction') while accounting for roughly half of global marine-sediment carbon burial."
+              },
+              {
+                "id": "m2-l1-q2",
+                "archetype": "true_false_not_given",
+                "prompt": "According to the ten-year review of forty-two coastal basins, natural seed recruitment succeeded at every intertidal restoration site.",
+                "options": [
+                  "TRUE",
+                  "FALSE",
+                  "NOT GIVEN"
+                ],
+                "acceptedAnswers": [
+                  "FALSE"
+                ],
+                "proofParagraphLabel": "B",
+                "proofQuote": "Yet a ten-year review covering forty-two coastal basins revealed that natural recruitment succeeded at only a subset of intertidal sites where tidal currents remained moderate and bottom sediments were already cohesive.",
+                "explanation": "Classic quantifier inflation trap: the prompt inflates 'only a subset of intertidal sites' to 'every intertidal restoration site', directly contradicting Paragraph B (FALSE)."
+              },
+              {
+                "id": "m2-l1-q3",
+                "archetype": "true_false_not_given",
+                "prompt": "Establishing mangrove buffer strips costs significantly less per kilometer than constructing permanent concrete bulkheads.",
+                "options": [
+                  "TRUE",
+                  "FALSE",
+                  "NOT GIVEN"
+                ],
+                "acceptedAnswers": [
+                  "NOT GIVEN"
+                ],
+                "proofParagraphLabel": null,
+                "proofQuote": null,
+                "explanation": "Unstated comparison trap: Paragraph C mentions that mangrove buffers reduced shoreline erosion without requiring permanent concrete bulkheads, yet never compares the financial cost per kilometer of the two options (NOT GIVEN)."
+              },
+              {
+                "id": "m2-l1-q4",
+                "archetype": "true_false_not_given",
+                "prompt": "Nitrogen-rich agricultural runoff in semi-enclosed lagoons accelerated the growth and density of submerged seagrass canopies.",
+                "options": [
+                  "TRUE",
+                  "FALSE",
+                  "NOT GIVEN"
+                ],
+                "acceptedAnswers": [
+                  "FALSE"
+                ],
+                "proofParagraphLabel": "D",
+                "proofQuote": "Rather than nourishing the submerged meadows, these opaque surface mats intercepted incoming sunlight, sharply reducing photosynthetic rates and causing previously healthy seagrass canopies to thin out over three consecutive summers.",
+                "explanation": "Directional/causal contradiction: Paragraph D explicitly states that runoff triggered opaque algal blooms that blocked sunlight and caused canopies to thin out rather than expand (FALSE)."
+              },
+              {
+                "id": "m2-l1-q5",
+                "archetype": "true_false_not_given",
+                "prompt": "International maritime treaties will require all coastal nations to submit verified depth profiles to the open-access carbon ledger by 2035.",
+                "options": [
+                  "TRUE",
+                  "FALSE",
+                  "NOT GIVEN"
+                ],
+                "acceptedAnswers": [
+                  "NOT GIVEN"
+                ],
+                "proofParagraphLabel": null,
+                "proofQuote": null,
+                "explanation": "Temporal/modal shift trap: Paragraph E notes that research consortia proposed a voluntary open-access ledger, with zero mention of any binding international maritime treaty or a 2035 deadline (NOT GIVEN)."
+              },
+              {
+                "id": "m2-l1-q6",
+                "archetype": "short_answer",
+                "prompt": "Answer using NO MORE THAN TWO WORDS from the passage: What plant material did teams pair with biodegradable fiber mats in exposed estuaries?",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "salt-tolerant shoots"
+                ],
+                "proofParagraphLabel": "C",
+                "proofQuote": "restoration teams in exposed estuaries began pairing biodegradable fiber mats with hand-transplanted salt-tolerant shoots collected from resilient donor beds.",
+                "explanation": "Paragraph C identifies 'salt-tolerant shoots'. Under official IELTS word-counting rules, the hyphenated compound 'salt-tolerant' counts as 1 word, so 'salt-tolerant shoots' equals exactly 2 words."
+              },
+              {
+                "id": "m2-l1-q7",
+                "archetype": "short_answer",
+                "prompt": "Answer using NO MORE THAN TWO WORDS from the passage: What cylindrical samples do verification teams extract to measure multi-decade carbon stocks?",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "sediment cores"
+                ],
+                "proofParagraphLabel": "E",
+                "proofQuote": "Instead, verification teams extract cylindrical sediment cores from multiple depths across restored plots and measure organic carbon concentrations through dry-combustion spectrometry.",
+                "explanation": "Paragraph E specifies 'sediment cores'. Note that the plural noun 'cores' is mandatory—omitting the final 's' ('sediment core') incurs a 1-letter plural mortality penalty."
+              },
+              {
+                "id": "m2-l1-q8",
+                "archetype": "short_answer",
+                "prompt": "Answer using NO MORE THAN TWO WORDS from the passage: Which hull-mounted technology produces centimeter-scale models of canopy height in turbid waters?",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "acoustic mapping"
+                ],
+                "proofParagraphLabel": "F",
+                "proofQuote": "Coastal survey vessels now deploy high-frequency acoustic mapping mounted beneath shallow-draft hulls to generate centimeter-scale elevation models of canopy height and bare-sand gaps.",
+                "explanation": "Paragraph F names 'acoustic mapping' (2 words). Adding 'high-frequency' would exceed the TWO WORDS limit and score zero."
+              }
+            ]
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Reading Precision & Word-Limit Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m2-l1-r1",
+                "prompt": "Without checking your notes, what is the strict diagnostic boundary between FALSE and NOT GIVEN on IELTS Reading?",
+                "expectedKeyPoints": [
+                  "FALSE requires an explicit verbatim contradiction in the passage",
+                  "NOT GIVEN means the passage neither confirms nor contradicts the specific claim or comparison"
+                ],
+                "options": [
+                  "FALSE means the statement sounds unlikely in real life; NOT GIVEN means you ran out of time to locate it",
+                  "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
+                  "FALSE is only used for dates and numbers; NOT GIVEN is used for all opinion statements"
+                ],
+                "answer": "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
+                "explanation": "Never confuse outside knowledge with textual contradiction. FALSE always pairs with a verbatim opposing quote; NOT GIVEN has zero confirming or opposing proof span."
+              },
+              {
+                "id": "m2-l1-r2",
+                "prompt": "A Short-Answer instruction states 'NO MORE THAN TWO WORDS'. How does official IELTS marking count the answer 'salt-tolerant shoots'?",
+                "expectedKeyPoints": [
+                  "Hyphenated compounds count as 1 word",
+                  "'salt-tolerant shoots' counts as 2 words and obeys the limit"
+                ],
+                "options": [
+                  "3 words — exceeds the limit and scores 0 marks",
+                  "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
+                  "1 word — all two-word noun phrases count as a single lexical unit"
+                ],
+                "answer": "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
+                "explanation": "Official IELTS marking counts every hyphenated compound as one word. Adding an article ('the salt-tolerant shoots') pushes the count to 3 words and triggers an automatic 0."
+              },
+              {
+                "id": "m2-l1-r3",
+                "prompt": "Roughly what raw score reaches Band 7.0 on Academic IELTS Reading, and how many extra minutes are provided to transfer answers?",
+                "expectedKeyPoints": [
+                  "Approximately 30/40 (75%) for Academic Reading Band 7.0",
+                  "0 extra transfer minutes after the 60-minute clock"
+                ],
+                "options": [
+                  "30/40 (75%) with 0 extra transfer minutes",
+                  "24/40 (60%) with 10 extra transfer minutes",
+                  "34/40 (85%) with 5 extra transfer minutes"
+                ],
+                "answer": "30/40 (75%) with 0 extra transfer minutes",
+                "explanation": "Academic Reading Band 7.0 aligns with approximately 30/40 (75% raw accuracy), whereas General Training requires roughly 34/40 (85%), and neither track provides extra answer-transfer minutes."
+              }
+            ],
+            "errorGenomeTags": [
+              "tfng_false_vs_not_given",
+              "short_answer_word_limit",
+              "reading_proof_span_grounding"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m2-l2",
@@ -854,7 +1139,7 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         "isAuthored": false
       }
     ],
-    "authoredLessonCount": 0,
+    "authoredLessonCount": 1,
     "totalSlotCount": 9
   },
   {
@@ -2594,6 +2879,331 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           "band_rounding_math",
           "task2_double_weight",
           "reading_zero_transfer_clock"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m2-l1": {
+    "id": "ielts-m2-l1",
+    "moduleId": "m2",
+    "orderIndex": 1,
+    "title": "True / False / Not Given & Short-Answer Fact Verification Under Time Limits",
+    "paper": "reading",
+    "track": "academic",
+    "macroThemeId": "climate_energy_biodiversity",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "RAW_ACCURACY",
+      "SPELLING_WORD_LIMIT",
+      "TIME_PACING"
+    ],
+    "estimatedTotalMin": 30,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 18,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u17",
+        "coreLessonId": "u17-l1",
+        "prerequisiteSkillLabel": "Separating explicit text evidence from unsupported assumptions"
+      },
+      {
+        "coreUnitId": "u7",
+        "coreLessonId": "u7-l1",
+        "prerequisiteSkillLabel": "Locating a writer’s exact factual claim and supporting proof"
+      }
+    ],
+    "readingArchetypes": [
+      "true_false_not_given",
+      "short_answer"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "Academic Reading — Section 1/2 Fact Verification (60m · 3 Sections · 40 Questions)",
+        "timeBudgetLabel": "18m target for this passage set · 0 extra transfer minutes on the 60m exam clock",
+        "scoreWeightLabel": "25% of Overall Band · Academic Band 7.0 ≈ 30/40 (75%) · Band 8.0 ≈ 35/40 (88%)",
+        "targetCriteria": [
+          "RAW_ACCURACY",
+          "SPELLING_WORD_LIMIT",
+          "TIME_PACING"
+        ],
+        "band6CeilingTrap": "Treating plausible real-world assumptions or unstated comparisons as FALSE instead of NOT GIVEN costs 3–5 raw marks per paper, while copying an extra article or modifier past 'NO MORE THAN TWO WORDS' immediately zeroes out an otherwise accurate Short-Answer item.",
+        "band75TargetShift": "Apply the Strict Polarity Test on every statement—underline an explicit textual contradiction to earn FALSE, verify missing quantifiers or unstated comparisons to earn NOT GIVEN, and lift exact verbatim noun phrases that obey the word-limit cap and singular/plural spelling.",
+        "postU24ScopeNote": "This lesson assumes fluent reading comprehension from Core Units 1–24 and targets exam-grade proof-span verification, quantifier discipline, and zero-transfer-time pacing. Open either Spiral Foundation Bridge below anytime for a focused core refresher on separating evidence from inference.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u17",
+            "coreLessonId": "u17-l1",
+            "prerequisiteSkillLabel": "Separating explicit text evidence from unsupported assumptions"
+          },
+          {
+            "coreUnitId": "u7",
+            "coreLessonId": "u7-l1",
+            "prerequisiteSkillLabel": "Locating a writer’s exact factual claim and supporting proof"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Courtroom Evidence Ledger: Contradicted Testimony vs. Missing Testimony",
+        "everydayMentalModel": "Imagine you are a judge reviewing a witness transcript in court. If a lawyer claims the ship sailed at midnight and the transcript explicitly states the ship departed at noon, you stamp FALSE because two facts collide head-on. If the lawyer claims the ship carried more timber than a neighboring cargo vessel, but the transcript never mentions any neighboring vessel or timber weight, you cannot call it a lie—you stamp NOT GIVEN because the evidence ledger is silent. For Short-Answer blanks, act like a court clerk copying an exact quoted phrase within the strict word cap without inventing synonyms or dropping a plural 's'.",
+        "urduMentalModel": "عدالتی گواہی کے رجسٹر کی مثال یاد رکھیں: اگر متن میں دیے گئے بیان کے بالکل برعکس یا متضاد بات واضح طور پر لکھی ہو تو جواب FALSE ہوگا؛ لیکن اگر متن میں اس نکتے، مقدار یا موازنے کا ذکر ہی موجود نہ ہو تو اپنی طرف سے اندازہ لگانے کے بجائے NOT GIVEN منتخب کریں۔ مختصر جوابات (Short-Answer) میں عبارت سے ہو بہو الفاظ لیں، الفاظ کی حد (جیسے دو الفاظ) کی پابندی کریں اور درست ہجے و جمع واحد کا خاص خیال رکھیں۔",
+        "oneLineTakeaway": "FALSE demands a quote that directly contradicts the claim; NOT GIVEN means no quote confirms or contradicts it; Short-Answer demands exact passage wording within the word cap."
+      },
+      "coreConcept": {
+        "principleTitle": "The 4 High-Mortality T/F/NG Modifier Traps & Hyphen-Aware Short-Answer Extraction",
+        "explanation": "IELTS Academic Reading items follow chronological order within each question group and rarely fail candidates on overall topic comprehension—they fail candidates on precision modifiers. Four modifier traps cause the majority of Band 6.0 drops: (1) Quantifier inflation, where 'some', 'certain', or 'a subset of' in the passage is inflated to 'all', 'every', or 'the majority' in the prompt (creating a direct FALSE contradiction); (2) Unstated comparisons, where the passage describes Phenomenon A accurately but never compares its cost, speed, or scale against Phenomenon B (producing NOT GIVEN); (3) Causal leaps, where the passage notes that two trends coincided or reversed direction while the statement asserts direct causation or the opposite effect; and (4) Temporal or modal shifts, where a proposed voluntary trial or pilot project is reframed as a mandatory national policy. On Short-Answer questions, copy exact wording directly from the proof span: official IELTS marking counts hyphenated compounds such as 'salt-tolerant' as one single word, so 'salt-tolerant shoots' cleanly fits 'NO MORE THAN TWO WORDS', whereas adding an unnecessary article ('the salt-tolerant shoots') pushes the count to three words and scores zero.",
+        "band6Specimen": {
+          "label": "Band 6.0 Verification Trace (Inference & Word-Limit Leak)",
+          "excerpt": "The passage explains that mangroves absorb storm waves effectively, so they are obviously cheaper than concrete seawalls—I will mark that TRUE. For Q6 ('NO MORE THAN TWO WORDS'), I wrote 'the salt-tolerant shoots' to be grammatically complete, and for Q7 I wrote 'sediment core' without the final 's'.",
+          "weaknessSummary": "Imports outside world knowledge instead of confirming a textual comparison (missing NOT GIVEN), exceeds the two-word limit by adding 'the' (0 marks), and drops a plural inflection ('sediment core' instead of 'sediment cores', 0 marks)."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Verification Trace (Proof-Span Polarity & Exact Extraction)",
+          "excerpt": "I scan Paragraph B and underline 'only a subset of intertidal plots'—that directly contradicts 'every coastal site', proving FALSE. In Paragraph C, no financial cost comparison with seawalls appears anywhere, confirming NOT GIVEN with zero proof span. For Q6, I lift 'salt-tolerant shoots' verbatim (2 words because 'salt-tolerant' counts as 1), and for Q7 I verify the exact plural noun phrase 'sediment cores'.",
+          "strengthSummary": "Grounds every TRUE/FALSE decision in a verbatim quote, refuses to guess when a comparison is absent, obeys the hyphenated word-counting rule, and preserves exact spelling and plural endings."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "RAW_ACCURACY",
+            "note": "Always isolate the exact modifying word in the prompt (all, every, cheaper than, caused, mandatory) before checking the passage so you test polarity rather than keyword overlap."
+          },
+          {
+            "criterion": "SPELLING_WORD_LIMIT",
+            "note": "Short-Answer items allow zero extra words beyond maxWords and zero spelling or singular/plural tolerance; hyphenated words ('salt-tolerant') count as one word under official IELTS rules."
+          },
+          {
+            "criterion": "TIME_PACING",
+            "note": "Because T/F/NG and Short-Answer sets follow passage order, bracket your search between the previous and next proof spans instead of re-reading from Paragraph A."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Underline the anchor noun and the decisive modifier (quantifier, comparison, cause, or modal verb) in the question before scanning the passage.",
+          "Locate the matching paragraph in chronological order and test strict polarity: same meaning = TRUE, explicit textual opposite = FALSE, absent comparison or unstated scope = NOT GIVEN.",
+          "For Short-Answer items, confirm the exact grammatical slot requested (what substance, tool, or feature) and lift verbatim words straight from the proof span without paraphrasing.",
+          "Run a 5-second mortality check on every typed answer: count words with hyphenated terms as 1 word, strip unneeded articles ('the'/'a') if over maxWords, and verify exact spelling and plural endings."
+        ],
+        "microCheck": {
+          "prompt": "A passage states: 'Researchers tested acoustic mapping across three estuaries to locate buried seagrass roots.' The prompt asks: 'Acoustic mapping proved more affordable than satellite imaging.' Choose the Band 8.0 decision:",
+          "awkwardBand6Sentence": "Mark FALSE because satellite imaging is clearly cheaper than underwater sonar surveys in modern marine research.",
+          "naturalBand8Sentence": "Mark NOT GIVEN because the passage confirms researchers used acoustic mapping, yet never compares its financial cost against satellite imaging.",
+          "why": "Outside background assumptions cannot create a FALSE verdict. Without a verbatim statement comparing affordability between acoustic mapping and satellite imaging, the text is silent—making NOT GIVEN the only evidence-grounded answer."
+        }
+      },
+      "mastery": {
+        "kind": "reading",
+        "timeLimitMin": 18,
+        "passageTitle": "Restoring Coastal Blue-Carbon Ecosystems: Seagrass Meadows and Mangrove Buffers",
+        "paragraphs": [
+          {
+            "label": "A",
+            "text": "Marine ecologists increasingly describe vegetated coastal habitats—chiefly seagrass meadows, tidal salt marshes, and tropical mangrove belts—as blue-carbon ecosystems because of their exceptional capacity to lock organic carbon beneath the seabed. Although these shoreline fringes occupy less than two percent of the global ocean surface, peer-reviewed syntheses estimate that they account for roughly half of all carbon buried in marine sediments worldwide. Unlike terrestrial forests, where fallen timber decomposes rapidly in oxygen-rich air and returns carbon dioxide to the atmosphere within decades, waterlogged coastal soils remain largely anoxic. Once plant litter and trapped organic particles settle into these oxygen-poor mud layers, microbial decay slows dramatically, allowing sequestered carbon to remain stable for centuries or even millennia unless the seabed is physically dredged."
+          },
+          {
+            "label": "B",
+            "text": "Early coastal restoration programs assumed that scattering harvested seeds across bare mudflats would rapidly recreate dense underwater meadows. Yet a ten-year review covering forty-two coastal basins revealed that natural recruitment succeeded at only a subset of intertidal sites where tidal currents remained moderate and bottom sediments were already cohesive. Where high-energy waves scoured the seafloor during winter storms, loosely anchored seedlings were uprooted before their root networks could stabilize the substrate. Consequently, project directors now conduct hydrodynamic velocity surveys prior to planting rather than deploying uniform seeding templates across every bay."
+          },
+          {
+            "label": "C",
+            "text": "To overcome early washout losses, restoration teams in exposed estuaries began pairing biodegradable fiber mats with hand-transplanted salt-tolerant shoots collected from resilient donor beds. Field logs showed that these anchored clusters attenuated near-bed water velocity within a single growing season, creating calm micro-zones that trapped fine silt and encouraged adjacent juvenile fish and shellfish to recolonize the meadow. Equally important, mangrove buffer strips planted landward of the seagrass flats absorbed storm surge energy during seasonal cyclones, reducing shoreline erosion behind the outer barrier without requiring permanent concrete bulkheads."
+          },
+          {
+            "label": "D",
+            "text": "Long-term monitoring, however, highlights that physical replanting fails whenever upstream water quality continues to deteriorate. In several semi-enclosed lagoons, nitrogen-rich agricultural runoff discharged through coastal drainage canals triggered dense seasonal algal blooms across the water surface. Rather than nourishing the submerged meadows, these opaque surface mats intercepted incoming sunlight, sharply reducing photosynthetic rates and causing previously healthy seagrass canopies to thin out over three consecutive summers. Restoration scientists therefore emphasize that watershed nutrient controls must operate alongside marine replanting if canopy recovery is to endure."
+          },
+          {
+            "label": "E",
+            "text": "Quantifying stored carbon accurately poses an equally demanding technical challenge for coastal managers seeking climate-finance verification. Because organic density varies sharply with sediment depth and local river discharge, auditors cannot rely solely on surface vegetation cover to calculate multi-decade carbon stocks. Instead, verification teams extract cylindrical sediment cores from multiple depths across restored plots and measure organic carbon concentrations through dry-combustion spectrometry. Several research consortia have proposed a voluntary open-access ledger so regional authorities can share standardized depth profiles and avoid overstating carbon offsets."
+          },
+          {
+            "label": "F",
+            "text": "Recent advances in remote observation have lowered the labor required to track underwater meadow boundaries across turbid waters where aerial photography often blurs. Coastal survey vessels now deploy high-frequency acoustic mapping mounted beneath shallow-draft hulls to generate centimeter-scale elevation models of canopy height and bare-sand gaps. Combined with periodic diver calibration, these repeatable sonar transects allow conservation agencies to spot early patches of storm damage or anchor scarring months before widespread meadow collapse becomes visible from the shoreline."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m2-l1-q1",
+            "archetype": "true_false_not_given",
+            "prompt": "Vegetated coastal habitats cover a very small fraction of the ocean surface yet store approximately half of all carbon buried in marine sediments globally.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "TRUE"
+            ],
+            "proofParagraphLabel": "A",
+            "proofQuote": "Although these shoreline fringes occupy less than two percent of the global ocean surface, peer-reviewed syntheses estimate that they account for roughly half of all carbon buried in marine sediments worldwide.",
+            "explanation": "Paragraph A explicitly confirms both clauses: coastal fringes cover under 2% of the ocean surface ('a very small fraction') while accounting for roughly half of global marine-sediment carbon burial."
+          },
+          {
+            "id": "m2-l1-q2",
+            "archetype": "true_false_not_given",
+            "prompt": "According to the ten-year review of forty-two coastal basins, natural seed recruitment succeeded at every intertidal restoration site.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "B",
+            "proofQuote": "Yet a ten-year review covering forty-two coastal basins revealed that natural recruitment succeeded at only a subset of intertidal sites where tidal currents remained moderate and bottom sediments were already cohesive.",
+            "explanation": "Classic quantifier inflation trap: the prompt inflates 'only a subset of intertidal sites' to 'every intertidal restoration site', directly contradicting Paragraph B (FALSE)."
+          },
+          {
+            "id": "m2-l1-q3",
+            "archetype": "true_false_not_given",
+            "prompt": "Establishing mangrove buffer strips costs significantly less per kilometer than constructing permanent concrete bulkheads.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Unstated comparison trap: Paragraph C mentions that mangrove buffers reduced shoreline erosion without requiring permanent concrete bulkheads, yet never compares the financial cost per kilometer of the two options (NOT GIVEN)."
+          },
+          {
+            "id": "m2-l1-q4",
+            "archetype": "true_false_not_given",
+            "prompt": "Nitrogen-rich agricultural runoff in semi-enclosed lagoons accelerated the growth and density of submerged seagrass canopies.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "FALSE"
+            ],
+            "proofParagraphLabel": "D",
+            "proofQuote": "Rather than nourishing the submerged meadows, these opaque surface mats intercepted incoming sunlight, sharply reducing photosynthetic rates and causing previously healthy seagrass canopies to thin out over three consecutive summers.",
+            "explanation": "Directional/causal contradiction: Paragraph D explicitly states that runoff triggered opaque algal blooms that blocked sunlight and caused canopies to thin out rather than expand (FALSE)."
+          },
+          {
+            "id": "m2-l1-q5",
+            "archetype": "true_false_not_given",
+            "prompt": "International maritime treaties will require all coastal nations to submit verified depth profiles to the open-access carbon ledger by 2035.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "acceptedAnswers": [
+              "NOT GIVEN"
+            ],
+            "proofParagraphLabel": null,
+            "proofQuote": null,
+            "explanation": "Temporal/modal shift trap: Paragraph E notes that research consortia proposed a voluntary open-access ledger, with zero mention of any binding international maritime treaty or a 2035 deadline (NOT GIVEN)."
+          },
+          {
+            "id": "m2-l1-q6",
+            "archetype": "short_answer",
+            "prompt": "Answer using NO MORE THAN TWO WORDS from the passage: What plant material did teams pair with biodegradable fiber mats in exposed estuaries?",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "salt-tolerant shoots"
+            ],
+            "proofParagraphLabel": "C",
+            "proofQuote": "restoration teams in exposed estuaries began pairing biodegradable fiber mats with hand-transplanted salt-tolerant shoots collected from resilient donor beds.",
+            "explanation": "Paragraph C identifies 'salt-tolerant shoots'. Under official IELTS word-counting rules, the hyphenated compound 'salt-tolerant' counts as 1 word, so 'salt-tolerant shoots' equals exactly 2 words."
+          },
+          {
+            "id": "m2-l1-q7",
+            "archetype": "short_answer",
+            "prompt": "Answer using NO MORE THAN TWO WORDS from the passage: What cylindrical samples do verification teams extract to measure multi-decade carbon stocks?",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "sediment cores"
+            ],
+            "proofParagraphLabel": "E",
+            "proofQuote": "Instead, verification teams extract cylindrical sediment cores from multiple depths across restored plots and measure organic carbon concentrations through dry-combustion spectrometry.",
+            "explanation": "Paragraph E specifies 'sediment cores'. Note that the plural noun 'cores' is mandatory—omitting the final 's' ('sediment core') incurs a 1-letter plural mortality penalty."
+          },
+          {
+            "id": "m2-l1-q8",
+            "archetype": "short_answer",
+            "prompt": "Answer using NO MORE THAN TWO WORDS from the passage: Which hull-mounted technology produces centimeter-scale models of canopy height in turbid waters?",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "acoustic mapping"
+            ],
+            "proofParagraphLabel": "F",
+            "proofQuote": "Coastal survey vessels now deploy high-frequency acoustic mapping mounted beneath shallow-draft hulls to generate centimeter-scale elevation models of canopy height and bare-sand gaps.",
+            "explanation": "Paragraph F names 'acoustic mapping' (2 words). Adding 'high-frequency' would exceed the TWO WORDS limit and score zero."
+          }
+        ]
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Reading Precision & Word-Limit Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m2-l1-r1",
+            "prompt": "Without checking your notes, what is the strict diagnostic boundary between FALSE and NOT GIVEN on IELTS Reading?",
+            "expectedKeyPoints": [
+              "FALSE requires an explicit verbatim contradiction in the passage",
+              "NOT GIVEN means the passage neither confirms nor contradicts the specific claim or comparison"
+            ],
+            "options": [
+              "FALSE means the statement sounds unlikely in real life; NOT GIVEN means you ran out of time to locate it",
+              "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
+              "FALSE is only used for dates and numbers; NOT GIVEN is used for all opinion statements"
+            ],
+            "answer": "FALSE requires an explicit contradiction inside the passage; NOT GIVEN means the passage contains no evidence confirming or contradicting the claim or comparison",
+            "explanation": "Never confuse outside knowledge with textual contradiction. FALSE always pairs with a verbatim opposing quote; NOT GIVEN has zero confirming or opposing proof span."
+          },
+          {
+            "id": "m2-l1-r2",
+            "prompt": "A Short-Answer instruction states 'NO MORE THAN TWO WORDS'. How does official IELTS marking count the answer 'salt-tolerant shoots'?",
+            "expectedKeyPoints": [
+              "Hyphenated compounds count as 1 word",
+              "'salt-tolerant shoots' counts as 2 words and obeys the limit"
+            ],
+            "options": [
+              "3 words — exceeds the limit and scores 0 marks",
+              "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
+              "1 word — all two-word noun phrases count as a single lexical unit"
+            ],
+            "answer": "2 words — hyphenated compounds like 'salt-tolerant' count as 1 word, so it obeys the limit",
+            "explanation": "Official IELTS marking counts every hyphenated compound as one word. Adding an article ('the salt-tolerant shoots') pushes the count to 3 words and triggers an automatic 0."
+          },
+          {
+            "id": "m2-l1-r3",
+            "prompt": "Roughly what raw score reaches Band 7.0 on Academic IELTS Reading, and how many extra minutes are provided to transfer answers?",
+            "expectedKeyPoints": [
+              "Approximately 30/40 (75%) for Academic Reading Band 7.0",
+              "0 extra transfer minutes after the 60-minute clock"
+            ],
+            "options": [
+              "30/40 (75%) with 0 extra transfer minutes",
+              "24/40 (60%) with 10 extra transfer minutes",
+              "34/40 (85%) with 5 extra transfer minutes"
+            ],
+            "answer": "30/40 (75%) with 0 extra transfer minutes",
+            "explanation": "Academic Reading Band 7.0 aligns with approximately 30/40 (75% raw accuracy), whereas General Training requires roughly 34/40 (85%), and neither track provides extra answer-transfer minutes."
+          }
+        ],
+        "errorGenomeTags": [
+          "tfng_false_vs_not_given",
+          "short_answer_word_limit",
+          "reading_proof_span_grounding"
         ],
         "spacedIntervalsDays": [
           1,

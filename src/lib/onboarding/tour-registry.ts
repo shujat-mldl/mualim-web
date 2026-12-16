@@ -2024,17 +2024,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'ielts-lesson-mastery',
-        eyebrow: 'Stage 4 · Applied Exam Check',
-        title: 'Test Real Band Math & Clear the 80% Readiness Check',
-        body: 'Experiment with the live 9-band & Task-2 double-weight simulator, then answer all 5 readiness questions honestly to clear the 80% mastery bar.',
+        eyebrow: 'Stage 4 · Applied Exam Studio',
+        title: 'Run Timed Exam Simulations, Proof-Span Checks & Band Scoring',
+        body: 'Practice in each paper’s dedicated exam studio—from the Split-Pane Reading passage with verbatim proof-span highlighting and hyphen-aware word limits to the 9-band readiness simulator—then review instant diagnostics.',
         highlights: [
-          'Interactive 9-Band Calculator: watch official .25 and .75 half-band rounding update live',
-          'Honest 80% Gate: missed items reveal explanations and a 1-click Spiral Repair Bridge',
+          'Paper-Specific Exam Engine: supports Split-Pane Reading proof pinning, live word-limit gauges, and the 9-band calculator',
+          'Honest Pass Threshold & Repair: missed items highlight verbatim passage evidence and 1-click Spiral Foundation Bridges',
         ],
         urduBody:
-          'اسٹیج 4 میں لائیو 9-بینڈ کیلکولیٹر آزمائیں اور 5 سوالات کا ریڈینس چیک مکمل کر کے 80 فیصد مہارت ثابت کریں۔',
+          'اسٹیج 4 میں ہر پرچے کے مخصوص امتحانی اسٹوڈیو میں وقت کی پابندی کے ساتھ مشق کریں—چاہے اسپلٹ پین ریڈنگ میں عبارت کے شواہد نشان زد کرنے ہوں یا 9-بینڈ کیلکولیٹر آزمانا ہو—اور غلطیوں پر فوری رہنمائی اور بنیادی لنکس حاصل کریں۔',
         tryItHint:
-          'Adjust the Writing Task 2 band in Stage 4 to see how 2:1 double weighting shifts your overall score.',
+          'Open Stage 4 to pin passage proof spans, test word limits, or simulate your 9-band score under exam rules.',
         targetSelector: '[data-tour="ielts-mastery-stage"]',
         fallbackSelector: '.ielts-stage-panel',
       },

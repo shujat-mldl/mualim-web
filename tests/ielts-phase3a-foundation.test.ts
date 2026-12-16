@@ -93,7 +93,10 @@ describe('IELTS Phase 3A Foundation — Band Math, Advisory Policy, Pipeline, Sc
       unitsDir: resolve(ROOT, 'curriculum/ielts/units'),
       strictAll: false,
     });
-    assert.equal(loaded.authoredSkillLessonCount, 1);
+    assert.ok(
+      loaded.authoredSkillLessonCount >= 1,
+      `Expected at least 1 authored IELTS skill lesson, found ${loaded.authoredSkillLessonCount}`
+    );
 
     const m1Lesson1 = loaded.authoredLessonsById['ielts-m1-l1'];
     assert.ok(m1Lesson1, 'Expected authored lesson ielts-m1-l1');

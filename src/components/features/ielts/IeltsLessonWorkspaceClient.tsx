@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
+import { IeltsReadingMasteryStudio } from '@/components/features/ielts/IeltsReadingMasteryStudio';
 import {
   dispatchFluencyXpUpdate,
   subscribeUrduSupportUpdate,
@@ -1044,7 +1045,9 @@ export function IeltsLessonWorkspaceClient({
                 Stage 4 of 5 · Mastery
               </span>
               <h2 className="ielts-stage-title">
-                Exam Mechanics Simulator &amp; Readiness Check
+                {content.mastery.kind === 'reading'
+                  ? 'Split-Pane Reading Simulation & Proof-Span Evidence Audit'
+                  : 'Exam Mechanics Simulator & Readiness Check'}
               </h2>
             </div>
           </div>
@@ -1355,6 +1358,21 @@ export function IeltsLessonWorkspaceClient({
                 </div>
               </div>
             </>
+          ) : content.mastery.kind === 'reading' ? (
+            <IeltsReadingMasteryStudio
+              lessonId={slot.id}
+              track={slot.track}
+              mastery={content.mastery}
+              spiralBridges={content.overview.spiralBridges}
+              spiralBridgeLookup={spiralBridgeLookup}
+              initialPayload={initialProgress.masteryPayload}
+              isStageCompleted={completedStages.includes(3)}
+              onBackToCore={() => setActiveStageIndex(2)}
+              onMasterySaved={(stages) =>
+                setCompletedStages(normalizeIeltsCompletedStages(stages))
+              }
+              onAdvanceToRecall={() => setActiveStageIndex(4)}
+            />
           ) : (
             <div className="ielts-blueprint-preview-card">
               <div className="ielts-contrast-head">
