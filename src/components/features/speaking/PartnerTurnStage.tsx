@@ -19,9 +19,9 @@ import {
   Square,
   Trophy,
   Users,
-  Volume2,
   X,
 } from 'lucide-react';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import {
@@ -34,7 +34,6 @@ import { subscribeLabSignOut } from '@/lib/events/student-events';
 import type { CuratedSpeakingTopic } from '@/lib/speaking/loader';
 import {
   getTtsPlaybackSnapshot,
-  speakEnglishText,
   stopSpeechPlayback,
   subscribeTtsPlayback,
   type TtsPlaybackSnapshot,
@@ -421,22 +420,6 @@ export function PartnerTurnStage({
     persistSnapshot({ activeRoundIdx: nextIdx });
   }
 
-  function handleHearStarterExample(text: string) {
-    if (micState === 'recording') return;
-    const trimmed = text.trim();
-    if (ttsSnapshot.phase !== 'idle' && ttsSnapshot.activeText === trimmed) {
-      stopSpeechPlayback();
-      return;
-    }
-    const ok = speakEnglishText(trimmed, playbackRate);
-    if (!ok) {
-      showToast(
-        'Audio preview is unavailable in this browser — read the starter aloud together.',
-        'warn'
-      );
-    }
-  }
-
   const isRecording = micState === 'recording';
   const isTranscribing = micState === 'transcribing';
   const starterPlaying =
@@ -705,30 +688,30 @@ export function PartnerTurnStage({
                   <div className="partner-starter-box">
                     <div className="partner-starter-head">
                       <span className="kpi-eyebrow">Starter Idea</span>
-                      <button
-                        type="button"
-                        className={`btn btn-sm ${
-                          starterPlaying ? 'btn-outline-teal' : 'btn-secondary'
-                        }`}
-                        style={{ padding: '5px 12px', minHeight: '38px' }}
-                        disabled={isRecording}
-                        onClick={() =>
-                          handleHearStarterExample(currentRound.starterExample)
-                        }
-                      >
-                        {starterPlaying ? (
-                          <Square size={13} aria-hidden="true" />
-                        ) : (
-                          <Volume2 size={14} aria-hidden="true" />
-                        )}
-                        <span>
-                          {starterPlaying ? 'Stop' : 'Hear Starter Example'}
-                        </span>
-                      </button>
                     </div>
-                    <p style={{ fontSize: '15.5px', color: 'var(--ink-900)', marginTop: '6px', fontWeight: 600 }}>
+                    <p
+                      style={{
+                        fontSize: '15.5px',
+                        color: 'var(--ink-900)',
+                        marginTop: '6px',
+                        fontWeight: 600,
+                      }}
+                    >
                       &ldquo;{currentRound.starterExample}&rdquo;
                     </p>
+                    <div style={{ marginTop: '8px' }}>
+                      <InlineListenRepeatRow
+                        key={`partner-starter-${currentRound.roundNumber}-${currentRound.starterExample}`}
+                        targetText={currentRound.starterExample}
+                        mode="sentence"
+                        compact
+                        disabled={isRecording || isTranscribing}
+                        defaultRate={playbackRate}
+                        contextLabel={`Round ${currentRound.roundNumber} Starter Example`}
+                        listenLabel="Hear Starter Example"
+                        repeatLabel="Practice Starter"
+                      />
+                    </div>
                   </div>
                 </div>
               ) : (

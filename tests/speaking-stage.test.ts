@@ -32,6 +32,9 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     const feed = readRepoFile(
       'src/components/features/speaking/TranscriptFeed.tsx'
     );
+    const rail = readRepoFile(
+      'src/components/features/speaking/StudioContextRail.tsx'
+    );
 
     assert.match(studio, /SpeakUpCoachAvatar/);
     assert.match(studio, /PartnerTurnStage/);
@@ -53,6 +56,9 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
 
     assert.match(feed, /SpeakUp AI Coach/);
     assert.match(feed, /Play your recorded voice/);
+
+    assert.match(rail, /<InlineListenRepeatRow\b/);
+    assert.match(rail, /Practice Cue/);
   });
 
   it('PartnerTurnStage wires shared-PC 2-up baton rehearsal with transcribe API, autoComplete="off", sign-out cleanup, and recording-only blue', () => {
@@ -66,6 +72,8 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     assert.match(partner, /SpeakUpCoachAvatar/);
     assert.match(partner, /Pass Mic to Partner/);
     assert.match(partner, /Continue with 1-on-1 AI Coach/);
+    assert.match(partner, /<InlineListenRepeatRow\b/);
+    assert.match(partner, /Practice Starter/);
     // Cobalt/active-recording blue must appear only inside active recording branches
     assert.match(partner, /isRecording\s*\?[\s\S]{0,300}--cobalt-600/);
     assert.match(
@@ -101,6 +109,8 @@ describe('Phase C — Face-to-Face Speaking Studio, Partner Lab, 6-Axis Radar & 
     assert.match(retry, /voice-duel-grid/);
     assert.match(retry, /subscribeLabSignOut/);
     assert.match(retry, /--cobalt-600/);
+    assert.match(retry, /evaluateSpokenAttempt/);
+    assert.match(retry, /<SpokenFeedbackModal\b/);
   });
 
   it('enforces zero forbidden curriculum terms and strict semantic color boundaries across all Phase C files', () => {

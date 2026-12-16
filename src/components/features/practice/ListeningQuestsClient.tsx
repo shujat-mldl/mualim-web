@@ -35,6 +35,7 @@ import {
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
 import { PracticeLabProgressiveGuide } from '@/components/features/onboarding/PracticeLabProgressiveGuide';
 import { PracticeSubNav } from '@/components/features/practice/PracticeSubNav';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
@@ -46,7 +47,6 @@ import {
 } from '@/lib/audio/recorder';
 import {
   evaluateListeningSummaryMastery,
-  type ListeningQuestTurn,
   type ListeningSummaryMasteryEvaluation,
   type ListeningUnitQuestsSummary,
 } from '@/lib/curriculum/listening-quests';
@@ -61,7 +61,6 @@ import { completeListeningQuestSummaryAction } from '@/lib/progress/actions';
 import {
   getTtsPlaybackSnapshot,
   playDialogueSequence,
-  speakEnglishText,
   stopSpeechPlayback,
   subscribeTtsPlayback,
   type DialogueSequenceController,
@@ -261,6 +260,15 @@ export function ListeningQuestsClient({
     }
     setPlayingSummaryQuestId(null);
   }, []);
+
+  const cancelSceneSequenceOnly = useCallback(() => {
+    stopSummaryAudioPlayback();
+    if (playingTurnIndex !== null) {
+      dialogueControllerRef.current?.stop();
+      dialogueControllerRef.current = null;
+      setPlayingTurnIndex(null);
+    }
+  }, [playingTurnIndex, stopSummaryAudioPlayback]);
 
   const revokeAllSummaryAudioUrls = useCallback(() => {
     stopSummaryAudioPlayback();
@@ -716,31 +724,6 @@ export function ListeningQuestsClient({
       return;
     }
     startSceneAudio();
-  }
-
-  function handleListenSingleTurn(
-    line: string,
-    voice: ListeningQuestTurn['voice']
-  ) {
-    if (isRecording) return;
-    stopSummaryAudioPlayback();
-    const trimmed = line.trim();
-    if (
-      playingTurnIndex === null &&
-      ttsSnapshot.phase !== 'idle' &&
-      ttsSnapshot.activeText === trimmed
-    ) {
-      stopSpeechPlayback();
-      return;
-    }
-    stopScenePlayback();
-    const spoken = speakEnglishText(line, listenRate, voice);
-    if (!spoken) {
-      showToast(
-        'Audio playback is unavailable in this browser — read the unlocked turn aloud.',
-        'warn'
-      );
-    }
   }
 
   function handleSelectOption(qId: 'lq1' | 'lq2', option: string) {
@@ -1396,24 +1379,6 @@ export function ListeningQuestsClient({
                       >
                         Turn {idx + 1} · {turn.speaker}
                       </span>
-                      <button
-                        type="button"
-                        className={`btn btn-sm ${
-                          isTurnPlaying ? 'btn-outline-teal' : 'btn-ghost'
-                        }`}
-                        disabled={isRecording}
-                        aria-label={`Listen to ${turn.speaker} turn ${idx + 1}`}
-                        onClick={() =>
-                          handleListenSingleTurn(turn.line, turn.voice)
-                        }
-                      >
-                        {isTurnPlaying ? (
-                          <Square size={12} aria-hidden="true" />
-                        ) : (
-                          <Volume2 size={14} aria-hidden="true" />
-                        )}
-                        <span>{isTurnPlaying ? 'Stop' : 'Listen'}</span>
-                      </button>
                     </div>
 
                     <div
@@ -1424,6 +1389,25 @@ export function ListeningQuestsClient({
                       }}
                     >
                       {renderHighlightedPhrase(turn.line, turn.highlight)}
+                    </div>
+
+                    <div style={{ marginTop: '8px' }}>
+                      <InlineListenRepeatRow
+                        key={`lq-turn-${activeQuest.questId}-${idx}`}
+                        targetText={turn.line}
+                        mode="sentence"
+                        compact
+                        disabled={isRecording}
+                        defaultRate={listenRate}
+                        voice={turn.voice}
+                        contextLabel={`${turn.speaker} · Turn ${idx + 1}`}
+                        listenAriaLabel={`Listen to ${turn.speaker} turn ${idx + 1}`}
+                        listenLabel="Listen"
+                        repeatLabel="Repeat Turn"
+                        onListen={() => {
+                          cancelSceneSequenceOnly();
+                        }}
+                      />
                     </div>
 
                     {urduSupport && showTranscriptUrdu && turn.urduGloss ? (

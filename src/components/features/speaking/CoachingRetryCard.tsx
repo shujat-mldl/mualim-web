@@ -18,6 +18,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { SpokenFeedbackModal } from '@/components/features/speaking/SpokenFeedbackModal';
 import { useToast } from '@/components/ui/Toast';
 import {
   createAudioRecorder,
@@ -27,6 +28,10 @@ import {
 } from '@/lib/audio/recorder';
 import { subscribeLabSignOut } from '@/lib/events/student-events';
 import type { PersistedCoachingCard } from '@/lib/groq/schemas';
+import {
+  evaluateSpokenAttempt,
+  type SpokenAttemptEvaluation,
+} from '@/lib/speech/spoken-feedback';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -104,6 +109,9 @@ export function CoachingRetryCard({
     null
   );
   const [earnedRetryXp, setEarnedRetryXp] = useState<number>(0);
+  const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
+  const [modalEvaluation, setModalEvaluation] =
+    useState<SpokenAttemptEvaluation | null>(null);
 
   const recorderRef = useRef<AudioRecorderController | null>(null);
   const holdStartMsRef = useRef<number>(0);
@@ -170,6 +178,8 @@ export function CoachingRetryCard({
       setHasRecoverableBlob(false);
       setRetryAudioUrl(null);
       setLastRetryTranscript(null);
+      setFeedbackModalOpen(false);
+      setModalEvaluation(null);
       setMeterBars(EMPTY_BARS);
       setRetryState('idle');
       onRecordingStateChange(false);
@@ -253,6 +263,85 @@ export function CoachingRetryCard({
     });
   }
 
+  const submitVerifiedRetry = useCallback(
+    async (verifiedTranscript: string, audioUrlToKeep: string | null) => {
+      try {
+        const retryController = new AbortController();
+        const retryTimeoutId = window.setTimeout(
+          () => retryController.abort(),
+          RETRY_API_TIMEOUT_MS
+        );
+
+        let retryRes: Response;
+        try {
+          retryRes = await fetch('/api/speaking/retry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: retryController.signal,
+            body: JSON.stringify({
+              sessionId,
+              cardId: card.id,
+              retryTranscript: verifiedTranscript,
+            }),
+          });
+        } finally {
+          window.clearTimeout(retryTimeoutId);
+        }
+
+        const retryData = (await retryRes.json()) as
+          | {
+              error?: string;
+              cardId?: string;
+              retried?: boolean;
+              xpAwarded?: number;
+              allRetriesMastered?: boolean;
+              newTotalXp?: number;
+            }
+          | undefined;
+
+        if (!retryRes.ok || !retryData?.retried) {
+          setErrorMsg(
+            retryData?.error ??
+              'Could not save your retry right now. Click Retry Upload to try again.'
+          );
+          setRetryState('upload_error');
+          return;
+        }
+
+        recorderRef.current?.clearLastBlob();
+        setHasRecoverableBlob(false);
+        setRetryAudioUrl(audioUrlToKeep);
+        setLastRetryTranscript(verifiedTranscript);
+        setNotice(null);
+        setRetryState('idle');
+
+        const xp = retryData.xpAwarded ?? 0;
+        if (xp > 0) {
+          setEarnedRetryXp(xp);
+        }
+        onMastered({
+          cardId: card.id,
+          xpAwarded: xp,
+          allRetriesMastered: Boolean(retryData.allRetriesMastered),
+          newTotalXp: retryData.newTotalXp,
+        });
+
+        showToast(
+          xp > 0
+            ? `Great retry! Mastered (+${xp} Fluency XP)`
+            : 'Great retry practice!',
+          'success'
+        );
+      } catch {
+        setErrorMsg(
+          'School Wi-Fi dropped during upload. Your recording is still preserved — click Retry Upload.'
+        );
+        setRetryState('upload_error');
+      }
+    },
+    [card.id, onMastered, sessionId, showToast]
+  );
+
   const uploadAndSubmitRetry = useCallback(
     async (recording: RecordedAudioResult) => {
       setRetryState('processing');
@@ -275,6 +364,7 @@ export function CoachingRetryCard({
           'clientDurationSec',
           String(Math.max(1, recording.durationSec))
         );
+        formData.append('previewTargetText', card.improvedText.trim());
 
         const transcribeController = new AbortController();
         const transcribeTimeoutId = window.setTimeout(
@@ -313,91 +403,36 @@ export function CoachingRetryCard({
         const transcript = (transcribeData?.transcript ?? '').trim();
         const verifiedDurationSec = transcribeData?.verifiedDurationSec ?? 0;
 
-        if (!transcript || verifiedDurationSec <= 0) {
-          recorderRef.current?.clearLastBlob();
-          setHasRecoverableBlob(false);
-          setNotice(
-            "We didn't catch clear speech — check your headset mic and try saying the sentence aloud again."
-          );
-          setRetryState('idle');
-          return;
-        }
-
-        const retryController = new AbortController();
-        const retryTimeoutId = window.setTimeout(
-          () => retryController.abort(),
-          RETRY_API_TIMEOUT_MS
-        );
-
-        let retryRes: Response;
-        try {
-          retryRes = await fetch('/api/speaking/retry', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: retryController.signal,
-            body: JSON.stringify({
-              sessionId,
-              cardId: card.id,
-              retryTranscript: transcript,
-            }),
-          });
-        } finally {
-          window.clearTimeout(retryTimeoutId);
-        }
-
-        const retryData = (await retryRes.json()) as
-          | {
-              error?: string;
-              cardId?: string;
-              retried?: boolean;
-              xpAwarded?: number;
-              allRetriesMastered?: boolean;
-              newTotalXp?: number;
-            }
-          | undefined;
-
-        if (!retryRes.ok || !retryData?.retried) {
-          setErrorMsg(
-            retryData?.error ??
-              'Could not save your retry right now. Click Retry Upload to try again.'
-          );
-          setRetryState('upload_error');
-          return;
-        }
-
         revokeAllRetryAudioUrls();
         let nextRetryAudioUrl: string | null = null;
         if (
+          recording.blob.size > 0 &&
           typeof URL !== 'undefined' &&
           typeof URL.createObjectURL === 'function'
         ) {
           nextRetryAudioUrl = URL.createObjectURL(recording.blob);
           createdAudioUrlsRef.current.add(nextRetryAudioUrl);
         }
-
-        recorderRef.current?.clearLastBlob();
-        setHasRecoverableBlob(false);
         setRetryAudioUrl(nextRetryAudioUrl);
-        setLastRetryTranscript(transcript);
-        setRetryState('idle');
 
-        const xp = retryData.xpAwarded ?? 0;
-        if (xp > 0) {
-          setEarnedRetryXp(xp);
-        }
-        onMastered({
-          cardId: card.id,
-          xpAwarded: xp,
-          allRetriesMastered: Boolean(retryData.allRetriesMastered),
-          newTotalXp: retryData.newTotalXp,
+        const evaluation = evaluateSpokenAttempt({
+          targetText: card.improvedText,
+          transcript: verifiedDurationSec > 0 ? transcript : '',
+          mode: 'sentence',
         });
 
-        showToast(
-          xp > 0
-            ? `Great retry! Mastered (+${xp} Fluency XP)`
-            : 'Great retry practice!',
-          'success'
-        );
+        if (!evaluation.isGood) {
+          recorderRef.current?.clearLastBlob();
+          setHasRecoverableBlob(false);
+          setLastRetryTranscript(transcript || null);
+          setNotice(evaluation.coachingHeadline);
+          setModalEvaluation(evaluation);
+          setFeedbackModalOpen(true);
+          setRetryState('idle');
+          return;
+        }
+
+        await submitVerifiedRetry(transcript, nextRetryAudioUrl);
       } catch {
         setErrorMsg(
           'School Wi-Fi dropped during upload. Your recording is still preserved — click Retry Upload.'
@@ -405,7 +440,12 @@ export function CoachingRetryCard({
         setRetryState('upload_error');
       }
     },
-    [card.id, onMastered, revokeAllRetryAudioUrls, sessionId, showToast]
+    [
+      card.id,
+      card.improvedText,
+      revokeAllRetryAudioUrls,
+      submitVerifiedRetry,
+    ]
   );
 
   const handleStartRecording = useCallback(async () => {
@@ -950,6 +990,26 @@ export function CoachingRetryCard({
           )}
         </div>
       </div>
+      <SpokenFeedbackModal
+        open={feedbackModalOpen}
+        onClose={() => setFeedbackModalOpen(false)}
+        targetText={card.improvedText}
+        mode="sentence"
+        contextLabel={`Coaching Retry · ${card.focusArea}`}
+        initialEvaluation={modalEvaluation}
+        initialStudentAudioUrl={retryAudioUrl}
+        onMastered={async ({
+          transcript: retryTranscript,
+          studentAudioUrl: retryStudentUrl,
+        }) => {
+          setFeedbackModalOpen(false);
+          setRetryState('processing');
+          await submitVerifiedRetry(
+            retryTranscript,
+            retryAudioUrl ?? retryStudentUrl
+          );
+        }}
+      />
     </article>
   );
 }

@@ -93,11 +93,11 @@ mualim-web/
 │   │   ├── dashboard/                  # loader.ts, metrics.ts (buildDynamicStages, computeHasZeroLearningProgress, PKT metrics)
 │   │   ├── events/                     # student-events.ts (CustomEvent bus for XP, Urdu, media ping, guide replay & signout)
 │   │   ├── groq/                       # client.ts, prompts.ts, schemas.ts
-│   │   ├── onboarding/                 # onboarding-state.ts (sessionStorage-only store), tour-registry.ts (10-route [data-tour] tours)
+│   │   ├── onboarding/                 # onboarding-state.ts (sessionStorage-only store), tour-registry.ts (18 student route & sub-stage tours)
 │   │   ├── placement/                  # evaluator.ts (3 graduated prompts, 60/40 hybrid evaluator & speech floors)
 │   │   ├── progress/                   # actions.ts (Server Actions), queries.ts, streak.ts
 │   │   ├── speaking/                   # api-auth.ts, helpers.ts, loader.ts
-│   │   ├── speech/                     # tts.ts (Orpheus client LRU cache + Web Speech fallback)
+│   │   ├── speech/                     # tts.ts (Orpheus client LRU cache + Web Speech fallback), normalize-tts.ts, pronunciation-workout.ts, spoken-feedback.ts
 │   │   ├── supabase/                   # client.ts, server.ts, middleware.ts
 │   │   ├── teacher/                    # analytics.ts (KPIs, focus areas, CWE-1236 CSV), loader.ts (RLS-scoped)
 │   │   ├── health.ts                   # Pure boolean health evaluator
@@ -106,7 +106,7 @@ mualim-web/
 ├── supabase/
 │   ├── migrations/                     # 0001_initial_schema.sql .. 0007_spoken_placement_diagnostic.sql
 │   └── seed.sql                        # Compiled SQL seed for schools, units, lessons
-└── tests/                              # 23 Node unit/contract test suites (incl. milestone9a, teacher-analytics & placement)
+└── tests/                              # 24 Node unit/contract test suites (incl. milestone9a, teacher-analytics, placement & spoken-feedback-engine)
 ```
 
 ---
@@ -395,7 +395,8 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
   - `src/lib/audio/recorder.ts`: Wraps `MediaRecorder` with MIME negotiation (`audio/webm;codecs=opus` fallback), real-time duration tracking, and guaranteed `track.stop()` cleanup.
   - `src/lib/speech/normalize-tts.ts` & `src/lib/speech/tts.ts`: Shared zero-server-dependency spoken prosody normalizer (`____`/`---`/`[blank]` → paused `"blank"`, numeric ranges `40–120` → `"40 to 120"`, arrows `->` → `", then "`, slash alternatives → `"or"`), `<= 180`-char Orpheus chunker + server-side RIFF/PCM WAV stitcher (`130ms` silence), `'troy'` default Coach voice alignment, Pakistani female/male dialogue speaker persona voice mapping (`diana`/`hannah`/`autumn` vs. `daniel`/`austin`/`troy`), 40-entry LRU blob cache with deterministic `URL.revokeObjectURL` cleanup, and normalized `window.speechSynthesis` fallback preserving raw `activeText` UI state matching.
   - `src/lib/speech/pronunciation-workout.ts`: Pure zero-corpus-dependency phonology engine powering `/practice/vocabulary?view=workout` (`Sound & Stress Gym`) with 12 Pakistani classroom minimal-pair drills (`/v/ vs. /w/`, `/p/ vs. /f/`, `Past -ed`, `Clusters & /θ/ vs. /t/`), `verifyMinimalPairTranscript`, and deterministic `deriveSyllableStressChallenge` covering 251 stressed multi-syllable curriculum vocabulary items; pairs with zero-storage in-memory `Play Coach` / `Play My Voice` / `Play My Rehearsal` / `Compare (Coach → Me)` audio self-comparison in `VocabularyLabClient.tsx` and `GuidedCountdown.tsx` (all `blob:` URLs tracked in `Set<string>` refs, never written to storage, and deterministically revoked via `URL.revokeObjectURL` on re-record, unmount, and `mualim:signout`).
-  - `src/lib/curriculum/listening-quests.ts` & `/practice/listening` (`ListeningQuestsClient.tsx`): Pure zero-corpus-dependency server builder (`buildListeningUnitQuestsSummaries`) compiling **48 multi-voice Pakistani Ear-First Listening Quests** (`2` quests/unit across `24` units with character-matched Orpheus voices and balanced `[16, 16, 16]` comprehension MCQs) plus deterministic 20-second spoken summary mastery (`evaluateListeningSummaryMastery`: `>= 6s`, `>= 10` words, `>= 1` scene keyword), in-memory `Play My Summary` replay (`URL.revokeObjectURL` on `mualim:signout`), and anti-tamper server action `completeListeningQuestSummaryAction` (`+20 Fluency XP` + PKT streak, rate-limited 1 XP award/quest/hour, zero DB migrations).
+  - `src/lib/speech/spoken-feedback.ts`, `src/components/features/speaking/SpokenFeedbackModal.tsx`, & `src/components/features/speaking/InlineListenRepeatRow.tsx`: Pure zero-corpus spoken alignment engine and universal Hear -> Record -> Diagnostic Feedback layer deployed across Lesson Steps 1–3 (`QuickWarmUp`, phonology-first `ConceptExamples`, `GuidedCountdown`), Vocabulary (`VocabularyLabClient`, `TodayStudioClient`, `UnitOverviewClient`), Speaking Studio (`StudioContextRail`, `PartnerTurnStage`, `CoachingRetryCard`), and unlocked Ear-First Listening Quests (`ListeningQuestsClient`). Normalizes contractions and cardinal numbers, runs dynamic-programming token sequence alignment, enforces whole-sentence completeness (`mode: 'sentence'` rejects isolated headwords/partial utterances as `incomplete_sentence` and enforces `requiredPhrase`), and surfaces Pakistani EFL stress & phoneme coaching tips (`-ed`, `-s`, `/v/`–`/w/`, `/p/`–`/f/`, multi-syllable CAPS beats) inside `SpokenFeedbackModal` with live in-modal retry. Zero raw audio ever persists to server storage; all in-memory `blob:` URLs revoke deterministically on unmount, close, and `mualim:signout`.
+  - `src/lib/curriculum/listening-quests.ts` & `/practice/listening` (`ListeningQuestsClient.tsx`): Pure zero-corpus-dependency server builder (`buildListeningUnitQuestsSummaries`) compiling **48 multi-voice Pakistani Ear-First Listening Quests** (`2` quests/unit across `24` units with character-matched Orpheus voices and balanced `[16, 16, 16]` comprehension MCQs) plus per-turn `InlineListenRepeatRow` shadowing once unlocked, deterministic 20-second spoken summary mastery (`evaluateListeningSummaryMastery`: `>= 6s`, `>= 10` words, `>= 1` scene keyword), in-memory `Play My Summary` replay (`URL.revokeObjectURL` on `mualim:signout`), and anti-tamper server action `completeListeningQuestSummaryAction` (`+20 Fluency XP` + PKT streak, rate-limited 1 XP award/quest/hour, zero DB migrations).
 
 ---
 
@@ -428,7 +429,7 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
 
 ## K. Testing & QA
 
-- **Verified Unit & Contract Test Suites (23 Suites via `npm test`):**
+- **Verified Unit & Contract Test Suites (24 Suites via `npm test`):**
   - `tests/domain.test.ts` (13) — Proficiency stage logic, speaking ratio math, unit/lesson progression rules, zero-start dashboard metrics, PKT weekly speaking.
   - `tests/speaking.test.ts` (12) — Audio upload validation, Whisper verified speech seconds calculation, Zod schema guards.
   - `tests/hardening.test.ts` (6) — Health check evaluation, rate limiter window/failover, Groq error redaction.
@@ -436,9 +437,10 @@ All API routes run on the Next.js server runtime, validate inputs with Zod (`src
   - `tests/auth-register.test.ts` (16) — Roll-ID normalization, school-code gating, NAT rate-limit constants, single-flight lookup deduplication.
   - `tests/teacher-analytics.test.ts` (10) — Cohort KPIs, 7-day PKT at-risk detection, top focus areas, OWASP CWE-1236 formula-safe CSV export, migration `0006` RLS & zero-`speaking_turns` contracts.
   - `tests/placement.test.ts` (12) — `placedStage` unlock bridge (`deriveUnitStatuses` & `buildDynamicStages`), anti-overplacement speech-floor caps, `dev_preview` state, migration `0007` & Cobalt-only contracts.
-  - `tests/contextual-onboarding.test.ts` — `computeHasZeroLearningProgress` zero-progress truth, placement-XP regression guard (`liveFluencyXp <= student.fluencyXp`), `sessionStorage`-only tour/quest/sub-guide lifecycle, 10-route `[data-tour]` registry, non-modal spotlight, and hygiene contracts across all onboarding components.
-- **Verified Playwright E2E Suite (`npm run test:e2e`, 8 Journeys Passing):**
-  - `e2e/school-lab-smoke.spec.ts` — (1) Brand assets, lookup dedupe & Roll-ID signup; (2) Daylight navigation header & universal slide-over drawer; (3) 5-step lesson mastery & Topbar XP sync; (4) Speaking Studio & 6-dimension feedback; (5) Shared Lab Mode warning & sign-out wipe; (6) Teacher Analytics portal, filtering & CSV export; (7) Adaptive 3-minute spoken placement & Intermediate (`u4`) unlock; (8) Zero-progress contextual onboarding, non-blocking spotlight tour, sub-beat progressive disclosure & sign-out session-reset guarantee.
+  - `tests/contextual-onboarding.test.ts` — `computeHasZeroLearningProgress` zero-progress truth, placement-XP regression guard (`liveFluencyXp <= student.fluencyXp`), `sessionStorage`-only tour/quest/sub-guide lifecycle, 18-tour `[data-tour]` registry, non-modal spotlight, and hygiene contracts across all onboarding components.
+  - `tests/spoken-feedback-engine.test.ts` (8) — Whole-sentence alignment engine, partial-sentence rejection (`incomplete_sentence`), contraction/number normalization, `requiredPhrase` enforcement, Pakistani EFL pronunciation/stress coaching tips, `word_or_chunk` mode, and Wave 1 hygiene/overlay/audio-cleanup contracts.
+- **Verified Playwright E2E Suite (`npm run test:e2e`, 9 Journeys Passing):**
+  - `e2e/school-lab-smoke.spec.ts` — (1) Brand assets, lookup dedupe & Roll-ID signup; (2) Daylight navigation header & universal slide-over drawer; (3) 5-step lesson mastery (phonology-first Step 2 Beat 1 → Beat 2 diagnostic repeat modal) & Topbar XP sync; (4) Speaking Studio & 6-dimension feedback; (5) Shared Lab Mode warning & sign-out wipe; (6) Teacher Analytics portal, filtering & CSV export; (7) Adaptive 3-minute spoken placement & Intermediate (`u4`) unlock; (8) Zero-progress contextual onboarding, non-blocking spotlight tour, sub-beat progressive disclosure & sign-out session-reset guarantee; (9) Vocabulary whole-sentence repetition gate, diagnostic popup coaching on headword-only speech, and in-modal retry mastery (`+5 XP` & `Spoken Verified`).
 - **Commands:** `npm run typecheck`, `npm test`, `npm run lint`, `npm run curriculum:validate`, `node scripts/compile-seed.ts --check-only --strict-all`, `npm run build`, `npm run test:e2e`, `npm run db:seed -- --strict-all`.
 
 ---

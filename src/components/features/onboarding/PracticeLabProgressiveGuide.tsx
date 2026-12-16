@@ -158,10 +158,10 @@ function buildPracticeSubBeat(
     if (props.transcriptUnlocked) {
       return {
         badge: 'LISTENING QUEST · BEAT 3 OF 3 (+20 XP)',
-        title: 'Transcript Unlocked! Now Record Your 20-Second Spoken Summary',
-        body: 'Review the unlocked transcript and Nastaliq Urdu glosses if helpful, then scroll to Beat 3 and summarize what the speakers discussed in 2 to 3 sentences with at least 1 green keyword for +20 Fluency XP.',
+        title: 'Transcript Unlocked! Shadow Turns or Record Your 20-Sec Summary',
+        body: 'Review the unlocked transcript and Nastaliq Urdu glosses, tap Repeat Turn on any dialogue line for whole-sentence shadowing feedback, and record your 20-second spoken summary in Beat 3 (2–3 sentences + 1+ green keyword) for +20 Fluency XP.',
         urduBody:
-          'مکمل مکالمہ اور اردو وضاحت کھل گئی ہے! اب Beat 3 میں 2 سے 3 واضح جملوں میں گفتگو کا خلاصہ بولیں اور کم از کم 1 ہدف لفظ شامل کر کے +20 Fluency XP حاصل کریں۔',
+          'مکمل مکالمہ اور اردو وضاحت کھل گئی ہے! چاہیں تو کسی بھی سطر پر Repeat Turn دبا کر مکمل جملے کی مشق کریں، اور Beat 3 میں 2 سے 3 واضح جملوں کا خلاصہ بول کر +20 Fluency XP حاصل کریں۔',
         isMastered: false,
       };
     }

@@ -95,9 +95,9 @@ function buildStudioSubBeat(
     return {
       badge: '2-UP CLASSMATE PARTNER · 4-ROUND CO-OP',
       title: '2-Up Classmate Partner Co-Op Guide',
-      body: 'Sit 2 students side-by-side at one screen, set Student 1 & Student 2 names below, listen to each prompt together, and pass the speaking baton across all 4 rounds.',
+      body: 'Sit 2 students side-by-side at one screen, set Student 1 & Student 2 names below, warm up with Hear Starter Example and Practice Starter if helpful, then pass the speaking baton across all 4 rounds.',
       urduBody:
-        'دو ہم جماعت ایک اسکرین پر ساتھ بیٹھیں، Student 1 اور Student 2 کے نام درج کریں، ہر سوال سنیں اور چاروں راؤنڈز میں باری باری انگریزی بولیں۔',
+        'دو ہم جماعت ایک اسکرین پر ساتھ بیٹھیں، Student 1 اور Student 2 کے نام درج کریں، چاہیں تو Hear Starter Example اور Practice Starter سے مشق کریں، اور چاروں راؤنڈز میں باری باری انگریزی بولیں۔',
       isMastered: false,
       isPartner: true,
       showMicShortcut: false,
@@ -107,10 +107,10 @@ function buildStudioSubBeat(
   if (studentTurnCount === 0) {
     return {
       badge: 'BEFORE YOUR FIRST TURN · 1-ON-1 AI COACH',
-      title: 'Before Your First Turn: Test Headset, Pick Pace & Speak (+20 XP)',
-      body: '(1) Tap Test Headset if you are at a school computer, (2) use 0.85x speed or tap a Suggested Hint chip for starter phrasing, then (3) press the Microphone button and speak 2–3 natural sentences (+20 XP).',
+      title: 'Before Your First Turn: Test Headset, Warm Up a Cue & Speak (+20 XP)',
+      body: '(1) Tap Test Headset if you are at a school computer, (2) use 0.85x speed or warm up on a starter chip with Hear Cue and Practice Cue, then (3) press the Microphone button and speak 2–3 natural sentences (+20 XP).',
       urduBody:
-        'پہلے ہیڈسیٹ ٹیسٹ کریں، ضرورت ہو تو 0.85x سست رفتار یا Hint چپ استعمال کریں، پھر مائیکروفون دبا کر قدرتی انداز میں دو سے تین جملے بولیں (+20 XP)۔',
+        'پہلے ہیڈسیٹ ٹیسٹ کریں، ضرورت ہو تو 0.85x سست رفتار یا بائیں طرف Hear Cue اور Practice Cue سے وارم اپ کریں، پھر مائیکروفون دبا کر قدرتی انداز میں دو سے تین جملے بولیں (+20 XP)۔',
       isMastered: false,
       isPartner: false,
       showMicShortcut: true,

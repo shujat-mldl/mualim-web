@@ -11,6 +11,7 @@ import {
   Sparkles,
   Volume2,
 } from 'lucide-react';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import {
   formatDurationMMSS,
   type StudioMachineState,
@@ -48,6 +49,45 @@ function getStackedViewportSnapshot(): boolean {
 
 function getServerStackedViewportSnapshot(): boolean {
   return false;
+}
+
+function extractSpeakableCue(rawHint: string): {
+  text: string;
+  mode: 'sentence' | 'word_or_chunk';
+} {
+  const stripEllipses = (value: string) =>
+    value
+      .replace(/(?:\.\.\.|…)+$/g, '')
+      .replace(/^["“”']+/, '')
+      .replace(/["“”']+$/, '')
+      .trim();
+
+  const quotedMatches = Array.from(rawHint.matchAll(/"([^"]{4,})"/g))
+    .map((match) => stripEllipses(match[1] ?? ''))
+    .filter((candidate) => candidate.length > 0);
+
+  let extracted = '';
+  if (quotedMatches.length > 0) {
+    extracted = quotedMatches.reduce((longest, current) =>
+      current.length > longest.length ? current : longest
+    );
+  } else {
+    const colonIdx = rawHint.indexOf(': ');
+    if (colonIdx !== -1) {
+      const afterColon = stripEllipses(rawHint.slice(colonIdx + 2));
+      const afterWords = afterColon.match(/[A-Za-z0-9]+/g)?.length ?? 0;
+      extracted = afterWords >= 2 ? afterColon : stripEllipses(rawHint);
+    } else {
+      extracted = stripEllipses(rawHint);
+    }
+  }
+
+  const finalText = extracted || rawHint.trim();
+  const wordCount = finalText.match(/[A-Za-z0-9]+/g)?.length ?? 0;
+  return {
+    text: finalText,
+    mode: wordCount >= 4 ? 'sentence' : 'word_or_chunk',
+  };
 }
 
 export function StudioContextRail({
@@ -225,26 +265,51 @@ export function StudioContextRail({
             ) : (
               visibleHints.map((hint) => {
                 const isSelected = selectedHint === hint;
+                const cue = extractSpeakableCue(hint);
                 return (
-                  <button
+                  <div
                     key={hint}
-                    type="button"
-                    className={`studio-cue-chip ${isSelected ? 'is-selected' : ''}`}
-                    disabled={studioState === 'recording'}
-                    aria-pressed={isSelected}
-                    title="Tap to hear this starter cue aloud"
-                    onClick={() => {
-                      setSelectedHint(hint);
-                      onSpeakHint(hint);
+                    className="studio-cue-card"
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '6px',
                     }}
                   >
-                    <Volume2
-                      size={13}
-                      aria-hidden="true"
-                      style={{ flexShrink: 0, marginTop: '2px', color: 'var(--teal-700)' }}
+                    <button
+                      type="button"
+                      className={`studio-cue-chip ${isSelected ? 'is-selected' : ''}`}
+                      disabled={studioState === 'recording'}
+                      aria-pressed={isSelected}
+                      title="Tap to hear this starter cue aloud"
+                      onClick={() => {
+                        setSelectedHint(hint);
+                        onSpeakHint(hint);
+                      }}
+                    >
+                      <Volume2
+                        size={13}
+                        aria-hidden="true"
+                        style={{
+                          flexShrink: 0,
+                          marginTop: '2px',
+                          color: 'var(--teal-700)',
+                        }}
+                      />
+                      <span>{hint}</span>
+                    </button>
+                    <InlineListenRepeatRow
+                      key={`cue-${hint}`}
+                      targetText={cue.text}
+                      mode={cue.mode}
+                      compact
+                      showSlowButton={false}
+                      disabled={studioState !== 'idle'}
+                      contextLabel="Speaking Cue Warm-Up"
+                      listenLabel="Hear Cue"
+                      repeatLabel="Practice Cue"
                     />
-                    <span>{hint}</span>
-                  </button>
+                  </div>
                 );
               })
             )}

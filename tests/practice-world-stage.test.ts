@@ -440,6 +440,8 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
       );
     }
     assert.match(listeningClient, /Play My Summary/);
+    assert.match(listeningClient, /<InlineListenRepeatRow\b/);
+    assert.match(listeningClient, /Repeat Turn/);
     assert.match(listeningClient, /URL\.createObjectURL/);
     assert.match(listeningClient, /URL\.revokeObjectURL/);
     assert.match(listeningClient, /subscribeLabSignOut/);

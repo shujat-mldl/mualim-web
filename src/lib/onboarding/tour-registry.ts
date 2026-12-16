@@ -1341,17 +1341,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'studio-topic-hints',
         eyebrow: 'Mission & Starter Cues',
-        title: 'Choose Your Topic, Mic Mode & Suggested Hint Chips',
-        body: 'Use the left cue deck to pick a curated topic before Turn 1, set Click vs. Hold to Speak, or tap starter phrases for instant ideas.',
+        title: 'Choose Your Topic, Mic Mode & Practice Cue Chips',
+        body: 'Use the left cue deck to pick a curated topic before Turn 1, set Click vs. Hold to Speak, or warm up on starter cues with Hear Cue and Practice Cue mic feedback before taking your live turn.',
         highlights: [
           'Topic Switcher: pick from stage-curated school topics before your first spoken turn',
-          'Suggested Hint Chips: tap any starter cue to hear natural phrasing aloud',
+          'Hear Cue & Practice Cue: listen to any starter cue and rehearse it aloud with instant spoken feedback',
           'Lab Mic Controls: choose Click to Speak or Hold to Speak for noisy computer labs',
         ],
         urduBody:
-          'بائیں پینل سے موضوع بدلیں، شور والی لیب کے لیے Hold to Speak چنیں، یا بولنے کا آغاز کرنے کے لیے Hint چپس سنیں۔',
+          'بائیں پینل سے موضوع بدلیں، شور والی لیب کے لیے Hold to Speak چنیں، یا لائیو باری سے پہلے Hear Cue اور Practice Cue کے ذریعے ابتدائی جملے کی مشق کریں۔',
         tryItHint:
-          'Try tapping a Suggested Hint chip on the left if you want a calm sentence starter.',
+          'Try Hear Cue and Practice Cue on a starter chip on the left before pressing the main microphone.',
         targetSelector: '.studio-context-rail',
         fallbackSelector: '[data-tour="studio-stage"]',
       },
@@ -1451,17 +1451,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'partner-baton',
         eyebrow: 'Holds the Mic Card',
-        title: 'Active "Holds the Mic" Card, Starter Audio & Passing the Mic',
-        body: 'The highlighted emerald card shows who currently holds the microphone while the waiting partner listens for one detail to build on next.',
+        title: 'Active "Holds the Mic" Card, Practice Starter & Passing the Mic',
+        body: 'The highlighted emerald card shows who currently holds the microphone — hear and rehearse the full starter sentence with Hear Starter Example and Practice Starter before pressing Record Round.',
         highlights: [
-          'Tap Hear Starter Example to listen to a natural model sentence before recording',
+          'Hear Starter Example & Practice Starter: listen and rehearse the full starter sentence with instant feedback before recording',
           'Click Record Round, speak clearly into the shared headset, and view your verified transcript',
           'Tap Pass Mic to Partner -> so the waiting classmate takes the next round',
         ],
         urduBody:
-          'جس کارڈ پر Holds the Mic لکھا ہو وہ طالب علم بولے گا: پہلے Hear Starter Example سنیں، پھر Record Round دبائیں اور مکمل ہونے پر Pass Mic to Partner کریں۔',
+          'جس کارڈ پر Holds the Mic لکھا ہو وہ طالب علم بولے گا: پہلے Hear Starter Example اور Practice Starter سے مکمل ابتدائی جملہ آزمائیں، پھر Record Round دبائیں اور مکمل ہونے پر Pass Mic to Partner کریں۔',
         tryItHint:
-          'Try tapping Hear Starter Example or Record Round 1 on the highlighted partner card.',
+          'Try Hear Starter Example and Practice Starter on the highlighted partner card before pressing Record Round 1.',
         targetSelector: '[data-tour="partner-active-baton"]',
         fallbackSelector: '.partner-baton-card.has-baton',
       },
@@ -1679,17 +1679,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'listening-checks',
         eyebrow: 'Beat 2 · Comprehension Unlock',
-        title: 'Pass 2 Quick Checks to Unlock the Synced Transcript & Urdu Glosses',
-        body: 'Answer one gist check and one specific-detail check to unlock the full English transcript, highlighted phrases, per-turn Listen buttons, and Nastaliq Urdu translations.',
+        title: 'Pass 2 Quick Checks to Unlock Synced Transcript & Repeat Turn',
+        body: 'Answer one gist check and one specific-detail check to unlock the full English transcript, per-turn Listen and whole-sentence Repeat Turn shadowing with instant popup coaching, and Nastaliq Urdu translations.',
         highlights: [
           '2 Meaning-Focused Checks: verify both the speakers’ main goal and a key detail from the scene',
           'Replay at 0.85x & Retry Missed: already-correct answers stay locked green while you re-listen to missed items',
-          'Full Synced Transcript Unlock: inspect highlighted phrases and toggle Nastaliq Urdu line-by-line',
+          'Unlocked Transcript Shadowing: tap Listen and Repeat Turn on any unlocked line for whole-sentence pronunciation feedback',
         ],
         urduBody:
-          'دو مختصر فہم کے سوالات درست حل کرتے ہی مکمل انگریزی مکالمہ، اہم جملے اور اردو وضاحت فوراً کھل جائیں گے۔',
+          'دو مختصر فہم کے سوالات درست حل کرتے ہی مکمل مکالمہ اور اردو وضاحت کھل جائیں گے، جہاں آپ ہر سطر پر Listen اور Repeat Turn کے ذریعے مکمل جملہ دہرا کر فوری فیڈبیک پا سکتے ہیں۔',
         tryItHint:
-          'Select options A, B, or C for both questions and click Check & Unlock Transcript.',
+          'Select options A, B, or C for both questions, click Check & Unlock Transcript, then try Repeat Turn on a dialogue line.',
         targetSelector: '[data-tour="listening-comprehension"]',
         fallbackSelector: '[aria-label="Beat 2: Comprehension checks"]',
       },
@@ -1754,17 +1754,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'feedback-retry',
         eyebrow: 'Learn by Saying It Better',
-        title: 'Compare, Listen & Record a Quick Voice Retry',
-        body: 'See the exact upgrade from your spoken turn, listen at slow or natural speed, and say the improved sentence aloud for bonus XP.',
+        title: 'Compare, Listen & Repeat the Complete Improved Sentence (+35 XP)',
+        body: 'Compare what you said against "2. Try Saying It Like This", listen at 0.85x Slow or 1.0x Natural speed, and repeat the complete improved sentence aloud — if any words slip, a word-by-word diagnostic coaching popup opens automatically so you can polish and earn bonus XP!',
         highlights: [
           'Side-by-Side Comparison: contrasts "1. What You Said" with "2. Try Saying It Like This"',
           'Dual-Speed Model Audio: hear the natural version at 0.85x Slow or 1.0x Natural pace',
-          'Bonus Fluency XP: recording the retry turns the card emerald green immediately',
+          'Whole-Sentence Retry & Instant Popup Coaching: repeat the full sentence for +35 Fluency XP, with automatic word-by-word coaching if incomplete',
         ],
         urduBody:
-          'اپنے کہے ہوئے جملے کا بہتر جملے سے موازنہ کریں، ماڈل آواز سنیں، اور کارڈ کے اندر دوبارہ بول کر اضافی Fluency XP حاصل کریں۔',
+          'اپنے کہے ہوئے جملے کا "2. Try Saying It Like This" سے موازنہ کریں، ماڈل آواز سنیں، اور پورا بہتر جملہ بلند آواز میں دہرائیں — کسی لفظ کی کمی پر فوری لفظ بہ لفظ فیڈبیک پاپ اپ کھل جاتا ہے!',
         tryItHint:
-          'Tap Listen to Better Version, then click Record Retry to lock in the upgrade.',
+          'Listen at 0.85x Slow or 1.0x Natural, then click Try Saying It Again and speak the complete improved sentence aloud.',
         targetSelector: '[data-tour="feedback-coaching-card"]',
         fallbackSelector: '.coaching-card',
       },
