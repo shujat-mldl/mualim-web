@@ -22,6 +22,7 @@ import {
   Square,
   Volume2,
 } from 'lucide-react';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
@@ -30,7 +31,12 @@ import {
   getLessonStatus,
   normalizeCompletedSteps,
 } from '@/lib/curriculum/progress-logic';
-import { subscribeUrduSupportUpdate } from '@/lib/events/student-events';
+import {
+  dispatchFluencyXpUpdate,
+  subscribeUrduSupportUpdate,
+} from '@/lib/events/student-events';
+import { toggleVocabProgressAction } from '@/lib/progress/actions';
+import { deriveSyllableStressChallenge } from '@/lib/speech/pronunciation-workout';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import {
   getTtsPlaybackSnapshot,
@@ -756,6 +762,13 @@ export function UnitOverviewClient({
                     ttsSnapshot.phase === 'playing' &&
                     ttsSnapshot.activeText === item.word;
                   const isWordActive = isWordLoading || isWordPlaying;
+                  const stress = deriveSyllableStressChallenge({
+                    ...item,
+                    unitId: unit.id,
+                    unitNumber: unit.orderIndex,
+                    unitTitle: unit.title,
+                    stage: unit.stage,
+                  });
 
                   return (
                     <div key={item.word} className="unit-vocab-preview-card">
@@ -767,7 +780,14 @@ export function UnitOverviewClient({
                           gap: '8px',
                         }}
                       >
-                        <div>
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '7px',
+                            flexWrap: 'wrap',
+                          }}
+                        >
                           <strong style={{ fontSize: '16px', color: '#09111E' }}>
                             {item.word}
                           </strong>
@@ -776,11 +796,18 @@ export function UnitOverviewClient({
                             style={{
                               fontSize: '13.5px',
                               color: '#475569',
-                              marginLeft: '7px',
                             }}
                           >
                             {item.ipa}
                           </span>
+                          {stress ? (
+                            <span
+                              className="badge badge-teal mono"
+                              style={{ fontSize: '11.5px' }}
+                            >
+                              {stress.stressPatternLabel}
+                            </span>
+                          ) : null}
                         </div>
                         <button
                           type="button"
@@ -827,6 +854,46 @@ export function UnitOverviewClient({
                         }}
                       >
                         &ldquo;{item.ex}&rdquo;
+                      </div>
+
+                      <div style={{ marginTop: '8px' }}>
+                        <InlineListenRepeatRow
+                          key={`unit-vocab-${unit.id}-${item.word}`}
+                          targetText={item.ex}
+                          mode="sentence"
+                          requiredPhrase={item.word}
+                          compact
+                          showSlowButton={false}
+                          contextLabel={`Unit Vocabulary · ${item.word}`}
+                          pronunciationHints={[
+                            {
+                              word: item.word,
+                              ipa: item.ipa,
+                              ...(stress
+                                ? { stress: stress.stressPatternLabel }
+                                : {}),
+                            },
+                          ]}
+                          listenLabel="Hear Sentence"
+                          repeatLabel="Repeat Sentence"
+                          xpBadgeText="+5 XP"
+                          onVerified={async () => {
+                            const res = await toggleVocabProgressAction({
+                              unitId: unit.id,
+                              word: item.word,
+                              practiced: true,
+                              pronunciationVerified: true,
+                            });
+                            if (res.ok && res.xpAwarded > 0) {
+                              dispatchFluencyXpUpdate({
+                                delta: res.xpAwarded,
+                                ...(res.newTotalXp !== undefined
+                                  ? { newTotalXp: res.newTotalXp }
+                                  : {}),
+                              });
+                            }
+                          }}
+                        />
                       </div>
                     </div>
                   );

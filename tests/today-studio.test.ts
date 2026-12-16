@@ -37,8 +37,23 @@ describe('Guided Today Learning Studio & Unified Daylight Navigation Contracts',
     assert.match(studio, /subscribeUrduSupportUpdate/);
     assert.match(studio, /subscribeFluencyXpUpdate/);
     assert.match(studio, /subscribeTtsPlayback/);
+    assert.match(studio, /<InlineListenRepeatRow\b/);
+    assert.match(studio, /targetText=\{item\.ex\}/);
+    assert.match(studio, /requiredPhrase=\{item\.word\}/);
     assert.doesNotMatch(studio, /Today[’']s Speaking Goal/);
     assert.doesNotMatch(studio, /Day Streak/);
+
+    const unitOverview = readRepoFile(
+      'src/components/features/learning-path/UnitOverviewClient.tsx'
+    );
+    assert.match(unitOverview, /<InlineListenRepeatRow\b/);
+    assert.match(unitOverview, /targetText=\{item\.ex\}/);
+    assert.match(unitOverview, /requiredPhrase=\{item\.word\}/);
+    assert.doesNotMatch(
+      unitOverview,
+      /#1D4ED8|--cobalt-|\bcobalt\b/i,
+      'UnitOverviewClient.tsx must contain ZERO Cobalt strings'
+    );
 
     assert.match(mascot, /\/illustrations\/coach-mascot\.webp/);
     assert.match(mascot, /\/illustrations\/coach-gym\.webp/);

@@ -35,6 +35,8 @@ import {
 } from 'lucide-react';
 import { PracticeLabProgressiveGuide } from '@/components/features/onboarding/PracticeLabProgressiveGuide';
 import { PracticeSubNav } from '@/components/features/practice/PracticeSubNav';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
+import { SpokenFeedbackModal } from '@/components/features/speaking/SpokenFeedbackModal';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
@@ -53,7 +55,6 @@ import {
 } from '@/lib/events/student-events';
 import { toggleVocabProgressAction } from '@/lib/progress/actions';
 import { getProgressTone } from '@/lib/ui/progress-tone';
-import { matchSpokenVocabularyWord } from '@/lib/speaking/helpers';
 import {
   deriveSyllableStressChallenge,
   MINIMAL_PAIR_FAMILIES,
@@ -63,6 +64,12 @@ import {
   type MinimalPairFamilyId,
   type SyllableStressChallenge,
 } from '@/lib/speech/pronunciation-workout';
+import {
+  evaluateSpokenAttempt,
+  type SpokenAttemptEvaluation,
+  type SpokenEvaluationMode,
+  type SpokenPronunciationHint,
+} from '@/lib/speech/spoken-feedback';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -118,6 +125,21 @@ interface ComparingVoiceState {
   coachText: string;
   studentUrl: string;
   phase: 'waiting_tts_start' | 'waiting_tts_end' | 'playing_student';
+}
+
+interface ActiveFeedbackModalState {
+  targetText: string;
+  mode: SpokenEvaluationMode;
+  requiredPhrase?: string;
+  pronunciationHints?: readonly SpokenPronunciationHint[];
+  contextLabel: string;
+  evaluation: SpokenAttemptEvaluation;
+  studentAudioUrl: string | null;
+  onMastered: (payload: {
+    transcript: string;
+    evaluation: SpokenAttemptEvaluation;
+    studentAudioUrl: string | null;
+  }) => void | Promise<void>;
 }
 
 const EMPTY_BARS = new Array<number>(16).fill(0);
@@ -201,6 +223,9 @@ export function VocabularyLabClient({
   const [cardNotices, setCardNotices] = useState<
     Record<string, CardFeedbackNotice>
   >({});
+  const [activeFeedbackModal, setActiveFeedbackModal] =
+    useState<ActiveFeedbackModalState | null>(null);
+  const lastCheckModeRef = useRef<SpokenEvaluationMode>('sentence');
 
   // Sound & Stress Gym state
   const [workoutTab, setWorkoutTab] = useState<WorkoutSubTab>('pairs');
@@ -520,6 +545,7 @@ export function VocabularyLabClient({
       setActiveCardKey(null);
       setRetryableCardKey(null);
       setMicPhase('idle');
+      setActiveFeedbackModal(null);
     });
 
     return () => {
@@ -762,9 +788,64 @@ export function VocabularyLabClient({
     }
   }
 
-  const transcribeAndVerifyCard = useCallback(
-    async (card: EnrichedVocabCard, recording: RecordedAudioResult) => {
+  const finalizeVerifiedVocabCard = useCallback(
+    async (card: EnrichedVocabCard, transcript: string) => {
       const key = vocabKey(card.unitId, card.word);
+      const alreadyVerified = Boolean(pronunciationMapRef.current[key]);
+      const res = await toggleVocabProgressAction({
+        unitId: card.unitId,
+        word: card.word,
+        practiced: true,
+        pronunciationVerified: true,
+      });
+
+      if (!res.ok) {
+        const message = res.error ?? 'Could not save pronunciation check.';
+        setCardNotices((prev) => ({
+          ...prev,
+          [key]: { tone: 'error', message },
+        }));
+        showToast(message, 'warn');
+        return;
+      }
+
+      setPracticedMap((prev) => ({ ...prev, [key]: true }));
+      setPronunciationMap((prev) => ({ ...prev, [key]: true }));
+      setCardNotices((prev) => ({
+        ...prev,
+        [key]: {
+          tone: 'success',
+          message: `Heard: "${transcript}" — clear pronunciation verified!`,
+        },
+      }));
+
+      if (!alreadyVerified) {
+        dispatchFluencyXpUpdate({
+          delta: res.xpAwarded > 0 ? res.xpAwarded : 5,
+          ...(res.newTotalXp !== undefined
+            ? { newTotalXp: res.newTotalXp }
+            : {}),
+        });
+      }
+
+      showToast(
+        alreadyVerified
+          ? `✓ Verified "${card.word}" (Heard: "${transcript}")`
+          : `✓ Verified "${card.word}" — Heard: "${transcript}" (+5 Fluency XP)`,
+        'success'
+      );
+    },
+    [showToast]
+  );
+
+  const transcribeAndVerifyCard = useCallback(
+    async (
+      card: EnrichedVocabCard,
+      recording: RecordedAudioResult,
+      checkMode: SpokenEvaluationMode = 'sentence'
+    ) => {
+      const key = vocabKey(card.unitId, card.word);
+      lastCheckModeRef.current = checkMode;
       setActiveCardKey(key);
       setMicPhase('processing');
 
@@ -782,12 +863,14 @@ export function VocabularyLabClient({
           }
         );
 
+        const targetText = checkMode === 'sentence' ? card.ex : card.word;
         const formData = new FormData();
         formData.append('audio', file);
         formData.append(
           'clientDurationSec',
           String(Math.max(1, recording.durationSec))
         );
+        formData.append('previewTargetText', targetText.trim());
 
         const controller = new AbortController();
         const timeoutId = window.setTimeout(
@@ -830,77 +913,55 @@ export function VocabularyLabClient({
 
         const transcript = (transcribeData?.transcript ?? '').trim();
         const verifiedDurationSec = transcribeData?.verifiedDurationSec ?? 0;
+        const effectiveTranscript = verifiedDurationSec > 0 ? transcript : '';
 
         recorderRef.current?.clearLastBlob();
         setRetryableCardKey(null);
 
-        if (verifiedDurationSec <= 0 || !transcript) {
-          setCardNotices((prev) => ({
-            ...prev,
-            [key]: {
-              tone: 'error',
-              message:
-                "We didn't catch clear speech — check your headset mic and say the word aloud again.",
-            },
-          }));
-          return;
-        }
+        const cardStress = deriveSyllableStressChallenge(card);
+        const pronunciationHints: SpokenPronunciationHint[] = [
+          {
+            word: card.word,
+            ipa: card.ipa,
+            ...(cardStress ? { stress: cardStress.stressPatternLabel } : {}),
+          },
+        ];
 
-        const matchResult = matchSpokenVocabularyWord(card.word, transcript);
-        if (!matchResult.matched) {
-          setCardNotices((prev) => ({
-            ...prev,
-            [key]: {
-              tone: 'error',
-              message: `We heard "${transcript}" — listen at 0.85x Slow once and try saying "${card.word}" clearly.`,
-            },
-          }));
-          return;
-        }
-
-        const alreadyVerified = Boolean(pronunciationMapRef.current[key]);
-        const res = await toggleVocabProgressAction({
-          unitId: card.unitId,
-          word: card.word,
-          practiced: true,
-          pronunciationVerified: true,
+        const evaluation = evaluateSpokenAttempt({
+          targetText,
+          transcript: effectiveTranscript,
+          mode: checkMode,
+          ...(checkMode === 'sentence' ? { requiredPhrase: card.word } : {}),
+          pronunciationHints,
         });
 
-        if (!res.ok) {
-          const message = res.error ?? 'Could not save pronunciation check.';
-          setCardNotices((prev) => ({
-            ...prev,
-            [key]: { tone: 'error', message },
-          }));
-          showToast(message, 'warn');
+        if (evaluation.isGood) {
+          await finalizeVerifiedVocabCard(card, transcript);
           return;
         }
 
-        setPracticedMap((prev) => ({ ...prev, [key]: true }));
-        setPronunciationMap((prev) => ({ ...prev, [key]: true }));
         setCardNotices((prev) => ({
           ...prev,
           [key]: {
-            tone: 'success',
-            message: `Heard: "${transcript}" — clear pronunciation verified!`,
+            tone: evaluation.verdict === 'empty_speech' ? 'error' : 'warn',
+            message: evaluation.coachingHeadline,
           },
         }));
-
-        if (!alreadyVerified) {
-          dispatchFluencyXpUpdate({
-            delta: res.xpAwarded > 0 ? res.xpAwarded : 5,
-            ...(res.newTotalXp !== undefined
-              ? { newTotalXp: res.newTotalXp }
-              : {}),
-          });
-        }
-
-        showToast(
-          alreadyVerified
-            ? `✓ Verified "${card.word}" (Heard: "${transcript}")`
-            : `✓ Verified "${card.word}" — Heard: "${transcript}" (+5 Fluency XP)`,
-          'success'
-        );
+        setActiveFeedbackModal({
+          targetText,
+          mode: checkMode,
+          ...(checkMode === 'sentence' ? { requiredPhrase: card.word } : {}),
+          pronunciationHints,
+          contextLabel:
+            checkMode === 'sentence'
+              ? `Whole-Sentence Check · ${card.word}`
+              : `Word Stress Check · ${card.word}`,
+          evaluation,
+          studentAudioUrl: recordedVoiceUrlsRef.current[key] ?? null,
+          onMastered: async ({ transcript: retryTranscript }) => {
+            await finalizeVerifiedVocabCard(card, retryTranscript);
+          },
+        });
       } catch {
         setRetryableCardKey(key);
         setCardNotices((prev) => ({
@@ -916,7 +977,7 @@ export function VocabularyLabClient({
         setMicPhase('idle');
       }
     },
-    [showToast]
+    [finalizeVerifiedVocabCard]
   );
 
   function handlePlayStudentVoice(key: string, blobUrl: string) {
@@ -997,6 +1058,7 @@ export function VocabularyLabClient({
           'clientDurationSec',
           String(Math.max(1, recording.durationSec))
         );
+        formData.append('previewTargetText', drill.contrastSentence.trim());
 
         const controller = new AbortController();
         const timeoutId = window.setTimeout(
@@ -1038,22 +1100,25 @@ export function VocabularyLabClient({
 
         const transcript = (transcribeData?.transcript ?? '').trim();
         const verifiedDurationSec = transcribeData?.verifiedDurationSec ?? 0;
+        const effectiveTranscript = verifiedDurationSec > 0 ? transcript : '';
         recorderRef.current?.clearLastBlob();
 
-        if (verifiedDurationSec <= 0 || !transcript) {
-          setPairNotices((prev) => ({
-            ...prev,
-            [drill.id]: {
-              tone: 'error',
-              message:
-                "We didn't catch clear speech — speak the contrast sentence aloud clearly and try again.",
-            },
-          }));
-          return;
-        }
+        const pairResult = verifyMinimalPairTranscript(
+          drill,
+          effectiveTranscript
+        );
+        const pairHints: SpokenPronunciationHint[] = [
+          { word: drill.wordA, ipa: drill.ipaA, tip: drill.mouthTip },
+          { word: drill.wordB, ipa: drill.ipaB, tip: drill.mouthTip },
+        ];
+        const sentenceEval = evaluateSpokenAttempt({
+          targetText: drill.contrastSentence,
+          transcript: effectiveTranscript,
+          mode: 'sentence',
+          pronunciationHints: pairHints,
+        });
 
-        const result = verifyMinimalPairTranscript(drill, transcript);
-        if (result.bothMatched) {
+        if (pairResult.bothMatched && sentenceEval.isGood) {
           setPairMatchedMap((prev) => ({ ...prev, [drill.id]: true }));
           setPairNotices((prev) => ({
             ...prev,
@@ -1070,19 +1135,51 @@ export function VocabularyLabClient({
         }
 
         const missingLabel =
-          !result.matchedA && !result.matchedB
+          !pairResult.matchedA && !pairResult.matchedB
             ? `"${drill.wordA}" and "${drill.wordB}"`
-            : !result.matchedA
+            : !pairResult.matchedA
               ? `"${drill.wordA}"`
               : `"${drill.wordB}"`;
+
+        const modalEval: SpokenAttemptEvaluation = sentenceEval.isGood
+          ? {
+              ...sentenceEval,
+              isGood: false,
+              verdict: 'pronunciation_slips',
+              coachingHeadline: `Exaggerate ${missingLabel} clearly inside the full contrast sentence`,
+              coachingSubtext: drill.mouthTip,
+            }
+          : sentenceEval;
 
         setPairNotices((prev) => ({
           ...prev,
           [drill.id]: {
-            tone: 'warn',
-            message: `Heard "${transcript}" — try exaggerating ${missingLabel}, then use Compare (Coach → Me) below.`,
+            tone: modalEval.verdict === 'empty_speech' ? 'error' : 'warn',
+            message: modalEval.coachingHeadline,
           },
         }));
+        setActiveFeedbackModal({
+          targetText: drill.contrastSentence,
+          mode: 'sentence',
+          pronunciationHints: pairHints,
+          contextLabel: `Minimal-Pair Contrast · ${drill.wordA} vs. ${drill.wordB}`,
+          evaluation: modalEval,
+          studentAudioUrl: recordedVoiceUrlsRef.current[pairKey] ?? null,
+          onMastered: ({ transcript: retryTranscript }) => {
+            setPairMatchedMap((prev) => ({ ...prev, [drill.id]: true }));
+            setPairNotices((prev) => ({
+              ...prev,
+              [drill.id]: {
+                tone: 'success',
+                message: `Crisp contrast verified! Heard both "${drill.wordA}" and "${drill.wordB}" in: "${retryTranscript}"`,
+              },
+            }));
+            showToast(
+              `✓ Both "${drill.wordA}" and "${drill.wordB}" verified clearly!`,
+              'success'
+            );
+          },
+        });
       } catch {
         setPairNotices((prev) => ({
           ...prev,
@@ -1165,8 +1262,16 @@ export function VocabularyLabClient({
     }
   }
 
-  async function handleStartSayAloud(card: EnrichedVocabCard) {
+  async function handleStartSayAloud(
+    card: EnrichedVocabCard,
+    checkMode: SpokenEvaluationMode = 'sentence'
+  ) {
     if (micPhase !== 'idle') return;
+
+    lastCheckModeRef.current = checkMode;
+    if (checkMode === 'sentence' && recallMode && !isFlipped) {
+      setIsFlipped(true);
+    }
 
     stopSpeechPlayback();
     stopStudentVoicePlayback();
@@ -1202,7 +1307,10 @@ export function VocabularyLabClient({
     }
   }
 
-  async function handleStopAndCheck(card: EnrichedVocabCard) {
+  async function handleStopAndCheck(
+    card: EnrichedVocabCard,
+    checkMode: SpokenEvaluationMode = 'sentence'
+  ) {
     const recorder = recorderRef.current;
     if (stoppingRef.current || !recorder || !recorder.isRecording()) return;
 
@@ -1214,7 +1322,7 @@ export function VocabularyLabClient({
     try {
       const recorded = await recorder.stop();
       storeRecordedVoiceUrl(key, recorded.blob);
-      await transcribeAndVerifyCard(card, recorded);
+      await transcribeAndVerifyCard(card, recorded, checkMode);
     } catch (error) {
       recorder.cancel();
       setActiveCardKey(null);
@@ -1242,7 +1350,7 @@ export function VocabularyLabClient({
       return;
     }
 
-    void transcribeAndVerifyCard(card, lastBlob);
+    void transcribeAndVerifyCard(card, lastBlob, lastCheckModeRef.current);
   }
 
   async function handleTogglePracticed(card: EnrichedVocabCard) {
@@ -2697,7 +2805,10 @@ export function VocabularyLabClient({
                                   color: '#FFFFFF',
                                 }}
                                 onClick={() =>
-                                  void handleStopAndCheck(matchingCard)
+                                  void handleStopAndCheck(
+                                    matchingCard,
+                                    'word_or_chunk'
+                                  )
                                 }
                               >
                                 <Square size={13} aria-hidden="true" />
@@ -2720,7 +2831,10 @@ export function VocabularyLabClient({
                                 isLockedByAnother || isThisStressProcessing
                               }
                               onClick={() =>
-                                void handleStartSayAloud(matchingCard)
+                                void handleStartSayAloud(
+                                  matchingCard,
+                                  'word_or_chunk'
+                                )
                               }
                             >
                               {isThisStressProcessing ? (
@@ -3001,6 +3115,14 @@ export function VocabularyLabClient({
             activeAudio?.key === key &&
             activeAudio.target === 'sentence';
           const showMeaningFace = !recallMode || isFlipped;
+          const cardStress = deriveSyllableStressChallenge(card);
+          const cardPronHints: SpokenPronunciationHint[] = [
+            {
+              word: card.word,
+              ipa: card.ipa,
+              ...(cardStress ? { stress: cardStress.stressPatternLabel } : {}),
+            },
+          ];
 
           return (
             <section
@@ -3116,10 +3238,35 @@ export function VocabularyLabClient({
                   </div>
                 </div>
 
-                {/* Headword & Dual-Speed Orpheus Audio Controls */}
+                {/* Headword, Word-Stress Pattern & Dual-Speed Orpheus Audio Controls */}
                 <div className="vocab-flashcard-wordblock">
                   <h2 className="vocab-flashcard-word">{card.word}</h2>
                   <span className="vocab-flashcard-ipa mono">{card.ipa}</span>
+
+                  {cardStress ? (
+                    <div
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        flexWrap: 'wrap',
+                        justifyContent: 'center',
+                        padding: '6px 12px',
+                        borderRadius: '999px',
+                        background: 'var(--teal-50)',
+                        border: '1.5px solid var(--teal-100)',
+                        fontSize: '13.5px',
+                        color: 'var(--teal-700)',
+                      }}
+                    >
+                      <strong className="mono">
+                        Word Stress: {cardStress.stressPatternLabel}
+                      </strong>
+                      <span style={{ color: '#334155', fontWeight: 600 }}>
+                        Make the CAPS syllable slightly louder &amp; longer
+                      </span>
+                    </div>
+                  ) : null}
 
                   <div
                     className="vocab-audio-row"
@@ -3190,6 +3337,22 @@ export function VocabularyLabClient({
                       </span>
                     </button>
                   </div>
+
+                  <div style={{ marginTop: '8px' }}>
+                    <InlineListenRepeatRow
+                      key={`warmup-word-${key}`}
+                      targetText={card.word}
+                      mode="word_or_chunk"
+                      compact
+                      showSlowButton={false}
+                      disabled={micPhase !== 'idle'}
+                      contextLabel={`Word Stress Warm-Up · ${card.word}`}
+                      pronunciationHints={cardPronHints}
+                      listenLabel="Hear Word"
+                      repeatLabel="Warm Up Word"
+                      verifiedLabel="Word Clear"
+                    />
+                  </div>
                 </div>
 
                 {/* Flip / Meaning & Context Face */}
@@ -3229,7 +3392,7 @@ export function VocabularyLabClient({
                   )}
                 </div>
 
-                {/* Say Aloud Whisper Verification Stage (Cobalt strictly while recording) */}
+                {/* Whole-Sentence Whisper Verification Stage (Cobalt strictly while recording) */}
                 <div
                   className={`vocab-mic-stage ${
                     isThisRecording ? 'is-recording' : ''
@@ -3237,7 +3400,9 @@ export function VocabularyLabClient({
                 >
                   <div className="vocab-mic-stage-row">
                     <div>
-                      <div className="kpi-eyebrow">Spoken Pronunciation Check</div>
+                      <div className="kpi-eyebrow">
+                        Whole-Sentence Pronunciation Check
+                      </div>
                       <p
                         style={{
                           fontSize: '15px',
@@ -3247,8 +3412,8 @@ export function VocabularyLabClient({
                         }}
                       >
                         {isVerified
-                          ? 'Pronunciation verified! You can say it aloud again anytime.'
-                          : `Say "${card.word}" aloud into your headset to earn +5 Fluency XP.`}
+                          ? 'Whole sentence verified! Repeat the sentence aloud again anytime.'
+                          : `Repeat the whole example sentence aloud to verify "${card.word}" in context and earn +5 Fluency XP.`}
                       </p>
                     </div>
 
@@ -3277,7 +3442,9 @@ export function VocabularyLabClient({
                               background: 'var(--cobalt-600)',
                               color: '#FFFFFF',
                             }}
-                            onClick={() => void handleStopAndCheck(card)}
+                            onClick={() =>
+                              void handleStopAndCheck(card, 'sentence')
+                            }
                           >
                             <Square size={13} aria-hidden="true" />
                             <span>Stop &amp; Check</span>
@@ -3296,7 +3463,9 @@ export function VocabularyLabClient({
                               : undefined
                           }
                           disabled={isThisProcessing}
-                          onClick={() => void handleStartSayAloud(card)}
+                          onClick={() =>
+                            void handleStartSayAloud(card, 'sentence')
+                          }
                         >
                           {isThisProcessing ? (
                             <>
@@ -3312,8 +3481,8 @@ export function VocabularyLabClient({
                               <Mic size={14} aria-hidden="true" />
                               <span>
                                 {isVerified
-                                  ? 'Say Again'
-                                  : 'Say Aloud to Verify (+5 XP)'}
+                                  ? 'Repeat Sentence Again'
+                                  : 'Repeat Whole Sentence (+5 XP)'}
                               </span>
                             </>
                           )}
@@ -3342,8 +3511,8 @@ export function VocabularyLabClient({
                           aria-hidden="true"
                         />
                         <span>
-                          Recording — say &ldquo;{card.word}&rdquo; clearly, then
-                          click Stop &amp; Check.
+                          Recording — repeat the whole example sentence clearly,
+                          then click Stop &amp; Check.
                         </span>
                       </div>
                       <div
@@ -3424,9 +3593,9 @@ export function VocabularyLabClient({
                   {!isThisRecording && !isThisProcessing
                     ? renderSelfCompareBar(
                         key,
-                        card.word,
+                        card.ex,
                         0.92,
-                        `Compare coach and your voice for ${card.word}`
+                        `Compare coach sentence and your voice for ${card.word}`
                       )
                     : null}
                 </div>
@@ -3516,6 +3685,10 @@ export function VocabularyLabClient({
               ttsSnapshot.phase !== 'idle' &&
               activeAudio?.key === key &&
               activeAudio.target === 'word-natural';
+            const isSentenceTtsActive =
+              ttsSnapshot.phase !== 'idle' &&
+              activeAudio?.key === key &&
+              activeAudio.target === 'sentence';
             const isThisRecording =
               activeCardKey === key && micPhase === 'recording';
             const isThisProcessing =
@@ -3577,6 +3750,24 @@ export function VocabularyLabClient({
                         <span>{isWordTtsActive ? 'Stop' : 'Listen'}</span>
                       </button>
 
+                      <button
+                        type="button"
+                        className={`btn ${isSentenceTtsActive ? 'btn-outline-teal' : 'btn-ghost'} btn-sm`}
+                        style={{ padding: '4px 8px' }}
+                        aria-label={`Hear example sentence for ${card.word}`}
+                        aria-pressed={isSentenceTtsActive}
+                        onClick={() => handlePlayAudio(card, 'sentence')}
+                      >
+                        {isSentenceTtsActive ? (
+                          <Square size={13} aria-hidden="true" />
+                        ) : (
+                          <Volume2 size={15} aria-hidden="true" />
+                        )}
+                        <span>
+                          {isSentenceTtsActive ? 'Stop' : 'Hear Sentence'}
+                        </span>
+                      </button>
+
                       {isThisRecording ? (
                         <>
                           <button
@@ -3596,7 +3787,9 @@ export function VocabularyLabClient({
                               background: 'var(--cobalt-600)',
                               color: '#FFFFFF',
                             }}
-                            onClick={() => void handleStopAndCheck(card)}
+                            onClick={() =>
+                              void handleStopAndCheck(card, 'sentence')
+                            }
                           >
                             <Square size={13} aria-hidden="true" />
                             <span>Stop &amp; Check</span>
@@ -3616,7 +3809,9 @@ export function VocabularyLabClient({
                               : {}),
                           }}
                           disabled={isLockedByAnother || isThisProcessing}
-                          onClick={() => void handleStartSayAloud(card)}
+                          onClick={() =>
+                            void handleStartSayAloud(card, 'sentence')
+                          }
                         >
                           {isThisProcessing ? (
                             <>
@@ -3631,7 +3826,9 @@ export function VocabularyLabClient({
                             <>
                               <Mic size={14} aria-hidden="true" />
                               <span>
-                                {isVerified ? 'Say Again' : 'Say Aloud'}
+                                {isVerified
+                                  ? 'Repeat Again'
+                                  : 'Repeat Sentence'}
                               </span>
                             </>
                           )}
@@ -3686,8 +3883,8 @@ export function VocabularyLabClient({
                           aria-hidden="true"
                         />
                         <span>
-                          Recording — say &ldquo;{card.word}&rdquo; clearly, then
-                          click Stop &amp; Check.
+                          Recording — repeat the whole example sentence clearly,
+                          then click Stop &amp; Check.
                         </span>
                       </div>
                       <div
@@ -3769,9 +3966,9 @@ export function VocabularyLabClient({
                   {!isThisRecording && !isThisProcessing
                     ? renderSelfCompareBar(
                         key,
-                        card.word,
+                        card.ex,
                         0.92,
-                        `Compare coach and your voice for ${card.word}`
+                        `Compare coach sentence and your voice for ${card.word}`
                       )
                     : null}
 
@@ -3783,7 +3980,7 @@ export function VocabularyLabClient({
                       marginTop: '10px',
                     }}
                   >
-                    &ldquo;{card.ex}&rdquo;
+                    &ldquo;{renderHighlightedSentence(card.ex, card.word)}&rdquo;
                   </p>
                 </div>
 
@@ -3830,6 +4027,19 @@ export function VocabularyLabClient({
           })}
         </div>
       )}
+
+      <SpokenFeedbackModal
+        open={Boolean(activeFeedbackModal)}
+        onClose={() => setActiveFeedbackModal(null)}
+        targetText={activeFeedbackModal?.targetText ?? ''}
+        mode={activeFeedbackModal?.mode ?? 'sentence'}
+        requiredPhrase={activeFeedbackModal?.requiredPhrase}
+        pronunciationHints={activeFeedbackModal?.pronunciationHints}
+        contextLabel={activeFeedbackModal?.contextLabel}
+        initialEvaluation={activeFeedbackModal?.evaluation ?? null}
+        initialStudentAudioUrl={activeFeedbackModal?.studentAudioUrl ?? null}
+        onMastered={(payload) => activeFeedbackModal?.onMastered(payload)}
+      />
     </div>
   );
 }

@@ -1002,4 +1002,94 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(tourDock).toContainText('Step 3 of 5');
     await expect(tourDock).toContainText('4-Round Speaking Baton');
   });
+
+  test('9. Vocabulary whole-sentence repetition gate, diagnostic popup coaching & in-modal mastery (/practice/vocabulary)', async ({
+    page,
+  }) => {
+    await stubTts(page);
+
+    let uploadCount = 0;
+    await page.route('**/api/speaking/transcribe', async (route) => {
+      const request = route.request();
+      expect(request.method()).toBe('POST');
+      expect(request.headers()['content-type'] ?? '').toContain(
+        'multipart/form-data'
+      );
+      uploadCount += 1;
+
+      if (uploadCount === 1) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            transcript: 'in my view',
+            verifiedDurationSec: 2,
+          }),
+        });
+        return;
+      }
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          transcript:
+            'In my view, sharing verified facts keeps every class chat calm and helpful.',
+          verifiedDurationSec: 6,
+        }),
+      });
+    });
+
+    await page.goto('/practice/vocabulary?unit=u2&q=in%20my%20view');
+    await expect(
+      page.getByRole('heading', { name: 'in my view', exact: true })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Warm Up Word' })
+    ).toBeVisible();
+
+    const xpPill = page.locator('.xp-pill-top');
+    const initialXp = parseXpCount(await xpPill.textContent());
+
+    // Upload #1: Headword-only partial transcript must NOT verify or award XP; opens diagnostic popup modal
+    await page
+      .getByRole('button', { name: 'Repeat Whole Sentence (+5 XP)' })
+      .click();
+    await page.waitForTimeout(300);
+    await page.getByRole('button', { name: 'Stop & Check' }).click();
+
+    const modal = page.getByRole('dialog');
+    await expect(modal).toBeVisible();
+    await expect(
+      modal.getByRole('heading', {
+        name: 'Pronunciation Check · Whole-Sentence Check · in my view',
+      })
+    ).toBeVisible();
+    await expect(
+      modal.getByText(
+        'Almost there — repeat the whole sentence from start to finish'
+      )
+    ).toBeVisible();
+    await expect(
+      modal.getByRole('region', { name: 'Word-by-word pronunciation check' })
+    ).toBeVisible();
+    expect(parseXpCount(await xpPill.textContent())).toBe(initialXp);
+
+    // Upload #2: Full context sentence retry inside modal passes, awards +5 XP, and marks Spoken Verified
+    await modal.getByRole('button', { name: 'Record Again' }).click();
+    await page.waitForTimeout(300);
+    await modal.getByRole('button', { name: 'Stop & Check' }).click();
+
+    await expect(
+      modal.getByText('Full sentence verified — great rhythm and clarity!')
+    ).toBeVisible();
+    await expect
+      .poll(async () => parseXpCount(await xpPill.textContent()))
+      .toBe(initialXp + 5);
+    expect(uploadCount).toBe(2);
+
+    await modal.getByRole('button', { name: 'Done — Continue' }).click();
+    await expect(modal).toBeHidden();
+    await expect(page.getByText('Spoken Verified')).toBeVisible();
+  });
 });

@@ -271,6 +271,12 @@ describe('Phase D — Flashcard Vocabulary Deck, Skill Gym, 4-Stage Quest World 
     assert.match(vocabClient, /Compare \(Coach → Me\)/);
     assert.match(vocabClient, /URL\.createObjectURL/);
     assert.match(vocabClient, /URL\.revokeObjectURL/);
+    assert.match(vocabClient, /evaluateSpokenAttempt/);
+    assert.match(vocabClient, /<SpokenFeedbackModal\b/);
+    assert.match(vocabClient, /<InlineListenRepeatRow\b/);
+    assert.match(vocabClient, /Whole-Sentence Pronunciation Check/);
+    assert.match(vocabClient, /Repeat Whole Sentence \(\+5 XP\)/);
+    assert.match(vocabClient, /Warm Up Word/);
   });
 
   it('Phase 4 — Ear-First Listening Quests: validates 24 units / 48 multi-voice quests, balanced comprehension MCQs, summary mastery, and UI privacy contracts', () => {

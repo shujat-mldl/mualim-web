@@ -111,10 +111,10 @@ function buildPracticeSubBeat(
       return {
         badge: 'VOCAB STUDIO · SOUND & STRESS GYM',
         title:
-          'Train Pakistani Minimal Pairs, Syllable Beats & Coach-vs-You Audio',
-        body: 'Test your ear on 12 tricky sound pairs (/v/ vs. /w/, /p/ vs. /f/, Past -ed, and /θ/ vs. /t/), tap the stressed syllable on unit words, and use Play My Voice or Compare to hear Coach right beside your own voice.',
+          'Train Minimal-Pair Sentences, Syllable Beats & Instant Pronunciation Coaching',
+        body: 'Test your ear on 12 tricky sound pairs (/v/ vs. /w/, /p/ vs. /f/, Past -ed, and /θ/ vs. /t/), repeat full contrast sentences with instant word-by-word popup feedback when a sound slips, tap stressed syllables, and compare Coach right beside your own voice.',
         urduBody:
-          '12 اہم آوازوں کے جوڑوں کی شناخت کریں، یونٹ کے الفاظ میں زور والے حصے پر ٹیپ کریں، اور Play My Voice یا Compare کے ذریعے کوچ کی آواز کا اپنی آواز سے موازنہ کریں۔',
+          '12 اہم آوازوں کے جوڑوں کی شناخت کریں، مکمل کنٹراسٹ جملہ بولیں (غلطی کی صورت میں فوری فیڈبیک پاپ اپ کھلتا ہے)، یونٹ الفاظ کے زور والے حصے پر ٹیپ کریں، اور کوچ سے اپنی آواز کا موازنہ کریں۔',
         isMastered: props.practicedCount > 0,
       };
     }
@@ -122,23 +122,23 @@ function buildPracticeSubBeat(
     if (props.practicedCount > 0) {
       return {
         badge: `VOCAB STUDIO · ${props.practicedCount} OF ${props.totalCount} ACTIVE`,
-        title: `First Word Practiced! ${props.practicedCount} of ${props.totalCount} words active`,
+        title: `Whole-Sentence Mastery Started! ${props.practicedCount} of ${props.totalCount} words active`,
         body:
           props.viewMode === 'deck'
-            ? 'Great start! Replay Play My Voice after recording, open Sound & Stress Gym for minimal-pair and syllable workouts, or switch to All Cards Grid without changing your active lesson.'
-            : 'Great start! Replay Play My Voice on recorded cards, jump into Sound & Stress Gym for minimal pairs and syllable beats, or return to Flashcard Deck without affecting your active lesson.',
+            ? 'Great momentum! Keep warming up on Word Stress at the top of each card, then click Repeat Whole Sentence (+5 XP) — any incomplete sentence opens instant word-by-word coaching so you can polish and earn +5 XP right away.'
+            : 'Great momentum! Hear any word or sentence on the grid, click Repeat Sentence for instant diagnostic coaching, or jump into Flashcard Deck and Sound & Stress Gym without affecting your active lesson.',
         urduBody:
-          'بہت خوب! ریکارڈنگ کے بعد Play My Voice سنیں، آوازوں اور تال کی مشق کے لیے Sound & Stress Gym کھولیں یا All Cards Grid میں تمام الفاظ دیکھیں؛ اس سے آپ کا فعال سبق متاثر نہیں ہوگا۔',
+          'بہترین آغاز! ہر کارڈ پر پہلے Word Stress اور لفظ کا وارم اپ کریں، پھر Repeat Whole Sentence (+5 XP) دبا کر پورا جملہ بولیں — ادھورے جملے پر فوری رہنمائی کا پاپ اپ کھل جاتا ہے۔',
         isMastered: true,
       };
     }
 
     return {
-      badge: 'VOCAB STUDIO GUIDE · 3-BEAT LOOP',
-      title: '3-Beat Flashcard Loop: Listen, Flip & Say It Aloud',
-      body: '1. Tap Listen for model audio. 2. Flip the card for IPA & Nastaliq Urdu. 3. Tap Say Aloud to earn +5 Fluency XP, replay Play My Voice, or explore Sound & Stress Gym above.',
+      badge: 'VOCAB STUDIO GUIDE · STRESS FIRST -> WHOLE SENTENCE',
+      title: 'Word Stress First, Then Repeat Whole Sentence (+5 XP)',
+      body: '1. Check the Word Stress (CAPS beat) and tap Warm Up Word at the top of the card. 2. Read the Urdu meaning and full context sentence. 3. Click Repeat Whole Sentence (+5 XP) — partial or slipped sentences open instant word-by-word popup coaching with live retry.',
       urduBody:
-        '1۔ پہلے لفظ کی ماڈل آواز سنیں۔ 2۔ کارڈ پلٹ کر IPA اور اردو معنی دیکھیں۔ 3۔ بول کر تلفظ کی تصدیق (+5 XP) کریں، Play My Voice سنیں یا Sound & Stress Gym آزمائیں۔',
+        '1۔ کارڈ کے اوپر Word Stress (CAPS) دیکھیں اور Warm Up Word سے لفظ بولیں۔ 2۔ اردو معنی اور مکمل جملہ پڑھیں۔ 3۔ Repeat Whole Sentence (+5 XP) دبا کر پورا جملہ دہرائیں — جملہ ادھورا ہونے پر فوری لفظ بہ لفظ فیڈبیک پاپ اپ کھل جاتا ہے۔',
       isMastered: false,
     };
   }

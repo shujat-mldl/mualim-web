@@ -462,17 +462,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'today-vocab',
         eyebrow: 'Inside Your Unit · Spoken Words',
-        title: 'Inside Your Unit: Quick-Audio Vocabulary & 3D Deck',
-        body: 'Preview high-impact words for your selected unit right on Today’s Studio, hear exact pronunciation, and jump into the full 3D flashcard studio.',
+        title: 'Inside Your Unit: Word Stress, Whole-Sentence Repeat (+5 XP) & 3D Deck',
+        body: 'Preview high-impact words for your selected unit right on Today’s Studio — hear the word and syllable stress first, then tap Hear Sentence and Repeat Sentence (+5 XP) with instant popup coaching if any word slips.',
         highlights: [
-          '1-Tap Pronunciation: click the speaker button on any word to hear clear English audio',
-          'IPA & Nastaliq Urdu: view phonetic sound guides alongside Urdu meanings',
-          'Full Flashcard Deck: open 3D flip cards and microphone pronunciation verification for this unit',
+          'Word Audio & Syllable Stress: tap the speaker button and check the CAPS beat & IPA guide first',
+          'Hear Sentence & Repeat Sentence (+5 XP): repeat the full example sentence aloud with instant diagnostic feedback',
+          'Full Flashcard Deck: open 3D flip cards and Sound & Stress Gym workouts for this unit',
         ],
         urduBody:
-          'اپنے منتخب یونٹ کے اہم الفاظ کا درست تلفظ اور اردو معنی یہیں سنیں اور مکمل 3D فلیش کارڈز کے لیے Flashcard Deck کھولیں۔',
+          'اپنے منتخب یونٹ کے اہم الفاظ اور ان کے زور (Stress) کی آواز یہیں سنیں، پھر Hear Sentence اور Repeat Sentence (+5 XP) کے ساتھ پورا جملہ بول کر فوری فیڈبیک حاصل کریں۔',
         tryItHint:
-          'Tap any speaker button inside this card to hear a word aloud, or open Flashcard Deck →.',
+          'Tap the speaker button for the word first, then click Hear Sentence and Repeat Sentence (+5 XP) right inside this card.',
         targetSelector: '[data-tour="today-vocab-preview"]',
         fallbackSelector: '.today-vocab-card',
       },
@@ -648,17 +648,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'unit-vocab-objectives',
         eyebrow: 'Can-Do Outcomes & Audio Words',
-        title: 'Can-Do Outcomes & Searchable Audio Word Cards',
-        body: 'Review the concrete real-world abilities this unit unlocks and practice its core vocabulary with instant search and pronunciation audio.',
+        title: 'Can-Do Outcomes, Word Stress & Whole-Sentence Repeat (+5 XP)',
+        body: 'Review the concrete real-world abilities this unit unlocks, hear individual unit words with syllable stress guides, and repeat each full example sentence aloud (+5 XP) right inside the Unit Classroom.',
         highlights: [
           '"What You Will Be Able to Do" lists the exact speaking skills this unit builds',
-          'Search unit words in English, example text, or Urdu script',
-          'Tap any word’s speaker icon for model audio while tracking the 75% unit vocab goal',
+          'Word Audio & Stress Badges: tap any word’s speaker icon to hear crisp model pronunciation first',
+          'Hear Sentence & Repeat Sentence (+5 XP): verify the whole example sentence right here toward the 75% unit vocab goal',
         ],
         urduBody:
-          'یہاں یونٹ کے عملی اہداف اور اہم الفاظ کی فہرست موجود ہے؛ کسی بھی لفظ کی آواز سنیں یا انگریزی و اردو میں تلاش کریں۔',
+          'یہاں یونٹ کے عملی اہداف اور اہم الفاظ موجود ہیں؛ پہلے لفظ کی آواز اور زور سنیں، پھر Repeat Sentence (+5 XP) دبا کر پورا مثالی جملہ بلند آواز میں دہرائیں۔',
         tryItHint:
-          'Type a word in the search box or tap a speaker icon to hear clear model audio.',
+          'Tap a word’s speaker icon first, then click Hear Sentence and Repeat Sentence (+5 XP) on any unit card.',
         targetSelector: '[data-tour="unit-objectives-vocab"]',
         fallbackSelector: '.unit-vocab-preview-grid',
       },
@@ -1526,35 +1526,35 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 'vocab-deck',
-        eyebrow: 'Hear, Flip, Say & Self-Compare',
-        title: 'Flip for Urdu & IPA, Verify Speech & Compare Coach vs. Your Voice',
-        body: 'Follow the vocabulary loop on every card and use Play Coach vs. Play My Voice right after recording to hear your own pronunciation clearly.',
+        eyebrow: 'Stress First, Then Whole Sentence',
+        title: 'Word Stress Warm-Up, Context Meaning & Repeat Whole Sentence (+5 XP)',
+        body: 'Follow the phonology-first card loop: check Word Stress (CAPS beat) and Warm Up Word at the top, read the Urdu meaning and context sentence, then click Repeat Whole Sentence (+5 XP) — partial sentences automatically open a word-by-word diagnostic feedback popup so you can polish and retry right away!',
         highlights: [
-          'Dual-Speed Audio: listen at 0.85x Slow, 1.0x Natural, or hear the full example sentence',
-          'Say It Aloud (+5 XP): verify your spoken pronunciation with the microphone',
-          'Play Coach vs. Play My Voice: instant in-memory voice self-comparison (auto-wiped on sign-out)',
+          '1. Word Stress & Warm Up Word: check the CAPS syllable beat, hear 0.85x Slow / 1.0x Natural, and test the word first',
+          '2. Context Sentence & Repeat Whole Sentence (+5 XP): repeat the full example sentence aloud to verify the word in natural context',
+          '3. Instant Diagnostic Popup & Self-Compare: incomplete or slipped sentences open word-by-word coaching with live retry and Coach-vs-You playback',
         ],
         urduBody:
-          'پہلے لفظ کا تلفظ سنیں، کارڈ پلٹ کر اردو معنی دیکھیں، بول کر تصدیق (+5 XP) کریں، اور Play Coach و Play My Voice سے اپنی آواز کا موازنہ کریں۔',
+          'پہلے اوپر Word Stress (CAPS) اور Warm Up Word سے لفظ کا تلفظ درست کریں، پھر اردو معنی اور مکمل جملہ پڑھیں، اور Repeat Whole Sentence (+5 XP) دبا کر پورا جملہ بولیں — اگر جملہ ادھورا یا غلط ہو تو فوری فیڈبیک پاپ اپ کھل جاتا ہے!',
         tryItHint:
-          'Tap Listen to hear the word, then Say Aloud and try Compare (Coach → Me).',
+          'Warm up the stressed word at the top, hear the sentence, then click Repeat Whole Sentence (+5 XP) to verify full-sentence delivery.',
         targetSelector: '[data-tour="vocab-stage"]',
         fallbackSelector: '.vocab-deck-stage',
       },
       {
         id: 'vocab-workout',
         eyebrow: 'Sound & Stress Gym',
-        title: 'Pakistani Minimal-Pair Ear Checks & Unit Syllable-Stress Tapping',
-        body: 'Open Sound & Stress Gym to sharpen tricky English sound contrasts and train natural word-stress rhythm across all 24 units.',
+        title: 'Pakistani Minimal-Pair Ear Checks, Syllable Tapping & Diagnostic Coaching',
+        body: 'Open Sound & Stress Gym to sharpen tricky English sound contrasts and train natural word-stress rhythm across all 24 units, backed by instant word-by-word pronunciation feedback popups.',
         highlights: [
-          'Minimal-Pair Ear & Voice (12): test your ear on /v/ vs. /w/, /p/ vs. /f/, Past -ed, and /θ/ vs. /t/ with Nastaliq mouth tips',
-          'Unit Syllable-Stress Tapper: tap the strongest syllable beat on multi-syllable curriculum words and speak them aloud (+5 XP)',
+          'Minimal-Pair Ear & Voice (12): test your ear on /v/ vs. /w/, /p/ vs. /f/, Past -ed, and /θ/ vs. /t/, then repeat the full contrast sentence with instant popup coaching',
+          'Unit Syllable-Stress Tapper: tap the strongest syllable beat on multi-syllable curriculum words and click Say With Beat (+5 XP)',
           'Side-by-Side Voice Check: compare your contrast sentence or stressed word directly against the Coach voice',
         ],
         urduBody:
-          'Sound & Stress Gym میں /v/ بمقابلہ /w/، /p/ بمقابلہ /f/، اور Past -ed کی آوازوں کا فرق سن کر پہچانیں اور الفاظ کے زور والے حصے پر ٹیپ کر کے بولنے کی مشق کریں۔',
+          'Sound & Stress Gym میں /v/ بمقابلہ /w/، /p/ بمقابلہ /f/، اور Past -ed کی آوازوں کا فرق سن کر مکمل جملے کی فوری جانچ کریں اور الفاظ کے زور والے حصے پر ٹیپ کر کے بولنے کی مشق کریں۔',
         tryItHint:
-          'Open Sound & Stress Gym above and try one Mystery Ear Check or Syllable-Stress Tap.',
+          'Open Sound & Stress Gym above and try one Mystery Ear Check, Contrast Sentence, or Syllable-Stress Tap.',
         targetSelector: '[data-tour="vocab-stage"]',
         fallbackSelector: '.vocab-deck-stage',
       },

@@ -37,13 +37,17 @@ import { CompetenciesCard } from '@/components/features/dashboard/CompetenciesCa
 import { StageProgressBar } from '@/components/features/dashboard/StageProgressBar';
 import { FirstStepsQuestCard } from '@/components/features/onboarding/FirstStepsQuestCard';
 import { PlacementInviteBanner } from '@/components/features/placement/PlacementInviteBanner';
+import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
 import {
+  dispatchFluencyXpUpdate,
   subscribeFluencyXpUpdate,
   subscribeUrduSupportUpdate,
 } from '@/lib/events/student-events';
+import { toggleVocabProgressAction } from '@/lib/progress/actions';
+import { deriveSyllableStressChallenge } from '@/lib/speech/pronunciation-workout';
 import {
   getTtsPlaybackSnapshot,
   speakEnglishText,
@@ -912,9 +916,20 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                     ttsSnapshot.phase === 'playing' &&
                     ttsSnapshot.activeText === item.word;
                   const isWordActive = isWordLoading || isWordPlaying;
+                  const stress = deriveSyllableStressChallenge({
+                    ...item,
+                    unitId: selectedSnapshot.unit.id,
+                    unitNumber: selectedSnapshot.unit.orderIndex,
+                    unitTitle: selectedSnapshot.unit.title,
+                    stage: selectedSnapshot.unit.stage,
+                  });
 
                   return (
-                    <div key={item.word} className="today-vocab-mini-card">
+                    <div
+                      key={item.word}
+                      className="today-vocab-mini-card"
+                      style={{ alignItems: 'flex-start' }}
+                    >
                       <button
                         type="button"
                         className={`today-vocab-audio-btn ${isWordActive ? 'is-playing' : ''}`}
@@ -952,12 +967,70 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
                           <span className="today-vocab-ipa mono">
                             {item.ipa}
                           </span>
+                          {stress ? (
+                            <span
+                              className="badge badge-teal mono"
+                              style={{ fontSize: '11.5px' }}
+                            >
+                              {stress.stressPatternLabel}
+                            </span>
+                          ) : null}
                         </div>
                         {urduSupport && item.urdu ? (
                           <div className="today-vocab-urdu" lang="ur" dir="rtl">
                             <bdi className="urdu-gloss-text">{item.urdu}</bdi>
                           </div>
                         ) : null}
+                        <p
+                          style={{
+                            fontSize: '13.5px',
+                            color: '#1E293B',
+                            lineHeight: 1.48,
+                            margin: '4px 0 0',
+                          }}
+                        >
+                          &ldquo;{item.ex}&rdquo;
+                        </p>
+                        <div style={{ marginTop: '6px' }}>
+                          <InlineListenRepeatRow
+                            key={`today-vocab-${selectedSnapshot.unit.id}-${item.word}`}
+                            targetText={item.ex}
+                            mode="sentence"
+                            requiredPhrase={item.word}
+                            compact
+                            showSlowButton={false}
+                            contextLabel={`Vocabulary Sentence · ${item.word}`}
+                            pronunciationHints={[
+                              {
+                                word: item.word,
+                                ipa: item.ipa,
+                                ...(stress
+                                  ? { stress: stress.stressPatternLabel }
+                                  : {}),
+                              },
+                            ]}
+                            listenLabel="Hear Sentence"
+                            repeatLabel="Repeat Sentence"
+                            xpBadgeText="+5 XP"
+                            isVerifiedExternal={item.pronunciationVerified}
+                            onVerified={async () => {
+                              const res = await toggleVocabProgressAction({
+                                unitId: selectedSnapshot.unit.id,
+                                word: item.word,
+                                practiced: true,
+                                pronunciationVerified: true,
+                              });
+                              if (res.ok && res.xpAwarded > 0) {
+                                dispatchFluencyXpUpdate({
+                                  delta: res.xpAwarded,
+                                  ...(res.newTotalXp !== undefined
+                                    ? { newTotalXp: res.newTotalXp }
+                                    : {}),
+                                });
+                              }
+                            }}
+                          />
+                        </div>
                       </div>
 
                       <Link
