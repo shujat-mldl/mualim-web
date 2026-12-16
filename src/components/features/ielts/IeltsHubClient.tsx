@@ -1,0 +1,798 @@
+'use client';
+
+import { useEffect, useMemo, useState, useTransition } from 'react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Compass,
+  GraduationCap,
+  Headphones,
+  Layers,
+  Mic,
+  PenLine,
+  ShieldAlert,
+  Sparkles,
+  Target,
+  Volume2,
+} from 'lucide-react';
+import { useToast } from '@/components/ui/Toast';
+import { UrduGloss } from '@/components/ui/UrduGloss';
+import { subscribeUrduSupportUpdate } from '@/lib/events/student-events';
+import { updateIeltsTrackPreferenceAction } from '@/lib/ielts/actions';
+import {
+  computeIeltsLessonCompletionPct,
+  evaluateAdvisoryReadinessPosture,
+  filterIeltsLessonForTrack,
+  IELTS_FIVE_STAGES,
+  IELTS_TARGET_BAND_OPTIONS,
+  normalizeIeltsCompletedStages,
+} from '@/lib/ielts/band-math';
+import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
+import { getProgressTone } from '@/lib/ui/progress-tone';
+import type {
+  IeltsActiveTrack,
+  IeltsHubCatalogData,
+  IeltsLessonProgressRecord,
+  IeltsPaper,
+  IeltsStudentPreferences,
+} from '@/types/ielts';
+
+interface IeltsHubClientProps {
+  studentFirstName: string;
+  activeCoreUnitId: string;
+  initialUrduSupport: boolean;
+  completedCoreUnits: number;
+  totalCoreUnits: number;
+  catalog: IeltsHubCatalogData;
+  initialPreferences: IeltsStudentPreferences;
+  progressByLessonId: Record<string, IeltsLessonProgressRecord>;
+}
+
+const PAPER_LABELS: Record<IeltsPaper, string> = {
+  orientation: 'Exam Orientation',
+  reading: 'Reading Paper',
+  writing_task1: 'Writing Task 1',
+  writing_task2: 'Writing Task 2',
+  listening: 'Listening Paper',
+  speaking: 'Speaking Interview',
+  idea_bank: 'Idea & Lexis Vault',
+  recall_mock: 'Recall & Mocks',
+};
+
+function getPaperIcon(paper: IeltsPaper) {
+  switch (paper) {
+    case 'reading':
+      return BookOpen;
+    case 'writing_task1':
+    case 'writing_task2':
+      return PenLine;
+    case 'listening':
+      return Headphones;
+    case 'speaking':
+      return Mic;
+    case 'idea_bank':
+      return Layers;
+    case 'recall_mock':
+      return Award;
+    default:
+      return Compass;
+  }
+}
+
+export function IeltsHubClient({
+  studentFirstName,
+  activeCoreUnitId,
+  initialUrduSupport,
+  completedCoreUnits,
+  totalCoreUnits,
+  catalog,
+  initialPreferences,
+  progressByLessonId,
+}: IeltsHubClientProps) {
+  const { showToast } = useToast();
+  const [urduSupport, setUrduSupport] = useState(initialUrduSupport);
+  const [selectedTrack, setSelectedTrack] = useState<IeltsActiveTrack>(
+    initialPreferences.selectedTrack
+  );
+  const [targetBand, setTargetBand] = useState<number>(
+    initialPreferences.targetBand
+  );
+  const [trackViewScope, setTrackViewScope] = useState<'my_track' | 'all'>(
+    'my_track'
+  );
+  const [isSavingPref, startSavingPref] = useTransition();
+
+  useEffect(() => {
+    const unsub = subscribeUrduSupportUpdate((enabled) => {
+      setUrduSupport(enabled);
+    });
+    return () => {
+      unsub();
+      stopSpeechPlayback();
+    };
+  }, []);
+
+  const readiness = useMemo(
+    () =>
+      evaluateAdvisoryReadinessPosture(
+        completedCoreUnits,
+        catalog.advisoryPrerequisite.recommendedCoreUnitCount
+      ),
+    [
+      completedCoreUnits,
+      catalog.advisoryPrerequisite.recommendedCoreUnitCount,
+    ]
+  );
+
+  const overallStats = useMemo(() => {
+    const allSkillLessons = catalog.modules.flatMap((m) => m.lessons ?? []);
+    const totalStages = allSkillLessons.length * 5;
+    let completedStagesTotal = 0;
+    let masteredLessons = 0;
+
+    for (const lesson of allSkillLessons) {
+      const stages = normalizeIeltsCompletedStages(
+        progressByLessonId[lesson.id]?.completedStages ?? []
+      );
+      completedStagesTotal += stages.length;
+      if (stages.length === 5) {
+        masteredLessons += 1;
+      }
+    }
+
+    const overallPct =
+      totalStages > 0
+        ? Math.round((completedStagesTotal / totalStages) * 100)
+        : 0;
+    return {
+      totalSkillLessons: allSkillLessons.length,
+      masteredLessons,
+      overallPct,
+    };
+  }, [catalog.modules, progressByLessonId]);
+
+  const overallTone = getProgressTone(overallStats.overallPct);
+  const coreProgressTone = getProgressTone(readiness.completionPct);
+
+  const handleTrackSwitch = (nextTrack: IeltsActiveTrack) => {
+    setSelectedTrack(nextTrack);
+    startSavingPref(async () => {
+      const res = await updateIeltsTrackPreferenceAction({
+        track: nextTrack,
+        targetBand,
+      });
+      if (!res.ok) {
+        showToast(res.error ?? 'Could not save track preference.', 'warn');
+        return;
+      }
+      showToast(
+        nextTrack === 'academic'
+          ? 'Switched to IELTS Academic Track.'
+          : 'Switched to IELTS General Training Track.',
+        'success'
+      );
+    });
+  };
+
+  const handleTargetBandChange = (nextBand: number) => {
+    setTargetBand(nextBand);
+    startSavingPref(async () => {
+      const res = await updateIeltsTrackPreferenceAction({
+        track: selectedTrack,
+        targetBand: nextBand,
+      });
+      if (!res.ok) {
+        showToast(res.error ?? 'Could not update target band.', 'warn');
+        return;
+      }
+      showToast(`Target band set to Band ${nextBand.toFixed(1)}+.`, 'success');
+    });
+  };
+
+  const handlePlayHubBriefing = () => {
+    speakEnglishText(
+      `Welcome to the IELTS Preparation Studio, ${studentFirstName}. Every module from M1 to M8 is openly unlocked. Start with M1 Lesson 1 to master official nine-band rounding, Writing Task 2 double weighting, and Reading zero-transfer pacing.`
+    );
+  };
+
+  const firstBridgeMarkerAssigned = { done: false };
+
+  return (
+    <div className="ielts-shell">
+      {/* Daylight Game Studio IELTS Hero */}
+      <section className="ielts-hero">
+        <div className="ielts-hero-top">
+          <div className="ielts-hero-badges">
+            <span className="badge badge-gold">
+              <GraduationCap size={14} aria-hidden="true" />
+              <span>Post-Unit-24 Exam Mastery</span>
+            </span>
+            <span className="badge badge-emerald">
+              <Sparkles size={14} aria-hidden="true" />
+              <span>100% Open Access</span>
+            </span>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm ielts-hero-audio-btn"
+            onClick={handlePlayHubBriefing}
+          >
+            <Volume2 size={15} aria-hidden="true" />
+            <span>Hear Coach Briefing</span>
+          </button>
+        </div>
+
+        <div className="ielts-hero-main">
+          <div className="ielts-hero-copy">
+            <h1 className="ielts-hero-title">
+              IELTS Academic &amp; General Training Studio (Band 6.0 → 7.5+)
+            </h1>
+            <p className="ielts-hero-lead">
+              Master official 9-band scoring mechanics, all 12 Reading
+              archetypes, Academic visual reports &amp; General Training
+              letters, single-play Listening distractors, and unscripted 3-part
+              Speaking through our 5-Stage Cognitive Loop.
+            </p>
+            {urduSupport ? (
+              <div className="ielts-hero-urdu">
+                <UrduGloss text="یہ آئی ایل ٹی ایس اسٹوڈیو بنیادی 24 یونٹس کے بعد بینڈ 6.0 سے 7.5+ تک عملی تیاری کے لیے بنایا گیا ہے — تمام 8 ماڈیولز پہلے دن سے کھلے ہیں۔" />
+              </div>
+            ) : null}
+          </div>
+
+          <div className="ielts-hero-progress-card">
+            <div className="ielts-hero-progress-row">
+              <span className="ielts-hero-progress-label">
+                IELTS Studio Progress
+              </span>
+              <span className="mono ielts-hero-progress-val">
+                {overallStats.overallPct}% · {overallStats.masteredLessons}/
+                {overallStats.totalSkillLessons} lessons
+              </span>
+            </div>
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-label="Overall IELTS Studio mastery progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={overallStats.overallPct}
+              style={{
+                background: 'rgba(255, 255, 255, 0.2)',
+                borderColor: 'rgba(255, 255, 255, 0.3)',
+              }}
+            >
+              <div
+                className={overallTone.fillClass}
+                style={{ width: overallTone.barWidthCss }}
+              />
+            </div>
+            <div className="ielts-hero-progress-meta">
+              <span>
+                Target: <strong>Band {targetBand.toFixed(1)}+</strong>
+              </span>
+              <span>
+                {catalog.authoredSkillLessons} live 5-stage lesson ·{' '}
+                {catalog.modules.length} modules
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Post-Unit-24 Open Advisory Banner */}
+      <section
+        className="ielts-advisory-banner"
+        data-tour="ielts-advisory-banner"
+        aria-label="Post-Unit-24 readiness advisory"
+      >
+        <div className="ielts-advisory-left">
+          <div className="ielts-advisory-heading-row">
+            <span className="badge badge-amber">
+              <ShieldAlert size={14} aria-hidden="true" />
+              <span>Advisory Readiness · 100% Open Access — Nothing Is Locked</span>
+            </span>
+            <span className="mono ielts-advisory-count">
+              {completedCoreUnits} / {totalCoreUnits} Core SpeakUp Units
+              Mastered
+            </span>
+          </div>
+          <h2 className="ielts-advisory-title">{readiness.headline}</h2>
+          <p className="ielts-advisory-body">{readiness.guidance}</p>
+
+          <div
+            className="progress-track"
+            role="progressbar"
+            aria-label="Core 24-unit foundation readiness"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={readiness.completionPct}
+            style={{ maxWidth: '420px', marginTop: '10px' }}
+          >
+            <div
+              className={coreProgressTone.fillClass}
+              style={{ width: coreProgressTone.barWidthCss }}
+            />
+          </div>
+        </div>
+
+        <div className="ielts-advisory-actions">
+          <Link
+            href="/ielts/lessons/ielts-m1-l1"
+            className="btn btn-primary btn-sm"
+          >
+            <span>Start M1 Lesson 1: 9-Band Mechanics →</span>
+          </Link>
+          {completedCoreUnits < totalCoreUnits ? (
+            <Link
+              href={`/units/${activeCoreUnitId}`}
+              className="btn btn-secondary btn-sm"
+            >
+              <span>Continue Core Unit →</span>
+            </Link>
+          ) : null}
+        </div>
+      </section>
+
+      {/* Track Switcher & Target Band Control Bar */}
+      <section
+        className="mualim-card ielts-controls-card"
+        data-tour="ielts-track-switcher"
+        aria-label="IELTS Track and Target Band Settings"
+      >
+        <div className="ielts-control-group">
+          <div className="ielts-control-label">
+            <Target size={15} aria-hidden="true" />
+            <span>Active IELTS Track</span>
+          </div>
+          <div
+            className="segmented"
+            role="group"
+            aria-label="Select IELTS Track"
+          >
+            <button
+              type="button"
+              className={`segmented-btn ${selectedTrack === 'academic' ? 'active' : ''}`}
+              aria-pressed={selectedTrack === 'academic'}
+              disabled={isSavingPref}
+              onClick={() => handleTrackSwitch('academic')}
+            >
+              Academic Track
+            </button>
+            <button
+              type="button"
+              className={`segmented-btn ${selectedTrack === 'general_training' ? 'active' : ''}`}
+              aria-pressed={selectedTrack === 'general_training'}
+              disabled={isSavingPref}
+              onClick={() => handleTrackSwitch('general_training')}
+            >
+              General Training Track
+            </button>
+          </div>
+        </div>
+
+        <div className="ielts-control-group">
+          <div className="ielts-control-label">
+            <Award size={15} aria-hidden="true" />
+            <span>Target Band Goal</span>
+          </div>
+          <div
+            className="ielts-band-pills"
+            role="group"
+            aria-label="Select Target IELTS Band"
+          >
+            {IELTS_TARGET_BAND_OPTIONS.map((band) => (
+              <button
+                key={band}
+                type="button"
+                className={`ielts-band-pill mono ${Math.abs(targetBand - band) < 0.01 ? 'active' : ''}`}
+                aria-pressed={Math.abs(targetBand - band) < 0.01}
+                disabled={isSavingPref}
+                onClick={() => handleTargetBandChange(band)}
+              >
+                {band === 8.0 ? '8.0+' : band.toFixed(1)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="ielts-control-group">
+          <div className="ielts-control-label">
+            <Compass size={15} aria-hidden="true" />
+            <span>Lesson Filter</span>
+          </div>
+          <div
+            className="segmented"
+            role="group"
+            aria-label="Filter lessons by track"
+          >
+            <button
+              type="button"
+              className={`segmented-btn ${trackViewScope === 'my_track' ? 'active' : ''}`}
+              aria-pressed={trackViewScope === 'my_track'}
+              onClick={() => setTrackViewScope('my_track')}
+            >
+              My Track
+            </button>
+            <button
+              type="button"
+              className={`segmented-btn ${trackViewScope === 'all' ? 'active' : ''}`}
+              aria-pressed={trackViewScope === 'all'}
+              onClick={() => setTrackViewScope('all')}
+            >
+              All Tracks
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* M1–M8 Module & Lesson Explorer */}
+      <section
+        className="ielts-modules-stack"
+        data-tour="ielts-module-grid"
+        aria-label="IELTS M1 to M8 Curriculum Modules"
+      >
+        {catalog.modules.map((mod) => {
+          const PaperIcon = getPaperIcon(mod.paperFocus);
+
+          if (mod.lessons) {
+            const visibleLessons =
+              trackViewScope === 'all'
+                ? mod.lessons
+                : mod.lessons.filter((lesson) =>
+                    filterIeltsLessonForTrack(lesson.track, selectedTrack)
+                  );
+
+            const modCompletedStages = mod.lessons.reduce((sum, l) => {
+              return (
+                sum +
+                normalizeIeltsCompletedStages(
+                  progressByLessonId[l.id]?.completedStages ?? []
+                ).length
+              );
+            }, 0);
+            const modPct =
+              mod.lessons.length > 0
+                ? Math.round(
+                    (modCompletedStages / (mod.lessons.length * 5)) * 100
+                  )
+                : 0;
+            const modTone = getProgressTone(modPct);
+
+            return (
+              <article key={mod.id} className="mualim-card ielts-module-card">
+                <header className="ielts-module-header">
+                  <div className="ielts-module-title-block">
+                    <div className="ielts-module-badges">
+                      <span className="badge badge-teal mono">{mod.code}</span>
+                      <span className="badge badge-neutral">
+                        <PaperIcon size={13} aria-hidden="true" />
+                        <span>{PAPER_LABELS[mod.paperFocus]}</span>
+                      </span>
+                      <span className="badge badge-neutral mono">
+                        Wave {mod.deliveryWave}
+                      </span>
+                      {mod.authoredLessonCount > 0 ? (
+                        <span className="badge badge-emerald">
+                          {mod.authoredLessonCount} Live Now
+                        </span>
+                      ) : (
+                        <span className="badge badge-amber">
+                          Blueprint Open · Spiral Bridges Active
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="ielts-module-title">{mod.title}</h2>
+                  </div>
+
+                  <div className="ielts-module-progress-box">
+                    <div className="ielts-module-progress-labels">
+                      <span>Module Mastery</span>
+                      <strong
+                        className="mono"
+                        style={{ color: modTone.textHex }}
+                      >
+                        {modPct}%
+                      </strong>
+                    </div>
+                    <div
+                      className="progress-track"
+                      role="progressbar"
+                      aria-label={`${mod.code} ${mod.title} progress`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={modPct}
+                    >
+                      <div
+                        className={modTone.fillClass}
+                        style={{ width: modTone.barWidthCss }}
+                      />
+                    </div>
+                  </div>
+                </header>
+
+                <div className="ielts-lessons-grid">
+                  {visibleLessons.map((lesson) => {
+                    const progress = progressByLessonId[lesson.id];
+                    const completedStages = normalizeIeltsCompletedStages(
+                      progress?.completedStages ?? []
+                    );
+                    const lessonPct =
+                      computeIeltsLessonCompletionPct(completedStages);
+                    const matchesTrack = filterIeltsLessonForTrack(
+                      lesson.track,
+                      selectedTrack
+                    );
+                    const isFirstBridgeContainer =
+                      !firstBridgeMarkerAssigned.done &&
+                      lesson.spiralBridges.length > 0;
+                    if (isFirstBridgeContainer) {
+                      firstBridgeMarkerAssigned.done = true;
+                    }
+
+                    return (
+                      <div
+                        key={lesson.id}
+                        className={`ielts-lesson-card ${lesson.isAuthored ? 'is-authored' : 'is-skeleton'} ${matchesTrack ? '' : 'is-other-track'}`}
+                      >
+                        <div className="ielts-lesson-card-top">
+                          <span className="mono ielts-lesson-code">
+                            {mod.code} · Lesson {lesson.orderIndex}
+                          </span>
+                          <div className="ielts-lesson-meta-pills">
+                            <span
+                              className={`badge ${
+                                lesson.track === 'academic'
+                                  ? 'badge-teal'
+                                  : lesson.track === 'general_training'
+                                    ? 'badge-amber'
+                                    : 'badge-neutral'
+                              }`}
+                            >
+                              {lesson.track === 'academic'
+                                ? 'Academic'
+                                : lesson.track === 'general_training'
+                                  ? 'General Training'
+                                  : 'Academic & GT'}
+                            </span>
+                            <span className="ielts-time-chip mono">
+                              <Clock size={12} aria-hidden="true" />
+                              <span>{lesson.estimatedTotalMin}m</span>
+                            </span>
+                          </div>
+                        </div>
+
+                        <h3 className="ielts-lesson-title">{lesson.title}</h3>
+
+                        <div className="ielts-criteria-row">
+                          {lesson.targetCriteria.map((crit) => (
+                            <span
+                              key={crit}
+                              className="ielts-criterion-chip mono"
+                            >
+                              {crit.replace(/_/g, ' ')}
+                            </span>
+                          ))}
+                        </div>
+
+                        {lesson.isAuthored ? (
+                          <div className="ielts-five-dot-row">
+                            {IELTS_FIVE_STAGES.map((stage) => {
+                              const done = completedStages.includes(
+                                stage.index
+                              );
+                              return (
+                                <span
+                                  key={stage.key}
+                                  className={`ielts-stage-dot ${done ? 'is-done' : ''}`}
+                                  title={`${stage.label}${done ? ' (Completed)' : ''}`}
+                                >
+                                  {done ? '✓' : stage.index + 1}{' '}
+                                  {stage.shortLabel}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div className="ielts-timing-plan-note">
+                            5-Stage Plan: Overview {lesson.stageTimingPlan.overviewMin}m ·
+                            ELI5 {lesson.stageTimingPlan.eli5Min}m · Core{' '}
+                            {lesson.stageTimingPlan.coreConceptMin}m · Mastery{' '}
+                            {lesson.stageTimingPlan.masteryMin}m · Recall{' '}
+                            {lesson.stageTimingPlan.recallMin}m
+                          </div>
+                        )}
+
+                        {/* 1-Click Spiral Foundation Bridges back to u1–u24 */}
+                        <div
+                          className="ielts-spiral-bridges-wrap"
+                          data-tour={
+                            isFirstBridgeContainer
+                              ? 'ielts-spiral-bridges'
+                              : undefined
+                          }
+                        >
+                          <span className="ielts-spiral-label">
+                            Spiral Foundation Bridges:
+                          </span>
+                          <div className="ielts-spiral-chips">
+                            {lesson.spiralBridges.map((bridge) => {
+                              const resolved =
+                                catalog.spiralBridgeLookup[bridge.coreLessonId];
+                              return (
+                                <Link
+                                  key={bridge.coreLessonId}
+                                  href={`/lessons/${bridge.coreLessonId}`}
+                                  className="ielts-spiral-chip"
+                                  title={bridge.prerequisiteSkillLabel}
+                                >
+                                  <span>
+                                    Unit{' '}
+                                    {resolved?.coreUnitNumber ??
+                                      bridge.coreUnitId.toUpperCase()}{' '}
+                                    ·{' '}
+                                    {resolved?.coreLessonTitle ??
+                                      bridge.coreLessonId}
+                                  </span>
+                                  <ArrowRight size={12} aria-hidden="true" />
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="ielts-lesson-card-footer">
+                          {lesson.isAuthored ? (
+                            <Link
+                              href={`/ielts/lessons/${lesson.id}`}
+                              className={`btn ${lessonPct === 100 ? 'btn-secondary' : 'btn-primary'} btn-sm`}
+                            >
+                              {lessonPct === 100 ? (
+                                <>
+                                  <CheckCircle2 size={15} aria-hidden="true" />
+                                  <span>Review Mastered ✓</span>
+                                </>
+                              ) : completedStages.length > 0 ? (
+                                <span>
+                                  Continue Lesson ({completedStages.length}/5) →
+                                </span>
+                              ) : (
+                                <span>Start 5-Stage Lesson →</span>
+                              )}
+                            </Link>
+                          ) : (
+                            <Link
+                              href={`/ielts/lessons/${lesson.id}`}
+                              className="btn btn-secondary btn-sm"
+                            >
+                              <span>Preview Wave {mod.deliveryWave} Blueprint →</span>
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          }
+
+          if (mod.themeDossiers) {
+            return (
+              <article key={mod.id} className="mualim-card ielts-module-card">
+                <header className="ielts-module-header">
+                  <div className="ielts-module-title-block">
+                    <div className="ielts-module-badges">
+                      <span className="badge badge-gold mono">{mod.code}</span>
+                      <span className="badge badge-neutral">
+                        <Layers size={13} aria-hidden="true" />
+                        <span>12 Global Macro-Theme Dossiers</span>
+                      </span>
+                      <span className="badge badge-neutral mono">
+                        Wave {mod.deliveryWave}
+                      </span>
+                    </div>
+                    <h2 className="ielts-module-title">{mod.title}</h2>
+                  </div>
+                </header>
+
+                <div className="ielts-dossiers-grid">
+                  {mod.themeDossiers.map((dossier) => {
+                    const themeMeta = catalog.macroThemes.find(
+                      (t) => t.id === dossier.macroThemeId
+                    );
+                    return (
+                      <div key={dossier.id} className="ielts-dossier-card">
+                        <div className="ielts-dossier-top">
+                          <span className="mono ielts-lesson-code">
+                            Theme {dossier.orderIndex}
+                          </span>
+                          <span className="badge badge-neutral mono">
+                            {dossier.plannedCollocationClusterCount} collocations
+                            · {dossier.plannedThesisDebatePairCount} debates
+                          </span>
+                        </div>
+                        <h3 className="ielts-dossier-title">{dossier.title}</h3>
+                        {themeMeta ? (
+                          <p className="ielts-dossier-focus">
+                            {themeMeta.domainFocus}
+                          </p>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          }
+
+          if (mod.mockSimulations) {
+            return (
+              <article key={mod.id} className="mualim-card ielts-module-card">
+                <header className="ielts-module-header">
+                  <div className="ielts-module-title-block">
+                    <div className="ielts-module-badges">
+                      <span className="badge badge-emerald mono">
+                        {mod.code}
+                      </span>
+                      <span className="badge badge-neutral">
+                        <Award size={13} aria-hidden="true" />
+                        <span>
+                          Spaced Vault, Full Mocks &amp; 4 Single-Paper Retakes
+                        </span>
+                      </span>
+                      <span className="badge badge-neutral mono">
+                        Wave {mod.deliveryWave}
+                      </span>
+                    </div>
+                    <h2 className="ielts-module-title">{mod.title}</h2>
+                  </div>
+                </header>
+
+                <div className="ielts-mocks-grid">
+                  {mod.mockSimulations.map((sim) => (
+                    <div key={sim.id} className="ielts-mock-card">
+                      <div className="ielts-lesson-card-top">
+                        <span className="mono ielts-lesson-code">
+                          {sim.mode === 'spaced_recall_vault'
+                            ? 'Spaced Vault'
+                            : sim.mode === 'one_skill_retake'
+                              ? 'One-Skill Retake'
+                              : 'Full Exam Mock'}
+                        </span>
+                        <span className="ielts-time-chip mono">
+                          <Clock size={12} aria-hidden="true" />
+                          <span>{sim.durationMin}m</span>
+                        </span>
+                      </div>
+                      <h3 className="ielts-dossier-title">{sim.title}</h3>
+                      <div className="ielts-criteria-row">
+                        {sim.coveredPapers.map((p) => (
+                          <span key={p} className="ielts-criterion-chip mono">
+                            {p.replace(/_/g, ' ')}
+                          </span>
+                        ))}
+                        {sim.spacedIntervalsDays ? (
+                          <span className="badge badge-emerald mono">
+                            {sim.spacedIntervalsDays.join('d → ')}d
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            );
+          }
+
+          return null;
+        })}
+      </section>
+    </div>
+  );
+}

@@ -24,6 +24,20 @@ export type UserRoleDb = 'student' | 'teacher' | 'coordinator';
 
 export type PlacedStageDb = 'foundation' | 'developing' | 'intermediate';
 
+export type IeltsTrackDb = 'academic' | 'general_training';
+
+export type IeltsMockTrackDb = 'academic' | 'general_training' | 'both';
+
+export type IeltsSkillModuleDb = 'm1' | 'm2' | 'm3' | 'm4' | 'm5' | 'm6';
+
+export type IeltsMockModeDb =
+  | 'spaced_recall_vault'
+  | 'full_mock_academic'
+  | 'full_mock_general_training'
+  | 'one_skill_retake';
+
+export type IeltsMockStatusDb = 'in_progress' | 'completed';
+
 export interface Database {
   public: {
     Tables: {
@@ -445,6 +459,190 @@ export interface Database {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      ielts_preferences: {
+        Row: {
+          user_id: string;
+          selected_track: IeltsTrackDb;
+          target_band: number;
+          triage_completed_at: string | null;
+          weakest_criteria: Json;
+          updated_at: string;
+        };
+        Insert: {
+          user_id: string;
+          selected_track?: IeltsTrackDb;
+          target_band?: number;
+          triage_completed_at?: string | null;
+          weakest_criteria?: Json;
+          updated_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          selected_track?: IeltsTrackDb;
+          target_band?: number;
+          triage_completed_at?: string | null;
+          weakest_criteria?: Json;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ielts_preferences_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      ielts_lesson_progress: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          module_id: IeltsSkillModuleDb;
+          completed_stages: number[];
+          core_micro_check_passed: boolean;
+          mastery_passed: boolean;
+          mastery_score_pct: number | null;
+          estimated_band: number | null;
+          mastery_payload: Json;
+          recall_passed: boolean;
+          recall_score_pct: number | null;
+          milestone_awarded: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          module_id: IeltsSkillModuleDb;
+          completed_stages?: number[];
+          core_micro_check_passed?: boolean;
+          mastery_passed?: boolean;
+          mastery_score_pct?: number | null;
+          estimated_band?: number | null;
+          mastery_payload?: Json;
+          recall_passed?: boolean;
+          recall_score_pct?: number | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          module_id?: IeltsSkillModuleDb;
+          completed_stages?: number[];
+          core_micro_check_passed?: boolean;
+          mastery_passed?: boolean;
+          mastery_score_pct?: number | null;
+          estimated_band?: number | null;
+          mastery_payload?: Json;
+          recall_passed?: boolean;
+          recall_score_pct?: number | null;
+          milestone_awarded?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ielts_lesson_progress_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      ielts_recall_items: {
+        Row: {
+          id: string;
+          user_id: string;
+          lesson_id: string;
+          item_key: string;
+          error_genome_tag: string;
+          interval_index: number;
+          interval_days: number;
+          next_due_at: string;
+          last_reviewed_at: string | null;
+          mastered: boolean;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          item_key: string;
+          error_genome_tag: string;
+          interval_index?: number;
+          interval_days?: number;
+          next_due_at?: string;
+          last_reviewed_at?: string | null;
+          mastered?: boolean;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          item_key?: string;
+          error_genome_tag?: string;
+          interval_index?: number;
+          interval_days?: number;
+          next_due_at?: string;
+          last_reviewed_at?: string | null;
+          mastered?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ielts_recall_items_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      ielts_mock_attempts: {
+        Row: {
+          id: string;
+          user_id: string;
+          slot_id: string;
+          mode: IeltsMockModeDb;
+          track: IeltsMockTrackDb;
+          overall_band: number | null;
+          paper_bands_json: Json;
+          status: IeltsMockStatusDb;
+          started_at: string;
+          completed_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          slot_id: string;
+          mode: IeltsMockModeDb;
+          track: IeltsMockTrackDb;
+          overall_band?: number | null;
+          paper_bands_json?: Json;
+          status?: IeltsMockStatusDb;
+          started_at?: string;
+          completed_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          slot_id?: string;
+          mode?: IeltsMockModeDb;
+          track?: IeltsMockTrackDb;
+          overall_band?: number | null;
+          paper_bands_json?: Json;
+          status?: IeltsMockStatusDb;
+          started_at?: string;
+          completed_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ielts_mock_attempts_user_id_fkey';
+            columns: ['user_id'];
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
       };
     };
     Views: Record<string, never>;

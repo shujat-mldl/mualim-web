@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CURRICULUM_BLUEPRINT } from '../curriculum/blueprint.ts';
@@ -7,6 +7,10 @@ import {
   IELTS_MACRO_THEMES,
   IELTS_MODULES_BLUEPRINT,
 } from '../curriculum/ielts/blueprint.ts';
+import {
+  loadAndValidateAuthoredIeltsModules,
+  type LoadedIeltsModulesResult,
+} from '../curriculum/ielts/load-modules.ts';
 import {
   findIeltsForbiddenTerms,
   IELTS_LISTENING_ARCHETYPES,
@@ -19,6 +23,11 @@ import {
   ieltsBlueprintCatalogSchema,
 } from '../curriculum/ielts/schema.ts';
 import type { IeltsBlueprintCatalog } from '../src/types/ielts.ts';
+import {
+  compileGeneratedIeltsSource,
+  GENERATED_IELTS_PATH,
+  IELTS_UNITS_DIR,
+} from './compile-ielts.ts';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(SCRIPT_DIR, '..');
@@ -32,10 +41,22 @@ const EXPECTED_SKILL_LESSON_COUNTS: Record<string, number> = {
   m6: 6,
 };
 
-const SOURCE_FILES_TO_SCAN = [
+const CORE_SOURCE_FILES_TO_SCAN = [
   'src/types/ielts.ts',
   'curriculum/ielts/schema.ts',
   'curriculum/ielts/blueprint.ts',
+] as const;
+
+const PHASE3A_RUNTIME_FILES_TO_SCAN = [
+  'curriculum/ielts/load-modules.ts',
+  'src/lib/ielts/generated-ielts.ts',
+  'src/lib/ielts/band-math.ts',
+  'src/lib/ielts/queries.ts',
+  'src/lib/ielts/actions.ts',
+  'src/app/(student)/ielts/page.tsx',
+  'src/components/features/ielts/IeltsHubClient.tsx',
+  'src/app/(student)/ielts/lessons/[lessonId]/page.tsx',
+  'src/components/features/ielts/IeltsLessonWorkspaceClient.tsx',
 ] as const;
 
 export interface IeltsBlueprintValidationReport {
@@ -62,6 +83,15 @@ export interface IeltsBlueprintValidationReport {
   };
   hardLocked: boolean;
   scannedFiles: readonly string[];
+}
+
+export interface IeltsFullValidationReport {
+  ok: boolean;
+  errors: string[];
+  blueprint: IeltsBlueprintValidationReport;
+  authored: LoadedIeltsModulesResult | null;
+  generatedInSync: boolean;
+  scannedRuntimeFiles: string[];
 }
 
 export function validateIeltsBlueprintCatalog(
@@ -312,7 +342,12 @@ export function validateIeltsBlueprintCatalog(
         }
       });
 
-      for (const requiredPaper of ['listening', 'reading', 'writing', 'speaking']) {
+      for (const requiredPaper of [
+        'listening',
+        'reading',
+        'writing',
+        'speaking',
+      ]) {
         if (!oneSkillRetakePapers.has(requiredPaper)) {
           errors.push(
             `[m8-retakes] Missing dedicated single-paper one_skill_retake slot for "${requiredPaper}"`
@@ -377,7 +412,7 @@ export function validateIeltsBlueprintCatalog(
   }
 
   // 7. Source-file forbidden-terms scan
-  for (const relPath of SOURCE_FILES_TO_SCAN) {
+  for (const relPath of CORE_SOURCE_FILES_TO_SCAN) {
     const raw = readFileSync(resolve(ROOT_DIR, relPath), 'utf8');
     const forbidden = findIeltsForbiddenTerms(raw);
     if (forbidden.length > 0) {
@@ -410,7 +445,73 @@ export function validateIeltsBlueprintCatalog(
       macroThemesAcrossSkillLessons: skillMacroThemesSeen.size,
     },
     hardLocked: catalog.advisoryPrerequisite.hardLocked,
-    scannedFiles: SOURCE_FILES_TO_SCAN,
+    scannedFiles: CORE_SOURCE_FILES_TO_SCAN,
+  };
+}
+
+export function validateIeltsFullPipeline(): IeltsFullValidationReport {
+  const blueprint = validateIeltsBlueprintCatalog();
+  const errors = [...blueprint.errors];
+  let authored: LoadedIeltsModulesResult | null = null;
+  let generatedInSync = false;
+
+  // 1. Validate all authored JSON files in curriculum/ielts/units/*.json
+  try {
+    authored = loadAndValidateAuthoredIeltsModules({
+      unitsDir: IELTS_UNITS_DIR,
+      strictAll: false,
+    });
+  } catch (err) {
+    errors.push(
+      `[authored] ${err instanceof Error ? err.message : String(err)}`
+    );
+  }
+
+  // 2. Verify compiled src/lib/ielts/generated-ielts.ts exists & matches compiler output
+  if (authored) {
+    const expectedCompiled = compileGeneratedIeltsSource(authored);
+    if (!existsSync(GENERATED_IELTS_PATH)) {
+      errors.push(
+        '[compile-sync] Missing src/lib/ielts/generated-ielts.ts. Run `npm run ielts:compile`.'
+      );
+    } else {
+      const existing = readFileSync(GENERATED_IELTS_PATH, 'utf8');
+      if (existing !== expectedCompiled) {
+        errors.push(
+          '[compile-sync] src/lib/ielts/generated-ielts.ts is out of sync with curriculum/ielts/. Run `npm run ielts:compile`.'
+        );
+      } else {
+        generatedInSync = true;
+      }
+    }
+  }
+
+  // 3. Scan authored JSON files and Phase-3A runtime IELTS source files for forbidden terms
+  const scannedRuntimeFiles: string[] = [];
+  const filesToCheck = [
+    ...(authored?.authoredFilesLoaded ?? []),
+    ...PHASE3A_RUNTIME_FILES_TO_SCAN,
+  ];
+  for (const relPath of filesToCheck) {
+    const absPath = resolve(ROOT_DIR, relPath);
+    if (!existsSync(absPath)) continue;
+    scannedRuntimeFiles.push(relPath);
+    const raw = readFileSync(absPath, 'utf8');
+    const forbidden = findIeltsForbiddenTerms(raw);
+    if (forbidden.length > 0) {
+      errors.push(
+        `[hygiene] Forbidden terms found in ${relPath}: ${forbidden.join(', ')}`
+      );
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    errors,
+    blueprint,
+    authored,
+    generatedInSync,
+    scannedRuntimeFiles,
   };
 }
 
@@ -419,25 +520,27 @@ const isDirectRun =
   resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isDirectRun) {
-  const report = validateIeltsBlueprintCatalog();
-  if (!report.ok) {
+  const full = validateIeltsFullPipeline();
+  if (!full.ok) {
     console.error(
-      `[ielts:validate] FAIL — ${report.errors.length} error(s) detected:`
+      `[ielts:validate] FAIL — ${full.errors.length} error(s) detected:`
     );
-    for (const err of report.errors) {
+    for (const err of full.errors) {
       console.error(`  - ${err}`);
     }
     process.exit(1);
   }
 
+  const report = full.blueprint;
   const modBreakdown = Object.entries(report.counts.lessonsPerModule)
     .map(([k, v]) => `${k.toUpperCase()}:${v}`)
     .join(' ');
+  const authoredCount = full.authored?.authoredSkillLessonCount ?? 0;
 
   console.log(
-    `[ielts:validate] PASS — ${report.counts.modules} modules (${modBreakdown} = ${report.counts.skillLessons} skill lessons), ${report.counts.themeDossiers} M7 dossiers, ${report.counts.recallMockSlots} M8 recall/mock slots | ` +
+    `[ielts:validate] PASS — ${report.counts.modules} modules (${modBreakdown} = ${report.counts.skillLessons} skill lessons, ${authoredCount} authored), ${report.counts.themeDossiers} M7 dossiers, ${report.counts.recallMockSlots} M8 recall/mock slots | ` +
       `Coverage: Reading ${report.coverage.readingArchetypes}/12, Task1 ${report.coverage.writingTask1Genres}/10, Task2 ${report.coverage.writingTask2Genres}/5, ` +
       `Listening ${report.coverage.listeningSections}/4 sec & ${report.coverage.listeningArchetypes}/6 types, Speaking ${report.coverage.speakingPartFocuses}/4 modes, Themes ${report.coverage.macroThemesAcrossSkillLessons}/12 | ` +
-      `Bridges: ${report.counts.verifiedSpiralBridges} verified across ${report.counts.uniqueCoreUnitsBridged}/${CURRICULUM_BLUEPRINT.length} core units (hardLocked=${String(report.hardLocked)}) | 0 schema errors, 0 forbidden terms.`
+      `Bridges: ${report.counts.verifiedSpiralBridges} verified across ${report.counts.uniqueCoreUnitsBridged}/${CURRICULUM_BLUEPRINT.length} core units (hardLocked=${String(report.hardLocked)}) | generated-ielts.ts in sync (${full.scannedRuntimeFiles.length} runtime/JSON files scanned) | 0 schema errors, 0 forbidden terms.`
   );
 }

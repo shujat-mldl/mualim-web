@@ -288,7 +288,7 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     );
   });
 
-  it('tour-registry.ts defines all 18 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
+  it('tour-registry.ts defines all 20 student route & lesson sub-beat tours (including Listening Quests, 2-Up Partner, IELTS Studio, and all 6 inside-lesson steps), resolves every pathname & studio/lesson context accurately, and populates rich highlights + Urdu steps', () => {
     const expectedKeys: OnboardingRouteKey[] = [
       'today',
       'learning-path',
@@ -308,10 +308,12 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
       'feedback',
       'progress',
       'placement',
+      'ielts-hub',
+      'ielts-lesson',
     ];
 
     assert.deepEqual([...ONBOARDING_ROUTE_KEYS], expectedKeys);
-    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 18);
+    assert.equal(Object.keys(ONBOARDING_TOUR_REGISTRY).length, 20);
 
     // Pathname routing coverage
     assert.equal(resolveOnboardingRouteKey('/dashboard'), 'today');
@@ -414,6 +416,11 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(resolveOnboardingRouteKey('/feedback/sess-123'), 'feedback');
     assert.equal(resolveOnboardingRouteKey('/progress'), 'progress');
     assert.equal(resolveOnboardingRouteKey('/placement'), 'placement');
+    assert.equal(resolveOnboardingRouteKey('/ielts'), 'ielts-hub');
+    assert.equal(
+      resolveOnboardingRouteKey('/ielts/lessons/ielts-m1-l1'),
+      'ielts-lesson'
+    );
 
     // Non-student / teacher routes map to null
     assert.equal(resolveOnboardingRouteKey('/teacher'), null);
@@ -439,6 +446,8 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.equal(getOnboardingTourForRoute('lesson-step-5').steps.length, 4);
     assert.equal(getOnboardingTourForRoute('speaking-studio').steps.length, 5);
     assert.equal(getOnboardingTourForRoute('speaking-partner').steps.length, 5);
+    assert.equal(getOnboardingTourForRoute('ielts-hub').steps.length, 4);
+    assert.equal(getOnboardingTourForRoute('ielts-lesson').steps.length, 5);
 
     // Verify Full Sheet ('sheet') is default grammar layout in both Lesson Step 4 and Skill Gym
     const grammarTabsSource = readRepoFile(

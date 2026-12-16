@@ -83,6 +83,8 @@ function getCurrentRouteLabel(pathname: string): string {
   if (pathname.startsWith('/practice/vocabulary')) return 'Vocabulary Deck';
   if (pathname.startsWith('/feedback')) return 'Speaking Feedback';
   if (pathname.startsWith('/progress')) return 'My Progress';
+  if (pathname === '/ielts') return 'IELTS Preparation Studio';
+  if (pathname.startsWith('/ielts/')) return 'IELTS 5-Stage Lesson';
   if (pathname.startsWith('/placement')) return 'Spoken Placement Check';
   if (pathname.startsWith('/teacher')) return 'Cohort Analytics';
   return 'SpeakUp by Mualim';

@@ -9595,3 +9595,1553 @@ select.form-select:not(.game-unit-select) {
     page-break-inside: avoid;
   }
 }
+
+/* ==========================================================================
+   IELTS PREPARATION STUDIO (M1–M8) & 5-STAGE LESSON WORKSPACE — PHASE 3A
+   Daylight Game Studio High-Contrast Scoped Styles
+   ========================================================================== */
+
+.ielts-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Hub Hero Banner — Deep Forest / Rich Teal Gradient (WCAG AAA white ink) */
+.ielts-hero {
+  background: linear-gradient(135deg, #064E3B 0%, #0D3B38 55%, #0F524B 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-xl);
+  padding: 26px 28px;
+  border: 1.5px solid rgba(167, 243, 208, 0.25);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ielts-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ielts-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-hero-audio-btn {
+  min-height: 44px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ielts-hero-audio-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.ielts-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.ielts-hero-title {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.ielts-hero-lead {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #ECFDF5;
+  margin: 10px 0 0;
+}
+
+.ielts-hero-urdu {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  color: #FFFFFF;
+}
+
+.ielts-hero-urdu .urdu-gloss,
+.ielts-hero-urdu span {
+  color: #FFFFFF;
+}
+
+.ielts-hero-progress-card {
+  background: rgba(9, 17, 30, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-hero-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-hero-progress-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #A7F3D0;
+}
+
+.ielts-hero-progress-val {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.ielts-hero-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: #D1FAE5;
+}
+
+/* Open Advisory Readiness Banner */
+.ielts-advisory-banner {
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-xs);
+}
+
+.ielts-advisory-left {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.ielts-advisory-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.ielts-advisory-count {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #78350F;
+}
+
+.ielts-advisory-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 6px;
+}
+
+.ielts-advisory-body {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #334155;
+  margin: 0;
+}
+
+.ielts-advisory-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-advisory-actions .btn {
+  min-height: 44px;
+}
+
+/* Track Switcher & Target Band Control Bar */
+.ielts-controls-card {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ielts-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-control-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #334155;
+}
+
+.ielts-band-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-band-pill {
+  min-height: 44px;
+  min-width: 58px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.ielts-band-pill:hover {
+  border-color: #0F766E;
+  background: #F0FDFA;
+}
+
+.ielts-band-pill.active {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+/* Modules Stack & Cards */
+.ielts-modules-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ielts-module-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ielts-module-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--border-subtle);
+}
+
+.ielts-module-title-block {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.ielts-module-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.ielts-module-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.ielts-module-progress-box {
+  width: 200px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ielts-module-progress-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* Lesson Cards Grid */
+.ielts-lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ielts-lesson-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ielts-lesson-card.is-authored {
+  border-color: #6EE7B7;
+  background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 36%);
+  box-shadow: var(--shadow-sm);
+}
+
+.ielts-lesson-card.is-other-track {
+  opacity: 0.88;
+  border-style: dashed;
+}
+
+.ielts-lesson-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-lesson-code {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0F766E;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ielts-lesson-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ielts-time-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.ielts-lesson-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ielts-criteria-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ielts-criterion-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.ielts-five-dot-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ielts-stage-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+
+.ielts-stage-dot.is-done {
+  background: #D1FAE5;
+  color: #065F46;
+  border-color: #6EE7B7;
+}
+
+.ielts-timing-plan-note {
+  font-size: 0.82rem;
+  color: #475569;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  line-height: 1.45;
+}
+
+/* Spiral Foundation Bridges */
+.ielts-spiral-bridges-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: #F0FDFA;
+  border: 1px solid #99F6E4;
+}
+
+.ielts-spiral-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0F524B;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ielts-spiral-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-spiral-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.5px solid #0F766E;
+  color: #064E3B;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.ielts-spiral-chip:hover {
+  background: #064E3B;
+  color: #FFFFFF;
+}
+
+.ielts-lesson-card-footer {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-lesson-card-footer .btn {
+  min-height: 44px;
+}
+
+/* M7 Dossiers & M8 Mocks Grids */
+.ielts-dossiers-grid,
+.ielts-mocks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ielts-dossier-card,
+.ielts-mock-card {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-dossier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-dossier-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ielts-dossier-focus {
+  font-size: 0.84rem;
+  color: #334155;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   IELTS 5-STAGE LESSON WORKSPACE
+   ========================================================================== */
+
+.ielts-lesson-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ielts-lesson-top-bar .btn {
+  min-height: 44px;
+}
+
+.ielts-lesson-top-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-lesson-header-card {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ielts-lesson-kicker {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0F766E;
+  margin: 0 0 6px;
+}
+
+.ielts-lesson-main-title {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.24;
+}
+
+/* Connected 5-Stage Stepper */
+.ielts-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ielts-step-tab {
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #1E293B;
+  font-weight: 700;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.ielts-step-tab:hover:not(:disabled) {
+  border-color: #0F766E;
+  background: #F0FDFA;
+}
+
+.ielts-step-tab.is-active {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.ielts-step-tab.is-done:not(.is-active) {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+
+.ielts-step-tab.is-locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+.ielts-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+
+.ielts-step-tab.is-active .ielts-step-num {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.ielts-closed-book-lock-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #FEF2F2;
+  border: 1.5px solid #FECACA;
+  color: #991B1B;
+  font-size: 0.88rem;
+}
+
+.ielts-mastery-criteria-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ielts-mastery-criteria-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.ielts-mastery-criteria-pct {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+/* Stage Panels */
+.ielts-stage-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ielts-stage-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ielts-stage-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-stage-panel-head .btn {
+  min-height: 44px;
+}
+
+.ielts-stage-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 8px 0 0;
+  line-height: 1.3;
+}
+
+/* Stage 1 KPI & Contrast Cards */
+.ielts-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ielts-blueprint-timing-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ielts-kpi-tile {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ielts-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+.ielts-kpi-value {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.ielts-contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ielts-contrast-card {
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-contrast-card.is-trap {
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  color: #0F172A;
+}
+
+.ielts-contrast-card.is-trap .ielts-contrast-head {
+  color: #92400E;
+}
+
+.ielts-contrast-card.is-shift {
+  background: #ECFDF5;
+  border: 1.5px solid #6EE7B7;
+  color: #0F172A;
+}
+
+.ielts-contrast-card.is-shift .ielts-contrast-head {
+  color: #065F46;
+}
+
+.ielts-contrast-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ielts-contrast-head h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.ielts-contrast-card p {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  margin: 0;
+  color: #1E293B;
+}
+
+.ielts-scope-note-box {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #1E293B;
+}
+
+/* Stage 2 ELI5 */
+.ielts-eli5-story-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: #FFFBEB;
+  border: 1.5px solid #FDE68A;
+}
+
+.ielts-eli5-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #F59E0B;
+  color: #0F172A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ielts-eli5-body {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #0F172A;
+  margin: 0;
+}
+
+.ielts-urdu-model-box {
+  background: #F0FDFA;
+  border: 1.5px solid #99F6E4;
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-urdu-model-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0F524B;
+}
+
+.ielts-takeaway-card {
+  background: #064E3B;
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ielts-takeaway-kicker {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #A7F3D0;
+}
+
+.ielts-takeaway-text {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+/* Stage 3 Core Concept & Micro-Check */
+.ielts-core-explanation {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #1E293B;
+  margin: 0;
+}
+
+.ielts-specimen-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.82);
+  border-left: 4px solid #0F766E;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #0F172A;
+}
+
+.ielts-specimen-note {
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.ielts-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-subblock-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-subblock-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+}
+
+.ielts-annotations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ielts-annotation-card {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ielts-annotation-card p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #1E293B;
+  margin: 0;
+}
+
+.ielts-steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-steps-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #0F172A;
+}
+
+.ielts-steps-list-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #064E3B;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ielts-microcheck-card {
+  background: #F8FAFC;
+  border: 1.5px solid #99F6E4;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-microcheck-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #065F46;
+}
+
+.ielts-microcheck-head h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.ielts-microcheck-prompt {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0F172A;
+  margin: 0;
+}
+
+.ielts-microcheck-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ielts-choice-card {
+  text-align: left;
+  min-height: 54px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.ielts-choice-card:hover {
+  border-color: #0F766E;
+  background: #F0FDFA;
+}
+
+.ielts-choice-card.is-correct {
+  border-color: #047857;
+  background: #ECFDF5;
+}
+
+.ielts-choice-card.is-wrong {
+  border-color: #B45309;
+  background: #FFFBEB;
+}
+
+.ielts-feedback-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ielts-feedback-banner.is-success {
+  background: #ECFDF5;
+  border: 1.5px solid #6EE7B7;
+  color: #064E3B;
+}
+
+.ielts-feedback-banner.is-warning {
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  color: #78350F;
+}
+
+/* Stage 4: Live 9-Band Simulator & Readiness Questions */
+.ielts-simulator-card {
+  background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+  border: 1.5px solid #5EEAD4;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ielts-simulator-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #064E3B;
+}
+
+.ielts-simulator-title-row h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.ielts-simulator-sub {
+  font-size: 0.88rem;
+  color: #334155;
+  margin: 6px 0 0;
+}
+
+.ielts-simulator-controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ielts-sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.ielts-sim-select {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ielts-simulator-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ielts-sim-metric {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #0F172A;
+}
+
+.ielts-sim-metric.is-highlight {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.ielts-sim-metric.is-highlight .ielts-kpi-label,
+.ielts-sim-metric.is-highlight small {
+  color: #D1FAE5;
+}
+
+.ielts-sim-overall-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* Questions & Options (Stage 4 & Stage 5) */
+.ielts-questions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ielts-question-card {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-question-card.is-correct {
+  border-color: #6EE7B7;
+  background: #F0FDF4;
+}
+
+.ielts-question-card.is-missed {
+  border-color: #FCD34D;
+  background: #FFFBEB;
+}
+
+.ielts-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-question-prompt {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ielts-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-option-btn {
+  text-align: left;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.ielts-option-btn:hover:not(:disabled) {
+  border-color: #0F766E;
+  background: #F0FDFA;
+}
+
+.ielts-option-btn.is-selected {
+  border-color: #064E3B;
+  background: #ECFDF5;
+  color: #064E3B;
+  font-weight: 700;
+}
+
+.ielts-option-btn.is-official {
+  border-color: #047857;
+  box-shadow: inset 0 0 0 1px #047857;
+}
+
+.ielts-question-explanation {
+  padding-top: 10px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #1E293B;
+}
+
+.ielts-question-explanation p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.ielts-repair-bridge-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  border: 1.5px solid #F59E0B;
+}
+
+.ielts-repair-bridge-tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #92400E;
+}
+
+/* Stage 5: Recall Sprint */
+.ielts-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #064E3B;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.ielts-countdown-pill.is-urgent {
+  background: #991B1B;
+  color: #FFFFFF;
+}
+
+.ielts-recall-intro-card {
+  background: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ielts-recall-intro-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #064E3B;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ielts-recall-intro-card h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+}
+
+.ielts-recall-intro-card p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #1E293B;
+  margin: 0;
+}
+
+.ielts-recall-intro-card .btn {
+  min-height: 44px;
+}
+
+.ielts-keypoints-row,
+.ielts-vault-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-keypoints-label,
+.ielts-vault-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.ielts-recall-summary-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ielts-milestone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #064E3B;
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.ielts-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--border-subtle);
+}
+
+.ielts-stage-footer .btn,
+.ielts-stage-footer-right .btn {
+  min-height: 44px;
+}
+
+.ielts-stage-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+/* Upcoming Wave Blueprint Preview Card */
+.ielts-blueprint-preview-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ielts-blueprint-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-blueprint-preview-sub {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #334155;
+  margin: 0;
+}
+
+.ielts-blueprint-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ielts-blueprint-preview-actions .btn {
+  min-height: 44px;
+}
+
+/* World Map Post-Unit-24 IELTS Launch Card */
+.ielts-pathway-launch-card {
+  margin-top: 22px;
+  padding: 22px 24px;
+  background: linear-gradient(135deg, #ECFDF5 0%, #FFFBEB 100%);
+  border: 2px solid #0F766E;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ielts-pathway-launch-copy {
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ielts-pathway-launch-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ielts-pathway-launch-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+}
+
+.ielts-pathway-launch-note {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #334155;
+  margin: 0;
+}
+
+.ielts-pathway-launch-actions .btn {
+  min-height: 44px;
+}
+
+/* Responsive Breakpoints (Tablet 768px & Mobile 360px–390px) */
+@media (max-width: 1024px) {
+  .ielts-hero-main {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-dossiers-grid,
+  .ielts-mocks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ielts-simulator-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .ielts-hero {
+    padding: 20px 18px;
+  }
+
+  .ielts-lessons-grid,
+  .ielts-contrast-grid,
+  .ielts-annotations-grid,
+  .ielts-microcheck-options,
+  .ielts-kpi-grid,
+  .ielts-simulator-results,
+  .ielts-dossiers-grid,
+  .ielts-mocks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ielts-blueprint-timing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ielts-simulator-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ielts-stage-panel,
+  .ielts-module-card,
+  .ielts-lesson-header-card {
+    padding: 16px;
+  }
+
+  .ielts-stepper,
+  .ielts-simulator-controls,
+  .ielts-blueprint-timing-grid {
+    grid-template-columns: 1fr;
+  }
+}

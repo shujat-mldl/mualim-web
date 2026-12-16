@@ -16,7 +16,9 @@ export type OnboardingRouteKey =
   | 'listening'
   | 'feedback'
   | 'progress'
-  | 'placement';
+  | 'placement'
+  | 'ielts-hub'
+  | 'ielts-lesson';
 
 export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'today',
@@ -37,6 +39,8 @@ export const ONBOARDING_ROUTE_KEYS: readonly OnboardingRouteKey[] = [
   'feedback',
   'progress',
   'placement',
+  'ielts-hub',
+  'ielts-lesson',
 ];
 
 export interface OnboardingTourStep {
@@ -303,6 +307,12 @@ export function resolveOnboardingRouteKey(
   }
   if (cleanPath === '/placement' || cleanPath.startsWith('/placement/')) {
     return 'placement';
+  }
+  if (cleanPath === '/ielts' || cleanPath === '/ielts/') {
+    return 'ielts-hub';
+  }
+  if (cleanPath.startsWith('/ielts/lessons/')) {
+    return 'ielts-lesson';
   }
   return null;
 }
@@ -1883,6 +1893,166 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
           'Use this link anytime to return directly to Today’s Studio at Unit 1.',
         targetSelector: '[data-tour="placement-skip"]',
         fallbackSelector: 'a[href="/dashboard"]',
+      },
+    ],
+  },
+
+  'ielts-hub': {
+    routeKey: 'ielts-hub',
+    tourTitle: 'IELTS Preparation Studio Guide',
+    tourBadge: 'IELTS Band 7.5+',
+    steps: [
+      {
+        id: 'ielts-hub-advisory',
+        eyebrow: 'Post-Unit-24 Open Access',
+        title: 'Check Your Core Readiness Without Any Hard Locks',
+        body: 'IELTS Prep builds on Units 1–24 for Band 6.0 to 7.5+ exam execution, yet every module from M1 to M8 stays 100% open right away.',
+        highlights: [
+          'Live Core Readiness Bar: tracks how many of the 24 core SpeakUp units you have mastered',
+          'Zero Hard Locks: launch M1 Lesson 1 immediately or jump back to your active core unit anytime',
+        ],
+        urduBody:
+          'یہ آئی ایل ٹی ایس اسٹوڈیو بنیادی 24 یونٹس کے بعد بینڈ 6.0 سے 7.5+ کی تیاری کے لیے ہے، لیکن تمام 8 ماڈیولز پہلے دن سے کھلے ہیں۔',
+        tryItHint:
+          'Review your readiness count here or click Start M1 Lesson 1 to begin immediately.',
+        targetSelector: '[data-tour="ielts-advisory-banner"]',
+        fallbackSelector: '.ielts-advisory-banner',
+      },
+      {
+        id: 'ielts-hub-track',
+        eyebrow: 'Academic vs. General Training',
+        title: 'Pick Your IELTS Track & Target Band Goal',
+        body: 'Switch seamlessly between Academic and General Training tracks, set your target band from 6.5 to 8.0+, and filter lessons to match your exam.',
+        highlights: [
+          'Instant Track Switcher: adapts Reading and Writing Task 1 slots to Academic or General Training',
+          'Target Band Selector: saves your 6.5, 7.0, 7.5, or 8.0+ goal across sessions',
+        ],
+        urduBody:
+          'اپنا مطلوبہ آئی ایل ٹی ایس ٹریک (اکیڈمک یا جنرل ٹریننگ) اور ہدف بینڈ یہاں منتخب کریں تاکہ اسباق آپ کے امتحان کے مطابق فلٹر ہوں۔',
+        tryItHint:
+          'Try toggling between Academic Track and General Training Track to see tailored lesson cards.',
+        targetSelector: '[data-tour="ielts-track-switcher"]',
+        fallbackSelector: '.ielts-controls-card',
+      },
+      {
+        id: 'ielts-hub-modules',
+        eyebrow: 'M1–M8 Exam Roadmap',
+        title: 'Explore All 8 Modules, 40 Lessons & M8 Mocks',
+        body: 'Browse Orientation, Reading, Writing Task 1 & 2, Listening, Speaking, 12 Global Theme Dossiers, and Spaced Vault mocks in one clear view.',
+        highlights: [
+          '5-Stage Progress Dots: see Overview, ELI5, Core, Mastery, and Recall status on live lessons',
+          'Full Exam Blueprint: preview upcoming wave lessons and timing plans before they unlock',
+        ],
+        urduBody:
+          'یہاں M1 سے M8 تک تمام ماڈیولز، 5 مرحلوں والے اسباق، 12 عالمی موضوعات اور فرضی امتحانات ایک ساتھ ترتیب سے موجود ہیں۔',
+        tryItHint:
+          'Click Start 5-Stage Lesson on M1 Lesson 1 to open the interactive 9-band mechanics studio.',
+        targetSelector: '[data-tour="ielts-module-grid"]',
+        fallbackSelector: '.ielts-modules-stack',
+      },
+      {
+        id: 'ielts-hub-bridges',
+        eyebrow: '1-Click Spiral Repair',
+        title: 'Jump Back to Core SpeakUp Foundations Anytime',
+        body: 'Every IELTS lesson links directly to the exact core SpeakUp unit lessons that build its underlying grammar, reading, or speaking skill.',
+        highlights: [
+          'Verified Unit 1–24 Links: open the exact core refresher in one click without hunting',
+          'Zero Re-Teaching Bloat: IELTS lessons stay laser-focused on exam scoring strategy',
+        ],
+        urduBody:
+          'ہر آئی ایل ٹی ایس سبق کے ساتھ بنیادی 24 یونٹس کے درست لنکس موجود ہیں تاکہ ضرورت پڑنے پر آپ ایک کلک میں بنیاد مضبوط کر سکیں۔',
+        tryItHint:
+          'Hover or click any Spiral Foundation Bridge chip to inspect its linked core SpeakUp lesson.',
+        targetSelector: '[data-tour="ielts-spiral-bridges"]',
+        fallbackSelector: '.ielts-spiral-bridges-wrap',
+      },
+    ],
+  },
+
+  'ielts-lesson': {
+    routeKey: 'ielts-lesson',
+    tourTitle: 'IELTS 5-Stage Lesson Guide',
+    tourBadge: '5-Stage Exam Loop',
+    steps: [
+      {
+        id: 'ielts-lesson-stepper',
+        eyebrow: 'Universal 5-Stage Flow',
+        title: 'Move Smoothly Across Overview, ELI5, Core, Mastery & Recall',
+        body: 'Every IELTS lesson follows five clear cognitive stages so you understand the exam rule, build intuition, compare Band 6 vs. 8, practice, and prove recall.',
+        highlights: [
+          'Freely Preview Stages 1–4: jump between study tabs anytime before starting Recall',
+          'Closed-Book Lock: tabs 1–4 lock automatically only while the Stage 5 timer is running',
+        ],
+        urduBody:
+          'ہر آئی ایل ٹی ایس سبق پانچ منظم مراحل پر مشتمل ہے تاکہ آپ اصول سمجھیں، مثالیں دیکھیں، مشق کریں اور یادداشت کی تصدیق کریں۔',
+        tryItHint:
+          'Click any numbered stage tab above to inspect how the 5-stage loop fits together.',
+        targetSelector: '[data-tour="ielts-five-stage-stepper"]',
+        fallbackSelector: '.ielts-stepper',
+      },
+      {
+        id: 'ielts-lesson-bridges',
+        eyebrow: 'Targeted Core Refreshers',
+        title: 'Use 1-Click Spiral Foundation Bridges When Needed',
+        body: 'Spot a grammar or speaking pattern that feels rusty? Open the linked core SpeakUp lesson directly from Stage 1 or any missed Stage 4 item.',
+        highlights: [
+          'Direct Core Unit Links: jumps straight to the matching Unit 1–24 foundation lesson',
+          'Just-in-Time Repair: missed Mastery items automatically highlight the exact bridge to review',
+        ],
+        urduBody:
+          'اگر کسی اصول میں بنیادی مشق کی ضرورت ہو تو اسٹیج 1 یا اسٹیج 4 سے ایک کلک میں متعلقہ بنیادی سبق کھول سکتے ہیں۔',
+        tryItHint:
+          'Click any Spiral Foundation Bridge chip here whenever you want a quick core refresher.',
+        targetSelector: '[data-tour="ielts-lesson-bridges"]',
+        fallbackSelector: '.ielts-spiral-bridges-wrap',
+      },
+      {
+        id: 'ielts-lesson-eli5',
+        eyebrow: 'Stage 2 · Intuitive Analogy',
+        title: 'Lock In the Everyday & Nastaliq Urdu Mental Model',
+        body: 'Stage 2 turns abstract IELTS examiner rubrics into a memorable everyday analogy paired with a clear Nastaliq Urdu mental model and one-line rule.',
+        highlights: [
+          'Audio Analogy Playback: listen to the mental model aloud with one tap',
+          'On-Demand Nastaliq Urdu: view the Urdu mental model even when global Urdu glosses are off',
+        ],
+        urduBody:
+          'اسٹیج 2 مشکل امتحانی اصولوں کو سادہ روزمرہ مثال اور واضح اردو ذہنی خاکے میں بدل دیتا ہے تاکہ اصول فوری ذہن نشین ہو جائے۔',
+        tryItHint:
+          'Open Stage 2 (ELI5) and tap Hear Analogy or toggle the Urdu Mental Model.',
+        targetSelector: '[data-tour="ielts-eli5-card"]',
+        fallbackSelector: '.ielts-stage-panel',
+      },
+      {
+        id: 'ielts-lesson-mastery',
+        eyebrow: 'Stage 4 · Applied Exam Check',
+        title: 'Test Real Band Math & Clear the 80% Readiness Check',
+        body: 'Experiment with the live 9-band & Task-2 double-weight simulator, then answer all 5 readiness questions honestly to clear the 80% mastery bar.',
+        highlights: [
+          'Interactive 9-Band Calculator: watch official .25 and .75 half-band rounding update live',
+          'Honest 80% Gate: missed items reveal explanations and a 1-click Spiral Repair Bridge',
+        ],
+        urduBody:
+          'اسٹیج 4 میں لائیو 9-بینڈ کیلکولیٹر آزمائیں اور 5 سوالات کا ریڈینس چیک مکمل کر کے 80 فیصد مہارت ثابت کریں۔',
+        tryItHint:
+          'Adjust the Writing Task 2 band in Stage 4 to see how 2:1 double weighting shifts your overall score.',
+        targetSelector: '[data-tour="ielts-mastery-stage"]',
+        fallbackSelector: '.ielts-stage-panel',
+      },
+      {
+        id: 'ielts-lesson-recall',
+        eyebrow: 'Stage 5 · Closed-Book Sprint',
+        title: 'Prove Retention Under the Clock & Earn +40 Fluency XP',
+        body: 'Start the timed closed-book retrieval sprint to verify you can recall exam rules without notes and unlock your +40 Fluency XP lesson milestone.',
+        highlights: [
+          '67%+ Retention Pass: verifies durable recall while Stages 1–4 notes stay locked',
+          'Error-Genome Spaced Vault: queues any missed rule for 1d, 3d, 7d, and 14d spaced review',
+        ],
+        urduBody:
+          'اسٹیج 5 میں وقت کی پابندی کے ساتھ بغیر نوٹس کے جوابات دے کر اپنی یادداشت ثابت کریں اور تمام 5 مراحل مکمل ہونے پر +40 XP حاصل کریں۔',
+        tryItHint:
+          'When ready, open Stage 5 and click Start Closed-Book Recall Sprint to lock in mastery.',
+        targetSelector: '[data-tour="ielts-recall-stage"]',
+        fallbackSelector: '.ielts-stage-panel',
       },
     ],
   },

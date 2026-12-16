@@ -1,0 +1,257 @@
+{
+  "id": "m1",
+  "orderIndex": 1,
+  "code": "M1",
+  "title": "IELTS Exam Orientation, 9-Band Scoring & Readiness Triage",
+  "paperFocus": "orientation",
+  "track": "both",
+  "deliveryWave": 1,
+  "lessons": [
+    {
+      "id": "ielts-m1-l1",
+      "moduleId": "m1",
+      "orderIndex": 1,
+      "title": "Exam Mechanics, 9-Band Rounding & Writing Task 2 Double Weighting",
+      "paper": "orientation",
+      "track": "both",
+      "macroThemeId": "higher_education_equity",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": ["RAW_ACCURACY", "TIME_PACING"],
+      "estimatedTotalMin": 15,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 4,
+        "masteryMin": 5,
+        "recallMin": 2
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u19",
+          "coreLessonId": "u19-l1",
+          "prerequisiteSkillLabel": "Interpreting score tables, proportions, and weighted averages clearly"
+        },
+        {
+          "coreUnitId": "u9",
+          "coreLessonId": "u9-l1",
+          "prerequisiteSkillLabel": "Building a sustainable daily practice schedule"
+        }
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "Full 4-Paper IELTS Architecture (Listening · Reading · Writing · Speaking)",
+          "timeBudgetLabel": "2h 45m total · 60m Reading (0 extra transfer min) · 20m Task 1 / 40m Task 2",
+          "scoreWeightLabel": "25% per paper · Overall rounded to nearest 0.5 (.25 -> .5, .75 -> next whole band)",
+          "targetCriteria": ["RAW_ACCURACY", "TIME_PACING"],
+          "band6CeilingTrap": "Spending 30+ minutes over-polishing Writing Task 1 (worth only 8.33% of your overall score) starves Writing Task 2 (worth 16.67% double weight), while leaving Reading answers in the booklet until the final five minutes triggers zero-transfer-time panic.",
+          "band75TargetShift": "Lock a strict 20-minute Task 1 / 40-minute Task 2 budget, enter Reading answers directly as you verify each proof span, and target +0.5 lifts on your highest-leverage papers so a .25 or .75 average rounds upward to Band 7.5+.",
+          "postU24ScopeNote": "IELTS Prep builds on top of the 24 core SpeakUp units rather than re-teaching foundational tenses or basic conversation. Use the spiral-repair links below whenever you want a crisp 10-minute warm-up on chart reading or study-routine discipline.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u19",
+              "coreLessonId": "u19-l1",
+              "prerequisiteSkillLabel": "Interpreting score tables, proportions, and weighted averages clearly"
+            },
+            {
+              "coreUnitId": "u9",
+              "coreLessonId": "u9-l1",
+              "prerequisiteSkillLabel": "Building a sustainable daily practice schedule"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Four-Engine Aircraft & the Double-Sized Fuel Tank",
+          "everydayMentalModel": "Picture IELTS as a four-engine aircraft where Listening, Reading, Writing, and Speaking each supply 25% of total lift, and the altimeter snaps up to the next half-band whenever your four-engine average reaches .25 or .75. Inside the Writing engine, however, there are two fuel tanks: Task 1 is a small reserve tank (1/3 of Writing), while Task 2 is twice as large (2/3 of Writing). Pouring half your exam time into the small tank leaves the double-sized engine dry right before takeoff.",
+          "urduMentalModel": "آئی ایل ٹی ایس کو چار انجن والے جہاز کی طرح سمجھیں جس میں لسننگ، ریڈنگ، رائٹنگ اور اسپیکنگ ہر ایک کا برابر 25 فیصد حصہ ہے؛ اگر چاروں کا اوسط 0.25 یا 0.75 پر پہنچ جائے تو کل بینڈ اگلے نصف بینڈ تک اوپر چلا جاتا ہے۔ لیکن رائٹنگ کے اندر ٹاسک 2 کا وزن ٹاسک 1 سے دوگنا (دو تہائی) ہوتا ہے، اس لیے ٹاسک 1 پر بیس منٹ سے زیادہ ضائع کرنا ٹاسک 2 کے اہم نمبر خطرے میں ڈال دیتا ہے۔",
+          "oneLineTakeaway": "Protect the 20m / 40m Writing split, record Reading answers live with zero transfer buffer, and use .25 / .75 rounding math to target the fastest +0.5 overall lift."
+        },
+        "coreConcept": {
+          "principleTitle": "Official 9-Band Arithmetic, Task-2 Double Weighting & Track Asymmetry",
+          "explanation": "IELTS awards a 0.0 to 9.0 score across four equal papers (Listening, Reading, Writing, Speaking). Your Overall Band is the arithmetic mean of those four scores rounded to the nearest 0.5: any mean ending in .25 rounds up to .5 (for example, 7.25 becomes Band 7.5), any mean ending in .75 rounds up to the next whole band (6.75 becomes Band 7.0), while .125 and .625 round down. Inside the 60-minute Writing paper, Task 2 carries twice the weight of Task 1: Writing Band = (Task 1 + 2 × Task 2) ÷ 3. Finally, Academic and General Training share identical Listening, Speaking, and Task 2 papers, but differ sharply in Reading raw-score thresholds: Band 7.0 typically requires roughly 30/40 on Academic passages versus roughly 34/40 on General Training workplace and survival texts.",
+          "band6Specimen": {
+            "label": "Band 6.0 Exam Gameplan (Hidden Structural Trap)",
+            "excerpt": "I will spend 32 minutes making my Task 1 chart report spotless, rush Task 2 in 28 minutes without checking my conclusion, circle Reading answers on the question sheet to copy at minute 55, and memorize full Speaking Part 2 scripts.",
+            "weaknessSummary": "Over-invests in the 1/3 Writing component, starves the 2/3 essay, risks blank Reading fields because Reading has zero extra transfer minutes, and triggers examiner interruption on memorized speech."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Exam Gameplan (Psychometric Control)",
+            "excerpt": "I cap Writing Task 1 strictly at 20 minutes so Task 2 gets a full 40 minutes for planning, drafting, and editing; I enter Reading answers live after locating each proof span; I treat Listening audio as strictly single-play; and I rely on flexible ideas rather than memorized scripts in Speaking.",
+            "strengthSummary": "Aligns every minute with official rubric weighting, eliminates end-of-clock transcription errors, and guards against Band 6.0 negative ceilings across all four papers."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "In Listening and Reading, each of the 40 questions carries exactly 1 raw mark regardless of difficulty; spelling errors, singular/plural misses, or exceeding word limits immediately zero out an otherwise correct item."
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "Writing Task 2 accounts for two-thirds of the Writing paper (16.67% of the overall exam), so honoring the 20m / 40m split protects double the score leverage per minute."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Audit your four paper scores before each study block and calculate how many half-band steps push your 4-paper mean past a .25 or .75 upward rounding threshold.",
+            "Hard-stop Writing Task 1 at minute 20 (even if one minor detail remains) so Task 2 always receives its full 40-minute planning, writing, and error-check window.",
+            "Enter Reading answers directly onto the answer screen or sheet as you verify each item—never save answers for an end-of-test transfer period that does not exist.",
+            "Check your track (Academic vs. General Training) before benchmarking Reading raw scores so you calibrate accurately to ~30/40 (Academic) versus ~34/40 (General Training) for Band 7.0."
+          ],
+          "microCheck": {
+            "prompt": "Compare these two exam-day strategies and choose the Band 8.0 strategic plan:",
+            "awkwardBand6Sentence": "Spend 35 minutes perfecting Writing Task 1 first because both tasks are equal, and leave the last 10 minutes of Reading to copy answers from the passage booklet.",
+            "naturalBand8Sentence": "Cap Writing Task 1 at 20 minutes to protect Task 2's double weight, and record every Reading answer live since Reading offers zero extra transfer minutes.",
+            "why": "Writing Task 2 carries twice the weight of Task 1 (2/3 of the Writing paper), and IELTS Reading provides 60 total minutes with zero additional answer-transfer time."
+          }
+        },
+        "mastery": {
+          "kind": "orientation",
+          "triageItems": [
+            {
+              "id": "m1-l1-t1",
+              "skill": "reading",
+              "prompt": "A candidate earns Listening 7.5, Reading 7.0, Writing 6.5, and Speaking 8.0. What is their official IELTS Overall Band score?",
+              "options": [
+                "Band 7.0 (rounds down from 7.25)",
+                "Band 7.5 (7.25 rounds up to the nearest half band)",
+                "Band 7.25 (reported to two decimal places)",
+                "Band 8.0 (rounds up to the highest paper)"
+              ],
+              "answer": "Band 7.5 (7.25 rounds up to the nearest half band)",
+              "explanation": "The four-paper mean is (7.5 + 7.0 + 6.5 + 8.0) / 4 = 29.0 / 4 = 7.25. Under official IELTS rounding rules, .25 always rounds upward to .5, producing an Overall Band of 7.5.",
+              "fallbackBridge": {
+                "coreUnitId": "u19",
+                "coreLessonId": "u19-l1",
+                "prerequisiteSkillLabel": "Calculating averages and quantitative summaries clearly"
+              }
+            },
+            {
+              "id": "m1-l1-t2",
+              "skill": "writing",
+              "prompt": "On the 60-minute Writing paper, a student scores Band 6.0 on Task 1 and Band 7.5 on Task 2. Applying official 1:2 weighting, what is their Writing paper band?",
+              "options": [
+                "Band 6.5 (simple unweighted mean of 6.0 and 7.5)",
+                "Band 7.0 ((6.0 + 2 × 7.5) ÷ 3 = 7.0)",
+                "Band 7.5 (only Task 2 counts toward the Writing score)",
+                "Band 6.0 (the lower task caps the entire paper)"
+              ],
+              "answer": "Band 7.0 ((6.0 + 2 × 7.5) ÷ 3 = 7.0)",
+              "explanation": "Task 2 carries double the weight of Task 1: (6.0 + 7.5 + 7.5) ÷ 3 = 21.0 ÷ 3 = Band 7.0. Protecting 40 full minutes for Task 2 directly maximizes your Writing band.",
+              "fallbackBridge": {
+                "coreUnitId": "u9",
+                "coreLessonId": "u9-l1",
+                "prerequisiteSkillLabel": "Budgeting fixed study and exam time slots cleanly"
+              }
+            },
+            {
+              "id": "m1-l1-t3",
+              "skill": "reading",
+              "prompt": "How much extra transfer time is granted after the 60-minute IELTS Reading clock expires to copy answers onto the answer sheet?",
+              "options": [
+                "10 extra minutes, identical to paper-based Listening",
+                "5 extra minutes for checking spelling and word limits",
+                "0 extra minutes — all answers must be entered within the 60 minutes",
+                "15 extra minutes for General Training candidates only"
+              ],
+              "answer": "0 extra minutes — all answers must be entered within the 60 minutes",
+              "explanation": "Unlike paper-based Listening, IELTS Reading gives strictly 60 total minutes with zero extra transfer time. Always enter each answer immediately once you confirm its proof span.",
+              "fallbackBridge": {
+                "coreUnitId": "u15",
+                "coreLessonId": "u15-l4",
+                "prerequisiteSkillLabel": "Following a disciplined step-by-step action plan under a clock"
+              }
+            },
+            {
+              "id": "m1-l1-t4",
+              "skill": "listening",
+              "prompt": "In IELTS Listening, the recording plays once and a prompt states 'ONE WORD ONLY'. Which statement about official marking is accurate?",
+              "options": [
+                "You can replay each section once if a speaker self-corrects mid-sentence",
+                "Hyphenated compounds like 'check-in' count as 1 word, and speakers frequently correct an initial distractor",
+                "Hyphenated compounds count as 2 words and are automatically marked wrong",
+                "Minor spelling slips are ignored if the intended meaning is clear"
+              ],
+              "answer": "Hyphenated compounds like 'check-in' count as 1 word, and speakers frequently correct an initial distractor",
+              "explanation": "IELTS Listening audio is strictly single-play, exact spelling is mandatory, speakers routinely plant an early distractor before self-correcting, and official IELTS rules count hyphenated words such as 'check-in' as one word.",
+              "fallbackBridge": {
+                "coreUnitId": "u7",
+                "coreLessonId": "u7-l2",
+                "prerequisiteSkillLabel": "Verifying exact wording and paraphrase details without guessing"
+              }
+            },
+            {
+              "id": "m1-l1-t5",
+              "skill": "speaking",
+              "prompt": "How is the 11–14 minute IELTS Speaking interview graded across its four rubric criteria?",
+              "options": [
+                "Pronunciation counts for 50% and requires adopting a specific foreign accent",
+                "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation each count equally at 25%, and memorized scripts trigger topic shifts",
+                "Only Part 2 long-turn monologue counts toward Band 7.0 and above",
+                "Speaking is scored solely on how fast you talk without pausing"
+              ],
+              "answer": "Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation each count equally at 25%, and memorized scripts trigger topic shifts",
+              "explanation": "All four Speaking criteria (FC, LR, GRA, P) carry equal 25% weight. Examiners are trained to detect recited scripts and immediately pivot to spontaneous Part 3 pushback questions.",
+              "fallbackBridge": {
+                "coreUnitId": "u16",
+                "coreLessonId": "u16-l2",
+                "prerequisiteSkillLabel": "Auditing spoken strengths and delivering natural unscripted answers"
+              }
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 2-Minute Mechanics & Rounding Sprint",
+          "timeLimitSec": 120,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m1-l1-r1",
+              "prompt": "Without looking back at your notes, what official Overall Band does a four-paper average of 6.75 produce?",
+              "expectedKeyPoints": [
+                "6.75 rounds upward to the next whole band",
+                "Official score is Band 7.0"
+              ],
+              "options": ["Band 6.5", "Band 7.0", "Band 6.75"],
+              "answer": "Band 7.0",
+              "explanation": "Any four-paper mean ending in .75 rounds up to the next whole band (6.75 -> Band 7.0), whereas .625 rounds down to .5."
+            },
+            {
+              "id": "m1-l1-r2",
+              "prompt": "What share of the Writing paper score comes from Task 2, and what time split protects it?",
+              "expectedKeyPoints": [
+                "Task 2 is worth two-thirds (66.7%) of Writing",
+                "20 minutes Task 1 / 40 minutes Task 2"
+              ],
+              "options": [
+                "50% of Writing · 30m Task 1 / 30m Task 2",
+                "Two-thirds (2/3) of Writing · 20m Task 1 / 40m Task 2",
+                "One-third (1/3) of Writing · 40m Task 1 / 20m Task 2"
+              ],
+              "answer": "Two-thirds (2/3) of Writing · 20m Task 1 / 40m Task 2",
+              "explanation": "Writing Band = (Task 1 + 2 × Task 2) ÷ 3, so locking 40 minutes for Task 2 aligns your clock with double score weight."
+            },
+            {
+              "id": "m1-l1-r3",
+              "prompt": "How many extra answer-transfer minutes does IELTS Reading provide after the 60-minute timer ends?",
+              "expectedKeyPoints": [
+                "Zero extra transfer minutes",
+                "Enter Reading answers live during the 60 minutes"
+              ],
+              "options": [
+                "0 extra minutes (enter answers live)",
+                "10 extra minutes at the end",
+                "5 extra minutes for Section 3 only"
+              ],
+              "answer": "0 extra minutes (enter answers live)",
+              "explanation": "Reading provides strictly 60 minutes total with zero extra transfer period."
+            }
+          ],
+          "errorGenomeTags": [
+            "band_rounding_math",
+            "task2_double_weight",
+            "reading_zero_transfer_clock"
+          ],
+          "spacedIntervalsDays": [1, 3, 7, 14]
+        }
+      }
+    }
+  ]
+}

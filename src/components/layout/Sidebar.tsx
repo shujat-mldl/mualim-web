@@ -147,6 +147,20 @@ export function Sidebar({
       ],
     },
     {
+      title: 'Exam Mastery',
+      items: [
+        {
+          label: 'IELTS Prep',
+          tooltip: 'IELTS Preparation Studio (Band 7.5+)',
+          href: '/ielts',
+          isActive: (path) => path.startsWith('/ielts'),
+          icon: GraduationCap,
+          tone: 'gold',
+          badge: 'Band 7.5+',
+        },
+      ],
+    },
+    {
       title: 'My Progress',
       items: [
         {

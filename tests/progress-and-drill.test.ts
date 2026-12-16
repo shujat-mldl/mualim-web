@@ -264,6 +264,8 @@ describe('Progress Spectrum, 5-Question Drills, Student Terminology & Skill Gym 
       'src/lib/curriculum/fallback-data.ts',
       'src/lib/curriculum/queries.ts',
       'src/lib/progress/queries.ts',
+      'src/lib/ielts/generated-ielts.ts',
+      'src/lib/ielts/queries.ts',
     ]);
 
     const clientEntryFiles = allSrcFiles.filter((file) =>

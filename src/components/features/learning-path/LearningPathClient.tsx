@@ -3,7 +3,14 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Award, Compass, ListTree, Map, Trophy } from 'lucide-react';
+import {
+  Award,
+  Compass,
+  GraduationCap,
+  ListTree,
+  Map,
+  Trophy,
+} from 'lucide-react';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import {
   getLessonStatus,
@@ -961,6 +968,39 @@ export function LearningPathClient({
           })}
         </div>
       )}
+
+      {/* Post-Unit-24 IELTS Preparation Studio Launch Card (Open Access) */}
+      <section
+        className="mualim-card ielts-pathway-launch-card"
+        aria-label="Post-Unit-24 IELTS Preparation Studio"
+      >
+        <div className="ielts-pathway-launch-copy">
+          <div className="ielts-pathway-launch-badges">
+            <span className="badge badge-gold">
+              <GraduationCap size={14} aria-hidden="true" />
+              <span>Post-Unit-24 Exam Mastery · 100% Open Access</span>
+            </span>
+            <span className="badge badge-neutral mono">
+              {completedUnitsCount} / {units.length} Core Units Mastered
+            </span>
+          </div>
+          <h2 className="ielts-pathway-launch-title">
+            IELTS Academic &amp; General Training Studio (Band 6.0 → 7.5+)
+          </h2>
+          <p className="ielts-pathway-launch-note">
+            Recommended after completing all 24 core SpeakUp units, yet 100%
+            open today—explore official 9-band strategy, 5-Stage exam lessons,
+            and 1-click Spiral Foundation Bridges back to your core units
+            anytime.
+          </p>
+        </div>
+
+        <div className="ielts-pathway-launch-actions">
+          <Link href="/ielts" className="btn btn-primary btn-sm">
+            Enter IELTS Studio →
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

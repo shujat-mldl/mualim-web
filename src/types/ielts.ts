@@ -536,3 +536,65 @@ export interface IeltsAuthoredThemeModuleFile {
   deliveryWave: 6;
   themeDossiers: IeltsAuthoredThemeDossierEntry[];
 }
+
+/* ============================================================================
+ * Phase 3A Runtime Compiled Catalog, Progress & Advisory Bridge Types
+ * ========================================================================== */
+
+export type IeltsActiveTrack = 'academic' | 'general_training';
+
+export type IeltsCatalogLessonItem =
+  | (IeltsLessonBlueprintSlot & { isAuthored: false })
+  | (IeltsAuthoredLessonEntry & { isAuthored: true });
+
+export type IeltsCatalogThemeDossierItem =
+  | (IeltsThemeDossierBlueprintSlot & { isAuthored: false })
+  | (IeltsAuthoredThemeDossierEntry & { isAuthored: true });
+
+export interface IeltsCompiledModule
+  extends Omit<IeltsModuleBlueprint, 'lessons' | 'themeDossiers'> {
+  lessons?: IeltsCatalogLessonItem[];
+  themeDossiers?: IeltsCatalogThemeDossierItem[];
+  authoredLessonCount: number;
+  totalSlotCount: number;
+}
+
+export interface CoreSpiralBridgeTarget {
+  coreUnitId: string;
+  coreUnitNumber: number;
+  coreUnitOrderIndex: number;
+  coreUnitTitle: string;
+  coreLessonId: string;
+  coreLessonTitle: string;
+}
+
+export interface IeltsStudentPreferences {
+  selectedTrack: IeltsActiveTrack;
+  targetBand: number;
+  triageCompletedAt: string | null;
+  weakestCriteria: IeltsBandCriterion[];
+}
+
+export interface IeltsLessonProgressRecord {
+  lessonId: string;
+  moduleId: IeltsSkillModuleId;
+  completedStages: number[];
+  coreMicroCheckPassed: boolean;
+  masteryPassed: boolean;
+  masteryScorePct: number | null;
+  estimatedBand: number | null;
+  masteryPayload: Record<string, unknown>;
+  recallPassed: boolean;
+  recallScorePct: number | null;
+  milestoneAwarded: boolean;
+  updatedAt: string | null;
+}
+
+export interface IeltsHubCatalogData {
+  advisoryPrerequisite: IeltsAdvisoryPrerequisiteConfig;
+  macroThemes: IeltsMacroThemeBlueprint[];
+  modules: IeltsCompiledModule[];
+  spiralBridgeLookup: Record<string, CoreSpiralBridgeTarget>;
+  totalSkillLessons: number;
+  authoredSkillLessons: number;
+}
