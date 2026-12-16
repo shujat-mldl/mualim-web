@@ -12,6 +12,7 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   Eye,
   EyeOff,
@@ -19,6 +20,7 @@ import {
   Play,
   Sparkles,
   Square,
+  Volume2,
 } from 'lucide-react';
 import type { CoachRate } from '@/components/features/lesson/LessonCoachDock';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
@@ -107,6 +109,11 @@ export function ConceptExamples({
   const [activeBeat, setActiveBeat] = useState<ConceptBeatId>(
     hasStressContent ? 'stress' : 'models'
   );
+  const [visitedBeats, setVisitedBeats] = useState<Record<string, boolean>>(
+    () => ({
+      [hasStressContent ? 'stress' : 'models']: true,
+    })
+  );
   const [activeRuleIndex, setActiveRuleIndex] = useState(0);
   const [revealedSlips, setRevealedSlips] = useState<Record<number, boolean>>(
     {}
@@ -173,6 +180,17 @@ export function ConceptExamples({
   const resolvedBeatId =
     availableBeats[currentBeatIdx]?.id ??
     (hasStressContent ? 'stress' : 'models');
+
+  function selectBeat(beatId: ConceptBeatId) {
+    setActiveBeat(beatId);
+    setVisitedBeats((prev) =>
+      prev[beatId] ? prev : { ...prev, [beatId]: true }
+    );
+  }
+
+  const exploredBeatsCount = availableBeats.filter(
+    (b) => visitedBeats[b.id] || b.id === resolvedBeatId
+  ).length;
 
   const reportMasteryIfChanged = useCallback(
     (nextListens: number, nextFallback: boolean) => {
@@ -325,25 +343,78 @@ export function ConceptExamples({
 
       {/* Interactive 4-Beat Stage Deck Switcher */}
       {availableBeats.length > 1 ? (
-        <div
-          className="beat-switcher"
-          data-tour="step2-beat-tabs"
-          role="group"
-          aria-label="Concept learning beats"
-        >
-          {availableBeats.map((beat) => (
-            <button
-              key={beat.id}
-              type="button"
-              className={`beat-pill-btn ${
-                resolvedBeatId === beat.id ? 'active' : ''
-              }`}
-              aria-pressed={resolvedBeatId === beat.id}
-              onClick={() => setActiveBeat(beat.id)}
-            >
-              {beat.label}
-            </button>
-          ))}
+        <div className="beat-switcher-dock" data-tour="step2-beat-tabs">
+          <div className="beat-switcher-head">
+            <span className="beat-switcher-kicker">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>Explore All {availableBeats.length} Lesson Tabs</span>
+            </span>
+            <span className="beat-switcher-progress mono">
+              {exploredBeatsCount} / {availableBeats.length} explored
+            </span>
+          </div>
+
+          <div
+            className="beat-switcher"
+            role="group"
+            aria-label="Concept learning beats"
+          >
+            {availableBeats.map((beat) => {
+              const isActive = resolvedBeatId === beat.id;
+              const isVisited = Boolean(visitedBeats[beat.id]);
+              const isUnvisited = !isActive && !isVisited;
+              const BeatIcon =
+                beat.id === 'stress'
+                  ? Volume2
+                  : beat.id === 'models'
+                    ? BookOpen
+                    : beat.id === 'slips'
+                      ? Sparkles
+                      : MessageSquare;
+
+              return (
+                <button
+                  key={beat.id}
+                  type="button"
+                  className={`beat-pill-btn${isActive ? ' active' : ''}${
+                    isUnvisited ? ' is-unvisited' : ''
+                  }`}
+                  aria-label={beat.label}
+                  aria-pressed={isActive}
+                  onClick={() => selectBeat(beat.id)}
+                >
+                  <span className="beat-pill-main">
+                    <span className="beat-pill-icon" aria-hidden="true">
+                      <BeatIcon size={16} />
+                    </span>
+                    <span className="beat-pill-label">{beat.label}</span>
+                  </span>
+                  {isActive ? (
+                    <span
+                      className="beat-pill-status is-active"
+                      aria-hidden="true"
+                    >
+                      Open
+                    </span>
+                  ) : isVisited ? (
+                    <span
+                      className="beat-pill-status is-visited"
+                      aria-hidden="true"
+                    >
+                      <Check size={12} />
+                    </span>
+                  ) : (
+                    <span
+                      className="beat-pill-status is-unvisited"
+                      aria-hidden="true"
+                    >
+                      Try
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       ) : null}
 
@@ -972,7 +1043,7 @@ export function ConceptExamples({
             disabled={currentBeatIdx <= 0}
             onClick={() => {
               const prev = availableBeats[currentBeatIdx - 1];
-              if (prev) setActiveBeat(prev.id);
+              if (prev) selectBeat(prev.id);
             }}
           >
             <ArrowLeft size={14} aria-hidden="true" />
@@ -992,7 +1063,7 @@ export function ConceptExamples({
             disabled={currentBeatIdx >= availableBeats.length - 1}
             onClick={() => {
               const next = availableBeats[currentBeatIdx + 1];
-              if (next) setActiveBeat(next.id);
+              if (next) selectBeat(next.id);
             }}
           >
             <span>Next Beat</span>

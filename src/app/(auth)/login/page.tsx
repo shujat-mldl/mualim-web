@@ -9,11 +9,16 @@ import {
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
+  Mic,
+  ShieldCheck,
+  Sparkles,
   UserPlus,
+  Users,
 } from 'lucide-react';
 import { SHARED_LAB_STORAGE_KEY } from '@/components/layout/SharedLabGuard';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -535,106 +540,122 @@ export default function LoginPage() {
         </svg>
 
         <div className="login-hero-content">
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-start',
-              gap: '10px',
-            }}
-          >
-            <BrandLogo variant="lockup" size={52} surface="on-dark" priority />
-            <div
-              style={{
-                fontSize: '11px',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                color: '#99F6E4',
-                fontWeight: 700,
-              }}
-            >
-              Speaking-First English Lab
+          <div className="login-brand-showcase">
+            <BrandLogo
+              variant="lockup"
+              size={68}
+              surface="on-dark"
+              priority
+              className="login-brand-hero-pill"
+            />
+            <div className="login-gold-kicker">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>PAKISTAN&apos;S SPEAKING-FIRST ENGLISH STUDIO</span>
             </div>
           </div>
 
-          <h1>Build real English fluency in every school lab session.</h1>
-          <p>
-            One unified English learning platform designed for Pakistani schools
-            — guiding learners smoothly from <strong>Foundation</strong> to{' '}
-            <strong>Advanced</strong> proficiency through structured lessons,
-            writing and grammar practice, and an AI speaking coach.
+          <h1>
+            Speak confident, natural English in every school lab session.
+          </h1>
+          <p className="login-hero-lead">
+            One joyful English studio designed for Pakistani school labs —
+            guiding learners seamlessly from <strong>Foundation</strong> to{' '}
+            <strong>Advanced</strong> open-access mastery through guided voice
+            drills, classmate co-op, and live pronunciation coaching.
           </p>
 
-          <div className="speaking-ratio-card">
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                fontSize: '12.5px',
-                fontWeight: 600,
-              }}
-            >
-              <span>Speaking-First Lab Standard (60-Min Session)</span>
-              <span style={{ color: '#5EEAD4' }}>At least 50% Speaking</span>
+          <div className="login-visual-stage">
+            <div className="login-visual-pair">
+              <div className="login-visual-medallion">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/illustrations/coach-mascot.webp"
+                  alt="3D AI English Coach mascot"
+                  width={88}
+                  height={88}
+                  loading="eager"
+                />
+              </div>
+              <div className="login-visual-duo-frame">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/illustrations/partner-duo.webp"
+                  alt="Two classmates practicing English side by side"
+                  width={124}
+                  height={88}
+                  loading="eager"
+                />
+              </div>
+            </div>
+            <div className="login-visual-copy">
+              <span className="login-visual-eyebrow">
+                Two Ways to Speak Every Period
+              </span>
+              <strong>
+                1-on-1 AI Voice Coach &amp; 2-Up Classmate Partner Co-Op
+              </strong>
+              <span>
+                Practice solo with calm Orpheus voice modeling or share 1 lab PC
+                with a classmate across 4 guided speaking rounds.
+              </span>
+            </div>
+          </div>
+
+          <div className="login-feature-grid">
+            <div className="login-feature-tile">
+              <span className="login-feature-icon" aria-hidden="true">
+                <Mic size={16} />
+              </span>
+              <div>
+                <div className="login-feature-title">
+                  Word Stress &amp; Whole-Sentence Voice Coach
+                </div>
+                <div className="login-feature-desc">
+                  0.85x Calm Orpheus voice, live mic checks &amp; instant
+                  word-by-word feedback.
+                </div>
+              </div>
             </div>
 
-            <div
-              className="ratio-bar-multi"
-              role="img"
-              aria-label="55% Speaking, 33% Writing and Grammar, 12% Listening"
-            >
-              <div style={{ width: '55%', background: '#2DD4BF' }} />
-              <div style={{ width: '33%', background: '#94A3B8' }} />
-              <div style={{ width: '12%', background: '#FBBF24' }} />
+            <div className="login-feature-tile">
+              <span className="login-feature-icon" aria-hidden="true">
+                <Users size={16} />
+              </span>
+              <div>
+                <div className="login-feature-title">
+                  2-Up Classmate Partner Lab
+                </div>
+                <div className="login-feature-desc">
+                  2 students · 1 computer across 4 structured speaking rounds.
+                </div>
+              </div>
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '14px',
-                fontSize: '12px',
-                color: '#CCFBF1',
-              }}
-            >
-              <span>● 33 min Active Speaking</span>
-              <span>● 20 min Writing &amp; Grammar</span>
-              <span>● 7 min Listening &amp; Vocabulary</span>
+            <div className="login-feature-tile">
+              <span className="login-feature-icon" aria-hidden="true">
+                <BookOpen size={16} />
+              </span>
+              <div>
+                <div className="login-feature-title">
+                  24 Open Units + Nastaliq Urdu Support
+                </div>
+                <div className="login-feature-desc">
+                  Foundation → Advanced quests &amp; 48 Listening Quests open
+                  Day 1.
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            display: 'flex',
-            gap: '10px',
-            flexWrap: 'wrap',
-            marginTop: '28px',
-          }}
-        >
-          <span
-            className="badge"
-            style={{
-              background: 'rgba(255, 255, 255, 0.12)',
-              color: '#FFFFFF',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-            }}
-          >
-            Foundation → Advanced Progression
+        <div className="login-hero-footer">
+          <span className="login-hero-chip">
+            50%+ Active Speaking Standard
           </span>
-          <span
-            className="badge"
-            style={{
-              background: 'rgba(255, 255, 255, 0.12)',
-              color: '#FFFFFF',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-            }}
-          >
-            School Computer Lab Ready
+          <span className="login-hero-chip">
+            Foundation → Advanced Open Access
           </span>
+          <span className="login-hero-chip">School Computer Lab Ready</span>
         </div>
       </section>
 
@@ -644,26 +665,17 @@ export default function LoginPage() {
         className="login-form-side"
       >
         <div className="login-card">
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              marginBottom: '18px',
-            }}
-          >
-            <BrandLogo variant="lockup" size={46} surface="light" priority />
+          <div className="login-card-brand-header">
+            <BrandLogo variant="lockup" size={56} surface="light" priority />
+            <span className="login-card-brand-pill">
+              BY MUALIM · STUDENT &amp; TEACHER PORTAL
+            </span>
           </div>
 
           <div
-            className="segmented"
+            className="segmented login-mode-tabs"
             role="tablist"
             aria-label="Student account access mode"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              width: '100%',
-              marginBottom: '20px',
-            }}
           >
             <button
               ref={signInTabRef}
@@ -672,11 +684,6 @@ export default function LoginPage() {
               aria-selected={authMode === 'signin'}
               tabIndex={authMode === 'signin' ? 0 : -1}
               className={`segmented-btn${authMode === 'signin' ? ' active' : ''}`}
-              style={{
-                padding: '8px 12px',
-                fontSize: '13px',
-                color: authMode === 'signin' ? 'var(--teal-700)' : undefined,
-              }}
               onClick={() => handleModeChange('signin')}
               onKeyDown={handleAuthTabKeyDown}
             >
@@ -689,11 +696,6 @@ export default function LoginPage() {
               aria-selected={authMode === 'signup'}
               tabIndex={authMode === 'signup' ? 0 : -1}
               className={`segmented-btn${authMode === 'signup' ? ' active' : ''}`}
-              style={{
-                padding: '8px 12px',
-                fontSize: '13px',
-                color: authMode === 'signup' ? 'var(--teal-700)' : undefined,
-              }}
               onClick={() => handleModeChange('signup')}
               onKeyDown={handleAuthTabKeyDown}
             >
@@ -701,34 +703,17 @@ export default function LoginPage() {
             </button>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              marginBottom: '18px',
-              gap: '12px',
-            }}
-          >
-            <div>
-              <h2 style={{ fontSize: '22px', fontWeight: 800 }}>
-                {authMode === 'signin'
-                  ? 'Sign in to SpeakUp by Mualim'
-                  : 'Create your SpeakUp account'}
-              </h2>
-              <p
-                style={{
-                  fontSize: '13.5px',
-                  color: 'var(--ink-500)',
-                  marginTop: '3px',
-                }}
-              >
-                {authMode === 'signin'
-                  ? 'Enter your school code and Roll ID or email to begin'
-                  : 'Verify your school code to join your SpeakUp English lab'}
-              </p>
-            </div>
-            <span className="badge badge-teal">Student Portal</span>
+          <div className="login-card-heading">
+            <h2>
+              {authMode === 'signin'
+                ? 'Sign in to SpeakUp by Mualim'
+                : 'Create your SpeakUp account'}
+            </h2>
+            <p>
+              {authMode === 'signin'
+                ? 'Enter your school code and Roll ID or email to begin'
+                : 'Verify your school code to join your SpeakUp English lab'}
+            </p>
           </div>
 
           <form
@@ -1016,7 +1001,7 @@ export default function LoginPage() {
               </div>
             ) : null}
 
-            <label className="checkbox-card">
+            <label className="checkbox-card login-lab-guard-card">
               <input
                 id="sharedLabToggle"
                 type="checkbox"
@@ -1024,14 +1009,9 @@ export default function LoginPage() {
                 onChange={(event) => setSharedLabMode(event.target.checked)}
               />
               <div>
-                <div
-                  style={{
-                    fontSize: '13px',
-                    fontWeight: 700,
-                    color: 'var(--amber-700)',
-                  }}
-                >
-                  Shared Computer Lab Mode
+                <div className="login-lab-guard-title">
+                  <ShieldCheck size={15} aria-hidden="true" />
+                  <span>Shared Computer Lab Mode</span>
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--ink-700)' }}>
                   Automatically signs you out after 10 minutes of inactivity to
@@ -1051,7 +1031,7 @@ export default function LoginPage() {
                   borderRadius: '10px',
                   padding: '10px 12px',
                   fontSize: '13px',
-                  marginBottom: '14px',
+                  marginBottom: '12px',
                 }}
               >
                 <div>{formError}</div>
@@ -1070,8 +1050,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="btn btn-primary btn-lg"
-              style={{ width: '100%' }}
+              className="btn btn-primary btn-lg login-submit-cta"
               disabled={submitting}
             >
               {submitting ? (
@@ -1085,12 +1064,12 @@ export default function LoginPage() {
                 </>
               ) : authMode === 'signin' ? (
                 <>
-                  <span>Sign In as Student</span>
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <span>Sign In to Lab</span>
+                  <ArrowRight size={17} aria-hidden="true" />
                 </>
               ) : (
                 <>
-                  <UserPlus size={16} aria-hidden="true" />
+                  <UserPlus size={17} aria-hidden="true" />
                   <span>Create Student Account</span>
                 </>
               )}

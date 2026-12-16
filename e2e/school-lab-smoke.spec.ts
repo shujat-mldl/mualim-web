@@ -89,6 +89,20 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       expect(state.naturalWidth).toBeGreaterThan(0);
     }
 
+    // Verify upgraded Daylight Game Studio login showcase illustrations load cleanly
+    for (const altText of [
+      '3D AI English Coach mascot',
+      'Two classmates practicing English side by side',
+    ]) {
+      const illus = page.locator(`img[alt="${altText}"]`);
+      await expect(illus).toBeVisible();
+      const ready = await illus.evaluate((el) => {
+        const img = el as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0;
+      });
+      expect(ready).toBe(true);
+    }
+
     // Partial <3-char school code blur must NOT hit /api/auth/verify-school
     const schoolCodeInput = page.locator('#schoolCodeInput');
     await schoolCodeInput.fill('LH');
@@ -289,6 +303,10 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
       page.getByText('Step 2 · Key Concept & Model Examples')
     ).toBeVisible();
 
+    const beatDock = page.locator('.beat-switcher-dock');
+    await expect(beatDock).toBeVisible();
+    await expect(beatDock).toContainText('1 / 4 explored');
+
     const stressBeatBtn = page.getByRole('button', {
       name: '1. Stress & Pronunciation',
     });
@@ -303,6 +321,7 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     });
     await modelsBeatBtn.click();
     await expect(modelsBeatBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(beatDock).toContainText('2 / 4 explored');
 
     const repeatModel1Btn = page.getByRole('button', {
       name: 'Repeat model example 1',
@@ -880,6 +899,44 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     await expect(tourDock).toContainText('Step 1 of 7');
     await expect(page.locator('.tour-leader-arrow-svg')).toBeVisible();
     await expect(page.locator('.tour-target-pointer-tag')).toBeVisible();
+
+    // 1b. Mouse-movable onboarding guide proof: drag dock via header, keep SVG arrow live, then reset cleanly
+    const beforeBox = await tourDock.boundingBox();
+    const headBox = await tourDock
+      .locator('.contextual-tour-head')
+      .boundingBox();
+    expect(beforeBox).not.toBeNull();
+    expect(headBox).not.toBeNull();
+
+    const dragStartX = headBox!.x + Math.min(80, headBox!.width / 3);
+    const dragStartY = headBox!.y + Math.min(20, headBox!.height / 2);
+    const dragDeltaX = beforeBox!.x > 500 ? -220 : 220;
+    const dragDeltaY = beforeBox!.y > 260 ? -60 : 60;
+
+    await page.mouse.move(dragStartX, dragStartY);
+    await page.mouse.down();
+    await page.mouse.move(dragStartX + dragDeltaX, dragStartY + dragDeltaY, {
+      steps: 10,
+    });
+    await page.mouse.up();
+
+    const afterBox = await tourDock.boundingBox();
+    expect(afterBox).not.toBeNull();
+    expect(Math.abs(afterBox!.x - beforeBox!.x)).toBeGreaterThan(100);
+    await expect(page.locator('.tour-leader-arrow-svg')).toBeVisible();
+
+    const resetPosBtn = tourDock.getByRole('button', {
+      name: 'Reset guide position',
+    });
+    await expect(resetPosBtn).toBeVisible();
+    await resetPosBtn.click();
+    await expect(resetPosBtn).toBeHidden();
+    await expect
+      .poll(async () => {
+        const box = await tourDock.boundingBox();
+        return box ? Math.abs(box.x - beforeBox!.x) : 9999;
+      })
+      .toBeLessThanOrEqual(25);
 
     // 2. Non-blocking Learn-by-Doing proof: interact directly with unit selector while tour + SVG arrow are open
     const lessonSpine = page.locator('.today-lesson-spine-card');

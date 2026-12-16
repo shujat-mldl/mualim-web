@@ -96,6 +96,10 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
       'Step 2 beats must follow phonology-first order: Stress -> Rule & Model Voices -> Common Speaking Slips -> Karaoke Dialogue'
     );
 
+    assert.match(concept, /beat-switcher-dock/);
+    assert.match(concept, /Explore All/);
+    assert.match(concept, /visitedBeats/);
+    assert.match(concept, /aria-label=\{beat\.label\}/);
     assert.match(concept, /<InlineListenRepeatRow\b/);
     assert.match(concept, /mode="word_or_chunk"/);
     assert.match(concept, /mode="sentence"/);

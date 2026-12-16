@@ -6,12 +6,15 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type PointerEvent as ReactPointerEvent,
 } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
+  GripHorizontal,
   Lightbulb,
   Loader2,
+  RotateCcw,
   Sparkles,
   Square,
   Volume2,
@@ -191,6 +194,27 @@ function parseWorkspaceDomContext(snapshot: string): {
   return { studioMode, lessonStep, step4Tab };
 }
 
+function clampDockPosition(
+  left: number,
+  top: number,
+  dockEl: HTMLElement | null,
+  vw: number,
+  vh: number
+): { left: number; top: number } {
+  const w =
+    dockEl && dockEl.offsetWidth > 0
+      ? dockEl.offsetWidth
+      : Math.min(392, Math.max(260, vw - 24));
+  const h =
+    dockEl && dockEl.offsetHeight > 0
+      ? dockEl.offsetHeight
+      : Math.min(380, Math.max(220, vh - 104));
+  return {
+    left: Math.min(Math.max(12, left), Math.max(12, vw - w - 12)),
+    top: Math.min(Math.max(12, top), Math.max(12, vh - h - 12)),
+  };
+}
+
 function estimateDockBox(
   placement: DockPlacement,
   dockEl: HTMLElement | null,
@@ -278,8 +302,29 @@ export function ContextualTourOverlay({
   const [tourControl, setTourControl] = useState<TourControlState | null>(null);
   const [spotlightState, setSpotlightState] =
     useState<SpotlightSnapshot | null>(null);
+  const [dragPosition, setDragPosition] = useState<{
+    left: number;
+    top: number;
+    pathname: string;
+  } | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [reanchorNonce, setReanchorNonce] = useState(0);
   const shouldScrollTargetRef = useRef(false);
   const dockRef = useRef<HTMLElement | null>(null);
+  const dragPositionRef = useRef<{
+    left: number;
+    top: number;
+    pathname: string;
+  } | null>(null);
+  const dragSessionRef = useRef<{
+    pointerId: number;
+    offsetX: number;
+    offsetY: number;
+  } | null>(null);
+  const dragCleanupRef = useRef<(() => void) | null>(null);
+
+  const activeDragPos =
+    dragPosition && dragPosition.pathname === pathname ? dragPosition : null;
 
   const isTeacherRoute = pathname.startsWith('/teacher');
   const currentSearch =
@@ -347,8 +392,18 @@ export function ContextualTourOverlay({
     return subscribeLabSignOut(() => {
       stopSpeechPlayback();
       clearAllOnboardingSessionState();
+      dragCleanupRef.current?.();
+      dragPositionRef.current = null;
+      setDragPosition(null);
       setTourControl(null);
     });
+  }, []);
+
+  // Always release active window drag listeners if the overlay unmounts mid-drag
+  useEffect(() => {
+    return () => {
+      dragCleanupRef.current?.();
+    };
   }, []);
 
   // Listen for explicit "Guide" button or starter-quest tour triggers
@@ -405,6 +460,145 @@ export function ContextualTourOverlay({
     },
     [currentRouteKey, totalSteps]
   );
+
+  const handleResetPosition = useCallback(() => {
+    dragCleanupRef.current?.();
+    dragPositionRef.current = null;
+    setDragPosition(null);
+    setReanchorNonce((prev) => prev + 1);
+  }, []);
+
+  const handleDockPointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const targetEl = event.target instanceof Element ? event.target : null;
+    if (
+      targetEl &&
+      targetEl.closest(
+        'button, a, input, select, textarea, [role="button"], .contextual-tour-body-wrap'
+      )
+    ) {
+      return;
+    }
+    const dockEl = dockRef.current;
+    if (!dockEl) return;
+
+    dragCleanupRef.current?.();
+
+    const rect = dockEl.getBoundingClientRect();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const offsetX = event.clientX - rect.left;
+    const offsetY = event.clientY - rect.top;
+
+    dragSessionRef.current = {
+      pointerId: event.pointerId,
+      offsetX,
+      offsetY,
+    };
+    setIsDragging(true);
+
+    let hasMoved = false;
+    let dragRafId: number | null = null;
+    let latestClientX = startX;
+    let latestClientY = startY;
+
+    const applyDragFrame = () => {
+      dragRafId = null;
+      const session = dragSessionRef.current;
+      if (!session || !hasMoved) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const currentDockEl = dockRef.current;
+      const clamped = clampDockPosition(
+        latestClientX - session.offsetX,
+        latestClientY - session.offsetY,
+        currentDockEl,
+        vw,
+        vh
+      );
+      const nextPos = {
+        left: clamped.left,
+        top: clamped.top,
+        pathname,
+      };
+      dragPositionRef.current = nextPos;
+      setDragPosition(nextPos);
+      setSpotlightState((prev) =>
+        prev
+          ? {
+              ...prev,
+              dockRect: {
+                top: clamped.top,
+                left: clamped.left,
+                width:
+                  currentDockEl && currentDockEl.offsetWidth > 0
+                    ? currentDockEl.offsetWidth
+                    : prev.dockRect?.width ?? 392,
+                height:
+                  currentDockEl && currentDockEl.offsetHeight > 0
+                    ? currentDockEl.offsetHeight
+                    : prev.dockRect?.height ?? 420,
+              },
+              viewportWidth: vw,
+              viewportHeight: vh,
+            }
+          : prev
+      );
+    };
+
+    const handlePointerMove = (moveEvent: PointerEvent) => {
+      const session = dragSessionRef.current;
+      if (!session || moveEvent.pointerId !== session.pointerId) return;
+      latestClientX = moveEvent.clientX;
+      latestClientY = moveEvent.clientY;
+      if (!hasMoved) {
+        if (Math.hypot(latestClientX - startX, latestClientY - startY) < 3) {
+          return;
+        }
+        hasMoved = true;
+      }
+      if (dragRafId === null) {
+        dragRafId = window.requestAnimationFrame(applyDragFrame);
+      }
+    };
+
+    const finishDrag = (endEvent: PointerEvent) => {
+      const session = dragSessionRef.current;
+      if (session && endEvent.pointerId !== session.pointerId) return;
+      if (dragRafId !== null) {
+        window.cancelAnimationFrame(dragRafId);
+        dragRafId = null;
+      }
+      if (hasMoved && session) {
+        latestClientX = endEvent.clientX;
+        latestClientY = endEvent.clientY;
+        applyDragFrame();
+      }
+      dragSessionRef.current = null;
+      setIsDragging(false);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', finishDrag);
+      window.removeEventListener('pointercancel', finishDrag);
+      dragCleanupRef.current = null;
+    };
+
+    dragCleanupRef.current = () => {
+      if (dragRafId !== null) {
+        window.cancelAnimationFrame(dragRafId);
+        dragRafId = null;
+      }
+      dragSessionRef.current = null;
+      setIsDragging(false);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', finishDrag);
+      window.removeEventListener('pointercancel', finishDrag);
+      dragCleanupRef.current = null;
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+  };
 
   // Escape minimizes the floating guide ONLY when no modal/drawer owns the overlay stack
   useEffect(() => {
@@ -505,12 +699,50 @@ export function ContextualTourOverlay({
         return 'bottom-right';
       };
 
+      const resolveMeasuredDockRect = (placement: DockPlacement): RectBox => {
+        const savedDrag = dragPositionRef.current;
+        if (savedDrag && savedDrag.pathname === pathname) {
+          const clamped = clampDockPosition(
+            savedDrag.left,
+            savedDrag.top,
+            dockEl,
+            vw,
+            vh
+          );
+          if (
+            Math.round(clamped.left) !== Math.round(savedDrag.left) ||
+            Math.round(clamped.top) !== Math.round(savedDrag.top)
+          ) {
+            const nextSaved = {
+              left: clamped.left,
+              top: clamped.top,
+              pathname,
+            };
+            dragPositionRef.current = nextSaved;
+            setDragPosition(nextSaved);
+          }
+          return {
+            top: clamped.top,
+            left: clamped.left,
+            width:
+              dockEl && dockEl.offsetWidth > 0
+                ? dockEl.offsetWidth
+                : Math.min(392, Math.max(260, vw - 24)),
+            height:
+              dockEl && dockEl.offsetHeight > 0
+                ? dockEl.offsetHeight
+                : Math.min(420, Math.max(240, vh - 104)),
+          };
+        }
+        return estimateDockBox(placement, dockEl, vw, vh);
+      };
+
       if (!target) {
         const placement = resolveDockPlacement(null);
         setSpotlightState({
           stepKey: currentStepKey,
           rect: null,
-          dockRect: estimateDockBox(placement, dockEl, vw, vh),
+          dockRect: resolveMeasuredDockRect(placement),
           dockPlacement: placement,
           viewportWidth: vw,
           viewportHeight: vh,
@@ -548,7 +780,7 @@ export function ContextualTourOverlay({
         setSpotlightState({
           stepKey: currentStepKey,
           rect: null,
-          dockRect: estimateDockBox(placement, dockEl, vw, vh),
+          dockRect: resolveMeasuredDockRect(placement),
           dockPlacement: placement,
           viewportWidth: vw,
           viewportHeight: vh,
@@ -565,7 +797,7 @@ export function ContextualTourOverlay({
       const height = Math.max(24, bottom - top);
 
       const dockPlacement = resolveDockPlacement(bounds);
-      const dockRect = estimateDockBox(dockPlacement, dockEl, vw, vh);
+      const dockRect = resolveMeasuredDockRect(dockPlacement);
 
       setSpotlightState({
         stepKey: currentStepKey,
@@ -617,7 +849,7 @@ export function ContextualTourOverlay({
         observer.disconnect();
       }
     };
-  }, [isOpen, currentStep, currentStepKey, pathname]);
+  }, [isOpen, currentStep, currentStepKey, pathname, reanchorNonce]);
 
   if (!isOpen || !tour || !currentStep || !currentStepKey) {
     return null;
@@ -743,7 +975,20 @@ export function ContextualTourOverlay({
         ref={dockRef}
         role="region"
         aria-label="Interactive page guide"
-        className={`contextual-tour-dock dock-${dockPlacement}`}
+        className={`contextual-tour-dock dock-${dockPlacement}${
+          activeDragPos ? ' is-custom-pos' : ''
+        }${isDragging ? ' is-dragging' : ''}`}
+        style={
+          activeDragPos
+            ? {
+                left: `${Math.round(activeDragPos.left)}px`,
+                top: `${Math.round(activeDragPos.top)}px`,
+                right: 'auto',
+                bottom: 'auto',
+              }
+            : undefined
+        }
+        onPointerDown={handleDockPointerDown}
       >
         <div className="contextual-tour-head">
           <div className="contextual-tour-identity">
@@ -761,20 +1006,38 @@ export function ContextualTourOverlay({
                     {totalSteps}
                   </span>
                 </span>
+                <span className="contextual-tour-drag-hint" aria-hidden="true">
+                  <GripHorizontal size={13} />
+                  <span>Drag to move</span>
+                </span>
               </div>
               <h2 className="contextual-tour-title">{currentStep.title}</h2>
             </div>
           </div>
 
-          <button
-            type="button"
-            className="contextual-tour-close-btn"
-            aria-label="Close page guide"
-            title="Minimize guide for this session"
-            onClick={handleDismiss}
-          >
-            <X size={16} aria-hidden="true" />
-          </button>
+          <div className="contextual-tour-head-actions">
+            {activeDragPos !== null ? (
+              <button
+                type="button"
+                className="contextual-tour-reset-pos-btn"
+                aria-label="Reset guide position"
+                title="Snap guide back to default corner"
+                onClick={handleResetPosition}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              className="contextual-tour-close-btn"
+              aria-label="Close page guide"
+              title="Minimize guide for this session"
+              onClick={handleDismiss}
+            >
+              <X size={16} aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         {/* Color-graded 6px progress bar */}

@@ -589,6 +589,9 @@ describe('Phase 1 — Contextual Onboarding, Zero-Progress Truth & Interactive S
     assert.match(overlaySource, /subscribeLabSignOut/);
     assert.match(overlaySource, /clearAllOnboardingSessionState/);
     assert.match(overlaySource, /getProgressTone/);
+    assert.match(overlaySource, /handleDockPointerDown/);
+    assert.match(overlaySource, /Drag to move/);
+    assert.match(overlaySource, /Reset guide position/);
 
     // FirstStepsQuestCard semantic heading & session-only contracts
     const starterCardSource = readRepoFile(
