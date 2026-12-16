@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import type { CoachRate } from '@/components/features/lesson/LessonCoachDock';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
-import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
+import { SpotTheSlipCard } from '@/components/features/lesson/SpotTheSlipCard';
 import { SpeakUpCoachAvatar } from '@/components/ui/SpeakUpCoachAvatar';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
@@ -89,7 +89,6 @@ export function QuickWarmUp({
   const [secondsLeft, setSecondsLeft] = useState(WARMUP_SECONDS);
   const [meterBars, setMeterBars] = useState<number[]>(EMPTY_BARS);
   const [saving, setSaving] = useState(false);
-  const [slipExpanded, setSlipExpanded] = useState(false);
   const [slipRevealedEver, setSlipRevealedEver] = useState(warmupDone);
   const [showWhyMatters, setShowWhyMatters] = useState(false);
   const [showSpiralHint, setShowSpiralHint] = useState(false);
@@ -360,11 +359,8 @@ export function QuickWarmUp({
     void handleStartWarmUp();
   }
 
-  function handleToggleSpotSlip() {
-    const nextExpanded = !slipExpanded;
-    setSlipExpanded(nextExpanded);
-
-    if (nextExpanded && !slipRevealedEver) {
+  function handleSpotSlipSolved() {
+    if (!slipRevealedEver) {
       setSlipRevealedEver(true);
       slipRevealedRef.current = true;
 
@@ -611,100 +607,28 @@ export function QuickWarmUp({
             </div>
           ) : null}
 
-          {/* Tap-to-Flip Spot the Slip Challenge Card */}
+          {/* Interactive Whole-Sentence Spot the Slip Challenge Card */}
           {lc.spotTheSlip ? (
-            <div
-              data-tour="step1-spot-slip"
-              className={`flip-slip-card ${slipExpanded ? 'is-flipped' : ''}`}
-            >
-              <div className="flip-slip-header">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                  <Sparkles
-                    size={15}
-                    style={{ color: 'var(--amber-700)' }}
-                    aria-hidden="true"
-                  />
-                  <strong style={{ fontSize: '15.5px', color: 'var(--amber-700)' }}>
-                    Spot the Slip
-                  </strong>
-                  {slipRevealedEver ? (
-                    <span className="badge badge-emerald">
-                      <Check size={11} aria-hidden="true" />
-                      <span>Reviewed</span>
-                    </span>
-                  ) : null}
-                </div>
-
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  aria-expanded={slipExpanded}
-                  onClick={handleToggleSpotSlip}
-                >
-                  {slipExpanded ? (
-                    <>
-                      <EyeOff size={14} aria-hidden="true" />
-                      <span>Hide Natural Fix</span>
-                    </>
-                  ) : (
-                    <>
-                      <Eye size={14} aria-hidden="true" />
-                      <span>Reveal Natural Fix</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <p
-                style={{
-                  fontSize: '15.5px',
-                  color: '#1E293B',
-                  lineHeight: 1.55,
-                  marginBottom: '10px',
-                }}
-              >
-                {lc.spotTheSlip.prompt}
-              </p>
-
-              <div className="flip-slip-front">
-                <span className="flip-slip-tag is-slip">Awkward Slip</span>
-                <span>&ldquo;{lc.spotTheSlip.slipSentence}&rdquo;</span>
-              </div>
-
-              {slipExpanded ? (
-                <div className="flip-slip-back" role="status">
-                  <div className="flip-slip-back-top">
-                    <span className="flip-slip-tag is-fix">Natural English</span>
-                  </div>
-                  <div className="flip-slip-corrected">
-                    &ldquo;{lc.spotTheSlip.correctedSentence}&rdquo;
-                  </div>
-                  <div style={{ marginTop: '10px' }}>
-                    <InlineListenRepeatRow
-                      key={`spot-slip-${lc.spotTheSlip.correctedSentence}`}
-                      targetText={lc.spotTheSlip.correctedSentence}
-                      mode="sentence"
-                      compact
-                      disabled={isRecording}
-                      defaultRate={coachRate}
-                      contextLabel="Spot the Slip · Natural Fix"
-                      listenLabel="Hear Natural Fix"
-                      repeatLabel="Repeat Fix"
-                    />
-                  </div>
-                  <p
-                    style={{
-                      fontSize: '15px',
-                      color: '#1E293B',
-                      lineHeight: 1.55,
-                      marginTop: '8px',
-                    }}
-                  >
-                    <strong>Why it works:</strong> {lc.spotTheSlip.why}
-                  </p>
-                </div>
-              ) : null}
-            </div>
+            <SpotTheSlipCard
+              cardId={`warmup-slip-${lesson.id}`}
+              dataTour="step1-spot-slip"
+              title="Spot the Slip"
+              titleStyle="heading"
+              prompt={lc.spotTheSlip.prompt}
+              slipTagLabel="Awkward Slip"
+              fixTagLabel="Natural English"
+              slipSentence={lc.spotTheSlip.slipSentence}
+              correctedSentence={lc.spotTheSlip.correctedSentence}
+              explanation={lc.spotTheSlip.why}
+              explanationPrefix="Why it works:"
+              coachRate={coachRate}
+              disabled={isRecording}
+              initialSolved={warmupDone}
+              contextLabel="Spot the Slip · Natural Fix"
+              listenLabel="Hear Natural Fix"
+              repeatLabel="Repeat Fix"
+              onSolved={handleSpotSlipSolved}
+            />
           ) : null}
         </div>
 

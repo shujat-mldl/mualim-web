@@ -118,7 +118,7 @@
         "whyMatters": "Clear proposals help the school adopt practical solutions and show you can speak confidently in formal settings.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح پانی یا توانائی بچانے کے لیے ایک مختصر تجویز پیش کی جاتی ہے اور دوسروں کی رائے کو مؤدبانہ انداز میں شامل کیا جاتا ہے۔",
         "scenario": {
-          "setting": "Campus Water-Saving Action Meeting — School Courtyard, Multan",
+          "setting": "Campus Water-Saving Action Meeting — School Courtyard",
           "role": "Student presenting a water-saving proposal to peers and the principal",
           "goal": "Explain the problem, suggest a practical solution, and state the benefit using polite modals."
         },
@@ -256,7 +256,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. To prevent daily water waste near the Multan courtyard, we ______ to repair five leaking taps.",
+            "prompt": "2. To prevent daily water waste near the courtyard, we ______ to repair five leaking taps.",
             "opts": [
               "need",
               "must have",
@@ -339,7 +339,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During a Multan school courtyard planning meeting when refining a proposal sentence:",
+          "situation": "During a school courtyard planning meeting when refining a proposal sentence:",
           "phrases": [
             "Sorry — could you suggest a practical solution to us, rather than \"suggest us a solution\"?",
             "Let me phrase that cleanly: we need to fix the leaking taps, not \"must have to fix\".",
@@ -362,7 +362,7 @@
         "whyMatters": "A well-structured email shows respect, clarity, and increases the chance your suggestion will be acted on.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ایک مؤثر اور شائستہ ای-میل لکھ کر اپنے اسکول کے پرنسپل کو توانائی یا پانی کی بچت کی تجویز پیش کی جائے۔",
         "scenario": {
-          "setting": "Computer Lab Energy-Saving Email Draft – IT Lab, Karachi",
+          "setting": "Computer Lab Energy-Saving Email Draft – IT Lab",
           "role": "Student drafting an email to the principal about installing motion-sensor lights",
           "goal": "Compose a clear subject line, purpose sentence, benefit statement, and polite closing within 80–120 words."
         },
@@ -488,7 +488,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Dear Principal, I am ______ to propose placing clearly labelled recycling bins beside the Karachi IT lab.",
+            "prompt": "1. Dear Principal, I am ______ to propose placing clearly labelled recycling bins beside the IT lab.",
             "opts": [
               "begging to state",
               "writing",
@@ -549,7 +549,7 @@
         ],
         "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving or energy-saving solution for the school.",
         "writingPlaceholder": "Example: Subject: Water-Saving Initiative – …\\nI am writing to propose installing rain-water collectors in the school courtyard…",
-        "writingSample": "Subject: Energy-Saving Proposal for Our IT Lab\n\nDear Principal,\n\nI am writing this formal email to propose installing motion-sensor LED lights in our Karachi computer lab. One clear benefit of this proposal is cutting wasted daytime electricity by nearly twenty percent while lowering monthly utility bills. Our student eco-committee would be glad to share cost estimates at your convenience. Thank you for considering our polite request, and I look forward to hearing from you.\n\nSincerely,\nSaad Khan",
+        "writingSample": "Subject: Energy-Saving Proposal for Our IT Lab Dear Principal, I am writing this formal email to propose installing motion-sensor LED lights in our computer lab. One clear benefit of this proposal is cutting wasted daytime electricity by nearly twenty percent while lowering monthly utility bills. Our student eco-committee would be glad to share cost estimates at your convenience. Thank you for considering our polite request, and I look forward to hearing from you. Sincerely,\nSaad Khan",
         "rubricKeywords": [
           "subject",
           "proposal",
@@ -578,7 +578,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "When reading a draft formal email aloud in the Karachi IT lab and modernizing outdated phrases:",
+          "situation": "When reading a draft formal email aloud in the IT lab and modernizing outdated phrases:",
           "phrases": [
             "Let me replace \"I beg to state\" with clear modern English: \"I am writing to propose...\"",
             "Instead of \"Kindly do the needful\", let me close with \"Thank you for considering our proposal.\"",
@@ -601,7 +601,7 @@
         "whyMatters": "Clear, respectful proposals show leadership and help the school adopt sustainable solutions that benefit students and the community.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح اسکول کے ماحول کو بہتر بنانے کے لیے ایک مؤثر اور شائستہ تجویز پیش کی جائے۔",
         "scenario": {
-          "setting": "School Admin Office, Islamabad – Vice Principal’s desk",
+          "setting": "School Admin Office – Vice Principal’s desk",
           "role": "Member of the Eco-Committee pitching a shade-tree or paper-recycling plan",
           "goal": "Explain the problem, suggest a practical solution, and answer budget or timing queries confidently."
         },
@@ -739,7 +739,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Right now our Islamabad campus ______ a mild shortage of shaded seating near the science block.",
+            "prompt": "2. Right now our campus ______ a mild shortage of shaded seating near the science block.",
             "opts": [
               "is having",
               "has",
@@ -788,7 +788,7 @@
         ],
         "writingPrompt": "Write a formal email of 80–120 words to the principal proposing either a shade-tree planting or a paper-recycling program, including the problem, solution, cost estimate, and a polite request for approval.",
         "writingPlaceholder": "Subject: Proposal for ___\nDear Principal,\nI am writing to propose ___ because ___. The estimated cost is ___. Could you please consider approving this plan?\nThank you,\n[Your Name]",
-        "writingSample": "During our Islamabad eco-committee pitch to the Vice Principal, we presented a sustainable proposal to help our courtyard cope with intense summer heat while conserving water. First, planting ten hardy neem saplings along the western walkway provides natural shade and cools nearby classrooms within two years. Second, placing colour-coded recycling bins beside every corridor lets students separate clean paper easily. Because our modest budget starts with donated saplings and volunteer watering rosters, the administration can approve a practical pilot immediately without straining school funds.",
+        "writingSample": "During our eco-committee pitch to the Vice Principal, we presented a sustainable proposal to help our courtyard cope with intense summer heat while conserving water. First, planting ten hardy neem saplings along the western walkway provides natural shade and cools nearby classrooms within two years. Second, placing colour-coded recycling bins beside every corridor lets students separate clean paper easily. Because our modest budget starts with donated saplings and volunteer watering rosters, the administration can approve a practical pilot immediately without straining school funds.",
         "rubricKeywords": [
           "sustainable",
           "conserve",
@@ -840,7 +840,7 @@
         "whyMatters": "Clear summarising shows you understand the problem, and a well-structured email convinces decision-makers to act on sustainable ideas.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ مقامی رپورٹ کے اہم نکات کیسے مختصر بول چال میں پیش کریں اور پرنسپل کو ایک باقاعدہ ای-میل کیسے لکھیں۔",
         "scenario": {
-          "setting": "School Library, Lahore – reviewing a report on a solar-fan and rain-water harvesting project",
+          "setting": "School Library – reviewing a report on a solar-fan and rain-water harvesting project",
           "role": "Student presenter summarizing the report and drafting an email to the principal",
           "goal": "Deliver a 2-minute spoken brief that highlights the problem, solution and benefits, then compose an 80-120 word formal email proposing the actions."
         },
@@ -888,8 +888,8 @@
         ],
         "l1Traps": [
           {
-            "commonSlip": "new solar equipments",
-            "naturalEnglish": "new solar equipment",
+            "commonSlip": "Our committee proposed installing new solar equipments in the library.",
+            "naturalEnglish": "Our committee proposed installing new solar equipment in the library.",
             "urduHint": "اردو میں \"نئی سولر آلات\" کا ترجمہ \"new solar equipment\" ہوتا ہے، کیونکہ equipment غیر شمار شدہ ہے۔",
             "explanation": "\"Equipment\" is uncountable, so it stays singular regardless of quantity."
           },
@@ -957,7 +957,7 @@
           "Installing rain-water harvesting tanks could provide about a third of our daily water needs."
         ],
         "speakPrompt": "Summarize the key findings of the solar-fan and rain-water harvesting report in a 2-minute brief for your classmates.",
-        "speakStarter": "\"Good news for our school: the Lahore report shows that simple solar equipment and rainwater harvesting can ______. To implement this sustainably, our committee proposes ______.\"",
+        "speakStarter": "\"Good news for our school: the report shows that simple solar equipment and rainwater harvesting can ______. To implement this sustainably, our committee proposes ______.\"",
         "speakingFrame": [
           "1. State the problem: \"Our school loses ___ water each month.\"",
           "2. Present the solution and benefit: \"Installing ___ will ___ and ___.\"",
@@ -966,7 +966,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Installing new solar ______ on the Lahore science wing keeps fans running during afternoon outages.",
+            "prompt": "1. Installing new solar ______ on the science wing keeps fans running during afternoon outages.",
             "opts": [
               "equipments",
               "an equipment",
@@ -1026,8 +1026,8 @@
           }
         ],
         "writingPrompt": "Write a formal email (80–120 words) to your principal proposing the installation of a solar-powered fan and rain-water harvesting system, mentioning the problem, solution, benefits, and a request for a meeting.",
-        "writingPlaceholder": "Subject: Proposal for Solar Fan and Rain-Water Harvesting\nDear Principal ...\nI am writing to ...\nThank you, ...",
-        "writingSample": "Subject: Action Proposal for Solar Fans and Water Conservation\n\nDear Principal Khan,\n\nI am writing this email to submit a practical action proposal for rooftop solar fans and rainwater harvesting tanks. Our recent conservation audit showed that leaking taps waste over 1,500 litres monthly while electricity bills keep rising. A clear benefit of this sustainable plan is cutting cooling power use by twenty percent and supplying clean garden water year-round. Could we meet next Tuesday to discuss next steps?\n\nSincerely,\nAyesha Ahmed",
+        "writingPlaceholder": "Subject: Proposal for Solar Fan and Rain-Water Harvesting\nDear Principal...\nI am writing to...\nThank you,...",
+        "writingSample": "Subject: Action Proposal for Solar Fans and Water Conservation Dear Principal Khan, I am writing this email to submit a practical action proposal for rooftop solar fans and rainwater harvesting tanks. Our recent conservation audit showed that leaking taps waste over 1,500 litres monthly while electricity bills keep rising. A clear benefit of this sustainable plan is cutting cooling power use by twenty percent and supplying clean garden water year-round. Could we meet next Tuesday to discuss next steps? Sincerely,\nAyesha Ahmed",
         "rubricKeywords": [
           "sustainable",
           "conserve",
@@ -1079,7 +1079,7 @@
         "whyMatters": "Complaints vent anger without changing anything; courteous, solution-first proposals earn respect from principals, facilities teams, and community councils.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ عام شکایات کو شائستہ اور تعمیری زبان میں قابلِ عمل باضابطہ تجاویز (formal proposals) میں کیسے تبدیل کیا جائے۔",
         "scenario": {
-          "setting": "Student Council & Facilities Desk — Karachi",
+          "setting": "Student Council & Facilities Desk",
           "role": "Student Council Secretary drafting a courteous formal request to establish a monthly maintenance log for campus water coolers and corridor fans",
           "goal": "Replace blunt complaints with diplomatic proposals using \"feasible\", \"maintenance\", \"put forward\", and \"proposal\" cleanly."
         },
@@ -1142,9 +1142,9 @@
         "modelDialogue": [
           {
             "speaker": "Zoya",
-            "line": "Look at this draft note to the Karachi facilities office — it says \"Nobody cares about the warm water coolers.\" That sounds way too blunt!",
+            "line": "Look at this draft note to the facilities office — it says \"Nobody cares about the warm water coolers.\" That sounds way too blunt!",
             "highlight": "sounds way too blunt",
-            "urduGloss": "کراچی کے فیسلٹیز آفس کے لیے یہ مسودہ دیکھو — اس میں لکھا ہے \"کوئی گرم کولروں کی پرواہ نہیں کرتا۔\" یہ بہت سخت لگتا ہے!"
+            "urduGloss": "اسکول کے فیسلٹیز آفس کے لیے یہ مسودہ دیکھو — اس میں لکھا ہے \"کوئی گرم کولروں کی پرواہ نہیں کرتا۔\" یہ بہت سخت لگتا ہے!"
           },
           {
             "speaker": "Adnan",
@@ -1218,7 +1218,7 @@
           "We would like to put forward a feasible monthly maintenance checklist for our campus coolers.",
           "Thank you for reviewing our courteous proposal; we would appreciate your guidance at your convenience."
         ],
-        "speakPrompt": "Speak for 60 seconds presenting a diplomatic proposal to your Karachi school facilities coordinator about two warm drinking coolers. State the observation neutrally, put forward a feasible maintenance checklist with student support, and close courteously.",
+        "speakPrompt": "Speak for 60 seconds presenting a diplomatic proposal to your school facilities coordinator about two warm drinking coolers. State the observation neutrally, put forward a feasible maintenance checklist with student support, and close courteously.",
         "speakStarter": "\"Thank you for your time today. Two coolers near ______ currently require filter maintenance. Our student council would like to put forward a feasible proposal: ______. We would appreciate ______ at your convenience.\"",
         "speakingFrame": [
           "State the campus observation calmly without blame.",
@@ -1240,7 +1240,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Regular monthly filter ______ prevents costly breakdowns during hot Karachi afternoons.",
+            "prompt": "2. Regular monthly filter ______ prevents costly breakdowns during hot afternoons.",
             "opts": [
               "maintaining",
               "maintenances",
@@ -1288,8 +1288,8 @@
           }
         ],
         "writingPrompt": "Write an 80–105 word diplomatic formal email to your school facilities coordinator proposing a feasible monthly maintenance log for water coolers without sounding accusatory.",
-        "writingPlaceholder": "Example: Subject: Feasible Monthly Maintenance Log for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Karachi Student Council...",
-        "writingSample": "Subject: Feasible Monthly Maintenance Proposal for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Karachi Student Council to put forward a feasible maintenance proposal before summer temperatures peak. Currently, two ground-floor drinking coolers require routine filter maintenance to keep water cool between classes. To support your staff, student prefects would be glad to log weekly flow and temperature checks on a simple clipboard checklist. Regular inspections prevent expensive breakdowns and keep every learner hydrated. Thank you for considering our proposal; we would appreciate your guidance at your convenience. Sincerely, Zoya Ahmed.",
+        "writingPlaceholder": "Example: Subject: Feasible Monthly Maintenance Log for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Student Council...",
+        "writingSample": "Subject: Feasible Monthly Maintenance Proposal for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Student Council to put forward a feasible maintenance proposal before summer temperatures peak. Currently, two ground-floor drinking coolers require routine filter maintenance to keep water cool between classes. To support your staff, student prefects would be glad to log weekly flow and temperature checks on a simple clipboard checklist. Regular inspections prevent expensive breakdowns and keep every learner hydrated. Thank you for considering our proposal; we would appreciate your guidance at your convenience. Sincerely, Zoya Ahmed.",
         "rubricKeywords": [
           "feasible",
           "maintenance",
@@ -1314,11 +1314,11 @@
       "totalMin": 15,
       "speakingMin": 9,
       "content": {
-        "whatToDo": "Run a composed 6-turn committee negotiation in the Principal’s Conference Room in Islamabad — defending a campus paper-and-energy conservation pilot with a phased timeline, measurable savings targets, and clear student follow-through.",
+        "whatToDo": "Run a composed 6-turn committee negotiation in the Principal’s Conference Room — defending a campus paper-and-energy conservation pilot with a phased timeline, measurable savings targets, and clear student follow-through.",
         "whyMatters": "Real decision-makers ask tough questions about cost, schedule, and accountability — negotiating a phased pilot calmly turns a \"maybe later\" into an immediate \"approved\".",
-        "urduIntro": "اسلام آباد میں پرنسپل کے کانفرنس روم میں چھ جملوں کے مکالمے کے ذریعے اسکول کمیٹی کے ساتھ بجٹ، وقت اور قابلِ پیمائش نتائج پر پُراعتماد مذاکرات کی مشق کریں۔",
+        "urduIntro": "پرنسپل کے کانفرنس روم میں چھ جملوں کے مکالمے کے ذریعے اسکول کمیٹی کے ساتھ بجٹ، وقت اور قابلِ پیمائش نتائج پر پُراعتماد مذاکرات کی مشق کریں۔",
         "scenario": {
-          "setting": "Principal’s Conference Room — Islamabad",
+          "setting": "Principal’s Conference Room",
           "role": "Student Eco-Committee Chair negotiating a phased budget and 4-week timeline with the School Finance & Facilities Committee",
           "goal": "Negotiate calmly using \"committee\", \"measurable\", \"implement\", \"follow through\", and \"cut down on\" while keeping costs realistic."
         },
@@ -1381,9 +1381,9 @@
         "modelDialogue": [
           {
             "speaker": "Committee Chair",
-            "line": "Thank you for presenting your Islamabad campus energy-saving proposal. Before we approve it, how can we be sure costs stay realistic?",
+            "line": "Thank you for presenting your campus energy-saving proposal. Before we approve it, how can we be sure costs stay realistic?",
             "highlight": "how can we be sure costs stay realistic",
-            "urduGloss": "اسلام آباد کیمپس میں توانائی بچانے کی تجویز پیش کرنے کا شکریہ۔ منظوری سے پہلے ہم کیسے یقین کر لیں کہ اخراجات عملی حدود میں رہیں گے؟"
+            "urduGloss": "کیمپس میں توانائی بچانے کی تجویز پیش کرنے کا شکریہ۔ منظوری سے پہلے ہم کیسے یقین کر لیں کہ اخراجات عملی حدود میں رہیں گے؟"
           },
           {
             "speaker": "Omar",
@@ -1463,7 +1463,7 @@
           "Starting with a four-week lab pilot fits within a modest budget and proves measurable energy savings.",
           "Our rotating student roster ensures the committee will follow through on every weekly check."
         ],
-        "speakPrompt": "Deliver a 60-second closing negotiation pitch in the Principal’s Conference Room in Islamabad. Propose implementing a 4-week pilot that fits within a modest budget, explain how you will cut down on waste with measurable readings, and guarantee student follow-through.",
+        "speakPrompt": "Deliver a 60-second closing negotiation pitch in the Principal’s Conference Room. Propose implementing a 4-week pilot that fits within a modest budget, explain how you will cut down on waste with measurable readings, and guarantee student follow-through.",
         "speakStarter": "\"Thank you for reviewing our proposal. To keep costs realistic, we recommend implementing a ______ pilot that fits within a modest budget. By tracking ______, we will deliver measurable proof that we cut down on ______, and our rotating committee will follow through ______.\"",
         "speakingFrame": [
           "Propose a phased timeline (\"implementing a four-week pilot that fits within a modest budget\").",
@@ -1532,9 +1532,9 @@
             "explanation": "Concrete risk mitigation earns instant trust from senior school leaders."
           }
         ],
-        "writingPrompt": "Write an 80–105 word formal summary of your committee negotiation in Islamabad, explaining the 4-week pilot timeline, modest budget, measurable energy-saving metric, and student follow-through plan.",
-        "writingPlaceholder": "Example: Following our meeting in the Principal’s Conference Room in Islamabad, our sustainability committee refined a four-week energy-saving pilot...",
-        "writingSample": "Following our meeting in the Principal’s Conference Room in Islamabad, our student sustainability committee refined a practical four-week energy-saving pilot. Because starting with four computer labs fits comfortably within a modest budget, the school can implement the timeline immediately without financial strain. Every Friday afternoon, a rotating pair of senior and junior prefects will record meter readings alongside our IT teacher to deliver measurable proof that switching off idle monitors cuts down on daytime electricity waste. This structured roster guarantees our committee will follow through reliably before requesting full-campus approval.",
+        "writingPrompt": "Write an 80–105 word formal summary of your committee negotiation, explaining the 4-week pilot timeline, modest budget, measurable energy-saving metric, and student follow-through plan.",
+        "writingPlaceholder": "Example: Following our meeting in the Principal’s Conference Room, our sustainability committee refined a four-week energy-saving pilot...",
+        "writingSample": "Following our meeting in the Principal’s Conference Room, our student sustainability committee refined a practical four-week energy-saving pilot. Because starting with four computer labs fits comfortably within a modest budget, the school can implement the timeline immediately without financial strain. Every Friday afternoon, a rotating pair of senior and junior prefects will record meter readings alongside our IT teacher to deliver measurable proof that switching off idle monitors cuts down on daytime electricity waste. This structured roster guarantees our committee will follow through reliably before requesting full-campus approval.",
         "rubricKeywords": [
           "committee",
           "measurable",
@@ -1563,7 +1563,7 @@
         "whyMatters": "Clear proposals and professional emails show you can influence change and communicate respectfully with school leaders.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اسکول میں پانی یا توانائی بچانے کے لیے مؤثر پیشکش کیسے دیں اور پرنسپل کو رسمی ای-میل کیسے لکھیں۔",
         "scenario": {
-          "setting": "School Sustainability Council Pitch Day — Assembly Hall, Peshawar",
+          "setting": "School Sustainability Council Pitch Day — Assembly Hall",
           "role": "Student presenter pitching a water-saving idea to the council and then emailing the principal",
           "goal": "Present a 2-minute spoken proposal confidently and write a formal email requesting approval."
         },
@@ -1689,7 +1689,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Thank you for reviewing our Peshawar campus proposal; we look forward to ______ from you soon.",
+            "prompt": "1. Thank you for reviewing our campus proposal; we look forward to ______ from you soon.",
             "opts": [
               "hear",
               "heard",
@@ -1750,7 +1750,7 @@
         ],
         "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving measure for the school and requesting approval.",
         "writingPlaceholder": "Example: Dear Principal Khan, I am writing to propose installing sensor-activated taps in the school restrooms…",
-        "writingSample": "Subject: Sustainable Water Conservation Proposal\n\nDear Principal Khan,\n\nI am writing this email to present our student council’s water conservation proposal for installing automatic shut-off taps across school washrooms. This sustainable upgrade can cut daily water waste by thirty percent and reduce utility bills. We would appreciate it if you could review our modest budget estimate by Friday, and we are glad to clarify any cost detail in a brief meeting. Thank you for considering our polite request.\n\nSincerely,\nFatima Ahmed",
+        "writingSample": "Subject: Sustainable Water Conservation Proposal Dear Principal Khan, I am writing this email to present our student council’s water conservation proposal for installing automatic shut-off taps across school washrooms. This sustainable upgrade can cut daily water waste by thirty percent and reduce utility bills. We would appreciate it if you could review our modest budget estimate by Friday, and we are glad to clarify any cost detail in a brief meeting. Thank you for considering our polite request. Sincerely,\nFatima Ahmed",
         "rubricKeywords": [
           "sustainable",
           "conserve",
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u4",
-          "prompt": "Bridge from Unit 13: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your Peshawar school assembly.",
+          "prompt": "Bridge from Unit 13: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your school assembly.",
           "answerHint": "Try \"Just as historic courtyards remain preserved through regular maintenance, our committee puts forward a feasible proposal to cut down on campus water waste.\""
         },
         "connectedSpeech": [

@@ -58,7 +58,7 @@
       "word": "disagree politely",
       "ipa": "/ˌdɪs.əˈɡriː pəˈlaɪt.li/",
       "urdu": "شائستگی سے اختلاف کرنا",
-      "ex": "In our Islamabad media club, students learn to disagree politely using clear reasons."
+      "ex": "In our media club, students learn to disagree politely using clear reasons."
     },
     {
       "word": "check the source",
@@ -118,7 +118,7 @@
         "whyMatters": "Stating your view politely and supporting it helps others trust your judgment and keeps digital discussions respectful.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ آن لائن خبر کے بارے میں اپنی رائے کیسے واضح انداز میں پیش کریں اور دو وجوہات کے ساتھ اس کی توثیق کی ضرورت بتائیں۔",
         "scenario": {
-          "setting": "Computer Lab, Karachi – Class Study Group checking a viral holiday notice",
+          "setting": "Computer Lab – Class Study Group checking a viral holiday notice",
           "role": "Student who questions the notice and explains why it needs verification",
           "goal": "Listen to a peer’s claim, respond with a polite opinion, and give two supporting reasons."
         },
@@ -172,8 +172,8 @@
             "explanation": "Replace the literal translation with a natural English opinion starter and correct the singular verb."
           },
           {
-            "commonSlip": "This news are fake",
-            "naturalEnglish": "This news is fake",
+            "commonSlip": "This news are fake, so check the official portal first.",
+            "naturalEnglish": "This news is fake, so check the official portal first.",
             "urduHint": "اردو میں \"یہ خبر\" واحد ہے، اس لیے \"is\" استعمال کریں۔",
             "explanation": "Subject-verb agreement: singular \"news\" takes \"is\"."
           }
@@ -237,7 +237,7 @@
         "speakPrompt": "Your classmate shares a viral news link claiming a new holiday. Respond with your opinion and two reasons why it should be verified.",
         "speakStarter": "\"In my view, we should verify ______ before forwarding it. First, ______; second, ______.\"",
         "speakingFrame": [
-          "1. State your opinion politely: \"In my view, ...\"",
+          "1. State your opinion politely: \"In my view,...\"",
           "2. Give Reason 1 with \"First...\"",
           "3. Give Reason 2 with \"Second...\""
         ],
@@ -292,7 +292,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Yesterday our Karachi lab group ______ a viral timetable link before anyone shared it.",
+            "prompt": "5. Yesterday our lab group ______ a viral timetable link before anyone shared it.",
             "opts": [
               "verifies",
               "verified",
@@ -305,7 +305,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph explaining why a viral online claim should be verified before you share it, using \"First\" and \"Second\" to give two reasons.",
         "writingPlaceholder": "Example: I saw a message about a new holiday. In my view, it might be false. First, the source is unknown. Second, the dates don’t match the school calendar...",
-        "writingSample": "In my view, students should always verify viral holiday notices before forwarding them in Karachi class study groups. First, unverified messages often spread confusion because they lack an official school seal or credible website link. Second, good digital etiquette means pausing for thirty seconds to check the source so classmates do not miss important morning quizzes. When everyone treats online information thoughtfully and separates verified facts from hurried rumours, our entire study group stays calm and dependable.",
+        "writingSample": "In my view, students should always verify viral holiday notices before forwarding them in class study groups. First, unverified messages often spread confusion because they lack an official school seal or credible website link. Second, good digital etiquette means pausing for thirty seconds to check the source so classmates do not miss important morning quizzes. When everyone treats online information thoughtfully and separates verified facts from hurried rumours, our entire study group stays calm and dependable.",
         "rubricKeywords": [
           "opinion",
           "verify",
@@ -362,7 +362,7 @@
         "whyMatters": "Showing respect while disagreeing keeps discussions constructive and helps everyone feel heard, especially in a media-literacy setting.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے کسی ساتھی کی رائے کو تسلیم کرتے ہوئے مؤدب انداز میں اپنی مختلف رائے پیش کی جائے۔",
         "scenario": {
-          "setting": "School Media Literacy Club – Library Reading Room, Islamabad",
+          "setting": "School Media Literacy Club – Library Reading Room",
           "role": "Member discussing the reliability of an online news article with two classmates",
           "goal": "Listen to a classmate’s claim, paraphrase it, then politely counter it with a supporting reason."
         },
@@ -405,13 +405,13 @@
           },
           {
             "sentence": "I see what you mean, but the article lacks credible evidence.",
-            "tip": "“but” works as a softer connector after acknowledgement."
+            "tip": "“But” works as a softer connector after acknowledgement."
           }
         ],
         "l1Traps": [
           {
-            "commonSlip": "I am agree with you",
-            "naturalEnglish": "I agree with you",
+            "commonSlip": "I am agree with you on the main study schedule.",
+            "naturalEnglish": "I agree with you on the main study schedule.",
             "urduHint": "اردو میں \"میں تم سے متفق ہوں\" کے لیے \"I agree with you\" کافی ہے، \"am\" کی ضرورت نہیں۔",
             "explanation": "The verb \"agree\" already includes the subject, so omit \"am\"."
           },
@@ -549,7 +549,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing a news article you discussed in the club, state your opinion, and give two simple reasons supporting it.",
         "writingPlaceholder": "Example: In our media club we read an article about climate change. I think the data is unreliable because...",
-        "writingSample": "During our Islamabad media literacy club discussion, two classmates disagreed about whether fast news posts help students prepare for weather alerts. I acknowledged my partner’s point that quick updates save time; on the other hand, there is a lot of unverified information online that can mislead families. When we disagree politely and present a credible counter-reason calmly, classmates listen with open minds instead of arguing. Practicing respectful etiquette helps everyone verify facts together without tension.",
+        "writingSample": "During our media literacy club discussion, two classmates disagreed about whether fast news posts help students prepare for weather alerts. I acknowledged my partner’s point that quick updates save time; on the other hand, there is a lot of unverified information online that can mislead families. When we disagree politely and present a credible counter-reason calmly, classmates listen with open minds instead of arguing. Practicing respectful etiquette helps everyone verify facts together without tension.",
         "rubricKeywords": [
           "agree",
           "disagree",
@@ -565,7 +565,7 @@
         ],
         "connectedSpeech": [
           {
-            "phrase": "on the other hand, / ...",
+            "phrase": "on the other hand, /...",
             "linkingGuide": "on-thee UTH-er hand / ...",
             "ipa": "/ɒn ði ˈʌð.ər hænd/",
             "tip": "Pronounce \"the\" as \"thee\" before \"other\" and take a brief thinking pause after \"hand\"."
@@ -601,7 +601,7 @@
         "whyMatters": "Checking facts prevents panic, keeps classmates informed, and shows good digital etiquette in school chats.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے ایک دوست کے ساتھ آن لائن خبر کی تصدیق کریں اور شائستہ انداز میں رائے دیں۔",
         "scenario": {
-          "setting": "Study Hall, Lahore – students checking a forwarded monsoon schedule alert on their phones",
+          "setting": "Study Hall – students checking a forwarded monsoon schedule alert on their phones",
           "role": "You are helping a worried classmate understand how to verify the rumor calmly",
           "goal": "Identify reliable sources, verify the claim, and give a polite opinion with two supporting reasons."
         },
@@ -788,7 +788,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how you checked a forwarded alert about the exam, what you found, and your polite opinion with two reasons.",
         "writingPlaceholder": "Example: I saw a message about the exam being delayed. I opened the school website and the weather department’s page...",
-        "writingSample": "Before our morning math exam in Lahore, a classmate received a forwarded monsoon holiday rumour and almost shared it with fifty students. I calmly asked him to pause so we could check the source together on our school’s official portal. Because the viral screenshot lacked a current date or principal’s signature, we quickly confirmed the fact that exams were still on schedule. By messaging our coordinator politely for clarification instead of panicking, we protected our entire class from missing the paper.",
+        "writingSample": "Before our morning math exam, a classmate received a forwarded monsoon holiday rumour and almost shared it with fifty students. I calmly asked him to pause so we could check the source together on our school’s official portal. Because the viral screenshot lacked a current date or principal’s signature, we quickly confirmed the fact that exams were still on schedule. By messaging our coordinator politely for clarification instead of panicking, we protected our entire class from missing the paper.",
         "rubricKeywords": [
           "verify",
           "official",
@@ -840,7 +840,7 @@
         "whyMatters": "Clear, polite digital communication helps peers spot trustworthy information and keeps online discussions respectful.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ آن لائن خبروں کے بارے میں کیسے مؤثر اور شائستہ رائے دیں اور دوسروں کو قابلِ اعتماد معلومات کی شناخت میں مدد کریں۔",
         "scenario": {
-          "setting": "IT Lab, Peshawar – designing a Digital Citizenship poster for younger students",
+          "setting": "IT Lab – designing a Digital Citizenship poster for younger students",
           "role": "Student leader drafting etiquette rules and explaining them to a small group",
           "goal": "Explain two simple rules aloud, give an opinion on why they matter, and write a 40-80 word advisory paragraph."
         },
@@ -960,7 +960,7 @@
         "speakStarter": "\"One important digital etiquette rule is ______. For example, if someone posts ______, we should ______.\"",
         "speakingFrame": [
           "1. State your opinion: \"I believe we should ___ because...\"",
-          "2. Provide two reasons: \"... because ___ and ___ .\"",
+          "2. Provide two reasons: \"... because ___ and ___.\"",
           "3. End with a polite question or invitation: \"What do you think?\""
         ],
         "grammarQs": [
@@ -990,7 +990,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Our IT teacher’s poster rules proved ______ helpful for younger learners in Peshawar.",
+            "prompt": "3. Our IT teacher’s poster rules proved ______ helpful for younger learners.",
             "opts": [
               "too much",
               "much more",
@@ -1027,7 +1027,7 @@
         ],
         "writingPrompt": "Write a 40-80 word advisory paragraph that states one digital etiquette rule, gives two reasons why it is important, and ends with a polite suggestion for classmates.",
         "writingPlaceholder": "Example: I think we should always verify news before sharing it. First, it stops false rumors. Second, it builds trust among readers. Could everyone check the source before posting?",
-        "writingSample": "In our Peshawar computer lab, our class designed a digital etiquette poster to give younger students helpful advice about study group chats. First, responsible learners always verify links from credible educational portals so rumours never distract classmates before exams. Second, keeping messages polite and respecting personal privacy prevents hurt feelings and builds trust across every cohort. Although texting feels quick, pausing to check tone and accuracy makes our shared online spaces very helpful, calm, and welcoming for every student.",
+        "writingSample": "In our computer lab, our class designed a digital etiquette poster to give younger students helpful advice about study group chats. First, responsible learners always verify links from credible educational portals so rumours never distract classmates before exams. Second, keeping messages polite and respecting personal privacy prevents hurt feelings and builds trust across every cohort. Although texting feels quick, pausing to check tone and accuracy makes our shared online spaces very helpful, calm, and welcoming for every student.",
         "rubricKeywords": [
           "verify",
           "advice",
@@ -1079,7 +1079,7 @@
         "whyMatters": "Without facial expressions in text messages, short commands easily look rude — learning courteous digital phrasing keeps study groups harmonious.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کلاس گروپ چیٹ اور وائس نوٹس میں شائستہ لہجہ کیسے اختیار کریں تاکہ غلط فہمی نہ ہو اور سب کی رازداری محفوظ رہے۔",
         "scenario": {
-          "setting": "Class Study Group Chat, Karachi",
+          "setting": "Class Study Group Chat",
           "role": "Study Group Coordinator clarifying a deadline and checking tone before messaging peers",
           "goal": "Soften abrupt texts, ask kindly for clarification, and respect privacy using \"etiquette\", \"misunderstanding\", \"clarification\", and \"privacy\"."
         },
@@ -1113,7 +1113,7 @@
         "goodExample": "\"Hi! Did you get a chance to read my message? Please reply when you have a moment, and let’s ask Bilal directly to respect his privacy.\"",
         "examples": [
           {
-            "sentence": "Did you get a chance to listen to my voice note about tomorrow’s Karachi lab quiz?",
+            "sentence": "Did you get a chance to listen to my voice note about tomorrow’s lab quiz?",
             "tip": "Warm, non-accusatory check-in that avoids putting a classmate on the defensive."
           },
           {
@@ -1142,9 +1142,9 @@
         "modelDialogue": [
           {
             "speaker": "Hira",
-            "line": "Zain, I noticed my short text in our Karachi study group sounded a bit sharp, and now Hamza thinks I am upset with him.",
+            "line": "Zain, I noticed my short text in our study group sounded a bit sharp, and now Hamza thinks I am upset with him.",
             "highlight": "sounded a bit sharp",
-            "urduGloss": "زین، مجھے احساس ہوا کہ کراچی اسٹڈی گروپ میں میرا مختصر پیغام کچھ سخت لگا، اور اب حمزہ سمجھ رہا ہے کہ میں ناراض ہوں۔"
+            "urduGloss": "زین، مجھے احساس ہوا کہ اسٹڈی گروپ میں میرا مختصر پیغام کچھ سخت لگا، اور اب حمزہ سمجھ رہا ہے کہ میں ناراض ہوں۔"
           },
           {
             "speaker": "Zain",
@@ -1287,9 +1287,9 @@
             "explanation": "Use \"Did you see...?\" (base verb) and \"Please reply\" (without \"revert back\")."
           }
         ],
-        "writingPrompt": "Write 70–95 words explaining how you cleared up a group-chat misunderstanding in Karachi using polite voice-note etiquette, clarification, and respect for privacy.",
-        "writingPlaceholder": "Example: Yesterday evening a short message in our Karachi study group caused a small misunderstanding...",
-        "writingSample": "Yesterday evening a hurried message in our Karachi study group caused a small misunderstanding because text lacks tone of voice. Instead of writing an abrupt follow-up, I recorded a warm voice note asking whether my teammate had a chance to read our slides and requesting brief clarification when he had a moment. When another friend offered to post a home phone number in the chat, I politely reminded everyone to respect classmate privacy. Thoughtful digital etiquette keeps our study group calm and trustworthy.",
+        "writingPrompt": "Write 70–95 words explaining how you cleared up a group-chat misunderstanding using polite voice-note etiquette, clarification, and respect for privacy.",
+        "writingPlaceholder": "Example: Yesterday evening a short message in our study group caused a small misunderstanding...",
+        "writingSample": "Yesterday evening a hurried message in our study group caused a small misunderstanding because text lacks tone of voice. Instead of writing an abrupt follow-up, I recorded a warm voice note asking whether my teammate had a chance to read our slides and requesting brief clarification when he had a moment. When another friend offered to post a home phone number in the chat, I politely reminded everyone to respect classmate privacy. Thoughtful digital etiquette keeps our study group calm and trustworthy.",
         "rubricKeywords": [
           "misunderstanding",
           "clarification",
@@ -1318,7 +1318,7 @@
         "whyMatters": "Misinformation spreads fastest right before exams — calm fact-checking language protects your entire cohort from panic.",
         "urduIntro": "اس رول پلے میں آپ امتحان منسوخ ہونے کی جھوٹی افواہ کے بعد اسکول کے سرکاری پورٹل سے تصدیق کرنے اور کلاس گروپ کو پُرسکون پیغام بھیجنے کی مشق کریں گے۔",
         "scenario": {
-          "setting": "Evening Study Voice Call, Lahore",
+          "setting": "Evening Study Voice Call",
           "role": "Class Monitor verifying an exam rumour with a co-monitor before messaging 40 classmates",
           "goal": "Check the official school portal, debunk the rumour politely, and encourage peers using \"verify\", \"rumour\", \"official\", \"double-check\", and \"check the source\"."
         },
@@ -1352,7 +1352,7 @@
         "goodExample": "\"Let’s double-check the source before forwarding it — I just checked the school portal, and our exam schedule is officially confirmed for 8:30 a.m.\"",
         "examples": [
           {
-            "sentence": "This update is officially confirmed on the Lahore school portal, so tomorrow’s exam is unchanged.",
+            "sentence": "This update is officially confirmed on the school portal, so tomorrow’s exam is unchanged.",
             "tip": "Uses accurate passive \"officially confirmed\" cleanly."
           },
           {
@@ -1381,9 +1381,9 @@
         "modelDialogue": [
           {
             "speaker": "Omar",
-            "line": "Aiman, twenty students just flooded our Lahore class chat saying tomorrow’s chemistry exam is cancelled because of rain!",
+            "line": "Aiman, twenty students just flooded our class chat saying tomorrow’s chemistry exam is cancelled because of rain!",
             "highlight": "tomorrow’s chemistry exam is cancelled",
-            "urduGloss": "ایمن، بیس طلبہ نے ابھی لاہور کلاس چیٹ میں پیغامات بھر دیے ہیں کہ بارش کی وجہ سے کل کا کیمسٹری امتحان منسوخ ہو گیا ہے!"
+            "urduGloss": "ایمن، بیس طلبہ نے ابھی کلاس چیٹ میں پیغامات بھر دیے ہیں کہ بارش کی وجہ سے کل کا کیمسٹری امتحان منسوخ ہو گیا ہے!"
           },
           {
             "speaker": "Aiman",
@@ -1473,7 +1473,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Tomorrow’s chemistry timetable is officially ______ on the Lahore school portal.",
+            "prompt": "1. Tomorrow’s chemistry timetable is officially ______ on the school portal.",
             "opts": [
               "confirm",
               "confirmed",
@@ -1532,9 +1532,9 @@
             "explanation": "Use \"double-check the source before forwarding\" and \"officially confirmed\"."
           }
         ],
-        "writingPrompt": "Write 70–95 words recounting how you and a co-monitor calmed a Lahore class group chat after a false exam rumour using \"verify\", \"rumour\", \"official\", \"double-check\", and \"clarification\".",
-        "writingPlaceholder": "Example: Last evening an undated exam rumour flooded our Lahore class study chat...",
-        "writingSample": "Last evening an undated voice clip claiming our chemistry exam was cancelled flooded our Lahore study chat. Instead of panicking, my co-monitor and I decided to double-check the source calmly on the school’s official portal. After we verified that tomorrow’s paper was officially confirmed for 8:30 a.m., we drafted a polite clarification without embarrassing anyone who had shared the rumour. Encouraging classmates to check the source before forwarding restored calm within five minutes so everyone returned to focused revision.",
+        "writingPrompt": "Write 70–95 words recounting how you and a co-monitor calmed a class group chat after a false exam rumour using \"verify\", \"rumour\", \"official\", \"double-check\", and \"clarification\".",
+        "writingPlaceholder": "Example: Last evening an undated exam rumour flooded our class study chat...",
+        "writingSample": "Last evening an undated voice clip claiming our chemistry exam was cancelled flooded our study chat. Instead of panicking, my co-monitor and I decided to double-check the source calmly on the school’s official portal. After we verified that tomorrow’s paper was officially confirmed for 8:30 a.m., we drafted a polite clarification without embarrassing anyone who had shared the rumour. Encouraging classmates to check the source before forwarding restored calm within five minutes so everyone returned to focused revision.",
         "rubricKeywords": [
           "verify",
           "rumour",
@@ -1563,7 +1563,7 @@
         "whyMatters": "Fact-checking builds trust online and shows respect for others, helping everyone stay informed without spreading rumors.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ آن لائن خبروں کی تصدیق کیسے کریں اور شائستہ انداز میں اپنی رائے کیسے پیش کریں۔",
         "scenario": {
-          "setting": "School Cyber-Safety Awareness Talk — Main Auditorium, Karachi",
+          "setting": "School Cyber-Safety Awareness Talk — Main Auditorium",
           "role": "Student presenter sharing a short speech on fact-checking with classmates",
           "goal": "State a clear opinion, give two supporting reasons, and model polite disagreement if someone challenges your view."
         },
@@ -1611,8 +1611,8 @@
         ],
         "l1Traps": [
           {
-            "commonSlip": "my cousin brother sent it",
-            "naturalEnglish": "my cousin sent it",
+            "commonSlip": "Please verify the message even if my cousin brother sent it.",
+            "naturalEnglish": "Please verify the message even if my cousin sent it.",
             "urduHint": "اردو میں \"cousin brother\" ایک ساتھ نہیں بولا جاتا؛ صرف \"cousin\" کافی ہے۔",
             "explanation": "English does not repeat the family relation; \"cousin\" already conveys the meaning."
           },
@@ -1737,7 +1737,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Last month our Karachi media club ______ a workshop on privacy and polite voice notes.",
+            "prompt": "5. Last month our media club ______ a workshop on privacy and polite voice notes.",
             "opts": [
               "hosts",
               "hosted",
@@ -1749,7 +1749,7 @@
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph giving your opinion on why fact-checking online news is essential, include two reasons, and show a polite way to disagree with a classmate’s opposite view.",
-        "writingPlaceholder": "Example: I think we must verify news before sharing because ... and ... . If someone says ... I would respond ...",
+        "writingPlaceholder": "Example: I think we must verify news before sharing because... and.... If someone says... I would respond...",
         "writingSample": "In my opinion, responsible digital etiquette depends on two daily habits for every Pakistani student. There are two clear reasons: first, whenever an urgent exam message arrives from a cousin or group chat, we must verify the source on an official, credible portal before forwarding it; second, keeping our tone polite and protecting classmates’ privacy prevents unnecessary misunderstandings. If a classmate argues that speed matters most, I would calmly reply, \"I see your point; however, double-checking credible notices protects everyone.\"",
         "rubricKeywords": [
           "verify",

@@ -46,7 +46,7 @@
       "word": "analyze",
       "ipa": "/ˈæn.ə.laɪz/",
       "urdu": "تجزیہ کرنا",
-      "ex": "In our Lahore senior library, learners analyze articles on urban tree canopy."
+      "ex": "In our senior library, learners analyze articles on urban tree canopy."
     },
     {
       "word": "argument",
@@ -100,7 +100,7 @@
       "word": "boil down to",
       "ipa": "/bɔɪl daʊn tuː/",
       "urdu": "اصل نکتے یا خلاصے پر آنا",
-      "ex": "Both Lahore energy articles ultimately boil down to balancing upfront cost against long-term savings."
+      "ex": "Both energy articles ultimately boil down to balancing upfront cost against long-term savings."
     }
   ],
   "requiresCheckpoint": true,
@@ -118,7 +118,7 @@
         "whyMatters": "Spotting the central argument helps you understand the purpose of a text and lets you discuss ideas clearly and confidently.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر افسانوی مضمون میں مصنف کا بنیادی دعویٰ اور اس کے ثبوت کیسے پہچانے اور مختصر طور پر پیش کریں۔",
         "scenario": {
-          "setting": "Senior Library, Lahore – students gathered around a table with a printed article on urban tree canopy",
+          "setting": "Senior Library – students gathered around a table with a printed article on urban tree canopy",
           "role": "Learner analysing the article with a classmate",
           "goal": "Identify the author’s main claim, note two pieces of evidence, and paraphrase the argument without copying the original sentences."
         },
@@ -172,8 +172,8 @@
             "explanation": "\"Tell\" is informal; academic writing prefers verbs like \"argues\" or \"states\" to introduce a claim."
           },
           {
-            "commonSlip": "Strong evidences prove this",
-            "naturalEnglish": "Strong evidence supports this",
+            "commonSlip": "Strong evidences prove this central claim in the report.",
+            "naturalEnglish": "Strong evidence supports this central claim in the report.",
             "urduHint": "اردو میں \"ثبوت\" جمع نہیں ہوتا؛ انگریزی میں \"evidence\" singular استعمال کریں اور \"supports\" کے ساتھ جوڑیں۔",
             "explanation": "\"Evidence\" is uncountable, so use the singular form and pair it with \"supports\" rather than \"prove\"."
           }
@@ -235,7 +235,7 @@
           "In summary, the article demonstrates that urban canopy is an effective cooling strategy."
         ],
         "speakPrompt": "Your partner says the article shows that planting trees reduces city heat. Paraphrase their point and add one piece of evidence you noticed.",
-        "speakStarter": "\"In this Lahore non-fiction article, the author argues that ______. Strong evidence supports this central claim because ______, which implies ______.\"",
+        "speakStarter": "\"In this non-fiction article, the author argues that ______. Strong evidence supports this central claim because ______, which implies ______.\"",
         "speakingFrame": [
           "1. Acknowledge the claim: \"So you believe that...\"",
           "2. Add supporting evidence: \"could we also note that...\"",
@@ -244,7 +244,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. In the Lahore urban-forestry article, the author ______ that native shade trees lower midday street heat.",
+            "prompt": "1. In the urban-forestry article, the author ______ that native shade trees lower midday street heat.",
             "opts": [
               "argues",
               "tells",
@@ -305,7 +305,7 @@
         ],
         "writingPrompt": "Write a 45–90 word paragraph summarising the article’s main claim about urban trees and at least two pieces of evidence the author uses.",
         "writingPlaceholder": "Example: The article argues that increasing tree canopy lowers street temperatures. It cites a 15 % temperature drop in tree-rich neighborhoods and notes reduced energy use for cooling in those areas...",
-        "writingSample": "In our Lahore senior library seminar, we analyzed a compelling non-fiction article examining how expanded urban tree canopy cools dense neighbourhoods during May heatwaves. The author argues that planting native shade trees along school routes lowers midday pavement heat significantly and reduces daytime fan demand. Strong empirical evidence from three Lahore street-temperature logs supports this central claim, showing shaded lanes averaged three degrees cooler than bare asphalt corridors. In my own summary, paraphrasing these figures concisely demonstrates how verifiable urban evidence strengthens a persuasive environmental argument without relying on exaggeration.",
+        "writingSample": "In our senior library seminar, we analyzed a compelling non-fiction article examining how expanded urban tree canopy cools dense neighbourhoods during May heatwaves. The author argues that planting native shade trees along school routes lowers midday pavement heat significantly and reduces daytime fan demand. Strong empirical evidence from three street-temperature logs supports this central claim, showing shaded lanes averaged three degrees cooler than bare asphalt corridors. In my own summary, paraphrasing these figures concisely demonstrates how verifiable urban evidence strengthens a persuasive environmental argument without relying on exaggeration.",
         "rubricKeywords": [
           "claim",
           "evidence",
@@ -321,8 +321,8 @@
         ],
         "spiralReview": {
           "fromUnitId": "u17",
-          "prompt": "Bridge from Intermediate Unit 18: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on Lahore’s urban tree canopy.",
-          "answerHint": "Try \"The author argues that expanding urban tree canopy lowers summer heat, and strong evidence from Lahore street thermometers supports that claim.\""
+          "prompt": "Bridge from Intermediate Unit 18: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on local urban tree canopy.",
+          "answerHint": "Try \"The author argues that expanding urban tree canopy lowers summer heat, and strong evidence from street thermometers supports that claim.\""
         },
         "connectedSpeech": [
           {
@@ -362,7 +362,7 @@
         "whyMatters": "Accurate paraphrasing shows you truly understand the text and avoids plagiarism, which is essential for academic honesty and clear communication.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر-فکشن مضامین سے اہم نکات کو اپنی زبان میں کیسے دوبارہ بیان کیا جائے بغیر جملے کاپی کیے۔",
         "scenario": {
-          "setting": "Climate & Clean-Water Reading Seminar — Computer Lab, Islamabad",
+          "setting": "Climate & Clean-Water Reading Seminar — Computer Lab",
           "role": "Student summarising a research article on water scarcity with a partner",
           "goal": "Listen to your partner’s summary, paraphrase the main claim and evidence accurately, and add one concise observation of your own."
         },
@@ -479,7 +479,7 @@
           "Evidence suggests that community gardens can improve local air quality."
         ],
         "speakPrompt": "Your partner just summarized a paragraph about rainwater harvesting. Paraphrase their main claim and one piece of evidence, then add a brief personal observation.",
-        "speakStarter": "\"Compared to last year, this year’s Islamabad climate brief shows ______. Paraphrasing in my own words, the main reason is that ______ rather than ______.\"",
+        "speakStarter": "\"Compared to last year, this year’s regional climate brief shows ______. Paraphrasing in my own words, the main reason is that ______ rather than ______.\"",
         "speakingFrame": [
           "1. Restate the partner’s claim using a synonym and different structure.",
           "2. Re-express one supporting evidence with fresh wording.",
@@ -536,7 +536,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Last Monday our Islamabad cohort ______ three environmental policy briefs into crisp 90-word summaries.",
+            "prompt": "5. Last Monday our cohort ______ three environmental policy briefs into crisp 90-word summaries.",
             "opts": [
               "condensed",
               "condense",
@@ -549,7 +549,7 @@
         ],
         "writingPrompt": "Write a concise 60-80 word paragraph summarising the main claim and two pieces of evidence from a non-fiction article on clean water, using your own wording.",
         "writingPlaceholder": "Example: The article argues that installing filtration systems reduces disease. It cites a 30 % drop in infections and mentions improved community health as evidence...",
-        "writingSample": "During our Islamabad climate reading seminar, we practiced paraphrasing a dense hydrology article in our own words without distorting its accurate numerical evidence. Rather than swapping only two adjectives, we restructured entire clauses so the summary read smoothly while preserving the author’s central claim. Specifically, the reason reservoir storage improved this season is that municipal engineers repaired canal linings before summer began. Compared to last year, this year’s clean-water reserve lasted six weeks longer across northern neighbourhoods. Mastering fresh sentence structure proves genuine comprehension and eliminates accidental copying in academic reports.",
+        "writingSample": "During our climate reading seminar, we practiced paraphrasing a dense hydrology article in our own words without distorting its accurate numerical evidence. Rather than swapping only two adjectives, we restructured entire clauses so the summary read smoothly while preserving the author’s central claim. Specifically, the reason reservoir storage improved this season is that municipal engineers repaired canal linings before summer began. Compared to last year, this year’s clean-water reserve lasted six weeks longer across northern neighbourhoods. Mastering fresh sentence structure proves genuine comprehension and eliminates accidental copying in academic reports.",
         "rubricKeywords": [
           "paraphrase",
           "evidence",
@@ -578,7 +578,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During an Islamabad reading seminar when refining a paraphrase to avoid copying phrases or \"reason is because\":",
+          "situation": "During a reading seminar when refining a paraphrase to avoid copying phrases or \"reason is because\":",
           "phrases": [
             "Let me paraphrase that in fresh structure: the reason is that monsoon rainfall arrived late, not \"the reason is because\".",
             "Sorry — compared to last year, this year’s reservoir level stayed higher, dropping the extra \"than\".",
@@ -601,7 +601,7 @@
         "whyMatters": "Clear, concise summaries show you understood the author’s claim and can share key facts with classmates, building confidence in academic discussions.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے ایک غیر-افسانوی مضمون کا خلاصہ مختصر اور مؤثر انداز میں پیش کریں اور شواہد کے ساتھ اپنی بات کو ثابت کریں۔",
         "scenario": {
-          "setting": "Weekly Non-Fiction Reading Circle – Study Lounge, Karachi",
+          "setting": "Weekly Non-Fiction Reading Circle – Study Lounge",
           "role": "Student presenter explaining an article on solar micro-grids to classmates",
           "goal": "Deliver a 60-second oral summary, mention at least two pieces of evidence, and answer one comprehension question correctly."
         },
@@ -718,7 +718,7 @@
           "According to the data, 78 % of households experienced fewer outages after installation."
         ],
         "speakPrompt": "Explain the main point of the solar micro-grid article to your reading-circle peers, cite two pieces of evidence, and answer a follow-up question.",
-        "speakStarter": "\"Let me describe the Gilgit microgrid summary concisely. First, the author’s claim is ______. What does the chart show about economic uplift? Specifically, the evidence indicates ______.\"",
+        "speakStarter": "\"Let me describe the microgrid summary concisely. First, the author’s claim is ______. What does the chart show about economic uplift? Specifically, the evidence indicates ______.\"",
         "speakingFrame": [
           "1. State the main claim clearly: \"The article argues that ______.\"",
           "2. Cite two pieces of evidence: \"According to the chart, ______, and the survey indicates ______.\"",
@@ -739,7 +739,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Let me briefly ______ the Gilgit solar-output chart before inviting reading-circle questions.",
+            "prompt": "2. Let me briefly ______ the solar-output chart before inviting reading-circle questions.",
             "opts": [
               "describe about",
               "describing about",
@@ -788,7 +788,7 @@
         ],
         "writingPrompt": "Write a 45–90 word paragraph summarizing the article on solar micro-grids, include two pieces of evidence, and answer the question: \"What does the author mean by economic uplift?\"",
         "writingPlaceholder": "Example: The article claims that solar micro-grids improve electricity access. The chart shows...",
-        "writingSample": "In our Karachi non-fiction reading circle, we summarized a field report on community solar microgrids operating across northern Gilgit valleys. The author’s central claim is that reliable village microgrids generate significant economic uplift alongside cleaner evening lighting for students. Concrete household evidence clarifies this impact: once battery-backed solar power replaced expensive kerosene lamps, family workshops extended productive work hours and study time rose noticeably. Describing the savings chart concisely helped our reading group understand how clean decentralized electricity supports both academic focus and local small-business resilience across remote mountain towns.",
+        "writingSample": "In our non-fiction reading circle, we summarized a field report on community solar microgrids operating across northern Gilgit valleys. The author’s central claim is that reliable village microgrids generate significant economic uplift alongside cleaner evening lighting for students. Concrete household evidence clarifies this impact: once battery-backed solar power replaced expensive kerosene lamps, family workshops extended productive work hours and study time rose noticeably. Describing the savings chart concisely helped our reading group understand how clean decentralized electricity supports both academic focus and local small-business resilience across remote mountain towns.",
         "rubricKeywords": [
           "summary",
           "evidence",
@@ -817,7 +817,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "In a Karachi reading circle when clarifying a dense chart or fixing a question slip:",
+          "situation": "In a reading circle when clarifying a dense chart or fixing a question slip:",
           "phrases": [
             "Sorry — what does the author mean by \"economic uplift\"? Let me describe the chart directly, without \"about\".",
             "To clarify that significant jump, evening solar microgrid power lets small Gilgit workshops stay open three extra hours.",
@@ -840,7 +840,7 @@
         "whyMatters": "Clear, brief summaries help readers quickly grasp the main idea and evidence, essential for effective communication in school publications.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ سائنسی مضمون کو مختصر اور غیر جانبدار انداز میں کیسے خلاصہ کیا جائے۔",
         "scenario": {
-          "setting": "Media Room, Hyderabad – preparing the school newsletter science digest",
+          "setting": "Media Room – preparing the school newsletter science digest",
           "role": "Student writer tasked with summarizing a recent article on solar energy trends",
           "goal": "Identify the main claim and evidence, then craft a 60-100 word neutral summary using linking phrases."
         },
@@ -894,8 +894,8 @@
             "explanation": "\"Despite\" already means \"in spite of\", so the preposition \"of\" is unnecessary."
           },
           {
-            "commonSlip": "Recent researches prove that...",
-            "naturalEnglish": "Recent research shows that...",
+            "commonSlip": "Recent researches prove that shaded courtyards stay noticeably cooler.",
+            "naturalEnglish": "Recent research shows that shaded courtyards stay noticeably cooler.",
             "urduHint": "\"Research\" جمع نہیں ہوتا اور \"prove\" کی بجائے \"shows\" زیادہ مناسب ہے۔",
             "explanation": "\"Research\" is uncountable here; use the singular form with \"shows\" for a neutral report."
           }
@@ -957,7 +957,7 @@
           "Consequently, the author highlights that government incentives are boosting renewable growth."
         ],
         "speakPrompt": "Your editor asks you to turn a 300-word article on water conservation into a 70-word objective summary for the newsletter.",
-        "speakStarter": "\"Despite ______, recent research shows that ______. Summarizing objectively for our Hyderabad newsletter, the concise evidence points to ______.\"",
+        "speakStarter": "\"Despite ______, recent research shows that ______. Summarizing objectively for our newsletter, the concise evidence points to ______.\"",
         "speakingFrame": [
           "1. Identify the main claim and evidence: \"The article states that...\"",
           "2. Connect ideas with linking phrases: \"However...\", \"Consequently...\"",
@@ -1014,7 +1014,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Last quarter our Hyderabad science desk ______ four concise energy summaries for the student gazette.",
+            "prompt": "5. Last quarter our science desk ______ four concise energy summaries for the student gazette.",
             "opts": [
               "publish",
               "published",
@@ -1027,7 +1027,7 @@
         ],
         "writingPrompt": "Write a 60-100 word objective summary of a recent article on solar energy growth, mentioning the main claim and at least two pieces of evidence.",
         "writingPlaceholder": "Example: The article claims that solar adoption is rising despite high costs. It cites a 20% sales increase and notes recent research shows the market will double by 2030...",
-        "writingSample": "For our Hyderabad school newsletter science digest, we condensed a detailed clean-energy briefing into a concise, objective summary. Despite high initial panel prices five years ago, recent research shows that community solar installations have grown steadily across southern districts because long-term maintenance costs remain low. Independent grid evidence indicates that participating schools cut daytime diesel spending substantially while keeping science labs cool during peak afternoon heat. Maintaining neutral attribution and omitting personal exaggeration ensures student readers absorb the verified research findings quickly and evaluate regional energy choices with clarity.",
+        "writingSample": "For our school newsletter science digest, we condensed a detailed clean-energy briefing into a concise, objective summary. Despite high initial panel prices five years ago, recent research shows that community solar installations have grown steadily across southern districts because long-term maintenance costs remain low. Independent grid evidence indicates that participating schools cut daytime diesel spending substantially while keeping science labs cool during peak afternoon heat. Maintaining neutral attribution and omitting personal exaggeration ensures student readers absorb the verified research findings quickly and evaluate regional energy choices with clarity.",
         "rubricKeywords": [
           "objective",
           "concise",
@@ -1056,7 +1056,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "In the Hyderabad media room when editing an objective science digest:",
+          "situation": "In the media room when editing an objective science digest:",
           "phrases": [
             "Sorry — despite high upfront costs (without \"of\"), solar adoption expanded steadily across Sindh.",
             "Let me fix that noun: recent research shows clear savings, keeping \"research\" strictly uncountable.",
@@ -1079,15 +1079,15 @@
         "whyMatters": "University seminars rarely give you one textbook answer; synthesizing two opposing credible sources fairly without oversimplifying is the heart of Advanced analytical literacy.",
         "urduIntro": "اس سبق میں آپ دو مختلف مگر معتبر مضامین کا تقابلی تجزیہ کر کے ان کے مشترکہ نکات، عملی مضمرات (implications) اور اصل اختلاف کا نچوڑ بیان کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "University-Prep Research Seminar — Lahore",
+          "setting": "University-Prep Research Seminar",
           "role": "Seminar Discussant synthesizing Article A (prioritizing upfront municipal solar budgets) and Article B (prioritizing five-year electricity savings) for classmates",
           "goal": "Compare both credible articles neutrally using \"distinguish\", \"implication\", \"credible\", and \"boil down to\" with crisp concession subordination."
         },
         "spotTheSlip": {
           "prompt": "Spot two awkward synthesis slips (\"telling opposite things\", \"is depending on\"), then reveal Advanced seminar English:",
           "slipSentence": "Both authors are telling opposite things, and the implication is depending on city budget.",
-          "correctedSentence": "While Author A emphasizes upfront installation cost, Author B highlights five-year electricity savings — ultimately, the practical implication boils down to municipal funding timelines.",
-          "why": "Replace vague \"telling opposite things\" with contrastive \"While Author A emphasizes..., Author B highlights...\" and keep stative \"depends on\" (or \"boils down to\") in simple present."
+          "correctedSentence": "While Author An emphasizes upfront installation cost, Author B highlights five-year electricity savings — ultimately, the practical implication boils down to municipal funding timelines.",
+          "why": "Replace vague \"telling opposite things\" with contrastive \"While Author An emphasizes..., Author B highlights...\" and keep stative \"depends on\" (or \"boils down to\") in simple present."
         },
         "conceptTitle": "Cross-Source Synthesis: Common Ground vs. Core Divide",
         "conceptLead": "Synthesize two disagreeing texts in three poised moves: distinguish shared facts from differing priorities, state each article’s practical implication fairly, and show what the disagreement boils down to.",
@@ -1128,7 +1128,7 @@
         "l1Traps": [
           {
             "commonSlip": "Both authors are telling opposite things",
-            "naturalEnglish": "While Author A emphasizes upfront cost, Author B highlights long-term savings",
+            "naturalEnglish": "While Author An emphasizes upfront cost, Author B highlights long-term savings",
             "urduHint": "دو مصنفین کا موازنہ کرنے کے لیے \"While Author A emphasizes..., Author B highlights...\" زیادہ علمی اور واضح انداز ہے۔",
             "explanation": "Naming each author’s exact emphasis with \"While...\" replaces vague \"telling opposite things\" with analytical precision."
           },
@@ -1142,9 +1142,9 @@
         "modelDialogue": [
           {
             "speaker": "Noor",
-            "line": "In our Lahore university-prep seminar, both energy articles look credible, yet I am unsure how to synthesize them when their recommendations clash.",
+            "line": "In our university-prep seminar, both energy articles look credible, yet I am unsure how to synthesize them when their recommendations clash.",
             "highlight": "how to synthesize them when their recommendations clash",
-            "urduGloss": "ہمارے لاہور یونیورسٹی پریپ سیمینار میں توانائی کے دونوں مضامین معتبر لگتے ہیں، مگر جب ان کی سفارشات مختلف ہوں تو انہیں یکجا کیسے کریں؟"
+            "urduGloss": "ہمارے یونیورسٹی پریپ سیمینار میں توانائی کے دونوں مضامین معتبر لگتے ہیں، مگر جب ان کی سفارشات مختلف ہوں تو انہیں یکجا کیسے کریں؟"
           },
           {
             "speaker": "Hassan",
@@ -1218,8 +1218,8 @@
           "While Author A stresses upfront cost, Author B highlights five-year electricity savings from credible municipal logs.",
           "Distinguishing shared data from policy implications shows what their disagreement truly boils down to."
         ],
-        "speakPrompt": "Deliver a 60-second synthesis in a Lahore University-Prep Research Seminar comparing two credible articles that disagree on funding school solar panels. Distinguish shared facts from differing policy implications, explain what the debate boils down to, and state one balanced takeaway.",
-        "speakStarter": "\"Both credible articles agree on ______, so we must distinguish shared data from policy implications. While Author A emphasizes ______, Author B highlights ______. Ultimately, their debate boils down to ______, and the practical implication depends on ______.\"",
+        "speakPrompt": "Deliver a 60-second synthesis in a University-Prep Research Seminar comparing two credible articles that disagree on funding school solar panels. Distinguish shared facts from differing policy implications, explain what the debate boils down to, and state one balanced takeaway.",
+        "speakStarter": "\"Both credible articles agree on ______, so we must distinguish shared data from policy implications. While Author An emphasizes ______, Author B highlights ______. Ultimately, their debate boils down to ______, and the practical implication depends on ______.\"",
         "speakingFrame": [
           "Establish common ground across both credible sources first.",
           "Contrast both authors inside one balanced \"While...\" sentence.",
@@ -1240,7 +1240,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. The practical ______ of both Lahore solar studies depends on phased district financing.",
+            "prompt": "2. The practical ______ of both solar studies depends on phased district financing.",
             "opts": [
               "implication",
               "rumour",
@@ -1264,7 +1264,7 @@
           },
           {
             "id": "q4",
-            "prompt": "4. ______ Author A emphasizes upfront capital costs, Author B prioritizes five-year fuel savings.",
+            "prompt": "4. ______ Author An emphasizes upfront capital costs, Author B prioritizes five-year fuel savings.",
             "opts": [
               "Unless",
               "Because of",
@@ -1288,8 +1288,8 @@
           }
         ],
         "writingPrompt": "Write an 86–106 word analytical synthesis comparing two credible energy articles that disagree on school solar budgets, using \"distinguish\", \"implication\", \"credible\", and \"boil down to\".",
-        "writingPlaceholder": "Example: Synthesizing two credible Lahore energy articles requires distinguishing shared empirical data from differing policy implications...",
-        "writingSample": "Synthesizing two credible Lahore energy articles requires distinguishing shared empirical evidence from differing policy implications. Both researchers cite identical municipal meter logs showing daytime solar panels lower classroom power bills significantly. However, while Dr. Malik cautions that upfront installation strains annual school budgets, Dr. Qureshi emphasizes that five-year fuel savings outweigh initial spending. Ultimately, their disagreement boils down to short-term cash flow versus long-term resilience rather than disputing renewable science. The practical implication depends on phased financing: piloting two classrooms first respects fiscal discipline while verifying long-term savings fairly for every district stakeholder.",
+        "writingPlaceholder": "Example: Synthesizing two credible energy articles requires distinguishing shared empirical data from differing policy implications...",
+        "writingSample": "Synthesizing two credible energy articles requires distinguishing shared empirical evidence from differing policy implications. Both researchers cite identical municipal meter logs showing daytime solar panels lower classroom power bills significantly. However, while Dr. Malik cautions that upfront installation strains annual school budgets, Dr. Qureshi emphasizes that five-year fuel savings outweigh initial spending. Ultimately, their disagreement boils down to short-term cash flow versus long-term resilience rather than disputing renewable science. The practical implication depends on phased financing: piloting two classrooms first respects fiscal discipline while verifying long-term savings fairly for every district stakeholder.",
         "rubricKeywords": [
           "credible",
           "distinguish",
@@ -1314,11 +1314,11 @@
       "totalMin": 16,
       "speakingMin": 10,
       "content": {
-        "whatToDo": "Execute a crisp 6-turn academic colloquium role-play in Islamabad — co-presenting a 2-minute reading brief with a partner and defending your source credibility and paraphrased evidence cleanly under moderator questioning.",
+        "whatToDo": "Execute a crisp 6-turn academic colloquium role-play — co-presenting a 2-minute reading brief with a partner and defending your source credibility and paraphrased evidence cleanly under moderator questioning.",
         "whyMatters": "Defending citations live at a colloquium tests true reading mastery: when you can paraphrase an argument concisely and explain why a source is credible without reading off notes, listeners trust your analysis.",
-        "urduIntro": "اسلام آباد میں انٹر کالجیٹ ریڈنگ کولوکوئم کے چھ جملوں کے تیز رفتار مکالمے میں دو منٹ کا تحقیقی خلاصہ مشترکہ طور پر پیش کرنے اور ذرائع کے اعتبار (credibility) کا دفاع کرنے کی مشق کریں۔",
+        "urduIntro": "انٹر کالجیٹ ریڈنگ کولوکوئم کے چھ جملوں کے تیز رفتار مکالمے میں دو منٹ کا تحقیقی خلاصہ مشترکہ طور پر پیش کرنے اور ذرائع کے اعتبار (credibility) کا دفاع کرنے کی مشق کریں۔",
         "scenario": {
-          "setting": "Inter-Collegiate Reading Colloquium — Islamabad",
+          "setting": "Inter-Collegiate Reading Colloquium",
           "role": "Co-Presenters defending a concise 2-minute brief on urban rainwater recharge before a faculty moderator asking tough source-credibility questions",
           "goal": "Present and defend paraphrased findings fluently using \"evidence\", \"claim\", \"paraphrase\", \"concise\", and \"significant\" without uncountable or preposition slips."
         },
@@ -1335,7 +1335,7 @@
           {
             "title": "Use Direct Object After \"Paraphrase\" & \"Cite\"",
             "rule": "Say \"Let me paraphrase the author’s claim\" — never \"paraphrase about the claim\".",
-            "example": "To paraphrase the Islamabad hydrology report concisely, rooftop recharge wells raised local water tables."
+            "example": "To paraphrase the hydrology report concisely, rooftop recharge wells raised local water tables."
           },
           {
             "title": "Defend Sources Using Publication Rigour, Not Adjectives",
@@ -1381,15 +1381,15 @@
         "modelDialogue": [
           {
             "speaker": "Zainab",
-            "line": "Good afternoon, Islamabad Colloquium! To paraphrase the central claim of our two hydrology studies concisely, rooftop rainwater recharge wells restore campus groundwater steadily.",
+            "line": "Good afternoon, Colloquium! To paraphrase the central claim of our two hydrology studies concisely, rooftop rainwater recharge wells restore campus groundwater steadily.",
             "highlight": "paraphrase the central claim of our two hydrology studies concisely",
-            "urduGloss": "السلام علیکم اسلام آباد کولوکوئم! ہمارے دو آبی مطالعات کے مرکزی دعوے کا مختصر خلاصہ یہ ہے کہ چھتوں کے بارشی پانی کے کنویں زیرِ زمین پانی بحال کرتے ہیں۔"
+            "urduGloss": "السلام علیکم کولوکوئم! ہمارے دو آبی مطالعات کے مرکزی دعوے کا مختصر خلاصہ یہ ہے کہ چھتوں کے بارشی پانی کے کنویں زیرِ زمین پانی بحال کرتے ہیں۔"
           },
           {
             "speaker": "Bilal",
-            "line": "Building on Zainab’s overview, three years of municipal monitoring provide significant evidence: participating Islamabad colleges cut summer water-tanker deliveries by nearly forty percent.",
+            "line": "Building on Zainab’s overview, three years of municipal monitoring provide significant evidence: participating colleges cut summer water-tanker deliveries by nearly forty percent.",
             "highlight": "provide significant evidence",
-            "urduGloss": "زینب کے تعارف کو آگے بڑھاتے ہوئے، تین سال کی میونسپل مانیٹرنگ نمایاں ثبوت دیتی ہے: شریک اسلام آباد کالجوں نے گرمیوں میں واٹر ٹینکر چالیس فیصد کم کیے۔"
+            "urduGloss": "زینب کے تعارف کو آگے بڑھاتے ہوئے، تین سال کی میونسپل مانیٹرنگ نمایاں ثبوت دیتی ہے: شریک کالجوں نے گرمیوں میں واٹر ٹینکر چالیس فیصد کم کیے۔"
           },
           {
             "speaker": "Moderator",
@@ -1451,7 +1451,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During colloquium Q&A if a moderator presses on a citation detail or you catch a verb slip:",
+          "situation": "During colloquium Q&An if a moderator presses on a citation detail or you catch a verb slip:",
           "phrases": [
             "Let me clarify our exact citation: those figures come from a peer-reviewed engineering bulletin, not a blog.",
             "Sorry — let me paraphrase the central claim directly, without \"about\", in one concise sentence.",
@@ -1463,7 +1463,7 @@
           "To paraphrase the author’s central claim concisely, rooftop recharge wells restore groundwater steadily.",
           "Cross-checking two peer-reviewed citations provides credible, significant evidence for our research brief."
         ],
-        "speakPrompt": "Deliver a 60-second co-presenter defense at the Islamabad Inter-Collegiate Reading Colloquium. Paraphrase the central claim of a rainwater-recharge report concisely, hand off or build on your partner’s point, and defend why your peer-reviewed evidence is credible.",
+        "speakPrompt": "Deliver a 60-second co-presenter defense at the Inter-Collegiate Reading Colloquium. Paraphrase the central claim of a rainwater-recharge report concisely, hand off or build on your partner’s point, and defend why your peer-reviewed evidence is credible.",
         "speakStarter": "\"To paraphrase the central claim concisely, ______. Building on that summary, two peer-reviewed citations provide significant evidence that ______. We selected these sources because ______.\"",
         "speakingFrame": [
           "Paraphrase the central claim directly and concisely (no \"paraphrase about\").",
@@ -1497,7 +1497,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Participating Islamabad colleges achieved a ______ reduction in summer water-tanker spending.",
+            "prompt": "3. Participating colleges achieved a ______ reduction in summer water-tanker spending.",
             "opts": [
               "significant",
               "noisy",
@@ -1532,9 +1532,9 @@
             "explanation": "Transparent methodology and cross-checked peer review prove scholarly maturity."
           }
         ],
-        "writingPrompt": "Write an 86–106 word Islamabad Reading Colloquium brief paraphrasing a rainwater-recharge study’s central claim concisely, citing significant verified evidence, and explaining why your sources are credible.",
-        "writingPlaceholder": "Example: For our Islamabad Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining campus rainwater recharge...",
-        "writingSample": "For our Islamabad Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining rooftop rainwater recharge across urban colleges. To paraphrase their central claim concisely, filtering monsoon runoff into lined campus wells restores groundwater levels steadily and reduces summer water-tanker reliance. Three years of peer-reviewed municipal borehole logs provide significant evidence supporting this finding, with participating campuses cutting dry-season deliveries by nearly forty percent. When our faculty moderator asked us to clarify our citations, explaining how we filtered out unverified blogs and cross-checked official engineering bulletins defended our brief’s credibility persuasively.",
+        "writingPrompt": "Write an 86–106 word Academic Reading Colloquium brief paraphrasing a rainwater-recharge study’s central claim concisely, citing significant verified evidence, and explaining why your sources are credible.",
+        "writingPlaceholder": "Example: For our Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining campus rainwater recharge...",
+        "writingSample": "For our Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining rooftop rainwater recharge across urban colleges. To paraphrase their central claim concisely, filtering monsoon runoff into lined campus wells restores groundwater levels steadily and reduces summer water-tanker reliance. Three years of peer-reviewed municipal borehole logs provide significant evidence supporting this finding, with participating campuses cutting dry-season deliveries by nearly forty percent. When our faculty moderator asked us to clarify our citations, explaining how we filtered out unverified blogs and cross-checked official engineering bulletins defended our brief’s credibility persuasively.",
         "rubricKeywords": [
           "paraphrase",
           "claim",
@@ -1563,7 +1563,7 @@
         "whyMatters": "Summarizing shows you understood the reading, helps you recall key ideas, and lets you share them clearly with classmates.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر-فکشن مضمون سے مصنف کا بنیادی دعویٰ اور دو اہم شواہد کیسے نکال کر مختصر خلاصہ تیار کیا جائے۔",
         "scenario": {
-          "setting": "Inter-School Academic Reading Colloquium — Main Auditorium, Quetta",
+          "setting": "Inter-School Academic Reading Colloquium — Main Auditorium",
           "role": "Participant presenting a summary of a research article on water conservation",
           "goal": "Identify the author’s claim, pick two supporting pieces of evidence, paraphrase them accurately, and deliver a clear 45-second spoken summary."
         },
@@ -1601,7 +1601,7 @@
             "tip": "Start with \"The author claims\" to signal the main argument."
           },
           {
-            "sentence": "For instance, the data reveal that tree planting reduced heat by 2 °C in Karachi.",
+            "sentence": "For instance, the data reveal that tree planting reduced heat by 2 °C.",
             "tip": "Use \"For instance\" to introduce supporting evidence."
           },
           {
@@ -1680,7 +1680,7 @@
           "In short, better irrigation and rain-water harvesting together save a significant amount of water."
         ],
         "speakPrompt": "Summarize the article’s claim and two pieces of evidence in a concise spoken paragraph for your peers.",
-        "speakStarter": "\"One of the main reasons our Quetta reading brief stands out is ______. Paraphrasing both credible articles concisely, the central claim is ______, and the practical implication depends on ______.\"",
+        "speakStarter": "\"One of the main reasons our reading brief stands out is ______. Paraphrasing both credible articles concisely, the central claim is ______, and the practical implication depends on ______.\"",
         "speakingFrame": [
           "1. State the main claim clearly: \"The author claims that ______.\"",
           "2. Present two evidence points using signal phrases: \"For example, ______; additionally, ______.\"",
@@ -1701,7 +1701,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Successful orchard conservation in Quetta ______ on seasonal winter rainfall and drip maintenance.",
+            "prompt": "2. Successful orchard conservation ______ on seasonal winter rainfall and drip maintenance.",
             "opts": [
               "is depending",
               "depends",
@@ -1749,8 +1749,8 @@
           }
         ],
         "writingPrompt": "Write a 45-70 word spoken-style paragraph summarizing the article’s main claim and two pieces of evidence, using your own words.",
-        "writingPlaceholder": "Example: The author argues that ... The study shows ... and ... In short, ...",
-        "writingSample": "At Quetta’s Inter-School Academic Reading Colloquium, synthesizing non-fiction articles required balancing objective accuracy with concise paraphrasing. One of the main reasons careful synthesis matters is that credible studies often reach different recommendations even while sharing identical regional data. In our climate reading brief, we identified the author’s central claim clearly, paraphrased two concrete pieces of hydrological evidence in our own words, and noted that orchard conservation ultimately depends on local winter rainfall. Speaking clearly from concise bullet notes rather than memorized scripts proved genuine analytical mastery across reading, writing, and academic discussion.",
+        "writingPlaceholder": "Example: The author argues that... The study shows... and... In short,...",
+        "writingSample": "At the Inter-School Academic Reading Colloquium, synthesizing non-fiction articles required balancing objective accuracy with concise paraphrasing. One of the main reasons careful synthesis matters is that credible studies often reach different recommendations even while sharing identical regional data. In our climate reading brief, we identified the author’s central claim clearly, paraphrased two concrete pieces of hydrological evidence in our own words, and noted that orchard conservation ultimately depends on local winter rainfall. Speaking clearly from concise bullet notes rather than memorized scripts proved genuine analytical mastery across reading, writing, and academic discussion.",
         "rubricKeywords": [
           "claim",
           "evidence",
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u17",
-          "prompt": "Bridge from Intermediate Unit 18: bring your objective newsroom fact-checking mindset into Quetta’s Academic Reading Colloquium to synthesize two credible claims cleanly.",
+          "prompt": "Bridge from Intermediate Unit 18: bring your objective newsroom fact-checking mindset into the Academic Reading Colloquium to synthesize two credible claims cleanly.",
           "answerHint": "Try \"One of the main reasons this synthesis holds credibility is that both objective studies verify local rainfall evidence before drawing practical implications.\""
         },
         "connectedSpeech": [

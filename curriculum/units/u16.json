@@ -119,7 +119,7 @@
         "whyMatters": "Your opening minute sets the tone of every scholarship, club, or summer-program interview — sounding clear and genuine helps you stand out immediately.",
         "urduIntro": "اس سبق میں آپ ۶۰ سیکنڈ کا پُراعتماد اور مؤثر تعارف پیش کرنا سیکھیں گے اور \"My name is... and I am from...\" نیز \"I have a strong interest in...\" جیسے معیاری انگریزی جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Summer Robotics & Youth Coding Camp Selection Briefing — IT Lab, Karachi",
+          "setting": "Summer Robotics & Youth Coding Camp Selection Briefing — IT Lab",
           "role": "Student applicant introducing yourself to a selection mentor before shortlisting interviews",
           "goal": "Deliver a 3-part 60-second introduction (Present Role -> Core Strength With Evidence -> Future Aspiration) with zero \"Myself\" or \"I am having\" slips."
         },
@@ -182,9 +182,9 @@
         "modelDialogue": [
           {
             "speaker": "Mentor Ayesha",
-            "line": "Welcome to our Karachi youth coding briefing, Usman! Could you practice your 60-second self-introduction for the panel?",
+            "line": "Welcome to our youth coding briefing, Usman! Could you practice your 60-second self-introduction for the panel?",
             "highlight": "60-second self-introduction",
-            "urduGloss": "عثمان، کراچی یوتھ کوڈنگ بریفنگ میں خوش آمدید! کیا آپ پینل کے لیے اپنے ۶۰ سیکنڈ کے تعارف کی مشق کر سکتے ہیں؟"
+            "urduGloss": "عثمان، یوتھ کوڈنگ بریفنگ میں خوش آمدید! کیا آپ پینل کے لیے اپنے ۶۰ سیکنڈ کے تعارف کی مشق کر سکتے ہیں؟"
           },
           {
             "speaker": "Usman",
@@ -363,7 +363,7 @@
         "whyMatters": "Mixing up present perfect and simple past is one of the fastest ways to sound unsure in interviews — separating them makes your achievements crisp and credible.",
         "urduIntro": "اس سبق میں آپ حالِ مکمل (I have led...) اور ماضیِ سادہ (Last year I joined...) کا درست فرق سیکھیں گے تاکہ انٹرویو میں اپنی کامیابیاں اعتماد سے بیان کر سکیں، اور \"achieved milestones\" جیسی فطری انگریزی بولیں گے۔",
         "scenario": {
-          "setting": "Student Council & Peer-Tutor Selection Prep — Seminar Room, Lahore",
+          "setting": "Student Council & Peer-Tutor Selection Prep — Seminar Room",
           "role": "Applicant preparing concrete achievement stories for a Student Council selection committee",
           "goal": "State overall experience in present perfect, zoom into a dated example in simple past, and avoid \"have joined last year\" or \"did many achievements\"."
         },
@@ -401,7 +401,7 @@
             "tip": "Moves smoothly from present perfect experience to simple past proof."
           },
           {
-            "sentence": "I joined the Lahore eco-club last October and have achieved several measurable milestones since then.",
+            "sentence": "I joined the eco-club last October and have achieved several measurable milestones since then.",
             "tip": "Matches \"joined\" with \"last October\" and \"have achieved\" with \"since then\"."
           },
           {
@@ -426,9 +426,9 @@
         "modelDialogue": [
           {
             "speaker": "Bilal",
-            "line": "Sana, let us review our Student Council interview notes in the Lahore seminar room — how will you prove you meet every qualification?",
+            "line": "Sana, let us review our Student Council interview notes in the seminar room — how will you prove you meet every qualification?",
             "highlight": "meet every qualification",
-            "urduGloss": "ثنا، آئیں لاہور کے سیمینار روم میں اسٹوڈنٹ کونسل انٹرویو کے نوٹس دہرا لیں — آپ کیسے ثابت کریں گی کہ آپ ہر اہلیت پر پورا اترتی ہیں؟"
+            "urduGloss": "ثنا، آئیں اسکول کے سیمینار روم میں اسٹوڈنٹ کونسل انٹرویو کے نوٹس دہرا لیں — آپ کیسے ثابت کریں گی کہ آپ ہر اہلیت پر پورا اترتی ہیں؟"
           },
           {
             "speaker": "Sana",
@@ -489,7 +489,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. I ______ the Lahore school robotics club last September and built our first solar rover.",
+            "prompt": "1. I ______ the school robotics club last September and built our first solar rover.",
             "opts": [
               "have joined",
               "joining",
@@ -549,8 +549,8 @@
           }
         ],
         "writingPrompt": "Write a 65–110 word achievement summary for a Student Council or scholarship folder, opening with present-perfect experience, zooming into one dated past accomplishment, and linking it to your adaptability.",
-        "writingPlaceholder": "Example: Over the past two terms in Lahore, I have built practical leadership experience through our library committee. I joined the team last year...",
-        "writingSample": "Over the past two terms in Lahore, I have built meaningful leadership experience through our campus library committee. I joined the committee last September, and since then our group has achieved several proud milestones. For instance, last November I took responsibility for organizing a weekend book swap that collected 200 storybooks for younger readers. When sudden rain forced us indoors, staying adaptable helped our volunteers relocate every table within ten minutes. This accomplishment strengthened my teamwork skills and meets every qualification required for the Student Council shortlist.",
+        "writingPlaceholder": "Example: Over the past two terms, I have built practical leadership experience through our library committee. I joined the team last year...",
+        "writingSample": "Over the past two terms, I have built meaningful leadership experience through our campus library committee. I joined the committee last September, and since then our group has achieved several proud milestones. For instance, last November I took responsibility for organizing a weekend book swap that collected 200 storybooks for younger readers. When sudden rain forced us indoors, staying adaptable helped our volunteers relocate every table within ten minutes. This accomplishment strengthened my teamwork skills and meets every qualification required for the Student Council shortlist.",
         "rubricKeywords": [
           "joined",
           "achieved",
@@ -581,7 +581,7 @@
         "conversationalRepair": {
           "situation": "When sharing school accomplishments in an interview and fixing tense or verb collocation:",
           "phrases": [
-            "Sorry — I joined the Lahore robotics club last year, using simple past for a finished date.",
+            "Sorry — I joined the robotics club last year, using simple past for a finished date.",
             "Let me phrase that cleanly: I achieved two major milestones (not \"did many achievements\") with our team.",
             "Since joining, I have led three peer workshops and strengthened my qualification in teamwork."
           ],
@@ -602,7 +602,7 @@
         "whyMatters": "Structured Situation-Action-Result answers keep you calm under panel pressure and show clear, authentic leadership without memorized buzzwords.",
         "urduIntro": "اس رول پلے سبق میں آپ اسکالرشپ پینل کے سوال کا جواب Situation -> Action -> Result ترتیب سے دینا سیکھیں گے، اور \"I feel confident because...\" نیز \"May I ask one question...\" جیسے معیاری جملے بولیں گے۔",
         "scenario": {
-          "setting": "Youth Science Fellowship Panel Interview — Conference Room, Islamabad",
+          "setting": "Youth Science Fellowship Panel Interview — Conference Room",
           "role": "Shortlisted student candidate answering a panel interviewer about overcoming a real project challenge",
           "goal": "Deliver a calm Situation-Action-Result answer and ask one polite closing question while avoiding \"Actually I am very much confident\" and \"ask one doubt\"."
         },
@@ -636,7 +636,7 @@
         "goodExample": "\"I feel confident handling setbacks because when our lab timer broke last term, I adapted our testing method and we finished accurately. May I ask one question about the weekly mentor schedule?\"",
         "examples": [
           {
-            "sentence": "I feel confident contributing to the Islamabad fellowship because I have led group experiments calmly.",
+            "sentence": "I feel confident contributing to the fellowship because I have led group experiments calmly.",
             "tip": "Evidence-based confidence without \"Actually\" or \"very much\"."
           },
           {
@@ -665,9 +665,9 @@
         "modelDialogue": [
           {
             "speaker": "Dr. Tariq",
-            "line": "Congratulations on making our Islamabad Youth Science Fellowship shortlist, Hina! Tell us about a school challenge you overcame.",
-            "highlight": "making our Islamabad Youth Science Fellowship shortlist",
-            "urduGloss": "حنا، اسلام آباد یوتھ سائنس فیلوشپ کی منتخب فہرست میں شامل ہونے پر مبارکباد! ہمیں کسی ایسے اسکول چیلنج کے بارے میں بتائیں جس پر آپ نے قابو پایا۔"
+            "line": "Congratulations on making our Youth Science Fellowship shortlist, Hina! Tell us about a school challenge you overcame.",
+            "highlight": "making our Youth Science Fellowship shortlist",
+            "urduGloss": "حنا، یوتھ سائنس فیلوشپ کی منتخب فہرست میں شامل ہونے پر مبارکباد! ہمیں کسی ایسے اسکول چیلنج کے بارے میں بتائیں جس پر آپ نے قابو پایا۔"
           },
           {
             "speaker": "Hina",
@@ -718,7 +718,7 @@
           "I feel confident joining this fellowship because I stayed adaptable and took responsibility during our exhibition.",
           "Thank you for your time — may I ask one question about the weekly mentorship schedule?"
         ],
-        "speakPrompt": "Role-play answering an Islamabad scholarship panel question: \"Tell us about a challenge you overcame in a team.\" Use Situation -> Action -> Result, then ask one thoughtful closing question.",
+        "speakPrompt": "Role-play answering a scholarship panel question: \"Tell us about a challenge you overcame in a team.\" Use Situation -> Action -> Result, then ask one thoughtful closing question.",
         "speakStarter": "\"Last term our team faced a challenge when ______. I took responsibility by ______, and as a result ______. Before we finish, may I ask one question about ______?\"",
         "speakingFrame": [
           "1. Situation: \"Last term, while preparing ______, our group encountered an unexpected challenge: ______.\"",
@@ -728,7 +728,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Before we conclude the Islamabad panel interview, may I ask one ______ about mentorship sessions?",
+            "prompt": "1. Before we conclude the panel interview, may I ask one ______ about mentorship sessions?",
             "opts": [
               "doubt",
               "question",
@@ -787,7 +787,7 @@
             "explanation": "Combining gratitude with a thoughtful question about teamwork leaves a memorable closing impression."
           }
         ],
-        "writingPrompt": "Write a 65–110 word Situation-Action-Result interview script describing how you solved a real school challenge, plus one polite closing question you would ask an Islamabad scholarship panel.",
+        "writingPrompt": "Write a 65–110 word Situation-Action-Result interview script describing how you solved a real school challenge, plus one polite closing question you would ask a scholarship panel.",
         "writingPlaceholder": "Example: Last term, right before our science showcase, our group faced an unexpected setback when our slide projector stopped working...",
         "writingSample": "Last term, thirty minutes before our clean-energy exhibition, our laptop stopped connecting to the auditorium projector. Rather than panicking, I stayed adaptable and took responsibility for sketching our key water-saving measurements on a crisp poster board. I also coached my teammate through two quick speaking rehearsals so our presentation stayed articulate without slides. As a result, our booth ran smoothly and earned second place from the judges. That experience is why I feel confident contributing to your shortlist cohort. Before we wrap up, may I ask one question about how weekly mentors guide student prototypes?",
         "rubricKeywords": [
@@ -818,7 +818,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During a mock fellowship panel interview in Islamabad when structuring an answer or closing politely:",
+          "situation": "During a mock fellowship panel interview when structuring an answer or closing politely:",
           "phrases": [
             "May I take two seconds to structure my answer clearly? First, the situation was...",
             "Sorry — before we finish, may I ask one question (not \"one doubt\") about the fellowship schedule?",
@@ -841,7 +841,7 @@
         "whyMatters": "A clear, focused Statement of Purpose shows selectors your authentic motivation, proven initiative, and fit for the program without fluff.",
         "urduIntro": "اس سبق میں آپ سمر انٹرن شپ یا مینٹورشپ پروگرام کے لیے ۸۰ تا ۱۲۰ الفاظ کا مؤثر Statement of Purpose لکھنا سیکھیں گے اور \"eager to learn\" نیز \"help me grow\" جیسی درست ساختیں استعمال کریں گے۔",
         "scenario": {
-          "setting": "Applying for an Inter-School Summer Internship & Mentorship Program — Faisalabad",
+          "setting": "Applying for an Inter-School Summer Internship & Mentorship Program",
           "role": "Student applicant writing a concise personal statement to join a summer mentorship cohort",
           "goal": "Connect curiosity, one real school contribution, and program fit cleanly while avoiding \"eager for learning\" and \"help me in growing\"."
         },
@@ -858,7 +858,7 @@
           {
             "title": "Follow \"Eager\" & \"Ready\" With \"To + Base Verb\"",
             "rule": "Write \"eager to learn\", \"eager to contribute\", and \"ready to take responsibility\" — never \"eager for learning\".",
-            "example": "I am eager to learn how engineers test clean-water filters in Faisalabad."
+            "example": "I am eager to learn how engineers test clean-water filters."
           },
           {
             "title": "Say \"Help Me Grow\" (Drop \"In Growing\")",
@@ -872,7 +872,7 @@
           }
         ],
         "badExample": "\"I am eager for learning anything. I meet qualification. This program will help me in growing my future.\"",
-        "goodExample": "\"My motivation stems from helping younger classmates solve math puzzles. I am eager to learn structured research skills, and this Faisalabad mentorship will help me grow into an articulate mentor.\"",
+        "goodExample": "\"My motivation stems from helping younger classmates solve math puzzles. I am eager to learn structured research skills, and this mentorship will help me grow into an articulate mentor.\"",
         "examples": [
           {
             "sentence": "I am eager to learn practical data skills and contribute actively to every weekly workshop.",
@@ -904,9 +904,9 @@
         "modelDialogue": [
           {
             "speaker": "Mariam",
-            "line": "Could you look over my Statement of Purpose draft for the Faisalabad Summer Mentorship Program, Usman?",
+            "line": "Could you look over my Statement of Purpose draft for the Summer Mentorship Program, Usman?",
             "highlight": "Statement of Purpose draft",
-            "urduGloss": "عثمان، کیا آپ فیصل آباد سمر مینٹورشپ پروگرام کے لیے میرے Statement of Purpose کے مسودے پر نظر ڈال سکتے ہیں؟"
+            "urduGloss": "عثمان، کیا آپ سمر مینٹورشپ پروگرام کے لیے میرے Statement of Purpose کے مسودے پر نظر ڈال سکتے ہیں؟"
           },
           {
             "speaker": "Usman",
@@ -957,7 +957,7 @@
           "I am eager to learn practical research methods and build experience beside local mentors.",
           "This mentorship program will help me grow as a dependable contributor and sharpen my qualifications."
         ],
-        "speakPrompt": "Present a spoken 90-second summary of your Statement of Purpose for a summer mentorship or internship in Faisalabad. Share your core motivation, one real school accomplishment, and what you are eager to learn.",
+        "speakPrompt": "Present a spoken 90-second summary of your Statement of Purpose for a summer mentorship or internship. Share your core motivation, one real school accomplishment, and what you are eager to learn.",
         "speakStarter": "\"My main motivation for applying to this program is ______. Last year I achieved ______, and now I am eager to learn ______ so this opportunity will help me grow into ______.\"",
         "speakingFrame": [
           "1. Core motivation: \"My motivation for applying stems from my aspiration to ______.\"",
@@ -979,7 +979,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Working alongside Faisalabad mentors will help me ______ into a more articulate problem-solver.",
+            "prompt": "2. Working alongside mentors will help me ______ into a more articulate problem-solver.",
             "opts": [
               "in growing",
               "grow",
@@ -1015,7 +1015,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Last winter our Faisalabad club ______ a free study guide for sixty incoming ninth-graders.",
+            "prompt": "5. Last winter our club ______ a free study guide for sixty incoming ninth-graders.",
             "opts": [
               "publish",
               "published",
@@ -1026,9 +1026,9 @@
             "explanation": "\"Last winter\" requires simple past tense \"published\"."
           }
         ],
-        "writingPrompt": "Write a focused 80–120 word Statement of Purpose paragraph applying for a summer mentorship or internship in Faisalabad, connecting your motivation, one school accomplishment, and what you are eager to learn.",
-        "writingPlaceholder": "Example: My main motivation for applying to the Faisalabad Summer Mentorship Program is my aspiration to design clean-water solutions...",
-        "writingSample": "My main motivation for applying to the Faisalabad Summer Mentorship Program is my aspiration to design affordable clean-energy tools for local communities. At school, my proudest accomplishment was co-leading a four-student team that built a battery-powered study lamp for our science exhibition. Taking responsibility for wiring and Q&A rehearsals strengthened my technical qualifications and made me a more articulate speaker. Building on this experience, I am eager to learn structured prototyping and field-testing methods from practicing engineers. This mentorship opportunity will help me grow, build experience, and contribute thoughtfully to every team project.",
+        "writingPrompt": "Write a focused 80–120 word Statement of Purpose paragraph applying for a summer mentorship or internship, connecting your motivation, one school accomplishment, and what you are eager to learn.",
+        "writingPlaceholder": "Example: My main motivation for applying to the Summer Mentorship Program is my aspiration to design clean-water solutions...",
+        "writingSample": "My main motivation for applying to the Summer Mentorship Program is my aspiration to design affordable clean-energy tools for local communities. At school, my proudest accomplishment was co-leading a four-student team that built a battery-powered study lamp for our science exhibition. Taking responsibility for wiring and Q&A rehearsals strengthened my technical qualifications and made me a more articulate speaker. Building on this experience, I am eager to learn structured prototyping and field-testing methods from practicing engineers. This mentorship opportunity will help me grow, build experience, and contribute thoughtfully to every team project.",
         "rubricKeywords": [
           "motivation",
           "aspiration",
@@ -1057,7 +1057,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "When polishing a statement of purpose for a Faisalabad summer internship:",
+          "situation": "When polishing a statement of purpose for a summer internship:",
           "phrases": [
             "Sorry — I am eager to learn new lab skills, using \"to + base verb\" instead of \"for learning\".",
             "Let me tighten that goal sentence: this mentorship will help me grow (not \"help me in growing\").",
@@ -1080,7 +1080,7 @@
         "whyMatters": "Almost every scholarship and internship panel asks \"Tell me about a challenge you faced\" — STAR prevents rambling or blaming teammates and highlights your quiet resilience.",
         "urduIntro": "اس سبق میں آپ STAR طریقے (صورت حال، ذمہ داری، عملی قدم اور نتیجہ) کے ذریعے انٹرویو میں کسی مشکل چیلنج کا باوقار اور منظم جواب دینا سیکھیں گے۔",
         "scenario": {
-          "setting": "Scholarship Readiness Workshop — Lahore",
+          "setting": "Scholarship Readiness Workshop",
           "role": "Scholarship Applicant explaining how you recovered when a group science prototype failed 48 hours before exhibition day",
           "goal": "Deliver a 4-beat STAR answer using \"resilient\", \"constructive\", \"take responsibility\", and \"accomplishment\" without blaming others or saying \"took tension\"."
         },
@@ -1097,7 +1097,7 @@
           {
             "title": "Spend Only One Sentence on the Problem (Situation & Task)",
             "rule": "Describe the setback objectively without blaming classmates (\"Our solar sensor stopped reading two days before the fair, and my task was to diagnose the circuit\").",
-            "example": "Two days before Lahore’s science expo, our soil sensor gave erratic readings, and I took responsibility for fixing it."
+            "example": "Two days before the science expo, our soil sensor gave erratic readings, and I took responsibility for fixing it."
           },
           {
             "title": "Spotlight Resilience & Constructive Feedback (Action)",
@@ -1111,7 +1111,7 @@
           }
         ],
         "badExample": "\"My partner broke our model so I took tension and the teacher gave negative scolding, then somehow it worked.\"",
-        "goodExample": "\"When our sensor failed two days before Lahore’s expo, I stayed resilient and took responsibility for testing each joint after our mentor’s constructive feedback — as a result, our exhibit ran smoothly and earned a proud accomplishment.\"",
+        "goodExample": "\"When our sensor failed two days before the expo, I stayed resilient and took responsibility for testing each joint after our mentor’s constructive feedback — as a result, our exhibit ran smoothly and earned a proud accomplishment.\"",
         "examples": [
           {
             "sentence": "Staying resilient during a tight deadline helped our robotics team spot and repair a loose wire calmly.",
@@ -1143,9 +1143,9 @@
         "modelDialogue": [
           {
             "speaker": "Coach Farah",
-            "line": "Let us practice the toughest scholarship question here in Lahore: \"Tell me about a time a project did not go as planned.\"",
+            "line": "Let us practice the toughest scholarship question here: \"Tell me about a time a project did not go as planned.\"",
             "highlight": "a project did not go as planned",
-            "urduGloss": "آؤ لاہور میں اسکالرشپ کے سب سے مشکل سوال کی مشق کریں: \"ایسا موقع بتائیں جب کوئی منصوبہ توقع کے مطابق نہ چلا ہو۔\""
+            "urduGloss": "آؤ اسکالرشپ کے سب سے مشکل سوال کی مشق کریں: \"ایسا موقع بتائیں جب کوئی منصوبہ توقع کے مطابق نہ چلا ہو۔\""
           },
           {
             "speaker": "Danyal",
@@ -1219,7 +1219,7 @@
           "When our prototype failed before the expo, I stayed resilient and welcomed constructive feedback.",
           "Taking responsibility for testing each joint turned a setback into a proud accomplishment."
         ],
-        "speakPrompt": "Answer \"Tell me about a challenge you overcame\" aloud in 60 seconds using the 4-beat STAR method at a Lahore scholarship workshop. Include Situation, Task, Action (\"resilient\", \"constructive feedback\", \"took responsibility\"), and Result (\"accomplishment\").",
+        "speakPrompt": "Answer \"Tell me about a challenge you overcame\" aloud in 60 seconds using the 4-beat STAR method at a scholarship workshop. Include Situation, Task, Action (\"resilient\", \"constructive feedback\", \"took responsibility\"), and Result (\"accomplishment\").",
         "speakStarter": "\"Two days before ______, our team faced ______. I took responsibility for ______. Staying resilient, I welcomed constructive feedback from ______ and ______. As a result, ______, which remains a proud accomplishment.\"",
         "speakingFrame": [
           "Situation & Task: state the setback and your ownership in 1–2 crisp sentences.",
@@ -1288,9 +1288,9 @@
             "explanation": "Accountability, coachability, and a clear concrete result impress every scholarship panel."
           }
         ],
-        "writingPrompt": "Write an 80–105 word STAR-method interview reflection describing a school project setback in Lahore, how you stayed resilient, applied constructive feedback, took responsibility, and reached a proud accomplishment.",
-        "writingPlaceholder": "Example: Two days before our Lahore district science expo, our solar sensor unexpectedly stopped recording data. Rather than panicking, I took responsibility...",
-        "writingSample": "Two days before our Lahore district science expo, our battery-powered soil sensor unexpectedly stopped sending readings. My task was to diagnose the circuit before morning judging. Rather than panicking or blaming teammates, I stayed resilient and asked our physics mentor for constructive feedback. Taking responsibility for each step, I tested every wire joint methodically and resoldered two loose pins alongside my lab partner. As a result, our exhibit operated reliably all afternoon and earned second place — a proud accomplishment that taught me how calm accountability turns setbacks into lasting growth.",
+        "writingPrompt": "Write an 80–105 word STAR-method interview reflection describing a school project setback, how you stayed resilient, applied constructive feedback, took responsibility, and reached a proud accomplishment.",
+        "writingPlaceholder": "Example: Two days before our district science expo, our solar sensor unexpectedly stopped recording data. Rather than panicking, I took responsibility...",
+        "writingSample": "Two days before our district science expo, our battery-powered soil sensor unexpectedly stopped sending readings. My task was to diagnose the circuit before morning judging. Rather than panicking or blaming teammates, I stayed resilient and asked our physics mentor for constructive feedback. Taking responsibility for each step, I tested every wire joint methodically and resoldered two loose pins alongside my lab partner. As a result, our exhibit operated reliably all afternoon and earned second place — a proud accomplishment that taught me how calm accountability turns setbacks into lasting growth.",
         "rubricKeywords": [
           "resilient",
           "constructive",
@@ -1315,11 +1315,11 @@
       "totalMin": 15,
       "speakingMin": 9,
       "content": {
-        "whatToDo": "Complete a polished 6-turn closing interview exchange with an Islamabad STEM Internship Panel — turning \"Do you have any questions for us?\" into your strongest moment by asking thoughtful questions about mentorship, projects, and next steps.",
+        "whatToDo": "Complete a polished 6-turn closing interview exchange with a STEM Internship Panel — turning \"Do you have any questions for us?\" into your strongest moment by asking thoughtful questions about mentorship, projects, and next steps.",
         "whyMatters": "Saying \"No sir, I have no questions\" wastes a golden chance to stand out — insightful closing questions demonstrate genuine initiative, preparation, and professional follow-up.",
-        "urduIntro": "اسلام آباد اسٹیم انٹرن شپ پینل کے ساتھ چھ جملوں کے مکالمے میں انٹرویو کے اختتام پر بامقصد اور ذہین سوالات پوچھنے اور شائستہ فالو اپ کی مشق کریں۔",
+        "urduIntro": "اسٹیم انٹرن شپ پینل کے ساتھ چھ جملوں کے مکالمے میں انٹرویو کے اختتام پر بامقصد اور ذہین سوالات پوچھنے اور شائستہ فالو اپ کی مشق کریں۔",
         "scenario": {
-          "setting": "STEM Internship Panel — Islamabad",
+          "setting": "STEM Internship Panel",
           "role": "Shortlisted Student Candidate closing a panel interview with two engineers by asking thoughtful questions about team projects, mentorship, and decision timelines",
           "goal": "Ask two polished indirect closing questions using \"initiative\", \"aspiration\", \"follow up\", and \"stand out\" while avoiding \"no any questions\" or inverted-order errors."
         },
@@ -1382,9 +1382,9 @@
         "modelDialogue": [
           {
             "speaker": "Panelist Dr. Naeem",
-            "line": "Thank you, Ayesha — your STAR example was very clear. Before we wrap up our Islamabad internship interview, do you have any questions for our panel?",
+            "line": "Thank you, Ayesha — your STAR example was very clear. Before we wrap up our internship interview, do you have any questions for our panel?",
             "highlight": "do you have any questions for our panel",
-            "urduGloss": "شکریہ عائشہ — تمہاری STAR مثال بہت واضح تھی۔ اسلام آباد انٹرن شپ انٹرویو ختم کرنے سے پہلے کیا تمہارا ہمارے پینل سے کوئی سوال ہے؟"
+            "urduGloss": "شکریہ عائشہ — تمہاری STAR مثال بہت واضح تھی۔ انٹرن شپ انٹرویو ختم کرنے سے پہلے کیا تمہارا ہمارے پینل سے کوئی سوال ہے؟"
           },
           {
             "speaker": "Ayesha",
@@ -1464,7 +1464,7 @@
           "May I ask how summer interns collaborate with mentors and show strong initiative early on?",
           "Could you share when shortlisted applicants should expect an update, and thank you for this opportunity."
         ],
-        "speakPrompt": "Deliver a 60-second closing interview turn for an Islamabad STEM Internship Panel. Ask one insightful question about mentorship and how interns show initiative, ask one polite indirect timeline question, and close by offering a brief professional follow-up.",
+        "speakPrompt": "Deliver a 60-second closing interview turn for a STEM Internship Panel. Ask one insightful question about mentorship and how interns show initiative, ask one polite indirect timeline question, and close by offering a brief professional follow-up.",
         "speakStarter": "\"Thank you for inviting my questions! Since my aspiration is ______, may I ask how interns ______ and show initiative? Also, could you share when shortlisted applicants should expect ______? Thank you for this opportunity — I would gladly follow up with ______.\"",
         "speakingFrame": [
           "Ask one tailored question connecting your aspiration to mentorship or initiative.",
@@ -1522,7 +1522,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Which response best answers \"Do you have any questions for our panel?\" at an Islamabad internship interview?",
+            "prompt": "5. Which response best answers \"Do you have any questions for our panel?\" at an internship interview?",
             "opts": [
               "No sir, I have no any questions — just tell me when you will inform selection.",
               "I do not know what to ask right now.",
@@ -1533,9 +1533,9 @@
             "explanation": "Prepared, polite, indirect closing questions leave an unforgettable professional impression."
           }
         ],
-        "writingPrompt": "Write an 80–105 word polite post-interview follow-up email to an Islamabad STEM Internship Panel thanking them for the opportunity, referencing one insight from your closing questions, and reiterating your initiative and aspiration.",
-        "writingPlaceholder": "Example: Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with you today in Islamabad...",
-        "writingSample": "Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with your panel today in Islamabad. Learning how interns pair with senior engineers and pitch practical improvements by week four strengthened my aspiration to contribute to clean-water sensor design. I am eager to show strong initiative by documenting every lab test neatly and applying constructive feedback promptly. As promised, I am glad to follow up with my recent robotics project photos if helpful. I look forward to hearing from you. Sincerely, Ayesha Khan.",
+        "writingPrompt": "Write an 80–105 word polite post-interview follow-up email to a STEM Internship Panel thanking them for the opportunity, referencing one insight from your closing questions, and reiterating your initiative and aspiration.",
+        "writingPlaceholder": "Example: Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with you today...",
+        "writingSample": "Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with your panel today. Learning how interns pair with senior engineers and pitch practical improvements by week four strengthened my aspiration to contribute to clean-water sensor design. I am eager to show strong initiative by documenting every lab test neatly and applying constructive feedback promptly. As promised, I am glad to follow up with my recent robotics project photos if helpful. I look forward to hearing from you. Sincerely, Ayesha Khan.",
         "rubricKeywords": [
           "opportunity",
           "aspiration",
@@ -1564,7 +1564,7 @@
         "whyMatters": "Speaking with genuine poise, accurate duration tenses (\"have worked for\"), and natural gratitude gives you a lifelong edge in scholarships and interviews.",
         "urduIntro": "اس چیک پوائنٹ سبق میں آپ دو منٹ کا مکمل ماک انٹرویو دیں گے جس میں تعارف، عملی مثال اور \"I have worked in the lab for two terms\" نیز فطری تشکر جیسے معیاری انگریزی جملے شامل ہوں گے۔",
         "scenario": {
-          "setting": "Career Exploration & Mock Interview Day — School Auditorium, Multan",
+          "setting": "Career Exploration & Mock Interview Day — School Auditorium",
           "role": "Student finalist completing a 2-minute mock scholarship interview with a visiting career mentor",
           "goal": "Deliver a fluent self-introduction and Situation-Action-Result answer while avoiding \"am working since two terms\" and overly ornate \"golden chance\" clichés."
         },
@@ -1575,13 +1575,13 @@
           "why": "Pair a length of time (\"two terms\") with present perfect + \"for\" (\"have worked for two terms\"), and close warmly with \"Thank you for the opportunity\" instead of \"golden chance\"."
         },
         "conceptTitle": "Checkpoint Poise: \"Have Worked For\" & Natural Closing Thanks",
-        "conceptLead": "Before stepping into your Multan mock interview, lock in two final polish habits alongside your Unit 16 toolkit:",
+        "conceptLead": "Before stepping into your mock interview, lock in two final polish habits alongside your Unit 16 toolkit:",
         "urduConcept": "ماک انٹرویو سے پہلے دو آخری نکات پکے کر لیں: ماضی سے جاری مدت (two terms, three years) کے لیے \"have worked for\" استعمال کریں، اور اختتام پر \"golden chance\" کے بجائے شائستہ \"Thank you for the opportunity\" کہیں۔",
         "keyRules": [
           {
             "title": "Use Present Perfect + \"For\" With Durations",
             "rule": "Say \"I have worked in the lab for two terms\" (duration) and \"since last September\" (starting point) — never \"am working since two terms\".",
-            "example": "I have volunteered with our peer-reading circle in Multan for three terms."
+            "example": "I have volunteered with our peer-reading circle for three terms."
           },
           {
             "title": "Close With Natural Gratitude (Skip \"Golden Chance\")",
@@ -1598,7 +1598,7 @@
         "goodExample": "\"My name is Hamza, and I have worked in our science lab for two terms. Last month I led our water-filter prototype. Thank you for the opportunity to speak with you today.\"",
         "examples": [
           {
-            "sentence": "I have worked in our Multan computer lab for two terms, helping peers troubleshoot circuits.",
+            "sentence": "I have worked in our computer lab for two terms, helping peers troubleshoot circuits.",
             "tip": "Accurate present perfect + \"for\" with duration."
           },
           {
@@ -1627,9 +1627,9 @@
         "modelDialogue": [
           {
             "speaker": "Career Mentor Sana",
-            "line": "Welcome to our Multan Mock Interview Day, Bilal! Please start with a brief introduction and share your experience.",
+            "line": "Welcome to our Mock Interview Day, Bilal! Please start with a brief introduction and share your experience.",
             "highlight": "Mock Interview Day",
-            "urduGloss": "بلال، ملتان کے ہمارے ماک انٹرویو ڈے میں خوش آمدید! براہِ کرم مختصر تعارف سے آغاز کریں اور اپنا تجربہ بیان کریں۔"
+            "urduGloss": "بلال، ہمارے ماک انٹرویو ڈے میں خوش آمدید! براہِ کرم مختصر تعارف سے آغاز کریں اور اپنا تجربہ بیان کریں۔"
           },
           {
             "speaker": "Bilal",
@@ -1690,7 +1690,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. I ______ in our Multan school science lab for two terms, organizing equipment before every practical.",
+            "prompt": "1. I ______ in our school science lab for two terms, organizing equipment before every practical.",
             "opts": [
               "have worked",
               "am working",
@@ -1698,11 +1698,11 @@
             ],
             "ans": "have worked",
             "category": "error_spot",
-            "explanation": "Actions starting in the past and continuing now require present perfect (\"have worked ... for two terms\")."
+            "explanation": "Actions starting in the past and continuing now require present perfect (\"have worked... for two terms\")."
           },
           {
             "id": "q2",
-            "prompt": "2. Thank you for the ______ to speak with your Multan selection panel today.",
+            "prompt": "2. Thank you for the ______ to speak with your selection panel today.",
             "opts": [
               "golden chance",
               "opportunity",
@@ -1761,13 +1761,13 @@
           "opportunity"
         ],
         "writingChecklist": [
-          "Verify \"My name is...\", \"I have a strong interest\", and \"I have worked ... for [duration]\".",
+          "Verify \"My name is...\", \"I have a strong interest\", and \"I have worked... for [duration]\".",
           "Check \"eager to learn\", \"help me grow\", and natural closing \"Thank you for the opportunity\".",
           "Include a concise Situation-Action-Result accomplishment that proves your strength."
         ],
         "spiralReview": {
           "fromUnitId": "u6",
-          "prompt": "Bridge from Unit 15: bring the calm Q&A poise and concise storytelling of youth presentations into your 2-minute Multan Mock Interview Day checkpoint.",
+          "prompt": "Bridge from Unit 15: bring the calm Q&A poise and concise storytelling of youth presentations into your 2-minute Mock Interview Day checkpoint.",
           "answerHint": "Try \"Thank you for the opportunity to speak with you today; I have worked in our robotics lab for two terms and stayed resilient when solving circuit setbacks.\""
         },
         "connectedSpeech": [
@@ -1787,7 +1787,7 @@
         "conversationalRepair": {
           "situation": "During your 2-minute Unit 16 Mock Interview Checkpoint if you catch a \"since/for\" or phrasing slip:",
           "phrases": [
-            "Sorry — I have worked in our Multan lab for two terms, using \"for\" with a length of time.",
+            "Sorry — I have worked in our lab for two terms, using \"for\" with a length of time.",
             "Let me phrase that naturally: thank you for the opportunity to speak with you today.",
             "Before we finish, may I ask one question about how mentors support first-year fellows?"
           ],

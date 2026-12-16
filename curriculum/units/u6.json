@@ -118,7 +118,7 @@
         "whyMatters": "A clear structure helps the audience follow your ideas, makes you sound confident, and leaves a lasting impression during school assemblies.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تین منٹ کی صبح کی اسمبلی میں دلچسپ سوال سے آغاز کیسے کریں، دو اہم نکات کو واضح طور پر پیش کریں اور ایک یادگار نتیجہ کے ساتھ اختتام کریں۔",
         "scenario": {
-          "setting": "Morning Assembly Auditorium, Lahore – preparing a talk about a new 15-minute reading initiative",
+          "setting": "Morning Assembly Auditorium – preparing a talk about a new 15-minute reading initiative",
           "role": "Student speaker presenting to peers and teachers",
           "goal": "Deliver a well-structured 3-minute talk that engages the audience, clearly outlines two benefits of the reading initiative, and ends with a strong call-to-action."
         },
@@ -304,8 +304,8 @@
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing your 3-minute assembly talk: introduce yourself, give a hook, outline two benefits of the reading initiative, and end with a call-to-action.",
-        "writingPlaceholder": "Example: Good morning, I’m ... First, ...; second, ...; so let’s ...",
-        "writingSample": "Good morning everyone! Have you ever noticed how fifteen calm minutes of morning reading transforms our entire school day? My name is Hamza, and today I will talk about our new student reading initiative in Lahore. First, starting with an engaging opening hook and clear signposts helps every assembly audience follow our goals immediately. Second, pairing senior mentors with younger readers builds genuine fluency and makes every classmate far more confident on stage. My key takeaway is simple: bring one storybook tomorrow morning and help our whole campus grow together.",
+        "writingPlaceholder": "Example: Good morning, I’m... First,...; second,...; so let’s...",
+        "writingSample": "Good morning everyone! Have you ever noticed how fifteen calm minutes of morning reading transforms our entire school day? My name is Hamza, and today I will talk about our new student reading initiative. First, starting with an engaging opening hook and clear signposts helps every assembly audience follow our goals immediately. Second, pairing senior mentors with younger readers builds genuine fluency and makes every classmate far more confident on stage. My key takeaway is simple: bring one storybook tomorrow morning and help our whole campus grow together.",
         "rubricKeywords": [
           "hook",
           "signpost",
@@ -339,7 +339,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "On stage at Lahore morning assembly if you lose your place or catch an intro slip:",
+          "situation": "On stage at morning assembly if you lose your place or catch an intro slip:",
           "phrases": [
             "Let me pause one second and signpost my second key point clearly.",
             "Sorry — my name is Hamza (not \"Myself Hamza\"), and today I will talk about our reading initiative.",
@@ -362,7 +362,7 @@
         "whyMatters": "Handling follow-up questions smoothly shows confidence, keeps the audience engaged, and reinforces your main message.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ پیشکش کے بعد سوالات کا جواب کیسے شائستگی سے دیں اور ایک مثال شامل کر کے اپنی بات واضح کریں۔",
         "scenario": {
-          "setting": "Inter-School Youth Leadership Forum — Conference Room, Islamabad",
+          "setting": "Inter-School Youth Leadership Forum — Conference Room",
           "role": "Youth leader presenting a 3-minute talk on student volunteering",
           "goal": "After finishing the talk, answer a peer’s question calmly using the thank-answer-example pattern."
         },
@@ -536,7 +536,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Which Q&A answer handles an unexpected budget question with the strongest composure?",
+            "prompt": "5. Which Q&An answer handles an unexpected budget question with the strongest composure?",
             "opts": [
               "I am not knowing the price, ask someone else.",
               "Thank you for asking — I do not have the exact printing quote yet, though I will email the confirmed figure tomorrow.",
@@ -549,7 +549,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how you answered a follow-up question after your short talk, using the thank-answer-example structure.",
         "writingPlaceholder": "Example: After my talk on volunteering, Sara asked about the budget. I thanked her, said I didn’t have the exact figure yet, and gave last year’s estimate...",
-        "writingSample": "During last week’s Youth Leadership Forum in Islamabad, handling audience follow-up questions calmly proved just as valuable as delivering the main presentation. Whenever a guest raised a hand, I began with \"Thank you for that thoughtful question,\" answered directly in one clear sentence, and backed it up with a concrete volunteer example. When a teacher asked about printing costs, instead of guessing, I calmly explained that I did not have the exact figure yet and offered to clarify by email. That honest, poised approach builds lasting audience trust.",
+        "writingSample": "During last week’s Youth Leadership Forum, handling audience follow-up questions calmly proved just as valuable as delivering the main presentation. Whenever a guest raised a hand, I began with \"Thank you for that thoughtful question,\" answered directly in one clear sentence, and backed it up with a concrete volunteer example. When a teacher asked about printing costs, instead of guessing, I calmly explained that I did not have the exact figure yet and offered to clarify by email. That honest, poised approach builds lasting audience trust.",
         "rubricKeywords": [
           "thank",
           "answer",
@@ -578,7 +578,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During live Islamabad Youth Forum Q&A when asked a cost figure you do not have memorized:",
+          "situation": "During live Youth Forum Q&A when asked a cost figure you do not have memorized:",
           "phrases": [
             "Thank you for that insightful question — I do not have the exact figure yet, though I will confirm it after the session.",
             "Let me clarify my answer with one real example from our volunteer reading group.",
@@ -601,7 +601,7 @@
         "whyMatters": "A well-structured pitch shows leadership, builds confidence, and helps your ideas get support from teachers and peers.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ایک مختصر مگر مؤثر پیشکش تیار کریں اور سوالات کے جوابات خود اعتمادی کے ساتھ دیں۔",
         "scenario": {
-          "setting": "Student Council meeting in the Library Hall, Karachi",
+          "setting": "Student Council meeting in the Library Hall",
           "role": "Council member pitching an after-school book-swap and tutoring corner",
           "goal": "Present the initiative clearly, use signposting, and answer the teacher’s questions about scheduling and fairness."
         },
@@ -718,7 +718,7 @@
           "First, the book-swap will give every student free storybooks, and second, the tutoring corner will boost grades."
         ],
         "speakPrompt": "Pitch your student-led library initiative to the council and answer the teacher’s question about how you will schedule the weekly tutoring sessions.",
-        "speakStarter": "\"Thank you for hearing our Karachi library pitch. First, we hope to order ______ storybooks so students can collaborate on ______. If we make a decision today, our schedule starts ______.\"",
+        "speakStarter": "\"Thank you for hearing our library pitch. First, we hope to order ______ storybooks so students can collaborate on ______. If we make a decision today, our schedule starts ______.\"",
         "speakingFrame": [
           "1. Hook the audience with a short question or fact.",
           "2. Present two clear points using \"First\" and \"Second\" signposts.",
@@ -727,7 +727,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Our student library club plans to ______ twenty bilingual storybooks from a local Karachi publisher.",
+            "prompt": "1. Our student library club plans to ______ twenty bilingual storybooks from a local publisher.",
             "opts": [
               "order for",
               "ordering for",
@@ -788,7 +788,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph summarizing your pitch for the student library initiative, including the hook, two benefits, and a closing call-to-action.",
         "writingPlaceholder": "Example: I began by asking if anyone struggles to find a quiet study space… First, the book-swap will… Second, the tutoring corner will… Finally, I asked the council to support…",
-        "writingSample": "At our Karachi Student Council meeting in the library hall, our leadership team pitched a lively after-school book-swap and peer-tutoring initiative. We opened with a crisp hook showing how eager younger learners are for bilingual reading support, then signposted two clear benefits. First, ordering twenty fresh storybooks and rotating shelves fairly encourages senior and junior learners to collaborate twice a week. Second, publishing a transparent Tuesday–Thursday schedule prevents crowding and lets teachers supervise effortlessly. Because every detail was practical, the council made a quick decision to approve our pilot.",
+        "writingSample": "At our Student Council meeting in the library hall, our leadership team pitched a lively after-school book-swap and peer-tutoring initiative. We opened with a crisp hook showing how eager younger learners are for bilingual reading support, then signposted two clear benefits. First, ordering twenty fresh storybooks and rotating shelves fairly encourages senior and junior learners to collaborate twice a week. Second, publishing a transparent Tuesday–Thursday schedule prevents crowding and lets teachers supervise effortlessly. Because every detail was practical, the council made a quick decision to approve our pilot.",
         "rubricKeywords": [
           "hook",
           "benefit",
@@ -817,7 +817,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your Karachi Student Council pitch if a teacher asks about fairness or you fix a collocation:",
+          "situation": "During your Student Council pitch if a teacher asks about fairness or you fix a collocation:",
           "phrases": [
             "Sorry — we hope to order twenty graded storybooks directly, without \"for\" after \"order\".",
             "Let me phrase that naturally: clear scheduling facts help the council make a quick decision.",
@@ -840,7 +840,7 @@
         "whyMatters": "Using real examples makes your argument credible, and clear transitions keep listeners engaged during a three-minute presentation.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ہر دعوے کو اسکول کی حقیقی مثال سے ثابت کریں اور مؤثر ٹرانزیشن کے ساتھ ایک مختصر مگر دلکش تقریر پیش کریں۔",
         "scenario": {
-          "setting": "Activity Room, Bahawalpur – Coaching younger students on public speaking",
+          "setting": "Activity Room – Coaching younger students on public speaking",
           "role": "Senior student mentor guiding two junior peers",
           "goal": "Explain how to support a persuasive point with a school example and demonstrate a clean transition to the next point."
         },
@@ -894,8 +894,8 @@
             "explanation": "\"In my opinion\" already signals personal view, so adding \"I think\" is redundant."
           },
           {
-            "commonSlip": "For example like peer tutoring",
-            "naturalEnglish": "For example, peer tutoring",
+            "commonSlip": "Simple habits help learners grow — for example like peer tutoring.",
+            "naturalEnglish": "Simple habits help learners grow — for example, peer tutoring.",
             "urduHint": "\"For example\" کے بعد \"like\" نہیں لگتا؛ صرف مثال کے بعد کامہ اور موضوع آتا ہے۔",
             "explanation": "Use \"For example,\" directly followed by the example; \"like\" is unnecessary."
           }
@@ -1014,7 +1014,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Last Tuesday our Bahawalpur seniors ______ twelve younger students on calm breathing before speeches.",
+            "prompt": "5. Last Tuesday our seniors ______ twelve younger students on calm breathing before speeches.",
             "opts": [
               "coaching",
               "coach",
@@ -1026,8 +1026,8 @@
           }
         ],
         "writingPrompt": "Write a 40-100 word persuasive paragraph proposing a new school initiative. Include at least two real school examples and use at least two transition words.",
-        "writingPlaceholder": "Example: I think we should start a peer-tutoring club because it improves grades. For example, ...",
-        "writingSample": "During our Bahawalpur public-speaking workshop, I coached younger learners on turning plain ideas into persuasive talks with smooth transitions. In my opinion, every student initiative sounds twice as memorable when speakers back each claim with one real school example. For example, describing how ten peer tutors helped nervous seventh-graders read aloud clarifies why a club matters far better than vague slogans. Adding clear signposts such as \"Turning to my second point\" keeps listeners engaged from start to finish and supports an unforgettable closing takeaway.",
+        "writingPlaceholder": "Example: I think we should start a peer-tutoring club because it improves grades. For example,...",
+        "writingSample": "During our public-speaking workshop, I coached younger learners on turning plain ideas into persuasive talks with smooth transitions. In my opinion, every student initiative sounds twice as memorable when speakers back each claim with one real school example. For example, describing how ten peer tutors helped nervous seventh-graders read aloud clarifies why a club matters far better than vague slogans. Adding clear signposts such as \"Turning to my second point\" keeps listeners engaged from start to finish and supports an unforgettable closing takeaway.",
         "rubricKeywords": [
           "persuasive",
           "example",
@@ -1056,7 +1056,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "While coaching younger speakers in Bahawalpur and tightening redundant phrases:",
+          "situation": "While coaching younger speakers and tightening redundant phrases:",
           "phrases": [
             "Let me tighten that opening: say \"In my opinion, we should...\" without adding \"I think\" right after.",
             "Good catch — use \"For example, peer tutoring\" or \"such as peer tutoring\", never \"for example like\".",
@@ -1079,15 +1079,15 @@
         "whyMatters": "Numbers win the head while real stories move the heart — combining concise data with authentic campus stories makes youth leaders genuinely persuasive.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنی تقریر کے دعووں کو ٹھوس اعداد و شمار اور مختصر حقیقی واقعات سے جوڑ کر سامعین کا اعتماد (credibility) کیسے جیتا جائے۔",
         "scenario": {
-          "setting": "Inter-School Youth Forum — Faisalabad",
+          "setting": "Inter-School Youth Forum",
           "role": "Youth Speaker pitching an after-school STEM mentoring circle using both a 120-student survey result and one peer success story",
           "goal": "Pair concise data with a brief mini-story using \"credibility\", \"concise\", \"opening hook\", and \"audience\" without \"According to..., it shows...\" slips."
         },
         "spotTheSlip": {
           "prompt": "Spot the double-subject slip after \"According to\" and awkward plural verb with \"data\", then reveal crisp persuasive English:",
-          "slipSentence": "According to our Faisalabad survey, it shows 80 percent want tutoring, and this data are proving my point.",
-          "correctedSentence": "According to our Faisalabad student survey, 80 percent of learners want weekly peer tutoring, and these results support our proposal clearly.",
-          "why": "Never add redundant \"it shows\" after \"According to [source], ...\" — go straight to the subject (\"80 percent of learners...\"), and use crisp \"these results support\" (or \"this evidence supports\")."
+          "slipSentence": "According to our survey, it shows 80 percent want tutoring, and this data are proving my point.",
+          "correctedSentence": "According to our student survey, 80 percent of learners want weekly peer tutoring, and these results support our proposal clearly.",
+          "why": "Never add redundant \"it shows\" after \"According to [source],...\" — go straight to the subject (\"80 percent of learners...\"), and use crisp \"these results support\" (or \"this evidence supports\")."
         },
         "conceptTitle": "The Head-and-Heart Formula: Concise Data + Mini-Story",
         "conceptLead": "Anchor every persuasive claim with two brisk beats: one verified figure attributed cleanly (\"According to our survey, 80 percent...\") followed immediately by one concise human example.",
@@ -1096,7 +1096,7 @@
           {
             "title": "Never Follow \"According To...\" With Redundant \"It Shows\"",
             "rule": "State the fact directly after the comma: \"According to our campus survey, four out of five learners prefer paired speaking.\"",
-            "example": "According to our Faisalabad survey, 82 percent of students want a quiet afternoon reading corner."
+            "example": "According to our survey, 82 percent of students want a quiet afternoon reading corner."
           },
           {
             "title": "Keep Every Statistic Concise & Rounded for Ears",
@@ -1110,7 +1110,7 @@
           }
         ],
         "badExample": "\"According to a survey, it shows lots of people like clubs. Trust me, my data are proving everything.\"",
-        "goodExample": "\"According to our Faisalabad survey of 120 learners, four out of five want weekly speaking circles — and behind that figure is a shy classmate who gained real confidence in just one month.\"",
+        "goodExample": "\"According to our survey of 120 learners, four out of five want weekly speaking circles — and behind that figure is a shy classmate who gained real confidence in just one month.\"",
         "examples": [
           {
             "sentence": "According to our campus survey, 82 percent of students prefer small speaking circles over solo memorizing.",
@@ -1142,9 +1142,9 @@
         "modelDialogue": [
           {
             "speaker": "Areeba",
-            "line": "Before tomorrow’s Inter-School Youth Forum in Faisalabad, could you listen to my opening hook and tell me if it sounds persuasive?",
+            "line": "Before tomorrow’s Inter-School Youth Forum, could you listen to my opening hook and tell me if it sounds persuasive?",
             "highlight": "opening hook",
-            "urduGloss": "کل فیصل آباد میں انٹر اسکول یوتھ فورم سے پہلے کیا تم میرا ابتدائی جملہ سن کر بتاؤ گی کہ یہ مؤثر لگتا ہے یا نہیں؟"
+            "urduGloss": "کل انٹر اسکول یوتھ فورم سے پہلے کیا تم میرا ابتدائی جملہ سن کر بتاؤ گی کہ یہ مؤثر لگتا ہے یا نہیں؟"
           },
           {
             "speaker": "Salman",
@@ -1215,20 +1215,20 @@
           "urduTip": "تقریر کو جامع رکھنے کے لیے کہیں: \"Let me put that more concisely: according to our campus survey...\""
         },
         "shadowLines": [
-          "According to our Faisalabad survey, four out of five learners support weekly peer mentoring.",
+          "According to our survey, four out of five learners support weekly peer mentoring.",
           "Pairing concise evidence with one authentic student story builds immediate speaker credibility."
         ],
-        "speakPrompt": "Deliver a 60-second persuasive body segment for the Faisalabad Inter-School Youth Forum. Cite one concise campus statistic using \"According to...\" cleanly, pair it with a 20-second real classmate mini-story, and explain why these results strengthen your credibility with the audience.",
+        "speakPrompt": "Deliver a 60-second persuasive body segment for the Inter-School Youth Forum. Cite one concise campus statistic using \"According to...\" cleanly, pair it with a 20-second real classmate mini-story, and explain why these results strengthen your credibility with the audience.",
         "speakStarter": "\"According to our campus survey, ______ percent of students want ______. Behind that concise statistic is a real classmate who ______. Together, this evidence and human story build credibility and show our audience why ______.\"",
         "speakingFrame": [
-          "Cite one concise verified figure cleanly (\"According to our survey, ...\").",
+          "Cite one concise verified figure cleanly (\"According to our survey,...\").",
           "Bridge straight to a 20-second human mini-story (\"Behind that figure is...\").",
           "Connect both to your audience takeaway (\"These results support our initiative...\")."
         ],
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. According to our Faisalabad campus survey, ______ of students prefer paired speaking practice.",
+            "prompt": "1. According to our campus survey, ______ of students prefer paired speaking practice.",
             "opts": [
               "80 percent",
               "it shows 80 percent",
@@ -1287,9 +1287,9 @@
             "explanation": "Specific sample size, rounded accessible numbers, and measured \"support\" convey real credibility."
           }
         ],
-        "writingPrompt": "Write an 80–105 word persuasive speech segment for the Faisalabad Youth Forum combining one concise campus survey statistic (\"According to...\") with a brief student mini-story that builds audience credibility.",
-        "writingPlaceholder": "Example: Good morning Faisalabad Youth Forum! According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles...",
-        "writingSample": "Good morning Faisalabad Youth Forum! Have you ever wondered what helps a quiet student step confidently up to a microphone? According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles rather than solitary memorization. Behind that concise statistic is a real classmate who barely whispered in September yet led last Friday’s science briefing after just four supportive coaching sessions. Pairing verified survey evidence with authentic student stories builds immediate credibility and proves to every audience that small peer initiatives transform campus confidence.",
+        "writingPrompt": "Write an 80–105 word persuasive speech segment for the Youth Forum combining one concise campus survey statistic (\"According to...\") with a brief student mini-story that builds audience credibility.",
+        "writingPlaceholder": "Example: Good morning Youth Forum! According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles...",
+        "writingSample": "Good morning Youth Forum! Have you ever wondered what helps a quiet student step confidently up to a microphone? According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles rather than solitary memorization. Behind that concise statistic is a real classmate who barely whispered in September yet led last Friday’s science briefing after just four supportive coaching sessions. Pairing verified survey evidence with authentic student stories builds immediate credibility and proves to every audience that small peer initiatives transform campus confidence.",
         "rubricKeywords": [
           "credibility",
           "concise",
@@ -1299,7 +1299,7 @@
           "survey"
         ],
         "writingChecklist": [
-          "Use \"According to [source], ...\" cleanly without redundant \"it shows\".",
+          "Use \"According to [source],...\" cleanly without redundant \"it shows\".",
           "Pair one concise verified statistic with a short real-world student story.",
           "Highlight how concrete evidence strengthens speaker credibility."
         ]
@@ -1314,11 +1314,11 @@
       "totalMin": 15,
       "speakingMin": 9,
       "content": {
-        "whatToDo": "Run a rapid, calm 6-turn backstage leadership huddle in the Peshawar auditorium stage wing when your co-presenter’s bus is delayed ten minutes — delegating slide cues, opening hook, and Q&A ownership cleanly before summing up the plan.",
+        "whatToDo": "Run a rapid, calm 6-turn backstage leadership huddle in the auditorium stage wing when your co-presenter’s bus is delayed ten minutes — delegating slide cues, opening hook, and Q&An ownership cleanly before summing up the plan.",
         "whyMatters": "Great youth leaders stay composed backstage: delegating tasks respectfully, thinking on their feet, and summing up clear roles keeps the whole team calm under live show pressure.",
-        "urduIntro": "پشاور آڈیٹوریم کے اسٹیج ونگ میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے ہنگامی صورت حال میں ذمہ داریاں تقسیم کرنے (delegate) اور منصوبے کا خلاصہ بیان کرنے کی مشق کریں۔",
+        "urduIntro": "آڈیٹوریم کے اسٹیج ونگ میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے ہنگامی صورت حال میں ذمہ داریاں تقسیم کرنے (delegate) اور منصوبے کا خلاصہ بیان کرنے کی مشق کریں۔",
         "scenario": {
-          "setting": "Auditorium Stage Wing — Peshawar",
+          "setting": "Auditorium Stage Wing",
           "role": "Lead Student Presenter reorganizing speaking parts, slide clicks, and Q&A handoffs five minutes before curtain call when a teammate is stuck in traffic",
           "goal": "Delegate roles calmly using \"delegate\", \"think on your feet\", \"make a decision\", and \"sum up\" with courteous collaborative questions."
         },
@@ -1381,9 +1381,9 @@
         "modelDialogue": [
           {
             "speaker": "Jawad",
-            "line": "Heads up, everyone — Tariq’s school van is stuck near University Road in Peshawar, and our presentation starts in five minutes!",
+            "line": "Heads up, everyone — Tariq’s school van is stuck near University Road, and our presentation starts in five minutes!",
             "highlight": "starts in five minutes",
-            "urduGloss": "سب متوجہ ہوں — طارق کی اسکول وین پشاور میں یونیورسٹی روڈ پر ٹریفک میں پھنس گئی ہے، اور ہماری پریزنٹیشن پانچ منٹ میں شروع ہونے والی ہے!"
+            "urduGloss": "سب متوجہ ہوں — طارق کی اسکول وین مرکزی سڑک پر ٹریفک میں پھنس گئی ہے، اور ہماری پریزنٹیشن پانچ منٹ میں شروع ہونے والی ہے!"
           },
           {
             "speaker": "Maham",
@@ -1463,7 +1463,7 @@
           "Calm leaders think on their feet, make a quick decision, and delegate every role clearly.",
           "To sum up our backstage plan: you deliver the hook, I present the evidence, and we share Q&A."
         ],
-        "speakPrompt": "Deliver a brisk 60-second backstage leadership huddle in the Peshawar auditorium wing when your third co-presenter is delayed. Encourage your partner to think on their feet, make a quick decision, delegate slide cues and speaking turns politely, and sum up the exact handoff order.",
+        "speakPrompt": "Deliver a brisk 60-second backstage leadership huddle in the auditorium wing when your third co-presenter is delayed. Encourage your partner to think on their feet, make a quick decision, delegate slide cues and speaking turns politely, and sum up the exact handoff order.",
         "speakStarter": "\"Stay calm — good teams think on their feet! Let us make a quick decision and delegate our parts clearly. Could you manage ______ while I deliver ______? To sum up our backstage plan: ______.\"",
         "speakingFrame": [
           "Reassure your team (\"think on our feet\", \"make a quick decision\").",
@@ -1497,7 +1497,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Before walking onto the Peshawar stage, Maham took ten seconds to ______ up each teammate’s cue.",
+            "prompt": "3. Before walking onto the stage, Maham took ten seconds to ______ up each teammate’s cue.",
             "opts": [
               "say",
               "sum",
@@ -1532,9 +1532,9 @@
             "explanation": "Courteous, clear delegation builds instant backstage confidence."
           }
         ],
-        "writingPrompt": "Write an 80–105 word reflection on a backstage leadership huddle in Peshawar where your team thought on its feet, made a quick decision, delegated speaking roles cleanly, and summed up the plan before walking onstage.",
-        "writingPlaceholder": "Example: Five minutes before our Peshawar auditorium presentation, our third speaker’s bus was delayed in heavy traffic. Instead of panicking, we decided to think on our feet...",
-        "writingSample": "Five minutes before our Peshawar auditorium presentation, our third speaker’s van was delayed in heavy traffic. Instead of panicking, we chose to think on our feet and make a quick decision backstage. Because we had practiced together during rehearsal, I offered to deliver the opening hook while politely delegating slide cues and survey evidence to my co-presenter. Before stepping under the lights, we paused ten seconds to sum up our handoff cues clearly. That composed leadership huddle kept both of us confident onstage and earned warm applause from the audience.",
+        "writingPrompt": "Write an 80–105 word reflection on a backstage leadership huddle where your team thought on its feet, made a quick decision, delegated speaking roles cleanly, and summed up the plan before walking onstage.",
+        "writingPlaceholder": "Example: Five minutes before our auditorium presentation, our third speaker’s bus was delayed in heavy traffic. Instead of panicking, we decided to think on our feet...",
+        "writingSample": "Five minutes before our auditorium presentation, our third speaker’s van was delayed in heavy traffic. Instead of panicking, we chose to think on our feet and make a quick decision backstage. Because we had practiced together during rehearsal, I offered to deliver the opening hook while politely delegating slide cues and survey evidence to my co-presenter. Before stepping under the lights, we paused ten seconds to sum up our handoff cues clearly. That composed leadership huddle kept both of us confident onstage and earned warm applause from the audience.",
         "rubricKeywords": [
           "delegate",
           "confident",
@@ -1563,7 +1563,7 @@
         "whyMatters": "A well-structured talk shows confidence, helps listeners follow your ideas, and makes the Q&A smoother, essential for youth leaders in school assemblies.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تین منٹ کی پیشکش کیسے منظم کریں، اہم نکات واضح طور پر پیش کریں اور سوالات کے جوابات پرسکون انداز میں دیں۔",
         "scenario": {
-          "setting": "Annual Youth Voices Showcase — Main Assembly Hall, Sialkot",
+          "setting": "Annual Youth Voices Showcase — Main Assembly Hall",
           "role": "Student presenter delivering a short talk on a new school initiative",
           "goal": "Introduce the initiative, persuade peers with two supporting points, and close with a memorable takeaway while handling one audience question."
         },
@@ -1611,8 +1611,8 @@
         ],
         "l1Traps": [
           {
-            "commonSlip": "Every students can join",
-            "naturalEnglish": "Every student can join",
+            "commonSlip": "Every students can join our weekly afternoon speaking circle.",
+            "naturalEnglish": "Every student can join our weekly afternoon speaking circle.",
             "urduHint": "اردو میں \"ہر طلباء\" کا ترجمہ \"every student\" ہوتا ہے، کیونکہ \"students\" جمع ہے۔",
             "explanation": "\"Every\" already refers to each individual, so the noun must be singular."
           },
@@ -1680,7 +1680,7 @@
           "Building on that, could we also involve the student council to promote the initiative?"
         ],
         "speakPrompt": "You are presenting a 3-minute talk on a student-led health campaign. Use a hook, two supporting points, and a closing call-to-action, then answer a peer’s question about funding.",
-        "speakStarter": "\"Good morning Sialkot Youth Voices! Imagine ______. Today I will talk about our ______ initiative. First, according to our survey, ______; second, our team will delegate ______. Thank you for listening to me!\"",
+        "speakStarter": "\"Good morning Youth Voices! Imagine ______. Today I will talk about our ______ initiative. First, according to our survey, ______; second, our team will delegate ______. Thank you for listening to me!\"",
         "speakingFrame": [
           "1. Hook & signpost: \"Let’s start with why health matters, then I’ll share two steps we can take, and finally I’ll challenge you to join the campaign.\"",
           "2. Deliver two clear points with persuasive language.",
@@ -1689,7 +1689,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Every ______ across our Sialkot campus is warmly welcome to join Thursday’s speaking circle.",
+            "prompt": "1. Every ______ across our campus is warmly welcome to join Thursday’s speaking circle.",
             "opts": [
               "students",
               "student",
@@ -1745,12 +1745,12 @@
             ],
             "ans": "To sum up, small student-led speaking circles build lifelong confidence — thank you for listening to me, and I welcome your questions.",
             "category": "register",
-            "explanation": "A concise summary, courteous \"thank you for listening to me\", and warm Q&A invite finish like a pro."
+            "explanation": "A concise summary, courteous \"thank you for listening to me\", and warm Q&An invite finish like a pro."
           }
         ],
         "writingPrompt": "Write a 40–100 word paragraph summarizing a 3-minute presentation you gave on a school initiative, including your hook, two key points, and a closing call-to-action.",
         "writingPlaceholder": "Example: I opened with a story about clean water, then explained how we can recycle bottles and reduce waste, and ended by urging everyone to join the club...",
-        "writingSample": "Good morning Sialkot Youth Voices! Have you ever wanted a space where every student can sharpen speaking skills without fear? Today I will talk about our persuasive peer-mentoring initiative. Starting with a crisp opening hook and clear signposts guides our audience through two proven points. First, according to our campus survey, four out of five learners gain stronger credibility and poise through weekly practice. Second, delegating coaching cues across senior volunteers keeps sessions welcoming and concise. To close with one key takeaway: join this Thursday’s circle — thank you for listening to me!",
+        "writingSample": "Good morning Youth Voices! Have you ever wanted a space where every student can sharpen speaking skills without fear? Today I will talk about our persuasive peer-mentoring initiative. Starting with a crisp opening hook and clear signposts guides our audience through two proven points. First, according to our campus survey, four out of five learners gain stronger credibility and poise through weekly practice. Second, delegating coaching cues across senior volunteers keeps sessions welcoming and concise. To close with one key takeaway: join this Thursday’s circle — thank you for listening to me!",
         "rubricKeywords": [
           "initiative",
           "persuasive",
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u5",
-          "prompt": "Bridge from Unit 14: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation in Sialkot.",
+          "prompt": "Bridge from Unit 14: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation.",
           "answerHint": "Try \"Good morning everyone — today I am pitching a feasible student initiative backed by concise survey evidence so every student can join.\""
         },
         "connectedSpeech": [

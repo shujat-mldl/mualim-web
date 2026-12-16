@@ -119,7 +119,7 @@
         "whyMatters": "A genuine, accountable apology repairs team trust in seconds, whereas defensive excuses deepen resentment and stall collaboration.",
         "urduIntro": "اس سبق میں آپ دفاعی بہانوں کے بجائے خلوص اور ذمہ داری کے ساتھ تین حصوں پر مشتمل معذرت (اثر تسلیم کرنا، غلطی ماننا، اور عملی تلافی کرنا) بیان کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "School Magazine Room, Lahore",
+          "setting": "School Magazine Room",
           "role": "Layout editor who overlooked a classmate’s revised article draft before sending the school magazine proof",
           "goal": "Acknowledge the impact on your teammate, own up to overlooking the email without becoming defensive, and offer concrete amends tonight."
         },
@@ -136,7 +136,7 @@
           {
             "title": "Own the Action Directly (Drop \"Sorry If...\")",
             "rule": "Say \"I apologize for overlooking your edits\" or \"I owe you an apology for missing the deadline\" instead of conditional \"Sorry if you got upset\".",
-            "example": "I apologize for overlooking your revised Lahore science column before sending the proof."
+            "example": "I apologize for overlooking your revised science column before sending the proof."
           },
           {
             "title": "Acknowledge the Real Impact Without Excuses",
@@ -182,9 +182,9 @@
         "modelDialogue": [
           {
             "speaker": "Zoya",
-            "line": "Farhan, do you have a minute here in the Lahore magazine room? I noticed my older science article draft went into the printer proof.",
+            "line": "Farhan, do you have a minute here in the magazine room? I noticed my older science article draft went into the printer proof.",
             "highlight": "older science article draft",
-            "urduGloss": "فرحان، کیا آپ کے پاس یہاں لاہور میگزین روم میں ایک منٹ ہے؟ میں نے دیکھا کہ پرنٹر پروف میں میرے سائنس مضمون کا پرانا مسودہ چلا گیا ہے۔"
+            "urduGloss": "فرحان، کیا آپ کے پاس یہاں میگزین روم میں ایک منٹ ہے؟ میں نے دیکھا کہ پرنٹر پروف میں میرے سائنس مضمون کا پرانا مسودہ چلا گیا ہے۔"
           },
           {
             "speaker": "Farhan",
@@ -241,7 +241,7 @@
           "I owe you a sincere apology — I overlooked your revised draft and acknowledge how frustrating that was.",
           "Instead of making defensive excuses, I want to stay accountable and update the layout tonight to make amends."
         ],
-        "speakPrompt": "You are in the Lahore school magazine room after accidentally omitting a teammate’s revised article from the printer proof. Deliver a 60-second accountable apology: acknowledge the impact, own up without excuses, and state your concrete amends.",
+        "speakPrompt": "You are in the school magazine room after accidentally omitting a teammate’s revised article from the printer proof. Deliver a 60-second accountable apology: acknowledge the impact, own up without excuses, and state your concrete amends.",
         "speakStarter": "\"I owe you a sincere apology for ______. I acknowledge how ______ that was, and to make amends I will ______.\"",
         "speakingFrame": [
           "1. Direct apology & ownership: \"I owe you an apology — I overlooked ______ and own up to missing ______.\"",
@@ -310,9 +310,9 @@
             "explanation": "Direct ownership + impact acknowledgement + concrete amends defines mature diplomatic register."
           }
         ],
-        "writingPrompt": "Write an 80–100 word sincere, accountable apology message to a magazine teammate in Lahore after accidentally sending an older draft to the printer, avoiding defensive excuses and naming concrete amends.",
+        "writingPrompt": "Write an 80–100 word sincere, accountable apology message to a magazine teammate after accidentally sending an older draft to the printer, avoiding defensive excuses and naming concrete amends.",
         "writingPlaceholder": "Example: Dear Zoya, I owe you a sincere apology for overlooking your revised science article...",
-        "writingSample": "Dear Zoya, I owe you a sincere apology for overlooking your revised science article when I exported our Lahore magazine proof yesterday. I acknowledge how frustrating it must have been to see an earlier version after you spent two evenings polishing every quote. Rather than making defensive excuses, I want to stay accountable and own up to skipping our final shared-folder check. To make amends, I have already placed your updated draft into the layout, sent the revised PDF for your review, and alerted the print shop before tomorrow’s run. Best, Farhan.",
+        "writingSample": "Dear Zoya, I owe you a sincere apology for overlooking your revised science article when I exported our magazine proof yesterday. I acknowledge how frustrating it must have been to see an earlier version after you spent two evenings polishing every quote. Rather than making defensive excuses, I want to stay accountable and own up to skipping our final shared-folder check. To make amends, I have already placed your updated draft into the layout, sent the revised PDF for your review, and alerted the print shop before tomorrow’s run. Best, Farhan.",
         "rubricKeywords": [
           "overlook",
           "acknowledge",
@@ -369,7 +369,7 @@
         "whyMatters": "Blaming language puts classmates instantly on the defensive; calm \"I\" statements invite honest dialogue and keep technical and group projects moving forward.",
         "urduIntro": "اس سبق میں آپ الزام تراشی (\"You always / You never\") کے بجائے پُرسکون \"I\" بیانات استعمال کر کے اپنا نقطہ نظر اور مسئلے کا حل بیان کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Robotics Workshop, Islamabad",
+          "setting": "Robotics Workshop",
           "role": "Team member addressing a partner who rewired the prototype sensor without checking in first",
           "goal": "Describe what happened neutrally, express your frustration calmly using an \"I\" statement, separate intention from impact, and propose a quick check-in habit."
         },
@@ -391,7 +391,7 @@
           {
             "title": "Name Your Feeling & Separate Intention From Impact",
             "rule": "Say \"I know your intention was to help, yet I felt frustrated because we had to re-run calibration.\"",
-            "example": "I know your intention was to speed up our Islamabad prototype, yet I felt anxious when we lost twenty minutes of lab time."
+            "example": "I know your intention was to speed up our prototype, yet I felt anxious when we lost twenty minutes of lab time."
           },
           {
             "title": "Close With a Forward-Looking \"Could We...\" Request",
@@ -432,9 +432,9 @@
         "modelDialogue": [
           {
             "speaker": "Ahsan",
-            "line": "Salman, could we chat for two minutes before we pack up the Islamabad robotics workbench?",
+            "line": "Salman, could we chat for two minutes before we pack up the robotics workbench?",
             "highlight": "chat for two minutes",
-            "urduGloss": "سلمان، کیا ہم اسلام آباد روبوٹکس ورک بینچ سمیٹنے سے پہلے دو منٹ بات کر سکتے ہیں؟"
+            "urduGloss": "سلمان، کیا ہم روبوٹکس ورک بینچ سمیٹنے سے پہلے دو منٹ بات کر سکتے ہیں؟"
           },
           {
             "speaker": "Salman",
@@ -491,10 +491,10 @@
           "I know your intention was helpful, yet when the wiring changed without a note, I felt frustrated because we lost test time.",
           "Rather than blaming each other, could we check in briefly before altering our shared circuit next time?"
         ],
-        "speakPrompt": "Speak calmly to your robotics partner in Islamabad after discovering the sensor pins were rewired without a note. Use an \"I\" statement acknowledging positive intention, naming your frustration neutrally, and proposing a simple check-in habit.",
+        "speakPrompt": "Speak calmly to your robotics partner after discovering the sensor pins were rewired without a note. Use an \"I\" statement acknowledging positive intention, naming your frustration neutrally, and proposing a simple check-in habit.",
         "speakStarter": "\"I know your intention was ______, yet when ______ happened without a note, I felt ______ because ______. Could we ______ next time?\"",
         "speakingFrame": [
-          "1. Acknowledge good intention: \"I know your intention was to help with ______, ...\"",
+          "1. Acknowledge good intention: \"I know your intention was to help with ______,...\"",
           "2. Neutral fact + \"I\" impact: \"...yet when ______ changed without a check-in, I felt frustrated because ______.\"",
           "3. Constructive next step: \"Could we jot a quick update on ______ before making changes next time?\""
         ],
@@ -560,9 +560,9 @@
             "explanation": "Separating intention from impact inside an \"I\" statement preserves teamwork."
           }
         ],
-        "writingPrompt": "Write an 80–100 word reflection from an Islamabad robotics workshop showing how replacing blaming language with a calm \"I\" statement resolved frustration over an unannounced wiring change.",
-        "writingPlaceholder": "Example: During our Islamabad robotics workshop this week, I noticed our sensor wiring had changed...",
-        "writingSample": "During our Islamabad robotics workshop this week, I discovered our sensor pins had been rewired right before testing. Instead of snapping with blaming language, I paused and used a calm \"I\" statement with my partner. I said that I knew his intention was to improve our prototype, yet I felt frustrated because we lost twenty minutes troubleshooting a change I had overlooked. Putting himself in my shoes, he listened without becoming defensive and agreed to note every circuit adjustment on our whiteboard so we stay fully aligned before competition day.",
+        "writingPrompt": "Write an 80–100 word reflection from a robotics workshop showing how replacing blaming language with a calm \"I\" statement resolved frustration over an unannounced wiring change.",
+        "writingPlaceholder": "Example: During our robotics workshop this week, I noticed our sensor wiring had changed...",
+        "writingSample": "During our robotics workshop this week, I discovered our sensor pins had been rewired right before testing. Instead of snapping with blaming language, I paused and used a calm \"I\" statement with my partner. I said that I knew his intention was to improve our prototype, yet I felt frustrated because we lost twenty minutes troubleshooting a change I had overlooked. Putting himself in my shoes, he listened without becoming defensive and agreed to note every circuit adjustment on our whiteboard so we stay fully aligned before competition day.",
         "rubricKeywords": [
           "intention",
           "frustration",
@@ -610,11 +610,11 @@
       "totalMin": 15,
       "speakingMin": 10,
       "content": {
-        "whatToDo": "Act out a realistic Karachi library study-pod conversation to clear the air after a missed presentation deadline: listen empathetically, own up to any miscommunication, and reconcile with a shared recovery plan.",
+        "whatToDo": "Act out a realistic library study-pod conversation to clear the air after a missed presentation deadline: listen empathetically, own up to any miscommunication, and reconcile with a shared recovery plan.",
         "whyMatters": "Unspoken tension after a missed deadline breaks groups apart; clearing the air honestly restores trust and saves the project.",
         "urduIntro": "اس رول پلے میں آپ کسی ٹیم ڈیڈ لائن کے چھوٹ جانے کے بعد غلط فہمی دور کرنا (clear the air)، دوسرے کی جگہ خود کو رکھ کر سوچنا، اور باہمی اتفاق سے کام بحال کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Library Study Pod, Karachi",
+          "setting": "Library Study Pod",
           "role": "Two teammates meeting after a slide-deck deadline slipped because each thought the other was handling the final charts",
           "goal": "Put yourself in your partner’s shoes, clear the air about the miscommunication, own up to your share, and reconcile with a clear recovery plan."
         },
@@ -677,9 +677,9 @@
         "modelDialogue": [
           {
             "speaker": "Maham",
-            "line": "Thanks for meeting in the Karachi library pod, Saad — I really wanted us to clear the air before tomorrow’s science showcase.",
+            "line": "Thanks for meeting in the library pod, Saad — I really wanted us to clear the air before tomorrow’s science showcase.",
             "highlight": "clear the air",
-            "urduGloss": "کراچی لائبریری پوڈ میں ملنے کا شکریہ سعد — میں واقعی چاہتی تھی کہ کل کی سائنس نمائش سے پہلے ہم غلط فہمی دور کر لیں۔"
+            "urduGloss": "لائبریری پوڈ میں ملنے کا شکریہ سعد — میں واقعی چاہتی تھی کہ کل کی سائنس نمائش سے پہلے ہم غلط فہمی دور کر لیں۔"
           },
           {
             "speaker": "Saad",
@@ -736,7 +736,7 @@
           "Putting myself in your shoes, I understand why last night felt stressful — I own up to our miscommunication.",
           "Now that we have cleared the air and reconciled, let me finish both graphs tonight to make amends."
         ],
-        "speakPrompt": "Role-play clearing the air in a Karachi library study pod after a missed team deadline. Validate your partner’s stress, own up to your part in the miscommunication, and offer concrete amends to reconcile.",
+        "speakPrompt": "Role-play clearing the air in a library study pod after a missed team deadline. Validate your partner’s stress, own up to your part in the miscommunication, and offer concrete amends to reconcile.",
         "speakStarter": "\"Thanks for meeting to clear the air — putting myself in your shoes, I see why ______. I own up to ______, and to make amends I will ______.\"",
         "speakingFrame": [
           "1. Empathy opener: \"Thanks for meeting to clear the air — putting myself in your shoes, I see why ______ felt stressful.\"",
@@ -782,7 +782,7 @@
           },
           {
             "id": "q4",
-            "prompt": "4. After both teammates listened calmly in the Karachi library pod, they ______ and split the remaining slides.",
+            "prompt": "4. After both teammates listened calmly in the library pod, they ______ and split the remaining slides.",
             "opts": [
               "reconciling",
               "reconciles",
@@ -790,7 +790,7 @@
             ],
             "ans": "reconciled",
             "category": "tense",
-            "explanation": "Past narrative sequence (\"listened ... and split\") requires simple past \"reconciled\"."
+            "explanation": "Past narrative sequence (\"listened... and split\") requires simple past \"reconciled\"."
           },
           {
             "id": "q5",
@@ -805,9 +805,9 @@
             "explanation": "Empathy + honest ownership + concrete amends rebuilds team momentum."
           }
         ],
-        "writingPrompt": "Write an 80–100 word journal reflection describing how you and a classmate cleared the air in a Karachi library pod after a missed deadline and reconciled with a fair recovery plan.",
-        "writingPlaceholder": "Example: Earlier today my partner and I met in our Karachi library study pod to clear the air...",
-        "writingSample": "Earlier today my partner and I met in our Karachi library study pod to clear the air after a missed slide deadline. Instead of brushing off the tension, I put myself in his shoes and acknowledged how stressful waiting all evening had felt. Although our delay began as a simple miscommunication rather than bad intention, I owned up to never confirming who would finish the charts. Because neither of us got defensive, we reconciled within minutes, agreed to make amends by splitting tonight’s work, and scheduled a seven o’clock check-in together.",
+        "writingPrompt": "Write an 80–100 word journal reflection describing how you and a classmate cleared the air in a library pod after a missed deadline and reconciled with a fair recovery plan.",
+        "writingPlaceholder": "Example: Earlier today my partner and I met in our library study pod to clear the air...",
+        "writingSample": "Earlier today my partner and I met in our library study pod to clear the air after a missed slide deadline. Instead of brushing off the tension, I put myself in his shoes and acknowledged how stressful waiting all evening had felt. Although our delay began as a simple miscommunication rather than bad intention, I owned up to never confirming who would finish the charts. Because neither of us got defensive, we reconciled within minutes, agreed to make amends by splitting tonight’s work, and scheduled a seven o’clock check-in together.",
         "rubricKeywords": [
           "clear the air",
           "miscommunication",
@@ -859,7 +859,7 @@
         "whyMatters": "Overcommitting leads to burnout and broken promises; setting polite boundaries lets you stay reliable, respectful, and focused on your existing commitments.",
         "urduIntro": "اس سبق میں آپ مصروفیت کے وقت شائستگی سے اضافی کام سے معذرت کرنا، واضح حد (boundary) طے کرنا اور قابلِ عمل متبادل پیش کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Student Council Desk, Peshawar",
+          "setting": "Student Council Desk",
           "role": "Busy student council volunteer asked to design three extra event posters two days before a major debate round",
           "goal": "Thank the organizer warmly, decline the extra task honestly without sounding blunt or guilty, and offer one smaller way you can help."
         },
@@ -876,7 +876,7 @@
           {
             "title": "Open With Genuine Appreciation",
             "rule": "Acknowledge the trust behind the request (\"Thank you for thinking of me...\", \"I appreciate you asking...\") before declining.",
-            "example": "Thank you for thinking of me for the Peshawar culture-day posters!"
+            "example": "Thank you for thinking of me for the culture-day posters!"
           },
           {
             "title": "State Your Boundary Clearly & Honestly (Not \"Am Having Workload\")",
@@ -922,9 +922,9 @@
         "modelDialogue": [
           {
             "speaker": "Bilal",
-            "line": "Sana, our Peshawar student council needs three extra welcome posters by Thursday — could you design them for us?",
+            "line": "Sana, our student council needs three extra welcome posters by Thursday — could you design them for us?",
             "highlight": "three extra welcome posters by Thursday",
-            "urduGloss": "ثنا، ہماری پشاور اسٹوڈنٹ کونسل کو جمعرات تک تین اضافی استقبالیہ پوسٹرز درکار ہیں — کیا آپ ہمارے لیے وہ ڈیزائن کر سکتی ہیں؟"
+            "urduGloss": "ثنا، ہمارے اسٹوڈنٹ کونسل کو جمعرات تک تین اضافی استقبالیہ پوسٹرز درکار ہیں — کیا آپ ہمارے لیے وہ ڈیزائن کر سکتی ہیں؟"
           },
           {
             "speaker": "Sana",
@@ -981,7 +981,7 @@
           "Thank you for thinking of me, though my schedule is at full capacity before Friday’s debate showcase.",
           "While I need to decline designing all three posters, I can gladly share my template and proofread the text tomorrow."
         ],
-        "speakPrompt": "A student council lead in Peshawar asks you to design three extra posters during a busy exam/debate week. Politely set a boundary in 45–60 seconds: appreciate the request, decline honestly, and offer one small alternative.",
+        "speakPrompt": "A student council lead asks you to design three extra posters during a busy exam/debate week. Politely set a boundary in 45–60 seconds: appreciate the request, decline honestly, and offer one small alternative.",
         "speakStarter": "\"Thank you for thinking of me! Because my schedule is ______, I need to decline ______ this week; however, I can gladly ______.\"",
         "speakingFrame": [
           "1. Warm appreciation: \"Thank you for thinking of me for ______ — I really appreciate the trust.\"",
@@ -1050,9 +1050,9 @@
             "explanation": "Appreciation + honest boundary + helpful alternative preserves goodwill and reliability."
           }
         ],
-        "writingPrompt": "Write an 80–100 word polite boundary message to your Peshawar student council lead declining an extra poster design task this week while remaining supportive and offering a smaller alternative.",
-        "writingPlaceholder": "Example: Hi Bilal, thank you so much for thinking of me for our Peshawar council welcome posters...",
-        "writingSample": "Hi Bilal, thank you so much for thinking of me for our Peshawar council welcome posters. I really care about making Thursday’s event look inviting, yet I need to set an honest boundary this week. My schedule is already at full capacity preparing for Friday’s inter-school debate, and I want to stay accountable without overlooking existing team commitments. Although I must decline designing all three posters from scratch, I can meet halfway by sharing my layout template tonight and proofreading the final slogans for fifteen minutes tomorrow. Warm regards, Sana.",
+        "writingPrompt": "Write an 80–100 word polite boundary message to your student council lead declining an extra poster design task this week while remaining supportive and offering a smaller alternative.",
+        "writingPlaceholder": "Example: Hi Bilal, thank you so much for thinking of me for our council welcome posters...",
+        "writingSample": "Hi Bilal, thank you so much for thinking of me for our council welcome posters. I really care about making Thursday’s event look inviting, yet I need to set an honest boundary this week. My schedule is already at full capacity preparing for Friday’s inter-school debate, and I want to stay accountable without overlooking existing team commitments. Although I must decline designing all three posters from scratch, I can meet halfway by sharing my layout template tonight and proofreading the final slogans for fifteen minutes tomorrow. Warm regards, Sana.",
         "rubricKeywords": [
           "boundary",
           "capacity",
@@ -1104,14 +1104,14 @@
         "whyMatters": "Stepping in calmly as a neutral mediator turns noisy club arguments into focused problem-solving — a hallmark of respected student leadership.",
         "urduIntro": "اس سبق میں آپ دو ناراض ہم جماعتوں کے درمیان غیر جانبدار ثالثی (mediation) کرنا، کشیدگی کم کرنا (de-escalate)، دونوں کا نقطہ نظر دہرانا اور درمیانی راستہ (meet halfway) نکالنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Debate Prep Room, Faisalabad",
+          "setting": "Debate Prep Room",
           "role": "Club captain mediating between one teammate who wants more statistics slides and another who wants stronger personal stories",
           "goal": "De-escalate the argument warmly, paraphrase each speaker’s perspective accurately, name their shared goal, and invite them to meet halfway."
         },
         "spotTheSlip": {
           "prompt": "Spot the bossy command and vague \"right and wrong\" brush-off, then reveal the neutral mediation phrasing:",
           "slipSentence": "Stop fighting both of you right now! You both are right and wrong, just finish it!",
-          "correctedSentence": "Let us pause for a moment to de-escalate — I hear that both of you want our Faisalabad speech to shine, one through strong data and one through human stories; how can we meet halfway?",
+          "correctedSentence": "Let us pause for a moment to de-escalate — I hear that both of you want our speech to shine, one through strong data and one through human stories; how can we meet halfway?",
           "why": "Ordering peers to \"stop fighting\" raises defensiveness; neutral paraphrasing + naming a shared goal cools emotions and unlocks creative compromise."
         },
         "conceptTitle": "Pause & De-Escalate -> Paraphrase Both Sides -> Name Shared Goal",
@@ -1167,9 +1167,9 @@
         "modelDialogue": [
           {
             "speaker": "Mediator Nadia",
-            "line": "Hold on, friends — let us pause for ten seconds to de-escalate so we can think clearly here in the Faisalabad prep room.",
+            "line": "Hold on, friends — let us pause for ten seconds to de-escalate so we can think clearly here in the prep room.",
             "highlight": "pause for ten seconds to de-escalate",
-            "urduGloss": "ذرا رکیں دوستو — آئیں کشیدگی کم کرنے کے لیے دس سیکنڈ توقف کریں تاکہ یہاں فیصل آباد پریپ روم میں سکون سے سوچ سکیں۔"
+            "urduGloss": "ذرا رکیں دوستو — آئیں کشیدگی کم کرنے کے لیے دس سیکنڈ توقف کریں تاکہ یہاں پریپ روم میں سکون سے سوچ سکیں۔"
           },
           {
             "speaker": "Tariq",
@@ -1226,7 +1226,7 @@
           "Let us pause for a moment to de-escalate so each of you can share your perspective without interruption.",
           "Both of you share the same goal — how can we meet halfway by blending human stories with verified evidence?"
         ],
-        "speakPrompt": "Act as a neutral peer mediator in a Faisalabad debate prep room where one teammate pushes for pure statistics and another pushes for personal stories. De-escalate calmly, paraphrase both perspectives fairly, and suggest how to meet halfway.",
+        "speakPrompt": "Act as a neutral peer mediator in a debate prep room where one teammate pushes for pure statistics and another pushes for personal stories. De-escalate calmly, paraphrase both perspectives fairly, and suggest how to meet halfway.",
         "speakStarter": "\"Let us pause to de-escalate so we can hear both sides fairly. I hear that ______ wants ______, whereas ______ wants ______. Since both of you share ______, could we meet halfway by ______?\"",
         "speakingFrame": [
           "1. Calm pause: \"Let us pause for a moment to de-escalate and hear each perspective without interruption.\"",
@@ -1295,9 +1295,9 @@
             "explanation": "Calm pause + fair paraphrase + shared goal + open bridge defines diplomatic mediation."
           }
         ],
-        "writingPrompt": "Write an 80–100 word account of mediating a disagreement in a Faisalabad debate prep room, showing how you de-escalated frustration, paraphrased both perspectives fairly, and helped teammates meet halfway.",
-        "writingPlaceholder": "Example: During our Faisalabad debate rehearsal, two teammates grew frustrated over whether to emphasize data or stories...",
-        "writingSample": "During our Faisalabad debate rehearsal, two teammates grew frustrated while arguing over statistics versus personal stories. Stepping in to mediate, I invited a brief pause to de-escalate rising voices and asked each person to share their perspective without interruption. Next, I paraphrased both sides neutrally so everyone felt heard, noting that both cared deeply about persuading the judges. Once they put themselves in each other’s shoes, they reconciled quickly and agreed to meet halfway by opening with a short local story backed immediately by two verified survey charts.",
+        "writingPrompt": "Write an 80–100 word account of mediating a disagreement in a debate prep room, showing how you de-escalated frustration, paraphrased both perspectives fairly, and helped teammates meet halfway.",
+        "writingPlaceholder": "Example: During our debate rehearsal, two teammates grew frustrated over whether to emphasize data or stories...",
+        "writingSample": "During our debate rehearsal, two teammates grew frustrated while arguing over statistics versus personal stories. Stepping in to mediate, I invited a brief pause to de-escalate rising voices and asked each person to share their perspective without interruption. Next, I paraphrased both sides neutrally so everyone felt heard, noting that both cared deeply about persuading the judges. Once they put themselves in each other’s shoes, they reconciled quickly and agreed to meet halfway by opening with a short local story backed immediately by two verified survey charts.",
         "rubricKeywords": [
           "frustration",
           "mediate",
@@ -1345,11 +1345,11 @@
       "totalMin": 15,
       "speakingMin": 10,
       "content": {
-        "whatToDo": "Complete a lively fluency sprint role-play in Quetta turning a resolved team clash into three clear, written group ground rules that prevent future miscommunication and keep everyone accountable.",
+        "whatToDo": "Complete a lively fluency sprint role-play turning a resolved team clash into three clear, written group ground rules that prevent future miscommunication and keep everyone accountable.",
         "whyMatters": "Apologies heal today’s tension, while clear team agreements prevent the exact same conflict from repeating next week.",
         "urduIntro": "اس روانی رول پلے میں آپ صلح کے بعد اعتماد بحال کرنے اور آئندہ غلط فہمیوں سے بچنے کے لیے منصفانہ ٹیم اصول (ground rules) اور تحریری ذمہ داریاں طے کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Science Courtyard, Quetta",
+          "setting": "Science Courtyard",
           "role": "Four-student science-fair group finalizing fair check-in norms and shared commitments after resolving an earlier deadline clash",
           "goal": "Propose three concrete team ground rules (24-hour check-in, honest boundary notice, neutral feedback), invite every voice, and confirm shared agreement."
         },
@@ -1412,9 +1412,9 @@
         "modelDialogue": [
           {
             "speaker": "Amina",
-            "line": "Now that we have cleared the air here in our Quetta science courtyard, let us turn that lesson into three simple ground rules.",
+            "line": "Now that we have cleared the air here in our science courtyard, let us turn that lesson into three simple ground rules.",
             "highlight": "three simple ground rules",
-            "urduGloss": "اب جب ہم نے یہاں کوئٹہ سائنس صحن میں غلط فہمی دور کر لی ہے، تو آئیں اس سبق کو تین سادہ ٹیم اصولوں میں بدلیں۔"
+            "urduGloss": "اب جب ہم نے یہاں سائنس صحن میں غلط فہمی دور کر لی ہے، تو آئیں اس سبق کو تین سادہ ٹیم اصولوں میں بدلیں۔"
           },
           {
             "speaker": "Kashif",
@@ -1471,7 +1471,7 @@
           "Let us write down each commitment and check-in time so no update gets overlooked before Friday.",
           "Before we wrap up, does this agreement feel fair and realistic to everyone on our team?"
         ],
-        "speakPrompt": "Fluency sprint in Quetta: lead a 60-second ground-rules huddle after your science group resolved an earlier clash. Propose three concrete norms (early alerts, honest boundaries, calm \"I\" statements) and confirm mutual agreement.",
+        "speakPrompt": "Fluency sprint: lead a 60-second ground-rules huddle after your science group resolved an earlier clash. Propose three concrete norms (early alerts, honest boundaries, calm \"I\" statements) and confirm mutual agreement.",
         "speakStarter": "\"Now that we have cleared the air, let us set three fair ground rules: first, ______; second, ______; and third, ______. Does this agreement feel ______?\"",
         "speakingFrame": [
           "1. Bridge from repair: \"Now that we have reconciled, let us write down three ground rules to protect our trust.\"",
@@ -1505,7 +1505,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Before closing our Quetta huddle, we asked whether the new ground rules felt like a fair ______.",
+            "prompt": "3. Before closing our huddle, we asked whether the new ground rules felt like a fair ______.",
             "opts": [
               "defensive",
               "agreement",
@@ -1540,9 +1540,9 @@
             "explanation": "Concrete written commitments + inclusive consent check sustain trust."
           }
         ],
-        "writingPrompt": "Write an 80–100 word team ground-rules charter drafted in Quetta after resolving a deadline clash, setting three clear commitments on early alerts, honest boundaries, and calm feedback.",
-        "writingPlaceholder": "Example: Following our courtyard huddle in Quetta, our science team drafted three clear ground rules...",
-        "writingSample": "Following our courtyard huddle in Quetta, our science team turned an earlier miscommunication into a clear written agreement. First, every member commits to flagging schedule crunches twenty-four hours early so teammates can meet halfway without panic. Second, we honor polite boundaries whenever someone’s week reaches full capacity so no task is quietly overlooked. Third, if frustration ever surfaces, we pause to de-escalate and use calm \"I\" statements instead of defensive blame. Writing every commitment beside one clear owner repaired our trust and keeps our whole group accountable through showcase day.",
+        "writingPrompt": "Write an 80–100 word team ground-rules charter drafted after resolving a deadline clash, setting three clear commitments on early alerts, honest boundaries, and calm feedback.",
+        "writingPlaceholder": "Example: Following our courtyard huddle, our science team drafted three clear ground rules...",
+        "writingSample": "Following our courtyard huddle, our science team turned an earlier miscommunication into a clear written agreement. First, every member commits to flagging schedule crunches twenty-four hours early so teammates can meet halfway without panic. Second, we honor polite boundaries whenever someone’s week reaches full capacity so no task is quietly overlooked. Third, if frustration ever surfaces, we pause to de-escalate and use calm \"I\" statements instead of defensive blame. Writing every commitment beside one clear owner repaired our trust and keeps our whole group accountable through showcase day.",
         "rubricKeywords": [
           "miscommunication",
           "agreement",
@@ -1594,7 +1594,7 @@
         "whyMatters": "Communicating with empathy and accountability during difficult moments marks genuine Intermediate maturity across school clubs, universities, and workplaces.",
         "urduIntro": "یہ یونٹ 17 کا چیک پوائنٹ ہے۔ اس میں آپ ذمہ دارانہ معذرت، پُرسکون \"I\" بیانات، شائستہ حدود (boundaries)، غیر جانبدار ثالثی اور ٹیم اصولوں کی تمام مہارتوں کو دو منٹ کے باوقار خطاب میں یکجا کریں گے۔",
         "scenario": {
-          "setting": "Inter-Campus Peer Mediation Circle, Lahore",
+          "setting": "Inter-Campus Peer Mediation Circle",
           "role": "Student peer mediator delivering a 2-minute showcase reflection on resolving team friction with empathy and accountability",
           "goal": "Demonstrate sincere apology phrasing, calm \"I\" statements, graceful boundary-setting, and neutral de-escalation using Unit 17 vocabulary accurately."
         },
@@ -1657,9 +1657,9 @@
         "modelDialogue": [
           {
             "speaker": "Circle Chair",
-            "line": "Welcome to our Lahore Inter-Campus Peer Mediation Circle! Hamza, what three communication habits resolve team conflict best?",
+            "line": "Welcome to our Inter-Campus Peer Mediation Circle! Hamza, what three communication habits resolve team conflict best?",
             "highlight": "resolve team conflict best",
-            "urduGloss": "ہمارے لاہور انٹر کیمپس پیئر میڈیشن سرکل میں خوش آمدید! حمزہ، کون سی تین ابلاغی عادات ٹیم کے اختلافات کو بہترین انداز میں حل کرتی ہیں؟"
+            "urduGloss": "ہمارے انٹر کیمپس پیئر میڈیشن سرکل میں خوش آمدید! حمزہ، کون سی تین ابلاغی عادات ٹیم کے اختلافات کو بہترین انداز میں حل کرتی ہیں؟"
           },
           {
             "speaker": "Hamza",
@@ -1716,7 +1716,7 @@
           "Genuine leadership replaces defensive excuses with an accountable apology, calm \"I\" statements, and honest boundaries.",
           "Pausing to de-escalate and paraphrasing both perspectives fairly helps frustrated teammates reconcile and meet halfway."
         ],
-        "speakPrompt": "Deliver a 2-minute reflection at Lahore’s Inter-Campus Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, polite boundaries, and neutral mediation turn team conflict into lasting trust.",
+        "speakPrompt": "Deliver a 2-minute reflection at the Inter-Campus Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, polite boundaries, and neutral mediation turn team conflict into lasting trust.",
         "speakStarter": "\"Good afternoon everyone! Whenever miscommunication tests a team, three diplomatic habits help us reconcile: first, staying ______; second, setting ______; and third, pausing to ______...\"",
         "speakingFrame": [
           "1. Accountable apologies: \"First, acknowledge impact, own up to mistakes without defensive excuses, and make amends.\"",
@@ -1785,7 +1785,7 @@
             "explanation": "Unites every Unit 17 principle with poised Intermediate diplomacy."
           }
         ],
-        "writingPrompt": "Write an 85–100 word synthesis for Lahore’s Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, respectful boundaries, and neutral mediation transform team conflict into lasting collaboration.",
+        "writingPrompt": "Write an 85–100 word synthesis for the Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, respectful boundaries, and neutral mediation transform team conflict into lasting collaboration.",
         "writingPlaceholder": "Example: Real communication maturity shows up most clearly when a team faces miscommunication or tension...",
         "writingSample": "Real communication maturity shows up most clearly when a team faces miscommunication or deadline tension. First, staying accountable means acknowledging real impact, owning up to mistakes without defensive excuses, and offering concrete amends. Second, calm \"I\" statements separate positive intention from frustration, while polite boundaries prevent quiet overload before commitments get overlooked. Finally, when two teammates clash, pausing to de-escalate, putting ourselves in each other’s shoes, and paraphrasing both perspectives neutrally helps everyone reconcile, meet halfway, and lock in fair written ground rules that protect team trust.",
         "rubricKeywords": [

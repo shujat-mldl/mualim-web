@@ -11,7 +11,7 @@ interface SpeakingWarmUpCardProps {
 export function SpeakingWarmUpCard({ topics }: SpeakingWarmUpCardProps) {
   const router = useRouter();
   const [selectedTopic, setSelectedTopic] = useState<string>(
-    topics[0] ?? 'Describing Your Favorite Place in Lahore'
+    topics[0] ?? 'Describing Your Favorite Place in Your City'
   );
 
   function handleStartWarmUp() {

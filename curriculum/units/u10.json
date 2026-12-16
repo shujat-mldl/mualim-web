@@ -119,7 +119,7 @@
         "whyMatters": "Clear, natural introductions help you talk proudly about the people in your life without awkward word-for-word translations.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنے گھر والوں اور قریبی دوستوں کا تعارف شائستہ الفاظ، درست رشتے کے ناموں اور مثبت صفات کے ساتھ کیسے کروائیں۔",
         "scenario": {
-          "setting": "New-Term Partner Introductions — Classroom Circle, Islamabad",
+          "setting": "New-Term Partner Introductions — Classroom Circle",
           "role": "Student introducing an inspiring family member to a small classroom group",
           "goal": "Describe who the person is, what they do each day, and two personality traits that make them special."
         },
@@ -136,7 +136,7 @@
           {
             "title": "Use Natural Family Terms",
             "rule": "Say \"cousin\" (not \"cousin brother / sister\") and \"sister / older sister / younger brother\" (not \"real sister\").",
-            "example": "My cousin Hamza lives in Islamabad, and my older sister studies architecture."
+            "example": "My cousin Hamza lives, and my older sister studies architecture."
           },
           {
             "title": "Pair \"Is\", \"Has\", and \"Works As\"",
@@ -194,9 +194,9 @@
           },
           {
             "speaker": "Amina",
-            "line": "He sounds fun to be around! Do you have any brothers or sisters here in Islamabad?",
+            "line": "He sounds fun to be around! Do you have any brothers or sisters here?",
             "highlight": "brothers or sisters",
-            "urduGloss": "ان کے ساتھ وقت گزارنا واقعی دلچسپ لگتا ہے! کیا اسلام آباد میں آپ کے بہن بھائی بھی ہیں؟"
+            "urduGloss": "ان کے ساتھ وقت گزارنا واقعی دلچسپ لگتا ہے! کیا آپ کے بہن بھائی بھی ہیں؟"
           },
           {
             "speaker": "Hamza",
@@ -245,7 +245,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. My older sister ______ as a primary school teacher in Islamabad.",
+            "prompt": "1. My older sister ______ as a primary school teacher.",
             "opts": [
               "work",
               "works",
@@ -305,8 +305,8 @@
           }
         ],
         "writingPrompt": "Write a warm 45–90 word introduction about one family member or close friend, describing their role and two personality traits with examples.",
-        "writingPlaceholder": "Example: I would like to introduce my older sister Mariam. She works as a teacher at a primary school in Islamabad...",
-        "writingSample": "I would like to introduce my older sister Mariam, who works as a primary school teacher in Islamabad. She has a cheerful smile and stays calm even after a busy day. Mariam is remarkably patient because she explains tough math problems step by step until I feel confident. She is also generous with her books and acts as my mentor before every presentation. Everyone in our home looks up to her.",
+        "writingPlaceholder": "Example: I would like to introduce my older sister Mariam. She works as a teacher at a primary school...",
+        "writingSample": "I would like to introduce my older sister Mariam, who works as a primary school teacher. She has a cheerful smile and stays calm even after a busy day. Mariam is remarkably patient because she explains tough math problems step by step until I feel confident. She is also generous with her books and acts as my mentor before every presentation. Everyone in our home looks up to her.",
         "rubricKeywords": [
           "sister",
           "cheerful",
@@ -363,7 +363,7 @@
         "whyMatters": "Backing every character trait with a real action makes your descriptions convincing, respectful, and natural.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اساتذہ اور اسکول کے عملے کی شخصیات اور اچھی عادات کو عملی مثالوں اور درست انگریزی جملوں کے ساتھ کیسے سراہا جائے۔",
         "scenario": {
-          "setting": "Appreciating Teachers & Lab Staff on Teachers’ Day — Staff Courtyard, Peshawar",
+          "setting": "Appreciating Teachers & Lab Staff on Teachers’ Day — Staff Courtyard",
           "role": "Student preparing a short appreciation message for a dedicated teacher or lab technician",
           "goal": "Highlight two strengths using Unit 3 words (dependable, dedicated, soft-spoken, mentor) while avoiding \"is having\" and redundant job phrasing."
         },
@@ -380,7 +380,7 @@
           {
             "title": "Keep Job Statements Concise",
             "rule": "Say \"She is a science teacher\" or \"He works as a lab technician\" — drop redundant fillers like \"by profession\".",
-            "example": "Sir Kamran is a dedicated biology teacher at our school in Peshawar."
+            "example": "Sir Kamran is a dedicated biology teacher at our school."
           },
           {
             "title": "Use \"Has\", Not \"Is Having\", for Traits",
@@ -411,8 +411,8 @@
         ],
         "l1Traps": [
           {
-            "commonSlip": "My uncle is a doctor by profession in Peshawar.",
-            "naturalEnglish": "My uncle is a doctor in Peshawar.",
+            "commonSlip": "My uncle is a doctor by profession.",
+            "naturalEnglish": "My uncle is a doctor.",
             "urduHint": "اردو کے \"پیشے کے لحاظ سے ڈاکٹر ہیں\" کا ترجمہ doctor by profession بن جاتا ہے، مگر انگریزی میں صرف is a doctor فطری اور کافی ہے۔",
             "explanation": "\"Doctor\" already names a profession, so adding \"by profession\" is redundant in natural English."
           },
@@ -450,9 +450,9 @@
           },
           {
             "speaker": "Saad",
-            "line": "Yes! He is dependable and acts like a mentor whenever our class prepares for speeches in Peshawar.",
+            "line": "Yes! He is dependable and acts like a mentor whenever our class prepares for speeches.",
             "highlight": "dependable and acts like a mentor",
-            "urduGloss": "جی ہاں! وہ قابلِ بھروسا ہیں اور جب بھی ہماری کلاس پشاور میں تقاریر کی تیاری کرتی ہے وہ ایک رہنما کی طرح مدد کرتے ہیں۔"
+            "urduGloss": "جی ہاں! وہ قابلِ بھروسا ہیں اور جب بھی ہماری کلاس تقاریر کی تیاری کرتی ہے وہ ایک رہنما کی طرح مدد کرتے ہیں۔"
           }
         ],
         "pronunciationFocus": [
@@ -549,8 +549,8 @@
           }
         ],
         "writingPrompt": "Write a 50–95 word Teachers' Day appreciation paragraph about a teacher, librarian, or mentor, highlighting two qualities with real classroom examples.",
-        "writingPlaceholder": "Example: Miss Hina is a dedicated English teacher at our school in Peshawar. She has a cheerful smile and deep patience...",
-        "writingSample": "Sir Kamran is a dedicated science teacher at our school in Peshawar. He has a calm voice and genuine patience whenever students struggle with new lab steps. Although he is soft-spoken, he keeps every experiment safe and organized. He is also dependable because he stays after assembly to mentor nervous speakers before class competitions. Our whole class appreciates how generously he lends a hand every week.",
+        "writingPlaceholder": "Example: Miss Hina is a dedicated English teacher at our school. She has a cheerful smile and deep patience...",
+        "writingSample": "Sir Kamran is a dedicated science teacher at our school. He has a calm voice and genuine patience whenever students struggle with new lab steps. Although he is soft-spoken, he keeps every experiment safe and organized. He is also dependable because he stays after assembly to mentor nervous speakers before class competitions. Our whole class appreciates how generously he lends a hand every week.",
         "rubricKeywords": [
           "dedicated",
           "dependable",
@@ -602,7 +602,7 @@
         "whyMatters": "Conducting a courteous interview builds real-world listening skills and helps you ask natural English questions without hesitation.",
         "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ اپنے محلے کے کسی خدمت گزار مہمان (جیسے نرس یا ریسکیو رضاکار) کا شائستہ استقبال کیسے کریں اور درست انگریزی سوالات کے ساتھ ان کا انٹرویو کیسے لیں۔",
         "scenario": {
-          "setting": "School Newsletter Interview With a Community Clinic Nurse & Rescue Volunteer — Quetta",
+          "setting": "School Newsletter Interview With a Community Clinic Nurse & Rescue Volunteer",
           "role": "Student reporter interviewing a dedicated local nurse for the school newsletter",
           "goal": "Greet the guest respectfully, ask how long they have served the neighbourhood, learn what motivates them, and close with warm thanks."
         },
@@ -624,7 +624,7 @@
           {
             "title": "Ask Duration With \"How Long Have You...\"",
             "rule": "Pair \"How long have you\" + past participle (worked, served, volunteered) for ongoing service from the past until now.",
-            "example": "How long have you worked at the neighbourhood health clinic in Quetta?"
+            "example": "How long have you worked at the neighbourhood health clinic?"
           },
           {
             "title": "Acknowledge Before Asking Next",
@@ -640,7 +640,7 @@
             "tip": "Warm, respectful opening for a student newsletter interview."
           },
           {
-            "sentence": "How long have you volunteered with the local rescue team in Quetta?",
+            "sentence": "How long have you volunteered with the local rescue team?",
             "tip": "Accurate duration question using \"How long have you...\"."
           },
           {
@@ -671,9 +671,9 @@
           },
           {
             "speaker": "Nurse Rubina",
-            "line": "Thank you, Fatima! My name is Rubina, and I am a community nurse at the clinic near Satellite Town in Quetta.",
+            "line": "Thank you, Fatima! My name is Rubina, and I am a community nurse at the clinic near our community centre.",
             "highlight": "community nurse",
-            "urduGloss": "شکریہ فاطمہ! میرا نام روبینہ ہے، اور میں کوئٹہ کے سیٹلائٹ ٹاؤن کے قریب کلینک میں کمیونٹی نرس ہوں۔"
+            "urduGloss": "شکریہ فاطمہ! میرا نام روبینہ ہے، اور میں اسکول کے سیٹلائٹ ٹاؤن کے قریب کلینک میں کمیونٹی نرس ہوں۔"
           },
           {
             "speaker": "Fatima",
@@ -752,7 +752,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. How long ______ you worked at this community clinic in Quetta?",
+            "prompt": "3. How long ______ you worked at this community clinic?",
             "opts": [
               "are",
               "did",
@@ -788,8 +788,8 @@
           }
         ],
         "writingPrompt": "Write a 55–100 word school-newsletter summary introducing a community helper you interviewed, sharing how long they have served and why your neighbourhood appreciates them.",
-        "writingPlaceholder": "Example: This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic in Quetta. She has worked...",
-        "writingSample": "This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic in Quetta. She has worked there for nine years and greets every family with a cheerful, calm voice. Even during freezing winter mornings, she arrives early to help children and elderly patients. When I asked how students can lend a hand, she encouraged us to keep our streets clean and check on elderly neighbours. Her generous spirit inspires our whole school.",
+        "writingPlaceholder": "Example: This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic. She has worked...",
+        "writingSample": "This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic. She has worked there for nine years and greets every family with a cheerful, calm voice. Even during freezing winter mornings, she arrives early to help children and elderly patients. When I asked how students can lend a hand, she encouraged us to keep our streets clean and check on elderly neighbours. Her generous spirit inspires our whole school.",
         "rubricKeywords": [
           "dedicated",
           "neighbourhood",
@@ -841,7 +841,7 @@
         "whyMatters": "Organizing descriptions into Who -> Two Traits With Examples -> Why I Look Up to Them turns scattered facts into a memorable profile.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی قابلِ احترام شخصیت کا مختصر مگر مؤثر تعارفی پیراگراف اور تقریر کیسے تیار کریں اور \"very much hardworking\" یا \"helps to\" جیسی عام غلطیوں سے کیسے بچیں۔",
         "scenario": {
-          "setting": "Community Heroes Wall Exhibit — School Library, Hyderabad",
+          "setting": "Community Heroes Wall Exhibit — School Library",
           "role": "Student presenting a short profile card of a neighbourhood or family hero for the library wall",
           "goal": "Speak and write a clear 3-part portrait highlighting two concrete actions and why you look up to this person."
         },
@@ -872,7 +872,7 @@
           }
         ],
         "badExample": "\"Uncle Saleem is very much hardworking. He helps to everyone. He is good man.\"",
-        "goodExample": "\"Uncle Saleem is a very hardworking bookbinder in Hyderabad. He helps everyone find affordable textbooks and mentors young apprentices patiently.\"",
+        "goodExample": "\"Uncle Saleem is a very hardworking bookbinder. He helps everyone find affordable textbooks and mentors young apprentices patiently.\"",
         "examples": [
           {
             "sentence": "Aunty Nasreen is very generous and helps everyone on our street whenever someone falls ill.",
@@ -910,9 +910,9 @@
           },
           {
             "speaker": "Sana",
-            "line": "I chose Uncle Saleem, who repairs bicycles near our school gate in Hyderabad. He is very hardworking and cheerful.",
+            "line": "I chose Uncle Saleem, who repairs bicycles near our school gate. He is very hardworking and cheerful.",
             "highlight": "very hardworking",
-            "urduGloss": "میں نے انکل سلیم کا انتخاب کیا جو حیدرآباد میں ہمارے اسکول گیٹ کے قریب سائیکلیں مرمت کرتے ہیں۔ وہ بہت محنتی اور خوش مزاج ہیں۔"
+            "urduGloss": "میں نے انکل سلیم کا انتخاب کیا جو ہمارے اسکول گیٹ کے قریب سائیکلیں مرمت کرتے ہیں۔ وہ بہت محنتی اور خوش مزاج ہیں۔"
           },
           {
             "speaker": "Bilal",
@@ -1027,8 +1027,8 @@
           }
         ],
         "writingPrompt": "Write a structured 60–105 word portrait of someone you admire for a Community Heroes exhibit. Include who they are, two traits with real examples, and why you look up to them.",
-        "writingPlaceholder": "Example: One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school in Hyderabad. He is very hardworking...",
-        "writingSample": "One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school in Hyderabad. He is very hardworking and opens his tidy shop before seven every morning. Whenever a student arrives with a loose chain or flat tire, he always helps everyone quickly so nobody misses assembly. Moreover, he acts as a patient mentor to two young apprentices in our neighbourhood. I look up to Uncle Saleem because his dependable kindness brightens our entire street.",
+        "writingPlaceholder": "Example: One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school. He is very hardworking...",
+        "writingSample": "One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school. He is very hardworking and opens his tidy shop before seven every morning. Whenever a student arrives with a loose chain or flat tire, he always helps everyone quickly so nobody misses assembly. Moreover, he acts as a patient mentor to two young apprentices in our neighbourhood. I look up to Uncle Saleem because his dependable kindness brightens our entire street.",
         "rubricKeywords": [
           "hardworking",
           "cheerful",
@@ -1080,7 +1080,7 @@
         "whyMatters": "Specific appreciation makes helpers feel truly valued and teaches you warm, natural English gratitude expressions.",
         "urduIntro": "اس سبق میں آپ اساتذہ، لائبریرین اور کمیونٹی کی خدمت کرنے والوں کا مخصوص مثالوں کے ساتھ پُرخلوص شکریہ ادا کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "School Library & Community Clinic Visit, Bahawalpur",
+          "setting": "School Library & Community Clinic Visit",
           "role": "Student thank-you speaker appreciating library and clinic staff",
           "goal": "Express specific gratitude using \"thoughtful\", \"compassionate\", \"count on\", and \"lend a hand\"."
         },
@@ -1107,19 +1107,19 @@
           {
             "title": "Show Trust With \"Count On\"",
             "rule": "Use \"count on [someone]\" to express genuine appreciation for reliable helpers.",
-            "example": "Every learner in Bahawalpur knows we can count on Uncle Tariq to lend a hand."
+            "example": "Every learner knows we can count on Uncle Tariq to lend a hand."
           }
         ],
         "badExample": "\"Thanks for cooperations, you are very nice nature.\"",
         "goodExample": "\"Thank you for your thoughtful support and patience — we can always count on you to lend a hand calmly.\"",
         "examples": [
           {
-            "sentence": "Thank you for your thoughtful guidance when we prepared our science display in Bahawalpur.",
+            "sentence": "Thank you for your thoughtful guidance when we prepared our science display.",
             "tip": "Specific gratitude tied to a real school event."
           },
           {
             "sentence": "Nurse Farah has a compassionate nature and always reassures younger visitors.",
-            "tip": "Uses \"has a ... nature\" cleanly with \"compassionate\"."
+            "tip": "Uses \"has a... nature\" cleanly with \"compassionate\"."
           },
           {
             "sentence": "We truly appreciate how we can count on our librarian to lend a hand before exams.",
@@ -1161,9 +1161,9 @@
           },
           {
             "speaker": "Uncle Salim",
-            "line": "Seeing Bahawalpur students work so hard makes every morning rewarding for me.",
+            "line": "Seeing students work so hard makes every morning rewarding for me.",
             "highlight": "makes every morning rewarding",
-            "urduGloss": "بہاولپور کے طلبہ کو محنت کرتے دیکھ کر میری ہر صبح خوشگوار ہو جاتی ہے۔"
+            "urduGloss": "مقامی طلبہ کو محنت کرتے دیکھ کر میری ہر صبح خوشگوار ہو جاتی ہے۔"
           },
           {
             "speaker": "Mariam",
@@ -1288,9 +1288,9 @@
             "explanation": "Use uncountable \"support\" and \"have a kind nature\"."
           }
         ],
-        "writingPrompt": "Write 55–90 words thanking a librarian, teacher, or clinic helper in Bahawalpur using \"thoughtful\", \"compassionate\", \"count on\", and one specific helpful action.",
-        "writingPlaceholder": "Example: Last week our class visited the school library in Bahawalpur to thank Uncle Salim for his thoughtful support...",
-        "writingSample": "Last week our class visited the school library in Bahawalpur to thank Uncle Salim for his thoughtful support before exam week. He has a compassionate and patient nature, so younger students never feel shy asking him for help. Whenever someone cannot find a grammar reference book, we know we can count on him to lend a hand calmly. Expressing specific appreciation reminded all of us how deeply dedicated community helpers strengthen our school every single day.",
+        "writingPrompt": "Write 55–90 words thanking a librarian, teacher, or clinic helper using \"thoughtful\", \"compassionate\", \"count on\", and one specific helpful action.",
+        "writingPlaceholder": "Example: Last week our class visited the school library to thank Uncle Salim for his thoughtful support...",
+        "writingSample": "Last week our class visited the school library to thank Uncle Salim for his thoughtful support before exam week. He has a compassionate and patient nature, so younger students never feel shy asking him for help. Whenever someone cannot find a grammar reference book, we know we can count on him to lend a hand calmly. Expressing specific appreciation reminded all of us how deeply dedicated community helpers strengthen our school every single day.",
         "rubricKeywords": [
           "thoughtful",
           "compassionate",
@@ -1319,7 +1319,7 @@
         "whyMatters": "Warm hospitality is central to Pakistani community life — speaking naturally helps new neighbours and guests feel right at home.",
         "urduIntro": "اس رول پلے میں آپ اپنے محلے میں نئے آنے والے پڑوسی کا پُرتپاک استقبال کرنے اور محلے کے مددگار لوگوں کا تعارف کرانے کی مشق کریں گے۔",
         "scenario": {
-          "setting": "Residential Courtyard, Hyderabad",
+          "setting": "Residential Courtyard",
           "role": "Welcoming young host greeting a classmate whose family just moved onto your lane",
           "goal": "Ask friendly questions naturally and introduce trusted local helpers using \"neighbourhood\", \"dependable\", \"role model\", and \"cheerful\"."
         },
@@ -1336,7 +1336,7 @@
           {
             "title": "Ask About Their Move Naturally",
             "rule": "Say \"Which neighbourhood did your family move from?\" or \"Where did you live before?\" instead of \"putting up\".",
-            "example": "Welcome to Hyderabad! Which neighbourhood did your family move from?"
+            "example": "Welcome to our neighbourhood! Which street did your family move from?"
           },
           {
             "title": "Introduce Siblings Clearly",
@@ -1353,7 +1353,7 @@
         "goodExample": "\"Welcome to our neighbourhood! Which street did your family move from? Please meet my older brother, and let us show you our dependable local bookshop.\"",
         "examples": [
           {
-            "sentence": "Welcome to our neighbourhood in Hyderabad — which street did your family move from?",
+            "sentence": "Welcome to our neighbourhood — which street did your family move from?",
             "tip": "Warm, natural hospitality question."
           },
           {
@@ -1394,9 +1394,9 @@
           },
           {
             "speaker": "Sadia",
-            "line": "You will love this neighbourhood in Hyderabad! Please meet my older brother Bilal — he helps carry heavy books upstairs.",
+            "line": "You will love this neighbourhood! Please meet my older brother Bilal — he helps carry heavy books upstairs.",
             "highlight": "my older brother Bilal",
-            "urduGloss": "آپ کو حیدرآباد کا یہ محلہ بہت پسند آئے گا! میرے بڑے بھائی بلال سے ملیے — وہ بھاری کتابیں اوپر پہنچانے میں مدد کرتے ہیں۔"
+            "urduGloss": "آپ کو یہ محلہ بہت پسند آئے گا! میرے بڑے بھائی بلال سے ملیے — وہ بھاری کتابیں اوپر پہنچانے میں مدد کرتے ہیں۔"
           },
           {
             "speaker": "Neha",
@@ -1498,7 +1498,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Yesterday our new neighbours ______ into the house across our Hyderabad courtyard.",
+            "prompt": "3. Yesterday our new neighbours ______ into the house across our courtyard.",
             "opts": [
               "moved",
               "move",
@@ -1533,9 +1533,9 @@
             "explanation": "Use \"my older brother\" or \"my brother\" instead of \"real brother\"."
           }
         ],
-        "writingPrompt": "Write 55–90 words recounting how you welcomed a new neighbour in Hyderabad, introduced a sibling, and recommended a dependable helper or role model on your street.",
-        "writingPlaceholder": "Example: Yesterday morning a cheerful new family moved into our neighbourhood in Hyderabad...",
-        "writingSample": "Yesterday morning a cheerful new family moved into the house across our courtyard in Hyderabad. I greeted our new neighbour warmly and asked which neighbourhood her family had moved from. Next, I introduced my older brother Bilal, who offered to lend a hand with two heavy boxes of textbooks. Before heading inside, we told her about Uncle Farooq at the corner bookstore, a dependable role model whom every family on our street trusts completely.",
+        "writingPrompt": "Write 55–90 words recounting how you welcomed a new neighbour, introduced a sibling, and recommended a dependable helper or role model on your street.",
+        "writingPlaceholder": "Example: Yesterday morning a cheerful new family moved into our neighbourhood...",
+        "writingSample": "Yesterday morning a cheerful new family moved into the house across our courtyard. I greeted our new neighbour warmly and asked which neighbourhood her family had moved from. Next, I introduced my older brother Bilal, who offered to lend a hand with two heavy boxes of textbooks. Before heading inside, we told her about Uncle Farooq at the corner bookstore, a dependable role model whom every family on our street trusts completely.",
         "rubricKeywords": [
           "neighbourhood",
           "cheerful",
@@ -1564,7 +1564,7 @@
         "whyMatters": "Speaking smoothly and respectfully about people you value shows real fluency in everyday introductions, interviews, and assemblies.",
         "urduIntro": "اس چیک پوائنٹ سبق میں آپ کسی قابلِ قدر خاندانی فرد، استاد یا محلے کے خدمت گزار کے لیے دو منٹ کا خراجِ تحسین پیش کریں گے اور older than اور everyone respects جیسے درست قواعد استعمال کریں گے۔",
         "scenario": {
-          "setting": "Community Gratitude Assembly — School Auditorium, Sialkot",
+          "setting": "Community Gratitude Assembly — School Auditorium",
           "role": "Student speaker delivering a 2-minute gratitude speech about a person who inspires your community",
           "goal": "Introduce the person clearly, give two concrete examples of their character, and avoid \"elder than\" and subject-verb slips with \"everyone\"."
         },
@@ -1606,7 +1606,7 @@
             "tip": "Pairs \"Everyone\" cleanly with singular verb \"respects\"."
           },
           {
-            "sentence": "We look up to hardworking helpers across Sialkot who lend a hand every morning.",
+            "sentence": "We look up to hardworking helpers across town who lend a hand every morning.",
             "tip": "Combines Unit 3 vocabulary naturally for an assembly closing."
           }
         ],
@@ -1633,9 +1633,9 @@
           },
           {
             "speaker": "Hina",
-            "line": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library in Sialkot.",
+            "line": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library.",
             "highlight": "four years older than me",
-            "urduGloss": "آج میں اپنی بہن نادیہ کو خراجِ تحسین پیش کرنا چاہتی ہوں، جو مجھ سے چار سال بڑی ہیں اور سیالکوٹ میں ہماری مقامی لائبریری میں رضاکارانہ خدمات دیتی ہیں۔"
+            "urduGloss": "آج میں اپنی بہن نادیہ کو خراجِ تحسین پیش کرنا چاہتی ہوں، جو مجھ سے چار سال بڑی ہیں اور ہماری مقامی لائبریری میں رضاکارانہ خدمات دیتی ہیں۔"
           },
           {
             "speaker": "Teacher Tariq",
@@ -1751,7 +1751,7 @@
         ],
         "writingPrompt": "Write a 65–115 word Community Gratitude tribute honouring a family member, teacher, or neighbourhood helper who inspires you.",
         "writingPlaceholder": "Example: Today I want to honour my older sister Nadia, who is four years older than me. Everyone in our neighbourhood respects her...",
-        "writingSample": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library in Sialkot. She is a very hardworking and patient mentor who has guided younger readers for three years. Although she is soft-spoken, her cheerful encouragement gives shy students real confidence. Every Saturday she helps everyone find books and practice speaking aloud. Everyone in our neighbourhood respects her dedicated service, and I truly look up to her generous example.",
+        "writingSample": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library. She is a very hardworking and patient mentor who has guided younger readers for three years. Although she is soft-spoken, her cheerful encouragement gives shy students real confidence. Every Saturday she helps everyone find books and practice speaking aloud. Everyone in our neighbourhood respects her dedicated service, and I truly look up to her generous example.",
         "rubricKeywords": [
           "dependable",
           "patient",

@@ -103,7 +103,7 @@ export function evaluateWarmUpMastery(
       id: 'warmup-spot-slip',
       label: 'Complete Spot the Slip',
       met: Boolean(input.spotSlipRevealed),
-      detail: input.spotSlipRevealed ? 'Reviewed' : 'Tap Reveal',
+      detail: input.spotSlipRevealed ? 'Solved' : 'Fix the Slip',
     });
   }
 
@@ -132,7 +132,7 @@ export function evaluateWarmUpMastery(
     const slipUnmet = input.hasSpotTheSlip && !input.spotSlipRevealed;
 
     if (speechUnmet && slipUnmet) {
-      coachingHint = `You spoke ${safeSec}s (${wordCount} words). Reveal Spot the Slip above, then record 1–2 full sentences aloud (at least 5s and 8 words).`;
+      coachingHint = `You spoke ${safeSec}s (${wordCount} words). Fix the Spot the Slip sentence above, then record 1–2 full sentences aloud (at least 5s and 8 words).`;
     } else if (speechUnmet) {
       coachingHint =
         safeSec === 0 && wordCount === 0
@@ -140,7 +140,7 @@ export function evaluateWarmUpMastery(
           : `Good start — you spoke ${safeSec}s (${wordCount} words). Try adding one more complete sentence to reach at least 5s and 8 words.`;
     } else if (slipUnmet) {
       coachingHint =
-        'Great warm-up speech! Tap "Reveal Natural English" in Spot the Slip above to complete Step 1.';
+        'Great warm-up speech! Rewrite and check the Spot the Slip sentence above to complete Step 1.';
     }
   }
 

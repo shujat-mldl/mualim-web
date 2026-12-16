@@ -119,7 +119,7 @@
         "whyMatters": "Reading past sensational clickbait protects you and your community from misleading rumours and trains clear critical thinking.",
         "urduIntro": "اس سبق میں آپ سنسنی خیز سرخیوں اور مصدقہ خبروں میں فرق کرنا سیکھیں گے، اور \"false information spreads\" نیز \"The article reports that...\" جیسے درست معیاری جملے بولیں گے۔",
         "scenario": {
-          "setting": "Student Newspaper Editorial Desk — School Media Room, Lahore",
+          "setting": "Student Newspaper Editorial Desk — School Media Room",
           "role": "Student junior editor evaluating whether a trending social-media headline deserves space in the campus bulletin",
           "goal": "Check source, evidence, and tone aloud while avoiding \"fake informations\" and \"the article is telling that\"."
         },
@@ -141,7 +141,7 @@
           {
             "title": "Use Neutral Reporting Verbs (\"Reports\", \"Notes\", \"States\")",
             "rule": "Say \"The article reports that...\" or \"The notice states that...\" — never \"The article is telling that...\".",
-            "example": "The official city gazette reports that three new public reading parks will open in Lahore."
+            "example": "The official city gazette reports that three new public reading parks will open."
           },
           {
             "title": "Read Quotes & Photos \"In Context\"",
@@ -188,9 +188,9 @@
           },
           {
             "speaker": "Hamza",
-            "line": "It came from an anonymous page, and I know a lot of false information spreads fast before winter break in Lahore.",
+            "line": "It came from an anonymous page, and I know a lot of false information spreads fast before winter break.",
             "highlight": "a lot of false information spreads fast",
-            "urduGloss": "یہ ایک گمنام صفحے سے آیا ہے، اور مجھے پتا ہے لاہور میں سردیوں کی چھٹیوں سے پہلے بہت سی غلط معلومات تیزی سے پھیلتی ہیں۔"
+            "urduGloss": "یہ ایک گمنام صفحے سے آیا ہے، اور مجھے پتا ہے سردیوں کی چھٹیوں سے پہلے بہت سی غلط معلومات تیزی سے پھیلتی ہیں۔"
           },
           {
             "speaker": "Zainab",
@@ -235,7 +235,7 @@
           "A lot of false information spreads quickly whenever readers trust sensational headlines without checking sources.",
           "The verified article reports the facts in context and exposes how misleading the viral caption was."
         ],
-        "speakPrompt": "Evaluate a sensational social-media headline aloud for your Lahore student newspaper desk. Run through the 3 checks (source, evidence, neutral wording) and explain why readers should cross-check before sharing.",
+        "speakPrompt": "Evaluate a sensational social-media headline aloud for your student newspaper desk. Run through the 3 checks (source, evidence, neutral wording) and explain why readers should cross-check before sharing.",
         "speakStarter": "\"Before we trust this headline, we must run three checks. First, who is the source? Second, the official bulletin reports that ______, which shows how misleading ______.\"",
         "speakingFrame": [
           "1. Flag sensational wording: \"This viral headline sounds sensational because ______, and a lot of false information spreads this way.\"",
@@ -257,7 +257,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. This Lahore business article ______ that rooftop solar panel prices fell steadily this quarter.",
+            "prompt": "2. This business article ______ that rooftop solar panel prices fell steadily this quarter.",
             "opts": [
               "reports",
               "is telling",
@@ -304,9 +304,9 @@
             "explanation": "Constructive editorial coaching improves journalistic standards while respecting teammates."
           }
         ],
-        "writingPrompt": "Write a 65–110 word editorial desk note for your Lahore school newspaper explaining why students should look past sensational headlines, cross-check sources, and share verified facts in context.",
-        "writingPlaceholder": "Example: During foggy winter mornings in Lahore, a lot of false information spreads rapidly through forwarded messages...",
-        "writingSample": "During foggy winter weeks in Lahore, a lot of false information spreads rapidly through forwarded messages and sensational headlines. Before sharing any alarming alert, student readers should apply three quick checks: identify the source, look for real dates and evidence, and examine whether the wording stays objective. Recently, a viral caption claimed campuses were closing; however, the official education bulletin reports that morning classes simply shifted by thirty minutes. Reading announcements in context exposes misleading claims immediately. By taking one minute to cross-check and fact-check, every student helps keep our school community accurately informed.",
+        "writingPrompt": "Write a 65–110 word editorial desk note for your school newspaper explaining why students should look past sensational headlines, cross-check sources, and share verified facts in context.",
+        "writingPlaceholder": "Example: During foggy winter mornings, a lot of false information spreads rapidly through forwarded messages...",
+        "writingSample": "During foggy winter weeks, a lot of false information spreads rapidly through forwarded messages and sensational headlines. Before sharing any alarming alert, student readers should apply three quick checks: identify the source, look for real dates and evidence, and examine whether the wording stays objective. Recently, a viral caption claimed campuses were closing; however, the official education bulletin reports that morning classes simply shifted by thirty minutes. Reading announcements in context exposes misleading claims immediately. By taking one minute to cross-check and fact-check, every student helps keep our school community accurately informed.",
         "rubricKeywords": [
           "headline",
           "sensational",
@@ -340,7 +340,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "At the Lahore school newspaper desk when clarifying why a sensational headline needs review:",
+          "situation": "At the school newspaper desk when clarifying why a sensational headline needs review:",
           "phrases": [
             "Sorry — a lot of false information spreads fast online, keeping \"information\" uncountable.",
             "Let me attribute that accurately: the article reports that solar prices fell, rather than \"is telling that\".",
@@ -363,7 +363,7 @@
         "whyMatters": "Accurate attribution and reported speech let you summarize interviews, reports, and city news objectively without distorting what anyone actually said.",
         "urduIntro": "اس سبق میں آپ براہِ راست بیانات کو غیر جانبدار reported speech میں بدلنا سیکھیں گے اور \"He told me that...\" نیز \"The report mentions bus routes\" جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Summarizing a City Air-Quality & Public-Transport Report — Computer Lab, Rawalpindi",
+          "setting": "Summarizing a City Air-Quality & Public-Transport Report — Computer Lab",
           "role": "Student researcher summarizing quotes from transit officials and eyewitness commuters",
           "goal": "Shift direct quotes cleanly into reported speech (\"Officials stated that...\", \"Residents noted that...\") with zero \"said me\" or \"mentions about\" errors."
         },
@@ -385,7 +385,7 @@
           {
             "title": "Drop \"About\" After \"Mentions\"",
             "rule": "Write \"The report mentions new bus routes\", \"notes air-quality gains\", and \"estimates fuel savings\" — never \"mentions about\".",
-            "example": "The Rawalpindi transport report mentions three clean-bus corridors and notes cleaner air along Murree Road."
+            "example": "The transport report mentions three clean-bus corridors and notes cleaner air along Murree Road."
           },
           {
             "title": "Backshift Tenses Consistently in Past Reporting",
@@ -394,7 +394,7 @@
           }
         ],
         "badExample": "\"The official said me that traffic is better. Also the report mentions about electric buses.\"",
-        "goodExample": "\"The official told me that morning traffic was moving faster, and the report mentions twelve new electric buses across Rawalpindi.\"",
+        "goodExample": "\"The official told me that morning traffic was moving faster, and the report mentions twelve new electric buses across town.\"",
         "examples": [
           {
             "sentence": "An eyewitness told our student reporter that the shaded bus stop opened on schedule.",
@@ -426,9 +426,9 @@
         "modelDialogue": [
           {
             "speaker": "Bilal",
-            "line": "Amina, I just read Rawalpindi's new city air-quality and public-transport report in the computer lab — want to compare notes?",
+            "line": "Amina, I just read the new city air-quality and public-transport report in the computer lab — want to compare notes?",
             "highlight": "public-transport report",
-            "urduGloss": "آمنہ، میں نے ابھی کمپیوٹر لیب میں راولپنڈی کی نئی فضائی معیار اور پبلک ٹرانسپورٹ رپورٹ پڑھی ہے — کیا نوٹس کا موازنہ کریں؟"
+            "urduGloss": "آمنہ، میں نے ابھی کمپیوٹر لیب میں اسکول کی نئی فضائی معیار اور پبلک ٹرانسپورٹ رپورٹ پڑھی ہے — کیا نوٹس کا موازنہ کریں؟"
           },
           {
             "speaker": "Amina",
@@ -479,7 +479,7 @@
           "An eyewitness told me that the new electric buses felt quieter, and the report mentions three new routes.",
           "Officials stated that air quality would improve once commuters switched from smoky vans to public transit."
         ],
-        "speakPrompt": "Summarize a short Rawalpindi city transport and air-quality report aloud using neutral attribution (\"Officials stated that...\", \"An eyewitness told me that...\", \"The report mentions...\"). Include two viewpoints so your summary stays objective.",
+        "speakPrompt": "Summarize a short city transport and air-quality report aloud using neutral attribution (\"Officials stated that...\", \"An eyewitness told me that...\", \"The report mentions...\"). Include two viewpoints so your summary stays objective.",
         "speakStarter": "\"According to a verified city source, the transport report mentions ______. Officials stated that ______, while an eyewitness commuter told me that ______.\"",
         "speakingFrame": [
           "1. Official source: \"The city report mentions ______ and estimates that ______.\"",
@@ -489,7 +489,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. The school transport coordinator ______ me that the Rawalpindi route notice was genuine.",
+            "prompt": "1. The school transport coordinator ______ me that the route notice was genuine.",
             "opts": [
               "said",
               "told",
@@ -548,9 +548,9 @@
             "explanation": "\"Meanwhile\" balances official statements cleanly alongside commuter perspectives."
           }
         ],
-        "writingPrompt": "Write a 65–110 word objective summary of Rawalpindi's new electric-bus and air-quality report using reported speech (\"stated that\", \"told me that\") and \"mentions\" accurately without bias.",
-        "writingPlaceholder": "Example: A recent Rawalpindi transport report mentions twelve new electric feeder buses designed to improve morning air quality...",
-        "writingSample": "A verified Rawalpindi transport report mentions twelve new electric feeder buses designed to ease traffic and reduce urban dust. City officials stated that the new routes would lower daily emissions along major commuter roads by next spring. To keep the coverage objective and free of bias, our student reporter also interviewed an eyewitness passenger at Saddar station. She told me that the electric buses ran quietly and arrived on time, although she noted that seating was still limited during rush hour. Citing both official data and commuter feedback provides a balanced picture in context.",
+        "writingPrompt": "Write a 65–110 word objective summary of the new electric-bus and air-quality report using reported speech (\"stated that\", \"told me that\") and \"mentions\" accurately without bias.",
+        "writingPlaceholder": "Example: A recent transport report mentions twelve new electric feeder buses designed to improve morning air quality...",
+        "writingSample": "A verified transport report mentions twelve new electric feeder buses designed to ease traffic and reduce urban dust. City officials stated that the new routes would lower daily emissions along major commuter roads by next spring. To keep the coverage objective and free of bias, our student reporter also interviewed an eyewitness passenger at Saddar station. She told me that the electric buses ran quietly and arrived on time, although she noted that seating was still limited during rush hour. Citing both official data and commuter feedback provides a balanced picture in context.",
         "rubricKeywords": [
           "mentions",
           "stated",
@@ -579,7 +579,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "When summarizing a Rawalpindi public-transport report aloud and correcting reporting-verb syntax:",
+          "situation": "When summarizing a public-transport report aloud and correcting reporting-verb syntax:",
           "phrases": [
             "Sorry — the coordinator told me that the notice was genuine, using \"told me\" instead of \"said me\".",
             "Let me tighten that attribution: the report mentions three electric bus routes directly, without \"about\".",
@@ -602,7 +602,7 @@
         "whyMatters": "Challenging dubious claims politely without shaming classmates is the best way to stop misinformation from spreading across schools and families.",
         "urduIntro": "اس رول پلے سبق میں آپ اسکول ریڈیو فیکٹ چیک ٹیم کے اجلاس میں مشکوک پوسٹ پر شائستگی سے سوال اٹھانا سیکھیں گے اور \"Why did you believe...\" نیز \"on the internet\" جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "School Radio & Bulletin Fact-Check Team Reviewing a Trending Campus Health Post — Peshawar",
+          "setting": "School Radio & Bulletin Fact-Check Team Reviewing a Trending Campus Health Post",
           "role": "Fact-check lead gently guiding a teammate to verify a trending herbal-remedy post before broadcasting it",
           "goal": "Ask diplomatic verification questions (\"Could we cross-check that figure?\"), insist on verified sources, and avoid \"did you believed\" or \"on internet\"."
         },
@@ -636,7 +636,7 @@
         "goodExample": "\"I can see why that post looked convincing, yet appearing on the internet isn't proof on its own. Could we cross-check it with a verified health source first?\"",
         "examples": [
           {
-            "sentence": "Before we broadcast on Peshawar school radio, could we cross-check that figure with two reliable outlets?",
+            "sentence": "Before we broadcast on school radio, could we cross-check that figure with two reliable outlets?",
             "tip": "Diplomatic modal question focusing on verification, not blame."
           },
           {
@@ -665,9 +665,9 @@
         "modelDialogue": [
           {
             "speaker": "Tariq",
-            "line": "Before our Peshawar school radio bulletin goes live, Fatima, should we read this viral post claiming cold water causes instant flu?",
+            "line": "Before our school radio bulletin goes live, Fatima, should we read this viral post claiming cold water causes instant flu?",
             "highlight": "viral post",
-            "urduGloss": "فاطمہ، پشاور اسکول ریڈیو بلیٹن لائیو ہونے سے پہلے کیا ہمیں یہ وائرل پوسٹ پڑھنی چاہیے جس میں دعویٰ ہے کہ ٹھنڈا پانی فوراً فلو کر دیتا ہے؟"
+            "urduGloss": "فاطمہ، اسکول ریڈیو بلیٹن لائیو ہونے سے پہلے کیا ہمیں یہ وائرل پوسٹ پڑھنی چاہیے جس میں دعویٰ ہے کہ ٹھنڈا پانی فوراً فلو کر دیتا ہے؟"
           },
           {
             "speaker": "Fatima",
@@ -718,7 +718,7 @@
           "Could we cross-check that claim with a verified medical source before our bulletin goes live?",
           "Even if a dramatic claim appears on the internet, our team still needs to fact-check it objectively."
         ],
-        "speakPrompt": "Role-play a Peshawar school radio fact-check briefing where a teammate brings an unverified health post from social media. Question it diplomatically, check where they found it, and agree on how to verify it.",
+        "speakPrompt": "Role-play a school radio fact-check briefing where a teammate brings an unverified health post from social media. Question it diplomatically, check where they found it, and agree on how to verify it.",
         "speakStarter": "\"I see why that post caught your attention, yet could we cross-check ______? Just because it appears on the internet does not mean ______, so let us verify ______.\"",
         "speakingFrame": [
           "1. Diplomatic pause: \"I understand why that post looked urgent, yet it sounds slightly sensational / misleading.\"",
@@ -736,7 +736,7 @@
             ],
             "ans": "believe",
             "category": "error_spot",
-            "explanation": "After auxiliary \"did\", always use the base verb (\"did ... believe\"), never past \"-ed\"."
+            "explanation": "After auxiliary \"did\", always use the base verb (\"did... believe\"), never past \"-ed\"."
           },
           {
             "id": "q2",
@@ -752,7 +752,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Responsible Peshawar radio editors always ______ breaking claims across two independent outlets.",
+            "prompt": "3. Responsible radio editors always ______ breaking claims across two independent outlets.",
             "opts": [
               "copy",
               "guess",
@@ -787,9 +787,9 @@
             "explanation": "Focusing on listener trust rather than shaming a peer keeps fact-check teams collaborative."
           }
         ],
-        "writingPrompt": "Write a 65–110 word Peshawar student-radio fact-checking checklist explaining how editors politely question viral posts found on the internet, check for bias, and verify claims before broadcast.",
-        "writingPlaceholder": "Example: At our Peshawar school radio desk, we follow a calm fact-checking routine whenever a trending post appears on the internet...",
-        "writingSample": "At our Peshawar school radio desk, we follow a calm routine whenever a trending claim appears on the internet. First, we never blame a classmate who shares a rumour; instead, we ask diplomatically, \"Where did you find the original source, and could we cross-check that figure?\" Second, we inspect the caption for sensational wording or personal bias that might create a misleading impression. Finally, we verify every health or weather claim with a qualified nurse, teacher, or official circular before broadcasting. Careful fact-checking protects our campus and builds lasting listener trust.",
+        "writingPrompt": "Write a 65–110 word student-radio fact-checking checklist explaining how editors politely question viral posts found on the internet, check for bias, and verify claims before broadcast.",
+        "writingPlaceholder": "Example: At our school radio desk, we follow a calm fact-checking routine whenever a trending post appears on the internet...",
+        "writingSample": "At our school radio desk, we follow a calm routine whenever a trending claim appears on the internet. First, we never blame a classmate who shares a rumour; instead, we ask diplomatically, \"Where did you find the original source, and could we cross-check that figure?\" Second, we inspect the caption for sensational wording or personal bias that might create a misleading impression. Finally, we verify every health or weather claim with a qualified nurse, teacher, or official circular before broadcasting. Careful fact-checking protects our campus and builds lasting listener trust.",
         "rubricKeywords": [
           "internet",
           "verify",
@@ -818,7 +818,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During a Peshawar school radio fact-check huddle when questioning a viral claim diplomatically:",
+          "situation": "During a school radio fact-check huddle when questioning a viral claim diplomatically:",
           "phrases": [
             "Could we cross-check that health figure against an official provincial ministry bulletin before broadcasting?",
             "Sorry — why did you believe that post initially, using base verb \"believe\" after \"did\"?",
@@ -841,14 +841,14 @@
         "whyMatters": "Writing neutral, fact-first summaries trains you to separate verified reporting from personal opinion — a vital skill for Advanced reading and academic writing.",
         "urduIntro": "اس سبق میں آپ کون، کیا، کہاں، کب اور کیوں (5Ws) کی بنیاد پر ۷۰ تا ۱۱۰ الفاظ کی غیر جانبدار خبر لکھنا سیکھیں گے اور \"According to the report, ...\" نیز \"a new report\" جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Covering a Regional Science & Solar-Water Project for the School Gazette — Sialkot",
+          "setting": "Covering a Regional Science & Solar-Water Project for the School Gazette",
           "role": "Student gazette reporter drafting a neutral 1-paragraph news brief on a solar water-filtration launch",
           "goal": "Present Who, What, Where, When, and Why objectively with crisp attribution and zero \"According to..., it says\" or \"a new news\" errors."
         },
         "spotTheSlip": {
           "prompt": "Spot the doubled attribution clause and the uncountable \"news\" error, then reveal the clean newsroom sentence:",
-          "slipSentence": "A new news arrived in Sialkot today: according to the report, it says that solar pumps cut electricity bills by half.",
-          "correctedSentence": "A new report arrived in Sialkot today: according to the study, solar pumps cut electricity bills by half.",
+          "slipSentence": "A new news arrived today: according to the report, it says that solar pumps cut electricity bills by half.",
+          "correctedSentence": "A new report arrived today: according to the study, solar pumps cut electricity bills by half.",
           "why": "Never write \"a news\" (use \"a new report\" or \"new information\"), and drop \"it says that\" right after \"According to the report,\"."
         },
         "conceptTitle": "5W Objective News Brief + Clean \"According To\" & \"News\"",
@@ -858,7 +858,7 @@
           {
             "title": "Drop \"It Says That\" After \"According To\"",
             "rule": "Write \"According to the report, solar filters serve 400 students\" — never double up with \"According to the report, it says that...\".",
-            "example": "According to the Sialkot science coordinator, the solar pump operates six hours every sunny day."
+            "example": "According to the science coordinator, the solar pump operates six hours every sunny day."
           },
           {
             "title": "Keep \"News\" Uncountable (Never \"A News\")",
@@ -868,14 +868,14 @@
           {
             "title": "Lead With 5Ws & Zero Personal Exaggeration",
             "rule": "Answer Who, What, Where, When, and Why in objective language, cutting dramatic words like \"miraculous\" or \"shocking\".",
-            "example": "On Tuesday in Sialkot, three public schools launched a solar-powered water filter to provide clean drinking water."
+            "example": "On Tuesday, three public schools launched a solar-powered water filter to provide clean drinking water."
           }
         ],
         "badExample": "\"A new news came! According to the report, it says that the shocking amazing solar filter is the greatest thing ever!\"",
-        "goodExample": "\"A new report from Sialkot highlights a student-assisted solar water filter launched on Tuesday. According to project records, the unit provides clean drinking water for 400 learners.\"",
+        "goodExample": "\"A new report from our region highlights a student-assisted solar water filter launched on Tuesday. According to project records, the unit provides clean drinking water for 400 learners.\"",
         "examples": [
           {
-            "sentence": "According to the verified district report, the Sialkot solar pump reduced daytime fuel costs by forty percent.",
+            "sentence": "According to the verified district report, the solar pump reduced daytime fuel costs by forty percent.",
             "tip": "Clean \"According to [source], [subject + verb]\" with zero \"it says\"."
           },
           {
@@ -904,15 +904,15 @@
         "modelDialogue": [
           {
             "speaker": "Usman",
-            "line": "Sana, a new report arrived at our Sialkot gazette desk about the regional solar-water filtration project! Let us draft a crisp 5W brief.",
+            "line": "Sana, a new report arrived at our gazette desk about the regional solar-water filtration project! Let us draft a crisp 5W brief.",
             "highlight": "a new report arrived",
-            "urduGloss": "ثنا، سیالکوٹ گزٹ ڈیسک پر علاقائی سولر واٹر فلٹریشن پروجیکٹ کے بارے میں ایک نئی رپورٹ موصول ہوئی ہے! آئیں ۵ ڈبلیوز پر مبنی مختصر خبر تیار کریں۔"
+            "urduGloss": "ثنا، گزٹ ڈیسک پر علاقائی سولر واٹر فلٹریشن پروجیکٹ کے بارے میں ایک نئی رپورٹ موصول ہوئی ہے! آئیں ۵ ڈبلیوز پر مبنی مختصر خبر تیار کریں۔"
           },
           {
             "speaker": "Sana",
-            "line": "Great! For Who, What, Where, and When: on Tuesday in Sialkot, local engineers and student volunteers launched a solar-powered water filter serving three schools.",
+            "line": "Great! For Who, What, Where, and When: on Tuesday, local engineers and student volunteers launched a solar-powered water filter serving three schools.",
             "highlight": "launched a solar-powered water filter",
-            "urduGloss": "شاندار! کون، کیا، کہاں اور کب کے لیے: منگل کو سیالکوٹ میں مقامی انجینئرز اور طالب علم رضاکاروں نے تین اسکولوں کے لیے سولر واٹر فلٹر کا افتتاح کیا۔"
+            "urduGloss": "شاندار! کون، کیا، کہاں اور کب کے لیے: منگل کو مقامی انجینئرز اور طالب علم رضاکاروں نے تین اسکولوں کے لیے سولر واٹر فلٹر کا افتتاح کیا۔"
           },
           {
             "speaker": "Usman",
@@ -928,9 +928,9 @@
           },
           {
             "speaker": "Usman",
-            "line": "Yes — adding a verified source and an accurate headline will make our Sialkot gazette brief completely trustworthy!",
+            "line": "Yes — adding a verified source and an accurate headline will make our gazette brief completely trustworthy!",
             "highlight": "verified source and an accurate headline",
-            "urduGloss": "جی ہاں — مصدقہ ماخذ اور درست سرخی شامل کرنے سے ہمارے سیالکوٹ گزٹ کی خبر مکمل طور پر قابلِ اعتماد بن جائے گی!"
+            "urduGloss": "جی ہاں — مصدقہ ماخذ اور درست سرخی شامل کرنے سے ہمارے گزٹ کی خبر مکمل طور پر قابلِ اعتماد بن جائے گی!"
           }
         ],
         "pronunciationFocus": [
@@ -954,11 +954,11 @@
           }
         ],
         "shadowLines": [
-          "A new report arrived in Sialkot detailing how three campuses launched a shared solar water filter.",
+          "A new report arrived detailing how three campuses launched a shared solar water filter.",
           "According to the official source, the objective summary covers Who, What, Where, When, and Why cleanly."
         ],
-        "speakPrompt": "Present a 60–90 second objective spoken news brief for your Sialkot school gazette covering a regional solar-water or clean-campus project. Hit all 5Ws and attribute one verified figure using \"According to...\".",
-        "speakStarter": "\"A new report from Sialkot highlights ______. On ______, ______ launched ______ to ______. According to the official source, ______.\"",
+        "speakPrompt": "Present a 60–90 second objective spoken news brief for your school gazette covering a regional solar-water or clean-campus project. Hit all 5Ws and attribute one verified figure using \"According to...\".",
+        "speakStarter": "\"A new report from our region highlights ______. On ______, ______ launched ______ to ______. According to the official source, ______.\"",
         "speakingFrame": [
           "1. Objective headline & 5W lead: \"On ______ in ______, ______ launched ______ in order to ______.\"",
           "2. Attributed fact: \"According to the verified report, ______ (no 'it says that').\"",
@@ -967,7 +967,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. According to the Sialkot engineering report, ______ clean solar-pumped water reached three schools.",
+            "prompt": "1. According to the engineering report, ______ clean solar-pumped water reached three schools.",
             "opts": [
               "it says that",
               "telling",
@@ -1003,7 +1003,7 @@
           },
           {
             "id": "q4",
-            "prompt": "4. Last Wednesday the Sialkot Gazette ______ interviews with both engineers and school principals.",
+            "prompt": "4. Last Wednesday the Gazette ______ interviews with both engineers and school principals.",
             "opts": [
               "publishing",
               "publish",
@@ -1026,9 +1026,9 @@
             "explanation": "\"In addition\" lists a second transparency check smoothly inside a news brief."
           }
         ],
-        "writingPrompt": "Write a crisp 70–110 word objective news brief for your Sialkot school gazette covering a regional solar-water or community science launch. Include an objective headline, all 5Ws, one \"According to...\" fact, and an eyewitness note.",
-        "writingPlaceholder": "Example: Headline: Three Sialkot Schools Launch Solar Water Filter. On Tuesday morning in Sialkot, local engineers and students...",
-        "writingSample": "Headline: Three Sialkot Schools Launch Solar Water Filter. On Tuesday morning in Sialkot, community engineers and student volunteers opened a shared solar-powered water filtration unit serving three neighbouring campuses. The project aims to supply clean drinking water steadily during summer load-shedding. According to the official engineering report, the efficient system filters 600 litres daily while cutting electricity use by forty percent. In addition, an eyewitness student monitor noted that daily filter checks take only five minutes before assembly. A new report next month will review maintenance costs so nearby schools can cross-check results objectively.",
+        "writingPrompt": "Write a crisp 70–110 word objective news brief for your school gazette covering a regional solar-water or community science launch. Include an objective headline, all 5Ws, one \"According to...\" fact, and an eyewitness note.",
+        "writingPlaceholder": "Example: Headline: Three Local Schools Launch Solar Water Filter. On Tuesday morning, local engineers and students...",
+        "writingSample": "Headline: Three Local Schools Launch Solar Water Filter. On Tuesday morning, community engineers and student volunteers opened a shared solar-powered water filtration unit serving three neighbouring campuses. The project aims to supply clean drinking water steadily during summer load-shedding. According to the official engineering report, the efficient system filters 600 litres daily while cutting electricity use by forty percent. In addition, an eyewitness student monitor noted that daily filter checks take only five minutes before assembly. A new report next month will review maintenance costs so nearby schools can cross-check results objectively.",
         "rubricKeywords": [
           "headline",
           "according",
@@ -1057,7 +1057,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "When editing a Sialkot School Gazette brief for objectivity and uncountable nouns:",
+          "situation": "When editing a School Gazette brief for objectivity and uncountable nouns:",
           "phrases": [
             "Let me cut the redundant \"it says\" — write \"According to the report, clean water reached three schools.\"",
             "Sorry — a new report arrived at our gazette desk today, not \"a new news\".",
@@ -1080,7 +1080,7 @@
         "whyMatters": "Even a real quote becomes misleading when cropped out of context — spotting exaggeration and restoring full context protects both readers and speakers.",
         "urduIntro": "اس سبق میں آپ جذباتی زبان، مبالغہ آرائی (exaggerate) اور سیاق و سباق سے ہٹا کر پیش کیے گئے بیانات (take out of context) کی پہچان کر کے انہیں غیر جانبدار رپورٹنگ میں ڈھالنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Campus Journalism Workshop — Multan",
+          "setting": "Campus Journalism Workshop",
           "role": "Student Media Analyst comparing a dramatic viral clip about school uniform updates against the full official speech transcript",
           "goal": "Analyze loaded wording and restore accuracy using \"exaggerate\", \"take out of context\", \"bias\", and \"objective\"."
         },
@@ -1088,7 +1088,7 @@
           "prompt": "Spot two awkward media-analysis slips (\"making too much exaggeration\", \"took from context\"), then reveal crisp journalistic English:",
           "slipSentence": "That viral clip is making too much exaggeration and took the principal’s words from context.",
           "correctedSentence": "That viral clip exaggerates a minor update and takes the principal’s words out of context.",
-          "why": "Use direct verb \"exaggerates\" (not \"is making too much exaggeration\") and exact idiom \"takes ... out of context\" (never \"from context\")."
+          "why": "Use direct verb \"exaggerates\" (not \"is making too much exaggeration\") and exact idiom \"takes... out of context\" (never \"from context\")."
         },
         "conceptTitle": "Neutralizing Exaggeration & Restoring Full Context",
         "conceptLead": "Test any dramatic clip with two sharp questions: (1) Does loaded wording exaggerate a modest change? (2) Was a short sentence taken out of context from a longer explanation?",
@@ -1143,9 +1143,9 @@
         "modelDialogue": [
           {
             "speaker": "Raza",
-            "line": "Look at this trending Multan student post: \"SHOCKING! Sports hour BANNED forever!\" Did the principal really say that?",
+            "line": "Look at this trending student post: \"SHOCKING! Sports hour BANNED forever!\" Did the principal really say that?",
             "highlight": "Did the principal really say that",
-            "urduGloss": "ملتان کے طلبہ کی یہ ٹرینڈنگ پوسٹ دیکھو: \"حیران کن! کھیلوں کا پیریڈ ہمیشہ کے لیے بند!\" کیا پرنسپل نے واقعی ایسا کہا؟"
+            "urduGloss": "مقامی طلبہ کی یہ ٹرینڈنگ پوسٹ دیکھو: \"حیران کن! کھیلوں کا پیریڈ ہمیشہ کے لیے بند!\" کیا پرنسپل نے واقعی ایسا کہا؟"
           },
           {
             "speaker": "Sadia",
@@ -1219,7 +1219,7 @@
           "Clickbait captions often exaggerate minor updates and take real quotes out of context.",
           "Reading the full transcript restores objective reporting and removes emotional bias."
         ],
-        "speakPrompt": "Speak for 60 seconds during a Multan Campus Journalism Workshop analyzing a viral clip claiming sports hour was \"banned forever\". Explain how the post exaggerates a heatwave safety notice, takes the speaker out of context, and give an objective neutral rewrite.",
+        "speakPrompt": "Speak for 60 seconds during a Campus Journalism Workshop analyzing a viral clip claiming sports hour was \"banned forever\". Explain how the post exaggerates a heatwave safety notice, takes the speaker out of context, and give an objective neutral rewrite.",
         "speakStarter": "\"This viral caption clearly exaggerates ______ and takes the speaker’s remark out of context. Instead of emotional bias, the full transcript shows ______. An objective neutral headline would say ______.\"",
         "speakingFrame": [
           "Flag the loaded language (\"exaggerates a minor update\").",
@@ -1277,7 +1277,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Which Multan bulletin headline neutralizes bias and reports the heatwave adjustment objectively?",
+            "prompt": "5. Which bulletin headline neutralizes bias and reports the heatwave adjustment objectively?",
             "opts": [
               "OUTRAGEOUS! Outdoor Games Destroyed by Harsh New Rule!",
               "Nobody Cares About Student Sports Anymore!",
@@ -1288,9 +1288,9 @@
             "explanation": "Calm dates, clear context, and zero loaded adjectives model objective newsroom register."
           }
         ],
-        "writingPrompt": "Write an 80–105 word Multan campus media analysis explaining how a viral post exaggerated a heatwave sports adjustment, took a speaker’s remark out of context, and offering an objective neutral rewrite.",
-        "writingPlaceholder": "Example: During our Multan journalism workshop, we compared a viral caption claiming sports hour was banned against the full assembly transcript...",
-        "writingSample": "During our Multan journalism workshop, we compared a dramatic viral post claiming sports hour was \"banned forever\" against the full assembly transcript. In reality, the post exaggerated a sensible five-day heatwave safety plan and took one short remark completely out of context. Because emotional bias spreads faster than full explanations, cropping out the next sentence misled dozens of worried students. Replacing loaded adjectives with an objective summary — \"Outdoor matches move indoors during peak heat and resume Monday\" — restores clarity, protects speaker fairness, and builds lasting reader trust.",
+        "writingPrompt": "Write an 80–105 word campus media analysis explaining how a viral post exaggerated a heatwave sports adjustment, took a speaker’s remark out of context, and offering an objective neutral rewrite.",
+        "writingPlaceholder": "Example: During our journalism workshop, we compared a viral caption claiming sports hour was banned against the full assembly transcript...",
+        "writingSample": "During our journalism workshop, we compared a dramatic viral post claiming sports hour was \"banned forever\" against the full assembly transcript. In reality, the post exaggerated a sensible five-day heatwave safety plan and took one short remark completely out of context. Because emotional bias spreads faster than full explanations, cropping out the next sentence misled dozens of worried students. Replacing loaded adjectives with an objective summary — \"Outdoor matches move indoors during peak heat and resume Monday\" — restores clarity, protects speaker fairness, and builds lasting reader trust.",
         "rubricKeywords": [
           "exaggerate",
           "context",
@@ -1315,11 +1315,11 @@
       "totalMin": 15,
       "speakingMin": 9,
       "content": {
-        "whatToDo": "Lead a brisk 6-turn editorial verification huddle at a Karachi School Newsletter Desk ten minutes before print deadline — checking an eyewitness account, weighing verifiable evidence, protecting publication credibility, and deciding whether to cross-check before going to press.",
+        "whatToDo": "Lead a brisk 6-turn editorial verification huddle at a School Newsletter Desk ten minutes before print deadline — checking an eyewitness account, weighing verifiable evidence, protecting publication credibility, and deciding whether to cross-check before going to press.",
         "whyMatters": "Real-world media fluency means staying accurate under deadline pressure: protecting credibility by requiring strong evidence and two-source verification even when a story feels urgent.",
-        "urduIntro": "کراچی اسکول نیوز لیٹر ڈیسک پر پرنٹ ڈیڈ لائن سے دس منٹ پہلے چھ جملوں کے تیز رفتار مکالمے میں عینی شاہدین کی تصدیق، شواہد (evidence) کے وزن اور خبر کی ساکھ (credibility) کے تحفظ کی مشق کریں۔",
+        "urduIntro": "اسکول نیوز لیٹر ڈیسک پر پرنٹ ڈیڈ لائن سے دس منٹ پہلے چھ جملوں کے تیز رفتار مکالمے میں عینی شاہدین کی تصدیق، شواہد (evidence) کے وزن اور خبر کی ساکھ (credibility) کے تحفظ کی مشق کریں۔",
         "scenario": {
-          "setting": "School Newsletter Desk — Karachi",
+          "setting": "School Newsletter Desk",
           "role": "Chief Student Editor running a pre-print verification huddle on a breaking story about a new solar library wing donated to the school",
           "goal": "Evaluate evidence, verify eyewitness quotes, protect newsroom credibility, and lock a fair headline using \"credibility\", \"evidence\", \"cross-check\", \"eyewitness\", and \"verify\"."
         },
@@ -1346,7 +1346,7 @@
           {
             "title": "Choose Credibility Over Speed Under Deadline",
             "rule": "Ask calm editorial questions (\"Should we hold publication ten minutes to verify?\") rather than rushing an unconfirmed scoop.",
-            "example": "Holding the front page ten minutes protects our Karachi newsletter’s credibility far more than rushing a rough estimate."
+            "example": "Holding the front page ten minutes protects our newsletter’s credibility far more than rushing a rough estimate."
           }
         ],
         "badExample": "\"We have strong evidences from one chat — print it fast without cross-checking so we beat the bell!\"",
@@ -1382,9 +1382,9 @@
         "modelDialogue": [
           {
             "speaker": "Hamna",
-            "line": "Team, our Karachi School Newsletter goes to print in ten minutes, and we just got a breaking tip that alumni donated twenty solar panels for our library wing!",
+            "line": "Team, our School Newsletter goes to print in ten minutes, and we just got a breaking tip that alumni donated twenty solar panels for our library wing!",
             "highlight": "goes to print in ten minutes",
-            "urduGloss": "ٹیم، ہمارے کراچی اسکول نیوز لیٹر کی طباعت میں دس منٹ باقی ہیں، اور ابھی خبر ملی ہے کہ سابق طلبہ نے لائبریری ونگ کے لیے بیس سولر پینلز عطیہ کیے ہیں!"
+            "urduGloss": "ٹیم، ہمارے اسکول نیوز لیٹر کی طباعت میں دس منٹ باقی ہیں، اور ابھی خبر ملی ہے کہ سابق طلبہ نے لائبریری ونگ کے لیے بیس سولر پینلز عطیہ کیے ہیں!"
           },
           {
             "speaker": "Taha",
@@ -1464,7 +1464,7 @@
           "Should we hold publication five minutes until we cross-check the eyewitness report with official records?",
           "Requiring strong evidence before printing protects our student newsletter’s credibility every single issue."
         ],
-        "speakPrompt": "Deliver a 60-second editorial decision turn at your Karachi School Newsletter Desk ten minutes before print deadline. Acknowledge an exciting eyewitness tip about donated solar panels, ask to cross-check the exact figure with the school office, explain why strong evidence protects credibility, and propose an objective final headline.",
+        "speakPrompt": "Deliver a 60-second editorial decision turn at your School Newsletter Desk ten minutes before print deadline. Acknowledge an exciting eyewitness tip about donated solar panels, ask to cross-check the exact figure with the school office, explain why strong evidence protects credibility, and propose an objective final headline.",
         "speakStarter": "\"Hold on before we send this to print — while our eyewitness gives encouraging evidence, should we cross-check ______ with ______ first? Taking five minutes to verify protects our newsletter’s credibility so we can print an objective headline: ______.\"",
         "speakingFrame": [
           "Acknowledge the eyewitness tip while distinguishing it from verified figures.",
@@ -1474,7 +1474,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Before locking our Karachi front page, we need verifiable ______ from two independent sources.",
+            "prompt": "1. Before locking our front page, we need verifiable ______ from two independent sources.",
             "opts": [
               "evidence",
               "evidences",
@@ -1533,9 +1533,9 @@
             "explanation": "Calmly prioritizing accuracy over hype exemplifies responsible editorial leadership."
           }
         ],
-        "writingPrompt": "Write an 80–105 word Karachi newsroom log describing how your editorial team paused before print deadline, combined an eyewitness account with official verification, corrected an exaggerated count, and protected publication credibility.",
-        "writingPlaceholder": "Example: Ten minutes before our Karachi School Newsletter print deadline, our desk received an exciting tip about donated solar panels...",
-        "writingSample": "Ten minutes before our Karachi School Newsletter print deadline, our editorial desk received an urgent tip claiming alumni had donated twenty solar panels for the library wing. Although an eyewitness confirmed seeing crates unloaded at the gate, we refused to publish unverified evidence. Instead, we paused five minutes to cross-check the grant record with our administration office and learned the donation consisted of twelve high-efficiency panels. That quick verification prevented an embarrassing mistake, protected our newsletter’s credibility, and gave readers an objective, trustworthy front-page headline.",
+        "writingPrompt": "Write an 80–105 word newsroom log describing how your editorial team paused before print deadline, combined an eyewitness account with official verification, corrected an exaggerated count, and protected publication credibility.",
+        "writingPlaceholder": "Example: Ten minutes before our School Newsletter print deadline, our desk received an exciting tip about donated solar panels...",
+        "writingSample": "Ten minutes before our School Newsletter print deadline, our editorial desk received an urgent tip claiming alumni had donated twenty solar panels for the library wing. Although an eyewitness confirmed seeing crates unloaded at the gate, we refused to publish unverified evidence. Instead, we paused five minutes to cross-check the grant record with our administration office and learned the donation consisted of twelve high-efficiency panels. That quick verification prevented an embarrassing mistake, protected our newsletter’s credibility, and gave readers an objective, trustworthy front-page headline.",
         "rubricKeywords": [
           "credibility",
           "evidence",
@@ -1560,11 +1560,11 @@
       "totalMin": 18,
       "speakingMin": 11,
       "content": {
-        "whatToDo": "Deliver a poised 2-minute spoken media brief at the Quetta Student Press Colloquium summarizing a real public story objectively, flagging one potential bias, and recommending a clear verification step.",
+        "whatToDo": "Deliver a poised 2-minute spoken media brief at the Student Press Colloquium summarizing a real public story objectively, flagging one potential bias, and recommending a clear verification step.",
         "whyMatters": "Completing this Intermediate Stage capstone proves you can evaluate claims, spot bias, and report news objectively — unlocking the Advanced stage.",
         "urduIntro": "یہ انٹرمیڈیٹ اسٹیج کا اختتامی چیک پوائنٹ ہے! اس سبق میں آپ دو منٹ کا غیر جانبدار میڈیا بریف پیش کریں گے اور \"verify the source\" نیز \"very misleading\" جیسے درست معیاری جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Inter-School Media Literacy & Student Press Colloquium — Auditorium, Quetta",
+          "setting": "Inter-School Media Literacy & Student Press Colloquium — Auditorium",
           "role": "Student press representative delivering an objective 2-minute media-literacy analysis to teachers and peers",
           "goal": "Summarize a public story neutrally, identify one source of bias or sensational framing, and recommend verification while avoiding \"verify about\" and \"too much misleading\"."
         },
@@ -1606,7 +1606,7 @@
             "tip": "Clean intensifier \"very misleading\" without \"too much\"."
           },
           {
-            "sentence": "According to two independent outlets in Quetta, objective reporting reduces bias and builds public trust.",
+            "sentence": "According to two independent outlets, objective reporting reduces bias and builds public trust.",
             "tip": "Polished capstone closing weaving Unit 18 vocabulary."
           }
         ],
@@ -1627,15 +1627,15 @@
         "modelDialogue": [
           {
             "speaker": "Moderator Ayesha",
-            "line": "Welcome to our Quetta Student Press Colloquium, Hamza! Could you deliver your 2-minute media-literacy brief?",
-            "highlight": "Quetta Student Press Colloquium",
-            "urduGloss": "حمزہ، کوئٹہ اسٹوڈنٹ پریس کولوکوئم میں خوش آمدید! کیا آپ اپنا دو منٹ کا میڈیا لٹریسی بریف پیش کر سکتے ہیں؟"
+            "line": "Welcome to our Student Press Colloquium, Hamza! Could you deliver your 2-minute media-literacy brief?",
+            "highlight": "Student Press Colloquium",
+            "urduGloss": "حمزہ، اسٹوڈنٹ پریس کولوکوئم میں خوش آمدید! کیا آپ اپنا دو منٹ کا میڈیا لٹریسی بریف پیش کر سکتے ہیں؟"
           },
           {
             "speaker": "Hamza",
-            "line": "Thank you! This week a new report covered Quetta's solar water-saving initiative, yet a sensational online caption claimed reservoirs were completely empty.",
+            "line": "Thank you! This week a new report covered the solar water-saving initiative, yet a sensational online caption claimed reservoirs were completely empty.",
             "highlight": "a sensational online caption",
-            "urduGloss": "شکریہ! اس ہفتے ایک نئی رپورٹ میں کوئٹہ کے سولر واٹر سیونگ اقدام کا ذکر ہوا، مگر ایک سنسنی خیز آن لائن کیپشن نے دعویٰ کیا کہ ذخائر مکمل خالی ہیں۔"
+            "urduGloss": "شکریہ! اس ہفتے ایک نئی رپورٹ میں سولر واٹر سیونگ اقدام کا ذکر ہوا، مگر ایک سنسنی خیز آن لائن کیپشن نے دعویٰ کیا کہ ذخائر مکمل خالی ہیں۔"
           },
           {
             "speaker": "Moderator Ayesha",
@@ -1690,7 +1690,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Before forwarding breaking alerts in Quetta, students should always ______ the original source.",
+            "prompt": "1. Before forwarding breaking alerts, students should always ______ the original source.",
             "opts": [
               "verify about",
               "verifying about",
@@ -1750,8 +1750,8 @@
           }
         ],
         "writingPrompt": "Write a polished 75–120 word Intermediate Stage capstone media brief summarizing a regional news story objectively, explaining why one viral headline was very misleading, and outlining how readers can verify the source.",
-        "writingPlaceholder": "Example: At our Quetta Student Press Colloquium, our team compared an official water-conservation report with a viral online post...",
-        "writingSample": "At our Quetta Student Press Colloquium, our team compared an official water-conservation report with a viral post circulating on the internet. According to the verified district study, three neighbourhood campuses installed solar drip-irrigation systems that reduced daily water waste by thirty-five percent. In addition, an eyewitness school gardener told me that plants stayed healthier throughout May. However, a sensational online headline was very misleading because it reused a five-year-old drought photograph out of context and showed clear bias by ignoring engineer data. Before sharing dramatic claims, readers should verify the source, cross-check publication dates, and favour objective reporting.",
+        "writingPlaceholder": "Example: At our Student Press Colloquium, our team compared an official water-conservation report with a viral online post...",
+        "writingSample": "At our Student Press Colloquium, our team compared an official water-conservation report with a viral post circulating on the internet. According to the verified district study, three neighbourhood campuses installed solar drip-irrigation systems that reduced daily water waste by thirty-five percent. In addition, an eyewitness school gardener told me that plants stayed healthier throughout May. However, a sensational online headline was very misleading because it reused a five-year-old drought photograph out of context and showed clear bias by ignoring engineer data. Before sharing dramatic claims, readers should verify the source, cross-check publication dates, and favour objective reporting.",
         "rubricKeywords": [
           "verify",
           "source",
@@ -1767,8 +1767,8 @@
         ],
         "spiralReview": {
           "fromUnitId": "u23",
-          "prompt": "Bridge from Unit 17: pair empathetic, non-blaming poise from conflict resolution with objective journalistic reporting as you deliver your 2-minute Quetta Media Literacy Colloquium brief.",
-          "answerHint": "Try \"Good afternoon Quetta Colloquium — just as we de-escalate misunderstandings by checking facts first, responsible readers verify original sources before repeating dramatic headlines.\""
+          "prompt": "Bridge from Unit 17: pair empathetic, non-blaming poise from conflict resolution with objective journalistic reporting as you deliver your 2-minute Media Literacy Colloquium brief.",
+          "answerHint": "Try \"Good afternoon Colloquium — just as we de-escalate misunderstandings by checking facts first, responsible readers verify original sources before repeating dramatic headlines.\""
         },
         "connectedSpeech": [
           {

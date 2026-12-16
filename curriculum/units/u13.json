@@ -29,7 +29,7 @@
       "word": "hydration",
       "ipa": "/haɪˈdreɪ.ʃən/",
       "urdu": "جسم میں پانی کی مقدار",
-      "ex": "Good hydration matters even more during hot May afternoons in Multan."
+      "ex": "Good hydration matters even more during hot May afternoons."
     },
     {
       "word": "stamina",
@@ -119,7 +119,7 @@
         "whyMatters": "Accurate comparisons help you explain healthy choices persuasively in class discussions, school surveys, and daily conversations.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ روزمرہ خوراک، مشروبات اور نیند کے انتخاب کا درست موازنہ (healthier than, better than, more nutritious than) کیسے کریں اور \"more healthier\" جیسی عام غلطیوں سے کیسے بچیں۔",
         "scenario": {
-          "setting": "School Canteen Healthy-Menu Survey — Courtyard Tables, Lahore",
+          "setting": "School Canteen Healthy-Menu Survey — Courtyard Tables",
           "role": "Student comparing snack and drink options with a classmate for a school health survey",
           "goal": "Compare two food or sleep choices clearly using clean comparatives and one practical health reason."
         },
@@ -157,7 +157,7 @@
             "tip": "Uses \"more nutritious than\" cleanly with a longer adjective."
           },
           {
-            "sentence": "Drinking plain water is better than sugary soda, especially on warm Lahore afternoons.",
+            "sentence": "Drinking plain water is better than sugary soda, especially on warm afternoons.",
             "tip": "Uses \"better than\" accurately to compare two drinks."
           },
           {
@@ -182,9 +182,9 @@
         "modelDialogue": [
           {
             "speaker": "Zainab",
-            "line": "Hi Hamza! Are you helping with the Lahore canteen healthy-menu survey during break?",
+            "line": "Hi Hamza! Are you helping with the canteen healthy-menu survey during break?",
             "highlight": "healthy-menu survey",
-            "urduGloss": "سلام حمزہ! کیا آپ بریک کے دوران لاہور کینٹین کے صحت مند مینو سروے میں مدد کر رہے ہیں؟"
+            "urduGloss": "سلام حمزہ! کیا آپ بریک کے دوران کینٹین کے صحت مند مینو سروے میں مدد کر رہے ہیں؟"
           },
           {
             "speaker": "Hamza",
@@ -305,8 +305,8 @@
           }
         ],
         "writingPrompt": "Write a 55–100 word healthy-canteen recommendation comparing two school snacks and two drinks using accurate comparatives and practical reasons.",
-        "writingPlaceholder": "Example: When we weigh the options for our school break in Lahore, fresh fruit is much healthier than packaged chips...",
-        "writingSample": "When we weigh the options for our school break in Lahore, fresh fruit and roasted chickpeas are far healthier than packaged chips. They are also more nutritious and give steady energy instead of a quick sugar crash. For drinks, cool lemon water is much better than fizzy soda because good hydration keeps students alert during afternoon labs. Overall, a balanced snack is preferable to fried fast food and helps everyone focus better in class.",
+        "writingPlaceholder": "Example: When we weigh the options for our school break, fresh fruit is much healthier than packaged chips...",
+        "writingSample": "When we weigh the options for our school break, fresh fruit and roasted chickpeas are far healthier than packaged chips. They are also more nutritious and give steady energy instead of a quick sugar crash. For drinks, cool lemon water is much better than fizzy soda because good hydration keeps students alert during afternoon labs. Overall, a balanced snack is preferable to fried fast food and helps everyone focus better in class.",
         "rubricKeywords": [
           "healthier",
           "nutritious",
@@ -363,7 +363,7 @@
         "whyMatters": "Weighing pros and cons clearly shows thoughtful Developing-stage reasoning instead of one-sided opinions.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ورزش اور فعال رہنے کی دو عادات کے فوائد اور فرق کو \"prefer X to Y\"، \"whereas\" اور \"the + superlative\" کے ساتھ درست انداز میں کیسے بیان کریں۔",
         "scenario": {
-          "setting": "Morning Walk vs. Evening Sports Club Debate — Sports Field, Rawalpindi",
+          "setting": "Morning Walk vs. Evening Sports Club Debate — Sports Field",
           "role": "Student weighing the benefits of brisk morning walks against evening team sports",
           "goal": "State your preference using \"prefer X to Y\", contrast both options with \"whereas\", and include an accurate superlative with \"the\"."
         },
@@ -379,7 +379,7 @@
         "keyRules": [
           {
             "title": "Pair \"Prefer\" With \"To\"",
-            "rule": "Write \"I prefer cycling to running\" or \"I prefer morning walks to late-night workouts\" — never \"prefer ... than\".",
+            "rule": "Write \"I prefer cycling to running\" or \"I prefer morning walks to late-night workouts\" — never \"prefer... than\".",
             "example": "I prefer brisk morning walks to heavy evening workouts because the air feels cooler."
           },
           {
@@ -388,7 +388,7 @@
             "example": "Consistency is the most effective habit for building stamina over the school term."
           },
           {
-            "title": "Balance Two Sides With \"Whereas\" & \"As ... As\"",
+            "title": "Balance Two Sides With \"Whereas\" & \"As... As\"",
             "rule": "Use \"whereas\" to show a crisp trade-off, and \"as energetic as\" to show equal strength.",
             "example": "Morning walks calm the mind, whereas evening cricket builds team spirit and stamina."
           }
@@ -401,7 +401,7 @@
             "tip": "Uses \"prefer X to Y\" accurately with a clear health reason."
           },
           {
-            "sentence": "Saad is the tallest sprinter on our Rawalpindi team, yet Tariq is just as energetic as him.",
+            "sentence": "Saad is the tallest sprinter on our team, yet Tariq is just as energetic as him.",
             "tip": "Includes \"the\" before \"tallest\" and compares evenly with \"as energetic as\"."
           },
           {
@@ -426,9 +426,9 @@
         "modelDialogue": [
           {
             "speaker": "Usman",
-            "line": "Do you stay active with a morning walk before school, or do you join the evening sports club in Rawalpindi?",
+            "line": "Do you stay active with a morning walk before school, or do you join the evening sports club?",
             "highlight": "stay active",
-            "urduGloss": "کیا آپ اسکول سے پہلے صبح کی سیر سے متحرک رہتے ہیں، یا راولپنڈی میں شام کے اسپورٹس کلب میں شامل ہوتے ہیں؟"
+            "urduGloss": "کیا آپ اسکول سے پہلے صبح کی سیر سے متحرک رہتے ہیں، یا شام کے اسپورٹس کلب میں شامل ہوتے ہیں؟"
           },
           {
             "speaker": "Amina",
@@ -537,7 +537,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Bilal is ______ badminton athlete in our Rawalpindi inter-house squad.",
+            "prompt": "5. Bilal is ______ badminton athlete in our inter-house squad.",
             "opts": [
               "fastest",
               "the fastest",
@@ -548,9 +548,9 @@
             "explanation": "Superlatives require \"the\" before \"-est\" (\"the fastest\")."
           }
         ],
-        "writingPrompt": "Write a 60–105 word comparison weighing morning walks against evening team sports for students in Rawalpindi, stating your clear preference and the single best habit for stamina.",
+        "writingPrompt": "Write a 60–105 word comparison weighing morning walks against evening team sports for students, stating your clear preference and the single best habit for stamina.",
         "writingPlaceholder": "Example: Staying active after homework matters for every learner. Personally, I prefer morning walks to evening matches...",
-        "writingSample": "Staying active helps students feel alert and well-rested throughout the term. When I weigh both options in Rawalpindi, I prefer brisk morning walks to late evening matches. A morning walk takes only twenty minutes and clears the mind before assembly, whereas evening cricket builds stronger stamina and teamwork. Both habits work well if practiced in moderation with proper hydration. Ultimately, choosing the most consistent twenty-minute routine is the best way to stay energetic without losing study time.",
+        "writingSample": "Staying active helps students feel alert and well-rested throughout the term. When I weigh both options, I prefer brisk morning walks to late evening matches. A morning walk takes only twenty minutes and clears the mind before assembly, whereas evening cricket builds stronger stamina and teamwork. Both habits work well if practiced in moderation with proper hydration. Ultimately, choosing the most consistent twenty-minute routine is the best way to stay energetic without losing study time.",
         "rubricKeywords": [
           "prefer",
           "whereas",
@@ -560,13 +560,13 @@
           "active"
         ],
         "writingChecklist": [
-          "Use \"prefer X to Y\" cleanly without writing \"prefer ... than\".",
+          "Use \"prefer X to Y\" cleanly without writing \"prefer... than\".",
           "Check every superlative (\"the best\", \"the most consistent\") for the required article \"the\".",
           "Contrast two clear trade-offs smoothly using \"whereas\"."
         ],
         "connectedSpeech": [
           {
-            "phrase": "prefer ... to",
+            "phrase": "prefer... to",
             "linkingGuide": "prih-FER [A] tuh [B]",
             "ipa": "/prɪˈfɜː ... tə/",
             "tip": "Stress your chosen routine and glide lightly through \"to\" before the second option."
@@ -602,7 +602,7 @@
         "whyMatters": "Comparing cost, taste, and nutrition calmly in group meetings helps you persuade peers with evidence instead of stubbornness.",
         "urduIntro": "اس رول پلے سبق میں آپ اسکول ہیلتھ کمیٹی کے اجلاس میں قیمت، ذائقے اور غذائیت کا موازنہ کر کے صحت مند ناشتوں پر اتفاق کریں گے اور \"cheaper\" نیز \"avoid eating\" جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Student Health Committee Tasting & Menu Meeting — Canteen Pavilion, Karachi",
+          "setting": "Student Health Committee Tasting & Menu Meeting — Canteen Pavilion",
           "role": "Student committee member comparing snack samples to pick two fresh items for the new term",
           "goal": "Weigh affordability, taste, and nutrition politely, recommend cutting down on fried snacks, and agree on two balanced menu additions."
         },
@@ -665,9 +665,9 @@
         "modelDialogue": [
           {
             "speaker": "Fatima",
-            "line": "Welcome to our Karachi canteen tasting meeting, Saad! Let us weigh the options for our two new break-time snacks.",
+            "line": "Welcome to our canteen tasting meeting, Saad! Let us weigh the options for our two new break-time snacks.",
             "highlight": "weigh the options",
-            "urduGloss": "سعد، کراچی کینٹین کے ذائقہ جانچ اجلاس میں خوش آمدید! آئیں بریک کے دو نئے ناشتوں کے مختلف پہلوؤں کا موازنہ کریں۔"
+            "urduGloss": "سعد، کینٹین کے ذائقہ جانچ اجلاس میں خوش آمدید! آئیں بریک کے دو نئے ناشتوں کے مختلف پہلوؤں کا موازنہ کریں۔"
           },
           {
             "speaker": "Saad",
@@ -718,7 +718,7 @@
           "Spiced chickpea chaat is cheaper and far more nutritious than packaged biscuits.",
           "Students should avoid eating fried snacks daily and cut down on sugary fizzy drinks."
         ],
-        "speakPrompt": "Role-play a Karachi Student Health Committee meeting choosing two new canteen items. Compare price, taste, and nutrition, advise classmates what to avoid eating daily, and reach an agreement.",
+        "speakPrompt": "Role-play a Student Health Committee meeting choosing two new canteen items. Compare price, taste, and nutrition, advise classmates what to avoid eating daily, and reach an agreement.",
         "speakStarter": "\"When we weigh cost and nutrition, ______ is cheaper than ______. Also, students should avoid eating ______ daily, so ______ is preferable to ______.\"",
         "speakingFrame": [
           "1. Compare cost & nutrition: \"First, ______ is cheaper and more nutritious than ______.\"",
@@ -740,7 +740,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Last Tuesday our Karachi student committee ______ four seasonal canteen snacks.",
+            "prompt": "2. Last Tuesday our student committee ______ four seasonal canteen snacks.",
             "opts": [
               "tasted",
               "tastes",
@@ -788,8 +788,8 @@
           }
         ],
         "writingPrompt": "Write a 60–105 word canteen-committee summary recommending two affordable, nutritious snacks for your school, explaining why students should cut down on fried items and avoid eating sugary snacks daily.",
-        "writingPlaceholder": "Example: During our Karachi health committee meeting, we weighed the options for affordable, nutritious break-time snacks...",
-        "writingSample": "During our Karachi health committee meeting, we weighed the options for affordable, tasty canteen snacks. First, spiced chickpea chaat is much cheaper and far more nutritious than packaged biscuits. Second, fresh seasonal fruit paired with cool mint lemonade is preferable to fizzy soda because proper hydration keeps learners alert through afternoon classes. While occasional treats are fine in moderation, students should avoid eating greasy fried snacks every day and cut down on excess sugar. Therefore, we recommend adding both balanced options this Monday.",
+        "writingPlaceholder": "Example: During our health committee meeting, we weighed the options for affordable, nutritious break-time snacks...",
+        "writingSample": "During our health committee meeting, we weighed the options for affordable, tasty canteen snacks. First, spiced chickpea chaat is much cheaper and far more nutritious than packaged biscuits. Second, fresh seasonal fruit paired with cool mint lemonade is preferable to fizzy soda because proper hydration keeps learners alert through afternoon classes. While occasional treats are fine in moderation, students should avoid eating greasy fried snacks every day and cut down on excess sugar. Therefore, we recommend adding both balanced options this Monday.",
         "rubricKeywords": [
           "cheaper",
           "nutritious",
@@ -841,7 +841,7 @@
         "whyMatters": "Distinguishing \"fewer\" from \"less\" and structuring comparison paragraphs cleanly lifts both your writing accuracy and spoken clarity.",
         "urduIntro": "اس سبق میں آپ امتحانات کے دوران نیند، پانی اور مطالعے کی عادات پر ایک متوازن موازنہ پیراگراف لکھیں گے اور گنی جانے والی چیزوں کے لیے \"fewer students\" نیز \"easier\" کا درست استعمال سیکھیں گے۔",
         "scenario": {
-          "setting": "Healthy Exam-Week Habits Bulletin — Student Noticeboard, Sialkot",
+          "setting": "Healthy Exam-Week Habits Bulletin — Student Noticeboard",
           "role": "Student wellness writer comparing late-night cramming against early sleep and steady hydration",
           "goal": "Write and speak a 3-part comparison paragraph (Two Choices -> Contrasted Evidence -> Recommendation) with zero \"less students\" or \"more easy\" slips."
         },
@@ -904,9 +904,9 @@
         "modelDialogue": [
           {
             "speaker": "Mariam",
-            "line": "Our exam-week wellness bulletin for the Sialkot noticeboard is almost ready, Bilal! What surprised you most in our survey?",
+            "line": "Our exam-week wellness bulletin for the noticeboard is almost ready, Bilal! What surprised you most in our survey?",
             "highlight": "wellness bulletin",
-            "urduGloss": "بلال، سیالکوٹ کے نوٹس بورڈ کے لیے ہمارا امتحانی ہفتے کا صحت بلیٹن تقریباً تیار ہے! ہمارے سروے میں کس بات نے آپ کو سب سے زیادہ حیران کیا؟"
+            "urduGloss": "بلال، اسکول کے نوٹس بورڈ کے لیے ہمارا امتحانی ہفتے کا صحت بلیٹن تقریباً تیار ہے! ہمارے سروے میں کس بات نے آپ کو سب سے زیادہ حیران کیا؟"
           },
           {
             "speaker": "Bilal",
@@ -1027,8 +1027,8 @@
           }
         ],
         "writingPrompt": "Write a structured 65–110 word exam-week wellness bulletin comparing late-night cramming with an early-sleep, steady-hydration habit, and recommend the healthier routine.",
-        "writingPlaceholder": "Example: During exam week in Sialkot, fewer students protect their sleep and hydration than on ordinary school days...",
-        "writingSample": "During exam week in Sialkot, fewer students protect their sleep and daily hydration than during ordinary weeks. Some classmates believe midnight cramming covers more chapters, whereas resting for eight hours actually builds stronger mental stamina. Being well-rested makes recalling formulas far easier and leads to fewer careless mistakes during morning quizzes. Drinking plain water steadily also brings less fatigue and keeps your mind alert without sugary drinks. Therefore, a balanced evening schedule is clearly preferable to staying up late.",
+        "writingPlaceholder": "Example: During exam week, fewer students protect their sleep and hydration than on ordinary school days...",
+        "writingSample": "During exam week, fewer students protect their sleep and daily hydration than during ordinary weeks. Some classmates believe midnight cramming covers more chapters, whereas resting for eight hours actually builds stronger mental stamina. Being well-rested makes recalling formulas far easier and leads to fewer careless mistakes during morning quizzes. Drinking plain water steadily also brings less fatigue and keeps your mind alert without sugary drinks. Therefore, a balanced evening schedule is clearly preferable to staying up late.",
         "rubricKeywords": [
           "fewer",
           "easier",
@@ -1080,7 +1080,7 @@
         "whyMatters": "Friends listen when advice sounds encouraging and practical rather than bossy — empathetic register turns health talk into lasting teamwork.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ساتھیوں کو صحت اور اچھی عادات کے مشورے تنقیدی انداز کے بجائے ہمدردانہ اور حوصلہ افزا لہجے میں کیسے دیے جائیں۔",
         "scenario": {
-          "setting": "School Sports Ground & Hydration Break, Rawalpindi",
+          "setting": "School Sports Ground & Hydration Break",
           "role": "Athletics Captain chatting warmly with a teammate who feels tired after buying fizzy drinks at break",
           "goal": "Offer an encouraging hydration and snack swap using \"beneficial\", \"refreshing\", \"cut down on\", \"in the long run\", and \"preferable\"."
         },
@@ -1107,7 +1107,7 @@
           {
             "title": "Offer an Easy Swap With \"Preferable to\"",
             "rule": "Suggest one realistic, affordable alternative your classmate can actually try during break.",
-            "example": "A chilled bottle of lemon water is preferable to sweet soda on hot Rawalpindi afternoons."
+            "example": "A chilled bottle of lemon water is preferable to sweet soda on hot afternoons."
           }
         ],
         "badExample": "\"You are taking too much sugar and it is your fault you feel tired. Water is more healthier than soda.\"",
@@ -1143,9 +1143,9 @@
         "modelDialogue": [
           {
             "speaker": "Hamza",
-            "line": "Ugh, my legs feel heavy after just two laps on the Rawalpindi track, even though I drank a fizzy soda at break.",
+            "line": "Ugh, my legs feel heavy after just two laps on the track, even though I drank a fizzy soda at break.",
             "highlight": "even though I drank a fizzy soda",
-            "urduGloss": "اف، راولپنڈی ٹریک پر صرف دو چکر لگانے کے بعد میری ٹانگیں بھاری لگ رہی ہیں، حالانکہ میں نے بریک میں فزی سوڈا پیا تھا۔"
+            "urduGloss": "اف، ٹریک پر صرف دو چکر لگانے کے بعد میری ٹانگیں بھاری لگ رہی ہیں، حالانکہ میں نے بریک میں فزی سوڈا پیا تھا۔"
           },
           {
             "speaker": "Zain",
@@ -1219,12 +1219,12 @@
           "Cool lemon water is much healthier and more refreshing than fizzy soda after sports practice.",
           "Cutting down on sugary drinks is truly beneficial for steady stamina in the long run."
         ],
-        "speakPrompt": "Speak for 45–60 seconds to a classmate on the Rawalpindi sports ground who feels sluggish after break. Share one empathetic experience, compare a refreshing healthy swap against fizzy drinks, and explain why it is beneficial in the long run without sounding judgmental.",
+        "speakPrompt": "Speak for 45–60 seconds to a classmate on the sports ground who feels sluggish after break. Share one empathetic experience, compare a refreshing healthy swap against fizzy drinks, and explain why it is beneficial in the long run without sounding judgmental.",
         "speakStarter": "\"I used to feel sluggish after break too. Switching to ______ is much healthier and more refreshing than ______, and cutting down on ______ is really beneficial in the long run because ______.\"",
         "speakingFrame": [
           "Empathize first (\"I used to feel tired after break too...\").",
           "Offer a clean comparison (\"much healthier\", \"more refreshing\", \"preferable to\").",
-          "Explain the lasting payoff (\"Cutting down on ... is beneficial in the long run\")."
+          "Explain the lasting payoff (\"Cutting down on... is beneficial in the long run\")."
         ],
         "grammarQs": [
           {
@@ -1289,8 +1289,8 @@
           }
         ],
         "writingPrompt": "Write a 70–100 word supportive note to a teammate comparing refreshing hydration choices against sugary drinks and explaining why small swaps are beneficial in the long run.",
-        "writingPlaceholder": "Example: During sports practice in Rawalpindi, I used to feel sluggish after fizzy drinks. Switching to cool lemon water is much healthier and more refreshing...",
-        "writingSample": "After athletics practice on our Rawalpindi sports ground, I used to feel sluggish whenever I grabbed fizzy soda at break. Switching to chilled lemon water and seasonal fruit proved much healthier and far more refreshing on warm afternoons. Sugary drinks create a brief rush followed by tiredness, whereas steady hydration keeps your stamina strong through every lap. Cutting down on heavy sugar gradually is genuinely beneficial in the long run, and carrying a refillable bottle is easily preferable to buying sweet drinks every single day.",
+        "writingPlaceholder": "Example: During sports practice, I used to feel sluggish after fizzy drinks. Switching to cool lemon water is much healthier and more refreshing...",
+        "writingSample": "After athletics practice on our sports ground, I used to feel sluggish whenever I grabbed fizzy soda at break. Switching to chilled lemon water and seasonal fruit proved much healthier and far more refreshing on warm afternoons. Sugary drinks create a brief rush followed by tiredness, whereas steady hydration keeps your stamina strong through every lap. Cutting down on heavy sugar gradually is genuinely beneficial in the long run, and carrying a refillable bottle is easily preferable to buying sweet drinks every single day.",
         "rubricKeywords": [
           "healthier",
           "refreshing",
@@ -1315,11 +1315,11 @@
       "totalMin": 15,
       "speakingMin": 9,
       "content": {
-        "whatToDo": "Run a brisk 6-turn peer-coaching role-play in the Peshawar school library weighing late-night cramming against restful sleep, hydration, and short active breaks.",
+        "whatToDo": "Run a brisk 6-turn peer-coaching role-play in the school library weighing late-night cramming against restful sleep, hydration, and short active breaks.",
         "whyMatters": "Fluency grows fastest when you weigh real trade-offs aloud at natural speed, helping a stressed friend choose a consistent exam-week schedule.",
-        "urduIntro": "پشاور کی اسکول لائبریری میں ایک تیز رفتار مکالمے کے ذریعے امتحانی ہفتے کے لیے نیند، مطالعے اور ہلکی ورزش کا متوازن منصوبہ بنائیں۔",
+        "urduIntro": "اسکول کی لائبریری میں ایک تیز رفتار مکالمے کے ذریعے امتحانی ہفتے کے لیے نیند، مطالعے اور ہلکی ورزش کا متوازن منصوبہ بنائیں۔",
         "scenario": {
-          "setting": "After-School Library Table, Peshawar",
+          "setting": "After-School Library Table",
           "role": "Peer Study Mentor helping a worried classmate redesign a late-night cramming timetable into a balanced exam-week plan",
           "goal": "Weigh the options aloud using \"well-rested\", \"alert\", \"consistent\", \"stay active\", and \"weigh the options\" while keeping comparisons natural."
         },
@@ -1382,9 +1382,9 @@
         "modelDialogue": [
           {
             "speaker": "Amina",
-            "line": "I stayed awake late into the night revising chemistry in Peshawar, and now my eyes feel heavy before our mock paper.",
+            "line": "I stayed awake late into the night revising chemistry, and now my eyes feel heavy before our mock paper.",
             "highlight": "stayed awake late into the night",
-            "urduGloss": "میں پشاور میں کیمسٹری کی تیاری کے لیے رات دیر تک جاگتی رہی، اور اب ماک پیپر سے پہلے میری آنکھیں بھاری لگ رہی ہیں۔"
+            "urduGloss": "میں کیمسٹری کی تیاری کے لیے رات دیر تک جاگتی رہی، اور اب ماک پیپر سے پہلے میری آنکھیں بھاری لگ رہی ہیں۔"
           },
           {
             "speaker": "Sana",
@@ -1464,7 +1464,7 @@
           "When we weigh the options, being well-rested is far better for memory than midnight cramming.",
           "A consistent plan with short active breaks keeps you alert and prevents careless exam mistakes."
         ],
-        "speakPrompt": "Deliver a 60-second role-play coaching turn at a Peshawar school library table. Reassure your worried friend, contrast staying awake late with being well-rested, and propose a consistent evening routine with active breaks and steady hydration.",
+        "speakPrompt": "Deliver a 60-second role-play coaching turn at a school library table. Reassure your worried friend, contrast staying awake late with being well-rested, and propose a consistent evening routine with active breaks and steady hydration.",
         "speakStarter": "\"I know finals feel stressful, yet when we weigh the options, being well-rested is far better for memory than ______. Let us build a consistent plan: first ______, then take a quick walk to stay active so you stay ______ tomorrow.\"",
         "speakingFrame": [
           "Validate your friend’s exam pressure warmly.",
@@ -1534,8 +1534,8 @@
           }
         ],
         "writingPrompt": "Write a 70–100 word balanced exam-week sleep and study plan comparing late-night cramming with a consistent schedule that keeps you alert and active.",
-        "writingPlaceholder": "Example: During finals week in Peshawar, our study pair weighed the options and replaced midnight cramming with a consistent evening plan...",
-        "writingSample": "During finals week at our Peshawar school library, my study partner and I weighed the options after realizing that staying awake late left us exhausted. Being well-rested is far better for sharp memory than cramming past midnight. Therefore, we designed a consistent schedule with two focused forty-five-minute revision blocks after afternoon tea, followed by a brisk ten-minute courtyard walk to stay active. Drinking plain water steadily instead of sugary drinks also kept us alert through every morning paper and led to far fewer careless slips.",
+        "writingPlaceholder": "Example: During finals week, our study pair weighed the options and replaced midnight cramming with a consistent evening plan...",
+        "writingSample": "During finals week at our school library, my study partner and I weighed the options after realizing that staying awake late left us exhausted. Being well-rested is far better for sharp memory than cramming past midnight. Therefore, we designed a consistent schedule with two focused forty-five-minute revision blocks after afternoon tea, followed by a brisk ten-minute courtyard walk to stay active. Drinking plain water steadily instead of sugary drinks also kept us alert through every morning paper and led to far fewer careless slips.",
         "rubricKeywords": [
           "consistent",
           "alert",
@@ -1564,14 +1564,14 @@
         "whyMatters": "Comparing choices logically and recommending balanced habits prepares you to explain complex decisions fluently across the Developing stage.",
         "urduIntro": "اس چیک پوائنٹ سبق میں آپ طلبہ کی صحت کی دو عادات کا دو منٹ کا متوازن موازنہ پیش کریں گے اور \"the easiest habit\" نیز \"Compared to last term\" جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "School Wellness Awareness Showcase — Assembly Courtyard, Multan",
+          "setting": "School Wellness Awareness Showcase — Assembly Courtyard",
           "role": "Student wellness ambassador giving a 2-minute comparison talk recommending one realistic healthy habit",
           "goal": "Weigh two everyday habits clearly using Unit 9 vocabulary while avoiding \"the most easiest\" and \"compared than\"."
         },
         "spotTheSlip": {
           "prompt": "Spot the doubled superlative and wrong preposition after \"compared\", then reveal the polished English sentence:",
-          "slipSentence": "Compared than last term, carrying a water bottle is the most easiest habit for Multan summers.",
-          "correctedSentence": "Compared to last term, carrying a water bottle is the easiest habit for Multan summers.",
+          "slipSentence": "Compared than last term, carrying a water bottle is the most easiest habit for summers.",
+          "correctedSentence": "Compared to last term, carrying a water bottle is the easiest habit for summers.",
           "why": "Say \"Compared to\" (or \"Compared with\", never \"Compared than\"), and use \"the easiest\" without adding \"most\"."
         },
         "conceptTitle": "Checkpoint Polish: Clean Superlatives & \"Compared To\"",
@@ -1581,7 +1581,7 @@
           {
             "title": "Never Double \"Most\" + \"-est\"",
             "rule": "Say \"the easiest habit\", \"the healthiest snack\", and \"the most balanced routine\" — never \"the most easiest\".",
-            "example": "Carrying a refillable water bottle is the easiest way to protect hydration in Multan."
+            "example": "Carrying a refillable water bottle is the easiest way to protect hydration."
           },
           {
             "title": "Pair \"Compared\" With \"To\" or \"With\"",
@@ -1627,9 +1627,9 @@
         "modelDialogue": [
           {
             "speaker": "Teacher Hina",
-            "line": "Welcome to our Multan Wellness Awareness Showcase, Tariq! Which two daily habits did you compare for your talk?",
-            "highlight": "Multan Wellness Awareness Showcase",
-            "urduGloss": "طارق، ہمارے ملتان ویلنیس آگاہی شوکیس میں خوش آمدید! آپ نے اپنی تقریر کے لیے کون سی دو روزمرہ عادات کا موازنہ کیا؟"
+            "line": "Welcome to our Wellness Awareness Showcase, Tariq! Which two daily habits did you compare for your talk?",
+            "highlight": "Wellness Awareness Showcase",
+            "urduGloss": "طارق، ہمارے ویلنیس آگاہی شوکیس میں خوش آمدید! آپ نے اپنی تقریر کے لیے کون سی دو روزمرہ عادات کا موازنہ کیا؟"
           },
           {
             "speaker": "Tariq",
@@ -1714,7 +1714,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Steady hydration ______ students stay alert and focused throughout warm Multan afternoons.",
+            "prompt": "3. Steady hydration ______ students stay alert and focused throughout warm afternoons.",
             "opts": [
               "helps",
               "help",
@@ -1750,8 +1750,8 @@
           }
         ],
         "writingPrompt": "Write a polished 65–115 word Wellness Showcase reflection comparing your habits today with last term, weighing two healthy choices, and recommending the easiest balanced habit for classmates.",
-        "writingPlaceholder": "Example: Compared to last term, I feel much more alert and well-rested during school in Multan. I prefer drinking lemon water to...",
-        "writingSample": "Compared to last term, I feel far more alert and well-rested during school in Multan. Earlier I bought sugary drinks during break, whereas now I prefer cool water to fizzy soda and cut down on packaged snacks. Nutritious home-cooked meals are cheaper and much healthier than oily fast food, and I avoid eating heavy fried snacks every day. Practicing screen moderation before bed also builds stronger morning stamina and leads to fewer careless test mistakes. Overall, carrying a refillable water bottle is the easiest habit any student can start today.",
+        "writingPlaceholder": "Example: Compared to last term, I feel much more alert and well-rested during school. I prefer drinking lemon water to...",
+        "writingSample": "Compared to last term, I feel far more alert and well-rested during school. Earlier I bought sugary drinks during break, whereas now I prefer cool water to fizzy soda and cut down on packaged snacks. Nutritious home-cooked meals are cheaper and much healthier than oily fast food, and I avoid eating heavy fried snacks every day. Practicing screen moderation before bed also builds stronger morning stamina and leads to fewer careless test mistakes. Overall, carrying a refillable water bottle is the easiest habit any student can start today.",
         "rubricKeywords": [
           "compared",
           "prefer",

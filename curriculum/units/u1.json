@@ -41,7 +41,7 @@
       "word": "teammate",
       "ipa": "/ˈtiːm.meɪt/",
       "urdu": "ساتھی / ٹیم کا رکن",
-      "ex": "Every teammate helped prepare labels for our Faisalabad science fair booth."
+      "ex": "Every teammate helped prepare labels for our science fair booth."
     },
     {
       "word": "exhibition",
@@ -53,7 +53,7 @@
       "word": "progress",
       "ipa": "/ˈprəʊ.ɡres/",
       "urdu": "پیش رفت",
-      "ex": "Hamza shared a brief progress update with our computer lab teacher in Multan."
+      "ex": "Hamza shared a brief progress update with our computer lab teacher."
     },
     {
       "word": "take turns",
@@ -119,7 +119,7 @@
         "whyMatters": "Repeating back what someone said proves you listened and keeps group work calm and productive.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ گروپ ورک کے دوران شائستہ انداز میں اپنی باری کیسے لیں اور ساتھی کی بات مختصراً کیسے دہرائیں۔",
         "scenario": {
-          "setting": "School Science Exhibition Planning — Computer Lab, Lahore",
+          "setting": "School Science Exhibition Planning — Computer Lab",
           "role": "Team Member planning a clean-energy exhibit with two classmates",
           "goal": "Listen closely to a partner’s suggestion, paraphrase their key idea politely, and add one helpful improvement."
         },
@@ -306,7 +306,7 @@
         ],
         "writingPrompt": "Write 3–4 sentences summarizing a group project you worked on and how each teammate contributed.",
         "writingPlaceholder": "Example: Last week our group collaborated on a science poster. Ali gathered the facts, and I contributed the diagram...",
-        "writingSample": "Last week our school group collaborated on a clean-energy project for the Lahore science exhibition. My partner Ayesha explained the main solar diagram, and I contributed two real measurements from our courtyard test. Whenever a teammate looked unsure, we paused politely to clarify each step together. Listening closely helped our whole team stay calm, organized, and proud of our presentation.",
+        "writingSample": "Last week our school group collaborated on a clean-energy project for the science exhibition. My partner Ayesha explained the main solar diagram, and I contributed two real measurements from our courtyard test. Whenever a teammate looked unsure, we paused politely to clarify each step together. Listening closely helped our whole team stay calm, organized, and proud of our presentation.",
         "rubricKeywords": [
           "collaborate",
           "contribute",
@@ -358,7 +358,7 @@
         "whyMatters": "Polite turn-taking shows respect, keeps everyone involved, and helps the group reach clearer conclusions.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ گروپ ورک میں خاموش ساتھیوں کو مؤدبانہ طور پر بولنے کی دعوت کیسے دیں اور ان کی بات کو اپنے الفاظ میں کیسے دہرائیں۔",
         "scenario": {
-          "setting": "Biology Ecosystem Poster preparation — Science Room, Rawalpindi",
+          "setting": "Biology Ecosystem Poster preparation — Science Room",
           "role": "Team member collaborating with two classmates on a poster about local ecosystems",
           "goal": "Listen to a quieter classmate’s suggestion, paraphrase it politely, and hand the floor back using a courteous phrase."
         },
@@ -545,7 +545,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a group activity in class where you invited a quieter classmate to speak, repeated their idea, and added your suggestion.",
         "writingPlaceholder": "Example: In our biology class we were making a poster about the local river. I asked Ayesha to share her thoughts...",
-        "writingSample": "In our biology class in Rawalpindi, our team designed a colourful ecosystem poster together. Because Fatima had not spoken yet, I paused to invite her politely to take a turn and share her suggestion. She proposed drawing a small wetland pond, so I paraphrased her main point before suggesting reeds around the water. Whenever someone felt unsure, we clarified each label calmly as a team.",
+        "writingSample": "In our biology class, our team designed a colourful ecosystem poster together. Because Fatima had not spoken yet, I paused to invite her politely to take a turn and share her suggestion. She proposed drawing a small wetland pond, so I paraphrased her main point before suggesting reeds around the water. Whenever someone felt unsure, we clarified each label calmly as a team.",
         "rubricKeywords": [
           "invite",
           "paraphrase",
@@ -597,7 +597,7 @@
         "whyMatters": "Sharing responsibilities smoothly keeps the team organized and ensures every part of the booth is ready on time.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ سائنس فیئر کے اسٹال کی تیاری میں کیسے شائستگی سے اپنی باری لیں اور کاموں کی تقسیم واضح کریں۔",
         "scenario": {
-          "setting": "Annual Science Fair Booth Setup — School Courtyard Pavilion, Faisalabad",
+          "setting": "Annual Science Fair Booth Setup — School Courtyard Pavilion",
           "role": "Team member coordinating the booth with two classmates",
           "goal": "Listen to a partner’s suggestion, repeat their main point in your own words, and agree on who will bring which material."
         },
@@ -651,8 +651,8 @@
             "explanation": "\"Explain\" needs the object first, then the indirect object \"to me\"."
           },
           {
-            "commonSlip": "Reply back quickly",
-            "naturalEnglish": "Reply quickly",
+            "commonSlip": "Please reply back quickly to our project group.",
+            "naturalEnglish": "Please reply quickly to our project group.",
             "urduHint": "اردو میں \"جلدی جواب دو\" کہا جاتا ہے، لیکن \"reply\" کے بعد \"back\" کی ضرورت نہیں۔",
             "explanation": "\"Reply\" already implies a response, so just add the adverb \"quickly\"."
           }
@@ -784,7 +784,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing how your group planned the science-fair booth, who prepared each part, and how you clarified any doubts.",
         "writingPlaceholder": "Example: Our team decided to use recycled cardboard for the booth. I gathered the cardboard, Fatima prepared the experiment, and we clarified the safety steps together...",
-        "writingSample": "Our team collaborated smoothly to prepare our Faisalabad science fair booth using sturdy recycled cardboard. We divided every task fairly: I contributed the display panels, Zainab tested the solar demo, and Saad arranged the visitor handout. Whenever anyone felt unsure about the wiring sequence, we paused politely to clarify each step together so our fair exhibit was ready before Friday morning.",
+        "writingSample": "Our team collaborated smoothly to prepare our science fair booth using sturdy recycled cardboard. We divided every task fairly: I contributed the display panels, Zainab tested the solar demo, and Saad arranged the visitor handout. Whenever anyone felt unsure about the wiring sequence, we paused politely to clarify each step together so our fair exhibit was ready before Friday morning.",
         "rubricKeywords": [
           "collaborate",
           "contribute",
@@ -836,7 +836,7 @@
         "whyMatters": "Summarizing clearly shows you understood the work, keeps the group on track, and builds confidence when speaking to teachers.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ٹیم کے کام کی پیش رفت کیسے واضح طور پر بیان کی جائے اور آئندہ کے لیے مؤدبانہ تجاویز کیسے دیں۔",
         "scenario": {
-          "setting": "Computer Lab, Multan – giving a progress update to the lab teacher",
+          "setting": "Computer Lab – giving a progress update to the lab teacher",
           "role": "Student reporting the group’s work on a coding project",
           "goal": "Listen to a partner’s brief report, paraphrase it accurately, and add one helpful next-step suggestion."
         },
@@ -884,14 +884,14 @@
         ],
         "l1Traps": [
           {
-            "commonSlip": "doing a mistake",
-            "naturalEnglish": "making a mistake",
+            "commonSlip": "Do not worry about doing a mistake during rehearsal.",
+            "naturalEnglish": "Do not worry about making a mistake during rehearsal.",
             "urduHint": "اردو میں ہم \"غلطی کرنا\" کہتے ہیں، اس لیے \"doing a mistake\" نہیں بلکہ \"making a mistake\"۔",
             "explanation": "\"Make a mistake\" is the idiomatic expression; \"do a mistake\" is ungrammatical."
           },
           {
-            "commonSlip": "on yesterday",
-            "naturalEnglish": "yesterday",
+            "commonSlip": "Our team finished the poster labels on yesterday.",
+            "naturalEnglish": "Our team finished the poster labels yesterday.",
             "urduHint": "اردو میں \"کل\" کے بعد \"on\" نہیں لگتا، صرف \"yesterday\" کافی ہے۔",
             "explanation": "Time words like \"yesterday\" stand alone; preposition \"on\" is unnecessary."
           }
@@ -955,9 +955,9 @@
         "speakPrompt": "Your partner reports that the group finished the coding module and found a bug. Summarize their report and suggest one next step.",
         "speakStarter": "\"So far our team has finished ______. Next, ______ will complete ______ before ______.\"",
         "speakingFrame": [
-          "1. Paraphrase the completed work: \"You finished ... and ...\"",
-          "2. Add a polite suggestion: \"Could we ...?\"",
-          "3. Ask one clarifying question if needed: \"Could you clarify ...?\""
+          "1. Paraphrase the completed work: \"You finished... and...\"",
+          "2. Add a polite suggestion: \"Could we...?\"",
+          "3. Ask one clarifying question if needed: \"Could you clarify...?\""
         ],
         "grammarQs": [
           {
@@ -1023,7 +1023,7 @@
         ],
         "writingPrompt": "Write a 4-sentence paragraph reporting your group’s progress on a school project, mentioning what each member completed, what still needs to be done, and one next step.",
         "writingPlaceholder": "Example: Yesterday our team completed the research section. Ali wrote the introduction, and I contributed the data charts. We still need to edit the conclusion, and could we meet tomorrow to finalize it?",
-        "writingSample": "Yesterday our team met our Multan computer lab teacher to share a clear progress update on our science project. We collaborated closely all week: Ayesha contributed the background research, while Bilal organized the measurement tables cleanly. We still need to finish the diagram labels, so we clarified each next step and scheduled a short afternoon check-in to review our final layout.",
+        "writingSample": "Yesterday our team met our computer lab teacher to share a clear progress update on our science project. We collaborated closely all week: Ayesha contributed the background research, while Bilal organized the measurement tables cleanly. We still need to finish the diagram labels, so we clarified each next step and scheduled a short afternoon check-in to review our final layout.",
         "rubricKeywords": [
           "progress",
           "collaborate",
@@ -1075,7 +1075,7 @@
         "whyMatters": "Real teamwork means handling different opinions calmly without shutting anyone down.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ شائستہ انداز میں اختلاف کیسے کریں، درمیانی راستہ کیسے نکالیں، اور خاموش ساتھیوں کی حوصلہ افزائی کیسے کریں۔",
         "scenario": {
-          "setting": "School Poster Club — Activity Room, Quetta",
+          "setting": "School Poster Club — Activity Room",
           "role": "Team Member designing a Clean Water Awareness poster with two classmates",
           "goal": "Acknowledge a partner’s design idea, offer a respectful compromise, and invite a quiet classmate to add their suggestion."
         },
@@ -1162,7 +1162,7 @@
           },
           {
             "speaker": "Zoya",
-            "line": "Yes, building on Mahnoor’s layout idea will make our Quetta poster club entry much stronger.",
+            "line": "Yes, building on Mahnoor’s layout idea will make our poster club entry much stronger.",
             "highlight": "building on",
             "urduGloss": "جی ہاں، ماہ نور کے لے آؤٹ کو آگے بڑھانے سے ہمارا پوسٹر اور بھی مضبوط ہو جائے گا۔"
           }
@@ -1284,8 +1284,8 @@
           }
         ],
         "writingPrompt": "Write 55–90 words describing a time your school group had two different ideas, how you disagreed politely, reached a compromise, and encouraged a quieter teammate.",
-        "writingPlaceholder": "Example: During our poster club meeting in Quetta, two teammates disagreed about the layout. First, I said I saw their point...",
-        "writingSample": "During our poster club meeting in Quetta, two teammates disagreed about whether to use long paragraphs or a large drawing. Instead of arguing, I said I saw their point about sharing clear facts and asked if we could reach a fair compromise. Next, we decided to encourage our quieter teammate Hina to suggest a headline. By listening to everyone politely and building on each idea, our group finished a bright, well-organized poster that everyone felt proud to present.",
+        "writingPlaceholder": "Example: During our poster club meeting, two teammates disagreed about the layout. First, I said I saw their point...",
+        "writingSample": "During our poster club meeting, two teammates disagreed about whether to use long paragraphs or a large drawing. Instead of arguing, I said I saw their point about sharing clear facts and asked if we could reach a fair compromise. Next, we decided to encourage our quieter teammate Hina to suggest a headline. By listening to everyone politely and building on each idea, our group finished a bright, well-organized poster that everyone felt proud to present.",
         "rubricKeywords": [
           "compromise",
           "encourage",
@@ -1314,7 +1314,7 @@
         "whyMatters": "Real school presentations often bring small surprises — calm teamwork phrases help you adapt smoothly under pressure.",
         "urduIntro": "اس رول پلے میں آپ پریزنٹیشن سے عین پہلے آنے والی کسی مشکل کو پُرسکون انداز میں حل کرنے اور کام دوبارہ تقسیم کرنے کی مشق کریں گے۔",
         "scenario": {
-          "setting": "Classroom Projector & Chart Setup — Assembly Block, Peshawar",
+          "setting": "Classroom Projector & Chart Setup — Assembly Block",
           "role": "Co-Presenter adjusting roles with your teammate five minutes before the talk",
           "goal": "Stay calm when the display charts arrive late, divide tasks clearly, agree to follow up, and sum up the backup plan."
         },
@@ -1450,7 +1450,7 @@
           "Stay calm, we can handle this — if you follow up on the charts, I will introduce our topic first.",
           "To sum up our backup plan, we are on the same page and ready to rehearse once more."
         ],
-        "speakPrompt": "Act out a calm 30-second solution with your partner when a projector or chart arrives late before your Peshawar class presentation.",
+        "speakPrompt": "Act out a calm 30-second solution with your partner when a projector or chart arrives late before your class presentation.",
         "speakStarter": "\"Stay calm, we can handle this! If you follow up on ______, I will ______. To sum up, ______.\"",
         "speakingFrame": [
           "1. Reassure your teammate calmly (\"Stay calm, we can handle this!\").",
@@ -1529,8 +1529,8 @@
           }
         ],
         "writingPrompt": "Write 55–90 words recounting how you and a classmate stayed calm and solved a last-minute hiccup before a presentation using \"divide tasks\", \"follow up\", and \"sum up\".",
-        "writingPlaceholder": "Example: Five minutes before our Peshawar assembly talk, the projector cable stopped working. First, I told my teammate to stay calm...",
-        "writingSample": "Five minutes before our assembly talk in Peshawar, the projector stopped working and our printed charts were still downstairs. First, I told my teammate to stay calm because we could handle the hiccup together. Next, we chose to divide tasks quickly: he ran to follow up with the lab assistant while I wrote three clean points on the whiteboard to introduce our topic first. Before the teacher called us, we paused to sum up the plan so both teammates stayed on the same page.",
+        "writingPlaceholder": "Example: Five minutes before our assembly talk, the projector cable stopped working. First, I told my teammate to stay calm...",
+        "writingSample": "Five minutes before our assembly talk, the projector stopped working and our printed charts were still downstairs. First, I told my teammate to stay calm because we could handle the hiccup together. Next, we chose to divide tasks quickly: he ran to follow up with the lab assistant while I wrote three clean points on the whiteboard to introduce our topic first. Before the teacher called us, we paused to sum up the plan so both teammates stayed on the same page.",
         "rubricKeywords": [
           "divide",
           "follow",
@@ -1559,7 +1559,7 @@
         "whyMatters": "A clear, courteous reflection shows you listened, understood your partner, and can guide the group forward – essential for effective teamwork in school and beyond.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح دو منٹ کی پر سکون عکاسی کریں گے، ساتھی کے خیال کو مختصر طور پر دہرائیں گے اور شائستہ جملوں سے اپنی رائے شامل کریں گے۔",
         "scenario": {
-          "setting": "Inter-House Teamwork Showcase — School Assembly Hall, Lahore",
+          "setting": "Inter-House Teamwork Showcase — School Assembly Hall",
           "role": "Student presenter sharing a recent group project experience",
           "goal": "Paraphrase a teammate’s contribution, add your own suggestion politely, and reflect on how the team collaborated."
         },
@@ -1607,14 +1607,14 @@
         ],
         "l1Traps": [
           {
-            "commonSlip": "more better teamwork",
-            "naturalEnglish": "much better teamwork",
+            "commonSlip": "Clear roles helped us build more better teamwork today.",
+            "naturalEnglish": "Clear roles helped us build much better teamwork today.",
             "urduHint": "اردو میں ہم \"زیادہ بہتر\" کہتے ہیں، لیکن انگریزی میں \"more better\" غلط ہے؛ صحیح ہے \"much better\"۔",
             "explanation": "\"Better\" is already a comparative, so use \"much\" for stronger emphasis instead of \"more\"."
           },
           {
-            "commonSlip": "listening our partner",
-            "naturalEnglish": "listening to our partner",
+            "commonSlip": "Good discussions start with listening our partner carefully.",
+            "naturalEnglish": "Good discussions start with listening to our partner carefully.",
             "urduHint": "اردو میں \"ہمارے ساتھی کو سننا\" کا ترجمہ \"listening to our partner\" ہوتا ہے، \"listening our partner\" غلط ہے۔",
             "explanation": "The verb \"listen\" requires the preposition \"to\" before the object."
           }
@@ -1746,7 +1746,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a recent group project, paraphrase a teammate’s contribution, add one polite suggestion, and end with a short reflection on the teamwork result.",
         "writingPlaceholder": "Example: In our science fair, Ali suggested we start with a video. I thought we could also add clear labels on the posters. This helped us achieve much better teamwork.",
-        "writingSample": "During our Lahore inter-house showcase, our group collaborated closely on a clean-water display. When Sara contributed the idea of opening with a short demo, I paraphrased her point first and made a polite suggestion to add labelled step cards. Whenever a detail seemed unclear, we paused to clarify our roles calmly. Listening with respect gave us much stronger teamwork and real confidence.",
+        "writingSample": "During our inter-house showcase, our group collaborated closely on a clean-water display. When Sara contributed the idea of opening with a short demo, I paraphrased her point first and made a polite suggestion to add labelled step cards. Whenever a detail seemed unclear, we paused to clarify our roles calmly. Listening with respect gave us much stronger teamwork and real confidence.",
         "rubricKeywords": [
           "collaborate",
           "contribute",

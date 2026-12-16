@@ -119,7 +119,7 @@
         "whyMatters": "Offering practical suggestions politely makes peers feel supported instead of lectured, whether at a study desk or in group projects.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ساتھیوں کو دوستانہ اور عملی مشورہ should، ought to اور could try + ing کے ساتھ کیسے دیں اور \"should practice\" نیز \"a piece of advice\" کا درست استعمال کیسے کریں۔",
         "scenario": {
-          "setting": "Peer Study Help Desk Before Mid-Term Quizzes — Library Corner, Quetta",
+          "setting": "Peer Study Help Desk Before Mid-Term Quizzes — Library Corner",
           "role": "Senior peer helper advising a younger classmate who feels behind before mid-term quizzes",
           "goal": "Offer two realistic study suggestions with clean modal grammar and zero \"should to\" or \"one advice\" slips."
         },
@@ -182,9 +182,9 @@
         "modelDialogue": [
           {
             "speaker": "Amina",
-            "line": "Hi Hamza! Thanks for running the library study help desk in Quetta — I feel nervous about next week's English and science quizzes.",
+            "line": "Hi Hamza! Thanks for running the library study help desk — I feel nervous about next week's English and science quizzes.",
             "highlight": "library study help desk",
-            "urduGloss": "سلام حمزہ! کوئٹہ میں لائبریری اسٹڈی ہیلپ ڈیسک چلانے کا شکریہ — مجھے اگلے ہفتے کے انگریزی اور سائنس کوئز کی فکر ہو رہی ہے۔"
+            "urduGloss": "سلام حمزہ! لائبریری اسٹڈی ہیلپ ڈیسک چلانے کا شکریہ — مجھے اگلے ہفتے کے انگریزی اور سائنس کوئز کی فکر ہو رہی ہے۔"
           },
           {
             "speaker": "Hamza",
@@ -235,7 +235,7 @@
           "May I share a piece of practical advice? You should set one realistic priority every afternoon.",
           "It might help to talk it through with a study partner so you never run out of time."
         ],
-        "speakPrompt": "A younger classmate at the Quetta library help desk feels overwhelmed before mid-term quizzes. Offer two friendly, realistic study suggestions using clean modals and uncountable \"advice\".",
+        "speakPrompt": "A younger classmate at the library help desk feels overwhelmed before mid-term quizzes. Offer two friendly, realistic study suggestions using clean modals and uncountable \"advice\".",
         "speakStarter": "\"I understand how you feel. May I offer a piece of practical advice? First, you should ______, and you could also try ______.\"",
         "speakingFrame": [
           "1. Empathize & open: \"Let us talk it through calmly — may I share a piece of practical advice?\"",
@@ -269,7 +269,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. May I share a piece of practical ______ that helped our Quetta study group stay calm?",
+            "prompt": "3. May I share a piece of practical ______ that helped our study group stay calm?",
             "opts": [
               "advices",
               "advice",
@@ -306,7 +306,7 @@
         ],
         "writingPrompt": "Write a 55–100 word encouraging note offering practical study advice to a classmate who feels worried before mid-term quizzes, using \"should\", \"could try + -ing\", and \"a piece of advice\".",
         "writingPlaceholder": "Example: Dear Sana, I know mid-term week feels busy, so let me share a piece of practical advice...",
-        "writingSample": "Dear Sana, I know mid-term week in Quetta feels stressful when several chapters pile up, so let me share a piece of practical advice. First, you should pick just one priority subject each evening instead of trying to read everything at once. Second, you could try summarizing each topic aloud with a friend for fifteen minutes. It might also help to pack a realistic timer so you do not run out of time before dinner. Why don't we talk it through at the library desk tomorrow?",
+        "writingSample": "Dear Sana, I know mid-term week feels stressful when several chapters pile up, so let me share a piece of practical advice. First, you should pick just one priority subject each evening instead of trying to read everything at once. Second, you could try summarizing each topic aloud with a friend for fifteen minutes. It might also help to pack a realistic timer so you do not run out of time before dinner. Why don't we talk it through at the library desk tomorrow?",
         "rubricKeywords": [
           "advice",
           "should",
@@ -359,11 +359,11 @@
       "totalMin": 14,
       "speakingMin": 8,
       "content": {
-        "whatToDo": "Coordinate an outdoor school tree-plantation drive and smart backup plans using clean first-conditional sentences (\"If + present simple, ... will + base verb\") and positive \"unless\" clauses.",
+        "whatToDo": "Coordinate an outdoor school tree-plantation drive and smart backup plans using clean first-conditional sentences (\"If + present simple,... will + base verb\") and positive \"unless\" clauses.",
         "whyMatters": "Thinking ahead about real possibilities and stating clear \"If...\" backup plans helps teams handle weather, supplies, and deadlines smoothly.",
         "urduIntro": "اس سبق میں آپ پہلی شرطیہ ساخت (If + سادہ حال، ... will + پہلی شکل) کے ساتھ متبادل منصوبے بنانا سیکھیں گے اور \"If it rains\" نیز \"Unless you confirm\" جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Organizing an Outdoor Tree-Plantation Drive — School Courtyard, Hyderabad",
+          "setting": "Organizing an Outdoor Tree-Plantation Drive — School Courtyard",
           "role": "Student eco-club coordinator preparing schedules and weather backup plans for forty saplings",
           "goal": "State realistic plans and backup actions cleanly using present simple inside the \"if\" and \"unless\" clauses."
         },
@@ -384,8 +384,8 @@
           },
           {
             "title": "Use a Positive Verb After \"Unless\"",
-            "rule": "\"Unless\" means \"if ... not\", so write \"Unless you confirm early\" — never \"Unless you don't confirm\".",
-            "example": "Unless we water the new saplings daily, the Hyderabad heat will dry the soil quickly."
+            "rule": "\"Unless\" means \"if... not\", so write \"Unless you confirm early\" — never \"Unless you don't confirm\".",
+            "example": "Unless we water the new saplings daily, the heat will dry the soil quickly."
           },
           {
             "title": "Build a Feasible Backup Plan",
@@ -426,9 +426,9 @@
         "modelDialogue": [
           {
             "speaker": "Bilal",
-            "line": "Our Hyderabad courtyard looks ready for Saturday's tree-plantation drive, Zainab! Have we prepared a solid backup plan?",
+            "line": "Our courtyard looks ready for Saturday's tree-plantation drive, Zainab! Have we prepared a solid backup plan?",
             "highlight": "solid backup plan",
-            "urduGloss": "زینب، ہفتے کی شجرکاری مہم کے لیے ہمارا حیدرآباد کا صحن تیار لگ رہا ہے! کیا ہم نے مضبوط متبادل منصوبہ تیار کر لیا ہے؟"
+            "urduGloss": "زینب، ہفتے کی شجرکاری مہم کے لیے ہمارا صحن تیار لگ رہا ہے! کیا ہم نے مضبوط متبادل منصوبہ تیار کر لیا ہے؟"
           },
           {
             "speaker": "Zainab",
@@ -479,7 +479,7 @@
           "If it rains tomorrow morning, we will move our orientation indoors and follow our backup plan.",
           "Unless we coordinate tools and confirm delivery early, our volunteers will run out of time."
         ],
-        "speakPrompt": "Explain your team's preparation and weather backup plan for a school tree-plantation drive in Hyderabad. Include two clean first-conditional sentences (\"If...\") and one accurate \"Unless...\" warning.",
+        "speakPrompt": "Explain your team's preparation and weather backup plan for a school tree-plantation drive. Include two clean first-conditional sentences (\"If...\") and one accurate \"Unless...\" warning.",
         "speakStarter": "\"To keep our tree-plantation drive feasible, we planned ahead. If ______, we will ______. Also, unless we ______, ______ will happen.\"",
         "speakingFrame": [
           "1. Core plan condition: \"If we coordinate ______ by Friday, our team will ______.\"",
@@ -489,7 +489,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. If our Hyderabad volunteers ______ at eight o’clock, planting forty saplings will stay feasible.",
+            "prompt": "1. If our volunteers ______ at eight o’clock, planting forty saplings will stay feasible.",
             "opts": [
               "will arrive",
               "arrive",
@@ -497,7 +497,7 @@
             ],
             "ans": "arrive",
             "category": "tense",
-            "explanation": "First conditional uses simple present in the \"if\"-clause (\"If ... arrive, ... will stay\")."
+            "explanation": "First conditional uses simple present in the \"if\"-clause (\"If... arrive,... will stay\")."
           },
           {
             "id": "q2",
@@ -509,7 +509,7 @@
             ],
             "ans": "Unless",
             "category": "connector",
-            "explanation": "\"Unless\" cleanly means \"if ... not\" and takes a positive verb (\"confirms\")."
+            "explanation": "\"Unless\" cleanly means \"if... not\" and takes a positive verb (\"confirms\")."
           },
           {
             "id": "q3",
@@ -548,9 +548,9 @@
             "explanation": "\"Feasible\" accurately describes a practical target that a team can genuinely achieve."
           }
         ],
-        "writingPrompt": "Write a 60–105 word preparation brief for an outdoor tree-plantation drive in Hyderabad, using two accurate \"If...\" backup plans and one clean \"Unless...\" reminder.",
-        "writingPlaceholder": "Example: Our eco-club is organizing a tree-plantation drive in Hyderabad this Saturday. If we coordinate four student teams early...",
-        "writingSample": "Our eco-club is organizing a tree-plantation drive in our school courtyard in Hyderabad this Saturday. If we coordinate four volunteer groups by Friday, planting forty neem saplings will stay completely feasible before noon. We also built a clear backup plan for any weather obstacle: if it rains in the morning, we will move the opening briefing into the hall and plant once the showers pass. Unless every house confirms its watering roster early, the young seedlings will struggle in dry winds. Smart planning ensures lasting greenery.",
+        "writingPrompt": "Write a 60–105 word preparation brief for an outdoor tree-plantation drive, using two accurate \"If...\" backup plans and one clean \"Unless...\" reminder.",
+        "writingPlaceholder": "Example: Our eco-club is organizing a tree-plantation drive this Saturday. If we coordinate four student teams early...",
+        "writingSample": "Our eco-club is organizing a tree-plantation drive in our school courtyard this Saturday. If we coordinate four volunteer groups by Friday, planting forty neem saplings will stay completely feasible before noon. We also built a clear backup plan for any weather obstacle: if it rains in the morning, we will move the opening briefing into the hall and plant once the showers pass. Unless every house confirms its watering roster early, the young seedlings will struggle in dry winds. Smart planning ensures lasting greenery.",
         "rubricKeywords": [
           "coordinate",
           "feasible",
@@ -598,11 +598,11 @@
       "totalMin": 15,
       "speakingMin": 9,
       "content": {
-        "whatToDo": "Negotiate a fair compromise between two student clubs sharing the same Islamabad auditorium slot using natural verb collocations (\"reach a compromise\", \"move earlier\").",
+        "whatToDo": "Negotiate a fair compromise between two student clubs sharing the same auditorium slot using natural verb collocations (\"reach a compromise\", \"move earlier\").",
         "whyMatters": "Talking through schedule clashes calmly and proposing fair trade-offs is an essential leadership skill in schools and future workplaces.",
         "urduIntro": "اس رول پلے سبق میں آپ دو اسٹوڈنٹ کلبوں کے درمیان آڈیٹوریم کے وقت کے تصادم کو بات چیت سے سلجھائیں گے اور \"reach a compromise\" نیز \"move the meeting earlier\" جیسے درست انگریزی جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Resolving Auditorium & Lab Booking Overlap Between Two Student Clubs — Islamabad",
+          "setting": "Resolving Auditorium & Lab Booking Overlap Between Two Student Clubs",
           "role": "Drama & Debate Club representative meeting the Robotics Club lead to resolve a Thursday afternoon booking clash",
           "goal": "Listen to both priorities, propose a fair split (\"What if we...\"), reach a compromise cleanly, and avoid \"do a compromise\" or \"prepone\"."
         },
@@ -665,9 +665,9 @@
         "modelDialogue": [
           {
             "speaker": "Saad",
-            "line": "Thanks for meeting in the Islamabad student lounge, Mariam! Both our Debate Club and your Robotics Club booked the auditorium for Thursday at two.",
+            "line": "Thanks for meeting in the student lounge, Mariam! Both our Debate Club and your Robotics Club booked the auditorium for Thursday at two.",
             "highlight": "booked the auditorium",
-            "urduGloss": "مریم، اسلام آباد کے اسٹوڈنٹ لاؤنج میں ملنے کا شکریہ! ہمارے ڈیبیٹ کلب اور آپ کے روبوٹکس کلب دونوں نے جمعرات کو دو بجے آڈیٹوریم بک کر رکھا ہے۔"
+            "urduGloss": "مریم، اسکول کے اسٹوڈنٹ لاؤنج میں ملنے کا شکریہ! ہمارے ڈیبیٹ کلب اور آپ کے روبوٹکس کلب دونوں نے جمعرات کو دو بجے آڈیٹوریم بک کر رکھا ہے۔"
           },
           {
             "speaker": "Mariam",
@@ -718,7 +718,7 @@
           "Let us talk it through calmly so both clubs can reach a fair compromise today.",
           "Could we move our rehearsal earlier by thirty minutes so neither team runs out of time?"
         ],
-        "speakPrompt": "Role-play resolving a Thursday auditorium booking clash between two student clubs in Islamabad. Acknowledge the other club's priority, suggest moving one part earlier, and reach a fair compromise.",
+        "speakPrompt": "Role-play resolving a Thursday auditorium booking clash between two student clubs. Acknowledge the other club's priority, suggest moving one part earlier, and reach a fair compromise.",
         "speakStarter": "\"I understand your club's priority is ______. Let us talk it through and reach a compromise: what if we move ______ earlier to ______ so both teams ______?\"",
         "speakingFrame": [
           "1. Acknowledge priority: \"I hear that ______ is your top priority this Thursday.\"",
@@ -740,7 +740,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Last Thursday both Islamabad societies ______ out a workable rehearsal schedule.",
+            "prompt": "2. Last Thursday both societies ______ out a workable rehearsal schedule.",
             "opts": [
               "work",
               "worked",
@@ -760,7 +760,7 @@
             ],
             "ans": "move",
             "category": "error_spot",
-            "explanation": "Standard international English uses \"move ... earlier\" (or \"bring forward\"), not \"prepone\"."
+            "explanation": "Standard international English uses \"move... earlier\" (or \"bring forward\"), not \"prepone\"."
           },
           {
             "id": "q4",
@@ -787,7 +787,7 @@
             "explanation": "\"What if...?\" invites joint problem-solving without demanding or escalating tension."
           }
         ],
-        "writingPrompt": "Write a 60–105 word recap email or note to your activity coordinator summarizing the fair compromise reached between the Debate and Robotics Clubs in Islamabad.",
+        "writingPrompt": "Write a 60–105 word recap email or note to your activity coordinator summarizing the fair compromise reached between the Debate and Robotics Clubs.",
         "writingPlaceholder": "Example: Dear Sir Kamran, Mariam and I talked through Thursday's auditorium clash and reached a fair compromise...",
         "writingSample": "Dear Sir Kamran, Mariam and I talked through Thursday's auditorium booking clash and worked out a fair solution for both clubs. Because the Debate Club's top priority is stage microphone practice while the Robotics Club needs floor setup time, we agreed to reach a compromise. The Robotics team will move its initial setup earlier to half past one in the adjacent corridor, allowing debaters to use the stage until two forty-five. Afterward, both teams will coordinate smoothly so nobody runs out of time. Thank you for approving this feasible schedule.",
         "rubricKeywords": [
@@ -837,11 +837,11 @@
       "totalMin": 14,
       "speakingMin": 8,
       "content": {
-        "whatToDo": "Outline a realistic 3-step action plan and backup plan for a weekend book-collection drive in Lahore while eliminating \"discuss about\" and doubled modals like \"must have to\".",
+        "whatToDo": "Outline a realistic 3-step action plan and backup plan for a weekend book-collection drive while eliminating \"discuss about\" and doubled modals like \"must have to\".",
         "whyMatters": "Presenting clear priorities, responsibilities, and backup steps turns good intentions into well-run school and community projects.",
         "urduIntro": "اس سبق میں آپ کمیونٹی اسکول کے لیے کتابیں جمع کرنے کی مہم کا تین مراحل پر مشتمل عملی منصوبہ لکھیں گے اور \"discuss the budget\" نیز \"needs to bring\" جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Planning a Weekend Book-Collection Drive for a Local Community School — Lahore",
+          "setting": "Planning a Weekend Book-Collection Drive for a Local Community School",
           "role": "Student project planner presenting a 3-step book drive action plan to classmates and a teacher",
           "goal": "Lay out realistic priorities, task assignments, and a backup plan cleanly without \"discuss about\" or \"must have to\"."
         },
@@ -883,7 +883,7 @@
             "tip": "Single clean necessity verb \"needs to bring\"."
           },
           {
-            "sentence": "Setting a realistic two-week target keeps our Lahore book drive feasible for busy students.",
+            "sentence": "Setting a realistic two-week target keeps our book drive feasible for busy students.",
             "tip": "Combines \"realistic\", \"practical\", and \"feasible\" smoothly."
           }
         ],
@@ -904,9 +904,9 @@
         "modelDialogue": [
           {
             "speaker": "Hina",
-            "line": "Our Lahore weekend book-collection drive starts next Monday, Usman! Let us discuss the three main action steps before meeting Miss Sana.",
+            "line": "Our weekend book-collection drive starts next Monday, Usman! Let us discuss the three main action steps before meeting Miss Sana.",
             "highlight": "discuss the three main action steps",
-            "urduGloss": "عثمان، لاہور میں ہماری ہفتہ وار کتابیں جمع کرنے کی مہم اگلے پیر سے شروع ہو رہی ہے! آئیں مس ثنا سے ملنے سے پہلے تین اہم عملی مراحل پر بات کر لیں۔"
+            "urduGloss": "عثمان، ہماری ہفتہ وار کتابیں جمع کرنے کی مہم اگلے پیر سے شروع ہو رہی ہے! آئیں مس ثنا سے ملنے سے پہلے تین اہم عملی مراحل پر بات کر لیں۔"
           },
           {
             "speaker": "Usman",
@@ -957,7 +957,7 @@
           "First, our committee will discuss the collection schedule and set a realistic, feasible goal.",
           "Every team leader needs to bring clean boxes, and our practical backup plan prepares for rain."
         ],
-        "speakPrompt": "Present a 3-step action plan for a weekend book-collection or clean-campus drive in Lahore. Name your priority, assign what volunteers need to bring, and state one realistic backup plan.",
+        "speakPrompt": "Present a 3-step action plan for a weekend book-collection or clean-campus drive. Name your priority, assign what volunteers need to bring, and state one realistic backup plan.",
         "speakStarter": "\"Today I would like to discuss our three-step action plan for ______. First, our priority is ______. Second, each volunteer needs to ______, and finally our backup plan is ______.\"",
         "speakingFrame": [
           "1. Goal & priority: \"First, let us discuss our realistic goal of ______, which is feasible within ______.\"",
@@ -967,7 +967,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Today our Lahore committee will ______ the transport budget and Saturday box sorting.",
+            "prompt": "1. Today our committee will ______ the transport budget and Saturday box sorting.",
             "opts": [
               "discuss about",
               "discussing about",
@@ -1026,9 +1026,9 @@
             "explanation": "\"Finally\" closes a three-step action sequence cleanly."
           }
         ],
-        "writingPrompt": "Write a structured 65–110 word 3-step action plan for a weekend book-collection drive in Lahore, including your realistic priority, what volunteers need to do, and a practical backup plan.",
-        "writingPlaceholder": "Example: Our student committee wants to discuss a practical three-step plan for our Lahore book-collection drive. First, our priority is...",
-        "writingSample": "Our student committee met to discuss a practical three-step action plan for our weekend book-collection drive in Lahore. First, our top priority is collecting 150 clean storybooks for a nearby community school, which is realistic and feasible within two weeks. Second, each classroom prefect needs to bring two labelled cardboard boxes by Thursday so volunteers can sort books neatly by reading level. Third, two parents will coordinate van delivery on Saturday morning. Finally, we prepared a simple backup plan: if heavy rain causes an obstacle on Saturday, we will move delivery to Sunday afternoon.",
+        "writingPrompt": "Write a structured 65–110 word 3-step action plan for a weekend book-collection drive, including your realistic priority, what volunteers need to do, and a practical backup plan.",
+        "writingPlaceholder": "Example: Our student committee wants to discuss a practical three-step plan for our book-collection drive. First, our priority is...",
+        "writingSample": "Our student committee met to discuss a practical three-step action plan for our weekend book-collection drive. First, our top priority is collecting 150 clean storybooks for a nearby community school, which is realistic and feasible within two weeks. Second, each classroom prefect needs to bring two labelled cardboard boxes by Thursday so volunteers can sort books neatly by reading level. Third, two parents will coordinate van delivery on Saturday morning. Finally, we prepared a simple backup plan: if heavy rain causes an obstacle on Saturday, we will move delivery to Sunday afternoon.",
         "rubricKeywords": [
           "discuss",
           "practical",
@@ -1080,7 +1080,7 @@
         "whyMatters": "Saying \"Your suggestion is not possible\" shuts down teamwork; acknowledging the idea and offering a realistic alternative keeps committees creative and united.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی ساتھی کے مشورے کا شائستگی سے جواب کیسے دیں اور وقت یا موسم کی رکاوٹ کی صورت میں عملی متبادل (alternative) کیسے پیش کریں۔",
         "scenario": {
-          "setting": "Campus Book-Drive Committee, Quetta",
+          "setting": "Campus Book-Drive Committee",
           "role": "Logistics Coordinator responding to a classmate’s idea of holding a three-day outdoor book stall right before exam week",
           "goal": "Appreciate the idea, note the tight deadline or rain risk, and propose a feasible alternative using \"alternative\", \"feasible\", \"postpone\", and \"deadline\"."
         },
@@ -1102,7 +1102,7 @@
           {
             "title": "Keep \"If\"-Clauses in Simple Present",
             "rule": "Even for tomorrow’s weather or deadlines, write \"If it rains tomorrow, we will postpone...\" — never \"If it will rain\".",
-            "example": "If rain reaches Quetta tomorrow morning, we will postpone the outdoor banner setup by two hours."
+            "example": "If rain reaches our area tomorrow morning, we will postpone the outdoor banner setup by two hours."
           },
           {
             "title": "Anchor Alternatives to Feasible Deadlines",
@@ -1143,9 +1143,9 @@
         "modelDialogue": [
           {
             "speaker": "Kiran",
-            "line": "What if our Quetta book-drive committee runs a full three-day outdoor stall in the courtyard from Wednesday through Friday?",
+            "line": "What if our book-drive committee runs a full three-day outdoor stall in the courtyard from Wednesday through Friday?",
             "highlight": "full three-day outdoor stall",
-            "urduGloss": "کیا خیال ہے اگر ہماری کوئٹہ بک ڈرائیو کمیٹی بدھ سے جمعہ تک صحن میں تین دن کا آؤٹ ڈور اسٹال لگائے؟"
+            "urduGloss": "کیا خیال ہے اگر ہمارے بک ڈرائیو کمیٹی بدھ سے جمعہ تک صحن میں تین دن کا آؤٹ ڈور اسٹال لگائے؟"
           },
           {
             "speaker": "Tariq",
@@ -1219,7 +1219,7 @@
           "That timeline feels tight — one realistic alternative could be running a focused Thursday courtyard stall.",
           "If it rains tomorrow morning, we will postpone the outdoor table and move inside before the deadline."
         ],
-        "speakPrompt": "Respond aloud for 45–60 seconds during a Quetta book-drive committee meeting. Thank a classmate for pitching an ambitious three-day outdoor stall, explain the tight exam deadline gracefully, propose one feasible alternative, and add a clean rainy-day conditional.",
+        "speakPrompt": "Respond aloud for 45–60 seconds during a book-drive committee meeting. Thank a classmate for pitching an ambitious three-day outdoor stall, explain the tight exam deadline gracefully, propose one feasible alternative, and add a clean rainy-day conditional.",
         "speakStarter": "\"I really appreciate your idea for ______; however, that timeline feels tight before our ______ deadline. One realistic alternative could be ______, and if it rains tomorrow, we will postpone ______.\"",
         "speakingFrame": [
           "Thank your classmate warmly before naming the tight deadline.",
@@ -1229,7 +1229,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. If it ______ tomorrow morning in Quetta, we will postpone the courtyard book stall.",
+            "prompt": "1. If it ______ tomorrow morning, we will postpone the courtyard book stall.",
             "opts": [
               "will rain",
               "rains",
@@ -1289,8 +1289,8 @@
           }
         ],
         "writingPrompt": "Write a 70–100 word polite committee note appreciating a teammate’s outdoor stall suggestion, explaining a deadline constraint, proposing one realistic alternative, and adding a rainy-day conditional.",
-        "writingPlaceholder": "Example: Thank you for suggesting a three-day outdoor book stall in Quetta. Although I love your energy, that timeline feels tight before Friday’s deadline...",
-        "writingSample": "Thank you for suggesting a three-day outdoor book stall for our Quetta campus book drive. Although I love your enthusiasm, that timeline feels tight because science practicals begin right before Friday’s packing deadline. One realistic alternative could be placing labelled donation boxes inside every homeroom all week while hosting one lively courtyard table during Thursday break. That adjusted schedule stays completely feasible for volunteers and still gathers plenty of clean storybooks. Furthermore, if it rains on Thursday morning, we will postpone the outdoor display and move straight into the hall.",
+        "writingPlaceholder": "Example: Thank you for suggesting a three-day outdoor book stall. Although I love your energy, that timeline feels tight before Friday’s deadline...",
+        "writingSample": "Thank you for suggesting a three-day outdoor book stall for our campus book drive. Although I love your enthusiasm, that timeline feels tight because science practicals begin right before Friday’s packing deadline. One realistic alternative could be placing labelled donation boxes inside every homeroom all week while hosting one lively courtyard table during Thursday break. That adjusted schedule stays completely feasible for volunteers and still gathers plenty of clean storybooks. Furthermore, if it rains on Thursday morning, we will postpone the outdoor display and move straight into the hall.",
         "rubricKeywords": [
           "alternative",
           "deadline",
@@ -1315,11 +1315,11 @@
       "totalMin": 15,
       "speakingMin": 9,
       "content": {
-        "whatToDo": "Execute a fast-moving 6-turn contingency role-play on Sialkot’s school veranda when sudden morning rain hits 30 minutes before a student exhibition — calmly sorting out priorities and moving displays into the auditorium.",
-        "whyMatters": "True speaking fluency shines under mild real-life pressure: coordinating teammates briskly with clear questions (\"What should our top priority be right now?\") and exact prepositions (\"move ... into the auditorium\") turns chaos into teamwork.",
-        "urduIntro": "سیالکوٹ اسکول کے برآمدے میں تقریب کی صبح اچانک بارش شروع ہونے پر چھ جملوں کے تیز رفتار مکالمے کے ذریعے بیک اپ پلان فعال کریں اور تمام ٹیموں کو منظم انداز میں آڈیٹوریم میں منتقل کریں۔",
+        "whatToDo": "Execute a fast-moving 6-turn contingency role-play on the school veranda when sudden morning rain hits 30 minutes before a student exhibition — calmly sorting out priorities and moving displays into the auditorium.",
+        "whyMatters": "True speaking fluency shines under mild real-life pressure: coordinating teammates briskly with clear questions (\"What should our top priority be right now?\") and exact prepositions (\"move... into the auditorium\") turns chaos into teamwork.",
+        "urduIntro": "اسکول کے برآمدے میں تقریب کی صبح اچانک بارش شروع ہونے پر چھ جملوں کے تیز رفتار مکالمے کے ذریعے بیک اپ پلان فعال کریں اور تمام ٹیموں کو منظم انداز میں آڈیٹوریم میں منتقل کریں۔",
         "scenario": {
-          "setting": "School Veranda & Auditorium Entrance, Sialkot",
+          "setting": "School Veranda & Auditorium Entrance",
           "role": "Event Captains activating the rainy-day backup plan 30 minutes before parent visitors arrive",
           "goal": "Coordinate volunteers briskly using \"backup plan\", \"coordinate\", \"sort out\", \"priority\", and \"work out a solution\" with accurate question order and prepositions."
         },
@@ -1339,7 +1339,7 @@
             "example": "What should our top priority be right now while rain is still light?"
           },
           {
-            "title": "Use \"Move ... Into\" for Indoor Spaces",
+            "title": "Use \"Move... Into\" for Indoor Spaces",
             "rule": "Say \"Let’s move the display stalls into the auditorium\" — never \"shift all stalls on auditorium\".",
             "example": "Two volunteer teams are moving the science posters into the auditorium right now."
           },
@@ -1382,9 +1382,9 @@
         "modelDialogue": [
           {
             "speaker": "Nadia",
-            "line": "Look across the Sialkot courtyard — steady rain just started, and our parent guests arrive in thirty minutes!",
+            "line": "Look across the courtyard — steady rain just started, and our parent guests arrive in thirty minutes!",
             "highlight": "steady rain just started",
-            "urduGloss": "سیالکوٹ اسکول کے صحن کی طرف دیکھو — تیز بارش شروع ہو گئی ہے، اور والدین مہمان تیس منٹ میں پہنچنے والے ہیں!"
+            "urduGloss": "اسکول کے صحن کی طرف دیکھو — تیز بارش شروع ہو گئی ہے، اور والدین مہمان تیس منٹ میں پہنچنے والے ہیں!"
           },
           {
             "speaker": "Faisal",
@@ -1464,7 +1464,7 @@
           "What should our top priority be right now as we activate our rainy-day backup plan?",
           "Let’s move the display stalls into the auditorium along the veranda while I sort out the signs."
         ],
-        "speakPrompt": "Deliver a brisk 60-second role-play briefing on Sialkot’s school veranda when rain starts 30 minutes before an exhibition. Reassure your committee, ask what the top priority should be, direct volunteers to move displays into the auditorium, and divide who will coordinate tables and sort out signage.",
+        "speakPrompt": "Deliver a brisk 60-second role-play briefing on the school veranda when rain starts 30 minutes before an exhibition. Reassure your committee, ask what the top priority should be, direct volunteers to move displays into the auditorium, and divide who will coordinate tables and sort out signage.",
         "speakStarter": "\"Stay calm — let’s activate our rainy-day backup plan right now. What should our top priority be? First, let’s move ______ into the auditorium along the veranda. If you coordinate ______, I will sort out ______ so we work out a solution on time.\"",
         "speakingFrame": [
           "Calm the team and activate the ready backup plan.",
@@ -1494,7 +1494,7 @@
             ],
             "ans": "into",
             "category": "structure",
-            "explanation": "Use \"move ... into\" when transferring items inside an enclosed room or hall."
+            "explanation": "Use \"move... into\" when transferring items inside an enclosed room or hall."
           },
           {
             "id": "q3",
@@ -1533,9 +1533,9 @@
             "explanation": "Steady, reassuring leadership rallies teammates faster than blame or panic."
           }
         ],
-        "writingPrompt": "Write a 70–100 word event recap describing how your Sialkot school team activated its rainy-day backup plan, moved stalls into the auditorium along the veranda, and sorted out priorities smoothly.",
-        "writingPlaceholder": "Example: Thirty minutes before our Sialkot school exhibition opened, steady rain forced our committee to activate its rainy-day backup plan...",
-        "writingSample": "Thirty minutes before our Sialkot school exhibition opened, steady morning rain forced our committee to activate its rainy-day backup plan. Instead of panicking, we asked what our top priority should be and protected every fragile paper chart and solar circuit first. Four volunteers quickly moved the display stalls along the covered veranda into the auditorium while I coordinated table spacing down both aisles. Meanwhile, my co-captain sorted out the indoor microphone desk and entrance signs. Because we worked out a calm solution together, every exhibit stood dry and ready early.",
+        "writingPrompt": "Write a 70–100 word event recap describing how your school team activated its rainy-day backup plan, moved stalls into the auditorium along the veranda, and sorted out priorities smoothly.",
+        "writingPlaceholder": "Example: Thirty minutes before our school exhibition opened, steady rain forced our committee to activate its rainy-day backup plan...",
+        "writingSample": "Thirty minutes before our school exhibition opened, steady morning rain forced our committee to activate its rainy-day backup plan. Instead of panicking, we asked what our top priority should be and protected every fragile paper chart and solar circuit first. Four volunteers quickly moved the display stalls along the covered veranda into the auditorium while I coordinated table spacing down both aisles. Meanwhile, my co-captain sorted out the indoor microphone desk and entrance signs. Because we worked out a calm solution together, every exhibit stood dry and ready early.",
         "rubricKeywords": [
           "backup",
           "priority",
@@ -1546,7 +1546,7 @@
         ],
         "writingChecklist": [
           "Explain how your team calmly activated its rainy-day backup plan.",
-          "Use accurate phrasing (\"top priority\", \"moved ... into the auditorium\", \"sorted out\").",
+          "Use accurate phrasing (\"top priority\", \"moved... into the auditorium\", \"sorted out\").",
           "Show how dividing roles helped everyone work out a smooth solution on time."
         ]
       }
@@ -1560,11 +1560,11 @@
       "totalMin": 18,
       "speakingMin": 11,
       "content": {
-        "whatToDo": "Lead a confident 2-minute problem-solving pitch at the Rawalpindi Student Organizers Forum, combining friendly advice, fair compromise, and clean first-conditional backup plans.",
+        "whatToDo": "Lead a confident 2-minute problem-solving pitch at the Student Organizers Forum, combining friendly advice, fair compromise, and clean first-conditional backup plans.",
         "whyMatters": "Completing this Developing Stage capstone demonstrates you can advise peers, resolve clashes, and plan projects independently as you enter Intermediate fluency.",
         "urduIntro": "یہ ڈیولپنگ اسٹیج کا اختتامی چیک پوائنٹ ہے! اس سبق میں آپ دو منٹ کا مسئلہ حل کرنے کا منصوبہ پیش کریں گے اور \"If we divide tasks, it will be easier\" نیز \"solve this problem\" جیسے درست جملے استعمال کریں گے۔",
         "scenario": {
-          "setting": "Student Organizers Planning Forum — Main Hall, Rawalpindi",
+          "setting": "Student Organizers Planning Forum — Main Hall",
           "role": "Student project lead presenting a practical solution and backup plan for a busy school showcase",
           "goal": "Pitch a calm 2-minute solution combining modals, compromise, and first conditionals while avoiding \"If we will...\" and \"solve out\"."
         },
@@ -1581,7 +1581,7 @@
           {
             "title": "Keep \"If + Present Simple -> Will + Base Verb\"",
             "rule": "Check every future plan aloud: \"If we divide tasks, it will be easier\", \"If rain arrives, we will move indoors\".",
-            "example": "If we coordinate volunteers early, our Rawalpindi showcase will run without a single delay."
+            "example": "If we coordinate volunteers early, our showcase will run without a single delay."
           },
           {
             "title": "Say \"Solve [Problem]\" or \"Work Out a Solution\"",
@@ -1627,9 +1627,9 @@
         "modelDialogue": [
           {
             "speaker": "Teacher Kamran",
-            "line": "Welcome to our Rawalpindi Student Organizers Planning Forum, Tariq! What school obstacle is your team tackling today?",
+            "line": "Welcome to our Student Organizers Planning Forum, Tariq! What school obstacle is your team tackling today?",
             "highlight": "Student Organizers Planning Forum",
-            "urduGloss": "طارق، راولپنڈی اسٹوڈنٹ آرگنائزرز پلاننگ فورم میں خوش آمدید! آج آپ کی ٹیم کس اسکول رکاوٹ کو حل کر رہی ہے؟"
+            "urduGloss": "طارق، اسٹوڈنٹ آرگنائزرز پلاننگ فورم میں خوش آمدید! آج آپ کی ٹیم کس اسکول رکاوٹ کو حل کر رہی ہے؟"
           },
           {
             "speaker": "Tariq",
@@ -1714,7 +1714,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Both Rawalpindi student societies ______ a fair compromise after listening to each club’s priority.",
+            "prompt": "3. Both student societies ______ a fair compromise after listening to each club’s priority.",
             "opts": [
               "said",
               "did",
@@ -1750,8 +1750,8 @@
           }
         ],
         "writingPrompt": "Write a polished 65–115 word Developing Stage capstone plan explaining how your school team will solve an upcoming event clash or weather obstacle, including realistic advice, a fair compromise, and a first-conditional backup plan.",
-        "writingPlaceholder": "Example: At our Rawalpindi planning forum, our team met to discuss how to solve Friday's auditorium overlap...",
-        "writingSample": "At our Rawalpindi student forum, two clubs met to discuss how to solve Friday’s auditorium schedule clash. First, we talked it through calmly and agreed to reach a compromise by moving stage setup earlier by thirty minutes so both priorities stay feasible. If we divide tasks cleanly across three teams, coordinating seating and sound will run smoothly. Unless every lead confirms volunteers before Thursday’s deadline, minor delays could create an obstacle. Finally, if rain affects outdoor areas, our practical backup plan opens two covered classrooms immediately.",
+        "writingPlaceholder": "Example: At our planning forum, our team met to discuss how to solve Friday's auditorium overlap...",
+        "writingSample": "At our student forum, two clubs met to discuss how to solve Friday’s auditorium schedule clash. First, we talked it through calmly and agreed to reach a compromise by moving stage setup earlier by thirty minutes so both priorities stay feasible. If we divide tasks cleanly across three teams, coordinating seating and sound will run smoothly. Unless every lead confirms volunteers before Thursday’s deadline, minor delays could create an obstacle. Finally, if rain affects outdoor areas, our practical backup plan opens two covered classrooms immediately.",
         "rubricKeywords": [
           "compromise",
           "solve",

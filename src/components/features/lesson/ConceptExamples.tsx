@@ -14,8 +14,6 @@ import {
   ArrowRight,
   BookOpen,
   Check,
-  Eye,
-  EyeOff,
   MessageSquare,
   Play,
   Sparkles,
@@ -24,6 +22,7 @@ import {
 } from 'lucide-react';
 import type { CoachRate } from '@/components/features/lesson/LessonCoachDock';
 import { MasteryCriteriaBar } from '@/components/features/lesson/MasteryCriteriaBar';
+import { SpotTheSlipCard } from '@/components/features/lesson/SpotTheSlipCard';
 import { InlineListenRepeatRow } from '@/components/features/speaking/InlineListenRepeatRow';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
@@ -115,9 +114,6 @@ export function ConceptExamples({
     })
   );
   const [activeRuleIndex, setActiveRuleIndex] = useState(0);
-  const [revealedSlips, setRevealedSlips] = useState<Record<number, boolean>>(
-    {}
-  );
   const [listenedExamples, setListenedExamples] = useState<
     Record<number, boolean>
   >({});
@@ -761,7 +757,7 @@ export function ConceptExamples({
         </div>
       ) : null}
 
-      {/* BEAT 3: Common Speaking Slips (Interactive Tap-to-Reveal Flip Cards) */}
+      {/* BEAT 3: Common Speaking Slips (Interactive Spot & Rewrite Cards) */}
       {resolvedBeatId === 'slips' &&
       content.l1Traps &&
       content.l1Traps.length > 0 ? (
@@ -780,103 +776,37 @@ export function ConceptExamples({
               aria-hidden="true"
             />
             <h3 style={{ fontSize: '17.5px', fontWeight: 800 }}>
-              Common Speaking Slips (Tap to Flip)
+              Common Speaking Slips (Spot &amp; Rewrite)
             </h3>
           </div>
 
           <div className="slips-flip-grid">
-            {content.l1Traps.map((trap, idx) => {
-              const isRevealed = Boolean(revealedSlips[idx]);
-
-              return (
-                <div
-                  key={trap.commonSlip}
-                  className={`flip-slip-card ${isRevealed ? 'is-flipped' : ''}`}
-                >
-                  <div className="flip-slip-header">
-                    <span className="badge badge-amber">
-                      Speaking Slip {idx + 1}
-                    </span>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      aria-expanded={isRevealed}
-                      onClick={() =>
-                        setRevealedSlips((prev) => ({
-                          ...prev,
-                          [idx]: !prev[idx],
-                        }))
-                      }
-                    >
-                      {isRevealed ? (
-                        <>
-                          <EyeOff size={13} aria-hidden="true" />
-                          <span>Hide Fix</span>
-                        </>
-                      ) : (
-                        <>
-                          <Eye size={13} aria-hidden="true" />
-                          <span>Reveal Natural English</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="flip-slip-front">
-                    <span className="flip-slip-tag is-slip">
-                      Watch Out For
-                    </span>
-                    <span>&ldquo;{trap.commonSlip}&rdquo;</span>
-                  </div>
-
-                  {isRevealed ? (
-                    <div className="flip-slip-back" role="status">
-                      <div className="flip-slip-back-top">
-                        <span className="flip-slip-tag is-fix">
-                          Say It Naturally
-                        </span>
-                      </div>
-
-                      <div className="flip-slip-corrected">
-                        &ldquo;{trap.naturalEnglish}&rdquo;
-                      </div>
-
-                      <div style={{ marginTop: '10px' }}>
-                        <InlineListenRepeatRow
-                          key={`slip-${idx}-${trap.naturalEnglish}`}
-                          targetText={trap.naturalEnglish}
-                          mode="sentence"
-                          compact
-                          defaultRate={coachRate}
-                          contextLabel={`Speaking Slip ${idx + 1} · Natural English`}
-                          pronunciationHints={lessonPronunciationHints}
-                          listenLabel="Hear"
-                          repeatLabel="Repeat Fix"
-                          onListen={() => {
-                            cancelDialogueSequenceOnly();
-                            recordModelEngagement();
-                          }}
-                          onVerified={() => recordModelEngagement()}
-                        />
-                      </div>
-
-                      <p
-                        style={{
-                          fontSize: '15.5px',
-                          color: '#1E293B',
-                          lineHeight: 1.55,
-                          marginTop: '8px',
-                        }}
-                      >
-                        {trap.explanation}
-                      </p>
-
-                      {urduSupport ? <UrduGloss text={trap.urduHint} /> : null}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
+            {content.l1Traps.map((trap, idx) => (
+              <SpotTheSlipCard
+                key={trap.commonSlip}
+                cardId={`trap-slip-${idx}-${trap.commonSlip.slice(0, 24)}`}
+                title={`Speaking Slip ${idx + 1}`}
+                titleStyle="badge"
+                slipTagLabel="Watch Out For"
+                fixTagLabel="Say It Naturally"
+                slipSentence={trap.commonSlip}
+                correctedSentence={trap.naturalEnglish}
+                explanation={trap.explanation}
+                urduSupport={urduSupport}
+                urduHint={trap.urduHint}
+                coachRate={coachRate}
+                contextLabel={`Speaking Slip ${idx + 1} · Natural English`}
+                pronunciationHints={lessonPronunciationHints}
+                listenLabel="Hear"
+                repeatLabel="Repeat Fix"
+                onSolved={() => recordModelEngagement()}
+                onListen={() => {
+                  cancelDialogueSequenceOnly();
+                  recordModelEngagement();
+                }}
+                onVoiceVerified={() => recordModelEngagement()}
+              />
+            ))}
           </div>
         </div>
       ) : null}

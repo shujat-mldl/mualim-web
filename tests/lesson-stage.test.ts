@@ -43,6 +43,9 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     const warmup = readRepoFile(
       'src/components/features/lesson/QuickWarmUp.tsx'
     );
+    const slipCard = readRepoFile(
+      'src/components/features/lesson/SpotTheSlipCard.tsx'
+    );
     const guided = readRepoFile(
       'src/components/features/lesson/GuidedCountdown.tsx'
     );
@@ -51,7 +54,9 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     );
 
     assert.match(warmup, /SpeakUpCoachAvatar/);
-    assert.match(warmup, /<InlineListenRepeatRow\b/);
+    assert.match(warmup, /<SpotTheSlipCard\b/);
+    assert.match(slipCard, /<InlineListenRepeatRow\b/);
+    assert.match(slipCard, /<SlipFeedbackModal\b/);
     assert.match(warmup, /Record 15-Sec Warm-Up/);
     assert.match(warmup, /Listening to your 15-second warm-up…/);
     assert.match(warmup, /Finish &amp; Verify Warm-Up/);
@@ -100,6 +105,7 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
     assert.match(concept, /Explore All/);
     assert.match(concept, /visitedBeats/);
     assert.match(concept, /aria-label=\{beat\.label\}/);
+    assert.match(concept, /<SpotTheSlipCard\b/);
     assert.match(concept, /<InlineListenRepeatRow\b/);
     assert.match(concept, /mode="word_or_chunk"/);
     assert.match(concept, /mode="sentence"/);
@@ -162,6 +168,8 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
       'src/components/features/lesson/LessonWorkspaceClient.tsx',
       'src/components/features/lesson/FiveStepStepper.tsx',
       'src/components/features/lesson/QuickWarmUp.tsx',
+      'src/components/features/lesson/SpotTheSlipCard.tsx',
+      'src/components/features/lesson/SlipFeedbackModal.tsx',
       'src/components/features/lesson/ConceptExamples.tsx',
       'src/components/features/lesson/GuidedCountdown.tsx',
       'src/components/features/lesson/GrammarWritingTabs.tsx',
@@ -182,6 +190,8 @@ describe('Phase B — One-Beat Interactive Lesson Stage, Coach Dock & Unit Quest
       'src/components/features/lesson/LessonCoachDock.tsx',
       'src/components/features/lesson/LessonWorkspaceClient.tsx',
       'src/components/features/lesson/FiveStepStepper.tsx',
+      'src/components/features/lesson/SpotTheSlipCard.tsx',
+      'src/components/features/lesson/SlipFeedbackModal.tsx',
       'src/components/features/lesson/ConceptExamples.tsx',
       'src/components/features/lesson/GrammarWritingTabs.tsx',
       'src/components/features/lesson/LessonSummaryHandoff.tsx',

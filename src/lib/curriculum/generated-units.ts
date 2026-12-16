@@ -47,7 +47,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "teammate",
         "ipa": "/ˈtiːm.meɪt/",
         "urdu": "ساتھی / ٹیم کا رکن",
-        "ex": "Every teammate helped prepare labels for our Faisalabad science fair booth."
+        "ex": "Every teammate helped prepare labels for our science fair booth."
       },
       {
         "word": "exhibition",
@@ -59,7 +59,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "progress",
         "ipa": "/ˈprəʊ.ɡres/",
         "urdu": "پیش رفت",
-        "ex": "Hamza shared a brief progress update with our computer lab teacher in Multan."
+        "ex": "Hamza shared a brief progress update with our computer lab teacher."
       },
       {
         "word": "take turns",
@@ -126,7 +126,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Repeating back what someone said proves you listened and keeps group work calm and productive.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ گروپ ورک کے دوران شائستہ انداز میں اپنی باری کیسے لیں اور ساتھی کی بات مختصراً کیسے دہرائیں۔",
           "scenario": {
-            "setting": "School Science Exhibition Planning — Computer Lab, Lahore",
+            "setting": "School Science Exhibition Planning — Computer Lab",
             "role": "Team Member planning a clean-energy exhibit with two classmates",
             "goal": "Listen closely to a partner’s suggestion, paraphrase their key idea politely, and add one helpful improvement."
           },
@@ -313,7 +313,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write 3–4 sentences summarizing a group project you worked on and how each teammate contributed.",
           "writingPlaceholder": "Example: Last week our group collaborated on a science poster. Ali gathered the facts, and I contributed the diagram...",
-          "writingSample": "Last week our school group collaborated on a clean-energy project for the Lahore science exhibition. My partner Ayesha explained the main solar diagram, and I contributed two real measurements from our courtyard test. Whenever a teammate looked unsure, we paused politely to clarify each step together. Listening closely helped our whole team stay calm, organized, and proud of our presentation.",
+          "writingSample": "Last week our school group collaborated on a clean-energy project for the science exhibition. My partner Ayesha explained the main solar diagram, and I contributed two real measurements from our courtyard test. Whenever a teammate looked unsure, we paused politely to clarify each step together. Listening closely helped our whole team stay calm, organized, and proud of our presentation.",
           "rubricKeywords": [
             "collaborate",
             "contribute",
@@ -366,7 +366,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Polite turn-taking shows respect, keeps everyone involved, and helps the group reach clearer conclusions.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ گروپ ورک میں خاموش ساتھیوں کو مؤدبانہ طور پر بولنے کی دعوت کیسے دیں اور ان کی بات کو اپنے الفاظ میں کیسے دہرائیں۔",
           "scenario": {
-            "setting": "Biology Ecosystem Poster preparation — Science Room, Rawalpindi",
+            "setting": "Biology Ecosystem Poster preparation — Science Room",
             "role": "Team member collaborating with two classmates on a poster about local ecosystems",
             "goal": "Listen to a quieter classmate’s suggestion, paraphrase it politely, and hand the floor back using a courteous phrase."
           },
@@ -553,7 +553,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing a group activity in class where you invited a quieter classmate to speak, repeated their idea, and added your suggestion.",
           "writingPlaceholder": "Example: In our biology class we were making a poster about the local river. I asked Ayesha to share her thoughts...",
-          "writingSample": "In our biology class in Rawalpindi, our team designed a colourful ecosystem poster together. Because Fatima had not spoken yet, I paused to invite her politely to take a turn and share her suggestion. She proposed drawing a small wetland pond, so I paraphrased her main point before suggesting reeds around the water. Whenever someone felt unsure, we clarified each label calmly as a team.",
+          "writingSample": "In our biology class, our team designed a colourful ecosystem poster together. Because Fatima had not spoken yet, I paused to invite her politely to take a turn and share her suggestion. She proposed drawing a small wetland pond, so I paraphrased her main point before suggesting reeds around the water. Whenever someone felt unsure, we clarified each label calmly as a team.",
           "rubricKeywords": [
             "invite",
             "paraphrase",
@@ -606,7 +606,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Sharing responsibilities smoothly keeps the team organized and ensures every part of the booth is ready on time.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ سائنس فیئر کے اسٹال کی تیاری میں کیسے شائستگی سے اپنی باری لیں اور کاموں کی تقسیم واضح کریں۔",
           "scenario": {
-            "setting": "Annual Science Fair Booth Setup — School Courtyard Pavilion, Faisalabad",
+            "setting": "Annual Science Fair Booth Setup — School Courtyard Pavilion",
             "role": "Team member coordinating the booth with two classmates",
             "goal": "Listen to a partner’s suggestion, repeat their main point in your own words, and agree on who will bring which material."
           },
@@ -660,8 +660,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Explain\" needs the object first, then the indirect object \"to me\"."
             },
             {
-              "commonSlip": "Reply back quickly",
-              "naturalEnglish": "Reply quickly",
+              "commonSlip": "Please reply back quickly to our project group.",
+              "naturalEnglish": "Please reply quickly to our project group.",
               "urduHint": "اردو میں \"جلدی جواب دو\" کہا جاتا ہے، لیکن \"reply\" کے بعد \"back\" کی ضرورت نہیں۔",
               "explanation": "\"Reply\" already implies a response, so just add the adverb \"quickly\"."
             }
@@ -793,7 +793,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing how your group planned the science-fair booth, who prepared each part, and how you clarified any doubts.",
           "writingPlaceholder": "Example: Our team decided to use recycled cardboard for the booth. I gathered the cardboard, Fatima prepared the experiment, and we clarified the safety steps together...",
-          "writingSample": "Our team collaborated smoothly to prepare our Faisalabad science fair booth using sturdy recycled cardboard. We divided every task fairly: I contributed the display panels, Zainab tested the solar demo, and Saad arranged the visitor handout. Whenever anyone felt unsure about the wiring sequence, we paused politely to clarify each step together so our fair exhibit was ready before Friday morning.",
+          "writingSample": "Our team collaborated smoothly to prepare our science fair booth using sturdy recycled cardboard. We divided every task fairly: I contributed the display panels, Zainab tested the solar demo, and Saad arranged the visitor handout. Whenever anyone felt unsure about the wiring sequence, we paused politely to clarify each step together so our fair exhibit was ready before Friday morning.",
           "rubricKeywords": [
             "collaborate",
             "contribute",
@@ -846,7 +846,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Summarizing clearly shows you understood the work, keeps the group on track, and builds confidence when speaking to teachers.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ٹیم کے کام کی پیش رفت کیسے واضح طور پر بیان کی جائے اور آئندہ کے لیے مؤدبانہ تجاویز کیسے دیں۔",
           "scenario": {
-            "setting": "Computer Lab, Multan – giving a progress update to the lab teacher",
+            "setting": "Computer Lab – giving a progress update to the lab teacher",
             "role": "Student reporting the group’s work on a coding project",
             "goal": "Listen to a partner’s brief report, paraphrase it accurately, and add one helpful next-step suggestion."
           },
@@ -894,14 +894,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "doing a mistake",
-              "naturalEnglish": "making a mistake",
+              "commonSlip": "Do not worry about doing a mistake during rehearsal.",
+              "naturalEnglish": "Do not worry about making a mistake during rehearsal.",
               "urduHint": "اردو میں ہم \"غلطی کرنا\" کہتے ہیں، اس لیے \"doing a mistake\" نہیں بلکہ \"making a mistake\"۔",
               "explanation": "\"Make a mistake\" is the idiomatic expression; \"do a mistake\" is ungrammatical."
             },
             {
-              "commonSlip": "on yesterday",
-              "naturalEnglish": "yesterday",
+              "commonSlip": "Our team finished the poster labels on yesterday.",
+              "naturalEnglish": "Our team finished the poster labels yesterday.",
               "urduHint": "اردو میں \"کل\" کے بعد \"on\" نہیں لگتا، صرف \"yesterday\" کافی ہے۔",
               "explanation": "Time words like \"yesterday\" stand alone; preposition \"on\" is unnecessary."
             }
@@ -965,9 +965,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "speakPrompt": "Your partner reports that the group finished the coding module and found a bug. Summarize their report and suggest one next step.",
           "speakStarter": "\"So far our team has finished ______. Next, ______ will complete ______ before ______.\"",
           "speakingFrame": [
-            "1. Paraphrase the completed work: \"You finished ... and ...\"",
-            "2. Add a polite suggestion: \"Could we ...?\"",
-            "3. Ask one clarifying question if needed: \"Could you clarify ...?\""
+            "1. Paraphrase the completed work: \"You finished... and...\"",
+            "2. Add a polite suggestion: \"Could we...?\"",
+            "3. Ask one clarifying question if needed: \"Could you clarify...?\""
           ],
           "grammarQs": [
             {
@@ -1033,7 +1033,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 4-sentence paragraph reporting your group’s progress on a school project, mentioning what each member completed, what still needs to be done, and one next step.",
           "writingPlaceholder": "Example: Yesterday our team completed the research section. Ali wrote the introduction, and I contributed the data charts. We still need to edit the conclusion, and could we meet tomorrow to finalize it?",
-          "writingSample": "Yesterday our team met our Multan computer lab teacher to share a clear progress update on our science project. We collaborated closely all week: Ayesha contributed the background research, while Bilal organized the measurement tables cleanly. We still need to finish the diagram labels, so we clarified each next step and scheduled a short afternoon check-in to review our final layout.",
+          "writingSample": "Yesterday our team met our computer lab teacher to share a clear progress update on our science project. We collaborated closely all week: Ayesha contributed the background research, while Bilal organized the measurement tables cleanly. We still need to finish the diagram labels, so we clarified each next step and scheduled a short afternoon check-in to review our final layout.",
           "rubricKeywords": [
             "progress",
             "collaborate",
@@ -1086,7 +1086,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Real teamwork means handling different opinions calmly without shutting anyone down.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ شائستہ انداز میں اختلاف کیسے کریں، درمیانی راستہ کیسے نکالیں، اور خاموش ساتھیوں کی حوصلہ افزائی کیسے کریں۔",
           "scenario": {
-            "setting": "School Poster Club — Activity Room, Quetta",
+            "setting": "School Poster Club — Activity Room",
             "role": "Team Member designing a Clean Water Awareness poster with two classmates",
             "goal": "Acknowledge a partner’s design idea, offer a respectful compromise, and invite a quiet classmate to add their suggestion."
           },
@@ -1173,7 +1173,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Zoya",
-              "line": "Yes, building on Mahnoor’s layout idea will make our Quetta poster club entry much stronger.",
+              "line": "Yes, building on Mahnoor’s layout idea will make our poster club entry much stronger.",
               "highlight": "building on",
               "urduGloss": "جی ہاں، ماہ نور کے لے آؤٹ کو آگے بڑھانے سے ہمارا پوسٹر اور بھی مضبوط ہو جائے گا۔"
             }
@@ -1272,8 +1272,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write 55–90 words describing a time your school group had two different ideas, how you disagreed politely, reached a compromise, and encouraged a quieter teammate.",
-          "writingPlaceholder": "Example: During our poster club meeting in Quetta, two teammates disagreed about the layout. First, I said I saw their point...",
-          "writingSample": "During our poster club meeting in Quetta, two teammates disagreed about whether to use long paragraphs or a large drawing. Instead of arguing, I said I saw their point about sharing clear facts and asked if we could reach a fair compromise. Next, we decided to encourage our quieter teammate Hina to suggest a headline. By listening to everyone politely and building on each idea, our group finished a bright, well-organized poster that everyone felt proud to present.",
+          "writingPlaceholder": "Example: During our poster club meeting, two teammates disagreed about the layout. First, I said I saw their point...",
+          "writingSample": "During our poster club meeting, two teammates disagreed about whether to use long paragraphs or a large drawing. Instead of arguing, I said I saw their point about sharing clear facts and asked if we could reach a fair compromise. Next, we decided to encourage our quieter teammate Hina to suggest a headline. By listening to everyone politely and building on each idea, our group finished a bright, well-organized poster that everyone felt proud to present.",
           "rubricKeywords": [
             "compromise",
             "encourage",
@@ -1326,7 +1326,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Real school presentations often bring small surprises — calm teamwork phrases help you adapt smoothly under pressure.",
           "urduIntro": "اس رول پلے میں آپ پریزنٹیشن سے عین پہلے آنے والی کسی مشکل کو پُرسکون انداز میں حل کرنے اور کام دوبارہ تقسیم کرنے کی مشق کریں گے۔",
           "scenario": {
-            "setting": "Classroom Projector & Chart Setup — Assembly Block, Peshawar",
+            "setting": "Classroom Projector & Chart Setup — Assembly Block",
             "role": "Co-Presenter adjusting roles with your teammate five minutes before the talk",
             "goal": "Stay calm when the display charts arrive late, divide tasks clearly, agree to follow up, and sum up the backup plan."
           },
@@ -1448,7 +1448,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Stay calm, we can handle this — if you follow up on the charts, I will introduce our topic first.",
             "To sum up our backup plan, we are on the same page and ready to rehearse once more."
           ],
-          "speakPrompt": "Act out a calm 30-second solution with your partner when a projector or chart arrives late before your Peshawar class presentation.",
+          "speakPrompt": "Act out a calm 30-second solution with your partner when a projector or chart arrives late before your class presentation.",
           "speakStarter": "\"Stay calm, we can handle this! If you follow up on ______, I will ______. To sum up, ______.\"",
           "speakingFrame": [
             "1. Reassure your teammate calmly (\"Stay calm, we can handle this!\").",
@@ -1518,8 +1518,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write 55–90 words recounting how you and a classmate stayed calm and solved a last-minute hiccup before a presentation using \"divide tasks\", \"follow up\", and \"sum up\".",
-          "writingPlaceholder": "Example: Five minutes before our Peshawar assembly talk, the projector cable stopped working. First, I told my teammate to stay calm...",
-          "writingSample": "Five minutes before our assembly talk in Peshawar, the projector stopped working and our printed charts were still downstairs. First, I told my teammate to stay calm because we could handle the hiccup together. Next, we chose to divide tasks quickly: he ran to follow up with the lab assistant while I wrote three clean points on the whiteboard to introduce our topic first. Before the teacher called us, we paused to sum up the plan so both teammates stayed on the same page.",
+          "writingPlaceholder": "Example: Five minutes before our assembly talk, the projector cable stopped working. First, I told my teammate to stay calm...",
+          "writingSample": "Five minutes before our assembly talk, the projector stopped working and our printed charts were still downstairs. First, I told my teammate to stay calm because we could handle the hiccup together. Next, we chose to divide tasks quickly: he ran to follow up with the lab assistant while I wrote three clean points on the whiteboard to introduce our topic first. Before the teacher called us, we paused to sum up the plan so both teammates stayed on the same page.",
           "rubricKeywords": [
             "divide",
             "follow",
@@ -1572,7 +1572,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A clear, courteous reflection shows you listened, understood your partner, and can guide the group forward – essential for effective teamwork in school and beyond.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح دو منٹ کی پر سکون عکاسی کریں گے، ساتھی کے خیال کو مختصر طور پر دہرائیں گے اور شائستہ جملوں سے اپنی رائے شامل کریں گے۔",
           "scenario": {
-            "setting": "Inter-House Teamwork Showcase — School Assembly Hall, Lahore",
+            "setting": "Inter-House Teamwork Showcase — School Assembly Hall",
             "role": "Student presenter sharing a recent group project experience",
             "goal": "Paraphrase a teammate’s contribution, add your own suggestion politely, and reflect on how the team collaborated."
           },
@@ -1620,14 +1620,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "more better teamwork",
-              "naturalEnglish": "much better teamwork",
+              "commonSlip": "Clear roles helped us build more better teamwork today.",
+              "naturalEnglish": "Clear roles helped us build much better teamwork today.",
               "urduHint": "اردو میں ہم \"زیادہ بہتر\" کہتے ہیں، لیکن انگریزی میں \"more better\" غلط ہے؛ صحیح ہے \"much better\"۔",
               "explanation": "\"Better\" is already a comparative, so use \"much\" for stronger emphasis instead of \"more\"."
             },
             {
-              "commonSlip": "listening our partner",
-              "naturalEnglish": "listening to our partner",
+              "commonSlip": "Good discussions start with listening our partner carefully.",
+              "naturalEnglish": "Good discussions start with listening to our partner carefully.",
               "urduHint": "اردو میں \"ہمارے ساتھی کو سننا\" کا ترجمہ \"listening to our partner\" ہوتا ہے، \"listening our partner\" غلط ہے۔",
               "explanation": "The verb \"listen\" requires the preposition \"to\" before the object."
             }
@@ -1759,7 +1759,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing a recent group project, paraphrase a teammate’s contribution, add one polite suggestion, and end with a short reflection on the teamwork result.",
           "writingPlaceholder": "Example: In our science fair, Ali suggested we start with a video. I thought we could also add clear labels on the posters. This helped us achieve much better teamwork.",
-          "writingSample": "During our Lahore inter-house showcase, our group collaborated closely on a clean-water display. When Sara contributed the idea of opening with a short demo, I paraphrased her point first and made a polite suggestion to add labelled step cards. Whenever a detail seemed unclear, we paused to clarify our roles calmly. Listening with respect gave us much stronger teamwork and real confidence.",
+          "writingSample": "During our inter-house showcase, our group collaborated closely on a clean-water display. When Sara contributed the idea of opening with a short demo, I paraphrased her point first and made a polite suggestion to add labelled step cards. Whenever a detail seemed unclear, we paused to clarify our roles calmly. Listening with respect gave us much stronger teamwork and real confidence.",
           "rubricKeywords": [
             "collaborate",
             "contribute",
@@ -1922,7 +1922,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Sharing your daily schedule clearly helps you introduce yourself smoothly in class discussions and everyday conversations.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنے روزمرہ اسکول کے معمولات، اوقات اور عادات کو درست سادہ حال (present simple) اور واضح وقت کے الفاظ کے ساتھ کیسے بیان کریں۔",
           "scenario": {
-            "setting": "Morning Homeroom Routine Exchange — Boys & Girls Campus, Lahore",
+            "setting": "Morning Homeroom Routine Exchange — Boys & Girls Campus",
             "role": "Student sharing your weekday routine and study habits with a new seat partner",
             "goal": "Explain at least three parts of your school day using accurate present-simple verbs and crisp time expressions."
           },
@@ -2167,7 +2167,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Polite phrasing earns quick help from classmates and teachers and keeps everyday classroom teamwork warm.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کلاس روم میں مدد یا کوئی چیز مانگتے وقت سخت حکم کے بجائے شائستہ درخواست کیسے کریں اور borrow اور lend کا درست فرق کیسے رکھیں۔",
           "scenario": {
-            "setting": "Sharing Lab Equipment & Stationery — Classroom Desk Row, Faisalabad",
+            "setting": "Sharing Lab Equipment & Stationery — Classroom Desk Row",
             "role": "Student who misplaced a geometry ruler before a quick drawing activity",
             "goal": "Ask a desk partner politely to lend you a ruler, promise to return it promptly, and respond warmly when a classmate asks you for help."
           },
@@ -2407,7 +2407,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Unexpected rain or traffic happens often — handling delays politely shows maturity and keeps study partnerships reliable.",
           "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ بارش یا ٹریفک کی وجہ سے دیر ہو جانے پر شائستگی سے معذرت کیسے کریں، وقت درست انداز میں کیسے پوچھیں اور مطالعے کا نیا وقت کیسے طے کریں۔",
           "scenario": {
-            "setting": "Explaining a Rain-Delayed School Bus & Planning After-School Practice — School Corridor, Karachi",
+            "setting": "Explaining a Rain-Delayed School Bus & Planning After-School Practice — School Corridor",
             "role": "Student arriving ten minutes late to a morning study meetup due to monsoon traffic",
             "goal": "Apologize clearly for running late, give the reason accurately, check the time, and agree on a new afternoon study slot."
           },
@@ -2523,7 +2523,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I apologize for running late — our school van was delayed because of the traffic.",
             "What time is it by your watch? Could we reschedule our study practice for two thirty?"
           ],
-          "speakPrompt": "Role-play arriving ten minutes late to a morning study meetup in Karachi because of heavy rain. Apologize, explain why, ask the time, and agree on an afternoon slot.",
+          "speakPrompt": "Role-play arriving ten minutes late to a morning study meetup because of heavy rain. Apologize, explain why, ask the time, and agree on an afternoon slot.",
           "speakStarter": "\"Excuse me, ______ — I apologize for running late because of ______. What time is it by your watch? Could we meet at ______ instead?\"",
           "speakingFrame": [
             "1. Apologize & explain: \"I am sorry for running late — I arrived late because of ______.\"",
@@ -2647,7 +2647,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Comparing two routines smoothly lets you speak longer with clear organization instead of repeating isolated short sentences.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اسکول کے دنوں اور ہفتہ وار چھٹی کے معمولات کا موازنہ ترتیب وار الفاظ، دنوں کے ساتھ درست \"on\" اور سادہ حال کے درست فعل کے ساتھ کیسے کریں۔",
           "scenario": {
-            "setting": "Weekly Study-Planner Workshop — School Library, Multan",
+            "setting": "Weekly Study-Planner Workshop — School Library",
             "role": "Student sharing a weekly time-management plan with a small library study group",
             "goal": "Contrast your weekday and weekend routines aloud and write a structured paragraph showing how you balance study and rest."
           },
@@ -2887,7 +2887,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Knowing how to shift between friendly peer tone and respectful formal tone earns instant trust in school offices, interviews, and community settings.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ہم جماعت، استاد، اور بزرگوں کے ساتھ بات کرتے ہوئے درخواست کے شائستہ انداز (Tone) میں مناسب فرق کیسے رکھا جائے۔",
           "scenario": {
-            "setting": "School Staffroom & Library Desk, Islamabad",
+            "setting": "School Staffroom & Library Desk",
             "role": "Student requesting leave in advance and booking a brief teacher appointment",
             "goal": "Match your request phrasing smoothly to your listener using \"May I request...\", \"Could you please...\", \"in advance\", and \"appointment\"."
           },
@@ -2962,9 +2962,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Faisal",
-              "line": "May I request one day’s leave this Thursday because I have a family dental appointment in Rawalpindi?",
+              "line": "May I request one day’s leave this Thursday because I have a family dental appointment?",
               "highlight": "May I request",
-              "urduGloss": "کیا میں جمعرات کو ایک دن کی چھٹی کی درخواست کر سکتا ہوں کیونکہ میرا راولپنڈی میں دانتوں کے ڈاکٹر سے وقت طے ہے؟"
+              "urduGloss": "کیا میں جمعرات کو ایک دن کی چھٹی کی درخواست کر سکتا ہوں کیونکہ میرا دانتوں کے ڈاکٹر سے وقت طے ہے؟"
             },
             {
               "speaker": "Miss Nadia",
@@ -3072,9 +3072,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Could you please tell me...\" softens a direct imperative into a polite question."
             }
           ],
-          "writingPrompt": "Write 55–90 words explaining why you spoke politely to a teacher in Islamabad to request leave in advance and book an appointment to catch up on missed notes.",
-          "writingPlaceholder": "Example: Yesterday morning I visited the staffroom in Islamabad to inform my teacher in advance...",
-          "writingSample": "Yesterday morning I visited the staffroom in Islamabad to inform my English teacher in advance about a family dental appointment. Instead of sounding abrupt, I greeted her courteously and asked, \"Excuse me, Madam, may I request one day’s leave?\" She appreciated my polite tone and helped me book a short Friday appointment to catch up on class notes. Adjusting our register with teachers and elders builds mutual respect across the entire school.",
+          "writingPrompt": "Write 55–90 words explaining why you spoke politely to a teacher to request leave in advance and book an appointment to catch up on missed notes.",
+          "writingPlaceholder": "Example: Yesterday morning I visited the staffroom to inform my teacher in advance...",
+          "writingSample": "Yesterday morning I visited the staffroom to inform my English teacher in advance about a family dental appointment. Instead of sounding abrupt, I greeted her courteously and asked, \"Excuse me, Madam, may I request one day’s leave?\" She appreciated my polite tone and helped me book a short Friday appointment to catch up on class notes. Adjusting our register with teachers and elders builds mutual respect across the entire school.",
           "rubricKeywords": [
             "advance",
             "appointment",
@@ -3127,7 +3127,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Balancing homework, extra practice, and rest in real-time conversation builds everyday fluency and time-management confidence.",
           "urduIntro": "اس رول پلے میں آپ امتحان کی تیاری اور کھیل کے وقت میں توازن قائم کرنے کے لیے ساتھی کے ساتھ مصروف دوپہر کا شیڈول طے کرنے کی مشق کریں گے۔",
           "scenario": {
-            "setting": "School Canteen Table, Gujranwala",
+            "setting": "School Canteen Table",
             "role": "Classmate reorganizing an afternoon study and sports plan during break",
             "goal": "Negotiate a realistic schedule using \"prioritize\", \"catch up\", \"manage time\", and \"take a break\"."
           },
@@ -3220,9 +3220,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Saad",
-              "line": "Exactly — then we will reach the Gujranwala school field on time and feel calm for tomorrow’s test.",
+              "line": "Exactly — then we will reach the school field on time and feel calm for tomorrow’s test.",
               "highlight": "on time",
-              "urduGloss": "بالکل — پھر ہم گوجرانوالہ اسکول کے میدان میں وقت پر پہنچ جائیں گے اور کل کے ٹیسٹ کے لیے پُرسکون ہوں گے۔"
+              "urduGloss": "بالکل — پھر ہم اسکول کے میدان میں وقت پر پہنچ جائیں گے اور کل کے ٹیسٹ کے لیے پُرسکون ہوں گے۔"
             }
           ],
           "pronunciationFocus": [
@@ -3315,12 +3315,12 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "I have a science test tomorrow, so let us move our study session earlier.",
               "category": "error_spot",
-              "explanation": "Use \"I have a test\" and \"move ... earlier\" in clear standard English."
+              "explanation": "Use \"I have a test\" and \"move... earlier\" in clear standard English."
             }
           ],
-          "writingPrompt": "Write 55–90 words describing how you and a classmate in Gujranwala rearranged a busy afternoon to prioritize test revision, catch up on worksheets, and still take a break before sports.",
-          "writingPlaceholder": "Example: Yesterday at the canteen table in Gujranwala, I realized I had a math test and cricket practice on the same afternoon...",
-          "writingSample": "Yesterday at the school canteen table in Gujranwala, I realized I have a math test on Wednesday and cricket practice at five. Instead of panicking, my partner and I decided to manage time calmly. First, we chose to move our study session earlier to half past three so I could prioritize fractions and catch up on two missed worksheets. Afterward, we took a quick break for water and still reached the sports ground on time feeling confident.",
+          "writingPrompt": "Write 55–90 words describing how you and a classmate rearranged a busy afternoon to prioritize test revision, catch up on worksheets, and still take a break before sports.",
+          "writingPlaceholder": "Example: Yesterday at the canteen table, I realized I had a math test and cricket practice on the same afternoon...",
+          "writingSample": "Yesterday at the school canteen table, I realized I have a math test on Wednesday and cricket practice at five. Instead of panicking, my partner and I decided to manage time calmly. First, we chose to move our study session earlier to half past three so I could prioritize fractions and catch up on two missed worksheets. Afterward, we took a quick break for water and still reached the sports ground on time feeling confident.",
           "rubricKeywords": [
             "prioritize",
             "catch",
@@ -3373,7 +3373,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Speaking smoothly about daily habits and making polite everyday requests builds real classroom confidence before moving to Unit 3.",
           "urduIntro": "اس چیک پوائنٹ سبق میں آپ اس یونٹ کی تمام مہارتیں یکجا کریں گے: اپنے متوازن اسکول کے دن کا دو منٹ کا بیان اور کلاس روم کی دو شائستہ درخواستیں۔",
           "scenario": {
-            "setting": "Student Time-Management Sharing Circle — Activity Hall, Rawalpindi",
+            "setting": "Student Time-Management Sharing Circle — Activity Hall",
             "role": "Student speaker sharing practical daily habits and courteous classroom phrasing with peers",
             "goal": "Deliver a fluent 2-minute spoken summary of your daily routine, mention how you stay punctual, and weave in two natural polite requests."
           },
@@ -3728,7 +3728,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear, natural introductions help you talk proudly about the people in your life without awkward word-for-word translations.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنے گھر والوں اور قریبی دوستوں کا تعارف شائستہ الفاظ، درست رشتے کے ناموں اور مثبت صفات کے ساتھ کیسے کروائیں۔",
           "scenario": {
-            "setting": "New-Term Partner Introductions — Classroom Circle, Islamabad",
+            "setting": "New-Term Partner Introductions — Classroom Circle",
             "role": "Student introducing an inspiring family member to a small classroom group",
             "goal": "Describe who the person is, what they do each day, and two personality traits that make them special."
           },
@@ -3745,7 +3745,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Natural Family Terms",
               "rule": "Say \"cousin\" (not \"cousin brother / sister\") and \"sister / older sister / younger brother\" (not \"real sister\").",
-              "example": "My cousin Hamza lives in Islamabad, and my older sister studies architecture."
+              "example": "My cousin Hamza lives, and my older sister studies architecture."
             },
             {
               "title": "Pair \"Is\", \"Has\", and \"Works As\"",
@@ -3803,9 +3803,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Amina",
-              "line": "He sounds fun to be around! Do you have any brothers or sisters here in Islamabad?",
+              "line": "He sounds fun to be around! Do you have any brothers or sisters here?",
               "highlight": "brothers or sisters",
-              "urduGloss": "ان کے ساتھ وقت گزارنا واقعی دلچسپ لگتا ہے! کیا اسلام آباد میں آپ کے بہن بھائی بھی ہیں؟"
+              "urduGloss": "ان کے ساتھ وقت گزارنا واقعی دلچسپ لگتا ہے! کیا آپ کے بہن بھائی بھی ہیں؟"
             },
             {
               "speaker": "Hamza",
@@ -3854,7 +3854,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. My older sister ______ as a primary school teacher in Islamabad.",
+              "prompt": "1. My older sister ______ as a primary school teacher.",
               "opts": [
                 "work",
                 "works",
@@ -3914,8 +3914,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a warm 45–90 word introduction about one family member or close friend, describing their role and two personality traits with examples.",
-          "writingPlaceholder": "Example: I would like to introduce my older sister Mariam. She works as a teacher at a primary school in Islamabad...",
-          "writingSample": "I would like to introduce my older sister Mariam, who works as a primary school teacher in Islamabad. She has a cheerful smile and stays calm even after a busy day. Mariam is remarkably patient because she explains tough math problems step by step until I feel confident. She is also generous with her books and acts as my mentor before every presentation. Everyone in our home looks up to her.",
+          "writingPlaceholder": "Example: I would like to introduce my older sister Mariam. She works as a teacher at a primary school...",
+          "writingSample": "I would like to introduce my older sister Mariam, who works as a primary school teacher. She has a cheerful smile and stays calm even after a busy day. Mariam is remarkably patient because she explains tough math problems step by step until I feel confident. She is also generous with her books and acts as my mentor before every presentation. Everyone in our home looks up to her.",
           "rubricKeywords": [
             "sister",
             "cheerful",
@@ -3973,7 +3973,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Backing every character trait with a real action makes your descriptions convincing, respectful, and natural.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اساتذہ اور اسکول کے عملے کی شخصیات اور اچھی عادات کو عملی مثالوں اور درست انگریزی جملوں کے ساتھ کیسے سراہا جائے۔",
           "scenario": {
-            "setting": "Appreciating Teachers & Lab Staff on Teachers’ Day — Staff Courtyard, Peshawar",
+            "setting": "Appreciating Teachers & Lab Staff on Teachers’ Day — Staff Courtyard",
             "role": "Student preparing a short appreciation message for a dedicated teacher or lab technician",
             "goal": "Highlight two strengths using Unit 3 words (dependable, dedicated, soft-spoken, mentor) while avoiding \"is having\" and redundant job phrasing."
           },
@@ -3990,7 +3990,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Keep Job Statements Concise",
               "rule": "Say \"She is a science teacher\" or \"He works as a lab technician\" — drop redundant fillers like \"by profession\".",
-              "example": "Sir Kamran is a dedicated biology teacher at our school in Peshawar."
+              "example": "Sir Kamran is a dedicated biology teacher at our school."
             },
             {
               "title": "Use \"Has\", Not \"Is Having\", for Traits",
@@ -4021,8 +4021,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "My uncle is a doctor by profession in Peshawar.",
-              "naturalEnglish": "My uncle is a doctor in Peshawar.",
+              "commonSlip": "My uncle is a doctor by profession.",
+              "naturalEnglish": "My uncle is a doctor.",
               "urduHint": "اردو کے \"پیشے کے لحاظ سے ڈاکٹر ہیں\" کا ترجمہ doctor by profession بن جاتا ہے، مگر انگریزی میں صرف is a doctor فطری اور کافی ہے۔",
               "explanation": "\"Doctor\" already names a profession, so adding \"by profession\" is redundant in natural English."
             },
@@ -4060,9 +4060,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Saad",
-              "line": "Yes! He is dependable and acts like a mentor whenever our class prepares for speeches in Peshawar.",
+              "line": "Yes! He is dependable and acts like a mentor whenever our class prepares for speeches.",
               "highlight": "dependable and acts like a mentor",
-              "urduGloss": "جی ہاں! وہ قابلِ بھروسا ہیں اور جب بھی ہماری کلاس پشاور میں تقاریر کی تیاری کرتی ہے وہ ایک رہنما کی طرح مدد کرتے ہیں۔"
+              "urduGloss": "جی ہاں! وہ قابلِ بھروسا ہیں اور جب بھی ہماری کلاس تقاریر کی تیاری کرتی ہے وہ ایک رہنما کی طرح مدد کرتے ہیں۔"
             }
           ],
           "pronunciationFocus": [
@@ -4159,8 +4159,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 50–95 word Teachers' Day appreciation paragraph about a teacher, librarian, or mentor, highlighting two qualities with real classroom examples.",
-          "writingPlaceholder": "Example: Miss Hina is a dedicated English teacher at our school in Peshawar. She has a cheerful smile and deep patience...",
-          "writingSample": "Sir Kamran is a dedicated science teacher at our school in Peshawar. He has a calm voice and genuine patience whenever students struggle with new lab steps. Although he is soft-spoken, he keeps every experiment safe and organized. He is also dependable because he stays after assembly to mentor nervous speakers before class competitions. Our whole class appreciates how generously he lends a hand every week.",
+          "writingPlaceholder": "Example: Miss Hina is a dedicated English teacher at our school. She has a cheerful smile and deep patience...",
+          "writingSample": "Sir Kamran is a dedicated science teacher at our school. He has a calm voice and genuine patience whenever students struggle with new lab steps. Although he is soft-spoken, he keeps every experiment safe and organized. He is also dependable because he stays after assembly to mentor nervous speakers before class competitions. Our whole class appreciates how generously he lends a hand every week.",
           "rubricKeywords": [
             "dedicated",
             "dependable",
@@ -4213,7 +4213,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Conducting a courteous interview builds real-world listening skills and helps you ask natural English questions without hesitation.",
           "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ اپنے محلے کے کسی خدمت گزار مہمان (جیسے نرس یا ریسکیو رضاکار) کا شائستہ استقبال کیسے کریں اور درست انگریزی سوالات کے ساتھ ان کا انٹرویو کیسے لیں۔",
           "scenario": {
-            "setting": "School Newsletter Interview With a Community Clinic Nurse & Rescue Volunteer — Quetta",
+            "setting": "School Newsletter Interview With a Community Clinic Nurse & Rescue Volunteer",
             "role": "Student reporter interviewing a dedicated local nurse for the school newsletter",
             "goal": "Greet the guest respectfully, ask how long they have served the neighbourhood, learn what motivates them, and close with warm thanks."
           },
@@ -4235,7 +4235,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Ask Duration With \"How Long Have You...\"",
               "rule": "Pair \"How long have you\" + past participle (worked, served, volunteered) for ongoing service from the past until now.",
-              "example": "How long have you worked at the neighbourhood health clinic in Quetta?"
+              "example": "How long have you worked at the neighbourhood health clinic?"
             },
             {
               "title": "Acknowledge Before Asking Next",
@@ -4251,7 +4251,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Warm, respectful opening for a student newsletter interview."
             },
             {
-              "sentence": "How long have you volunteered with the local rescue team in Quetta?",
+              "sentence": "How long have you volunteered with the local rescue team?",
               "tip": "Accurate duration question using \"How long have you...\"."
             },
             {
@@ -4282,9 +4282,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Nurse Rubina",
-              "line": "Thank you, Fatima! My name is Rubina, and I am a community nurse at the clinic near Satellite Town in Quetta.",
+              "line": "Thank you, Fatima! My name is Rubina, and I am a community nurse at the clinic near our community centre.",
               "highlight": "community nurse",
-              "urduGloss": "شکریہ فاطمہ! میرا نام روبینہ ہے، اور میں کوئٹہ کے سیٹلائٹ ٹاؤن کے قریب کلینک میں کمیونٹی نرس ہوں۔"
+              "urduGloss": "شکریہ فاطمہ! میرا نام روبینہ ہے، اور میں اسکول کے سیٹلائٹ ٹاؤن کے قریب کلینک میں کمیونٹی نرس ہوں۔"
             },
             {
               "speaker": "Fatima",
@@ -4363,7 +4363,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. How long ______ you worked at this community clinic in Quetta?",
+              "prompt": "3. How long ______ you worked at this community clinic?",
               "opts": [
                 "are",
                 "did",
@@ -4399,8 +4399,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 55–100 word school-newsletter summary introducing a community helper you interviewed, sharing how long they have served and why your neighbourhood appreciates them.",
-          "writingPlaceholder": "Example: This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic in Quetta. She has worked...",
-          "writingSample": "This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic in Quetta. She has worked there for nine years and greets every family with a cheerful, calm voice. Even during freezing winter mornings, she arrives early to help children and elderly patients. When I asked how students can lend a hand, she encouraged us to keep our streets clean and check on elderly neighbours. Her generous spirit inspires our whole school.",
+          "writingPlaceholder": "Example: This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic. She has worked...",
+          "writingSample": "This week I interviewed Nurse Rubina, a dedicated health worker at our neighbourhood clinic. She has worked there for nine years and greets every family with a cheerful, calm voice. Even during freezing winter mornings, she arrives early to help children and elderly patients. When I asked how students can lend a hand, she encouraged us to keep our streets clean and check on elderly neighbours. Her generous spirit inspires our whole school.",
           "rubricKeywords": [
             "dedicated",
             "neighbourhood",
@@ -4453,7 +4453,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Organizing descriptions into Who -> Two Traits With Examples -> Why I Look Up to Them turns scattered facts into a memorable profile.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی قابلِ احترام شخصیت کا مختصر مگر مؤثر تعارفی پیراگراف اور تقریر کیسے تیار کریں اور \"very much hardworking\" یا \"helps to\" جیسی عام غلطیوں سے کیسے بچیں۔",
           "scenario": {
-            "setting": "Community Heroes Wall Exhibit — School Library, Hyderabad",
+            "setting": "Community Heroes Wall Exhibit — School Library",
             "role": "Student presenting a short profile card of a neighbourhood or family hero for the library wall",
             "goal": "Speak and write a clear 3-part portrait highlighting two concrete actions and why you look up to this person."
           },
@@ -4484,7 +4484,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"Uncle Saleem is very much hardworking. He helps to everyone. He is good man.\"",
-          "goodExample": "\"Uncle Saleem is a very hardworking bookbinder in Hyderabad. He helps everyone find affordable textbooks and mentors young apprentices patiently.\"",
+          "goodExample": "\"Uncle Saleem is a very hardworking bookbinder. He helps everyone find affordable textbooks and mentors young apprentices patiently.\"",
           "examples": [
             {
               "sentence": "Aunty Nasreen is very generous and helps everyone on our street whenever someone falls ill.",
@@ -4522,9 +4522,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Sana",
-              "line": "I chose Uncle Saleem, who repairs bicycles near our school gate in Hyderabad. He is very hardworking and cheerful.",
+              "line": "I chose Uncle Saleem, who repairs bicycles near our school gate. He is very hardworking and cheerful.",
               "highlight": "very hardworking",
-              "urduGloss": "میں نے انکل سلیم کا انتخاب کیا جو حیدرآباد میں ہمارے اسکول گیٹ کے قریب سائیکلیں مرمت کرتے ہیں۔ وہ بہت محنتی اور خوش مزاج ہیں۔"
+              "urduGloss": "میں نے انکل سلیم کا انتخاب کیا جو ہمارے اسکول گیٹ کے قریب سائیکلیں مرمت کرتے ہیں۔ وہ بہت محنتی اور خوش مزاج ہیں۔"
             },
             {
               "speaker": "Bilal",
@@ -4639,8 +4639,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a structured 60–105 word portrait of someone you admire for a Community Heroes exhibit. Include who they are, two traits with real examples, and why you look up to them.",
-          "writingPlaceholder": "Example: One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school in Hyderabad. He is very hardworking...",
-          "writingSample": "One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school in Hyderabad. He is very hardworking and opens his tidy shop before seven every morning. Whenever a student arrives with a loose chain or flat tire, he always helps everyone quickly so nobody misses assembly. Moreover, he acts as a patient mentor to two young apprentices in our neighbourhood. I look up to Uncle Saleem because his dependable kindness brightens our entire street.",
+          "writingPlaceholder": "Example: One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school. He is very hardworking...",
+          "writingSample": "One person I deeply admire is Uncle Saleem, a cheerful bicycle mechanic near our school. He is very hardworking and opens his tidy shop before seven every morning. Whenever a student arrives with a loose chain or flat tire, he always helps everyone quickly so nobody misses assembly. Moreover, he acts as a patient mentor to two young apprentices in our neighbourhood. I look up to Uncle Saleem because his dependable kindness brightens our entire street.",
           "rubricKeywords": [
             "hardworking",
             "cheerful",
@@ -4693,7 +4693,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Specific appreciation makes helpers feel truly valued and teaches you warm, natural English gratitude expressions.",
           "urduIntro": "اس سبق میں آپ اساتذہ، لائبریرین اور کمیونٹی کی خدمت کرنے والوں کا مخصوص مثالوں کے ساتھ پُرخلوص شکریہ ادا کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "School Library & Community Clinic Visit, Bahawalpur",
+            "setting": "School Library & Community Clinic Visit",
             "role": "Student thank-you speaker appreciating library and clinic staff",
             "goal": "Express specific gratitude using \"thoughtful\", \"compassionate\", \"count on\", and \"lend a hand\"."
           },
@@ -4720,19 +4720,19 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Show Trust With \"Count On\"",
               "rule": "Use \"count on [someone]\" to express genuine appreciation for reliable helpers.",
-              "example": "Every learner in Bahawalpur knows we can count on Uncle Tariq to lend a hand."
+              "example": "Every learner knows we can count on Uncle Tariq to lend a hand."
             }
           ],
           "badExample": "\"Thanks for cooperations, you are very nice nature.\"",
           "goodExample": "\"Thank you for your thoughtful support and patience — we can always count on you to lend a hand calmly.\"",
           "examples": [
             {
-              "sentence": "Thank you for your thoughtful guidance when we prepared our science display in Bahawalpur.",
+              "sentence": "Thank you for your thoughtful guidance when we prepared our science display.",
               "tip": "Specific gratitude tied to a real school event."
             },
             {
               "sentence": "Nurse Farah has a compassionate nature and always reassures younger visitors.",
-              "tip": "Uses \"has a ... nature\" cleanly with \"compassionate\"."
+              "tip": "Uses \"has a... nature\" cleanly with \"compassionate\"."
             },
             {
               "sentence": "We truly appreciate how we can count on our librarian to lend a hand before exams.",
@@ -4774,9 +4774,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Uncle Salim",
-              "line": "Seeing Bahawalpur students work so hard makes every morning rewarding for me.",
+              "line": "Seeing students work so hard makes every morning rewarding for me.",
               "highlight": "makes every morning rewarding",
-              "urduGloss": "بہاولپور کے طلبہ کو محنت کرتے دیکھ کر میری ہر صبح خوشگوار ہو جاتی ہے۔"
+              "urduGloss": "مقامی طلبہ کو محنت کرتے دیکھ کر میری ہر صبح خوشگوار ہو جاتی ہے۔"
             },
             {
               "speaker": "Mariam",
@@ -4878,9 +4878,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Use uncountable \"support\" and \"have a kind nature\"."
             }
           ],
-          "writingPrompt": "Write 55–90 words thanking a librarian, teacher, or clinic helper in Bahawalpur using \"thoughtful\", \"compassionate\", \"count on\", and one specific helpful action.",
-          "writingPlaceholder": "Example: Last week our class visited the school library in Bahawalpur to thank Uncle Salim for his thoughtful support...",
-          "writingSample": "Last week our class visited the school library in Bahawalpur to thank Uncle Salim for his thoughtful support before exam week. He has a compassionate and patient nature, so younger students never feel shy asking him for help. Whenever someone cannot find a grammar reference book, we know we can count on him to lend a hand calmly. Expressing specific appreciation reminded all of us how deeply dedicated community helpers strengthen our school every single day.",
+          "writingPrompt": "Write 55–90 words thanking a librarian, teacher, or clinic helper using \"thoughtful\", \"compassionate\", \"count on\", and one specific helpful action.",
+          "writingPlaceholder": "Example: Last week our class visited the school library to thank Uncle Salim for his thoughtful support...",
+          "writingSample": "Last week our class visited the school library to thank Uncle Salim for his thoughtful support before exam week. He has a compassionate and patient nature, so younger students never feel shy asking him for help. Whenever someone cannot find a grammar reference book, we know we can count on him to lend a hand calmly. Expressing specific appreciation reminded all of us how deeply dedicated community helpers strengthen our school every single day.",
           "rubricKeywords": [
             "thoughtful",
             "compassionate",
@@ -4933,7 +4933,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Warm hospitality is central to Pakistani community life — speaking naturally helps new neighbours and guests feel right at home.",
           "urduIntro": "اس رول پلے میں آپ اپنے محلے میں نئے آنے والے پڑوسی کا پُرتپاک استقبال کرنے اور محلے کے مددگار لوگوں کا تعارف کرانے کی مشق کریں گے۔",
           "scenario": {
-            "setting": "Residential Courtyard, Hyderabad",
+            "setting": "Residential Courtyard",
             "role": "Welcoming young host greeting a classmate whose family just moved onto your lane",
             "goal": "Ask friendly questions naturally and introduce trusted local helpers using \"neighbourhood\", \"dependable\", \"role model\", and \"cheerful\"."
           },
@@ -4950,7 +4950,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Ask About Their Move Naturally",
               "rule": "Say \"Which neighbourhood did your family move from?\" or \"Where did you live before?\" instead of \"putting up\".",
-              "example": "Welcome to Hyderabad! Which neighbourhood did your family move from?"
+              "example": "Welcome to our neighbourhood! Which street did your family move from?"
             },
             {
               "title": "Introduce Siblings Clearly",
@@ -4967,7 +4967,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Welcome to our neighbourhood! Which street did your family move from? Please meet my older brother, and let us show you our dependable local bookshop.\"",
           "examples": [
             {
-              "sentence": "Welcome to our neighbourhood in Hyderabad — which street did your family move from?",
+              "sentence": "Welcome to our neighbourhood — which street did your family move from?",
               "tip": "Warm, natural hospitality question."
             },
             {
@@ -5008,9 +5008,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Sadia",
-              "line": "You will love this neighbourhood in Hyderabad! Please meet my older brother Bilal — he helps carry heavy books upstairs.",
+              "line": "You will love this neighbourhood! Please meet my older brother Bilal — he helps carry heavy books upstairs.",
               "highlight": "my older brother Bilal",
-              "urduGloss": "آپ کو حیدرآباد کا یہ محلہ بہت پسند آئے گا! میرے بڑے بھائی بلال سے ملیے — وہ بھاری کتابیں اوپر پہنچانے میں مدد کرتے ہیں۔"
+              "urduGloss": "آپ کو یہ محلہ بہت پسند آئے گا! میرے بڑے بھائی بلال سے ملیے — وہ بھاری کتابیں اوپر پہنچانے میں مدد کرتے ہیں۔"
             },
             {
               "speaker": "Neha",
@@ -5089,7 +5089,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Yesterday our new neighbours ______ into the house across our Hyderabad courtyard.",
+              "prompt": "3. Yesterday our new neighbours ______ into the house across our courtyard.",
               "opts": [
                 "moved",
                 "move",
@@ -5124,9 +5124,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Use \"my older brother\" or \"my brother\" instead of \"real brother\"."
             }
           ],
-          "writingPrompt": "Write 55–90 words recounting how you welcomed a new neighbour in Hyderabad, introduced a sibling, and recommended a dependable helper or role model on your street.",
-          "writingPlaceholder": "Example: Yesterday morning a cheerful new family moved into our neighbourhood in Hyderabad...",
-          "writingSample": "Yesterday morning a cheerful new family moved into the house across our courtyard in Hyderabad. I greeted our new neighbour warmly and asked which neighbourhood her family had moved from. Next, I introduced my older brother Bilal, who offered to lend a hand with two heavy boxes of textbooks. Before heading inside, we told her about Uncle Farooq at the corner bookstore, a dependable role model whom every family on our street trusts completely.",
+          "writingPrompt": "Write 55–90 words recounting how you welcomed a new neighbour, introduced a sibling, and recommended a dependable helper or role model on your street.",
+          "writingPlaceholder": "Example: Yesterday morning a cheerful new family moved into our neighbourhood...",
+          "writingSample": "Yesterday morning a cheerful new family moved into the house across our courtyard. I greeted our new neighbour warmly and asked which neighbourhood her family had moved from. Next, I introduced my older brother Bilal, who offered to lend a hand with two heavy boxes of textbooks. Before heading inside, we told her about Uncle Farooq at the corner bookstore, a dependable role model whom every family on our street trusts completely.",
           "rubricKeywords": [
             "neighbourhood",
             "cheerful",
@@ -5179,7 +5179,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Speaking smoothly and respectfully about people you value shows real fluency in everyday introductions, interviews, and assemblies.",
           "urduIntro": "اس چیک پوائنٹ سبق میں آپ کسی قابلِ قدر خاندانی فرد، استاد یا محلے کے خدمت گزار کے لیے دو منٹ کا خراجِ تحسین پیش کریں گے اور older than اور everyone respects جیسے درست قواعد استعمال کریں گے۔",
           "scenario": {
-            "setting": "Community Gratitude Assembly — School Auditorium, Sialkot",
+            "setting": "Community Gratitude Assembly — School Auditorium",
             "role": "Student speaker delivering a 2-minute gratitude speech about a person who inspires your community",
             "goal": "Introduce the person clearly, give two concrete examples of their character, and avoid \"elder than\" and subject-verb slips with \"everyone\"."
           },
@@ -5221,7 +5221,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Pairs \"Everyone\" cleanly with singular verb \"respects\"."
             },
             {
-              "sentence": "We look up to hardworking helpers across Sialkot who lend a hand every morning.",
+              "sentence": "We look up to hardworking helpers across town who lend a hand every morning.",
               "tip": "Combines Unit 3 vocabulary naturally for an assembly closing."
             }
           ],
@@ -5248,9 +5248,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Hina",
-              "line": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library in Sialkot.",
+              "line": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library.",
               "highlight": "four years older than me",
-              "urduGloss": "آج میں اپنی بہن نادیہ کو خراجِ تحسین پیش کرنا چاہتی ہوں، جو مجھ سے چار سال بڑی ہیں اور سیالکوٹ میں ہماری مقامی لائبریری میں رضاکارانہ خدمات دیتی ہیں۔"
+              "urduGloss": "آج میں اپنی بہن نادیہ کو خراجِ تحسین پیش کرنا چاہتی ہوں، جو مجھ سے چار سال بڑی ہیں اور ہماری مقامی لائبریری میں رضاکارانہ خدمات دیتی ہیں۔"
             },
             {
               "speaker": "Teacher Tariq",
@@ -5366,7 +5366,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 65–115 word Community Gratitude tribute honouring a family member, teacher, or neighbourhood helper who inspires you.",
           "writingPlaceholder": "Example: Today I want to honour my older sister Nadia, who is four years older than me. Everyone in our neighbourhood respects her...",
-          "writingSample": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library in Sialkot. She is a very hardworking and patient mentor who has guided younger readers for three years. Although she is soft-spoken, her cheerful encouragement gives shy students real confidence. Every Saturday she helps everyone find books and practice speaking aloud. Everyone in our neighbourhood respects her dedicated service, and I truly look up to her generous example.",
+          "writingSample": "Today I want to honour my sister Nadia, who is four years older than me and volunteers at our local library. She is a very hardworking and patient mentor who has guided younger readers for three years. Although she is soft-spoken, her cheerful encouragement gives shy students real confidence. Every Saturday she helps everyone find books and practice speaking aloud. Everyone in our neighbourhood respects her dedicated service, and I truly look up to her generous example.",
           "rubricKeywords": [
             "dependable",
             "patient",
@@ -5534,7 +5534,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate question order makes it effortless to ask teachers, prefects, and classmates for details whenever you join clubs or classes.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ انگریزی میں واضح سوالات (Wh- اور Yes/No) بناتے وقت امدادی فعل (is, do, does, can) کو فاعل سے پہلے کیسے رکھا جائے۔",
           "scenario": {
-            "setting": "Joining an After-School Science & Reading Club — School Noticeboard, Karachi",
+            "setting": "Joining an After-School Science & Reading Club — School Noticeboard",
             "role": "Student asking a senior club coordinator for timings, room numbers, and sign-up steps",
             "goal": "Ask three accurate Wh- and Yes/No questions to learn where the club meets, when it starts, and how to register."
           },
@@ -5650,7 +5650,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Excuse me, where is the library, and when does the science club start?",
             "How can new students register, and do we need to double-check the room number?"
           ],
-          "speakPrompt": "You just saw a club poster on the school noticeboard in Karachi. Ask a senior student three clear questions about where the club meets, when it starts, and how to sign up.",
+          "speakPrompt": "You just saw a club poster on the school noticeboard. Ask a senior student three clear questions about where the club meets, when it starts, and how to sign up.",
           "speakStarter": "\"Excuse me, I saw the noticeboard poster! Where is ______? When does ______ start, and how can I ______?\"",
           "speakingFrame": [
             "1. Location question: \"Excuse me, where is the ______ on campus?\"",
@@ -5719,7 +5719,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Direct English questions place \"is\" or \"does\" directly before the subject."
             }
           ],
-          "writingPrompt": "Write a 45–90 word dialogue or message to a club prefect in Karachi asking four clear questions about joining an after-school science or reading club.",
+          "writingPrompt": "Write a 45–90 word dialogue or message to a club prefect asking four clear questions about joining an after-school science or reading club.",
           "writingPlaceholder": "Example: Excuse me, Sana! I read about the science club on the entrance noticeboard. Where is the lab room, and when does the club start...",
           "writingSample": "Excuse me, Sana! I just read the poster for the after-school reading club on our entrance noticeboard. Where is the meeting room on campus, and when does the first session start? Also, how can new students register, and do we need to inquire at the front office before we sign up? I want to double-check the schedule so I arrive on time this Thursday. Thank you for helping me!",
           "rubricKeywords": [
@@ -5779,7 +5779,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Giving clear directions helps visiting parents, teachers, and new students navigate campus effortlessly without confusion.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اسکول کے احاطے میں واضح اور درست راستہ کیسے بتائیں اور \"take left side\" یا \"back side of\" کے بجائے فطری انگریزی الفاظ جیسے turn left، opposite اور behind کیسے استعمال کریں۔",
           "scenario": {
-            "setting": "Guiding Visiting Parents on Open-House Morning — Main Gate & Courtyard, Lahore",
+            "setting": "Guiding Visiting Parents on Open-House Morning — Main Gate & Courtyard",
             "role": "Student volunteer stationed at the main gate welcoming parents and giving campus directions",
             "goal": "Guide a visiting parent clearly from the main gate to the science lab and auditorium using landmarks and clean directional phrasing."
           },
@@ -5895,7 +5895,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Go straight ahead past the tall banyan tree, then turn left into the main corridor.",
             "The science lab is directly opposite the courtyard and right behind the assembly hall."
           ],
-          "speakPrompt": "Welcome a visiting parent at the main gate of your school in Lahore and give clear 3-step directions to both the library and the science lab.",
+          "speakPrompt": "Welcome a visiting parent at the main gate of your school and give clear 3-step directions to both the library and the science lab.",
           "speakStarter": "\"Welcome to our campus! First, go straight ahead past ______. Then turn left/right at ______, and you will see the library directly opposite ______.\"",
           "speakingFrame": [
             "1. Welcome & first move: \"Welcome! Go straight ahead down the corridor past ______.\"",
@@ -5965,8 +5965,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write clear 50–95 word walking directions guiding a visiting parent from your school’s main gate to two campus locations (such as the library and science lab).",
-          "writingPlaceholder": "Example: Welcome to our campus in Lahore! From the main gate, go straight ahead past the tall banyan tree...",
-          "writingSample": "Welcome to our campus in Lahore! From the main gate, go straight ahead past the tall banyan tree and the entrance noticeboard. Walk down the shaded corridor until you reach the central courtyard, then turn left. You will see our school library directly opposite the garden bench. If you also want to visit the science lab, continue ten steps past the library; it is adjacent to the main staircase and right behind the assembly hall.",
+          "writingPlaceholder": "Example: Welcome to our campus! From the main gate, go straight ahead past the tall banyan tree...",
+          "writingSample": "Welcome to our campus! From the main gate, go straight ahead past the tall banyan tree and the entrance noticeboard. Walk down the shaded corridor until you reach the central courtyard, then turn left. You will see our school library directly opposite the garden bench. If you also want to visit the science lab, continue ten steps past the library; it is adjacent to the main staircase and right behind the assembly hall.",
           "rubricKeywords": [
             "straight",
             "corridor",
@@ -6019,7 +6019,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Polite indirect questions make conversations with librarians, clerks, and school staff smooth, respectful, and clear.",
           "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ اسکول کی لائبریری یا دفتر میں شائستہ بالواسطہ سوالات (Could you tell me where...) کیسے پوچھیں اور قابلِ شمار چیزوں کے لیے How many books کا درست استعمال کیسے کریں۔",
           "scenario": {
-            "setting": "Issuing a Library Card & Asking About Club Timings — School Library Desk, Islamabad",
+            "setting": "Issuing a Library Card & Asking About Club Timings — School Library Desk",
             "role": "Student visiting the library desk to register for a card and confirm borrowing rules",
             "goal": "Use polite indirect questions to find the registration form, ask how many books you can borrow, and double-check return dates before thanking the librarian."
           },
@@ -6088,9 +6088,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Uncle Rashid",
-              "line": "Welcome to our Islamabad library, Mariam! The registration forms are right here in this blue folder.",
+              "line": "Welcome to our library, Mariam! The registration forms are right here in this blue folder.",
               "highlight": "registration forms",
-              "urduGloss": "اسلام آباد کی ہماری لائبریری میں خوش آمدید مریم! رجسٹریشن فارم بالکل یہاں اس نیلے فولڈر میں ہیں۔"
+              "urduGloss": "ہماری لائبریری میں خوش آمدید مریم! رجسٹریشن فارم بالکل یہاں اس نیلے فولڈر میں ہیں۔"
             },
             {
               "speaker": "Mariam",
@@ -6135,7 +6135,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Excuse me, could you tell me where the library registration form is?",
             "How many books can I borrow at once, and let me double-check the return date."
           ],
-          "speakPrompt": "Role-play visiting your school library desk in Islamabad to get a library card. Use an indirect question to find the form, ask how many books you can borrow, and double-check the return rule.",
+          "speakPrompt": "Role-play visiting your school library desk to get a library card. Use an indirect question to find the form, ask how many books you can borrow, and double-check the return rule.",
           "speakStarter": "\"Good afternoon! Could you tell me where ______ is? Also, how many books can I borrow, and just to double-check, ______?\"",
           "speakingFrame": [
             "1. Polite indirect question: \"Excuse me, could you tell me where the ______ is?\"",
@@ -6205,7 +6205,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 50–95 word polite script or note summarizing a short visit to your school library desk, including one indirect question, a \"how many\" question, and a closing confirmation.",
-          "writingPlaceholder": "Example: Good afternoon! I am new to the Islamabad campus. Could you tell me where the library card form is...",
+          "writingPlaceholder": "Example: Good afternoon! I am new to the campus. Could you tell me where the library card form is...",
           "writingSample": "Good afternoon, Uncle Rashid! I just transferred to this campus and would like to register for a library card. Could you tell me where the application form is kept? I also wanted to inquire about the borrowing rules: how many books can I borrow at once, and how many days may I keep them? Just to double-check, I should hand the signed form back to your desk before two o'clock. Thank you very much for your help!",
           "rubricKeywords": [
             "register",
@@ -6259,7 +6259,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Organizing locations, floor numbers, and helpful tips clearly lets you guide newcomers confidently in both speech and writing.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ نئے طلبہ کے لیے اسکول کی تین اہم جگہوں اور مفید معلومات پر مشتمل واضح گائیڈ کیسے لکھیں اور \"ask from\" یا \"in the second floor\" جیسی غلطیوں سے کیسے بچیں۔",
           "scenario": {
-            "setting": "Creating a Welcome Orientation Card for New Classmates — Activity Room, Rawalpindi",
+            "setting": "Creating a Welcome Orientation Card for New Classmates — Activity Room",
             "role": "Senior student preparing a spoken and written campus guide for incoming learners",
             "goal": "Describe three essential rooms with accurate floor prepositions (\"on the first floor\") and natural \"ask [person]\" phrasing."
           },
@@ -6322,9 +6322,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Tariq",
-              "line": "Let us review our orientation card for new students in Rawalpindi — which three campus spots should we highlight first?",
+              "line": "Let us review our orientation card for new students — which three campus spots should we highlight first?",
               "highlight": "orientation card",
-              "urduGloss": "آئیں راولپنڈی میں نئے طلبہ کے لیے اپنے تعارفی کارڈ کا جائزہ لیں — ہمیں پہلے کن تین جگہوں کو نمایاں کرنا چاہیے؟"
+              "urduGloss": "آئیں نئے طلبہ کے لیے اپنے تعارفی کارڈ کا جائزہ لیں — ہمیں پہلے کن تین جگہوں کو نمایاں کرنا چاہیے؟"
             },
             {
               "speaker": "Zainab",
@@ -6445,8 +6445,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a friendly 60–105 word New-Student Campus Guide introducing three key locations at your school, one helpful landmark, and where newcomers can ask for help.",
-          "writingPlaceholder": "Example: Welcome to our campus in Rawalpindi! First, look at the entrance noticeboard near the main corridor to double-check your schedule...",
-          "writingSample": "Welcome to our campus in Rawalpindi! Here are three helpful spots for your first week. First, check the entrance noticeboard along the main corridor to double-check daily club schedules. Next, walk straight ahead past the tall banyan landmark to reach the library on the ground floor, directly opposite the courtyard. Finally, our computer lab is on the second floor, adjacent to the central staircase. Whenever you want to sign up for a club or need directions, simply ask any prefect or inquire at the front office!",
+          "writingPlaceholder": "Example: Welcome to our campus! First, look at the entrance noticeboard near the main corridor to double-check your schedule...",
+          "writingSample": "Welcome to our campus! Here are three helpful spots for your first week. First, check the entrance noticeboard along the main corridor to double-check daily club schedules. Next, walk straight ahead past the tall banyan landmark to reach the library on the ground floor, directly opposite the courtyard. Finally, our computer lab is on the second floor, adjacent to the central staircase. Whenever you want to sign up for a club or need directions, simply ask any prefect or inquire at the front office!",
           "rubricKeywords": [
             "noticeboard",
             "corridor",
@@ -6499,7 +6499,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Indirect questions (\"Could you tell me when the deadline is?\") sound far more polite and natural than abrupt direct questions in school offices.",
           "urduIntro": "اس سبق میں آپ شائستہ بالواسطہ سوالات (Indirect Questions) کی درست ترتیب سیکھیں گے تاکہ استقبالیہ دفتر سے آخری تاریخ اور کمرے کی تصدیق کر سکیں۔",
           "scenario": {
-            "setting": "Science Club Registration Desk, Sialkot",
+            "setting": "Science Club Registration Desk",
             "role": "Student confirming registration deadlines and hall timings at school reception",
             "goal": "Ask accurate indirect questions using \"reception\", \"deadline\", \"confirm\", and \"double-check\"."
           },
@@ -6615,7 +6615,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Excuse me, do you know where the school reception is located?",
             "Could you please confirm when the science club registration deadline is?"
           ],
-          "speakPrompt": "Ask two polite indirect questions at the Sialkot registration desk to locate reception and confirm a club deadline.",
+          "speakPrompt": "Ask two polite indirect questions at the registration desk to locate reception and confirm a club deadline.",
           "speakStarter": "\"Excuse me, do you know where ______ is? Also, could you please confirm when ______ is?\"",
           "speakingFrame": [
             "1. Open politely (\"Excuse me, Sir/Madam...\").",
@@ -6684,9 +6684,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Keep subject before verb inside the embedded clause: \"where the reception is\"."
             }
           ],
-          "writingPrompt": "Write 55–90 words describing how you inquired politely at your school reception in Sialkot using indirect questions, \"confirm\", \"deadline\", and \"double-check\".",
-          "writingPlaceholder": "Example: Yesterday morning I walked to the school reception in Sialkot to inquire about our science club...",
-          "writingSample": "Yesterday morning I stopped by the science club registration desk in Sialkot to double-check our application details. First, I asked a senior prefect politely, \"Excuse me, do you know where the reception is?\" Once I reached the counter, I asked the coordinator whether she could confirm when the registration deadline is. She smiled, confirmed that forms are due Thursday at two, and thanked me for asking so courteously in advance.",
+          "writingPrompt": "Write 55–90 words describing how you inquired politely at your school reception using indirect questions, \"confirm\", \"deadline\", and \"double-check\".",
+          "writingPlaceholder": "Example: Yesterday morning I walked to the school reception to inquire about our science club...",
+          "writingSample": "Yesterday morning I stopped by the science club registration desk to double-check our application details. First, I asked a senior prefect politely, \"Excuse me, do you know where the reception is?\" Once I reached the counter, I asked the coordinator whether she could confirm when the registration deadline is. She smiled, confirmed that forms are due Thursday at two, and thanked me for asking so courteously in advance.",
           "rubricKeywords": [
             "reception",
             "deadline",
@@ -6739,7 +6739,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Giving clear, landmark-based directions aloud under real event bustle proves you can navigate everyday conversations effortlessly.",
           "urduIntro": "اس رول پلے میں آپ سالانہ نمائش کے دن اسکول آنے والے مہمانوں کو نشانیوں کے ساتھ واضح راستہ دکھانے کی مشق کریں گے۔",
           "scenario": {
-            "setting": "Main Campus Gate & Science Block, Sargodha",
+            "setting": "Main Campus Gate & Science Block",
             "role": "Student Campus Ambassador welcoming visiting parents on Annual Exhibition Day",
             "goal": "Give crisp step-by-step directions and point out landmarks using \"straight ahead\", \"opposite\", \"point out\", and \"landmark\"."
           },
@@ -6802,9 +6802,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mrs. Malik",
-              "line": "Assalam-o-Alaikum! We just arrived for the Sargodha Annual Science Exhibition — could you tell us where the main auditorium is?",
+              "line": "Assalam-o-Alaikum! We just arrived for the Annual Science Exhibition — could you tell us where the main auditorium is?",
               "highlight": "where the main auditorium is",
-              "urduGloss": "السلام علیکم! ہم سرگودھا کی سالانہ سائنس نمائش کے لیے ابھی پہنچے ہیں — کیا آپ بتا سکتے ہیں کہ مرکزی آڈیٹوریم کہاں ہے؟"
+              "urduGloss": "السلام علیکم! ہم اسکول کی سالانہ سائنس نمائش کے لیے ابھی پہنچے ہیں — کیا آپ بتا سکتے ہیں کہ مرکزی آڈیٹوریم کہاں ہے؟"
             },
             {
               "speaker": "Danial",
@@ -6898,10 +6898,10 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "prompt": "3. Which greeting uses the warmest campus-ambassador register for visiting parents?",
               "opts": [
                 "What do you want here?",
-                "Welcome to our Sargodha campus! May I help you find the exhibition hall?",
+                "Welcome to our campus! May I help you find the exhibition hall?",
                 "Go look at the board yourself."
               ],
-              "ans": "Welcome to our Sargodha campus! May I help you find the exhibition hall?",
+              "ans": "Welcome to our campus! May I help you find the exhibition hall?",
               "category": "register",
               "explanation": "Warm greeting + \"May I help you find...\" creates respectful visitor hospitality."
             },
@@ -6930,9 +6930,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Next\" smoothly sequences the second walking instruction."
             }
           ],
-          "writingPrompt": "Write 55–90 words recounting how you guided visiting parents on Exhibition Day in Sargodha using \"straight ahead\", \"point out\", \"landmark\", \"opposite\", and \"reach\".",
-          "writingPlaceholder": "Example: Yesterday morning I volunteered at the main gate in Sargodha to welcome visiting parents on Exhibition Day...",
-          "writingSample": "Yesterday morning I volunteered at the main gate in Sargodha to welcome visiting parents on Annual Exhibition Day. When a family asked where the auditorium is, I greeted them warmly and pointed out the tall neem tree as an easy landmark. First, I told them to walk straight ahead past reception and turn left at the library. Next, I explained that they would reach the main hall directly opposite the courtyard lawn, right adjacent to our robotics booths.",
+          "writingPrompt": "Write 55–90 words recounting how you guided visiting parents on Exhibition Day using \"straight ahead\", \"point out\", \"landmark\", \"opposite\", and \"reach\".",
+          "writingPlaceholder": "Example: Yesterday morning I volunteered at the main gate to welcome visiting parents on Exhibition Day...",
+          "writingSample": "Yesterday morning I volunteered at the main gate to welcome visiting parents on Annual Exhibition Day. When a family asked where the auditorium is, I greeted them warmly and pointed out the tall neem tree as an easy landmark. First, I told them to walk straight ahead past reception and turn left at the library. Next, I explained that they would reach the main hall directly opposite the courtyard lawn, right adjacent to our robotics booths.",
           "rubricKeywords": [
             "straight",
             "point",
@@ -6985,7 +6985,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Combining accurate English questions with clear directions removes hesitation whenever you navigate schools, libraries, or new cities.",
           "urduIntro": "اس چیک پوائنٹ سبق میں آپ کیمپس ایمبیسیڈر کے طور پر دو منٹ کی رہنمائی پیش کریں گے: درست ترتیب کے ساتھ سوالات پوچھنا (Why are you...) اور \"walk to the end and turn right\" جیسی واضح ہدایات دینا۔",
           "scenario": {
-            "setting": "Campus Ambassador Welcome Walkthrough — Main Courtyard, Multan",
+            "setting": "Campus Ambassador Welcome Walkthrough — Main Courtyard",
             "role": "Student Campus Ambassador guiding a new transfer student through their first morning",
             "goal": "Ask friendly, accurate questions about the new student’s classes, give crisp step-by-step directions, and double-check every key detail."
           },
@@ -7048,9 +7048,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Usman",
-              "line": "Welcome to our Multan campus, Hamza! Why are you carrying two lab manuals — do you have chemistry first period?",
+              "line": "Welcome to our campus, Hamza! Why are you carrying two lab manuals — do you have chemistry first period?",
               "highlight": "Why are you carrying",
-              "urduGloss": "ہمارے ملتان کیمپس میں خوش آمدید حمزہ! آپ دو لیب مینوئل کیوں اٹھا کر جا رہے ہیں — کیا آپ کا پہلا پیریڈ کیمسٹری کا ہے؟"
+              "urduGloss": "ہمارے کیمپس میں خوش آمدید حمزہ! آپ دو لیب مینوئل کیوں اٹھا کر جا رہے ہیں — کیا آپ کا پہلا پیریڈ کیمسٹری کا ہے؟"
             },
             {
               "speaker": "Hamza",
@@ -7101,7 +7101,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Why are you going to the science wing — does your lab session start at nine?",
             "Walk to the end of the corridor and turn right; the library is on the first floor, opposite the courtyard."
           ],
-          "speakPrompt": "Deliver a 2-minute Campus Ambassador walkthrough in Multan: ask a new student two welcoming questions, guide them to the library and science lab, and tell them how to register for a club.",
+          "speakPrompt": "Deliver a 2-minute Campus Ambassador walkthrough: ask a new student two welcoming questions, guide them to the library and science lab, and tell them how to register for a club.",
           "speakStarter": "\"Welcome to our campus! Which class are you looking for first? Walk to the end of this corridor and turn right to reach ______.\"",
           "speakingFrame": [
             "1. Welcome & questions: \"Welcome! Why are you looking for ______, and when does your ______ start?\"",
@@ -7171,8 +7171,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 65–115 word Campus Ambassador welcome script that asks a newcomer two polite questions, gives step-by-step directions to two rooms, and explains how to sign up for a school club.",
-          "writingPlaceholder": "Example: Welcome to our campus in Multan! Where are you heading first, and when does your first class start? To find the library...",
-          "writingSample": "Welcome to our Multan campus! First, check the entrance noticeboard near the reception to confirm club timings and room numbers. Walk to the end of the main corridor and turn right to reach our bright library, which stands directly opposite the courtyard. The computer lab is adjacent to the main staircase on the second floor. Whenever you need help, feel free to inquire at the front office or ask any friendly student prefect.",
+          "writingPlaceholder": "Example: Welcome to our campus! Where are you heading first, and when does your first class start? To find the library...",
+          "writingSample": "Welcome to our campus! First, check the entrance noticeboard near the reception to confirm club timings and room numbers. Walk to the end of the main corridor and turn right to reach our bright library, which stands directly opposite the courtyard. The computer lab is adjacent to the main staircase on the second floor. Whenever you need help, feel free to inquire at the front office or ask any friendly student prefect.",
           "rubricKeywords": [
             "corridor",
             "opposite",
@@ -7243,7 +7243,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "appointment",
         "ipa": "/əˈpɔɪnt.mənt/",
         "urdu": "طے شدہ ملاقات / وقت",
-        "ex": "My mother booked an afternoon clinic appointment in Islamabad for Thursday."
+        "ex": "My mother booked an afternoon clinic appointment for Thursday."
       },
       {
         "word": "prescription",
@@ -7255,7 +7255,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "pharmacy",
         "ipa": "/ˈfɑː.mə.si/",
         "urdu": "دواخانہ / میڈیکل اسٹور",
-        "ex": "The pharmacist at our Rawalpindi pharmacy explained when to take each syrup spoon."
+        "ex": "The pharmacist at our pharmacy explained when to take each syrup spoon."
       },
       {
         "word": "dizzy",
@@ -7340,7 +7340,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "When you feel unwell at school or home, describing each symptom clearly helps a nurse or doctor understand and help you faster.",
           "urduIntro": "اس سبق میں آپ اسکول کلینک میں اپنی علامات (جیسے سر درد، بخار یا چکر آنا) کو قدرتی انگریزی میں واضح طور پر بیان کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "School Dispensary, Lahore",
+            "setting": "School Dispensary",
             "role": "Student describing a mild fever, headache, and dizziness to the school nurse after morning assembly",
             "goal": "State two clear symptoms, tell the nurse when they started using \"since\" or \"for\", and ask politely what you should do next."
           },
@@ -7348,7 +7348,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "prompt": "Spot two literal Urdu-to-English symptom slips, then reveal the natural clinic phrasing:",
             "slipSentence": "Miss, pain is happening in my head and I am having fever from night.",
             "correctedSentence": "Miss, I have a headache and I have had a fever since last night.",
-            "why": "Natural English uses \"I have a headache\" (never \"pain is happening\") and \"I have had a fever since last night\" (never \"am having ... from night\")."
+            "why": "Natural English uses \"I have a headache\" (never \"pain is happening\") and \"I have had a fever since last night\" (never \"am having... from night\")."
           },
           "conceptTitle": "I Have a [Symptom] + I Feel [Adjective] + Since / For",
           "conceptLead": "Use three crisp patterns at any clinic or dispensary so every nurse or doctor understands you on the first try:",
@@ -7365,7 +7365,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "example": "I started to feel dizzy while standing in the sunny courtyard."
             },
             {
-              "title": "Use \"Have Had ... Since / For\" for Duration",
+              "title": "Use \"Have Had... Since / For\" for Duration",
               "rule": "Use \"since\" with a starting point (\"since last night\", \"since Monday\") and \"for\" with a length of time (\"for two days\").",
               "example": "I have had a mild fever since last night, and I have felt weak for two days."
             }
@@ -7379,7 +7379,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "I have had a mild fever since last night, so I drank warm water before school.",
-              "tip": "Uses \"have had ... since\" accurately for a starting time."
+              "tip": "Uses \"have had... since\" accurately for a starting time."
             },
             {
               "sentence": "I feel dizzy after walking upstairs; could I sit in the clinic for a few minutes?",
@@ -7403,9 +7403,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Nurse Farida",
-              "line": "Good morning, Hamza. Please sit down here in the Lahore dispensary and tell me every symptom you noticed.",
+              "line": "Good morning, Hamza. Please sit down here in the dispensary and tell me every symptom you noticed.",
               "highlight": "every symptom you noticed",
-              "urduGloss": "صبح بخیر حمزہ۔ براہِ کرم یہاں لاہور ڈسپنسری میں بیٹھ جائیں اور ہر وہ علامت بتائیں جو آپ نے محسوس کی۔"
+              "urduGloss": "صبح بخیر حمزہ۔ براہِ کرم یہاں ڈسپنسری میں بیٹھ جائیں اور ہر وہ علامت بتائیں جو آپ نے محسوس کی۔"
             },
             {
               "speaker": "Hamza",
@@ -7456,7 +7456,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Excuse me, Nurse — I have a headache and I have had a mild fever since last night.",
             "I also have a sore throat and feel slightly dizzy after standing in assembly."
           ],
-          "speakPrompt": "You are visiting the school dispensary in Lahore after assembly. Tell the nurse two clear symptoms you have, how long they have lasted, and ask politely what you should do next.",
+          "speakPrompt": "You are visiting the school dispensary after assembly. Tell the nurse two clear symptoms you have, how long they have lasted, and ask politely what you should do next.",
           "speakStarter": "\"Excuse me, Nurse — I have a ______, and I have had a ______ since ______. I also feel ______, so should I ______?\"",
           "speakingFrame": [
             "1. Main symptom: \"Excuse me, Nurse — I have a ______ and a ______.\"",
@@ -7525,9 +7525,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Polite greeting + accurate symptom duration helps the nurse immediately."
             }
           ],
-          "writingPrompt": "Write 55–90 words describing a short visit to the school dispensary in Lahore. Name at least two symptoms, say how long they lasted using \"since\" or \"for\", and explain how the nurse helped you.",
-          "writingPlaceholder": "Example: This morning after assembly, I visited our Lahore school dispensary because I had a headache...",
-          "writingSample": "This morning after assembly, I walked to our Lahore school dispensary because I felt dizzy in the courtyard. I told the nurse that I have a headache and a sore throat, and I have had a mild fever since last night. She spoke warmly, checked my temperature, and handed me cool drinking water. After asking about each symptom, she advised me to rest up at home so I can recover quickly before Friday.",
+          "writingPrompt": "Write 55–90 words describing a short visit to the school dispensary. Name at least two symptoms, say how long they lasted using \"since\" or \"for\", and explain how the nurse helped you.",
+          "writingPlaceholder": "Example: This morning after assembly, I visited our school dispensary because I had a headache...",
+          "writingSample": "This morning after assembly, I walked to our school dispensary because I felt dizzy in the courtyard. I told the nurse that I have a headache and a sore throat, and I have had a mild fever since last night. She spoke warmly, checked my temperature, and handed me cool drinking water. After asking about each symptom, she advised me to rest up at home so I can recover quickly before Friday.",
           "rubricKeywords": [
             "symptom",
             "headache",
@@ -7585,7 +7585,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Understanding dosage timings and checking allergies prevents dangerous mix-ups whenever you or your family pick up medicine.",
           "urduIntro": "اس سبق میں آپ میڈیکل اسٹور یا فارمیسی پر ڈاکٹر کا نسخہ دکھا کر دوا کی درست خوراک (dosage) اور اوقات پوچھنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Neighbourhood Pharmacy, Rawalpindi",
+            "setting": "Neighbourhood Pharmacy",
             "role": "Student picking up fever syrup and lozenges with a family prescription and confirming the dosage",
             "goal": "Hand over the prescription politely, confirm how many times a day to take the medicine, and check whether to take it after meals."
           },
@@ -7654,9 +7654,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Pharmacist Tariq",
-              "line": "Of course. Here is the fever syrup and throat medicine from our Rawalpindi pharmacy.",
+              "line": "Of course. Here is the fever syrup and throat medicine from our pharmacy.",
               "highlight": "fever syrup and throat medicine",
-              "urduGloss": "بالکل۔ یہ ہمارے راولپنڈی میڈیکل اسٹور سے بخار کا شربت اور گلے کی دوا ہے۔"
+              "urduGloss": "بالکل۔ یہ ہمارے میڈیکل اسٹور سے بخار کا شربت اور گلے کی دوا ہے۔"
             },
             {
               "speaker": "Sana",
@@ -7707,7 +7707,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Excuse me, could you fill this prescription and confirm the exact dosage?",
             "Should we take one teaspoon twice a day after meals, and should we store it in a cool place?"
           ],
-          "speakPrompt": "You are at a neighbourhood pharmacy in Rawalpindi with a family prescription. Ask the pharmacist three clear questions: confirm the dosage, ask about meal timing, and repeat the schedule back to be sure.",
+          "speakPrompt": "You are at a neighbourhood pharmacy with a family prescription. Ask the pharmacist three clear questions: confirm the dosage, ask about meal timing, and repeat the schedule back to be sure.",
           "speakStarter": "\"Excuse me, could you fill this ______? Could you confirm the ______ — should we take it ______ after meals, and ______?\"",
           "speakingFrame": [
             "1. Hand over prescription: \"Excuse me, could you please fill this prescription for ______?\"",
@@ -7765,7 +7765,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Which question sounds clearest and most courteous at a Rawalpindi pharmacy counter?",
+              "prompt": "5. Which question sounds clearest and most courteous at a pharmacy counter?",
               "opts": [
                 "Could you please confirm whether we should take this syrup twice a day after meals?",
                 "Tell fast how many spoons to eat!",
@@ -7776,9 +7776,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Could you please confirm...\" is polite, clear, and avoids literal slips."
             }
           ],
-          "writingPrompt": "Write 55–90 words explaining how to check a doctor’s prescription safely at a neighbourhood pharmacy in Rawalpindi, including dosage, meal timing, and repeating the schedule back.",
-          "writingPlaceholder": "Example: Whenever my family visits our neighbourhood pharmacy in Rawalpindi, we always hand over the written prescription...",
-          "writingSample": "Whenever my family visits our neighbourhood pharmacy in Rawalpindi, we always hand over the doctor’s written prescription first. Before leaving the counter, I politely ask the pharmacist to confirm the exact dosage and tell me whether to take the medicine before or after meals. I also mention if anyone at home is allergic to a medicine. Repeating \"one teaspoon twice a day after meals\" aloud helps us avoid any mistake and recover safely.",
+          "writingPrompt": "Write 55–90 words explaining how to check a doctor’s prescription safely at a neighbourhood pharmacy, including dosage, meal timing, and repeating the schedule back.",
+          "writingPlaceholder": "Example: Whenever my family visits our neighbourhood pharmacy, we always hand over the written prescription...",
+          "writingSample": "Whenever my family visits our neighbourhood pharmacy, we always hand over the doctor’s written prescription first. Before leaving the counter, I politely ask the pharmacist to confirm the exact dosage and tell me whether to take the medicine before or after meals. I also mention if anyone at home is allergic to a medicine. Repeating \"one teaspoon twice a day after meals\" aloud helps us avoid any mistake and recover safely.",
           "rubricKeywords": [
             "pharmacy",
             "prescription",
@@ -7831,7 +7831,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "During sports practice or PE, explaining an injury clearly helps coaches and first-aid volunteers treat a sprain or scrape calmly right away.",
           "urduIntro": "اس رول پلے سبق میں آپ کھیل کے میدان میں معمولی چوٹ لگنے پر سادہ ماضی میں واقعہ بتانا اور فرسٹ ایڈ یا پٹی کے لیے شائستہ درخواست کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "School Sports Ground & First-Aid Room, Faisalabad",
+            "setting": "School Sports Ground & First-Aid Room",
             "role": "Student runner helping an injured teammate speak with the sports coach and first-aid attendant",
             "goal": "Explain clearly what happened on the track, name the injured spot, and follow the coach’s first-aid instructions calmly."
           },
@@ -7894,9 +7894,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Coach Kamran",
-              "line": "Easy there, everyone — stay calm and give Bilal room to breathe. What happened on the Faisalabad track?",
+              "line": "Easy there, everyone — stay calm and give Bilal room to breathe. What happened on the track?",
               "highlight": "stay calm and give Bilal room",
-              "urduGloss": "آرام سے سب لوگ — پُرسکون رہیں اور بلال کو سانس لینے کے لیے جگہ دیں۔ فیصل آباد ٹریک پر کیا ہوا؟"
+              "urduGloss": "آرام سے سب لوگ — پُرسکون رہیں اور بلال کو سانس لینے کے لیے جگہ دیں۔ ٹریک پر کیا ہوا؟"
             },
             {
               "speaker": "Ali",
@@ -7953,7 +7953,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Coach, my teammate tripped while running our relay and twisted his right ankle.",
             "Could we get an ice pack and wrap a clean bandage around his scraped knee?"
           ],
-          "speakPrompt": "Role-play speaking to the sports coach in Faisalabad after a teammate slips during relay practice. Explain what happened, say where it hurts, and offer to fetch first aid calmly.",
+          "speakPrompt": "Role-play speaking to the sports coach after a teammate slips during relay practice. Explain what happened, say where it hurts, and offer to fetch first aid calmly.",
           "speakStarter": "\"Coach, please stay calm — my teammate slipped while ______ and ______ his ______. Could we get ______ from the first aid room?\"",
           "speakingFrame": [
             "1. Explain what happened: \"Coach, my teammate tripped while ______ and twisted / scraped ______.\"",
@@ -7971,7 +7971,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "twisted",
               "category": "tense",
-              "explanation": "Completed past action (\"Yesterday ... slipped and...\") requires simple past \"twisted\"."
+              "explanation": "Completed past action (\"Yesterday... slipped and...\") requires simple past \"twisted\"."
             },
             {
               "id": "q2",
@@ -8022,9 +8022,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Polite modal phrasing plus clear facts keeps everyone calm and focused."
             }
           ],
-          "writingPrompt": "Write 55–90 words recounting a minor sports-ground injury in Faisalabad. Explain what happened in simple past, what first aid the coach provided, and how the teammate stayed calm.",
-          "writingPlaceholder": "Example: During yesterday’s relay practice on our Faisalabad sports ground, my teammate slipped while running...",
-          "writingSample": "During yesterday’s relay practice on our Faisalabad sports ground, my teammate Bilal tripped on damp grass while running and twisted his ankle. We told everyone to stay calm and helped him sit on the shaded bench. When Coach Kamran arrived, I explained the injury clearly and fetched an ice pack from the first aid room. The nurse cleaned his scraped elbow, wrapped a clean bandage around it, and advised him to rest up for two days.",
+          "writingPrompt": "Write 55–90 words recounting a minor sports-ground injury. Explain what happened in simple past, what first aid the coach provided, and how the teammate stayed calm.",
+          "writingPlaceholder": "Example: During yesterday’s relay practice on our sports ground, my teammate slipped while running...",
+          "writingSample": "During yesterday’s relay practice on our sports ground, my teammate Bilal tripped on damp grass while running and twisted his ankle. We told everyone to stay calm and helped him sit on the shaded bench. When Coach Kamran arrived, I explained the injury clearly and fetched an ice pack from the first aid room. The nurse cleaned his scraped elbow, wrapped a clean bandage around it, and advised him to rest up for two days.",
           "rubricKeywords": [
             "injury",
             "stay calm",
@@ -8077,7 +8077,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Writing concise, polite sick-leave notes and checking in on absent friends builds both respectful school communication and genuine kindness.",
           "urduIntro": "اس سبق میں آپ استاد کو بیماری کی شائستہ درخواست لکھنا اور بیمار ہم جماعت کی خیریت دریافت کر کے کلاس کے نوٹس شیئر کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Classroom & Evening Phone Call, Multan",
+            "setting": "Classroom & Evening Phone Call",
             "role": "Student writing a short sick-leave note for a homeroom teacher and calling a classmate who stayed home with a sore throat",
             "goal": "State the reason and exact dates politely in a sick-leave note, then offer warm encouragement and class notes over the phone."
           },
@@ -8115,7 +8115,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Clear, respectful sick-leave opening without stiff clichés."
             },
             {
-              "sentence": "I called after school to check in on Hina and share our Multan lab homework.",
+              "sentence": "I called after school to check in on Hina and share our lab homework.",
               "tip": "Natural phrasal verb \"check in on\"."
             },
             {
@@ -8140,9 +8140,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Amina",
-              "line": "Assalam-o-Alaikum, Sara! I noticed you were absent from our Multan class today, so I called to check in on you.",
+              "line": "Assalam-o-Alaikum, Sara! I noticed you were absent from our class today, so I called to check in on you.",
               "highlight": "called to check in on you",
-              "urduGloss": "السلام علیکم سارا! میں نے دیکھا کہ آج آپ ہماری ملتان کلاس میں غیر حاضر تھیں، تو میں نے آپ کی خیریت دریافت کرنے کے لیے فون کیا۔"
+              "urduGloss": "السلام علیکم سارا! میں نے دیکھا کہ آج آپ ہمارے کلاس میں غیر حاضر تھیں، تو میں نے آپ کی خیریت دریافت کرنے کے لیے فون کیا۔"
             },
             {
               "speaker": "Sara",
@@ -8193,7 +8193,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Dear Miss Rabia, I have had a sore throat since yesterday, so may I request one day of sick leave?",
             "I called after school to check in on you — please rest up and recover soon!"
           ],
-          "speakPrompt": "Speak a short two-part message from Multan: first say a polite 2-sentence sick-leave request for your teacher, then record a warm 2-sentence phone check-in offering class notes to an absent friend.",
+          "speakPrompt": "Speak a short two-part message: first say a polite 2-sentence sick-leave request for your teacher, then record a warm 2-sentence phone check-in offering class notes to an absent friend.",
           "speakStarter": "\"Dear Miss, I have had a ______ since ______, so may I request ______? Hi friend, I called to check in on you — please ______ and I will share ______.\"",
           "speakingFrame": [
             "1. Teacher note: \"Dear Sir/Miss, I have had a ______ since ______ and cannot attend today.\"",
@@ -8215,7 +8215,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Sara ______ absent from our Multan English class yesterday because of a mild fever.",
+              "prompt": "2. Sara ______ absent from our English class yesterday because of a mild fever.",
               "opts": [
                 "is",
                 "were",
@@ -8262,7 +8262,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Polite, clear, accurate present perfect, and includes a responsible catch-up plan."
             }
           ],
-          "writingPrompt": "Write a 55–90 word polite sick-leave note to your homeroom teacher in Multan explaining your symptom, the date you will be absent, and how you will catch up on missed work.",
+          "writingPrompt": "Write a 55–90 word polite sick-leave note to your homeroom teacher explaining your symptom, the date you will be absent, and how you will catch up on missed work.",
           "writingPlaceholder": "Example: Dear Miss Rabia, I am writing to let you know that I have had a sore throat and mild fever since yesterday...",
           "writingSample": "Dear Miss Rabia, I am writing to let you know that I have had a sore throat and mild fever since yesterday evening. Because the doctor advised me to rest up, may I request one day of sick leave for Wednesday? My classmate Amina kindly called to check in on me and promised to send photos of today’s science notes. I will review every page carefully at home and catch up as soon as I recover. Respectfully, Sara.",
           "rubricKeywords": [
@@ -8317,7 +8317,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Polite telephone scheduling helps you assist parents and grandparents confidently when booking clinic visits or updating timings.",
           "urduIntro": "اس سبق میں آپ کلینک ریسپشن پر فون کر کے ڈاکٹر کا وقت (appointment) شائستگی سے طے کرنا، تبدیل کرنا اور الرجی کی اطلاع دینا سیکھیں گے۔",
           "scenario": {
-            "setting": "Family Clinic Reception, Islamabad",
+            "setting": "Family Clinic Reception",
             "role": "Student calling a family clinic reception desk to book or move an afternoon doctor’s appointment",
             "goal": "Ask politely for an available slot, confirm the day and time, mention a pollen or medicine allergy clearly, and thank the receptionist."
           },
@@ -8380,9 +8380,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Receptionist",
-              "line": "Good afternoon, Margalla Family Clinic in Islamabad. How may I help you today?",
+              "line": "Good afternoon, City Family Clinic. How may I help you today?",
               "highlight": "How may I help you today?",
-              "urduGloss": "دوپہر بخیر، مارگلہ فیملی کلینک اسلام آباد۔ آج میں آپ کی کیا مدد کر سکتی ہوں؟"
+              "urduGloss": "دوپہر بخیر، سٹی فیملی کلینک۔ آج میں آپ کی کیا مدد کر سکتی ہوں؟"
             },
             {
               "speaker": "Usman",
@@ -8439,7 +8439,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Good afternoon, could I book or reschedule an appointment with Dr. Malik for Thursday at five fifteen?",
             "Please note that my sister is allergic to spring pollen, and we will bring her earlier prescription."
           ],
-          "speakPrompt": "Call the family clinic reception desk in Islamabad. Politely ask to book or move an appointment for a family member, mention one allergy using \"allergic to\", and repeat the confirmed time clearly.",
+          "speakPrompt": "Call the family clinic reception desk. Politely ask to book or move an appointment for a family member, mention one allergy using \"allergic to\", and repeat the confirmed time clearly.",
           "speakStarter": "\"Good afternoon! Could I please ______ an appointment with ______ for ______? Also, please note that ______ is allergic to ______.\"",
           "speakingFrame": [
             "1. Polite opening & request: \"Good afternoon, could I book / reschedule an appointment with Dr. ______ for ______?\"",
@@ -8508,9 +8508,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "A courteous greeting + \"Could I reschedule...\" + exact day and time is ideal clinic etiquette."
             }
           ],
-          "writingPrompt": "Write 55–90 words summarizing a polite phone call to book or reschedule a family clinic appointment in Islamabad, including the doctor’s name, confirmed time, prescription, and an allergy note.",
-          "writingPlaceholder": "Example: This afternoon I called our family clinic in Islamabad to reschedule my sister’s appointment...",
-          "writingSample": "This afternoon I called Margalla Family Clinic in Islamabad to reschedule my sister’s appointment with Dr. Malik. I greeted the receptionist politely and asked if an opening was available on Thursday afternoon. She offered a slot at five fifteen, which worked well after school. I asked whether to bring our earlier prescription and noted that my sister is allergic to spring pollen. Repeating the confirmed day and time aloud kept our family schedule completely clear.",
+          "writingPrompt": "Write 55–90 words summarizing a polite phone call to book or reschedule a family clinic appointment, including the doctor’s name, confirmed time, prescription, and an allergy note.",
+          "writingPlaceholder": "Example: This afternoon I called our family clinic to reschedule my sister’s appointment...",
+          "writingSample": "This afternoon I called City Family Clinic to reschedule my sister’s appointment with Dr. Malik. I greeted the receptionist politely and asked if an opening was available on Thursday afternoon. She offered a slot at five fifteen, which worked well after school. I asked whether to bring our earlier prescription and noted that my sister is allergic to spring pollen. Repeating the confirmed day and time aloud kept our family schedule completely clear.",
           "rubricKeywords": [
             "appointment",
             "clinic",
@@ -8563,7 +8563,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "In a sudden school emergency — such as a fainting classmate or a lab spill — calm, structured English saves crucial seconds.",
           "urduIntro": "اس روانی رول پلے میں آپ اسکول میں کسی ہنگامی صورتِ حال (جیسے کسی طالب علم کو چکر آنا) کی اطلاع گھبرائے بغیر درست مقام اور واضح حقائق کے ساتھ دینا سیکھیں گے۔",
           "scenario": {
-            "setting": "Science Block Corridor, Peshawar",
+            "setting": "Science Block Corridor",
             "role": "Student reporting a classmate who suddenly feels dizzy and faint near the second-floor stairs to the duty teacher and nurse",
             "goal": "Give the exact campus location first, state what happened in one clear sentence, and coordinate immediate help while keeping peers calm."
           },
@@ -8626,9 +8626,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Hamid",
-              "line": "Sir, please come to the Science Block second-floor corridor in Peshawar — a student feels very dizzy after lab.",
+              "line": "Sir, please come to the Science Block second-floor corridor — a student feels very dizzy after lab.",
               "highlight": "Science Block second-floor corridor",
-              "urduGloss": "سر، براہِ کرم پشاور سائنس بلاک کی دوسری منزل کی راہداری میں تشریف لائیں — لیب کے بعد ایک طالب علم کو شدید چکر آ رہے ہیں۔"
+              "urduGloss": "سر، براہِ کرم سائنس بلاک کی دوسری منزل کی راہداری میں تشریف لائیں — لیب کے بعد ایک طالب علم کو شدید چکر آ رہے ہیں۔"
             },
             {
               "speaker": "Duty Teacher",
@@ -8685,7 +8685,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Sir, please come to the Science Block corridor — a student feels dizzy and needs first aid.",
             "Everyone, please stay calm, step back for fresh air, and keep the pathway clear for the nurse."
           ],
-          "speakPrompt": "Fluency sprint in Peshawar: report a classmate who suddenly feels dizzy near the Science Block stairs to your duty teacher in 45 seconds. Give the exact location first, confirm they are awake, and direct classmates to stay calm.",
+          "speakPrompt": "Fluency sprint: report a classmate who suddenly feels dizzy near the Science Block stairs to your duty teacher in 45 seconds. Give the exact location first, confirm they are awake, and direct classmates to stay calm.",
           "speakStarter": "\"Sir, please come to ______ — a student feels ______ and needs ______. He is awake, so let us ______ and ______.\"",
           "speakingFrame": [
             "1. Exact location first: \"Sir/Miss, please come to the ______ corridor opposite ______.\"",
@@ -8754,9 +8754,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Location + clear symptom + alert status + help needed is the gold standard of emergency reporting."
             }
           ],
-          "writingPrompt": "Write 55–90 words explaining how students in Peshawar handled a sudden midday dizziness emergency in the Science Block corridor calmly and clearly.",
-          "writingPlaceholder": "Example: During a warm afternoon in Peshawar, a classmate suddenly felt dizzy in the Science Block corridor...",
-          "writingSample": "During a warm afternoon in Peshawar, a classmate suddenly felt dizzy in the Science Block corridor. Instead of crowding around him, we reminded everyone to stay calm and helped him sit on a shaded bench. I ran to the duty teacher and gave the exact location, explained each symptom clearly, and confirmed that our friend was awake. We kept the pathway open for the nurse and first aid kit so he could rest up and recover safely.",
+          "writingPrompt": "Write 55–90 words explaining how students handled a sudden midday dizziness emergency in the Science Block corridor calmly and clearly.",
+          "writingPlaceholder": "Example: During a warm afternoon, a classmate suddenly felt dizzy in the Science Block corridor...",
+          "writingSample": "During a warm afternoon, a classmate suddenly felt dizzy in the Science Block corridor. Instead of crowding around him, we reminded everyone to stay calm and helped him sit on a shaded bench. I ran to the duty teacher and gave the exact location, explained each symptom clearly, and confirmed that our friend was awake. We kept the pathway open for the nurse and first aid kit so he could rest up and recover safely.",
           "rubricKeywords": [
             "dizzy",
             "stay calm",
@@ -8809,7 +8809,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Mastering practical health English gives you real confidence at school clinics, pharmacies, and family appointments across Pakistan.",
           "urduIntro": "یہ یونٹ 5 کا چیک پوائنٹ ہے۔ اس میں آپ علامات بیان کرنے، دوا کی خوراک کی تصدیق، کلینک اپائنٹمنٹ اور پُرسکون فرسٹ ایڈ کی تمام مہارتوں کو دو منٹ کے خطاب میں یکجا کریں گے۔",
           "scenario": {
-            "setting": "School Health & Safety Awareness Corner, Lahore",
+            "setting": "School Health & Safety Awareness Corner",
             "role": "Student health ambassador sharing a 2-minute practical health and safety walkthrough with younger classmates",
             "goal": "Cover symptom reporting, pharmacy dosage checks, polite clinic booking, and calm first-aid habits accurately using Unit 5 vocabulary."
           },
@@ -8872,9 +8872,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Teacher",
-              "line": "Welcome to our Lahore Health & Safety Corner! Zara, could you walk younger students through our three key health habits?",
+              "line": "Welcome to our Health & Safety Corner! Zara, could you walk younger students through our three key health habits?",
               "highlight": "three key health habits",
-              "urduGloss": "ہمارے لاہور ہیلتھ اینڈ سیفٹی کارنر میں خوش آمدید! زارا، کیا آپ چھوٹے طلبہ کو صحت کی تین اہم عادات سمجھا سکتی ہیں؟"
+              "urduGloss": "ہمارے ہیلتھ اینڈ سیفٹی کارنر میں خوش آمدید! زارا، کیا آپ چھوٹے طلبہ کو صحت کی تین اہم عادات سمجھا سکتی ہیں؟"
             },
             {
               "speaker": "Zara",
@@ -8931,7 +8931,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "First, describe every symptom clearly, confirm your prescription dosage at the pharmacy, and note any allergies.",
             "Second, if an injury happens on campus, stay calm, report the exact location, and fetch first aid right away."
           ],
-          "speakPrompt": "Deliver a 2-minute Health & Safety Awareness talk for your school in Lahore. Cover: (1) describing symptoms accurately, (2) checking pharmacy dosage and appointments politely, and (3) staying calm during campus first aid.",
+          "speakPrompt": "Deliver a 2-minute Health & Safety Awareness talk for your school. Cover: (1) describing symptoms accurately, (2) checking pharmacy dosage and appointments politely, and (3) staying calm during campus first aid.",
           "speakStarter": "\"Good morning everyone! First, if you feel unwell, describe each ______ clearly and say how long you have had it since ______. Second, at the pharmacy always confirm the ______...\"",
           "speakingFrame": [
             "1. Clinic symptoms: \"First, describe every symptom accurately: say 'I have a ______' and 'since ______'.\"",
@@ -9000,7 +9000,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Concise, accurate, courteous, and covers all core Unit 5 skills."
             }
           ],
-          "writingPrompt": "Write a 60–90 word Health & Safety Corner guide for your school in Lahore covering clinic symptom checks, pharmacy dosage verification, polite appointments, and calm campus first aid.",
+          "writingPrompt": "Write a 60–90 word Health & Safety Corner guide for your school covering clinic symptom checks, pharmacy dosage verification, polite appointments, and calm campus first aid.",
           "writingPlaceholder": "Example: Clear health English helps every student stay safe at school and at home...",
           "writingSample": "Clear health English helps every student stay safe at school and at home. At the clinic, describe each symptom clearly, such as saying you have a sore throat or have had a fever since Monday. When filling a prescription at the pharmacy, always confirm the exact dosage and note if you are allergic to any medicine. During a campus injury, stay calm, report the exact location for first aid, and check in on classmates while they rest up to recover.",
           "rubricKeywords": [
@@ -9014,7 +9014,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "writingChecklist": [
             "Cover clinic symptoms, pharmacy dosage, and calm first aid in clear sequence.",
             "Include at least five Unit 5 vocabulary terms accurately.",
-            "Check present perfect (\"have had ... since\") and \"allergic to\" carefully."
+            "Check present perfect (\"have had... since\") and \"allergic to\" carefully."
           ],
           "spiralReview": {
             "fromUnitId": "u11",
@@ -9170,7 +9170,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A strong opening sets the picture immediately for listeners so they can follow your story from the very first sentence.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی ماضی کے واقعے یا کھیل کا منظر نامہ (کون، کہاں اور کب) سادہ ماضی کے درست افعال اور \"last night\" جیسے فطری الفاظ کے ساتھ کیسے شروع کریں۔",
           "scenario": {
-            "setting": "Recounting an Inter-House Sports Morning — School Ground, Faisalabad",
+            "setting": "Recounting an Inter-House Sports Morning — School Ground",
             "role": "Student describing your house’s relay race and cricket match to a classmate who was absent",
             "goal": "Set the scene cleanly using past-time phrases (\"Last Friday morning...\") and accurate simple-past verbs without extra \"were\"."
           },
@@ -9187,7 +9187,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use \"Last Night\" (Not \"Yesterday Night\")",
               "rule": "Say \"yesterday morning / afternoon / evening\", but always say \"last night\" for the night before today.",
-              "example": "Last night cool winds blew across Faisalabad, so sports morning felt fresh."
+              "example": "Last night cool winds blew across town, so sports morning felt fresh."
             },
             {
               "title": "Keep Simple Past Verbs Clean",
@@ -9204,7 +9204,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Last night we prepared our house flags, and this morning we went to the sports ground feeling excited.\"",
           "examples": [
             {
-              "sentence": "Last Friday morning our class gathered on the school ground in Faisalabad for the relay race.",
+              "sentence": "Last Friday morning our class gathered on the school ground for the relay race.",
               "tip": "Sets When, Who, and Where cleanly in one sentence."
             },
             {
@@ -9245,9 +9245,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Bilal",
-              "line": "At eight o'clock we went to the main field in Faisalabad, and all four houses lined up along the track.",
+              "line": "At eight o'clock we went to the main field, and all four houses lined up along the track.",
               "highlight": "we went to the main field",
-              "urduGloss": "آٹھ بجے ہم فیصل آباد کے مرکزی میدان میں گئے، اور چاروں ہاؤسز ٹریک کے ساتھ قطار میں کھڑے ہو گئے۔"
+              "urduGloss": "آٹھ بجے ہم اسکول کے مرکزی میدان میں گئے، اور چاروں ہاؤسز ٹریک کے ساتھ قطار میں کھڑے ہو گئے۔"
             },
             {
               "speaker": "Omar",
@@ -9348,16 +9348,16 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "opts": [
                 "Yesterday night we were went to the stadium.",
                 "Last night we were went to the stadium.",
-                "Last night our family went to the Faisalabad sports ground."
+                "Last night our family went to the sports ground."
               ],
-              "ans": "Last night our family went to the Faisalabad sports ground.",
+              "ans": "Last night our family went to the sports ground.",
               "category": "error_spot",
               "explanation": "Say \"Last night\" (never \"yesterday night\") and simple past \"went\" (never \"were went\")."
             }
           ],
           "writingPrompt": "Write a vivid 50–95 word opening paragraph setting the scene of a memorable school match, assembly, or sports morning using clean simple-past verbs.",
-          "writingPlaceholder": "Example: Last night our house prepared green banners for sports morning. Early on Friday we went to the school ground in Faisalabad...",
-          "writingSample": "Last night our house prepared bright banners for our annual sports morning. Early on Friday we went to the main school ground in Faisalabad under a cool, clear sky. Everyone felt excited as all four houses gathered around the running track. Friends lined up along the rope to cheer on our relay team during every lap. When our final runner crossed the finish line, we cheered loudly and stayed afterward to celebrate a truly memorable morning.",
+          "writingPlaceholder": "Example: Last night our house prepared green banners for sports morning. Early on Friday we went to the school ground...",
+          "writingSample": "Last night our house prepared bright banners for our annual sports morning. Early on Friday we went to the main school ground under a cool, clear sky. Everyone felt excited as all four houses gathered around the running track. Friends lined up along the rope to cheer on our relay team during every lap. When our final runner crossed the finish line, we cheered loudly and stayed afterward to celebrate a truly memorable morning.",
           "rubricKeywords": [
             "last",
             "went",
@@ -9415,7 +9415,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Irregular past verbs and \"didn't\" negatives appear in almost every real-life story — getting them right makes your English sound immediately confident.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ بے قاعدہ ماضی کے افعال (brought, caught, felt, spoke, won) اور منفی جملوں میں \"didn't + پہلی شکل\" (didn't bring) کا درست استعمال کیسے کریں۔",
           "scenario": {
-            "setting": "Talking About a Surprise Rainy-Day Assembly Change — Hallway, Peshawar",
+            "setting": "Talking About a Surprise Rainy-Day Assembly Change — Hallway",
             "role": "Student telling a friend how an unexpected downpour moved morning assembly indoors",
             "goal": "Describe what went wrong and how students adapted using irregular past forms and accurate \"didn't + base verb\" negatives."
           },
@@ -9449,7 +9449,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"We didn't bring umbrellas. The wind blew our posters, and Tariq caught them quickly. Even so, we didn't feel discouraged.\"",
           "examples": [
             {
-              "sentence": "All of a sudden dark clouds rolled over Peshawar, and we didn't bring raincoats.",
+              "sentence": "All of a sudden dark clouds rolled overhead, and we didn't bring raincoats.",
               "tip": "Uses \"All of a sudden\" with clean negative \"didn't bring\"."
             },
             {
@@ -9478,9 +9478,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Amina",
-              "line": "What an unexpected morning! Did you see how fast the courtyard emptied when the rain started in Peshawar?",
+              "line": "What an unexpected morning! Did you see how fast the courtyard emptied when the rain started?",
               "highlight": "unexpected morning",
-              "urduGloss": "کتنی غیر متوقع صبح تھی! کیا آپ نے دیکھا پشاور میں بارش شروع ہوتے ہی صحن کتنی تیزی سے خالی ہوا؟"
+              "urduGloss": "کتنی غیر متوقع صبح تھی! کیا آپ نے دیکھا بارش شروع ہوتے ہی صحن کتنی تیزی سے خالی ہوا؟"
             },
             {
               "speaker": "Tariq",
@@ -9565,7 +9565,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. All of a ______, heavy rain poured across the Peshawar courtyard right before assembly.",
+              "prompt": "3. All of a ______, heavy rain poured across the courtyard right before assembly.",
               "opts": [
                 "fast",
                 "sudden",
@@ -9601,8 +9601,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 50–95 word story about an unexpected rainy-day or classroom surprise using at least three irregular past verbs (brought, caught, felt, spoke, won) and one \"didn't\" sentence.",
-          "writingPlaceholder": "Example: Yesterday morning our class lined up outside in Peshawar, and we didn't bring umbrellas. All of a sudden...",
-          "writingSample": "Yesterday morning our class gathered in the courtyard in Peshawar, and nobody brought umbrellas because the sky looked bright. All of a sudden, an unexpected downpour began right before our assembly speech. Gusty wind lifted our science chart, yet Saad ran forward and caught it before it touched the ground. Although we didn't expect an indoor assembly, we moved calmly into the hallway. Zainab felt nervous at first, but she spoke clearly and won loud applause in the end.",
+          "writingPlaceholder": "Example: Yesterday morning our class lined up outside, and we didn't bring umbrellas. All of a sudden...",
+          "writingSample": "Yesterday morning our class gathered in the courtyard, and nobody brought umbrellas because the sky looked bright. All of a sudden, an unexpected downpour began right before our assembly speech. Gusty wind lifted our science chart, yet Saad ran forward and caught it before it touched the ground. Although we didn't expect an indoor assembly, we moved calmly into the hallway. Zainab felt nervous at first, but she spoke clearly and won loud applause in the end.",
           "rubricKeywords": [
             "unexpected",
             "sudden",
@@ -9655,14 +9655,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Great everyday storytelling is a two-way conversation — reacting warmly and reporting conversations accurately keeps friendships lively and fluent.",
           "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ دوست کو ہفتے کے آخر کی کسی یادگار سیر (جیسے بک فیئر) کی کہانی دلچسپ انداز میں کیسے سنائیں اور \"enjoyed the book fair\" نیز \"asked him to come\" جیسے درست جملے کیسے بولیں۔",
           "scenario": {
-            "setting": "Monday Morning Courtyard Catch-Up After a Family Book Fair Visit — Lahore",
-            "role": "Student excitedly telling a close friend about your Sunday visit to a Lahore book fair",
+            "setting": "Monday Morning Courtyard Catch-Up After a Family Book Fair Visit",
+            "role": "Student excitedly telling a close friend about your Sunday visit to a book fair",
             "goal": "Share your weekend story in three clear steps, react warmly to follow-up questions, and avoid \"enjoyed a lot\" (without an object) and \"told him that come\"."
           },
           "spotTheSlip": {
             "prompt": "Spot the missing object after \"enjoyed\" and the awkward reported request, then reveal the natural English version:",
-            "slipSentence": "I enjoyed a lot at the Lahore book fair, and I told my cousin that come with me to the science stall.",
-            "correctedSentence": "I enjoyed the Lahore book fair a lot, and I asked my cousin to come with me to the science stall.",
+            "slipSentence": "I enjoyed a lot at the book fair, and I told my cousin that come with me to the science stall.",
+            "correctedSentence": "I enjoyed the book fair a lot, and I asked my cousin to come with me to the science stall.",
             "why": "Always name what you enjoyed (\"enjoyed the book fair\" or say \"had a great time\"), and use \"asked / told [person] to [verb]\" (never \"told him that come\")."
           },
           "conceptTitle": "Lively Storytelling + \"Enjoy [Something]\" & \"Asked Him To\"",
@@ -9672,7 +9672,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Give \"Enjoy\" an Object — or Say \"Had a Great Time\"",
               "rule": "Write \"I enjoyed the book fair a lot\", \"We enjoyed ourselves\", or \"I had a wonderful time\" — never leave \"enjoyed\" with no object.",
-              "example": "My family had a great time at the Lahore book fair and enjoyed the storytelling stall."
+              "example": "My family had a great time at the book fair and enjoyed the storytelling stall."
             },
             {
               "title": "Use \"Asked / Told [Person] To [Verb]\"",
@@ -9689,8 +9689,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"I had a great time on Sunday! I enjoyed the science booth so much that I asked my brother to come see the astronomy books.\"",
           "examples": [
             {
-              "sentence": "We enjoyed the Lahore book fair a lot and discovered two illustrated history books.",
-              "tip": "Gives \"enjoyed\" a clear direct object (\"the Lahore book fair\")."
+              "sentence": "We enjoyed the book fair a lot and discovered two illustrated history books.",
+              "tip": "Gives \"enjoyed\" a clear direct object (\"the book fair\")."
             },
             {
               "sentence": "All of a sudden it started drizzling, so I asked my cousin to come under the awning with me.",
@@ -9718,9 +9718,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Ayesha",
-              "line": "Good morning, Hamza! How was your weekend in Lahore — did you visit the Expo book fair?",
+              "line": "Good morning, Hamza! How was your weekend — did you visit the Expo book fair?",
               "highlight": "Expo book fair",
-              "urduGloss": "صبح بخیر حمزہ! لاہور میں آپ کا ویک اینڈ کیسا رہا — کیا آپ ایکسپو بک فیئر گئے تھے؟"
+              "urduGloss": "صبح بخیر حمزہ! آپ کا ویک اینڈ کیسا رہا — کیا آپ ایکسپو بک فیئر گئے تھے؟"
             },
             {
               "speaker": "Hamza",
@@ -9768,7 +9768,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "shadowLines": [
-            "We enjoyed the Lahore book fair a lot and had a wonderful time at the storytelling stall.",
+            "We enjoyed the book fair a lot and had a wonderful time at the storytelling stall.",
             "Suddenly a quiz started, so I asked my cousin to come join me — our family felt so proud!"
           ],
           "speakPrompt": "Role-play catching up with a friend on Monday morning about a memorable weekend visit (a book fair, park picnic, or family dinner). Share the highlight, report one thing you asked someone to do, and describe how you felt.",
@@ -9831,18 +9831,18 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "id": "q5",
               "prompt": "5. Which sentence avoids the slip \"enjoyed a lot\" without an object?",
               "opts": [
-                "We enjoyed a lot at the Lahore book fair.",
-                "We enjoyed the Lahore book fair a lot and met two local authors.",
+                "We enjoyed a lot at the book fair.",
+                "We enjoyed the book fair a lot and met two local authors.",
                 "We enjoyed very much at fair."
               ],
-              "ans": "We enjoyed the Lahore book fair a lot and met two local authors.",
+              "ans": "We enjoyed the book fair a lot and met two local authors.",
               "category": "error_spot",
               "explanation": "\"Enjoy\" needs an object (\"enjoyed the book fair a lot\" or \"enjoyed ourselves\")."
             }
           ],
           "writingPrompt": "Write a lively 55–100 word recount of a memorable weekend outing with family or friends, including what you enjoyed, one turning point, and how you felt in the end.",
-          "writingPlaceholder": "Example: Last Sunday my family had a wonderful time at the Lahore book fair. We enjoyed the illustrated science stalls a lot...",
-          "writingSample": "Last Sunday my family had a wonderful time at the Lahore book fair. We enjoyed the colourful science and history stalls a lot and picked out three exciting books. Suddenly, a friendly host announced a five-minute storytelling quiz near the centre hall. I felt a bit nervous, yet I asked my younger brother to come join me on stage. Together we answered four questions in a row! In the end, our parents looked deeply proud, and we celebrated with cold mango juice.",
+          "writingPlaceholder": "Example: Last Sunday my family had a wonderful time at the book fair. We enjoyed the illustrated science stalls a lot...",
+          "writingSample": "Last Sunday my family had a wonderful time at the book fair. We enjoyed the colourful science and history stalls a lot and picked out three exciting books. Suddenly, a friendly host announced a five-minute storytelling quiz near the centre hall. I felt a bit nervous, yet I asked my younger brother to come join me on stage. Together we answered four questions in a row! In the end, our parents looked deeply proud, and we celebrated with cold mango juice.",
           "rubricKeywords": [
             "enjoyed",
             "suddenly",
@@ -9874,7 +9874,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "situation": "When chatting with a friend about your weekend and keeping the conversation two-way:",
             "phrases": [
               "Oh, wait — before I finish, I forgot the funniest detail from the book fair!",
-              "Let me put that better: I had a great time at the Lahore book fair.",
+              "Let me put that better: I had a great time at the book fair.",
               "How about your weekend — did anything unexpected happen to you?"
             ],
             "urduTip": "اپنا واقعہ سنانے کے بعد \"How about your weekend?\" پوچھ کر دوست کو بھی گفتگو میں شامل کریں۔"
@@ -9895,7 +9895,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A clear 3-part narrative arc makes both your written paragraphs and spoken stories engaging, logical, and easy to follow.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی اسکول تقریب کی کہانی کو تین واضح حصوں (آغاز، اہم موڑ اور حاصل کردہ سبق) میں کیسے لکھیں اور \"in last week\" یا \"very much happy\" جیسی غلطیوں سے کیسے بچیں۔",
           "scenario": {
-            "setting": "Writing a Short Event Report for the School Wall Magazine — Quetta",
+            "setting": "Writing a Short Event Report for the School Wall Magazine",
             "role": "Student contributor drafting a short story about a memorable school science or quiz event",
             "goal": "Connect Setting -> Turning Point -> Lesson Learned smoothly aloud and in a polished 55–100 word magazine paragraph."
           },
@@ -9912,7 +9912,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Drop \"In / On\" Before \"Last\" or \"Next\"",
               "rule": "Write simply \"Last week\", \"Last Friday\", and \"Last month\" — never \"In last week\" or \"On last Friday\".",
-              "example": "Last week our team presented a clean-energy model in Quetta."
+              "example": "Last week our team presented a clean-energy model."
             },
             {
               "title": "Use \"Very\" (Not \"Very Much\") Before Feeling Adjectives",
@@ -9926,10 +9926,10 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"In last week we had quiz. Power went off. We did good. We were very much happy.\"",
-          "goodExample": "\"Last week our school held an inter-house quiz in Quetta. The turning point came when the projector failed, yet our captain stayed calm. In the end we won, and we felt very happy.\"",
+          "goodExample": "\"Last week our school held an inter-house quiz. The turning point came when the projector failed, yet our captain stayed calm. In the end we won, and we felt very happy.\"",
           "examples": [
             {
-              "sentence": "Last week our science club hosted a memorable winter showcase in Quetta.",
+              "sentence": "Last week our science club hosted a memorable winter showcase.",
               "tip": "Clean past-time opener without \"In\" before \"Last week\"."
             },
             {
@@ -9958,9 +9958,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Sana",
-              "line": "Did you finish your wall-magazine story about last week's inter-house quiz in Quetta, Bilal?",
+              "line": "Did you finish your wall-magazine story about last week's inter-house quiz, Bilal?",
               "highlight": "last week's inter-house quiz",
-              "urduGloss": "بلال، کیا آپ نے کوئٹہ میں پچھلے ہفتے کے انٹر ہاؤس کوئز پر وال میگزین کی کہانی مکمل کر لی؟"
+              "urduGloss": "بلال، کیا آپ نے پچھلے ہفتے کے انٹر ہاؤس کوئز پر وال میگزین کی کہانی مکمل کر لی؟"
             },
             {
               "speaker": "Bilal",
@@ -10011,7 +10011,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Last week our quiz team faced an unexpected turning point, yet nobody panicked.",
             "In the end we felt very happy to celebrate, and our lesson learned was to stay calm under pressure."
           ],
-          "speakPrompt": "Present a 3-part event story for your school wall magazine in Quetta: set the scene (\"Last week...\"), describe the unexpected turning point, and finish with your feeling and lesson learned.",
+          "speakPrompt": "Present a 3-part event story for your school wall magazine: set the scene (\"Last week...\"), describe the unexpected turning point, and finish with your feeling and lesson learned.",
           "speakStarter": "\"Last week our class held ______. The turning point came when ______. In the end we felt very ______, and our biggest lesson learned was ______.\"",
           "speakingFrame": [
             "1. Setting: \"Last week our school hosted ______ in ______, and everyone felt ______.\"",
@@ -10081,8 +10081,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a structured 60–105 word school wall-magazine report with a clear Setting (\"Last week...\"), Turning Point, and Lesson Learned.",
-          "writingPlaceholder": "Example: Last week our school hosted an exciting inter-house quiz in Quetta. Everyone felt excited as friends cheered on...",
-          "writingSample": "Last week our school hosted a memorable inter-house quiz in Quetta. Four teams gathered in the auditorium while classmates cheered on every round. The unexpected turning point arrived during the final question when the power blinked out for two minutes. Although everyone felt nervous at first, our captain stayed steady and explained our answer clearly without slides. In the end our team won first place, and we were very happy to celebrate together. Our biggest lesson learned was to stay calm whenever plans change.",
+          "writingPlaceholder": "Example: Last week our school hosted an exciting inter-house quiz. Everyone felt excited as friends cheered on...",
+          "writingSample": "Last week our school hosted a memorable inter-house quiz. Four teams gathered in the auditorium while classmates cheered on every round. The unexpected turning point arrived during the final question when the power blinked out for two minutes. Although everyone felt nervous at first, our captain stayed steady and explained our answer clearly without slides. In the end our team won first place, and we were very happy to celebrate together. Our biggest lesson learned was to stay calm whenever plans change.",
           "rubricKeywords": [
             "last",
             "turning",
@@ -10135,7 +10135,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Great conversations need active listeners as much as strong storytellers — warm reactions and crisp follow-up questions keep English flowing naturally.",
           "urduIntro": "اس سبق میں آپ ساتھی کی کہانی سنتے ہوئے ہمدردانہ ردِعمل دینا اور ماضی کے درست فالو اپ سوالات پوچھنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Classroom Morning Circle, Abbottabad",
+            "setting": "Classroom Morning Circle",
             "role": "Engaged classmate listening to a friend’s rainy-day story and asking warm follow-up questions",
             "goal": "React naturally with empathy (\"Really? What happened next?\", \"You must have felt so relieved!\") using \"relieved\", \"meanwhile\", and \"unexpected\"."
           },
@@ -10169,7 +10169,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Really? What happened next? You must have felt so relieved when help arrived — why didn’t you call from the shop?\"",
           "examples": [
             {
-              "sentence": "Really? What happened next after that unexpected power cut in Abbottabad?",
+              "sentence": "Really? What happened next after that unexpected power cut?",
               "tip": "Natural curiosity reaction + clean \"What happened next?\"."
             },
             {
@@ -10198,9 +10198,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Amina",
-              "line": "Guess what happened on my way to our Abbottabad campus yesterday — our school van got stuck in an unexpected hailstorm!",
+              "line": "Guess what happened on my way to our campus yesterday — our school van got stuck in an unexpected hailstorm!",
               "highlight": "an unexpected hailstorm",
-              "urduGloss": "اندازہ لگاؤ کل ایبٹ آباد کیمپس آتے ہوئے کیا ہوا — ہماری اسکول وین غیر متوقع ژالہ باری میں پھنس گئی!"
+              "urduGloss": "اندازہ لگاؤ کل کیمپس آتے ہوئے کیا ہوا — ہماری اسکول وین غیر متوقع ژالہ باری میں پھنس گئی!"
             },
             {
               "speaker": "Sana",
@@ -10320,9 +10320,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Ask \"What happened next?\" without \"was\" or \"did\"."
             }
           ],
-          "writingPrompt": "Write 55–90 words recounting a morning-circle story exchange in Abbottabad where you reacted warmly and asked follow-up questions using \"relieved\", \"meanwhile\", and \"unexpected\".",
-          "writingPlaceholder": "Example: During our morning circle in Abbottabad, my classmate told us about an unexpected hailstorm...",
-          "writingSample": "During our classroom morning circle in Abbottabad, my classmate told us about an unexpected hailstorm that delayed her school van. I listened closely and asked, \"Really? What happened next?\" She explained that the driver parked safely under a shelter; meanwhile, their senior prefect messaged the school office. When I asked why they didn’t call home immediately, she smiled and said the signal had dropped briefly. Everyone felt so relieved when they arrived safely.",
+          "writingPrompt": "Write 55–90 words recounting a morning-circle story exchange where you reacted warmly and asked follow-up questions using \"relieved\", \"meanwhile\", and \"unexpected\".",
+          "writingPlaceholder": "Example: During our morning circle, my classmate told us about an unexpected hailstorm...",
+          "writingSample": "During our classroom morning circle, my classmate told us about an unexpected hailstorm that delayed her school van. I listened closely and asked, \"Really? What happened next?\" She explained that the driver parked safely under a shelter; meanwhile, their senior prefect messaged the school office. When I asked why they didn’t call home immediately, she smiled and said the signal had dropped briefly. Everyone felt so relieved when they arrived safely.",
           "rubricKeywords": [
             "relieved",
             "meanwhile",
@@ -10375,7 +10375,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Retelling how you overcame a challenge is one of the highest-value real-world speaking tasks for assemblies, competitions, and future interviews.",
           "urduIntro": "اس رول پلے میں آپ ساتھی کے ساتھ مل کر سنائیں گے کہ کس طرح آپ کی ٹیم نے ریہرسل کے دوران اچانک آنے والی مشکل پر قابو پایا اور کامیابی حاصل کی۔",
           "scenario": {
-            "setting": "Morning Assembly Rehearsal, Gilgit",
+            "setting": "Morning Assembly Rehearsal",
             "role": "Co-Storyteller recounting a team recovery with your classmate after a successful assembly",
             "goal": "Retell the setback, turning point, and takeaway smoothly using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\"."
           },
@@ -10392,7 +10392,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Say \"Worked Hard\" — Never \"Did Hardwork\"",
               "rule": "\"Work hard\" is a strong English verb + adverb collocation (\"We worked hard together\").",
-              "example": "Our Gilgit assembly team worked hard together to overcome the mic failure."
+              "example": "Our assembly team worked hard together to overcome the mic failure."
             },
             {
               "title": "Close With \"In the End\" — Never \"In Last\"",
@@ -10438,9 +10438,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Rehan",
-              "line": "When I look back on our Gilgit morning assembly rehearsal, I still cannot believe how calmly our team handled that setback!",
+              "line": "When I look back on our morning assembly rehearsal, I still cannot believe how calmly our team handled that setback!",
               "highlight": "When I look back on",
-              "urduGloss": "جب میں گلگت کی صبح کی اسمبلی ریہرسل کو یاد کرتا ہوں تو اب بھی یقین نہیں آتا کہ ہماری ٹیم نے اس رکاوٹ کو کتنے سکون سے سنبھالا!"
+              "urduGloss": "جب میں اسکول کی صبح کی اسمبلی ریہرسل کو یاد کرتا ہوں تو اب بھی یقین نہیں آتا کہ ہماری ٹیم نے اس رکاوٹ کو کتنے سکون سے سنبھالا!"
             },
             {
               "speaker": "Samiya",
@@ -10495,7 +10495,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "shadowLines": [
             "We worked hard together to overcome the sudden setback, and in the end everything worked out smoothly.",
-            "When I look back on our Gilgit rehearsal, our biggest lesson learned was staying calm as a team."
+            "When I look back on our rehearsal, our biggest lesson learned was staying calm as a team."
           ],
           "speakPrompt": "Retell how you and a classmate worked hard together to overcome a sudden rehearsal or class setback, ending with your lesson learned.",
           "speakStarter": "\"When I look back on ______, the turning point came when ______. We worked hard to overcome ______, and in the end ______.\"",
@@ -10507,7 +10507,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. When I ______ back on our Gilgit assembly rehearsal, I still smile with pride.",
+              "prompt": "1. When I ______ back on our assembly rehearsal, I still smile with pride.",
               "opts": [
                 "see",
                 "look",
@@ -10566,9 +10566,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Use \"worked hard\" and \"in the end\" in standard English."
             }
           ],
-          "writingPrompt": "Write 55–90 words recounting how your team in Gilgit overcame an unexpected rehearsal setback using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\".",
-          "writingPlaceholder": "Example: When I look back on our morning assembly rehearsal in Gilgit, I feel proud of how our team worked together...",
-          "writingSample": "When I look back on our morning assembly rehearsal in Gilgit, I still feel proud of our teamwork. Five minutes before guests arrived, the stage microphone suddenly failed. The turning point came when our teammate calmly shared printed cue cards while another checked the backup cable. We worked hard together to overcome the unexpected setback, and in the end everything worked out smoothly with warm applause. Our biggest lesson learned was staying calm under pressure.",
+          "writingPrompt": "Write 55–90 words recounting how your team overcame an unexpected rehearsal setback using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\".",
+          "writingPlaceholder": "Example: When I look back on our morning assembly rehearsal, I feel proud of how our team worked together...",
+          "writingSample": "When I look back on our morning assembly rehearsal, I still feel proud of our teamwork. Five minutes before guests arrived, the stage microphone suddenly failed. The turning point came when our teammate calmly shared printed cue cards while another checked the backup cable. We worked hard together to overcome the unexpected setback, and in the end everything worked out smoothly with warm applause. Our biggest lesson learned was staying calm under pressure.",
           "rubricKeywords": [
             "overcome",
             "turning",
@@ -10621,7 +10621,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Completing this Foundation Stage capstone proves you can speak clearly in full stories and are ready to step into the Developing stage.",
           "urduIntro": "یہ فاؤنڈیشن اسٹیج کا اختتامی چیک پوائنٹ ہے! اس سبق میں آپ دو منٹ کی مکمل کہانی درست ماضی کے افعال، واضح احساسات اور \"didn't forget\" نیز \"returned home\" جیسے فطری جملوں کے ساتھ سنائیں گے۔",
           "scenario": {
-            "setting": "Foundation Stage Story Circle — School Auditorium, Hyderabad",
+            "setting": "Foundation Stage Story Circle — School Auditorium",
             "role": "Student storyteller sharing a memorable school or family event to mark completing the Foundation stage",
             "goal": "Tell a fluent 2-minute story with Setting -> Turning Point -> Lesson Learned while avoiding \"didn't forgot\" and \"returned back\"."
           },
@@ -10652,7 +10652,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"In last Friday we were went to hall. She didn't forgot lines. After we returned back home very much happy.\"",
-          "goodExample": "\"Last Friday we went to the auditorium in Hyderabad. Although she felt nervous, she didn't forget her lines. Afterward we returned home feeling very proud.\"",
+          "goodExample": "\"Last Friday we went to the auditorium. Although she felt nervous, she didn't forget her lines. Afterward we returned home feeling very proud.\"",
           "examples": [
             {
               "sentence": "Although the microphone hummed unexpectedly, Hina didn't forget her opening lines.",
@@ -10684,9 +10684,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Miss Fatima",
-              "line": "Welcome to our Foundation Stage Story Circle in Hyderabad, Saad! Are you ready to share a memorable event?",
+              "line": "Welcome to our Foundation Stage Story Circle, Saad! Are you ready to share a memorable event?",
               "highlight": "Foundation Stage Story Circle",
-              "urduGloss": "سعد، حیدرآباد میں ہمارے فاؤنڈیشن اسٹیج اسٹوری سرکل میں خوش آمدید! کیا آپ کوئی یادگار واقعہ سنانے کے لیے تیار ہیں؟"
+              "urduGloss": "سعد، ہمارے فاؤنڈیشن اسٹیج اسٹوری سرکل میں خوش آمدید! کیا آپ کوئی یادگار واقعہ سنانے کے لیے تیار ہیں؟"
             },
             {
               "speaker": "Saad",
@@ -10747,7 +10747,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. When I ______ back on our Hyderabad story circle, I feel truly proud of our class.",
+              "prompt": "1. When I ______ back on our story circle, I feel truly proud of our class.",
               "opts": [
                 "look",
                 "watch",
@@ -10807,8 +10807,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a polished 65–115 word Foundation Stage capstone story recounting a memorable event from start to finish, including an unexpected turning point, vivid feelings, and your lesson learned.",
-          "writingPlaceholder": "Example: Last month our class staged a short clean-water play in Hyderabad. Everyone felt excited yet a little nervous...",
-          "writingSample": "Last Friday our school held a memorable storytelling showcase in the Hyderabad auditorium. All of a sudden, an unexpected gust of wind shook the stage banner right before my turn, yet two teammates quickly caught it before it fell. Even though I felt nervous at first, I didn’t forget a single line and spoke steadily. Afterward, we stayed to celebrate with lemonade and returned home feeling relieved. My biggest lesson learned was that calm teamwork helps us overcome any surprise.",
+          "writingPlaceholder": "Example: Last month our class staged a short clean-water play. Everyone felt excited yet a little nervous...",
+          "writingSample": "Last Friday our school held a memorable storytelling showcase in the auditorium. All of a sudden, an unexpected gust of wind shook the stage banner right before my turn, yet two teammates quickly caught it before it fell. Even though I felt nervous at first, I didn’t forget a single line and spoke steadily. Afterward, we stayed to celebrate with lemonade and returned home feeling relieved. My biggest lesson learned was that calm teamwork helps us overcome any surprise.",
           "rubricKeywords": [
             "memorable",
             "unexpected",
@@ -10914,7 +10914,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "disagree politely",
         "ipa": "/ˌdɪs.əˈɡriː pəˈlaɪt.li/",
         "urdu": "شائستگی سے اختلاف کرنا",
-        "ex": "In our Islamabad media club, students learn to disagree politely using clear reasons."
+        "ex": "In our media club, students learn to disagree politely using clear reasons."
       },
       {
         "word": "check the source",
@@ -10975,7 +10975,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Stating your view politely and supporting it helps others trust your judgment and keeps digital discussions respectful.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ آن لائن خبر کے بارے میں اپنی رائے کیسے واضح انداز میں پیش کریں اور دو وجوہات کے ساتھ اس کی توثیق کی ضرورت بتائیں۔",
           "scenario": {
-            "setting": "Computer Lab, Karachi – Class Study Group checking a viral holiday notice",
+            "setting": "Computer Lab – Class Study Group checking a viral holiday notice",
             "role": "Student who questions the notice and explains why it needs verification",
             "goal": "Listen to a peer’s claim, respond with a polite opinion, and give two supporting reasons."
           },
@@ -11029,8 +11029,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Replace the literal translation with a natural English opinion starter and correct the singular verb."
             },
             {
-              "commonSlip": "This news are fake",
-              "naturalEnglish": "This news is fake",
+              "commonSlip": "This news are fake, so check the official portal first.",
+              "naturalEnglish": "This news is fake, so check the official portal first.",
               "urduHint": "اردو میں \"یہ خبر\" واحد ہے، اس لیے \"is\" استعمال کریں۔",
               "explanation": "Subject-verb agreement: singular \"news\" takes \"is\"."
             }
@@ -11094,7 +11094,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "speakPrompt": "Your classmate shares a viral news link claiming a new holiday. Respond with your opinion and two reasons why it should be verified.",
           "speakStarter": "\"In my view, we should verify ______ before forwarding it. First, ______; second, ______.\"",
           "speakingFrame": [
-            "1. State your opinion politely: \"In my view, ...\"",
+            "1. State your opinion politely: \"In my view,...\"",
             "2. Give Reason 1 with \"First...\"",
             "3. Give Reason 2 with \"Second...\""
           ],
@@ -11149,7 +11149,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Yesterday our Karachi lab group ______ a viral timetable link before anyone shared it.",
+              "prompt": "5. Yesterday our lab group ______ a viral timetable link before anyone shared it.",
               "opts": [
                 "verifies",
                 "verified",
@@ -11162,7 +11162,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40-100 word paragraph explaining why a viral online claim should be verified before you share it, using \"First\" and \"Second\" to give two reasons.",
           "writingPlaceholder": "Example: I saw a message about a new holiday. In my view, it might be false. First, the source is unknown. Second, the dates don’t match the school calendar...",
-          "writingSample": "In my view, students should always verify viral holiday notices before forwarding them in Karachi class study groups. First, unverified messages often spread confusion because they lack an official school seal or credible website link. Second, good digital etiquette means pausing for thirty seconds to check the source so classmates do not miss important morning quizzes. When everyone treats online information thoughtfully and separates verified facts from hurried rumours, our entire study group stays calm and dependable.",
+          "writingSample": "In my view, students should always verify viral holiday notices before forwarding them in class study groups. First, unverified messages often spread confusion because they lack an official school seal or credible website link. Second, good digital etiquette means pausing for thirty seconds to check the source so classmates do not miss important morning quizzes. When everyone treats online information thoughtfully and separates verified facts from hurried rumours, our entire study group stays calm and dependable.",
           "rubricKeywords": [
             "opinion",
             "verify",
@@ -11220,7 +11220,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Showing respect while disagreeing keeps discussions constructive and helps everyone feel heard, especially in a media-literacy setting.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے کسی ساتھی کی رائے کو تسلیم کرتے ہوئے مؤدب انداز میں اپنی مختلف رائے پیش کی جائے۔",
           "scenario": {
-            "setting": "School Media Literacy Club – Library Reading Room, Islamabad",
+            "setting": "School Media Literacy Club – Library Reading Room",
             "role": "Member discussing the reliability of an online news article with two classmates",
             "goal": "Listen to a classmate’s claim, paraphrase it, then politely counter it with a supporting reason."
           },
@@ -11263,13 +11263,13 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "I see what you mean, but the article lacks credible evidence.",
-              "tip": "“but” works as a softer connector after acknowledgement."
+              "tip": "“But” works as a softer connector after acknowledgement."
             }
           ],
           "l1Traps": [
             {
-              "commonSlip": "I am agree with you",
-              "naturalEnglish": "I agree with you",
+              "commonSlip": "I am agree with you on the main study schedule.",
+              "naturalEnglish": "I agree with you on the main study schedule.",
               "urduHint": "اردو میں \"میں تم سے متفق ہوں\" کے لیے \"I agree with you\" کافی ہے، \"am\" کی ضرورت نہیں۔",
               "explanation": "The verb \"agree\" already includes the subject, so omit \"am\"."
             },
@@ -11407,7 +11407,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing a news article you discussed in the club, state your opinion, and give two simple reasons supporting it.",
           "writingPlaceholder": "Example: In our media club we read an article about climate change. I think the data is unreliable because...",
-          "writingSample": "During our Islamabad media literacy club discussion, two classmates disagreed about whether fast news posts help students prepare for weather alerts. I acknowledged my partner’s point that quick updates save time; on the other hand, there is a lot of unverified information online that can mislead families. When we disagree politely and present a credible counter-reason calmly, classmates listen with open minds instead of arguing. Practicing respectful etiquette helps everyone verify facts together without tension.",
+          "writingSample": "During our media literacy club discussion, two classmates disagreed about whether fast news posts help students prepare for weather alerts. I acknowledged my partner’s point that quick updates save time; on the other hand, there is a lot of unverified information online that can mislead families. When we disagree politely and present a credible counter-reason calmly, classmates listen with open minds instead of arguing. Practicing respectful etiquette helps everyone verify facts together without tension.",
           "rubricKeywords": [
             "agree",
             "disagree",
@@ -11423,7 +11423,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "connectedSpeech": [
             {
-              "phrase": "on the other hand, / ...",
+              "phrase": "on the other hand, /...",
               "linkingGuide": "on-thee UTH-er hand / ...",
               "ipa": "/ɒn ði ˈʌð.ər hænd/",
               "tip": "Pronounce \"the\" as \"thee\" before \"other\" and take a brief thinking pause after \"hand\"."
@@ -11460,7 +11460,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Checking facts prevents panic, keeps classmates informed, and shows good digital etiquette in school chats.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے ایک دوست کے ساتھ آن لائن خبر کی تصدیق کریں اور شائستہ انداز میں رائے دیں۔",
           "scenario": {
-            "setting": "Study Hall, Lahore – students checking a forwarded monsoon schedule alert on their phones",
+            "setting": "Study Hall – students checking a forwarded monsoon schedule alert on their phones",
             "role": "You are helping a worried classmate understand how to verify the rumor calmly",
             "goal": "Identify reliable sources, verify the claim, and give a polite opinion with two supporting reasons."
           },
@@ -11647,7 +11647,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing how you checked a forwarded alert about the exam, what you found, and your polite opinion with two reasons.",
           "writingPlaceholder": "Example: I saw a message about the exam being delayed. I opened the school website and the weather department’s page...",
-          "writingSample": "Before our morning math exam in Lahore, a classmate received a forwarded monsoon holiday rumour and almost shared it with fifty students. I calmly asked him to pause so we could check the source together on our school’s official portal. Because the viral screenshot lacked a current date or principal’s signature, we quickly confirmed the fact that exams were still on schedule. By messaging our coordinator politely for clarification instead of panicking, we protected our entire class from missing the paper.",
+          "writingSample": "Before our morning math exam, a classmate received a forwarded monsoon holiday rumour and almost shared it with fifty students. I calmly asked him to pause so we could check the source together on our school’s official portal. Because the viral screenshot lacked a current date or principal’s signature, we quickly confirmed the fact that exams were still on schedule. By messaging our coordinator politely for clarification instead of panicking, we protected our entire class from missing the paper.",
           "rubricKeywords": [
             "verify",
             "official",
@@ -11700,7 +11700,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear, polite digital communication helps peers spot trustworthy information and keeps online discussions respectful.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ آن لائن خبروں کے بارے میں کیسے مؤثر اور شائستہ رائے دیں اور دوسروں کو قابلِ اعتماد معلومات کی شناخت میں مدد کریں۔",
           "scenario": {
-            "setting": "IT Lab, Peshawar – designing a Digital Citizenship poster for younger students",
+            "setting": "IT Lab – designing a Digital Citizenship poster for younger students",
             "role": "Student leader drafting etiquette rules and explaining them to a small group",
             "goal": "Explain two simple rules aloud, give an opinion on why they matter, and write a 40-80 word advisory paragraph."
           },
@@ -11820,7 +11820,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "speakStarter": "\"One important digital etiquette rule is ______. For example, if someone posts ______, we should ______.\"",
           "speakingFrame": [
             "1. State your opinion: \"I believe we should ___ because...\"",
-            "2. Provide two reasons: \"... because ___ and ___ .\"",
+            "2. Provide two reasons: \"... because ___ and ___.\"",
             "3. End with a polite question or invitation: \"What do you think?\""
           ],
           "grammarQs": [
@@ -11850,7 +11850,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Our IT teacher’s poster rules proved ______ helpful for younger learners in Peshawar.",
+              "prompt": "3. Our IT teacher’s poster rules proved ______ helpful for younger learners.",
               "opts": [
                 "too much",
                 "much more",
@@ -11887,7 +11887,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40-80 word advisory paragraph that states one digital etiquette rule, gives two reasons why it is important, and ends with a polite suggestion for classmates.",
           "writingPlaceholder": "Example: I think we should always verify news before sharing it. First, it stops false rumors. Second, it builds trust among readers. Could everyone check the source before posting?",
-          "writingSample": "In our Peshawar computer lab, our class designed a digital etiquette poster to give younger students helpful advice about study group chats. First, responsible learners always verify links from credible educational portals so rumours never distract classmates before exams. Second, keeping messages polite and respecting personal privacy prevents hurt feelings and builds trust across every cohort. Although texting feels quick, pausing to check tone and accuracy makes our shared online spaces very helpful, calm, and welcoming for every student.",
+          "writingSample": "In our computer lab, our class designed a digital etiquette poster to give younger students helpful advice about study group chats. First, responsible learners always verify links from credible educational portals so rumours never distract classmates before exams. Second, keeping messages polite and respecting personal privacy prevents hurt feelings and builds trust across every cohort. Although texting feels quick, pausing to check tone and accuracy makes our shared online spaces very helpful, calm, and welcoming for every student.",
           "rubricKeywords": [
             "verify",
             "advice",
@@ -11940,7 +11940,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Without facial expressions in text messages, short commands easily look rude — learning courteous digital phrasing keeps study groups harmonious.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کلاس گروپ چیٹ اور وائس نوٹس میں شائستہ لہجہ کیسے اختیار کریں تاکہ غلط فہمی نہ ہو اور سب کی رازداری محفوظ رہے۔",
           "scenario": {
-            "setting": "Class Study Group Chat, Karachi",
+            "setting": "Class Study Group Chat",
             "role": "Study Group Coordinator clarifying a deadline and checking tone before messaging peers",
             "goal": "Soften abrupt texts, ask kindly for clarification, and respect privacy using \"etiquette\", \"misunderstanding\", \"clarification\", and \"privacy\"."
           },
@@ -11974,7 +11974,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Hi! Did you get a chance to read my message? Please reply when you have a moment, and let’s ask Bilal directly to respect his privacy.\"",
           "examples": [
             {
-              "sentence": "Did you get a chance to listen to my voice note about tomorrow’s Karachi lab quiz?",
+              "sentence": "Did you get a chance to listen to my voice note about tomorrow’s lab quiz?",
               "tip": "Warm, non-accusatory check-in that avoids putting a classmate on the defensive."
             },
             {
@@ -12003,9 +12003,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Hira",
-              "line": "Zain, I noticed my short text in our Karachi study group sounded a bit sharp, and now Hamza thinks I am upset with him.",
+              "line": "Zain, I noticed my short text in our study group sounded a bit sharp, and now Hamza thinks I am upset with him.",
               "highlight": "sounded a bit sharp",
-              "urduGloss": "زین، مجھے احساس ہوا کہ کراچی اسٹڈی گروپ میں میرا مختصر پیغام کچھ سخت لگا، اور اب حمزہ سمجھ رہا ہے کہ میں ناراض ہوں۔"
+              "urduGloss": "زین، مجھے احساس ہوا کہ اسٹڈی گروپ میں میرا مختصر پیغام کچھ سخت لگا، اور اب حمزہ سمجھ رہا ہے کہ میں ناراض ہوں۔"
             },
             {
               "speaker": "Zain",
@@ -12125,9 +12125,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Use \"Did you see...?\" (base verb) and \"Please reply\" (without \"revert back\")."
             }
           ],
-          "writingPrompt": "Write 70–95 words explaining how you cleared up a group-chat misunderstanding in Karachi using polite voice-note etiquette, clarification, and respect for privacy.",
-          "writingPlaceholder": "Example: Yesterday evening a short message in our Karachi study group caused a small misunderstanding...",
-          "writingSample": "Yesterday evening a hurried message in our Karachi study group caused a small misunderstanding because text lacks tone of voice. Instead of writing an abrupt follow-up, I recorded a warm voice note asking whether my teammate had a chance to read our slides and requesting brief clarification when he had a moment. When another friend offered to post a home phone number in the chat, I politely reminded everyone to respect classmate privacy. Thoughtful digital etiquette keeps our study group calm and trustworthy.",
+          "writingPrompt": "Write 70–95 words explaining how you cleared up a group-chat misunderstanding using polite voice-note etiquette, clarification, and respect for privacy.",
+          "writingPlaceholder": "Example: Yesterday evening a short message in our study group caused a small misunderstanding...",
+          "writingSample": "Yesterday evening a hurried message in our study group caused a small misunderstanding because text lacks tone of voice. Instead of writing an abrupt follow-up, I recorded a warm voice note asking whether my teammate had a chance to read our slides and requesting brief clarification when he had a moment. When another friend offered to post a home phone number in the chat, I politely reminded everyone to respect classmate privacy. Thoughtful digital etiquette keeps our study group calm and trustworthy.",
           "rubricKeywords": [
             "misunderstanding",
             "clarification",
@@ -12180,7 +12180,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Misinformation spreads fastest right before exams — calm fact-checking language protects your entire cohort from panic.",
           "urduIntro": "اس رول پلے میں آپ امتحان منسوخ ہونے کی جھوٹی افواہ کے بعد اسکول کے سرکاری پورٹل سے تصدیق کرنے اور کلاس گروپ کو پُرسکون پیغام بھیجنے کی مشق کریں گے۔",
           "scenario": {
-            "setting": "Evening Study Voice Call, Lahore",
+            "setting": "Evening Study Voice Call",
             "role": "Class Monitor verifying an exam rumour with a co-monitor before messaging 40 classmates",
             "goal": "Check the official school portal, debunk the rumour politely, and encourage peers using \"verify\", \"rumour\", \"official\", \"double-check\", and \"check the source\"."
           },
@@ -12214,7 +12214,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Let’s double-check the source before forwarding it — I just checked the school portal, and our exam schedule is officially confirmed for 8:30 a.m.\"",
           "examples": [
             {
-              "sentence": "This update is officially confirmed on the Lahore school portal, so tomorrow’s exam is unchanged.",
+              "sentence": "This update is officially confirmed on the school portal, so tomorrow’s exam is unchanged.",
               "tip": "Uses accurate passive \"officially confirmed\" cleanly."
             },
             {
@@ -12243,9 +12243,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Omar",
-              "line": "Aiman, twenty students just flooded our Lahore class chat saying tomorrow’s chemistry exam is cancelled because of rain!",
+              "line": "Aiman, twenty students just flooded our class chat saying tomorrow’s chemistry exam is cancelled because of rain!",
               "highlight": "tomorrow’s chemistry exam is cancelled",
-              "urduGloss": "ایمن، بیس طلبہ نے ابھی لاہور کلاس چیٹ میں پیغامات بھر دیے ہیں کہ بارش کی وجہ سے کل کا کیمسٹری امتحان منسوخ ہو گیا ہے!"
+              "urduGloss": "ایمن، بیس طلبہ نے ابھی کلاس چیٹ میں پیغامات بھر دیے ہیں کہ بارش کی وجہ سے کل کا کیمسٹری امتحان منسوخ ہو گیا ہے!"
             },
             {
               "speaker": "Aiman",
@@ -12312,7 +12312,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Tomorrow’s chemistry timetable is officially ______ on the Lahore school portal.",
+              "prompt": "1. Tomorrow’s chemistry timetable is officially ______ on the school portal.",
               "opts": [
                 "confirm",
                 "confirmed",
@@ -12371,9 +12371,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Use \"double-check the source before forwarding\" and \"officially confirmed\"."
             }
           ],
-          "writingPrompt": "Write 70–95 words recounting how you and a co-monitor calmed a Lahore class group chat after a false exam rumour using \"verify\", \"rumour\", \"official\", \"double-check\", and \"clarification\".",
-          "writingPlaceholder": "Example: Last evening an undated exam rumour flooded our Lahore class study chat...",
-          "writingSample": "Last evening an undated voice clip claiming our chemistry exam was cancelled flooded our Lahore study chat. Instead of panicking, my co-monitor and I decided to double-check the source calmly on the school’s official portal. After we verified that tomorrow’s paper was officially confirmed for 8:30 a.m., we drafted a polite clarification without embarrassing anyone who had shared the rumour. Encouraging classmates to check the source before forwarding restored calm within five minutes so everyone returned to focused revision.",
+          "writingPrompt": "Write 70–95 words recounting how you and a co-monitor calmed a class group chat after a false exam rumour using \"verify\", \"rumour\", \"official\", \"double-check\", and \"clarification\".",
+          "writingPlaceholder": "Example: Last evening an undated exam rumour flooded our class study chat...",
+          "writingSample": "Last evening an undated voice clip claiming our chemistry exam was cancelled flooded our study chat. Instead of panicking, my co-monitor and I decided to double-check the source calmly on the school’s official portal. After we verified that tomorrow’s paper was officially confirmed for 8:30 a.m., we drafted a polite clarification without embarrassing anyone who had shared the rumour. Encouraging classmates to check the source before forwarding restored calm within five minutes so everyone returned to focused revision.",
           "rubricKeywords": [
             "verify",
             "rumour",
@@ -12426,7 +12426,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Fact-checking builds trust online and shows respect for others, helping everyone stay informed without spreading rumors.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ آن لائن خبروں کی تصدیق کیسے کریں اور شائستہ انداز میں اپنی رائے کیسے پیش کریں۔",
           "scenario": {
-            "setting": "School Cyber-Safety Awareness Talk — Main Auditorium, Karachi",
+            "setting": "School Cyber-Safety Awareness Talk — Main Auditorium",
             "role": "Student presenter sharing a short speech on fact-checking with classmates",
             "goal": "State a clear opinion, give two supporting reasons, and model polite disagreement if someone challenges your view."
           },
@@ -12474,8 +12474,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "my cousin brother sent it",
-              "naturalEnglish": "my cousin sent it",
+              "commonSlip": "Please verify the message even if my cousin brother sent it.",
+              "naturalEnglish": "Please verify the message even if my cousin sent it.",
               "urduHint": "اردو میں \"cousin brother\" ایک ساتھ نہیں بولا جاتا؛ صرف \"cousin\" کافی ہے۔",
               "explanation": "English does not repeat the family relation; \"cousin\" already conveys the meaning."
             },
@@ -12600,7 +12600,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last month our Karachi media club ______ a workshop on privacy and polite voice notes.",
+              "prompt": "5. Last month our media club ______ a workshop on privacy and polite voice notes.",
               "opts": [
                 "hosts",
                 "hosted",
@@ -12612,7 +12612,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph giving your opinion on why fact-checking online news is essential, include two reasons, and show a polite way to disagree with a classmate’s opposite view.",
-          "writingPlaceholder": "Example: I think we must verify news before sharing because ... and ... . If someone says ... I would respond ...",
+          "writingPlaceholder": "Example: I think we must verify news before sharing because... and.... If someone says... I would respond...",
           "writingSample": "In my opinion, responsible digital etiquette depends on two daily habits for every Pakistani student. There are two clear reasons: first, whenever an urgent exam message arrives from a cousin or group chat, we must verify the source on an official, credible portal before forwarding it; second, keeping our tone polite and protecting classmates’ privacy prevents unnecessary misunderstandings. If a classmate argues that speed matters most, I would calmly reply, \"I see your point; however, double-checking credible notices protects everyone.\"",
           "rubricKeywords": [
             "verify",
@@ -12725,7 +12725,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "although",
         "ipa": "/ɔːlˈðəʊ/",
         "urdu": "اگرچہ",
-        "ex": "Although rain fell across Sialkot, our group walked calmly to the library."
+        "ex": "Although rain fell across town, our group walked calmly to the library."
       },
       {
         "word": "in order",
@@ -12755,7 +12755,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "recently",
         "ipa": "/ˈriː.sənt.li/",
         "urdu": "حال ہی میں",
-        "ex": "Recently our Faisalabad coding club has built a solar-powered temperature logger."
+        "ex": "Recently our coding club has built a solar-powered temperature logger."
       },
       {
         "word": "as a result",
@@ -12780,7 +12780,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate tense use shows when something happens, and clear connectors help listeners follow your story without confusion.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ روزمرہ کی عادات کے لیے موجودہ زمانہ اور مکمل شدہ واقعات کے لیے ماضی کا استعمال کیسے کریں اور جملوں کو \"because\", \"although\", \"however\" سے کیسے جوڑیں۔",
           "scenario": {
-            "setting": "Physics Lab, Lahore – comparing today’s lab habit with yesterday’s solar circuit test",
+            "setting": "Physics Lab – comparing today’s lab habit with yesterday’s solar circuit test",
             "role": "Student explaining the lab routine to a peer",
             "goal": "Describe today’s routine in present simple, recount yesterday’s test in past simple, and connect the two with a smooth connector."
           },
@@ -12899,9 +12899,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "speakPrompt": "Describe your daily lab routine and then tell what happened yesterday during the solar circuit test, linking the two with a connector.",
           "speakStarter": "\"Every weekday our class ______ in the lab; yesterday, however, we ______ and practiced ______.\"",
           "speakingFrame": [
-            "1. State your routine in present simple: \"Every morning I ...\"",
-            "2. Mention yesterday’s event in past simple and add a connector: \"Yesterday we ... because/although/however ...\"",
-            "3. End with a brief reflection or next step: \"Now we will ...\""
+            "1. State your routine in present simple: \"Every morning I...\"",
+            "2. Mention yesterday’s event in past simple and add a connector: \"Yesterday we... because/although/however...\"",
+            "3. End with a brief reflection or next step: \"Now we will...\""
           ],
           "grammarQs": [
             {
@@ -12967,7 +12967,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing your everyday lab routine and what you did yesterday during the solar circuit test, using at least one connector.",
           "writingPlaceholder": "Example: Every morning I check the equipment, and yesterday we tested the solar circuit because the sun was bright...",
-          "writingSample": "Every morning our Lahore physics class follows a consistent routine: we check our solar circuit panels and record daylight readings in order. Yesterday, however, we went to the courtyard lab to test a new battery sensor after a sudden rain shower. At first we did not know why the needle stayed low, so we checked each wire carefully and practiced speaking our steps in clear sequence. Keeping present habits and finished past events consistent makes every science explanation easy to follow.",
+          "writingSample": "Every morning our physics class follows a consistent routine: we check our solar circuit panels and record daylight readings in order. Yesterday, however, we went to the courtyard lab to test a new battery sensor after a sudden rain shower. At first we did not know why the needle stayed low, so we checked each wire carefully and practiced speaking our steps in clear sequence. Keeping present habits and finished past events consistent makes every science explanation easy to follow.",
           "rubricKeywords": [
             "present",
             "past",
@@ -13025,7 +13025,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear connections help listeners follow your story and show accurate use of cause-and-contrast language.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے وجہ اور تضاد کے جملے \"because\" اور \"although/however\" کے ساتھ جوڑیں۔",
           "scenario": {
-            "setting": "Walking to the Library During Monsoon Showers — School Campus, Sialkot",
+            "setting": "Walking to the Library During Monsoon Showers — School Campus",
             "role": "Student walking with classmates to the library during a rainy afternoon",
             "goal": "Explain why you took an umbrella and why you still enjoyed the walk, using cause and contrast connectors correctly."
           },
@@ -13079,8 +13079,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Although\" already shows contrast, so do not add \"but\" after it."
             },
             {
-              "commonSlip": "Because of it was hot",
-              "naturalEnglish": "Because it was hot",
+              "commonSlip": "Because of it was hot, we moved into the library.",
+              "naturalEnglish": "Because it was hot, we moved into the library.",
               "urduHint": "\"Because of\" کے بعد اسم آتا ہے، لیکن جب وجہ ایک جملہ ہو تو صرف \"because\" استعمال کریں۔",
               "explanation": "Use \"because\" followed directly by a clause, not \"because of\"."
             }
@@ -13144,14 +13144,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "speakPrompt": "Describe your walk to the library in the rain, linking the reason you kept walking and a contrast you noticed.",
           "speakStarter": "\"Although ______, our class still ______ because ______; however, ______.\"",
           "speakingFrame": [
-            "1. State the reason with \"because\": \"Because it was hot, we ...\"",
-            "2. Add a contrast using \"although\" or \"however\": \"Although it rained, we ...\" or \"... however, we ...\"",
+            "1. State the reason with \"because\": \"Because it was hot, we...\"",
+            "2. Add a contrast using \"although\" or \"however\": \"Although it rained, we...\" or \"... however, we...\"",
             "3. Finish with a brief reflection or outcome."
           ],
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. ______ monsoon rain fell across Sialkot, our study group still reached the library on time.",
+              "prompt": "1. ______ monsoon rain fell across town, our study group still reached the library on time.",
               "opts": [
                 "Because of",
                 "Although",
@@ -13212,7 +13212,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph about a recent walk to the library in rain, explaining why you kept walking and noting one contrast you observed.",
           "writingPlaceholder": "Example: Yesterday we walked to the library because it was hot, although the sky was dark we enjoyed the fresh smell of wet books...",
-          "writingSample": "Although monsoon showers fell steadily across Sialkot yesterday afternoon, our study group still walked calmly to the school library because we wanted to rehearse our science presentation together. The corridor felt crowded after third period; however, finding a quiet corner table helped every teammate focus without distraction. Choosing accurate connectors links causes and contrasts smoothly so listeners follow longer explanations effortlessly. Once we stopped pairing \"although\" with \"but\", both our spoken answers and written paragraphs sounded far more natural.",
+          "writingSample": "Although monsoon showers fell steadily across town yesterday afternoon, our study group still walked calmly to the school library because we wanted to rehearse our science presentation together. The corridor felt crowded after third period; however, finding a quiet corner table helped every teammate focus without distraction. Choosing accurate connectors links causes and contrasts smoothly so listeners follow longer explanations effortlessly. Once we stopped pairing \"although\" with \"but\", both our spoken answers and written paragraphs sounded far more natural.",
           "rubricKeywords": [
             "because",
             "although",
@@ -13243,7 +13243,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "conversationalRepair": {
             "situation": "When you accidentally say \"Although..., but...\" and self-correct smoothly in speech:",
             "phrases": [
-              "Oops, let me drop the \"but\": although rain fell across Sialkot, we walked to the library.",
+              "Oops, let me drop the \"but\": although rain fell across town, we walked to the library.",
               "Let me link those two short points more clearly using \"because\".",
               "To contrast both sides cleanly, the walk felt humid; however, our group finished early."
             ],
@@ -13265,7 +13265,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate past tense and logical connectors help listeners follow your explanation and understand why results differed.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ لیب کے تجربے کے مراحل کو واضح طور پر بیان کریں اور دو نتائج کا موازنہ کیسے کریں۔",
           "scenario": {
-            "setting": "Chemistry Lab, Islamabad – helping an absent classmate catch up on the water-filtration experiment",
+            "setting": "Chemistry Lab – helping an absent classmate catch up on the water-filtration experiment",
             "role": "Lab partner explaining the completed experiment and the two trial results",
             "goal": "Use past tense consistently to describe each step and connect ideas with because, although, however."
           },
@@ -13319,8 +13319,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "After the auxiliary \"did\" the main verb stays in its base form."
             },
             {
-              "commonSlip": "Then I am adding sand",
-              "naturalEnglish": "Then I added sand",
+              "commonSlip": "First we boiled the water, and then I am adding sand.",
+              "naturalEnglish": "First we boiled the water, and then I added sand.",
               "urduHint": "اردو میں \"پھر میں نے ریت ڈالی\" کا ترجمہ \"Then I added sand\" ہے، ماضی کے لیے \"am adding\" نہیں۔",
               "explanation": "When narrating a finished action, use simple past \"added\" instead of present progressive."
             }
@@ -13452,7 +13452,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40-100 word paragraph explaining the water-filtration experiment you performed, listing each step in order and comparing the two trial results.",
           "writingPlaceholder": "Example: First we measured the water temperature, then we added sand, filtered it, and observed the clarity. The first trial was clear because...",
-          "writingSample": "Yesterday afternoon in our Islamabad chemistry lab, I helped an absent partner catch up on our water-filtration experiment by explaining every past step in clear sequence. First, we measured five hundred millilitres of cloudy river water carefully into a clean beaker. Next, we layered gravel, fine sand, and crushed charcoal inside a funnel and filtered the sample slowly. In clear contrast to our first slightly dusty trial, the second trial ran bright and clear because we packed the sand evenly and connected every observation to accurate measurement.",
+          "writingSample": "Yesterday afternoon in our chemistry lab, I helped an absent partner catch up on our water-filtration experiment by explaining every past step in clear sequence. First, we measured five hundred millilitres of cloudy river water carefully into a clean beaker. Next, we layered gravel, fine sand, and crushed charcoal inside a funnel and filtered the sample slowly. In clear contrast to our first slightly dusty trial, the second trial ran bright and clear because we packed the sand evenly and connected every observation to accurate measurement.",
           "rubricKeywords": [
             "sequence",
             "past",
@@ -13505,7 +13505,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate tense use shows you understand when actions happened, and smooth connectors make your explanations clear and persuasive.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے واقعات کے لیے درست زمانے استعمال کریں اور \"because\", \"although\", \"however\" جیسے الفاظ سے جملوں کو بامعنی طور پر جوڑیں۔",
           "scenario": {
-            "setting": "Afternoon Peer Study Club Reflection — Community Library, Rawalpindi",
+            "setting": "Afternoon Peer Study Club Reflection — Community Library",
             "role": "Member sharing how your daily study routine differs from a past exam challenge",
             "goal": "Explain your regular study routine, contrast it with a specific past difficulty, and use correct past/present verbs and connectors."
           },
@@ -13559,8 +13559,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Use \"for\" with a duration; \"since\" needs a specific start point like \"since 5 pm\"."
             },
             {
-              "commonSlip": "In last month we finished",
-              "naturalEnglish": "Last month we finished",
+              "commonSlip": "In last month we finished our first peer reading project.",
+              "naturalEnglish": "Last month we finished our first peer reading project.",
               "urduHint": "اردو میں \"پچھلے مہینے\" کے ساتھ \"in\" نہیں لگتا، صرف مہینے کا نام کافی ہے۔",
               "explanation": "When mentioning a past month, place the time phrase before the verb without \"in\"."
             }
@@ -13655,7 +13655,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. ______ month our Rawalpindi reading club finished its first peer-coaching showcase.",
+              "prompt": "3. ______ month our reading club finished its first peer-coaching showcase.",
               "opts": [
                 "In last",
                 "Last",
@@ -13692,7 +13692,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph comparing your everyday study routine with a specific past challenge you faced, using because, although, or however to connect ideas.",
           "writingPlaceholder": "Example: I study at the library every evening because it is quiet. Last month the power went out, although I had prepared notes, I still finished my revision.",
-          "writingSample": "Every afternoon at our Rawalpindi community library, my peer study club follows a consistent routine of reading aloud and checking grammar connectors together. Last month we finished our toughest speaking project after we studied for two hours each evening before the showcase. Although some irregular past verbs felt tricky at first, practicing in sequence helped everyone build real confidence. Because we kept our daily routine steady, that past breakthrough still makes our present classroom explanations clearer and calmer.",
+          "writingSample": "Every afternoon at our community library, my peer study club follows a consistent routine of reading aloud and checking grammar connectors together. Last month we finished our toughest speaking project after we studied for two hours each evening before the showcase. Although some irregular past verbs felt tricky at first, practicing in sequence helped everyone build real confidence. Because we kept our daily routine steady, that past breakthrough still makes our present classroom explanations clearer and calmer.",
           "rubricKeywords": [
             "study",
             "routine",
@@ -13745,7 +13745,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Teachers and mentors constantly ask \"What have you improved recently?\" — mastering simple past vs. present perfect makes progress updates crystal clear.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے مکمل واقعات (\"Last Tuesday...\") اور حالیہ پیشرفت (\"Recently we have improved...\") میں واضح فرق کیسے بیان کریں۔",
           "scenario": {
-            "setting": "Coding & Robotics Club Check-In, Faisalabad",
+            "setting": "Coding & Robotics Club Check-In",
             "role": "Team Lead sharing recent project milestones and present results with your club mentor",
             "goal": "Separate finished past dates from recent ongoing progress using \"recently\", \"gradually\", \"consistent\", and \"as a result\"."
           },
@@ -13753,7 +13753,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "prompt": "Spot two classic tense slips when giving a progress check-in, then reveal the natural English version:",
             "slipSentence": "I have completed the sensor worksheet yesterday, and since two weeks we are practicing our demo.",
             "correctedSentence": "I completed the sensor worksheet yesterday, and we have been practicing our demo for two weeks — as a result, it runs smoothly now.",
-            "why": "Use simple past with finished dates (\"completed ... yesterday\", never \"have completed ... yesterday\"), and use \"have been practicing for two weeks\" (not \"since two weeks we are practicing\")."
+            "why": "Use simple past with finished dates (\"completed... yesterday\", never \"have completed... yesterday\"), and use \"have been practicing for two weeks\" (not \"since two weeks we are practicing\")."
           },
           "conceptTitle": "Finished Date -> Past Simple | Recent Impact Now -> Present Perfect",
           "conceptLead": "Choose your tense by checking whether the time period is completely finished or still connected to today:",
@@ -13767,7 +13767,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Present Perfect With \"Recently\" & Current Results",
               "rule": "Use \"have/has + past participle\" to highlight recent progress that matters right now.",
-              "example": "Recently our Faisalabad club has gradually improved its wiring; as a result, the display works cleanly."
+              "example": "Recently our club has gradually improved its wiring; as a result, the display works cleanly."
             },
             {
               "title": "Use \"For + Duration\" With Present Perfect Continuous",
@@ -13808,9 +13808,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mr. Kamran",
-              "line": "Good afternoon, Faisalabad robotics team! How is your temperature logger coming along this week?",
+              "line": "Good afternoon, robotics team! How is your temperature logger coming along this week?",
               "highlight": "coming along this week",
-              "urduGloss": "السلام علیکم فیصل آباد روبوٹکس ٹیم! اس ہفتے آپ کا ٹمپریچر لاگر کیسا چل رہا ہے؟"
+              "urduGloss": "السلام علیکم روبوٹکس ٹیم! اس ہفتے آپ کا ٹمپریچر لاگر کیسا چل رہا ہے؟"
             },
             {
               "speaker": "Sana",
@@ -13895,7 +13895,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Recently our Faisalabad club ______ gradually improved its battery connection.",
+              "prompt": "3. Recently our club ______ gradually improved its battery connection.",
               "opts": [
                 "has",
                 "did",
@@ -13930,9 +13930,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Courteous greeting + clear tense shift delivers a polished, professional check-in."
             }
           ],
-          "writingPrompt": "Write 70–95 words giving a Faisalabad coding/robotics club progress update contrasting a finished past step with recent progress using \"recently\", \"gradually\", \"consistent\", and \"as a result\".",
-          "writingPlaceholder": "Example: Last Tuesday our coding club in Faisalabad tested our first solar temperature logger...",
-          "writingSample": "Last Tuesday our coding and robotics club in Faisalabad tested our first solar temperature logger, and yesterday I completed the calibration worksheet. We have been practicing our lab presentation for two weeks so every teammate speaks smoothly in order. Recently our group has gradually stabilized the loose battery clip; as a result, the sensor now displays consistent readings every minute. Connecting finished past milestones to present results helps our mentor see exactly how steady teamwork pays off.",
+          "writingPrompt": "Write 70–95 words giving a coding/robotics club progress update contrasting a finished past step with recent progress using \"recently\", \"gradually\", \"consistent\", and \"as a result\".",
+          "writingPlaceholder": "Example: Last Tuesday our coding club tested our first solar temperature logger...",
+          "writingSample": "Last Tuesday our coding and robotics club tested our first solar temperature logger, and yesterday I completed the calibration worksheet. We have been practicing our lab presentation for two weeks so every teammate speaks smoothly in order. Recently our group has gradually stabilized the loose battery clip; as a result, the sensor now displays consistent readings every minute. Connecting finished past milestones to present results helps our mentor see exactly how steady teamwork pays off.",
           "rubricKeywords": [
             "recently",
             "gradually",
@@ -13948,7 +13948,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "connectedSpeech": [
             {
-              "phrase": "as a result, / ...",
+              "phrase": "as a result, /...",
               "linkingGuide": "az-uh rih-ZULT / ...",
               "ipa": "/æz ə rɪˈzʌlt/",
               "tip": "Link \"as\" + weak \"a\" (\"az-uh\"), stress \"ZULT\", and pause lightly before stating today’s outcome."
@@ -13981,11 +13981,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Deliver a fast, clear 6-turn tense-switching lab briefing in Multan covering yesterday’s procedure (past simple), standing lab safety rules (present simple), and today’s next step.",
+          "whatToDo": "Deliver a fast, clear 6-turn tense-switching lab briefing covering yesterday’s procedure (past simple), standing lab safety rules (present simple), and today’s next step.",
           "whyMatters": "Real classroom collaboration requires switching tenses effortlessly without losing sequence when helping a classmate catch up.",
-          "urduIntro": "اس رول پلے میں آپ ملتان کی سائنس لیب میں غیر حاضر ساتھی کو کل کے تجربے کے مراحل، مستقل اصول اور آج کا اگلا کام واضح ترتیب سے سمجھانے کی مشق کریں گے۔",
+          "urduIntro": "اس رول پلے میں آپ اسکول کی سائنس لیب میں غیر حاضر ساتھی کو کل کے تجربے کے مراحل، مستقل اصول اور آج کا اگلا کام واضح ترتیب سے سمجھانے کی مشق کریں گے۔",
           "scenario": {
-            "setting": "Water-Filtration Lab Bench, Multan",
+            "setting": "Water-Filtration Lab Bench",
             "role": "Lab Partner briefing an absent teammate before today’s second trial begins",
             "goal": "Walk your partner smoothly through yesterday’s steps and readings using \"sequence\", \"measure\", \"filter\", \"meanwhile\", and \"catch up\"."
           },
@@ -14048,9 +14048,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Danish",
-              "line": "Thanks for coming early to the Multan lab, Adeel! I missed yesterday’s filtration trial — could you help me catch up before class starts?",
+              "line": "Thanks for coming early to the lab, Adeel! I missed yesterday’s filtration trial — could you help me catch up before class starts?",
               "highlight": "help me catch up",
-              "urduGloss": "ملتان لیب میں جلدی آنے کا شکریہ عدیل! کل میرا فلٹریشن تجربہ رہ گیا تھا — کیا کلاس شروع ہونے سے پہلے مجھے سمجھنے میں مدد کرو گے؟"
+              "urduGloss": "لیب میں جلدی آنے کا شکریہ عدیل! کل میرا فلٹریشن تجربہ رہ گیا تھا — کیا کلاس شروع ہونے سے پہلے مجھے سمجھنے میں مدد کرو گے؟"
             },
             {
               "speaker": "Adeel",
@@ -14107,7 +14107,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Let me walk you through the readings in order: first we boiled the sample, and then we filtered it cleanly.",
             "Meanwhile, Mariam logged every measurement; as a result, we are ready to run today’s comparison trial."
           ],
-          "speakPrompt": "Brief a lab partner who missed yesterday’s Multan water-filtration trial: explain yesterday’s past steps in order, one standing present-simple science rule, and today’s next step.",
+          "speakPrompt": "Brief a lab partner who missed yesterday’s water-filtration trial: explain yesterday’s past steps in order, one standing present-simple science rule, and today’s next step.",
           "speakStarter": "\"Let me walk you through ______ in order. First we ______ and then we ______; meanwhile, ______. In this lab, ______ always ______.\"",
           "speakingFrame": [
             "1. Welcome your partner and offer to walk them through yesterday’s readings in order.",
@@ -14141,7 +14141,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. I timed the funnel carefully; ______, Mariam logged every drop in our Multan lab chart.",
+              "prompt": "3. I timed the funnel carefully; ______, Mariam logged every drop in our lab chart.",
               "opts": [
                 "because of",
                 "unless",
@@ -14176,9 +14176,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Warm comprehension checks build collaborative lab confidence."
             }
           ],
-          "writingPrompt": "Write 70–95 words describing how you briefed an absent lab partner in Multan on yesterday’s water-filtration procedure using \"sequence\", \"measure\", \"filter\", \"meanwhile\", and \"catch up\".",
-          "writingPlaceholder": "Example: This morning at our Multan lab bench, I helped my partner catch up on yesterday’s water-filtration procedure...",
-          "writingSample": "This morning at our Multan lab bench, I helped my absent partner catch up by walking him through yesterday’s water-filtration readings in order. First, I explained that we boiled and measured five hundred millilitres of cloudy water before we filtered it through gravel, sand, and charcoal. Meanwhile, our teammate timed every trial so the sequence stayed accurate. Because fine charcoal always traps odours, our second sample ran clean; as a result, both partners feel ready for today’s third comparison test.",
+          "writingPrompt": "Write 70–95 words describing how you briefed an absent lab partner on yesterday’s water-filtration procedure using \"sequence\", \"measure\", \"filter\", \"meanwhile\", and \"catch up\".",
+          "writingPlaceholder": "Example: This morning at our lab bench, I helped my partner catch up on yesterday’s water-filtration procedure...",
+          "writingSample": "This morning at our lab bench, I helped my absent partner catch up by walking him through yesterday’s water-filtration readings in order. First, I explained that we boiled and measured five hundred millilitres of cloudy water before we filtered it through gravel, sand, and charcoal. Meanwhile, our teammate timed every trial so the sequence stayed accurate. Because fine charcoal always traps odours, our second sample ran clean; as a result, both partners feel ready for today’s third comparison test.",
           "rubricKeywords": [
             "sequence",
             "measure",
@@ -14231,7 +14231,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate tense use shows you understand when events happened, and smooth connectors keep listeners following your reasoning.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ دو منٹ کی پیشکش میں ماضی اور حال کے افعال درست استعمال کریں اور because، although، however جیسے الفاظ سے جملے کو بامقصد جوڑیں۔",
           "scenario": {
-            "setting": "Term Reflection Showcase — Classroom Presentation Circle, Quetta",
+            "setting": "Term Reflection Showcase — Classroom Presentation Circle",
             "role": "Student presenting a reflection on the recent science lab activity to classmates",
             "goal": "Explain what happened, why it was useful, and compare it with another activity, using correct tense and smooth contrast connectors."
           },
@@ -14418,7 +14418,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing a recent lab activity, why it was important, and compare it with another activity you have done.",
           "writingPlaceholder": "Example: Last week we conducted a chemistry experiment on acid-base reactions. It helped us understand pH, and compared to the earlier physics demo, it was more hands-on...",
-          "writingSample": "During our Quetta classroom showcase, I explained how consistent tense control makes every science talk easy to follow. Every week our group checks lab equipment in order because clear habits prevent mistakes. Yesterday we measured and filtered a muddy water sample, and we enjoyed the lab activity very much. Although the first beaker remained cloudy, we stayed patient; however, our second trial ran bright and clear. Recently our spoken explanations have gradually improved; as a result, classmates follow every sequence without confusion.",
+          "writingSample": "During our classroom showcase, I explained how consistent tense control makes every science talk easy to follow. Every week our group checks lab equipment in order because clear habits prevent mistakes. Yesterday we measured and filtered a muddy water sample, and we enjoyed the lab activity very much. Although the first beaker remained cloudy, we stayed patient; however, our second trial ran bright and clear. Recently our spoken explanations have gradually improved; as a result, classmates follow every sequence without confusion.",
           "rubricKeywords": [
             "tense",
             "sequence",
@@ -14495,7 +14495,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "hydration",
         "ipa": "/haɪˈdreɪ.ʃən/",
         "urdu": "جسم میں پانی کی مقدار",
-        "ex": "Good hydration matters even more during hot May afternoons in Multan."
+        "ex": "Good hydration matters even more during hot May afternoons."
       },
       {
         "word": "stamina",
@@ -14586,7 +14586,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate comparisons help you explain healthy choices persuasively in class discussions, school surveys, and daily conversations.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ روزمرہ خوراک، مشروبات اور نیند کے انتخاب کا درست موازنہ (healthier than, better than, more nutritious than) کیسے کریں اور \"more healthier\" جیسی عام غلطیوں سے کیسے بچیں۔",
           "scenario": {
-            "setting": "School Canteen Healthy-Menu Survey — Courtyard Tables, Lahore",
+            "setting": "School Canteen Healthy-Menu Survey — Courtyard Tables",
             "role": "Student comparing snack and drink options with a classmate for a school health survey",
             "goal": "Compare two food or sleep choices clearly using clean comparatives and one practical health reason."
           },
@@ -14624,7 +14624,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Uses \"more nutritious than\" cleanly with a longer adjective."
             },
             {
-              "sentence": "Drinking plain water is better than sugary soda, especially on warm Lahore afternoons.",
+              "sentence": "Drinking plain water is better than sugary soda, especially on warm afternoons.",
               "tip": "Uses \"better than\" accurately to compare two drinks."
             },
             {
@@ -14649,9 +14649,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Zainab",
-              "line": "Hi Hamza! Are you helping with the Lahore canteen healthy-menu survey during break?",
+              "line": "Hi Hamza! Are you helping with the canteen healthy-menu survey during break?",
               "highlight": "healthy-menu survey",
-              "urduGloss": "سلام حمزہ! کیا آپ بریک کے دوران لاہور کینٹین کے صحت مند مینو سروے میں مدد کر رہے ہیں؟"
+              "urduGloss": "سلام حمزہ! کیا آپ بریک کے دوران کینٹین کے صحت مند مینو سروے میں مدد کر رہے ہیں؟"
             },
             {
               "speaker": "Hamza",
@@ -14772,8 +14772,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 55–100 word healthy-canteen recommendation comparing two school snacks and two drinks using accurate comparatives and practical reasons.",
-          "writingPlaceholder": "Example: When we weigh the options for our school break in Lahore, fresh fruit is much healthier than packaged chips...",
-          "writingSample": "When we weigh the options for our school break in Lahore, fresh fruit and roasted chickpeas are far healthier than packaged chips. They are also more nutritious and give steady energy instead of a quick sugar crash. For drinks, cool lemon water is much better than fizzy soda because good hydration keeps students alert during afternoon labs. Overall, a balanced snack is preferable to fried fast food and helps everyone focus better in class.",
+          "writingPlaceholder": "Example: When we weigh the options for our school break, fresh fruit is much healthier than packaged chips...",
+          "writingSample": "When we weigh the options for our school break, fresh fruit and roasted chickpeas are far healthier than packaged chips. They are also more nutritious and give steady energy instead of a quick sugar crash. For drinks, cool lemon water is much better than fizzy soda because good hydration keeps students alert during afternoon labs. Overall, a balanced snack is preferable to fried fast food and helps everyone focus better in class.",
           "rubricKeywords": [
             "healthier",
             "nutritious",
@@ -14831,7 +14831,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Weighing pros and cons clearly shows thoughtful Developing-stage reasoning instead of one-sided opinions.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ورزش اور فعال رہنے کی دو عادات کے فوائد اور فرق کو \"prefer X to Y\"، \"whereas\" اور \"the + superlative\" کے ساتھ درست انداز میں کیسے بیان کریں۔",
           "scenario": {
-            "setting": "Morning Walk vs. Evening Sports Club Debate — Sports Field, Rawalpindi",
+            "setting": "Morning Walk vs. Evening Sports Club Debate — Sports Field",
             "role": "Student weighing the benefits of brisk morning walks against evening team sports",
             "goal": "State your preference using \"prefer X to Y\", contrast both options with \"whereas\", and include an accurate superlative with \"the\"."
           },
@@ -14847,7 +14847,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "keyRules": [
             {
               "title": "Pair \"Prefer\" With \"To\"",
-              "rule": "Write \"I prefer cycling to running\" or \"I prefer morning walks to late-night workouts\" — never \"prefer ... than\".",
+              "rule": "Write \"I prefer cycling to running\" or \"I prefer morning walks to late-night workouts\" — never \"prefer... than\".",
               "example": "I prefer brisk morning walks to heavy evening workouts because the air feels cooler."
             },
             {
@@ -14856,7 +14856,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "example": "Consistency is the most effective habit for building stamina over the school term."
             },
             {
-              "title": "Balance Two Sides With \"Whereas\" & \"As ... As\"",
+              "title": "Balance Two Sides With \"Whereas\" & \"As... As\"",
               "rule": "Use \"whereas\" to show a crisp trade-off, and \"as energetic as\" to show equal strength.",
               "example": "Morning walks calm the mind, whereas evening cricket builds team spirit and stamina."
             }
@@ -14869,7 +14869,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Uses \"prefer X to Y\" accurately with a clear health reason."
             },
             {
-              "sentence": "Saad is the tallest sprinter on our Rawalpindi team, yet Tariq is just as energetic as him.",
+              "sentence": "Saad is the tallest sprinter on our team, yet Tariq is just as energetic as him.",
               "tip": "Includes \"the\" before \"tallest\" and compares evenly with \"as energetic as\"."
             },
             {
@@ -14894,9 +14894,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Usman",
-              "line": "Do you stay active with a morning walk before school, or do you join the evening sports club in Rawalpindi?",
+              "line": "Do you stay active with a morning walk before school, or do you join the evening sports club?",
               "highlight": "stay active",
-              "urduGloss": "کیا آپ اسکول سے پہلے صبح کی سیر سے متحرک رہتے ہیں، یا راولپنڈی میں شام کے اسپورٹس کلب میں شامل ہوتے ہیں؟"
+              "urduGloss": "کیا آپ اسکول سے پہلے صبح کی سیر سے متحرک رہتے ہیں، یا شام کے اسپورٹس کلب میں شامل ہوتے ہیں؟"
             },
             {
               "speaker": "Amina",
@@ -15005,7 +15005,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Bilal is ______ badminton athlete in our Rawalpindi inter-house squad.",
+              "prompt": "5. Bilal is ______ badminton athlete in our inter-house squad.",
               "opts": [
                 "fastest",
                 "the fastest",
@@ -15016,9 +15016,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Superlatives require \"the\" before \"-est\" (\"the fastest\")."
             }
           ],
-          "writingPrompt": "Write a 60–105 word comparison weighing morning walks against evening team sports for students in Rawalpindi, stating your clear preference and the single best habit for stamina.",
+          "writingPrompt": "Write a 60–105 word comparison weighing morning walks against evening team sports for students, stating your clear preference and the single best habit for stamina.",
           "writingPlaceholder": "Example: Staying active after homework matters for every learner. Personally, I prefer morning walks to evening matches...",
-          "writingSample": "Staying active helps students feel alert and well-rested throughout the term. When I weigh both options in Rawalpindi, I prefer brisk morning walks to late evening matches. A morning walk takes only twenty minutes and clears the mind before assembly, whereas evening cricket builds stronger stamina and teamwork. Both habits work well if practiced in moderation with proper hydration. Ultimately, choosing the most consistent twenty-minute routine is the best way to stay energetic without losing study time.",
+          "writingSample": "Staying active helps students feel alert and well-rested throughout the term. When I weigh both options, I prefer brisk morning walks to late evening matches. A morning walk takes only twenty minutes and clears the mind before assembly, whereas evening cricket builds stronger stamina and teamwork. Both habits work well if practiced in moderation with proper hydration. Ultimately, choosing the most consistent twenty-minute routine is the best way to stay energetic without losing study time.",
           "rubricKeywords": [
             "prefer",
             "whereas",
@@ -15028,13 +15028,13 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "active"
           ],
           "writingChecklist": [
-            "Use \"prefer X to Y\" cleanly without writing \"prefer ... than\".",
+            "Use \"prefer X to Y\" cleanly without writing \"prefer... than\".",
             "Check every superlative (\"the best\", \"the most consistent\") for the required article \"the\".",
             "Contrast two clear trade-offs smoothly using \"whereas\"."
           ],
           "connectedSpeech": [
             {
-              "phrase": "prefer ... to",
+              "phrase": "prefer... to",
               "linkingGuide": "prih-FER [A] tuh [B]",
               "ipa": "/prɪˈfɜː ... tə/",
               "tip": "Stress your chosen routine and glide lightly through \"to\" before the second option."
@@ -15071,7 +15071,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Comparing cost, taste, and nutrition calmly in group meetings helps you persuade peers with evidence instead of stubbornness.",
           "urduIntro": "اس رول پلے سبق میں آپ اسکول ہیلتھ کمیٹی کے اجلاس میں قیمت، ذائقے اور غذائیت کا موازنہ کر کے صحت مند ناشتوں پر اتفاق کریں گے اور \"cheaper\" نیز \"avoid eating\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Student Health Committee Tasting & Menu Meeting — Canteen Pavilion, Karachi",
+            "setting": "Student Health Committee Tasting & Menu Meeting — Canteen Pavilion",
             "role": "Student committee member comparing snack samples to pick two fresh items for the new term",
             "goal": "Weigh affordability, taste, and nutrition politely, recommend cutting down on fried snacks, and agree on two balanced menu additions."
           },
@@ -15134,9 +15134,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Fatima",
-              "line": "Welcome to our Karachi canteen tasting meeting, Saad! Let us weigh the options for our two new break-time snacks.",
+              "line": "Welcome to our canteen tasting meeting, Saad! Let us weigh the options for our two new break-time snacks.",
               "highlight": "weigh the options",
-              "urduGloss": "سعد، کراچی کینٹین کے ذائقہ جانچ اجلاس میں خوش آمدید! آئیں بریک کے دو نئے ناشتوں کے مختلف پہلوؤں کا موازنہ کریں۔"
+              "urduGloss": "سعد، کینٹین کے ذائقہ جانچ اجلاس میں خوش آمدید! آئیں بریک کے دو نئے ناشتوں کے مختلف پہلوؤں کا موازنہ کریں۔"
             },
             {
               "speaker": "Saad",
@@ -15187,7 +15187,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Spiced chickpea chaat is cheaper and far more nutritious than packaged biscuits.",
             "Students should avoid eating fried snacks daily and cut down on sugary fizzy drinks."
           ],
-          "speakPrompt": "Role-play a Karachi Student Health Committee meeting choosing two new canteen items. Compare price, taste, and nutrition, advise classmates what to avoid eating daily, and reach an agreement.",
+          "speakPrompt": "Role-play a Student Health Committee meeting choosing two new canteen items. Compare price, taste, and nutrition, advise classmates what to avoid eating daily, and reach an agreement.",
           "speakStarter": "\"When we weigh cost and nutrition, ______ is cheaper than ______. Also, students should avoid eating ______ daily, so ______ is preferable to ______.\"",
           "speakingFrame": [
             "1. Compare cost & nutrition: \"First, ______ is cheaper and more nutritious than ______.\"",
@@ -15209,7 +15209,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Last Tuesday our Karachi student committee ______ four seasonal canteen snacks.",
+              "prompt": "2. Last Tuesday our student committee ______ four seasonal canteen snacks.",
               "opts": [
                 "tasted",
                 "tastes",
@@ -15257,8 +15257,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 60–105 word canteen-committee summary recommending two affordable, nutritious snacks for your school, explaining why students should cut down on fried items and avoid eating sugary snacks daily.",
-          "writingPlaceholder": "Example: During our Karachi health committee meeting, we weighed the options for affordable, nutritious break-time snacks...",
-          "writingSample": "During our Karachi health committee meeting, we weighed the options for affordable, tasty canteen snacks. First, spiced chickpea chaat is much cheaper and far more nutritious than packaged biscuits. Second, fresh seasonal fruit paired with cool mint lemonade is preferable to fizzy soda because proper hydration keeps learners alert through afternoon classes. While occasional treats are fine in moderation, students should avoid eating greasy fried snacks every day and cut down on excess sugar. Therefore, we recommend adding both balanced options this Monday.",
+          "writingPlaceholder": "Example: During our health committee meeting, we weighed the options for affordable, nutritious break-time snacks...",
+          "writingSample": "During our health committee meeting, we weighed the options for affordable, tasty canteen snacks. First, spiced chickpea chaat is much cheaper and far more nutritious than packaged biscuits. Second, fresh seasonal fruit paired with cool mint lemonade is preferable to fizzy soda because proper hydration keeps learners alert through afternoon classes. While occasional treats are fine in moderation, students should avoid eating greasy fried snacks every day and cut down on excess sugar. Therefore, we recommend adding both balanced options this Monday.",
           "rubricKeywords": [
             "cheaper",
             "nutritious",
@@ -15311,7 +15311,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Distinguishing \"fewer\" from \"less\" and structuring comparison paragraphs cleanly lifts both your writing accuracy and spoken clarity.",
           "urduIntro": "اس سبق میں آپ امتحانات کے دوران نیند، پانی اور مطالعے کی عادات پر ایک متوازن موازنہ پیراگراف لکھیں گے اور گنی جانے والی چیزوں کے لیے \"fewer students\" نیز \"easier\" کا درست استعمال سیکھیں گے۔",
           "scenario": {
-            "setting": "Healthy Exam-Week Habits Bulletin — Student Noticeboard, Sialkot",
+            "setting": "Healthy Exam-Week Habits Bulletin — Student Noticeboard",
             "role": "Student wellness writer comparing late-night cramming against early sleep and steady hydration",
             "goal": "Write and speak a 3-part comparison paragraph (Two Choices -> Contrasted Evidence -> Recommendation) with zero \"less students\" or \"more easy\" slips."
           },
@@ -15374,9 +15374,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mariam",
-              "line": "Our exam-week wellness bulletin for the Sialkot noticeboard is almost ready, Bilal! What surprised you most in our survey?",
+              "line": "Our exam-week wellness bulletin for the noticeboard is almost ready, Bilal! What surprised you most in our survey?",
               "highlight": "wellness bulletin",
-              "urduGloss": "بلال، سیالکوٹ کے نوٹس بورڈ کے لیے ہمارا امتحانی ہفتے کا صحت بلیٹن تقریباً تیار ہے! ہمارے سروے میں کس بات نے آپ کو سب سے زیادہ حیران کیا؟"
+              "urduGloss": "بلال، اسکول کے نوٹس بورڈ کے لیے ہمارا امتحانی ہفتے کا صحت بلیٹن تقریباً تیار ہے! ہمارے سروے میں کس بات نے آپ کو سب سے زیادہ حیران کیا؟"
             },
             {
               "speaker": "Bilal",
@@ -15497,8 +15497,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a structured 65–110 word exam-week wellness bulletin comparing late-night cramming with an early-sleep, steady-hydration habit, and recommend the healthier routine.",
-          "writingPlaceholder": "Example: During exam week in Sialkot, fewer students protect their sleep and hydration than on ordinary school days...",
-          "writingSample": "During exam week in Sialkot, fewer students protect their sleep and daily hydration than during ordinary weeks. Some classmates believe midnight cramming covers more chapters, whereas resting for eight hours actually builds stronger mental stamina. Being well-rested makes recalling formulas far easier and leads to fewer careless mistakes during morning quizzes. Drinking plain water steadily also brings less fatigue and keeps your mind alert without sugary drinks. Therefore, a balanced evening schedule is clearly preferable to staying up late.",
+          "writingPlaceholder": "Example: During exam week, fewer students protect their sleep and hydration than on ordinary school days...",
+          "writingSample": "During exam week, fewer students protect their sleep and daily hydration than during ordinary weeks. Some classmates believe midnight cramming covers more chapters, whereas resting for eight hours actually builds stronger mental stamina. Being well-rested makes recalling formulas far easier and leads to fewer careless mistakes during morning quizzes. Drinking plain water steadily also brings less fatigue and keeps your mind alert without sugary drinks. Therefore, a balanced evening schedule is clearly preferable to staying up late.",
           "rubricKeywords": [
             "fewer",
             "easier",
@@ -15551,7 +15551,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Friends listen when advice sounds encouraging and practical rather than bossy — empathetic register turns health talk into lasting teamwork.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ساتھیوں کو صحت اور اچھی عادات کے مشورے تنقیدی انداز کے بجائے ہمدردانہ اور حوصلہ افزا لہجے میں کیسے دیے جائیں۔",
           "scenario": {
-            "setting": "School Sports Ground & Hydration Break, Rawalpindi",
+            "setting": "School Sports Ground & Hydration Break",
             "role": "Athletics Captain chatting warmly with a teammate who feels tired after buying fizzy drinks at break",
             "goal": "Offer an encouraging hydration and snack swap using \"beneficial\", \"refreshing\", \"cut down on\", \"in the long run\", and \"preferable\"."
           },
@@ -15578,7 +15578,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Offer an Easy Swap With \"Preferable to\"",
               "rule": "Suggest one realistic, affordable alternative your classmate can actually try during break.",
-              "example": "A chilled bottle of lemon water is preferable to sweet soda on hot Rawalpindi afternoons."
+              "example": "A chilled bottle of lemon water is preferable to sweet soda on hot afternoons."
             }
           ],
           "badExample": "\"You are taking too much sugar and it is your fault you feel tired. Water is more healthier than soda.\"",
@@ -15614,9 +15614,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Hamza",
-              "line": "Ugh, my legs feel heavy after just two laps on the Rawalpindi track, even though I drank a fizzy soda at break.",
+              "line": "Ugh, my legs feel heavy after just two laps on the track, even though I drank a fizzy soda at break.",
               "highlight": "even though I drank a fizzy soda",
-              "urduGloss": "اف، راولپنڈی ٹریک پر صرف دو چکر لگانے کے بعد میری ٹانگیں بھاری لگ رہی ہیں، حالانکہ میں نے بریک میں فزی سوڈا پیا تھا۔"
+              "urduGloss": "اف، ٹریک پر صرف دو چکر لگانے کے بعد میری ٹانگیں بھاری لگ رہی ہیں، حالانکہ میں نے بریک میں فزی سوڈا پیا تھا۔"
             },
             {
               "speaker": "Zain",
@@ -15667,12 +15667,12 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Cool lemon water is much healthier and more refreshing than fizzy soda after sports practice.",
             "Cutting down on sugary drinks is truly beneficial for steady stamina in the long run."
           ],
-          "speakPrompt": "Speak for 45–60 seconds to a classmate on the Rawalpindi sports ground who feels sluggish after break. Share one empathetic experience, compare a refreshing healthy swap against fizzy drinks, and explain why it is beneficial in the long run without sounding judgmental.",
+          "speakPrompt": "Speak for 45–60 seconds to a classmate on the sports ground who feels sluggish after break. Share one empathetic experience, compare a refreshing healthy swap against fizzy drinks, and explain why it is beneficial in the long run without sounding judgmental.",
           "speakStarter": "\"I used to feel sluggish after break too. Switching to ______ is much healthier and more refreshing than ______, and cutting down on ______ is really beneficial in the long run because ______.\"",
           "speakingFrame": [
             "Empathize first (\"I used to feel tired after break too...\").",
             "Offer a clean comparison (\"much healthier\", \"more refreshing\", \"preferable to\").",
-            "Explain the lasting payoff (\"Cutting down on ... is beneficial in the long run\")."
+            "Explain the lasting payoff (\"Cutting down on... is beneficial in the long run\")."
           ],
           "grammarQs": [
             {
@@ -15737,8 +15737,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 70–100 word supportive note to a teammate comparing refreshing hydration choices against sugary drinks and explaining why small swaps are beneficial in the long run.",
-          "writingPlaceholder": "Example: During sports practice in Rawalpindi, I used to feel sluggish after fizzy drinks. Switching to cool lemon water is much healthier and more refreshing...",
-          "writingSample": "After athletics practice on our Rawalpindi sports ground, I used to feel sluggish whenever I grabbed fizzy soda at break. Switching to chilled lemon water and seasonal fruit proved much healthier and far more refreshing on warm afternoons. Sugary drinks create a brief rush followed by tiredness, whereas steady hydration keeps your stamina strong through every lap. Cutting down on heavy sugar gradually is genuinely beneficial in the long run, and carrying a refillable bottle is easily preferable to buying sweet drinks every single day.",
+          "writingPlaceholder": "Example: During sports practice, I used to feel sluggish after fizzy drinks. Switching to cool lemon water is much healthier and more refreshing...",
+          "writingSample": "After athletics practice on our sports ground, I used to feel sluggish whenever I grabbed fizzy soda at break. Switching to chilled lemon water and seasonal fruit proved much healthier and far more refreshing on warm afternoons. Sugary drinks create a brief rush followed by tiredness, whereas steady hydration keeps your stamina strong through every lap. Cutting down on heavy sugar gradually is genuinely beneficial in the long run, and carrying a refillable bottle is easily preferable to buying sweet drinks every single day.",
           "rubricKeywords": [
             "healthier",
             "refreshing",
@@ -15787,11 +15787,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Run a brisk 6-turn peer-coaching role-play in the Peshawar school library weighing late-night cramming against restful sleep, hydration, and short active breaks.",
+          "whatToDo": "Run a brisk 6-turn peer-coaching role-play in the school library weighing late-night cramming against restful sleep, hydration, and short active breaks.",
           "whyMatters": "Fluency grows fastest when you weigh real trade-offs aloud at natural speed, helping a stressed friend choose a consistent exam-week schedule.",
-          "urduIntro": "پشاور کی اسکول لائبریری میں ایک تیز رفتار مکالمے کے ذریعے امتحانی ہفتے کے لیے نیند، مطالعے اور ہلکی ورزش کا متوازن منصوبہ بنائیں۔",
+          "urduIntro": "اسکول کی لائبریری میں ایک تیز رفتار مکالمے کے ذریعے امتحانی ہفتے کے لیے نیند، مطالعے اور ہلکی ورزش کا متوازن منصوبہ بنائیں۔",
           "scenario": {
-            "setting": "After-School Library Table, Peshawar",
+            "setting": "After-School Library Table",
             "role": "Peer Study Mentor helping a worried classmate redesign a late-night cramming timetable into a balanced exam-week plan",
             "goal": "Weigh the options aloud using \"well-rested\", \"alert\", \"consistent\", \"stay active\", and \"weigh the options\" while keeping comparisons natural."
           },
@@ -15854,9 +15854,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Amina",
-              "line": "I stayed awake late into the night revising chemistry in Peshawar, and now my eyes feel heavy before our mock paper.",
+              "line": "I stayed awake late into the night revising chemistry, and now my eyes feel heavy before our mock paper.",
               "highlight": "stayed awake late into the night",
-              "urduGloss": "میں پشاور میں کیمسٹری کی تیاری کے لیے رات دیر تک جاگتی رہی، اور اب ماک پیپر سے پہلے میری آنکھیں بھاری لگ رہی ہیں۔"
+              "urduGloss": "میں کیمسٹری کی تیاری کے لیے رات دیر تک جاگتی رہی، اور اب ماک پیپر سے پہلے میری آنکھیں بھاری لگ رہی ہیں۔"
             },
             {
               "speaker": "Sana",
@@ -15913,7 +15913,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "When we weigh the options, being well-rested is far better for memory than midnight cramming.",
             "A consistent plan with short active breaks keeps you alert and prevents careless exam mistakes."
           ],
-          "speakPrompt": "Deliver a 60-second role-play coaching turn at a Peshawar school library table. Reassure your worried friend, contrast staying awake late with being well-rested, and propose a consistent evening routine with active breaks and steady hydration.",
+          "speakPrompt": "Deliver a 60-second role-play coaching turn at a school library table. Reassure your worried friend, contrast staying awake late with being well-rested, and propose a consistent evening routine with active breaks and steady hydration.",
           "speakStarter": "\"I know finals feel stressful, yet when we weigh the options, being well-rested is far better for memory than ______. Let us build a consistent plan: first ______, then take a quick walk to stay active so you stay ______ tomorrow.\"",
           "speakingFrame": [
             "Validate your friend’s exam pressure warmly.",
@@ -15983,8 +15983,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 70–100 word balanced exam-week sleep and study plan comparing late-night cramming with a consistent schedule that keeps you alert and active.",
-          "writingPlaceholder": "Example: During finals week in Peshawar, our study pair weighed the options and replaced midnight cramming with a consistent evening plan...",
-          "writingSample": "During finals week at our Peshawar school library, my study partner and I weighed the options after realizing that staying awake late left us exhausted. Being well-rested is far better for sharp memory than cramming past midnight. Therefore, we designed a consistent schedule with two focused forty-five-minute revision blocks after afternoon tea, followed by a brisk ten-minute courtyard walk to stay active. Drinking plain water steadily instead of sugary drinks also kept us alert through every morning paper and led to far fewer careless slips.",
+          "writingPlaceholder": "Example: During finals week, our study pair weighed the options and replaced midnight cramming with a consistent evening plan...",
+          "writingSample": "During finals week at our school library, my study partner and I weighed the options after realizing that staying awake late left us exhausted. Being well-rested is far better for sharp memory than cramming past midnight. Therefore, we designed a consistent schedule with two focused forty-five-minute revision blocks after afternoon tea, followed by a brisk ten-minute courtyard walk to stay active. Drinking plain water steadily instead of sugary drinks also kept us alert through every morning paper and led to far fewer careless slips.",
           "rubricKeywords": [
             "consistent",
             "alert",
@@ -16037,14 +16037,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Comparing choices logically and recommending balanced habits prepares you to explain complex decisions fluently across the Developing stage.",
           "urduIntro": "اس چیک پوائنٹ سبق میں آپ طلبہ کی صحت کی دو عادات کا دو منٹ کا متوازن موازنہ پیش کریں گے اور \"the easiest habit\" نیز \"Compared to last term\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "School Wellness Awareness Showcase — Assembly Courtyard, Multan",
+            "setting": "School Wellness Awareness Showcase — Assembly Courtyard",
             "role": "Student wellness ambassador giving a 2-minute comparison talk recommending one realistic healthy habit",
             "goal": "Weigh two everyday habits clearly using Unit 9 vocabulary while avoiding \"the most easiest\" and \"compared than\"."
           },
           "spotTheSlip": {
             "prompt": "Spot the doubled superlative and wrong preposition after \"compared\", then reveal the polished English sentence:",
-            "slipSentence": "Compared than last term, carrying a water bottle is the most easiest habit for Multan summers.",
-            "correctedSentence": "Compared to last term, carrying a water bottle is the easiest habit for Multan summers.",
+            "slipSentence": "Compared than last term, carrying a water bottle is the most easiest habit for summers.",
+            "correctedSentence": "Compared to last term, carrying a water bottle is the easiest habit for summers.",
             "why": "Say \"Compared to\" (or \"Compared with\", never \"Compared than\"), and use \"the easiest\" without adding \"most\"."
           },
           "conceptTitle": "Checkpoint Polish: Clean Superlatives & \"Compared To\"",
@@ -16054,7 +16054,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Never Double \"Most\" + \"-est\"",
               "rule": "Say \"the easiest habit\", \"the healthiest snack\", and \"the most balanced routine\" — never \"the most easiest\".",
-              "example": "Carrying a refillable water bottle is the easiest way to protect hydration in Multan."
+              "example": "Carrying a refillable water bottle is the easiest way to protect hydration."
             },
             {
               "title": "Pair \"Compared\" With \"To\" or \"With\"",
@@ -16100,9 +16100,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Teacher Hina",
-              "line": "Welcome to our Multan Wellness Awareness Showcase, Tariq! Which two daily habits did you compare for your talk?",
-              "highlight": "Multan Wellness Awareness Showcase",
-              "urduGloss": "طارق، ہمارے ملتان ویلنیس آگاہی شوکیس میں خوش آمدید! آپ نے اپنی تقریر کے لیے کون سی دو روزمرہ عادات کا موازنہ کیا؟"
+              "line": "Welcome to our Wellness Awareness Showcase, Tariq! Which two daily habits did you compare for your talk?",
+              "highlight": "Wellness Awareness Showcase",
+              "urduGloss": "طارق، ہمارے ویلنیس آگاہی شوکیس میں خوش آمدید! آپ نے اپنی تقریر کے لیے کون سی دو روزمرہ عادات کا موازنہ کیا؟"
             },
             {
               "speaker": "Tariq",
@@ -16187,7 +16187,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Steady hydration ______ students stay alert and focused throughout warm Multan afternoons.",
+              "prompt": "3. Steady hydration ______ students stay alert and focused throughout warm afternoons.",
               "opts": [
                 "helps",
                 "help",
@@ -16223,8 +16223,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a polished 65–115 word Wellness Showcase reflection comparing your habits today with last term, weighing two healthy choices, and recommending the easiest balanced habit for classmates.",
-          "writingPlaceholder": "Example: Compared to last term, I feel much more alert and well-rested during school in Multan. I prefer drinking lemon water to...",
-          "writingSample": "Compared to last term, I feel far more alert and well-rested during school in Multan. Earlier I bought sugary drinks during break, whereas now I prefer cool water to fizzy soda and cut down on packaged snacks. Nutritious home-cooked meals are cheaper and much healthier than oily fast food, and I avoid eating heavy fried snacks every day. Practicing screen moderation before bed also builds stronger morning stamina and leads to fewer careless test mistakes. Overall, carrying a refillable water bottle is the easiest habit any student can start today.",
+          "writingPlaceholder": "Example: Compared to last term, I feel much more alert and well-rested during school. I prefer drinking lemon water to...",
+          "writingSample": "Compared to last term, I feel far more alert and well-rested during school. Earlier I bought sugary drinks during break, whereas now I prefer cool water to fizzy soda and cut down on packaged snacks. Nutritious home-cooked meals are cheaper and much healthier than oily fast food, and I avoid eating heavy fried snacks every day. Practicing screen moderation before bed also builds stronger morning stamina and leads to fewer careless test mistakes. Overall, carrying a refillable water bottle is the easiest habit any student can start today.",
           "rubricKeywords": [
             "compared",
             "prefer",
@@ -16392,7 +16392,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Explaining everyday science in crisp, logical steps builds confidence for lab demonstrations, oral vivas, and team presentations.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ سولر فین سرکٹ جیسے سائنسی عمل کو مرحلہ وار سادہ حال (present simple) اور \"runs on solar power\" جیسے درست انگریزی جملوں کے ساتھ کیسے سمجھایا جائے۔",
           "scenario": {
-            "setting": "Demonstrating a Rooftop Solar Fan Circuit — Physics Lab, Islamabad",
+            "setting": "Demonstrating a Rooftop Solar Fan Circuit — Physics Lab",
             "role": "Student presenter explaining a working solar-powered fan model to classmates",
             "goal": "Describe the solar circuit step by step using present simple for general facts and natural phrasing (\"runs on solar power\")."
           },
@@ -16414,7 +16414,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Say \"Runs On\" for Power Sources",
               "rule": "Write \"runs on solar power\", \"runs on rechargeable batteries\", or \"works with solar power\" — never \"works by solar power\".",
-              "example": "This efficient study fan runs on solar power during sunny Islamabad afternoons."
+              "example": "This efficient study fan runs on solar power during sunny afternoons."
             },
             {
               "title": "Guide Listeners Step by Step",
@@ -16461,9 +16461,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Saad",
-              "line": "Sure! First, this small rooftop panel converts sunlight into direct electric current whenever we place it outside our Islamabad physics lab.",
+              "line": "Sure! First, this small rooftop panel converts sunlight into direct electric current whenever we place it outside our physics lab.",
               "highlight": "converts sunlight",
-              "urduGloss": "ضرور! پہلے یہ چھوٹا روف ٹاپ پینل جب بھی ہم اسے اسلام آباد کی فزکس لیب کے باہر رکھتے ہیں، دھوپ کو براہِ راست برقی رو میں تبدیل کرتا ہے۔"
+              "urduGloss": "ضرور! پہلے یہ چھوٹا روف ٹاپ پینل جب بھی ہم اسے اسکول کی فزکس لیب کے باہر رکھتے ہیں، دھوپ کو براہِ راست برقی رو میں تبدیل کرتا ہے۔"
             },
             {
               "speaker": "Ayesha",
@@ -16530,7 +16530,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Our rooftop classroom fan in Islamabad ______ on clean solar power during load-shedding.",
+              "prompt": "2. Our rooftop classroom fan ______ on clean solar power during load-shedding.",
               "opts": [
                 "makes",
                 "runs",
@@ -16579,7 +16579,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a clear 55–100 word step-by-step explanation of how a solar fan or battery-powered study lamp works from start to finish.",
           "writingPlaceholder": "Example: Our physics lab fan runs on solar power through a simple, efficient circuit. First, the rooftop panel converts sunlight...",
-          "writingSample": "Our physics lab fan in Islamabad runs on solar power through a simple, efficient circuit. First, the rooftop panel converts bright sunlight into direct electric current. Next, insulated copper wires carry that current to a small rechargeable cell that helps store energy for cloudy hours. Once a student flips the switch to complete the circuit, steady current flows to the motor and spins the blades smoothly. Step by step, this clean battery-powered backup keeps classrooms cool during load-shedding.",
+          "writingSample": "Our physics lab fan runs on solar power through a simple, efficient circuit. First, the rooftop panel converts bright sunlight into direct electric current. Next, insulated copper wires carry that current to a small rechargeable cell that helps store energy for cloudy hours. Once a student flips the switch to complete the circuit, steady current flows to the motor and spins the blades smoothly. Step by step, this clean battery-powered backup keeps classrooms cool during load-shedding.",
           "rubricKeywords": [
             "convert",
             "circuit",
@@ -16637,7 +16637,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Telling listeners WHY each part exists — not just listing parts — is what makes a science explanation truly persuasive and easy to remember.",
           "urduIntro": "اس سبق میں آپ چارکول واٹر فلٹر کے ہر پرزے کا مقصد \"to + فعل\"، \"in order to\" اور \"so that\" کے ساتھ بیان کریں گے، اور \"the charcoal absorbs\" جیسی درست واحد/جمع مطابقت سیکھیں گے۔",
           "scenario": {
-            "setting": "Building a Low-Cost Charcoal Water Filter — Chemistry Bench, Faisalabad",
+            "setting": "Building a Low-Cost Charcoal Water Filter — Chemistry Bench",
             "role": "Lab partner explaining the role of gravel, fine sand, and crushed charcoal in cleaning muddy water",
             "goal": "Connect every filter layer to its exact purpose using \"to + verb\" / \"so that\" and crisp subject-verb agreement."
           },
@@ -16700,9 +16700,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Bilal",
-              "line": "Our water-filter bottle is packed cleanly on the Faisalabad chemistry bench! Should we review what each component does before our viva?",
+              "line": "Our water-filter bottle is packed cleanly on the chemistry bench! Should we review what each component does before our viva?",
               "highlight": "what each component does",
-              "urduGloss": "فیصل آباد کی کیمسٹری بینچ پر ہماری واٹر فلٹر بوتل صفائی سے تیار ہے! کیا ہم وائیوا سے پہلے دہرا لیں کہ ہر جزو کیا کام کرتا ہے؟"
+              "urduGloss": "اسکول کی کیمسٹری بینچ پر ہماری واٹر فلٹر بوتل صفائی سے تیار ہے! کیا ہم وائیوا سے پہلے دہرا لیں کہ ہر جزو کیا کام کرتا ہے؟"
             },
             {
               "speaker": "Hina",
@@ -16823,8 +16823,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 60–105 word lab explainer describing how a low-cost charcoal water filter works and why each component is placed in that exact order.",
-          "writingPlaceholder": "Example: Our Faisalabad chemistry group built a simple water filter mechanism using three clean layers. First, we place pebbles...",
-          "writingSample": "Our chemistry group in Faisalabad built a simple water filter mechanism using three carefully washed layers. First, we place clean pebbles at the top in order to catch twigs and large grit. Next, we add fine sand to filter out tiny clay particles, which prevents the lower layer from clogging too quickly. Below the sand, crushed charcoal absorbs unpleasant odours and reduces cloudiness. Finally, clean cotton cloth secures every component so that clearer water drips steadily into the beaker before safe boiling.",
+          "writingPlaceholder": "Example: Our chemistry group built a simple water filter mechanism using three clean layers. First, we place pebbles...",
+          "writingSample": "Our chemistry group built a simple water filter mechanism using three carefully washed layers. First, we place clean pebbles at the top in order to catch twigs and large grit. Next, we add fine sand to filter out tiny clay particles, which prevents the lower layer from clogging too quickly. Below the sand, crushed charcoal absorbs unpleasant odours and reduces cloudiness. Finally, clean cotton cloth secures every component so that clearer water drips steadily into the beaker before safe boiling.",
           "rubricKeywords": [
             "component",
             "mechanism",
@@ -16877,7 +16877,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Presenting live science models to teachers, judges, and visitors rewards calm phrasing, natural phrasal verbs (\"runs out\"), and clean object order (\"show you\").",
           "urduIntro": "اس رول پلے سبق میں آپ سائنس نمائش کے اسٹال پر مٹی کی نمی جانچنے والے سینسر کا عملی مظاہرہ کریں گے، اور \"when the battery runs out\" نیز \"Let me show you\" جیسے فطری جملے بولنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Inter-School STEM Exhibition Booth Q&A — Auditorium Hall, Lahore",
+            "setting": "Inter-School STEM Exhibition Booth Q&A — Auditorium Hall",
             "role": "Student exhibitor presenting a battery-powered soil moisture sensor to an exhibition judge",
             "goal": "Direct attention cleanly (\"Notice how this sensor...\"), explain what happens when the battery runs out, and avoid \"show to you\"."
           },
@@ -16946,9 +16946,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Zainab",
-              "line": "Welcome to our Lahore exhibition booth, Sir! Let me show you this soil moisture sensor and battery-powered circuit.",
+              "line": "Welcome to our exhibition booth, Sir! Let me show you this soil moisture sensor and battery-powered circuit.",
               "highlight": "Let me show you this soil moisture sensor",
-              "urduGloss": "سر، لاہور نمائش کے ہمارے اسٹال میں خوش آمدید! آئیے میں آپ کو یہ مٹی کی نمی کا سینسر اور بیٹری سے چلنے والا سرکٹ دکھاتی ہوں۔"
+              "urduGloss": "سر، نمائش کے ہمارے اسٹال میں خوش آمدید! آئیے میں آپ کو یہ مٹی کی نمی کا سینسر اور بیٹری سے چلنے والا سرکٹ دکھاتی ہوں۔"
             },
             {
               "speaker": "Judge Kamran",
@@ -16993,7 +16993,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Let me show you this compact moisture sensor and how it completes our circuit.",
             "When the rechargeable battery runs out, a rooftop solar cell stores energy to power it again."
           ],
-          "speakPrompt": "Role-play demonstrating a smart school science model (a soil sensor, solar lamp, or water alarm) to an exhibition judge in Lahore. Guide their attention cleanly and answer what happens when the battery runs out.",
+          "speakPrompt": "Role-play demonstrating a smart school science model (a soil sensor, solar lamp, or water alarm) to an exhibition judge. Guide their attention cleanly and answer what happens when the battery runs out.",
           "speakStarter": "\"Welcome to our booth! Let me show you ______. Notice how this sensor/component ______. If the battery runs out, we simply ______.\"",
           "speakingFrame": [
             "1. Greet & point: \"Welcome! Let me show you our ______ and each labelled component.\"",
@@ -17063,8 +17063,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 60–105 word exhibition booth demonstration script introducing a sensor or battery-powered device to a judge, explaining how it helps people keep track of something, and answering what happens when the battery runs out.",
-          "writingPlaceholder": "Example: Welcome to our Lahore STEM exhibition booth! Let me show you our battery-powered soil moisture sensor...",
-          "writingSample": "Welcome to our Lahore STEM exhibition booth! Let me show you our battery-powered soil moisture sensor designed to save water on campus. Notice how every component is clearly labelled along this compact circuit. First, two probes sit inside the garden soil to detect dryness. Once the soil becomes dry, the sensor completes the circuit and lights an efficient green LED so gardeners keep track of exact watering needs. When the battery runs out, we recharge it quickly using a small solar cell that stores energy during sunny afternoons.",
+          "writingPlaceholder": "Example: Welcome to our STEM exhibition booth! Let me show you our battery-powered soil moisture sensor...",
+          "writingSample": "Welcome to our STEM exhibition booth! Let me show you our battery-powered soil moisture sensor designed to save water on campus. Notice how every component is clearly labelled along this compact circuit. First, two probes sit inside the garden soil to detect dryness. Once the soil becomes dry, the sensor completes the circuit and lights an efficient green LED so gardeners keep track of exact watering needs. When the battery runs out, we recharge it quickly using a small solar cell that stores energy during sunny afternoons.",
           "rubricKeywords": [
             "show",
             "sensor",
@@ -17117,7 +17117,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Writing concise display cards and technical explainers trains you to cut filler words and communicate complex ideas clearly to any reader.",
           "urduIntro": "اس سبق میں آپ سائنسی ڈایاگرام کو واضح اور مختصر پیراگراف میں تبدیل کرنا سیکھیں گے، اور \"This device has three parts\" نیز \"First, we turn on the switch\" جیسے درست سادہ حال کے جملے لکھیں گے۔",
           "scenario": {
-            "setting": "Preparing Display Cards for a School Robotics & Clean-Tech Corner — Karachi",
+            "setting": "Preparing Display Cards for a School Robotics & Clean-Tech Corner",
             "role": "Student tech writer creating a concise How-It-Works card for a solar-charging LED study lamp",
             "goal": "Summarize the device’s main parts and step-by-step operation cleanly while avoiding \"This machine have\" and unnecessary \"-ing\" process verbs."
           },
@@ -17134,7 +17134,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Pair Singular Devices With \"Has\"",
               "rule": "Write \"This device has three parts\", \"The sensor has two probes\", and \"The mechanism has a switch\" — never \"This machine have\".",
-              "example": "Our battery-powered study lamp has three main components: a solar strip, a rechargeable cell, and an LED bulb."
+              "example": "Our battery-powered study lamp has three main components: a solar strip, a rechargeable cell, and a LED bulb."
             },
             {
               "title": "Keep Process Steps Crisp in Present Simple",
@@ -17180,9 +17180,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Omar",
-              "line": "Let us edit the display card for our Karachi robotics corner — does the first line explain our solar study lamp clearly?",
+              "line": "Let us edit the display card for our robotics corner — does the first line explain our solar study lamp clearly?",
               "highlight": "solar study lamp",
-              "urduGloss": "آئیں کراچی روبوٹکس کارنر کے ڈسپلے کارڈ کی تدوین کریں — کیا پہلی سطر ہمارے سولر اسٹڈی لیمپ کو واضح طور پر بیان کرتی ہے؟"
+              "urduGloss": "آئیں روبوٹکس کارنر کے ڈسپلے کارڈ کی تدوین کریں — کیا پہلی سطر ہمارے سولر اسٹڈی لیمپ کو واضح طور پر بیان کرتی ہے؟"
             },
             {
               "speaker": "Mariam",
@@ -17233,7 +17233,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "This battery-powered device has three main components that convert sunlight into steady light.",
             "First, we turn on the switch; as a result, the efficient LED lights our desk without heat."
           ],
-          "speakPrompt": "Present the display-card overview for a solar study lamp or rainwater collector in Karachi. Name its main parts using \"has\", explain how it operates step by step in present simple, and state its practical benefit.",
+          "speakPrompt": "Present the display-card overview for a solar study lamp or rainwater collector. Name its main parts using \"has\", explain how it operates step by step in present simple, and state its practical benefit.",
           "speakStarter": "\"This clean-tech device has ______ main parts. First, ______ converts ______. Next, we turn on ______, and as a result ______.\"",
           "speakingFrame": [
             "1. Parts overview: \"This useful device has ______ main components: ______, ______, and ______.\"",
@@ -17255,7 +17255,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Our Karachi clean-tech corner designed a ______ study lamp that runs safely without fuel.",
+              "prompt": "2. Our clean-tech corner designed a ______ study lamp that runs safely without fuel.",
               "opts": [
                 "battery-powering",
                 "battery-powered",
@@ -17304,7 +17304,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a concise 60–105 word display-card explainer for a school robotics or clean-tech device (such as a solar study lamp or rainwater collector), covering its parts, step-by-step operation, and real-world benefit.",
           "writingPlaceholder": "Example: This battery-powered solar study lamp has three main components: a small solar strip, a rechargeable cell, and an efficient LED...",
-          "writingSample": "This battery-powered solar study lamp has three main components: a compact solar strip, a rechargeable cell, and an efficient LED bulb. First, the solar strip converts afternoon sunlight into electricity in order to store energy inside the cell. Next, we turn on the side switch so current flows cleanly through the circuit. Finally, the LED produces bright, cool light without wasting heat. As a result, students in Karachi can finish evening reading smoothly whenever power drops, making this simple mechanism both affordable and reliable.",
+          "writingSample": "This battery-powered solar study lamp has three main components: a compact solar strip, a rechargeable cell, and an efficient LED bulb. First, the solar strip converts afternoon sunlight into electricity in order to store energy inside the cell. Next, we turn on the side switch so current flows cleanly through the circuit. Finally, the LED produces bright, cool light without wasting heat. As a result, students can finish evening reading smoothly whenever power drops, making this simple mechanism both affordable and reliable.",
           "rubricKeywords": [
             "has",
             "mechanism",
@@ -17357,7 +17357,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Great science communicators never drown listeners in jargon — pairing one everyday analogy with polite check-ins keeps classmates, teachers, and parents engaged.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ مشکل سائنسی عمل کو روزمرہ مثالوں (analogies) سے کیسے آسان بنایا جائے اور سننے والے کی سمجھ کی تصدیق کیسے کی جائے۔",
           "scenario": {
-            "setting": "Solar & Electronics Workshop, Islamabad",
+            "setting": "Solar & Electronics Workshop",
             "role": "Workshop Demonstrator explaining how an automatic thermal sensor protects a mini water pump from overheating",
             "goal": "Use one clear everyday analogy plus \"automatic\", \"prevent\", \"shut off\", \"mechanism\", and \"step by step\", while checking listener understanding politely."
           },
@@ -17420,9 +17420,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Bilal",
-              "line": "Welcome to our Islamabad electronics workshop! Let me explain step by step how this automatic safety sensor protects our mini water pump.",
+              "line": "Welcome to our electronics workshop! Let me explain step by step how this automatic safety sensor protects our mini water pump.",
               "highlight": "automatic safety sensor",
-              "urduGloss": "ہمارے اسلام آباد الیکٹرانکس ورکشاپ میں خوش آمدید! میں مرحلہ وار بتاتا ہوں کہ یہ خودکار حفاظتی سینسر ہمارے منی واٹر پمپ کو کیسے بچاتا ہے۔"
+              "urduGloss": "ہمارے الیکٹرانکس ورکشاپ میں خوش آمدید! میں مرحلہ وار بتاتا ہوں کہ یہ خودکار حفاظتی سینسر ہمارے منی واٹر پمپ کو کیسے بچاتا ہے۔"
             },
             {
               "speaker": "Farah",
@@ -17473,10 +17473,10 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "This copper wire supplies electric current to the pump while the automatic sensor watches temperature.",
             "If heat rises too high, the mechanism shuts off automatically to prevent damage."
           ],
-          "speakPrompt": "Explain for 45–60 seconds how an automatic safety sensor protects a school workshop pump in Islamabad. Use one relatable everyday analogy, include \"supplies electric current\" and \"shuts off automatically to prevent overheating\", and close with a warm listener check-in.",
+          "speakPrompt": "Explain for 45–60 seconds how an automatic safety sensor protects a school workshop pump. Use one relatable everyday analogy, include \"supplies electric current\" and \"shuts off automatically to prevent overheating\", and close with a warm listener check-in.",
           "speakStarter": "\"Let me explain step by step how this automatic mechanism works. Think of the wire like ______ that supplies electric current to ______. If it overheats, the sensor shuts off automatically to prevent ______. Does that analogy make sense so far?\"",
           "speakingFrame": [
-            "Introduce the device and everyday analogy (\"Think of ... like ...\").",
+            "Introduce the device and everyday analogy (\"Think of... like...\").",
             "Explain the safety action (\"supplies electric current\", \"shuts off automatically to prevent...\").",
             "Close with a warm listener check-in (\"Does that make sense so far?\")."
           ],
@@ -17543,8 +17543,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 70–100 word clear explainer paragraph showing how an automatic safety sensor protects a workshop pump, using one everyday analogy and explaining how it prevents damage.",
-          "writingPlaceholder": "Example: In our Islamabad workshop, we installed an automatic thermal sensor to protect our solar water pump. Think of the copper wire like...",
-          "writingSample": "In our Islamabad electronics workshop, we added an automatic thermal safety sensor to protect our small solar water pump. Think of the insulated copper wire like a narrow garden pipe that supplies steady electric current step by step from the battery to the motor. Meanwhile, the automatic sensor works like a careful gatekeeper monitoring temperature throughout the mechanism. Whenever dry running makes the motor overheat, the switch shuts off automatically in order to prevent permanent damage, keeping the pump reliable and safe for every class.",
+          "writingPlaceholder": "Example: In our workshop, we installed an automatic thermal sensor to protect our solar water pump. Think of the copper wire like...",
+          "writingSample": "In our electronics workshop, we added an automatic thermal safety sensor to protect our small solar water pump. Think of the insulated copper wire like a narrow garden pipe that supplies steady electric current step by step from the battery to the motor. Meanwhile, the automatic sensor works like a careful gatekeeper monitoring temperature throughout the mechanism. Whenever dry running makes the motor overheat, the switch shuts off automatically in order to prevent permanent damage, keeping the pump reliable and safe for every class.",
           "rubricKeywords": [
             "automatic",
             "supplies",
@@ -17554,7 +17554,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "step"
           ],
           "writingChecklist": [
-            "Include one clear everyday analogy (\"Think of ... like ...\").",
+            "Include one clear everyday analogy (\"Think of... like...\").",
             "Use accurate technical phrasing (\"supplies electric current\", \"shuts off automatically to prevent\").",
             "Explain the process step by step in consistent simple present tense."
           ],
@@ -17593,11 +17593,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Perform a 6-turn live diagnostic role-play at a Gujranwala school makerspace bench, systematically testing a quiet solar fan circuit without guessing or blaming your partner.",
+          "whatToDo": "Perform a 6-turn live diagnostic role-play at a school makerspace bench, systematically testing a quiet solar fan circuit without guessing or blaming your partner.",
           "whyMatters": "Real-world teamwork in science labs requires calm diagnostic questions (\"Let’s check why...\", \"The battery might be drained...\") and tracking every test step aloud.",
-          "urduIntro": "گوجرانوالہ کے اسکول میکر اسپیس بینچ پر چھ جملوں کے مکالمے میں سولر فین سرکٹ کی خرابی مرحلہ وار تلاش کر کے دُرست کرنے کی مشق کریں۔",
+          "urduIntro": "اسکول کے میکر اسپیس بینچ پر چھ جملوں کے مکالمے میں سولر فین سرکٹ کی خرابی مرحلہ وار تلاش کر کے دُرست کرنے کی مشق کریں۔",
           "scenario": {
-            "setting": "School Makerspace Bench, Gujranwala",
+            "setting": "School Makerspace Bench",
             "role": "Lab Partners troubleshooting a battery-powered solar fan circuit that fails to spin five minutes before a class demo",
             "goal": "Diagnose the fault step by step using \"troubleshoot\", \"circuit\", \"component\", \"battery-powered\", and \"keep track of\" with clean indirect diagnostic questions."
           },
@@ -17660,9 +17660,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Saad",
-              "line": "Wait a second — I flipped the switch on our battery-powered solar fan in Gujranwala, and the blades are still!",
+              "line": "Wait a second — I flipped the switch on our battery-powered solar fan, and the blades are still!",
               "highlight": "battery-powered solar fan",
-              "urduGloss": "ایک منٹ رکو — میں نے گوجرانوالہ میکر اسپیس میں ہمارے بیٹری سے چلنے والے سولر فین کا سوئچ آن کیا، لیکن پنکھے کے پَر ابھی تک رُکے ہوئے ہیں!"
+              "urduGloss": "ایک منٹ رکو — میں نے میکر اسپیس میں ہمارے بیٹری سے چلنے والے سولر فین کا سوئچ آن کیا، لیکن پنکھے کے پَر ابھی تک رُکے ہوئے ہیں!"
             },
             {
               "speaker": "Hira",
@@ -17719,7 +17719,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Let’s troubleshoot the circuit calmly and keep track of each component we test.",
             "The battery might be drained, so let’s test the voltage and inspect every switch connection."
           ],
-          "speakPrompt": "Speak a 60-second troubleshooting walkthrough at your Gujranwala makerspace bench. Stay calm when your battery-powered solar fan fails to spin, test whether the cell is drained, inspect the loose switch connection, and confirm how the restored circuit runs smoothly.",
+          "speakPrompt": "Speak a 60-second troubleshooting walkthrough at your makerspace bench. Stay calm when your battery-powered solar fan fails to spin, test whether the cell is drained, inspect the loose switch connection, and confirm how the restored circuit runs smoothly.",
           "speakStarter": "\"Stay calm — let’s troubleshoot our battery-powered circuit step by step. First, let’s check why ______ isn’t spinning: the battery might be ______, or a ______ might be loose. Let’s keep track of each check so we fix it fast.\"",
           "speakingFrame": [
             "Stay calm and open systematic troubleshooting (\"troubleshoot the circuit step by step\").",
@@ -17789,8 +17789,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 70–100 word lab log describing how you and your partner calmly troubleshot a battery-powered solar fan circuit, checked whether the cell was drained, and fixed a loose connection.",
-          "writingPlaceholder": "Example: Five minutes before our Gujranwala makerspace demo, our battery-powered solar fan stopped spinning. Instead of panicking, we decided to troubleshoot...",
-          "writingSample": "Five minutes before our Gujranwala makerspace demonstration, our battery-powered solar fan stopped spinning unexpectedly. Instead of panicking, my lab partner and I decided to troubleshoot the circuit calmly and keep track of every component step by step. First, we checked why the fan wasn’t spinning and tested whether the cell was drained on our voltage meter. Because the battery showed full charge, we inspected each wire connection carefully and spotted a loose copper clip beside the switch. Clipping it back restored the circuit immediately.",
+          "writingPlaceholder": "Example: Five minutes before our makerspace demo, our battery-powered solar fan stopped spinning. Instead of panicking, we decided to troubleshoot...",
+          "writingSample": "Five minutes before our makerspace demonstration, our battery-powered solar fan stopped spinning unexpectedly. Instead of panicking, my lab partner and I decided to troubleshoot the circuit calmly and keep track of every component step by step. First, we checked why the fan wasn’t spinning and tested whether the cell was drained on our voltage meter. Because the battery showed full charge, we inspected each wire connection carefully and spotted a loose copper clip beside the switch. Clipping it back restored the circuit immediately.",
           "rubricKeywords": [
             "troubleshoot",
             "circuit",
@@ -17801,7 +17801,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingChecklist": [
             "Describe troubleshooting one component at a time in logical sequence.",
-            "Use natural diagnostic phrasing (\"checked why ... wasn’t spinning\", \"drained\", \"connection\").",
+            "Use natural diagnostic phrasing (\"checked why... wasn’t spinning\", \"drained\", \"connection\").",
             "Explain clearly what fixed the circuit and restored the fan."
           ],
           "connectedSpeech": [
@@ -17843,7 +17843,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Presenting how a useful technology operates clearly and persuasively prepares you for science fairs, viva exams, and future technical teamwork.",
           "urduIntro": "اس چیک پوائنٹ سبق میں آپ دو منٹ کا عملی سائنسی مظاہرہ پیش کریں گے اور \"The wire carries current\" نیز \"It is very useful\" جیسے درست انگریزی جملوں کے ساتھ تمام مہارتیں یکجا کریں گے۔",
           "scenario": {
-            "setting": "Young Innovators Demo Afternoon — Computer & Science Wing, Peshawar",
+            "setting": "Young Innovators Demo Afternoon — Computer & Science Wing",
             "role": "Student innovator presenting a working clean-tech device to teachers and classmates",
             "goal": "Explain the parts, step-by-step mechanism, purpose, and community impact fluently while avoiding \"wire carry\" and \"very much useful\"."
           },
@@ -17906,9 +17906,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Teacher Tariq",
-              "line": "Welcome to our Young Innovators Demo Afternoon in Peshawar, Fatima! Which everyday technology will you explain today?",
+              "line": "Welcome to our Young Innovators Demo Afternoon, Fatima! Which everyday technology will you explain today?",
               "highlight": "Young Innovators Demo Afternoon",
-              "urduGloss": "فاطمہ، پشاور میں ہمارے نوجوان موجدین کے مظاہرے میں خوش آمدید! آج آپ کون سی روزمرہ ٹیکنالوجی کی وضاحت کریں گی؟"
+              "urduGloss": "فاطمہ، ہمارے نوجوان موجدین کے مظاہرے میں خوش آمدید! آج آپ کون سی روزمرہ ٹیکنالوجی کی وضاحت کریں گی؟"
             },
             {
               "speaker": "Fatima",
@@ -18005,7 +18005,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q4",
-              "prompt": "4. When a rechargeable cell ______ out of power, sunny Peshawar mornings refill it automatically.",
+              "prompt": "4. When a rechargeable cell ______ out of power, sunny mornings refill it automatically.",
               "opts": [
                 "runs",
                 "finishes",
@@ -18029,8 +18029,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a polished 65–115 word Young Innovators technical explainer walking readers step by step through how one clean-tech device works, why each component matters, and why it is very useful for communities in Pakistan.",
-          "writingPlaceholder": "Example: Let me show you our solar-charged classroom fan built in Peshawar. This efficient device has three main components...",
-          "writingSample": "Let me show you our solar-charged classroom fan built by students in Peshawar. This battery-powered device has three durable components: a rooftop solar panel, a rechargeable cell, and an efficient motor. First, the panel converts afternoon sunlight in order to store energy safely inside the cell. Next, the insulated copper wire carries steady current across the circuit so that the blades spin quietly without wasting heat. A small meter even helps monitors keep track of battery charge, and when the battery runs out, sunny mornings recharge it quickly. As a result, this simple mechanism is very useful for rural schools during warm summer months.",
+          "writingPlaceholder": "Example: Let me show you our solar-charged classroom fan built. This efficient device has three main components...",
+          "writingSample": "Let me show you our solar-charged classroom fan built by students. This battery-powered device has three durable components: a rooftop solar panel, a rechargeable cell, and an efficient motor. First, the panel converts afternoon sunlight in order to store energy safely inside the cell. Next, the insulated copper wire carries steady current across the circuit so that the blades spin quietly without wasting heat. A small meter even helps monitors keep track of battery charge, and when the battery runs out, sunny mornings recharge it quickly. As a result, this simple mechanism is very useful for rural schools during warm summer months.",
           "rubricKeywords": [
             "component",
             "convert",
@@ -18179,7 +18179,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "on behalf of",
         "ipa": "/ɒn bɪˈhɑːf əv/",
         "urdu": "کی جانب سے",
-        "ex": "I am calling on behalf of our Multan robotics club to confirm tomorrow’s order."
+        "ex": "I am calling on behalf of our robotics club to confirm tomorrow’s order."
       }
     ],
     "requiresCheckpoint": false,
@@ -18194,11 +18194,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 8,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Ask natural price, stock, and warranty questions aloud while comparing dictionaries, calculators, and study supplies at a busy Lahore bookshop.",
+          "whatToDo": "Ask natural price, stock, and warranty questions aloud while comparing dictionaries, calculators, and study supplies at a busy bookshop.",
           "whyMatters": "Comparing features, prices, and warranties in clear English helps you make smart purchases and avoid costly surprises.",
           "urduIntro": "اس سبق میں آپ بک شاپ پر قیمت، اسٹاک کی دستیابی اور وارنٹی کے بارے میں درست اور شائستہ سوالات پوچھ کر بہتر انتخاب کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Urdu Bazaar Bookshop, Lahore",
+            "setting": "Local Bookshop & Stationery Counter",
             "role": "Student buying an English learner’s dictionary and scientific calculator for the new term",
             "goal": "Ask the price accurately, check whether a preferred edition is in stock, compare an affordable alternative, and confirm the warranty terms."
           },
@@ -18213,7 +18213,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "urduConcept": "خریداری کے وقت تین واضح سوال پوچھیں: قیمت کے لیے \"How much does this cost?\"، دستیابی کے لیے \"Is it in stock or out of stock?\"، اور ضمانت کے لیے \"Does it come with a warranty?\"۔",
           "keyRules": [
             {
-              "title": "Ask Prices With \"Does ... Cost?\" or \"How Much Is...?\"",
+              "title": "Ask Prices With \"Does... Cost?\" or \"How Much Is...?\"",
               "rule": "Use \"How much does this dictionary cost?\" or \"How much is this calculator?\" — never \"How much price of this?\".",
               "example": "Excuse me, how much does this bilingual learner’s dictionary cost?"
             },
@@ -18233,7 +18233,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "examples": [
             {
               "sentence": "Excuse me, how much does this learner’s dictionary cost compared to the paperback edition?",
-              "tip": "Accurate \"how much does ... cost\" + smooth comparison."
+              "tip": "Accurate \"how much does... cost\" + smooth comparison."
             },
             {
               "sentence": "If that edition is out of stock today, could you show me an affordable alternative?",
@@ -18320,7 +18320,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Excuse me, how much does this dictionary cost, and is the pocket edition currently out of stock?",
             "Before I decide, could I compare an affordable option and confirm whether the calculator includes a warranty?"
           ],
-          "speakPrompt": "You are shopping at an Urdu Bazaar bookshop in Lahore for a dictionary and a scientific calculator. Ask about price, stock, an affordable comparison, and warranty coverage politely.",
+          "speakPrompt": "You are shopping at an Urdu Bazaar bookshop for a dictionary and a scientific calculator. Ask about price, stock, an affordable comparison, and warranty coverage politely.",
           "speakStarter": "\"Excuse me, how much does this ______ cost? Since the ______ is out of stock, could I compare an affordable ______ and check the ______?\"",
           "speakingFrame": [
             "1. Ask price accurately: \"Excuse me, how much does this ______ cost?\"",
@@ -18389,9 +18389,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Courteous phrasing + accurate comparison vocabulary makes any shop conversation smooth."
             }
           ],
-          "writingPrompt": "Write 75–95 words describing how you compared two study items at a Lahore bookshop, explaining how you checked prices, stock availability, affordability, and warranty terms before paying.",
-          "writingPlaceholder": "Example: Last Saturday I visited an Urdu Bazaar bookshop in Lahore to buy a learner’s dictionary and calculator...",
-          "writingSample": "Last Saturday I visited an Urdu Bazaar bookshop in Lahore to buy a dictionary and a scientific calculator for our science club. When I asked how much the pocket dictionary cost, the clerk explained that it was currently out of stock. Instead of rushing, I asked to compare a more affordable paperback edition that still included clear pronunciation notes. Before paying for the calculator, I politely confirmed whether it came with a one-year replacement warranty and made sure to keep the stamped receipt safely inside my bag.",
+          "writingPrompt": "Write 75–95 words describing how you compared two study items at a bookshop, explaining how you checked prices, stock availability, affordability, and warranty terms before paying.",
+          "writingPlaceholder": "Example: Last Saturday I visited an Urdu Bazaar bookshop to buy a learner’s dictionary and calculator...",
+          "writingSample": "Last Saturday I visited an Urdu Bazaar bookshop to buy a dictionary and a scientific calculator for our science club. When I asked how much the pocket dictionary cost, the clerk explained that it was currently out of stock. Instead of rushing, I asked to compare a more affordable paperback edition that still included clear pronunciation notes. Before paying for the calculator, I politely confirmed whether it came with a one-year replacement warranty and made sure to keep the stamped receipt safely inside my bag.",
           "rubricKeywords": [
             "out of stock",
             "affordable",
@@ -18407,7 +18407,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u14",
-            "prompt": "Bridge from Unit 10: apply the clear step-by-step tech thinking from explaining gadgets to comparing specifications and warranty terms at a Lahore bookshop.",
+            "prompt": "Bridge from Unit 10: apply the clear step-by-step tech thinking from explaining gadgets to comparing specifications and warranty terms at a bookshop.",
             "answerHint": "Try \"Because this calculator runs on dual solar power, it is more convenient — how much does it cost, and does it include a one-year warranty?\""
           },
           "connectedSpeech": [
@@ -18449,7 +18449,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Staying factual and polite at a shop counter solves problems far faster than arguing or repeating redundant phrases like \"return back\".",
           "urduIntro": "اس سبق میں آپ خراب یا ناقص چیز کی رسید دکھا کر غصے کے بغیر شائستہ انداز میں تبدیلی (exchange) یا رقم واپسی (refund) کی درخواست کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Lab-Supply & Electronics Shop, Karachi",
+            "setting": "Lab-Supply & Electronics Shop",
             "role": "Student returning a newly bought computer-lab headset whose left speaker does not work",
             "goal": "State when you bought the headset, describe the defect factually, show the printed receipt, and ask politely for an exchange."
           },
@@ -18471,7 +18471,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Describe the Defect Factually With Present Perfect",
               "rule": "Use \"has been defective since...\" or \"has not worked since we opened the box\" instead of \"is not working since\".",
-              "example": "The left speaker has not worked since we tested it in the Karachi computer lab yesterday."
+              "example": "The left speaker has not worked since we tested it in the computer lab yesterday."
             },
             {
               "title": "Present Your Receipt & Check the Replacement Together",
@@ -18488,7 +18488,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "sentence": "The microphone has been defective since I unpacked it, so could I exchange it under warranty?",
-              "tip": "Accurate present perfect + clean \"exchange ... under warranty\"."
+              "tip": "Accurate present perfect + clean \"exchange... under warranty\"."
             },
             {
               "sentence": "If that model is out of stock, would a full refund or store credit be possible?",
@@ -18512,9 +18512,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Areeba",
-              "line": "Good afternoon! I bought this computer-lab headset at your Karachi store yesterday, and I brought my printed receipt.",
+              "line": "Good afternoon! I bought this computer-lab headset at your store yesterday, and I brought my printed receipt.",
               "highlight": "brought my printed receipt",
-              "urduGloss": "دوپہر بخیر! میں نے کل آپ کی کراچی دکان سے یہ کمپیوٹر لیب ہیڈسیٹ خریدا تھا، اور میں اپنی پرنٹ شدہ رسید ساتھ لائی ہوں۔"
+              "urduGloss": "دوپہر بخیر! میں نے کل آپ کی دکان سے یہ کمپیوٹر لیب ہیڈسیٹ خریدا تھا، اور میں اپنی پرنٹ شدہ رسید ساتھ لائی ہوں۔"
             },
             {
               "speaker": "Shop Manager",
@@ -18565,7 +18565,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Excuse me, I bought this headset yesterday and brought my receipt — the left side has been defective since unboxing.",
             "Could I exchange it for a working unit and test it at the counter to make sure it works?"
           ],
-          "speakPrompt": "You are back at an electronics shop in Karachi with a defective lab headset and your printed receipt. Calmly explain when you bought it, describe the fault, and request an exchange politely.",
+          "speakPrompt": "You are back at an electronics shop with a defective lab headset and your printed receipt. Calmly explain when you bought it, describe the fault, and request an exchange politely.",
           "speakStarter": "\"Good afternoon, I bought this ______ yesterday and have my ______. It has been ______ since ______, so could I ______?\"",
           "speakingFrame": [
             "1. Purchase + receipt: \"Good afternoon, I bought this ______ here yesterday and brought my printed receipt.\"",
@@ -18611,7 +18611,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q4",
-              "prompt": "4. ______ I kept the printed receipt safely, the Karachi store manager approved my exchange in two minutes.",
+              "prompt": "4. ______ I kept the printed receipt safely, the store manager approved my exchange in two minutes.",
               "opts": [
                 "Although",
                 "Unless",
@@ -18634,9 +18634,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Polite tone + receipt + factual defect gets fast, cooperative customer service."
             }
           ],
-          "writingPrompt": "Write 75–95 words describing how you calmly returned a defective lab headset at a Karachi electronics store using your printed receipt and verified the replacement unit.",
-          "writingPlaceholder": "Example: Yesterday I returned to the Karachi electronics shop after discovering that my new lab headset was defective...",
-          "writingSample": "Yesterday I returned to our Karachi electronics store after discovering that a new lab headset had a defective left speaker. Instead of getting upset, I handed over my printed receipt and explained calmly that the earpiece had not worked since we first tested it. The store manager apologized for the trouble and offered either a full refund or an immediate exchange under warranty. I chose to exchange it, and we tested the replacement together at the counter to make sure both channels sounded clear.",
+          "writingPrompt": "Write 75–95 words describing how you calmly returned a defective lab headset at an electronics store using your printed receipt and verified the replacement unit.",
+          "writingPlaceholder": "Example: Yesterday I returned to the electronics shop after discovering that my new lab headset was defective...",
+          "writingSample": "Yesterday I returned to our electronics store after discovering that a new lab headset had a defective left speaker. Instead of getting upset, I handed over my printed receipt and explained calmly that the earpiece had not worked since we first tested it. The store manager apologized for the trouble and offered either a full refund or an immediate exchange under warranty. I chose to exchange it, and we tested the replacement together at the counter to make sure both channels sounded clear.",
           "rubricKeywords": [
             "defective",
             "receipt",
@@ -18685,11 +18685,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Act out a lively Islamabad–Rawalpindi Metro Bus station dialogue: ask about single fares, correct platforms, departure timings, transfers, and minor delays clearly.",
+          "whatToDo": "Act out a lively Metro Bus station dialogue: ask about single fares, correct platforms, departure timings, transfers, and minor delays clearly.",
           "whyMatters": "Navigating city bus stations, interchanges, and timetables accurately lets you commute independently to inter-school contests, libraries, and universities.",
           "urduIntro": "اس رول پلے میں آپ میٹرو بس اسٹیشن ڈیسک پر کرایہ (fare)، پلیٹ فارم، روانگی کے اوقات (departure) اور سواری بدلنے (transfer) کے بارے میں واضح سوالات پوچھنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Metro Bus Station Desk, Islamabad/Rawalpindi",
+            "setting": "Metro Bus Station Information Desk",
             "role": "Student commuting with a classmate from Saddar toward an Islamabad science expo and checking transfer steps",
             "goal": "Confirm the student fare, identify the right platform and next departure, check where to transfer, and ask if the bus is running behind."
           },
@@ -18811,7 +18811,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Excuse me, what is the single fare, and which platform serves the northbound bus to Islamabad?",
             "The next departure is running behind by five minutes, and we do not need to make a transfer at Faizabad."
           ],
-          "speakPrompt": "Role-play asking a Metro Bus station attendant in Islamabad/Rawalpindi about your route to a school event. Confirm the fare, right platform, next departure time, and whether a transfer is needed.",
+          "speakPrompt": "Role-play asking a Metro Bus station attendant about your route to a school event. Confirm the fare, right platform, next departure time, and whether a transfer is needed.",
           "speakStarter": "\"Excuse me, what is the single ______ to ______? Which ______ should we use, and do we need to make a ______?\"",
           "speakingFrame": [
             "1. Fare inquiry: \"Excuse me, what is the single fare from ______ to ______?\"",
@@ -18880,8 +18880,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Polite opener + exact transit vocabulary (\"platform\", \"departure\") gets an instant, clear answer."
             }
           ],
-          "writingPrompt": "Write 75–95 words explaining how you and a classmate navigated the Islamabad–Rawalpindi Metro Bus to attend a school event, including fare, platform, departure timing, and transfer details.",
-          "writingPlaceholder": "Example: Last Tuesday my classmate and I took the Metro Bus from Rawalpindi to attend an Islamabad science fair...",
+          "writingPrompt": "Write 75–95 words explaining how you and a classmate navigated the Metro Bus to attend a school event, including fare, platform, departure timing, and transfer details.",
+          "writingPlaceholder": "Example: Last Tuesday my classmate and I took the Metro Bus from Rawalpindi to attend a science fair...",
           "writingSample": "Last Tuesday my classmate and I took the Metro Bus from Saddar to attend an Islamabad science expo. At the information desk, I politely asked about the single fare and learned that tapping a prepaid travel card is both affordable and convenient. The attendant directed us to Platform 2 and let us know that the next departure was running behind by five minutes because of rain. I also checked whether we needed a transfer at Faizabad, so we stayed calm and arrived right on time.",
           "rubricKeywords": [
             "fare",
@@ -18935,7 +18935,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Asking for an estimate and turnaround time before approving a repair protects your budget and prevents misunderstandings with local technicians.",
           "urduIntro": "اس سبق میں آپ کمپیوٹر یا آلے کی خرابی کو درست الفاظ میں بیان کرنا، مرمت شروع ہونے سے پہلے لاگت کا تخمینہ (cost estimate) پوچھنا اور تحریری نوٹ لکھنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Computer Repair Counter, Faisalabad",
+            "setting": "Computer Repair Counter",
             "role": "Student bringing a school-club laptop with a loose hinge and weak battery to a local repair counter",
             "goal": "Describe both symptoms factually, ask for a written cost estimate and pickup day before repairs begin, and confirm whether replaced parts carry a warranty."
           },
@@ -18998,9 +18998,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Technician Naveed",
-              "line": "Good afternoon! Welcome to Faisalabad Tech Care. What seems to be the issue with your school laptop?",
+              "line": "Good afternoon! Welcome to Campus Tech Care. What seems to be the issue with your school laptop?",
               "highlight": "What seems to be the issue",
-              "urduGloss": "دوپہر بخیر! فیصل آباد ٹیک کیئر میں خوش آمدید۔ آپ کے اسکول لیپ ٹاپ میں کیا مسئلہ لگ رہا ہے؟"
+              "urduGloss": "دوپہر بخیر! کیمپس ٹیک کیئر میں خوش آمدید۔ آپ کے اسکول لیپ ٹاپ میں کیا مسئلہ لگ رہا ہے؟"
             },
             {
               "speaker": "Mariam",
@@ -19057,7 +19057,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "The left laptop hinge came loose, and could you give us a written cost estimate before starting the repair?",
             "Does the replacement battery include a warranty, and what pickup time would be most convenient?"
           ],
-          "speakPrompt": "Speak to a computer repair technician in Faisalabad on behalf of your school club. Describe two concrete device issues, ask for a written cost estimate before repairs start, and confirm pickup timing and warranty.",
+          "speakPrompt": "Speak to a computer repair technician on behalf of your school club. Describe two concrete device issues, ask for a written cost estimate before repairs start, and confirm pickup timing and warranty.",
           "speakStarter": "\"Good afternoon, the ______ on our club laptop ______. Before starting the repair, could you share a ______ and confirm ______?\"",
           "speakingFrame": [
             "1. Specific fault: \"Good afternoon — the ______ came loose, and the ______ stops working after twenty minutes.\"",
@@ -19091,7 +19091,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Yesterday our Faisalabad technician ______ the faulty battery and printed a clean intake receipt.",
+              "prompt": "3. Yesterday our technician ______ the faulty battery and printed a clean intake receipt.",
               "opts": [
                 "tests",
                 "testing",
@@ -19126,9 +19126,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Polite, clear, and protects both budget and service quality."
             }
           ],
-          "writingPrompt": "Write a 75–95 word repair intake note for a Faisalabad computer counter explaining your club laptop’s symptoms, asking for a written cost estimate before work starts, and requesting pickup and warranty confirmation.",
-          "writingPlaceholder": "Example: Hello Faisalabad Tech Care team, I am submitting our school club laptop for a diagnostic check...",
-          "writingSample": "Hello Faisalabad Tech Care team, I am dropping off our school club laptop on behalf of our computer lab for a quick check. Last week the left screen hinge came loose, and the battery appears defective because it drains within twenty minutes. Before starting any repair, please share a written cost estimate so our teacher can approve an affordable option. Please also make sure our student folders stay untouched, confirm whether replacement parts include a warranty, and text us when pickup is convenient. Thank you!",
+          "writingPrompt": "Write a 75–95 word repair intake note for a computer counter explaining your club laptop’s symptoms, asking for a written cost estimate before work starts, and requesting pickup and warranty confirmation.",
+          "writingPlaceholder": "Example: Hello Campus Tech Care team, I am submitting our school club laptop for a diagnostic check...",
+          "writingSample": "Hello Campus Tech Care team, I am dropping off our school club laptop on behalf of our computer lab for a quick check. Last week the left screen hinge came loose, and the battery appears defective because it drains within twenty minutes. Before starting any repair, please share a written cost estimate so our teacher can approve an affordable option. Please also make sure our student folders stay untouched, confirm whether replacement parts include a warranty, and text us when pickup is convenient. Thank you!",
           "rubricKeywords": [
             "on behalf of",
             "defective",
@@ -19181,14 +19181,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Students often coordinate certificates, banners, and event bookings — calling clearly on behalf of a group prevents costly printing or timing errors.",
           "urduIntro": "اس سبق میں آپ اپنے اسکول کلب کی جانب سے (on behalf of) پرنٹنگ شاپ پر فون کر کے آرڈر کی تعداد، درست ہجے اور وصولی کے وقت کی تصدیق (make sure) کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Printing Shop Call, Multan",
+            "setting": "Printing Shop Call",
             "role": "Club secretary calling a local print shop to confirm thirty debate certificates and two welcome banners before tomorrow’s showcase",
             "goal": "Introduce yourself cleanly with \"on behalf of\", verify exact spelling and quantity, confirm pickup timing, and request a printed receipt."
           },
           "spotTheSlip": {
             "prompt": "Spot the literal \"from my club side\" and \"do confirmation\" slips, then reveal the polished service call:",
             "slipSentence": "Hello, I am calling from my club side to do confirmation of thirty certificates — make ready before noon!",
-            "correctedSentence": "Good morning, I am calling on behalf of our Multan debate club to confirm our order of thirty certificates — will they be ready for pickup by noon?",
+            "correctedSentence": "Good morning, I am calling on behalf of our debate club to confirm our order of thirty certificates — will they be ready for pickup by noon?",
             "why": "Use \"on behalf of [group]\" (never \"from my club side\") and the direct verb \"confirm\" (never \"do confirmation\")."
           },
           "conceptTitle": "On Behalf Of + Confirm Details + Make Sure + Pickup Time",
@@ -19198,7 +19198,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Open With \"I Am Calling on Behalf Of...\"",
               "rule": "Introduce yourself and your group clearly right at the start (\"on behalf of our school debate club\") instead of \"from my club side\".",
-              "example": "Good morning, my name is Hina, and I am calling on behalf of our Multan school science club."
+              "example": "Good morning, my name is Hina, and I am calling on behalf of our school science club."
             },
             {
               "title": "Use Direct Action Verbs (\"Confirm\", Not \"Do Confirmation\")",
@@ -19215,7 +19215,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Good morning, I am calling on behalf of our school science club to confirm our order of thirty certificates. Could we double-check the spelling and confirm whether noon is convenient for pickup?\"",
           "examples": [
             {
-              "sentence": "Good morning, I am calling on behalf of our Multan debating society to confirm Order #204.",
+              "sentence": "Good morning, I am calling on behalf of our debating society to confirm Order #204.",
               "tip": "Clean professional call opener with \"on behalf of\"."
             },
             {
@@ -19244,9 +19244,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Print Shop Owner",
-              "line": "Good morning, Chenab Print House in Multan. How may I assist you?",
+              "line": "Good morning, Campus Print House. How may I assist you?",
               "highlight": "How may I assist you?",
-              "urduGloss": "صبح بخیر، چناب پرنٹ ہاؤس ملتان۔ میں آپ کی کیا مدد کر سکتا ہوں؟"
+              "urduGloss": "صبح بخیر، کیمپس پرنٹ ہاؤس۔ میں آپ کی کیا مدد کر سکتا ہوں؟"
             },
             {
               "speaker": "Hina",
@@ -19300,10 +19300,10 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "shadowLines": [
-            "Good morning, I am calling on behalf of our Multan science club to confirm our certificate order.",
+            "Good morning, I am calling on behalf of our science club to confirm our certificate order.",
             "Could we make sure the spelling is accurate, and would eleven-thirty be convenient for pickup?"
           ],
-          "speakPrompt": "Make a 45–60 second phone call to a printing shop in Multan on behalf of your school club. Confirm the quantity of certificates, ask to check a proof for spelling, and confirm pickup timing and a printed receipt.",
+          "speakPrompt": "Make a 45–60 second phone call to a printing shop on behalf of your school club. Confirm the quantity of certificates, ask to check a proof for spelling, and confirm pickup timing and a printed receipt.",
           "speakStarter": "\"Good morning, I am calling on behalf of ______ to confirm ______. Could we make sure ______ before printing, and would ______ be convenient for pickup?\"",
           "speakingFrame": [
             "1. Introduce on behalf of group: \"Good morning, my name is ______, calling on behalf of ______.\"",
@@ -19313,7 +19313,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Good morning, I am calling ______ our Multan school debating society to confirm our banner order.",
+              "prompt": "1. Good morning, I am calling ______ our school debating society to confirm our banner order.",
               "opts": [
                 "from side of",
                 "in behalf for",
@@ -19369,12 +19369,12 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "Would eleven-thirty tomorrow be convenient for pickup, and could you prepare a printed receipt for our club records?",
               "category": "register",
-              "explanation": "\"Would ... be convenient\" + \"could you prepare a printed receipt\" models courteous service register."
+              "explanation": "\"Would... be convenient\" + \"could you prepare a printed receipt\" models courteous service register."
             }
           ],
-          "writingPrompt": "Write a 75–95 word confirmation message to a Multan print shop on behalf of your school club summarizing your certificate order, spelling check, convenient pickup time, and receipt request.",
-          "writingPlaceholder": "Example: Dear Chenab Print House team, I am writing on behalf of our Multan school science club to confirm...",
-          "writingSample": "Dear Chenab Print House team, I am writing on behalf of our Multan school science club to confirm Order #204 for tomorrow’s showcase. We have reviewed your proof photo carefully to make sure our school name and date are spelled accurately on all thirty certificates and two stage banners. Thank you for offering such an affordable student rate. Eleven-thirty tomorrow morning is very convenient for pickup, and we would appreciate a printed receipt for our teacher’s records. Warm regards, Hina.",
+          "writingPrompt": "Write a 75–95 word confirmation message to a print shop on behalf of your school club summarizing your certificate order, spelling check, convenient pickup time, and receipt request.",
+          "writingPlaceholder": "Example: Dear Chenab Print House team, I am writing on behalf of our school science club to confirm...",
+          "writingSample": "Dear Chenab Print House team, I am writing on behalf of our school science club to confirm Order #204 for tomorrow’s showcase. We have reviewed your proof photo carefully to make sure our school name and date are spelled accurately on all thirty certificates and two stage banners. Thank you for offering such an affordable student rate. Eleven-thirty tomorrow morning is very convenient for pickup, and we would appreciate a printed receipt for our teacher’s records. Warm regards, Hina.",
           "rubricKeywords": [
             "on behalf of",
             "confirm",
@@ -19427,7 +19427,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Supply mix-ups happen at every school event and workplace — resolving them calmly with clear invoice numbers gets faster cooperation than shouting.",
           "urduIntro": "اس روانی رول پلے میں آپ اسکول ریسپشن پر موصول ہونے والے سامان کا بل (invoice) سے موازنہ کر کے غلطی یا کمی کو غصے کے بغیر پُرسکون انداز میں حل کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "School Main Reception, Gujranwala",
+            "setting": "School Main Reception",
             "role": "Student event coordinator checking a stationery delivery against Invoice #412 and calling the supplier calmly",
             "goal": "State the invoice number, explain neutrally which two packs are missing or swapped, and agree on a prompt replacement delivery before 2 PM."
           },
@@ -19444,7 +19444,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Neutral Framing (\"There Seems to Be a Mix-Up\")",
               "rule": "Avoid personal attacks (\"You always send wrong items!\"); say \"There seems to be a mix-up on Invoice #412.\"",
-              "example": "Good morning, there seems to be a mix-up on our Gujranwala school delivery under Invoice #412."
+              "example": "Good morning, there seems to be a mix-up on our school delivery under Invoice #412."
             },
             {
               "title": "State What Arrived vs. What Is Missing Clearly",
@@ -19458,7 +19458,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"You sent wrong-wrong items! Two boxes missing, send right now only!\"",
-          "goodExample": "\"Good morning, I am calling on behalf of our Gujranwala campus about Invoice #412. There seems to be a mix-up — two marker packs are missing. Could we arrange a replacement delivery before two o’clock?\"",
+          "goodExample": "\"Good morning, I am calling on behalf of our campus about Invoice #412. There seems to be a mix-up — two marker packs are missing. Could we arrange a replacement delivery before two o’clock?\"",
           "examples": [
             {
               "sentence": "There seems to be a small mix-up on Invoice #412 that just arrived at our reception desk.",
@@ -19490,9 +19490,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Zain",
-              "line": "Good morning! I am calling on behalf of Model School reception in Gujranwala regarding Invoice #412 that just arrived.",
+              "line": "Good morning! I am calling on behalf of Model School reception regarding Invoice #412 that just arrived.",
               "highlight": "regarding Invoice #412",
-              "urduGloss": "صبح بخیر! میں گوجرانوالہ کے ماڈل اسکول ریسپشن کی جانب سے انوائس نمبر 412 کے بارے میں فون کر رہا ہوں جو ابھی موصول ہوا ہے۔"
+              "urduGloss": "صبح بخیر! میں اسکول کے ماڈل اسکول ریسپشن کی جانب سے انوائس نمبر 412 کے بارے میں فون کر رہا ہوں جو ابھی موصول ہوا ہے۔"
             },
             {
               "speaker": "Supplier",
@@ -19549,7 +19549,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "There seems to be a mix-up on Invoice #412 — two marker packs are missing from our delivery.",
             "We kept the sealed carton ready to exchange; could you arrange a replacement delivery before two o’clock?"
           ],
-          "speakPrompt": "Fluency sprint at school reception in Gujranwala: call the stationery supplier calmly after noticing missing marker packs and swapped notebooks on Invoice #412. Stay neutral, state exact counts, and confirm the replacement time.",
+          "speakPrompt": "Fluency sprint at school reception: call the stationery supplier calmly after noticing missing marker packs and swapped notebooks on Invoice #412. Stay neutral, state exact counts, and confirm the replacement time.",
           "speakStarter": "\"Good morning, I am calling on behalf of ______ about Invoice ______. There seems to be a mix-up — ______ are missing, so could you ______?\"",
           "speakingFrame": [
             "1. Neutral opening: \"Good morning, I am calling on behalf of ______ regarding Invoice #______.\"",
@@ -19583,7 +19583,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Our Gujranwala coordinator called promptly to ______ a replacement delivery before two o’clock.",
+              "prompt": "3. Our coordinator called promptly to ______ a replacement delivery before two o’clock.",
               "opts": [
                 "arrange",
                 "force",
@@ -19618,9 +19618,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Neutral framing + invoice number + constructive exchange plan resolves issues fast."
             }
           ],
-          "writingPrompt": "Write 75–95 words describing how you calmly resolved a mixed-up stationery delivery at your Gujranwala school reception using the printed invoice, clear counts, and a polite replacement schedule.",
-          "writingPlaceholder": "Example: This morning our Gujranwala school reception received a stationery delivery for the science fair...",
-          "writingSample": "This morning our Gujranwala school reception received a stationery delivery for the annual science fair. While checking the boxes against the printed invoice and receipt, I noticed a mix-up: we had received lined notebooks instead of graph pads, and two marker packs were missing. I called the supplier calmly on behalf of our school and explained the exact difference without blaming anyone. Because we kept the extra carton sealed for an easy exchange, the supplier arranged a replacement delivery before two o’clock to make sure our booths opened smoothly.",
+          "writingPrompt": "Write 75–95 words describing how you calmly resolved a mixed-up stationery delivery at your school reception using the printed invoice, clear counts, and a polite replacement schedule.",
+          "writingPlaceholder": "Example: This morning our school reception received a stationery delivery for the science fair...",
+          "writingSample": "This morning our school reception received a stationery delivery for the annual science fair. While checking the boxes against the printed invoice and receipt, I noticed a mix-up: we had received lined notebooks instead of graph pads, and two marker packs were missing. I called the supplier calmly on behalf of our school and explained the exact difference without blaming anyone. Because we kept the extra carton sealed for an easy exchange, the supplier arranged a replacement delivery before two o’clock to make sure our booths opened smoothly.",
           "rubricKeywords": [
             "delivery",
             "invoice",
@@ -19673,7 +19673,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Communicating clearly in shops, repair counters, and city transit stations builds everyday confidence across every Pakistani city.",
           "urduIntro": "یہ یونٹ 11 کا چیک پوائنٹ ہے۔ اس میں آپ خریداری، رسید کے ساتھ تبدیلی، میٹرو بس کے سفر، مرمت کے تخمینے اور کلب آرڈر کی تصدیق کی تمام عملی مہارتوں کو دو منٹ کے واضح خطاب میں یکجا کریں گے۔",
           "scenario": {
-            "setting": "Student Life-Skills & Commuter Fair, Lahore",
+            "setting": "Student Life-Skills & Commuter Fair",
             "role": "Student guide presenting a 2-minute practical checklist for smart shopping, repairs, and public transport across Pakistani cities",
             "goal": "Demonstrate accurate prices, warranties, receipt exchanges, transit departures/transfers, and polite service calls using Unit 11 vocabulary."
           },
@@ -19736,9 +19736,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Host",
-              "line": "Welcome to our Lahore Student Life-Skills Fair! Tariq, what are your top three English habits for handling shops, repairs, and transport smoothly?",
+              "line": "Welcome to our Student Life-Skills Fair! Tariq, what are your top three English habits for handling shops, repairs, and transport smoothly?",
               "highlight": "handling shops, repairs, and transport smoothly",
-              "urduGloss": "ہمارے لاہور اسٹوڈنٹ لائف اسکلز میلے میں خوش آمدید! طارق، دکانوں، مرمت اور ٹرانسپورٹ کے معاملات خوش اسلوبی سے نمٹانے کے لیے آپ کی تین اہم انگریزی عادات کیا ہیں؟"
+              "urduGloss": "ہمارے اسٹوڈنٹ لائف اسکلز میلے میں خوش آمدید! طارق، دکانوں، مرمت اور ٹرانسپورٹ کے معاملات خوش اسلوبی سے نمٹانے کے لیے آپ کی تین اہم انگریزی عادات کیا ہیں؟"
             },
             {
               "speaker": "Tariq",
@@ -19795,7 +19795,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Always ask for a printed receipt, confirm warranty terms, and request a written cost estimate before repairs start.",
             "Whether checking a Metro Bus departure and transfer or calling on behalf of your club, clear polite questions save time."
           ],
-          "speakPrompt": "Deliver a 2-minute Life-Skills & Commuter Fair talk in Lahore covering smart bookshop comparisons, polite exchanges with a receipt, repair cost estimates, Metro Bus navigation, and calm club order confirmations.",
+          "speakPrompt": "Deliver a 2-minute Life-Skills & Commuter Fair talk covering smart bookshop comparisons, polite exchanges with a receipt, repair cost estimates, Metro Bus navigation, and calm club order confirmations.",
           "speakStarter": "\"Welcome everyone! First, before buying study gear, ask how much it costs and check the ______ and ______. Second, when riding the Metro Bus, confirm the ______, ______, and ______...\"",
           "speakingFrame": [
             "1. Smart shopping & repairs: \"First, compare affordable options, check warranty terms, and ask for a written cost estimate before repairs.\"",
@@ -19864,7 +19864,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Practical, polite, accurate, and covers all key Unit 11 competencies."
             }
           ],
-          "writingPrompt": "Write a 75–95 word practical guide for students in Lahore covering smart shopping comparisons, polite receipt exchanges, repair cost estimates, Metro Bus transfers, and confirming club orders.",
+          "writingPrompt": "Write a 75–95 word practical guide for students covering smart shopping comparisons, polite receipt exchanges, repair cost estimates, Metro Bus transfers, and confirming club orders.",
           "writingPlaceholder": "Example: Practical English helps students handle everyday errands across Pakistani cities with calm confidence...",
           "writingSample": "Practical English helps students handle everyday errands across Pakistani cities with calm confidence. At bookshops, ask how much items cost, compare affordable alternatives if an edition is out of stock, and check warranty terms. Always keep your printed receipt so you can politely exchange a defective item or request a written repair estimate. When taking the Metro Bus, confirm the single fare, platform, next departure, and transfer point. Finally, calling calmly on behalf of your club helps make sure every order arrives on time.",
           "rubricKeywords": [
@@ -20034,7 +20034,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Offering practical suggestions politely makes peers feel supported instead of lectured, whether at a study desk or in group projects.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ساتھیوں کو دوستانہ اور عملی مشورہ should، ought to اور could try + ing کے ساتھ کیسے دیں اور \"should practice\" نیز \"a piece of advice\" کا درست استعمال کیسے کریں۔",
           "scenario": {
-            "setting": "Peer Study Help Desk Before Mid-Term Quizzes — Library Corner, Quetta",
+            "setting": "Peer Study Help Desk Before Mid-Term Quizzes — Library Corner",
             "role": "Senior peer helper advising a younger classmate who feels behind before mid-term quizzes",
             "goal": "Offer two realistic study suggestions with clean modal grammar and zero \"should to\" or \"one advice\" slips."
           },
@@ -20097,9 +20097,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Amina",
-              "line": "Hi Hamza! Thanks for running the library study help desk in Quetta — I feel nervous about next week's English and science quizzes.",
+              "line": "Hi Hamza! Thanks for running the library study help desk — I feel nervous about next week's English and science quizzes.",
               "highlight": "library study help desk",
-              "urduGloss": "سلام حمزہ! کوئٹہ میں لائبریری اسٹڈی ہیلپ ڈیسک چلانے کا شکریہ — مجھے اگلے ہفتے کے انگریزی اور سائنس کوئز کی فکر ہو رہی ہے۔"
+              "urduGloss": "سلام حمزہ! لائبریری اسٹڈی ہیلپ ڈیسک چلانے کا شکریہ — مجھے اگلے ہفتے کے انگریزی اور سائنس کوئز کی فکر ہو رہی ہے۔"
             },
             {
               "speaker": "Hamza",
@@ -20150,7 +20150,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "May I share a piece of practical advice? You should set one realistic priority every afternoon.",
             "It might help to talk it through with a study partner so you never run out of time."
           ],
-          "speakPrompt": "A younger classmate at the Quetta library help desk feels overwhelmed before mid-term quizzes. Offer two friendly, realistic study suggestions using clean modals and uncountable \"advice\".",
+          "speakPrompt": "A younger classmate at the library help desk feels overwhelmed before mid-term quizzes. Offer two friendly, realistic study suggestions using clean modals and uncountable \"advice\".",
           "speakStarter": "\"I understand how you feel. May I offer a piece of practical advice? First, you should ______, and you could also try ______.\"",
           "speakingFrame": [
             "1. Empathize & open: \"Let us talk it through calmly — may I share a piece of practical advice?\"",
@@ -20184,7 +20184,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. May I share a piece of practical ______ that helped our Quetta study group stay calm?",
+              "prompt": "3. May I share a piece of practical ______ that helped our study group stay calm?",
               "opts": [
                 "advices",
                 "advice",
@@ -20221,7 +20221,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 55–100 word encouraging note offering practical study advice to a classmate who feels worried before mid-term quizzes, using \"should\", \"could try + -ing\", and \"a piece of advice\".",
           "writingPlaceholder": "Example: Dear Sana, I know mid-term week feels busy, so let me share a piece of practical advice...",
-          "writingSample": "Dear Sana, I know mid-term week in Quetta feels stressful when several chapters pile up, so let me share a piece of practical advice. First, you should pick just one priority subject each evening instead of trying to read everything at once. Second, you could try summarizing each topic aloud with a friend for fifteen minutes. It might also help to pack a realistic timer so you do not run out of time before dinner. Why don't we talk it through at the library desk tomorrow?",
+          "writingSample": "Dear Sana, I know mid-term week feels stressful when several chapters pile up, so let me share a piece of practical advice. First, you should pick just one priority subject each evening instead of trying to read everything at once. Second, you could try summarizing each topic aloud with a friend for fifteen minutes. It might also help to pack a realistic timer so you do not run out of time before dinner. Why don't we talk it through at the library desk tomorrow?",
           "rubricKeywords": [
             "advice",
             "should",
@@ -20275,11 +20275,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 8,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Coordinate an outdoor school tree-plantation drive and smart backup plans using clean first-conditional sentences (\"If + present simple, ... will + base verb\") and positive \"unless\" clauses.",
+          "whatToDo": "Coordinate an outdoor school tree-plantation drive and smart backup plans using clean first-conditional sentences (\"If + present simple,... will + base verb\") and positive \"unless\" clauses.",
           "whyMatters": "Thinking ahead about real possibilities and stating clear \"If...\" backup plans helps teams handle weather, supplies, and deadlines smoothly.",
           "urduIntro": "اس سبق میں آپ پہلی شرطیہ ساخت (If + سادہ حال، ... will + پہلی شکل) کے ساتھ متبادل منصوبے بنانا سیکھیں گے اور \"If it rains\" نیز \"Unless you confirm\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Organizing an Outdoor Tree-Plantation Drive — School Courtyard, Hyderabad",
+            "setting": "Organizing an Outdoor Tree-Plantation Drive — School Courtyard",
             "role": "Student eco-club coordinator preparing schedules and weather backup plans for forty saplings",
             "goal": "State realistic plans and backup actions cleanly using present simple inside the \"if\" and \"unless\" clauses."
           },
@@ -20300,8 +20300,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "title": "Use a Positive Verb After \"Unless\"",
-              "rule": "\"Unless\" means \"if ... not\", so write \"Unless you confirm early\" — never \"Unless you don't confirm\".",
-              "example": "Unless we water the new saplings daily, the Hyderabad heat will dry the soil quickly."
+              "rule": "\"Unless\" means \"if... not\", so write \"Unless you confirm early\" — never \"Unless you don't confirm\".",
+              "example": "Unless we water the new saplings daily, the heat will dry the soil quickly."
             },
             {
               "title": "Build a Feasible Backup Plan",
@@ -20342,9 +20342,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Bilal",
-              "line": "Our Hyderabad courtyard looks ready for Saturday's tree-plantation drive, Zainab! Have we prepared a solid backup plan?",
+              "line": "Our courtyard looks ready for Saturday's tree-plantation drive, Zainab! Have we prepared a solid backup plan?",
               "highlight": "solid backup plan",
-              "urduGloss": "زینب، ہفتے کی شجرکاری مہم کے لیے ہمارا حیدرآباد کا صحن تیار لگ رہا ہے! کیا ہم نے مضبوط متبادل منصوبہ تیار کر لیا ہے؟"
+              "urduGloss": "زینب، ہفتے کی شجرکاری مہم کے لیے ہمارا صحن تیار لگ رہا ہے! کیا ہم نے مضبوط متبادل منصوبہ تیار کر لیا ہے؟"
             },
             {
               "speaker": "Zainab",
@@ -20395,7 +20395,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "If it rains tomorrow morning, we will move our orientation indoors and follow our backup plan.",
             "Unless we coordinate tools and confirm delivery early, our volunteers will run out of time."
           ],
-          "speakPrompt": "Explain your team's preparation and weather backup plan for a school tree-plantation drive in Hyderabad. Include two clean first-conditional sentences (\"If...\") and one accurate \"Unless...\" warning.",
+          "speakPrompt": "Explain your team's preparation and weather backup plan for a school tree-plantation drive. Include two clean first-conditional sentences (\"If...\") and one accurate \"Unless...\" warning.",
           "speakStarter": "\"To keep our tree-plantation drive feasible, we planned ahead. If ______, we will ______. Also, unless we ______, ______ will happen.\"",
           "speakingFrame": [
             "1. Core plan condition: \"If we coordinate ______ by Friday, our team will ______.\"",
@@ -20405,7 +20405,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. If our Hyderabad volunteers ______ at eight o’clock, planting forty saplings will stay feasible.",
+              "prompt": "1. If our volunteers ______ at eight o’clock, planting forty saplings will stay feasible.",
               "opts": [
                 "will arrive",
                 "arrive",
@@ -20413,7 +20413,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "arrive",
               "category": "tense",
-              "explanation": "First conditional uses simple present in the \"if\"-clause (\"If ... arrive, ... will stay\")."
+              "explanation": "First conditional uses simple present in the \"if\"-clause (\"If... arrive,... will stay\")."
             },
             {
               "id": "q2",
@@ -20425,7 +20425,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "Unless",
               "category": "connector",
-              "explanation": "\"Unless\" cleanly means \"if ... not\" and takes a positive verb (\"confirms\")."
+              "explanation": "\"Unless\" cleanly means \"if... not\" and takes a positive verb (\"confirms\")."
             },
             {
               "id": "q3",
@@ -20464,9 +20464,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Feasible\" accurately describes a practical target that a team can genuinely achieve."
             }
           ],
-          "writingPrompt": "Write a 60–105 word preparation brief for an outdoor tree-plantation drive in Hyderabad, using two accurate \"If...\" backup plans and one clean \"Unless...\" reminder.",
-          "writingPlaceholder": "Example: Our eco-club is organizing a tree-plantation drive in Hyderabad this Saturday. If we coordinate four student teams early...",
-          "writingSample": "Our eco-club is organizing a tree-plantation drive in our school courtyard in Hyderabad this Saturday. If we coordinate four volunteer groups by Friday, planting forty neem saplings will stay completely feasible before noon. We also built a clear backup plan for any weather obstacle: if it rains in the morning, we will move the opening briefing into the hall and plant once the showers pass. Unless every house confirms its watering roster early, the young seedlings will struggle in dry winds. Smart planning ensures lasting greenery.",
+          "writingPrompt": "Write a 60–105 word preparation brief for an outdoor tree-plantation drive, using two accurate \"If...\" backup plans and one clean \"Unless...\" reminder.",
+          "writingPlaceholder": "Example: Our eco-club is organizing a tree-plantation drive this Saturday. If we coordinate four student teams early...",
+          "writingSample": "Our eco-club is organizing a tree-plantation drive in our school courtyard this Saturday. If we coordinate four volunteer groups by Friday, planting forty neem saplings will stay completely feasible before noon. We also built a clear backup plan for any weather obstacle: if it rains in the morning, we will move the opening briefing into the hall and plant once the showers pass. Unless every house confirms its watering roster early, the young seedlings will struggle in dry winds. Smart planning ensures lasting greenery.",
           "rubricKeywords": [
             "coordinate",
             "feasible",
@@ -20515,11 +20515,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Negotiate a fair compromise between two student clubs sharing the same Islamabad auditorium slot using natural verb collocations (\"reach a compromise\", \"move earlier\").",
+          "whatToDo": "Negotiate a fair compromise between two student clubs sharing the same auditorium slot using natural verb collocations (\"reach a compromise\", \"move earlier\").",
           "whyMatters": "Talking through schedule clashes calmly and proposing fair trade-offs is an essential leadership skill in schools and future workplaces.",
           "urduIntro": "اس رول پلے سبق میں آپ دو اسٹوڈنٹ کلبوں کے درمیان آڈیٹوریم کے وقت کے تصادم کو بات چیت سے سلجھائیں گے اور \"reach a compromise\" نیز \"move the meeting earlier\" جیسے درست انگریزی جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Resolving Auditorium & Lab Booking Overlap Between Two Student Clubs — Islamabad",
+            "setting": "Resolving Auditorium & Lab Booking Overlap Between Two Student Clubs",
             "role": "Drama & Debate Club representative meeting the Robotics Club lead to resolve a Thursday afternoon booking clash",
             "goal": "Listen to both priorities, propose a fair split (\"What if we...\"), reach a compromise cleanly, and avoid \"do a compromise\" or \"prepone\"."
           },
@@ -20582,9 +20582,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Saad",
-              "line": "Thanks for meeting in the Islamabad student lounge, Mariam! Both our Debate Club and your Robotics Club booked the auditorium for Thursday at two.",
+              "line": "Thanks for meeting in the student lounge, Mariam! Both our Debate Club and your Robotics Club booked the auditorium for Thursday at two.",
               "highlight": "booked the auditorium",
-              "urduGloss": "مریم، اسلام آباد کے اسٹوڈنٹ لاؤنج میں ملنے کا شکریہ! ہمارے ڈیبیٹ کلب اور آپ کے روبوٹکس کلب دونوں نے جمعرات کو دو بجے آڈیٹوریم بک کر رکھا ہے۔"
+              "urduGloss": "مریم، اسکول کے اسٹوڈنٹ لاؤنج میں ملنے کا شکریہ! ہمارے ڈیبیٹ کلب اور آپ کے روبوٹکس کلب دونوں نے جمعرات کو دو بجے آڈیٹوریم بک کر رکھا ہے۔"
             },
             {
               "speaker": "Mariam",
@@ -20635,7 +20635,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Let us talk it through calmly so both clubs can reach a fair compromise today.",
             "Could we move our rehearsal earlier by thirty minutes so neither team runs out of time?"
           ],
-          "speakPrompt": "Role-play resolving a Thursday auditorium booking clash between two student clubs in Islamabad. Acknowledge the other club's priority, suggest moving one part earlier, and reach a fair compromise.",
+          "speakPrompt": "Role-play resolving a Thursday auditorium booking clash between two student clubs. Acknowledge the other club's priority, suggest moving one part earlier, and reach a fair compromise.",
           "speakStarter": "\"I understand your club's priority is ______. Let us talk it through and reach a compromise: what if we move ______ earlier to ______ so both teams ______?\"",
           "speakingFrame": [
             "1. Acknowledge priority: \"I hear that ______ is your top priority this Thursday.\"",
@@ -20657,7 +20657,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Last Thursday both Islamabad societies ______ out a workable rehearsal schedule.",
+              "prompt": "2. Last Thursday both societies ______ out a workable rehearsal schedule.",
               "opts": [
                 "work",
                 "worked",
@@ -20677,7 +20677,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "move",
               "category": "error_spot",
-              "explanation": "Standard international English uses \"move ... earlier\" (or \"bring forward\"), not \"prepone\"."
+              "explanation": "Standard international English uses \"move... earlier\" (or \"bring forward\"), not \"prepone\"."
             },
             {
               "id": "q4",
@@ -20704,7 +20704,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"What if...?\" invites joint problem-solving without demanding or escalating tension."
             }
           ],
-          "writingPrompt": "Write a 60–105 word recap email or note to your activity coordinator summarizing the fair compromise reached between the Debate and Robotics Clubs in Islamabad.",
+          "writingPrompt": "Write a 60–105 word recap email or note to your activity coordinator summarizing the fair compromise reached between the Debate and Robotics Clubs.",
           "writingPlaceholder": "Example: Dear Sir Kamran, Mariam and I talked through Thursday's auditorium clash and reached a fair compromise...",
           "writingSample": "Dear Sir Kamran, Mariam and I talked through Thursday's auditorium booking clash and worked out a fair solution for both clubs. Because the Debate Club's top priority is stage microphone practice while the Robotics Club needs floor setup time, we agreed to reach a compromise. The Robotics team will move its initial setup earlier to half past one in the adjacent corridor, allowing debaters to use the stage until two forty-five. Afterward, both teams will coordinate smoothly so nobody runs out of time. Thank you for approving this feasible schedule.",
           "rubricKeywords": [
@@ -20755,11 +20755,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 8,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Outline a realistic 3-step action plan and backup plan for a weekend book-collection drive in Lahore while eliminating \"discuss about\" and doubled modals like \"must have to\".",
+          "whatToDo": "Outline a realistic 3-step action plan and backup plan for a weekend book-collection drive while eliminating \"discuss about\" and doubled modals like \"must have to\".",
           "whyMatters": "Presenting clear priorities, responsibilities, and backup steps turns good intentions into well-run school and community projects.",
           "urduIntro": "اس سبق میں آپ کمیونٹی اسکول کے لیے کتابیں جمع کرنے کی مہم کا تین مراحل پر مشتمل عملی منصوبہ لکھیں گے اور \"discuss the budget\" نیز \"needs to bring\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Planning a Weekend Book-Collection Drive for a Local Community School — Lahore",
+            "setting": "Planning a Weekend Book-Collection Drive for a Local Community School",
             "role": "Student project planner presenting a 3-step book drive action plan to classmates and a teacher",
             "goal": "Lay out realistic priorities, task assignments, and a backup plan cleanly without \"discuss about\" or \"must have to\"."
           },
@@ -20801,7 +20801,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Single clean necessity verb \"needs to bring\"."
             },
             {
-              "sentence": "Setting a realistic two-week target keeps our Lahore book drive feasible for busy students.",
+              "sentence": "Setting a realistic two-week target keeps our book drive feasible for busy students.",
               "tip": "Combines \"realistic\", \"practical\", and \"feasible\" smoothly."
             }
           ],
@@ -20822,9 +20822,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Hina",
-              "line": "Our Lahore weekend book-collection drive starts next Monday, Usman! Let us discuss the three main action steps before meeting Miss Sana.",
+              "line": "Our weekend book-collection drive starts next Monday, Usman! Let us discuss the three main action steps before meeting Miss Sana.",
               "highlight": "discuss the three main action steps",
-              "urduGloss": "عثمان، لاہور میں ہماری ہفتہ وار کتابیں جمع کرنے کی مہم اگلے پیر سے شروع ہو رہی ہے! آئیں مس ثنا سے ملنے سے پہلے تین اہم عملی مراحل پر بات کر لیں۔"
+              "urduGloss": "عثمان، ہماری ہفتہ وار کتابیں جمع کرنے کی مہم اگلے پیر سے شروع ہو رہی ہے! آئیں مس ثنا سے ملنے سے پہلے تین اہم عملی مراحل پر بات کر لیں۔"
             },
             {
               "speaker": "Usman",
@@ -20875,7 +20875,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "First, our committee will discuss the collection schedule and set a realistic, feasible goal.",
             "Every team leader needs to bring clean boxes, and our practical backup plan prepares for rain."
           ],
-          "speakPrompt": "Present a 3-step action plan for a weekend book-collection or clean-campus drive in Lahore. Name your priority, assign what volunteers need to bring, and state one realistic backup plan.",
+          "speakPrompt": "Present a 3-step action plan for a weekend book-collection or clean-campus drive. Name your priority, assign what volunteers need to bring, and state one realistic backup plan.",
           "speakStarter": "\"Today I would like to discuss our three-step action plan for ______. First, our priority is ______. Second, each volunteer needs to ______, and finally our backup plan is ______.\"",
           "speakingFrame": [
             "1. Goal & priority: \"First, let us discuss our realistic goal of ______, which is feasible within ______.\"",
@@ -20885,7 +20885,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Today our Lahore committee will ______ the transport budget and Saturday box sorting.",
+              "prompt": "1. Today our committee will ______ the transport budget and Saturday box sorting.",
               "opts": [
                 "discuss about",
                 "discussing about",
@@ -20944,9 +20944,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Finally\" closes a three-step action sequence cleanly."
             }
           ],
-          "writingPrompt": "Write a structured 65–110 word 3-step action plan for a weekend book-collection drive in Lahore, including your realistic priority, what volunteers need to do, and a practical backup plan.",
-          "writingPlaceholder": "Example: Our student committee wants to discuss a practical three-step plan for our Lahore book-collection drive. First, our priority is...",
-          "writingSample": "Our student committee met to discuss a practical three-step action plan for our weekend book-collection drive in Lahore. First, our top priority is collecting 150 clean storybooks for a nearby community school, which is realistic and feasible within two weeks. Second, each classroom prefect needs to bring two labelled cardboard boxes by Thursday so volunteers can sort books neatly by reading level. Third, two parents will coordinate van delivery on Saturday morning. Finally, we prepared a simple backup plan: if heavy rain causes an obstacle on Saturday, we will move delivery to Sunday afternoon.",
+          "writingPrompt": "Write a structured 65–110 word 3-step action plan for a weekend book-collection drive, including your realistic priority, what volunteers need to do, and a practical backup plan.",
+          "writingPlaceholder": "Example: Our student committee wants to discuss a practical three-step plan for our book-collection drive. First, our priority is...",
+          "writingSample": "Our student committee met to discuss a practical three-step action plan for our weekend book-collection drive. First, our top priority is collecting 150 clean storybooks for a nearby community school, which is realistic and feasible within two weeks. Second, each classroom prefect needs to bring two labelled cardboard boxes by Thursday so volunteers can sort books neatly by reading level. Third, two parents will coordinate van delivery on Saturday morning. Finally, we prepared a simple backup plan: if heavy rain causes an obstacle on Saturday, we will move delivery to Sunday afternoon.",
           "rubricKeywords": [
             "discuss",
             "practical",
@@ -20999,7 +20999,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Saying \"Your suggestion is not possible\" shuts down teamwork; acknowledging the idea and offering a realistic alternative keeps committees creative and united.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی ساتھی کے مشورے کا شائستگی سے جواب کیسے دیں اور وقت یا موسم کی رکاوٹ کی صورت میں عملی متبادل (alternative) کیسے پیش کریں۔",
           "scenario": {
-            "setting": "Campus Book-Drive Committee, Quetta",
+            "setting": "Campus Book-Drive Committee",
             "role": "Logistics Coordinator responding to a classmate’s idea of holding a three-day outdoor book stall right before exam week",
             "goal": "Appreciate the idea, note the tight deadline or rain risk, and propose a feasible alternative using \"alternative\", \"feasible\", \"postpone\", and \"deadline\"."
           },
@@ -21021,7 +21021,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Keep \"If\"-Clauses in Simple Present",
               "rule": "Even for tomorrow’s weather or deadlines, write \"If it rains tomorrow, we will postpone...\" — never \"If it will rain\".",
-              "example": "If rain reaches Quetta tomorrow morning, we will postpone the outdoor banner setup by two hours."
+              "example": "If rain reaches our area tomorrow morning, we will postpone the outdoor banner setup by two hours."
             },
             {
               "title": "Anchor Alternatives to Feasible Deadlines",
@@ -21062,9 +21062,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Kiran",
-              "line": "What if our Quetta book-drive committee runs a full three-day outdoor stall in the courtyard from Wednesday through Friday?",
+              "line": "What if our book-drive committee runs a full three-day outdoor stall in the courtyard from Wednesday through Friday?",
               "highlight": "full three-day outdoor stall",
-              "urduGloss": "کیا خیال ہے اگر ہماری کوئٹہ بک ڈرائیو کمیٹی بدھ سے جمعہ تک صحن میں تین دن کا آؤٹ ڈور اسٹال لگائے؟"
+              "urduGloss": "کیا خیال ہے اگر ہمارے بک ڈرائیو کمیٹی بدھ سے جمعہ تک صحن میں تین دن کا آؤٹ ڈور اسٹال لگائے؟"
             },
             {
               "speaker": "Tariq",
@@ -21115,7 +21115,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "That timeline feels tight — one realistic alternative could be running a focused Thursday courtyard stall.",
             "If it rains tomorrow morning, we will postpone the outdoor table and move inside before the deadline."
           ],
-          "speakPrompt": "Respond aloud for 45–60 seconds during a Quetta book-drive committee meeting. Thank a classmate for pitching an ambitious three-day outdoor stall, explain the tight exam deadline gracefully, propose one feasible alternative, and add a clean rainy-day conditional.",
+          "speakPrompt": "Respond aloud for 45–60 seconds during a book-drive committee meeting. Thank a classmate for pitching an ambitious three-day outdoor stall, explain the tight exam deadline gracefully, propose one feasible alternative, and add a clean rainy-day conditional.",
           "speakStarter": "\"I really appreciate your idea for ______; however, that timeline feels tight before our ______ deadline. One realistic alternative could be ______, and if it rains tomorrow, we will postpone ______.\"",
           "speakingFrame": [
             "Thank your classmate warmly before naming the tight deadline.",
@@ -21125,7 +21125,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. If it ______ tomorrow morning in Quetta, we will postpone the courtyard book stall.",
+              "prompt": "1. If it ______ tomorrow morning, we will postpone the courtyard book stall.",
               "opts": [
                 "will rain",
                 "rains",
@@ -21185,8 +21185,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 70–100 word polite committee note appreciating a teammate’s outdoor stall suggestion, explaining a deadline constraint, proposing one realistic alternative, and adding a rainy-day conditional.",
-          "writingPlaceholder": "Example: Thank you for suggesting a three-day outdoor book stall in Quetta. Although I love your energy, that timeline feels tight before Friday’s deadline...",
-          "writingSample": "Thank you for suggesting a three-day outdoor book stall for our Quetta campus book drive. Although I love your enthusiasm, that timeline feels tight because science practicals begin right before Friday’s packing deadline. One realistic alternative could be placing labelled donation boxes inside every homeroom all week while hosting one lively courtyard table during Thursday break. That adjusted schedule stays completely feasible for volunteers and still gathers plenty of clean storybooks. Furthermore, if it rains on Thursday morning, we will postpone the outdoor display and move straight into the hall.",
+          "writingPlaceholder": "Example: Thank you for suggesting a three-day outdoor book stall. Although I love your energy, that timeline feels tight before Friday’s deadline...",
+          "writingSample": "Thank you for suggesting a three-day outdoor book stall for our campus book drive. Although I love your enthusiasm, that timeline feels tight because science practicals begin right before Friday’s packing deadline. One realistic alternative could be placing labelled donation boxes inside every homeroom all week while hosting one lively courtyard table during Thursday break. That adjusted schedule stays completely feasible for volunteers and still gathers plenty of clean storybooks. Furthermore, if it rains on Thursday morning, we will postpone the outdoor display and move straight into the hall.",
           "rubricKeywords": [
             "alternative",
             "deadline",
@@ -21235,11 +21235,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Execute a fast-moving 6-turn contingency role-play on Sialkot’s school veranda when sudden morning rain hits 30 minutes before a student exhibition — calmly sorting out priorities and moving displays into the auditorium.",
-          "whyMatters": "True speaking fluency shines under mild real-life pressure: coordinating teammates briskly with clear questions (\"What should our top priority be right now?\") and exact prepositions (\"move ... into the auditorium\") turns chaos into teamwork.",
-          "urduIntro": "سیالکوٹ اسکول کے برآمدے میں تقریب کی صبح اچانک بارش شروع ہونے پر چھ جملوں کے تیز رفتار مکالمے کے ذریعے بیک اپ پلان فعال کریں اور تمام ٹیموں کو منظم انداز میں آڈیٹوریم میں منتقل کریں۔",
+          "whatToDo": "Execute a fast-moving 6-turn contingency role-play on the school veranda when sudden morning rain hits 30 minutes before a student exhibition — calmly sorting out priorities and moving displays into the auditorium.",
+          "whyMatters": "True speaking fluency shines under mild real-life pressure: coordinating teammates briskly with clear questions (\"What should our top priority be right now?\") and exact prepositions (\"move... into the auditorium\") turns chaos into teamwork.",
+          "urduIntro": "اسکول کے برآمدے میں تقریب کی صبح اچانک بارش شروع ہونے پر چھ جملوں کے تیز رفتار مکالمے کے ذریعے بیک اپ پلان فعال کریں اور تمام ٹیموں کو منظم انداز میں آڈیٹوریم میں منتقل کریں۔",
           "scenario": {
-            "setting": "School Veranda & Auditorium Entrance, Sialkot",
+            "setting": "School Veranda & Auditorium Entrance",
             "role": "Event Captains activating the rainy-day backup plan 30 minutes before parent visitors arrive",
             "goal": "Coordinate volunteers briskly using \"backup plan\", \"coordinate\", \"sort out\", \"priority\", and \"work out a solution\" with accurate question order and prepositions."
           },
@@ -21259,7 +21259,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "example": "What should our top priority be right now while rain is still light?"
             },
             {
-              "title": "Use \"Move ... Into\" for Indoor Spaces",
+              "title": "Use \"Move... Into\" for Indoor Spaces",
               "rule": "Say \"Let’s move the display stalls into the auditorium\" — never \"shift all stalls on auditorium\".",
               "example": "Two volunteer teams are moving the science posters into the auditorium right now."
             },
@@ -21302,9 +21302,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Nadia",
-              "line": "Look across the Sialkot courtyard — steady rain just started, and our parent guests arrive in thirty minutes!",
+              "line": "Look across the courtyard — steady rain just started, and our parent guests arrive in thirty minutes!",
               "highlight": "steady rain just started",
-              "urduGloss": "سیالکوٹ اسکول کے صحن کی طرف دیکھو — تیز بارش شروع ہو گئی ہے، اور والدین مہمان تیس منٹ میں پہنچنے والے ہیں!"
+              "urduGloss": "اسکول کے صحن کی طرف دیکھو — تیز بارش شروع ہو گئی ہے، اور والدین مہمان تیس منٹ میں پہنچنے والے ہیں!"
             },
             {
               "speaker": "Faisal",
@@ -21361,7 +21361,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "What should our top priority be right now as we activate our rainy-day backup plan?",
             "Let’s move the display stalls into the auditorium along the veranda while I sort out the signs."
           ],
-          "speakPrompt": "Deliver a brisk 60-second role-play briefing on Sialkot’s school veranda when rain starts 30 minutes before an exhibition. Reassure your committee, ask what the top priority should be, direct volunteers to move displays into the auditorium, and divide who will coordinate tables and sort out signage.",
+          "speakPrompt": "Deliver a brisk 60-second role-play briefing on the school veranda when rain starts 30 minutes before an exhibition. Reassure your committee, ask what the top priority should be, direct volunteers to move displays into the auditorium, and divide who will coordinate tables and sort out signage.",
           "speakStarter": "\"Stay calm — let’s activate our rainy-day backup plan right now. What should our top priority be? First, let’s move ______ into the auditorium along the veranda. If you coordinate ______, I will sort out ______ so we work out a solution on time.\"",
           "speakingFrame": [
             "Calm the team and activate the ready backup plan.",
@@ -21391,7 +21391,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "into",
               "category": "structure",
-              "explanation": "Use \"move ... into\" when transferring items inside an enclosed room or hall."
+              "explanation": "Use \"move... into\" when transferring items inside an enclosed room or hall."
             },
             {
               "id": "q3",
@@ -21430,9 +21430,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Steady, reassuring leadership rallies teammates faster than blame or panic."
             }
           ],
-          "writingPrompt": "Write a 70–100 word event recap describing how your Sialkot school team activated its rainy-day backup plan, moved stalls into the auditorium along the veranda, and sorted out priorities smoothly.",
-          "writingPlaceholder": "Example: Thirty minutes before our Sialkot school exhibition opened, steady rain forced our committee to activate its rainy-day backup plan...",
-          "writingSample": "Thirty minutes before our Sialkot school exhibition opened, steady morning rain forced our committee to activate its rainy-day backup plan. Instead of panicking, we asked what our top priority should be and protected every fragile paper chart and solar circuit first. Four volunteers quickly moved the display stalls along the covered veranda into the auditorium while I coordinated table spacing down both aisles. Meanwhile, my co-captain sorted out the indoor microphone desk and entrance signs. Because we worked out a calm solution together, every exhibit stood dry and ready early.",
+          "writingPrompt": "Write a 70–100 word event recap describing how your school team activated its rainy-day backup plan, moved stalls into the auditorium along the veranda, and sorted out priorities smoothly.",
+          "writingPlaceholder": "Example: Thirty minutes before our school exhibition opened, steady rain forced our committee to activate its rainy-day backup plan...",
+          "writingSample": "Thirty minutes before our school exhibition opened, steady morning rain forced our committee to activate its rainy-day backup plan. Instead of panicking, we asked what our top priority should be and protected every fragile paper chart and solar circuit first. Four volunteers quickly moved the display stalls along the covered veranda into the auditorium while I coordinated table spacing down both aisles. Meanwhile, my co-captain sorted out the indoor microphone desk and entrance signs. Because we worked out a calm solution together, every exhibit stood dry and ready early.",
           "rubricKeywords": [
             "backup",
             "priority",
@@ -21443,7 +21443,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingChecklist": [
             "Explain how your team calmly activated its rainy-day backup plan.",
-            "Use accurate phrasing (\"top priority\", \"moved ... into the auditorium\", \"sorted out\").",
+            "Use accurate phrasing (\"top priority\", \"moved... into the auditorium\", \"sorted out\").",
             "Show how dividing roles helped everyone work out a smooth solution on time."
           ],
           "connectedSpeech": [
@@ -21481,11 +21481,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Lead a confident 2-minute problem-solving pitch at the Rawalpindi Student Organizers Forum, combining friendly advice, fair compromise, and clean first-conditional backup plans.",
+          "whatToDo": "Lead a confident 2-minute problem-solving pitch at the Student Organizers Forum, combining friendly advice, fair compromise, and clean first-conditional backup plans.",
           "whyMatters": "Completing this Developing Stage capstone demonstrates you can advise peers, resolve clashes, and plan projects independently as you enter Intermediate fluency.",
           "urduIntro": "یہ ڈیولپنگ اسٹیج کا اختتامی چیک پوائنٹ ہے! اس سبق میں آپ دو منٹ کا مسئلہ حل کرنے کا منصوبہ پیش کریں گے اور \"If we divide tasks, it will be easier\" نیز \"solve this problem\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Student Organizers Planning Forum — Main Hall, Rawalpindi",
+            "setting": "Student Organizers Planning Forum — Main Hall",
             "role": "Student project lead presenting a practical solution and backup plan for a busy school showcase",
             "goal": "Pitch a calm 2-minute solution combining modals, compromise, and first conditionals while avoiding \"If we will...\" and \"solve out\"."
           },
@@ -21502,7 +21502,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Keep \"If + Present Simple -> Will + Base Verb\"",
               "rule": "Check every future plan aloud: \"If we divide tasks, it will be easier\", \"If rain arrives, we will move indoors\".",
-              "example": "If we coordinate volunteers early, our Rawalpindi showcase will run without a single delay."
+              "example": "If we coordinate volunteers early, our showcase will run without a single delay."
             },
             {
               "title": "Say \"Solve [Problem]\" or \"Work Out a Solution\"",
@@ -21548,9 +21548,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Teacher Kamran",
-              "line": "Welcome to our Rawalpindi Student Organizers Planning Forum, Tariq! What school obstacle is your team tackling today?",
+              "line": "Welcome to our Student Organizers Planning Forum, Tariq! What school obstacle is your team tackling today?",
               "highlight": "Student Organizers Planning Forum",
-              "urduGloss": "طارق، راولپنڈی اسٹوڈنٹ آرگنائزرز پلاننگ فورم میں خوش آمدید! آج آپ کی ٹیم کس اسکول رکاوٹ کو حل کر رہی ہے؟"
+              "urduGloss": "طارق، اسٹوڈنٹ آرگنائزرز پلاننگ فورم میں خوش آمدید! آج آپ کی ٹیم کس اسکول رکاوٹ کو حل کر رہی ہے؟"
             },
             {
               "speaker": "Tariq",
@@ -21635,7 +21635,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Both Rawalpindi student societies ______ a fair compromise after listening to each club’s priority.",
+              "prompt": "3. Both student societies ______ a fair compromise after listening to each club’s priority.",
               "opts": [
                 "said",
                 "did",
@@ -21671,8 +21671,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a polished 65–115 word Developing Stage capstone plan explaining how your school team will solve an upcoming event clash or weather obstacle, including realistic advice, a fair compromise, and a first-conditional backup plan.",
-          "writingPlaceholder": "Example: At our Rawalpindi planning forum, our team met to discuss how to solve Friday's auditorium overlap...",
-          "writingSample": "At our Rawalpindi student forum, two clubs met to discuss how to solve Friday’s auditorium schedule clash. First, we talked it through calmly and agreed to reach a compromise by moving stage setup earlier by thirty minutes so both priorities stay feasible. If we divide tasks cleanly across three teams, coordinating seating and sound will run smoothly. Unless every lead confirms volunteers before Thursday’s deadline, minor delays could create an obstacle. Finally, if rain affects outdoor areas, our practical backup plan opens two covered classrooms immediately.",
+          "writingPlaceholder": "Example: At our planning forum, our team met to discuss how to solve Friday's auditorium overlap...",
+          "writingSample": "At our student forum, two clubs met to discuss how to solve Friday’s auditorium schedule clash. First, we talked it through calmly and agreed to reach a compromise by moving stage setup earlier by thirty minutes so both priorities stay feasible. If we divide tasks cleanly across three teams, coordinating seating and sound will run smoothly. Unless every lead confirms volunteers before Thursday’s deadline, minor delays could create an obstacle. Finally, if rain affects outdoor areas, our practical backup plan opens two covered classrooms immediately.",
           "rubricKeywords": [
             "compromise",
             "solve",
@@ -21840,7 +21840,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate stress and clear past-tense narration make your story sound natural and keep listeners interested in the place you visited.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تاریخی مقام کے بارے میں ماضی کے افعال اور درست سٹریس کے ساتھ کیسے کہانی بیان کریں۔",
           "scenario": {
-            "setting": "Pre-Trip Cultural Heritage Briefing — School Auditorium, Lahore",
+            "setting": "Pre-Trip Cultural Heritage Briefing — School Auditorium",
             "role": "Student sharing a recent visit to Lahore Fort with classmates",
             "goal": "Describe the visit using past-tense verbs, vivid details, and correctly stressed words like heritage, architectural, magnificent."
           },
@@ -21888,8 +21888,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "very much magnificent",
-              "naturalEnglish": "truly magnificent",
+              "commonSlip": "The carved sandstone gateway looked very much magnificent at sunrise.",
+              "naturalEnglish": "The carved sandstone gateway looked truly magnificent at sunrise.",
               "urduHint": "اردو میں ہم \"بہت شاندار\" کہتے ہیں، لیکن انگریزی میں \"very much\" نہیں لگتا۔",
               "explanation": "\"Magnificent\" already conveys strong praise; add an adverb like \"truly\" or \"very\" without \"much\"."
             },
@@ -22325,7 +22325,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Talking about heritage helps you share culture confidently and lets listeners picture the place vividly, while accurate stress makes you sound natural.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے فعل اور passive voice کے ساتھ کسی تاریخی مقام کی سیر کیسے بیان کی جائے اور اہم الفاظ کی صحیح ادائیگی کیسے کی جائے۔",
           "scenario": {
-            "setting": "History Room & Rohtas Fort Heritage Tour Role-Play — Rawalpindi / Lahore",
+            "setting": "History Room & Rohtas Fort Heritage Tour Role-Play",
             "role": "Student Museum Guide hosting a visiting school guest and explaining how historic gates, arches, and inscriptions were built",
             "goal": "Use past and present passive voice (\"was built\", \"was constructed\", \"were carved\", \"is preserved\") naturally during a 6-turn live heritage Q&A."
           },
@@ -23052,7 +23052,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "urduIntro": "بادشاہی مسجد اور اندرونِ لاہور کے صحن میں کوئٹہ سے آئے مہمان طلبہ کی میزبانی کرتے ہوئے چھ جملوں کے تیز رفتار مکالمے میں مقام کی تاریخ، فضا اور آداب کی رہنمائی کی مشق کریں۔",
           "scenario": {
             "setting": "Badshahi Mosque & Walled City Courtyard — Lahore",
-            "role": "Lahore Student Host leading visiting exchange students on a morning guided tour of Badshahi Mosque’s sandstone terrace and main courtyard",
+            "role": "Student Heritage Host leading visiting exchange students on a morning guided tour of Badshahi Mosque’s sandstone terrace and main courtyard",
             "goal": "Welcome visitors warmly, share clear architectural history, describe the peaceful atmosphere, and explain courtyard etiquette politely using \"landmark\", \"atmosphere\", \"courtyard\", and \"guided tour\"."
           },
           "spotTheSlip": {
@@ -23114,7 +23114,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Bilal",
-              "line": "Welcome to Badshahi Mosque! We are delighted to host your Quetta school group for this morning’s guided tour.",
+              "line": "Welcome to Badshahi Mosque! We are delighted to host your visiting school group for this morning’s guided tour.",
               "highlight": "Welcome to Badshahi Mosque",
               "urduGloss": "بادشاہی مسجد میں خوش آمدید! آج صبح کے رہنمائی والے دورے میں کوئٹہ سے آئے آپ کے اسکول گروپ کی میزبانی کر کے ہمیں بے حد خوشی ہو رہی ہے۔"
             },
@@ -23297,7 +23297,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Sharing clear, past-tense stories helps listeners picture the place and improves your fluency and confidence when describing real experiences.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے افعال اور تفصیلی الفاظ استعمال کرتے ہوئے کسی تاریخی مقام کے بارے میں دلچسپ کہانی کیسے بیان کی جائے۔",
           "scenario": {
-            "setting": "Cultural Heritage Mini-Documentary Showcase — Media Lab, Islamabad",
+            "setting": "Cultural Heritage Mini-Documentary Showcase — School Media Lab",
             "role": "Student presenter describing a recent visit to Lahore Fort for the school documentary",
             "goal": "Deliver a smooth, past-tense story that includes at least three heritage-related words and correct word stress, then answer follow-up questions."
           },
@@ -23351,8 +23351,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "In English, \"one of the\" is followed by a plural noun."
             },
             {
-              "commonSlip": "four hundred years back",
-              "naturalEnglish": "four hundred years ago",
+              "commonSlip": "These historic courtyard arches were built four hundred years back.",
+              "naturalEnglish": "These historic courtyard arches were built four hundred years ago.",
               "urduHint": "وقت کے لیے \"back\" کی بجائے \"ago\" استعمال ہوتا ہے۔",
               "explanation": "\"Ago\" is the standard preposition for indicating how long ago something happened."
             }
@@ -23651,7 +23651,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear proposals help the school adopt practical solutions and show you can speak confidently in formal settings.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح پانی یا توانائی بچانے کے لیے ایک مختصر تجویز پیش کی جاتی ہے اور دوسروں کی رائے کو مؤدبانہ انداز میں شامل کیا جاتا ہے۔",
           "scenario": {
-            "setting": "Campus Water-Saving Action Meeting — School Courtyard, Multan",
+            "setting": "Campus Water-Saving Action Meeting — School Courtyard",
             "role": "Student presenting a water-saving proposal to peers and the principal",
             "goal": "Explain the problem, suggest a practical solution, and state the benefit using polite modals."
           },
@@ -23789,7 +23789,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. To prevent daily water waste near the Multan courtyard, we ______ to repair five leaking taps.",
+              "prompt": "2. To prevent daily water waste near the courtyard, we ______ to repair five leaking taps.",
               "opts": [
                 "need",
                 "must have",
@@ -23872,7 +23872,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During a Multan school courtyard planning meeting when refining a proposal sentence:",
+            "situation": "During a school courtyard planning meeting when refining a proposal sentence:",
             "phrases": [
               "Sorry — could you suggest a practical solution to us, rather than \"suggest us a solution\"?",
               "Let me phrase that cleanly: we need to fix the leaking taps, not \"must have to fix\".",
@@ -23896,7 +23896,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A well-structured email shows respect, clarity, and increases the chance your suggestion will be acted on.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ایک مؤثر اور شائستہ ای-میل لکھ کر اپنے اسکول کے پرنسپل کو توانائی یا پانی کی بچت کی تجویز پیش کی جائے۔",
           "scenario": {
-            "setting": "Computer Lab Energy-Saving Email Draft – IT Lab, Karachi",
+            "setting": "Computer Lab Energy-Saving Email Draft – IT Lab",
             "role": "Student drafting an email to the principal about installing motion-sensor lights",
             "goal": "Compose a clear subject line, purpose sentence, benefit statement, and polite closing within 80–120 words."
           },
@@ -24022,7 +24022,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Dear Principal, I am ______ to propose placing clearly labelled recycling bins beside the Karachi IT lab.",
+              "prompt": "1. Dear Principal, I am ______ to propose placing clearly labelled recycling bins beside the IT lab.",
               "opts": [
                 "begging to state",
                 "writing",
@@ -24083,7 +24083,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving or energy-saving solution for the school.",
           "writingPlaceholder": "Example: Subject: Water-Saving Initiative – …\\nI am writing to propose installing rain-water collectors in the school courtyard…",
-          "writingSample": "Subject: Energy-Saving Proposal for Our IT Lab\n\nDear Principal,\n\nI am writing this formal email to propose installing motion-sensor LED lights in our Karachi computer lab. One clear benefit of this proposal is cutting wasted daytime electricity by nearly twenty percent while lowering monthly utility bills. Our student eco-committee would be glad to share cost estimates at your convenience. Thank you for considering our polite request, and I look forward to hearing from you.\n\nSincerely,\nSaad Khan",
+          "writingSample": "Subject: Energy-Saving Proposal for Our IT Lab Dear Principal, I am writing this formal email to propose installing motion-sensor LED lights in our computer lab. One clear benefit of this proposal is cutting wasted daytime electricity by nearly twenty percent while lowering monthly utility bills. Our student eco-committee would be glad to share cost estimates at your convenience. Thank you for considering our polite request, and I look forward to hearing from you. Sincerely,\nSaad Khan",
           "rubricKeywords": [
             "subject",
             "proposal",
@@ -24112,7 +24112,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "When reading a draft formal email aloud in the Karachi IT lab and modernizing outdated phrases:",
+            "situation": "When reading a draft formal email aloud in the IT lab and modernizing outdated phrases:",
             "phrases": [
               "Let me replace \"I beg to state\" with clear modern English: \"I am writing to propose...\"",
               "Instead of \"Kindly do the needful\", let me close with \"Thank you for considering our proposal.\"",
@@ -24136,7 +24136,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear, respectful proposals show leadership and help the school adopt sustainable solutions that benefit students and the community.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح اسکول کے ماحول کو بہتر بنانے کے لیے ایک مؤثر اور شائستہ تجویز پیش کی جائے۔",
           "scenario": {
-            "setting": "School Admin Office, Islamabad – Vice Principal’s desk",
+            "setting": "School Admin Office – Vice Principal’s desk",
             "role": "Member of the Eco-Committee pitching a shade-tree or paper-recycling plan",
             "goal": "Explain the problem, suggest a practical solution, and answer budget or timing queries confidently."
           },
@@ -24274,7 +24274,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Right now our Islamabad campus ______ a mild shortage of shaded seating near the science block.",
+              "prompt": "2. Right now our campus ______ a mild shortage of shaded seating near the science block.",
               "opts": [
                 "is having",
                 "has",
@@ -24323,7 +24323,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a formal email of 80–120 words to the principal proposing either a shade-tree planting or a paper-recycling program, including the problem, solution, cost estimate, and a polite request for approval.",
           "writingPlaceholder": "Subject: Proposal for ___\nDear Principal,\nI am writing to propose ___ because ___. The estimated cost is ___. Could you please consider approving this plan?\nThank you,\n[Your Name]",
-          "writingSample": "During our Islamabad eco-committee pitch to the Vice Principal, we presented a sustainable proposal to help our courtyard cope with intense summer heat while conserving water. First, planting ten hardy neem saplings along the western walkway provides natural shade and cools nearby classrooms within two years. Second, placing colour-coded recycling bins beside every corridor lets students separate clean paper easily. Because our modest budget starts with donated saplings and volunteer watering rosters, the administration can approve a practical pilot immediately without straining school funds.",
+          "writingSample": "During our eco-committee pitch to the Vice Principal, we presented a sustainable proposal to help our courtyard cope with intense summer heat while conserving water. First, planting ten hardy neem saplings along the western walkway provides natural shade and cools nearby classrooms within two years. Second, placing colour-coded recycling bins beside every corridor lets students separate clean paper easily. Because our modest budget starts with donated saplings and volunteer watering rosters, the administration can approve a practical pilot immediately without straining school funds.",
           "rubricKeywords": [
             "sustainable",
             "conserve",
@@ -24376,7 +24376,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear summarising shows you understand the problem, and a well-structured email convinces decision-makers to act on sustainable ideas.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ مقامی رپورٹ کے اہم نکات کیسے مختصر بول چال میں پیش کریں اور پرنسپل کو ایک باقاعدہ ای-میل کیسے لکھیں۔",
           "scenario": {
-            "setting": "School Library, Lahore – reviewing a report on a solar-fan and rain-water harvesting project",
+            "setting": "School Library – reviewing a report on a solar-fan and rain-water harvesting project",
             "role": "Student presenter summarizing the report and drafting an email to the principal",
             "goal": "Deliver a 2-minute spoken brief that highlights the problem, solution and benefits, then compose an 80-120 word formal email proposing the actions."
           },
@@ -24424,8 +24424,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "new solar equipments",
-              "naturalEnglish": "new solar equipment",
+              "commonSlip": "Our committee proposed installing new solar equipments in the library.",
+              "naturalEnglish": "Our committee proposed installing new solar equipment in the library.",
               "urduHint": "اردو میں \"نئی سولر آلات\" کا ترجمہ \"new solar equipment\" ہوتا ہے، کیونکہ equipment غیر شمار شدہ ہے۔",
               "explanation": "\"Equipment\" is uncountable, so it stays singular regardless of quantity."
             },
@@ -24493,7 +24493,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Installing rain-water harvesting tanks could provide about a third of our daily water needs."
           ],
           "speakPrompt": "Summarize the key findings of the solar-fan and rain-water harvesting report in a 2-minute brief for your classmates.",
-          "speakStarter": "\"Good news for our school: the Lahore report shows that simple solar equipment and rainwater harvesting can ______. To implement this sustainably, our committee proposes ______.\"",
+          "speakStarter": "\"Good news for our school: the report shows that simple solar equipment and rainwater harvesting can ______. To implement this sustainably, our committee proposes ______.\"",
           "speakingFrame": [
             "1. State the problem: \"Our school loses ___ water each month.\"",
             "2. Present the solution and benefit: \"Installing ___ will ___ and ___.\"",
@@ -24502,7 +24502,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Installing new solar ______ on the Lahore science wing keeps fans running during afternoon outages.",
+              "prompt": "1. Installing new solar ______ on the science wing keeps fans running during afternoon outages.",
               "opts": [
                 "equipments",
                 "an equipment",
@@ -24562,8 +24562,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a formal email (80–120 words) to your principal proposing the installation of a solar-powered fan and rain-water harvesting system, mentioning the problem, solution, benefits, and a request for a meeting.",
-          "writingPlaceholder": "Subject: Proposal for Solar Fan and Rain-Water Harvesting\nDear Principal ...\nI am writing to ...\nThank you, ...",
-          "writingSample": "Subject: Action Proposal for Solar Fans and Water Conservation\n\nDear Principal Khan,\n\nI am writing this email to submit a practical action proposal for rooftop solar fans and rainwater harvesting tanks. Our recent conservation audit showed that leaking taps waste over 1,500 litres monthly while electricity bills keep rising. A clear benefit of this sustainable plan is cutting cooling power use by twenty percent and supplying clean garden water year-round. Could we meet next Tuesday to discuss next steps?\n\nSincerely,\nAyesha Ahmed",
+          "writingPlaceholder": "Subject: Proposal for Solar Fan and Rain-Water Harvesting\nDear Principal...\nI am writing to...\nThank you,...",
+          "writingSample": "Subject: Action Proposal for Solar Fans and Water Conservation Dear Principal Khan, I am writing this email to submit a practical action proposal for rooftop solar fans and rainwater harvesting tanks. Our recent conservation audit showed that leaking taps waste over 1,500 litres monthly while electricity bills keep rising. A clear benefit of this sustainable plan is cutting cooling power use by twenty percent and supplying clean garden water year-round. Could we meet next Tuesday to discuss next steps? Sincerely,\nAyesha Ahmed",
           "rubricKeywords": [
             "sustainable",
             "conserve",
@@ -24616,7 +24616,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Complaints vent anger without changing anything; courteous, solution-first proposals earn respect from principals, facilities teams, and community councils.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ عام شکایات کو شائستہ اور تعمیری زبان میں قابلِ عمل باضابطہ تجاویز (formal proposals) میں کیسے تبدیل کیا جائے۔",
           "scenario": {
-            "setting": "Student Council & Facilities Desk — Karachi",
+            "setting": "Student Council & Facilities Desk",
             "role": "Student Council Secretary drafting a courteous formal request to establish a monthly maintenance log for campus water coolers and corridor fans",
             "goal": "Replace blunt complaints with diplomatic proposals using \"feasible\", \"maintenance\", \"put forward\", and \"proposal\" cleanly."
           },
@@ -24679,9 +24679,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Zoya",
-              "line": "Look at this draft note to the Karachi facilities office — it says \"Nobody cares about the warm water coolers.\" That sounds way too blunt!",
+              "line": "Look at this draft note to the facilities office — it says \"Nobody cares about the warm water coolers.\" That sounds way too blunt!",
               "highlight": "sounds way too blunt",
-              "urduGloss": "کراچی کے فیسلٹیز آفس کے لیے یہ مسودہ دیکھو — اس میں لکھا ہے \"کوئی گرم کولروں کی پرواہ نہیں کرتا۔\" یہ بہت سخت لگتا ہے!"
+              "urduGloss": "اسکول کے فیسلٹیز آفس کے لیے یہ مسودہ دیکھو — اس میں لکھا ہے \"کوئی گرم کولروں کی پرواہ نہیں کرتا۔\" یہ بہت سخت لگتا ہے!"
             },
             {
               "speaker": "Adnan",
@@ -24732,7 +24732,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "We would like to put forward a feasible monthly maintenance checklist for our campus coolers.",
             "Thank you for reviewing our courteous proposal; we would appreciate your guidance at your convenience."
           ],
-          "speakPrompt": "Speak for 60 seconds presenting a diplomatic proposal to your Karachi school facilities coordinator about two warm drinking coolers. State the observation neutrally, put forward a feasible maintenance checklist with student support, and close courteously.",
+          "speakPrompt": "Speak for 60 seconds presenting a diplomatic proposal to your school facilities coordinator about two warm drinking coolers. State the observation neutrally, put forward a feasible maintenance checklist with student support, and close courteously.",
           "speakStarter": "\"Thank you for your time today. Two coolers near ______ currently require filter maintenance. Our student council would like to put forward a feasible proposal: ______. We would appreciate ______ at your convenience.\"",
           "speakingFrame": [
             "State the campus observation calmly without blame.",
@@ -24754,7 +24754,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Regular monthly filter ______ prevents costly breakdowns during hot Karachi afternoons.",
+              "prompt": "2. Regular monthly filter ______ prevents costly breakdowns during hot afternoons.",
               "opts": [
                 "maintaining",
                 "maintenances",
@@ -24802,8 +24802,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write an 80–105 word diplomatic formal email to your school facilities coordinator proposing a feasible monthly maintenance log for water coolers without sounding accusatory.",
-          "writingPlaceholder": "Example: Subject: Feasible Monthly Maintenance Log for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Karachi Student Council...",
-          "writingSample": "Subject: Feasible Monthly Maintenance Proposal for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Karachi Student Council to put forward a feasible maintenance proposal before summer temperatures peak. Currently, two ground-floor drinking coolers require routine filter maintenance to keep water cool between classes. To support your staff, student prefects would be glad to log weekly flow and temperature checks on a simple clipboard checklist. Regular inspections prevent expensive breakdowns and keep every learner hydrated. Thank you for considering our proposal; we would appreciate your guidance at your convenience. Sincerely, Zoya Ahmed.",
+          "writingPlaceholder": "Example: Subject: Feasible Monthly Maintenance Log for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Student Council...",
+          "writingSample": "Subject: Feasible Monthly Maintenance Proposal for Campus Water Coolers. Dear Facilities Coordinator, I am writing on behalf of our Student Council to put forward a feasible maintenance proposal before summer temperatures peak. Currently, two ground-floor drinking coolers require routine filter maintenance to keep water cool between classes. To support your staff, student prefects would be glad to log weekly flow and temperature checks on a simple clipboard checklist. Regular inspections prevent expensive breakdowns and keep every learner hydrated. Thank you for considering our proposal; we would appreciate your guidance at your convenience. Sincerely, Zoya Ahmed.",
           "rubricKeywords": [
             "feasible",
             "maintenance",
@@ -24852,11 +24852,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Run a composed 6-turn committee negotiation in the Principal’s Conference Room in Islamabad — defending a campus paper-and-energy conservation pilot with a phased timeline, measurable savings targets, and clear student follow-through.",
+          "whatToDo": "Run a composed 6-turn committee negotiation in the Principal’s Conference Room — defending a campus paper-and-energy conservation pilot with a phased timeline, measurable savings targets, and clear student follow-through.",
           "whyMatters": "Real decision-makers ask tough questions about cost, schedule, and accountability — negotiating a phased pilot calmly turns a \"maybe later\" into an immediate \"approved\".",
-          "urduIntro": "اسلام آباد میں پرنسپل کے کانفرنس روم میں چھ جملوں کے مکالمے کے ذریعے اسکول کمیٹی کے ساتھ بجٹ، وقت اور قابلِ پیمائش نتائج پر پُراعتماد مذاکرات کی مشق کریں۔",
+          "urduIntro": "پرنسپل کے کانفرنس روم میں چھ جملوں کے مکالمے کے ذریعے اسکول کمیٹی کے ساتھ بجٹ، وقت اور قابلِ پیمائش نتائج پر پُراعتماد مذاکرات کی مشق کریں۔",
           "scenario": {
-            "setting": "Principal’s Conference Room — Islamabad",
+            "setting": "Principal’s Conference Room",
             "role": "Student Eco-Committee Chair negotiating a phased budget and 4-week timeline with the School Finance & Facilities Committee",
             "goal": "Negotiate calmly using \"committee\", \"measurable\", \"implement\", \"follow through\", and \"cut down on\" while keeping costs realistic."
           },
@@ -24919,9 +24919,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Committee Chair",
-              "line": "Thank you for presenting your Islamabad campus energy-saving proposal. Before we approve it, how can we be sure costs stay realistic?",
+              "line": "Thank you for presenting your campus energy-saving proposal. Before we approve it, how can we be sure costs stay realistic?",
               "highlight": "how can we be sure costs stay realistic",
-              "urduGloss": "اسلام آباد کیمپس میں توانائی بچانے کی تجویز پیش کرنے کا شکریہ۔ منظوری سے پہلے ہم کیسے یقین کر لیں کہ اخراجات عملی حدود میں رہیں گے؟"
+              "urduGloss": "کیمپس میں توانائی بچانے کی تجویز پیش کرنے کا شکریہ۔ منظوری سے پہلے ہم کیسے یقین کر لیں کہ اخراجات عملی حدود میں رہیں گے؟"
             },
             {
               "speaker": "Omar",
@@ -24978,7 +24978,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Starting with a four-week lab pilot fits within a modest budget and proves measurable energy savings.",
             "Our rotating student roster ensures the committee will follow through on every weekly check."
           ],
-          "speakPrompt": "Deliver a 60-second closing negotiation pitch in the Principal’s Conference Room in Islamabad. Propose implementing a 4-week pilot that fits within a modest budget, explain how you will cut down on waste with measurable readings, and guarantee student follow-through.",
+          "speakPrompt": "Deliver a 60-second closing negotiation pitch in the Principal’s Conference Room. Propose implementing a 4-week pilot that fits within a modest budget, explain how you will cut down on waste with measurable readings, and guarantee student follow-through.",
           "speakStarter": "\"Thank you for reviewing our proposal. To keep costs realistic, we recommend implementing a ______ pilot that fits within a modest budget. By tracking ______, we will deliver measurable proof that we cut down on ______, and our rotating committee will follow through ______.\"",
           "speakingFrame": [
             "Propose a phased timeline (\"implementing a four-week pilot that fits within a modest budget\").",
@@ -25047,9 +25047,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Concrete risk mitigation earns instant trust from senior school leaders."
             }
           ],
-          "writingPrompt": "Write an 80–105 word formal summary of your committee negotiation in Islamabad, explaining the 4-week pilot timeline, modest budget, measurable energy-saving metric, and student follow-through plan.",
-          "writingPlaceholder": "Example: Following our meeting in the Principal’s Conference Room in Islamabad, our sustainability committee refined a four-week energy-saving pilot...",
-          "writingSample": "Following our meeting in the Principal’s Conference Room in Islamabad, our student sustainability committee refined a practical four-week energy-saving pilot. Because starting with four computer labs fits comfortably within a modest budget, the school can implement the timeline immediately without financial strain. Every Friday afternoon, a rotating pair of senior and junior prefects will record meter readings alongside our IT teacher to deliver measurable proof that switching off idle monitors cuts down on daytime electricity waste. This structured roster guarantees our committee will follow through reliably before requesting full-campus approval.",
+          "writingPrompt": "Write an 80–105 word formal summary of your committee negotiation, explaining the 4-week pilot timeline, modest budget, measurable energy-saving metric, and student follow-through plan.",
+          "writingPlaceholder": "Example: Following our meeting in the Principal’s Conference Room, our sustainability committee refined a four-week energy-saving pilot...",
+          "writingSample": "Following our meeting in the Principal’s Conference Room, our student sustainability committee refined a practical four-week energy-saving pilot. Because starting with four computer labs fits comfortably within a modest budget, the school can implement the timeline immediately without financial strain. Every Friday afternoon, a rotating pair of senior and junior prefects will record meter readings alongside our IT teacher to deliver measurable proof that switching off idle monitors cuts down on daytime electricity waste. This structured roster guarantees our committee will follow through reliably before requesting full-campus approval.",
           "rubricKeywords": [
             "committee",
             "measurable",
@@ -25102,7 +25102,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear proposals and professional emails show you can influence change and communicate respectfully with school leaders.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اسکول میں پانی یا توانائی بچانے کے لیے مؤثر پیشکش کیسے دیں اور پرنسپل کو رسمی ای-میل کیسے لکھیں۔",
           "scenario": {
-            "setting": "School Sustainability Council Pitch Day — Assembly Hall, Peshawar",
+            "setting": "School Sustainability Council Pitch Day — Assembly Hall",
             "role": "Student presenter pitching a water-saving idea to the council and then emailing the principal",
             "goal": "Present a 2-minute spoken proposal confidently and write a formal email requesting approval."
           },
@@ -25228,7 +25228,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Thank you for reviewing our Peshawar campus proposal; we look forward to ______ from you soon.",
+              "prompt": "1. Thank you for reviewing our campus proposal; we look forward to ______ from you soon.",
               "opts": [
                 "hear",
                 "heard",
@@ -25289,7 +25289,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a formal email of 80–120 words to your principal proposing a water-saving measure for the school and requesting approval.",
           "writingPlaceholder": "Example: Dear Principal Khan, I am writing to propose installing sensor-activated taps in the school restrooms…",
-          "writingSample": "Subject: Sustainable Water Conservation Proposal\n\nDear Principal Khan,\n\nI am writing this email to present our student council’s water conservation proposal for installing automatic shut-off taps across school washrooms. This sustainable upgrade can cut daily water waste by thirty percent and reduce utility bills. We would appreciate it if you could review our modest budget estimate by Friday, and we are glad to clarify any cost detail in a brief meeting. Thank you for considering our polite request.\n\nSincerely,\nFatima Ahmed",
+          "writingSample": "Subject: Sustainable Water Conservation Proposal Dear Principal Khan, I am writing this email to present our student council’s water conservation proposal for installing automatic shut-off taps across school washrooms. This sustainable upgrade can cut daily water waste by thirty percent and reduce utility bills. We would appreciate it if you could review our modest budget estimate by Friday, and we are glad to clarify any cost detail in a brief meeting. Thank you for considering our polite request. Sincerely,\nFatima Ahmed",
           "rubricKeywords": [
             "sustainable",
             "conserve",
@@ -25305,7 +25305,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u4",
-            "prompt": "Bridge from Unit 13: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your Peshawar school assembly.",
+            "prompt": "Bridge from Unit 13: connect caring for historic campus architecture with presenting a formal, feasible sustainability proposal for your school assembly.",
             "answerHint": "Try \"Just as historic courtyards remain preserved through regular maintenance, our committee puts forward a feasible proposal to cut down on campus water waste.\""
           },
           "connectedSpeech": [
@@ -25456,7 +25456,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A clear structure helps the audience follow your ideas, makes you sound confident, and leaves a lasting impression during school assemblies.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تین منٹ کی صبح کی اسمبلی میں دلچسپ سوال سے آغاز کیسے کریں، دو اہم نکات کو واضح طور پر پیش کریں اور ایک یادگار نتیجہ کے ساتھ اختتام کریں۔",
           "scenario": {
-            "setting": "Morning Assembly Auditorium, Lahore – preparing a talk about a new 15-minute reading initiative",
+            "setting": "Morning Assembly Auditorium – preparing a talk about a new 15-minute reading initiative",
             "role": "Student speaker presenting to peers and teachers",
             "goal": "Deliver a well-structured 3-minute talk that engages the audience, clearly outlines two benefits of the reading initiative, and ends with a strong call-to-action."
           },
@@ -25642,8 +25642,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing your 3-minute assembly talk: introduce yourself, give a hook, outline two benefits of the reading initiative, and end with a call-to-action.",
-          "writingPlaceholder": "Example: Good morning, I’m ... First, ...; second, ...; so let’s ...",
-          "writingSample": "Good morning everyone! Have you ever noticed how fifteen calm minutes of morning reading transforms our entire school day? My name is Hamza, and today I will talk about our new student reading initiative in Lahore. First, starting with an engaging opening hook and clear signposts helps every assembly audience follow our goals immediately. Second, pairing senior mentors with younger readers builds genuine fluency and makes every classmate far more confident on stage. My key takeaway is simple: bring one storybook tomorrow morning and help our whole campus grow together.",
+          "writingPlaceholder": "Example: Good morning, I’m... First,...; second,...; so let’s...",
+          "writingSample": "Good morning everyone! Have you ever noticed how fifteen calm minutes of morning reading transforms our entire school day? My name is Hamza, and today I will talk about our new student reading initiative. First, starting with an engaging opening hook and clear signposts helps every assembly audience follow our goals immediately. Second, pairing senior mentors with younger readers builds genuine fluency and makes every classmate far more confident on stage. My key takeaway is simple: bring one storybook tomorrow morning and help our whole campus grow together.",
           "rubricKeywords": [
             "hook",
             "signpost",
@@ -25677,7 +25677,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "On stage at Lahore morning assembly if you lose your place or catch an intro slip:",
+            "situation": "On stage at morning assembly if you lose your place or catch an intro slip:",
             "phrases": [
               "Let me pause one second and signpost my second key point clearly.",
               "Sorry — my name is Hamza (not \"Myself Hamza\"), and today I will talk about our reading initiative.",
@@ -25701,7 +25701,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Handling follow-up questions smoothly shows confidence, keeps the audience engaged, and reinforces your main message.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ پیشکش کے بعد سوالات کا جواب کیسے شائستگی سے دیں اور ایک مثال شامل کر کے اپنی بات واضح کریں۔",
           "scenario": {
-            "setting": "Inter-School Youth Leadership Forum — Conference Room, Islamabad",
+            "setting": "Inter-School Youth Leadership Forum — Conference Room",
             "role": "Youth leader presenting a 3-minute talk on student volunteering",
             "goal": "After finishing the talk, answer a peer’s question calmly using the thank-answer-example pattern."
           },
@@ -25875,7 +25875,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Which Q&A answer handles an unexpected budget question with the strongest composure?",
+              "prompt": "5. Which Q&An answer handles an unexpected budget question with the strongest composure?",
               "opts": [
                 "I am not knowing the price, ask someone else.",
                 "Thank you for asking — I do not have the exact printing quote yet, though I will email the confirmed figure tomorrow.",
@@ -25888,7 +25888,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing how you answered a follow-up question after your short talk, using the thank-answer-example structure.",
           "writingPlaceholder": "Example: After my talk on volunteering, Sara asked about the budget. I thanked her, said I didn’t have the exact figure yet, and gave last year’s estimate...",
-          "writingSample": "During last week’s Youth Leadership Forum in Islamabad, handling audience follow-up questions calmly proved just as valuable as delivering the main presentation. Whenever a guest raised a hand, I began with \"Thank you for that thoughtful question,\" answered directly in one clear sentence, and backed it up with a concrete volunteer example. When a teacher asked about printing costs, instead of guessing, I calmly explained that I did not have the exact figure yet and offered to clarify by email. That honest, poised approach builds lasting audience trust.",
+          "writingSample": "During last week’s Youth Leadership Forum, handling audience follow-up questions calmly proved just as valuable as delivering the main presentation. Whenever a guest raised a hand, I began with \"Thank you for that thoughtful question,\" answered directly in one clear sentence, and backed it up with a concrete volunteer example. When a teacher asked about printing costs, instead of guessing, I calmly explained that I did not have the exact figure yet and offered to clarify by email. That honest, poised approach builds lasting audience trust.",
           "rubricKeywords": [
             "thank",
             "answer",
@@ -25917,7 +25917,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During live Islamabad Youth Forum Q&A when asked a cost figure you do not have memorized:",
+            "situation": "During live Youth Forum Q&A when asked a cost figure you do not have memorized:",
             "phrases": [
               "Thank you for that insightful question — I do not have the exact figure yet, though I will confirm it after the session.",
               "Let me clarify my answer with one real example from our volunteer reading group.",
@@ -25941,7 +25941,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A well-structured pitch shows leadership, builds confidence, and helps your ideas get support from teachers and peers.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ایک مختصر مگر مؤثر پیشکش تیار کریں اور سوالات کے جوابات خود اعتمادی کے ساتھ دیں۔",
           "scenario": {
-            "setting": "Student Council meeting in the Library Hall, Karachi",
+            "setting": "Student Council meeting in the Library Hall",
             "role": "Council member pitching an after-school book-swap and tutoring corner",
             "goal": "Present the initiative clearly, use signposting, and answer the teacher’s questions about scheduling and fairness."
           },
@@ -26058,7 +26058,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "First, the book-swap will give every student free storybooks, and second, the tutoring corner will boost grades."
           ],
           "speakPrompt": "Pitch your student-led library initiative to the council and answer the teacher’s question about how you will schedule the weekly tutoring sessions.",
-          "speakStarter": "\"Thank you for hearing our Karachi library pitch. First, we hope to order ______ storybooks so students can collaborate on ______. If we make a decision today, our schedule starts ______.\"",
+          "speakStarter": "\"Thank you for hearing our library pitch. First, we hope to order ______ storybooks so students can collaborate on ______. If we make a decision today, our schedule starts ______.\"",
           "speakingFrame": [
             "1. Hook the audience with a short question or fact.",
             "2. Present two clear points using \"First\" and \"Second\" signposts.",
@@ -26067,7 +26067,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Our student library club plans to ______ twenty bilingual storybooks from a local Karachi publisher.",
+              "prompt": "1. Our student library club plans to ______ twenty bilingual storybooks from a local publisher.",
               "opts": [
                 "order for",
                 "ordering for",
@@ -26128,7 +26128,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40-100 word paragraph summarizing your pitch for the student library initiative, including the hook, two benefits, and a closing call-to-action.",
           "writingPlaceholder": "Example: I began by asking if anyone struggles to find a quiet study space… First, the book-swap will… Second, the tutoring corner will… Finally, I asked the council to support…",
-          "writingSample": "At our Karachi Student Council meeting in the library hall, our leadership team pitched a lively after-school book-swap and peer-tutoring initiative. We opened with a crisp hook showing how eager younger learners are for bilingual reading support, then signposted two clear benefits. First, ordering twenty fresh storybooks and rotating shelves fairly encourages senior and junior learners to collaborate twice a week. Second, publishing a transparent Tuesday–Thursday schedule prevents crowding and lets teachers supervise effortlessly. Because every detail was practical, the council made a quick decision to approve our pilot.",
+          "writingSample": "At our Student Council meeting in the library hall, our leadership team pitched a lively after-school book-swap and peer-tutoring initiative. We opened with a crisp hook showing how eager younger learners are for bilingual reading support, then signposted two clear benefits. First, ordering twenty fresh storybooks and rotating shelves fairly encourages senior and junior learners to collaborate twice a week. Second, publishing a transparent Tuesday–Thursday schedule prevents crowding and lets teachers supervise effortlessly. Because every detail was practical, the council made a quick decision to approve our pilot.",
           "rubricKeywords": [
             "hook",
             "benefit",
@@ -26157,7 +26157,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your Karachi Student Council pitch if a teacher asks about fairness or you fix a collocation:",
+            "situation": "During your Student Council pitch if a teacher asks about fairness or you fix a collocation:",
             "phrases": [
               "Sorry — we hope to order twenty graded storybooks directly, without \"for\" after \"order\".",
               "Let me phrase that naturally: clear scheduling facts help the council make a quick decision.",
@@ -26181,7 +26181,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Using real examples makes your argument credible, and clear transitions keep listeners engaged during a three-minute presentation.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ہر دعوے کو اسکول کی حقیقی مثال سے ثابت کریں اور مؤثر ٹرانزیشن کے ساتھ ایک مختصر مگر دلکش تقریر پیش کریں۔",
           "scenario": {
-            "setting": "Activity Room, Bahawalpur – Coaching younger students on public speaking",
+            "setting": "Activity Room – Coaching younger students on public speaking",
             "role": "Senior student mentor guiding two junior peers",
             "goal": "Explain how to support a persuasive point with a school example and demonstrate a clean transition to the next point."
           },
@@ -26235,8 +26235,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"In my opinion\" already signals personal view, so adding \"I think\" is redundant."
             },
             {
-              "commonSlip": "For example like peer tutoring",
-              "naturalEnglish": "For example, peer tutoring",
+              "commonSlip": "Simple habits help learners grow — for example like peer tutoring.",
+              "naturalEnglish": "Simple habits help learners grow — for example, peer tutoring.",
               "urduHint": "\"For example\" کے بعد \"like\" نہیں لگتا؛ صرف مثال کے بعد کامہ اور موضوع آتا ہے۔",
               "explanation": "Use \"For example,\" directly followed by the example; \"like\" is unnecessary."
             }
@@ -26355,7 +26355,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last Tuesday our Bahawalpur seniors ______ twelve younger students on calm breathing before speeches.",
+              "prompt": "5. Last Tuesday our seniors ______ twelve younger students on calm breathing before speeches.",
               "opts": [
                 "coaching",
                 "coach",
@@ -26367,8 +26367,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 40-100 word persuasive paragraph proposing a new school initiative. Include at least two real school examples and use at least two transition words.",
-          "writingPlaceholder": "Example: I think we should start a peer-tutoring club because it improves grades. For example, ...",
-          "writingSample": "During our Bahawalpur public-speaking workshop, I coached younger learners on turning plain ideas into persuasive talks with smooth transitions. In my opinion, every student initiative sounds twice as memorable when speakers back each claim with one real school example. For example, describing how ten peer tutors helped nervous seventh-graders read aloud clarifies why a club matters far better than vague slogans. Adding clear signposts such as \"Turning to my second point\" keeps listeners engaged from start to finish and supports an unforgettable closing takeaway.",
+          "writingPlaceholder": "Example: I think we should start a peer-tutoring club because it improves grades. For example,...",
+          "writingSample": "During our public-speaking workshop, I coached younger learners on turning plain ideas into persuasive talks with smooth transitions. In my opinion, every student initiative sounds twice as memorable when speakers back each claim with one real school example. For example, describing how ten peer tutors helped nervous seventh-graders read aloud clarifies why a club matters far better than vague slogans. Adding clear signposts such as \"Turning to my second point\" keeps listeners engaged from start to finish and supports an unforgettable closing takeaway.",
           "rubricKeywords": [
             "persuasive",
             "example",
@@ -26397,7 +26397,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "While coaching younger speakers in Bahawalpur and tightening redundant phrases:",
+            "situation": "While coaching younger speakers and tightening redundant phrases:",
             "phrases": [
               "Let me tighten that opening: say \"In my opinion, we should...\" without adding \"I think\" right after.",
               "Good catch — use \"For example, peer tutoring\" or \"such as peer tutoring\", never \"for example like\".",
@@ -26421,15 +26421,15 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Numbers win the head while real stories move the heart — combining concise data with authentic campus stories makes youth leaders genuinely persuasive.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنی تقریر کے دعووں کو ٹھوس اعداد و شمار اور مختصر حقیقی واقعات سے جوڑ کر سامعین کا اعتماد (credibility) کیسے جیتا جائے۔",
           "scenario": {
-            "setting": "Inter-School Youth Forum — Faisalabad",
+            "setting": "Inter-School Youth Forum",
             "role": "Youth Speaker pitching an after-school STEM mentoring circle using both a 120-student survey result and one peer success story",
             "goal": "Pair concise data with a brief mini-story using \"credibility\", \"concise\", \"opening hook\", and \"audience\" without \"According to..., it shows...\" slips."
           },
           "spotTheSlip": {
             "prompt": "Spot the double-subject slip after \"According to\" and awkward plural verb with \"data\", then reveal crisp persuasive English:",
-            "slipSentence": "According to our Faisalabad survey, it shows 80 percent want tutoring, and this data are proving my point.",
-            "correctedSentence": "According to our Faisalabad student survey, 80 percent of learners want weekly peer tutoring, and these results support our proposal clearly.",
-            "why": "Never add redundant \"it shows\" after \"According to [source], ...\" — go straight to the subject (\"80 percent of learners...\"), and use crisp \"these results support\" (or \"this evidence supports\")."
+            "slipSentence": "According to our survey, it shows 80 percent want tutoring, and this data are proving my point.",
+            "correctedSentence": "According to our student survey, 80 percent of learners want weekly peer tutoring, and these results support our proposal clearly.",
+            "why": "Never add redundant \"it shows\" after \"According to [source],...\" — go straight to the subject (\"80 percent of learners...\"), and use crisp \"these results support\" (or \"this evidence supports\")."
           },
           "conceptTitle": "The Head-and-Heart Formula: Concise Data + Mini-Story",
           "conceptLead": "Anchor every persuasive claim with two brisk beats: one verified figure attributed cleanly (\"According to our survey, 80 percent...\") followed immediately by one concise human example.",
@@ -26438,7 +26438,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Never Follow \"According To...\" With Redundant \"It Shows\"",
               "rule": "State the fact directly after the comma: \"According to our campus survey, four out of five learners prefer paired speaking.\"",
-              "example": "According to our Faisalabad survey, 82 percent of students want a quiet afternoon reading corner."
+              "example": "According to our survey, 82 percent of students want a quiet afternoon reading corner."
             },
             {
               "title": "Keep Every Statistic Concise & Rounded for Ears",
@@ -26452,7 +26452,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"According to a survey, it shows lots of people like clubs. Trust me, my data are proving everything.\"",
-          "goodExample": "\"According to our Faisalabad survey of 120 learners, four out of five want weekly speaking circles — and behind that figure is a shy classmate who gained real confidence in just one month.\"",
+          "goodExample": "\"According to our survey of 120 learners, four out of five want weekly speaking circles — and behind that figure is a shy classmate who gained real confidence in just one month.\"",
           "examples": [
             {
               "sentence": "According to our campus survey, 82 percent of students prefer small speaking circles over solo memorizing.",
@@ -26484,9 +26484,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Areeba",
-              "line": "Before tomorrow’s Inter-School Youth Forum in Faisalabad, could you listen to my opening hook and tell me if it sounds persuasive?",
+              "line": "Before tomorrow’s Inter-School Youth Forum, could you listen to my opening hook and tell me if it sounds persuasive?",
               "highlight": "opening hook",
-              "urduGloss": "کل فیصل آباد میں انٹر اسکول یوتھ فورم سے پہلے کیا تم میرا ابتدائی جملہ سن کر بتاؤ گی کہ یہ مؤثر لگتا ہے یا نہیں؟"
+              "urduGloss": "کل انٹر اسکول یوتھ فورم سے پہلے کیا تم میرا ابتدائی جملہ سن کر بتاؤ گی کہ یہ مؤثر لگتا ہے یا نہیں؟"
             },
             {
               "speaker": "Salman",
@@ -26534,20 +26534,20 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "shadowLines": [
-            "According to our Faisalabad survey, four out of five learners support weekly peer mentoring.",
+            "According to our survey, four out of five learners support weekly peer mentoring.",
             "Pairing concise evidence with one authentic student story builds immediate speaker credibility."
           ],
-          "speakPrompt": "Deliver a 60-second persuasive body segment for the Faisalabad Inter-School Youth Forum. Cite one concise campus statistic using \"According to...\" cleanly, pair it with a 20-second real classmate mini-story, and explain why these results strengthen your credibility with the audience.",
+          "speakPrompt": "Deliver a 60-second persuasive body segment for the Inter-School Youth Forum. Cite one concise campus statistic using \"According to...\" cleanly, pair it with a 20-second real classmate mini-story, and explain why these results strengthen your credibility with the audience.",
           "speakStarter": "\"According to our campus survey, ______ percent of students want ______. Behind that concise statistic is a real classmate who ______. Together, this evidence and human story build credibility and show our audience why ______.\"",
           "speakingFrame": [
-            "Cite one concise verified figure cleanly (\"According to our survey, ...\").",
+            "Cite one concise verified figure cleanly (\"According to our survey,...\").",
             "Bridge straight to a 20-second human mini-story (\"Behind that figure is...\").",
             "Connect both to your audience takeaway (\"These results support our initiative...\")."
           ],
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. According to our Faisalabad campus survey, ______ of students prefer paired speaking practice.",
+              "prompt": "1. According to our campus survey, ______ of students prefer paired speaking practice.",
               "opts": [
                 "80 percent",
                 "it shows 80 percent",
@@ -26606,9 +26606,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Specific sample size, rounded accessible numbers, and measured \"support\" convey real credibility."
             }
           ],
-          "writingPrompt": "Write an 80–105 word persuasive speech segment for the Faisalabad Youth Forum combining one concise campus survey statistic (\"According to...\") with a brief student mini-story that builds audience credibility.",
-          "writingPlaceholder": "Example: Good morning Faisalabad Youth Forum! According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles...",
-          "writingSample": "Good morning Faisalabad Youth Forum! Have you ever wondered what helps a quiet student step confidently up to a microphone? According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles rather than solitary memorization. Behind that concise statistic is a real classmate who barely whispered in September yet led last Friday’s science briefing after just four supportive coaching sessions. Pairing verified survey evidence with authentic student stories builds immediate credibility and proves to every audience that small peer initiatives transform campus confidence.",
+          "writingPrompt": "Write an 80–105 word persuasive speech segment for the Youth Forum combining one concise campus survey statistic (\"According to...\") with a brief student mini-story that builds audience credibility.",
+          "writingPlaceholder": "Example: Good morning Youth Forum! According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles...",
+          "writingSample": "Good morning Youth Forum! Have you ever wondered what helps a quiet student step confidently up to a microphone? According to our 120-student campus survey, four out of five learners want weekly peer-mentoring circles rather than solitary memorization. Behind that concise statistic is a real classmate who barely whispered in September yet led last Friday’s science briefing after just four supportive coaching sessions. Pairing verified survey evidence with authentic student stories builds immediate credibility and proves to every audience that small peer initiatives transform campus confidence.",
           "rubricKeywords": [
             "credibility",
             "concise",
@@ -26618,7 +26618,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "survey"
           ],
           "writingChecklist": [
-            "Use \"According to [source], ...\" cleanly without redundant \"it shows\".",
+            "Use \"According to [source],...\" cleanly without redundant \"it shows\".",
             "Pair one concise verified statistic with a short real-world student story.",
             "Highlight how concrete evidence strengthens speaker credibility."
           ],
@@ -26657,11 +26657,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Run a rapid, calm 6-turn backstage leadership huddle in the Peshawar auditorium stage wing when your co-presenter’s bus is delayed ten minutes — delegating slide cues, opening hook, and Q&A ownership cleanly before summing up the plan.",
+          "whatToDo": "Run a rapid, calm 6-turn backstage leadership huddle in the auditorium stage wing when your co-presenter’s bus is delayed ten minutes — delegating slide cues, opening hook, and Q&An ownership cleanly before summing up the plan.",
           "whyMatters": "Great youth leaders stay composed backstage: delegating tasks respectfully, thinking on their feet, and summing up clear roles keeps the whole team calm under live show pressure.",
-          "urduIntro": "پشاور آڈیٹوریم کے اسٹیج ونگ میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے ہنگامی صورت حال میں ذمہ داریاں تقسیم کرنے (delegate) اور منصوبے کا خلاصہ بیان کرنے کی مشق کریں۔",
+          "urduIntro": "آڈیٹوریم کے اسٹیج ونگ میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے ہنگامی صورت حال میں ذمہ داریاں تقسیم کرنے (delegate) اور منصوبے کا خلاصہ بیان کرنے کی مشق کریں۔",
           "scenario": {
-            "setting": "Auditorium Stage Wing — Peshawar",
+            "setting": "Auditorium Stage Wing",
             "role": "Lead Student Presenter reorganizing speaking parts, slide clicks, and Q&A handoffs five minutes before curtain call when a teammate is stuck in traffic",
             "goal": "Delegate roles calmly using \"delegate\", \"think on your feet\", \"make a decision\", and \"sum up\" with courteous collaborative questions."
           },
@@ -26724,9 +26724,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Jawad",
-              "line": "Heads up, everyone — Tariq’s school van is stuck near University Road in Peshawar, and our presentation starts in five minutes!",
+              "line": "Heads up, everyone — Tariq’s school van is stuck near University Road, and our presentation starts in five minutes!",
               "highlight": "starts in five minutes",
-              "urduGloss": "سب متوجہ ہوں — طارق کی اسکول وین پشاور میں یونیورسٹی روڈ پر ٹریفک میں پھنس گئی ہے، اور ہماری پریزنٹیشن پانچ منٹ میں شروع ہونے والی ہے!"
+              "urduGloss": "سب متوجہ ہوں — طارق کی اسکول وین مرکزی سڑک پر ٹریفک میں پھنس گئی ہے، اور ہماری پریزنٹیشن پانچ منٹ میں شروع ہونے والی ہے!"
             },
             {
               "speaker": "Maham",
@@ -26783,7 +26783,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Calm leaders think on their feet, make a quick decision, and delegate every role clearly.",
             "To sum up our backstage plan: you deliver the hook, I present the evidence, and we share Q&A."
           ],
-          "speakPrompt": "Deliver a brisk 60-second backstage leadership huddle in the Peshawar auditorium wing when your third co-presenter is delayed. Encourage your partner to think on their feet, make a quick decision, delegate slide cues and speaking turns politely, and sum up the exact handoff order.",
+          "speakPrompt": "Deliver a brisk 60-second backstage leadership huddle in the auditorium wing when your third co-presenter is delayed. Encourage your partner to think on their feet, make a quick decision, delegate slide cues and speaking turns politely, and sum up the exact handoff order.",
           "speakStarter": "\"Stay calm — good teams think on their feet! Let us make a quick decision and delegate our parts clearly. Could you manage ______ while I deliver ______? To sum up our backstage plan: ______.\"",
           "speakingFrame": [
             "Reassure your team (\"think on our feet\", \"make a quick decision\").",
@@ -26817,7 +26817,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Before walking onto the Peshawar stage, Maham took ten seconds to ______ up each teammate’s cue.",
+              "prompt": "3. Before walking onto the stage, Maham took ten seconds to ______ up each teammate’s cue.",
               "opts": [
                 "say",
                 "sum",
@@ -26852,9 +26852,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Courteous, clear delegation builds instant backstage confidence."
             }
           ],
-          "writingPrompt": "Write an 80–105 word reflection on a backstage leadership huddle in Peshawar where your team thought on its feet, made a quick decision, delegated speaking roles cleanly, and summed up the plan before walking onstage.",
-          "writingPlaceholder": "Example: Five minutes before our Peshawar auditorium presentation, our third speaker’s bus was delayed in heavy traffic. Instead of panicking, we decided to think on our feet...",
-          "writingSample": "Five minutes before our Peshawar auditorium presentation, our third speaker’s van was delayed in heavy traffic. Instead of panicking, we chose to think on our feet and make a quick decision backstage. Because we had practiced together during rehearsal, I offered to deliver the opening hook while politely delegating slide cues and survey evidence to my co-presenter. Before stepping under the lights, we paused ten seconds to sum up our handoff cues clearly. That composed leadership huddle kept both of us confident onstage and earned warm applause from the audience.",
+          "writingPrompt": "Write an 80–105 word reflection on a backstage leadership huddle where your team thought on its feet, made a quick decision, delegated speaking roles cleanly, and summed up the plan before walking onstage.",
+          "writingPlaceholder": "Example: Five minutes before our auditorium presentation, our third speaker’s bus was delayed in heavy traffic. Instead of panicking, we decided to think on our feet...",
+          "writingSample": "Five minutes before our auditorium presentation, our third speaker’s van was delayed in heavy traffic. Instead of panicking, we chose to think on our feet and make a quick decision backstage. Because we had practiced together during rehearsal, I offered to deliver the opening hook while politely delegating slide cues and survey evidence to my co-presenter. Before stepping under the lights, we paused ten seconds to sum up our handoff cues clearly. That composed leadership huddle kept both of us confident onstage and earned warm applause from the audience.",
           "rubricKeywords": [
             "delegate",
             "confident",
@@ -26907,7 +26907,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A well-structured talk shows confidence, helps listeners follow your ideas, and makes the Q&A smoother, essential for youth leaders in school assemblies.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تین منٹ کی پیشکش کیسے منظم کریں، اہم نکات واضح طور پر پیش کریں اور سوالات کے جوابات پرسکون انداز میں دیں۔",
           "scenario": {
-            "setting": "Annual Youth Voices Showcase — Main Assembly Hall, Sialkot",
+            "setting": "Annual Youth Voices Showcase — Main Assembly Hall",
             "role": "Student presenter delivering a short talk on a new school initiative",
             "goal": "Introduce the initiative, persuade peers with two supporting points, and close with a memorable takeaway while handling one audience question."
           },
@@ -26955,8 +26955,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "Every students can join",
-              "naturalEnglish": "Every student can join",
+              "commonSlip": "Every students can join our weekly afternoon speaking circle.",
+              "naturalEnglish": "Every student can join our weekly afternoon speaking circle.",
               "urduHint": "اردو میں \"ہر طلباء\" کا ترجمہ \"every student\" ہوتا ہے، کیونکہ \"students\" جمع ہے۔",
               "explanation": "\"Every\" already refers to each individual, so the noun must be singular."
             },
@@ -27024,7 +27024,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Building on that, could we also involve the student council to promote the initiative?"
           ],
           "speakPrompt": "You are presenting a 3-minute talk on a student-led health campaign. Use a hook, two supporting points, and a closing call-to-action, then answer a peer’s question about funding.",
-          "speakStarter": "\"Good morning Sialkot Youth Voices! Imagine ______. Today I will talk about our ______ initiative. First, according to our survey, ______; second, our team will delegate ______. Thank you for listening to me!\"",
+          "speakStarter": "\"Good morning Youth Voices! Imagine ______. Today I will talk about our ______ initiative. First, according to our survey, ______; second, our team will delegate ______. Thank you for listening to me!\"",
           "speakingFrame": [
             "1. Hook & signpost: \"Let’s start with why health matters, then I’ll share two steps we can take, and finally I’ll challenge you to join the campaign.\"",
             "2. Deliver two clear points with persuasive language.",
@@ -27033,7 +27033,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Every ______ across our Sialkot campus is warmly welcome to join Thursday’s speaking circle.",
+              "prompt": "1. Every ______ across our campus is warmly welcome to join Thursday’s speaking circle.",
               "opts": [
                 "students",
                 "student",
@@ -27089,12 +27089,12 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "To sum up, small student-led speaking circles build lifelong confidence — thank you for listening to me, and I welcome your questions.",
               "category": "register",
-              "explanation": "A concise summary, courteous \"thank you for listening to me\", and warm Q&A invite finish like a pro."
+              "explanation": "A concise summary, courteous \"thank you for listening to me\", and warm Q&An invite finish like a pro."
             }
           ],
           "writingPrompt": "Write a 40–100 word paragraph summarizing a 3-minute presentation you gave on a school initiative, including your hook, two key points, and a closing call-to-action.",
           "writingPlaceholder": "Example: I opened with a story about clean water, then explained how we can recycle bottles and reduce waste, and ended by urging everyone to join the club...",
-          "writingSample": "Good morning Sialkot Youth Voices! Have you ever wanted a space where every student can sharpen speaking skills without fear? Today I will talk about our persuasive peer-mentoring initiative. Starting with a crisp opening hook and clear signposts guides our audience through two proven points. First, according to our campus survey, four out of five learners gain stronger credibility and poise through weekly practice. Second, delegating coaching cues across senior volunteers keeps sessions welcoming and concise. To close with one key takeaway: join this Thursday’s circle — thank you for listening to me!",
+          "writingSample": "Good morning Youth Voices! Have you ever wanted a space where every student can sharpen speaking skills without fear? Today I will talk about our persuasive peer-mentoring initiative. Starting with a crisp opening hook and clear signposts guides our audience through two proven points. First, according to our campus survey, four out of five learners gain stronger credibility and poise through weekly practice. Second, delegating coaching cues across senior volunteers keeps sessions welcoming and concise. To close with one key takeaway: join this Thursday’s circle — thank you for listening to me!",
           "rubricKeywords": [
             "initiative",
             "persuasive",
@@ -27110,7 +27110,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u5",
-            "prompt": "Bridge from Unit 14: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation in Sialkot.",
+            "prompt": "Bridge from Unit 14: recall how you turned a campus challenge into a formal proposal before delivering your 3-minute Youth Voices Showcase presentation.",
             "answerHint": "Try \"Good morning everyone — today I am pitching a feasible student initiative backed by concise survey evidence so every student can join.\""
           },
           "connectedSpeech": [
@@ -27262,7 +27262,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Your opening minute sets the tone of every scholarship, club, or summer-program interview — sounding clear and genuine helps you stand out immediately.",
           "urduIntro": "اس سبق میں آپ ۶۰ سیکنڈ کا پُراعتماد اور مؤثر تعارف پیش کرنا سیکھیں گے اور \"My name is... and I am from...\" نیز \"I have a strong interest in...\" جیسے معیاری انگریزی جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Summer Robotics & Youth Coding Camp Selection Briefing — IT Lab, Karachi",
+            "setting": "Summer Robotics & Youth Coding Camp Selection Briefing — IT Lab",
             "role": "Student applicant introducing yourself to a selection mentor before shortlisting interviews",
             "goal": "Deliver a 3-part 60-second introduction (Present Role -> Core Strength With Evidence -> Future Aspiration) with zero \"Myself\" or \"I am having\" slips."
           },
@@ -27325,9 +27325,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mentor Ayesha",
-              "line": "Welcome to our Karachi youth coding briefing, Usman! Could you practice your 60-second self-introduction for the panel?",
+              "line": "Welcome to our youth coding briefing, Usman! Could you practice your 60-second self-introduction for the panel?",
               "highlight": "60-second self-introduction",
-              "urduGloss": "عثمان، کراچی یوتھ کوڈنگ بریفنگ میں خوش آمدید! کیا آپ پینل کے لیے اپنے ۶۰ سیکنڈ کے تعارف کی مشق کر سکتے ہیں؟"
+              "urduGloss": "عثمان، یوتھ کوڈنگ بریفنگ میں خوش آمدید! کیا آپ پینل کے لیے اپنے ۶۰ سیکنڈ کے تعارف کی مشق کر سکتے ہیں؟"
             },
             {
               "speaker": "Usman",
@@ -27507,7 +27507,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Mixing up present perfect and simple past is one of the fastest ways to sound unsure in interviews — separating them makes your achievements crisp and credible.",
           "urduIntro": "اس سبق میں آپ حالِ مکمل (I have led...) اور ماضیِ سادہ (Last year I joined...) کا درست فرق سیکھیں گے تاکہ انٹرویو میں اپنی کامیابیاں اعتماد سے بیان کر سکیں، اور \"achieved milestones\" جیسی فطری انگریزی بولیں گے۔",
           "scenario": {
-            "setting": "Student Council & Peer-Tutor Selection Prep — Seminar Room, Lahore",
+            "setting": "Student Council & Peer-Tutor Selection Prep — Seminar Room",
             "role": "Applicant preparing concrete achievement stories for a Student Council selection committee",
             "goal": "State overall experience in present perfect, zoom into a dated example in simple past, and avoid \"have joined last year\" or \"did many achievements\"."
           },
@@ -27545,7 +27545,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Moves smoothly from present perfect experience to simple past proof."
             },
             {
-              "sentence": "I joined the Lahore eco-club last October and have achieved several measurable milestones since then.",
+              "sentence": "I joined the eco-club last October and have achieved several measurable milestones since then.",
               "tip": "Matches \"joined\" with \"last October\" and \"have achieved\" with \"since then\"."
             },
             {
@@ -27570,9 +27570,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Bilal",
-              "line": "Sana, let us review our Student Council interview notes in the Lahore seminar room — how will you prove you meet every qualification?",
+              "line": "Sana, let us review our Student Council interview notes in the seminar room — how will you prove you meet every qualification?",
               "highlight": "meet every qualification",
-              "urduGloss": "ثنا، آئیں لاہور کے سیمینار روم میں اسٹوڈنٹ کونسل انٹرویو کے نوٹس دہرا لیں — آپ کیسے ثابت کریں گی کہ آپ ہر اہلیت پر پورا اترتی ہیں؟"
+              "urduGloss": "ثنا، آئیں اسکول کے سیمینار روم میں اسٹوڈنٹ کونسل انٹرویو کے نوٹس دہرا لیں — آپ کیسے ثابت کریں گی کہ آپ ہر اہلیت پر پورا اترتی ہیں؟"
             },
             {
               "speaker": "Sana",
@@ -27633,7 +27633,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. I ______ the Lahore school robotics club last September and built our first solar rover.",
+              "prompt": "1. I ______ the school robotics club last September and built our first solar rover.",
               "opts": [
                 "have joined",
                 "joining",
@@ -27693,8 +27693,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 65–110 word achievement summary for a Student Council or scholarship folder, opening with present-perfect experience, zooming into one dated past accomplishment, and linking it to your adaptability.",
-          "writingPlaceholder": "Example: Over the past two terms in Lahore, I have built practical leadership experience through our library committee. I joined the team last year...",
-          "writingSample": "Over the past two terms in Lahore, I have built meaningful leadership experience through our campus library committee. I joined the committee last September, and since then our group has achieved several proud milestones. For instance, last November I took responsibility for organizing a weekend book swap that collected 200 storybooks for younger readers. When sudden rain forced us indoors, staying adaptable helped our volunteers relocate every table within ten minutes. This accomplishment strengthened my teamwork skills and meets every qualification required for the Student Council shortlist.",
+          "writingPlaceholder": "Example: Over the past two terms, I have built practical leadership experience through our library committee. I joined the team last year...",
+          "writingSample": "Over the past two terms, I have built meaningful leadership experience through our campus library committee. I joined the committee last September, and since then our group has achieved several proud milestones. For instance, last November I took responsibility for organizing a weekend book swap that collected 200 storybooks for younger readers. When sudden rain forced us indoors, staying adaptable helped our volunteers relocate every table within ten minutes. This accomplishment strengthened my teamwork skills and meets every qualification required for the Student Council shortlist.",
           "rubricKeywords": [
             "joined",
             "achieved",
@@ -27725,7 +27725,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "conversationalRepair": {
             "situation": "When sharing school accomplishments in an interview and fixing tense or verb collocation:",
             "phrases": [
-              "Sorry — I joined the Lahore robotics club last year, using simple past for a finished date.",
+              "Sorry — I joined the robotics club last year, using simple past for a finished date.",
               "Let me phrase that cleanly: I achieved two major milestones (not \"did many achievements\") with our team.",
               "Since joining, I have led three peer workshops and strengthened my qualification in teamwork."
             ],
@@ -27747,7 +27747,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Structured Situation-Action-Result answers keep you calm under panel pressure and show clear, authentic leadership without memorized buzzwords.",
           "urduIntro": "اس رول پلے سبق میں آپ اسکالرشپ پینل کے سوال کا جواب Situation -> Action -> Result ترتیب سے دینا سیکھیں گے، اور \"I feel confident because...\" نیز \"May I ask one question...\" جیسے معیاری جملے بولیں گے۔",
           "scenario": {
-            "setting": "Youth Science Fellowship Panel Interview — Conference Room, Islamabad",
+            "setting": "Youth Science Fellowship Panel Interview — Conference Room",
             "role": "Shortlisted student candidate answering a panel interviewer about overcoming a real project challenge",
             "goal": "Deliver a calm Situation-Action-Result answer and ask one polite closing question while avoiding \"Actually I am very much confident\" and \"ask one doubt\"."
           },
@@ -27781,7 +27781,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"I feel confident handling setbacks because when our lab timer broke last term, I adapted our testing method and we finished accurately. May I ask one question about the weekly mentor schedule?\"",
           "examples": [
             {
-              "sentence": "I feel confident contributing to the Islamabad fellowship because I have led group experiments calmly.",
+              "sentence": "I feel confident contributing to the fellowship because I have led group experiments calmly.",
               "tip": "Evidence-based confidence without \"Actually\" or \"very much\"."
             },
             {
@@ -27810,9 +27810,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Dr. Tariq",
-              "line": "Congratulations on making our Islamabad Youth Science Fellowship shortlist, Hina! Tell us about a school challenge you overcame.",
-              "highlight": "making our Islamabad Youth Science Fellowship shortlist",
-              "urduGloss": "حنا، اسلام آباد یوتھ سائنس فیلوشپ کی منتخب فہرست میں شامل ہونے پر مبارکباد! ہمیں کسی ایسے اسکول چیلنج کے بارے میں بتائیں جس پر آپ نے قابو پایا۔"
+              "line": "Congratulations on making our Youth Science Fellowship shortlist, Hina! Tell us about a school challenge you overcame.",
+              "highlight": "making our Youth Science Fellowship shortlist",
+              "urduGloss": "حنا، یوتھ سائنس فیلوشپ کی منتخب فہرست میں شامل ہونے پر مبارکباد! ہمیں کسی ایسے اسکول چیلنج کے بارے میں بتائیں جس پر آپ نے قابو پایا۔"
             },
             {
               "speaker": "Hina",
@@ -27863,7 +27863,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I feel confident joining this fellowship because I stayed adaptable and took responsibility during our exhibition.",
             "Thank you for your time — may I ask one question about the weekly mentorship schedule?"
           ],
-          "speakPrompt": "Role-play answering an Islamabad scholarship panel question: \"Tell us about a challenge you overcame in a team.\" Use Situation -> Action -> Result, then ask one thoughtful closing question.",
+          "speakPrompt": "Role-play answering a scholarship panel question: \"Tell us about a challenge you overcame in a team.\" Use Situation -> Action -> Result, then ask one thoughtful closing question.",
           "speakStarter": "\"Last term our team faced a challenge when ______. I took responsibility by ______, and as a result ______. Before we finish, may I ask one question about ______?\"",
           "speakingFrame": [
             "1. Situation: \"Last term, while preparing ______, our group encountered an unexpected challenge: ______.\"",
@@ -27873,7 +27873,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Before we conclude the Islamabad panel interview, may I ask one ______ about mentorship sessions?",
+              "prompt": "1. Before we conclude the panel interview, may I ask one ______ about mentorship sessions?",
               "opts": [
                 "doubt",
                 "question",
@@ -27932,7 +27932,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Combining gratitude with a thoughtful question about teamwork leaves a memorable closing impression."
             }
           ],
-          "writingPrompt": "Write a 65–110 word Situation-Action-Result interview script describing how you solved a real school challenge, plus one polite closing question you would ask an Islamabad scholarship panel.",
+          "writingPrompt": "Write a 65–110 word Situation-Action-Result interview script describing how you solved a real school challenge, plus one polite closing question you would ask a scholarship panel.",
           "writingPlaceholder": "Example: Last term, right before our science showcase, our group faced an unexpected setback when our slide projector stopped working...",
           "writingSample": "Last term, thirty minutes before our clean-energy exhibition, our laptop stopped connecting to the auditorium projector. Rather than panicking, I stayed adaptable and took responsibility for sketching our key water-saving measurements on a crisp poster board. I also coached my teammate through two quick speaking rehearsals so our presentation stayed articulate without slides. As a result, our booth ran smoothly and earned second place from the judges. That experience is why I feel confident contributing to your shortlist cohort. Before we wrap up, may I ask one question about how weekly mentors guide student prototypes?",
           "rubricKeywords": [
@@ -27963,7 +27963,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During a mock fellowship panel interview in Islamabad when structuring an answer or closing politely:",
+            "situation": "During a mock fellowship panel interview when structuring an answer or closing politely:",
             "phrases": [
               "May I take two seconds to structure my answer clearly? First, the situation was...",
               "Sorry — before we finish, may I ask one question (not \"one doubt\") about the fellowship schedule?",
@@ -27987,7 +27987,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A clear, focused Statement of Purpose shows selectors your authentic motivation, proven initiative, and fit for the program without fluff.",
           "urduIntro": "اس سبق میں آپ سمر انٹرن شپ یا مینٹورشپ پروگرام کے لیے ۸۰ تا ۱۲۰ الفاظ کا مؤثر Statement of Purpose لکھنا سیکھیں گے اور \"eager to learn\" نیز \"help me grow\" جیسی درست ساختیں استعمال کریں گے۔",
           "scenario": {
-            "setting": "Applying for an Inter-School Summer Internship & Mentorship Program — Faisalabad",
+            "setting": "Applying for an Inter-School Summer Internship & Mentorship Program",
             "role": "Student applicant writing a concise personal statement to join a summer mentorship cohort",
             "goal": "Connect curiosity, one real school contribution, and program fit cleanly while avoiding \"eager for learning\" and \"help me in growing\"."
           },
@@ -28004,7 +28004,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Follow \"Eager\" & \"Ready\" With \"To + Base Verb\"",
               "rule": "Write \"eager to learn\", \"eager to contribute\", and \"ready to take responsibility\" — never \"eager for learning\".",
-              "example": "I am eager to learn how engineers test clean-water filters in Faisalabad."
+              "example": "I am eager to learn how engineers test clean-water filters."
             },
             {
               "title": "Say \"Help Me Grow\" (Drop \"In Growing\")",
@@ -28018,7 +28018,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"I am eager for learning anything. I meet qualification. This program will help me in growing my future.\"",
-          "goodExample": "\"My motivation stems from helping younger classmates solve math puzzles. I am eager to learn structured research skills, and this Faisalabad mentorship will help me grow into an articulate mentor.\"",
+          "goodExample": "\"My motivation stems from helping younger classmates solve math puzzles. I am eager to learn structured research skills, and this mentorship will help me grow into an articulate mentor.\"",
           "examples": [
             {
               "sentence": "I am eager to learn practical data skills and contribute actively to every weekly workshop.",
@@ -28050,9 +28050,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mariam",
-              "line": "Could you look over my Statement of Purpose draft for the Faisalabad Summer Mentorship Program, Usman?",
+              "line": "Could you look over my Statement of Purpose draft for the Summer Mentorship Program, Usman?",
               "highlight": "Statement of Purpose draft",
-              "urduGloss": "عثمان، کیا آپ فیصل آباد سمر مینٹورشپ پروگرام کے لیے میرے Statement of Purpose کے مسودے پر نظر ڈال سکتے ہیں؟"
+              "urduGloss": "عثمان، کیا آپ سمر مینٹورشپ پروگرام کے لیے میرے Statement of Purpose کے مسودے پر نظر ڈال سکتے ہیں؟"
             },
             {
               "speaker": "Usman",
@@ -28103,7 +28103,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I am eager to learn practical research methods and build experience beside local mentors.",
             "This mentorship program will help me grow as a dependable contributor and sharpen my qualifications."
           ],
-          "speakPrompt": "Present a spoken 90-second summary of your Statement of Purpose for a summer mentorship or internship in Faisalabad. Share your core motivation, one real school accomplishment, and what you are eager to learn.",
+          "speakPrompt": "Present a spoken 90-second summary of your Statement of Purpose for a summer mentorship or internship. Share your core motivation, one real school accomplishment, and what you are eager to learn.",
           "speakStarter": "\"My main motivation for applying to this program is ______. Last year I achieved ______, and now I am eager to learn ______ so this opportunity will help me grow into ______.\"",
           "speakingFrame": [
             "1. Core motivation: \"My motivation for applying stems from my aspiration to ______.\"",
@@ -28125,7 +28125,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Working alongside Faisalabad mentors will help me ______ into a more articulate problem-solver.",
+              "prompt": "2. Working alongside mentors will help me ______ into a more articulate problem-solver.",
               "opts": [
                 "in growing",
                 "grow",
@@ -28161,7 +28161,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last winter our Faisalabad club ______ a free study guide for sixty incoming ninth-graders.",
+              "prompt": "5. Last winter our club ______ a free study guide for sixty incoming ninth-graders.",
               "opts": [
                 "publish",
                 "published",
@@ -28172,9 +28172,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Last winter\" requires simple past tense \"published\"."
             }
           ],
-          "writingPrompt": "Write a focused 80–120 word Statement of Purpose paragraph applying for a summer mentorship or internship in Faisalabad, connecting your motivation, one school accomplishment, and what you are eager to learn.",
-          "writingPlaceholder": "Example: My main motivation for applying to the Faisalabad Summer Mentorship Program is my aspiration to design clean-water solutions...",
-          "writingSample": "My main motivation for applying to the Faisalabad Summer Mentorship Program is my aspiration to design affordable clean-energy tools for local communities. At school, my proudest accomplishment was co-leading a four-student team that built a battery-powered study lamp for our science exhibition. Taking responsibility for wiring and Q&A rehearsals strengthened my technical qualifications and made me a more articulate speaker. Building on this experience, I am eager to learn structured prototyping and field-testing methods from practicing engineers. This mentorship opportunity will help me grow, build experience, and contribute thoughtfully to every team project.",
+          "writingPrompt": "Write a focused 80–120 word Statement of Purpose paragraph applying for a summer mentorship or internship, connecting your motivation, one school accomplishment, and what you are eager to learn.",
+          "writingPlaceholder": "Example: My main motivation for applying to the Summer Mentorship Program is my aspiration to design clean-water solutions...",
+          "writingSample": "My main motivation for applying to the Summer Mentorship Program is my aspiration to design affordable clean-energy tools for local communities. At school, my proudest accomplishment was co-leading a four-student team that built a battery-powered study lamp for our science exhibition. Taking responsibility for wiring and Q&A rehearsals strengthened my technical qualifications and made me a more articulate speaker. Building on this experience, I am eager to learn structured prototyping and field-testing methods from practicing engineers. This mentorship opportunity will help me grow, build experience, and contribute thoughtfully to every team project.",
           "rubricKeywords": [
             "motivation",
             "aspiration",
@@ -28203,7 +28203,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "When polishing a statement of purpose for a Faisalabad summer internship:",
+            "situation": "When polishing a statement of purpose for a summer internship:",
             "phrases": [
               "Sorry — I am eager to learn new lab skills, using \"to + base verb\" instead of \"for learning\".",
               "Let me tighten that goal sentence: this mentorship will help me grow (not \"help me in growing\").",
@@ -28227,7 +28227,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Almost every scholarship and internship panel asks \"Tell me about a challenge you faced\" — STAR prevents rambling or blaming teammates and highlights your quiet resilience.",
           "urduIntro": "اس سبق میں آپ STAR طریقے (صورت حال، ذمہ داری، عملی قدم اور نتیجہ) کے ذریعے انٹرویو میں کسی مشکل چیلنج کا باوقار اور منظم جواب دینا سیکھیں گے۔",
           "scenario": {
-            "setting": "Scholarship Readiness Workshop — Lahore",
+            "setting": "Scholarship Readiness Workshop",
             "role": "Scholarship Applicant explaining how you recovered when a group science prototype failed 48 hours before exhibition day",
             "goal": "Deliver a 4-beat STAR answer using \"resilient\", \"constructive\", \"take responsibility\", and \"accomplishment\" without blaming others or saying \"took tension\"."
           },
@@ -28244,7 +28244,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Spend Only One Sentence on the Problem (Situation & Task)",
               "rule": "Describe the setback objectively without blaming classmates (\"Our solar sensor stopped reading two days before the fair, and my task was to diagnose the circuit\").",
-              "example": "Two days before Lahore’s science expo, our soil sensor gave erratic readings, and I took responsibility for fixing it."
+              "example": "Two days before the science expo, our soil sensor gave erratic readings, and I took responsibility for fixing it."
             },
             {
               "title": "Spotlight Resilience & Constructive Feedback (Action)",
@@ -28258,7 +28258,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"My partner broke our model so I took tension and the teacher gave negative scolding, then somehow it worked.\"",
-          "goodExample": "\"When our sensor failed two days before Lahore’s expo, I stayed resilient and took responsibility for testing each joint after our mentor’s constructive feedback — as a result, our exhibit ran smoothly and earned a proud accomplishment.\"",
+          "goodExample": "\"When our sensor failed two days before the expo, I stayed resilient and took responsibility for testing each joint after our mentor’s constructive feedback — as a result, our exhibit ran smoothly and earned a proud accomplishment.\"",
           "examples": [
             {
               "sentence": "Staying resilient during a tight deadline helped our robotics team spot and repair a loose wire calmly.",
@@ -28290,9 +28290,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Coach Farah",
-              "line": "Let us practice the toughest scholarship question here in Lahore: \"Tell me about a time a project did not go as planned.\"",
+              "line": "Let us practice the toughest scholarship question here: \"Tell me about a time a project did not go as planned.\"",
               "highlight": "a project did not go as planned",
-              "urduGloss": "آؤ لاہور میں اسکالرشپ کے سب سے مشکل سوال کی مشق کریں: \"ایسا موقع بتائیں جب کوئی منصوبہ توقع کے مطابق نہ چلا ہو۔\""
+              "urduGloss": "آؤ اسکالرشپ کے سب سے مشکل سوال کی مشق کریں: \"ایسا موقع بتائیں جب کوئی منصوبہ توقع کے مطابق نہ چلا ہو۔\""
             },
             {
               "speaker": "Danyal",
@@ -28343,7 +28343,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "When our prototype failed before the expo, I stayed resilient and welcomed constructive feedback.",
             "Taking responsibility for testing each joint turned a setback into a proud accomplishment."
           ],
-          "speakPrompt": "Answer \"Tell me about a challenge you overcame\" aloud in 60 seconds using the 4-beat STAR method at a Lahore scholarship workshop. Include Situation, Task, Action (\"resilient\", \"constructive feedback\", \"took responsibility\"), and Result (\"accomplishment\").",
+          "speakPrompt": "Answer \"Tell me about a challenge you overcame\" aloud in 60 seconds using the 4-beat STAR method at a scholarship workshop. Include Situation, Task, Action (\"resilient\", \"constructive feedback\", \"took responsibility\"), and Result (\"accomplishment\").",
           "speakStarter": "\"Two days before ______, our team faced ______. I took responsibility for ______. Staying resilient, I welcomed constructive feedback from ______ and ______. As a result, ______, which remains a proud accomplishment.\"",
           "speakingFrame": [
             "Situation & Task: state the setback and your ownership in 1–2 crisp sentences.",
@@ -28412,9 +28412,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Accountability, coachability, and a clear concrete result impress every scholarship panel."
             }
           ],
-          "writingPrompt": "Write an 80–105 word STAR-method interview reflection describing a school project setback in Lahore, how you stayed resilient, applied constructive feedback, took responsibility, and reached a proud accomplishment.",
-          "writingPlaceholder": "Example: Two days before our Lahore district science expo, our solar sensor unexpectedly stopped recording data. Rather than panicking, I took responsibility...",
-          "writingSample": "Two days before our Lahore district science expo, our battery-powered soil sensor unexpectedly stopped sending readings. My task was to diagnose the circuit before morning judging. Rather than panicking or blaming teammates, I stayed resilient and asked our physics mentor for constructive feedback. Taking responsibility for each step, I tested every wire joint methodically and resoldered two loose pins alongside my lab partner. As a result, our exhibit operated reliably all afternoon and earned second place — a proud accomplishment that taught me how calm accountability turns setbacks into lasting growth.",
+          "writingPrompt": "Write an 80–105 word STAR-method interview reflection describing a school project setback, how you stayed resilient, applied constructive feedback, took responsibility, and reached a proud accomplishment.",
+          "writingPlaceholder": "Example: Two days before our district science expo, our solar sensor unexpectedly stopped recording data. Rather than panicking, I took responsibility...",
+          "writingSample": "Two days before our district science expo, our battery-powered soil sensor unexpectedly stopped sending readings. My task was to diagnose the circuit before morning judging. Rather than panicking or blaming teammates, I stayed resilient and asked our physics mentor for constructive feedback. Taking responsibility for each step, I tested every wire joint methodically and resoldered two loose pins alongside my lab partner. As a result, our exhibit operated reliably all afternoon and earned second place — a proud accomplishment that taught me how calm accountability turns setbacks into lasting growth.",
           "rubricKeywords": [
             "resilient",
             "constructive",
@@ -28463,11 +28463,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Complete a polished 6-turn closing interview exchange with an Islamabad STEM Internship Panel — turning \"Do you have any questions for us?\" into your strongest moment by asking thoughtful questions about mentorship, projects, and next steps.",
+          "whatToDo": "Complete a polished 6-turn closing interview exchange with a STEM Internship Panel — turning \"Do you have any questions for us?\" into your strongest moment by asking thoughtful questions about mentorship, projects, and next steps.",
           "whyMatters": "Saying \"No sir, I have no questions\" wastes a golden chance to stand out — insightful closing questions demonstrate genuine initiative, preparation, and professional follow-up.",
-          "urduIntro": "اسلام آباد اسٹیم انٹرن شپ پینل کے ساتھ چھ جملوں کے مکالمے میں انٹرویو کے اختتام پر بامقصد اور ذہین سوالات پوچھنے اور شائستہ فالو اپ کی مشق کریں۔",
+          "urduIntro": "اسٹیم انٹرن شپ پینل کے ساتھ چھ جملوں کے مکالمے میں انٹرویو کے اختتام پر بامقصد اور ذہین سوالات پوچھنے اور شائستہ فالو اپ کی مشق کریں۔",
           "scenario": {
-            "setting": "STEM Internship Panel — Islamabad",
+            "setting": "STEM Internship Panel",
             "role": "Shortlisted Student Candidate closing a panel interview with two engineers by asking thoughtful questions about team projects, mentorship, and decision timelines",
             "goal": "Ask two polished indirect closing questions using \"initiative\", \"aspiration\", \"follow up\", and \"stand out\" while avoiding \"no any questions\" or inverted-order errors."
           },
@@ -28530,9 +28530,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Panelist Dr. Naeem",
-              "line": "Thank you, Ayesha — your STAR example was very clear. Before we wrap up our Islamabad internship interview, do you have any questions for our panel?",
+              "line": "Thank you, Ayesha — your STAR example was very clear. Before we wrap up our internship interview, do you have any questions for our panel?",
               "highlight": "do you have any questions for our panel",
-              "urduGloss": "شکریہ عائشہ — تمہاری STAR مثال بہت واضح تھی۔ اسلام آباد انٹرن شپ انٹرویو ختم کرنے سے پہلے کیا تمہارا ہمارے پینل سے کوئی سوال ہے؟"
+              "urduGloss": "شکریہ عائشہ — تمہاری STAR مثال بہت واضح تھی۔ انٹرن شپ انٹرویو ختم کرنے سے پہلے کیا تمہارا ہمارے پینل سے کوئی سوال ہے؟"
             },
             {
               "speaker": "Ayesha",
@@ -28589,7 +28589,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "May I ask how summer interns collaborate with mentors and show strong initiative early on?",
             "Could you share when shortlisted applicants should expect an update, and thank you for this opportunity."
           ],
-          "speakPrompt": "Deliver a 60-second closing interview turn for an Islamabad STEM Internship Panel. Ask one insightful question about mentorship and how interns show initiative, ask one polite indirect timeline question, and close by offering a brief professional follow-up.",
+          "speakPrompt": "Deliver a 60-second closing interview turn for a STEM Internship Panel. Ask one insightful question about mentorship and how interns show initiative, ask one polite indirect timeline question, and close by offering a brief professional follow-up.",
           "speakStarter": "\"Thank you for inviting my questions! Since my aspiration is ______, may I ask how interns ______ and show initiative? Also, could you share when shortlisted applicants should expect ______? Thank you for this opportunity — I would gladly follow up with ______.\"",
           "speakingFrame": [
             "Ask one tailored question connecting your aspiration to mentorship or initiative.",
@@ -28647,7 +28647,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Which response best answers \"Do you have any questions for our panel?\" at an Islamabad internship interview?",
+              "prompt": "5. Which response best answers \"Do you have any questions for our panel?\" at an internship interview?",
               "opts": [
                 "No sir, I have no any questions — just tell me when you will inform selection.",
                 "I do not know what to ask right now.",
@@ -28658,9 +28658,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Prepared, polite, indirect closing questions leave an unforgettable professional impression."
             }
           ],
-          "writingPrompt": "Write an 80–105 word polite post-interview follow-up email to an Islamabad STEM Internship Panel thanking them for the opportunity, referencing one insight from your closing questions, and reiterating your initiative and aspiration.",
-          "writingPlaceholder": "Example: Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with you today in Islamabad...",
-          "writingSample": "Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with your panel today in Islamabad. Learning how interns pair with senior engineers and pitch practical improvements by week four strengthened my aspiration to contribute to clean-water sensor design. I am eager to show strong initiative by documenting every lab test neatly and applying constructive feedback promptly. As promised, I am glad to follow up with my recent robotics project photos if helpful. I look forward to hearing from you. Sincerely, Ayesha Khan.",
+          "writingPrompt": "Write an 80–105 word polite post-interview follow-up email to a STEM Internship Panel thanking them for the opportunity, referencing one insight from your closing questions, and reiterating your initiative and aspiration.",
+          "writingPlaceholder": "Example: Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with you today...",
+          "writingSample": "Subject: Thank You — STEM Summer Internship Interview. Dear Dr. Naeem and Panel Members, Thank you for the opportunity to speak with your panel today. Learning how interns pair with senior engineers and pitch practical improvements by week four strengthened my aspiration to contribute to clean-water sensor design. I am eager to show strong initiative by documenting every lab test neatly and applying constructive feedback promptly. As promised, I am glad to follow up with my recent robotics project photos if helpful. I look forward to hearing from you. Sincerely, Ayesha Khan.",
           "rubricKeywords": [
             "opportunity",
             "aspiration",
@@ -28713,7 +28713,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Speaking with genuine poise, accurate duration tenses (\"have worked for\"), and natural gratitude gives you a lifelong edge in scholarships and interviews.",
           "urduIntro": "اس چیک پوائنٹ سبق میں آپ دو منٹ کا مکمل ماک انٹرویو دیں گے جس میں تعارف، عملی مثال اور \"I have worked in the lab for two terms\" نیز فطری تشکر جیسے معیاری انگریزی جملے شامل ہوں گے۔",
           "scenario": {
-            "setting": "Career Exploration & Mock Interview Day — School Auditorium, Multan",
+            "setting": "Career Exploration & Mock Interview Day — School Auditorium",
             "role": "Student finalist completing a 2-minute mock scholarship interview with a visiting career mentor",
             "goal": "Deliver a fluent self-introduction and Situation-Action-Result answer while avoiding \"am working since two terms\" and overly ornate \"golden chance\" clichés."
           },
@@ -28724,13 +28724,13 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Pair a length of time (\"two terms\") with present perfect + \"for\" (\"have worked for two terms\"), and close warmly with \"Thank you for the opportunity\" instead of \"golden chance\"."
           },
           "conceptTitle": "Checkpoint Poise: \"Have Worked For\" & Natural Closing Thanks",
-          "conceptLead": "Before stepping into your Multan mock interview, lock in two final polish habits alongside your Unit 16 toolkit:",
+          "conceptLead": "Before stepping into your mock interview, lock in two final polish habits alongside your Unit 16 toolkit:",
           "urduConcept": "ماک انٹرویو سے پہلے دو آخری نکات پکے کر لیں: ماضی سے جاری مدت (two terms, three years) کے لیے \"have worked for\" استعمال کریں، اور اختتام پر \"golden chance\" کے بجائے شائستہ \"Thank you for the opportunity\" کہیں۔",
           "keyRules": [
             {
               "title": "Use Present Perfect + \"For\" With Durations",
               "rule": "Say \"I have worked in the lab for two terms\" (duration) and \"since last September\" (starting point) — never \"am working since two terms\".",
-              "example": "I have volunteered with our peer-reading circle in Multan for three terms."
+              "example": "I have volunteered with our peer-reading circle for three terms."
             },
             {
               "title": "Close With Natural Gratitude (Skip \"Golden Chance\")",
@@ -28747,7 +28747,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"My name is Hamza, and I have worked in our science lab for two terms. Last month I led our water-filter prototype. Thank you for the opportunity to speak with you today.\"",
           "examples": [
             {
-              "sentence": "I have worked in our Multan computer lab for two terms, helping peers troubleshoot circuits.",
+              "sentence": "I have worked in our computer lab for two terms, helping peers troubleshoot circuits.",
               "tip": "Accurate present perfect + \"for\" with duration."
             },
             {
@@ -28776,9 +28776,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Career Mentor Sana",
-              "line": "Welcome to our Multan Mock Interview Day, Bilal! Please start with a brief introduction and share your experience.",
+              "line": "Welcome to our Mock Interview Day, Bilal! Please start with a brief introduction and share your experience.",
               "highlight": "Mock Interview Day",
-              "urduGloss": "بلال، ملتان کے ہمارے ماک انٹرویو ڈے میں خوش آمدید! براہِ کرم مختصر تعارف سے آغاز کریں اور اپنا تجربہ بیان کریں۔"
+              "urduGloss": "بلال، ہمارے ماک انٹرویو ڈے میں خوش آمدید! براہِ کرم مختصر تعارف سے آغاز کریں اور اپنا تجربہ بیان کریں۔"
             },
             {
               "speaker": "Bilal",
@@ -28839,7 +28839,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. I ______ in our Multan school science lab for two terms, organizing equipment before every practical.",
+              "prompt": "1. I ______ in our school science lab for two terms, organizing equipment before every practical.",
               "opts": [
                 "have worked",
                 "am working",
@@ -28847,11 +28847,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "have worked",
               "category": "error_spot",
-              "explanation": "Actions starting in the past and continuing now require present perfect (\"have worked ... for two terms\")."
+              "explanation": "Actions starting in the past and continuing now require present perfect (\"have worked... for two terms\")."
             },
             {
               "id": "q2",
-              "prompt": "2. Thank you for the ______ to speak with your Multan selection panel today.",
+              "prompt": "2. Thank you for the ______ to speak with your selection panel today.",
               "opts": [
                 "golden chance",
                 "opportunity",
@@ -28910,13 +28910,13 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "opportunity"
           ],
           "writingChecklist": [
-            "Verify \"My name is...\", \"I have a strong interest\", and \"I have worked ... for [duration]\".",
+            "Verify \"My name is...\", \"I have a strong interest\", and \"I have worked... for [duration]\".",
             "Check \"eager to learn\", \"help me grow\", and natural closing \"Thank you for the opportunity\".",
             "Include a concise Situation-Action-Result accomplishment that proves your strength."
           ],
           "spiralReview": {
             "fromUnitId": "u6",
-            "prompt": "Bridge from Unit 15: bring the calm Q&A poise and concise storytelling of youth presentations into your 2-minute Multan Mock Interview Day checkpoint.",
+            "prompt": "Bridge from Unit 15: bring the calm Q&A poise and concise storytelling of youth presentations into your 2-minute Mock Interview Day checkpoint.",
             "answerHint": "Try \"Thank you for the opportunity to speak with you today; I have worked in our robotics lab for two terms and stayed resilient when solving circuit setbacks.\""
           },
           "connectedSpeech": [
@@ -28936,7 +28936,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "conversationalRepair": {
             "situation": "During your 2-minute Unit 16 Mock Interview Checkpoint if you catch a \"since/for\" or phrasing slip:",
             "phrases": [
-              "Sorry — I have worked in our Multan lab for two terms, using \"for\" with a length of time.",
+              "Sorry — I have worked in our lab for two terms, using \"for\" with a length of time.",
               "Let me phrase that naturally: thank you for the opportunity to speak with you today.",
               "Before we finish, may I ask one question about how mentors support first-year fellows?"
             ],
@@ -29068,7 +29068,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "A genuine, accountable apology repairs team trust in seconds, whereas defensive excuses deepen resentment and stall collaboration.",
           "urduIntro": "اس سبق میں آپ دفاعی بہانوں کے بجائے خلوص اور ذمہ داری کے ساتھ تین حصوں پر مشتمل معذرت (اثر تسلیم کرنا، غلطی ماننا، اور عملی تلافی کرنا) بیان کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "School Magazine Room, Lahore",
+            "setting": "School Magazine Room",
             "role": "Layout editor who overlooked a classmate’s revised article draft before sending the school magazine proof",
             "goal": "Acknowledge the impact on your teammate, own up to overlooking the email without becoming defensive, and offer concrete amends tonight."
           },
@@ -29085,7 +29085,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Own the Action Directly (Drop \"Sorry If...\")",
               "rule": "Say \"I apologize for overlooking your edits\" or \"I owe you an apology for missing the deadline\" instead of conditional \"Sorry if you got upset\".",
-              "example": "I apologize for overlooking your revised Lahore science column before sending the proof."
+              "example": "I apologize for overlooking your revised science column before sending the proof."
             },
             {
               "title": "Acknowledge the Real Impact Without Excuses",
@@ -29131,9 +29131,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Zoya",
-              "line": "Farhan, do you have a minute here in the Lahore magazine room? I noticed my older science article draft went into the printer proof.",
+              "line": "Farhan, do you have a minute here in the magazine room? I noticed my older science article draft went into the printer proof.",
               "highlight": "older science article draft",
-              "urduGloss": "فرحان، کیا آپ کے پاس یہاں لاہور میگزین روم میں ایک منٹ ہے؟ میں نے دیکھا کہ پرنٹر پروف میں میرے سائنس مضمون کا پرانا مسودہ چلا گیا ہے۔"
+              "urduGloss": "فرحان، کیا آپ کے پاس یہاں میگزین روم میں ایک منٹ ہے؟ میں نے دیکھا کہ پرنٹر پروف میں میرے سائنس مضمون کا پرانا مسودہ چلا گیا ہے۔"
             },
             {
               "speaker": "Farhan",
@@ -29190,7 +29190,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I owe you a sincere apology — I overlooked your revised draft and acknowledge how frustrating that was.",
             "Instead of making defensive excuses, I want to stay accountable and update the layout tonight to make amends."
           ],
-          "speakPrompt": "You are in the Lahore school magazine room after accidentally omitting a teammate’s revised article from the printer proof. Deliver a 60-second accountable apology: acknowledge the impact, own up without excuses, and state your concrete amends.",
+          "speakPrompt": "You are in the school magazine room after accidentally omitting a teammate’s revised article from the printer proof. Deliver a 60-second accountable apology: acknowledge the impact, own up without excuses, and state your concrete amends.",
           "speakStarter": "\"I owe you a sincere apology for ______. I acknowledge how ______ that was, and to make amends I will ______.\"",
           "speakingFrame": [
             "1. Direct apology & ownership: \"I owe you an apology — I overlooked ______ and own up to missing ______.\"",
@@ -29259,9 +29259,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Direct ownership + impact acknowledgement + concrete amends defines mature diplomatic register."
             }
           ],
-          "writingPrompt": "Write an 80–100 word sincere, accountable apology message to a magazine teammate in Lahore after accidentally sending an older draft to the printer, avoiding defensive excuses and naming concrete amends.",
+          "writingPrompt": "Write an 80–100 word sincere, accountable apology message to a magazine teammate after accidentally sending an older draft to the printer, avoiding defensive excuses and naming concrete amends.",
           "writingPlaceholder": "Example: Dear Zoya, I owe you a sincere apology for overlooking your revised science article...",
-          "writingSample": "Dear Zoya, I owe you a sincere apology for overlooking your revised science article when I exported our Lahore magazine proof yesterday. I acknowledge how frustrating it must have been to see an earlier version after you spent two evenings polishing every quote. Rather than making defensive excuses, I want to stay accountable and own up to skipping our final shared-folder check. To make amends, I have already placed your updated draft into the layout, sent the revised PDF for your review, and alerted the print shop before tomorrow’s run. Best, Farhan.",
+          "writingSample": "Dear Zoya, I owe you a sincere apology for overlooking your revised science article when I exported our magazine proof yesterday. I acknowledge how frustrating it must have been to see an earlier version after you spent two evenings polishing every quote. Rather than making defensive excuses, I want to stay accountable and own up to skipping our final shared-folder check. To make amends, I have already placed your updated draft into the layout, sent the revised PDF for your review, and alerted the print shop before tomorrow’s run. Best, Farhan.",
           "rubricKeywords": [
             "overlook",
             "acknowledge",
@@ -29319,7 +29319,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Blaming language puts classmates instantly on the defensive; calm \"I\" statements invite honest dialogue and keep technical and group projects moving forward.",
           "urduIntro": "اس سبق میں آپ الزام تراشی (\"You always / You never\") کے بجائے پُرسکون \"I\" بیانات استعمال کر کے اپنا نقطہ نظر اور مسئلے کا حل بیان کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Robotics Workshop, Islamabad",
+            "setting": "Robotics Workshop",
             "role": "Team member addressing a partner who rewired the prototype sensor without checking in first",
             "goal": "Describe what happened neutrally, express your frustration calmly using an \"I\" statement, separate intention from impact, and propose a quick check-in habit."
           },
@@ -29341,7 +29341,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Name Your Feeling & Separate Intention From Impact",
               "rule": "Say \"I know your intention was to help, yet I felt frustrated because we had to re-run calibration.\"",
-              "example": "I know your intention was to speed up our Islamabad prototype, yet I felt anxious when we lost twenty minutes of lab time."
+              "example": "I know your intention was to speed up our prototype, yet I felt anxious when we lost twenty minutes of lab time."
             },
             {
               "title": "Close With a Forward-Looking \"Could We...\" Request",
@@ -29382,9 +29382,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Ahsan",
-              "line": "Salman, could we chat for two minutes before we pack up the Islamabad robotics workbench?",
+              "line": "Salman, could we chat for two minutes before we pack up the robotics workbench?",
               "highlight": "chat for two minutes",
-              "urduGloss": "سلمان، کیا ہم اسلام آباد روبوٹکس ورک بینچ سمیٹنے سے پہلے دو منٹ بات کر سکتے ہیں؟"
+              "urduGloss": "سلمان، کیا ہم روبوٹکس ورک بینچ سمیٹنے سے پہلے دو منٹ بات کر سکتے ہیں؟"
             },
             {
               "speaker": "Salman",
@@ -29441,10 +29441,10 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I know your intention was helpful, yet when the wiring changed without a note, I felt frustrated because we lost test time.",
             "Rather than blaming each other, could we check in briefly before altering our shared circuit next time?"
           ],
-          "speakPrompt": "Speak calmly to your robotics partner in Islamabad after discovering the sensor pins were rewired without a note. Use an \"I\" statement acknowledging positive intention, naming your frustration neutrally, and proposing a simple check-in habit.",
+          "speakPrompt": "Speak calmly to your robotics partner after discovering the sensor pins were rewired without a note. Use an \"I\" statement acknowledging positive intention, naming your frustration neutrally, and proposing a simple check-in habit.",
           "speakStarter": "\"I know your intention was ______, yet when ______ happened without a note, I felt ______ because ______. Could we ______ next time?\"",
           "speakingFrame": [
-            "1. Acknowledge good intention: \"I know your intention was to help with ______, ...\"",
+            "1. Acknowledge good intention: \"I know your intention was to help with ______,...\"",
             "2. Neutral fact + \"I\" impact: \"...yet when ______ changed without a check-in, I felt frustrated because ______.\"",
             "3. Constructive next step: \"Could we jot a quick update on ______ before making changes next time?\""
           ],
@@ -29510,9 +29510,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Separating intention from impact inside an \"I\" statement preserves teamwork."
             }
           ],
-          "writingPrompt": "Write an 80–100 word reflection from an Islamabad robotics workshop showing how replacing blaming language with a calm \"I\" statement resolved frustration over an unannounced wiring change.",
-          "writingPlaceholder": "Example: During our Islamabad robotics workshop this week, I noticed our sensor wiring had changed...",
-          "writingSample": "During our Islamabad robotics workshop this week, I discovered our sensor pins had been rewired right before testing. Instead of snapping with blaming language, I paused and used a calm \"I\" statement with my partner. I said that I knew his intention was to improve our prototype, yet I felt frustrated because we lost twenty minutes troubleshooting a change I had overlooked. Putting himself in my shoes, he listened without becoming defensive and agreed to note every circuit adjustment on our whiteboard so we stay fully aligned before competition day.",
+          "writingPrompt": "Write an 80–100 word reflection from a robotics workshop showing how replacing blaming language with a calm \"I\" statement resolved frustration over an unannounced wiring change.",
+          "writingPlaceholder": "Example: During our robotics workshop this week, I noticed our sensor wiring had changed...",
+          "writingSample": "During our robotics workshop this week, I discovered our sensor pins had been rewired right before testing. Instead of snapping with blaming language, I paused and used a calm \"I\" statement with my partner. I said that I knew his intention was to improve our prototype, yet I felt frustrated because we lost twenty minutes troubleshooting a change I had overlooked. Putting himself in my shoes, he listened without becoming defensive and agreed to note every circuit adjustment on our whiteboard so we stay fully aligned before competition day.",
           "rubricKeywords": [
             "intention",
             "frustration",
@@ -29561,11 +29561,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Act out a realistic Karachi library study-pod conversation to clear the air after a missed presentation deadline: listen empathetically, own up to any miscommunication, and reconcile with a shared recovery plan.",
+          "whatToDo": "Act out a realistic library study-pod conversation to clear the air after a missed presentation deadline: listen empathetically, own up to any miscommunication, and reconcile with a shared recovery plan.",
           "whyMatters": "Unspoken tension after a missed deadline breaks groups apart; clearing the air honestly restores trust and saves the project.",
           "urduIntro": "اس رول پلے میں آپ کسی ٹیم ڈیڈ لائن کے چھوٹ جانے کے بعد غلط فہمی دور کرنا (clear the air)، دوسرے کی جگہ خود کو رکھ کر سوچنا، اور باہمی اتفاق سے کام بحال کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Library Study Pod, Karachi",
+            "setting": "Library Study Pod",
             "role": "Two teammates meeting after a slide-deck deadline slipped because each thought the other was handling the final charts",
             "goal": "Put yourself in your partner’s shoes, clear the air about the miscommunication, own up to your share, and reconcile with a clear recovery plan."
           },
@@ -29628,9 +29628,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Maham",
-              "line": "Thanks for meeting in the Karachi library pod, Saad — I really wanted us to clear the air before tomorrow’s science showcase.",
+              "line": "Thanks for meeting in the library pod, Saad — I really wanted us to clear the air before tomorrow’s science showcase.",
               "highlight": "clear the air",
-              "urduGloss": "کراچی لائبریری پوڈ میں ملنے کا شکریہ سعد — میں واقعی چاہتی تھی کہ کل کی سائنس نمائش سے پہلے ہم غلط فہمی دور کر لیں۔"
+              "urduGloss": "لائبریری پوڈ میں ملنے کا شکریہ سعد — میں واقعی چاہتی تھی کہ کل کی سائنس نمائش سے پہلے ہم غلط فہمی دور کر لیں۔"
             },
             {
               "speaker": "Saad",
@@ -29687,7 +29687,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Putting myself in your shoes, I understand why last night felt stressful — I own up to our miscommunication.",
             "Now that we have cleared the air and reconciled, let me finish both graphs tonight to make amends."
           ],
-          "speakPrompt": "Role-play clearing the air in a Karachi library study pod after a missed team deadline. Validate your partner’s stress, own up to your part in the miscommunication, and offer concrete amends to reconcile.",
+          "speakPrompt": "Role-play clearing the air in a library study pod after a missed team deadline. Validate your partner’s stress, own up to your part in the miscommunication, and offer concrete amends to reconcile.",
           "speakStarter": "\"Thanks for meeting to clear the air — putting myself in your shoes, I see why ______. I own up to ______, and to make amends I will ______.\"",
           "speakingFrame": [
             "1. Empathy opener: \"Thanks for meeting to clear the air — putting myself in your shoes, I see why ______ felt stressful.\"",
@@ -29733,7 +29733,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q4",
-              "prompt": "4. After both teammates listened calmly in the Karachi library pod, they ______ and split the remaining slides.",
+              "prompt": "4. After both teammates listened calmly in the library pod, they ______ and split the remaining slides.",
               "opts": [
                 "reconciling",
                 "reconciles",
@@ -29741,7 +29741,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "reconciled",
               "category": "tense",
-              "explanation": "Past narrative sequence (\"listened ... and split\") requires simple past \"reconciled\"."
+              "explanation": "Past narrative sequence (\"listened... and split\") requires simple past \"reconciled\"."
             },
             {
               "id": "q5",
@@ -29756,9 +29756,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Empathy + honest ownership + concrete amends rebuilds team momentum."
             }
           ],
-          "writingPrompt": "Write an 80–100 word journal reflection describing how you and a classmate cleared the air in a Karachi library pod after a missed deadline and reconciled with a fair recovery plan.",
-          "writingPlaceholder": "Example: Earlier today my partner and I met in our Karachi library study pod to clear the air...",
-          "writingSample": "Earlier today my partner and I met in our Karachi library study pod to clear the air after a missed slide deadline. Instead of brushing off the tension, I put myself in his shoes and acknowledged how stressful waiting all evening had felt. Although our delay began as a simple miscommunication rather than bad intention, I owned up to never confirming who would finish the charts. Because neither of us got defensive, we reconciled within minutes, agreed to make amends by splitting tonight’s work, and scheduled a seven o’clock check-in together.",
+          "writingPrompt": "Write an 80–100 word journal reflection describing how you and a classmate cleared the air in a library pod after a missed deadline and reconciled with a fair recovery plan.",
+          "writingPlaceholder": "Example: Earlier today my partner and I met in our library study pod to clear the air...",
+          "writingSample": "Earlier today my partner and I met in our library study pod to clear the air after a missed slide deadline. Instead of brushing off the tension, I put myself in his shoes and acknowledged how stressful waiting all evening had felt. Although our delay began as a simple miscommunication rather than bad intention, I owned up to never confirming who would finish the charts. Because neither of us got defensive, we reconciled within minutes, agreed to make amends by splitting tonight’s work, and scheduled a seven o’clock check-in together.",
           "rubricKeywords": [
             "clear the air",
             "miscommunication",
@@ -29811,7 +29811,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Overcommitting leads to burnout and broken promises; setting polite boundaries lets you stay reliable, respectful, and focused on your existing commitments.",
           "urduIntro": "اس سبق میں آپ مصروفیت کے وقت شائستگی سے اضافی کام سے معذرت کرنا، واضح حد (boundary) طے کرنا اور قابلِ عمل متبادل پیش کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Student Council Desk, Peshawar",
+            "setting": "Student Council Desk",
             "role": "Busy student council volunteer asked to design three extra event posters two days before a major debate round",
             "goal": "Thank the organizer warmly, decline the extra task honestly without sounding blunt or guilty, and offer one smaller way you can help."
           },
@@ -29828,7 +29828,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Open With Genuine Appreciation",
               "rule": "Acknowledge the trust behind the request (\"Thank you for thinking of me...\", \"I appreciate you asking...\") before declining.",
-              "example": "Thank you for thinking of me for the Peshawar culture-day posters!"
+              "example": "Thank you for thinking of me for the culture-day posters!"
             },
             {
               "title": "State Your Boundary Clearly & Honestly (Not \"Am Having Workload\")",
@@ -29874,9 +29874,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Bilal",
-              "line": "Sana, our Peshawar student council needs three extra welcome posters by Thursday — could you design them for us?",
+              "line": "Sana, our student council needs three extra welcome posters by Thursday — could you design them for us?",
               "highlight": "three extra welcome posters by Thursday",
-              "urduGloss": "ثنا، ہماری پشاور اسٹوڈنٹ کونسل کو جمعرات تک تین اضافی استقبالیہ پوسٹرز درکار ہیں — کیا آپ ہمارے لیے وہ ڈیزائن کر سکتی ہیں؟"
+              "urduGloss": "ثنا، ہمارے اسٹوڈنٹ کونسل کو جمعرات تک تین اضافی استقبالیہ پوسٹرز درکار ہیں — کیا آپ ہمارے لیے وہ ڈیزائن کر سکتی ہیں؟"
             },
             {
               "speaker": "Sana",
@@ -29933,7 +29933,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Thank you for thinking of me, though my schedule is at full capacity before Friday’s debate showcase.",
             "While I need to decline designing all three posters, I can gladly share my template and proofread the text tomorrow."
           ],
-          "speakPrompt": "A student council lead in Peshawar asks you to design three extra posters during a busy exam/debate week. Politely set a boundary in 45–60 seconds: appreciate the request, decline honestly, and offer one small alternative.",
+          "speakPrompt": "A student council lead asks you to design three extra posters during a busy exam/debate week. Politely set a boundary in 45–60 seconds: appreciate the request, decline honestly, and offer one small alternative.",
           "speakStarter": "\"Thank you for thinking of me! Because my schedule is ______, I need to decline ______ this week; however, I can gladly ______.\"",
           "speakingFrame": [
             "1. Warm appreciation: \"Thank you for thinking of me for ______ — I really appreciate the trust.\"",
@@ -30002,9 +30002,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Appreciation + honest boundary + helpful alternative preserves goodwill and reliability."
             }
           ],
-          "writingPrompt": "Write an 80–100 word polite boundary message to your Peshawar student council lead declining an extra poster design task this week while remaining supportive and offering a smaller alternative.",
-          "writingPlaceholder": "Example: Hi Bilal, thank you so much for thinking of me for our Peshawar council welcome posters...",
-          "writingSample": "Hi Bilal, thank you so much for thinking of me for our Peshawar council welcome posters. I really care about making Thursday’s event look inviting, yet I need to set an honest boundary this week. My schedule is already at full capacity preparing for Friday’s inter-school debate, and I want to stay accountable without overlooking existing team commitments. Although I must decline designing all three posters from scratch, I can meet halfway by sharing my layout template tonight and proofreading the final slogans for fifteen minutes tomorrow. Warm regards, Sana.",
+          "writingPrompt": "Write an 80–100 word polite boundary message to your student council lead declining an extra poster design task this week while remaining supportive and offering a smaller alternative.",
+          "writingPlaceholder": "Example: Hi Bilal, thank you so much for thinking of me for our council welcome posters...",
+          "writingSample": "Hi Bilal, thank you so much for thinking of me for our council welcome posters. I really care about making Thursday’s event look inviting, yet I need to set an honest boundary this week. My schedule is already at full capacity preparing for Friday’s inter-school debate, and I want to stay accountable without overlooking existing team commitments. Although I must decline designing all three posters from scratch, I can meet halfway by sharing my layout template tonight and proofreading the final slogans for fifteen minutes tomorrow. Warm regards, Sana.",
           "rubricKeywords": [
             "boundary",
             "capacity",
@@ -30057,14 +30057,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Stepping in calmly as a neutral mediator turns noisy club arguments into focused problem-solving — a hallmark of respected student leadership.",
           "urduIntro": "اس سبق میں آپ دو ناراض ہم جماعتوں کے درمیان غیر جانبدار ثالثی (mediation) کرنا، کشیدگی کم کرنا (de-escalate)، دونوں کا نقطہ نظر دہرانا اور درمیانی راستہ (meet halfway) نکالنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Debate Prep Room, Faisalabad",
+            "setting": "Debate Prep Room",
             "role": "Club captain mediating between one teammate who wants more statistics slides and another who wants stronger personal stories",
             "goal": "De-escalate the argument warmly, paraphrase each speaker’s perspective accurately, name their shared goal, and invite them to meet halfway."
           },
           "spotTheSlip": {
             "prompt": "Spot the bossy command and vague \"right and wrong\" brush-off, then reveal the neutral mediation phrasing:",
             "slipSentence": "Stop fighting both of you right now! You both are right and wrong, just finish it!",
-            "correctedSentence": "Let us pause for a moment to de-escalate — I hear that both of you want our Faisalabad speech to shine, one through strong data and one through human stories; how can we meet halfway?",
+            "correctedSentence": "Let us pause for a moment to de-escalate — I hear that both of you want our speech to shine, one through strong data and one through human stories; how can we meet halfway?",
             "why": "Ordering peers to \"stop fighting\" raises defensiveness; neutral paraphrasing + naming a shared goal cools emotions and unlocks creative compromise."
           },
           "conceptTitle": "Pause & De-Escalate -> Paraphrase Both Sides -> Name Shared Goal",
@@ -30120,9 +30120,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mediator Nadia",
-              "line": "Hold on, friends — let us pause for ten seconds to de-escalate so we can think clearly here in the Faisalabad prep room.",
+              "line": "Hold on, friends — let us pause for ten seconds to de-escalate so we can think clearly here in the prep room.",
               "highlight": "pause for ten seconds to de-escalate",
-              "urduGloss": "ذرا رکیں دوستو — آئیں کشیدگی کم کرنے کے لیے دس سیکنڈ توقف کریں تاکہ یہاں فیصل آباد پریپ روم میں سکون سے سوچ سکیں۔"
+              "urduGloss": "ذرا رکیں دوستو — آئیں کشیدگی کم کرنے کے لیے دس سیکنڈ توقف کریں تاکہ یہاں پریپ روم میں سکون سے سوچ سکیں۔"
             },
             {
               "speaker": "Tariq",
@@ -30179,7 +30179,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Let us pause for a moment to de-escalate so each of you can share your perspective without interruption.",
             "Both of you share the same goal — how can we meet halfway by blending human stories with verified evidence?"
           ],
-          "speakPrompt": "Act as a neutral peer mediator in a Faisalabad debate prep room where one teammate pushes for pure statistics and another pushes for personal stories. De-escalate calmly, paraphrase both perspectives fairly, and suggest how to meet halfway.",
+          "speakPrompt": "Act as a neutral peer mediator in a debate prep room where one teammate pushes for pure statistics and another pushes for personal stories. De-escalate calmly, paraphrase both perspectives fairly, and suggest how to meet halfway.",
           "speakStarter": "\"Let us pause to de-escalate so we can hear both sides fairly. I hear that ______ wants ______, whereas ______ wants ______. Since both of you share ______, could we meet halfway by ______?\"",
           "speakingFrame": [
             "1. Calm pause: \"Let us pause for a moment to de-escalate and hear each perspective without interruption.\"",
@@ -30248,9 +30248,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Calm pause + fair paraphrase + shared goal + open bridge defines diplomatic mediation."
             }
           ],
-          "writingPrompt": "Write an 80–100 word account of mediating a disagreement in a Faisalabad debate prep room, showing how you de-escalated frustration, paraphrased both perspectives fairly, and helped teammates meet halfway.",
-          "writingPlaceholder": "Example: During our Faisalabad debate rehearsal, two teammates grew frustrated over whether to emphasize data or stories...",
-          "writingSample": "During our Faisalabad debate rehearsal, two teammates grew frustrated while arguing over statistics versus personal stories. Stepping in to mediate, I invited a brief pause to de-escalate rising voices and asked each person to share their perspective without interruption. Next, I paraphrased both sides neutrally so everyone felt heard, noting that both cared deeply about persuading the judges. Once they put themselves in each other’s shoes, they reconciled quickly and agreed to meet halfway by opening with a short local story backed immediately by two verified survey charts.",
+          "writingPrompt": "Write an 80–100 word account of mediating a disagreement in a debate prep room, showing how you de-escalated frustration, paraphrased both perspectives fairly, and helped teammates meet halfway.",
+          "writingPlaceholder": "Example: During our debate rehearsal, two teammates grew frustrated over whether to emphasize data or stories...",
+          "writingSample": "During our debate rehearsal, two teammates grew frustrated while arguing over statistics versus personal stories. Stepping in to mediate, I invited a brief pause to de-escalate rising voices and asked each person to share their perspective without interruption. Next, I paraphrased both sides neutrally so everyone felt heard, noting that both cared deeply about persuading the judges. Once they put themselves in each other’s shoes, they reconciled quickly and agreed to meet halfway by opening with a short local story backed immediately by two verified survey charts.",
           "rubricKeywords": [
             "frustration",
             "mediate",
@@ -30299,11 +30299,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Complete a lively fluency sprint role-play in Quetta turning a resolved team clash into three clear, written group ground rules that prevent future miscommunication and keep everyone accountable.",
+          "whatToDo": "Complete a lively fluency sprint role-play turning a resolved team clash into three clear, written group ground rules that prevent future miscommunication and keep everyone accountable.",
           "whyMatters": "Apologies heal today’s tension, while clear team agreements prevent the exact same conflict from repeating next week.",
           "urduIntro": "اس روانی رول پلے میں آپ صلح کے بعد اعتماد بحال کرنے اور آئندہ غلط فہمیوں سے بچنے کے لیے منصفانہ ٹیم اصول (ground rules) اور تحریری ذمہ داریاں طے کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Science Courtyard, Quetta",
+            "setting": "Science Courtyard",
             "role": "Four-student science-fair group finalizing fair check-in norms and shared commitments after resolving an earlier deadline clash",
             "goal": "Propose three concrete team ground rules (24-hour check-in, honest boundary notice, neutral feedback), invite every voice, and confirm shared agreement."
           },
@@ -30366,9 +30366,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Amina",
-              "line": "Now that we have cleared the air here in our Quetta science courtyard, let us turn that lesson into three simple ground rules.",
+              "line": "Now that we have cleared the air here in our science courtyard, let us turn that lesson into three simple ground rules.",
               "highlight": "three simple ground rules",
-              "urduGloss": "اب جب ہم نے یہاں کوئٹہ سائنس صحن میں غلط فہمی دور کر لی ہے، تو آئیں اس سبق کو تین سادہ ٹیم اصولوں میں بدلیں۔"
+              "urduGloss": "اب جب ہم نے یہاں سائنس صحن میں غلط فہمی دور کر لی ہے، تو آئیں اس سبق کو تین سادہ ٹیم اصولوں میں بدلیں۔"
             },
             {
               "speaker": "Kashif",
@@ -30425,7 +30425,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Let us write down each commitment and check-in time so no update gets overlooked before Friday.",
             "Before we wrap up, does this agreement feel fair and realistic to everyone on our team?"
           ],
-          "speakPrompt": "Fluency sprint in Quetta: lead a 60-second ground-rules huddle after your science group resolved an earlier clash. Propose three concrete norms (early alerts, honest boundaries, calm \"I\" statements) and confirm mutual agreement.",
+          "speakPrompt": "Fluency sprint: lead a 60-second ground-rules huddle after your science group resolved an earlier clash. Propose three concrete norms (early alerts, honest boundaries, calm \"I\" statements) and confirm mutual agreement.",
           "speakStarter": "\"Now that we have cleared the air, let us set three fair ground rules: first, ______; second, ______; and third, ______. Does this agreement feel ______?\"",
           "speakingFrame": [
             "1. Bridge from repair: \"Now that we have reconciled, let us write down three ground rules to protect our trust.\"",
@@ -30459,7 +30459,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Before closing our Quetta huddle, we asked whether the new ground rules felt like a fair ______.",
+              "prompt": "3. Before closing our huddle, we asked whether the new ground rules felt like a fair ______.",
               "opts": [
                 "defensive",
                 "agreement",
@@ -30494,9 +30494,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Concrete written commitments + inclusive consent check sustain trust."
             }
           ],
-          "writingPrompt": "Write an 80–100 word team ground-rules charter drafted in Quetta after resolving a deadline clash, setting three clear commitments on early alerts, honest boundaries, and calm feedback.",
-          "writingPlaceholder": "Example: Following our courtyard huddle in Quetta, our science team drafted three clear ground rules...",
-          "writingSample": "Following our courtyard huddle in Quetta, our science team turned an earlier miscommunication into a clear written agreement. First, every member commits to flagging schedule crunches twenty-four hours early so teammates can meet halfway without panic. Second, we honor polite boundaries whenever someone’s week reaches full capacity so no task is quietly overlooked. Third, if frustration ever surfaces, we pause to de-escalate and use calm \"I\" statements instead of defensive blame. Writing every commitment beside one clear owner repaired our trust and keeps our whole group accountable through showcase day.",
+          "writingPrompt": "Write an 80–100 word team ground-rules charter drafted after resolving a deadline clash, setting three clear commitments on early alerts, honest boundaries, and calm feedback.",
+          "writingPlaceholder": "Example: Following our courtyard huddle, our science team drafted three clear ground rules...",
+          "writingSample": "Following our courtyard huddle, our science team turned an earlier miscommunication into a clear written agreement. First, every member commits to flagging schedule crunches twenty-four hours early so teammates can meet halfway without panic. Second, we honor polite boundaries whenever someone’s week reaches full capacity so no task is quietly overlooked. Third, if frustration ever surfaces, we pause to de-escalate and use calm \"I\" statements instead of defensive blame. Writing every commitment beside one clear owner repaired our trust and keeps our whole group accountable through showcase day.",
           "rubricKeywords": [
             "miscommunication",
             "agreement",
@@ -30549,7 +30549,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Communicating with empathy and accountability during difficult moments marks genuine Intermediate maturity across school clubs, universities, and workplaces.",
           "urduIntro": "یہ یونٹ 17 کا چیک پوائنٹ ہے۔ اس میں آپ ذمہ دارانہ معذرت، پُرسکون \"I\" بیانات، شائستہ حدود (boundaries)، غیر جانبدار ثالثی اور ٹیم اصولوں کی تمام مہارتوں کو دو منٹ کے باوقار خطاب میں یکجا کریں گے۔",
           "scenario": {
-            "setting": "Inter-Campus Peer Mediation Circle, Lahore",
+            "setting": "Inter-Campus Peer Mediation Circle",
             "role": "Student peer mediator delivering a 2-minute showcase reflection on resolving team friction with empathy and accountability",
             "goal": "Demonstrate sincere apology phrasing, calm \"I\" statements, graceful boundary-setting, and neutral de-escalation using Unit 17 vocabulary accurately."
           },
@@ -30612,9 +30612,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Circle Chair",
-              "line": "Welcome to our Lahore Inter-Campus Peer Mediation Circle! Hamza, what three communication habits resolve team conflict best?",
+              "line": "Welcome to our Inter-Campus Peer Mediation Circle! Hamza, what three communication habits resolve team conflict best?",
               "highlight": "resolve team conflict best",
-              "urduGloss": "ہمارے لاہور انٹر کیمپس پیئر میڈیشن سرکل میں خوش آمدید! حمزہ، کون سی تین ابلاغی عادات ٹیم کے اختلافات کو بہترین انداز میں حل کرتی ہیں؟"
+              "urduGloss": "ہمارے انٹر کیمپس پیئر میڈیشن سرکل میں خوش آمدید! حمزہ، کون سی تین ابلاغی عادات ٹیم کے اختلافات کو بہترین انداز میں حل کرتی ہیں؟"
             },
             {
               "speaker": "Hamza",
@@ -30671,7 +30671,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Genuine leadership replaces defensive excuses with an accountable apology, calm \"I\" statements, and honest boundaries.",
             "Pausing to de-escalate and paraphrasing both perspectives fairly helps frustrated teammates reconcile and meet halfway."
           ],
-          "speakPrompt": "Deliver a 2-minute reflection at Lahore’s Inter-Campus Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, polite boundaries, and neutral mediation turn team conflict into lasting trust.",
+          "speakPrompt": "Deliver a 2-minute reflection at the Inter-Campus Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, polite boundaries, and neutral mediation turn team conflict into lasting trust.",
           "speakStarter": "\"Good afternoon everyone! Whenever miscommunication tests a team, three diplomatic habits help us reconcile: first, staying ______; second, setting ______; and third, pausing to ______...\"",
           "speakingFrame": [
             "1. Accountable apologies: \"First, acknowledge impact, own up to mistakes without defensive excuses, and make amends.\"",
@@ -30740,7 +30740,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Unites every Unit 17 principle with poised Intermediate diplomacy."
             }
           ],
-          "writingPrompt": "Write an 85–100 word synthesis for Lahore’s Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, respectful boundaries, and neutral mediation transform team conflict into lasting collaboration.",
+          "writingPrompt": "Write an 85–100 word synthesis for the Peer Mediation Circle explaining how accountable apologies, calm \"I\" statements, respectful boundaries, and neutral mediation transform team conflict into lasting collaboration.",
           "writingPlaceholder": "Example: Real communication maturity shows up most clearly when a team faces miscommunication or tension...",
           "writingSample": "Real communication maturity shows up most clearly when a team faces miscommunication or deadline tension. First, staying accountable means acknowledging real impact, owning up to mistakes without defensive excuses, and offering concrete amends. Second, calm \"I\" statements separate positive intention from frustration, while polite boundaries prevent quiet overload before commitments get overlooked. Finally, when two teammates clash, pausing to de-escalate, putting ourselves in each other’s shoes, and paraphrasing both perspectives neutrally helps everyone reconcile, meet halfway, and lock in fair written ground rules that protect team trust.",
           "rubricKeywords": [
@@ -30910,7 +30910,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Reading past sensational clickbait protects you and your community from misleading rumours and trains clear critical thinking.",
           "urduIntro": "اس سبق میں آپ سنسنی خیز سرخیوں اور مصدقہ خبروں میں فرق کرنا سیکھیں گے، اور \"false information spreads\" نیز \"The article reports that...\" جیسے درست معیاری جملے بولیں گے۔",
           "scenario": {
-            "setting": "Student Newspaper Editorial Desk — School Media Room, Lahore",
+            "setting": "Student Newspaper Editorial Desk — School Media Room",
             "role": "Student junior editor evaluating whether a trending social-media headline deserves space in the campus bulletin",
             "goal": "Check source, evidence, and tone aloud while avoiding \"fake informations\" and \"the article is telling that\"."
           },
@@ -30932,7 +30932,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Neutral Reporting Verbs (\"Reports\", \"Notes\", \"States\")",
               "rule": "Say \"The article reports that...\" or \"The notice states that...\" — never \"The article is telling that...\".",
-              "example": "The official city gazette reports that three new public reading parks will open in Lahore."
+              "example": "The official city gazette reports that three new public reading parks will open."
             },
             {
               "title": "Read Quotes & Photos \"In Context\"",
@@ -30979,9 +30979,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Hamza",
-              "line": "It came from an anonymous page, and I know a lot of false information spreads fast before winter break in Lahore.",
+              "line": "It came from an anonymous page, and I know a lot of false information spreads fast before winter break.",
               "highlight": "a lot of false information spreads fast",
-              "urduGloss": "یہ ایک گمنام صفحے سے آیا ہے، اور مجھے پتا ہے لاہور میں سردیوں کی چھٹیوں سے پہلے بہت سی غلط معلومات تیزی سے پھیلتی ہیں۔"
+              "urduGloss": "یہ ایک گمنام صفحے سے آیا ہے، اور مجھے پتا ہے سردیوں کی چھٹیوں سے پہلے بہت سی غلط معلومات تیزی سے پھیلتی ہیں۔"
             },
             {
               "speaker": "Zainab",
@@ -31026,7 +31026,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "A lot of false information spreads quickly whenever readers trust sensational headlines without checking sources.",
             "The verified article reports the facts in context and exposes how misleading the viral caption was."
           ],
-          "speakPrompt": "Evaluate a sensational social-media headline aloud for your Lahore student newspaper desk. Run through the 3 checks (source, evidence, neutral wording) and explain why readers should cross-check before sharing.",
+          "speakPrompt": "Evaluate a sensational social-media headline aloud for your student newspaper desk. Run through the 3 checks (source, evidence, neutral wording) and explain why readers should cross-check before sharing.",
           "speakStarter": "\"Before we trust this headline, we must run three checks. First, who is the source? Second, the official bulletin reports that ______, which shows how misleading ______.\"",
           "speakingFrame": [
             "1. Flag sensational wording: \"This viral headline sounds sensational because ______, and a lot of false information spreads this way.\"",
@@ -31048,7 +31048,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. This Lahore business article ______ that rooftop solar panel prices fell steadily this quarter.",
+              "prompt": "2. This business article ______ that rooftop solar panel prices fell steadily this quarter.",
               "opts": [
                 "reports",
                 "is telling",
@@ -31095,9 +31095,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Constructive editorial coaching improves journalistic standards while respecting teammates."
             }
           ],
-          "writingPrompt": "Write a 65–110 word editorial desk note for your Lahore school newspaper explaining why students should look past sensational headlines, cross-check sources, and share verified facts in context.",
-          "writingPlaceholder": "Example: During foggy winter mornings in Lahore, a lot of false information spreads rapidly through forwarded messages...",
-          "writingSample": "During foggy winter weeks in Lahore, a lot of false information spreads rapidly through forwarded messages and sensational headlines. Before sharing any alarming alert, student readers should apply three quick checks: identify the source, look for real dates and evidence, and examine whether the wording stays objective. Recently, a viral caption claimed campuses were closing; however, the official education bulletin reports that morning classes simply shifted by thirty minutes. Reading announcements in context exposes misleading claims immediately. By taking one minute to cross-check and fact-check, every student helps keep our school community accurately informed.",
+          "writingPrompt": "Write a 65–110 word editorial desk note for your school newspaper explaining why students should look past sensational headlines, cross-check sources, and share verified facts in context.",
+          "writingPlaceholder": "Example: During foggy winter mornings, a lot of false information spreads rapidly through forwarded messages...",
+          "writingSample": "During foggy winter weeks, a lot of false information spreads rapidly through forwarded messages and sensational headlines. Before sharing any alarming alert, student readers should apply three quick checks: identify the source, look for real dates and evidence, and examine whether the wording stays objective. Recently, a viral caption claimed campuses were closing; however, the official education bulletin reports that morning classes simply shifted by thirty minutes. Reading announcements in context exposes misleading claims immediately. By taking one minute to cross-check and fact-check, every student helps keep our school community accurately informed.",
           "rubricKeywords": [
             "headline",
             "sensational",
@@ -31131,7 +31131,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "At the Lahore school newspaper desk when clarifying why a sensational headline needs review:",
+            "situation": "At the school newspaper desk when clarifying why a sensational headline needs review:",
             "phrases": [
               "Sorry — a lot of false information spreads fast online, keeping \"information\" uncountable.",
               "Let me attribute that accurately: the article reports that solar prices fell, rather than \"is telling that\".",
@@ -31155,7 +31155,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate attribution and reported speech let you summarize interviews, reports, and city news objectively without distorting what anyone actually said.",
           "urduIntro": "اس سبق میں آپ براہِ راست بیانات کو غیر جانبدار reported speech میں بدلنا سیکھیں گے اور \"He told me that...\" نیز \"The report mentions bus routes\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Summarizing a City Air-Quality & Public-Transport Report — Computer Lab, Rawalpindi",
+            "setting": "Summarizing a City Air-Quality & Public-Transport Report — Computer Lab",
             "role": "Student researcher summarizing quotes from transit officials and eyewitness commuters",
             "goal": "Shift direct quotes cleanly into reported speech (\"Officials stated that...\", \"Residents noted that...\") with zero \"said me\" or \"mentions about\" errors."
           },
@@ -31177,7 +31177,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Drop \"About\" After \"Mentions\"",
               "rule": "Write \"The report mentions new bus routes\", \"notes air-quality gains\", and \"estimates fuel savings\" — never \"mentions about\".",
-              "example": "The Rawalpindi transport report mentions three clean-bus corridors and notes cleaner air along Murree Road."
+              "example": "The transport report mentions three clean-bus corridors and notes cleaner air along Murree Road."
             },
             {
               "title": "Backshift Tenses Consistently in Past Reporting",
@@ -31186,7 +31186,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"The official said me that traffic is better. Also the report mentions about electric buses.\"",
-          "goodExample": "\"The official told me that morning traffic was moving faster, and the report mentions twelve new electric buses across Rawalpindi.\"",
+          "goodExample": "\"The official told me that morning traffic was moving faster, and the report mentions twelve new electric buses across town.\"",
           "examples": [
             {
               "sentence": "An eyewitness told our student reporter that the shaded bus stop opened on schedule.",
@@ -31218,9 +31218,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Bilal",
-              "line": "Amina, I just read Rawalpindi's new city air-quality and public-transport report in the computer lab — want to compare notes?",
+              "line": "Amina, I just read the new city air-quality and public-transport report in the computer lab — want to compare notes?",
               "highlight": "public-transport report",
-              "urduGloss": "آمنہ، میں نے ابھی کمپیوٹر لیب میں راولپنڈی کی نئی فضائی معیار اور پبلک ٹرانسپورٹ رپورٹ پڑھی ہے — کیا نوٹس کا موازنہ کریں؟"
+              "urduGloss": "آمنہ، میں نے ابھی کمپیوٹر لیب میں اسکول کی نئی فضائی معیار اور پبلک ٹرانسپورٹ رپورٹ پڑھی ہے — کیا نوٹس کا موازنہ کریں؟"
             },
             {
               "speaker": "Amina",
@@ -31271,7 +31271,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "An eyewitness told me that the new electric buses felt quieter, and the report mentions three new routes.",
             "Officials stated that air quality would improve once commuters switched from smoky vans to public transit."
           ],
-          "speakPrompt": "Summarize a short Rawalpindi city transport and air-quality report aloud using neutral attribution (\"Officials stated that...\", \"An eyewitness told me that...\", \"The report mentions...\"). Include two viewpoints so your summary stays objective.",
+          "speakPrompt": "Summarize a short city transport and air-quality report aloud using neutral attribution (\"Officials stated that...\", \"An eyewitness told me that...\", \"The report mentions...\"). Include two viewpoints so your summary stays objective.",
           "speakStarter": "\"According to a verified city source, the transport report mentions ______. Officials stated that ______, while an eyewitness commuter told me that ______.\"",
           "speakingFrame": [
             "1. Official source: \"The city report mentions ______ and estimates that ______.\"",
@@ -31281,7 +31281,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. The school transport coordinator ______ me that the Rawalpindi route notice was genuine.",
+              "prompt": "1. The school transport coordinator ______ me that the route notice was genuine.",
               "opts": [
                 "said",
                 "told",
@@ -31340,9 +31340,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Meanwhile\" balances official statements cleanly alongside commuter perspectives."
             }
           ],
-          "writingPrompt": "Write a 65–110 word objective summary of Rawalpindi's new electric-bus and air-quality report using reported speech (\"stated that\", \"told me that\") and \"mentions\" accurately without bias.",
-          "writingPlaceholder": "Example: A recent Rawalpindi transport report mentions twelve new electric feeder buses designed to improve morning air quality...",
-          "writingSample": "A verified Rawalpindi transport report mentions twelve new electric feeder buses designed to ease traffic and reduce urban dust. City officials stated that the new routes would lower daily emissions along major commuter roads by next spring. To keep the coverage objective and free of bias, our student reporter also interviewed an eyewitness passenger at Saddar station. She told me that the electric buses ran quietly and arrived on time, although she noted that seating was still limited during rush hour. Citing both official data and commuter feedback provides a balanced picture in context.",
+          "writingPrompt": "Write a 65–110 word objective summary of the new electric-bus and air-quality report using reported speech (\"stated that\", \"told me that\") and \"mentions\" accurately without bias.",
+          "writingPlaceholder": "Example: A recent transport report mentions twelve new electric feeder buses designed to improve morning air quality...",
+          "writingSample": "A verified transport report mentions twelve new electric feeder buses designed to ease traffic and reduce urban dust. City officials stated that the new routes would lower daily emissions along major commuter roads by next spring. To keep the coverage objective and free of bias, our student reporter also interviewed an eyewitness passenger at Saddar station. She told me that the electric buses ran quietly and arrived on time, although she noted that seating was still limited during rush hour. Citing both official data and commuter feedback provides a balanced picture in context.",
           "rubricKeywords": [
             "mentions",
             "stated",
@@ -31371,7 +31371,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "When summarizing a Rawalpindi public-transport report aloud and correcting reporting-verb syntax:",
+            "situation": "When summarizing a public-transport report aloud and correcting reporting-verb syntax:",
             "phrases": [
               "Sorry — the coordinator told me that the notice was genuine, using \"told me\" instead of \"said me\".",
               "Let me tighten that attribution: the report mentions three electric bus routes directly, without \"about\".",
@@ -31395,7 +31395,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Challenging dubious claims politely without shaming classmates is the best way to stop misinformation from spreading across schools and families.",
           "urduIntro": "اس رول پلے سبق میں آپ اسکول ریڈیو فیکٹ چیک ٹیم کے اجلاس میں مشکوک پوسٹ پر شائستگی سے سوال اٹھانا سیکھیں گے اور \"Why did you believe...\" نیز \"on the internet\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "School Radio & Bulletin Fact-Check Team Reviewing a Trending Campus Health Post — Peshawar",
+            "setting": "School Radio & Bulletin Fact-Check Team Reviewing a Trending Campus Health Post",
             "role": "Fact-check lead gently guiding a teammate to verify a trending herbal-remedy post before broadcasting it",
             "goal": "Ask diplomatic verification questions (\"Could we cross-check that figure?\"), insist on verified sources, and avoid \"did you believed\" or \"on internet\"."
           },
@@ -31429,7 +31429,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"I can see why that post looked convincing, yet appearing on the internet isn't proof on its own. Could we cross-check it with a verified health source first?\"",
           "examples": [
             {
-              "sentence": "Before we broadcast on Peshawar school radio, could we cross-check that figure with two reliable outlets?",
+              "sentence": "Before we broadcast on school radio, could we cross-check that figure with two reliable outlets?",
               "tip": "Diplomatic modal question focusing on verification, not blame."
             },
             {
@@ -31458,9 +31458,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Tariq",
-              "line": "Before our Peshawar school radio bulletin goes live, Fatima, should we read this viral post claiming cold water causes instant flu?",
+              "line": "Before our school radio bulletin goes live, Fatima, should we read this viral post claiming cold water causes instant flu?",
               "highlight": "viral post",
-              "urduGloss": "فاطمہ، پشاور اسکول ریڈیو بلیٹن لائیو ہونے سے پہلے کیا ہمیں یہ وائرل پوسٹ پڑھنی چاہیے جس میں دعویٰ ہے کہ ٹھنڈا پانی فوراً فلو کر دیتا ہے؟"
+              "urduGloss": "فاطمہ، اسکول ریڈیو بلیٹن لائیو ہونے سے پہلے کیا ہمیں یہ وائرل پوسٹ پڑھنی چاہیے جس میں دعویٰ ہے کہ ٹھنڈا پانی فوراً فلو کر دیتا ہے؟"
             },
             {
               "speaker": "Fatima",
@@ -31511,7 +31511,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Could we cross-check that claim with a verified medical source before our bulletin goes live?",
             "Even if a dramatic claim appears on the internet, our team still needs to fact-check it objectively."
           ],
-          "speakPrompt": "Role-play a Peshawar school radio fact-check briefing where a teammate brings an unverified health post from social media. Question it diplomatically, check where they found it, and agree on how to verify it.",
+          "speakPrompt": "Role-play a school radio fact-check briefing where a teammate brings an unverified health post from social media. Question it diplomatically, check where they found it, and agree on how to verify it.",
           "speakStarter": "\"I see why that post caught your attention, yet could we cross-check ______? Just because it appears on the internet does not mean ______, so let us verify ______.\"",
           "speakingFrame": [
             "1. Diplomatic pause: \"I understand why that post looked urgent, yet it sounds slightly sensational / misleading.\"",
@@ -31529,7 +31529,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "believe",
               "category": "error_spot",
-              "explanation": "After auxiliary \"did\", always use the base verb (\"did ... believe\"), never past \"-ed\"."
+              "explanation": "After auxiliary \"did\", always use the base verb (\"did... believe\"), never past \"-ed\"."
             },
             {
               "id": "q2",
@@ -31545,7 +31545,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Responsible Peshawar radio editors always ______ breaking claims across two independent outlets.",
+              "prompt": "3. Responsible radio editors always ______ breaking claims across two independent outlets.",
               "opts": [
                 "copy",
                 "guess",
@@ -31580,9 +31580,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Focusing on listener trust rather than shaming a peer keeps fact-check teams collaborative."
             }
           ],
-          "writingPrompt": "Write a 65–110 word Peshawar student-radio fact-checking checklist explaining how editors politely question viral posts found on the internet, check for bias, and verify claims before broadcast.",
-          "writingPlaceholder": "Example: At our Peshawar school radio desk, we follow a calm fact-checking routine whenever a trending post appears on the internet...",
-          "writingSample": "At our Peshawar school radio desk, we follow a calm routine whenever a trending claim appears on the internet. First, we never blame a classmate who shares a rumour; instead, we ask diplomatically, \"Where did you find the original source, and could we cross-check that figure?\" Second, we inspect the caption for sensational wording or personal bias that might create a misleading impression. Finally, we verify every health or weather claim with a qualified nurse, teacher, or official circular before broadcasting. Careful fact-checking protects our campus and builds lasting listener trust.",
+          "writingPrompt": "Write a 65–110 word student-radio fact-checking checklist explaining how editors politely question viral posts found on the internet, check for bias, and verify claims before broadcast.",
+          "writingPlaceholder": "Example: At our school radio desk, we follow a calm fact-checking routine whenever a trending post appears on the internet...",
+          "writingSample": "At our school radio desk, we follow a calm routine whenever a trending claim appears on the internet. First, we never blame a classmate who shares a rumour; instead, we ask diplomatically, \"Where did you find the original source, and could we cross-check that figure?\" Second, we inspect the caption for sensational wording or personal bias that might create a misleading impression. Finally, we verify every health or weather claim with a qualified nurse, teacher, or official circular before broadcasting. Careful fact-checking protects our campus and builds lasting listener trust.",
           "rubricKeywords": [
             "internet",
             "verify",
@@ -31611,7 +31611,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During a Peshawar school radio fact-check huddle when questioning a viral claim diplomatically:",
+            "situation": "During a school radio fact-check huddle when questioning a viral claim diplomatically:",
             "phrases": [
               "Could we cross-check that health figure against an official provincial ministry bulletin before broadcasting?",
               "Sorry — why did you believe that post initially, using base verb \"believe\" after \"did\"?",
@@ -31635,14 +31635,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Writing neutral, fact-first summaries trains you to separate verified reporting from personal opinion — a vital skill for Advanced reading and academic writing.",
           "urduIntro": "اس سبق میں آپ کون، کیا، کہاں، کب اور کیوں (5Ws) کی بنیاد پر ۷۰ تا ۱۱۰ الفاظ کی غیر جانبدار خبر لکھنا سیکھیں گے اور \"According to the report, ...\" نیز \"a new report\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Covering a Regional Science & Solar-Water Project for the School Gazette — Sialkot",
+            "setting": "Covering a Regional Science & Solar-Water Project for the School Gazette",
             "role": "Student gazette reporter drafting a neutral 1-paragraph news brief on a solar water-filtration launch",
             "goal": "Present Who, What, Where, When, and Why objectively with crisp attribution and zero \"According to..., it says\" or \"a new news\" errors."
           },
           "spotTheSlip": {
             "prompt": "Spot the doubled attribution clause and the uncountable \"news\" error, then reveal the clean newsroom sentence:",
-            "slipSentence": "A new news arrived in Sialkot today: according to the report, it says that solar pumps cut electricity bills by half.",
-            "correctedSentence": "A new report arrived in Sialkot today: according to the study, solar pumps cut electricity bills by half.",
+            "slipSentence": "A new news arrived today: according to the report, it says that solar pumps cut electricity bills by half.",
+            "correctedSentence": "A new report arrived today: according to the study, solar pumps cut electricity bills by half.",
             "why": "Never write \"a news\" (use \"a new report\" or \"new information\"), and drop \"it says that\" right after \"According to the report,\"."
           },
           "conceptTitle": "5W Objective News Brief + Clean \"According To\" & \"News\"",
@@ -31652,7 +31652,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Drop \"It Says That\" After \"According To\"",
               "rule": "Write \"According to the report, solar filters serve 400 students\" — never double up with \"According to the report, it says that...\".",
-              "example": "According to the Sialkot science coordinator, the solar pump operates six hours every sunny day."
+              "example": "According to the science coordinator, the solar pump operates six hours every sunny day."
             },
             {
               "title": "Keep \"News\" Uncountable (Never \"A News\")",
@@ -31662,14 +31662,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Lead With 5Ws & Zero Personal Exaggeration",
               "rule": "Answer Who, What, Where, When, and Why in objective language, cutting dramatic words like \"miraculous\" or \"shocking\".",
-              "example": "On Tuesday in Sialkot, three public schools launched a solar-powered water filter to provide clean drinking water."
+              "example": "On Tuesday, three public schools launched a solar-powered water filter to provide clean drinking water."
             }
           ],
           "badExample": "\"A new news came! According to the report, it says that the shocking amazing solar filter is the greatest thing ever!\"",
-          "goodExample": "\"A new report from Sialkot highlights a student-assisted solar water filter launched on Tuesday. According to project records, the unit provides clean drinking water for 400 learners.\"",
+          "goodExample": "\"A new report from our region highlights a student-assisted solar water filter launched on Tuesday. According to project records, the unit provides clean drinking water for 400 learners.\"",
           "examples": [
             {
-              "sentence": "According to the verified district report, the Sialkot solar pump reduced daytime fuel costs by forty percent.",
+              "sentence": "According to the verified district report, the solar pump reduced daytime fuel costs by forty percent.",
               "tip": "Clean \"According to [source], [subject + verb]\" with zero \"it says\"."
             },
             {
@@ -31698,15 +31698,15 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Usman",
-              "line": "Sana, a new report arrived at our Sialkot gazette desk about the regional solar-water filtration project! Let us draft a crisp 5W brief.",
+              "line": "Sana, a new report arrived at our gazette desk about the regional solar-water filtration project! Let us draft a crisp 5W brief.",
               "highlight": "a new report arrived",
-              "urduGloss": "ثنا، سیالکوٹ گزٹ ڈیسک پر علاقائی سولر واٹر فلٹریشن پروجیکٹ کے بارے میں ایک نئی رپورٹ موصول ہوئی ہے! آئیں ۵ ڈبلیوز پر مبنی مختصر خبر تیار کریں۔"
+              "urduGloss": "ثنا، گزٹ ڈیسک پر علاقائی سولر واٹر فلٹریشن پروجیکٹ کے بارے میں ایک نئی رپورٹ موصول ہوئی ہے! آئیں ۵ ڈبلیوز پر مبنی مختصر خبر تیار کریں۔"
             },
             {
               "speaker": "Sana",
-              "line": "Great! For Who, What, Where, and When: on Tuesday in Sialkot, local engineers and student volunteers launched a solar-powered water filter serving three schools.",
+              "line": "Great! For Who, What, Where, and When: on Tuesday, local engineers and student volunteers launched a solar-powered water filter serving three schools.",
               "highlight": "launched a solar-powered water filter",
-              "urduGloss": "شاندار! کون، کیا، کہاں اور کب کے لیے: منگل کو سیالکوٹ میں مقامی انجینئرز اور طالب علم رضاکاروں نے تین اسکولوں کے لیے سولر واٹر فلٹر کا افتتاح کیا۔"
+              "urduGloss": "شاندار! کون، کیا، کہاں اور کب کے لیے: منگل کو مقامی انجینئرز اور طالب علم رضاکاروں نے تین اسکولوں کے لیے سولر واٹر فلٹر کا افتتاح کیا۔"
             },
             {
               "speaker": "Usman",
@@ -31722,9 +31722,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Usman",
-              "line": "Yes — adding a verified source and an accurate headline will make our Sialkot gazette brief completely trustworthy!",
+              "line": "Yes — adding a verified source and an accurate headline will make our gazette brief completely trustworthy!",
               "highlight": "verified source and an accurate headline",
-              "urduGloss": "جی ہاں — مصدقہ ماخذ اور درست سرخی شامل کرنے سے ہمارے سیالکوٹ گزٹ کی خبر مکمل طور پر قابلِ اعتماد بن جائے گی!"
+              "urduGloss": "جی ہاں — مصدقہ ماخذ اور درست سرخی شامل کرنے سے ہمارے گزٹ کی خبر مکمل طور پر قابلِ اعتماد بن جائے گی!"
             }
           ],
           "pronunciationFocus": [
@@ -31748,11 +31748,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "shadowLines": [
-            "A new report arrived in Sialkot detailing how three campuses launched a shared solar water filter.",
+            "A new report arrived detailing how three campuses launched a shared solar water filter.",
             "According to the official source, the objective summary covers Who, What, Where, When, and Why cleanly."
           ],
-          "speakPrompt": "Present a 60–90 second objective spoken news brief for your Sialkot school gazette covering a regional solar-water or clean-campus project. Hit all 5Ws and attribute one verified figure using \"According to...\".",
-          "speakStarter": "\"A new report from Sialkot highlights ______. On ______, ______ launched ______ to ______. According to the official source, ______.\"",
+          "speakPrompt": "Present a 60–90 second objective spoken news brief for your school gazette covering a regional solar-water or clean-campus project. Hit all 5Ws and attribute one verified figure using \"According to...\".",
+          "speakStarter": "\"A new report from our region highlights ______. On ______, ______ launched ______ to ______. According to the official source, ______.\"",
           "speakingFrame": [
             "1. Objective headline & 5W lead: \"On ______ in ______, ______ launched ______ in order to ______.\"",
             "2. Attributed fact: \"According to the verified report, ______ (no 'it says that').\"",
@@ -31761,7 +31761,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. According to the Sialkot engineering report, ______ clean solar-pumped water reached three schools.",
+              "prompt": "1. According to the engineering report, ______ clean solar-pumped water reached three schools.",
               "opts": [
                 "it says that",
                 "telling",
@@ -31797,7 +31797,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q4",
-              "prompt": "4. Last Wednesday the Sialkot Gazette ______ interviews with both engineers and school principals.",
+              "prompt": "4. Last Wednesday the Gazette ______ interviews with both engineers and school principals.",
               "opts": [
                 "publishing",
                 "publish",
@@ -31820,9 +31820,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"In addition\" lists a second transparency check smoothly inside a news brief."
             }
           ],
-          "writingPrompt": "Write a crisp 70–110 word objective news brief for your Sialkot school gazette covering a regional solar-water or community science launch. Include an objective headline, all 5Ws, one \"According to...\" fact, and an eyewitness note.",
-          "writingPlaceholder": "Example: Headline: Three Sialkot Schools Launch Solar Water Filter. On Tuesday morning in Sialkot, local engineers and students...",
-          "writingSample": "Headline: Three Sialkot Schools Launch Solar Water Filter. On Tuesday morning in Sialkot, community engineers and student volunteers opened a shared solar-powered water filtration unit serving three neighbouring campuses. The project aims to supply clean drinking water steadily during summer load-shedding. According to the official engineering report, the efficient system filters 600 litres daily while cutting electricity use by forty percent. In addition, an eyewitness student monitor noted that daily filter checks take only five minutes before assembly. A new report next month will review maintenance costs so nearby schools can cross-check results objectively.",
+          "writingPrompt": "Write a crisp 70–110 word objective news brief for your school gazette covering a regional solar-water or community science launch. Include an objective headline, all 5Ws, one \"According to...\" fact, and an eyewitness note.",
+          "writingPlaceholder": "Example: Headline: Three Local Schools Launch Solar Water Filter. On Tuesday morning, local engineers and students...",
+          "writingSample": "Headline: Three Local Schools Launch Solar Water Filter. On Tuesday morning, community engineers and student volunteers opened a shared solar-powered water filtration unit serving three neighbouring campuses. The project aims to supply clean drinking water steadily during summer load-shedding. According to the official engineering report, the efficient system filters 600 litres daily while cutting electricity use by forty percent. In addition, an eyewitness student monitor noted that daily filter checks take only five minutes before assembly. A new report next month will review maintenance costs so nearby schools can cross-check results objectively.",
           "rubricKeywords": [
             "headline",
             "according",
@@ -31851,7 +31851,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "When editing a Sialkot School Gazette brief for objectivity and uncountable nouns:",
+            "situation": "When editing a School Gazette brief for objectivity and uncountable nouns:",
             "phrases": [
               "Let me cut the redundant \"it says\" — write \"According to the report, clean water reached three schools.\"",
               "Sorry — a new report arrived at our gazette desk today, not \"a new news\".",
@@ -31875,7 +31875,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Even a real quote becomes misleading when cropped out of context — spotting exaggeration and restoring full context protects both readers and speakers.",
           "urduIntro": "اس سبق میں آپ جذباتی زبان، مبالغہ آرائی (exaggerate) اور سیاق و سباق سے ہٹا کر پیش کیے گئے بیانات (take out of context) کی پہچان کر کے انہیں غیر جانبدار رپورٹنگ میں ڈھالنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Campus Journalism Workshop — Multan",
+            "setting": "Campus Journalism Workshop",
             "role": "Student Media Analyst comparing a dramatic viral clip about school uniform updates against the full official speech transcript",
             "goal": "Analyze loaded wording and restore accuracy using \"exaggerate\", \"take out of context\", \"bias\", and \"objective\"."
           },
@@ -31883,7 +31883,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "prompt": "Spot two awkward media-analysis slips (\"making too much exaggeration\", \"took from context\"), then reveal crisp journalistic English:",
             "slipSentence": "That viral clip is making too much exaggeration and took the principal’s words from context.",
             "correctedSentence": "That viral clip exaggerates a minor update and takes the principal’s words out of context.",
-            "why": "Use direct verb \"exaggerates\" (not \"is making too much exaggeration\") and exact idiom \"takes ... out of context\" (never \"from context\")."
+            "why": "Use direct verb \"exaggerates\" (not \"is making too much exaggeration\") and exact idiom \"takes... out of context\" (never \"from context\")."
           },
           "conceptTitle": "Neutralizing Exaggeration & Restoring Full Context",
           "conceptLead": "Test any dramatic clip with two sharp questions: (1) Does loaded wording exaggerate a modest change? (2) Was a short sentence taken out of context from a longer explanation?",
@@ -31938,9 +31938,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Raza",
-              "line": "Look at this trending Multan student post: \"SHOCKING! Sports hour BANNED forever!\" Did the principal really say that?",
+              "line": "Look at this trending student post: \"SHOCKING! Sports hour BANNED forever!\" Did the principal really say that?",
               "highlight": "Did the principal really say that",
-              "urduGloss": "ملتان کے طلبہ کی یہ ٹرینڈنگ پوسٹ دیکھو: \"حیران کن! کھیلوں کا پیریڈ ہمیشہ کے لیے بند!\" کیا پرنسپل نے واقعی ایسا کہا؟"
+              "urduGloss": "مقامی طلبہ کی یہ ٹرینڈنگ پوسٹ دیکھو: \"حیران کن! کھیلوں کا پیریڈ ہمیشہ کے لیے بند!\" کیا پرنسپل نے واقعی ایسا کہا؟"
             },
             {
               "speaker": "Sadia",
@@ -31991,7 +31991,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Clickbait captions often exaggerate minor updates and take real quotes out of context.",
             "Reading the full transcript restores objective reporting and removes emotional bias."
           ],
-          "speakPrompt": "Speak for 60 seconds during a Multan Campus Journalism Workshop analyzing a viral clip claiming sports hour was \"banned forever\". Explain how the post exaggerates a heatwave safety notice, takes the speaker out of context, and give an objective neutral rewrite.",
+          "speakPrompt": "Speak for 60 seconds during a Campus Journalism Workshop analyzing a viral clip claiming sports hour was \"banned forever\". Explain how the post exaggerates a heatwave safety notice, takes the speaker out of context, and give an objective neutral rewrite.",
           "speakStarter": "\"This viral caption clearly exaggerates ______ and takes the speaker’s remark out of context. Instead of emotional bias, the full transcript shows ______. An objective neutral headline would say ______.\"",
           "speakingFrame": [
             "Flag the loaded language (\"exaggerates a minor update\").",
@@ -32049,7 +32049,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Which Multan bulletin headline neutralizes bias and reports the heatwave adjustment objectively?",
+              "prompt": "5. Which bulletin headline neutralizes bias and reports the heatwave adjustment objectively?",
               "opts": [
                 "OUTRAGEOUS! Outdoor Games Destroyed by Harsh New Rule!",
                 "Nobody Cares About Student Sports Anymore!",
@@ -32060,9 +32060,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Calm dates, clear context, and zero loaded adjectives model objective newsroom register."
             }
           ],
-          "writingPrompt": "Write an 80–105 word Multan campus media analysis explaining how a viral post exaggerated a heatwave sports adjustment, took a speaker’s remark out of context, and offering an objective neutral rewrite.",
-          "writingPlaceholder": "Example: During our Multan journalism workshop, we compared a viral caption claiming sports hour was banned against the full assembly transcript...",
-          "writingSample": "During our Multan journalism workshop, we compared a dramatic viral post claiming sports hour was \"banned forever\" against the full assembly transcript. In reality, the post exaggerated a sensible five-day heatwave safety plan and took one short remark completely out of context. Because emotional bias spreads faster than full explanations, cropping out the next sentence misled dozens of worried students. Replacing loaded adjectives with an objective summary — \"Outdoor matches move indoors during peak heat and resume Monday\" — restores clarity, protects speaker fairness, and builds lasting reader trust.",
+          "writingPrompt": "Write an 80–105 word campus media analysis explaining how a viral post exaggerated a heatwave sports adjustment, took a speaker’s remark out of context, and offering an objective neutral rewrite.",
+          "writingPlaceholder": "Example: During our journalism workshop, we compared a viral caption claiming sports hour was banned against the full assembly transcript...",
+          "writingSample": "During our journalism workshop, we compared a dramatic viral post claiming sports hour was \"banned forever\" against the full assembly transcript. In reality, the post exaggerated a sensible five-day heatwave safety plan and took one short remark completely out of context. Because emotional bias spreads faster than full explanations, cropping out the next sentence misled dozens of worried students. Replacing loaded adjectives with an objective summary — \"Outdoor matches move indoors during peak heat and resume Monday\" — restores clarity, protects speaker fairness, and builds lasting reader trust.",
           "rubricKeywords": [
             "exaggerate",
             "context",
@@ -32111,11 +32111,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Lead a brisk 6-turn editorial verification huddle at a Karachi School Newsletter Desk ten minutes before print deadline — checking an eyewitness account, weighing verifiable evidence, protecting publication credibility, and deciding whether to cross-check before going to press.",
+          "whatToDo": "Lead a brisk 6-turn editorial verification huddle at a School Newsletter Desk ten minutes before print deadline — checking an eyewitness account, weighing verifiable evidence, protecting publication credibility, and deciding whether to cross-check before going to press.",
           "whyMatters": "Real-world media fluency means staying accurate under deadline pressure: protecting credibility by requiring strong evidence and two-source verification even when a story feels urgent.",
-          "urduIntro": "کراچی اسکول نیوز لیٹر ڈیسک پر پرنٹ ڈیڈ لائن سے دس منٹ پہلے چھ جملوں کے تیز رفتار مکالمے میں عینی شاہدین کی تصدیق، شواہد (evidence) کے وزن اور خبر کی ساکھ (credibility) کے تحفظ کی مشق کریں۔",
+          "urduIntro": "اسکول نیوز لیٹر ڈیسک پر پرنٹ ڈیڈ لائن سے دس منٹ پہلے چھ جملوں کے تیز رفتار مکالمے میں عینی شاہدین کی تصدیق، شواہد (evidence) کے وزن اور خبر کی ساکھ (credibility) کے تحفظ کی مشق کریں۔",
           "scenario": {
-            "setting": "School Newsletter Desk — Karachi",
+            "setting": "School Newsletter Desk",
             "role": "Chief Student Editor running a pre-print verification huddle on a breaking story about a new solar library wing donated to the school",
             "goal": "Evaluate evidence, verify eyewitness quotes, protect newsroom credibility, and lock a fair headline using \"credibility\", \"evidence\", \"cross-check\", \"eyewitness\", and \"verify\"."
           },
@@ -32142,7 +32142,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Choose Credibility Over Speed Under Deadline",
               "rule": "Ask calm editorial questions (\"Should we hold publication ten minutes to verify?\") rather than rushing an unconfirmed scoop.",
-              "example": "Holding the front page ten minutes protects our Karachi newsletter’s credibility far more than rushing a rough estimate."
+              "example": "Holding the front page ten minutes protects our newsletter’s credibility far more than rushing a rough estimate."
             }
           ],
           "badExample": "\"We have strong evidences from one chat — print it fast without cross-checking so we beat the bell!\"",
@@ -32178,9 +32178,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Hamna",
-              "line": "Team, our Karachi School Newsletter goes to print in ten minutes, and we just got a breaking tip that alumni donated twenty solar panels for our library wing!",
+              "line": "Team, our School Newsletter goes to print in ten minutes, and we just got a breaking tip that alumni donated twenty solar panels for our library wing!",
               "highlight": "goes to print in ten minutes",
-              "urduGloss": "ٹیم، ہمارے کراچی اسکول نیوز لیٹر کی طباعت میں دس منٹ باقی ہیں، اور ابھی خبر ملی ہے کہ سابق طلبہ نے لائبریری ونگ کے لیے بیس سولر پینلز عطیہ کیے ہیں!"
+              "urduGloss": "ٹیم، ہمارے اسکول نیوز لیٹر کی طباعت میں دس منٹ باقی ہیں، اور ابھی خبر ملی ہے کہ سابق طلبہ نے لائبریری ونگ کے لیے بیس سولر پینلز عطیہ کیے ہیں!"
             },
             {
               "speaker": "Taha",
@@ -32237,7 +32237,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Should we hold publication five minutes until we cross-check the eyewitness report with official records?",
             "Requiring strong evidence before printing protects our student newsletter’s credibility every single issue."
           ],
-          "speakPrompt": "Deliver a 60-second editorial decision turn at your Karachi School Newsletter Desk ten minutes before print deadline. Acknowledge an exciting eyewitness tip about donated solar panels, ask to cross-check the exact figure with the school office, explain why strong evidence protects credibility, and propose an objective final headline.",
+          "speakPrompt": "Deliver a 60-second editorial decision turn at your School Newsletter Desk ten minutes before print deadline. Acknowledge an exciting eyewitness tip about donated solar panels, ask to cross-check the exact figure with the school office, explain why strong evidence protects credibility, and propose an objective final headline.",
           "speakStarter": "\"Hold on before we send this to print — while our eyewitness gives encouraging evidence, should we cross-check ______ with ______ first? Taking five minutes to verify protects our newsletter’s credibility so we can print an objective headline: ______.\"",
           "speakingFrame": [
             "Acknowledge the eyewitness tip while distinguishing it from verified figures.",
@@ -32247,7 +32247,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Before locking our Karachi front page, we need verifiable ______ from two independent sources.",
+              "prompt": "1. Before locking our front page, we need verifiable ______ from two independent sources.",
               "opts": [
                 "evidence",
                 "evidences",
@@ -32306,9 +32306,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Calmly prioritizing accuracy over hype exemplifies responsible editorial leadership."
             }
           ],
-          "writingPrompt": "Write an 80–105 word Karachi newsroom log describing how your editorial team paused before print deadline, combined an eyewitness account with official verification, corrected an exaggerated count, and protected publication credibility.",
-          "writingPlaceholder": "Example: Ten minutes before our Karachi School Newsletter print deadline, our desk received an exciting tip about donated solar panels...",
-          "writingSample": "Ten minutes before our Karachi School Newsletter print deadline, our editorial desk received an urgent tip claiming alumni had donated twenty solar panels for the library wing. Although an eyewitness confirmed seeing crates unloaded at the gate, we refused to publish unverified evidence. Instead, we paused five minutes to cross-check the grant record with our administration office and learned the donation consisted of twelve high-efficiency panels. That quick verification prevented an embarrassing mistake, protected our newsletter’s credibility, and gave readers an objective, trustworthy front-page headline.",
+          "writingPrompt": "Write an 80–105 word newsroom log describing how your editorial team paused before print deadline, combined an eyewitness account with official verification, corrected an exaggerated count, and protected publication credibility.",
+          "writingPlaceholder": "Example: Ten minutes before our School Newsletter print deadline, our desk received an exciting tip about donated solar panels...",
+          "writingSample": "Ten minutes before our School Newsletter print deadline, our editorial desk received an urgent tip claiming alumni had donated twenty solar panels for the library wing. Although an eyewitness confirmed seeing crates unloaded at the gate, we refused to publish unverified evidence. Instead, we paused five minutes to cross-check the grant record with our administration office and learned the donation consisted of twelve high-efficiency panels. That quick verification prevented an embarrassing mistake, protected our newsletter’s credibility, and gave readers an objective, trustworthy front-page headline.",
           "rubricKeywords": [
             "credibility",
             "evidence",
@@ -32357,11 +32357,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 11,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Deliver a poised 2-minute spoken media brief at the Quetta Student Press Colloquium summarizing a real public story objectively, flagging one potential bias, and recommending a clear verification step.",
+          "whatToDo": "Deliver a poised 2-minute spoken media brief at the Student Press Colloquium summarizing a real public story objectively, flagging one potential bias, and recommending a clear verification step.",
           "whyMatters": "Completing this Intermediate Stage capstone proves you can evaluate claims, spot bias, and report news objectively — unlocking the Advanced stage.",
           "urduIntro": "یہ انٹرمیڈیٹ اسٹیج کا اختتامی چیک پوائنٹ ہے! اس سبق میں آپ دو منٹ کا غیر جانبدار میڈیا بریف پیش کریں گے اور \"verify the source\" نیز \"very misleading\" جیسے درست معیاری جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Inter-School Media Literacy & Student Press Colloquium — Auditorium, Quetta",
+            "setting": "Inter-School Media Literacy & Student Press Colloquium — Auditorium",
             "role": "Student press representative delivering an objective 2-minute media-literacy analysis to teachers and peers",
             "goal": "Summarize a public story neutrally, identify one source of bias or sensational framing, and recommend verification while avoiding \"verify about\" and \"too much misleading\"."
           },
@@ -32403,7 +32403,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Clean intensifier \"very misleading\" without \"too much\"."
             },
             {
-              "sentence": "According to two independent outlets in Quetta, objective reporting reduces bias and builds public trust.",
+              "sentence": "According to two independent outlets, objective reporting reduces bias and builds public trust.",
               "tip": "Polished capstone closing weaving Unit 18 vocabulary."
             }
           ],
@@ -32424,15 +32424,15 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Moderator Ayesha",
-              "line": "Welcome to our Quetta Student Press Colloquium, Hamza! Could you deliver your 2-minute media-literacy brief?",
-              "highlight": "Quetta Student Press Colloquium",
-              "urduGloss": "حمزہ، کوئٹہ اسٹوڈنٹ پریس کولوکوئم میں خوش آمدید! کیا آپ اپنا دو منٹ کا میڈیا لٹریسی بریف پیش کر سکتے ہیں؟"
+              "line": "Welcome to our Student Press Colloquium, Hamza! Could you deliver your 2-minute media-literacy brief?",
+              "highlight": "Student Press Colloquium",
+              "urduGloss": "حمزہ، اسٹوڈنٹ پریس کولوکوئم میں خوش آمدید! کیا آپ اپنا دو منٹ کا میڈیا لٹریسی بریف پیش کر سکتے ہیں؟"
             },
             {
               "speaker": "Hamza",
-              "line": "Thank you! This week a new report covered Quetta's solar water-saving initiative, yet a sensational online caption claimed reservoirs were completely empty.",
+              "line": "Thank you! This week a new report covered the solar water-saving initiative, yet a sensational online caption claimed reservoirs were completely empty.",
               "highlight": "a sensational online caption",
-              "urduGloss": "شکریہ! اس ہفتے ایک نئی رپورٹ میں کوئٹہ کے سولر واٹر سیونگ اقدام کا ذکر ہوا، مگر ایک سنسنی خیز آن لائن کیپشن نے دعویٰ کیا کہ ذخائر مکمل خالی ہیں۔"
+              "urduGloss": "شکریہ! اس ہفتے ایک نئی رپورٹ میں سولر واٹر سیونگ اقدام کا ذکر ہوا، مگر ایک سنسنی خیز آن لائن کیپشن نے دعویٰ کیا کہ ذخائر مکمل خالی ہیں۔"
             },
             {
               "speaker": "Moderator Ayesha",
@@ -32487,7 +32487,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Before forwarding breaking alerts in Quetta, students should always ______ the original source.",
+              "prompt": "1. Before forwarding breaking alerts, students should always ______ the original source.",
               "opts": [
                 "verify about",
                 "verifying about",
@@ -32547,8 +32547,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a polished 75–120 word Intermediate Stage capstone media brief summarizing a regional news story objectively, explaining why one viral headline was very misleading, and outlining how readers can verify the source.",
-          "writingPlaceholder": "Example: At our Quetta Student Press Colloquium, our team compared an official water-conservation report with a viral online post...",
-          "writingSample": "At our Quetta Student Press Colloquium, our team compared an official water-conservation report with a viral post circulating on the internet. According to the verified district study, three neighbourhood campuses installed solar drip-irrigation systems that reduced daily water waste by thirty-five percent. In addition, an eyewitness school gardener told me that plants stayed healthier throughout May. However, a sensational online headline was very misleading because it reused a five-year-old drought photograph out of context and showed clear bias by ignoring engineer data. Before sharing dramatic claims, readers should verify the source, cross-check publication dates, and favour objective reporting.",
+          "writingPlaceholder": "Example: At our Student Press Colloquium, our team compared an official water-conservation report with a viral online post...",
+          "writingSample": "At our Student Press Colloquium, our team compared an official water-conservation report with a viral post circulating on the internet. According to the verified district study, three neighbourhood campuses installed solar drip-irrigation systems that reduced daily water waste by thirty-five percent. In addition, an eyewitness school gardener told me that plants stayed healthier throughout May. However, a sensational online headline was very misleading because it reused a five-year-old drought photograph out of context and showed clear bias by ignoring engineer data. Before sharing dramatic claims, readers should verify the source, cross-check publication dates, and favour objective reporting.",
           "rubricKeywords": [
             "verify",
             "source",
@@ -32564,8 +32564,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u23",
-            "prompt": "Bridge from Unit 17: pair empathetic, non-blaming poise from conflict resolution with objective journalistic reporting as you deliver your 2-minute Quetta Media Literacy Colloquium brief.",
-            "answerHint": "Try \"Good afternoon Quetta Colloquium — just as we de-escalate misunderstandings by checking facts first, responsible readers verify original sources before repeating dramatic headlines.\""
+            "prompt": "Bridge from Unit 17: pair empathetic, non-blaming poise from conflict resolution with objective journalistic reporting as you deliver your 2-minute Media Literacy Colloquium brief.",
+            "answerHint": "Try \"Good afternoon Colloquium — just as we de-escalate misunderstandings by checking facts first, responsible readers verify original sources before repeating dramatic headlines.\""
           },
           "connectedSpeech": [
             {
@@ -32642,7 +32642,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "analyze",
         "ipa": "/ˈæn.ə.laɪz/",
         "urdu": "تجزیہ کرنا",
-        "ex": "In our Lahore senior library, learners analyze articles on urban tree canopy."
+        "ex": "In our senior library, learners analyze articles on urban tree canopy."
       },
       {
         "word": "argument",
@@ -32696,7 +32696,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "boil down to",
         "ipa": "/bɔɪl daʊn tuː/",
         "urdu": "اصل نکتے یا خلاصے پر آنا",
-        "ex": "Both Lahore energy articles ultimately boil down to balancing upfront cost against long-term savings."
+        "ex": "Both energy articles ultimately boil down to balancing upfront cost against long-term savings."
       }
     ],
     "requiresCheckpoint": true,
@@ -32715,7 +32715,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Spotting the central argument helps you understand the purpose of a text and lets you discuss ideas clearly and confidently.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر افسانوی مضمون میں مصنف کا بنیادی دعویٰ اور اس کے ثبوت کیسے پہچانے اور مختصر طور پر پیش کریں۔",
           "scenario": {
-            "setting": "Senior Library, Lahore – students gathered around a table with a printed article on urban tree canopy",
+            "setting": "Senior Library – students gathered around a table with a printed article on urban tree canopy",
             "role": "Learner analysing the article with a classmate",
             "goal": "Identify the author’s main claim, note two pieces of evidence, and paraphrase the argument without copying the original sentences."
           },
@@ -32769,8 +32769,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Tell\" is informal; academic writing prefers verbs like \"argues\" or \"states\" to introduce a claim."
             },
             {
-              "commonSlip": "Strong evidences prove this",
-              "naturalEnglish": "Strong evidence supports this",
+              "commonSlip": "Strong evidences prove this central claim in the report.",
+              "naturalEnglish": "Strong evidence supports this central claim in the report.",
               "urduHint": "اردو میں \"ثبوت\" جمع نہیں ہوتا؛ انگریزی میں \"evidence\" singular استعمال کریں اور \"supports\" کے ساتھ جوڑیں۔",
               "explanation": "\"Evidence\" is uncountable, so use the singular form and pair it with \"supports\" rather than \"prove\"."
             }
@@ -32832,7 +32832,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "In summary, the article demonstrates that urban canopy is an effective cooling strategy."
           ],
           "speakPrompt": "Your partner says the article shows that planting trees reduces city heat. Paraphrase their point and add one piece of evidence you noticed.",
-          "speakStarter": "\"In this Lahore non-fiction article, the author argues that ______. Strong evidence supports this central claim because ______, which implies ______.\"",
+          "speakStarter": "\"In this non-fiction article, the author argues that ______. Strong evidence supports this central claim because ______, which implies ______.\"",
           "speakingFrame": [
             "1. Acknowledge the claim: \"So you believe that...\"",
             "2. Add supporting evidence: \"could we also note that...\"",
@@ -32841,7 +32841,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. In the Lahore urban-forestry article, the author ______ that native shade trees lower midday street heat.",
+              "prompt": "1. In the urban-forestry article, the author ______ that native shade trees lower midday street heat.",
               "opts": [
                 "argues",
                 "tells",
@@ -32902,7 +32902,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 45–90 word paragraph summarising the article’s main claim about urban trees and at least two pieces of evidence the author uses.",
           "writingPlaceholder": "Example: The article argues that increasing tree canopy lowers street temperatures. It cites a 15 % temperature drop in tree-rich neighborhoods and notes reduced energy use for cooling in those areas...",
-          "writingSample": "In our Lahore senior library seminar, we analyzed a compelling non-fiction article examining how expanded urban tree canopy cools dense neighbourhoods during May heatwaves. The author argues that planting native shade trees along school routes lowers midday pavement heat significantly and reduces daytime fan demand. Strong empirical evidence from three Lahore street-temperature logs supports this central claim, showing shaded lanes averaged three degrees cooler than bare asphalt corridors. In my own summary, paraphrasing these figures concisely demonstrates how verifiable urban evidence strengthens a persuasive environmental argument without relying on exaggeration.",
+          "writingSample": "In our senior library seminar, we analyzed a compelling non-fiction article examining how expanded urban tree canopy cools dense neighbourhoods during May heatwaves. The author argues that planting native shade trees along school routes lowers midday pavement heat significantly and reduces daytime fan demand. Strong empirical evidence from three street-temperature logs supports this central claim, showing shaded lanes averaged three degrees cooler than bare asphalt corridors. In my own summary, paraphrasing these figures concisely demonstrates how verifiable urban evidence strengthens a persuasive environmental argument without relying on exaggeration.",
           "rubricKeywords": [
             "claim",
             "evidence",
@@ -32918,8 +32918,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u17",
-            "prompt": "Bridge from Intermediate Unit 18: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on Lahore’s urban tree canopy.",
-            "answerHint": "Try \"The author argues that expanding urban tree canopy lowers summer heat, and strong evidence from Lahore street thermometers supports that claim.\""
+            "prompt": "Bridge from Intermediate Unit 18: apply your media-literacy source check to identify the author’s central claim and verifiable evidence in an academic article on local urban tree canopy.",
+            "answerHint": "Try \"The author argues that expanding urban tree canopy lowers summer heat, and strong evidence from street thermometers supports that claim.\""
           },
           "connectedSpeech": [
             {
@@ -32960,7 +32960,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Accurate paraphrasing shows you truly understand the text and avoids plagiarism, which is essential for academic honesty and clear communication.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر-فکشن مضامین سے اہم نکات کو اپنی زبان میں کیسے دوبارہ بیان کیا جائے بغیر جملے کاپی کیے۔",
           "scenario": {
-            "setting": "Climate & Clean-Water Reading Seminar — Computer Lab, Islamabad",
+            "setting": "Climate & Clean-Water Reading Seminar — Computer Lab",
             "role": "Student summarising a research article on water scarcity with a partner",
             "goal": "Listen to your partner’s summary, paraphrase the main claim and evidence accurately, and add one concise observation of your own."
           },
@@ -33077,7 +33077,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Evidence suggests that community gardens can improve local air quality."
           ],
           "speakPrompt": "Your partner just summarized a paragraph about rainwater harvesting. Paraphrase their main claim and one piece of evidence, then add a brief personal observation.",
-          "speakStarter": "\"Compared to last year, this year’s Islamabad climate brief shows ______. Paraphrasing in my own words, the main reason is that ______ rather than ______.\"",
+          "speakStarter": "\"Compared to last year, this year’s regional climate brief shows ______. Paraphrasing in my own words, the main reason is that ______ rather than ______.\"",
           "speakingFrame": [
             "1. Restate the partner’s claim using a synonym and different structure.",
             "2. Re-express one supporting evidence with fresh wording.",
@@ -33134,7 +33134,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last Monday our Islamabad cohort ______ three environmental policy briefs into crisp 90-word summaries.",
+              "prompt": "5. Last Monday our cohort ______ three environmental policy briefs into crisp 90-word summaries.",
               "opts": [
                 "condensed",
                 "condense",
@@ -33147,7 +33147,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a concise 60-80 word paragraph summarising the main claim and two pieces of evidence from a non-fiction article on clean water, using your own wording.",
           "writingPlaceholder": "Example: The article argues that installing filtration systems reduces disease. It cites a 30 % drop in infections and mentions improved community health as evidence...",
-          "writingSample": "During our Islamabad climate reading seminar, we practiced paraphrasing a dense hydrology article in our own words without distorting its accurate numerical evidence. Rather than swapping only two adjectives, we restructured entire clauses so the summary read smoothly while preserving the author’s central claim. Specifically, the reason reservoir storage improved this season is that municipal engineers repaired canal linings before summer began. Compared to last year, this year’s clean-water reserve lasted six weeks longer across northern neighbourhoods. Mastering fresh sentence structure proves genuine comprehension and eliminates accidental copying in academic reports.",
+          "writingSample": "During our climate reading seminar, we practiced paraphrasing a dense hydrology article in our own words without distorting its accurate numerical evidence. Rather than swapping only two adjectives, we restructured entire clauses so the summary read smoothly while preserving the author’s central claim. Specifically, the reason reservoir storage improved this season is that municipal engineers repaired canal linings before summer began. Compared to last year, this year’s clean-water reserve lasted six weeks longer across northern neighbourhoods. Mastering fresh sentence structure proves genuine comprehension and eliminates accidental copying in academic reports.",
           "rubricKeywords": [
             "paraphrase",
             "evidence",
@@ -33176,7 +33176,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During an Islamabad reading seminar when refining a paraphrase to avoid copying phrases or \"reason is because\":",
+            "situation": "During a reading seminar when refining a paraphrase to avoid copying phrases or \"reason is because\":",
             "phrases": [
               "Let me paraphrase that in fresh structure: the reason is that monsoon rainfall arrived late, not \"the reason is because\".",
               "Sorry — compared to last year, this year’s reservoir level stayed higher, dropping the extra \"than\".",
@@ -33200,7 +33200,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear, concise summaries show you understood the author’s claim and can share key facts with classmates, building confidence in academic discussions.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے ایک غیر-افسانوی مضمون کا خلاصہ مختصر اور مؤثر انداز میں پیش کریں اور شواہد کے ساتھ اپنی بات کو ثابت کریں۔",
           "scenario": {
-            "setting": "Weekly Non-Fiction Reading Circle – Study Lounge, Karachi",
+            "setting": "Weekly Non-Fiction Reading Circle – Study Lounge",
             "role": "Student presenter explaining an article on solar micro-grids to classmates",
             "goal": "Deliver a 60-second oral summary, mention at least two pieces of evidence, and answer one comprehension question correctly."
           },
@@ -33317,7 +33317,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "According to the data, 78 % of households experienced fewer outages after installation."
           ],
           "speakPrompt": "Explain the main point of the solar micro-grid article to your reading-circle peers, cite two pieces of evidence, and answer a follow-up question.",
-          "speakStarter": "\"Let me describe the Gilgit microgrid summary concisely. First, the author’s claim is ______. What does the chart show about economic uplift? Specifically, the evidence indicates ______.\"",
+          "speakStarter": "\"Let me describe the microgrid summary concisely. First, the author’s claim is ______. What does the chart show about economic uplift? Specifically, the evidence indicates ______.\"",
           "speakingFrame": [
             "1. State the main claim clearly: \"The article argues that ______.\"",
             "2. Cite two pieces of evidence: \"According to the chart, ______, and the survey indicates ______.\"",
@@ -33338,7 +33338,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Let me briefly ______ the Gilgit solar-output chart before inviting reading-circle questions.",
+              "prompt": "2. Let me briefly ______ the solar-output chart before inviting reading-circle questions.",
               "opts": [
                 "describe about",
                 "describing about",
@@ -33387,7 +33387,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 45–90 word paragraph summarizing the article on solar micro-grids, include two pieces of evidence, and answer the question: \"What does the author mean by economic uplift?\"",
           "writingPlaceholder": "Example: The article claims that solar micro-grids improve electricity access. The chart shows...",
-          "writingSample": "In our Karachi non-fiction reading circle, we summarized a field report on community solar microgrids operating across northern Gilgit valleys. The author’s central claim is that reliable village microgrids generate significant economic uplift alongside cleaner evening lighting for students. Concrete household evidence clarifies this impact: once battery-backed solar power replaced expensive kerosene lamps, family workshops extended productive work hours and study time rose noticeably. Describing the savings chart concisely helped our reading group understand how clean decentralized electricity supports both academic focus and local small-business resilience across remote mountain towns.",
+          "writingSample": "In our non-fiction reading circle, we summarized a field report on community solar microgrids operating across northern Gilgit valleys. The author’s central claim is that reliable village microgrids generate significant economic uplift alongside cleaner evening lighting for students. Concrete household evidence clarifies this impact: once battery-backed solar power replaced expensive kerosene lamps, family workshops extended productive work hours and study time rose noticeably. Describing the savings chart concisely helped our reading group understand how clean decentralized electricity supports both academic focus and local small-business resilience across remote mountain towns.",
           "rubricKeywords": [
             "summary",
             "evidence",
@@ -33416,7 +33416,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "In a Karachi reading circle when clarifying a dense chart or fixing a question slip:",
+            "situation": "In a reading circle when clarifying a dense chart or fixing a question slip:",
             "phrases": [
               "Sorry — what does the author mean by \"economic uplift\"? Let me describe the chart directly, without \"about\".",
               "To clarify that significant jump, evening solar microgrid power lets small Gilgit workshops stay open three extra hours.",
@@ -33440,7 +33440,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Clear, brief summaries help readers quickly grasp the main idea and evidence, essential for effective communication in school publications.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ سائنسی مضمون کو مختصر اور غیر جانبدار انداز میں کیسے خلاصہ کیا جائے۔",
           "scenario": {
-            "setting": "Media Room, Hyderabad – preparing the school newsletter science digest",
+            "setting": "Media Room – preparing the school newsletter science digest",
             "role": "Student writer tasked with summarizing a recent article on solar energy trends",
             "goal": "Identify the main claim and evidence, then craft a 60-100 word neutral summary using linking phrases."
           },
@@ -33494,8 +33494,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Despite\" already means \"in spite of\", so the preposition \"of\" is unnecessary."
             },
             {
-              "commonSlip": "Recent researches prove that...",
-              "naturalEnglish": "Recent research shows that...",
+              "commonSlip": "Recent researches prove that shaded courtyards stay noticeably cooler.",
+              "naturalEnglish": "Recent research shows that shaded courtyards stay noticeably cooler.",
               "urduHint": "\"Research\" جمع نہیں ہوتا اور \"prove\" کی بجائے \"shows\" زیادہ مناسب ہے۔",
               "explanation": "\"Research\" is uncountable here; use the singular form with \"shows\" for a neutral report."
             }
@@ -33557,7 +33557,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Consequently, the author highlights that government incentives are boosting renewable growth."
           ],
           "speakPrompt": "Your editor asks you to turn a 300-word article on water conservation into a 70-word objective summary for the newsletter.",
-          "speakStarter": "\"Despite ______, recent research shows that ______. Summarizing objectively for our Hyderabad newsletter, the concise evidence points to ______.\"",
+          "speakStarter": "\"Despite ______, recent research shows that ______. Summarizing objectively for our newsletter, the concise evidence points to ______.\"",
           "speakingFrame": [
             "1. Identify the main claim and evidence: \"The article states that...\"",
             "2. Connect ideas with linking phrases: \"However...\", \"Consequently...\"",
@@ -33614,7 +33614,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last quarter our Hyderabad science desk ______ four concise energy summaries for the student gazette.",
+              "prompt": "5. Last quarter our science desk ______ four concise energy summaries for the student gazette.",
               "opts": [
                 "publish",
                 "published",
@@ -33627,7 +33627,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 60-100 word objective summary of a recent article on solar energy growth, mentioning the main claim and at least two pieces of evidence.",
           "writingPlaceholder": "Example: The article claims that solar adoption is rising despite high costs. It cites a 20% sales increase and notes recent research shows the market will double by 2030...",
-          "writingSample": "For our Hyderabad school newsletter science digest, we condensed a detailed clean-energy briefing into a concise, objective summary. Despite high initial panel prices five years ago, recent research shows that community solar installations have grown steadily across southern districts because long-term maintenance costs remain low. Independent grid evidence indicates that participating schools cut daytime diesel spending substantially while keeping science labs cool during peak afternoon heat. Maintaining neutral attribution and omitting personal exaggeration ensures student readers absorb the verified research findings quickly and evaluate regional energy choices with clarity.",
+          "writingSample": "For our school newsletter science digest, we condensed a detailed clean-energy briefing into a concise, objective summary. Despite high initial panel prices five years ago, recent research shows that community solar installations have grown steadily across southern districts because long-term maintenance costs remain low. Independent grid evidence indicates that participating schools cut daytime diesel spending substantially while keeping science labs cool during peak afternoon heat. Maintaining neutral attribution and omitting personal exaggeration ensures student readers absorb the verified research findings quickly and evaluate regional energy choices with clarity.",
           "rubricKeywords": [
             "objective",
             "concise",
@@ -33656,7 +33656,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "In the Hyderabad media room when editing an objective science digest:",
+            "situation": "In the media room when editing an objective science digest:",
             "phrases": [
               "Sorry — despite high upfront costs (without \"of\"), solar adoption expanded steadily across Sindh.",
               "Let me fix that noun: recent research shows clear savings, keeping \"research\" strictly uncountable.",
@@ -33680,15 +33680,15 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "University seminars rarely give you one textbook answer; synthesizing two opposing credible sources fairly without oversimplifying is the heart of Advanced analytical literacy.",
           "urduIntro": "اس سبق میں آپ دو مختلف مگر معتبر مضامین کا تقابلی تجزیہ کر کے ان کے مشترکہ نکات، عملی مضمرات (implications) اور اصل اختلاف کا نچوڑ بیان کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "University-Prep Research Seminar — Lahore",
+            "setting": "University-Prep Research Seminar",
             "role": "Seminar Discussant synthesizing Article A (prioritizing upfront municipal solar budgets) and Article B (prioritizing five-year electricity savings) for classmates",
             "goal": "Compare both credible articles neutrally using \"distinguish\", \"implication\", \"credible\", and \"boil down to\" with crisp concession subordination."
           },
           "spotTheSlip": {
             "prompt": "Spot two awkward synthesis slips (\"telling opposite things\", \"is depending on\"), then reveal Advanced seminar English:",
             "slipSentence": "Both authors are telling opposite things, and the implication is depending on city budget.",
-            "correctedSentence": "While Author A emphasizes upfront installation cost, Author B highlights five-year electricity savings — ultimately, the practical implication boils down to municipal funding timelines.",
-            "why": "Replace vague \"telling opposite things\" with contrastive \"While Author A emphasizes..., Author B highlights...\" and keep stative \"depends on\" (or \"boils down to\") in simple present."
+            "correctedSentence": "While Author An emphasizes upfront installation cost, Author B highlights five-year electricity savings — ultimately, the practical implication boils down to municipal funding timelines.",
+            "why": "Replace vague \"telling opposite things\" with contrastive \"While Author An emphasizes..., Author B highlights...\" and keep stative \"depends on\" (or \"boils down to\") in simple present."
           },
           "conceptTitle": "Cross-Source Synthesis: Common Ground vs. Core Divide",
           "conceptLead": "Synthesize two disagreeing texts in three poised moves: distinguish shared facts from differing priorities, state each article’s practical implication fairly, and show what the disagreement boils down to.",
@@ -33729,7 +33729,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "l1Traps": [
             {
               "commonSlip": "Both authors are telling opposite things",
-              "naturalEnglish": "While Author A emphasizes upfront cost, Author B highlights long-term savings",
+              "naturalEnglish": "While Author An emphasizes upfront cost, Author B highlights long-term savings",
               "urduHint": "دو مصنفین کا موازنہ کرنے کے لیے \"While Author A emphasizes..., Author B highlights...\" زیادہ علمی اور واضح انداز ہے۔",
               "explanation": "Naming each author’s exact emphasis with \"While...\" replaces vague \"telling opposite things\" with analytical precision."
             },
@@ -33743,9 +33743,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Noor",
-              "line": "In our Lahore university-prep seminar, both energy articles look credible, yet I am unsure how to synthesize them when their recommendations clash.",
+              "line": "In our university-prep seminar, both energy articles look credible, yet I am unsure how to synthesize them when their recommendations clash.",
               "highlight": "how to synthesize them when their recommendations clash",
-              "urduGloss": "ہمارے لاہور یونیورسٹی پریپ سیمینار میں توانائی کے دونوں مضامین معتبر لگتے ہیں، مگر جب ان کی سفارشات مختلف ہوں تو انہیں یکجا کیسے کریں؟"
+              "urduGloss": "ہمارے یونیورسٹی پریپ سیمینار میں توانائی کے دونوں مضامین معتبر لگتے ہیں، مگر جب ان کی سفارشات مختلف ہوں تو انہیں یکجا کیسے کریں؟"
             },
             {
               "speaker": "Hassan",
@@ -33796,8 +33796,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "While Author A stresses upfront cost, Author B highlights five-year electricity savings from credible municipal logs.",
             "Distinguishing shared data from policy implications shows what their disagreement truly boils down to."
           ],
-          "speakPrompt": "Deliver a 60-second synthesis in a Lahore University-Prep Research Seminar comparing two credible articles that disagree on funding school solar panels. Distinguish shared facts from differing policy implications, explain what the debate boils down to, and state one balanced takeaway.",
-          "speakStarter": "\"Both credible articles agree on ______, so we must distinguish shared data from policy implications. While Author A emphasizes ______, Author B highlights ______. Ultimately, their debate boils down to ______, and the practical implication depends on ______.\"",
+          "speakPrompt": "Deliver a 60-second synthesis in a University-Prep Research Seminar comparing two credible articles that disagree on funding school solar panels. Distinguish shared facts from differing policy implications, explain what the debate boils down to, and state one balanced takeaway.",
+          "speakStarter": "\"Both credible articles agree on ______, so we must distinguish shared data from policy implications. While Author An emphasizes ______, Author B highlights ______. Ultimately, their debate boils down to ______, and the practical implication depends on ______.\"",
           "speakingFrame": [
             "Establish common ground across both credible sources first.",
             "Contrast both authors inside one balanced \"While...\" sentence.",
@@ -33818,7 +33818,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. The practical ______ of both Lahore solar studies depends on phased district financing.",
+              "prompt": "2. The practical ______ of both solar studies depends on phased district financing.",
               "opts": [
                 "implication",
                 "rumour",
@@ -33842,7 +33842,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q4",
-              "prompt": "4. ______ Author A emphasizes upfront capital costs, Author B prioritizes five-year fuel savings.",
+              "prompt": "4. ______ Author An emphasizes upfront capital costs, Author B prioritizes five-year fuel savings.",
               "opts": [
                 "Unless",
                 "Because of",
@@ -33866,8 +33866,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write an 86–106 word analytical synthesis comparing two credible energy articles that disagree on school solar budgets, using \"distinguish\", \"implication\", \"credible\", and \"boil down to\".",
-          "writingPlaceholder": "Example: Synthesizing two credible Lahore energy articles requires distinguishing shared empirical data from differing policy implications...",
-          "writingSample": "Synthesizing two credible Lahore energy articles requires distinguishing shared empirical evidence from differing policy implications. Both researchers cite identical municipal meter logs showing daytime solar panels lower classroom power bills significantly. However, while Dr. Malik cautions that upfront installation strains annual school budgets, Dr. Qureshi emphasizes that five-year fuel savings outweigh initial spending. Ultimately, their disagreement boils down to short-term cash flow versus long-term resilience rather than disputing renewable science. The practical implication depends on phased financing: piloting two classrooms first respects fiscal discipline while verifying long-term savings fairly for every district stakeholder.",
+          "writingPlaceholder": "Example: Synthesizing two credible energy articles requires distinguishing shared empirical data from differing policy implications...",
+          "writingSample": "Synthesizing two credible energy articles requires distinguishing shared empirical evidence from differing policy implications. Both researchers cite identical municipal meter logs showing daytime solar panels lower classroom power bills significantly. However, while Dr. Malik cautions that upfront installation strains annual school budgets, Dr. Qureshi emphasizes that five-year fuel savings outweigh initial spending. Ultimately, their disagreement boils down to short-term cash flow versus long-term resilience rather than disputing renewable science. The practical implication depends on phased financing: piloting two classrooms first respects fiscal discipline while verifying long-term savings fairly for every district stakeholder.",
           "rubricKeywords": [
             "credible",
             "distinguish",
@@ -33916,11 +33916,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Execute a crisp 6-turn academic colloquium role-play in Islamabad — co-presenting a 2-minute reading brief with a partner and defending your source credibility and paraphrased evidence cleanly under moderator questioning.",
+          "whatToDo": "Execute a crisp 6-turn academic colloquium role-play — co-presenting a 2-minute reading brief with a partner and defending your source credibility and paraphrased evidence cleanly under moderator questioning.",
           "whyMatters": "Defending citations live at a colloquium tests true reading mastery: when you can paraphrase an argument concisely and explain why a source is credible without reading off notes, listeners trust your analysis.",
-          "urduIntro": "اسلام آباد میں انٹر کالجیٹ ریڈنگ کولوکوئم کے چھ جملوں کے تیز رفتار مکالمے میں دو منٹ کا تحقیقی خلاصہ مشترکہ طور پر پیش کرنے اور ذرائع کے اعتبار (credibility) کا دفاع کرنے کی مشق کریں۔",
+          "urduIntro": "انٹر کالجیٹ ریڈنگ کولوکوئم کے چھ جملوں کے تیز رفتار مکالمے میں دو منٹ کا تحقیقی خلاصہ مشترکہ طور پر پیش کرنے اور ذرائع کے اعتبار (credibility) کا دفاع کرنے کی مشق کریں۔",
           "scenario": {
-            "setting": "Inter-Collegiate Reading Colloquium — Islamabad",
+            "setting": "Inter-Collegiate Reading Colloquium",
             "role": "Co-Presenters defending a concise 2-minute brief on urban rainwater recharge before a faculty moderator asking tough source-credibility questions",
             "goal": "Present and defend paraphrased findings fluently using \"evidence\", \"claim\", \"paraphrase\", \"concise\", and \"significant\" without uncountable or preposition slips."
           },
@@ -33937,7 +33937,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Direct Object After \"Paraphrase\" & \"Cite\"",
               "rule": "Say \"Let me paraphrase the author’s claim\" — never \"paraphrase about the claim\".",
-              "example": "To paraphrase the Islamabad hydrology report concisely, rooftop recharge wells raised local water tables."
+              "example": "To paraphrase the hydrology report concisely, rooftop recharge wells raised local water tables."
             },
             {
               "title": "Defend Sources Using Publication Rigour, Not Adjectives",
@@ -33983,15 +33983,15 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Zainab",
-              "line": "Good afternoon, Islamabad Colloquium! To paraphrase the central claim of our two hydrology studies concisely, rooftop rainwater recharge wells restore campus groundwater steadily.",
+              "line": "Good afternoon, Colloquium! To paraphrase the central claim of our two hydrology studies concisely, rooftop rainwater recharge wells restore campus groundwater steadily.",
               "highlight": "paraphrase the central claim of our two hydrology studies concisely",
-              "urduGloss": "السلام علیکم اسلام آباد کولوکوئم! ہمارے دو آبی مطالعات کے مرکزی دعوے کا مختصر خلاصہ یہ ہے کہ چھتوں کے بارشی پانی کے کنویں زیرِ زمین پانی بحال کرتے ہیں۔"
+              "urduGloss": "السلام علیکم کولوکوئم! ہمارے دو آبی مطالعات کے مرکزی دعوے کا مختصر خلاصہ یہ ہے کہ چھتوں کے بارشی پانی کے کنویں زیرِ زمین پانی بحال کرتے ہیں۔"
             },
             {
               "speaker": "Bilal",
-              "line": "Building on Zainab’s overview, three years of municipal monitoring provide significant evidence: participating Islamabad colleges cut summer water-tanker deliveries by nearly forty percent.",
+              "line": "Building on Zainab’s overview, three years of municipal monitoring provide significant evidence: participating colleges cut summer water-tanker deliveries by nearly forty percent.",
               "highlight": "provide significant evidence",
-              "urduGloss": "زینب کے تعارف کو آگے بڑھاتے ہوئے، تین سال کی میونسپل مانیٹرنگ نمایاں ثبوت دیتی ہے: شریک اسلام آباد کالجوں نے گرمیوں میں واٹر ٹینکر چالیس فیصد کم کیے۔"
+              "urduGloss": "زینب کے تعارف کو آگے بڑھاتے ہوئے، تین سال کی میونسپل مانیٹرنگ نمایاں ثبوت دیتی ہے: شریک کالجوں نے گرمیوں میں واٹر ٹینکر چالیس فیصد کم کیے۔"
             },
             {
               "speaker": "Moderator",
@@ -34042,7 +34042,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "To paraphrase the author’s central claim concisely, rooftop recharge wells restore groundwater steadily.",
             "Cross-checking two peer-reviewed citations provides credible, significant evidence for our research brief."
           ],
-          "speakPrompt": "Deliver a 60-second co-presenter defense at the Islamabad Inter-Collegiate Reading Colloquium. Paraphrase the central claim of a rainwater-recharge report concisely, hand off or build on your partner’s point, and defend why your peer-reviewed evidence is credible.",
+          "speakPrompt": "Deliver a 60-second co-presenter defense at the Inter-Collegiate Reading Colloquium. Paraphrase the central claim of a rainwater-recharge report concisely, hand off or build on your partner’s point, and defend why your peer-reviewed evidence is credible.",
           "speakStarter": "\"To paraphrase the central claim concisely, ______. Building on that summary, two peer-reviewed citations provide significant evidence that ______. We selected these sources because ______.\"",
           "speakingFrame": [
             "Paraphrase the central claim directly and concisely (no \"paraphrase about\").",
@@ -34076,7 +34076,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Participating Islamabad colleges achieved a ______ reduction in summer water-tanker spending.",
+              "prompt": "3. Participating colleges achieved a ______ reduction in summer water-tanker spending.",
               "opts": [
                 "significant",
                 "noisy",
@@ -34111,9 +34111,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Transparent methodology and cross-checked peer review prove scholarly maturity."
             }
           ],
-          "writingPrompt": "Write an 86–106 word Islamabad Reading Colloquium brief paraphrasing a rainwater-recharge study’s central claim concisely, citing significant verified evidence, and explaining why your sources are credible.",
-          "writingPlaceholder": "Example: For our Islamabad Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining campus rainwater recharge...",
-          "writingSample": "For our Islamabad Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining rooftop rainwater recharge across urban colleges. To paraphrase their central claim concisely, filtering monsoon runoff into lined campus wells restores groundwater levels steadily and reduces summer water-tanker reliance. Three years of peer-reviewed municipal borehole logs provide significant evidence supporting this finding, with participating campuses cutting dry-season deliveries by nearly forty percent. When our faculty moderator asked us to clarify our citations, explaining how we filtered out unverified blogs and cross-checked official engineering bulletins defended our brief’s credibility persuasively.",
+          "writingPrompt": "Write an 86–106 word Academic Reading Colloquium brief paraphrasing a rainwater-recharge study’s central claim concisely, citing significant verified evidence, and explaining why your sources are credible.",
+          "writingPlaceholder": "Example: For our Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining campus rainwater recharge...",
+          "writingSample": "For our Inter-Collegiate Reading Colloquium, my partner and I synthesized two credible hydrology studies examining rooftop rainwater recharge across urban colleges. To paraphrase their central claim concisely, filtering monsoon runoff into lined campus wells restores groundwater levels steadily and reduces summer water-tanker reliance. Three years of peer-reviewed municipal borehole logs provide significant evidence supporting this finding, with participating campuses cutting dry-season deliveries by nearly forty percent. When our faculty moderator asked us to clarify our citations, explaining how we filtered out unverified blogs and cross-checked official engineering bulletins defended our brief’s credibility persuasively.",
           "rubricKeywords": [
             "paraphrase",
             "claim",
@@ -34142,7 +34142,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During colloquium Q&A if a moderator presses on a citation detail or you catch a verb slip:",
+            "situation": "During colloquium Q&An if a moderator presses on a citation detail or you catch a verb slip:",
             "phrases": [
               "Let me clarify our exact citation: those figures come from a peer-reviewed engineering bulletin, not a blog.",
               "Sorry — let me paraphrase the central claim directly, without \"about\", in one concise sentence.",
@@ -34166,7 +34166,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Summarizing shows you understood the reading, helps you recall key ideas, and lets you share them clearly with classmates.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ غیر-فکشن مضمون سے مصنف کا بنیادی دعویٰ اور دو اہم شواہد کیسے نکال کر مختصر خلاصہ تیار کیا جائے۔",
           "scenario": {
-            "setting": "Inter-School Academic Reading Colloquium — Main Auditorium, Quetta",
+            "setting": "Inter-School Academic Reading Colloquium — Main Auditorium",
             "role": "Participant presenting a summary of a research article on water conservation",
             "goal": "Identify the author’s claim, pick two supporting pieces of evidence, paraphrase them accurately, and deliver a clear 45-second spoken summary."
           },
@@ -34204,7 +34204,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Start with \"The author claims\" to signal the main argument."
             },
             {
-              "sentence": "For instance, the data reveal that tree planting reduced heat by 2 °C in Karachi.",
+              "sentence": "For instance, the data reveal that tree planting reduced heat by 2 °C.",
               "tip": "Use \"For instance\" to introduce supporting evidence."
             },
             {
@@ -34283,7 +34283,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "In short, better irrigation and rain-water harvesting together save a significant amount of water."
           ],
           "speakPrompt": "Summarize the article’s claim and two pieces of evidence in a concise spoken paragraph for your peers.",
-          "speakStarter": "\"One of the main reasons our Quetta reading brief stands out is ______. Paraphrasing both credible articles concisely, the central claim is ______, and the practical implication depends on ______.\"",
+          "speakStarter": "\"One of the main reasons our reading brief stands out is ______. Paraphrasing both credible articles concisely, the central claim is ______, and the practical implication depends on ______.\"",
           "speakingFrame": [
             "1. State the main claim clearly: \"The author claims that ______.\"",
             "2. Present two evidence points using signal phrases: \"For example, ______; additionally, ______.\"",
@@ -34304,7 +34304,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Successful orchard conservation in Quetta ______ on seasonal winter rainfall and drip maintenance.",
+              "prompt": "2. Successful orchard conservation ______ on seasonal winter rainfall and drip maintenance.",
               "opts": [
                 "is depending",
                 "depends",
@@ -34352,8 +34352,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 45-70 word spoken-style paragraph summarizing the article’s main claim and two pieces of evidence, using your own words.",
-          "writingPlaceholder": "Example: The author argues that ... The study shows ... and ... In short, ...",
-          "writingSample": "At Quetta’s Inter-School Academic Reading Colloquium, synthesizing non-fiction articles required balancing objective accuracy with concise paraphrasing. One of the main reasons careful synthesis matters is that credible studies often reach different recommendations even while sharing identical regional data. In our climate reading brief, we identified the author’s central claim clearly, paraphrased two concrete pieces of hydrological evidence in our own words, and noted that orchard conservation ultimately depends on local winter rainfall. Speaking clearly from concise bullet notes rather than memorized scripts proved genuine analytical mastery across reading, writing, and academic discussion.",
+          "writingPlaceholder": "Example: The author argues that... The study shows... and... In short,...",
+          "writingSample": "At the Inter-School Academic Reading Colloquium, synthesizing non-fiction articles required balancing objective accuracy with concise paraphrasing. One of the main reasons careful synthesis matters is that credible studies often reach different recommendations even while sharing identical regional data. In our climate reading brief, we identified the author’s central claim clearly, paraphrased two concrete pieces of hydrological evidence in our own words, and noted that orchard conservation ultimately depends on local winter rainfall. Speaking clearly from concise bullet notes rather than memorized scripts proved genuine analytical mastery across reading, writing, and academic discussion.",
           "rubricKeywords": [
             "claim",
             "evidence",
@@ -34369,7 +34369,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u17",
-            "prompt": "Bridge from Intermediate Unit 18: bring your objective newsroom fact-checking mindset into Quetta’s Academic Reading Colloquium to synthesize two credible claims cleanly.",
+            "prompt": "Bridge from Intermediate Unit 18: bring your objective newsroom fact-checking mindset into the Academic Reading Colloquium to synthesize two credible claims cleanly.",
             "answerHint": "Try \"One of the main reasons this synthesis holds credibility is that both objective studies verify local rainfall evidence before drawing practical implications.\""
           },
           "connectedSpeech": [
@@ -34501,7 +34501,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "find middle ground",
         "ipa": "/faɪnd ˈmɪd.əl ɡraʊnd/",
         "urdu": "درمیانی متوازن راستہ نکالنا",
-        "ex": "Student debaters in Karachi helped both houses find middle ground on guided tablet use."
+        "ex": "Student debaters helped both houses find middle ground on guided tablet use."
       }
     ],
     "requiresCheckpoint": true,
@@ -34520,7 +34520,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Using common phrases makes you sound fluent and helps keep conversations smooth, especially when you need to stay calm and supportive during a debate.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے عام روزمرہ کے جملے جیسے \"take a breather\" یا \"on the same page\" گفتگو میں قدرتی طور پر استعمال کریں اور دل سے ردِ عمل دیں۔",
           "scenario": {
-            "setting": "Exam-Week Study Break – Shaded Courtyard Bench, Lahore",
+            "setting": "Exam-Week Study Break – Shaded Courtyard Bench",
             "role": "Student taking a short break with two classmates before the next exam",
             "goal": "Use everyday expressions naturally while discussing study plans and respond politely to a differing suggestion."
           },
@@ -34574,8 +34574,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Having tension\" is a literal translation; use \"feeling stressed/overwhelmed\" to express pressure."
             },
             {
-              "commonSlip": "We must do hard work",
-              "naturalEnglish": "We must work hard",
+              "commonSlip": "We must do hard work consistently before the final showcase.",
+              "naturalEnglish": "We must work hard consistently before the final showcase.",
               "urduHint": "اردو میں \"محنت کرنا\" کا مطلب ہے \"work hard\"، اس لیے \"do hard work\" نہیں کہتے۔",
               "explanation": "In English the verb \"work\" already carries the idea of effort; add \"hard\" directly after it."
             }
@@ -34707,7 +34707,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing a study-break conversation where you used everyday expressions to stay calm and helped a friend plan a step-by-step revision schedule.",
           "writingPlaceholder": "Example: During the break we said \"take a breather\" and then decided to review math first, followed by physics...",
-          "writingSample": "During mid-term week on our shaded Lahore courtyard bench, my study partner admitted she was feeling quite stressed about four overlapping revision tests. Rather than rushing straight back into textbooks, I suggested we take a breather for ten minutes and get on the same page about a calmer evening routine. We agreed that although we must work hard before exams, tackling one tough chapter step by step builds far steadier confidence than panicking at midnight. Using warm, everyday expressions immediately lifted the stress and helped both of us return to class focused and refreshed.",
+          "writingSample": "During mid-term week on our shaded courtyard bench, my study partner admitted she was feeling quite stressed about four overlapping revision tests. Rather than rushing straight back into textbooks, I suggested we take a breather for ten minutes and get on the same page about a calmer evening routine. We agreed that although we must work hard before exams, tackling one tough chapter step by step builds far steadier confidence than panicking at midnight. Using warm, everyday expressions immediately lifted the stress and helped both of us return to class focused and refreshed.",
           "rubricKeywords": [
             "breather",
             "stress",
@@ -34741,7 +34741,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During a Lahore courtyard study break when swapping awkward literal translations for natural English expressions:",
+            "situation": "During a courtyard study break when swapping awkward literal translations for natural English expressions:",
             "phrases": [
               "Sorry — I meant \"I am feeling quite stressed\", not \"having too much tension\".",
               "Let me phrase that naturally: we must work hard step by step (not \"do hard work\") while protecting rest.",
@@ -34765,7 +34765,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Showing empathy builds trust and keeps classroom discussions respectful, especially during debates and peer mentoring.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ہم اپنے ہم جماعت کے جذبات کو سمجھ کر اُن کی مدد کر سکتے ہیں اور نرم انداز میں مشورہ دے سکتے ہیں۔",
           "scenario": {
-            "setting": "Peer Mentoring Corner Before Oral Presentations — Study Room, Islamabad",
+            "setting": "Peer Mentoring Corner Before Oral Presentations — Study Room",
             "role": "Mentor offering calm advice to a nervous classmate before a debate",
             "goal": "Listen to the classmate’s worry, validate it empathetically, and suggest a helpful next step using gentle modals."
           },
@@ -34813,8 +34813,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "Don’t take tension",
-              "naturalEnglish": "Try not to worry",
+              "commonSlip": "Don’t take tension before your presentation — breathe slowly first.",
+              "naturalEnglish": "Try not to worry before your presentation — breathe slowly first.",
               "urduHint": "اردو میں ہم \"پریشان نہ ہوں\" کہتے ہیں، \"take tension\" کا براہ راست ترجمہ نہیں ہوتا۔",
               "explanation": "\"Take tension\" is a literal translation; in English we say \"worry\" or \"be stressed\" and use \"try not to\" for a gentle tone."
             },
@@ -34951,8 +34951,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 40-100 word paragraph describing how you helped a classmate feel calmer before a debate, using an empathetic validation and one gentle suggestion.",
-          "writingPlaceholder": "Example: My friend was nervous about the debate, so I said ...",
-          "writingSample": "Before last Thursday’s oral presentation showcase in Islamabad, a younger mentee felt deeply overwhelmed about forgetting her opening lines onstage. Rather than brushing off her nerves, I leaned on calm empathy to validate how completely natural pre-speech butterflies feel even for experienced debaters. Next, I used gentle soft modal suggestions: \"Try not to worry — you really ought to sleep early tonight, and we could practice your three bullet cards step by step after lunch.\" Hearing that warm, practical reassurance helped her walk onto the auditorium stage smiling, balanced, and poised.",
+          "writingPlaceholder": "Example: My friend was nervous about the debate, so I said...",
+          "writingSample": "Before last Thursday’s oral presentation showcase, a younger mentee felt deeply overwhelmed about forgetting her opening lines onstage. Rather than brushing off her nerves, I leaned on calm empathy to validate how completely natural pre-speech butterflies feel even for experienced debaters. Next, I used gentle soft modal suggestions: \"Try not to worry — you really ought to sleep early tonight, and we could practice your three bullet cards step by step after lunch.\" Hearing that warm, practical reassurance helped her walk onto the auditorium stage smiling, balanced, and poised.",
           "rubricKeywords": [
             "empathy",
             "validate",
@@ -34981,7 +34981,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "In an Islamabad study room when reassuring a nervous speaker before an oral presentation:",
+            "situation": "In a study room when reassuring a nervous speaker before an oral presentation:",
             "phrases": [
               "Sorry — instead of saying \"Don’t take tension\", let me say: try not to worry, it makes total sense to feel butterflies before speaking.",
               "Let me soften that advice: you really ought to sleep by ten tonight (not \"should must\"), so your voice stays steady.",
@@ -35005,7 +35005,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Showing respect for the opponent’s view keeps the debate civil and makes your rebuttal more persuasive.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ دلائل کے دوران مخالف کی رائے کو تسلیم کرتے ہوئے کس طرح مؤدبانہ ردِ عمل دیں۔",
           "scenario": {
-            "setting": "Inter-House Parliamentary Debate Practice on Digital Study Tools — Debate Hall, Karachi",
+            "setting": "Inter-House Parliamentary Debate Practice on Digital Study Tools — Debate Hall",
             "role": "Member of the Green House team debating the use of tablets in classrooms",
             "goal": "Listen to the opposing team’s claim, concede the valid part, and deliver a calm, balanced rebuttal."
           },
@@ -35192,7 +35192,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write a 40–100 word paragraph describing a debate you participated in, mentioning how you acknowledged an opponent’s point and gave a calm rebuttal.",
           "writingPlaceholder": "Example: In our house debate on tablets, I said, \"While I appreciate...\" and then suggested a balanced guideline...",
-          "writingSample": "During our Karachi inter-house parliamentary debate on classroom tablets, handling strong counterarguments calmly proved far more persuasive than raising our voices. Whenever the opposing speaker cited faster online research, I began by acknowledging that valid benefit with genuine respect before presenting my focused rebuttal. Specifically, even though a digital tablet helps learners look up definitions rapidly, it can still distract students during deep reading unless schools establish clear balance guidelines. Concluding with a respectful compromise—pairing timed digital lookup blocks with distraction-free print reading—won unanimous praise from the judges.",
+          "writingSample": "During our inter-house parliamentary debate on classroom tablets, handling strong counterarguments calmly proved far more persuasive than raising our voices. Whenever the opposing speaker cited faster online research, I began by acknowledging that valid benefit with genuine respect before presenting my focused rebuttal. Specifically, even though a digital tablet helps learners look up definitions rapidly, it can still distract students during deep reading unless schools establish clear balance guidelines. Concluding with a respectful compromise—pairing timed digital lookup blocks with distraction-free print reading—won unanimous praise from the judges.",
           "rubricKeywords": [
             "acknowledge",
             "respect",
@@ -35221,7 +35221,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During Karachi inter-house parliamentary debate when sharpening a rebuttal cleanly:",
+            "situation": "During inter-house parliamentary debate when sharpening a rebuttal cleanly:",
             "phrases": [
               "Sorry — I respectfully disagree with that claim, using simple present \"disagree\" without \"am\".",
               "Let me phrase that contrast cleanly: even though tablets speed up research, they can still distract readers without clear limits.",
@@ -35245,7 +35245,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Using balanced connectors shows you can consider both sides of an issue, which is essential for respectful debate and clear writing about wellbeing.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح دو مختلف رائے کو \"while\", \"nevertheless\" اور \"consequently\" جیسے الفاظ کے ذریعے متوازن انداز میں پیش کریں اور بحث کے دوران شائستہ ردعمل دیں۔",
           "scenario": {
-            "setting": "Library study corner, Peshawar – drafting a position piece on healthy screen-time for students",
+            "setting": "Library study corner – drafting a position piece on healthy screen-time for students",
             "role": "Student writer preparing a paragraph for the school wellbeing newsletter with a classmate",
             "goal": "Present two opposing views on screen-time, link them with the target connectors, and politely address a counter-argument."
           },
@@ -35419,7 +35419,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last term Peshawar prefects ______ a voluntary nine-o’clock digital-curfew challenge across five classes.",
+              "prompt": "5. Last term prefects ______ a voluntary nine-o’clock digital-curfew challenge across five classes.",
               "opts": [
                 "launched",
                 "launch",
@@ -35431,8 +35431,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "writingPrompt": "Write a 45–90 word paragraph weighing the benefits and drawbacks of daily screen-time for students, using while, nevertheless, and consequently.",
-          "writingPlaceholder": "Example: While many students enjoy online games, nevertheless they can strain their eyes, consequently ...",
-          "writingSample": "In Peshawar’s student wellbeing bulletin, our editorial board weighed healthy screen-time balance carefully. While educational apps and recorded lessons clearly help learners revise difficult formulas independently, on the other hand unchecked late-night scrolling tires eyes and disrupts deep restorative sleep. Consequently, fewer students consistently get eight restful hours during intense exam weeks, which lowers morning concentration. Nevertheless, banning helpful study devices completely is neither realistic nor necessary. Setting a simple family screen curfew one hour before bedtime protects student wellbeing while keeping purposeful daytime digital tools productive and balanced.",
+          "writingPlaceholder": "Example: While many students enjoy online games, nevertheless they can strain their eyes, consequently...",
+          "writingSample": "In the student wellbeing bulletin, our editorial board weighed healthy screen-time balance carefully. While educational apps and recorded lessons clearly help learners revise difficult formulas independently, on the other hand unchecked late-night scrolling tires eyes and disrupts deep restorative sleep. Consequently, fewer students consistently get eight restful hours during intense exam weeks, which lowers morning concentration. Nevertheless, banning helpful study devices completely is neither realistic nor necessary. Setting a simple family screen curfew one hour before bedtime protects student wellbeing while keeping purposeful daytime digital tools productive and balanced.",
           "rubricKeywords": [
             "while",
             "nevertheless",
@@ -35461,7 +35461,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "In the Peshawar school library when editing a balanced screen-time essay for precision:",
+            "situation": "In the school library when editing a balanced screen-time essay for precision:",
             "phrases": [
               "Sorry — on the other hand (not \"on the other side\"), late-night screens strain our eyes and delay rest.",
               "Let me fix that quantifier: fewer students sleep eight hours during finals, since \"students\" is countable.",
@@ -35485,7 +35485,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Attacking a weak caricature of the other side convinces nobody; when you represent your opponent’s best perspective accurately before rebutting, judges recognize true intellectual maturity.",
           "urduIntro": "اس سبق میں آپ مخالف فریق کے مضبوط ترین نکتے کو دیانتداری سے تسلیم کرنے (concede)، مدلل جوابی دلیل (rebuttal) دینے اور متوازن درمیانی راستہ (middle ground) نکالنے کا فن سیکھیں گے۔",
           "scenario": {
-            "setting": "Campus Parliamentary Debate Society — Karachi",
+            "setting": "Campus Parliamentary Debate Society",
             "role": "Deputy Speaker debating whether schools should shorten daily homework in favour of community sports and speaking clubs",
             "goal": "Steelman the opposing perspective fairly, concede one valid point, deliver a crisp rebuttal, and propose middle ground using \"concede\", \"rebuttal\", \"perspective\", and \"find middle ground\"."
           },
@@ -35548,9 +35548,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Khadija",
-              "line": "In tonight’s Karachi Parliamentary Debate round, the opposition argues that cutting daily homework could weaken students’ exam discipline.",
+              "line": "In tonight’s Parliamentary Debate round, the opposition argues that cutting daily homework could weaken students’ exam discipline.",
               "highlight": "weaken students’ exam discipline",
-              "urduGloss": "آج رات کراچی پارلیمانی مناظرے میں مخالف ٹیم دلیل دیتی ہے کہ روزانہ ہوم ورک کم کرنے سے طلبہ کا امتحانی نظم کمزور ہو سکتا ہے۔"
+              "urduGloss": "آج رات پارلیمانی مناظرے میں مخالف ٹیم دلیل دیتی ہے کہ روزانہ ہوم ورک کم کرنے سے طلبہ کا امتحانی نظم کمزور ہو سکتا ہے۔"
             },
             {
               "speaker": "Arsalan",
@@ -35601,7 +35601,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Although I gladly concede that regular practice strengthens accuracy, excessive nightly worksheets erode rest.",
             "Delivering a principled rebuttal lets both houses find middle ground on shorter, higher-quality assignments."
           ],
-          "speakPrompt": "Deliver a 60-second Karachi Parliamentary Debate speech steelmanning your opponent’s case for daily homework. Open with a principled concession (\"Although I concede...\"), pivot cleanly into a calm rebuttal without \"but\", and invite both sides to find middle ground.",
+          "speakPrompt": "Deliver a 60-second Parliamentary Debate speech steelmanning your opponent’s case for daily homework. Open with a principled concession (\"Although I concede...\"), pivot cleanly into a calm rebuttal without \"but\", and invite both sides to find middle ground.",
           "speakStarter": "\"At its strongest, the opposing perspective highlights ______. Although I gladly concede ______, my rebuttal focuses on ______. Ultimately, both houses can find middle ground by ______.\"",
           "speakingFrame": [
             "Steelman your opponent’s strongest argument fairly.",
@@ -35623,7 +35623,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Delivering a calm, evidence-backed ______ impresses Karachi debate judges far more than shouting.",
+              "prompt": "2. Delivering a calm, evidence-backed ______ impresses debate judges far more than shouting.",
               "opts": [
                 "fatigue",
                 "headline",
@@ -35670,9 +35670,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Steelmanning + concession + middle ground represents the pinnacle of respectful Advanced debate."
             }
           ],
-          "writingPrompt": "Write an 86–106 word parliamentary debate speech excerpt for Karachi’s Debate Society steelmanning the value of homework, making a principled concession, delivering a calm rebuttal, and proposing middle ground.",
-          "writingPlaceholder": "Example: At its strongest, the opposing bench in our Karachi parliamentary debate rightly argues that consistent home practice reinforces challenging subjects...",
-          "writingSample": "At its strongest, the opposing bench in our Karachi parliamentary debate rightly values how consistent independent practice reinforces challenging math and language skills. Although I gladly concede that thoughtful homework sharpens exam fluency, my principled rebuttal focuses on the real human trade-off of sheer volume. When students spend three late hours copying repetitive notes, chronic exhaustion erodes both classroom curiosity and long-term retention. Respecting the opposition’s perspective does not require accepting overload; instead, both houses can find middle ground by adopting focused forty-minute tasks backed by meaningful teacher feedback and healthy evening rest.",
+          "writingPrompt": "Write an 86–106 word parliamentary debate speech excerpt for the Debate Society steelmanning the value of homework, making a principled concession, delivering a calm rebuttal, and proposing middle ground.",
+          "writingPlaceholder": "Example: At its strongest, the opposing bench in our parliamentary debate rightly argues that consistent home practice reinforces challenging subjects...",
+          "writingSample": "At its strongest, the opposing bench in our parliamentary debate rightly values how consistent independent practice reinforces challenging math and language skills. Although I gladly concede that thoughtful homework sharpens exam fluency, my principled rebuttal focuses on the real human trade-off of sheer volume. When students spend three late hours copying repetitive notes, chronic exhaustion erodes both classroom curiosity and long-term retention. Respecting the opposition’s perspective does not require accepting overload; instead, both houses can find middle ground by adopting focused forty-minute tasks backed by meaningful teacher feedback and healthy evening rest.",
           "rubricKeywords": [
             "concede",
             "rebuttal",
@@ -35721,11 +35721,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Navigate a brisk 6-turn live debate cross-examination at Peshawar’s Youth Wellbeing Forum — fielding rapid pointed questions on coaching-centre hours versus student burnout with calm empathy, precise verbs, and balanced counterarguments.",
+          "whatToDo": "Navigate a brisk 6-turn live debate cross-examination at the Youth Wellbeing Forum — fielding rapid pointed questions on coaching-centre hours versus student burnout with calm empathy, precise verbs, and balanced counterarguments.",
           "whyMatters": "Cross-examination is the ultimate test of spontaneous English fluency: staying empathetic and articulate under sharp questioning proves genuine Advanced command.",
-          "urduIntro": "پشاور یوتھ ویل بیئنگ فورم میں چھ جملوں کے تیز رفتار جرح (cross-examination) مکالمے میں تعلیمی دباؤ اور ذہنی تھکن (burnout) پر پُراعتماد، ہمدردانہ اور مدلل جوابات دینے کی مشق کریں۔",
+          "urduIntro": "یوتھ ویل بیئنگ فورم میں چھ جملوں کے تیز رفتار جرح (cross-examination) مکالمے میں تعلیمی دباؤ اور ذہنی تھکن (burnout) پر پُراعتماد، ہمدردانہ اور مدلل جوابات دینے کی مشق کریں۔",
           "scenario": {
-            "setting": "Youth Wellbeing Forum — Peshawar",
+            "setting": "Youth Wellbeing Forum",
             "role": "Lead Panel Debater defending balanced school hours and rest periods during sharp cross-examination from an opponent advocating extra evening academies",
             "goal": "Respond spontaneously under cross-examination using \"burnout\", \"wellbeing\", \"counterargument\", \"empathetic\", and \"respectfully disagree\" cleanly."
           },
@@ -35788,9 +35788,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Questioner",
-              "line": "During cross-examination here in Peshawar, let me ask directly: if students skip evening coaching academies to rest, won’t they fall behind top-scoring peers?",
+              "line": "During cross-examination here, let me ask directly: if students skip evening coaching academies to rest, won’t they fall behind top-scoring peers?",
               "highlight": "won’t they fall behind top-scoring peers",
-              "urduGloss": "پشاور میں جرح کے دوران میرا براہِ راست سوال ہے: اگر طلبہ آرام کے لیے شام کی کوچنگ اکیڈمیاں چھوڑ دیں تو کیا وہ نمایاں طلبہ سے پیچھے نہیں رہ جائیں گے؟"
+              "urduGloss": "جرح کے دوران میرا براہِ راست سوال ہے: اگر طلبہ آرام کے لیے شام کی کوچنگ اکیڈمیاں چھوڑ دیں تو کیا وہ نمایاں طلبہ سے پیچھے نہیں رہ جائیں گے؟"
             },
             {
               "speaker": "Sana",
@@ -35812,9 +35812,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Questioner",
-              "line": "So what empathetic solution protects student wellbeing without lowering high academic standards across Peshawar schools?",
+              "line": "So what empathetic solution protects student wellbeing without lowering high academic standards across schools?",
               "highlight": "protects student wellbeing without lowering high academic standards",
-              "urduGloss": "تو پھر کون سا ہمدردانہ حل پشاور کے اسکولوں میں بلند تعلیمی معیار کم کیے بغیر طلبہ کی تندرستی کا تحفظ کرتا ہے؟"
+              "urduGloss": "تو پھر کون سا ہمدردانہ حل مقامی اسکولوں میں بلند تعلیمی معیار کم کیے بغیر طلبہ کی تندرستی کا تحفظ کرتا ہے؟"
             },
             {
               "speaker": "Sana",
@@ -35847,7 +35847,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I respectfully disagree with the assumption that marathon coaching hours automatically raise exam scores.",
             "Excessive daily academic pressure contributes to student burnout, whereas balanced rest protects sustained wellbeing."
           ],
-          "speakPrompt": "Handle a 60-second cross-examination round at Peshawar’s Youth Wellbeing Forum. Respond calmly to a tough counterargument favouring late-night coaching, explain how chronic pressure contributes to burnout, and pitch an empathetic policy that protects wellbeing and strong academic results.",
+          "speakPrompt": "Handle a 60-second cross-examination round at the Youth Wellbeing Forum. Respond calmly to a tough counterargument favouring late-night coaching, explain how chronic pressure contributes to burnout, and pitch an empathetic policy that protects wellbeing and strong academic results.",
           "speakStarter": "\"Thank you for that pointed counterargument; however, I respectfully disagree with the assumption that ______. Excessive academic pressure contributes directly to student burnout. An empathetic solution that protects wellbeing while keeping standards high is ______.\"",
           "speakingFrame": [
             "Acknowledge the family worry behind the question without getting defensive.",
@@ -35916,9 +35916,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Empathy for families paired with a calm evidence-led rebuttal excels in live cross-examination."
             }
           ],
-          "writingPrompt": "Write an 86–106 word Peshawar Youth Wellbeing Forum reflection summarizing your cross-examination defense on academic pressure, explaining how excessive hours contribute to burnout and proposing an empathetic balance.",
-          "writingPlaceholder": "Example: During live cross-examination at Peshawar’s Youth Wellbeing Forum, our opposing speaker raised a compelling counterargument about competitive exam syllabi...",
-          "writingSample": "During live cross-examination at Peshawar’s Youth Wellbeing Forum, the opposing speaker raised a compelling counterargument asking whether skipping late coaching centres risks lower grades. While I openly appreciated why families care deeply about competitive preparation, I respectfully disagreed with the assumption that exhausted evening hours automatically improve retention. Chronic academic pressure contributes directly to student burnout, draining both wellbeing and morning focus. Offering an empathetic alternative—structured daytime peer circles paired with one screen-free rest evening weekly—demonstrated that preventing burnout strengthens sustained memory and honours high academic ambition simultaneously.",
+          "writingPrompt": "Write an 86–106 word Youth Wellbeing Forum reflection summarizing your cross-examination defense on academic pressure, explaining how excessive hours contribute to burnout and proposing an empathetic balance.",
+          "writingPlaceholder": "Example: During live cross-examination at the Youth Wellbeing Forum, our opposing speaker raised a compelling counterargument about competitive exam syllabi...",
+          "writingSample": "During live cross-examination at the Youth Wellbeing Forum, the opposing speaker raised a compelling counterargument asking whether skipping late coaching centres risks lower grades. While I openly appreciated why families care deeply about competitive preparation, I respectfully disagreed with the assumption that exhausted evening hours automatically improve retention. Chronic academic pressure contributes directly to student burnout, draining both wellbeing and morning focus. Offering an empathetic alternative—structured daytime peer circles paired with one screen-free rest evening weekly—demonstrated that preventing burnout strengthens sustained memory and honours high academic ambition simultaneously.",
           "rubricKeywords": [
             "burnout",
             "wellbeing",
@@ -35971,7 +35971,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "It builds confidence in public speaking, teaches respectful disagreement, and encourages caring peer support.",
           "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح 2–3 منٹ کا متوازن دلائل پیش کریں، برعکس رائے پر پرسکون انداز سے جواب دیں، اور ایک ہمدردی بھرا اختتام کریں۔",
           "scenario": {
-            "setting": "Capstone Debate & Peer Feedback Showcase — School Auditorium, Lahore",
+            "setting": "Capstone Debate & Peer Feedback Showcase — School Auditorium",
             "role": "Debater presenting on student mental health initiatives",
             "goal": "Deliver a clear opening, respond politely to a counter-argument, and conclude with an empathetic reflection."
           },
@@ -36025,8 +36025,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Use the shorter \"In my opinion\" for natural speech."
             },
             {
-              "commonSlip": "Let us discuss on wellbeing.",
-              "naturalEnglish": "Let us discuss wellbeing.",
+              "commonSlip": "Let us discuss on student wellbeing calmly in today’s debate.",
+              "naturalEnglish": "Let us discuss student wellbeing calmly in today’s debate.",
               "urduHint": "اردو میں \"کے بارے میں بات کرنا\" کہتے ہیں، لیکن انگریزی میں \"discuss on\" نہیں ہوتا۔",
               "explanation": "Drop \"on\" after \"discuss\" to keep the phrase natural."
             }
@@ -36109,7 +36109,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Tonight our Lahore showcase panellists will ______ student wellbeing and balanced study habits.",
+              "prompt": "2. Tonight our showcase panellists will ______ student wellbeing and balanced study habits.",
               "opts": [
                 "discuss",
                 "discuss on",
@@ -36158,7 +36158,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "writingPrompt": "Write 3–4 sentences summarizing a debate you participated in, including your opening statement, a counter-argument you addressed, and an empathetic closing.",
           "writingPlaceholder": "Example: I opened the debate by saying that student counseling should be mandatory. My opponent argued that the budget was too tight, but I responded that a small investment can yield large benefits. I closed by inviting everyone to support the program together.",
-          "writingSample": "At Lahore’s Capstone Debate Showcase, discussing student wellbeing reminded our entire auditorium that persuasive eloquence thrives on empathy rather than volume. In my opinion, strong speakers argue most convincingly when they steelman an opposing perspective fairly and concede valid details before delivering a focused counterargument. Although rigorous exam timetables demand steady discipline, ignoring chronic burnout ultimately undermines classroom learning. By weighing both sides with calm evidence, supporting peers empathetically, and inviting rival benches to find practical middle ground, our debate cohort proved that respectful dialogue strengthens both academic excellence and campus community.",
+          "writingSample": "At the Capstone Debate Showcase, discussing student wellbeing reminded our entire auditorium that persuasive eloquence thrives on empathy rather than volume. In my opinion, strong speakers argue most convincingly when they steelman an opposing perspective fairly and concede valid details before delivering a focused counterargument. Although rigorous exam timetables demand steady discipline, ignoring chronic burnout ultimately undermines classroom learning. By weighing both sides with calm evidence, supporting peers empathetically, and inviting rival benches to find practical middle ground, our debate cohort proved that respectful dialogue strengthens both academic excellence and campus community.",
           "rubricKeywords": [
             "perspective",
             "counterargument",
@@ -36174,7 +36174,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u7",
-            "prompt": "Bridge from Unit 19: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute Lahore debate speech on student wellbeing.",
+            "prompt": "Bridge from Unit 19: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute debate speech on student wellbeing.",
             "answerHint": "Try \"In my opinion, let us discuss wellbeing honestly: credible research shows balanced rest prevents burnout, and although I concede exam pressure is real, middle ground serves everyone.\""
           },
           "connectedSpeech": [
@@ -36192,7 +36192,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 3-minute Unit 20 Debate Showcase in Lahore if you catch an opener or preposition slip:",
+            "situation": "During your 3-minute Unit 20 Debate Showcase if you catch an opener or preposition slip:",
             "phrases": [
               "Sorry — in my opinion (not \"according to my opinion\"), both study ambition and evening rest belong together.",
               "Let me phrase that directly: as we discuss student wellbeing (without \"on\"), let us respect every perspective.",
@@ -36307,7 +36307,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "scale up",
         "ipa": "/skeɪl ʌp/",
         "urdu": "دائرہ کار وسیع کرنا",
-        "ex": "Once the Faisalabad pilot runs smoothly for one term, we plan to scale up to five neighbouring schools."
+        "ex": "Once the pilot runs smoothly for one term, we plan to scale up to five neighbouring schools."
       }
     ],
     "requiresCheckpoint": false,
@@ -36326,7 +36326,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Mentors and judges decide within thirty seconds whether a venture solves a real problem — clear value framing immediately separates strong founders from vague speakers.",
           "urduIntro": "اس سبق میں آپ سماجی منصوبے کا مؤثر آغاز کرنا اور ایک واضح جملے میں قدرِ تجویز (Value Proposition) پیش کرنا سیکھیں گے، اور \"helps students by...\" نیز \"launch a social venture\" جیسے مضبوط افعال استعمال کریں گے۔",
           "scenario": {
-            "setting": "Youth Social Entrepreneurship Incubator Kickoff — Innovation Lab, Karachi",
+            "setting": "Youth Social Entrepreneurship Incubator Kickoff — Innovation Lab",
             "role": "Student co-founder pitching a campus solar-repair kiosk and textbook exchange to incubator mentors",
             "goal": "Hook listeners with a concrete problem and deliver a crisp value proposition (\"We help X solve Y by...\") without weak fillers like \"basically for helping\" or \"do a startup\"."
           },
@@ -36343,7 +36343,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Strong Founder Verbs (\"Launch\", \"Build\", \"Pilot\")",
               "rule": "Say \"launch a social venture\", \"build a prototype\", or \"pitch an idea\" — never \"do a startup\".",
-              "example": "Our Karachi student team plans to launch a community solar-repair venture this autumn."
+              "example": "Our student team plans to launch a community solar-repair venture this autumn."
             },
             {
               "title": "Sharpen Your Value Proposition With \"Helps X By...\"",
@@ -36368,7 +36368,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Strong active verb \"launch\" paired with \"prototype\" and \"resourceful\"."
             },
             {
-              "sentence": "Because our repair checklist fits on one page, the model is scalable across neighbouring schools in Karachi.",
+              "sentence": "Because our repair checklist fits on one page, the model is scalable across neighbouring schools.",
               "tip": "Connects simplicity directly to \"scalable\" impact."
             }
           ],
@@ -36380,8 +36380,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Cut \"basically for + -ing\" and use a direct active verb (\"helps\", \"enables\", \"reduces\") followed by \"by + -ing\"."
             },
             {
-              "commonSlip": "After finishing our prototype, we want to do a startup in Karachi.",
-              "naturalEnglish": "After testing our prototype, we want to launch a social venture in Karachi.",
+              "commonSlip": "After finishing our prototype, we want to do a startup.",
+              "naturalEnglish": "After testing our prototype, we want to launch a social venture.",
               "urduHint": "انگریزی میں کاروبار یا منصوبہ شروع کرنے کے لیے \"do a startup\" غلط ہے؛ معیاری الفاظ \"launch a venture\"، \"build a startup\" یا \"found a cooperative\" ہیں۔",
               "explanation": "Never pair \"startup\" or \"venture\" with \"do\"; use strong entrepreneurial verbs like \"launch\", \"build\", or \"start\"."
             }
@@ -36389,9 +36389,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mentor Bilal",
-              "line": "Welcome to the Karachi Innovation Lab kickoff, Sana! You have thirty seconds to pitch an idea — hook us right away!",
+              "line": "Welcome to the Innovation Lab kickoff, Sana! You have thirty seconds to pitch an idea — hook us right away!",
               "highlight": "pitch an idea",
-              "urduGloss": "ثنا، کراچی انوویشن لیب کے آغاز میں خوش آمدید! آپ کے پاس تجویز مؤثر انداز میں پیش کرنے کے لیے تیس سیکنڈ ہیں — فوراً توجہ حاصل کریں!"
+              "urduGloss": "ثنا، انوویشن لیب کے آغاز میں خوش آمدید! آپ کے پاس تجویز مؤثر انداز میں پیش کرنے کے لیے تیس سیکنڈ ہیں — فوراً توجہ حاصل کریں!"
             },
             {
               "speaker": "Sana",
@@ -36413,9 +36413,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Mentor Bilal",
-              "line": "Sharp and memorable! Once you test a single-school prototype, that simple model looks truly scalable across Karachi!",
+              "line": "Sharp and memorable! Once you test a single-school prototype, that simple model looks truly scalable across town!",
               "highlight": "truly scalable",
-              "urduGloss": "مؤثر اور یادگار! ایک اسکول میں ابتدائی نمونہ آزمانے کے بعد یہ سادہ ماڈل پورے کراچی میں واقعی وسعت کے قابل لگتا ہے!"
+              "urduGloss": "مؤثر اور یادگار! ایک اسکول میں ابتدائی نمونہ آزمانے کے بعد یہ سادہ ماڈل پورے علاقے میں واقعی وسعت کے قابل لگتا ہے!"
             }
           ],
           "pronunciationFocus": [
@@ -36442,7 +36442,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "We want to launch a scalable social venture that helps students lower textbook costs through peer swaps.",
             "Before requesting grants, resourceful founders build a working prototype to bridge the gap locally."
           ],
-          "speakPrompt": "Deliver a 60-second opening pitch hook and value proposition for a community social venture in Karachi (such as a textbook exchange, solar repair kiosk, or weekend coding circle). Cut weak fillers and use active verbs.",
+          "speakPrompt": "Deliver a 60-second opening pitch hook and value proposition for a community social venture (such as a textbook exchange, solar repair kiosk, or weekend coding circle). Cut weak fillers and use active verbs.",
           "speakStarter": "\"Every year in our community, families face ______. To bridge the gap, we want to launch a scalable venture that helps ______ solve ______ by ______.\"",
           "speakingFrame": [
             "1. Problem hook: \"Every term, local students/families struggle with ______, wasting ______.\"",
@@ -36452,7 +36452,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. After testing our simple prototype, our Karachi team plans to ______ a student-led social venture.",
+              "prompt": "1. After testing our simple prototype, our team plans to ______ a student-led social venture.",
               "opts": [
                 "do",
                 "launch",
@@ -36504,16 +36504,16 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "opts": [
                 "Our project is basically for doing a startup that helps lots of people maybe.",
                 "Buy our books because everyone needs cheap stuff.",
-                "Our social venture helps Karachi students save half their textbook budget by running a quality-checked campus swap prototype."
+                "Our social venture helps students save half their textbook budget by running a quality-checked campus swap prototype."
               ],
-              "ans": "Our social venture helps Karachi students save half their textbook budget by running a quality-checked campus swap prototype.",
+              "ans": "Our social venture helps students save half their textbook budget by running a quality-checked campus swap prototype.",
               "category": "register",
               "explanation": "Audience + measurable benefit + concrete mechanism defines an investor-ready value proposition."
             }
           ],
-          "writingPrompt": "Write a compelling 75–115 word opening pitch paragraph for a Karachi youth innovation incubator introducing a real community problem, a sharp value proposition, and why your prototype is scalable.",
-          "writingPlaceholder": "Example: Every spring in Karachi, families spend thousands of rupees replacing textbooks that older students leave unused...",
-          "writingSample": "Every spring in Karachi, families spend thousands of rupees replacing textbooks that graduating students leave unused on home shelves. To bridge the gap, our team plans to launch a student-run textbook exchange venture that helps families cut annual book expenses by sixty percent through verified campus swap days. Rather than waiting for large outside funding, we built a simple prototype using a shared catalog sheet and quality checklist. Because our process requires zero expensive software and trains new volunteers in ten minutes, the venture is financially viable and genuinely scalable across neighbouring schools.",
+          "writingPrompt": "Write a compelling 75–115 word opening pitch paragraph for a youth innovation incubator introducing a real community problem, a sharp value proposition, and why your prototype is scalable.",
+          "writingPlaceholder": "Example: Every spring, families spend thousands of rupees replacing textbooks that older students leave unused...",
+          "writingSample": "Every spring, families spend thousands of rupees replacing textbooks that graduating students leave unused on home shelves. To bridge the gap, our team plans to launch a student-run textbook exchange venture that helps families cut annual book expenses by sixty percent through verified campus swap days. Rather than waiting for large outside funding, we built a simple prototype using a shared catalog sheet and quality checklist. Because our process requires zero expensive software and trains new volunteers in ten minutes, the venture is financially viable and genuinely scalable across neighbouring schools.",
           "rubricKeywords": [
             "launch",
             "venture",
@@ -36529,8 +36529,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u8",
-            "prompt": "Bridge from Unit 20: carry the empathetic clarity of respectful debate into a crisp one-sentence social-venture value proposition for Karachi’s Innovation Lab.",
-            "answerHint": "Try \"Our social venture helps Karachi families save on textbooks by coordinating a peer-led campus swap prototype that scales easily.\""
+            "prompt": "Bridge from Unit 20: carry the empathetic clarity of respectful debate into a crisp one-sentence social-venture value proposition for the Innovation Lab.",
+            "answerHint": "Try \"Our social venture helps families save on textbooks by coordinating a peer-led campus swap prototype that scales easily.\""
           },
           "connectedSpeech": [
             {
@@ -36547,7 +36547,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "At a Karachi youth incubator kickoff when tightening a pitch opener live:",
+            "situation": "At a youth incubator kickoff when tightening a pitch opener live:",
             "phrases": [
               "Let me state our value proposition more concisely: our venture helps students lower textbook costs by running a verified swap.",
               "Sorry — after testing our prototype, we plan to launch a social venture, not \"do a startup\".",
@@ -36571,7 +36571,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Mentors trust founders who know their unit costs, revenue, and break-even point — and can discuss hypothetical growth scenarios with accurate conditional grammar.",
           "urduIntro": "اس سبق میں آپ سماجی منصوبے کے اخراجات، آمدنی اور توسیع کے ممکنہ امکانات کو دوسری شرطیہ ساخت (If we received..., we would...) اور \"repay the seed grant\" جیسے درست مالی الفاظ کے ساتھ بیان کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Budget Review for a Student Eco-Bag & Book-Swap Cooperative — Classroom, Faisalabad",
+            "setting": "Budget Review for a Student Eco-Bag & Book-Swap Cooperative — Classroom",
             "role": "Student finance lead explaining unit costs, modest revenue, and expansion scenarios to school stakeholders",
             "goal": "State measurable impact figures and hypothetical expansion plans cleanly without \"If we would get...\" or \"return back\"."
           },
@@ -36588,7 +36588,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Keep \"Would / Could\" Out of the \"If\" Clause",
               "rule": "For hypothetical scenarios, pair \"If + simple past\" with \"would / could + base verb\": \"If we partnered with local tailors, we could lower unit costs.\"",
-              "example": "If we received a modest seed grant, we would double monthly bag production in Faisalabad."
+              "example": "If we received a modest seed grant, we would double monthly bag production."
             },
             {
               "title": "Use Precise Financial Verbs (\"Repay\", \"Break Even\", \"Generate\")",
@@ -36602,7 +36602,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"If we would get money, we will make many bags and return back the money soon. It helps everyone.\"",
-          "goodExample": "\"If we partnered with two Faisalabad textile workshops, we could keep unit costs under 250 rupees, break even in six weeks, and repay the seed loan from modest revenue.\"",
+          "goodExample": "\"If we partnered with two textile workshops, we could keep unit costs under 250 rupees, break even in six weeks, and repay the seed loan from modest revenue.\"",
           "examples": [
             {
               "sentence": "If we received a 25,000-rupee seed grant, we would expand our eco-bag cooperative to four nearby campuses.",
@@ -36619,8 +36619,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "If we would get seed funding, we will expand across Faisalabad.",
-              "naturalEnglish": "If we received seed funding, we would expand across Faisalabad.",
+              "commonSlip": "If we would get seed funding, we will expand across town.",
+              "naturalEnglish": "If we received seed funding, we would expand across town.",
               "urduHint": "دوسری شرطیہ ساخت میں If کے ساتھ would نہیں لگتا؛ If کے ساتھ سادہ ماضی (received / got / partnered) اور دوسرے حصے میں would یا could آتا ہے۔",
               "explanation": "Never place \"would\" inside the \"if\" clause; pair \"If + past simple\" with \"would / could + base verb\" in the main clause."
             },
@@ -36634,9 +36634,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Hamza",
-              "line": "Let us check our Faisalabad eco-bag cooperative numbers before meeting school stakeholders, Fatima — is our unit cost realistic?",
+              "line": "Let us check our eco-bag cooperative numbers before meeting school stakeholders, Fatima — is our unit cost realistic?",
               "highlight": "unit cost realistic",
-              "urduGloss": "فاطمہ، اسکول کے متعلقہ افراد سے ملنے سے پہلے فیصل آباد ایکو بیگ کوآپریٹو کے اعدادوشمار جانچ لیتے ہیں — کیا ہماری فی یونٹ لاگت حقیقت پسندانہ ہے؟"
+              "urduGloss": "فاطمہ، اسکول کے متعلقہ افراد سے ملنے سے پہلے ایکو بیگ کوآپریٹو کے اعدادوشمار جانچ لیتے ہیں — کیا ہماری فی یونٹ لاگت حقیقت پسندانہ ہے؟"
             },
             {
               "speaker": "Fatima",
@@ -36687,7 +36687,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "If we partnered with local textile artisans, we could lower unit costs and keep our venture financially viable.",
             "Modest revenue from campus tote bags lets us break even in two months and repay our seed loan."
           ],
-          "speakPrompt": "Present the budget, break-even plan, and measurable impact of a student eco-bag or solar-kit venture in Faisalabad. Include one clean second-conditional expansion scenario and use \"repay\" accurately.",
+          "speakPrompt": "Present the budget, break-even plan, and measurable impact of a student eco-bag or solar-kit venture. Include one clean second-conditional expansion scenario and use \"repay\" accurately.",
           "speakStarter": "\"To keep our venture financially viable, each unit costs ______ and generates ______ in modest revenue so we break even within ______. If we received ______, we would ______ and repay ______.\"",
           "speakingFrame": [
             "1. Unit cost & break-even: \"Our model stays viable because we produce at ______, generate ______, and break even after ______.\"",
@@ -36697,7 +36697,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. If our Faisalabad cooperative ______ modest seed funding, we would expand across four local schools.",
+              "prompt": "1. If our cooperative ______ modest seed funding, we would expand across four local schools.",
               "opts": [
                 "received",
                 "would get",
@@ -36756,9 +36756,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Adjective \"viable\" cleanly completes \"makes + object + financially viable\"."
             }
           ],
-          "writingPrompt": "Write an 80–120 word financial and impact brief for Faisalabad school stakeholders explaining unit costs, revenue, break-even timeline, measurable impact, and one second-conditional growth plan.",
-          "writingPlaceholder": "Example: Our Faisalabad student eco-bag cooperative keeps material costs low using local cotton offcuts...",
-          "writingSample": "Our Faisalabad student eco-bag cooperative keeps production financially viable by stitching reusable book bags from clean local cotton offcuts. Each bag costs 220 rupees to produce and sells at campus fairs for 300 rupees, generating modest revenue that allows us to break even after sixty units. Every stakeholder benefits: our pilot reaches 120 households and reduces single-use plastic waste by roughly forty percent while paying local artisans fairly. If we received a 25,000-rupee revolving seed grant, we would expand production across four neighbouring schools and repay the full grant within three months.",
+          "writingPrompt": "Write an 80–120 word financial and impact brief for school stakeholders explaining unit costs, revenue, break-even timeline, measurable impact, and one second-conditional growth plan.",
+          "writingPlaceholder": "Example: Our student eco-bag cooperative keeps material costs low using local cotton offcuts...",
+          "writingSample": "Our student eco-bag cooperative keeps production financially viable by stitching reusable book bags from clean local cotton offcuts. Each bag costs 220 rupees to produce and sells at campus fairs for 300 rupees, generating modest revenue that allows us to break even after sixty units. Every stakeholder benefits: our pilot reaches 120 households and reduces single-use plastic waste by roughly forty percent while paying local artisans fairly. If we received a 25,000-rupee revolving seed grant, we would expand production across four neighbouring schools and repay the full grant within three months.",
           "rubricKeywords": [
             "viable",
             "revenue",
@@ -36768,7 +36768,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "would"
           ],
           "writingChecklist": [
-            "Check every second conditional: \"If + simple past, ... would / could + base verb\" (zero \"If we would...\").",
+            "Check every second conditional: \"If + simple past,... would / could + base verb\" (zero \"If we would...\").",
             "Write \"repay the seed grant\" cleanly (never \"return back\" or \"repay back\").",
             "Include concrete cost, break-even, and measurable impact figures."
           ],
@@ -36787,9 +36787,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During a Faisalabad cooperative budget review when fixing a second-conditional or repayment verb:",
+            "situation": "During a cooperative budget review when fixing a second-conditional or repayment verb:",
             "phrases": [
-              "Sorry — if we received seed funding, we would expand across Faisalabad (using simple past after \"if\").",
+              "Sorry — if we received seed funding, we would expand across town (using simple past after \"if\").",
               "Let me phrase that cleanly: our eco-bag cooperative will repay the seed grant in three months, not \"return back\".",
               "Keeping unit costs modest ensures we break even by month two and stay financially viable."
             ],
@@ -36807,17 +36807,17 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Deliver a sharp 90-second pitch on stage in Islamabad and handle tough mentor Q&A calmly using realistic, evidence-backed language instead of exaggerated guarantees.",
+          "whatToDo": "Deliver a sharp 90-second pitch on stage and handle tough mentor Q&A calmly using realistic, evidence-backed language instead of exaggerated guarantees.",
           "whyMatters": "Seasoned judges distrust overblown promises (\"zero competitors\", \"100% guaranteed\") — calm, honest pilot evidence wins credibility and mentorship immediately.",
-          "urduIntro": "اس رول پلے سبق میں آپ اسلام آباد کے یوتھ امپیکٹ پِچ شوکیس میں ۹۰ سیکنڈ کی تجویز پیش کریں گے اور سخت سوالات کے جواب مبالغے کے بجائے پائلٹ شواہد (Our pilot results suggest...) کے ساتھ دیں گے۔",
+          "urduIntro": "اس رول پلے سبق میں آپ اسکول کے یوتھ امپیکٹ پِچ شوکیس میں ۹۰ سیکنڈ کی تجویز پیش کریں گے اور سخت سوالات کے جواب مبالغے کے بجائے پائلٹ شواہد (Our pilot results suggest...) کے ساتھ دیں گے۔",
           "scenario": {
-            "setting": "National Youth Impact Pitch Showcase — Auditorium Stage, Islamabad",
+            "setting": "National Youth Impact Pitch Showcase — Auditorium Stage",
             "role": "Finalist co-founder defending your solar-repair kiosk prototype during live mentor Q&A",
             "goal": "Answer tough mentor questions about competition, quality control, and volunteer turnover calmly while avoiding \"having zero competitors\" and \"100 percent guaranteed\"."
           },
           "spotTheSlip": {
             "prompt": "Spot the unrealistic pitch exaggeration and unnatural verb form, then reveal the credible founder response:",
-            "slipSentence": "We are having zero competitors in Islamabad, and this idea is 100 percent guaranteed success!",
+            "slipSentence": "We are having zero competitors, and this idea is 100 percent guaranteed success!",
             "correctedSentence": "Our approach differs from existing repair shops because we operate inside schools, and our pilot results suggest strong potential.",
             "why": "Avoid claiming \"zero competitors\" (explain how you differ cleanly) and replace \"100 percent guaranteed\" with measured evidence (\"our pilot results suggest strong potential\")."
           },
@@ -36849,7 +36849,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Respectful differentiation replacing \"We are having zero competitors\"."
             },
             {
-              "sentence": "Although every new venture carries risks, our two-month Islamabad pilot results suggest strong potential.",
+              "sentence": "Although every new venture carries risks, our two-month pilot results suggest strong potential.",
               "tip": "Grounded, credible Q&A phrasing instead of \"100% guaranteed\"."
             },
             {
@@ -36859,8 +36859,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "We are having zero competitors anywhere in Islamabad.",
-              "naturalEnglish": "Our approach differs from existing options in Islamabad because we focus on student-run campus maintenance.",
+              "commonSlip": "We are having zero competitors anywhere.",
+              "naturalEnglish": "Our approach differs from existing options because we focus on student-run campus maintenance.",
               "urduHint": "پِچ میں \"We are having zero competitors\" گرامر اور حقیقت دونوں لحاظ سے کمزور لگتا ہے؛ اس کے بجائے وضاحت کریں کہ آپ کا حل موجودہ متبادل سے کیسے منفرد ہے (Our approach differs...)۔",
               "explanation": "Never use \"are having\" for possession, and avoid claiming no alternatives exist — savvy judges expect clear differentiation."
             },
@@ -36874,9 +36874,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mentor Ayesha",
-              "line": "Thank you for a crisp 90-second pitch, Usman! Two quick panel questions: who else repairs solar lamps in Islamabad, and how will you maintain quality?",
+              "line": "Thank you for a crisp 90-second pitch, Usman! Two quick panel questions: who else repairs solar lamps, and how will you maintain quality?",
               "highlight": "how will you maintain quality",
-              "urduGloss": "عثمان، مختصر اور واضح ۹۰ سیکنڈ کی پِچ کا شکریہ! پینل کے دو مختصر سوالات: اسلام آباد میں اور کون سولر لیمپ مرمت کرتا ہے، اور آپ معیار کیسے برقرار رکھیں گے؟"
+              "urduGloss": "عثمان، مختصر اور واضح ۹۰ سیکنڈ کی پِچ کا شکریہ! پینل کے دو مختصر سوالات: اور کون سولر لیمپ مرمت کرتا ہے، اور آپ معیار کیسے برقرار رکھیں گے؟"
             },
             {
               "speaker": "Usman",
@@ -36925,9 +36925,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "shadowLines": [
             "Our approach differs from existing repair stalls because students learn practical solar maintenance at cost.",
-            "While every venture faces challenges, our Islamabad pilot results suggest strong potential for lasting impact."
+            "While every venture faces challenges, our pilot results suggest strong potential for lasting impact."
           ],
-          "speakPrompt": "Role-play answering two tough questions from an Islamabad Youth Impact mentor panel: (1) How do you differ from existing options? (2) How will you keep quality high and volunteers active?",
+          "speakPrompt": "Role-play answering two tough questions from a Youth Impact mentor panel: (1) How do you differ from existing options? (2) How will you keep quality high and volunteers active?",
           "speakStarter": "\"Thank you for that question. Our approach differs from existing options because ______. To keep quality high, ______, and our pilot results suggest ______.\"",
           "speakingFrame": [
             "1. Thank & differentiate: \"Thank you for asking — our approach differs from existing options because ______.\"",
@@ -36985,7 +36985,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Which Islamabad mentor-panel reply demonstrates the highest founder maturity?",
+              "prompt": "5. Which mentor-panel reply demonstrates the highest founder maturity?",
               "opts": [
                 "While commercial repair shops exist downtown, our approach differs by offering affordable campus service, and our pilot suggests strong potential.",
                 "We are having zero competitors and 100 percent guaranteed success!",
@@ -36996,9 +36996,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Respecting existing options and backing claims with measured pilot evidence wins panels."
             }
           ],
-          "writingPrompt": "Write an 80–120 word Q&A preparation brief for an Islamabad Youth Impact panel explaining how your social venture differs from existing alternatives, citing pilot results calmly, and outlining your quality-control plan.",
-          "writingPlaceholder": "Example: During our Islamabad Youth Impact Showcase Q&A, mentors will rightly ask how our campus solar-repair venture differs from commercial shops...",
-          "writingSample": "During our Islamabad Youth Impact Showcase Q&A, mentors may ask how our campus solar-repair venture differs from commercial electronics shops. While downtown stalls handle expensive household inverters, our approach differs from existing options by fixing student study lamps inside physics labs at material cost. Rather than making exaggerated promises, our three-week prototype pilot results suggest strong potential: resourceful volunteers restored twenty-eight lamps and saved families over fourteen thousand rupees. To keep quality dependable when senior students sit exams, junior volunteers train in rotating pairs, and a faculty advisor inspects every finished unit for measurable, lasting impact.",
+          "writingPrompt": "Write an 80–120 word Q&A preparation brief for a Youth Impact panel explaining how your social venture differs from existing alternatives, citing pilot results calmly, and outlining your quality-control plan.",
+          "writingPlaceholder": "Example: During our Youth Impact Showcase Q&A, mentors will rightly ask how our campus solar-repair venture differs from commercial shops...",
+          "writingSample": "During our Youth Impact Showcase Q&A, mentors may ask how our campus solar-repair venture differs from commercial electronics shops. While downtown stalls handle expensive household inverters, our approach differs from existing options by fixing student study lamps inside physics labs at material cost. Rather than making exaggerated promises, our three-week prototype pilot results suggest strong potential: resourceful volunteers restored twenty-eight lamps and saved families over fourteen thousand rupees. To keep quality dependable when senior students sit exams, junior volunteers train in rotating pairs, and a faculty advisor inspects every finished unit for measurable, lasting impact.",
           "rubricKeywords": [
             "differs",
             "pilot",
@@ -37027,7 +37027,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "On stage in Islamabad when a mentor challenges your competitor claim or optimistic forecast:",
+            "situation": "On stage when a mentor challenges your competitor claim or optimistic forecast:",
             "phrases": [
               "Fair challenge — rather than claiming zero competitors, our approach differs because students handle campus repairs directly.",
               "Let me qualify that forecast carefully: our pilot results suggest strong potential rather than guaranteed perfection.",
@@ -37051,7 +37051,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "School principals and grant committees often read a single 100-word summary before deciding whom to fund — precision and crisp grammar earn immediate respect.",
           "urduIntro": "اس سبق میں آپ اسکول سیڈ گرانٹ کے لیے ۸۰ تا ۱۲۰ الفاظ کا پُراثر Executive Summary لکھنا سیکھیں گے اور \"Besides\" (علاوہ ازیں) اور \"Every stakeholder benefits\" جیسے باریک قواعد کی درستی کریں گے۔",
           "scenario": {
-            "setting": "Submitting a One-Paragraph Venture Proposal for a School Seed-Grant Fund — Lahore",
+            "setting": "Submitting a One-Paragraph Venture Proposal for a School Seed-Grant Fund",
             "role": "Student founder drafting a 100-word executive pitch summary for the Principal and Alumni Grant Board",
             "goal": "Combine Problem, Solution, Viability, Impact, and Call to Action cleanly while avoiding \"Beside lowering costs\" and \"Each stakeholders benefit\"."
           },
@@ -37067,7 +37067,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "keyRules": [
             {
               "title": "\"Besides\" = In Addition To, \"Beside\" = Next To",
-              "rule": "Always add the \"-s\" in \"Besides lowering costs, ...\" when adding a second benefit; reserve \"beside\" strictly for physical location.",
+              "rule": "Always add the \"-s\" in \"Besides lowering costs,...\" when adding a second benefit; reserve \"beside\" strictly for physical location.",
               "example": "Besides reducing paper waste, our recycled-notebook venture generates modest revenue for class libraries."
             },
             {
@@ -37078,11 +37078,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "End With a Concrete Call to Action",
               "rule": "Close your executive summary by stating the exact support requested (seed grant, lab slot, or mentor review) and timeline.",
-              "example": "We respectfully request a 15,000-rupee seed grant to pilot 300 notebooks across Lahore this term."
+              "example": "We respectfully request a 15,000-rupee seed grant to pilot 300 notebooks across town this term."
             }
           ],
           "badExample": "\"Beside helping kids, we sell books. Each stakeholders benefit. Please give us money for our startup.\"",
-          "goodExample": "\"Besides cutting family stationery expenses by forty percent, our recycled-notebook venture teaches practical craft skills. Every stakeholder benefits, and a 15,000-rupee seed grant would make our Lahore pilot viable within two months.\"",
+          "goodExample": "\"Besides cutting family stationery expenses by forty percent, our recycled-notebook venture teaches practical craft skills. Every stakeholder benefits, and a 15,000-rupee seed grant would make our pilot viable within two months.\"",
           "examples": [
             {
               "sentence": "Besides cutting plastic waste across campus, our cooperative pays local stitchers fairly from steady revenue.",
@@ -37093,7 +37093,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Clean singular agreement: \"Every stakeholder benefits\"."
             },
             {
-              "sentence": "With a modest seed grant, our Lahore pilot expects to break even and prove long-term viability by November.",
+              "sentence": "With a modest seed grant, our pilot expects to break even and prove long-term viability by November.",
               "tip": "Concise executive call to action using Unit 21 vocabulary."
             }
           ],
@@ -37114,9 +37114,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Zainab",
-              "line": "Tariq, our 100-word Executive Pitch Summary for the Lahore Alumni Seed-Grant Fund is due at three — let us polish every line!",
+              "line": "Tariq, our 100-word Executive Pitch Summary for the Alumni Seed-Grant Fund is due at three — let us polish every line!",
               "highlight": "Executive Pitch Summary",
-              "urduGloss": "طارق، لاہور ایلومنائی سیڈ گرانٹ فنڈ کے لیے ہماری ۱۰۰ الفاظ کی ایگزیکٹو پِچ سمری تین بجے جمع کرانی ہے — آئیں ہر سطر کو نکھارتے ہیں!"
+              "urduGloss": "طارق، ایلومنائی سیڈ گرانٹ فنڈ کے لیے ہماری ۱۰۰ الفاظ کی ایگزیکٹو پِچ سمری تین بجے جمع کرانی ہے — آئیں ہر سطر کو نکھارتے ہیں!"
             },
             {
               "speaker": "Tariq",
@@ -37167,8 +37167,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Besides lowering stationery costs by forty percent, our recycled-notebook venture keeps clean paper out of landfills.",
             "Every stakeholder benefits when a financially viable student pilot grows into a scalable district model."
           ],
-          "speakPrompt": "Present a crisp 90-second Executive Pitch Summary to a Lahore school grant board covering your venture's problem, dual benefit (\"Besides...\"), stakeholder value (\"Every stakeholder benefits...\"), break-even viability, and exact call to action.",
-          "speakStarter": "\"Our Lahore venture solves ______ by ______. Besides ______, it also ______. Every stakeholder benefits, and with a seed grant of ______, we will break even within ______.\"",
+          "speakPrompt": "Present a crisp 90-second Executive Pitch Summary to a school grant board covering your venture's problem, dual benefit (\"Besides...\"), stakeholder value (\"Every stakeholder benefits...\"), break-even viability, and exact call to action.",
+          "speakStarter": "\"Our venture solves ______ by ______. Besides ______, it also ______. Every stakeholder benefits, and with a seed grant of ______, we will break even within ______.\"",
           "speakingFrame": [
             "1. Problem & solution: \"To address ______, we are launching a scalable venture that ______.\"",
             "2. Dual benefit & stakeholders: \"Besides ______, our prototype also ______, so every stakeholder benefits.\"",
@@ -37177,7 +37177,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. ______ lowering textbook costs for Lahore families, our cooperative saves eighty kilograms of paper.",
+              "prompt": "1. ______ lowering textbook costs for families, our cooperative saves eighty kilograms of paper.",
               "opts": [
                 "Beside",
                 "Besides",
@@ -37225,7 +37225,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last spring our Lahore student team ______ a prototype book-swap stall across three senior sections.",
+              "prompt": "5. Last spring our student team ______ a prototype book-swap stall across three senior sections.",
               "opts": [
                 "piloting",
                 "pilot",
@@ -37236,9 +37236,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Last spring\" requires simple past tense \"piloted\"."
             }
           ],
-          "writingPrompt": "Write a crisp 85–120 word Executive Pitch Summary for a Lahore School Seed-Grant Fund pitching a student social venture. Include Problem, Solution, \"Besides...\", \"Every stakeholder benefits\", break-even viability, and a specific call to action.",
-          "writingPlaceholder": "Example: Every term in Lahore, schools discard thousands of lightly used notebooks while families face rising stationery prices...",
-          "writingSample": "Every term in Lahore, classrooms discard thousands of half-empty notebooks while families face rising stationery expenses. Our student team is launching GreenBind, a scalable recycled-notebook venture that collects unused pages, binds tidy exercise books locally, and sells them at forty percent below market price. Besides lowering household expenses, our prototype diverts eighty kilograms of clean paper from landfills each term. Every stakeholder benefits — students gain craft skills, parents save money, and modest revenue lets us break even after 200 notebooks. To make this viable pilot campus-wide this October, we respectfully request a 15,000-rupee revolving seed grant, which we will repay within one term.",
+          "writingPrompt": "Write a crisp 85–120 word Executive Pitch Summary for a School Seed-Grant Fund pitching a student social venture. Include Problem, Solution, \"Besides...\", \"Every stakeholder benefits\", break-even viability, and a specific call to action.",
+          "writingPlaceholder": "Example: Every term, schools discard thousands of lightly used notebooks while families face rising stationery prices...",
+          "writingSample": "Every term, classrooms discard thousands of half-empty notebooks while families face rising stationery expenses. Our student team is launching GreenBind, a scalable recycled-notebook venture that collects unused pages, binds tidy exercise books locally, and sells them at forty percent below market price. Besides lowering household expenses, our prototype diverts eighty kilograms of clean paper from landfills each term. Every stakeholder benefits — students gain craft skills, parents save money, and modest revenue lets us break even after 200 notebooks. To make this viable pilot campus-wide this October, we respectfully request a 15,000-rupee revolving seed grant, which we will repay within one term.",
           "rubricKeywords": [
             "besides",
             "stakeholder",
@@ -37267,7 +37267,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "When polishing a one-paragraph Lahore seed-grant executive summary:",
+            "situation": "When polishing a one-paragraph seed-grant executive summary:",
             "phrases": [
               "Sorry — besides lowering costs (with \"-s\"), our venture saves eighty kilograms of paper each term.",
               "Let me fix subject agreement: every stakeholder benefits from this swap, keeping \"stakeholder\" singular.",
@@ -37291,7 +37291,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Experienced mentors immediately distrust founders who claim \"zero risks\"; naming one trade-off transparently alongside a concrete safeguard turns scepticism into genuine sponsorship.",
           "urduIntro": "اس سبق میں آپ مینٹرز کے مشکل اعتراضات، عملی توازن (trade-off)، مالی جوابدہی (accountability) اور منصوبے کی طویل مدتی پائیداری کا دیانتدارانہ اور پُراعتماد جواب دینا سیکھیں گے۔",
           "scenario": {
-            "setting": "Social Impact Incubator — Lahore",
+            "setting": "Social Impact Incubator",
             "role": "Student Venture Founder addressing tough mentor objections about volunteer turnover, supply delays, and cash accountability during a seed-grant review",
             "goal": "Respond transparently and persuasively using \"trade-off\", \"accountability\", \"sustainable\", and \"viable\" without defensive overclaiming."
           },
@@ -37354,9 +37354,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mentor Bilquis",
-              "line": "Your Lahore textbook cooperative looks promising, yet I have two tough objections: what happens when senior founders graduate, and how do you protect cash funds?",
+              "line": "Your textbook cooperative looks promising, yet I have two tough objections: what happens when senior founders graduate, and how do you protect cash funds?",
               "highlight": "two tough objections",
-              "urduGloss": "لاہور کی تمہاری ٹیکسٹ بک کوآپریٹو امید افزا لگتی ہے، لیکن میرے دو سخت اعتراضات ہیں: سینئر بانیوں کے فارغ ہونے پر کیا ہوگا اور فنڈز کا تحفظ کیسے ہوگا؟"
+              "urduGloss": "تمہاری ٹیکسٹ بک کوآپریٹو امید افزا لگتی ہے، لیکن میرے دو سخت اعتراضات ہیں: سینئر بانیوں کے فارغ ہونے پر کیا ہوگا اور فنڈز کا تحفظ کیسے ہوگا؟"
             },
             {
               "speaker": "Farhan",
@@ -37413,7 +37413,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Weighing the trade-off between rapid expansion and strict quality keeps our venture viable.",
             "Faculty-signed monthly ledgers ensure transparent financial accountability and long-term sustainability."
           ],
-          "speakPrompt": "Respond aloud for 60 seconds at Lahore’s Social Impact Incubator to a mentor who raises two tough objections: senior-founder graduation and cash oversight. Acknowledge the trade-off openly, explain your junior succession model, and specify how transparent financial accountability keeps the venture viable and sustainable.",
+          "speakPrompt": "Respond aloud for 60 seconds at the Social Impact Incubator to a mentor who raises two tough objections: senior-founder graduation and cash oversight. Acknowledge the trade-off openly, explain your junior succession model, and specify how transparent financial accountability keeps the venture viable and sustainable.",
           "speakStarter": "\"Thank you for raising both thoughtful objections. Every student venture faces a real trade-off between ______. To keep our model viable and sustainable after graduation, we ______. Regarding financial accountability, we ______.\"",
           "speakingFrame": [
             "Welcome the objection calmly and name the real operational trade-off.",
@@ -37482,9 +37482,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Calm transparency plus verifiable governance safeguards builds immediate investor confidence."
             }
           ],
-          "writingPrompt": "Write an 86–106 word Lahore Social Impact Incubator risk-mitigation memo addressing mentor objections about graduation succession and cash safety using \"trade-off\", \"accountability\", \"sustainable\", and \"viable\".",
-          "writingPlaceholder": "Example: During our Lahore Social Impact Incubator review, mentors raised two essential objections regarding leadership continuity and fund oversight...",
-          "writingSample": "During our Lahore Social Impact Incubator review, mentors raised two essential objections regarding leadership continuity and cash oversight. Rather than claiming zero risk, our team acknowledged the practical trade-off between expanding quickly and safeguarding operational reliability. To keep our textbook cooperative viable and sustainable after senior founders graduate, every coordinator mentors a junior co-lead from week one using a documented operations handbook. Furthermore, we maintain transparent financial accountability by issuing numbered receipts and posting faculty-signed monthly ledgers on the library noticeboard. Addressing these objections openly transformed mentor scepticism into enthusiastic seed-grant endorsement.",
+          "writingPrompt": "Write an 86–106 word Social Impact Incubator risk-mitigation memo addressing mentor objections about graduation succession and cash safety using \"trade-off\", \"accountability\", \"sustainable\", and \"viable\".",
+          "writingPlaceholder": "Example: During our Social Impact Incubator review, mentors raised two essential objections regarding leadership continuity and fund oversight...",
+          "writingSample": "During our Social Impact Incubator review, mentors raised two essential objections regarding leadership continuity and cash oversight. Rather than claiming zero risk, our team acknowledged the practical trade-off between expanding quickly and safeguarding operational reliability. To keep our textbook cooperative viable and sustainable after senior founders graduate, every coordinator mentors a junior co-lead from week one using a documented operations handbook. Furthermore, we maintain transparent financial accountability by issuing numbered receipts and posting faculty-signed monthly ledgers on the library noticeboard. Addressing these objections openly transformed mentor scepticism into enthusiastic seed-grant endorsement.",
           "rubricKeywords": [
             "trade-off",
             "accountability",
@@ -37533,11 +37533,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Lead a poised 6-turn stakeholder roundtable role-play in Faisalabad negotiating a win-win 6-week pilot launch with a local principal and parent representative — balancing prototype testing, stakeholder needs, and responsible plans to scale up.",
+          "whatToDo": "Lead a poised 6-turn stakeholder roundtable role-play negotiating a win-win 6-week pilot launch with a local principal and parent representative — balancing prototype testing, stakeholder needs, and responsible plans to scale up.",
           "whyMatters": "Real community entrepreneurship depends on local partnerships: listening to every stakeholder and pitching a low-risk pilot before scaling up wins real institutional doors.",
-          "urduIntro": "فیصل آباد میں کمیونٹی اسٹیک ہولڈرز کے ساتھ چھ جملوں کے تیز رفتار مکالمے میں چھ ہفتے کے پائلٹ لانچ، شراکت داری اور ذمہ دارانہ وسعت (scale up) پر مذاکرات کی مشق کریں۔",
+          "urduIntro": "کمیونٹی اسٹیک ہولڈرز کے ساتھ چھ جملوں کے تیز رفتار مکالمے میں چھ ہفتے کے پائلٹ لانچ، شراکت داری اور ذمہ دارانہ وسعت (scale up) پر مذاکرات کی مشق کریں۔",
           "scenario": {
-            "setting": "Community Stakeholder Roundtable — Faisalabad",
+            "setting": "Community Stakeholder Roundtable",
             "role": "Student Co-Founder negotiating a low-risk 6-week campus pilot of a solar-lamp and study-kit lending cooperative with a neighbouring school principal and parent representative",
             "goal": "Build trust and close a pilot agreement using \"stakeholder\", \"prototype\", \"scale up\", \"bridge the gap\", and \"impact\" cleanly."
           },
@@ -37554,7 +37554,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Active Verb \"Partner With\" — Never \"Do a Partnership\"",
               "rule": "Say \"We would love to partner with your campus\" or \"form a partnership with\" — never \"do a partnership\".",
-              "example": "Our cooperative hopes to partner with two Faisalabad community schools for a six-week pilot."
+              "example": "Our cooperative hopes to partner with two community schools for a six-week pilot."
             },
             {
               "title": "Never Say \"Fastly\" — Use \"Responsibly\" or \"Steadily\"",
@@ -37568,7 +37568,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"We want to do a partnership with your school today so we can scale up fastly next month!\"",
-          "goodExample": "\"We would love to partner with your Faisalabad campus on a low-risk six-week pilot of our solar study-kit prototype; once every stakeholder verifies real impact, we can scale up responsibly.\"",
+          "goodExample": "\"We would love to partner with your campus on a low-risk six-week pilot of our solar study-kit prototype; once every stakeholder verifies real impact, we can scale up responsibly.\"",
           "examples": [
             {
               "sentence": "Partnering with a local parent committee helps our prototype bridge the gap for evening learners during load-shedding.",
@@ -37600,9 +37600,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Amna",
-              "line": "Thank you for hosting our Faisalabad roundtable! We would love to partner with your campus on a six-week pilot of our solar study-lamp prototype to bridge the gap during evening outages.",
+              "line": "Thank you for hosting our roundtable! We would love to partner with your campus on a six-week pilot of our solar study-lamp prototype to bridge the gap during evening outages.",
               "highlight": "partner with your campus on a six-week pilot",
-              "urduGloss": "فیصل آباد گول میز نشست کی میزبانی کا شکریہ! شام کی لوڈشیڈنگ کا خلا پُر کرنے کے لیے ہم آپ کے کیمپس کے ساتھ چھ ہفتے کے سولر لیمپ پائلٹ پر شراکت داری چاہتے ہیں۔"
+              "urduGloss": "گول میز نشست کی میزبانی کا شکریہ! شام کی لوڈشیڈنگ کا خلا پُر کرنے کے لیے ہم آپ کے کیمپس کے ساتھ چھ ہفتے کے سولر لیمپ پائلٹ پر شراکت داری چاہتے ہیں۔"
             },
             {
               "speaker": "Principal Tariq",
@@ -37657,9 +37657,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "shadowLines": [
             "We would love to partner with your campus on a low-risk six-week pilot to bridge the study gap.",
-            "Once every stakeholder verifies measurable impact, we plan to scale up responsibly across Faisalabad."
+            "Once every stakeholder verifies measurable impact, we plan to scale up responsibly across town."
           ],
-          "speakPrompt": "Deliver a 60-second partnership pitch at a Faisalabad Community Stakeholder Roundtable. Invite a local school to partner on a 6-week prototype pilot, explain how it bridges the gap with zero added teacher burden, and confirm how you will measure impact before scaling up responsibly.",
+          "speakPrompt": "Deliver a 60-second partnership pitch at a Community Stakeholder Roundtable. Invite a local school to partner on a 6-week prototype pilot, explain how it bridges the gap with zero added teacher burden, and confirm how you will measure impact before scaling up responsibly.",
           "speakStarter": "\"Thank you for joining our roundtable. We would love to partner with ______ on a six-week pilot of our ______ prototype to bridge the gap for ______. Because our fellows handle ______, every stakeholder sees measurable impact before we scale up responsibly.\"",
           "speakingFrame": [
             "Propose a low-risk pilot cleanly (\"partner with your campus on a six-week pilot\").",
@@ -37669,7 +37669,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. We would love to ______ with two Faisalabad community schools on a six-week solar-lamp pilot.",
+              "prompt": "1. We would love to ______ with two community schools on a six-week solar-lamp pilot.",
               "opts": [
                 "do a partnership",
                 "partnering",
@@ -37728,9 +37728,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Respecting institutional alignment and proposing shared pilot review exemplifies executive poise."
             }
           ],
-          "writingPrompt": "Write an 86–106 word Faisalabad partnership follow-up brief summarizing your stakeholder roundtable, the six-week solar-kit prototype pilot, how it bridges the study gap, and how you will measure impact before scaling up responsibly.",
-          "writingPlaceholder": "Example: Following our constructive Community Stakeholder Roundtable in Faisalabad, our social venture is honoured to partner with Model High School on a six-week pilot...",
-          "writingSample": "Following our constructive Community Stakeholder Roundtable in Faisalabad, our social venture is honoured to partner with a local community campus on a low-risk six-week pilot. Deploying twenty solar study-lamp prototypes helps bridge the gap for evening learners facing frequent power outages while adding zero daily workload for busy teachers. Student fellows manage every Friday distribution check, and each participating family logs reading hours so every stakeholder can verify genuine impact objectively. Only once six-week pilot metrics prove financially viable and sustainable will our cooperative scale up responsibly to three neighbouring campuses.",
+          "writingPrompt": "Write an 86–106 word partnership follow-up brief summarizing your stakeholder roundtable, the six-week solar-kit prototype pilot, how it bridges the study gap, and how you will measure impact before scaling up responsibly.",
+          "writingPlaceholder": "Example: Following our constructive Community Stakeholder Roundtable, our social venture is honoured to partner with Model High School on a six-week pilot...",
+          "writingSample": "Following our constructive Community Stakeholder Roundtable, our social venture is honoured to partner with a local community campus on a low-risk six-week pilot. Deploying twenty solar study-lamp prototypes helps bridge the gap for evening learners facing frequent power outages while adding zero daily workload for busy teachers. Student fellows manage every Friday distribution check, and each participating family logs reading hours so every stakeholder can verify genuine impact objectively. Only once six-week pilot metrics prove financially viable and sustainable will our cooperative scale up responsibly to three neighbouring campuses.",
           "rubricKeywords": [
             "stakeholder",
             "prototype",
@@ -37779,18 +37779,18 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 12,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Deliver a poised 2–3 minute end-to-end venture pitch at Sialkot Community Changemakers Demo Day uniting problem hook, prototype viability, impact metrics, and clean verb-preposition precision.",
+          "whatToDo": "Deliver a poised 2–3 minute end-to-end venture pitch at Community Changemakers Demo Day uniting problem hook, prototype viability, impact metrics, and clean verb-preposition precision.",
           "whyMatters": "Presenting a full persuasive pitch calmly and defending it with evidence equips you for university competitions, youth fellowships, and community leadership.",
-          "urduIntro": "اس چیک پوائنٹ سبق میں آپ سیالکوٹ کمیونٹی چینج میکرز ڈیمو ڈے پر دو سے تین منٹ کی مکمل سماجی کاروباری پِچ پیش کریں گے اور \"aim to scale\" نیز \"has a meaningful impact on\" جیسے درست معیاری جملے استعمال کریں گے۔",
+          "urduIntro": "اس چیک پوائنٹ سبق میں آپ کمیونٹی چینج میکرز ڈیمو ڈے پر دو سے تین منٹ کی مکمل سماجی کاروباری پِچ پیش کریں گے اور \"aim to scale\" نیز \"has a meaningful impact on\" جیسے درست معیاری جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Community Changemakers Demo Day — Main Hall, Sialkot",
+            "setting": "Community Changemakers Demo Day — Main Hall",
             "role": "Finalist youth founder delivering a 2–3 minute full venture pitch and handling closing jury Q&A",
             "goal": "Present Problem -> Solution -> Viability -> Measurable Impact -> Call to Action seamlessly while avoiding \"aim on scaling\" and \"gives a big impact to\"."
           },
           "spotTheSlip": {
             "prompt": "Spot the two preposition/collocation slips before stepping onto Demo Day stage, then reveal the polished founder sentence:",
-            "slipSentence": "We aim on scaling our solar-kit venture next year because it gives a big impact to Sialkot families.",
-            "correctedSentence": "We aim to scale our solar-kit venture next year because it has a meaningful impact on Sialkot families.",
+            "slipSentence": "We aim on scaling our solar-kit venture next year because it gives a big impact to families.",
+            "correctedSentence": "We aim to scale our solar-kit venture next year because it has a meaningful impact on families.",
             "why": "Follow \"aim\" with \"to + base verb\" (\"aim to scale\"), and use the natural collocation \"has a meaningful impact on [group]\" (never \"gives a big impact to\")."
           },
           "conceptTitle": "Demo Day Polish: \"Aim to Scale\" & \"Impact On\"",
@@ -37800,7 +37800,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Follow \"Aim\" With \"To + Base Verb\"",
               "rule": "Say \"We aim to scale\", \"We aim to break even\", and \"We aim to reach 300 households\" — never \"aim on scaling\".",
-              "example": "Within twelve months, we aim to scale our Sialkot craft-and-book cooperative to six campuses."
+              "example": "Within twelve months, we aim to scale our craft-and-book cooperative to six campuses."
             },
             {
               "title": "Pair \"Impact\" With \"Have\" and \"On\"",
@@ -37814,14 +37814,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"We want to do a startup. We aim on scaling fast because it gives a big impact to families and is 100 percent guaranteed.\"",
-          "goodExample": "\"We are launching a resourceful community venture. Our pilot results suggest strong demand, we aim to scale across Sialkot, and our model has a meaningful impact on local families.\"",
+          "goodExample": "\"We are launching a resourceful community venture. Our pilot results suggest strong demand, we aim to scale across town, and our model has a meaningful impact on local families.\"",
           "examples": [
             {
               "sentence": "By keeping prototype costs low, we aim to scale our repair kiosk to five partner schools next term.",
               "tip": "Clean infinitive \"aim to scale\"."
             },
             {
-              "sentence": "Cutting annual textbook expenses by half has a meaningful impact on hardworking Sialkot families.",
+              "sentence": "Cutting annual textbook expenses by half has a meaningful impact on hardworking families.",
               "tip": "Accurate collocation \"has a meaningful impact on\"."
             },
             {
@@ -37846,9 +37846,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Jury Chair Mariam",
-              "line": "Welcome to Sialkot Community Changemakers Demo Day, Bilal! Take the stage and walk us through your full venture pitch.",
+              "line": "Welcome to Community Changemakers Demo Day, Bilal! Take the stage and walk us through your full venture pitch.",
               "highlight": "Community Changemakers Demo Day",
-              "urduGloss": "بلال، سیالکوٹ کمیونٹی چینج میکرز ڈیمو ڈے میں خوش آمدید! اسٹیج سنبھالیں اور ہمیں اپنی مکمل تجویز پیش کریں۔"
+              "urduGloss": "بلال، کمیونٹی چینج میکرز ڈیمو ڈے میں خوش آمدید! اسٹیج سنبھالیں اور ہمیں اپنی مکمل تجویز پیش کریں۔"
             },
             {
               "speaker": "Bilal",
@@ -37864,9 +37864,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Bilal",
-              "line": "Modest repair revenue covers replacement batteries so we break even in two months. Besides lowering household bills, our pilot has a meaningful impact on evening study hours across Sialkot.",
+              "line": "Modest repair revenue covers replacement batteries so we break even in two months. Besides lowering household bills, our pilot has a meaningful impact on evening study hours across town.",
               "highlight": "has a meaningful impact on",
-              "urduGloss": "مرمت کی مناسب آمدنی متبادل بیٹریوں کا خرچ پورا کر دیتی ہے اور دو ماہ میں لاگت پوری ہو جاتی ہے۔ گھریلو بل کم کرنے کے علاوہ، ہمارے پائلٹ کا سیالکوٹ میں شام کے مطالعے کے اوقات پر بامعنی اثر پڑتا ہے۔"
+              "urduGloss": "مرمت کی مناسب آمدنی متبادل بیٹریوں کا خرچ پورا کر دیتی ہے اور دو ماہ میں لاگت پوری ہو جاتی ہے۔ گھریلو بل کم کرنے کے علاوہ، ہمارے پائلٹ کا شام کے مطالعے کے اوقات پر بامعنی اثر پڑتا ہے۔"
             },
             {
               "speaker": "Jury Chair Mariam",
@@ -37880,7 +37880,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "word": "accountability",
               "stressGuide": "uh-kown-tuh-BIL-uh-tee",
               "ipa": "/əˌkaʊn.təˈbɪl.ə.ti/",
-              "tip": "Hit \"BIL\" cleanly as you assure Sialkot Demo Day sponsors of transparent governance."
+              "tip": "Hit \"BIL\" cleanly as you assure Demo Day sponsors of transparent governance."
             },
             {
               "word": "sustainable",
@@ -37896,7 +37896,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "shadowLines": [
-            "We aim to scale our resourceful campus venture across five Sialkot schools by next autumn.",
+            "We aim to scale our resourceful campus venture across five schools by next autumn.",
             "Besides staying financially viable, our prototype has a meaningful impact on local families."
           ],
           "speakPrompt": "Deliver a complete 2–3 minute Demo Day pitch for your community social venture: hook with the problem, pitch your prototype, explain break-even viability and measurable impact, state how you aim to scale, and close with a crisp call to action.",
@@ -37909,7 +37909,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. After validating our Sialkot pilot, we aim ______ scale this book-swap venture across five campuses.",
+              "prompt": "1. After validating our pilot, we aim ______ scale this book-swap venture across five campuses.",
               "opts": [
                 "on scaling",
                 "to",
@@ -37961,16 +37961,16 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "opts": [
                 "Give us seed money fast because our startup gives big impact to everyone.",
                 "Zero risks exist, so invest right now.",
-                "We aim to scale this resourceful venture responsibly across Sialkot — with transparent accountability, your partnership will have a lasting impact on student families."
+                "We aim to scale this resourceful venture responsibly across town — with transparent accountability, your partnership will have a lasting impact on student families."
               ],
-              "ans": "We aim to scale this resourceful venture responsibly across Sialkot — with transparent accountability, your partnership will have a lasting impact on student families.",
+              "ans": "We aim to scale this resourceful venture responsibly across town — with transparent accountability, your partnership will have a lasting impact on student families.",
               "category": "register",
               "explanation": "Clean collocations, realistic governance, and inspiring vision close Unit 21 seamlessly."
             }
           ],
-          "writingPrompt": "Write a polished 85–120 word Demo Day closing pitch summarizing your community venture in Sialkot: problem hook, prototype viability, measurable impact (\"has a meaningful impact on\"), scaling goal (\"aim to scale\"), and exact call to action.",
-          "writingPlaceholder": "Example: Every winter evening in Sialkot, sudden load-shedding disrupts study hours for hardworking students...",
-          "writingSample": "Every winter evening in Sialkot, load-shedding interrupts homework for hardworking students. To bridge the gap, our resourceful team is launching BrightDesk, a campus solar-lamp repair and lending venture. Unlike commercial shops, we train student technicians to fix study lamps at material cost. Our pilot results suggest strong potential: twenty-eight restored lamps already have a meaningful impact on local families. Besides generating modest revenue to break even in two months, every stakeholder benefits. Next year we aim to scale across six campuses; with a 20,000-rupee revolving seed grant, we would expand immediately and repay it within one term.",
+          "writingPrompt": "Write a polished 85–120 word Demo Day closing pitch summarizing your community venture: problem hook, prototype viability, measurable impact (\"has a meaningful impact on\"), scaling goal (\"aim to scale\"), and exact call to action.",
+          "writingPlaceholder": "Example: Every winter evening, sudden load-shedding disrupts study hours for hardworking students...",
+          "writingSample": "Every winter evening, load-shedding interrupts homework for hardworking students. To bridge the gap, our resourceful team is launching BrightDesk, a campus solar-lamp repair and lending venture. Unlike commercial shops, we train student technicians to fix study lamps at material cost. Our pilot results suggest strong potential: twenty-eight restored lamps already have a meaningful impact on local families. Besides generating modest revenue to break even in two months, every stakeholder benefits. Next year we aim to scale across six campuses; with a 20,000-rupee revolving seed grant, we would expand immediately and repay it within one term.",
           "rubricKeywords": [
             "venture",
             "aim",
@@ -37980,13 +37980,13 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "repay"
           ],
           "writingChecklist": [
-            "Verify \"aim to scale\" (no \"aim on scaling\") and \"has a meaningful impact on\" (no \"gives ... to\").",
+            "Verify \"aim to scale\" (no \"aim on scaling\") and \"has a meaningful impact on\" (no \"gives... to\").",
             "Check second-conditional accuracy (\"If we received..., we would...\") and \"Besides\" + singular \"every stakeholder\".",
             "End with a concrete, realistic call to action backed by pilot proof."
           ],
           "spiralReview": {
             "fromUnitId": "u8",
-            "prompt": "Bridge from Unit 20: bring principled concession and empathetic poise from parliamentary debate into your 3-minute Sialkot Changemakers Demo Day venture pitch.",
+            "prompt": "Bridge from Unit 20: bring principled concession and empathetic poise from parliamentary debate into your 3-minute Changemakers Demo Day venture pitch.",
             "answerHint": "Try \"We openly concede that early supply planning requires discipline; next year we aim to scale this clean-energy venture responsibly so it has a meaningful impact on local families.\""
           },
           "connectedSpeech": [
@@ -38004,7 +38004,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "At Sialkot Demo Day if you catch a preposition slip during your closing call to action:",
+            "situation": "At Demo Day if you catch a preposition slip during your closing call to action:",
             "phrases": [
               "Sorry — next year we aim to scale this venture responsibly (not \"aim on scaling\").",
               "Let me phrase that impact cleanly: this solar cooperative has a meaningful impact on local families.",
@@ -38138,7 +38138,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Describing graphs clearly without overclaiming is a core skill for university presentations, science competitions, and professional briefings.",
           "urduIntro": "اس سبق میں آپ گراف اور سروے ڈیٹا کو سادہ حال کے درست افعال (The graph shows..., The data suggests...) اور واضح رجحانات (rose steadily, fluctuated) کے ساتھ بیان کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Presenting a Campus Reading-Hours & Electricity-Use Survey — Computer Lab, Lahore",
+            "setting": "Presenting a Campus Reading-Hours & Electricity-Use Survey — Computer Lab",
             "role": "Student researcher walking classmates through a three-term school survey chart",
             "goal": "State the overall trend first, highlight a peak and low point accurately, and avoid \"The graph is showing\" or \"The data are proving my guess\"."
           },
@@ -38155,7 +38155,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Present Simple for What the Visual Displays",
               "rule": "Always say \"The graph shows...\", \"The table compares...\", and \"Cooling fans account for...\" — never \"The graph is showing\".",
-              "example": "The bar chart shows a significant upward trend in afternoon library visits across Lahore."
+              "example": "The bar chart shows a significant upward trend in afternoon library visits across town."
             },
             {
               "title": "Use \"Suggests / Indicates\" Rather Than \"Proves\"",
@@ -38201,9 +38201,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Ayesha",
-              "line": "Bilal, let us rehearse our Lahore computer-lab survey presentation — how should we open when our bar chart appears on screen?",
+              "line": "Bilal, let us rehearse our computer-lab survey presentation — how should we open when our bar chart appears on screen?",
               "highlight": "bar chart appears on screen",
-              "urduGloss": "بلال، آئیں لاہور کمپیوٹر لیب سروے پریزنٹیشن کی مشق کریں — جب اسکرین پر ہمارا بار چارٹ آئے تو ہمیں آغاز کیسے کرنا چاہیے؟"
+              "urduGloss": "بلال، آئیں کمپیوٹر لیب سروے پریزنٹیشن کی مشق کریں — جب اسکرین پر ہمارا بار چارٹ آئے تو ہمیں آغاز کیسے کرنا چاہیے؟"
             },
             {
               "speaker": "Bilal",
@@ -38254,7 +38254,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Overall, the graph shows a steady upward trend, although monthly readings fluctuate slightly in winter.",
             "Cooling fans account for sixty percent of power use, and the data suggests significant savings from LED bulbs."
           ],
-          "speakPrompt": "Present a 60–90 second overview of a campus survey chart (reading hours or electricity savings in Lahore). Give the overall trend first, note one peak or fluctuation, and close with a measured data interpretation.",
+          "speakPrompt": "Present a 60–90 second overview of a campus survey chart (reading hours or electricity savings). Give the overall trend first, note one peak or fluctuation, and close with a measured data interpretation.",
           "speakStarter": "\"Overall, the graph shows a steady trend in ______. Although figures fluctuate slightly during ______, ______ accounts for ______, and the data suggests ______.\"",
           "speakingFrame": [
             "1. Big-picture overview: \"Overall, the graph shows a significant upward/downward trend in ______.\"",
@@ -38264,7 +38264,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. The five-year Lahore campus bar graph ______ that rooftop solar output increased steadily.",
+              "prompt": "1. The five-year campus bar graph ______ that rooftop solar output increased steadily.",
               "opts": [
                 "shows",
                 "is showing",
@@ -38323,9 +38323,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Overview first + simple present \"shows\" + measured \"suggesting\" defines Advanced data register."
             }
           ],
-          "writingPrompt": "Write an 80–120 word academic summary interpreting a three-term Lahore campus survey chart on student reading hours or electricity savings, covering the overall trend, key highs/fluctuations, and a measured conclusion.",
-          "writingPlaceholder": "Example: Overall, the three-term Lahore campus graph shows a steady downward trend in daytime electricity consumption...",
-          "writingSample": "Overall, our three-term Lahore campus graph shows a steady downward trend in daytime electricity use following the switch to LED classroom lighting. While monthly readings still fluctuate between cooler winter weeks and hot May afternoons, daytime consumption declined sharply by twenty-two percent after January. According to meter logs, cooling fans and computer-lab desktops account for nearly sixty percent of remaining power demand. Although a single campus study cannot explain every neighbourhood trend, the data suggests a significant link between efficient lighting and lower utility bills, pointing to clear opportunities for other local schools.",
+          "writingPrompt": "Write an 80–120 word academic summary interpreting a three-term campus survey chart on student reading hours or electricity savings, covering the overall trend, key highs/fluctuations, and a measured conclusion.",
+          "writingPlaceholder": "Example: Overall, the three-term campus graph shows a steady downward trend in daytime electricity consumption...",
+          "writingSample": "Overall, our three-term campus graph shows a steady downward trend in daytime electricity use following the switch to LED classroom lighting. While monthly readings still fluctuate between cooler winter weeks and hot May afternoons, daytime consumption declined sharply by twenty-two percent after January. According to meter logs, cooling fans and computer-lab desktops account for nearly sixty percent of remaining power demand. Although a single campus study cannot explain every neighbourhood trend, the data suggests a significant link between efficient lighting and lower utility bills, pointing to clear opportunities for other local schools.",
           "rubricKeywords": [
             "shows",
             "trend",
@@ -38341,7 +38341,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u18",
-            "prompt": "Bridge from Unit 21: take the measured pilot metrics from your entrepreneurship pitch and interpret multi-term chart trends objectively in Lahore’s data lab.",
+            "prompt": "Bridge from Unit 21: take the measured pilot metrics from your entrepreneurship pitch and interpret multi-term chart trends objectively in the data lab.",
             "answerHint": "Try \"The five-year bar graph shows a steady upward trend in campus solar adoption, and this survey data suggests a significant drop in afternoon diesel use.\""
           },
           "connectedSpeech": [
@@ -38359,7 +38359,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "In a Lahore computer lab data briefing when fixing continuous chart verbs or overstated \"prove\":",
+            "situation": "In a computer lab data briefing when fixing continuous chart verbs or overstated \"prove\":",
             "phrases": [
               "Sorry — the bar graph shows (not \"is showing\") that rooftop solar usage rose steadily last year.",
               "Let me hedge that conclusion carefully: this survey data suggests a clear pattern rather than proving a universal law.",
@@ -38379,11 +38379,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 8,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Explain multi-factor environmental cause-and-effect chains in Multan cleanly using \"because\" vs. \"due to + noun\", \"results in\", and measured hedging like \"tends to\" and \"contributes to\".",
+          "whatToDo": "Explain multi-factor environmental cause-and-effect chains cleanly using \"because\" vs. \"due to + noun\", \"results in\", and measured hedging like \"tends to\" and \"contributes to\".",
           "whyMatters": "Real-world phenomena rarely have just one simple cause — accurate cause-effect connectors and careful hedging show true Advanced analytical thinking.",
           "urduIntro": "اس سبق میں آپ سبب اور نتیجے کے سلسلوں (cause-effect chains) کو محتاط علمی الفاظ (tends to, contributing factor, consequently) اور \"Due to rising temperatures\" نیز \"results in\" کے درست استعمال کے ساتھ بیان کریں گے۔",
           "scenario": {
-            "setting": "Environmental Science Seminar on Urban Heat & Tree Canopy — Science Wing, Multan",
+            "setting": "Environmental Science Seminar on Urban Heat & Tree Canopy — Science Wing",
             "role": "Seminar speaker analyzing how reduced shade, dark rooftops, and rising heat interact in summer cities",
             "goal": "Distinguish correlation from causation with careful hedging while avoiding \"Due to temperatures rose\" and \"results into\"."
           },
@@ -38400,7 +38400,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "\"Due To\" + Noun Phrase vs. \"Because\" + Full Clause",
               "rule": "Write \"Due to rising temperatures, water demand grew\" OR \"Because temperatures rose, water demand grew\" — never \"Due to temperatures rose\".",
-              "example": "Due to sparse roadside shade, concrete footpaths absorb intense afternoon heat in Multan."
+              "example": "Due to sparse roadside shade, concrete footpaths absorb intense afternoon heat."
             },
             {
               "title": "Pair \"Result\" With \"In\" (Never \"Into\")",
@@ -38417,7 +38417,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Because tree canopy shrank across newer roads, surface temperatures rose; consequently, cooling demand grew, which results in higher utility bills. Reduced shade appears to be a major contributing factor.\"",
           "examples": [
             {
-              "sentence": "Due to rising May temperatures in Multan, afternoon water demand tends to climb sharply.",
+              "sentence": "Due to rising May temperatures, afternoon water demand tends to climb sharply.",
               "tip": "Clean \"Due to + noun phrase\" paired with careful hedging \"tends to\"."
             },
             {
@@ -38446,9 +38446,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mariam",
-              "line": "In our Multan environmental science seminar, Saad, how should we explain why the western courtyard feels three degrees hotter than the shaded lawn?",
+              "line": "In our environmental science seminar, Saad, how should we explain why the western courtyard feels three degrees hotter than the shaded lawn?",
               "highlight": "three degrees hotter",
-              "urduGloss": "سعد، ملتان ماحولیاتی سائنس سیمینار میں ہمیں یہ کیسے واضح کرنا چاہیے کہ مغربی صحن سایہ دار لان سے تین ڈگری زیادہ گرم کیوں محسوس ہوتا ہے؟"
+              "urduGloss": "سعد، ماحولیاتی سائنس سیمینار میں ہمیں یہ کیسے واضح کرنا چاہیے کہ مغربی صحن سایہ دار لان سے تین ڈگری زیادہ گرم کیوں محسوس ہوتا ہے؟"
             },
             {
               "speaker": "Saad",
@@ -38499,7 +38499,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Due to sparse tree canopy, bare pavement traps midday heat; consequently, this results in heavier cooling demand.",
             "Our methodology distinguishes correlation from single-cause certainty before drawing a conclusion."
           ],
-          "speakPrompt": "Explain a multi-factor urban-heat or water-conservation cause-effect chain for a Multan science seminar. Use \"Because\" / \"Due to + noun\", \"results in\", \"consequently\", and careful academic hedging (\"contributing factor\", \"tends to\").",
+          "speakPrompt": "Explain a multi-factor urban-heat or water-conservation cause-effect chain for a science seminar. Use \"Because\" / \"Due to + noun\", \"results in\", \"consequently\", and careful academic hedging (\"contributing factor\", \"tends to\").",
           "speakStarter": "\"Because ______, ______. Consequently, this results in ______. However, our methodology shows this is one contributing factor rather than the sole cause, so we should ______ before drawing a conclusion.\"",
           "speakingFrame": [
             "1. Clean cause opener: \"Due to [noun phrase] (or Because [subject + verb]), ______ tends to ______.\"",
@@ -38509,7 +38509,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. ______ May temperatures climbed rapidly in Multan, afternoon campus cooling demand rose sharply.",
+              "prompt": "1. ______ May temperatures climbed rapidly, afternoon campus cooling demand rose sharply.",
               "opts": [
                 "Due to",
                 "Because of",
@@ -38557,7 +38557,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last summer Multan biology students ______ hourly shade temperatures across six campus courtyards.",
+              "prompt": "5. Last summer biology students ______ hourly shade temperatures across six campus courtyards.",
               "opts": [
                 "recorded",
                 "record",
@@ -38568,9 +38568,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Last summer\" calls for simple past tense \"recorded\"."
             }
           ],
-          "writingPrompt": "Write an 85–120 word environmental science seminar brief analyzing how urban tree canopy, surface materials, and afternoon heat interact in Multan, using \"Due to + noun\" or \"Because\", \"results in\", \"consequently\", and careful hedging.",
-          "writingPlaceholder": "Example: During May afternoons in Multan, school courtyards with bare concrete tend to feel significantly hotter than shaded lawns...",
-          "writingSample": "During May afternoons in Multan, bare concrete courtyards tend to feel significantly hotter than tree-shaded paths. Due to limited tree canopy, exposed pavement absorbs intense midday heat and releases it slowly; consequently, this results in heavier classroom fan usage and faster student fatigue. Our thermometer methodology revealed a strong correlation between neem shade and three-degree cooler walkways. However, careful researchers avoid drawing a conclusion from a single variable: roof colour, cross-ventilation, and irrigation timing each act as a contributing factor. Planting native shade trees alongside reflective roof coatings therefore points to a realistic, multi-layered cooling strategy.",
+          "writingPrompt": "Write an 85–120 word environmental science seminar brief analyzing how urban tree canopy, surface materials, and afternoon heat interact, using \"Due to + noun\" or \"Because\", \"results in\", \"consequently\", and careful hedging.",
+          "writingPlaceholder": "Example: During May afternoons, school courtyards with bare concrete tend to feel significantly hotter than shaded lawns...",
+          "writingSample": "During May afternoons, bare concrete courtyards tend to feel significantly hotter than tree-shaded paths. Due to limited tree canopy, exposed pavement absorbs intense midday heat and releases it slowly; consequently, this results in heavier classroom fan usage and faster student fatigue. Our thermometer methodology revealed a strong correlation between neem shade and three-degree cooler walkways. However, careful researchers avoid drawing a conclusion from a single variable: roof colour, cross-ventilation, and irrigation timing each act as a contributing factor. Planting native shade trees alongside reflective roof coatings therefore points to a realistic, multi-layered cooling strategy.",
           "rubricKeywords": [
             "consequently",
             "results",
@@ -38599,7 +38599,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "In Multan’s science wing when fixing \"Due to + clause\" or \"results into\":",
+            "situation": "In the science wing when fixing \"Due to + clause\" or \"results into\":",
             "phrases": [
               "Sorry — because summer temperatures rose rapidly (not \"Due to temperatures rose\"), water demand grew.",
               "Let me tighten that preposition: limited campus shade results in higher cooling costs, not \"results into\".",
@@ -38619,11 +38619,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Participate in an inter-school research symposium in Islamabad by asking constructive peer-critique questions about sample size, alternative variables, and methodology cleanly.",
+          "whatToDo": "Participate in an inter-school research symposium by asking constructive peer-critique questions about sample size, alternative variables, and methodology cleanly.",
           "whyMatters": "In academic seminars, polite, precise critique (\"Could you clarify what this figure represents?\") strengthens everyone's research without putting speakers on the defensive.",
-          "urduIntro": "اس رول پلے سبق میں آپ اسلام آباد اسٹوڈنٹ ریسرچ سمپوزیم میں تعمیری علمی سوالات پوچھنا سیکھیں گے اور \"Your survey has a small sample size\" نیز \"Could you clarify what this figure represents?\" جیسے درست جملے استعمال کریں گے۔",
+          "urduIntro": "اس رول پلے سبق میں آپ اسٹوڈنٹ ریسرچ سمپوزیم میں تعمیری علمی سوالات پوچھنا سیکھیں گے اور \"Your survey has a small sample size\" نیز \"Could you clarify what this figure represents?\" جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Inter-School Student Research Symposium on Clean Water & Transit — Seminar Hall, Islamabad",
+            "setting": "Inter-School Student Research Symposium on Clean Water & Transit — Seminar Hall",
             "role": "Peer discussant offering thoughtful methodology feedback and asking clarifying questions after a classmate’s presentation",
             "goal": "Probe sample size and alternative factors diplomatically while avoiding \"is having small sample\" and \"I want to ask what does this number mean?\"."
           },
@@ -38686,9 +38686,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Hamza",
-              "line": "Thank you for presenting your Islamabad clean-water and transit study, Zainab! Your charts made the overall trend immediately clear.",
+              "line": "Thank you for presenting your clean-water and transit study, Zainab! Your charts made the overall trend immediately clear.",
               "highlight": "made the overall trend immediately clear",
-              "urduGloss": "زینب، اسلام آباد میں صاف پانی اور ٹرانسپورٹ پر اپنا تحقیقی مطالعہ پیش کرنے کا شکریہ! آپ کے چارٹس نے مجموعی رجحان فوراً واضح کر دیا۔"
+              "urduGloss": "زینب، صاف پانی اور ٹرانسپورٹ پر اپنا تحقیقی مطالعہ پیش کرنے کا شکریہ! آپ کے چارٹس نے مجموعی رجحان فوراً واضح کر دیا۔"
             },
             {
               "speaker": "Zainab",
@@ -38739,7 +38739,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Could you clarify what this figure represents before we compare both commuter routes?",
             "Because the pilot survey has a small sample size, gathering wider responses will make our conclusion stronger."
           ],
-          "speakPrompt": "Role-play giving respectful academic peer critique after a classmate's Islamabad symposium talk on clean water or school transit. Praise one strength, ask an indirect clarifying question, and gently raise sample size or another contributing factor.",
+          "speakPrompt": "Role-play giving respectful academic peer critique after a classmate's symposium talk on clean water or school transit. Praise one strength, ask an indirect clarifying question, and gently raise sample size or another contributing factor.",
           "speakStarter": "\"Thank you for a clear presentation! Could you clarify what ______ represents? Also, because this pilot has a small sample size, could another contributing factor explain ______?\"",
           "speakingFrame": [
             "1. Affirm strength: \"Thank you — your visual layout and methodology made the main trend very clear.\"",
@@ -38749,7 +38749,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Could you kindly clarify what this highlighted figure ______ on your Islamabad transit slide?",
+              "prompt": "1. Could you kindly clarify what this highlighted figure ______ on your transit slide?",
               "opts": [
                 "does it represent",
                 "represents",
@@ -38808,9 +38808,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Appreciative opening + indirect syntax + collaborative inquiry exemplifies scholarly critique."
             }
           ],
-          "writingPrompt": "Write an 80–120 word peer-review feedback note for a classmate's Islamabad Student Research Symposium talk on clean water or transit, praising one strength, asking a clean indirect clarification question, and recommending a methodology upgrade.",
-          "writingPlaceholder": "Example: Thank you for your clear Islamabad symposium presentation on electric feeder buses. Your charts illustrated the overall trend...",
-          "writingSample": "Thank you for an engaging Islamabad symposium presentation on campus clean-water testing. Your visual charts illustrated the seasonal trend cleanly and explained your filter methodology with poise. Before final publication, I have two constructive suggestions. First, could you clarify what the thirty-percent figure represents on slide three so readers know whether it measures lower turbidity or faster filtration? Second, because your pilot survey has a small sample size of fifteen students, collecting wider weekly readings across two campuses would reduce bias and test whether rainfall is another contributing factor. Expanding the sample will make your correlation even more significant before drawing a final conclusion.",
+          "writingPrompt": "Write an 80–120 word peer-review feedback note for a classmate's Student Research Symposium talk on clean water or transit, praising one strength, asking a clean indirect clarification question, and recommending a methodology upgrade.",
+          "writingPlaceholder": "Example: Thank you for your clear symposium presentation on electric feeder buses. Your charts illustrated the overall trend...",
+          "writingSample": "Thank you for an engaging symposium presentation on campus clean-water testing. Your visual charts illustrated the seasonal trend cleanly and explained your filter methodology with poise. Before final publication, I have two constructive suggestions. First, could you clarify what the thirty-percent figure represents on slide three so readers know whether it measures lower turbidity or faster filtration? Second, because your pilot survey has a small sample size of fifteen students, collecting wider weekly readings across two campuses would reduce bias and test whether rainfall is another contributing factor. Expanding the sample will make your correlation even more significant before drawing a final conclusion.",
           "rubricKeywords": [
             "clarify",
             "represents",
@@ -38839,7 +38839,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "At Islamabad’s Student Research Symposium when asking a constructive methodological question:",
+            "situation": "At the Student Research Symposium when asking a constructive methodological question:",
             "phrases": [
               "Could you clarify what this figure represents on slide four — using polite indirect word order?",
               "Sorry — since your survey has a small sample size (not \"is having small sample\"), could a wider cohort test the pattern?",
@@ -38863,7 +38863,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Writing concise, evidence-backed analytical paragraphs prepares you directly for university essays, research abstracts, and policy memos.",
           "urduIntro": "اس سبق میں آپ دو ڈیٹا نکات اور سبب و نتیجے کے تجزیے کو ۸۰ تا ۱۲۰ الفاظ کے علمی پیراگراف میں سمونا سیکھیں گے، اور \"affects focus\" (بغیر on کے) نیز \"the evidence suggests that...\" جیسے محتاط اختتامی جملے لکھیں گے۔",
           "scenario": {
-            "setting": "Preparing an Analytical Brief on Student Commute & Study Focus — Library, Hyderabad",
+            "setting": "Preparing an Analytical Brief on Student Commute & Study Focus — Library",
             "role": "Student analyst synthesizing a campus survey on morning commute duration and first-period focus",
             "goal": "Combine data points, cause-effect reasoning, and a hedged conclusion cleanly without \"affects on focus\" or \"we can say that definitely\"."
           },
@@ -38926,9 +38926,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Amina",
-              "line": "Tariq, let us review our Hyderabad library analytical brief on student commute times and first-period focus!",
+              "line": "Tariq, let us review our library analytical brief on student commute times and first-period focus!",
               "highlight": "student commute times",
-              "urduGloss": "طارق، آئیں حیدرآباد لائبریری میں طلبہ کے سفر کے وقت اور پہلے پیریڈ کی توجہ پر اپنے تجزیاتی خلاصے کا جائزہ لیں!"
+              "urduGloss": "طارق، آئیں لائبریری میں طلبہ کے سفر کے وقت اور پہلے پیریڈ کی توجہ پر اپنے تجزیاتی خلاصے کا جائزہ لیں!"
             },
             {
               "speaker": "Tariq",
@@ -38979,8 +38979,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Moreover, unpredictable morning traffic affects classroom focus; consequently, early participation scores fluctuate.",
             "In conclusion, the evidence suggests that reliable school transport supports steady first-period concentration."
           ],
-          "speakPrompt": "Present a crisp 90-second analytical summary of the Hyderabad student commute survey. Cite two contrasting data points, explain how traffic stress affects focus without adding \"on\", and close with \"In conclusion, the evidence suggests that...\".",
-          "speakStarter": "\"Our Hyderabad survey points to a clear correlation between commute length and morning alertness. Moreover, unpredictable traffic affects ______, and consequently ______. In conclusion, the evidence suggests that ______.\"",
+          "speakPrompt": "Present a crisp 90-second analytical summary of the student commute survey. Cite two contrasting data points, explain how traffic stress affects focus without adding \"on\", and close with \"In conclusion, the evidence suggests that...\".",
+          "speakStarter": "\"Our survey points to a clear correlation between commute length and morning alertness. Moreover, unpredictable traffic affects ______, and consequently ______. In conclusion, the evidence suggests that ______.\"",
           "speakingFrame": [
             "1. Two data points: \"Students with short commutes showed steady ______, whereas longer commutes caused ______ to fluctuate.\"",
             "2. Cause-effect mechanism: \"Moreover, traffic stress affects ______; consequently, delayed students ______.\"",
@@ -38989,7 +38989,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Heavy morning traffic across Hyderabad often ______ student alertness during first-period classes.",
+              "prompt": "1. Heavy morning traffic across town often ______ student alertness during first-period classes.",
               "opts": [
                 "affects",
                 "affects on",
@@ -39048,9 +39048,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Adjective \"steady\" modifies noun \"improvement\" cleanly."
             }
           ],
-          "writingPrompt": "Write an 85–120 word evidence-backed cause-and-effect brief on how student commute duration affects morning study focus in Hyderabad, synthesizing two survey metrics, \"affects\" cleanly, \"consequently\", and an evidence-led conclusion.",
-          "writingPlaceholder": "Example: A recent Hyderabad campus survey points to a clear correlation between morning commute times and first-period focus...",
-          "writingSample": "A recent Hyderabad campus survey of ninety students points to a clear correlation between morning commute duration and first-period focus. Learners travelling under twenty minutes maintained steady participation across five days, whereas classmates riding over fifty minutes saw quiz alertness fluctuate sharply. Moreover, unpredictable traffic noise directly affects morning stamina; consequently, delayed students often miss warm-up exercises and need extra time to settle. While sleep habits are also a significant contributing factor, the clear methodology strengthens our analysis. In conclusion, the evidence suggests that coordinated van schedules and a calm five-minute arrival window could meaningfully support early classroom focus.",
+          "writingPrompt": "Write an 85–120 word evidence-backed cause-and-effect brief on how student commute duration affects morning study focus, synthesizing two survey metrics, \"affects\" cleanly, \"consequently\", and an evidence-led conclusion.",
+          "writingPlaceholder": "Example: A recent campus survey points to a clear correlation between morning commute times and first-period focus...",
+          "writingSample": "A recent campus survey of ninety students points to a clear correlation between morning commute duration and first-period focus. Learners travelling under twenty minutes maintained steady participation across five days, whereas classmates riding over fifty minutes saw quiz alertness fluctuate sharply. Moreover, unpredictable traffic noise directly affects morning stamina; consequently, delayed students often miss warm-up exercises and need extra time to settle. While sleep habits are also a significant contributing factor, the clear methodology strengthens our analysis. In conclusion, the evidence suggests that coordinated van schedules and a calm five-minute arrival window could meaningfully support early classroom focus.",
           "rubricKeywords": [
             "affects",
             "consequently",
@@ -39079,7 +39079,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "In a Hyderabad library while tightening a cause-and-effect brief on student commute lengths:",
+            "situation": "In a library while tightening a cause-and-effect brief on student commute lengths:",
             "phrases": [
               "Sorry — heavy morning traffic affects student focus directly, without \"on\" after \"affects\".",
               "Let me replace \"definitely lowers scores\" with careful hedging: \"the evidence suggests longer commutes may lower alertness.\"",
@@ -39103,7 +39103,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Overgeneralizing a 40-student survey to an entire country destroys scholarly trust; naming one limitation openly makes your conclusions dramatically more convincing.",
           "urduIntro": "اس سبق میں آپ تحقیق کی حدود (limitation) کو دیانتداری سے بیان کرنا، معقول متبادل وجوہات (plausible) جانچنا اور اعداد و شمار کے فرق (discrepancy) کو علمی احتیاط سے واضح کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Environmental Data Seminar — Islamabad",
+            "setting": "Environmental Data Seminar",
             "role": "Student Researcher presenting a 60-household rainwater-harvesting survey while transparently acknowledging single-neighbourhood limitations and a small thermometer discrepancy",
             "goal": "Avoid overgeneralization using \"limitation\", \"plausible\", \"discrepancy\", and \"rule out\" cleanly."
           },
@@ -39166,9 +39166,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Dr. Kamran",
-              "line": "Your Islamabad environmental seminar slides are crisp, Hira — still, can we safely apply your sixty-household rainwater survey to coastal Karachi too?",
+              "line": "Your environmental seminar slides are crisp, Hira — still, can we safely apply your sixty-household rainwater survey to coastal Karachi too?",
               "highlight": "safely apply your sixty-household rainwater survey",
-              "urduGloss": "اسلام آباد کے ماحولیاتی سیمینار کی تمہاری سلائیڈز عمدہ ہیں حرا — پھر بھی کیا ہم ساٹھ گھروں کا یہ سروے ساحلی کراچی پر بھی لاگو کر سکتے ہیں؟"
+              "urduGloss": "ماحولیاتی سیمینار کی تمہاری سلائیڈز عمدہ ہیں حرا — پھر بھی کیا ہم ساٹھ گھروں کا یہ سروے ساحلی کراچی پر بھی لاگو کر سکتے ہیں؟"
             },
             {
               "speaker": "Hira",
@@ -39219,7 +39219,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "While these findings suggest a clear local trend, one key limitation is our narrow sample size.",
             "Recalibrating the meters allowed us to rule out wiring faults and find a plausible cause for the discrepancy."
           ],
-          "speakPrompt": "Speak for 60 seconds in an Islamabad Environmental Data Seminar presenting a 60-household rainwater study while refusing to overgeneralize. Name one explicit sample limitation, explain how you ruled out a sensor fault, and offer a plausible explanation for one data discrepancy.",
+          "speakPrompt": "Speak for 60 seconds in an Environmental Data Seminar presenting a 60-household rainwater study while refusing to overgeneralize. Name one explicit sample limitation, explain how you ruled out a sensor fault, and offer a plausible explanation for one data discrepancy.",
           "speakStarter": "\"While our survey suggests a clear local trend in ______, one important limitation is ______. Furthermore, we noticed a slight discrepancy between ______; after calibrating meters to rule out ______, a plausible explanation is ______.\"",
           "speakingFrame": [
             "Qualify scope clearly (\"While our survey suggests..., one limitation is...\").",
@@ -39229,7 +39229,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Calibrating both gauges allowed our Islamabad team to rule ______ faulty wiring immediately.",
+              "prompt": "1. Calibrating both gauges allowed our team to rule ______ faulty wiring immediately.",
               "opts": [
                 "off",
                 "away",
@@ -39277,7 +39277,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Which seminar statement best avoids overgeneralizing a 60-household Islamabad study?",
+              "prompt": "5. Which seminar statement best avoids overgeneralizing a 60-household study?",
               "opts": [
                 "While these sixty responses suggest a promising local pattern, one limitation is our single-city sample, so we cannot rule out regional climate differences.",
                 "This survey proves 100 percent for every single Pakistani city forever!",
@@ -39288,9 +39288,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Transparent limitations and measured hedging epitomize Advanced academic scholarship."
             }
           ],
-          "writingPrompt": "Write an 86–106 word Islamabad Environmental Data Seminar reflection explaining how your team acknowledged a sample limitation, ruled out sensor error, and gave a plausible reason for a measurement discrepancy without overgeneralizing.",
-          "writingPlaceholder": "Example: Presenting our sixty-household rainwater survey at Islamabad’s Environmental Data Seminar taught our team why honest boundaries strengthen scholarship...",
-          "writingSample": "Presenting our sixty-household rainwater survey at Islamabad’s Environmental Data Seminar demonstrated why disciplined academic hedging strengthens credibility. While our findings suggest a steady local drop in dry-season tanker reliance, we explicitly acknowledged one key limitation: respondents lived in just two northern sectors, so overgeneralizing to coastal cities would be premature. When judges noticed a slight Tuesday runoff discrepancy, we explained how sensor recalibration allowed us to rule out wiring faults while leaf blockage remained a plausible contributing factor. Naming limitations openly rather than exaggerating certainty earned respect for our entire analytical brief.",
+          "writingPrompt": "Write an 86–106 word Environmental Data Seminar reflection explaining how your team acknowledged a sample limitation, ruled out sensor error, and gave a plausible reason for a measurement discrepancy without overgeneralizing.",
+          "writingPlaceholder": "Example: Presenting our sixty-household rainwater survey at the Environmental Data Seminar taught our team why honest boundaries strengthen scholarship...",
+          "writingSample": "Presenting our sixty-household rainwater survey at the Environmental Data Seminar demonstrated why disciplined academic hedging strengthens credibility. While our findings suggest a steady local drop in dry-season tanker reliance, we explicitly acknowledged one key limitation: respondents lived in just two northern sectors, so overgeneralizing to coastal cities would be premature. When judges noticed a slight Tuesday runoff discrepancy, we explained how sensor recalibration allowed us to rule out wiring faults while leaf blockage remained a plausible contributing factor. Naming limitations openly rather than exaggerating certainty earned respect for our entire analytical brief.",
           "rubricKeywords": [
             "limitation",
             "plausible",
@@ -39339,11 +39339,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Defend your Multan Science & Economics research poster in a brisk 6-turn Q&A with a visiting judge — explaining survey methodology clearly, accounting for one surprising outlier without erasing it, and distinguishing correlation from causation before drawing a measured conclusion.",
+          "whatToDo": "Defend your Science & Economics research poster in a brisk 6-turn Q&A with a visiting judge — explaining survey methodology clearly, accounting for one surprising outlier without erasing it, and distinguishing correlation from causation before drawing a measured conclusion.",
           "whyMatters": "Real university poster defenses never follow a script: calmly accounting for unexpected outliers and defending methodology proves deep independent reasoning.",
-          "urduIntro": "ملتان سائنس اینڈ اکنامکس پوسٹر ڈیفنس میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے اپنے تحقیقی طریقۂ کار (methodology) کا دفاع کرنے اور غیر معمولی ڈیٹا نکتے (outlier) کی منطقی وضاحت کی مشق کریں۔",
+          "urduIntro": "سائنس اینڈ اکنامکس پوسٹر ڈیفنس میں چھ جملوں کے تیز رفتار مکالمے کے ذریعے اپنے تحقیقی طریقۂ کار (methodology) کا دفاع کرنے اور غیر معمولی ڈیٹا نکتے (outlier) کی منطقی وضاحت کی مشق کریں۔",
           "scenario": {
-            "setting": "Science & Economics Poster Defense — Multan",
+            "setting": "Science & Economics Poster Defense",
             "role": "Lead Student Researcher defending a campus electricity-and-study-hours poster when a judge spots one dramatic May outlier and questions whether correlation implies causation",
             "goal": "Defend methodology and explain outliers fluently using \"methodology\", \"correlation\", \"contributing factor\", \"account for\", and \"draw a conclusion\"."
           },
@@ -39406,9 +39406,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Judge Prof. Malik",
-              "line": "Impressive Multan poster design! Looking closely at your scatter plot, though, one single May dot jumps way above every other school week — why didn’t you remove it?",
+              "line": "Impressive poster design! Looking closely at your scatter plot, though, one single May dot jumps way above every other school week — why didn’t you remove it?",
               "highlight": "one single May dot jumps way above every other school week",
-              "urduGloss": "ملتان پوسٹر کا ڈیزائن شاندار ہے! لیکن تمہارے گراف میں مئی کا ایک نکتہ باقی تمام ہفتوں سے کافی اوپر ہے — تم نے اسے ہٹایا کیوں نہیں؟"
+              "urduGloss": "پوسٹر کا ڈیزائن شاندار ہے! لیکن تمہارے گراف میں مئی کا ایک نکتہ باقی تمام ہفتوں سے کافی اوپر ہے — تم نے اسے ہٹایا کیوں نہیں؟"
             },
             {
               "speaker": "Daniyal",
@@ -39465,7 +39465,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Two evening hall rehearsals during a heatwave account for that single May outlier transparently.",
             "Because correlation alone cannot prove causation, we verify methodology before drawing a measured conclusion."
           ],
-          "speakPrompt": "Deliver a 60-second poster defense at Multan’s Science & Economics Symposium. Explain why your methodology kept a dramatic May outlier visible, state what contributing factor accounts for it, and distinguish correlation from causation as you draw a measured conclusion.",
+          "speakPrompt": "Deliver a 60-second poster defense at the Science & Economics Symposium. Explain why your methodology kept a dramatic May outlier visible, state what contributing factor accounts for it, and distinguish correlation from causation as you draw a measured conclusion.",
           "speakStarter": "\"Our methodology keeps every verified reading visible rather than erasing an outlier. Checking campus logs showed that ______ accounts for that spike. While our chart shows a clear correlation, ______ remain contributing factors, so we draw a measured conclusion that ______.\"",
           "speakingFrame": [
             "Defend transparent methodology (keeping verified outliers visible).",
@@ -39534,9 +39534,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Investigating and transparently accounting for outliers earns top academic defense marks."
             }
           ],
-          "writingPrompt": "Write an 86–106 word Multan poster-defense summary explaining how you defended your survey methodology, accounted for a May electricity outlier transparently, and separated correlation from causation before drawing a measured conclusion.",
-          "writingPlaceholder": "Example: During Multan’s Science & Economics Poster Defense, a visiting professor asked why our team kept a dramatic May electricity outlier visible...",
-          "writingSample": "During Multan’s Science & Economics Poster Defense, a visiting judge asked why our team kept a dramatic May electricity outlier visible rather than deleting it. I explained that transparent methodology preserves every verified reading, and cross-checking campus logbooks confirmed that two evening graduation rehearsals during a severe heatwave account for that single spike. When asked whether cooler rooms directly raised test scores, I noted that correlation highlights a meaningful link while sleep and teacher pacing remain contributing factors. Accounting for outliers honestly allowed us to draw a measured, defensible conclusion recommending wider multi-campus follow-up studies.",
+          "writingPrompt": "Write an 86–106 word poster-defense summary explaining how you defended your survey methodology, accounted for a May electricity outlier transparently, and separated correlation from causation before drawing a measured conclusion.",
+          "writingPlaceholder": "Example: During the Science & Economics Poster Defense, a visiting professor asked why our team kept a dramatic May electricity outlier visible...",
+          "writingSample": "During the Science & Economics Poster Defense, a visiting judge asked why our team kept a dramatic May electricity outlier visible rather than deleting it. I explained that transparent methodology preserves every verified reading, and cross-checking campus logbooks confirmed that two evening graduation rehearsals during a severe heatwave account for that single spike. When asked whether cooler rooms directly raised test scores, I noted that correlation highlights a meaningful link while sleep and teacher pacing remain contributing factors. Accounting for outliers honestly allowed us to draw a measured, defensible conclusion recommending wider multi-campus follow-up studies.",
           "rubricKeywords": [
             "methodology",
             "correlation",
@@ -39585,18 +39585,18 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 12,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Lead a structured 2–3 minute analytical data briefing in Karachi combining trend interpretation, multi-factor cause-effect hedging, and clean \"increase in\" + single-connector syntax.",
+          "whatToDo": "Lead a structured 2–3 minute analytical data briefing combining trend interpretation, multi-factor cause-effect hedging, and clean \"increase in\" + single-connector syntax.",
           "whyMatters": "Delivering an evidence-backed analytical talk with exact prepositions and disciplined hedging prepares you for university seminars and the Unit 24 Capstone.",
-          "urduIntro": "اس چیک پوائنٹ سبق میں آپ کراچی ینگ ریسرچرز کانفرنس میں دو سے تین منٹ کا ڈیٹا اور سبب و نتیجے کا تجزیاتی بریف پیش کریں گے، اور \"rapid increase in solar use\" نیز \"Because of..., streets heat up\" (بغیر اضافی so کے) جیسے درست جملے استعمال کریں گے۔",
+          "urduIntro": "اس چیک پوائنٹ سبق میں آپ ینگ ریسرچرز کانفرنس میں دو سے تین منٹ کا ڈیٹا اور سبب و نتیجے کا تجزیاتی بریف پیش کریں گے، اور \"rapid increase in solar use\" نیز \"Because of..., streets heat up\" (بغیر اضافی so کے) جیسے درست جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Young Researchers Analytical Briefing — Conference Room, Karachi",
+            "setting": "Young Researchers Analytical Briefing — Conference Room",
             "role": "Student researcher delivering a 2–3 minute data and cause-effect briefing on solar adoption and urban shade",
             "goal": "Interpret trends, explain causes with hedging, and avoid \"increase of solar use\" and \"Because of..., so...\" double connectors."
           },
           "spotTheSlip": {
             "prompt": "Spot the wrong preposition after \"increase\" and the doubled cause-effect connector before your checkpoint briefing, then reveal the polished academic sentences:",
-            "slipSentence": "There is a rapid increase of solar use in Karachi; meanwhile, because of lack of shade, so streets heat up.",
-            "correctedSentence": "There has been a rapid increase in solar use in Karachi; meanwhile, because of limited shade, streets heat up.",
+            "slipSentence": "There is a rapid increase of solar use; meanwhile, because of lack of shade, so streets heat up.",
+            "correctedSentence": "There has been a rapid increase in solar use; meanwhile, because of limited shade, streets heat up.",
             "why": "Use \"increase in [topic]\" (never \"increase of\") with present perfect \"There has been\" for recent change, and NEVER pair \"Because / Because of\" with \"so\" in the same sentence."
           },
           "conceptTitle": "Researcher Polish: \"Increase In\" & Single Cause-Effect Connectors",
@@ -39606,7 +39606,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use \"Increase / Drop In [Topic]\"",
               "rule": "Say \"a rapid increase in solar use\", \"a steady rise in ridership\", and \"a significant drop in bills\" — reserve \"of\" strictly for exact numbers (\"an increase of 30%\").",
-              "example": "There has been a rapid increase in rooftop solar adoption across Karachi schools since 2023."
+              "example": "There has been a rapid increase in rooftop solar adoption across schools since 2023."
             },
             {
               "title": "Never Combine \"Because / Because Of\" With \"So\"",
@@ -39620,10 +39620,10 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"The graph is showing an increase of solar use. Because of high heat, so bills rise and results into stress.\"",
-          "goodExample": "\"The graph shows a rapid increase in solar use across Karachi. Because of rising heat, daytime cooling demand grows, which results in higher utility bills without efficient shade.\"",
+          "goodExample": "\"The graph shows a rapid increase in solar use across town. Because of rising heat, daytime cooling demand grows, which results in higher utility bills without efficient shade.\"",
           "examples": [
             {
-              "sentence": "Over the past three years, there has been a rapid increase in solar adoption across Karachi campuses.",
+              "sentence": "Over the past three years, there has been a rapid increase in solar adoption across town campuses.",
               "tip": "Clean present perfect + \"increase in [topic]\"."
             },
             {
@@ -39637,8 +39637,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "There is a rapid increase of solar use across Karachi schools.",
-              "naturalEnglish": "There has been a rapid increase in solar use across Karachi schools.",
+              "commonSlip": "There is a rapid increase of solar use across schools.",
+              "naturalEnglish": "There has been a rapid increase in solar use across schools.",
               "urduHint": "کسی شعبے یا چیز میں اضافے کے لیے انگریزی میں \"increase in [topic]\" آتا ہے (increase of نہیں؛ of صرف مخصوص مقدار جیسے increase of 20% کے لیے ہے)۔",
               "explanation": "Use \"increase in [subject]\" for what is growing (\"increase in solar use\") and \"increase of [amount]\" only for a specific number."
             },
@@ -39652,9 +39652,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Dr. Sana",
-              "line": "Welcome to our Karachi Young Researchers Analytical Briefing, Omar! Walk us through your solar-adoption and urban-shade findings.",
+              "line": "Welcome to our Young Researchers Analytical Briefing, Omar! Walk us through your solar-adoption and urban-shade findings.",
               "highlight": "Young Researchers Analytical Briefing",
-              "urduGloss": "عمر، کراچی ینگ ریسرچرز تجزیاتی بریفنگ میں خوش آمدید! ہمیں سولر کے استعمال اور شہری سائے پر اپنے تحقیقی نتائج سے آگاہ کریں۔"
+              "urduGloss": "عمر، ینگ ریسرچرز تجزیاتی بریفنگ میں خوش آمدید! ہمیں سولر کے استعمال اور شہری سائے پر اپنے تحقیقی نتائج سے آگاہ کریں۔"
             },
             {
               "speaker": "Omar",
@@ -39705,7 +39705,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "There has been a rapid increase in solar adoption, although monthly generation figures still fluctuate seasonally.",
             "Because of limited shade, exposed roofs heat up; consequently, our methodology points to combining solar with native trees."
           ],
-          "speakPrompt": "Deliver a 2–3 minute analytical research briefing in Karachi interpreting a local school or city trend (solar adoption, reading hours, or urban shade). Include overall trend, transparent methodology, hedged cause-effect links, and an evidence-led conclusion.",
+          "speakPrompt": "Deliver a 2–3 minute analytical research briefing interpreting a local school or city trend (solar adoption, reading hours, or urban shade). Include overall trend, transparent methodology, hedged cause-effect links, and an evidence-led conclusion.",
           "speakStarter": "\"Overall, our chart shows there has been a significant increase in ______. Because of ______, ______; consequently, this results in ______. In conclusion, the evidence suggests that ______.\"",
           "speakingFrame": [
             "1. Trend & methodology: \"Overall, the graph shows a rapid increase in ______. Our methodology surveyed ______ across ______.\"",
@@ -39715,7 +39715,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Over the past three years, there has been a rapid increase ______ solar adoption across Karachi schools.",
+              "prompt": "1. Over the past three years, there has been a rapid increase ______ solar adoption across schools.",
               "opts": [
                 "in",
                 "of",
@@ -39763,7 +39763,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Which Karachi briefing closing demonstrates full Advanced mastery of data interpretation?",
+              "prompt": "5. Which briefing closing demonstrates full Advanced mastery of data interpretation?",
               "opts": [
                 "Because of solar, so everything is proven 100 percent for every school.",
                 "Overall, our methodology indicates a rapid increase in solar adoption; while noting our single-district limitation, the evidence suggests substantial long-term savings.",
@@ -39774,9 +39774,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Accurate prepositions, explicit scope limits, and hedged evidence crown Unit 22."
             }
           ],
-          "writingPrompt": "Write a polished 85–120 word Young Researchers analytical brief synthesizing a Karachi campus trend (solar adoption, shade, or energy savings), transparent methodology, clean cause-effect chains, and a hedged conclusion.",
-          "writingPlaceholder": "Example: Overall, our Karachi campus energy chart shows that there has been a rapid increase in rooftop solar adoption since 2023...",
-          "writingSample": "Overall, our Karachi campus energy chart shows there has been a rapid increase in rooftop solar adoption across twenty schools since 2023. While monthly output figures fluctuate during monsoon clouds, daytime utility costs declined by twenty-eight percent. Our methodology compared three-term bills with courtyard shade readings. Because of limited coastal tree cover, bare roofs trap heat; consequently, cooling fans account for sixty percent of power load and directly affect afternoon focus. Although our sample size is modest, the correlation remains significant. In conclusion, the evidence suggests that pairing solar panels with native shade trees results in lasting savings.",
+          "writingPrompt": "Write a polished 85–120 word Young Researchers analytical brief synthesizing a campus trend (solar adoption, shade, or energy savings), transparent methodology, clean cause-effect chains, and a hedged conclusion.",
+          "writingPlaceholder": "Example: Overall, our campus energy chart shows that there has been a rapid increase in rooftop solar adoption since 2023...",
+          "writingSample": "Overall, our campus energy chart shows there has been a rapid increase in rooftop solar adoption across twenty schools since 2023. While monthly output figures fluctuate during monsoon clouds, daytime utility costs declined by twenty-eight percent. Our methodology compared three-term bills with courtyard shade readings. Because of limited coastal tree cover, bare roofs trap heat; consequently, cooling fans account for sixty percent of power load and directly affect afternoon focus. Although our sample size is modest, the correlation remains significant. In conclusion, the evidence suggests that pairing solar panels with native shade trees results in lasting savings.",
           "rubricKeywords": [
             "increase",
             "correlation",
@@ -39792,8 +39792,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u18",
-            "prompt": "Bridge from Unit 21: apply your transparent venture accountability mindset to present an objective Karachi analytical briefing acknowledging both rapid solar growth and clear sample limitations.",
-            "answerHint": "Try \"There has been a rapid increase in solar use across Karachi schools; because of limited shade, unshaded streets heat up fast, though our methodology notes one sample limitation.\""
+            "prompt": "Bridge from Unit 21: apply your transparent venture accountability mindset to present an objective analytical briefing acknowledging both rapid solar growth and clear sample limitations.",
+            "answerHint": "Try \"There has been a rapid increase in solar use across schools; because of limited shade, unshaded streets heat up fast, though our methodology notes one sample limitation.\""
           },
           "connectedSpeech": [
             {
@@ -39810,7 +39810,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During your 3-minute Unit 22 Karachi Analytical Briefing if you catch a preposition or double-conjunction slip:",
+            "situation": "During your 3-minute Unit 22 Analytical Briefing if you catch a preposition or double-conjunction slip:",
             "phrases": [
               "Sorry — there has been a rapid increase in solar use (using \"in\" rather than \"of\").",
               "Let me tighten that causal sentence: because of limited shade, neighbourhood streets heat up fast (dropping \"so\").",
@@ -39859,7 +39859,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "milestone",
         "ipa": "/ˈmaɪl.stəʊn/",
         "urdu": "اہم سنگِ میل",
-        "ex": "Completing user testing in Islamabad marked our second major project milestone."
+        "ex": "Completing user testing marked our second major project milestone."
       },
       {
         "word": "constructive",
@@ -39919,7 +39919,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "keep in the loop",
         "ipa": "/kiːp ɪn ðə luːp/",
         "urdu": "باخبر رکھنا",
-        "ex": "Please keep our Karachi coordinator in the loop whenever delivery dates shift."
+        "ex": "Please keep our coordinator in the loop whenever delivery dates shift."
       },
       {
         "word": "wrap up",
@@ -39944,7 +39944,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "University labs, startups, and global remote teams begin each morning with quick standups — concise, action-oriented updates immediately build professional credibility.",
           "urduIntro": "اس سبق میں آپ یونیورسٹی لیب یا پروفیشنل ٹیم کے لیے 90 سیکنڈ کا مختصر اور جامع اسٹینڈ اپ اپ ڈیٹ (مکمل کام، آج کا ہدف اور واضح رکاوٹ یا blocker) بیان کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "University Innovation Lab, Islamabad",
+            "setting": "University Innovation Lab",
             "role": "Student software and research intern giving a 90-second morning standup update to your lab lead and four peers",
             "goal": "Summarize yesterday’s completed task in past simple, name today’s measurable deliverable, and surface one blocker with a clear, modern request."
           },
@@ -39961,7 +39961,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Crisp Past Simple for Completed Milestones",
               "rule": "Swap vague \"I was doing work on...\" for measurable verbs: \"Yesterday I finalized...\", \"I verified...\", or \"I resolved...\".",
-              "example": "Yesterday I finalized the Islamabad sensor dataset and uploaded our cleaned summary table."
+              "example": "Yesterday I finalized the sensor dataset and uploaded our cleaned summary table."
             },
             {
               "title": "Name One Concrete Deliverable for Today",
@@ -40007,9 +40007,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Lab Lead Dr. Amna",
-              "line": "Good morning, Islamabad Innovation Lab! Let us keep our standup concise at ninety seconds each — Hamza, would you like to kick us off?",
+              "line": "Good morning, Innovation Lab! Let us keep our standup concise at ninety seconds each — Hamza, would you like to kick us off?",
               "highlight": "keep our standup concise",
-              "urduGloss": "صبح بخیر، اسلام آباد انوویشن لیب! آئیں اپنا اسٹینڈ اپ فی کس نوے سیکنڈ میں مختصر رکھیں — حمزہ، کیا آپ آغاز کرنا چاہیں گے؟"
+              "urduGloss": "صبح بخیر، انوویشن لیب! آئیں اپنا اسٹینڈ اپ فی کس نوے سیکنڈ میں مختصر رکھیں — حمزہ، کیا آپ آغاز کرنا چاہیں گے؟"
             },
             {
               "speaker": "Hamza",
@@ -40066,7 +40066,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Yesterday I finalized our dataset; today my main deliverable is testing the alert dashboard before Friday’s milestone.",
             "My only blocker is folder access — could you share that link by noon so we stay aligned?"
           ],
-          "speakPrompt": "Deliver a crisp 60–90 second morning standup at Islamabad’s University Innovation Lab. State what you completed yesterday, name today’s measurable deliverable, and raise one blocker with a clear, modern timed ask.",
+          "speakPrompt": "Deliver a crisp 60–90 second morning standup at the University Innovation Lab. State what you completed yesterday, name today’s measurable deliverable, and raise one blocker with a clear, modern timed ask.",
           "speakStarter": "\"To keep my update concise: yesterday I finalized ______. Today my core deliverable is ______, and my one blocker is ______ — could ______ share ______ by ______?\"",
           "speakingFrame": [
             "1. Completed work: \"Yesterday I completed / finalized ______ for our ______ milestone.\"",
@@ -40076,7 +40076,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Could you ______ by two o’clock so our Islamabad lab team stays on track for Friday’s demo?",
+              "prompt": "1. Could you ______ by two o’clock so our lab team stays on track for Friday’s demo?",
               "opts": [
                 "share the verified CSV file",
                 "kindly do the needful",
@@ -40135,9 +40135,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Concrete past win + clear deliverable + transparent blocker + timed ask defines world-class standups."
             }
           ],
-          "writingPrompt": "Write a 90–105 word concise written standup update for your Islamabad University Innovation Lab channel covering yesterday’s milestone, today’s deliverable, one clear blocker with a timed ask, and how you will keep teammates in the loop.",
-          "writingPlaceholder": "Example: Morning team — here is my concise Tuesday standup update from our Islamabad Innovation Lab...",
-          "writingSample": "Morning team — here is my concise Tuesday standup update from our Islamabad Innovation Lab. Yesterday I finalized the solar-meter calibration script and uploaded forty verified readings toward our second milestone. Today my primary deliverable is connecting the dashboard alert panel so we can walk through live trends during Friday’s review. To stay transparent, my single blocker right now is missing read access to the shared CSV folder; could Bilal share that link by noon? Once tests pass this afternoon, I will circle back in the group channel immediately to keep everyone in the loop.",
+          "writingPrompt": "Write a 90–105 word concise written standup update for your University Innovation Lab channel covering yesterday’s milestone, today’s deliverable, one clear blocker with a timed ask, and how you will keep teammates in the loop.",
+          "writingPlaceholder": "Example: Morning team — here is my concise Tuesday standup update from our Innovation Lab...",
+          "writingSample": "Morning team — here is my concise Tuesday standup update from our Innovation Lab. Yesterday I finalized the solar-meter calibration script and uploaded forty verified readings toward our second milestone. Today my primary deliverable is connecting the dashboard alert panel so we can walk through live trends during Friday’s review. To stay transparent, my single blocker right now is missing read access to the shared CSV folder; could Bilal share that link by noon? Once tests pass this afternoon, I will circle back in the group channel immediately to keep everyone in the loop.",
           "rubricKeywords": [
             "concise",
             "milestone",
@@ -40154,7 +40154,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "spiralReview": {
             "fromUnitId": "u19",
             "prompt": "Bridge from Unit 22: carry the objective, evidence-first discipline you built when presenting data charts into a concise 90-second university lab standup.",
-            "answerHint": "Try \"Yesterday I verified forty calibrated readings from our Islamabad survey chart; today my deliverable is wiring the dashboard, and my one blocker is shared CSV access.\""
+            "answerHint": "Try \"Yesterday I verified forty calibrated readings from our survey chart; today my deliverable is wiring the dashboard, and my one blocker is shared CSV access.\""
           },
           "connectedSpeech": [
             {
@@ -40195,7 +40195,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Strong university seminars and modern engineering or design teams improve work rapidly because members critique the artifact, never the person.",
           "urduIntro": "اس سبق میں آپ تحقیق اور ڈیزائن سیمینار میں شواہد پر مبنی تعمیری رائے (constructive feedback) دینا اور انا (ego) کے بغیر دوسروں کی تنقید سے سیکھنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Research & Design Seminar, Lahore",
+            "setting": "Research & Design Seminar",
             "role": "Seminar peer reviewing a classmate’s research poster and responding openly when a mentor critiques your own chart legend",
             "goal": "Name one genuine strength first, offer one specific improvement grounded in evidence, and respond to feedback on your own work with gratitude and curiosity."
           },
@@ -40212,7 +40212,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Critique the Artifact, Never the Person",
               "rule": "Focus on specific slides, charts, or sentences (\"Simplifying the legend would help viewers scan...\") rather than labeling work \"weak\".",
-              "example": "Your Lahore transit survey insight is strong, and tightening the axis labels would make the trend unmistakable."
+              "example": "Your transit survey insight is strong, and tightening the axis labels would make the trend unmistakable."
             },
             {
               "title": "Pair Every Observation With a Concrete Next Step",
@@ -40258,9 +40258,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Zara",
-              "line": "Salman, thanks for letting me review your Lahore design-seminar poster ahead of tomorrow’s showcase — may I share two quick constructive notes?",
+              "line": "Salman, thanks for letting me review your design-seminar poster ahead of tomorrow’s showcase — may I share two quick constructive notes?",
               "highlight": "share two quick constructive notes",
-              "urduGloss": "سلمان، کل کی نمائش سے پہلے اپنا لاہور ڈیزائن سیمینار پوسٹر دکھانے کا شکریہ — کیا میں دو مختصر تعمیری نکات شیئر کر سکتی ہوں؟"
+              "urduGloss": "سلمان، کل کی نمائش سے پہلے اپنا ڈیزائن سیمینار پوسٹر دکھانے کا شکریہ — کیا میں دو مختصر تعمیری نکات شیئر کر سکتی ہوں؟"
             },
             {
               "speaker": "Salman",
@@ -40317,7 +40317,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Your headline insight is compelling, and simplifying the color legend would make the chart much faster to scan.",
             "Thank you for that constructive feedback — let me refine the layout tonight and circle back with the updated draft."
           ],
-          "speakPrompt": "Deliver a 60-second peer review at a Lahore research seminar: praise one specific strength in a classmate’s poster, give one concrete artifact-focused suggestion, and then model a calm, ego-free reply receiving feedback on your own work.",
+          "speakPrompt": "Deliver a 60-second peer review at a research seminar: praise one specific strength in a classmate’s poster, give one concrete artifact-focused suggestion, and then model a calm, ego-free reply receiving feedback on your own work.",
           "speakStarter": "\"First, your ______ is concise and clear; one constructive tweak would be ______. And on my own draft, thank you for flagging ______ — I will ______.\"",
           "speakingFrame": [
             "1. Genuine strength: \"Your core insight on ______ is crisp and well supported by evidence.\"",
@@ -40339,7 +40339,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q2",
-              "prompt": "2. Simplifying the color legend ______ make the Lahore survey bar chart much faster for judges to scan.",
+              "prompt": "2. Simplifying the color legend ______ make the survey bar chart much faster for judges to scan.",
               "opts": [
                 "would",
                 "will be",
@@ -40386,9 +40386,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Gratitude + curiosity + clear action separates ego from the artifact."
             }
           ],
-          "writingPrompt": "Write a 90–105 word constructive peer-review memo for a Lahore research seminar highlighting one concrete strength in a classmate’s poster, offering two actionable chart refinements, and inviting a quick follow-up.",
-          "writingPlaceholder": "Example: Hi Salman, thank you for sharing your Lahore design-seminar poster ahead of tomorrow’s review...",
-          "writingSample": "Hi Salman, thank you for sharing your Lahore research-seminar poster ahead of tomorrow’s showcase. First, your central headline and field-interview summary are concise, well evidenced, and easy to follow. To make the final deliverable even stronger, I have two constructive suggestions. First, reducing the bottom chart from six similar shades to two high-contrast colors would make the key trend immediately scannable. Second, aligning the footnote labels will polish the bottom margin. Please let me know if you would like to walk through these refinements together this afternoon; I am happy to circle back before you send the print proof.",
+          "writingPrompt": "Write a 90–105 word constructive peer-review memo for a research seminar highlighting one concrete strength in a classmate’s poster, offering two actionable chart refinements, and inviting a quick follow-up.",
+          "writingPlaceholder": "Example: Hi Salman, thank you for sharing your design-seminar poster ahead of tomorrow’s review...",
+          "writingSample": "Hi Salman, thank you for sharing your research-seminar poster ahead of tomorrow’s showcase. First, your central headline and field-interview summary are concise, well evidenced, and easy to follow. To make the final deliverable even stronger, I have two constructive suggestions. First, reducing the bottom chart from six similar shades to two high-contrast colors would make the key trend immediately scannable. Second, aligning the footnote labels will polish the bottom margin. Please let me know if you would like to walk through these refinements together this afternoon; I am happy to circle back before you send the print proof.",
           "rubricKeywords": [
             "concise",
             "deliverable",
@@ -40437,12 +40437,12 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Act out a high-stakes hybrid internship video call in Karachi: escalate a milestone delay transparently early, explain bandwidth honestly, and propose a smart scope trade-off protecting the core deliverable.",
+          "whatToDo": "Act out a high-stakes hybrid internship video call: escalate a milestone delay transparently early, explain bandwidth honestly, and propose a smart scope trade-off protecting the core deliverable.",
           "whyMatters": "Hiding schedule risks until the night before launch destroys trust; managers and professors deeply respect interns who escalate risks early alongside practical options.",
           "urduIntro": "اس رول پلے میں آپ ہائبرڈ انٹرن شپ ویڈیو کال کے دوران ڈیڈ لائن کے خطرے (timeline risk) کی بروقت اور شفاف اطلاع دینا اور بنیادی ہدف بچانے کے لیے دائرہ کار (scope) پر مذاکرات کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Hybrid Internship Video Call, Karachi",
-            "role": "Student product intern escalating a three-day API blocker to your Karachi engineering mentor before Friday’s demo milestone",
+            "setting": "Hybrid Internship Video Call",
+            "role": "Student product intern escalating a three-day API blocker to your engineering mentor before Friday’s demo milestone",
             "goal": "State the blocker transparently using accurate duration tense, explain team bandwidth realistically, and recommend protecting the core deliverable while deferring one bonus screen."
           },
           "spotTheSlip": {
@@ -40463,7 +40463,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Use Present Perfect + \"For\" for Duration (Never \"Since Three Days\")",
               "rule": "Always say \"We have been blocked for three days\" (duration length = \"for\"; starting point = \"since Monday\").",
-              "example": "Our Karachi backend pair has been waiting on sandbox credentials for three days."
+              "example": "Our backend pair has been waiting on sandbox credentials for three days."
             },
             {
               "title": "Bring Two Options & Recommend Protecting Core Scope",
@@ -40476,7 +40476,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "examples": [
             {
               "sentence": "Because we have been waiting on external API keys for three days, I wanted to escalate this milestone risk early.",
-              "tip": "Accurate \"have been waiting ... for three days\" + \"escalate\"."
+              "tip": "Accurate \"have been waiting... for three days\" + \"escalate\"."
             },
             {
               "sentence": "Being transparent about team bandwidth lets us align on a realistic scope before demo day.",
@@ -40504,9 +40504,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Mentor Kamran",
-              "line": "Thanks for jumping on our Karachi hybrid call, Ayesha — how are we tracking toward Friday’s milestone?",
+              "line": "Thanks for jumping on our hybrid call, Ayesha — how are we tracking toward Friday’s milestone?",
               "highlight": "tracking toward Friday’s milestone",
-              "urduGloss": "ہماری کراچی ہائبرڈ کال میں شامل ہونے کا شکریہ عائشہ — جمعے کے سنگِ میل کی طرف ہماری پیش رفت کیسی چل رہی ہے؟"
+              "urduGloss": "ہمارے ہائبرڈ کال میں شامل ہونے کا شکریہ عائشہ — جمعے کے سنگِ میل کی طرف ہماری پیش رفت کیسی چل رہی ہے؟"
             },
             {
               "speaker": "Ayesha",
@@ -40534,9 +40534,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Ayesha",
-              "line": "I recommend protecting our core deliverable for Friday at full quality and shifting the bonus analytics chart to Tuesday’s sprint. If we align on that, I will keep the entire Karachi team in the loop today.",
+              "line": "I recommend protecting our core deliverable for Friday at full quality and shifting the bonus analytics chart to Tuesday’s sprint. If we align on that, I will keep the entire team in the loop today.",
               "highlight": "protecting our core deliverable",
-              "urduGloss": "میری تجویز ہے کہ ہم جمعے کے لیے اپنا بنیادی کام مکمل معیار کے ساتھ بچائیں اور بونس اینالیٹکس چارٹ منگل کے اسپرنٹ پر منتقل کر دیں۔ اگر ہم اس پر متفق ہو جائیں تو میں آج ہی پوری کراچی ٹیم کو باخبر کر دوں گی۔"
+              "urduGloss": "میری تجویز ہے کہ ہم جمعے کے لیے اپنا بنیادی کام مکمل معیار کے ساتھ بچائیں اور بونس اینالیٹکس چارٹ منگل کے اسپرنٹ پر منتقل کر دیں۔ اگر ہم اس پر متفق ہو جائیں تو میں آج ہی پوری ٹیم کو باخبر کر دوں گی۔"
             }
           ],
           "pronunciationFocus": [
@@ -40563,7 +40563,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "To be transparent, we have been blocked on sandbox credentials for three days and want to escalate early.",
             "Given our bandwidth, I recommend protecting Friday’s core deliverable and moving the bonus analytics chart to Tuesday."
           ],
-          "speakPrompt": "Role-play a Karachi hybrid internship video call with your engineering mentor. Escalate a three-day API blocker transparently, state your team’s bandwidth realistically, and negotiate scope to protect Friday’s core deliverable.",
+          "speakPrompt": "Role-play a hybrid internship video call with your engineering mentor. Escalate a three-day API blocker transparently, state your team’s bandwidth realistically, and negotiate scope to protect Friday’s core deliverable.",
           "speakStarter": "\"To be transparent, I want to escalate a risk to Friday’s ______. We have been blocked for ______, and given our ______, I recommend ______.\"",
           "speakingFrame": [
             "1. Early transparent flag: \"To be transparent, I want to escalate a risk to ______ while we still have options.\"",
@@ -40573,7 +40573,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Our Karachi engineering interns ______ on sandbox API credentials for three days.",
+              "prompt": "1. Our engineering interns ______ on sandbox API credentials for three days.",
               "opts": [
                 "are blocked",
                 "are blocking",
@@ -40632,9 +40632,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Transparency + accurate duration + clear scope recommendation exemplifies workplace leadership."
             }
           ],
-          "writingPrompt": "Write a 90–105 word transparent risk-escalation update to your Karachi internship mentor explaining a three-day API blocker, realistic team bandwidth, and a recommended scope trade-off protecting Friday’s milestone.",
+          "writingPrompt": "Write a 90–105 word transparent risk-escalation update to your internship mentor explaining a three-day API blocker, realistic team bandwidth, and a recommended scope trade-off protecting Friday’s milestone.",
           "writingPlaceholder": "Example: Hi Kamran, to stay transparent ahead of Friday’s milestone review, I am writing to escalate...",
-          "writingSample": "Hi Kamran, to stay transparent ahead of Friday’s Karachi milestone review, I am writing to escalate a timeline risk early while we still have clear options. Our backend pair has been blocked on external sandbox credentials for three days. Even if access arrives tonight, our current bandwidth will not allow us to polish both the core user flow and the bonus analytics dashboard without sacrificing quality. I recommend aligning on a focused scope: shipping the core deliverable cleanly on Friday and shifting bonus analytics to Tuesday. I will circle back immediately once vendor keys arrive and keep everyone in the loop.",
+          "writingSample": "Hi Kamran, to stay transparent ahead of Friday’s milestone review, I am writing to escalate a timeline risk early while we still have clear options. Our backend pair has been blocked on external sandbox credentials for three days. Even if access arrives tonight, our current bandwidth will not allow us to polish both the core user flow and the bonus analytics dashboard without sacrificing quality. I recommend aligning on a focused scope: shipping the core deliverable cleanly on Friday and shifting bonus analytics to Tuesday. I will circle back immediately once vendor keys arrive and keep everyone in the loop.",
           "rubricKeywords": [
             "transparent",
             "milestone",
@@ -40687,14 +40687,14 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Great meetings fail when nobody writes down who owns what; sending crisp action-item recaps makes you the person every professor and team lead relies on.",
           "urduIntro": "اس سبق میں آپ بکھرے ہوئے میٹنگ نوٹس کو مختصر ایگزیکٹو خلاصے (executive recap) اور واضح عملی ذمہ داریوں (action items) میں بدل کر بولنا اور لکھنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Symposium Committee, Multan",
+            "setting": "Symposium Committee",
             "role": "Committee secretary closing a planning meeting with a 60-second spoken recap and sending a concise follow-up summary",
             "goal": "Summarize two key decisions, assign named owners and firm deadlines to every action item, and eliminate archaic bureaucratic phrases."
           },
           "spotTheSlip": {
             "prompt": "Spot the outdated bureaucratic boilerplate and ownerless action item, then reveal the crisp executive recap:",
             "slipSentence": "Please find attached herewith the minutes of meeting for your kind perusal; someone should confirm the venue soon.",
-            "correctedSentence": "Here is a concise recap of today’s decisions and action items: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
+            "correctedSentence": "Here is a concise recap of today’s decisions and action items: Hina will confirm the auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
             "why": "Modern executive writing drops stiff filler (\"attached herewith for your kind perusal\") and pairs every action item with ONE named owner and ONE exact deadline."
           },
           "conceptTitle": "Decisions Made -> Action Items (Owner + Date) -> Next Checkpoint",
@@ -40703,7 +40703,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "keyRules": [
             {
               "title": "Drop Archaic Clichés (\"Herewith\", \"Kind Perusal\")",
-              "rule": "Open modern recaps directly and warmly: \"Here is a concise recap of today’s Multan symposium call and our next action items.\"",
+              "rule": "Open modern recaps directly and warmly: \"Here is a concise recap of today’s symposium call and our next action items.\"",
               "example": "Here is a concise summary of the decisions we aligned on today and each owner’s due date."
             },
             {
@@ -40718,10 +40718,10 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "badExample": "\"Please find attached herewith the minutes for your kind perusal. Someone should book the hall and call speakers soon.\"",
-          "goodExample": "\"Here is a concise recap of today’s symposium decisions. Action items: Hina will confirm the Multan auditorium by Wednesday at 3 PM, and Bilal will share the finalized agenda by Thursday noon.\"",
+          "goodExample": "\"Here is a concise recap of today’s symposium decisions. Action items: Hina will confirm the auditorium by Wednesday at 3 PM, and Bilal will share the finalized agenda by Thursday noon.\"",
           "examples": [
             {
-              "sentence": "To wrap up our Multan committee call, we aligned on Saturday’s symposium agenda and two keynote panels.",
+              "sentence": "To wrap up our committee call, we aligned on Saturday’s symposium agenda and two keynote panels.",
               "tip": "Crisp spoken wrap-up using \"wrap up\", \"align\", and \"agenda\"."
             },
             {
@@ -40750,9 +40750,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Chair Dr. Tariq",
-              "line": "We have two minutes left in our Multan Symposium Committee meeting — Sana, could you walk through a quick wrap-up so everyone leaves aligned?",
+              "line": "We have two minutes left in our Symposium Committee meeting — Sana, could you walk through a quick wrap-up so everyone leaves aligned?",
               "highlight": "walk through a quick wrap-up",
-              "urduGloss": "ہماری ملتان سمپوزیم کمیٹی میٹنگ میں دو منٹ باقی ہیں — ثنا، کیا آپ مختصر خلاصہ دہرا سکتی ہیں تاکہ سب متفق ہو کر اٹھیں؟"
+              "urduGloss": "ہمارے سمپوزیم کمیٹی میٹنگ میں دو منٹ باقی ہیں — ثنا، کیا آپ مختصر خلاصہ دہرا سکتی ہیں تاکہ سب متفق ہو کر اٹھیں؟"
             },
             {
               "speaker": "Sana",
@@ -40809,7 +40809,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "To wrap up on schedule, we aligned on Saturday’s agenda and confirmed clear owners for every action item.",
             "I will send a concise recap within thirty minutes and keep our faculty advisor in the loop."
           ],
-          "speakPrompt": "Deliver a 60-second spoken executive wrap-up closing a Multan Symposium Committee meeting. Summarize two decisions cleanly, name one owner and due date for two action items, and note when you will send the written recap.",
+          "speakPrompt": "Deliver a 60-second spoken executive wrap-up closing a Symposium Committee meeting. Summarize two decisions cleanly, name one owner and due date for two action items, and note when you will send the written recap.",
           "speakStarter": "\"To wrap up on time, here is our concise summary: first, we aligned on ______. On action items, ______ will complete ______ by ______, and I will send the recap by ______.\"",
           "speakingFrame": [
             "1. Decisions aligned: \"To wrap up our agenda, we aligned on two core decisions: ______ and ______.\"",
@@ -40819,7 +40819,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. ______ of today’s Multan committee decisions and action items with named owners and deadlines.",
+              "prompt": "1. ______ of today’s committee decisions and action items with named owners and deadlines.",
               "opts": [
                 "Here is a concise recap",
                 "Please find attached herewith kind perusal",
@@ -40851,7 +40851,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "aligned",
               "category": "tense",
-              "explanation": "Parallel past verbs (\"aligned ... and confirmed\") keep meeting recaps crisp and accurate."
+              "explanation": "Parallel past verbs (\"aligned... and confirmed\") keep meeting recaps crisp and accurate."
             },
             {
               "id": "q4",
@@ -40871,16 +40871,16 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "opts": [
                 "Someone should book the auditorium soon if possible.",
                 "Please do the needful regarding auditorium booking for our kind perusal.",
-                "Action item: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop."
+                "Action item: Hina will confirm the auditorium booking by Wednesday at 3 PM and keep the committee in the loop."
               ],
-              "ans": "Action item: Hina will confirm the Multan auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
+              "ans": "Action item: Hina will confirm the auditorium booking by Wednesday at 3 PM and keep the committee in the loop.",
               "category": "register",
               "explanation": "Named owner + concrete task + exact deadline + communication loop defines executive clarity."
             }
           ],
-          "writingPrompt": "Write a 90–105 word executive meeting recap email for the Multan Symposium Committee summarizing two aligned decisions, two named action items with exact due dates, and the next milestone check-in.",
-          "writingPlaceholder": "Example: Hi Committee, here is a concise recap of today’s Multan Symposium planning meeting...",
-          "writingSample": "Hi Committee, here is a concise recap of today’s Multan Symposium planning call so we stay aligned ahead of Saturday’s milestone. Decisions: first, we finalized our three-point morning agenda featuring two student panels; second, we approved the printed program deliverable. Action items: Hina will confirm the main auditorium audio setup by Wednesday at 3 PM, and Usman will circulate verified speaker bios by Thursday noon. Our only open blocker is the catering quote, and I will circle back once the vendor replies. Please flag any correction by five o’clock so I can keep our faculty advisor in the loop.",
+          "writingPrompt": "Write a 90–105 word executive meeting recap email for the Symposium Committee summarizing two aligned decisions, two named action items with exact due dates, and the next milestone check-in.",
+          "writingPlaceholder": "Example: Hi Committee, here is a concise recap of today’s Symposium planning meeting...",
+          "writingSample": "Hi Committee, here is a concise recap of today’s Symposium planning call so we stay aligned ahead of Saturday’s milestone. Decisions: first, we finalized our three-point morning agenda featuring two student panels; second, we approved the printed program deliverable. Action items: Hina will confirm the main auditorium audio setup by Wednesday at 3 PM, and Usman will circulate verified speaker bios by Thursday noon. Our only open blocker is the catering quote, and I will circle back once the vendor replies. Please flag any correction by five o’clock so I can keep our faculty advisor in the loop.",
           "rubricKeywords": [
             "concise",
             "align",
@@ -40933,7 +40933,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Cross-city Pakistani university projects and global remote teams run on video calls — handling audio lag and turn-taking with poise keeps every call productive.",
           "urduIntro": "اس سبق میں آپ آن لائن اور ہائبرڈ ویڈیو کالز کے آداب — جیسے انٹرنیٹ یا آواز کٹنے پر شائستہ بحالی، باری دینا اور اسکرین شیئرنگ کی واضح رہنمائی — سیکھیں گے۔",
           "scenario": {
-            "setting": "Cross-City University Project Call, Peshawar",
+            "setting": "Cross-City University Project Video Call",
             "role": "Student team coordinator running a hybrid call connecting peers in Peshawar, Lahore, and Karachi over uneven campus Wi-Fi",
             "goal": "Recover smoothly when audio breaks up, navigate accidental speaker overlap politely, and check screen visibility concisely without shouting."
           },
@@ -41055,7 +41055,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Apologies — your connection broke up right after that milestone; could you clarify the exact due date?",
             "Go ahead, Bilal — I will mute my microphone and jump in right after you walk through Slide 3."
           ],
-          "speakPrompt": "Lead a 60-second segment of a cross-city hybrid call from Peshawar. Check microphone clarity politely, yield smoothly during an audio overlap, and recover cleanly from a brief Wi-Fi freeze by naming the exact phrase you missed.",
+          "speakPrompt": "Lead a 60-second segment of a cross-city hybrid call with peers across cities. Check microphone clarity politely, yield smoothly during an audio overlap, and recover cleanly from a brief Wi-Fi freeze by naming the exact phrase you missed.",
           "speakStarter": "\"Before we walk through our ______, can everyone hear my ______ clearly? Go ahead, ______ — apologies, your connection broke up right after ______, could you clarify ______?\"",
           "speakingFrame": [
             "1. Crisp mic & share check: \"Can everyone hear my microphone clearly and see Slide ______ on screen?\"",
@@ -41175,11 +41175,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Complete an Advanced Strand-4 fluency sprint chairing a timed 5-minute hackathon decision huddle in Lahore: open with the agenda, park tangents politely (\"circle back\"), build consensus, and wrap up with assigned action items.",
+          "whatToDo": "Complete an Advanced Strand-4 fluency sprint chairing a timed 5-minute hackathon decision huddle: open with the agenda, park tangents politely (\"circle back\"), build consensus, and wrap up with assigned action items.",
           "whyMatters": "Under deadline pressure at hackathons, university committees, or product launches, the chair who keeps discussions focused and decisive earns immediate leadership trust.",
           "urduIntro": "اس روانی رول پلے میں آپ وقت کے دباؤ میں پانچ منٹ کی فیصلہ ساز میٹنگ کی صدارت کرنا — ایجنڈا طے کرنا، غیر متعلقہ بات کو شائستگی سے مؤخر کرنا (circle back)، اتفاقِ رائے بنانا اور عملی ذمہ داریوں کے ساتھ اختتام کرنا — سیکھیں گے۔",
           "scenario": {
-            "setting": "National Hackathon Briefing Room, Lahore",
+            "setting": "National Hackathon Briefing Room",
             "role": "Team lead chairing a 5-minute go/no-go decision meeting two hours before final judging to pick between shipping a live voice feature or a polished offline demo",
             "goal": "State the single decision on the agenda, park a design tangent diplomatically, align all voices on one priority, and wrap up with crisp action items."
           },
@@ -41221,7 +41221,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "tip": "Diplomatic tangent parking pairing \"circle back\", \"bandwidth\", and \"priority\"."
             },
             {
-              "sentence": "To wrap up with clear consensus, every teammate owns one testable action item before we present to the Lahore judges.",
+              "sentence": "To wrap up with clear consensus, every teammate owns one testable action item before we present to the judges.",
               "tip": "Crisp decision-meeting close."
             }
           ],
@@ -41242,9 +41242,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Chair Usman",
-              "line": "Thanks for huddling in the Lahore hackathon briefing room! We have five minutes and one agenda decision: live Wi-Fi audio or our pre-tested offline fallback for final judging?",
+              "line": "Thanks for huddling in the hackathon briefing room! We have five minutes and one agenda decision: live Wi-Fi audio or our pre-tested offline fallback for final judging?",
               "highlight": "one agenda decision",
-              "urduGloss": "لاہور ہیکاتھون بریفنگ روم میں جمع ہونے کا شکریہ! ہمارے پاس پانچ منٹ اور ایجنڈے پر ایک فیصلہ ہے: فائنل ججنگ کے لیے لائیو وائی فائی آڈیو یا ہمارا ٹیسٹ شدہ آف لائن متبادل؟"
+              "urduGloss": "ہیکاتھون بریفنگ روم میں جمع ہونے کا شکریہ! ہمارے پاس پانچ منٹ اور ایجنڈے پر ایک فیصلہ ہے: فائنل ججنگ کے لیے لائیو وائی فائی آڈیو یا ہمارا ٹیسٹ شدہ آف لائن متبادل؟"
             },
             {
               "speaker": "Zoya",
@@ -41301,7 +41301,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Great point — let us park that idea and circle back after judging so we align on our core priority.",
             "To wrap up with full consensus, every owner has one clear action item, and I will keep our mentor in the loop."
           ],
-          "speakPrompt": "Fluency sprint in Lahore: chair a timed 60-second hackathon decision meeting. Frame the single choice on the agenda, park an off-topic logo suggestion diplomatically with \"circle back\", confirm consensus, and wrap up with two action items.",
+          "speakPrompt": "Fluency sprint: chair a timed 60-second hackathon decision meeting. Frame the single choice on the agenda, park an off-topic logo suggestion diplomatically with \"circle back\", confirm consensus, and wrap up with two action items.",
           "speakStarter": "\"We have five minutes and one decision on the agenda: ______. Great point — let us park ______ and circle back so we align on ______. To wrap up with consensus, ______.\"",
           "speakingFrame": [
             "1. Time-boxed agenda: \"Our five-minute agenda has one priority decision: ______ versus ______.\"",
@@ -41347,7 +41347,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q4",
-              "prompt": "4. Last weekend in Lahore, our hackathon chair ______ a tense five-minute huddle and helped the team win Best Demo.",
+              "prompt": "4. Last weekend, our hackathon chair ______ a tense five-minute huddle and helped the team win Best Demo.",
               "opts": [
                 "chairs",
                 "chairing",
@@ -41370,9 +41370,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Validates the speaker + parks tangent cleanly + locks priority and action items."
             }
           ],
-          "writingPrompt": "Write a 90–105 word reflection on chairing a timed five-minute hackathon decision meeting in Lahore, explaining how you framed the agenda, parked a tangent diplomatically, achieved consensus, and wrapped up with clear action items.",
-          "writingPlaceholder": "Example: Two hours before final judging at our Lahore hackathon, I chaired a five-minute decision huddle...",
-          "writingSample": "Two hours before final judging at our Lahore hackathon, I chaired a five-minute decision huddle to align our team on demo reliability. I opened with one crisp agenda choice: risking unstable hall Wi-Fi or showcasing our tested offline deliverable. When a teammate suggested redesigning our logo banner, I acknowledged the eye for detail yet respectfully parked the idea to circle back after judging so our limited bandwidth stayed on priority one. Within four minutes we reached full consensus on the offline fallback. To wrap up cleanly, I assigned two timed action items and kept our mentor in the loop.",
+          "writingPrompt": "Write a 90–105 word reflection on chairing a timed five-minute hackathon decision meeting, explaining how you framed the agenda, parked a tangent diplomatically, achieved consensus, and wrapped up with clear action items.",
+          "writingPlaceholder": "Example: Two hours before final judging at our hackathon, I chaired a five-minute decision huddle...",
+          "writingSample": "Two hours before final judging at our hackathon, I chaired a five-minute decision huddle to align our team on demo reliability. I opened with one crisp agenda choice: risking unstable hall Wi-Fi or showcasing our tested offline deliverable. When a teammate suggested redesigning our logo banner, I acknowledged the eye for detail yet respectfully parked the idea to circle back after judging so our limited bandwidth stayed on priority one. Within four minutes we reached full consensus on the offline fallback. To wrap up cleanly, I assigned two timed action items and kept our mentor in the loop.",
           "rubricKeywords": [
             "align",
             "agenda",
@@ -41421,11 +41421,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 12,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Deliver a poised 3-minute executive briefing at Islamabad’s University & Internship Readiness Forum uniting concise standups, constructive peer feedback, transparent risk escalation, crisp action-item recaps, and poised hybrid-call chairing.",
+          "whatToDo": "Deliver a poised 3-minute executive briefing at the University & Internship Readiness Forum uniting concise standups, constructive peer feedback, transparent risk escalation, crisp action-item recaps, and poised hybrid-call chairing.",
           "whyMatters": "Mastering modern university and digital workplace oracy prepares you to excel on global internships, campus research panels, and Pakistani tech teams from day one.",
           "urduIntro": "یہ یونٹ 23 کا چیک پوائنٹ ہے۔ اس میں آپ 90 سیکنڈ اسٹینڈ اپ، تعمیری فیڈبیک، خطرے کی شفاف اطلاع، ایگزیکٹو ری کیپ اور ہائبرڈ میٹنگ کی صدارت کی تمام اعلیٰ مہارتوں کو تین منٹ کی باوقار بریفنگ میں یکجا کریں گے۔",
           "scenario": {
-            "setting": "National University & Internship Readiness Forum, Islamabad",
+            "setting": "National University & Internship Readiness Forum",
             "role": "Senior student fellow delivering a 3-minute executive playbook on communicating with clarity across university labs and modern hybrid workplaces",
             "goal": "Demonstrate crisp standups, ego-free constructive feedback, early risk escalation, executive recaps, and calm hybrid leadership using Unit 23 vocabulary accurately."
           },
@@ -41436,7 +41436,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "why": "Drop \"discuss about\", \"revert back\", and \"kindly do the needful\"; modern global English uses crisp verbs (\"aligned on\", \"circle back\", \"review by noon\")."
           },
           "conceptTitle": "Unit 23 Checkpoint: Concise, Transparent & Solution-Oriented Oracy",
-          "conceptLead": "Before delivering your 3-minute Islamabad Readiness Forum briefing, lock in three hallmark workplace precision rules alongside your Unit 23 vocabulary:",
+          "conceptLead": "Before delivering your 3-minute Readiness Forum briefing, lock in three hallmark workplace precision rules alongside your Unit 23 vocabulary:",
           "urduConcept": "چیک پوائنٹ بریفنگ سے پہلے تین اعلیٰ پروفیشنل اصول دہرا لیں: 1) پرانے دفتری جملوں (revert back, do the needful) کے بجائے مختصر اور واضح عمل بیان کریں، 2) خطرات اور رکاوٹوں (blockers) کی بروقت شفاف اطلاع دیں، 3) ہر میٹنگ کو نامزد ذمہ داریوں (action items) پر ختم کریں۔",
           "keyRules": [
             {
@@ -41488,9 +41488,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Forum Moderator",
-              "line": "Welcome to Islamabad’s National University & Internship Readiness Forum! Amina, what separates good student speakers from genuinely workplace-ready communicators?",
+              "line": "Welcome to the National University & Internship Readiness Forum! Amina, what separates good student speakers from genuinely workplace-ready communicators?",
               "highlight": "genuinely workplace-ready communicators",
-              "urduGloss": "اسلام آباد کے نیشنل یونیورسٹی اینڈ انٹرن شپ ریڈینیس فورم میں خوش آمدید! آمنہ، اچھے طلبہ مقررین اور واقعی پیشہ ورانہ طور پر تیار مقررین میں کیا فرق ہوتا ہے؟"
+              "urduGloss": "اسکول کے نیشنل یونیورسٹی اینڈ انٹرن شپ ریڈینیس فورم میں خوش آمدید! آمنہ، اچھے طلبہ مقررین اور واقعی پیشہ ورانہ طور پر تیار مقررین میں کیا فرق ہوتا ہے؟"
             },
             {
               "speaker": "Amina",
@@ -41547,7 +41547,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "We aligned on all three deliverables, escalated our bandwidth risk transparently, and confirmed every action item before wrapping up.",
             "Replacing stiff clichés with concise, constructive, solution-oriented English earns trust in any university lab or hybrid workplace."
           ],
-          "speakPrompt": "Deliver a 3-minute executive briefing at Islamabad’s University & Internship Readiness Forum uniting all Unit 23 skills: crisp 90-second standups, ego-free constructive feedback, early risk escalation, hybrid-call poise, and executive action-item recaps.",
+          "speakPrompt": "Deliver a 3-minute executive briefing at the University & Internship Readiness Forum uniting all Unit 23 skills: crisp 90-second standups, ego-free constructive feedback, early risk escalation, hybrid-call poise, and executive action-item recaps.",
           "speakStarter": "\"Good afternoon everyone! Modern university labs and workplaces reward three executive habits: first, concise ______; second, transparent ______; and third, wrapping up every agenda with ______...\"",
           "speakingFrame": [
             "1. Standups & constructive feedback: \"First, keep standups concise with clear deliverables and blockers, and exchange constructive feedback without ego.\"",
@@ -41557,7 +41557,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Yesterday our Islamabad fellowship team ______ all three deliverables and confirmed Thursday’s demo metrics.",
+              "prompt": "1. Yesterday our fellowship team ______ all three deliverables and confirmed Thursday’s demo metrics.",
               "opts": [
                 "aligned on",
                 "discussed about",
@@ -41616,7 +41616,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Encapsulates every modern executive communication habit cleanly and concisely."
             }
           ],
-          "writingPrompt": "Write a 90–105 word executive summary for Islamabad’s University & Internship Readiness Forum explaining how concise standups, constructive feedback, transparent risk escalation, hybrid-call poise, and named action items build workplace readiness.",
+          "writingPrompt": "Write a 90–105 word executive summary for the University & Internship Readiness Forum explaining how concise standups, constructive feedback, transparent risk escalation, hybrid-call poise, and named action items build workplace readiness.",
           "writingPlaceholder": "Example: Thriving in modern university labs and hybrid Pakistani workplaces requires concise, transparent, solution-oriented communication...",
           "writingSample": "Thriving in modern university labs and hybrid workplaces requires concise, transparent, solution-oriented English. First, sharp ninety-second standups state completed milestones, daily deliverables, and clear blockers without vague filler. Second, constructive peer feedback critiques specific evidence rather than personal ego, while early risk escalation protects core scope within realistic team bandwidth. Third, poised hybrid etiquette pinpoints audio drops calmly and parks off-topic tangents to circle back later. Finally, replacing stiff clichés with executive recaps that assign every action item one named owner and firm due date keeps every stakeholder aligned and in the loop—preparing us seamlessly for our Unit 24 Capstone.",
           "rubricKeywords": [
@@ -41755,7 +41755,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "word": "actionable",
         "ipa": "/ˈæk.ʃən.ə.bəl/",
         "urdu": "قابلِ عمل اقدامات پر مبنی",
-        "ex": "Every Islamabad youth roundtable concludes with three actionable steps schools can pilot Monday."
+        "ex": "Every youth roundtable concludes with three actionable steps schools can pilot Monday."
       },
       {
         "word": "facilitate",
@@ -41782,11 +41782,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Connect multiple panellists' ideas during an Islamabad youth policy roundtable using polished bridging frames (\"Building on...\", \"Where our two views intersect...\") and clean synthesis verbs.",
+          "whatToDo": "Connect multiple panellists' ideas during a youth policy roundtable using polished bridging frames (\"Building on...\", \"Where our two views intersect...\") and clean synthesis verbs.",
           "whyMatters": "In real-world panels, the strongest voice rarely talks loudest — it is the speaker who weaves different perspectives together toward shared consensus.",
           "urduIntro": "اس سبق میں آپ پینل گفتگو میں دوسروں کے نکات کو آگے بڑھانا (build on what he said) اور مختلف آرا کے درمیان مشترکہ بنیاد (common ground) تلاش کر کے اتفاقِ رائے پیدا کرنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Inter-School Youth Policy Roundtable on Future Skills — Auditorium, Islamabad",
+            "setting": "Inter-School Youth Policy Roundtable on Future Skills — Auditorium",
             "role": "Student panellist bridging two viewpoints — technical vocational training versus foundational communication skills",
             "goal": "Connect both panellists' arguments toward common ground while avoiding \"add on what he told\" and \"are having same goal\"."
           },
@@ -41849,9 +41849,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Fatima",
-              "line": "At this Islamabad Youth Policy Roundtable, I believe schools should invest first in practical digital and coding skills so graduates find modern work quickly.",
+              "line": "At this Youth Policy Roundtable, I believe schools should invest first in practical digital and coding skills so graduates find modern work quickly.",
               "highlight": "practical digital and coding skills",
-              "urduGloss": "اسلام آباد یوتھ پالیسی راؤنڈ ٹیبل میں میرا خیال ہے کہ اسکولوں کو پہلے عملی ڈیجیٹل اور کوڈنگ مہارتوں میں سرمایہ کاری کرنی چاہیے تاکہ فارغ التحصیل نوجوانوں کو جلد روزگار مل سکے۔"
+              "urduGloss": "یوتھ پالیسی راؤنڈ ٹیبل میں میرا خیال ہے کہ اسکولوں کو پہلے عملی ڈیجیٹل اور کوڈنگ مہارتوں میں سرمایہ کاری کرنی چاہیے تاکہ فارغ التحصیل نوجوانوں کو جلد روزگار مل سکے۔"
             },
             {
               "speaker": "Tariq",
@@ -41902,7 +41902,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I would like to build on what Fatima said by connecting digital skills with fluent communication.",
             "Where our two views intersect is clear: both perspectives share the same underlying goal of long-term readiness."
           ],
-          "speakPrompt": "During an Islamabad youth roundtable, one panellist argues for digital coding labs and another argues for public-speaking workshops. Bridge both viewpoints, highlight common ground, and synthesize a shared consensus.",
+          "speakPrompt": "During a youth roundtable, one panellist argues for digital coding labs and another argues for public-speaking workshops. Bridge both viewpoints, highlight common ground, and synthesize a shared consensus.",
           "speakStarter": "\"I would like to build on what ______ said while bringing in a second perspective. Where both views intersect is ______, so if we synthesize both ideas, ______.\"",
           "speakingFrame": [
             "1. Bridge gracefully: \"I would like to build on what ______ said by adding another perspective: ______.\"",
@@ -41912,7 +41912,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. I would like to ______ on what Tariq said by sharing our Islamabad school survey evidence.",
+              "prompt": "1. I would like to ______ on what Tariq said by sharing our school survey evidence.",
               "opts": [
                 "add one thing on",
                 "building",
@@ -41936,7 +41936,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. After an hour of respectful dialogue, the Islamabad youth roundtable reached broad ______.",
+              "prompt": "3. After an hour of respectful dialogue, the youth roundtable reached broad ______.",
               "opts": [
                 "rumour",
                 "consensus",
@@ -41971,9 +41971,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Naming a peer’s contribution and uniting both views models executive roundtable fluency."
             }
           ],
-          "writingPrompt": "Write an 85–120 word Islamabad roundtable reflection synthesizing two divergent perspectives on future student skills (digital literacy vs. fluent speaking), showing common ground and a coherent path to consensus.",
-          "writingPlaceholder": "Example: During our Islamabad Youth Policy Roundtable, panellists explored whether schools should prioritize coding labs or spoken fluency...",
-          "writingSample": "During our Islamabad Youth Policy Roundtable, panellists weighed whether secondary schools should prioritize technical coding labs or spoken communication workshops. Building on what our technology lead said, digital literacy unlocks modern careers; however, another perspective rightly highlighted that students struggle to pitch projects without articulate speaking. Where both views intersect is clear: both perspectives share the same underlying goal of preparing adaptable, confident graduates. Once our panel acknowledged this common ground, we synthesized a coherent long-term consensus — schools should pair hands-on STEM labs with weekly student presentations so technical mastery and fluent communication reinforce each other.",
+          "writingPrompt": "Write an 85–120 word roundtable reflection synthesizing two divergent perspectives on future student skills (digital literacy vs. fluent speaking), showing common ground and a coherent path to consensus.",
+          "writingPlaceholder": "Example: During our Youth Policy Roundtable, panellists explored whether schools should prioritize coding labs or spoken fluency...",
+          "writingSample": "During our Youth Policy Roundtable, panellists weighed whether secondary schools should prioritize technical coding labs or spoken communication workshops. Building on what our technology lead said, digital literacy unlocks modern careers; however, another perspective rightly highlighted that students struggle to pitch projects without articulate speaking. Where both views intersect is clear: both perspectives share the same underlying goal of preparing adaptable, confident graduates. Once our panel acknowledged this common ground, we synthesized a coherent long-term consensus — schools should pair hands-on STEM labs with weekly student presentations so technical mastery and fluent communication reinforce each other.",
           "rubricKeywords": [
             "build",
             "perspective",
@@ -41989,7 +41989,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "spiralReview": {
             "fromUnitId": "u24",
-            "prompt": "Bridge from Unit 23: bring your executive agenda-chairing, transparent alignment, and concise recap discipline into Islamabad’s Youth Policy Roundtable to synthesize diverse viewpoints into consensus.",
+            "prompt": "Bridge from Unit 23: bring your executive agenda-chairing, transparent alignment, and concise recap discipline into the Youth Policy Roundtable to synthesize diverse viewpoints into consensus.",
             "answerHint": "Try \"Building on Tariq’s evidence regarding rural schools, both perspectives align on our core priority of practical future skills — let us synthesize common ground and confirm actionable next steps.\""
           },
           "connectedSpeech": [
@@ -42007,7 +42007,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "During an Islamabad policy roundtable when linking two seemingly opposing panellists:",
+            "situation": "During a policy roundtable when linking two seemingly opposing panellists:",
             "phrases": [
               "I would like to build on what Fatima said about digital labs while linking it to rural reading access.",
               "To synthesize both speakers cleanly, both perspectives share the same underlying goal of confident youth.",
@@ -42027,11 +42027,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 9,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Express nuanced trade-offs and diplomatic disagreement during a Lahore youth forum on balancing digital tools, reading, and outdoor play while dropping blunt rejections and redundant phrases.",
+          "whatToDo": "Express nuanced trade-offs and diplomatic disagreement during a youth forum on balancing digital tools, reading, and outdoor play while dropping blunt rejections and redundant phrases.",
           "whyMatters": "Mature speakers rarely frame complex issues as black-and-white — diplomatic nuance persuades listeners far better than blunt dismissals like \"totally wrong\".",
           "urduIntro": "اس سبق میں آپ حساس موضوعات پر لطیف فرق (nuance) اور شائستہ اختلافِ رائے بیان کرنا سیکھیں گے، اور \"This point is totally wrong\" یا \"In actual reality\" کے بجائے پُروقار علمی جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "City Youth Forum on Balancing Technology, Reading & Outdoor Play — Lahore",
+            "setting": "City Youth Forum on Balancing Technology, Reading & Outdoor Play",
             "role": "Senior student panellist offering a nuanced, diplomatic counter-perspective on classroom tablet use",
             "goal": "Weigh short-term versus long-term trade-offs cleanly while avoiding \"totally wrong\" and redundant \"In actual reality\"."
           },
@@ -42094,9 +42094,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Bilal",
-              "line": "At today's Lahore City Youth Forum, one speaker argued that schools should replace every printed book with tablets immediately. How should we respond?",
+              "line": "At today's City Youth Forum, one speaker argued that schools should replace every printed book with tablets immediately. How should we respond?",
               "highlight": "replace every printed book with tablets",
-              "urduGloss": "آج کے لاہور سٹی یوتھ فورم میں ایک مقرر نے دلائل دیے کہ اسکولوں کو فوری طور پر تمام مطبوعہ کتابیں ٹیبلیٹس سے بدل دینی چاہئیں۔ ہمیں کیا جواب دینا چاہیے؟"
+              "urduGloss": "آج کے سٹی یوتھ فورم میں ایک مقرر نے دلائل دیے کہ اسکولوں کو فوری طور پر تمام مطبوعہ کتابیں ٹیبلیٹس سے بدل دینی چاہئیں۔ ہمیں کیا جواب دینا چاہیے؟"
             },
             {
               "speaker": "Hina",
@@ -42112,9 +42112,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Hina",
-              "line": "Exactly — and add: in practice, Lahore schools thrive when guided digital tools complement printed libraries and outdoor play rather than erasing them.",
+              "line": "Exactly — and add: in practice, schools thrive when guided digital tools complement printed libraries and outdoor play rather than erasing them.",
               "highlight": "in practice",
-              "urduGloss": "بالکل — اور شامل کریں: عملی طور پر لاہور کے اسکول تب ترقی کرتے ہیں جب رہنمائی یافتہ ڈیجیٹل آلات مطبوعہ لائبریریوں اور بیرونی کھیلوں کو مٹانے کے بجائے ان کے معاون بنیں۔"
+              "urduGloss": "بالکل — اور شامل کریں: عملی طور پر اسکول کے تب ترقی کرتے ہیں جب رہنمائی یافتہ ڈیجیٹل آلات مطبوعہ لائبریریوں اور بیرونی کھیلوں کو مٹانے کے بجائے ان کے معاون بنیں۔"
             },
             {
               "speaker": "Bilal",
@@ -42147,7 +42147,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "I see the concern, though the evidence points in a different direction regarding long-term reading focus.",
             "While digital alerts seem convenient in the short term, in practice balanced habits build coherent thinking."
           ],
-          "speakPrompt": "Deliver a nuanced 90-second response at the Lahore Youth Forum addressing a classmate who says schools should replace all paper books and outdoor breaks with tablets. Disagree diplomatically, contrast short-term vs. long-term effects, and use \"in practice\" cleanly.",
+          "speakPrompt": "Deliver a nuanced 90-second response at the Youth Forum addressing a classmate who says schools should replace all paper books and outdoor breaks with tablets. Disagree diplomatically, contrast short-term vs. long-term effects, and use \"in practice\" cleanly.",
           "speakStarter": "\"I appreciate that perspective in the short term; however, the evidence points in a different direction over time. In practice, recognizing nuance means balancing ______ with ______.\"",
           "speakingFrame": [
             "1. Diplomatic acknowledgment: \"I see the appeal of ______ in the short term; however, the evidence points in a different direction regarding ______.\"",
@@ -42157,7 +42157,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. ______ practice, thriving Lahore schools balance guided digital labs with quiet reading rooms.",
+              "prompt": "1. ______ practice, thriving schools balance guided digital labs with quiet reading rooms.",
               "opts": [
                 "In actual reality",
                 "In",
@@ -42216,9 +42216,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Diplomatic validation + evidence-based nuance exemplifies capstone public discourse."
             }
           ],
-          "writingPrompt": "Write an 85–120 word diplomatic counter-argument for the Lahore City Youth Forum arguing for a balanced blend of digital tools, print reading, and outdoor play rather than replacing everything with screens.",
-          "writingPlaceholder": "Example: At our Lahore City Youth Forum, some speakers urged campuses to replace printed libraries entirely with tablets...",
-          "writingSample": "At our Lahore City Youth Forum, some advocates suggested replacing printed libraries entirely with classroom tablets. While digital access certainly boosts quick lookup and audio practice in the short term, I see a different nuance: over time, unguided screens can tire young eyes and fragment deep reading. I appreciate the concern about keeping education modern, though classroom evidence points in a different direction when technology crowds out quiet books and outdoor sports. In practice, schools achieve far stronger long-term resilience by pairing purposeful digital labs with shaded playgrounds and lively print shelves, creating a coherent, diplomatic balance for every learner.",
+          "writingPrompt": "Write an 85–120 word diplomatic counter-argument for the City Youth Forum arguing for a balanced blend of digital tools, print reading, and outdoor play rather than replacing everything with screens.",
+          "writingPlaceholder": "Example: At our City Youth Forum, some speakers urged campuses to replace printed libraries entirely with tablets...",
+          "writingSample": "At our City Youth Forum, some advocates suggested replacing printed libraries entirely with classroom tablets. While digital access certainly boosts quick lookup and audio practice in the short term, I see a different nuance: over time, unguided screens can tire young eyes and fragment deep reading. I appreciate the concern about keeping education modern, though classroom evidence points in a different direction when technology crowds out quiet books and outdoor sports. In practice, schools achieve far stronger long-term resilience by pairing purposeful digital labs with shaded playgrounds and lively print shelves, creating a coherent, diplomatic balance for every learner.",
           "rubricKeywords": [
             "nuance",
             "diplomatic",
@@ -42247,7 +42247,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "At Lahore’s City Youth Forum when softening a disagreement or removing redundancy live:",
+            "situation": "At the City Youth Forum when softening a disagreement or removing redundancy live:",
             "phrases": [
               "I see the concern about screen fatigue; however, the evidence points in a slightly different direction for guided audio tools.",
               "Sorry — in practice (not \"in actual reality\"), strong schools balance modern labs with quiet print libraries.",
@@ -42267,11 +42267,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Moderate a live regional youth summit panel in Quetta — opening smoothly, inviting diverse voices with precise prepositions, handling spontaneous audience Q&A, and guiding timing diplomatically.",
+          "whatToDo": "Moderate a live regional youth summit panel — opening smoothly, inviting diverse voices with precise prepositions, handling spontaneous audience Q&A, and guiding timing diplomatically.",
           "whyMatters": "Moderating a live panel tests true independent fluency: listening closely, managing time gracefully, and keeping speakers energized without ever sounding abrupt.",
-          "urduIntro": "اس رول پلے سبق میں آپ کوئٹہ ریجنل یوتھ سمٹ میں لائیو پینل کی نظامت (moderation) کرنا سیکھیں گے — اور \"perspective on water resilience\" نیز \"Mindful of our time, could you share one closing takeaway?\" جیسے پُروقار جملے استعمال کریں گے۔",
+          "urduIntro": "اس رول پلے سبق میں آپ ریجنل یوتھ سمٹ میں لائیو پینل کی نظامت (moderation) کرنا سیکھیں گے — اور \"perspective on water resilience\" نیز \"Mindful of our time, could you share one closing takeaway?\" جیسے پُروقار جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "Annual Regional Youth Summit Panel on Climate Resilience & Education — Quetta",
+            "setting": "Annual Regional Youth Summit Panel on Climate Resilience & Education",
             "role": "Lead student moderator guiding two panellists and a spontaneous audience question on water resilience",
             "goal": "Open warmly, invite perspectives cleanly, handle a spontaneous follow-up, and keep time diplomatically while avoiding \"regarding about\" and \"finish fast\"."
           },
@@ -42288,7 +42288,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             {
               "title": "Ask for a \"Perspective On [Topic]\" (Never \"Regarding About\")",
               "rule": "Say \"Could you share your perspective on water resilience?\" or \"regarding water conservation\" — never combine \"regarding\" and \"about\".",
-              "example": "Sana, could you share your perspective on how Quetta schools can conserve winter rainwater?"
+              "example": "Sana, could you share your perspective on how schools can conserve winter rainwater?"
             },
             {
               "title": "Manage Time With \"Mindful of Our Time...\"",
@@ -42305,7 +42305,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Could you share your perspective on climate resilience? Building on that insight, let us hear from our second panellist — and mindful of our time, could each of you share one closing takeaway?\"",
           "examples": [
             {
-              "sentence": "To moderate this Quetta summit fairly, I will invite each panellist to share their perspective on water resilience.",
+              "sentence": "To moderate this summit fairly, I will invite each panellist to share their perspective on water resilience.",
               "tip": "Uses \"moderate\" and \"perspective on\" cleanly with zero \"regarding about\"."
             },
             {
@@ -42319,8 +42319,8 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           ],
           "l1Traps": [
             {
-              "commonSlip": "Please give your views regarding about water conservation in Quetta.",
-              "naturalEnglish": "Could you share your perspective on water conservation in Quetta?",
+              "commonSlip": "Please give your views regarding about water conservation.",
+              "naturalEnglish": "Could you share your perspective on water conservation?",
               "urduHint": "\"regarding\" کا مطلب خود \"کے بارے میں\" ہے، اس لیے اس کے ساتھ \"about\" لگانا دوہرا پن ہے؛ فصیح ماڈریٹر سوال \"Could you share your perspective on...?\" ہے۔",
               "explanation": "Never combine \"regarding\" and \"about\" — write either \"regarding [topic]\" or the warmer panel phrase \"your perspective on [topic]\"."
             },
@@ -42334,15 +42334,15 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Moderator Ayesha",
-              "line": "Good morning, everyone, and welcome to the Quetta Regional Youth Summit! Usman, could you open by sharing your perspective on climate resilience in local schools?",
+              "line": "Good morning, everyone, and welcome to the Regional Youth Summit! Usman, could you open by sharing your perspective on climate resilience in local schools?",
               "highlight": "sharing your perspective on climate resilience",
-              "urduGloss": "صبح بخیر، اور کوئٹہ ریجنل یوتھ سمٹ میں سب کو خوش آمدید! عثمان، کیا آپ مقامی اسکولوں میں ماحولیاتی لچک پر اپنا نقطۂ نظر پیش کر کے آغاز کر سکتے ہیں؟"
+              "urduGloss": "صبح بخیر، اور ریجنل یوتھ سمٹ میں سب کو خوش آمدید! عثمان، کیا آپ مقامی اسکولوں میں ماحولیاتی لچک پر اپنا نقطۂ نظر پیش کر کے آغاز کر سکتے ہیں؟"
             },
             {
               "speaker": "Usman",
-              "line": "Thank you for moderating, Ayesha! In Quetta, water conservation starts with fixing leaking campus pipes and installing simple rainwater barrels before winter snow melts.",
+              "line": "Thank you for moderating, Ayesha! water conservation starts with fixing leaking campus pipes and installing simple rainwater barrels before winter snow melts.",
               "highlight": "water conservation starts with",
-              "urduGloss": "عائشہ، نظامت کرنے کا شکریہ! کوئٹہ میں پانی کا تحفظ اسکول کے رسنے والے پائپ ٹھیک کرنے اور سردیوں کی برف پگھلنے سے پہلے بارش کے پانی کے ڈرم لگانے سے شروع ہوتا ہے۔"
+              "urduGloss": "عائشہ، نظامت کرنے کا شکریہ! پانی کا تحفظ اسکول کے رسنے والے پائپ ٹھیک کرنے اور سردیوں کی برف پگھلنے سے پہلے بارش کے پانی کے ڈرم لگانے سے شروع ہوتا ہے۔"
             },
             {
               "speaker": "Moderator Ayesha",
@@ -42380,15 +42380,15 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "word": "resilience",
               "stressGuide": "rih-ZIL-yuns",
               "ipa": "/rɪˈzɪl.i.əns/",
-              "tip": "Stress \"ZIL\" firmly when moderating climate-resilience panels in Quetta."
+              "tip": "Stress \"ZIL\" firmly when moderating climate-resilience panels."
             }
           ],
           "shadowLines": [
             "Could you share your perspective on water resilience before we open the floor to spontaneous questions?",
             "Mindful of our time, let us synthesize our consensus and invite one closing takeaway from each panellist."
           ],
-          "speakPrompt": "Role-play moderating a live 2-minute panel segment at the Quetta Regional Youth Summit on climate resilience and education. Open warmly, invite a speaker's perspective on water conservation, bridge a spontaneous audience question, and wrap up graciously on time.",
-          "speakStarter": "\"Welcome to our Quetta Youth Summit panel! First, could you share your perspective on ______? Building on that spontaneous question, ______. Mindful of our time, could you share one closing takeaway?\"",
+          "speakPrompt": "Role-play moderating a live 2-minute panel segment at the Regional Youth Summit on climate resilience and education. Open warmly, invite a speaker's perspective on water conservation, bridge a spontaneous audience question, and wrap up graciously on time.",
+          "speakStarter": "\"Welcome to our Youth Summit panel! First, could you share your perspective on ______? Building on that spontaneous question, ______. Mindful of our time, could you share one closing takeaway?\"",
           "speakingFrame": [
             "1. Open & invite: \"Welcome! To begin, could you share your perspective on ______?\"",
             "2. Bridge spontaneous Q&A: \"Thank you for that spontaneous question — building on ______, how does your approach ______?\"",
@@ -42397,7 +42397,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. Could you share your perspective ______ water resilience across Quetta’s school districts?",
+              "prompt": "1. Could you share your perspective ______ water resilience across the school districts?",
               "opts": [
                 "on",
                 "regarding about",
@@ -42456,9 +42456,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Gratitude + \"mindful of our time\" + clear handoff defines master panel moderation."
             }
           ],
-          "writingPrompt": "Write an 85–120 word moderator cue script for the Quetta Regional Youth Summit on Climate Resilience & Education, including a warm opening, a clean \"perspective on\" question, a spontaneous Q&A bridge, and a diplomatic time-check closing.",
-          "writingPlaceholder": "Example: Good morning and welcome to the Quetta Regional Youth Summit! As we moderate today's panel on climate resilience...",
-          "writingSample": "Good morning, and welcome to the Quetta Regional Youth Summit panel on climate resilience and education! To open our dialogue, Tariq, could you share your perspective on low-cost water conservation across local campuses? Building on that practical insight, Sana, how can student-led tree planting complement rainwater barrels for long-term resilience? We also welcome a spontaneous question from the front row asking how younger learners can participate without large grants — both panellists clearly see common ground in weekly student water audits. Mindful of our time, could each speaker leave our hall with one coherent closing takeaway as we synthesize today's consensus?",
+          "writingPrompt": "Write an 85–120 word moderator cue script for the Regional Youth Summit on Climate Resilience & Education, including a warm opening, a clean \"perspective on\" question, a spontaneous Q&A bridge, and a diplomatic time-check closing.",
+          "writingPlaceholder": "Example: Good morning and welcome to the Regional Youth Summit! As we moderate today's panel on climate resilience...",
+          "writingSample": "Good morning, and welcome to the Regional Youth Summit panel on climate resilience and education! To open our dialogue, Tariq, could you share your perspective on low-cost water conservation across local campuses? Building on that practical insight, Sana, how can student-led tree planting complement rainwater barrels for long-term resilience? We also welcome a spontaneous question from the front row asking how younger learners can participate without large grants — both panellists clearly see common ground in weekly student water audits. Mindful of our time, could each speaker leave our hall with one coherent closing takeaway as we synthesize today's consensus?",
           "rubricKeywords": [
             "moderate",
             "perspective",
@@ -42487,10 +42487,10 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "While moderating Quetta’s Regional Youth Summit when wrapping up a long speaker turn gracefully:",
+            "situation": "While moderating the Regional Youth Summit when wrapping up a long speaker turn gracefully:",
             "phrases": [
               "Mindful of our time, could you share one crisp closing takeaway so we hear from our next panellist?",
-              "Sorry — could you share your perspective on Quetta water resilience (without \"regarding about\")?",
+              "Sorry — could you share your perspective on water resilience (without \"regarding about\")?",
               "Thank you both for such spontaneous, constructive insights — notice the clear common ground emerging."
             ],
             "urduTip": "وقت کی پابندی کے لیے شائستگی سے کہیں: \"Mindful of our time, could you share one crisp closing takeaway?\""
@@ -42511,7 +42511,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Writing a tight policy communique demonstrates Advanced control over emphasis, inversion, and synthesis — skills prized in university writing and leadership reports.",
           "urduIntro": "اس سبق میں آپ اسٹوڈنٹ سمٹ کے اختتامی اعلامیے (communique) کے لیے ۹۰ تا ۱۲۰ الفاظ کا جامع خلاصہ لکھیں گے اور \"Not only does it save...\" نیز \"All panellists agreed\" جیسے اعلیٰ گرامر اصول استعمال کریں گے۔",
           "scenario": {
-            "setting": "Publishing the Student Summit Closing Communique — Media Centre, Peshawar",
+            "setting": "Publishing the Student Summit Closing Communique — Media Centre",
             "role": "Lead rapporteur drafting the summit's official one-paragraph synthesis and long-term policy takeaway",
             "goal": "Unite multiple stakeholder perspectives cleanly while mastering \"Not only does it save..., but it also...\" and \"All panellists agreed\" (never \"were agreed\")."
           },
@@ -42574,9 +42574,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Zainab",
-              "line": "Saad, our Peshawar Student Summit Closing Communique is ready for a final polish — does it synthesize all three panels into one coherent paragraph?",
+              "line": "Saad, our Student Summit Closing Communique is ready for a final polish — does it synthesize all three panels into one coherent paragraph?",
               "highlight": "synthesize all three panels into one coherent paragraph",
-              "urduGloss": "سعد، پشاور اسٹوڈنٹ سمٹ کا ہمارا اختتامی اعلامیہ آخری نکھار کے لیے تیار ہے — کیا یہ تینوں پینلز کو ایک مربوط پیراگراف میں یکجا کرتا ہے؟"
+              "urduGloss": "سعد، اسٹوڈنٹ سمٹ کا ہمارا اختتامی اعلامیہ آخری نکھار کے لیے تیار ہے — کیا یہ تینوں پینلز کو ایک مربوط پیراگراف میں یکجا کرتا ہے؟"
             },
             {
               "speaker": "Saad",
@@ -42598,9 +42598,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "speaker": "Zainab",
-              "line": "Reading it aloud now, every line flows with authority, nuance, and clear consensus — ready for the Peshawar Media Centre bulletin!",
+              "line": "Reading it aloud now, every line flows with authority, nuance, and clear consensus — ready for the Media Centre bulletin!",
               "highlight": "authority, nuance, and clear consensus",
-              "urduGloss": "اب بلند آواز میں پڑھنے پر ہر سطر اعتماد، لطیف توازن اور واضح اتفاقِ رائے کے ساتھ بہتی ہے — پشاور میڈیا سینٹر بلیٹن کے لیے تیار!"
+              "urduGloss": "اب بلند آواز میں پڑھنے پر ہر سطر اعتماد، لطیف توازن اور واضح اتفاقِ رائے کے ساتھ بہتی ہے — میڈیا سینٹر بلیٹن کے لیے تیار!"
             }
           ],
           "pronunciationFocus": [
@@ -42627,7 +42627,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Not only does our solar-library initiative save energy, but it also expands evening reading access.",
             "After weighing every perspective carefully, all panellists agreed on one coherent long-term takeaway."
           ],
-          "speakPrompt": "Present a crisp 90-second closing communique for the Peshawar Student Summit synthesizing three stakeholder perspectives (students, teachers, parents) into one realistic long-term policy takeaway, using \"Not only does...\" and active \"agreed\".",
+          "speakPrompt": "Present a crisp 90-second closing communique for the Student Summit synthesizing three stakeholder perspectives (students, teachers, parents) into one realistic long-term policy takeaway, using \"Not only does...\" and active \"agreed\".",
           "speakStarter": "\"To synthesize today's summit perspectives, all panellists agreed on one coherent long-term takeaway. Not only does ______, but it also ______.\"",
           "speakingFrame": [
             "1. Multi-stakeholder synthesis: \"Bringing together student, teacher, and parent perspectives, our summit identified common ground around ______.\"",
@@ -42645,11 +42645,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               ],
               "ans": "does",
               "category": "structure",
-              "explanation": "Fronted negative adverbial \"Not only\" requires subject-auxiliary inversion (\"Not only does ... save\")."
+              "explanation": "Fronted negative adverbial \"Not only\" requires subject-auxiliary inversion (\"Not only does... save\")."
             },
             {
               "id": "q2",
-              "prompt": "2. By the end of Peshawar’s summit, all five panellists ______ on three long-term priorities.",
+              "prompt": "2. By the end of the summit, all five panellists ______ on three long-term priorities.",
               "opts": [
                 "agreed",
                 "were agreed",
@@ -42685,7 +42685,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q5",
-              "prompt": "5. Last Friday our Peshawar press desk ______ the official summit synthesis across twelve partner schools.",
+              "prompt": "5. Last Friday our press desk ______ the official summit synthesis across twelve partner schools.",
               "opts": [
                 "distributed",
                 "distribute",
@@ -42696,9 +42696,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "\"Last Friday\" requires simple past tense \"distributed\"."
             }
           ],
-          "writingPrompt": "Write a cohesive 90–120 word Student Summit Closing Communique from Peshawar synthesizing student, teacher, and community viewpoints into one realistic long-term policy takeaway, using \"Not only does/do...\" and active \"All panellists agreed\".",
-          "writingPlaceholder": "Example: Following two days of diplomatic dialogue at the Peshawar Student Summit, delegates synthesized perspectives from students, educators, and parents...",
-          "writingSample": "Following two days of diplomatic dialogue at the Peshawar Student Summit, delegates synthesized perspectives from students, teachers, and neighbourhood parents into one coherent policy communique. While urban and rural campuses face distinct budget realities, every speaker recognized common ground around clean, well-lit learning spaces. Not only does pairing rooftop solar panels with student energy-audit clubs lower monthly utility bills, but it also extends safe evening reading hours during winter outages. After examining pilot data with healthy nuance, all panellists agreed on launching a shared ten-school toolkit next term. Our primary takeaway is clear: practical local habits anchored in youth leadership deliver lasting long-term resilience.",
+          "writingPrompt": "Write a cohesive 90–120 word Student Summit Closing Communique from our region synthesizing student, teacher, and community viewpoints into one realistic long-term policy takeaway, using \"Not only does/do...\" and active \"All panellists agreed\".",
+          "writingPlaceholder": "Example: Following two days of diplomatic dialogue at the Student Summit, delegates synthesized perspectives from students, educators, and parents...",
+          "writingSample": "Following two days of diplomatic dialogue at the Student Summit, delegates synthesized perspectives from students, teachers, and neighbourhood parents into one coherent policy communique. While urban and rural campuses face distinct budget realities, every speaker recognized common ground around clean, well-lit learning spaces. Not only does pairing rooftop solar panels with student energy-audit clubs lower monthly utility bills, but it also extends safe evening reading hours during winter outages. After examining pilot data with healthy nuance, all panellists agreed on launching a shared ten-school toolkit next term. Our primary takeaway is clear: practical local habits anchored in youth leadership deliver lasting long-term resilience.",
           "rubricKeywords": [
             "synthesize",
             "coherent",
@@ -42727,7 +42727,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             }
           ],
           "conversationalRepair": {
-            "situation": "In Peshawar’s media centre when polishing a summit closing communique for inversion and voice:",
+            "situation": "In the media centre when polishing a summit closing communique for inversion and voice:",
             "phrases": [
               "Sorry — not only does it save energy (using inversion \"does it\"), but it also lowers monthly school bills.",
               "Let me tighten that verb: all panellists agreed on our final takeaway, not \"were agreed\".",
@@ -42751,7 +42751,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "whyMatters": "Brilliant discussions fade overnight unless someone distills consensus into concrete next steps — facilitating actionable follow-through is what distinguishes speakers from real civic leaders.",
           "urduIntro": "اس سبق میں آپ مختلف فریقین کے مباحثے اور اتفاقِ رائے (consensus) کو واضح، قابلِ عمل سفارشات (actionable recommendations) اور عملی تکمیل (follow through) کے منصوبے میں ڈھالنا سیکھیں گے۔",
           "scenario": {
-            "setting": "Youth Policy Roundtable — Islamabad",
+            "setting": "Youth Policy Roundtable",
             "role": "Roundtable Rapporteur synthesizing inputs from parents, principals, and students into three actionable campus-literacy recommendations with clear 90-day ownership",
             "goal": "Facilitate consensus and articulate concrete next steps using \"actionable\", \"facilitate\", \"consensus\", and \"follow through\" cleanly."
           },
@@ -42785,7 +42785,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "goodExample": "\"Having reached consensus across parents, teachers, and students, let us facilitate genuine follow-through by adopting two actionable recommendations with clear Monday start dates and a thirty-day progress review.\"",
           "examples": [
             {
-              "sentence": "After hearing all three stakeholder groups, our Islamabad roundtable reached consensus on two actionable steps.",
+              "sentence": "After hearing all three stakeholder groups, our roundtable reached consensus on two actionable steps.",
               "tip": "Direct \"reached consensus on\" keeps policy speech crisp and idiomatic."
             },
             {
@@ -42814,9 +42814,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Moderator Hina",
-              "line": "We have heard thoughtful insights from parents, principals, and students across Islamabad — before closing, how do we ensure our debate leads to lasting change?",
+              "line": "We have heard thoughtful insights from parents, principals, and students across town — before closing, how do we ensure our debate leads to lasting change?",
               "highlight": "ensure our debate leads to lasting change",
-              "urduGloss": "ہم نے اسلام آباد بھر کے والدین، پرنسپلز اور طلبہ کی عمدہ آرا سن لیں — اختتام سے پہلے ہم یہ کیسے یقینی بنائیں کہ ہمارا مباحثہ دیرپا تبدیلی لائے؟"
+              "urduGloss": "ہم نے تمام والدین، پرنسپلز اور طلبہ کی عمدہ آرا سن لیں — اختتام سے پہلے ہم یہ کیسے یقینی بنائیں کہ ہمارا مباحثہ دیرپا تبدیلی لائے؟"
             },
             {
               "speaker": "Salman",
@@ -42873,7 +42873,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Having reached consensus across all stakeholders, let us adopt two actionable recommendations today.",
             "Assigning clear thirty-day owners will facilitate reliable follow-through across every campus."
           ],
-          "speakPrompt": "Deliver a 60-second rapporteur wrap-up at Islamabad’s Youth Policy Roundtable. Summarize the consensus reached across parents, teachers, and students, propose two concrete actionable recommendations (Who + What + By When), and explain how a 30-day review will facilitate lasting follow-through.",
+          "speakPrompt": "Deliver a 60-second rapporteur wrap-up at the Youth Policy Roundtable. Summarize the consensus reached across parents, teachers, and students, propose two concrete actionable recommendations (Who + What + By When), and explain how a 30-day review will facilitate lasting follow-through.",
           "speakStarter": "\"Across parents, teachers, and students, we have reached consensus on ______. To turn dialogue into impact, we propose two actionable recommendations: first, ______; second, ______. Naming campus liaisons will facilitate reliable follow-through within ______.\"",
           "speakingFrame": [
             "State the multi-stakeholder consensus directly (\"reached consensus on...\").",
@@ -42883,7 +42883,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. After weighing parent, teacher, and student views, the Islamabad roundtable reached ______ on two priorities.",
+              "prompt": "1. After weighing parent, teacher, and student views, the roundtable reached ______ on two priorities.",
               "opts": [
                 "on a consensus",
                 "consensus",
@@ -42942,9 +42942,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Synthesizing consensus + specific timeline + review owner exemplifies executive capstone poise."
             }
           ],
-          "writingPrompt": "Write an 86–106 word Islamabad Youth Policy Roundtable summary capturing the consensus reached among parents, teachers, and students, two actionable recommendations with timelines, and how campus liaisons will facilitate follow-through.",
-          "writingPlaceholder": "Example: Concluding our Youth Policy Roundtable in Islamabad, parents, teachers, and student leaders reached broad consensus on strengthening everyday spoken English...",
-          "writingSample": "Concluding our Youth Policy Roundtable in Islamabad, parents, teachers, and student leaders reached broad consensus on embedding lively spoken English across everyday campus routines. Rather than closing with vague aspirations, our rapporteur team translated shared priorities into two actionable recommendations: launching fifteen-minute paired speaking warmups every Tuesday and Thursday morning, and publishing concise monthly reading digests in school newsletters. To facilitate dependable follow-through once regular exam schedules intensify, every participating campus nominated one faculty and one student liaison to share a thirty-day implementation review. Clear ownership transforms thoughtful policy debate into lasting civic progress.",
+          "writingPrompt": "Write an 86–106 word Youth Policy Roundtable summary capturing the consensus reached among parents, teachers, and students, two actionable recommendations with timelines, and how campus liaisons will facilitate follow-through.",
+          "writingPlaceholder": "Example: Concluding our Youth Policy Roundtable, parents, teachers, and student leaders reached broad consensus on strengthening everyday spoken English...",
+          "writingSample": "Concluding our Youth Policy Roundtable, parents, teachers, and student leaders reached broad consensus on embedding lively spoken English across everyday campus routines. Rather than closing with vague aspirations, our rapporteur team translated shared priorities into two actionable recommendations: launching fifteen-minute paired speaking warmups every Tuesday and Thursday morning, and publishing concise monthly reading digests in school newsletters. To facilitate dependable follow-through once regular exam schedules intensify, every participating campus nominated one faculty and one student liaison to share a thirty-day implementation review. Clear ownership transforms thoughtful policy debate into lasting civic progress.",
           "rubricKeywords": [
             "consensus",
             "actionable",
@@ -42993,11 +42993,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 10,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Moderate a lively 6-turn live town-hall Q&A on Lahore’s Annual SpeakUp Stage — fielding an unexpected off-topic audience tangent with warm diplomacy, steering conversation effortlessly back to core themes, and synthesizing common ground spontaneously under stage lights.",
-          "whyMatters": "Live audience Q&A is the pinnacle of spontaneous public speaking: redirecting tangents graciously without embarrassing a guest proves complete mastery of tone, timing, and synthesis.",
-          "urduIntro": "لاہور کے سالانہ اسپیک اپ ٹاؤن ہال اسٹیج پر چھ جملوں کے تیز رفتار مکالمے کے ذریعے لائیو سامعین کے غیر متوقع سوالات سنبھالنے، موضوع سے ہٹنے والی بات کو شائستگی سے واپس لانے اور مشترکہ نکات یکجا کرنے کی مشق کریں۔",
+          "whatToDo": "Moderate a lively 6-turn live town-hall Q&An on the Annual SpeakUp Stage — fielding an unexpected off-topic audience tangent with warm diplomacy, steering conversation effortlessly back to core themes, and synthesizing common ground spontaneously under stage lights.",
+          "whyMatters": "Live audience Q&An is the pinnacle of spontaneous public speaking: redirecting tangents graciously without embarrassing a guest proves complete mastery of tone, timing, and synthesis.",
+          "urduIntro": "اسکول کے سالانہ اسپیک اپ ٹاؤن ہال اسٹیج پر چھ جملوں کے تیز رفتار مکالمے کے ذریعے لائیو سامعین کے غیر متوقع سوالات سنبھالنے، موضوع سے ہٹنے والی بات کو شائستگی سے واپس لانے اور مشترکہ نکات یکجا کرنے کی مشق کریں۔",
           "scenario": {
-            "setting": "Annual SpeakUp Town-Hall Stage — Lahore",
+            "setting": "Annual SpeakUp Town-Hall Stage",
             "role": "Lead Student Moderator running open-floor audience Q&A when an enthusiastic guest starts a long tangent about highway construction during an education-fluency panel",
             "goal": "Redirect tangents diplomatically, invite spontaneous panel input, and synthesize common ground using \"moderate\", \"diplomatic\", \"spontaneous\", \"common ground\", and \"synthesize\"."
           },
@@ -43060,9 +43060,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Audience Guest",
-              "line": "Thank you for the microphone here in Lahore! Actually, before asking about schools, I want to complain for five minutes about road paving delays along Canal Road!",
+              "line": "Thank you for the microphone here! Actually, before asking about schools, I want to complain for five minutes about road paving delays along Canal Road!",
               "highlight": "complain for five minutes about road paving delays",
-              "urduGloss": "لاہور میں مائیک دینے کا شکریہ! دراصل اسکولوں کے بارے میں پوچھنے سے پہلے میں پانچ منٹ نہر روڈ پر سڑک کی تاخیر کی شکایت کرنا چاہتا ہوں!"
+              "urduGloss": "مائیک دینے کا شکریہ! دراصل اسکولوں کے بارے میں پوچھنے سے پہلے میں پانچ منٹ نہر روڈ پر سڑک کی تاخیر کی شکایت کرنا چاہتا ہوں!"
             },
             {
               "speaker": "Moderator Amina",
@@ -43119,7 +43119,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Thank you for raising that point — to keep our panel focused, let us bridge back to student fluency.",
             "Mindful of our schedule, let me synthesize the inspiring common ground shared across tonight’s town hall."
           ],
-          "speakPrompt": "Moderate a 60-second live town-hall Q&A moment on Lahore’s Annual SpeakUp Stage. Diplomatically redirect a well-meaning audience tangent about city traffic back to student speaking clubs, invite one brief spontaneous reaction, and synthesize the evening’s common ground before closing on time.",
+          "speakPrompt": "Moderate a 60-second live town-hall Q&A moment on the Annual SpeakUp Stage. Diplomatically redirect a well-meaning audience tangent about city traffic back to student speaking clubs, invite one brief spontaneous reaction, and synthesize the evening’s common ground before closing on time.",
           "speakStarter": "\"Thank you for raising ______ — to keep tonight’s panel focused on ______, let us bridge that back to ______. Mindful of our schedule, let me invite one spontaneous reaction before I synthesize the common ground we discovered tonight: ______.\"",
           "speakingFrame": [
             "Validate the guest warmly and redirect the tangent diplomatically.",
@@ -43153,7 +43153,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             },
             {
               "id": "q3",
-              "prompt": "3. Before closing the Lahore town hall, Amina helped ______ the common ground shared by all four speakers.",
+              "prompt": "3. Before closing the town hall, Amina helped ______ the common ground shared by all four speakers.",
               "opts": [
                 "synthesizing",
                 "synthesizes",
@@ -43188,9 +43188,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "explanation": "Courteous acknowledgement + creative thematic bridging is the gold standard of public moderation."
             }
           ],
-          "writingPrompt": "Write an 86–106 word reflection on moderating live audience Q&A on Lahore’s Annual SpeakUp Stage, describing how you redirected a tangent diplomatically, invited spontaneous panel input, and synthesized common ground on time.",
-          "writingPlaceholder": "Example: Moderating live audience Q&A on Lahore’s Annual SpeakUp Town-Hall Stage tested every diplomatic and spontaneous speaking skill I built this year...",
-          "writingSample": "Moderating live audience Q&A on Lahore’s Annual SpeakUp Town-Hall Stage tested every diplomatic and spontaneous speaking skill I built across twenty units. When an enthusiastic guest drifted onto a tangent about city road delays, rather than interrupting harshly, I thanked him warmly and bridged his commute concern straight back to why brief in-school speaking warmups protect access for busy learners. Inviting a crisp spontaneous reaction from our panellist restored lively energy immediately. Mindful of our closing clock, I synthesized the unmistakable common ground shared onstage, proving that respectful moderation transforms unpredictable crowds into unified civic dialogue.",
+          "writingPrompt": "Write an 86–106 word reflection on moderating live audience Q&An on the Annual SpeakUp Stage, describing how you redirected a tangent diplomatically, invited spontaneous panel input, and synthesized common ground on time.",
+          "writingPlaceholder": "Example: Moderating live audience Q&An on the Annual SpeakUp Town-Hall Stage tested every diplomatic and spontaneous speaking skill I built this year...",
+          "writingSample": "Moderating live audience Q&An on the Annual SpeakUp Town-Hall Stage tested every diplomatic and spontaneous speaking skill I built across twenty units. When an enthusiastic guest drifted onto a tangent about city road delays, rather than interrupting harshly, I thanked him warmly and bridged his commute concern straight back to why brief in-school speaking warmups protect access for busy learners. Inviting a crisp spontaneous reaction from our panellist restored lively energy immediately. Mindful of our closing clock, I synthesized the unmistakable common ground shared onstage, proving that respectful moderation transforms unpredictable crowds into unified civic dialogue.",
           "rubricKeywords": [
             "moderate",
             "diplomatic",
@@ -43239,11 +43239,11 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
         "speakingMin": 12,
         "grammarQuestionCount": 5,
         "content": {
-          "whatToDo": "Deliver an independent 3-minute SpeakUp by Mualim Capstone Fluency Showcase speech across our Karachi & Lahore live link — weaving personal growth, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.",
+          "whatToDo": "Deliver an independent 3-minute SpeakUp by Mualim Capstone Fluency Showcase speech across our live link — weaving personal growth, balanced evidence, spontaneous Q&A poise, and a memorable closing takeaway.",
           "whyMatters": "This final capstone celebrates your entire journey from Foundation Unit 1 to Advanced Unit 24 — proving you can think, synthesize, and communicate fluently in real-world English anywhere.",
           "urduIntro": "مبارک ہو! یہ معلم کے بیس یونٹس اور سو اسباق کے سفر کا اختتامی کیپ اسٹون شوکیس ہے۔ اس سبق میں آپ تین منٹ کا خودمختار خطاب پیش کریں گے اور \"Despite facing challenges\" نیز \"I look forward to using English confidently\" جیسے مکمل معیاری جملے استعمال کریں گے۔",
           "scenario": {
-            "setting": "National SpeakUp by Mualim Student Fluency Showcase — Grand Hall, Karachi & Lahore Live Link",
+            "setting": "National SpeakUp by Mualim Student Fluency Showcase — Grand Hall & Live Inter-City Link",
             "role": "Graduating SpeakUp by Mualim student speaker delivering a 3-minute capstone reflection and real-world synthesis live to peers, teachers, and families",
             "goal": "Deliver an unscripted, poised 3-minute capstone synthesis combining balanced evidence, diplomatic nuance, and crisp closing accuracy (\"Despite facing...\", \"I look forward to using...\")."
           },
@@ -43306,9 +43306,9 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "modelDialogue": [
             {
               "speaker": "Host Mariam",
-              "line": "Welcome across our Karachi and Lahore live link to the National SpeakUp by Mualim Student Fluency Showcase! Bilal, as a graduating speaker, what stands out most from your 20-unit journey?",
+              "line": "Welcome across our live inter-city link to the National SpeakUp by Mualim Student Fluency Showcase! Bilal, as a graduating speaker, what stands out most from your 20-unit journey?",
               "highlight": "National SpeakUp by Mualim Student Fluency Showcase",
-              "urduGloss": "کراچی اور لاہور کے براہِ راست رابطے پر نیشنل معلم اسٹوڈنٹ فلوئنسی شوکیس میں خوش آمدید! بلال، ایک فارغ التحصیل مقرر کے طور پر آپ کے ۲۰ یونٹس کے سفر میں سب سے نمایاں بات کیا رہی؟"
+              "urduGloss": "بین الاضلاعی براہِ راست رابطے پر نیشنل معلم اسٹوڈنٹ فلوئنسی شوکیس میں خوش آمدید! بلال، ایک فارغ التحصیل مقرر کے طور پر آپ کے ۲۰ یونٹس کے سفر میں سب سے نمایاں بات کیا رہی؟"
             },
             {
               "speaker": "Bilal",
@@ -43320,7 +43320,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
               "speaker": "Host Mariam",
               "line": "A spontaneous audience question from Lahore just arrived: how will you synthesize these skills beyond school classrooms?",
               "highlight": "how will you synthesize these skills",
-              "urduGloss": "لاہور سے سامعین کا ایک برجستہ سوال ابھی آیا ہے: آپ اسکول کی کلاسوں سے باہر ان مہارتوں کو کیسے یکجا کریں گے؟"
+              "urduGloss": "مختلف شہروں سے سامعین کا ایک برجستہ سوال ابھی آیا ہے: آپ اسکول کی کلاسوں سے باہر ان مہارتوں کو کیسے یکجا کریں گے؟"
             },
             {
               "speaker": "Bilal",
@@ -43359,7 +43359,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
             "Despite facing early speaking nerves, daily practice gave me the calm confidence to respond spontaneously.",
             "I look forward to using English confidently to synthesize perspectives, moderate discussions, and drive long-term impact."
           ],
-          "speakPrompt": "Deliver your crowning 3-minute SpeakUp by Mualim Capstone Fluency Showcase speech across Karachi & Lahore: reflect on a challenge you overcame (\"Despite...\"), synthesize how speaking, evidence, and diplomacy solve real-world problems, and close with what you look forward to doing next.",
+          "speakPrompt": "Deliver your crowning 3-minute SpeakUp by Mualim Capstone Fluency Showcase speech across town: reflect on a challenge you overcame (\"Despite...\"), synthesize how speaking, evidence, and diplomacy solve real-world problems, and close with what you look forward to doing next.",
           "speakStarter": "\"Despite facing ______ when I began, consistent practice taught me to speak with poise and nuance. Not only can I now ______, but I also look forward to using English confidently to ______.\"",
           "speakingFrame": [
             "1. Growth reflection: \"Despite facing ______ early on, daily practice taught me to think and speak spontaneously.\"",
@@ -43369,7 +43369,7 @@ export const GENERATED_CURRICULUM_UNITS: CurriculumUnit[] = [
           "grammarQs": [
             {
               "id": "q1",
-              "prompt": "1. ______ facing initial stage nerves in Unit 1, our Karachi–Lahore cohort delivered fluent capstone talks.",
+              "prompt": "1. ______ facing initial stage nerves in Unit 1, our graduating cohort delivered fluent capstone talks.",
               "opts": [
                 "Despite of",
                 "Despite",

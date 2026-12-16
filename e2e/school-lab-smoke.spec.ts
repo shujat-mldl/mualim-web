@@ -276,13 +276,43 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     const xpPill = page.locator('.xp-pill-top');
     const initialXp = parseXpCount(await xpPill.textContent());
 
-    // --- Step 1: Spot the Slip + 15-Second Spoken Warm-Up (active Cobalt recording + XP increment) ---
-    const revealSlipBtn = page.getByRole('button', {
-      name: /Reveal Natural Fix|Reveal Natural English/,
+    // --- Step 1: Interactive Whole-Sentence Spot the Slip (error modal w/ zero spoilers -> inline success w/ zero modal) + 15-Second Spoken Warm-Up ---
+    const spotSlipCard = page.locator('[data-tour="step1-spot-slip"]');
+    await expect(spotSlipCard).toBeVisible();
+    const slipTextarea = spotSlipCard.locator('textarea.slip-rewrite-input');
+    const checkSlipBtn = spotSlipCard.getByRole('button', {
+      name: /Check My Fix/i,
     });
-    if (await revealSlipBtn.isVisible()) {
-      await revealSlipBtn.click();
-    }
+
+    // Branch A (Incorrect / Unfixed Slip): opens zero-spoiler diagnostic modal and NEVER leaks the answer
+    await slipTextarea.fill(
+      'The gate was build in 1673 and the walls preserved well.'
+    );
+    await checkSlipBtn.click();
+
+    const slipDialog = page.getByRole('dialog');
+    await expect(slipDialog).toBeVisible();
+    await expect(slipDialog).toContainText('How to Spot & Fix It');
+    await expect(slipDialog).not.toContainText(
+      'The gate was built in 1673 and the walls were preserved well.'
+    );
+
+    await slipDialog
+      .getByRole('button', { name: 'Edit My Sentence & Try Again' })
+      .click();
+    await expect(slipDialog).toBeHidden();
+
+    // Branch B (Correct Whole-Sentence Fix): strictly inline emerald feedback with NO modal popup
+    await slipTextarea.fill(
+      'The gate was built in 1673 and the walls were preserved well.'
+    );
+    await checkSlipBtn.click();
+
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(spotSlipCard.getByText('Slip Spotted & Fixed!')).toBeVisible();
+    await expect(
+      spotSlipCard.getByRole('button', { name: 'Hear Natural Fix' })
+    ).toBeVisible();
 
     await page.getByRole('button', { name: 'Record 15-Sec Warm-Up' }).click();
     await expect(

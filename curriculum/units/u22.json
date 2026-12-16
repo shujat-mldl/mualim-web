@@ -101,7 +101,7 @@
       "word": "on behalf of",
       "ipa": "/ɒn bɪˈhɑːf əv/",
       "urdu": "کی جانب سے",
-      "ex": "I am calling on behalf of our Multan robotics club to confirm tomorrow’s order."
+      "ex": "I am calling on behalf of our robotics club to confirm tomorrow’s order."
     }
   ],
   "requiresCheckpoint": false,
@@ -115,11 +115,11 @@
       "totalMin": 13,
       "speakingMin": 8,
       "content": {
-        "whatToDo": "Ask natural price, stock, and warranty questions aloud while comparing dictionaries, calculators, and study supplies at a busy Lahore bookshop.",
+        "whatToDo": "Ask natural price, stock, and warranty questions aloud while comparing dictionaries, calculators, and study supplies at a busy bookshop.",
         "whyMatters": "Comparing features, prices, and warranties in clear English helps you make smart purchases and avoid costly surprises.",
         "urduIntro": "اس سبق میں آپ بک شاپ پر قیمت، اسٹاک کی دستیابی اور وارنٹی کے بارے میں درست اور شائستہ سوالات پوچھ کر بہتر انتخاب کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Urdu Bazaar Bookshop, Lahore",
+          "setting": "Local Bookshop & Stationery Counter",
           "role": "Student buying an English learner’s dictionary and scientific calculator for the new term",
           "goal": "Ask the price accurately, check whether a preferred edition is in stock, compare an affordable alternative, and confirm the warranty terms."
         },
@@ -134,7 +134,7 @@
         "urduConcept": "خریداری کے وقت تین واضح سوال پوچھیں: قیمت کے لیے \"How much does this cost?\"، دستیابی کے لیے \"Is it in stock or out of stock?\"، اور ضمانت کے لیے \"Does it come with a warranty?\"۔",
         "keyRules": [
           {
-            "title": "Ask Prices With \"Does ... Cost?\" or \"How Much Is...?\"",
+            "title": "Ask Prices With \"Does... Cost?\" or \"How Much Is...?\"",
             "rule": "Use \"How much does this dictionary cost?\" or \"How much is this calculator?\" — never \"How much price of this?\".",
             "example": "Excuse me, how much does this bilingual learner’s dictionary cost?"
           },
@@ -154,7 +154,7 @@
         "examples": [
           {
             "sentence": "Excuse me, how much does this learner’s dictionary cost compared to the paperback edition?",
-            "tip": "Accurate \"how much does ... cost\" + smooth comparison."
+            "tip": "Accurate \"how much does... cost\" + smooth comparison."
           },
           {
             "sentence": "If that edition is out of stock today, could you show me an affordable alternative?",
@@ -241,7 +241,7 @@
           "Excuse me, how much does this dictionary cost, and is the pocket edition currently out of stock?",
           "Before I decide, could I compare an affordable option and confirm whether the calculator includes a warranty?"
         ],
-        "speakPrompt": "You are shopping at an Urdu Bazaar bookshop in Lahore for a dictionary and a scientific calculator. Ask about price, stock, an affordable comparison, and warranty coverage politely.",
+        "speakPrompt": "You are shopping at an Urdu Bazaar bookshop for a dictionary and a scientific calculator. Ask about price, stock, an affordable comparison, and warranty coverage politely.",
         "speakStarter": "\"Excuse me, how much does this ______ cost? Since the ______ is out of stock, could I compare an affordable ______ and check the ______?\"",
         "speakingFrame": [
           "1. Ask price accurately: \"Excuse me, how much does this ______ cost?\"",
@@ -310,9 +310,9 @@
             "explanation": "Courteous phrasing + accurate comparison vocabulary makes any shop conversation smooth."
           }
         ],
-        "writingPrompt": "Write 75–95 words describing how you compared two study items at a Lahore bookshop, explaining how you checked prices, stock availability, affordability, and warranty terms before paying.",
-        "writingPlaceholder": "Example: Last Saturday I visited an Urdu Bazaar bookshop in Lahore to buy a learner’s dictionary and calculator...",
-        "writingSample": "Last Saturday I visited an Urdu Bazaar bookshop in Lahore to buy a dictionary and a scientific calculator for our science club. When I asked how much the pocket dictionary cost, the clerk explained that it was currently out of stock. Instead of rushing, I asked to compare a more affordable paperback edition that still included clear pronunciation notes. Before paying for the calculator, I politely confirmed whether it came with a one-year replacement warranty and made sure to keep the stamped receipt safely inside my bag.",
+        "writingPrompt": "Write 75–95 words describing how you compared two study items at a bookshop, explaining how you checked prices, stock availability, affordability, and warranty terms before paying.",
+        "writingPlaceholder": "Example: Last Saturday I visited an Urdu Bazaar bookshop to buy a learner’s dictionary and calculator...",
+        "writingSample": "Last Saturday I visited an Urdu Bazaar bookshop to buy a dictionary and a scientific calculator for our science club. When I asked how much the pocket dictionary cost, the clerk explained that it was currently out of stock. Instead of rushing, I asked to compare a more affordable paperback edition that still included clear pronunciation notes. Before paying for the calculator, I politely confirmed whether it came with a one-year replacement warranty and made sure to keep the stamped receipt safely inside my bag.",
         "rubricKeywords": [
           "out of stock",
           "affordable",
@@ -328,7 +328,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u14",
-          "prompt": "Bridge from Unit 10: apply the clear step-by-step tech thinking from explaining gadgets to comparing specifications and warranty terms at a Lahore bookshop.",
+          "prompt": "Bridge from Unit 10: apply the clear step-by-step tech thinking from explaining gadgets to comparing specifications and warranty terms at a bookshop.",
           "answerHint": "Try \"Because this calculator runs on dual solar power, it is more convenient — how much does it cost, and does it include a one-year warranty?\""
         },
         "connectedSpeech": [
@@ -369,7 +369,7 @@
         "whyMatters": "Staying factual and polite at a shop counter solves problems far faster than arguing or repeating redundant phrases like \"return back\".",
         "urduIntro": "اس سبق میں آپ خراب یا ناقص چیز کی رسید دکھا کر غصے کے بغیر شائستہ انداز میں تبدیلی (exchange) یا رقم واپسی (refund) کی درخواست کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Lab-Supply & Electronics Shop, Karachi",
+          "setting": "Lab-Supply & Electronics Shop",
           "role": "Student returning a newly bought computer-lab headset whose left speaker does not work",
           "goal": "State when you bought the headset, describe the defect factually, show the printed receipt, and ask politely for an exchange."
         },
@@ -391,7 +391,7 @@
           {
             "title": "Describe the Defect Factually With Present Perfect",
             "rule": "Use \"has been defective since...\" or \"has not worked since we opened the box\" instead of \"is not working since\".",
-            "example": "The left speaker has not worked since we tested it in the Karachi computer lab yesterday."
+            "example": "The left speaker has not worked since we tested it in the computer lab yesterday."
           },
           {
             "title": "Present Your Receipt & Check the Replacement Together",
@@ -408,7 +408,7 @@
           },
           {
             "sentence": "The microphone has been defective since I unpacked it, so could I exchange it under warranty?",
-            "tip": "Accurate present perfect + clean \"exchange ... under warranty\"."
+            "tip": "Accurate present perfect + clean \"exchange... under warranty\"."
           },
           {
             "sentence": "If that model is out of stock, would a full refund or store credit be possible?",
@@ -432,9 +432,9 @@
         "modelDialogue": [
           {
             "speaker": "Areeba",
-            "line": "Good afternoon! I bought this computer-lab headset at your Karachi store yesterday, and I brought my printed receipt.",
+            "line": "Good afternoon! I bought this computer-lab headset at your store yesterday, and I brought my printed receipt.",
             "highlight": "brought my printed receipt",
-            "urduGloss": "دوپہر بخیر! میں نے کل آپ کی کراچی دکان سے یہ کمپیوٹر لیب ہیڈسیٹ خریدا تھا، اور میں اپنی پرنٹ شدہ رسید ساتھ لائی ہوں۔"
+            "urduGloss": "دوپہر بخیر! میں نے کل آپ کی دکان سے یہ کمپیوٹر لیب ہیڈسیٹ خریدا تھا، اور میں اپنی پرنٹ شدہ رسید ساتھ لائی ہوں۔"
           },
           {
             "speaker": "Shop Manager",
@@ -485,7 +485,7 @@
           "Excuse me, I bought this headset yesterday and brought my receipt — the left side has been defective since unboxing.",
           "Could I exchange it for a working unit and test it at the counter to make sure it works?"
         ],
-        "speakPrompt": "You are back at an electronics shop in Karachi with a defective lab headset and your printed receipt. Calmly explain when you bought it, describe the fault, and request an exchange politely.",
+        "speakPrompt": "You are back at an electronics shop with a defective lab headset and your printed receipt. Calmly explain when you bought it, describe the fault, and request an exchange politely.",
         "speakStarter": "\"Good afternoon, I bought this ______ yesterday and have my ______. It has been ______ since ______, so could I ______?\"",
         "speakingFrame": [
           "1. Purchase + receipt: \"Good afternoon, I bought this ______ here yesterday and brought my printed receipt.\"",
@@ -531,7 +531,7 @@
           },
           {
             "id": "q4",
-            "prompt": "4. ______ I kept the printed receipt safely, the Karachi store manager approved my exchange in two minutes.",
+            "prompt": "4. ______ I kept the printed receipt safely, the store manager approved my exchange in two minutes.",
             "opts": [
               "Although",
               "Unless",
@@ -554,9 +554,9 @@
             "explanation": "Polite tone + receipt + factual defect gets fast, cooperative customer service."
           }
         ],
-        "writingPrompt": "Write 75–95 words describing how you calmly returned a defective lab headset at a Karachi electronics store using your printed receipt and verified the replacement unit.",
-        "writingPlaceholder": "Example: Yesterday I returned to the Karachi electronics shop after discovering that my new lab headset was defective...",
-        "writingSample": "Yesterday I returned to our Karachi electronics store after discovering that a new lab headset had a defective left speaker. Instead of getting upset, I handed over my printed receipt and explained calmly that the earpiece had not worked since we first tested it. The store manager apologized for the trouble and offered either a full refund or an immediate exchange under warranty. I chose to exchange it, and we tested the replacement together at the counter to make sure both channels sounded clear.",
+        "writingPrompt": "Write 75–95 words describing how you calmly returned a defective lab headset at an electronics store using your printed receipt and verified the replacement unit.",
+        "writingPlaceholder": "Example: Yesterday I returned to the electronics shop after discovering that my new lab headset was defective...",
+        "writingSample": "Yesterday I returned to our electronics store after discovering that a new lab headset had a defective left speaker. Instead of getting upset, I handed over my printed receipt and explained calmly that the earpiece had not worked since we first tested it. The store manager apologized for the trouble and offered either a full refund or an immediate exchange under warranty. I chose to exchange it, and we tested the replacement together at the counter to make sure both channels sounded clear.",
         "rubricKeywords": [
           "defective",
           "receipt",
@@ -604,11 +604,11 @@
       "totalMin": 15,
       "speakingMin": 9,
       "content": {
-        "whatToDo": "Act out a lively Islamabad–Rawalpindi Metro Bus station dialogue: ask about single fares, correct platforms, departure timings, transfers, and minor delays clearly.",
+        "whatToDo": "Act out a lively Metro Bus station dialogue: ask about single fares, correct platforms, departure timings, transfers, and minor delays clearly.",
         "whyMatters": "Navigating city bus stations, interchanges, and timetables accurately lets you commute independently to inter-school contests, libraries, and universities.",
         "urduIntro": "اس رول پلے میں آپ میٹرو بس اسٹیشن ڈیسک پر کرایہ (fare)، پلیٹ فارم، روانگی کے اوقات (departure) اور سواری بدلنے (transfer) کے بارے میں واضح سوالات پوچھنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Metro Bus Station Desk, Islamabad/Rawalpindi",
+          "setting": "Metro Bus Station Information Desk",
           "role": "Student commuting with a classmate from Saddar toward an Islamabad science expo and checking transfer steps",
           "goal": "Confirm the student fare, identify the right platform and next departure, check where to transfer, and ask if the bus is running behind."
         },
@@ -730,7 +730,7 @@
           "Excuse me, what is the single fare, and which platform serves the northbound bus to Islamabad?",
           "The next departure is running behind by five minutes, and we do not need to make a transfer at Faizabad."
         ],
-        "speakPrompt": "Role-play asking a Metro Bus station attendant in Islamabad/Rawalpindi about your route to a school event. Confirm the fare, right platform, next departure time, and whether a transfer is needed.",
+        "speakPrompt": "Role-play asking a Metro Bus station attendant about your route to a school event. Confirm the fare, right platform, next departure time, and whether a transfer is needed.",
         "speakStarter": "\"Excuse me, what is the single ______ to ______? Which ______ should we use, and do we need to make a ______?\"",
         "speakingFrame": [
           "1. Fare inquiry: \"Excuse me, what is the single fare from ______ to ______?\"",
@@ -799,8 +799,8 @@
             "explanation": "Polite opener + exact transit vocabulary (\"platform\", \"departure\") gets an instant, clear answer."
           }
         ],
-        "writingPrompt": "Write 75–95 words explaining how you and a classmate navigated the Islamabad–Rawalpindi Metro Bus to attend a school event, including fare, platform, departure timing, and transfer details.",
-        "writingPlaceholder": "Example: Last Tuesday my classmate and I took the Metro Bus from Rawalpindi to attend an Islamabad science fair...",
+        "writingPrompt": "Write 75–95 words explaining how you and a classmate navigated the Metro Bus to attend a school event, including fare, platform, departure timing, and transfer details.",
+        "writingPlaceholder": "Example: Last Tuesday my classmate and I took the Metro Bus from Rawalpindi to attend a science fair...",
         "writingSample": "Last Tuesday my classmate and I took the Metro Bus from Saddar to attend an Islamabad science expo. At the information desk, I politely asked about the single fare and learned that tapping a prepaid travel card is both affordable and convenient. The attendant directed us to Platform 2 and let us know that the next departure was running behind by five minutes because of rain. I also checked whether we needed a transfer at Faizabad, so we stayed calm and arrived right on time.",
         "rubricKeywords": [
           "fare",
@@ -853,7 +853,7 @@
         "whyMatters": "Asking for an estimate and turnaround time before approving a repair protects your budget and prevents misunderstandings with local technicians.",
         "urduIntro": "اس سبق میں آپ کمپیوٹر یا آلے کی خرابی کو درست الفاظ میں بیان کرنا، مرمت شروع ہونے سے پہلے لاگت کا تخمینہ (cost estimate) پوچھنا اور تحریری نوٹ لکھنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Computer Repair Counter, Faisalabad",
+          "setting": "Computer Repair Counter",
           "role": "Student bringing a school-club laptop with a loose hinge and weak battery to a local repair counter",
           "goal": "Describe both symptoms factually, ask for a written cost estimate and pickup day before repairs begin, and confirm whether replaced parts carry a warranty."
         },
@@ -916,9 +916,9 @@
         "modelDialogue": [
           {
             "speaker": "Technician Naveed",
-            "line": "Good afternoon! Welcome to Faisalabad Tech Care. What seems to be the issue with your school laptop?",
+            "line": "Good afternoon! Welcome to Campus Tech Care. What seems to be the issue with your school laptop?",
             "highlight": "What seems to be the issue",
-            "urduGloss": "دوپہر بخیر! فیصل آباد ٹیک کیئر میں خوش آمدید۔ آپ کے اسکول لیپ ٹاپ میں کیا مسئلہ لگ رہا ہے؟"
+            "urduGloss": "دوپہر بخیر! کیمپس ٹیک کیئر میں خوش آمدید۔ آپ کے اسکول لیپ ٹاپ میں کیا مسئلہ لگ رہا ہے؟"
           },
           {
             "speaker": "Mariam",
@@ -975,7 +975,7 @@
           "The left laptop hinge came loose, and could you give us a written cost estimate before starting the repair?",
           "Does the replacement battery include a warranty, and what pickup time would be most convenient?"
         ],
-        "speakPrompt": "Speak to a computer repair technician in Faisalabad on behalf of your school club. Describe two concrete device issues, ask for a written cost estimate before repairs start, and confirm pickup timing and warranty.",
+        "speakPrompt": "Speak to a computer repair technician on behalf of your school club. Describe two concrete device issues, ask for a written cost estimate before repairs start, and confirm pickup timing and warranty.",
         "speakStarter": "\"Good afternoon, the ______ on our club laptop ______. Before starting the repair, could you share a ______ and confirm ______?\"",
         "speakingFrame": [
           "1. Specific fault: \"Good afternoon — the ______ came loose, and the ______ stops working after twenty minutes.\"",
@@ -1009,7 +1009,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Yesterday our Faisalabad technician ______ the faulty battery and printed a clean intake receipt.",
+            "prompt": "3. Yesterday our technician ______ the faulty battery and printed a clean intake receipt.",
             "opts": [
               "tests",
               "testing",
@@ -1044,9 +1044,9 @@
             "explanation": "Polite, clear, and protects both budget and service quality."
           }
         ],
-        "writingPrompt": "Write a 75–95 word repair intake note for a Faisalabad computer counter explaining your club laptop’s symptoms, asking for a written cost estimate before work starts, and requesting pickup and warranty confirmation.",
-        "writingPlaceholder": "Example: Hello Faisalabad Tech Care team, I am submitting our school club laptop for a diagnostic check...",
-        "writingSample": "Hello Faisalabad Tech Care team, I am dropping off our school club laptop on behalf of our computer lab for a quick check. Last week the left screen hinge came loose, and the battery appears defective because it drains within twenty minutes. Before starting any repair, please share a written cost estimate so our teacher can approve an affordable option. Please also make sure our student folders stay untouched, confirm whether replacement parts include a warranty, and text us when pickup is convenient. Thank you!",
+        "writingPrompt": "Write a 75–95 word repair intake note for a computer counter explaining your club laptop’s symptoms, asking for a written cost estimate before work starts, and requesting pickup and warranty confirmation.",
+        "writingPlaceholder": "Example: Hello Campus Tech Care team, I am submitting our school club laptop for a diagnostic check...",
+        "writingSample": "Hello Campus Tech Care team, I am dropping off our school club laptop on behalf of our computer lab for a quick check. Last week the left screen hinge came loose, and the battery appears defective because it drains within twenty minutes. Before starting any repair, please share a written cost estimate so our teacher can approve an affordable option. Please also make sure our student folders stay untouched, confirm whether replacement parts include a warranty, and text us when pickup is convenient. Thank you!",
         "rubricKeywords": [
           "on behalf of",
           "defective",
@@ -1098,14 +1098,14 @@
         "whyMatters": "Students often coordinate certificates, banners, and event bookings — calling clearly on behalf of a group prevents costly printing or timing errors.",
         "urduIntro": "اس سبق میں آپ اپنے اسکول کلب کی جانب سے (on behalf of) پرنٹنگ شاپ پر فون کر کے آرڈر کی تعداد، درست ہجے اور وصولی کے وقت کی تصدیق (make sure) کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Printing Shop Call, Multan",
+          "setting": "Printing Shop Call",
           "role": "Club secretary calling a local print shop to confirm thirty debate certificates and two welcome banners before tomorrow’s showcase",
           "goal": "Introduce yourself cleanly with \"on behalf of\", verify exact spelling and quantity, confirm pickup timing, and request a printed receipt."
         },
         "spotTheSlip": {
           "prompt": "Spot the literal \"from my club side\" and \"do confirmation\" slips, then reveal the polished service call:",
           "slipSentence": "Hello, I am calling from my club side to do confirmation of thirty certificates — make ready before noon!",
-          "correctedSentence": "Good morning, I am calling on behalf of our Multan debate club to confirm our order of thirty certificates — will they be ready for pickup by noon?",
+          "correctedSentence": "Good morning, I am calling on behalf of our debate club to confirm our order of thirty certificates — will they be ready for pickup by noon?",
           "why": "Use \"on behalf of [group]\" (never \"from my club side\") and the direct verb \"confirm\" (never \"do confirmation\")."
         },
         "conceptTitle": "On Behalf Of + Confirm Details + Make Sure + Pickup Time",
@@ -1115,7 +1115,7 @@
           {
             "title": "Open With \"I Am Calling on Behalf Of...\"",
             "rule": "Introduce yourself and your group clearly right at the start (\"on behalf of our school debate club\") instead of \"from my club side\".",
-            "example": "Good morning, my name is Hina, and I am calling on behalf of our Multan school science club."
+            "example": "Good morning, my name is Hina, and I am calling on behalf of our school science club."
           },
           {
             "title": "Use Direct Action Verbs (\"Confirm\", Not \"Do Confirmation\")",
@@ -1132,7 +1132,7 @@
         "goodExample": "\"Good morning, I am calling on behalf of our school science club to confirm our order of thirty certificates. Could we double-check the spelling and confirm whether noon is convenient for pickup?\"",
         "examples": [
           {
-            "sentence": "Good morning, I am calling on behalf of our Multan debating society to confirm Order #204.",
+            "sentence": "Good morning, I am calling on behalf of our debating society to confirm Order #204.",
             "tip": "Clean professional call opener with \"on behalf of\"."
           },
           {
@@ -1161,9 +1161,9 @@
         "modelDialogue": [
           {
             "speaker": "Print Shop Owner",
-            "line": "Good morning, Chenab Print House in Multan. How may I assist you?",
+            "line": "Good morning, Campus Print House. How may I assist you?",
             "highlight": "How may I assist you?",
-            "urduGloss": "صبح بخیر، چناب پرنٹ ہاؤس ملتان۔ میں آپ کی کیا مدد کر سکتا ہوں؟"
+            "urduGloss": "صبح بخیر، کیمپس پرنٹ ہاؤس۔ میں آپ کی کیا مدد کر سکتا ہوں؟"
           },
           {
             "speaker": "Hina",
@@ -1217,10 +1217,10 @@
           }
         ],
         "shadowLines": [
-          "Good morning, I am calling on behalf of our Multan science club to confirm our certificate order.",
+          "Good morning, I am calling on behalf of our science club to confirm our certificate order.",
           "Could we make sure the spelling is accurate, and would eleven-thirty be convenient for pickup?"
         ],
-        "speakPrompt": "Make a 45–60 second phone call to a printing shop in Multan on behalf of your school club. Confirm the quantity of certificates, ask to check a proof for spelling, and confirm pickup timing and a printed receipt.",
+        "speakPrompt": "Make a 45–60 second phone call to a printing shop on behalf of your school club. Confirm the quantity of certificates, ask to check a proof for spelling, and confirm pickup timing and a printed receipt.",
         "speakStarter": "\"Good morning, I am calling on behalf of ______ to confirm ______. Could we make sure ______ before printing, and would ______ be convenient for pickup?\"",
         "speakingFrame": [
           "1. Introduce on behalf of group: \"Good morning, my name is ______, calling on behalf of ______.\"",
@@ -1230,7 +1230,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. Good morning, I am calling ______ our Multan school debating society to confirm our banner order.",
+            "prompt": "1. Good morning, I am calling ______ our school debating society to confirm our banner order.",
             "opts": [
               "from side of",
               "in behalf for",
@@ -1286,12 +1286,12 @@
             ],
             "ans": "Would eleven-thirty tomorrow be convenient for pickup, and could you prepare a printed receipt for our club records?",
             "category": "register",
-            "explanation": "\"Would ... be convenient\" + \"could you prepare a printed receipt\" models courteous service register."
+            "explanation": "\"Would... be convenient\" + \"could you prepare a printed receipt\" models courteous service register."
           }
         ],
-        "writingPrompt": "Write a 75–95 word confirmation message to a Multan print shop on behalf of your school club summarizing your certificate order, spelling check, convenient pickup time, and receipt request.",
-        "writingPlaceholder": "Example: Dear Chenab Print House team, I am writing on behalf of our Multan school science club to confirm...",
-        "writingSample": "Dear Chenab Print House team, I am writing on behalf of our Multan school science club to confirm Order #204 for tomorrow’s showcase. We have reviewed your proof photo carefully to make sure our school name and date are spelled accurately on all thirty certificates and two stage banners. Thank you for offering such an affordable student rate. Eleven-thirty tomorrow morning is very convenient for pickup, and we would appreciate a printed receipt for our teacher’s records. Warm regards, Hina.",
+        "writingPrompt": "Write a 75–95 word confirmation message to a print shop on behalf of your school club summarizing your certificate order, spelling check, convenient pickup time, and receipt request.",
+        "writingPlaceholder": "Example: Dear Chenab Print House team, I am writing on behalf of our school science club to confirm...",
+        "writingSample": "Dear Chenab Print House team, I am writing on behalf of our school science club to confirm Order #204 for tomorrow’s showcase. We have reviewed your proof photo carefully to make sure our school name and date are spelled accurately on all thirty certificates and two stage banners. Thank you for offering such an affordable student rate. Eleven-thirty tomorrow morning is very convenient for pickup, and we would appreciate a printed receipt for our teacher’s records. Warm regards, Hina.",
         "rubricKeywords": [
           "on behalf of",
           "confirm",
@@ -1343,7 +1343,7 @@
         "whyMatters": "Supply mix-ups happen at every school event and workplace — resolving them calmly with clear invoice numbers gets faster cooperation than shouting.",
         "urduIntro": "اس روانی رول پلے میں آپ اسکول ریسپشن پر موصول ہونے والے سامان کا بل (invoice) سے موازنہ کر کے غلطی یا کمی کو غصے کے بغیر پُرسکون انداز میں حل کرنا سیکھیں گے۔",
         "scenario": {
-          "setting": "School Main Reception, Gujranwala",
+          "setting": "School Main Reception",
           "role": "Student event coordinator checking a stationery delivery against Invoice #412 and calling the supplier calmly",
           "goal": "State the invoice number, explain neutrally which two packs are missing or swapped, and agree on a prompt replacement delivery before 2 PM."
         },
@@ -1360,7 +1360,7 @@
           {
             "title": "Use Neutral Framing (\"There Seems to Be a Mix-Up\")",
             "rule": "Avoid personal attacks (\"You always send wrong items!\"); say \"There seems to be a mix-up on Invoice #412.\"",
-            "example": "Good morning, there seems to be a mix-up on our Gujranwala school delivery under Invoice #412."
+            "example": "Good morning, there seems to be a mix-up on our school delivery under Invoice #412."
           },
           {
             "title": "State What Arrived vs. What Is Missing Clearly",
@@ -1374,7 +1374,7 @@
           }
         ],
         "badExample": "\"You sent wrong-wrong items! Two boxes missing, send right now only!\"",
-        "goodExample": "\"Good morning, I am calling on behalf of our Gujranwala campus about Invoice #412. There seems to be a mix-up — two marker packs are missing. Could we arrange a replacement delivery before two o’clock?\"",
+        "goodExample": "\"Good morning, I am calling on behalf of our campus about Invoice #412. There seems to be a mix-up — two marker packs are missing. Could we arrange a replacement delivery before two o’clock?\"",
         "examples": [
           {
             "sentence": "There seems to be a small mix-up on Invoice #412 that just arrived at our reception desk.",
@@ -1406,9 +1406,9 @@
         "modelDialogue": [
           {
             "speaker": "Zain",
-            "line": "Good morning! I am calling on behalf of Model School reception in Gujranwala regarding Invoice #412 that just arrived.",
+            "line": "Good morning! I am calling on behalf of Model School reception regarding Invoice #412 that just arrived.",
             "highlight": "regarding Invoice #412",
-            "urduGloss": "صبح بخیر! میں گوجرانوالہ کے ماڈل اسکول ریسپشن کی جانب سے انوائس نمبر 412 کے بارے میں فون کر رہا ہوں جو ابھی موصول ہوا ہے۔"
+            "urduGloss": "صبح بخیر! میں اسکول کے ماڈل اسکول ریسپشن کی جانب سے انوائس نمبر 412 کے بارے میں فون کر رہا ہوں جو ابھی موصول ہوا ہے۔"
           },
           {
             "speaker": "Supplier",
@@ -1465,7 +1465,7 @@
           "There seems to be a mix-up on Invoice #412 — two marker packs are missing from our delivery.",
           "We kept the sealed carton ready to exchange; could you arrange a replacement delivery before two o’clock?"
         ],
-        "speakPrompt": "Fluency sprint at school reception in Gujranwala: call the stationery supplier calmly after noticing missing marker packs and swapped notebooks on Invoice #412. Stay neutral, state exact counts, and confirm the replacement time.",
+        "speakPrompt": "Fluency sprint at school reception: call the stationery supplier calmly after noticing missing marker packs and swapped notebooks on Invoice #412. Stay neutral, state exact counts, and confirm the replacement time.",
         "speakStarter": "\"Good morning, I am calling on behalf of ______ about Invoice ______. There seems to be a mix-up — ______ are missing, so could you ______?\"",
         "speakingFrame": [
           "1. Neutral opening: \"Good morning, I am calling on behalf of ______ regarding Invoice #______.\"",
@@ -1499,7 +1499,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. Our Gujranwala coordinator called promptly to ______ a replacement delivery before two o’clock.",
+            "prompt": "3. Our coordinator called promptly to ______ a replacement delivery before two o’clock.",
             "opts": [
               "arrange",
               "force",
@@ -1534,9 +1534,9 @@
             "explanation": "Neutral framing + invoice number + constructive exchange plan resolves issues fast."
           }
         ],
-        "writingPrompt": "Write 75–95 words describing how you calmly resolved a mixed-up stationery delivery at your Gujranwala school reception using the printed invoice, clear counts, and a polite replacement schedule.",
-        "writingPlaceholder": "Example: This morning our Gujranwala school reception received a stationery delivery for the science fair...",
-        "writingSample": "This morning our Gujranwala school reception received a stationery delivery for the annual science fair. While checking the boxes against the printed invoice and receipt, I noticed a mix-up: we had received lined notebooks instead of graph pads, and two marker packs were missing. I called the supplier calmly on behalf of our school and explained the exact difference without blaming anyone. Because we kept the extra carton sealed for an easy exchange, the supplier arranged a replacement delivery before two o’clock to make sure our booths opened smoothly.",
+        "writingPrompt": "Write 75–95 words describing how you calmly resolved a mixed-up stationery delivery at your school reception using the printed invoice, clear counts, and a polite replacement schedule.",
+        "writingPlaceholder": "Example: This morning our school reception received a stationery delivery for the science fair...",
+        "writingSample": "This morning our school reception received a stationery delivery for the annual science fair. While checking the boxes against the printed invoice and receipt, I noticed a mix-up: we had received lined notebooks instead of graph pads, and two marker packs were missing. I called the supplier calmly on behalf of our school and explained the exact difference without blaming anyone. Because we kept the extra carton sealed for an easy exchange, the supplier arranged a replacement delivery before two o’clock to make sure our booths opened smoothly.",
         "rubricKeywords": [
           "delivery",
           "invoice",
@@ -1588,7 +1588,7 @@
         "whyMatters": "Communicating clearly in shops, repair counters, and city transit stations builds everyday confidence across every Pakistani city.",
         "urduIntro": "یہ یونٹ 11 کا چیک پوائنٹ ہے۔ اس میں آپ خریداری، رسید کے ساتھ تبدیلی، میٹرو بس کے سفر، مرمت کے تخمینے اور کلب آرڈر کی تصدیق کی تمام عملی مہارتوں کو دو منٹ کے واضح خطاب میں یکجا کریں گے۔",
         "scenario": {
-          "setting": "Student Life-Skills & Commuter Fair, Lahore",
+          "setting": "Student Life-Skills & Commuter Fair",
           "role": "Student guide presenting a 2-minute practical checklist for smart shopping, repairs, and public transport across Pakistani cities",
           "goal": "Demonstrate accurate prices, warranties, receipt exchanges, transit departures/transfers, and polite service calls using Unit 11 vocabulary."
         },
@@ -1651,9 +1651,9 @@
         "modelDialogue": [
           {
             "speaker": "Host",
-            "line": "Welcome to our Lahore Student Life-Skills Fair! Tariq, what are your top three English habits for handling shops, repairs, and transport smoothly?",
+            "line": "Welcome to our Student Life-Skills Fair! Tariq, what are your top three English habits for handling shops, repairs, and transport smoothly?",
             "highlight": "handling shops, repairs, and transport smoothly",
-            "urduGloss": "ہمارے لاہور اسٹوڈنٹ لائف اسکلز میلے میں خوش آمدید! طارق، دکانوں، مرمت اور ٹرانسپورٹ کے معاملات خوش اسلوبی سے نمٹانے کے لیے آپ کی تین اہم انگریزی عادات کیا ہیں؟"
+            "urduGloss": "ہمارے اسٹوڈنٹ لائف اسکلز میلے میں خوش آمدید! طارق، دکانوں، مرمت اور ٹرانسپورٹ کے معاملات خوش اسلوبی سے نمٹانے کے لیے آپ کی تین اہم انگریزی عادات کیا ہیں؟"
           },
           {
             "speaker": "Tariq",
@@ -1710,7 +1710,7 @@
           "Always ask for a printed receipt, confirm warranty terms, and request a written cost estimate before repairs start.",
           "Whether checking a Metro Bus departure and transfer or calling on behalf of your club, clear polite questions save time."
         ],
-        "speakPrompt": "Deliver a 2-minute Life-Skills & Commuter Fair talk in Lahore covering smart bookshop comparisons, polite exchanges with a receipt, repair cost estimates, Metro Bus navigation, and calm club order confirmations.",
+        "speakPrompt": "Deliver a 2-minute Life-Skills & Commuter Fair talk covering smart bookshop comparisons, polite exchanges with a receipt, repair cost estimates, Metro Bus navigation, and calm club order confirmations.",
         "speakStarter": "\"Welcome everyone! First, before buying study gear, ask how much it costs and check the ______ and ______. Second, when riding the Metro Bus, confirm the ______, ______, and ______...\"",
         "speakingFrame": [
           "1. Smart shopping & repairs: \"First, compare affordable options, check warranty terms, and ask for a written cost estimate before repairs.\"",
@@ -1779,7 +1779,7 @@
             "explanation": "Practical, polite, accurate, and covers all key Unit 11 competencies."
           }
         ],
-        "writingPrompt": "Write a 75–95 word practical guide for students in Lahore covering smart shopping comparisons, polite receipt exchanges, repair cost estimates, Metro Bus transfers, and confirming club orders.",
+        "writingPrompt": "Write a 75–95 word practical guide for students covering smart shopping comparisons, polite receipt exchanges, repair cost estimates, Metro Bus transfers, and confirming club orders.",
         "writingPlaceholder": "Example: Practical English helps students handle everyday errands across Pakistani cities with calm confidence...",
         "writingSample": "Practical English helps students handle everyday errands across Pakistani cities with calm confidence. At bookshops, ask how much items cost, compare affordable alternatives if an edition is out of stock, and check warranty terms. Always keep your printed receipt so you can politely exchange a defective item or request a written repair estimate. When taking the Metro Bus, confirm the single fare, platform, next departure, and transfer point. Finally, calling calmly on behalf of your club helps make sure every order arrives on time.",
         "rubricKeywords": [

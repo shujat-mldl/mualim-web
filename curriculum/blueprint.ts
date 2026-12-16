@@ -98,7 +98,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'teammate',
         ipa: '/ˈtiːm.meɪt/',
         urdu: 'ساتھی / ٹیم کا رکن',
-        ex: 'Every teammate helped prepare labels for our Faisalabad science fair booth.',
+        ex: 'Every teammate helped prepare labels for our science fair booth.',
       },
       {
         word: 'exhibition',
@@ -110,7 +110,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'progress',
         ipa: '/ˈprəʊ.ɡres/',
         urdu: 'پیش رفت',
-        ex: 'Hamza shared a brief progress update with our computer lab teacher in Multan.',
+        ex: 'Hamza shared a brief progress update with our computer lab teacher.',
       },
       {
         word: 'take turns',
@@ -173,7 +173,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 7,
         arcRole: 'Core Pattern & Everyday Speaking (Verified Flagship)',
         pakistaniContext:
-          'School Science Exhibition Planning — Computer Lab, Lahore',
+          'School Science Exhibition Planning — Computer Lab',
         targetLanguageFocus:
           'Polite paraphrasing ("So you suggest..."), adding ideas with polite modals ("could we", "may I"), and asking clarifying questions.',
         l1TrapsFocus: [
@@ -192,7 +192,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Preparing a Biology Ecosystem Poster — Science Room, Rawalpindi',
+          'Preparing a Biology Ecosystem Poster — Science Room',
         targetLanguageFocus:
           'Inviting quieter classmates politely ("Would you like to share..."), handing off turns smoothly, and avoiding blunt commands.',
         l1TrapsFocus: [
@@ -211,7 +211,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Annual Science Fair Booth Setup — School Courtyard Pavilion, Faisalabad',
+          'Annual Science Fair Booth Setup — School Courtyard Pavilion',
         targetLanguageFocus:
           'Dividing responsibilities fairly ("If you prepare..., I can..."), confirming materials, and clarifying timelines in live conversation.',
         l1TrapsFocus: [
@@ -230,7 +230,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Giving a Team Progress Update to the Lab Teacher — Computer Lab, Multan',
+          'Giving a Team Progress Update to the Lab Teacher — Computer Lab',
         targetLanguageFocus:
           'Summarizing what each teammate completed, what remains next, and writing a clear 4-sentence teamwork update paragraph.',
         l1TrapsFocus: [
@@ -248,7 +248,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Pragmatics, Polite Disagreement & Inclusive Turn-Taking',
-        pakistaniContext: 'School Poster Club — Activity Room, Quetta',
+        pakistaniContext: 'School Poster Club — Activity Room',
         targetLanguageFocus:
           'Contrasting blunt rejections with respectful partial agreement ("I see your point about ______, and could we also try ______?") and inviting quieter peers.',
         l1TrapsFocus: [
@@ -267,7 +267,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Classroom Projector & Chart Setup — Assembly Block, Peshawar',
+          'Classroom Projector & Chart Setup — Assembly Block',
         targetLanguageFocus:
           'Reassigning tasks calmly under time pressure using "divide tasks", "follow up", "sum up", and "on the same page".',
         l1TrapsFocus: [
@@ -286,7 +286,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Inter-House Teamwork Showcase — School Assembly Hall, Lahore',
+          'Inter-House Teamwork Showcase — School Assembly Hall',
         targetLanguageFocus:
           'Delivering a calm 2-minute reflection combining paraphrasing, polite disagreement, compromise, and Unit 1 vocabulary accurately.',
         l1TrapsFocus: [
@@ -418,7 +418,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 7,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Morning Homeroom Routine Exchange — Boys & Girls Campus, Lahore',
+          'Morning Homeroom Routine Exchange — Boys & Girls Campus',
         targetLanguageFocus:
           'Using present simple with frequency adverbs ("usually", "always", "rarely") and crisp time phrases ("at half past seven", "before lunch").',
         l1TrapsFocus: [
@@ -437,7 +437,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Sharing Lab Equipment & Stationery — Classroom Desk Row, Faisalabad',
+          'Sharing Lab Equipment & Stationery — Classroom Desk Row',
         targetLanguageFocus:
           'Distinguishing "borrow" vs. "lend" and softening blunt imperatives into polite modals ("Could you lend me...", "May I borrow...").',
         l1TrapsFocus: [
@@ -456,7 +456,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Explaining a Rain-Delayed School Bus & Planning After-School Practice — School Corridor, Karachi',
+          'Explaining a Rain-Delayed School Bus & Planning After-School Practice — School Corridor',
         targetLanguageFocus:
           'Apologizing politely for running late, stating exact times accurately, and agreeing on a clear afternoon study slot.',
         l1TrapsFocus: [
@@ -475,7 +475,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Weekly Study-Planner Workshop — School Library, Multan',
+          'Weekly Study-Planner Workshop — School Library',
         targetLanguageFocus:
           'Linking daily sequence words ("first", "afterward", "finally") to speak and write a well-paced routine paragraph.',
         l1TrapsFocus: [
@@ -493,7 +493,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Social Register, Polite Requests & Respectful Modals',
-        pakistaniContext: 'School Staffroom & Library Desk, Islamabad',
+        pakistaniContext: 'School Staffroom & Library Desk',
         targetLanguageFocus:
           'Matching request politeness to social relationship ("Can I borrow..." with a peer vs. "Excuse me, Madam, may I request..." with a teacher).',
         l1TrapsFocus: [
@@ -511,7 +511,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'School Canteen Table, Gujranwala',
+        pakistaniContext: 'School Canteen Table',
         targetLanguageFocus:
           'Negotiating a balanced afternoon timetable using "prioritize", "catch up", "manage time", and "take a break".',
         l1TrapsFocus: [
@@ -530,7 +530,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Student Time-Management Sharing Circle — Activity Hall, Rawalpindi',
+          'Student Time-Management Sharing Circle — Activity Hall',
         targetLanguageFocus:
           'Presenting a fluent 2-minute overview of a balanced school day while weaving in polite requests and Unit 2 vocabulary naturally.',
         l1TrapsFocus: [
@@ -662,7 +662,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 7,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'New-Term Partner Introductions — Classroom Circle, Islamabad',
+          'New-Term Partner Introductions — Classroom Circle',
         targetLanguageFocus:
           'Combining appearance, role, and personality adjectives smoothly with "is", "has", and "works as a...".',
         l1TrapsFocus: [
@@ -681,7 +681,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Appreciating Teachers & Lab Staff on Teachers’ Day — Staff Courtyard, Peshawar',
+          'Appreciating Teachers & Lab Staff on Teachers’ Day — Staff Courtyard',
         targetLanguageFocus:
           'Supporting every personality adjective with a concrete example ("She is patient because she always...").',
         l1TrapsFocus: [
@@ -700,7 +700,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'School Newsletter Interview With a Community Clinic Nurse & Rescue Volunteer — Quetta',
+          'School Newsletter Interview With a Community Clinic Nurse & Rescue Volunteer',
         targetLanguageFocus:
           'Greeting a guest respectfully, asking warm follow-up questions about their daily work, and summarizing what makes them inspiring.',
         l1TrapsFocus: [
@@ -719,7 +719,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Community Heroes Wall Exhibit — School Library, Hyderabad',
+          'Community Heroes Wall Exhibit — School Library',
         targetLanguageFocus:
           'Organizing a descriptive profile (Who they are -> Two character traits with examples -> Why I look up to them).',
         l1TrapsFocus: [
@@ -737,7 +737,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Warm Pragmatics, Gratitude & Character Collocations',
-        pakistaniContext: 'School Library & Community Clinic Visit, Bahawalpur',
+        pakistaniContext: 'School Library & Community Clinic Visit',
         targetLanguageFocus:
           'Backing warm compliments with specific real actions using "thoughtful", "compassionate", "count on", and "lend a hand".',
         l1TrapsFocus: [
@@ -755,7 +755,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'Residential Courtyard, Hyderabad',
+        pakistaniContext: 'Residential Courtyard',
         targetLanguageFocus:
           'Warmly introducing helpful neighbours and local shopkeepers using "neighbourhood", "dependable", "role model", and "cheerful".',
         l1TrapsFocus: [
@@ -774,7 +774,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Community Gratitude Assembly — School Auditorium, Sialkot',
+          'Community Gratitude Assembly — School Auditorium',
         targetLanguageFocus:
           'Delivering a warm 2-minute spoken portrait using accurate articles, descriptive collocations, and concrete appreciation examples.',
         l1TrapsFocus: [
@@ -906,7 +906,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 7,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Joining an After-School Science & Reading Club — School Noticeboard, Karachi',
+          'Joining an After-School Science & Reading Club — School Noticeboard',
         targetLanguageFocus:
           'Placing auxiliary verbs before the subject ("Where does the club meet?", "Do we need a notebook?") with natural rising/falling intonation.',
         l1TrapsFocus: [
@@ -925,7 +925,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Guiding Visiting Parents on Open-House Morning — Main Gate & Courtyard, Lahore',
+          'Guiding Visiting Parents on Open-House Morning — Main Gate & Courtyard',
         targetLanguageFocus:
           'Combining sequence verbs ("walk past", "turn left at") with precise prepositions ("opposite", "next to", "on the first floor").',
         l1TrapsFocus: [
@@ -944,7 +944,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Issuing a Library Card & Asking About Club Timings — School Library Desk, Islamabad',
+          'Issuing a Library Card & Asking About Club Timings — School Library Desk',
         targetLanguageFocus:
           'Opening with polite indirect questions ("Could you tell me where..."), confirming details aloud, and thanking staff clearly.',
         l1TrapsFocus: [
@@ -963,7 +963,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Creating a Welcome Orientation Card for New Classmates — Activity Room, Rawalpindi',
+          'Creating a Welcome Orientation Card for New Classmates — Activity Room',
         targetLanguageFocus:
           'Explaining three key school locations and helpful FAQ answers clearly in both spoken walkthroughs and structured paragraphs.',
         l1TrapsFocus: [
@@ -981,7 +981,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Indirect Question Word Order & Polite Register',
-        pakistaniContext: 'Science Club Registration Desk, Sialkot',
+        pakistaniContext: 'Science Club Registration Desk',
         targetLanguageFocus:
           'Mastering statement word order inside polite indirect questions ("Could you tell me when the deadline is?") using "reception", "deadline", "confirm", and "double-check".',
         l1TrapsFocus: [
@@ -999,7 +999,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'Main Campus Gate & Science Block, Sargodha',
+        pakistaniContext: 'Main Campus Gate & Science Block',
         targetLanguageFocus:
           'Giving live step-by-step campus wayfinding and landmark confirmations using "straight ahead", "opposite", "point out", and "landmark".',
         l1TrapsFocus: [
@@ -1018,7 +1018,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Campus Ambassador Welcome Walkthrough — Main Courtyard, Multan',
+          'Campus Ambassador Welcome Walkthrough — Main Courtyard',
         targetLanguageFocus:
           'Asking accurate direct and indirect questions, confirming deadlines, and giving clear step-by-step campus directions during a 2-minute spoken guide.',
         l1TrapsFocus: [
@@ -1057,7 +1057,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'appointment',
         ipa: '/əˈpɔɪnt.mənt/',
         urdu: 'طے شدہ ملاقات / وقت',
-        ex: 'My mother booked an afternoon clinic appointment in Islamabad for Thursday.',
+        ex: 'My mother booked an afternoon clinic appointment for Thursday.',
       },
       {
         word: 'prescription',
@@ -1069,7 +1069,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'pharmacy',
         ipa: '/ˈfɑː.mə.si/',
         urdu: 'دواخانہ / میڈیکل اسٹور',
-        ex: 'The pharmacist at our Rawalpindi pharmacy explained when to take each syrup spoon.',
+        ex: 'The pharmacist at our pharmacy explained when to take each syrup spoon.',
       },
       {
         word: 'dizzy',
@@ -1149,7 +1149,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 13,
         speakingMin: 7,
         arcRole: 'Core Pattern & Everyday Speaking',
-        pakistaniContext: 'School Dispensary, Lahore',
+        pakistaniContext: 'School Dispensary',
         targetLanguageFocus:
           'Naming symptoms accurately with "I have a..." / "I feel..." and stating duration cleanly with "since" and "for".',
         l1TrapsFocus: [
@@ -1167,7 +1167,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
-        pakistaniContext: 'Neighbourhood Pharmacy, Rawalpindi',
+        pakistaniContext: 'Neighbourhood Pharmacy',
         targetLanguageFocus:
           'Checking medicine frequency, meal timing, and allergies clearly using "twice a day", "after meals", and "Could you confirm...".',
         l1TrapsFocus: [
@@ -1185,7 +1185,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
-        pakistaniContext: 'School Sports Ground & First-Aid Room, Faisalabad',
+        pakistaniContext: 'School Sports Ground & First-Aid Room',
         targetLanguageFocus:
           'Explaining what happened in crisp simple past, locating the injury accurately, and requesting ice or a clean bandage calmly.',
         l1TrapsFocus: [
@@ -1203,7 +1203,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
-        pakistaniContext: 'Classroom & Evening Phone Call, Multan',
+        pakistaniContext: 'Classroom & Evening Phone Call',
         targetLanguageFocus:
           'Composing a polite sick-leave message to a teacher and calling an absent classmate warmly to check in and share homework.',
         l1TrapsFocus: [
@@ -1221,7 +1221,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Pragmatics, Telephone Politeness & Clear Scheduling',
-        pakistaniContext: 'Family Clinic Reception, Islamabad',
+        pakistaniContext: 'Family Clinic Reception',
         targetLanguageFocus:
           'Requesting, confirming, and politely rescheduling a clinic slot while mentioning any known allergies clearly.',
         l1TrapsFocus: [
@@ -1239,7 +1239,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'Science Block Corridor, Peshawar',
+        pakistaniContext: 'Science Block Corridor',
         targetLanguageFocus:
           'Giving exact location, clear facts, and immediate help needed under time pressure while staying calm and clear.',
         l1TrapsFocus: [
@@ -1257,7 +1257,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 17,
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
-        pakistaniContext: 'School Health & Safety Awareness Corner, Lahore',
+        pakistaniContext: 'School Health & Safety Awareness Corner',
         targetLanguageFocus:
           'Delivering a clear 2-minute health and safety briefing combining accurate symptom phrasing, dosage confirmation, polite appointment requests, and calm emergency reporting.',
         l1TrapsFocus: [
@@ -1389,7 +1389,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Recounting an Inter-House Sports Morning — School Ground, Faisalabad',
+          'Recounting an Inter-House Sports Morning — School Ground',
         targetLanguageFocus:
           'Opening a past story smoothly ("Last Friday morning...", "Our class gathered...") using consistent simple-past verbs.',
         l1TrapsFocus: [
@@ -1408,7 +1408,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Talking About a Surprise Rainy-Day Assembly Change — Hallway, Peshawar',
+          'Talking About a Surprise Rainy-Day Assembly Change — Hallway',
         targetLanguageFocus:
           'Using irregular past verbs (brought, caught, felt, spoke, won) and clean negatives ("did not + base verb").',
         l1TrapsFocus: [
@@ -1427,7 +1427,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Monday Morning Courtyard Catch-Up After a Family Book Fair Visit — Lahore',
+          'Monday Morning Courtyard Catch-Up After a Family Book Fair Visit',
         targetLanguageFocus:
           'Telling a lively 3-part event while reacting naturally to a friend’s story ("Really? What happened next?", "That sounds wonderful!").',
         l1TrapsFocus: [
@@ -1446,7 +1446,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Writing a Short Event Report for the School Wall Magazine — Quetta',
+          'Writing a Short Event Report for the School Wall Magazine',
         targetLanguageFocus:
           'Connecting Setting -> Turning Point -> Lesson Learned aloud and in a concise 50–100 word narrative paragraph.',
         l1TrapsFocus: [
@@ -1464,7 +1464,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Empathetic Listener Reactions & Past-Tense Follow-Up Questions',
-        pakistaniContext: 'Classroom Morning Circle, Abbottabad',
+        pakistaniContext: 'Classroom Morning Circle',
         targetLanguageFocus:
           'Reacting warmly with curiosity and empathy ("Really? What happened next?", "You must have felt so relieved!") using "relieved", "meanwhile", and "unexpected".',
         l1TrapsFocus: [
@@ -1482,7 +1482,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'Morning Assembly Rehearsal, Gilgit',
+        pakistaniContext: 'Morning Assembly Rehearsal',
         targetLanguageFocus:
           'Collaboratively recounting a setback and solution in the past tense using "overcome", "turning point", "look back on", and "lesson learned".',
         l1TrapsFocus: [
@@ -1501,7 +1501,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Foundation Stage Story Circle — School Auditorium, Hyderabad',
+          'Foundation Stage Story Circle — School Auditorium',
         targetLanguageFocus:
           'Delivering a polished 2-minute chronological story with consistent simple past verbs, vivid feelings, listener interaction, and a clear ending reflection.',
         l1TrapsFocus: [
@@ -1575,7 +1575,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'disagree politely',
         ipa: '/ˌdɪs.əˈɡriː pəˈlaɪt.li/',
         urdu: 'شائستگی سے اختلاف کرنا',
-        ex: 'In our Islamabad media club, students learn to disagree politely using clear reasons.',
+        ex: 'In our media club, students learn to disagree politely using clear reasons.',
       },
       {
         word: 'check the source',
@@ -1632,7 +1632,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Checking a Viral Holiday Notice in a Class Study Group — Computer Lab, Karachi',
+          'Checking a Viral Holiday Notice in a Class Study Group — Computer Lab',
         targetLanguageFocus:
           'Stating a clear opinion with "First..." and "Second..." signposts to explain why a claim needs verification.',
         l1TrapsFocus: [
@@ -1651,7 +1651,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'School Media Literacy Club Discussion — Library Reading Room, Islamabad',
+          'School Media Literacy Club Discussion — Library Reading Room',
         targetLanguageFocus:
           'Acknowledging a classmate’s point before introducing a respectful counter-reason with "however" or "on the other hand".',
         l1TrapsFocus: [
@@ -1670,7 +1670,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Verifying a Monsoon Schedule Rumour Before Morning Exams — Study Hall, Lahore',
+          'Verifying a Monsoon Schedule Rumour Before Morning Exams — Study Hall',
         targetLanguageFocus:
           'Walking a worried friend through checking official sources calmly during a realistic school-chat roleplay.',
         l1TrapsFocus: [
@@ -1689,7 +1689,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Creating a Digital Citizenship Poster for Younger Students — IT Lab, Peshawar',
+          'Creating a Digital Citizenship Poster for Younger Students — IT Lab',
         targetLanguageFocus:
           'Explaining clear study-group messaging rules aloud and writing a structured advisory paragraph with credible examples.',
         l1TrapsFocus: [
@@ -1707,7 +1707,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Digital Pragmatics, Tone & Privacy Etiquette',
-        pakistaniContext: 'Class Study Group Chat, Karachi',
+        pakistaniContext: 'Class Study Group Chat',
         targetLanguageFocus:
           'Transforming terse or ambiguous messages into courteous updates using "etiquette", "misunderstanding", "clarification", and "privacy".',
         l1TrapsFocus: [
@@ -1725,7 +1725,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'Evening Study Voice Call, Lahore',
+        pakistaniContext: 'Evening Study Voice Call',
         targetLanguageFocus:
           'Verifying the official school portal and drafting a calm group correction using "verify", "rumour", "official", "double-check", and "check the source".',
         l1TrapsFocus: [
@@ -1744,7 +1744,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'School Cyber-Safety Awareness Talk — Main Auditorium, Karachi',
+          'School Cyber-Safety Awareness Talk — Main Auditorium',
         targetLanguageFocus:
           'Delivering a balanced 2-minute spoken stance on fact-checking, privacy, and polite digital communication using Unit 7 vocabulary accurately.',
         l1TrapsFocus: [
@@ -1824,7 +1824,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'although',
         ipa: '/ɔːlˈðəʊ/',
         urdu: 'اگرچہ',
-        ex: 'Although rain fell across Sialkot, our group walked calmly to the library.',
+        ex: 'Although rain fell across town, our group walked calmly to the library.',
       },
       {
         word: 'in order',
@@ -1854,7 +1854,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'recently',
         ipa: '/ˈriː.sənt.li/',
         urdu: 'حال ہی میں',
-        ex: 'Recently our Faisalabad coding club has built a solar-powered temperature logger.',
+        ex: 'Recently our coding club has built a solar-powered temperature logger.',
       },
       {
         word: 'as a result',
@@ -1875,7 +1875,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Comparing Daily Lab Habits With Yesterday’s Solar Circuit Test — Physics Lab, Lahore',
+          'Comparing Daily Lab Habits With Yesterday’s Solar Circuit Test — Physics Lab',
         targetLanguageFocus:
           'Matching present simple to daily routines ("Every morning...") and past simple to finished events ("Yesterday...") without tense drift.',
         l1TrapsFocus: [
@@ -1894,7 +1894,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Walking to the Library During Monsoon Showers — School Campus, Sialkot',
+          'Walking to the Library During Monsoon Showers — School Campus',
         targetLanguageFocus:
           'Combining choppy sentences cleanly with "because" for cause and "although / however" for contrast.',
         l1TrapsFocus: [
@@ -1913,7 +1913,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Helping an Absent Classmate Catch Up on a Water-Filtration Lab — Chemistry Lab, Islamabad',
+          'Helping an Absent Classmate Catch Up on a Water-Filtration Lab — Chemistry Lab',
         targetLanguageFocus:
           'Explaining finished steps in clear sequence ("First we measured...", "Then we filtered...") and contrasting two trial results.',
         l1TrapsFocus: [
@@ -1932,7 +1932,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Afternoon Peer Study Club Reflection — Community Library, Rawalpindi',
+          'Afternoon Peer Study Club Reflection — Community Library',
         targetLanguageFocus:
           'Organizing an extended explanation and cohesive paragraph that contrasts regular habits with a specific past challenge.',
         l1TrapsFocus: [
@@ -1950,7 +1950,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Past Simple vs. Present Perfect Updates & Cause-Result Flow',
-        pakistaniContext: 'Coding & Robotics Club Check-In, Faisalabad',
+        pakistaniContext: 'Coding & Robotics Club Check-In',
         targetLanguageFocus:
           'Contrasting finished past time expressions ("Last Tuesday we tested...") with recent present-relevance updates ("Recently we have improved...") using "recently", "gradually", "consistent", and "as a result".',
         l1TrapsFocus: [
@@ -1968,7 +1968,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'Water-Filtration Lab Bench, Multan',
+        pakistaniContext: 'Water-Filtration Lab Bench',
         targetLanguageFocus:
           'Switching cleanly between yesterday’s procedure, general lab rules, and today’s next step using "sequence", "measure", "filter", "meanwhile", and "catch up".',
         l1TrapsFocus: [
@@ -1987,7 +1987,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Term Reflection Showcase — Classroom Presentation Circle, Quetta',
+          'Term Reflection Showcase — Classroom Presentation Circle',
         targetLanguageFocus:
           'Delivering a 2-minute spoken explanation with consistent present, past, and recent-progress tenses, clear sequence markers, and smooth contrast clauses.',
         l1TrapsFocus: [
@@ -2032,7 +2032,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'hydration',
         ipa: '/haɪˈdreɪ.ʃən/',
         urdu: 'جسم میں پانی کی مقدار',
-        ex: 'Good hydration matters even more during hot May afternoons in Multan.',
+        ex: 'Good hydration matters even more during hot May afternoons.',
       },
       {
         word: 'stamina',
@@ -2119,7 +2119,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'School Canteen Healthy-Menu Survey — Courtyard Tables, Lahore',
+          'School Canteen Healthy-Menu Survey — Courtyard Tables',
         targetLanguageFocus:
           'Forming accurate comparatives ("healthier than", "more nutritious than") and superlatives ("the most practical option") without doubling forms.',
         l1TrapsFocus: [
@@ -2138,7 +2138,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Morning Walk vs. Evening Sports Club Debate — Sports Field, Rawalpindi',
+          'Morning Walk vs. Evening Sports Club Debate — Sports Field',
         targetLanguageFocus:
           'Using "prefer X to Y", "whereas", and "as energetic as" cleanly when comparing two healthy routines.',
         l1TrapsFocus: [
@@ -2157,7 +2157,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Student Health Committee Tasting & Menu Meeting — Canteen Pavilion, Karachi',
+          'Student Health Committee Tasting & Menu Meeting — Canteen Pavilion',
         targetLanguageFocus:
           'Comparing cost, taste, and nutrition politely in live dialogue to agree on two fresh snack options for classmates.',
         l1TrapsFocus: [
@@ -2176,7 +2176,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Healthy Exam-Week Habits Bulletin — Student Noticeboard, Sialkot',
+          'Healthy Exam-Week Habits Bulletin — Student Noticeboard',
         targetLanguageFocus:
           'Structuring a comparison paragraph (Two choices -> Key contrast with reasons -> Clear recommendation) using accurate comparatives.',
         l1TrapsFocus: [
@@ -2194,7 +2194,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Empathetic Comparative Advice & Tactful Register',
-        pakistaniContext: 'School Sports Ground & Hydration Break, Rawalpindi',
+        pakistaniContext: 'School Sports Ground & Hydration Break',
         targetLanguageFocus:
           'Sharing gentle comparative habit suggestions using "beneficial", "refreshing", "cut down on", "in the long run", and "preferable".',
         l1TrapsFocus: [
@@ -2212,7 +2212,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'After-School Library Table, Peshawar',
+        pakistaniContext: 'After-School Library Table',
         targetLanguageFocus:
           'Weighing late-night cramming against rest, hydration, and movement using "well-rested", "alert", "consistent", "stay active", and "weigh the options".',
         l1TrapsFocus: [
@@ -2231,7 +2231,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'School Wellness Awareness Showcase — Assembly Courtyard, Multan',
+          'School Wellness Awareness Showcase — Assembly Courtyard',
         targetLanguageFocus:
           'Delivering a structured 2-minute spoken comparison weighing two student routines and recommending the healthiest choice with tact and evidence.',
         l1TrapsFocus: [
@@ -2363,7 +2363,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Demonstrating a Rooftop Solar Fan Circuit — Physics Lab, Islamabad',
+          'Demonstrating a Rooftop Solar Fan Circuit — Physics Lab',
         targetLanguageFocus:
           'Using present simple for scientific facts ("Sunlight hits the cell...") alongside clear step markers ("First", "Next", "Once it reaches...").',
         l1TrapsFocus: [
@@ -2382,7 +2382,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Building a Low-Cost Charcoal Water Filter — Chemistry Bench, Faisalabad',
+          'Building a Low-Cost Charcoal Water Filter — Chemistry Bench',
         targetLanguageFocus:
           'Explaining why each part exists using "in order to", "so that", and "which prevents..." with precise subject-verb agreement.',
         l1TrapsFocus: [
@@ -2401,7 +2401,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Inter-School STEM Exhibition Booth Q&A — Auditorium Hall, Lahore',
+          'Inter-School STEM Exhibition Booth Q&A — Auditorium Hall',
         targetLanguageFocus:
           'Guiding a visitor’s attention ("Notice how this sensor..."), answering "What happens if..." questions calmly, and simplifying technical terms.',
         l1TrapsFocus: [
@@ -2420,7 +2420,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Preparing Display Cards for a School Robotics & Clean-Tech Corner — Karachi',
+          'Preparing Display Cards for a School Robotics & Clean-Tech Corner',
         targetLanguageFocus:
           'Transforming a labelled diagram into a smooth spoken walkthrough and a concise 60–100 word process paragraph.',
         l1TrapsFocus: [
@@ -2438,7 +2438,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Accessible Technical Explaining & Listener Check-Ins',
-        pakistaniContext: 'Solar & Electronics Workshop, Islamabad',
+        pakistaniContext: 'Solar & Electronics Workshop',
         targetLanguageFocus:
           'Clarifying technical mechanisms with relatable everyday analogies and listener check-ins using "automatic", "prevent", "shut off", "mechanism", and "step by step".',
         l1TrapsFocus: [
@@ -2456,7 +2456,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'School Makerspace Bench, Gujranwala',
+        pakistaniContext: 'School Makerspace Bench',
         targetLanguageFocus:
           'Conducting a systematic live diagnostic check using "troubleshoot", "circuit", "component", "battery-powered", and "keep track of".',
         l1TrapsFocus: [
@@ -2475,7 +2475,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Young Innovators Demo Afternoon — Computer & Science Wing, Peshawar',
+          'Young Innovators Demo Afternoon — Computer & Science Wing',
         targetLanguageFocus:
           'Delivering a clear 2-minute step-by-step explanation and troubleshooting walkthrough using accurate present simple, purpose clauses, and Unit 10 vocabulary.',
         l1TrapsFocus: [
@@ -2592,7 +2592,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'on behalf of',
         ipa: '/ɒn bɪˈhɑːf əv/',
         urdu: 'کی جانب سے',
-        ex: 'I am calling on behalf of our Multan robotics club to confirm tomorrow’s order.',
+        ex: 'I am calling on behalf of our robotics club to confirm tomorrow’s order.',
       },
     ],
     requiresCheckpoint: false,
@@ -2606,7 +2606,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 13,
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
-        pakistaniContext: 'Urdu Bazaar Bookshop, Lahore',
+        pakistaniContext: 'Urdu Bazaar Bookshop',
         targetLanguageFocus:
           'Asking natural price, stock, and warranty questions ("How much does this cost?", "Does it come with a warranty?") and comparing affordable options politely.',
         l1TrapsFocus: [
@@ -2624,7 +2624,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
-        pakistaniContext: 'Lab-Supply & Electronics Shop, Karachi',
+        pakistaniContext: 'Lab-Supply & Electronics Shop',
         targetLanguageFocus:
           'Describing a product fault factually, presenting a receipt, and requesting an exchange or refund respectfully without redundant phrases.',
         l1TrapsFocus: [
@@ -2642,7 +2642,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
-        pakistaniContext: 'Metro Bus Station Desk, Islamabad/Rawalpindi',
+        pakistaniContext: 'Metro Bus Station Desk',
         targetLanguageFocus:
           'Confirming ticket fares, platforms, departure timings, transfers, and service delays cleanly in real-time commuter exchanges.',
         l1TrapsFocus: [
@@ -2660,7 +2660,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
-        pakistaniContext: 'Computer Repair Counter, Faisalabad',
+        pakistaniContext: 'Computer Repair Counter',
         targetLanguageFocus:
           'Describing a technical issue accurately, asking for a clear repair estimate and pickup time, and writing a concise service request note.',
         l1TrapsFocus: [
@@ -2678,7 +2678,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Pragmatics, Polite Verification & Service Register',
-        pakistaniContext: 'Printing Shop Call, Multan',
+        pakistaniContext: 'Printing Shop Call',
         targetLanguageFocus:
           'Opening a service call professionally with "on behalf of", double-checking quantities, spellings, and pickup times with "make sure".',
         l1TrapsFocus: [
@@ -2696,7 +2696,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'School Main Reception, Gujranwala',
+        pakistaniContext: 'School Main Reception',
         targetLanguageFocus:
           'Checking an invoice calmly, spotting missing or swapped items without blaming, and agreeing on a prompt replacement delivery.',
         l1TrapsFocus: [
@@ -2714,7 +2714,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 17,
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
-        pakistaniContext: 'Student Life-Skills & Commuter Fair, Lahore',
+        pakistaniContext: 'Student Life-Skills & Commuter Fair',
         targetLanguageFocus:
           'Delivering a clear 2-minute practical walkthrough covering price/warranty checks, polite receipt exchanges, metro transfers, and calm delivery verification.',
         l1TrapsFocus: [
@@ -2846,7 +2846,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Peer Study Help Desk Before Mid-Term Quizzes — Library Corner, Quetta',
+          'Peer Study Help Desk Before Mid-Term Quizzes — Library Corner',
         targetLanguageFocus:
           'Using "should", "ought to", and "could try + -ing" to offer encouraging advice without sounding bossy.',
         l1TrapsFocus: [
@@ -2865,7 +2865,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Organizing an Outdoor Tree-Plantation Drive — School Courtyard, Hyderabad',
+          'Organizing an Outdoor Tree-Plantation Drive — School Courtyard',
         targetLanguageFocus:
           'Forming accurate first conditionals ("If it rains tomorrow, we will move...") without putting "will" inside the if-clause.',
         l1TrapsFocus: [
@@ -2884,7 +2884,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Resolving Auditorium & Lab Booking Overlap Between Two Student Clubs — Islamabad',
+          'Resolving Auditorium & Lab Booking Overlap Between Two Student Clubs',
         targetLanguageFocus:
           'Listening to both priorities, proposing a fair compromise ("What if we split..."), and agreeing on concrete next steps.',
         l1TrapsFocus: [
@@ -2903,7 +2903,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Planning a Weekend Book-Collection Drive for a Local Community School — Lahore',
+          'Planning a Weekend Book-Collection Drive for a Local Community School',
         targetLanguageFocus:
           'Presenting a clear 3-step plan with priorities and a backup plan aloud and in a well-organized 60–100 word paragraph.',
         l1TrapsFocus: [
@@ -2921,7 +2921,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Diplomatic Counter-Proposals & First-Conditional Planning',
-        pakistaniContext: 'Campus Book-Drive Committee, Quetta',
+        pakistaniContext: 'Campus Book-Drive Committee',
         targetLanguageFocus:
           'Accepting, adapting, or politely proposing a counter-option with clear reasons using "alternative", "feasible", "postpone", and "deadline".',
         l1TrapsFocus: [
@@ -2939,7 +2939,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'School Veranda & Auditorium Entrance, Sialkot',
+        pakistaniContext: 'School Veranda & Auditorium Entrance',
         targetLanguageFocus:
           'Coordinating rapid event contingencies calmly using "backup plan", "coordinate", "sort out", "priority", and "work out a solution".',
         l1TrapsFocus: [
@@ -2958,7 +2958,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Student Organizers Planning Forum — Main Hall, Rawalpindi',
+          'Student Organizers Planning Forum — Main Hall',
         targetLanguageFocus:
           'Delivering a confident 2-minute problem-solving pitch combining polite advice, realistic alternatives, and accurate first-conditional backup plans.',
         l1TrapsFocus: [
@@ -3090,7 +3090,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 7,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Pre-Trip Cultural Heritage Briefing — School Auditorium, Lahore',
+          'Pre-Trip Cultural Heritage Briefing — School Auditorium',
         targetLanguageFocus:
           'Placing natural syllable stress on longer descriptive words (HER-i-tage, ar-chi-TEC-tur-al, mag-NIF-i-cent) when describing historic landmarks.',
         l1TrapsFocus: [
@@ -3109,7 +3109,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Sharing Class Trip Memories of Lahore Fort & Badshahi Mosque — Classroom, Lahore',
+          'Sharing Class Trip Memories of Lahore Fort & Badshahi Mosque — Classroom',
         targetLanguageFocus:
           'Keeping irregular past verbs (went, saw, built) consistent and using articles ("a" / "the") accurately in travel narratives.',
         l1TrapsFocus: [
@@ -3128,7 +3128,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'History Room & Rohtas Fort Heritage Tour Role-Play — Rawalpindi / Lahore',
+          'History Room & Rohtas Fort Heritage Tour Role-Play',
         targetLanguageFocus:
           'Using past and present passive voice ("was built", "was constructed", "is preserved") in a lively heritage guide & visitor role-play.',
         l1TrapsFocus: [
@@ -3185,7 +3185,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Badshahi Mosque & Walled City Courtyard — Lahore',
+          'Badshahi Mosque & Walled City Courtyard',
         targetLanguageFocus:
           'Delivering a fluid 6-turn visitor tour describing the landmark, morning atmosphere, architectural highlights, and respectful visitor etiquette.',
         l1TrapsFocus: [
@@ -3335,7 +3335,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Campus Water-Saving Action Meeting — School Courtyard, Multan',
+          'Campus Water-Saving Action Meeting — School Courtyard',
         targetLanguageFocus:
           'Structuring Problem -> Practical Solution -> Benefit aloud using polite modals ("could", "would", "should").',
         l1TrapsFocus: [
@@ -3354,7 +3354,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Drafting a Computer Lab Energy-Saving Email to the Principal — IT Lab, Karachi',
+          'Drafting a Computer Lab Energy-Saving Email to the Principal — IT Lab',
         targetLanguageFocus:
           'Writing a modern, concise formal email with a clear subject line, purpose sentence, practical benefit, and polite sign-off.',
         l1TrapsFocus: [
@@ -3373,7 +3373,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Student Eco-Committee Pitch to the Vice Principal — School Admin Office, Islamabad',
+          'Student Eco-Committee Pitch to the Vice Principal — School Admin Office',
         targetLanguageFocus:
           'Presenting a shade-tree or paper-recycling proposal politely and responding constructively to budget and timetable questions.',
         l1TrapsFocus: [
@@ -3392,7 +3392,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Reviewing a Solar-Fan & Rainwater Harvesting School Report — Library, Lahore',
+          'Reviewing a Solar-Fan & Rainwater Harvesting School Report — Library',
         targetLanguageFocus:
           'Turning short community report facts into a spoken action brief and a well-organized 80–120 word formal proposal.',
         l1TrapsFocus: [
@@ -3411,7 +3411,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Register Control & Formal Tone Shift',
         pakistaniContext:
-          'Student Council & Facilities Desk — Karachi',
+          'Student Council & Facilities Desk',
         targetLanguageFocus:
           'Reframing blunt complaints into respectful, solution-first formal proposals using "feasible", "maintenance", "put forward", and polite modal softening.',
         l1TrapsFocus: [
@@ -3430,7 +3430,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Principal’s Conference Room — Islamabad',
+          'Principal’s Conference Room',
         targetLanguageFocus:
           'Handling real-time budget questions calmly, pitching a phased pilot with measurable savings, and pledging to follow through with student monitors.',
         l1TrapsFocus: [
@@ -3449,7 +3449,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'School Sustainability Council Pitch Day — Assembly Hall, Peshawar',
+          'School Sustainability Council Pitch Day — Assembly Hall',
         targetLanguageFocus:
           'Delivering a crisp 2-minute spoken proposal and formal follow-up message using sustainable, feasible, maintenance, and polite conditionals.',
         l1TrapsFocus: [
@@ -3580,7 +3580,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Preparing a Morning Assembly Talk on a 15-Minute Reading Initiative — Auditorium, Lahore',
+          'Preparing a Morning Assembly Talk on a 15-Minute Reading Initiative — Auditorium',
         targetLanguageFocus:
           'Opening with an engaging question hook, previewing two signposted points, and closing with a memorable takeaway.',
         l1TrapsFocus: [
@@ -3599,7 +3599,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Inter-School Youth Leadership Forum Q&A Session — Conference Room, Islamabad',
+          'Inter-School Youth Leadership Forum Q&A Session — Conference Room',
         targetLanguageFocus:
           'Using Thank -> Answer Directly -> Add One Concrete Example to respond calmly without memorized scripts.',
         l1TrapsFocus: [
@@ -3618,7 +3618,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Student Council Pitch for an After-School Book Swap & Tutoring Corner — Library Hall, Karachi',
+          'Student Council Pitch for an After-School Book Swap & Tutoring Corner — Library Hall',
         targetLanguageFocus:
           'Pitching a student-led initiative in live dialogue and responding constructively to teacher questions on scheduling and fairness.',
         l1TrapsFocus: [
@@ -3637,7 +3637,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Coaching Younger Students in Public Speaking — Activity Room, Bahawalpur',
+          'Coaching Younger Students in Public Speaking — Activity Room',
         targetLanguageFocus:
           'Backing every claim with a real school example and writing a persuasive talk script with crisp transitions.',
         l1TrapsFocus: [
@@ -3656,7 +3656,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Persuasive Evidence & Concise Delivery',
         pakistaniContext:
-          'Inter-School Youth Forum — Faisalabad',
+          'Inter-School Youth Forum',
         targetLanguageFocus:
           'Pairing one crisp campus statistic with a 20-second real student mini-story to strengthen speaker credibility and audience connection.',
         l1TrapsFocus: [
@@ -3675,7 +3675,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Auditorium Stage Wing — Peshawar',
+          'Auditorium Stage Wing',
         targetLanguageFocus:
           'Delegating speaking cues, slide transitions, and Q&A ownership briskly backstage when a co-presenter arrives late, then summing up the plan calmly.',
         l1TrapsFocus: [
@@ -3694,7 +3694,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Annual Youth Voices Showcase — Main Assembly Hall, Sialkot',
+          'Annual Youth Voices Showcase — Main Assembly Hall',
         targetLanguageFocus:
           'Delivering a structured 3-minute presentation plan and calm Q&A answer combining initiative, credibility, delegation, and clear signposting.',
         l1TrapsFocus: [
@@ -3826,7 +3826,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Summer Robotics & Youth Coding Camp Selection Briefing — IT Lab, Karachi',
+          'Summer Robotics & Youth Coding Camp Selection Briefing — IT Lab',
         targetLanguageFocus:
           'Structuring Present Role -> Core Strength with Evidence -> Future Goal in natural, polite English without memorized cliches.',
         l1TrapsFocus: [
@@ -3845,7 +3845,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Student Council & Peer-Tutor Selection Prep — Seminar Room, Lahore',
+          'Student Council & Peer-Tutor Selection Prep — Seminar Room',
         targetLanguageFocus:
           'Pairing present perfect ("I have led two...") with simple past details ("Last month, our team...") to show real accomplishments accurately.',
         l1TrapsFocus: [
@@ -3864,7 +3864,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Youth Science Fellowship Panel Interview — Conference Room, Islamabad',
+          'Youth Science Fellowship Panel Interview — Conference Room',
         targetLanguageFocus:
           'Answering "Tell us about a challenge you overcame" calmly with Situation -> Action -> Result and asking one thoughtful closing question.',
         l1TrapsFocus: [
@@ -3883,7 +3883,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Applying for an Inter-School Summer Internship & Mentorship Program — Faisalabad',
+          'Applying for an Inter-School Summer Internship & Mentorship Program',
         targetLanguageFocus:
           'Explaining career curiosity, one real school contribution, and how the program fits future goals in a crisp 80–120 word statement.',
         l1TrapsFocus: [
@@ -3902,7 +3902,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Behavioural Reflection & STAR Fluency',
         pakistaniContext:
-          'Scholarship Readiness Workshop — Lahore',
+          'Scholarship Readiness Workshop',
         targetLanguageFocus:
           'Turning a real setback into a poised 60-second Situation-Task-Action-Result answer highlighting "resilient", "constructive", "take responsibility", and "accomplishment".',
         l1TrapsFocus: [
@@ -3921,7 +3921,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'STEM Internship Panel — Islamabad',
+          'STEM Internship Panel',
         targetLanguageFocus:
           'Closing a panel interview memorably by asking two thoughtful questions about mentorship, projects, and next steps while showing initiative and professional follow-up.',
         l1TrapsFocus: [
@@ -3940,7 +3940,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Career Exploration & Mock Interview Day — School Auditorium, Multan',
+          'Career Exploration & Mock Interview Day — School Auditorium',
         targetLanguageFocus:
           'Delivering a polished 2-minute self-introduction plus a STAR challenge answer and polite closing question with clear word stress and genuine poise.',
         l1TrapsFocus: [
@@ -4071,7 +4071,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 9,
         arcRole: 'Core Pattern & Everyday Speaking',
-        pakistaniContext: 'School Magazine Room, Lahore',
+        pakistaniContext: 'School Magazine Room',
         targetLanguageFocus:
           'Using the 3-step apology formula (acknowledge impact -> own up to the mistake -> offer concrete amends) without conditional "if you felt" deflections.',
         l1TrapsFocus: [
@@ -4089,7 +4089,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 9,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
-        pakistaniContext: 'Robotics Workshop, Islamabad',
+        pakistaniContext: 'Robotics Workshop',
         targetLanguageFocus:
           'Replacing accusatory "You always / You never" phrasing with objective "When [event], I felt [impact], and I would appreciate [next step]".',
         l1TrapsFocus: [
@@ -4107,7 +4107,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 10,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
-        pakistaniContext: 'Library Study Pod, Karachi',
+        pakistaniContext: 'Library Study Pod',
         targetLanguageFocus:
           'Acknowledging both intention and impact, listening without interrupting, and agreeing on concrete recovery steps to reconcile cleanly.',
         l1TrapsFocus: [
@@ -4125,7 +4125,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 14,
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
-        pakistaniContext: 'Student Council Desk, Peshawar',
+        pakistaniContext: 'Student Council Desk',
         targetLanguageFocus:
           'Saying no warmly using Appreciate -> Honest Boundary -> Constructive Alternative, and writing a concise diplomatic boundary message.',
         l1TrapsFocus: [
@@ -4143,7 +4143,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Pragmatics, Neutral Paraphrasing & De-Escalation',
-        pakistaniContext: 'Debate Prep Room, Faisalabad',
+        pakistaniContext: 'Debate Prep Room',
         targetLanguageFocus:
           'Paraphrasing both perspectives fairly, naming shared goals, and guiding peers to de-escalate and meet halfway.',
         l1TrapsFocus: [
@@ -4161,7 +4161,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 10,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'Science Courtyard, Quetta',
+        pakistaniContext: 'Science Courtyard',
         targetLanguageFocus:
           'Turning resolved conflict into clear written commitments, check-in norms, and mutual accountability under live speaking pace.',
         l1TrapsFocus: [
@@ -4179,7 +4179,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 18,
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
-        pakistaniContext: 'Inter-Campus Peer Mediation Circle, Lahore',
+        pakistaniContext: 'Inter-Campus Peer Mediation Circle',
         targetLanguageFocus:
           'Delivering a poised 2-minute conflict-resolution reflection uniting accountable apologies, calm "I" statements, respectful boundaries, and neutral mediation.',
         l1TrapsFocus: [
@@ -4311,7 +4311,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Student Newspaper Editorial Desk — School Media Room, Lahore',
+          'Student Newspaper Editorial Desk — School Media Room',
         targetLanguageFocus:
           'Evaluating a claim aloud with structured checks ("Who published it?", "What evidence supports it?", "Is the language neutral or sensational?").',
         l1TrapsFocus: [
@@ -4330,7 +4330,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Summarizing a City Air-Quality & Public-Transport Report — Computer Lab, Rawalpindi',
+          'Summarizing a City Air-Quality & Public-Transport Report — Computer Lab',
         targetLanguageFocus:
           'Shifting direct quotes cleanly into reported speech ("Officials stated that...", "Residents noted that...") with accurate tense backshift.',
         l1TrapsFocus: [
@@ -4349,7 +4349,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'School Radio & Bulletin Fact-Check Team Reviewing a Trending Campus Health Post — Peshawar',
+          'School Radio & Bulletin Fact-Check Team Reviewing a Trending Campus Health Post',
         targetLanguageFocus:
           'Questioning questionable claims diplomatically ("Could we cross-check that figure?"), citing a reliable source, and agreeing on accurate wording.',
         l1TrapsFocus: [
@@ -4368,7 +4368,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Covering a Regional Science & Solar-Water Project for the School Gazette — Sialkot',
+          'Covering a Regional Science & Solar-Water Project for the School Gazette',
         targetLanguageFocus:
           'Summarizing Who, What, Where, When, and Why objectively in a 70–110 word news brief without editorializing.',
         l1TrapsFocus: [
@@ -4387,7 +4387,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Critical Discourse & Bias Repair',
         pakistaniContext:
-          'Campus Journalism Workshop — Multan',
+          'Campus Journalism Workshop',
         targetLanguageFocus:
           'Spotting emotional exaggeration and cropped clips that take quotes out of context, and rewriting loaded claims into objective, neutral reporting.',
         l1TrapsFocus: [
@@ -4406,7 +4406,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'School Newsletter Desk — Karachi',
+          'School Newsletter Desk',
         targetLanguageFocus:
           'Conducting a brisk 6-turn editorial check on a breaking campus story — verifying eyewitness accounts, weighing evidence and source credibility, and locking a fair headline before print.',
         l1TrapsFocus: [
@@ -4425,7 +4425,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 11,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Inter-School Media Literacy & Student Press Colloquium — Auditorium, Quetta',
+          'Inter-School Media Literacy & Student Press Colloquium — Auditorium',
         targetLanguageFocus:
           'Delivering a 2-minute spoken media brief that summarizes a real news story objectively, flags bias or out-of-context exaggeration, and recommends a verification step.',
         l1TrapsFocus: [
@@ -4487,7 +4487,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'analyze',
         ipa: '/ˈæn.ə.laɪz/',
         urdu: 'تجزیہ کرنا',
-        ex: 'In our Lahore senior library, learners analyze articles on urban tree canopy.',
+        ex: 'In our senior library, learners analyze articles on urban tree canopy.',
       },
       {
         word: 'argument',
@@ -4541,7 +4541,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'boil down to',
         ipa: '/bɔɪl daʊn tuː/',
         urdu: 'اصل نکتے یا خلاصے پر آنا',
-        ex: 'Both Lahore energy articles ultimately boil down to balancing upfront cost against long-term savings.',
+        ex: 'Both energy articles ultimately boil down to balancing upfront cost against long-term savings.',
       },
     ],
     requiresCheckpoint: true,
@@ -4556,7 +4556,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Analyzing a Non-Fiction Article on Urban Tree Canopy — Senior Library, Lahore',
+          'Analyzing a Non-Fiction Article on Urban Tree Canopy — Senior Library',
         targetLanguageFocus:
           'Distinguishing an author’s central claim from supporting evidence and reporting ideas cleanly with academic verbs ("argues", "demonstrates").',
         l1TrapsFocus: [
@@ -4575,7 +4575,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Climate & Clean-Water Reading Seminar — Computer Lab, Islamabad',
+          'Climate & Clean-Water Reading Seminar — Computer Lab',
         targetLanguageFocus:
           'Restating key facts with fresh sentence structures and accurate synonyms without copying sentences word-for-word.',
         l1TrapsFocus: [
@@ -4594,7 +4594,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Weekly Non-Fiction Reading Circle on Solar Micro-Grids in Gilgit — Study Lounge, Karachi',
+          'Weekly Non-Fiction Reading Circle on Solar Micro-Grids in Gilgit — Study Lounge',
         targetLanguageFocus:
           'Summarizing a real non-fiction article orally to peers, citing concrete evidence, and answering follow-up comprehension questions.',
         l1TrapsFocus: [
@@ -4613,7 +4613,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Preparing an Objective Science Digest for the School Newsletter — Media Room, Hyderabad',
+          'Preparing an Objective Science Digest for the School Newsletter — Media Room',
         targetLanguageFocus:
           'Condensing a multi-point passage into a neutral 86–108 word summary using concise linking phrases and objective reporting tone.',
         l1TrapsFocus: [
@@ -4632,7 +4632,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Cross-Source Synthesis & Academic Nuance',
         pakistaniContext:
-          'University-Prep Research Seminar — Lahore',
+          'University-Prep Research Seminar',
         targetLanguageFocus:
           'Comparing two conflicting energy-policy articles cleanly using "distinguish", "implication", "credible", and "boil down to" without taking a biased side prematurely.',
         l1TrapsFocus: [
@@ -4651,7 +4651,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Inter-Collegiate Reading Colloquium — Islamabad',
+          'Inter-Collegiate Reading Colloquium',
         targetLanguageFocus:
           'Co-presenting a crisp two-source reading brief and defending source credibility live using "evidence", "claim", "paraphrase", "concise", and "significant".',
         l1TrapsFocus: [
@@ -4670,7 +4670,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Inter-School Academic Reading Colloquium — Main Auditorium, Quetta',
+          'Inter-School Academic Reading Colloquium — Main Auditorium',
         targetLanguageFocus:
           'Synthesizing two credible claims, concrete evidence, practical implications, and a concise paraphrased spoken + written summary.',
         l1TrapsFocus: [
@@ -4786,7 +4786,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'find middle ground',
         ipa: '/faɪnd ˈmɪd.əl ɡraʊnd/',
         urdu: 'درمیانی متوازن راستہ نکالنا',
-        ex: 'Student debaters in Karachi helped both houses find middle ground on guided tablet use.',
+        ex: 'Student debaters helped both houses find middle ground on guided tablet use.',
       },
     ],
     requiresCheckpoint: true,
@@ -4801,7 +4801,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Exam-Week Study Break Conversation — Shaded Courtyard Bench, Lahore',
+          'Exam-Week Study Break Conversation — Shaded Courtyard Bench',
         targetLanguageFocus:
           'Using natural everyday phrases ("take a breather", "on the same page", "step by step") smoothly in relaxed peer speech.',
         l1TrapsFocus: [
@@ -4820,7 +4820,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Peer Mentoring Corner Before Oral Presentations — Study Room, Islamabad',
+          'Peer Mentoring Corner Before Oral Presentations — Study Room',
         targetLanguageFocus:
           'Validating a classmate’s concern empathetically ("It makes sense that you feel...") and suggesting calm next steps with soft modals.',
         l1TrapsFocus: [
@@ -4839,7 +4839,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Inter-House Parliamentary Debate Practice on Digital Study Tools — Debate Hall, Karachi',
+          'Inter-House Parliamentary Debate Practice on Digital Study Tools — Debate Hall',
         targetLanguageFocus:
           'Conceding valid parts of an opponent’s point ("While I appreciate that...") before delivering a focused, respectful rebuttal.',
         l1TrapsFocus: [
@@ -4858,7 +4858,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Drafting a Student Wellbeing & Healthy Screen-Time Position Piece — Library, Peshawar',
+          'Drafting a Student Wellbeing & Healthy Screen-Time Position Piece — Library',
         targetLanguageFocus:
           'Weighing two viewpoints using "while", "nevertheless", and "consequently" in both spoken mini-arguments and structured paragraphs.',
         l1TrapsFocus: [
@@ -4877,7 +4877,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Advanced Parliamentary Concession & Rebuttal',
         pakistaniContext:
-          'Campus Parliamentary Debate Society — Karachi',
+          'Campus Parliamentary Debate Society',
         targetLanguageFocus:
           'Restating an opponent’s strongest case fairly before delivering a measured rebuttal and finding middle ground using "concede", "rebuttal", "perspective", and "find middle ground".',
         l1TrapsFocus: [
@@ -4896,7 +4896,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Youth Wellbeing Forum — Peshawar',
+          'Youth Wellbeing Forum',
         targetLanguageFocus:
           'Navigating rapid 6-turn debate cross-examination calmly on study hours vs. student burnout using "burnout", "wellbeing", "counterargument", "empathetic", and "respectfully disagree".',
         l1TrapsFocus: [
@@ -4915,7 +4915,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Capstone Debate & Peer Feedback Showcase — School Auditorium, Lahore',
+          'Capstone Debate & Peer Feedback Showcase — School Auditorium',
         targetLanguageFocus:
           'Delivering an independent 2–3 minute balanced argument with principled concessions, calm rebuttal, and empathetic wellbeing reflection.',
         l1TrapsFocus: [
@@ -5032,7 +5032,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'scale up',
         ipa: '/skeɪl ʌp/',
         urdu: 'دائرہ کار وسیع کرنا',
-        ex: 'Once the Faisalabad pilot runs smoothly for one term, we plan to scale up to five neighbouring schools.',
+        ex: 'Once the pilot runs smoothly for one term, we plan to scale up to five neighbouring schools.',
       },
     ],
     requiresCheckpoint: false,
@@ -5047,7 +5047,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Youth Social Entrepreneurship Incubator Kickoff — Innovation Lab, Karachi',
+          'Youth Social Entrepreneurship Incubator Kickoff — Innovation Lab',
         targetLanguageFocus:
           'Hooking listeners with a real community pain point and articulating a crisp one-sentence value proposition ("We help X solve Y by...").',
         l1TrapsFocus: [
@@ -5066,7 +5066,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Budget Review for a Student Eco-Bag & Book-Swap Cooperative — Classroom, Faisalabad',
+          'Budget Review for a Student Eco-Bag & Book-Swap Cooperative — Classroom',
         targetLanguageFocus:
           'Using precise impact language ("reduces waste by...", "reaches 120 households") and second conditionals ("If we partnered with local shops, we could...").',
         l1TrapsFocus: [
@@ -5085,7 +5085,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'National Youth Impact Pitch Showcase — Auditorium Stage, Islamabad',
+          'National Youth Impact Pitch Showcase — Auditorium Stage',
         targetLanguageFocus:
           'Delivering a crisp 90-second opening pitch and fielding tough mentor questions about quality control and volunteer retention gracefully.',
         l1TrapsFocus: [
@@ -5104,7 +5104,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Submitting a One-Paragraph Venture Proposal for a School Seed-Grant Fund — Lahore',
+          'Submitting a One-Paragraph Venture Proposal for a School Seed-Grant Fund',
         targetLanguageFocus:
           'Blending persuasive precision with realistic evidence in an 86–108 word executive summary suitable for mentors and school leaders.',
         l1TrapsFocus: [
@@ -5123,7 +5123,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Risk Mitigation & Transparent Trade-Off Framing',
         pakistaniContext:
-          'Social Impact Incubator — Lahore',
+          'Social Impact Incubator',
         targetLanguageFocus:
           'Responding honestly to tough mentor questions about supply risks, succession, and budget trade-offs using "trade-off", "accountability", "sustainable", and "viable".',
         l1TrapsFocus: [
@@ -5142,7 +5142,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Community Stakeholder Roundtable — Faisalabad',
+          'Community Stakeholder Roundtable',
         targetLanguageFocus:
           'Negotiating a win-win 6-week pilot launch with a local school head and parent association using "stakeholder", "prototype", "scale up", "bridge the gap", and "impact".',
         l1TrapsFocus: [
@@ -5161,7 +5161,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Community Changemakers Demo Day — Main Hall, Sialkot',
+          'Community Changemakers Demo Day — Main Hall',
         targetLanguageFocus:
           'Delivering a confident 2–3 minute end-to-end venture pitch with clear impact metrics, transparent accountability, and poised Q&A handling.',
         l1TrapsFocus: [
@@ -5293,7 +5293,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Presenting a Campus Reading-Hours & Electricity-Use Survey — Computer Lab, Lahore',
+          'Presenting a Campus Reading-Hours & Electricity-Use Survey — Computer Lab',
         targetLanguageFocus:
           'Describing visual data cleanly with Overview -> Key High/Low -> Notable Comparison using accurate trend verbs and adverbs.',
         l1TrapsFocus: [
@@ -5312,7 +5312,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'Environmental Science Seminar on Urban Heat & Tree Canopy — Science Wing, Multan',
+          'Environmental Science Seminar on Urban Heat & Tree Canopy — Science Wing',
         targetLanguageFocus:
           'Linking causes and effects precisely ("leads to", "stems from", "consequently") while avoiding rigid overstatements with hedging ("tends to", "may contribute to").',
         l1TrapsFocus: [
@@ -5331,7 +5331,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Inter-School Student Research Symposium on Clean Water & Transit — Seminar Hall, Islamabad',
+          'Inter-School Student Research Symposium on Clean Water & Transit — Seminar Hall',
         targetLanguageFocus:
           'Asking constructive analytical questions ("Could another factor explain that drop?") and refining conclusions collaboratively.',
         l1TrapsFocus: [
@@ -5350,7 +5350,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 8,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Preparing an Analytical Brief on Student Commute & Study Focus — Library, Hyderabad',
+          'Preparing an Analytical Brief on Student Commute & Study Focus — Library',
         targetLanguageFocus:
           'Synthesizing two data points, one primary cause-effect mechanism, and a measured conclusion in an 86–108 word analytical paragraph.',
         l1TrapsFocus: [
@@ -5369,7 +5369,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Methodological Rigour & Measured Academic Hedging',
         pakistaniContext:
-          'Environmental Data Seminar — Islamabad',
+          'Environmental Data Seminar',
         targetLanguageFocus:
           'Qualifying findings transparently by stating sample limitations, testing plausible alternative explanations, and spotting discrepancies using "limitation", "plausible", "discrepancy", and "rule out".',
         l1TrapsFocus: [
@@ -5388,7 +5388,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Science & Economics Poster Defense — Multan',
+          'Science & Economics Poster Defense',
         targetLanguageFocus:
           'Defending a research poster calmly under live judge questioning — explaining an anomalous outlier, distinguishing correlation from causation, and qualifying conclusions using "methodology", "correlation", "contributing factor", "account for", and "draw a conclusion".',
         l1TrapsFocus: [
@@ -5407,7 +5407,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
         pakistaniContext:
-          'Young Researchers Analytical Briefing — Conference Room, Karachi',
+          'Young Researchers Analytical Briefing — Conference Room',
         targetLanguageFocus:
           'Delivering a structured 2–3 minute data interpretation and cause-effect synthesis with accurate hedging, sample limitations, and clear signposting.',
         l1TrapsFocus: [
@@ -5458,7 +5458,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'milestone',
         ipa: '/ˈmaɪl.stəʊn/',
         urdu: 'اہم سنگِ میل',
-        ex: 'Completing user testing in Islamabad marked our second major project milestone.',
+        ex: 'Completing user testing marked our second major project milestone.',
       },
       {
         word: 'constructive',
@@ -5518,7 +5518,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'keep in the loop',
         ipa: '/kiːp ɪn ðə luːp/',
         urdu: 'باخبر رکھنا',
-        ex: 'Please keep our Karachi coordinator in the loop whenever delivery dates shift.',
+        ex: 'Please keep our coordinator in the loop whenever delivery dates shift.',
       },
       {
         word: 'wrap up',
@@ -5538,7 +5538,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Core Pattern & Everyday Speaking',
-        pakistaniContext: 'University Innovation Lab, Islamabad',
+        pakistaniContext: 'University Innovation Lab',
         targetLanguageFocus:
           'Structuring concise standup updates (Completed -> Next Deliverable -> Blocker & Ask) with crisp tense shifts and zero rambling.',
         l1TrapsFocus: [
@@ -5556,7 +5556,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
-        pakistaniContext: 'Research & Design Seminar, Lahore',
+        pakistaniContext: 'Research & Design Seminar',
         targetLanguageFocus:
           'Delivering observation-based feedback (Strength -> Specific Evidence -> Concrete Suggestion) and receiving critique with curiosity rather than defensiveness.',
         l1TrapsFocus: [
@@ -5574,7 +5574,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 16,
         speakingMin: 10,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
-        pakistaniContext: 'Hybrid Internship Video Call, Karachi',
+        pakistaniContext: 'Hybrid Internship Video Call',
         targetLanguageFocus:
           'Escalating a milestone risk transparently with options (Protect Core Deliverable vs. Defer Stretch Feature) rather than hiding delays until the deadline.',
         l1TrapsFocus: [
@@ -5592,7 +5592,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
-        pakistaniContext: 'Symposium Committee, Multan',
+        pakistaniContext: 'Symposium Committee',
         targetLanguageFocus:
           'Summarizing decisions, named owners, and due dates in concise executive prose and delivering a 60-second wrap-up aloud.',
         l1TrapsFocus: [
@@ -5610,7 +5610,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 15,
         speakingMin: 9,
         arcRole: 'Pragmatics, Digital Turn-Taking & Audio Recovery',
-        pakistaniContext: 'Cross-City University Project Call, Peshawar',
+        pakistaniContext: 'Cross-City University Project Call',
         targetLanguageFocus:
           'Handling frozen audio, overlapping speakers, and screen-share transitions smoothly using polite verbal signposts.',
         l1TrapsFocus: [
@@ -5628,7 +5628,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 16,
         speakingMin: 10,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
-        pakistaniContext: 'National Hackathon Briefing Room, Lahore',
+        pakistaniContext: 'National Hackathon Briefing Room',
         targetLanguageFocus:
           'Opening with a crisp agenda, parking tangents politely ("circle back"), aligning teammates on one decision, and wrapping up with verified action items.',
         l1TrapsFocus: [
@@ -5646,7 +5646,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         totalMin: 18,
         speakingMin: 12,
         arcRole: 'Unit Speaking & Mastery Checkpoint',
-        pakistaniContext: 'National University & Internship Readiness Forum, Islamabad',
+        pakistaniContext: 'National University & Internship Readiness Forum',
         targetLanguageFocus:
           'Delivering a poised 3-minute executive briefing combining concise standup progress, transparent risk escalation, constructive feedback, and verified action items.',
         l1TrapsFocus: [
@@ -5751,7 +5751,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         word: 'actionable',
         ipa: '/ˈæk.ʃən.ə.bəl/',
         urdu: 'قابلِ عمل اقدامات پر مبنی',
-        ex: 'Every Islamabad youth roundtable concludes with three actionable steps schools can pilot Monday.',
+        ex: 'Every youth roundtable concludes with three actionable steps schools can pilot Monday.',
       },
       {
         word: 'facilitate',
@@ -5778,7 +5778,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Core Pattern & Everyday Speaking',
         pakistaniContext:
-          'Inter-School Youth Policy Roundtable on Future Skills — Auditorium, Islamabad',
+          'Inter-School Youth Policy Roundtable on Future Skills — Auditorium',
         targetLanguageFocus:
           'Using panel-bridging expressions ("Building on Fatima’s point...", "Where our two views intersect is...") to connect speakers seamlessly.',
         l1TrapsFocus: [
@@ -5797,7 +5797,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Accuracy & Common Urdu-to-English Mistake Repair',
         pakistaniContext:
-          'City Youth Forum on Balancing Technology, Reading & Outdoor Play — Lahore',
+          'City Youth Forum on Balancing Technology, Reading & Outdoor Play',
         targetLanguageFocus:
           'Expressing nuanced trade-offs ("While that holds true in the short term, over time...") and repairing subtle register slips under pressure.',
         l1TrapsFocus: [
@@ -5816,7 +5816,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Real-World Pakistani School / Community Roleplay',
         pakistaniContext:
-          'Annual Regional Youth Summit Panel on Climate Resilience & Education — Quetta',
+          'Annual Regional Youth Summit Panel on Climate Resilience & Education',
         targetLanguageFocus:
           'Opening a panel cleanly, guiding turns diplomatically, handling an unexpected audience follow-up spontaneously, and summarizing common ground.',
         l1TrapsFocus: [
@@ -5835,7 +5835,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 9,
         arcRole: 'Extended Speaking & Structured Paragraph Writing',
         pakistaniContext:
-          'Publishing the Student Summit Closing Communique — Media Centre, Peshawar',
+          'Publishing the Student Summit Closing Communique — Media Centre',
         targetLanguageFocus:
           'Distilling multiple stakeholder viewpoints, shared evidence, and one realistic long-term action into a cohesive 86–108 word synthesis.',
         l1TrapsFocus: [
@@ -5854,7 +5854,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Consensus Facilitation & Actionable Policy Synthesis',
         pakistaniContext:
-          'Youth Policy Roundtable — Islamabad',
+          'Youth Policy Roundtable',
         targetLanguageFocus:
           'Distilling diverse student, parent, and teacher debates into concise, actionable recommendations with clear owners using "actionable", "facilitate", "consensus", and "follow through".',
         l1TrapsFocus: [
@@ -5873,7 +5873,7 @@ export const CURRICULUM_BLUEPRINT: UnitBlueprint[] = [
         speakingMin: 10,
         arcRole: 'Strand-4 Fluency Sprint Roleplay',
         pakistaniContext:
-          'Annual SpeakUp Town-Hall Stage — Lahore',
+          'Annual SpeakUp Town-Hall Stage',
         targetLanguageFocus:
           'Moderating live town-hall Q&A with poised spontaneity — thanking an off-topic questioner graciously, redirecting tangents back to the panel theme, and synthesizing common ground using "moderate", "diplomatic", "spontaneous", "common ground", and "synthesize".',
         l1TrapsFocus: [

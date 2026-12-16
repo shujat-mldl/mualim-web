@@ -122,10 +122,10 @@ function buildLessonSubBeat(props: {
     }
     return {
       badge: 'STEP 1 OF 5 · GOAL & 15-SEC VOICE WARM-UP',
-      title: '15-Sec Voice Warm-Up: Flip Spot the Slip, Then Speak',
-      body: 'Read the Mission Briefing (Setting, Role & Goal), tap Reveal Natural Fix on Spot the Slip (with optional Hear Natural Fix & Repeat Fix), then click Record 15-Sec Warm-Up and say 1–2 clear sentences (≥ 5s & ≥ 8 words) for +10 Fluency XP.',
+      title: '15-Sec Voice Warm-Up: Rewrite Spot the Slip, Then Speak',
+      body: 'Read the Mission Briefing (Setting, Role & Goal), rewrite the whole sentence naturally in Spot the Slip and click Check My Fix (unlocking inline celebration, Hear Natural Fix & Repeat Fix — or no-spoiler coaching clues if a slip remains), then click Record 15-Sec Warm-Up and say 1–2 clear sentences (≥ 5s & ≥ 8 words) for +10 Fluency XP.',
       urduBody:
-        'پہلے مشن بریفنگ پڑھیں، Spot the Slip پر Reveal Natural Fix دبا کر درست جملہ سنیں یا Repeat Fix سے دہرائیں، پھر Record 15-Sec Warm-Up دبا کر 1 سے 2 واضح جملے (کم از کم 5 سیکنڈ) بولیں اور +10 XP کمائیں۔',
+        'پہلے مشن بریفنگ پڑھیں، Spot the Slip میں پورا درست جملہ لکھ کر Check My Fix دبائیں (درست جواب پر اندر ہی شاباش اور آڈیو مشق کھلے گی، ورنہ بغیر جواب بتائے اشارے ملیں گے)، پھر Record 15-Sec Warm-Up دبا کر 1 سے 2 واضح جملے (کم از کم 5 سیکنڈ) بولیں اور +10 XP کمائیں۔',
       isMastered: false,
     };
   }

@@ -724,10 +724,10 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'lesson-speaking-tools',
         eyebrow: 'Inside Concept & Speaking Beats',
-        title: 'Inside Concept & Speaking Beats (Slips, L1 Traps & Frames)',
+        title: 'Inside Concept & Speaking Beats (Slips, Rewrites & Frames)',
         body: 'Each stage inside this workspace equips you with targeted speaking scaffolds built specifically for Pakistani English learners.',
         highlights: [
-          'Concept Beat contrasts Common Slips vs. Natural English + Urdu-to-English L1 Trap cards',
+          'Concept Beat contrasts Common Slips vs. Natural English + interactive Urdu-to-English Speaking Slip rewrite cards',
           'Rehearsal Beat gives you a Sentence Starter, 3-Step Speaking Frame & Echo Shadow Lines',
           'Target-Word chips light up emerald green automatically when heard in your speech',
         ],
@@ -833,18 +833,18 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       },
       {
         id: 's1-slip',
-        eyebrow: 'Ear-Training Flip Card',
-        title: 'Spot the Slip: Hear & Repeat the Natural Fix',
-        body: 'Train your ear in 10 seconds by spotting a common awkward phrasing first, then flipping the card to hear and repeat the full natural sentence aloud with instant spoken feedback.',
+        eyebrow: 'Whole-Sentence Rewrite Challenge',
+        title: 'Spot the Slip: Rewrite the Whole Sentence & Check',
+        body: 'Spot the awkward phrasing first, type the complete corrected sentence in the box (or tap Use Slip as Draft to edit the original sentence), and click Check My Fix — you get instant inline celebration and audio practice when right, or a detailed clue popup without spoilers when a slip remains.',
         highlights: [
-          'Read the Awkward Slip first and guess what sounds stiff or unnatural',
-          'Click Reveal Natural Fix — this immediately checks off Goal 1 of Step 1!',
-          'Tap Hear Natural Fix and Repeat Fix to practice saying the full sentence aloud with instant feedback',
+          'Type the full corrected sentence (or tap Use Slip as Draft to load and edit the awkward sentence)',
+          'Click Check My Fix: a clean rewrite unlocks inline emerald feedback, Hear Natural Fix & Repeat Fix — checking off Goal 1!',
+          'If a slip remains or the draft is incomplete, a no-spoiler diagnostic popup highlights where to look and lets you edit right away',
         ],
         urduBody:
-          'پہلے عام غلط جملہ پڑھیں، پھر Reveal Natural Fix دبا کر درست انگریزی دیکھیں اور Hear Natural Fix و Repeat Fix کے ذریعے پورا جملہ بلند آواز میں دہرا کر فوری فیڈبیک حاصل کریں۔',
+          'پہلے غلط جملہ غور سے پڑھیں، پھر پورا درست جملہ خود لکھیں (یا Use Slip as Draft دبا کر اصل جملے میں ترمیم کریں) اور Check My Fix پر کلک کریں۔ درست جواب پر کارڈ کے اندر ہی شاباش اور آڈیو مشق کھل جاتی ہے، جبکہ غلطی باقی رہنے پر بغیر جواب بتائے واضح اشاروں والا ڈائیلاگ کھلتا ہے۔',
         tryItHint:
-          'Click Reveal Natural Fix right now to unlock both Hear Natural Fix and Repeat Fix whole-sentence practice.',
+          'Tap Use Slip as Draft or type the full corrected sentence right here, then click Check My Fix to unlock Hear Natural Fix and Repeat Fix.',
         targetSelector: '[data-tour="step1-spot-slip"]',
         fallbackSelector: '[data-tour="step1-mission-briefing"]',
       },
@@ -897,7 +897,7 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
         body: 'Step 2 builds your speaking confidence from small to big: warm up on stressed words and linking chunks first, then step into full model sentences, slip fixes, and a multi-turn dialogue.',
         highlights: [
           '1. Stress & Pronunciation -> 2. Rule & Model Voices: master key sounds first before repeating full sentences',
-          '3. Common Speaking Slips: flip awkward habits to reveal, hear, and repeat the natural English fix',
+          '3. Common Speaking Slips: rewrite awkward sentences in full for instant inline verification or no-spoiler coaching clues',
           '4. Karaoke Dialogue: hear both speakers back-to-back and repeat any dialogue turn with feedback',
         ],
         urduBody:

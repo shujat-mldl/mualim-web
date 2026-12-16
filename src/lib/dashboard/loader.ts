@@ -83,7 +83,7 @@ function hasAnyLessonProgress(
 }
 
 const DEFAULT_WARM_UP_TOPICS = [
-  'Describing Your Favorite Place in Lahore',
+  'Describing Your Favorite Place in Your City',
   'Explaining a School Science Experiment',
   'Sharing Your View in a Class Discussion',
 ];

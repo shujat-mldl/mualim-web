@@ -9100,6 +9100,403 @@ select.form-select:not(.game-unit-select) {
   }
 }
 
+/* Whole-Sentence Spot-the-Slip Input & Zero-Spoiler Diagnostic Feedback */
+.slip-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slip-challenge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.slip-rewrite-box {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slip-rewrite-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slip-rewrite-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: #09111E;
+}
+
+.slip-rewrite-helper-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #064E3B;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.slip-rewrite-input {
+  width: 100%;
+  min-height: 64px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #09111E;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.slip-rewrite-input::placeholder {
+  color: #64748B;
+}
+
+.slip-rewrite-input:focus {
+  border-color: #0D9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+}
+
+.slip-rewrite-input:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.slip-rewrite-input:disabled {
+  background: #F8FAFC;
+  color: #64748B;
+  cursor: not-allowed;
+}
+
+.slip-rewrite-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slip-check-btn,
+.slip-draft-btn,
+.slip-clear-btn,
+.slip-feedback-retry-btn {
+  min-height: 44px;
+}
+
+.slip-solved-stack {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slip-inline-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  border: 1.5px solid #10B981;
+  color: #064E3B;
+}
+
+.slip-inline-success-icon {
+  color: #065F46;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.slip-inline-success-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #064E3B;
+  line-height: 1.35;
+}
+
+.slip-inline-success-copy {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #064E3B;
+}
+
+/* Zero-Spoiler Diagnostic Slip Feedback Modal */
+.modal-card:has(.slip-feedback-modal) {
+  max-width: 580px;
+  width: calc(100vw - 24px);
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+}
+
+.slip-feedback-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.slip-feedback-context {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--amber-700);
+}
+
+.slip-feedback-banner {
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: #FFFBEB;
+  border: 1.5px solid #F59E0B;
+  color: var(--amber-700);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slip-feedback-banner-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.slip-feedback-headline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #92400E;
+}
+
+.slip-feedback-word-pill {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+  white-space: nowrap;
+}
+
+.slip-feedback-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #09111E;
+}
+
+.slip-feedback-reference {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: #FFFDF7;
+  border: 1px solid #FDE68A;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slip-feedback-reference-text {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #09111E;
+  line-height: 1.5;
+}
+
+.slip-feedback-draft-box {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slip-feedback-draft-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slip-feedback-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.slip-legend-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.slip-legend-pill.is-ok {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+
+.slip-legend-pill.is-flagged {
+  background: #FFF1F2;
+  color: #9F1239;
+  border: 1px solid #FDA4AF;
+}
+
+.slip-token-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+.slip-token-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.slip-token-chip.is-ok {
+  background: #F8FAFC;
+  color: #09111E;
+  border: 1px solid #CBD5E1;
+}
+
+.slip-token-chip.is-flagged {
+  background: #FFF1F2;
+  color: #9F1239;
+  border: 1.5px solid #FDA4AF;
+  text-decoration: underline wavy 1.5px #BE123C;
+  text-underline-offset: 3px;
+}
+
+.slip-missing-marker {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.slip-feedback-empty {
+  margin: 0;
+  font-size: 14px;
+  color: #334155;
+}
+
+.slip-clues-box {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+  border: 1.5px solid #99F6E4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slip-clues-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #064E3B;
+}
+
+.slip-clue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slip-clue-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #CCFBF1;
+}
+
+.slip-clue-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ECFDF5;
+  border: 1px solid #10B981;
+  color: #064E3B;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.slip-clue-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #09111E;
+}
+
+@media (max-width: 480px) {
+  .slip-rewrite-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .slip-check-btn,
+  .slip-draft-btn,
+  .slip-clear-btn,
+  .slip-feedback-retry-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* F14: Clean A4 Daylight Print Architecture */
 @media print {
   @page {

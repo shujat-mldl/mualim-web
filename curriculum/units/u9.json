@@ -119,7 +119,7 @@
         "whyMatters": "Sharing your daily schedule clearly helps you introduce yourself smoothly in class discussions and everyday conversations.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اپنے روزمرہ اسکول کے معمولات، اوقات اور عادات کو درست سادہ حال (present simple) اور واضح وقت کے الفاظ کے ساتھ کیسے بیان کریں۔",
         "scenario": {
-          "setting": "Morning Homeroom Routine Exchange — Boys & Girls Campus, Lahore",
+          "setting": "Morning Homeroom Routine Exchange — Boys & Girls Campus",
           "role": "Student sharing your weekday routine and study habits with a new seat partner",
           "goal": "Explain at least three parts of your school day using accurate present-simple verbs and crisp time expressions."
         },
@@ -363,7 +363,7 @@
         "whyMatters": "Polite phrasing earns quick help from classmates and teachers and keeps everyday classroom teamwork warm.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کلاس روم میں مدد یا کوئی چیز مانگتے وقت سخت حکم کے بجائے شائستہ درخواست کیسے کریں اور borrow اور lend کا درست فرق کیسے رکھیں۔",
         "scenario": {
-          "setting": "Sharing Lab Equipment & Stationery — Classroom Desk Row, Faisalabad",
+          "setting": "Sharing Lab Equipment & Stationery — Classroom Desk Row",
           "role": "Student who misplaced a geometry ruler before a quick drawing activity",
           "goal": "Ask a desk partner politely to lend you a ruler, promise to return it promptly, and respond warmly when a classmate asks you for help."
         },
@@ -602,7 +602,7 @@
         "whyMatters": "Unexpected rain or traffic happens often — handling delays politely shows maturity and keeps study partnerships reliable.",
         "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ بارش یا ٹریفک کی وجہ سے دیر ہو جانے پر شائستگی سے معذرت کیسے کریں، وقت درست انداز میں کیسے پوچھیں اور مطالعے کا نیا وقت کیسے طے کریں۔",
         "scenario": {
-          "setting": "Explaining a Rain-Delayed School Bus & Planning After-School Practice — School Corridor, Karachi",
+          "setting": "Explaining a Rain-Delayed School Bus & Planning After-School Practice — School Corridor",
           "role": "Student arriving ten minutes late to a morning study meetup due to monsoon traffic",
           "goal": "Apologize clearly for running late, give the reason accurately, check the time, and agree on a new afternoon study slot."
         },
@@ -718,7 +718,7 @@
           "I apologize for running late — our school van was delayed because of the traffic.",
           "What time is it by your watch? Could we reschedule our study practice for two thirty?"
         ],
-        "speakPrompt": "Role-play arriving ten minutes late to a morning study meetup in Karachi because of heavy rain. Apologize, explain why, ask the time, and agree on an afternoon slot.",
+        "speakPrompt": "Role-play arriving ten minutes late to a morning study meetup because of heavy rain. Apologize, explain why, ask the time, and agree on an afternoon slot.",
         "speakStarter": "\"Excuse me, ______ — I apologize for running late because of ______. What time is it by your watch? Could we meet at ______ instead?\"",
         "speakingFrame": [
           "1. Apologize & explain: \"I am sorry for running late — I arrived late because of ______.\"",
@@ -841,7 +841,7 @@
         "whyMatters": "Comparing two routines smoothly lets you speak longer with clear organization instead of repeating isolated short sentences.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ اسکول کے دنوں اور ہفتہ وار چھٹی کے معمولات کا موازنہ ترتیب وار الفاظ، دنوں کے ساتھ درست \"on\" اور سادہ حال کے درست فعل کے ساتھ کیسے کریں۔",
         "scenario": {
-          "setting": "Weekly Study-Planner Workshop — School Library, Multan",
+          "setting": "Weekly Study-Planner Workshop — School Library",
           "role": "Student sharing a weekly time-management plan with a small library study group",
           "goal": "Contrast your weekday and weekend routines aloud and write a structured paragraph showing how you balance study and rest."
         },
@@ -1080,7 +1080,7 @@
         "whyMatters": "Knowing how to shift between friendly peer tone and respectful formal tone earns instant trust in school offices, interviews, and community settings.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ہم جماعت، استاد، اور بزرگوں کے ساتھ بات کرتے ہوئے درخواست کے شائستہ انداز (Tone) میں مناسب فرق کیسے رکھا جائے۔",
         "scenario": {
-          "setting": "School Staffroom & Library Desk, Islamabad",
+          "setting": "School Staffroom & Library Desk",
           "role": "Student requesting leave in advance and booking a brief teacher appointment",
           "goal": "Match your request phrasing smoothly to your listener using \"May I request...\", \"Could you please...\", \"in advance\", and \"appointment\"."
         },
@@ -1155,9 +1155,9 @@
           },
           {
             "speaker": "Faisal",
-            "line": "May I request one day’s leave this Thursday because I have a family dental appointment in Rawalpindi?",
+            "line": "May I request one day’s leave this Thursday because I have a family dental appointment?",
             "highlight": "May I request",
-            "urduGloss": "کیا میں جمعرات کو ایک دن کی چھٹی کی درخواست کر سکتا ہوں کیونکہ میرا راولپنڈی میں دانتوں کے ڈاکٹر سے وقت طے ہے؟"
+            "urduGloss": "کیا میں جمعرات کو ایک دن کی چھٹی کی درخواست کر سکتا ہوں کیونکہ میرا دانتوں کے ڈاکٹر سے وقت طے ہے؟"
           },
           {
             "speaker": "Miss Nadia",
@@ -1288,9 +1288,9 @@
             "explanation": "\"Could you please tell me...\" softens a direct imperative into a polite question."
           }
         ],
-        "writingPrompt": "Write 55–90 words explaining why you spoke politely to a teacher in Islamabad to request leave in advance and book an appointment to catch up on missed notes.",
-        "writingPlaceholder": "Example: Yesterday morning I visited the staffroom in Islamabad to inform my teacher in advance...",
-        "writingSample": "Yesterday morning I visited the staffroom in Islamabad to inform my English teacher in advance about a family dental appointment. Instead of sounding abrupt, I greeted her courteously and asked, \"Excuse me, Madam, may I request one day’s leave?\" She appreciated my polite tone and helped me book a short Friday appointment to catch up on class notes. Adjusting our register with teachers and elders builds mutual respect across the entire school.",
+        "writingPrompt": "Write 55–90 words explaining why you spoke politely to a teacher to request leave in advance and book an appointment to catch up on missed notes.",
+        "writingPlaceholder": "Example: Yesterday morning I visited the staffroom to inform my teacher in advance...",
+        "writingSample": "Yesterday morning I visited the staffroom to inform my English teacher in advance about a family dental appointment. Instead of sounding abrupt, I greeted her courteously and asked, \"Excuse me, Madam, may I request one day’s leave?\" She appreciated my polite tone and helped me book a short Friday appointment to catch up on class notes. Adjusting our register with teachers and elders builds mutual respect across the entire school.",
         "rubricKeywords": [
           "advance",
           "appointment",
@@ -1319,7 +1319,7 @@
         "whyMatters": "Balancing homework, extra practice, and rest in real-time conversation builds everyday fluency and time-management confidence.",
         "urduIntro": "اس رول پلے میں آپ امتحان کی تیاری اور کھیل کے وقت میں توازن قائم کرنے کے لیے ساتھی کے ساتھ مصروف دوپہر کا شیڈول طے کرنے کی مشق کریں گے۔",
         "scenario": {
-          "setting": "School Canteen Table, Gujranwala",
+          "setting": "School Canteen Table",
           "role": "Classmate reorganizing an afternoon study and sports plan during break",
           "goal": "Negotiate a realistic schedule using \"prioritize\", \"catch up\", \"manage time\", and \"take a break\"."
         },
@@ -1412,9 +1412,9 @@
           },
           {
             "speaker": "Saad",
-            "line": "Exactly — then we will reach the Gujranwala school field on time and feel calm for tomorrow’s test.",
+            "line": "Exactly — then we will reach the school field on time and feel calm for tomorrow’s test.",
             "highlight": "on time",
-            "urduGloss": "بالکل — پھر ہم گوجرانوالہ اسکول کے میدان میں وقت پر پہنچ جائیں گے اور کل کے ٹیسٹ کے لیے پُرسکون ہوں گے۔"
+            "urduGloss": "بالکل — پھر ہم اسکول کے میدان میں وقت پر پہنچ جائیں گے اور کل کے ٹیسٹ کے لیے پُرسکون ہوں گے۔"
           }
         ],
         "pronunciationFocus": [
@@ -1530,12 +1530,12 @@
             ],
             "ans": "I have a science test tomorrow, so let us move our study session earlier.",
             "category": "error_spot",
-            "explanation": "Use \"I have a test\" and \"move ... earlier\" in clear standard English."
+            "explanation": "Use \"I have a test\" and \"move... earlier\" in clear standard English."
           }
         ],
-        "writingPrompt": "Write 55–90 words describing how you and a classmate in Gujranwala rearranged a busy afternoon to prioritize test revision, catch up on worksheets, and still take a break before sports.",
-        "writingPlaceholder": "Example: Yesterday at the canteen table in Gujranwala, I realized I had a math test and cricket practice on the same afternoon...",
-        "writingSample": "Yesterday at the school canteen table in Gujranwala, I realized I have a math test on Wednesday and cricket practice at five. Instead of panicking, my partner and I decided to manage time calmly. First, we chose to move our study session earlier to half past three so I could prioritize fractions and catch up on two missed worksheets. Afterward, we took a quick break for water and still reached the sports ground on time feeling confident.",
+        "writingPrompt": "Write 55–90 words describing how you and a classmate rearranged a busy afternoon to prioritize test revision, catch up on worksheets, and still take a break before sports.",
+        "writingPlaceholder": "Example: Yesterday at the canteen table, I realized I had a math test and cricket practice on the same afternoon...",
+        "writingSample": "Yesterday at the school canteen table, I realized I have a math test on Wednesday and cricket practice at five. Instead of panicking, my partner and I decided to manage time calmly. First, we chose to move our study session earlier to half past three so I could prioritize fractions and catch up on two missed worksheets. Afterward, we took a quick break for water and still reached the sports ground on time feeling confident.",
         "rubricKeywords": [
           "prioritize",
           "catch",
@@ -1564,7 +1564,7 @@
         "whyMatters": "Speaking smoothly about daily habits and making polite everyday requests builds real classroom confidence before moving to Unit 3.",
         "urduIntro": "اس چیک پوائنٹ سبق میں آپ اس یونٹ کی تمام مہارتیں یکجا کریں گے: اپنے متوازن اسکول کے دن کا دو منٹ کا بیان اور کلاس روم کی دو شائستہ درخواستیں۔",
         "scenario": {
-          "setting": "Student Time-Management Sharing Circle — Activity Hall, Rawalpindi",
+          "setting": "Student Time-Management Sharing Circle — Activity Hall",
           "role": "Student speaker sharing practical daily habits and courteous classroom phrasing with peers",
           "goal": "Deliver a fluent 2-minute spoken summary of your daily routine, mention how you stay punctual, and weave in two natural polite requests."
         },

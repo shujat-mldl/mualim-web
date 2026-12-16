@@ -363,11 +363,11 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
   const warmUpList =
     data.warmUpTopics.length > 0
       ? data.warmUpTopics
-      : ['Describing Your Favorite Place in Lahore'];
+      : ['Describing Your Favorite Place in Your City'];
   const currentWarmUp =
     warmUpList[warmUpIdx % warmUpList.length] ??
     warmUpList[0] ??
-    'Describing Your Favorite Place in Lahore';
+    'Describing Your Favorite Place in Your City';
   const encodedWarmUp = encodeURIComponent(currentWarmUp);
 
   // Featured 3 vocabulary words (unpracticed first)

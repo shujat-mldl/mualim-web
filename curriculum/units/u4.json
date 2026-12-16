@@ -119,7 +119,7 @@
         "whyMatters": "Accurate stress and clear past-tense narration make your story sound natural and keep listeners interested in the place you visited.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ تاریخی مقام کے بارے میں ماضی کے افعال اور درست سٹریس کے ساتھ کیسے کہانی بیان کریں۔",
         "scenario": {
-          "setting": "Pre-Trip Cultural Heritage Briefing — School Auditorium, Lahore",
+          "setting": "Pre-Trip Cultural Heritage Briefing — School Auditorium",
           "role": "Student sharing a recent visit to Lahore Fort with classmates",
           "goal": "Describe the visit using past-tense verbs, vivid details, and correctly stressed words like heritage, architectural, magnificent."
         },
@@ -167,8 +167,8 @@
         ],
         "l1Traps": [
           {
-            "commonSlip": "very much magnificent",
-            "naturalEnglish": "truly magnificent",
+            "commonSlip": "The carved sandstone gateway looked very much magnificent at sunrise.",
+            "naturalEnglish": "The carved sandstone gateway looked truly magnificent at sunrise.",
             "urduHint": "اردو میں ہم \"بہت شاندار\" کہتے ہیں، لیکن انگریزی میں \"very much\" نہیں لگتا۔",
             "explanation": "\"Magnificent\" already conveys strong praise; add an adverb like \"truly\" or \"very\" without \"much\"."
           },
@@ -602,7 +602,7 @@
         "whyMatters": "Talking about heritage helps you share culture confidently and lets listeners picture the place vividly, while accurate stress makes you sound natural.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے فعل اور passive voice کے ساتھ کسی تاریخی مقام کی سیر کیسے بیان کی جائے اور اہم الفاظ کی صحیح ادائیگی کیسے کی جائے۔",
         "scenario": {
-          "setting": "History Room & Rohtas Fort Heritage Tour Role-Play — Rawalpindi / Lahore",
+          "setting": "History Room & Rohtas Fort Heritage Tour Role-Play",
           "role": "Student Museum Guide hosting a visiting school guest and explaining how historic gates, arches, and inscriptions were built",
           "goal": "Use past and present passive voice (\"was built\", \"was constructed\", \"were carved\", \"is preserved\") naturally during a 6-turn live heritage Q&A."
         },
@@ -1326,7 +1326,7 @@
         "urduIntro": "بادشاہی مسجد اور اندرونِ لاہور کے صحن میں کوئٹہ سے آئے مہمان طلبہ کی میزبانی کرتے ہوئے چھ جملوں کے تیز رفتار مکالمے میں مقام کی تاریخ، فضا اور آداب کی رہنمائی کی مشق کریں۔",
         "scenario": {
           "setting": "Badshahi Mosque & Walled City Courtyard — Lahore",
-          "role": "Lahore Student Host leading visiting exchange students on a morning guided tour of Badshahi Mosque’s sandstone terrace and main courtyard",
+          "role": "Student Heritage Host leading visiting exchange students on a morning guided tour of Badshahi Mosque’s sandstone terrace and main courtyard",
           "goal": "Welcome visitors warmly, share clear architectural history, describe the peaceful atmosphere, and explain courtyard etiquette politely using \"landmark\", \"atmosphere\", \"courtyard\", and \"guided tour\"."
         },
         "spotTheSlip": {
@@ -1388,7 +1388,7 @@
         "modelDialogue": [
           {
             "speaker": "Bilal",
-            "line": "Welcome to Badshahi Mosque! We are delighted to host your Quetta school group for this morning’s guided tour.",
+            "line": "Welcome to Badshahi Mosque! We are delighted to host your visiting school group for this morning’s guided tour.",
             "highlight": "Welcome to Badshahi Mosque",
             "urduGloss": "بادشاہی مسجد میں خوش آمدید! آج صبح کے رہنمائی والے دورے میں کوئٹہ سے آئے آپ کے اسکول گروپ کی میزبانی کر کے ہمیں بے حد خوشی ہو رہی ہے۔"
           },
@@ -1570,7 +1570,7 @@
         "whyMatters": "Sharing clear, past-tense stories helps listeners picture the place and improves your fluency and confidence when describing real experiences.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ ماضی کے افعال اور تفصیلی الفاظ استعمال کرتے ہوئے کسی تاریخی مقام کے بارے میں دلچسپ کہانی کیسے بیان کی جائے۔",
         "scenario": {
-          "setting": "Cultural Heritage Mini-Documentary Showcase — Media Lab, Islamabad",
+          "setting": "Cultural Heritage Mini-Documentary Showcase — School Media Lab",
           "role": "Student presenter describing a recent visit to Lahore Fort for the school documentary",
           "goal": "Deliver a smooth, past-tense story that includes at least three heritage-related words and correct word stress, then answer follow-up questions."
         },
@@ -1624,8 +1624,8 @@
             "explanation": "In English, \"one of the\" is followed by a plural noun."
           },
           {
-            "commonSlip": "four hundred years back",
-            "naturalEnglish": "four hundred years ago",
+            "commonSlip": "These historic courtyard arches were built four hundred years back.",
+            "naturalEnglish": "These historic courtyard arches were built four hundred years ago.",
             "urduHint": "وقت کے لیے \"back\" کی بجائے \"ago\" استعمال ہوتا ہے۔",
             "explanation": "\"Ago\" is the standard preposition for indicating how long ago something happened."
           }

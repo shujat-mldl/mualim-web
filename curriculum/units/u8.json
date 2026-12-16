@@ -100,7 +100,7 @@
       "word": "find middle ground",
       "ipa": "/faɪnd ˈmɪd.əl ɡraʊnd/",
       "urdu": "درمیانی متوازن راستہ نکالنا",
-      "ex": "Student debaters in Karachi helped both houses find middle ground on guided tablet use."
+      "ex": "Student debaters helped both houses find middle ground on guided tablet use."
     }
   ],
   "requiresCheckpoint": true,
@@ -118,7 +118,7 @@
         "whyMatters": "Using common phrases makes you sound fluent and helps keep conversations smooth, especially when you need to stay calm and supportive during a debate.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کیسے عام روزمرہ کے جملے جیسے \"take a breather\" یا \"on the same page\" گفتگو میں قدرتی طور پر استعمال کریں اور دل سے ردِ عمل دیں۔",
         "scenario": {
-          "setting": "Exam-Week Study Break – Shaded Courtyard Bench, Lahore",
+          "setting": "Exam-Week Study Break – Shaded Courtyard Bench",
           "role": "Student taking a short break with two classmates before the next exam",
           "goal": "Use everyday expressions naturally while discussing study plans and respond politely to a differing suggestion."
         },
@@ -172,8 +172,8 @@
             "explanation": "\"Having tension\" is a literal translation; use \"feeling stressed/overwhelmed\" to express pressure."
           },
           {
-            "commonSlip": "We must do hard work",
-            "naturalEnglish": "We must work hard",
+            "commonSlip": "We must do hard work consistently before the final showcase.",
+            "naturalEnglish": "We must work hard consistently before the final showcase.",
             "urduHint": "اردو میں \"محنت کرنا\" کا مطلب ہے \"work hard\"، اس لیے \"do hard work\" نہیں کہتے۔",
             "explanation": "In English the verb \"work\" already carries the idea of effort; add \"hard\" directly after it."
           }
@@ -305,7 +305,7 @@
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing a study-break conversation where you used everyday expressions to stay calm and helped a friend plan a step-by-step revision schedule.",
         "writingPlaceholder": "Example: During the break we said \"take a breather\" and then decided to review math first, followed by physics...",
-        "writingSample": "During mid-term week on our shaded Lahore courtyard bench, my study partner admitted she was feeling quite stressed about four overlapping revision tests. Rather than rushing straight back into textbooks, I suggested we take a breather for ten minutes and get on the same page about a calmer evening routine. We agreed that although we must work hard before exams, tackling one tough chapter step by step builds far steadier confidence than panicking at midnight. Using warm, everyday expressions immediately lifted the stress and helped both of us return to class focused and refreshed.",
+        "writingSample": "During mid-term week on our shaded courtyard bench, my study partner admitted she was feeling quite stressed about four overlapping revision tests. Rather than rushing straight back into textbooks, I suggested we take a breather for ten minutes and get on the same page about a calmer evening routine. We agreed that although we must work hard before exams, tackling one tough chapter step by step builds far steadier confidence than panicking at midnight. Using warm, everyday expressions immediately lifted the stress and helped both of us return to class focused and refreshed.",
         "rubricKeywords": [
           "breather",
           "stress",
@@ -339,7 +339,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During a Lahore courtyard study break when swapping awkward literal translations for natural English expressions:",
+          "situation": "During a courtyard study break when swapping awkward literal translations for natural English expressions:",
           "phrases": [
             "Sorry — I meant \"I am feeling quite stressed\", not \"having too much tension\".",
             "Let me phrase that naturally: we must work hard step by step (not \"do hard work\") while protecting rest.",
@@ -362,7 +362,7 @@
         "whyMatters": "Showing empathy builds trust and keeps classroom discussions respectful, especially during debates and peer mentoring.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح ہم اپنے ہم جماعت کے جذبات کو سمجھ کر اُن کی مدد کر سکتے ہیں اور نرم انداز میں مشورہ دے سکتے ہیں۔",
         "scenario": {
-          "setting": "Peer Mentoring Corner Before Oral Presentations — Study Room, Islamabad",
+          "setting": "Peer Mentoring Corner Before Oral Presentations — Study Room",
           "role": "Mentor offering calm advice to a nervous classmate before a debate",
           "goal": "Listen to the classmate’s worry, validate it empathetically, and suggest a helpful next step using gentle modals."
         },
@@ -410,8 +410,8 @@
         ],
         "l1Traps": [
           {
-            "commonSlip": "Don’t take tension",
-            "naturalEnglish": "Try not to worry",
+            "commonSlip": "Don’t take tension before your presentation — breathe slowly first.",
+            "naturalEnglish": "Try not to worry before your presentation — breathe slowly first.",
             "urduHint": "اردو میں ہم \"پریشان نہ ہوں\" کہتے ہیں، \"take tension\" کا براہ راست ترجمہ نہیں ہوتا۔",
             "explanation": "\"Take tension\" is a literal translation; in English we say \"worry\" or \"be stressed\" and use \"try not to\" for a gentle tone."
           },
@@ -548,8 +548,8 @@
           }
         ],
         "writingPrompt": "Write a 40-100 word paragraph describing how you helped a classmate feel calmer before a debate, using an empathetic validation and one gentle suggestion.",
-        "writingPlaceholder": "Example: My friend was nervous about the debate, so I said ...",
-        "writingSample": "Before last Thursday’s oral presentation showcase in Islamabad, a younger mentee felt deeply overwhelmed about forgetting her opening lines onstage. Rather than brushing off her nerves, I leaned on calm empathy to validate how completely natural pre-speech butterflies feel even for experienced debaters. Next, I used gentle soft modal suggestions: \"Try not to worry — you really ought to sleep early tonight, and we could practice your three bullet cards step by step after lunch.\" Hearing that warm, practical reassurance helped her walk onto the auditorium stage smiling, balanced, and poised.",
+        "writingPlaceholder": "Example: My friend was nervous about the debate, so I said...",
+        "writingSample": "Before last Thursday’s oral presentation showcase, a younger mentee felt deeply overwhelmed about forgetting her opening lines onstage. Rather than brushing off her nerves, I leaned on calm empathy to validate how completely natural pre-speech butterflies feel even for experienced debaters. Next, I used gentle soft modal suggestions: \"Try not to worry — you really ought to sleep early tonight, and we could practice your three bullet cards step by step after lunch.\" Hearing that warm, practical reassurance helped her walk onto the auditorium stage smiling, balanced, and poised.",
         "rubricKeywords": [
           "empathy",
           "validate",
@@ -578,7 +578,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "In an Islamabad study room when reassuring a nervous speaker before an oral presentation:",
+          "situation": "In a study room when reassuring a nervous speaker before an oral presentation:",
           "phrases": [
             "Sorry — instead of saying \"Don’t take tension\", let me say: try not to worry, it makes total sense to feel butterflies before speaking.",
             "Let me soften that advice: you really ought to sleep by ten tonight (not \"should must\"), so your voice stays steady.",
@@ -601,7 +601,7 @@
         "whyMatters": "Showing respect for the opponent’s view keeps the debate civil and makes your rebuttal more persuasive.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ دلائل کے دوران مخالف کی رائے کو تسلیم کرتے ہوئے کس طرح مؤدبانہ ردِ عمل دیں۔",
         "scenario": {
-          "setting": "Inter-House Parliamentary Debate Practice on Digital Study Tools — Debate Hall, Karachi",
+          "setting": "Inter-House Parliamentary Debate Practice on Digital Study Tools — Debate Hall",
           "role": "Member of the Green House team debating the use of tablets in classrooms",
           "goal": "Listen to the opposing team’s claim, concede the valid part, and deliver a calm, balanced rebuttal."
         },
@@ -788,7 +788,7 @@
         ],
         "writingPrompt": "Write a 40–100 word paragraph describing a debate you participated in, mentioning how you acknowledged an opponent’s point and gave a calm rebuttal.",
         "writingPlaceholder": "Example: In our house debate on tablets, I said, \"While I appreciate...\" and then suggested a balanced guideline...",
-        "writingSample": "During our Karachi inter-house parliamentary debate on classroom tablets, handling strong counterarguments calmly proved far more persuasive than raising our voices. Whenever the opposing speaker cited faster online research, I began by acknowledging that valid benefit with genuine respect before presenting my focused rebuttal. Specifically, even though a digital tablet helps learners look up definitions rapidly, it can still distract students during deep reading unless schools establish clear balance guidelines. Concluding with a respectful compromise—pairing timed digital lookup blocks with distraction-free print reading—won unanimous praise from the judges.",
+        "writingSample": "During our inter-house parliamentary debate on classroom tablets, handling strong counterarguments calmly proved far more persuasive than raising our voices. Whenever the opposing speaker cited faster online research, I began by acknowledging that valid benefit with genuine respect before presenting my focused rebuttal. Specifically, even though a digital tablet helps learners look up definitions rapidly, it can still distract students during deep reading unless schools establish clear balance guidelines. Concluding with a respectful compromise—pairing timed digital lookup blocks with distraction-free print reading—won unanimous praise from the judges.",
         "rubricKeywords": [
           "acknowledge",
           "respect",
@@ -817,7 +817,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During Karachi inter-house parliamentary debate when sharpening a rebuttal cleanly:",
+          "situation": "During inter-house parliamentary debate when sharpening a rebuttal cleanly:",
           "phrases": [
             "Sorry — I respectfully disagree with that claim, using simple present \"disagree\" without \"am\".",
             "Let me phrase that contrast cleanly: even though tablets speed up research, they can still distract readers without clear limits.",
@@ -840,7 +840,7 @@
         "whyMatters": "Using balanced connectors shows you can consider both sides of an issue, which is essential for respectful debate and clear writing about wellbeing.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح دو مختلف رائے کو \"while\", \"nevertheless\" اور \"consequently\" جیسے الفاظ کے ذریعے متوازن انداز میں پیش کریں اور بحث کے دوران شائستہ ردعمل دیں۔",
         "scenario": {
-          "setting": "Library study corner, Peshawar – drafting a position piece on healthy screen-time for students",
+          "setting": "Library study corner – drafting a position piece on healthy screen-time for students",
           "role": "Student writer preparing a paragraph for the school wellbeing newsletter with a classmate",
           "goal": "Present two opposing views on screen-time, link them with the target connectors, and politely address a counter-argument."
         },
@@ -1014,7 +1014,7 @@
           },
           {
             "id": "q5",
-            "prompt": "5. Last term Peshawar prefects ______ a voluntary nine-o’clock digital-curfew challenge across five classes.",
+            "prompt": "5. Last term prefects ______ a voluntary nine-o’clock digital-curfew challenge across five classes.",
             "opts": [
               "launched",
               "launch",
@@ -1026,8 +1026,8 @@
           }
         ],
         "writingPrompt": "Write a 45–90 word paragraph weighing the benefits and drawbacks of daily screen-time for students, using while, nevertheless, and consequently.",
-        "writingPlaceholder": "Example: While many students enjoy online games, nevertheless they can strain their eyes, consequently ...",
-        "writingSample": "In Peshawar’s student wellbeing bulletin, our editorial board weighed healthy screen-time balance carefully. While educational apps and recorded lessons clearly help learners revise difficult formulas independently, on the other hand unchecked late-night scrolling tires eyes and disrupts deep restorative sleep. Consequently, fewer students consistently get eight restful hours during intense exam weeks, which lowers morning concentration. Nevertheless, banning helpful study devices completely is neither realistic nor necessary. Setting a simple family screen curfew one hour before bedtime protects student wellbeing while keeping purposeful daytime digital tools productive and balanced.",
+        "writingPlaceholder": "Example: While many students enjoy online games, nevertheless they can strain their eyes, consequently...",
+        "writingSample": "In the student wellbeing bulletin, our editorial board weighed healthy screen-time balance carefully. While educational apps and recorded lessons clearly help learners revise difficult formulas independently, on the other hand unchecked late-night scrolling tires eyes and disrupts deep restorative sleep. Consequently, fewer students consistently get eight restful hours during intense exam weeks, which lowers morning concentration. Nevertheless, banning helpful study devices completely is neither realistic nor necessary. Setting a simple family screen curfew one hour before bedtime protects student wellbeing while keeping purposeful daytime digital tools productive and balanced.",
         "rubricKeywords": [
           "while",
           "nevertheless",
@@ -1056,7 +1056,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "In the Peshawar school library when editing a balanced screen-time essay for precision:",
+          "situation": "In the school library when editing a balanced screen-time essay for precision:",
           "phrases": [
             "Sorry — on the other hand (not \"on the other side\"), late-night screens strain our eyes and delay rest.",
             "Let me fix that quantifier: fewer students sleep eight hours during finals, since \"students\" is countable.",
@@ -1079,7 +1079,7 @@
         "whyMatters": "Attacking a weak caricature of the other side convinces nobody; when you represent your opponent’s best perspective accurately before rebutting, judges recognize true intellectual maturity.",
         "urduIntro": "اس سبق میں آپ مخالف فریق کے مضبوط ترین نکتے کو دیانتداری سے تسلیم کرنے (concede)، مدلل جوابی دلیل (rebuttal) دینے اور متوازن درمیانی راستہ (middle ground) نکالنے کا فن سیکھیں گے۔",
         "scenario": {
-          "setting": "Campus Parliamentary Debate Society — Karachi",
+          "setting": "Campus Parliamentary Debate Society",
           "role": "Deputy Speaker debating whether schools should shorten daily homework in favour of community sports and speaking clubs",
           "goal": "Steelman the opposing perspective fairly, concede one valid point, deliver a crisp rebuttal, and propose middle ground using \"concede\", \"rebuttal\", \"perspective\", and \"find middle ground\"."
         },
@@ -1142,9 +1142,9 @@
         "modelDialogue": [
           {
             "speaker": "Khadija",
-            "line": "In tonight’s Karachi Parliamentary Debate round, the opposition argues that cutting daily homework could weaken students’ exam discipline.",
+            "line": "In tonight’s Parliamentary Debate round, the opposition argues that cutting daily homework could weaken students’ exam discipline.",
             "highlight": "weaken students’ exam discipline",
-            "urduGloss": "آج رات کراچی پارلیمانی مناظرے میں مخالف ٹیم دلیل دیتی ہے کہ روزانہ ہوم ورک کم کرنے سے طلبہ کا امتحانی نظم کمزور ہو سکتا ہے۔"
+            "urduGloss": "آج رات پارلیمانی مناظرے میں مخالف ٹیم دلیل دیتی ہے کہ روزانہ ہوم ورک کم کرنے سے طلبہ کا امتحانی نظم کمزور ہو سکتا ہے۔"
           },
           {
             "speaker": "Arsalan",
@@ -1218,7 +1218,7 @@
           "Although I gladly concede that regular practice strengthens accuracy, excessive nightly worksheets erode rest.",
           "Delivering a principled rebuttal lets both houses find middle ground on shorter, higher-quality assignments."
         ],
-        "speakPrompt": "Deliver a 60-second Karachi Parliamentary Debate speech steelmanning your opponent’s case for daily homework. Open with a principled concession (\"Although I concede...\"), pivot cleanly into a calm rebuttal without \"but\", and invite both sides to find middle ground.",
+        "speakPrompt": "Deliver a 60-second Parliamentary Debate speech steelmanning your opponent’s case for daily homework. Open with a principled concession (\"Although I concede...\"), pivot cleanly into a calm rebuttal without \"but\", and invite both sides to find middle ground.",
         "speakStarter": "\"At its strongest, the opposing perspective highlights ______. Although I gladly concede ______, my rebuttal focuses on ______. Ultimately, both houses can find middle ground by ______.\"",
         "speakingFrame": [
           "Steelman your opponent’s strongest argument fairly.",
@@ -1240,7 +1240,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Delivering a calm, evidence-backed ______ impresses Karachi debate judges far more than shouting.",
+            "prompt": "2. Delivering a calm, evidence-backed ______ impresses debate judges far more than shouting.",
             "opts": [
               "fatigue",
               "headline",
@@ -1287,9 +1287,9 @@
             "explanation": "Steelmanning + concession + middle ground represents the pinnacle of respectful Advanced debate."
           }
         ],
-        "writingPrompt": "Write an 86–106 word parliamentary debate speech excerpt for Karachi’s Debate Society steelmanning the value of homework, making a principled concession, delivering a calm rebuttal, and proposing middle ground.",
-        "writingPlaceholder": "Example: At its strongest, the opposing bench in our Karachi parliamentary debate rightly argues that consistent home practice reinforces challenging subjects...",
-        "writingSample": "At its strongest, the opposing bench in our Karachi parliamentary debate rightly values how consistent independent practice reinforces challenging math and language skills. Although I gladly concede that thoughtful homework sharpens exam fluency, my principled rebuttal focuses on the real human trade-off of sheer volume. When students spend three late hours copying repetitive notes, chronic exhaustion erodes both classroom curiosity and long-term retention. Respecting the opposition’s perspective does not require accepting overload; instead, both houses can find middle ground by adopting focused forty-minute tasks backed by meaningful teacher feedback and healthy evening rest.",
+        "writingPrompt": "Write an 86–106 word parliamentary debate speech excerpt for the Debate Society steelmanning the value of homework, making a principled concession, delivering a calm rebuttal, and proposing middle ground.",
+        "writingPlaceholder": "Example: At its strongest, the opposing bench in our parliamentary debate rightly argues that consistent home practice reinforces challenging subjects...",
+        "writingSample": "At its strongest, the opposing bench in our parliamentary debate rightly values how consistent independent practice reinforces challenging math and language skills. Although I gladly concede that thoughtful homework sharpens exam fluency, my principled rebuttal focuses on the real human trade-off of sheer volume. When students spend three late hours copying repetitive notes, chronic exhaustion erodes both classroom curiosity and long-term retention. Respecting the opposition’s perspective does not require accepting overload; instead, both houses can find middle ground by adopting focused forty-minute tasks backed by meaningful teacher feedback and healthy evening rest.",
         "rubricKeywords": [
           "concede",
           "rebuttal",
@@ -1314,11 +1314,11 @@
       "totalMin": 16,
       "speakingMin": 10,
       "content": {
-        "whatToDo": "Navigate a brisk 6-turn live debate cross-examination at Peshawar’s Youth Wellbeing Forum — fielding rapid pointed questions on coaching-centre hours versus student burnout with calm empathy, precise verbs, and balanced counterarguments.",
+        "whatToDo": "Navigate a brisk 6-turn live debate cross-examination at the Youth Wellbeing Forum — fielding rapid pointed questions on coaching-centre hours versus student burnout with calm empathy, precise verbs, and balanced counterarguments.",
         "whyMatters": "Cross-examination is the ultimate test of spontaneous English fluency: staying empathetic and articulate under sharp questioning proves genuine Advanced command.",
-        "urduIntro": "پشاور یوتھ ویل بیئنگ فورم میں چھ جملوں کے تیز رفتار جرح (cross-examination) مکالمے میں تعلیمی دباؤ اور ذہنی تھکن (burnout) پر پُراعتماد، ہمدردانہ اور مدلل جوابات دینے کی مشق کریں۔",
+        "urduIntro": "یوتھ ویل بیئنگ فورم میں چھ جملوں کے تیز رفتار جرح (cross-examination) مکالمے میں تعلیمی دباؤ اور ذہنی تھکن (burnout) پر پُراعتماد، ہمدردانہ اور مدلل جوابات دینے کی مشق کریں۔",
         "scenario": {
-          "setting": "Youth Wellbeing Forum — Peshawar",
+          "setting": "Youth Wellbeing Forum",
           "role": "Lead Panel Debater defending balanced school hours and rest periods during sharp cross-examination from an opponent advocating extra evening academies",
           "goal": "Respond spontaneously under cross-examination using \"burnout\", \"wellbeing\", \"counterargument\", \"empathetic\", and \"respectfully disagree\" cleanly."
         },
@@ -1381,9 +1381,9 @@
         "modelDialogue": [
           {
             "speaker": "Questioner",
-            "line": "During cross-examination here in Peshawar, let me ask directly: if students skip evening coaching academies to rest, won’t they fall behind top-scoring peers?",
+            "line": "During cross-examination here, let me ask directly: if students skip evening coaching academies to rest, won’t they fall behind top-scoring peers?",
             "highlight": "won’t they fall behind top-scoring peers",
-            "urduGloss": "پشاور میں جرح کے دوران میرا براہِ راست سوال ہے: اگر طلبہ آرام کے لیے شام کی کوچنگ اکیڈمیاں چھوڑ دیں تو کیا وہ نمایاں طلبہ سے پیچھے نہیں رہ جائیں گے؟"
+            "urduGloss": "جرح کے دوران میرا براہِ راست سوال ہے: اگر طلبہ آرام کے لیے شام کی کوچنگ اکیڈمیاں چھوڑ دیں تو کیا وہ نمایاں طلبہ سے پیچھے نہیں رہ جائیں گے؟"
           },
           {
             "speaker": "Sana",
@@ -1405,9 +1405,9 @@
           },
           {
             "speaker": "Questioner",
-            "line": "So what empathetic solution protects student wellbeing without lowering high academic standards across Peshawar schools?",
+            "line": "So what empathetic solution protects student wellbeing without lowering high academic standards across schools?",
             "highlight": "protects student wellbeing without lowering high academic standards",
-            "urduGloss": "تو پھر کون سا ہمدردانہ حل پشاور کے اسکولوں میں بلند تعلیمی معیار کم کیے بغیر طلبہ کی تندرستی کا تحفظ کرتا ہے؟"
+            "urduGloss": "تو پھر کون سا ہمدردانہ حل مقامی اسکولوں میں بلند تعلیمی معیار کم کیے بغیر طلبہ کی تندرستی کا تحفظ کرتا ہے؟"
           },
           {
             "speaker": "Sana",
@@ -1463,7 +1463,7 @@
           "I respectfully disagree with the assumption that marathon coaching hours automatically raise exam scores.",
           "Excessive daily academic pressure contributes to student burnout, whereas balanced rest protects sustained wellbeing."
         ],
-        "speakPrompt": "Handle a 60-second cross-examination round at Peshawar’s Youth Wellbeing Forum. Respond calmly to a tough counterargument favouring late-night coaching, explain how chronic pressure contributes to burnout, and pitch an empathetic policy that protects wellbeing and strong academic results.",
+        "speakPrompt": "Handle a 60-second cross-examination round at the Youth Wellbeing Forum. Respond calmly to a tough counterargument favouring late-night coaching, explain how chronic pressure contributes to burnout, and pitch an empathetic policy that protects wellbeing and strong academic results.",
         "speakStarter": "\"Thank you for that pointed counterargument; however, I respectfully disagree with the assumption that ______. Excessive academic pressure contributes directly to student burnout. An empathetic solution that protects wellbeing while keeping standards high is ______.\"",
         "speakingFrame": [
           "Acknowledge the family worry behind the question without getting defensive.",
@@ -1532,9 +1532,9 @@
             "explanation": "Empathy for families paired with a calm evidence-led rebuttal excels in live cross-examination."
           }
         ],
-        "writingPrompt": "Write an 86–106 word Peshawar Youth Wellbeing Forum reflection summarizing your cross-examination defense on academic pressure, explaining how excessive hours contribute to burnout and proposing an empathetic balance.",
-        "writingPlaceholder": "Example: During live cross-examination at Peshawar’s Youth Wellbeing Forum, our opposing speaker raised a compelling counterargument about competitive exam syllabi...",
-        "writingSample": "During live cross-examination at Peshawar’s Youth Wellbeing Forum, the opposing speaker raised a compelling counterargument asking whether skipping late coaching centres risks lower grades. While I openly appreciated why families care deeply about competitive preparation, I respectfully disagreed with the assumption that exhausted evening hours automatically improve retention. Chronic academic pressure contributes directly to student burnout, draining both wellbeing and morning focus. Offering an empathetic alternative—structured daytime peer circles paired with one screen-free rest evening weekly—demonstrated that preventing burnout strengthens sustained memory and honours high academic ambition simultaneously.",
+        "writingPrompt": "Write an 86–106 word Youth Wellbeing Forum reflection summarizing your cross-examination defense on academic pressure, explaining how excessive hours contribute to burnout and proposing an empathetic balance.",
+        "writingPlaceholder": "Example: During live cross-examination at the Youth Wellbeing Forum, our opposing speaker raised a compelling counterargument about competitive exam syllabi...",
+        "writingSample": "During live cross-examination at the Youth Wellbeing Forum, the opposing speaker raised a compelling counterargument asking whether skipping late coaching centres risks lower grades. While I openly appreciated why families care deeply about competitive preparation, I respectfully disagreed with the assumption that exhausted evening hours automatically improve retention. Chronic academic pressure contributes directly to student burnout, draining both wellbeing and morning focus. Offering an empathetic alternative—structured daytime peer circles paired with one screen-free rest evening weekly—demonstrated that preventing burnout strengthens sustained memory and honours high academic ambition simultaneously.",
         "rubricKeywords": [
           "burnout",
           "wellbeing",
@@ -1563,7 +1563,7 @@
         "whyMatters": "It builds confidence in public speaking, teaches respectful disagreement, and encourages caring peer support.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کس طرح 2–3 منٹ کا متوازن دلائل پیش کریں، برعکس رائے پر پرسکون انداز سے جواب دیں، اور ایک ہمدردی بھرا اختتام کریں۔",
         "scenario": {
-          "setting": "Capstone Debate & Peer Feedback Showcase — School Auditorium, Lahore",
+          "setting": "Capstone Debate & Peer Feedback Showcase — School Auditorium",
           "role": "Debater presenting on student mental health initiatives",
           "goal": "Deliver a clear opening, respond politely to a counter-argument, and conclude with an empathetic reflection."
         },
@@ -1617,8 +1617,8 @@
             "explanation": "Use the shorter \"In my opinion\" for natural speech."
           },
           {
-            "commonSlip": "Let us discuss on wellbeing.",
-            "naturalEnglish": "Let us discuss wellbeing.",
+            "commonSlip": "Let us discuss on student wellbeing calmly in today’s debate.",
+            "naturalEnglish": "Let us discuss student wellbeing calmly in today’s debate.",
             "urduHint": "اردو میں \"کے بارے میں بات کرنا\" کہتے ہیں، لیکن انگریزی میں \"discuss on\" نہیں ہوتا۔",
             "explanation": "Drop \"on\" after \"discuss\" to keep the phrase natural."
           }
@@ -1701,7 +1701,7 @@
           },
           {
             "id": "q2",
-            "prompt": "2. Tonight our Lahore showcase panellists will ______ student wellbeing and balanced study habits.",
+            "prompt": "2. Tonight our showcase panellists will ______ student wellbeing and balanced study habits.",
             "opts": [
               "discuss",
               "discuss on",
@@ -1750,7 +1750,7 @@
         ],
         "writingPrompt": "Write 3–4 sentences summarizing a debate you participated in, including your opening statement, a counter-argument you addressed, and an empathetic closing.",
         "writingPlaceholder": "Example: I opened the debate by saying that student counseling should be mandatory. My opponent argued that the budget was too tight, but I responded that a small investment can yield large benefits. I closed by inviting everyone to support the program together.",
-        "writingSample": "At Lahore’s Capstone Debate Showcase, discussing student wellbeing reminded our entire auditorium that persuasive eloquence thrives on empathy rather than volume. In my opinion, strong speakers argue most convincingly when they steelman an opposing perspective fairly and concede valid details before delivering a focused counterargument. Although rigorous exam timetables demand steady discipline, ignoring chronic burnout ultimately undermines classroom learning. By weighing both sides with calm evidence, supporting peers empathetically, and inviting rival benches to find practical middle ground, our debate cohort proved that respectful dialogue strengthens both academic excellence and campus community.",
+        "writingSample": "At the Capstone Debate Showcase, discussing student wellbeing reminded our entire auditorium that persuasive eloquence thrives on empathy rather than volume. In my opinion, strong speakers argue most convincingly when they steelman an opposing perspective fairly and concede valid details before delivering a focused counterargument. Although rigorous exam timetables demand steady discipline, ignoring chronic burnout ultimately undermines classroom learning. By weighing both sides with calm evidence, supporting peers empathetically, and inviting rival benches to find practical middle ground, our debate cohort proved that respectful dialogue strengthens both academic excellence and campus community.",
         "rubricKeywords": [
           "perspective",
           "counterargument",
@@ -1766,7 +1766,7 @@
         ],
         "spiralReview": {
           "fromUnitId": "u7",
-          "prompt": "Bridge from Unit 19: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute Lahore debate speech on student wellbeing.",
+          "prompt": "Bridge from Unit 19: cite one concise piece of verified evidence from your reading seminar inside a balanced 2-minute debate speech on student wellbeing.",
           "answerHint": "Try \"In my opinion, let us discuss wellbeing honestly: credible research shows balanced rest prevents burnout, and although I concede exam pressure is real, middle ground serves everyone.\""
         },
         "connectedSpeech": [
@@ -1784,7 +1784,7 @@
           }
         ],
         "conversationalRepair": {
-          "situation": "During your 3-minute Unit 20 Debate Showcase in Lahore if you catch an opener or preposition slip:",
+          "situation": "During your 3-minute Unit 20 Debate Showcase if you catch an opener or preposition slip:",
           "phrases": [
             "Sorry — in my opinion (not \"according to my opinion\"), both study ambition and evening rest belong together.",
             "Let me phrase that directly: as we discuss student wellbeing (without \"on\"), let us respect every perspective.",

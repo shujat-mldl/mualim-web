@@ -302,7 +302,7 @@ async function fetchLessonById(
 const getCachedAllUnitsMetadata = unstable_cache(
   async (): Promise<CurriculumUnitMetadata[]> =>
     fetchUnitsMetadata(createSupabaseServiceRoleClient()),
-  ['curriculum-all-units-metadata-v1'],
+  ['curriculum-all-units-metadata-v2'],
   {
     revalidate: 3600,
     tags: ['curriculum'],
@@ -311,7 +311,7 @@ const getCachedAllUnitsMetadata = unstable_cache(
 
 const getCachedAllUnitsWithLessons = unstable_cache(
   async (): Promise<CurriculumUnit[]> => fetchCurriculumFromServiceRole(),
-  ['curriculum-all-units-v2'],
+  ['curriculum-all-units-v3'],
   {
     revalidate: 3600,
     tags: ['curriculum'],
@@ -321,7 +321,7 @@ const getCachedAllUnitsWithLessons = unstable_cache(
 const getCachedUnitById = unstable_cache(
   async (unitId: string): Promise<CurriculumUnit | null> =>
     fetchUnitById(createSupabaseServiceRoleClient(), unitId),
-  ['curriculum-unit-by-id-v3'],
+  ['curriculum-unit-by-id-v4'],
   {
     revalidate: 3600,
     tags: ['curriculum'],
@@ -333,7 +333,7 @@ const getCachedLessonById = unstable_cache(
     lessonId: string
   ): Promise<{ unit: CurriculumUnit; lesson: CurriculumLesson } | null> =>
     fetchLessonById(createSupabaseServiceRoleClient(), lessonId),
-  ['curriculum-lesson-by-id-v3'],
+  ['curriculum-lesson-by-id-v4'],
   {
     revalidate: 3600,
     tags: ['curriculum'],

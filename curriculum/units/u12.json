@@ -119,7 +119,7 @@
         "whyMatters": "A strong opening sets the picture immediately for listeners so they can follow your story from the very first sentence.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی ماضی کے واقعے یا کھیل کا منظر نامہ (کون، کہاں اور کب) سادہ ماضی کے درست افعال اور \"last night\" جیسے فطری الفاظ کے ساتھ کیسے شروع کریں۔",
         "scenario": {
-          "setting": "Recounting an Inter-House Sports Morning — School Ground, Faisalabad",
+          "setting": "Recounting an Inter-House Sports Morning — School Ground",
           "role": "Student describing your house’s relay race and cricket match to a classmate who was absent",
           "goal": "Set the scene cleanly using past-time phrases (\"Last Friday morning...\") and accurate simple-past verbs without extra \"were\"."
         },
@@ -136,7 +136,7 @@
           {
             "title": "Use \"Last Night\" (Not \"Yesterday Night\")",
             "rule": "Say \"yesterday morning / afternoon / evening\", but always say \"last night\" for the night before today.",
-            "example": "Last night cool winds blew across Faisalabad, so sports morning felt fresh."
+            "example": "Last night cool winds blew across town, so sports morning felt fresh."
           },
           {
             "title": "Keep Simple Past Verbs Clean",
@@ -153,7 +153,7 @@
         "goodExample": "\"Last night we prepared our house flags, and this morning we went to the sports ground feeling excited.\"",
         "examples": [
           {
-            "sentence": "Last Friday morning our class gathered on the school ground in Faisalabad for the relay race.",
+            "sentence": "Last Friday morning our class gathered on the school ground for the relay race.",
             "tip": "Sets When, Who, and Where cleanly in one sentence."
           },
           {
@@ -194,9 +194,9 @@
           },
           {
             "speaker": "Bilal",
-            "line": "At eight o'clock we went to the main field in Faisalabad, and all four houses lined up along the track.",
+            "line": "At eight o'clock we went to the main field, and all four houses lined up along the track.",
             "highlight": "we went to the main field",
-            "urduGloss": "آٹھ بجے ہم فیصل آباد کے مرکزی میدان میں گئے، اور چاروں ہاؤسز ٹریک کے ساتھ قطار میں کھڑے ہو گئے۔"
+            "urduGloss": "آٹھ بجے ہم اسکول کے مرکزی میدان میں گئے، اور چاروں ہاؤسز ٹریک کے ساتھ قطار میں کھڑے ہو گئے۔"
           },
           {
             "speaker": "Omar",
@@ -297,16 +297,16 @@
             "opts": [
               "Yesterday night we were went to the stadium.",
               "Last night we were went to the stadium.",
-              "Last night our family went to the Faisalabad sports ground."
+              "Last night our family went to the sports ground."
             ],
-            "ans": "Last night our family went to the Faisalabad sports ground.",
+            "ans": "Last night our family went to the sports ground.",
             "category": "error_spot",
             "explanation": "Say \"Last night\" (never \"yesterday night\") and simple past \"went\" (never \"were went\")."
           }
         ],
         "writingPrompt": "Write a vivid 50–95 word opening paragraph setting the scene of a memorable school match, assembly, or sports morning using clean simple-past verbs.",
-        "writingPlaceholder": "Example: Last night our house prepared green banners for sports morning. Early on Friday we went to the school ground in Faisalabad...",
-        "writingSample": "Last night our house prepared bright banners for our annual sports morning. Early on Friday we went to the main school ground in Faisalabad under a cool, clear sky. Everyone felt excited as all four houses gathered around the running track. Friends lined up along the rope to cheer on our relay team during every lap. When our final runner crossed the finish line, we cheered loudly and stayed afterward to celebrate a truly memorable morning.",
+        "writingPlaceholder": "Example: Last night our house prepared green banners for sports morning. Early on Friday we went to the school ground...",
+        "writingSample": "Last night our house prepared bright banners for our annual sports morning. Early on Friday we went to the main school ground under a cool, clear sky. Everyone felt excited as all four houses gathered around the running track. Friends lined up along the rope to cheer on our relay team during every lap. When our final runner crossed the finish line, we cheered loudly and stayed afterward to celebrate a truly memorable morning.",
         "rubricKeywords": [
           "last",
           "went",
@@ -363,7 +363,7 @@
         "whyMatters": "Irregular past verbs and \"didn't\" negatives appear in almost every real-life story — getting them right makes your English sound immediately confident.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ بے قاعدہ ماضی کے افعال (brought, caught, felt, spoke, won) اور منفی جملوں میں \"didn't + پہلی شکل\" (didn't bring) کا درست استعمال کیسے کریں۔",
         "scenario": {
-          "setting": "Talking About a Surprise Rainy-Day Assembly Change — Hallway, Peshawar",
+          "setting": "Talking About a Surprise Rainy-Day Assembly Change — Hallway",
           "role": "Student telling a friend how an unexpected downpour moved morning assembly indoors",
           "goal": "Describe what went wrong and how students adapted using irregular past forms and accurate \"didn't + base verb\" negatives."
         },
@@ -397,7 +397,7 @@
         "goodExample": "\"We didn't bring umbrellas. The wind blew our posters, and Tariq caught them quickly. Even so, we didn't feel discouraged.\"",
         "examples": [
           {
-            "sentence": "All of a sudden dark clouds rolled over Peshawar, and we didn't bring raincoats.",
+            "sentence": "All of a sudden dark clouds rolled overhead, and we didn't bring raincoats.",
             "tip": "Uses \"All of a sudden\" with clean negative \"didn't bring\"."
           },
           {
@@ -426,9 +426,9 @@
         "modelDialogue": [
           {
             "speaker": "Amina",
-            "line": "What an unexpected morning! Did you see how fast the courtyard emptied when the rain started in Peshawar?",
+            "line": "What an unexpected morning! Did you see how fast the courtyard emptied when the rain started?",
             "highlight": "unexpected morning",
-            "urduGloss": "کتنی غیر متوقع صبح تھی! کیا آپ نے دیکھا پشاور میں بارش شروع ہوتے ہی صحن کتنی تیزی سے خالی ہوا؟"
+            "urduGloss": "کتنی غیر متوقع صبح تھی! کیا آپ نے دیکھا بارش شروع ہوتے ہی صحن کتنی تیزی سے خالی ہوا؟"
           },
           {
             "speaker": "Tariq",
@@ -513,7 +513,7 @@
           },
           {
             "id": "q3",
-            "prompt": "3. All of a ______, heavy rain poured across the Peshawar courtyard right before assembly.",
+            "prompt": "3. All of a ______, heavy rain poured across the courtyard right before assembly.",
             "opts": [
               "fast",
               "sudden",
@@ -549,8 +549,8 @@
           }
         ],
         "writingPrompt": "Write a 50–95 word story about an unexpected rainy-day or classroom surprise using at least three irregular past verbs (brought, caught, felt, spoke, won) and one \"didn't\" sentence.",
-        "writingPlaceholder": "Example: Yesterday morning our class lined up outside in Peshawar, and we didn't bring umbrellas. All of a sudden...",
-        "writingSample": "Yesterday morning our class gathered in the courtyard in Peshawar, and nobody brought umbrellas because the sky looked bright. All of a sudden, an unexpected downpour began right before our assembly speech. Gusty wind lifted our science chart, yet Saad ran forward and caught it before it touched the ground. Although we didn't expect an indoor assembly, we moved calmly into the hallway. Zainab felt nervous at first, but she spoke clearly and won loud applause in the end.",
+        "writingPlaceholder": "Example: Yesterday morning our class lined up outside, and we didn't bring umbrellas. All of a sudden...",
+        "writingSample": "Yesterday morning our class gathered in the courtyard, and nobody brought umbrellas because the sky looked bright. All of a sudden, an unexpected downpour began right before our assembly speech. Gusty wind lifted our science chart, yet Saad ran forward and caught it before it touched the ground. Although we didn't expect an indoor assembly, we moved calmly into the hallway. Zainab felt nervous at first, but she spoke clearly and won loud applause in the end.",
         "rubricKeywords": [
           "unexpected",
           "sudden",
@@ -602,14 +602,14 @@
         "whyMatters": "Great everyday storytelling is a two-way conversation — reacting warmly and reporting conversations accurately keeps friendships lively and fluent.",
         "urduIntro": "اس رول پلے سبق میں آپ سیکھیں گے کہ دوست کو ہفتے کے آخر کی کسی یادگار سیر (جیسے بک فیئر) کی کہانی دلچسپ انداز میں کیسے سنائیں اور \"enjoyed the book fair\" نیز \"asked him to come\" جیسے درست جملے کیسے بولیں۔",
         "scenario": {
-          "setting": "Monday Morning Courtyard Catch-Up After a Family Book Fair Visit — Lahore",
-          "role": "Student excitedly telling a close friend about your Sunday visit to a Lahore book fair",
+          "setting": "Monday Morning Courtyard Catch-Up After a Family Book Fair Visit",
+          "role": "Student excitedly telling a close friend about your Sunday visit to a book fair",
           "goal": "Share your weekend story in three clear steps, react warmly to follow-up questions, and avoid \"enjoyed a lot\" (without an object) and \"told him that come\"."
         },
         "spotTheSlip": {
           "prompt": "Spot the missing object after \"enjoyed\" and the awkward reported request, then reveal the natural English version:",
-          "slipSentence": "I enjoyed a lot at the Lahore book fair, and I told my cousin that come with me to the science stall.",
-          "correctedSentence": "I enjoyed the Lahore book fair a lot, and I asked my cousin to come with me to the science stall.",
+          "slipSentence": "I enjoyed a lot at the book fair, and I told my cousin that come with me to the science stall.",
+          "correctedSentence": "I enjoyed the book fair a lot, and I asked my cousin to come with me to the science stall.",
           "why": "Always name what you enjoyed (\"enjoyed the book fair\" or say \"had a great time\"), and use \"asked / told [person] to [verb]\" (never \"told him that come\")."
         },
         "conceptTitle": "Lively Storytelling + \"Enjoy [Something]\" & \"Asked Him To\"",
@@ -619,7 +619,7 @@
           {
             "title": "Give \"Enjoy\" an Object — or Say \"Had a Great Time\"",
             "rule": "Write \"I enjoyed the book fair a lot\", \"We enjoyed ourselves\", or \"I had a wonderful time\" — never leave \"enjoyed\" with no object.",
-            "example": "My family had a great time at the Lahore book fair and enjoyed the storytelling stall."
+            "example": "My family had a great time at the book fair and enjoyed the storytelling stall."
           },
           {
             "title": "Use \"Asked / Told [Person] To [Verb]\"",
@@ -636,8 +636,8 @@
         "goodExample": "\"I had a great time on Sunday! I enjoyed the science booth so much that I asked my brother to come see the astronomy books.\"",
         "examples": [
           {
-            "sentence": "We enjoyed the Lahore book fair a lot and discovered two illustrated history books.",
-            "tip": "Gives \"enjoyed\" a clear direct object (\"the Lahore book fair\")."
+            "sentence": "We enjoyed the book fair a lot and discovered two illustrated history books.",
+            "tip": "Gives \"enjoyed\" a clear direct object (\"the book fair\")."
           },
           {
             "sentence": "All of a sudden it started drizzling, so I asked my cousin to come under the awning with me.",
@@ -665,9 +665,9 @@
         "modelDialogue": [
           {
             "speaker": "Ayesha",
-            "line": "Good morning, Hamza! How was your weekend in Lahore — did you visit the Expo book fair?",
+            "line": "Good morning, Hamza! How was your weekend — did you visit the Expo book fair?",
             "highlight": "Expo book fair",
-            "urduGloss": "صبح بخیر حمزہ! لاہور میں آپ کا ویک اینڈ کیسا رہا — کیا آپ ایکسپو بک فیئر گئے تھے؟"
+            "urduGloss": "صبح بخیر حمزہ! آپ کا ویک اینڈ کیسا رہا — کیا آپ ایکسپو بک فیئر گئے تھے؟"
           },
           {
             "speaker": "Hamza",
@@ -715,7 +715,7 @@
           }
         ],
         "shadowLines": [
-          "We enjoyed the Lahore book fair a lot and had a wonderful time at the storytelling stall.",
+          "We enjoyed the book fair a lot and had a wonderful time at the storytelling stall.",
           "Suddenly a quiz started, so I asked my cousin to come join me — our family felt so proud!"
         ],
         "speakPrompt": "Role-play catching up with a friend on Monday morning about a memorable weekend visit (a book fair, park picnic, or family dinner). Share the highlight, report one thing you asked someone to do, and describe how you felt.",
@@ -778,18 +778,18 @@
             "id": "q5",
             "prompt": "5. Which sentence avoids the slip \"enjoyed a lot\" without an object?",
             "opts": [
-              "We enjoyed a lot at the Lahore book fair.",
-              "We enjoyed the Lahore book fair a lot and met two local authors.",
+              "We enjoyed a lot at the book fair.",
+              "We enjoyed the book fair a lot and met two local authors.",
               "We enjoyed very much at fair."
             ],
-            "ans": "We enjoyed the Lahore book fair a lot and met two local authors.",
+            "ans": "We enjoyed the book fair a lot and met two local authors.",
             "category": "error_spot",
             "explanation": "\"Enjoy\" needs an object (\"enjoyed the book fair a lot\" or \"enjoyed ourselves\")."
           }
         ],
         "writingPrompt": "Write a lively 55–100 word recount of a memorable weekend outing with family or friends, including what you enjoyed, one turning point, and how you felt in the end.",
-        "writingPlaceholder": "Example: Last Sunday my family had a wonderful time at the Lahore book fair. We enjoyed the illustrated science stalls a lot...",
-        "writingSample": "Last Sunday my family had a wonderful time at the Lahore book fair. We enjoyed the colourful science and history stalls a lot and picked out three exciting books. Suddenly, a friendly host announced a five-minute storytelling quiz near the centre hall. I felt a bit nervous, yet I asked my younger brother to come join me on stage. Together we answered four questions in a row! In the end, our parents looked deeply proud, and we celebrated with cold mango juice.",
+        "writingPlaceholder": "Example: Last Sunday my family had a wonderful time at the book fair. We enjoyed the illustrated science stalls a lot...",
+        "writingSample": "Last Sunday my family had a wonderful time at the book fair. We enjoyed the colourful science and history stalls a lot and picked out three exciting books. Suddenly, a friendly host announced a five-minute storytelling quiz near the centre hall. I felt a bit nervous, yet I asked my younger brother to come join me on stage. Together we answered four questions in a row! In the end, our parents looked deeply proud, and we celebrated with cold mango juice.",
         "rubricKeywords": [
           "enjoyed",
           "suddenly",
@@ -821,7 +821,7 @@
           "situation": "When chatting with a friend about your weekend and keeping the conversation two-way:",
           "phrases": [
             "Oh, wait — before I finish, I forgot the funniest detail from the book fair!",
-            "Let me put that better: I had a great time at the Lahore book fair.",
+            "Let me put that better: I had a great time at the book fair.",
             "How about your weekend — did anything unexpected happen to you?"
           ],
           "urduTip": "اپنا واقعہ سنانے کے بعد \"How about your weekend?\" پوچھ کر دوست کو بھی گفتگو میں شامل کریں۔"
@@ -841,7 +841,7 @@
         "whyMatters": "A clear 3-part narrative arc makes both your written paragraphs and spoken stories engaging, logical, and easy to follow.",
         "urduIntro": "اس سبق میں آپ سیکھیں گے کہ کسی اسکول تقریب کی کہانی کو تین واضح حصوں (آغاز، اہم موڑ اور حاصل کردہ سبق) میں کیسے لکھیں اور \"in last week\" یا \"very much happy\" جیسی غلطیوں سے کیسے بچیں۔",
         "scenario": {
-          "setting": "Writing a Short Event Report for the School Wall Magazine — Quetta",
+          "setting": "Writing a Short Event Report for the School Wall Magazine",
           "role": "Student contributor drafting a short story about a memorable school science or quiz event",
           "goal": "Connect Setting -> Turning Point -> Lesson Learned smoothly aloud and in a polished 55–100 word magazine paragraph."
         },
@@ -858,7 +858,7 @@
           {
             "title": "Drop \"In / On\" Before \"Last\" or \"Next\"",
             "rule": "Write simply \"Last week\", \"Last Friday\", and \"Last month\" — never \"In last week\" or \"On last Friday\".",
-            "example": "Last week our team presented a clean-energy model in Quetta."
+            "example": "Last week our team presented a clean-energy model."
           },
           {
             "title": "Use \"Very\" (Not \"Very Much\") Before Feeling Adjectives",
@@ -872,10 +872,10 @@
           }
         ],
         "badExample": "\"In last week we had quiz. Power went off. We did good. We were very much happy.\"",
-        "goodExample": "\"Last week our school held an inter-house quiz in Quetta. The turning point came when the projector failed, yet our captain stayed calm. In the end we won, and we felt very happy.\"",
+        "goodExample": "\"Last week our school held an inter-house quiz. The turning point came when the projector failed, yet our captain stayed calm. In the end we won, and we felt very happy.\"",
         "examples": [
           {
-            "sentence": "Last week our science club hosted a memorable winter showcase in Quetta.",
+            "sentence": "Last week our science club hosted a memorable winter showcase.",
             "tip": "Clean past-time opener without \"In\" before \"Last week\"."
           },
           {
@@ -904,9 +904,9 @@
         "modelDialogue": [
           {
             "speaker": "Sana",
-            "line": "Did you finish your wall-magazine story about last week's inter-house quiz in Quetta, Bilal?",
+            "line": "Did you finish your wall-magazine story about last week's inter-house quiz, Bilal?",
             "highlight": "last week's inter-house quiz",
-            "urduGloss": "بلال، کیا آپ نے کوئٹہ میں پچھلے ہفتے کے انٹر ہاؤس کوئز پر وال میگزین کی کہانی مکمل کر لی؟"
+            "urduGloss": "بلال، کیا آپ نے پچھلے ہفتے کے انٹر ہاؤس کوئز پر وال میگزین کی کہانی مکمل کر لی؟"
           },
           {
             "speaker": "Bilal",
@@ -957,7 +957,7 @@
           "Last week our quiz team faced an unexpected turning point, yet nobody panicked.",
           "In the end we felt very happy to celebrate, and our lesson learned was to stay calm under pressure."
         ],
-        "speakPrompt": "Present a 3-part event story for your school wall magazine in Quetta: set the scene (\"Last week...\"), describe the unexpected turning point, and finish with your feeling and lesson learned.",
+        "speakPrompt": "Present a 3-part event story for your school wall magazine: set the scene (\"Last week...\"), describe the unexpected turning point, and finish with your feeling and lesson learned.",
         "speakStarter": "\"Last week our class held ______. The turning point came when ______. In the end we felt very ______, and our biggest lesson learned was ______.\"",
         "speakingFrame": [
           "1. Setting: \"Last week our school hosted ______ in ______, and everyone felt ______.\"",
@@ -1027,8 +1027,8 @@
           }
         ],
         "writingPrompt": "Write a structured 60–105 word school wall-magazine report with a clear Setting (\"Last week...\"), Turning Point, and Lesson Learned.",
-        "writingPlaceholder": "Example: Last week our school hosted an exciting inter-house quiz in Quetta. Everyone felt excited as friends cheered on...",
-        "writingSample": "Last week our school hosted a memorable inter-house quiz in Quetta. Four teams gathered in the auditorium while classmates cheered on every round. The unexpected turning point arrived during the final question when the power blinked out for two minutes. Although everyone felt nervous at first, our captain stayed steady and explained our answer clearly without slides. In the end our team won first place, and we were very happy to celebrate together. Our biggest lesson learned was to stay calm whenever plans change.",
+        "writingPlaceholder": "Example: Last week our school hosted an exciting inter-house quiz. Everyone felt excited as friends cheered on...",
+        "writingSample": "Last week our school hosted a memorable inter-house quiz. Four teams gathered in the auditorium while classmates cheered on every round. The unexpected turning point arrived during the final question when the power blinked out for two minutes. Although everyone felt nervous at first, our captain stayed steady and explained our answer clearly without slides. In the end our team won first place, and we were very happy to celebrate together. Our biggest lesson learned was to stay calm whenever plans change.",
         "rubricKeywords": [
           "last",
           "turning",
@@ -1080,7 +1080,7 @@
         "whyMatters": "Great conversations need active listeners as much as strong storytellers — warm reactions and crisp follow-up questions keep English flowing naturally.",
         "urduIntro": "اس سبق میں آپ ساتھی کی کہانی سنتے ہوئے ہمدردانہ ردِعمل دینا اور ماضی کے درست فالو اپ سوالات پوچھنا سیکھیں گے۔",
         "scenario": {
-          "setting": "Classroom Morning Circle, Abbottabad",
+          "setting": "Classroom Morning Circle",
           "role": "Engaged classmate listening to a friend’s rainy-day story and asking warm follow-up questions",
           "goal": "React naturally with empathy (\"Really? What happened next?\", \"You must have felt so relieved!\") using \"relieved\", \"meanwhile\", and \"unexpected\"."
         },
@@ -1114,7 +1114,7 @@
         "goodExample": "\"Really? What happened next? You must have felt so relieved when help arrived — why didn’t you call from the shop?\"",
         "examples": [
           {
-            "sentence": "Really? What happened next after that unexpected power cut in Abbottabad?",
+            "sentence": "Really? What happened next after that unexpected power cut?",
             "tip": "Natural curiosity reaction + clean \"What happened next?\"."
           },
           {
@@ -1143,9 +1143,9 @@
         "modelDialogue": [
           {
             "speaker": "Amina",
-            "line": "Guess what happened on my way to our Abbottabad campus yesterday — our school van got stuck in an unexpected hailstorm!",
+            "line": "Guess what happened on my way to our campus yesterday — our school van got stuck in an unexpected hailstorm!",
             "highlight": "an unexpected hailstorm",
-            "urduGloss": "اندازہ لگاؤ کل ایبٹ آباد کیمپس آتے ہوئے کیا ہوا — ہماری اسکول وین غیر متوقع ژالہ باری میں پھنس گئی!"
+            "urduGloss": "اندازہ لگاؤ کل کیمپس آتے ہوئے کیا ہوا — ہماری اسکول وین غیر متوقع ژالہ باری میں پھنس گئی!"
           },
           {
             "speaker": "Sana",
@@ -1288,9 +1288,9 @@
             "explanation": "Ask \"What happened next?\" without \"was\" or \"did\"."
           }
         ],
-        "writingPrompt": "Write 55–90 words recounting a morning-circle story exchange in Abbottabad where you reacted warmly and asked follow-up questions using \"relieved\", \"meanwhile\", and \"unexpected\".",
-        "writingPlaceholder": "Example: During our morning circle in Abbottabad, my classmate told us about an unexpected hailstorm...",
-        "writingSample": "During our classroom morning circle in Abbottabad, my classmate told us about an unexpected hailstorm that delayed her school van. I listened closely and asked, \"Really? What happened next?\" She explained that the driver parked safely under a shelter; meanwhile, their senior prefect messaged the school office. When I asked why they didn’t call home immediately, she smiled and said the signal had dropped briefly. Everyone felt so relieved when they arrived safely.",
+        "writingPrompt": "Write 55–90 words recounting a morning-circle story exchange where you reacted warmly and asked follow-up questions using \"relieved\", \"meanwhile\", and \"unexpected\".",
+        "writingPlaceholder": "Example: During our morning circle, my classmate told us about an unexpected hailstorm...",
+        "writingSample": "During our classroom morning circle, my classmate told us about an unexpected hailstorm that delayed her school van. I listened closely and asked, \"Really? What happened next?\" She explained that the driver parked safely under a shelter; meanwhile, their senior prefect messaged the school office. When I asked why they didn’t call home immediately, she smiled and said the signal had dropped briefly. Everyone felt so relieved when they arrived safely.",
         "rubricKeywords": [
           "relieved",
           "meanwhile",
@@ -1319,7 +1319,7 @@
         "whyMatters": "Retelling how you overcame a challenge is one of the highest-value real-world speaking tasks for assemblies, competitions, and future interviews.",
         "urduIntro": "اس رول پلے میں آپ ساتھی کے ساتھ مل کر سنائیں گے کہ کس طرح آپ کی ٹیم نے ریہرسل کے دوران اچانک آنے والی مشکل پر قابو پایا اور کامیابی حاصل کی۔",
         "scenario": {
-          "setting": "Morning Assembly Rehearsal, Gilgit",
+          "setting": "Morning Assembly Rehearsal",
           "role": "Co-Storyteller recounting a team recovery with your classmate after a successful assembly",
           "goal": "Retell the setback, turning point, and takeaway smoothly using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\"."
         },
@@ -1336,7 +1336,7 @@
           {
             "title": "Say \"Worked Hard\" — Never \"Did Hardwork\"",
             "rule": "\"Work hard\" is a strong English verb + adverb collocation (\"We worked hard together\").",
-            "example": "Our Gilgit assembly team worked hard together to overcome the mic failure."
+            "example": "Our assembly team worked hard together to overcome the mic failure."
           },
           {
             "title": "Close With \"In the End\" — Never \"In Last\"",
@@ -1382,9 +1382,9 @@
         "modelDialogue": [
           {
             "speaker": "Rehan",
-            "line": "When I look back on our Gilgit morning assembly rehearsal, I still cannot believe how calmly our team handled that setback!",
+            "line": "When I look back on our morning assembly rehearsal, I still cannot believe how calmly our team handled that setback!",
             "highlight": "When I look back on",
-            "urduGloss": "جب میں گلگت کی صبح کی اسمبلی ریہرسل کو یاد کرتا ہوں تو اب بھی یقین نہیں آتا کہ ہماری ٹیم نے اس رکاوٹ کو کتنے سکون سے سنبھالا!"
+            "urduGloss": "جب میں اسکول کی صبح کی اسمبلی ریہرسل کو یاد کرتا ہوں تو اب بھی یقین نہیں آتا کہ ہماری ٹیم نے اس رکاوٹ کو کتنے سکون سے سنبھالا!"
           },
           {
             "speaker": "Samiya",
@@ -1453,7 +1453,7 @@
         ],
         "shadowLines": [
           "We worked hard together to overcome the sudden setback, and in the end everything worked out smoothly.",
-          "When I look back on our Gilgit rehearsal, our biggest lesson learned was staying calm as a team."
+          "When I look back on our rehearsal, our biggest lesson learned was staying calm as a team."
         ],
         "speakPrompt": "Retell how you and a classmate worked hard together to overcome a sudden rehearsal or class setback, ending with your lesson learned.",
         "speakStarter": "\"When I look back on ______, the turning point came when ______. We worked hard to overcome ______, and in the end ______.\"",
@@ -1474,7 +1474,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. When I ______ back on our Gilgit assembly rehearsal, I still smile with pride.",
+            "prompt": "1. When I ______ back on our assembly rehearsal, I still smile with pride.",
             "opts": [
               "see",
               "look",
@@ -1533,9 +1533,9 @@
             "explanation": "Use \"worked hard\" and \"in the end\" in standard English."
           }
         ],
-        "writingPrompt": "Write 55–90 words recounting how your team in Gilgit overcame an unexpected rehearsal setback using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\".",
-        "writingPlaceholder": "Example: When I look back on our morning assembly rehearsal in Gilgit, I feel proud of how our team worked together...",
-        "writingSample": "When I look back on our morning assembly rehearsal in Gilgit, I still feel proud of our teamwork. Five minutes before guests arrived, the stage microphone suddenly failed. The turning point came when our teammate calmly shared printed cue cards while another checked the backup cable. We worked hard together to overcome the unexpected setback, and in the end everything worked out smoothly with warm applause. Our biggest lesson learned was staying calm under pressure.",
+        "writingPrompt": "Write 55–90 words recounting how your team overcame an unexpected rehearsal setback using \"overcome\", \"turning point\", \"look back on\", and \"lesson learned\".",
+        "writingPlaceholder": "Example: When I look back on our morning assembly rehearsal, I feel proud of how our team worked together...",
+        "writingSample": "When I look back on our morning assembly rehearsal, I still feel proud of our teamwork. Five minutes before guests arrived, the stage microphone suddenly failed. The turning point came when our teammate calmly shared printed cue cards while another checked the backup cable. We worked hard together to overcome the unexpected setback, and in the end everything worked out smoothly with warm applause. Our biggest lesson learned was staying calm under pressure.",
         "rubricKeywords": [
           "overcome",
           "turning",
@@ -1564,7 +1564,7 @@
         "whyMatters": "Completing this Foundation Stage capstone proves you can speak clearly in full stories and are ready to step into the Developing stage.",
         "urduIntro": "یہ فاؤنڈیشن اسٹیج کا اختتامی چیک پوائنٹ ہے! اس سبق میں آپ دو منٹ کی مکمل کہانی درست ماضی کے افعال، واضح احساسات اور \"didn't forget\" نیز \"returned home\" جیسے فطری جملوں کے ساتھ سنائیں گے۔",
         "scenario": {
-          "setting": "Foundation Stage Story Circle — School Auditorium, Hyderabad",
+          "setting": "Foundation Stage Story Circle — School Auditorium",
           "role": "Student storyteller sharing a memorable school or family event to mark completing the Foundation stage",
           "goal": "Tell a fluent 2-minute story with Setting -> Turning Point -> Lesson Learned while avoiding \"didn't forgot\" and \"returned back\"."
         },
@@ -1595,7 +1595,7 @@
           }
         ],
         "badExample": "\"In last Friday we were went to hall. She didn't forgot lines. After we returned back home very much happy.\"",
-        "goodExample": "\"Last Friday we went to the auditorium in Hyderabad. Although she felt nervous, she didn't forget her lines. Afterward we returned home feeling very proud.\"",
+        "goodExample": "\"Last Friday we went to the auditorium. Although she felt nervous, she didn't forget her lines. Afterward we returned home feeling very proud.\"",
         "examples": [
           {
             "sentence": "Although the microphone hummed unexpectedly, Hina didn't forget her opening lines.",
@@ -1627,9 +1627,9 @@
         "modelDialogue": [
           {
             "speaker": "Miss Fatima",
-            "line": "Welcome to our Foundation Stage Story Circle in Hyderabad, Saad! Are you ready to share a memorable event?",
+            "line": "Welcome to our Foundation Stage Story Circle, Saad! Are you ready to share a memorable event?",
             "highlight": "Foundation Stage Story Circle",
-            "urduGloss": "سعد، حیدرآباد میں ہمارے فاؤنڈیشن اسٹیج اسٹوری سرکل میں خوش آمدید! کیا آپ کوئی یادگار واقعہ سنانے کے لیے تیار ہیں؟"
+            "urduGloss": "سعد، ہمارے فاؤنڈیشن اسٹیج اسٹوری سرکل میں خوش آمدید! کیا آپ کوئی یادگار واقعہ سنانے کے لیے تیار ہیں؟"
           },
           {
             "speaker": "Saad",
@@ -1690,7 +1690,7 @@
         "grammarQs": [
           {
             "id": "q1",
-            "prompt": "1. When I ______ back on our Hyderabad story circle, I feel truly proud of our class.",
+            "prompt": "1. When I ______ back on our story circle, I feel truly proud of our class.",
             "opts": [
               "look",
               "watch",
@@ -1750,8 +1750,8 @@
           }
         ],
         "writingPrompt": "Write a polished 65–115 word Foundation Stage capstone story recounting a memorable event from start to finish, including an unexpected turning point, vivid feelings, and your lesson learned.",
-        "writingPlaceholder": "Example: Last month our class staged a short clean-water play in Hyderabad. Everyone felt excited yet a little nervous...",
-        "writingSample": "Last Friday our school held a memorable storytelling showcase in the Hyderabad auditorium. All of a sudden, an unexpected gust of wind shook the stage banner right before my turn, yet two teammates quickly caught it before it fell. Even though I felt nervous at first, I didn’t forget a single line and spoke steadily. Afterward, we stayed to celebrate with lemonade and returned home feeling relieved. My biggest lesson learned was that calm teamwork helps us overcome any surprise.",
+        "writingPlaceholder": "Example: Last month our class staged a short clean-water play. Everyone felt excited yet a little nervous...",
+        "writingSample": "Last Friday our school held a memorable storytelling showcase in the auditorium. All of a sudden, an unexpected gust of wind shook the stage banner right before my turn, yet two teammates quickly caught it before it fell. Even though I felt nervous at first, I didn’t forget a single line and spoke steadily. Afterward, we stayed to celebrate with lemonade and returned home feeling relieved. My biggest lesson learned was that calm teamwork helps us overcome any surprise.",
         "rubricKeywords": [
           "memorable",
           "unexpected",
