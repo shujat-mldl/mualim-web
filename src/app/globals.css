@@ -1194,6 +1194,14 @@ button {
   color: var(--teal-700);
 }
 
+.btn-secondary.is-active,
+.btn-secondary.is-active:hover:not(:disabled) {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 #022C22;
+}
+
 .btn-outline-teal {
   background: var(--surface);
   color: var(--teal-700);
@@ -1203,6 +1211,8 @@ button {
 
 .btn-outline-teal:hover:not(:disabled) {
   background: var(--teal-50);
+  border-color: var(--teal-700);
+  color: #064E3B;
 }
 
 .btn-ghost {
@@ -1249,6 +1259,7 @@ button {
 
 .btn-danger:hover:not(:disabled) {
   background: #FEE2E2;
+  color: var(--crimson-700);
 }
 
 .btn-sm {
@@ -3232,10 +3243,164 @@ select.form-select:not(.game-unit-select) {
 
 /* Band 1: 7-col Main Quest Hero + 5-col Illustrated 2-Up Classmate Partner Arena */
 .today-band-1 {
+  display: block;
+}
+
+.today-unified-command-card {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.95fr);
+  gap: 20px;
   align-items: stretch;
+  border-radius: 24px;
+  padding: 20px 22px;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(52, 211, 153, 0.24) 0%, transparent 46%),
+    linear-gradient(135deg, #043927 0%, #064E3B 54%, #0F766E 100%);
+  color: #FFFFFF;
+  border: 2px solid #10B981;
+  box-shadow: 0 5px 0 #022C22, 0 14px 30px rgba(4, 57, 39, 0.18);
+}
+
+.today-unified-command-card .today-mission-hero {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  gap: 12px;
+}
+
+.today-mission-identity-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+.today-unified-command-card .today-mission-coach {
+  padding: 8px 10px;
+  border-radius: 16px;
+  gap: 5px;
+}
+
+.today-unified-command-card .today-mission-eyebrows {
+  margin-bottom: 6px;
+}
+
+.today-unified-command-card .today-mission-title {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.today-unified-command-card .today-mission-summary {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.48;
+}
+
+.today-unified-command-card .today-mission-urdu-wrap {
+  margin-top: 0;
+}
+
+.today-unified-command-card .today-mission-focus-card {
+  margin-top: 0;
+  padding: 10px 12px;
+  gap: 6px;
+}
+
+.today-unified-command-card .today-readiness-box {
+  padding: 11px 14px;
+  gap: 8px;
+}
+
+.today-unified-command-card .today-partner-arena-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF8 100%);
+  border: 1.5px solid rgba(167, 243, 208, 0.78);
+  border-radius: 18px;
+  padding: 15px 16px;
+  color: var(--ink-900);
+  box-shadow: 0 6px 18px rgba(2, 44, 34, 0.22);
+  gap: 12px;
+}
+
+.today-partner-compact-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.today-partner-thumb {
+  width: 88px;
+  height: 64px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 12px;
+  border: 1.5px solid #A7F3D0;
+  background: #04483C;
+  flex-shrink: 0;
+  display: block;
+}
+
+.today-partner-head-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.today-partner-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #064E3B;
+  border: 1px solid #F59E0B;
+  color: #FEF3C7;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.today-unified-command-card .today-partner-title {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.today-unified-command-card .today-partner-subtitle {
+  font-size: 13.5px;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.today-unified-command-card .today-partner-body {
+  padding: 0;
+  gap: 11px;
+}
+
+.today-unified-command-card .today-partner-topic-box {
+  padding: 10px 12px;
+  gap: 7px;
+  border-radius: 14px;
+}
+
+.today-unified-command-card .today-partner-rounds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 1024px) {
+  .today-unified-command-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .today-mission-identity-row {
+    flex-wrap: wrap;
+  }
 }
 
 .today-mission-hero {
@@ -6314,19 +6479,163 @@ select.form-select:not(.game-unit-select) {
 
 .fluency-radar-wrap {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: 4px 0 16px;
-  padding: 10px 6px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #F6FCFA 0%, #FFFFFF 100%);
-  border: 1px solid var(--border-subtle);
+  gap: 12px;
+  margin: 4px 0 8px;
+  padding: 16px 14px 14px;
+  border-radius: 18px;
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(16, 185, 129, 0.1) 0%,
+    #F8FCFA 68%,
+    #FFFFFF 100%
+  );
+  border: 1.5px solid #CCFBF1;
 }
 
 .fluency-radar-svg {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+.fluency-radar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px dashed #CCFBF1;
+}
+
+.fluency-radar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  font-size: 12px;
+  color: #0F172A;
+}
+
+.fluency-radar-pill.is-highlight {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #064E3B;
+}
+
+.fluency-radar-pill-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+.competency-skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-row.competency-skill-card {
+  margin-bottom: 0;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #FBFDFC;
+  border: 1.5px solid #E2E8F0;
+}
+
+.competency-skill-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.competency-skill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #ECFDF5;
+  color: #064E3B;
+  border: 1px solid #A7F3D0;
+}
+
+.competency-skill-icon.is-developing {
+  background: #F0FDFA;
+  color: #0F766E;
+  border-color: #99F6E4;
+}
+
+.competency-skill-icon.is-building {
+  background: #FFFBEB;
+  color: #92400E;
+  border-color: #FDE68A;
+}
+
+.competency-skill-icon.is-ready {
+  background: #F1F5F9;
+  color: #475569;
+  border-color: #CBD5E1;
+}
+
+.competency-skill-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #09111E;
+}
+
+.competency-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.competency-tier-pill.is-strong {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.competency-tier-pill.is-developing {
+  background: #CCFBF1;
+  color: #0F766E;
+}
+
+.competency-tier-pill.is-building {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.competency-tier-pill.is-ready {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.competency-skill-pct {
+  font-size: 14.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.progress-track.competency-progress-track {
+  height: 10px;
+  border-radius: 999px;
 }
 
 .feedback-deck-header {
@@ -6459,29 +6768,62 @@ select.form-select:not(.game-unit-select) {
 .world-map-hero,
 .passport-hero {
   border-radius: var(--radius-xl);
-  padding: 20px 22px;
-  background: linear-gradient(130deg, #04392F 0%, #0B132B 58%, #093E3A 100%);
+  padding: 20px 24px;
+  background:
+    radial-gradient(circle at 90% 12%, rgba(52, 211, 153, 0.22) 0%, transparent 45%),
+    linear-gradient(135deg, #043927 0%, #064E3B 54%, #0F766E 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(52, 211, 153, 0.2);
-  box-shadow: var(--shadow-sm);
+  border: 1.5px solid rgba(110, 231, 183, 0.36);
+  box-shadow: 0 5px 0 #022C22, 0 14px 28px rgba(4, 57, 39, 0.16);
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.vocab-studio-hero {
-  flex-direction: row;
+.world-map-hero .lesson-node-link,
+.vocab-studio-hero .lesson-node-link,
+.skill-gym-hero .lesson-node-link {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+
+.world-map-hero .lesson-node-link:hover,
+.vocab-studio-hero .lesson-node-link:hover,
+.skill-gym-hero .lesson-node-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #FFFFFF;
+}
+
+.hero-eyebrow-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(2, 44, 34, 0.48);
+  border: 1px solid rgba(167, 243, 208, 0.42);
+  color: #A7F3D0;
+  margin-bottom: 6px;
+}
+
+.vocab-studio-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) auto;
+  align-items: center;
+  gap: 20px;
 }
 
 .vocab-hero-left {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  flex: 1 1 360px;
+  min-width: 0;
 }
 
 .vocab-hero-identity,
@@ -6490,25 +6832,26 @@ select.form-select:not(.game-unit-select) {
 .passport-hero-identity {
   display: flex;
   align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 16px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .vocab-hero-right {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  gap: 10px;
 }
 
 .vocab-progress-pill {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px 6px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(110, 231, 183, 0.28);
+  gap: 12px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 16px;
+  background: rgba(2, 44, 34, 0.42);
+  border: 1.5px solid rgba(110, 231, 183, 0.34);
 }
 
 .vocab-hero-controls {
@@ -6516,6 +6859,29 @@ select.form-select:not(.game-unit-select) {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+@media (max-width: 920px) {
+  .vocab-studio-hero {
+    grid-template-columns: 1fr;
+  }
+  .vocab-hero-right {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .vocab-hero-identity,
+  .skill-gym-identity,
+  .world-map-identity {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .passport-hero-identity {
+    flex-wrap: wrap;
+  }
 }
 
 .vocab-toolbar-card {
@@ -6813,13 +7179,40 @@ select.form-select:not(.game-unit-select) {
 }
 
 .skill-gym-hero-main,
-.world-map-hero-main,
 .passport-hero-main {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   flex-wrap: wrap;
+}
+
+.world-map-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(275px, 320px);
+  gap: 20px;
+  align-items: center;
+}
+
+.world-map-hero-title {
+  font-size: 25px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.world-map-hero-subtitle {
+  font-size: 15px;
+  color: #ECFDF5;
+  margin: 5px 0 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .world-map-hero-main {
+    grid-template-columns: 1fr;
+  }
 }
 
 .skill-gym-controls {
@@ -6936,14 +7329,38 @@ select.form-select:not(.game-unit-select) {
   border: 1px solid var(--border-subtle);
 }
 
-/* Connected 4-Stage / 20-Unit Quest World Map */
+/* Connected 4-Stage / 24-Unit Quest World Map */
 .world-map-overall-box {
-  min-width: 240px;
-  flex: 0 1 310px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(110, 231, 183, 0.25);
+  min-width: 260px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(2, 44, 34, 0.42);
+  border: 1.5px solid rgba(110, 231, 183, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.world-map-overall-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.world-map-overall-kicker {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #A7F3D0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.world-map-overall-stat {
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-top: 2px;
 }
 
 .world-map-stage-filters {
@@ -7119,11 +7536,131 @@ select.form-select:not(.game-unit-select) {
 }
 
 /* Student Mastery Passport */
+.passport-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: rgba(2, 44, 34, 0.48);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #FEF3C7;
+}
+
+.passport-hero-chip.is-mint {
+  border-color: rgba(167, 243, 208, 0.45);
+  color: #A7F3D0;
+}
+
 .passport-hero-actions {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.passport-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.passport-kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  border-top: 4px solid #10B981;
+}
+
+.passport-kpi-card.is-gold {
+  border-top-color: #F59E0B;
+}
+
+.passport-kpi-card.is-teal {
+  border-top-color: #0F766E;
+}
+
+.passport-kpi-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.passport-kpi-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.passport-kpi-icon.is-emerald {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.passport-kpi-icon.is-gold {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.passport-kpi-icon.is-teal {
+  background: #F0FDFA;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
+}
+
+.passport-kpi-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.passport-kpi-mini-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.passport-kpi-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #10B981;
+}
+
+.passport-kpi-mini-fill.is-gold {
+  background: #F59E0B;
+}
+
+.passport-kpi-mini-fill.is-teal {
+  background: #0F766E;
+}
+
+.passport-kpi-caption {
+  font-size: 12px;
+  color: var(--ink-600);
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .passport-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .passport-kpi-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .milestone-badge-grid {
@@ -7135,33 +7672,41 @@ select.form-select:not(.game-unit-select) {
 .milestone-badge-tile {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 13px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-muted);
+  gap: 11px;
+  padding: 13px;
+  border-radius: 15px;
+  border: 1.5px solid var(--border-subtle);
+  background: #F8FAFC;
 }
 
 .milestone-badge-tile.earned {
-  background: linear-gradient(150deg, #ECFDF5 0%, #FFFBEB 100%);
-  border-color: var(--emerald-200);
+  background: linear-gradient(155deg, #ECFDF5 0%, #FFFBEB 100%);
+  border: 1.5px solid #34D399;
+  box-shadow: 0 3px 0 rgba(16, 185, 129, 0.18);
+}
+
+.milestone-badge-tile.upcoming {
+  background: #F8FAFC;
+  border: 1.5px dashed #CBD5E1;
 }
 
 .milestone-badge-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: #E2E8F0;
-  color: #475569;
+  background: #E6F4F1;
+  color: #0F766E;
+  border: 1px solid #CCFBF1;
 }
 
 .milestone-badge-tile.earned .milestone-badge-icon {
   background: #04483C;
   color: #6EE7B7;
+  border-color: #064E3B;
 }
 
 .milestone-badge-title {
@@ -7170,7 +7715,7 @@ select.form-select:not(.game-unit-select) {
   gap: 6px;
   flex-wrap: wrap;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--ink-900);
 }
 
@@ -7179,6 +7724,20 @@ select.form-select:not(.game-unit-select) {
   color: var(--ink-600);
   margin-top: 3px;
   line-height: 1.38;
+}
+
+.milestone-micro-track {
+  height: 5px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.milestone-micro-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #0F766E;
 }
 
 .passport-unit-grid {
@@ -9714,15 +10273,19 @@ select.form-select:not(.game-unit-select) {
   flex-wrap: wrap;
 }
 
-.ielts-hero-audio-btn {
+.ielts-hero-audio-btn,
+.btn.ielts-hero-audio-btn {
   min-height: 44px;
   background: rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
   border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: none;
 }
 
-.ielts-hero-audio-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
+.ielts-hero-audio-btn:hover,
+.btn.ielts-hero-audio-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.52);
   color: #FFFFFF;
 }
 
@@ -10286,9 +10849,10 @@ select.form-select:not(.game-unit-select) {
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
-.ielts-step-tab:hover:not(:disabled) {
+.ielts-step-tab:hover:not(:disabled):not(.is-active) {
   border-color: #0F766E;
   background: #F0FDFA;
+  color: #064E3B;
 }
 
 .ielts-step-tab.is-active {
@@ -10297,10 +10861,22 @@ select.form-select:not(.game-unit-select) {
   color: #FFFFFF;
 }
 
+.ielts-step-tab.is-active:hover:not(:disabled) {
+  background: #043927;
+  border-color: #043927;
+  color: #FFFFFF;
+}
+
 .ielts-step-tab.is-done:not(.is-active) {
   background: #ECFDF5;
   border-color: #6EE7B7;
   color: #065F46;
+}
+
+.ielts-step-tab.is-done:not(.is-active):hover:not(:disabled) {
+  background: #D1FAE5;
+  border-color: #059669;
+  color: #064E3B;
 }
 
 .ielts-step-tab.is-locked {
@@ -14467,8 +15043,11 @@ select.form-select:not(.game-unit-select) {
   font-weight: 800;
 }
 
-.ielts-finale-primary-cta:hover {
+.ielts-finale-primary-cta:hover,
+.btn.ielts-finale-primary-cta:hover:not(:disabled) {
   background: linear-gradient(180deg, #0D6930 0%, #064E3B 100%);
+  border-color: #F59E0B;
+  color: #FFFFFF;
 }
 
 .ielts-finale-secondary-cta {
@@ -14480,8 +15059,10 @@ select.form-select:not(.game-unit-select) {
   font-weight: 800;
 }
 
-.ielts-finale-secondary-cta:hover {
-  background: #FEF3C7;
+.ielts-finale-secondary-cta:hover,
+.btn.ielts-finale-secondary-cta:hover:not(:disabled) {
+  background: #FDE68A;
+  border-color: #D97706;
   color: #78350F;
 }
 
@@ -15086,14 +15667,21 @@ select.form-select:not(.game-unit-select) {
   transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
-.ielts-listening-zone-btn:hover:not(:disabled) {
+.ielts-listening-zone-btn:hover:not(:disabled):not(.active) {
   border-color: #13853E;
   background: #F2FAF5;
+  color: #064E3B;
 }
 
 .ielts-listening-zone-btn.active {
   background: #0D6930;
   border-color: #0D6930;
+  color: #FFFFFF;
+}
+
+.ielts-listening-zone-btn.active:hover:not(:disabled) {
+  background: #064E3B;
+  border-color: #064E3B;
   color: #FFFFFF;
 }
 
@@ -15121,4 +15709,95 @@ select.form-select:not(.game-unit-select) {
   color: #0D6930;
   font-size: 0.78rem;
   font-weight: 800;
+}
+
+/* ==========================================================================
+   SS1 — UNIVERSAL ACTIVE + HOVER CONTRAST HARDENING
+   Guarantees paired high-contrast background + foreground on every active,
+   selected, or current pill/tab/button when hovered.
+   ========================================================================== */
+.nav-item.active:hover,
+.nav-item.active:hover .nav-icon-tile {
+  color: #FFFFFF;
+}
+
+.topbar-nav-pill.active:hover {
+  background: linear-gradient(180deg, #0D6930 0%, #043927 100%);
+  border-color: #043927;
+  color: #FFFFFF;
+}
+
+.topbar-nav-pill-ielts.active:hover {
+  background: linear-gradient(180deg, #0D6930 0%, #043927 100%);
+  border-color: #F59E0B;
+  color: #FFFFFF;
+}
+
+.segmented-btn.active:hover {
+  background: var(--surface);
+  color: var(--ink-900);
+}
+
+.vocab-studio-hero .segmented .segmented-btn.active:hover,
+.skill-gym-hero .segmented .segmented-btn.active:hover,
+.world-map-hero .segmented .segmented-btn.active:hover {
+  background: #FFFFFF;
+  color: #04483C;
+}
+
+.deck-view-btn.active:hover,
+.vocab-hero-controls .deck-view-btn.active:hover {
+  background: linear-gradient(180deg, #10B981 0%, #047857 100%);
+  border-color: #A7F3D0;
+  color: #FFFFFF;
+}
+
+.world-stage-pill.active:hover {
+  background: #0D6930;
+  border-color: #A7F3D0;
+  color: #FFFFFF;
+}
+
+.practice-subnav-link.active:hover,
+.state-chip-btn.active:hover,
+.studio-pill-btn.active:hover,
+.vocab-jump-chip.active:hover,
+.coach-pace-pill.active:hover {
+  background: #04483C;
+  border-color: #04483C;
+  color: #FFFFFF;
+}
+
+.contextual-tour-audio-btn.is-active:hover,
+.progressive-subguide-audio-btn.is-active:hover {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.ielts-band-pill.active:hover,
+.ielts-dossier-tab-btn.active:hover,
+.ielts-mock-paper-tab.active:hover,
+.ielts-reading-pin-btn.is-active:hover,
+.ielts-reading-choice-pill.is-selected:hover {
+  background: #064E3B;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+.ielts-option-btn.is-selected:hover:not(:disabled),
+.ielts-vault-option-btn.is-selected:hover:not(:disabled),
+.ielts-reading-q-pill.is-answered:hover,
+.quiz-option.selected:hover,
+.studio-cue-chip.is-selected:hover {
+  background: #D1FAE5;
+  border-color: #059669;
+  color: #064E3B;
+}
+
+.puzzle-jumper-btn.is-current:hover,
+.gym-q-pill.current:hover {
+  background: #04483C;
+  border-color: #04483C;
+  color: #FFFFFF;
 }

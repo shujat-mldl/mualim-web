@@ -1190,6 +1190,16 @@ test.describe('SpeakUp by Mualim — School-Lab E2E Smoke Suite', () => {
     });
 
     await page.goto('/practice/vocabulary?unit=u2&q=in%20my%20view');
+    const allCardsGridBtn = page.getByRole('button', {
+      name: 'All Cards Grid',
+    });
+    const flashcardDeckBtn = page.getByRole('button', {
+      name: 'Flashcard Deck',
+    });
+    await expect(allCardsGridBtn).toHaveAttribute('aria-pressed', 'true');
+    await flashcardDeckBtn.click();
+    await expect(flashcardDeckBtn).toHaveAttribute('aria-pressed', 'true');
+
     await expect(
       page.getByRole('heading', { name: 'in my view', exact: true })
     ).toBeVisible();

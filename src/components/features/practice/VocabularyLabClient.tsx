@@ -185,7 +185,7 @@ export function VocabularyLabClient({
   initialVocabProgress,
   initialUrduSupport,
   initialSearchQuery = '',
-  initialViewMode = 'deck',
+  initialViewMode = 'grid',
 }: VocabularyLabClientProps) {
   const router = useRouter();
   const { showToast } = useToast();
@@ -318,11 +318,11 @@ export function VocabularyLabClient({
       const nextQuery = params.get('q') ?? '';
       const rawView = params.get('view');
       const nextView: VocabViewMode =
-        rawView === 'grid'
-          ? 'grid'
+        rawView === 'deck'
+          ? 'deck'
           : rawView === 'workout'
             ? 'workout'
-            : 'deck';
+            : 'grid';
 
       setFilterUnitId(nextUnit);
       setSearchQuery(nextQuery);
@@ -652,7 +652,7 @@ export function VocabularyLabClient({
       const params = new URLSearchParams();
       if (nextUnit !== 'all') params.set('unit', nextUnit);
       if (nextQuery.trim()) params.set('q', nextQuery.trim());
-      if (nextView === 'grid' || nextView === 'workout') {
+      if (nextView === 'deck' || nextView === 'workout') {
         params.set('view', nextView);
       }
       if (
@@ -1543,7 +1543,7 @@ export function VocabularyLabClient({
         <div className="vocab-hero-left">
           <div className="vocab-hero-identity">
             <SpeakUpCoachAvatar
-              size={64}
+              size={70}
               variant={
                 micPhase === 'recording'
                   ? 'natural'
@@ -1554,19 +1554,32 @@ export function VocabularyLabClient({
               isSpeaking={ttsSnapshot.phase !== 'idle'}
               isRecording={micPhase === 'recording'}
             />
-            <div>
-              <h1 style={{ fontSize: '23px', fontWeight: 800, color: '#FFFFFF' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span className="hero-eyebrow-pill">
+                SPOKEN LEXICON · {allCards.length} WORDS
+              </span>
+              <h1
+                style={{
+                  fontSize: '24px',
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  lineHeight: 1.2,
+                  margin: 0,
+                }}
+              >
                 Vocabulary Flashcard Studio
               </h1>
               <p
                 style={{
-                  fontSize: '13.5px',
-                  color: '#CBD5E1',
-                  marginTop: '3px',
+                  fontSize: '14.5px',
+                  color: '#ECFDF5',
+                  marginTop: '5px',
+                  lineHeight: 1.48,
                 }}
               >
-                Hear words at 0.85x slow or natural pace, flip to test recall,
-                and say each word aloud for Whisper pronunciation verification.
+                Scan words side-by-side in the grid, switch to Flashcard Deck to
+                flip and recall, or drill pronunciation at 0.85x slow and 1.0x
+                natural pace.
               </p>
             </div>
           </div>
@@ -1576,11 +1589,12 @@ export function VocabularyLabClient({
           {/* Live Progress Ring */}
           <div className="vocab-progress-pill">
             <svg
-              width="58"
-              height="58"
+              width="56"
+              height="56"
               viewBox="0 0 58 58"
               role="img"
               aria-label={`Vocabulary practiced: ${practicedCount} of ${allCards.length} words (${progressPct}%)`}
+              style={{ flexShrink: 0 }}
             >
               <circle
                 cx="29"
@@ -1621,8 +1635,11 @@ export function VocabularyLabClient({
               >
                 {verifiedCount} verified · {practicedCount} of {allCards.length}
               </span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: '#A7F3D0' }}>
-                Words practiced aloud
+              <span
+                style={{ fontSize: '12.5px', fontWeight: 600, color: '#A7F3D0' }}
+              >
+                {Math.max(0, allCards.length - practicedCount)} remaining ·
+                practiced aloud
               </span>
             </div>
           </div>
@@ -1636,21 +1653,21 @@ export function VocabularyLabClient({
             >
               <button
                 type="button"
-                className={`deck-view-btn ${viewMode === 'deck' ? 'active' : ''}`}
-                aria-pressed={viewMode === 'deck'}
-                onClick={() => handleViewModeChange('deck')}
-              >
-                <GalleryHorizontalEnd size={17} aria-hidden="true" />
-                <span>Flashcard Deck</span>
-              </button>
-              <button
-                type="button"
                 className={`deck-view-btn ${viewMode === 'grid' ? 'active' : ''}`}
                 aria-pressed={viewMode === 'grid'}
                 onClick={() => handleViewModeChange('grid')}
               >
                 <LayoutGrid size={17} aria-hidden="true" />
                 <span>All Cards Grid</span>
+              </button>
+              <button
+                type="button"
+                className={`deck-view-btn ${viewMode === 'deck' ? 'active' : ''}`}
+                aria-pressed={viewMode === 'deck'}
+                onClick={() => handleViewModeChange('deck')}
+              >
+                <GalleryHorizontalEnd size={17} aria-hidden="true" />
+                <span>Flashcard Deck</span>
               </button>
               <button
                 type="button"

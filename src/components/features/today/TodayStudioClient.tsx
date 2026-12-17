@@ -468,281 +468,284 @@ export function TodayStudioClient({ data }: TodayStudioClientProps) {
         initialVisible={Boolean(data.showPlacementInvite)}
       />
 
-      {/* BAND 1 — Main Lesson Quest Hero (7 cols) + Illustrated 2-Up Classmate Partner Arena (5 cols) */}
+      {/* BAND 1 — Unified Today Command Studio Card (Guided Lesson Quest + 2-Up Classmate Partner Co-Op) */}
       <div className="today-band-1">
-        {/* Left (7 cols): Today's Guided Lesson Quest */}
-        <section
-          className="today-mission-hero"
-          data-tour="today-mission-hero"
-          aria-label="Today’s Guided Mission"
-        >
-          <div className="today-mission-top">
-            <div className="today-mission-copy">
-              <div className="today-mission-eyebrows">
-                {focusLesson ? (
-                  <span className="today-hero-pill">
-                    <span>
-                      UP NEXT · UNIT {selectedSnapshot.unit.orderIndex} · LESSON{' '}
-                      {focusLesson.orderIndex} OF{' '}
-                      {selectedSnapshot.lessons.length}
-                    </span>
-                  </span>
-                ) : null}
-
-                {focusLesson ? (
-                  <span className="today-hero-pill is-mint mono">
-                    <Mic size={13} aria-hidden="true" />
-                    <span>{focusLesson.speakingMin} min speaking</span>
-                  </span>
-                ) : null}
+        <div className="today-unified-command-card">
+          {/* Left Pane: Today's Guided Lesson Quest */}
+          <section
+            className="today-mission-hero"
+            data-tour="today-mission-hero"
+            aria-label="Today’s Guided Mission"
+          >
+            <div className="today-mission-identity-row">
+              <div className="today-mission-coach">
+                <SpeakUpCoachAvatar
+                  size={76}
+                  variant={
+                    selectedSnapshot.unit.progressPct >= 100
+                      ? 'celebrating'
+                      : 'natural'
+                  }
+                  isSpeaking={isMissionAudioPlaying}
+                />
+                <span className="today-coach-caption">
+                  {isMissionAudioPlaying ? 'Coach speaking…' : 'SpeakUp Coach'}
+                </span>
               </div>
 
-              <h2 className="today-mission-title">
-                {focusLesson ? focusLesson.title : selectedSnapshot.unit.title}
-              </h2>
-
-              <p className="today-mission-summary">{missionSummary}</p>
-
-              {urduSupport ? (
-                <div className="today-mission-urdu-wrap">
-                  <UrduGloss text={urduCoachMessage} />
-                </div>
-              ) : (
-                <div className="today-mission-focus-card">
-                  <div className="today-mission-focus-pills">
-                    <span className="today-focus-chip">
-                      SKILL FOCUS · {selectedSnapshot.unit.focusSkills}
-                    </span>
-                    {heroPreviewWords.length > 0 ? (
-                      <span className="today-focus-chip is-soft">
-                        KEY WORDS · {heroPreviewWords.join(' · ')}
+              <div className="today-mission-copy">
+                <div className="today-mission-eyebrows">
+                  {focusLesson ? (
+                    <span className="today-hero-pill">
+                      <span>
+                        UP NEXT · UNIT {selectedSnapshot.unit.orderIndex} ·
+                        LESSON {focusLesson.orderIndex} OF{' '}
+                        {selectedSnapshot.lessons.length}
                       </span>
-                    ) : null}
+                    </span>
+                  ) : null}
+
+                  {focusLesson ? (
+                    <span className="today-hero-pill is-mint mono">
+                      <Mic size={13} aria-hidden="true" />
+                      <span>{focusLesson.speakingMin} min speaking</span>
+                    </span>
+                  ) : null}
+                </div>
+
+                <h2 className="today-mission-title">
+                  {focusLesson ? focusLesson.title : selectedSnapshot.unit.title}
+                </h2>
+
+                <p className="today-mission-summary">{missionSummary}</p>
+              </div>
+            </div>
+
+            {urduSupport ? (
+              <div className="today-mission-urdu-wrap">
+                <UrduGloss text={urduCoachMessage} />
+              </div>
+            ) : (
+              <div className="today-mission-focus-card">
+                <div className="today-mission-focus-pills">
+                  <span className="today-focus-chip">
+                    SKILL FOCUS · {selectedSnapshot.unit.focusSkills}
+                  </span>
+                  {heroPreviewWords.length > 0 ? (
+                    <span className="today-focus-chip is-soft">
+                      KEY WORDS · {heroPreviewWords.join(' · ')}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="today-mission-focus-tip">
+                  Coach Tip: Listen to the model voice once, then paraphrase the
+                  main point aloud in your own words — active speaking practice
+                  builds real fluency fastest.
+                </p>
+              </div>
+            )}
+
+            {focusLesson ? (
+              <>
+                {/* 5-Step Lesson Readiness Track */}
+                <div className="today-readiness-box">
+                  <div className="today-readiness-header">
+                    <span className="today-readiness-label">
+                      5-Step Lesson Quest
+                    </span>
+                    <span className="today-readiness-count mono">
+                      {completedStepsCount} of 5 steps done
+                    </span>
                   </div>
-                  <p className="today-mission-focus-tip">
-                    Coach Tip: Listen to the model voice once, then paraphrase
-                    the main point aloud in your own words — active speaking
-                    practice builds real fluency fastest.
-                  </p>
-                </div>
-              )}
-            </div>
 
-            <div className="today-mission-coach">
-              <SpeakUpCoachAvatar
-                size={108}
-                variant={
-                  selectedSnapshot.unit.progressPct >= 100
-                    ? 'celebrating'
-                    : 'natural'
-                }
-                isSpeaking={isMissionAudioPlaying}
+                  <div
+                    className="today-readiness-bar"
+                    role="progressbar"
+                    aria-label={`${focusLesson.title} readiness`}
+                    aria-valuemin={0}
+                    aria-valuemax={5}
+                    aria-valuenow={completedStepsCount}
+                  >
+                    <div
+                      className={`${readinessTone.fillClass} today-readiness-bar-fill`}
+                      style={{ width: readinessTone.barWidthCss }}
+                    />
+                  </div>
+
+                  <div className="today-readiness-pills">
+                    {LESSON_READINESS_STEPS.map((step) => {
+                      const isDone = step.index < completedStepsCount;
+                      const isCurrent = step.index === completedStepsCount;
+                      return (
+                        <span
+                          key={step.index}
+                          className={`today-readiness-pill ${
+                            isDone ? 'is-done' : isCurrent ? 'is-current' : ''
+                          }`}
+                        >
+                          {isDone ? (
+                            <Check size={13} aria-hidden="true" />
+                          ) : null}
+                          <span>{step.label}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Action Row */}
+                <div className="today-mission-actions">
+                  <Link
+                    href={`/lessons/${focusLesson.id}`}
+                    className="btn btn-white today-hero-start-btn"
+                  >
+                    <span>
+                      {completedStepsCount > 0
+                        ? 'Continue Lesson →'
+                        : 'Start Lesson →'}
+                    </span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    className="btn btn-outline-white"
+                    aria-pressed={isMissionAudioActive}
+                    onClick={() =>
+                      handlePlayAudio(
+                        missionBriefingText,
+                        'Coach briefing audio is unavailable in this browser — jump straight into your lesson!'
+                      )
+                    }
+                  >
+                    {isMissionAudioLoading ? (
+                      <>
+                        <Loader2
+                          size={16}
+                          className="animate-spin"
+                          aria-hidden="true"
+                        />
+                        <span>Loading Audio…</span>
+                      </>
+                    ) : isMissionAudioPlaying ? (
+                      <>
+                        <Square size={15} aria-hidden="true" />
+                        <span>Stop Audio</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 size={16} aria-hidden="true" />
+                        <span>Hear Coach Briefing</span>
+                      </>
+                    )}
+                  </button>
+
+                  <Link
+                    href={`/units/${selectedSnapshot.unit.id}`}
+                    className="btn btn-outline-white"
+                  >
+                    <BookOpen size={16} aria-hidden="true" />
+                    <span>Unit Overview</span>
+                  </Link>
+                </div>
+              </>
+            ) : null}
+          </section>
+
+          {/* Right Pane: Integrated 2-Up Classmate Partner Co-Op Arena */}
+          <section
+            className="today-partner-arena-card"
+            data-tour="today-partner-arena"
+            aria-label="2-Up Classmate Partner Co-Op Speaking Arena"
+          >
+            <div className="today-partner-compact-head">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/illustrations/partner-duo.webp"
+                alt="Two classmates practicing spoken English together at one school lab computer"
+                width={88}
+                height={64}
+                decoding="async"
+                className="today-partner-thumb"
               />
-              <span className="today-coach-caption">
-                {isMissionAudioPlaying ? 'Coach speaking…' : 'SpeakUp Coach'}
-              </span>
+              <div className="today-partner-head-copy">
+                <span className="today-partner-badge-inline">
+                  <Users size={12} aria-hidden="true" />
+                  <span>CO-OP LAB MODE · 2 STUDENTS · 1 PC</span>
+                </span>
+                <h2 className="today-partner-title">2-Up Classmate Partner</h2>
+                <p className="today-partner-subtitle">
+                  Sit side-by-side at one PC and pass the mic across 4 guided
+                  rounds.
+                </p>
+              </div>
             </div>
-          </div>
 
-          {focusLesson ? (
-            <>
-              {/* 5-Step Lesson Readiness Track */}
-              <div className="today-readiness-box">
-                <div className="today-readiness-header">
-                  <span className="today-readiness-label">
-                    5-Step Lesson Quest
+            <div className="today-partner-body">
+              {/* Interactive Challenge Topic Box */}
+              <div className="today-partner-topic-box">
+                <div className="today-warmup-head">
+                  <span
+                    className="kpi-eyebrow"
+                    style={{ color: 'var(--teal-700)' }}
+                  >
+                    Co-Op Challenge Topic
                   </span>
-                  <span className="today-readiness-count mono">
-                    {completedStepsCount} of 5 steps done
-                  </span>
+                  <button
+                    type="button"
+                    className="today-shuffle-btn"
+                    onClick={() =>
+                      setWarmUpIdx((prev) => (prev + 1) % warmUpList.length)
+                    }
+                  >
+                    <RefreshCw size={13} aria-hidden="true" />
+                    <span>Next Topic</span>
+                  </button>
                 </div>
+
+                <p className="today-partner-topic-text">{currentWarmUp}</p>
 
                 <div
-                  className="today-readiness-bar"
-                  role="progressbar"
-                  aria-label={`${focusLesson.title} readiness`}
-                  aria-valuemin={0}
-                  aria-valuemax={5}
-                  aria-valuenow={completedStepsCount}
+                  className="today-partner-rounds"
+                  aria-label="4-round speaking baton sequence"
                 >
-                  <div
-                    className={`${readinessTone.fillClass} today-readiness-bar-fill`}
-                    style={{ width: readinessTone.barWidthCss }}
-                  />
-                </div>
-
-                <div className="today-readiness-pills">
-                  {LESSON_READINESS_STEPS.map((step) => {
-                    const isDone = step.index < completedStepsCount;
-                    const isCurrent = step.index === completedStepsCount;
-                    return (
-                      <span
-                        key={step.index}
-                        className={`today-readiness-pill ${
-                          isDone ? 'is-done' : isCurrent ? 'is-current' : ''
-                        }`}
-                      >
-                        {isDone ? <Check size={13} aria-hidden="true" /> : null}
-                        <span>{step.label}</span>
-                      </span>
-                    );
-                  })}
+                  {PARTNER_BATON_ROUNDS.map((label) => (
+                    <span key={label} className="today-partner-round-chip">
+                      {label}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              {/* Action Row */}
-              <div className="today-mission-actions">
+              {/* Prominent Game CTA Row */}
+              <div className="today-partner-actions">
                 <Link
-                  href={`/lessons/${focusLesson.id}`}
-                  className="btn btn-white today-hero-start-btn"
+                  href={`/speaking-studio?topic=${encodedWarmUp}&mode=partner`}
+                  className="btn today-partner-cta"
                 >
-                  <span>
-                    {completedStepsCount > 0
-                      ? 'Continue Lesson →'
-                      : 'Start Lesson →'}
-                  </span>
+                  <Users size={18} aria-hidden="true" />
+                  <span>Play 2-Up Classmate Partner →</span>
                 </Link>
 
-                <button
-                  type="button"
-                  className="btn btn-outline-white"
-                  aria-pressed={isMissionAudioActive}
-                  onClick={() =>
-                    handlePlayAudio(
-                      missionBriefingText,
-                      'Coach briefing audio is unavailable in this browser — jump straight into your lesson!'
-                    )
-                  }
-                >
-                  {isMissionAudioLoading ? (
-                    <>
-                      <Loader2
-                        size={16}
-                        className="animate-spin"
-                        aria-hidden="true"
-                      />
-                      <span>Loading Audio…</span>
-                    </>
-                  ) : isMissionAudioPlaying ? (
-                    <>
-                      <Square size={15} aria-hidden="true" />
-                      <span>Stop Audio</span>
-                    </>
-                  ) : (
-                    <>
-                      <Volume2 size={16} aria-hidden="true" />
-                      <span>Hear Coach Briefing</span>
-                    </>
-                  )}
-                </button>
-
-                <Link
-                  href={`/units/${selectedSnapshot.unit.id}`}
-                  className="btn btn-outline-white"
-                >
-                  <BookOpen size={16} aria-hidden="true" />
-                  <span>Unit Overview</span>
-                </Link>
-              </div>
-            </>
-          ) : null}
-        </section>
-
-        {/* Right (5 cols): Prominent Illustrated 2-Up Classmate Partner Co-Op Arena */}
-        <section
-          className="mualim-card today-partner-arena-card"
-          data-tour="today-partner-arena"
-          aria-label="2-Up Classmate Partner Co-Op Speaking Arena"
-        >
-          <div className="today-partner-banner">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/illustrations/partner-duo.webp"
-              alt="Two classmates practicing spoken English together at one school lab computer"
-              width={960}
-              height={540}
-              decoding="async"
-              className="today-partner-illustration"
-            />
-            <span className="today-partner-banner-badge">
-              <Users size={14} aria-hidden="true" />
-              <span>CO-OP LAB MODE · 2 STUDENTS · 1 PC</span>
-            </span>
-          </div>
-
-          <div className="today-partner-body">
-            <div>
-              <h2 className="today-partner-title">2-Up Classmate Partner</h2>
-              <p className="today-partner-subtitle">
-                Sit side-by-side at one school computer and pass the mic across
-                4 guided speaking rounds.
-              </p>
-            </div>
-
-            {/* Interactive Challenge Topic Box */}
-            <div className="today-partner-topic-box">
-              <div className="today-warmup-head">
-                <span
-                  className="kpi-eyebrow"
-                  style={{ color: 'var(--teal-700)' }}
-                >
-                  Co-Op Challenge Topic
-                </span>
-                <button
-                  type="button"
-                  className="today-shuffle-btn"
-                  onClick={() =>
-                    setWarmUpIdx((prev) => (prev + 1) % warmUpList.length)
-                  }
-                >
-                  <RefreshCw size={13} aria-hidden="true" />
-                  <span>Next Topic</span>
-                </button>
-              </div>
-
-              <p className="today-partner-topic-text">{currentWarmUp}</p>
-
-              <div
-                className="today-partner-rounds"
-                aria-label="4-round speaking baton sequence"
-              >
-                {PARTNER_BATON_ROUNDS.map((label) => (
-                  <span key={label} className="today-partner-round-chip">
-                    {label}
-                  </span>
-                ))}
+                <div className="today-warmup-subpills">
+                  <Link
+                    href={`/speaking-studio?topic=${encodedWarmUp}`}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <Mic size={15} aria-hidden="true" />
+                    <span>1-on-1 AI Coach</span>
+                  </Link>
+                  <Link
+                    href={`/speaking-studio?topic=${encodedWarmUp}&speed=0.85`}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <Gauge size={15} aria-hidden="true" />
+                    <span>0.85x Calm Coach</span>
+                  </Link>
+                </div>
               </div>
             </div>
-
-            {/* Prominent Game CTA Row */}
-            <div className="today-partner-actions">
-              <Link
-                href={`/speaking-studio?topic=${encodedWarmUp}&mode=partner`}
-                className="btn today-partner-cta"
-              >
-                <Users size={18} aria-hidden="true" />
-                <span>Play 2-Up Classmate Partner →</span>
-              </Link>
-
-              <div className="today-warmup-subpills">
-                <Link
-                  href={`/speaking-studio?topic=${encodedWarmUp}`}
-                  className="btn btn-secondary btn-sm"
-                >
-                  <Mic size={15} aria-hidden="true" />
-                  <span>1-on-1 AI Coach</span>
-                </Link>
-                <Link
-                  href={`/speaking-studio?topic=${encodedWarmUp}&speed=0.85`}
-                  className="btn btn-secondary btn-sm"
-                >
-                  <Gauge size={15} aria-hidden="true" />
-                  <span>0.85x Calm Coach</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
 
       {/* BAND 2 — Guided Lesson Unit Spine (7 cols) + Practice & Coaching Stack (5 cols) */}

@@ -1,9 +1,29 @@
 import Link from 'next/link';
+import { BookOpen, Headphones, Layers, Mic, PenLine } from 'lucide-react';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type { CompetencyMetric } from '@/types/domain';
 
 interface CompetenciesCardProps {
   competencies: CompetencyMetric[];
+}
+
+function getCompetencyIcon(name: string) {
+  const lower = name.toLowerCase();
+  if (lower.includes('speak') || lower.includes('pronunc')) return Mic;
+  if (lower.includes('writ') || lower.includes('gram')) return PenLine;
+  if (lower.includes('listen') || lower.includes('comp')) return Headphones;
+  if (lower.includes('vocab')) return Layers;
+  return BookOpen;
+}
+
+function getCompetencyTier(score: number): {
+  label: string;
+  toneClass: string;
+} {
+  if (score >= 75) return { label: 'Strong', toneClass: 'is-strong' };
+  if (score >= 35) return { label: 'Developing', toneClass: 'is-developing' };
+  if (score >= 1) return { label: 'Building', toneClass: 'is-building' };
+  return { label: 'Ready', toneClass: 'is-ready' };
 }
 
 export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
@@ -46,55 +66,52 @@ export function CompetenciesCard({ competencies }: CompetenciesCardProps) {
         </p>
       ) : null}
 
-      {competencies.map((item) => {
-        const clampedScore = Math.min(100, Math.max(0, item.score));
-        const tone = getProgressTone(clampedScore);
-        const dotTone =
-          item.score >= 75 ? 'emerald' : item.score > 0 ? 'amber' : 'slate';
+      <div className="competency-skill-list">
+        {competencies.map((item) => {
+          const clampedScore = Math.min(100, Math.max(0, item.score));
+          const tone = getProgressTone(clampedScore);
+          const SkillIcon = getCompetencyIcon(item.name);
+          const tier = getCompetencyTier(clampedScore);
 
-        return (
-          <div key={item.name} className="skill-row">
-            <div className="skill-row-top">
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  fontSize: '15px',
-                  fontWeight: 700,
-                  color: '#09111E',
-                }}
-              >
-                <span className={`status-dot ${dotTone}`} aria-hidden="true" />
-                <span>{item.name}</span>
-              </span>
-              <span
-                className="mono"
-                style={{
-                  fontSize: '14.5px',
-                  fontWeight: 800,
-                  color: tone.textHex,
-                }}
-              >
-                {item.score}%
-              </span>
-            </div>
-            <div
-              className="progress-track"
-              role="progressbar"
-              aria-label={`${item.name} mastery`}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={clampedScore}
-            >
+          return (
+            <div key={item.name} className="skill-row competency-skill-card">
+              <div className="skill-row-top">
+                <span className="competency-skill-title-wrap">
+                  <span
+                    className={`competency-skill-icon ${tier.toneClass}`}
+                    aria-hidden="true"
+                  >
+                    <SkillIcon size={16} />
+                  </span>
+                  <span className="competency-skill-name">{item.name}</span>
+                  <span className={`competency-tier-pill ${tier.toneClass}`}>
+                    {tier.label}
+                  </span>
+                </span>
+                <span
+                  className="mono competency-skill-pct"
+                  style={{ color: tone.textHex }}
+                >
+                  {item.score}%
+                </span>
+              </div>
               <div
-                className={tone.fillClass}
-                style={{ width: tone.barWidthCss }}
-              />
+                className="progress-track competency-progress-track"
+                role="progressbar"
+                aria-label={`${item.name} mastery`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={clampedScore}
+              >
+                <div
+                  className={tone.fillClass}
+                  style={{ width: tone.barWidthCss }}
+                />
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </section>
   );
 }

@@ -183,7 +183,11 @@ export function LearningPathClient({
 
   const miniRingR = 18;
   const miniRingCirc = 2 * Math.PI * miniRingR;
+  const heroRingR = 21;
+  const heroRingCirc = 2 * Math.PI * heroRingR;
   const overallTone = getProgressTone(overallPct);
+  const heroRingOffset =
+    heroRingCirc - (overallTone.ringEffectivePct / 100) * heroRingCirc;
 
   return (
     <div className="world-map-shell">
@@ -227,18 +231,18 @@ export function LearningPathClient({
 
         <div className="world-map-hero-main">
           <div className="world-map-identity">
-            <SpeakUpCoachAvatar size={72} variant="natural" />
-            <div>
-              <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#FFFFFF' }}>
+            <SpeakUpCoachAvatar size={74} variant="natural" />
+            <div
+              className="world-map-identity-copy"
+              style={{ minWidth: 0, flex: 1 }}
+            >
+              <span className="hero-eyebrow-pill">
+                OPEN-ACCESS FLUENCY MAP · 4 STAGES
+              </span>
+              <h1 className="world-map-hero-title">
                 {units.length}-Unit Quest World Map
               </h1>
-              <p
-                style={{
-                  fontSize: '15.5px',
-                  color: '#ECFDF5',
-                  marginTop: '5px',
-                }}
-              >
+              <p className="world-map-hero-subtitle">
                 All {units.length} units across Foundation, Developing,
                 Intermediate, and Advanced are open — master these quests to
                 build fluent command and proceed to the IELTS Band 7.5+ Studio
@@ -248,33 +252,57 @@ export function LearningPathClient({
           </div>
 
           <div className="world-map-overall-box">
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '10px',
-                marginBottom: '6px',
-              }}
-            >
-              <span
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  color: '#A7F3D0',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                }}
+            <div className="world-map-overall-top">
+              <svg
+                width="52"
+                height="52"
+                viewBox="0 0 52 52"
+                aria-hidden="true"
+                style={{ flexShrink: 0 }}
               >
-                Overall Path Mastery
-              </span>
-              <span
-                className="mono"
-                style={{ fontSize: '13px', fontWeight: 800, color: '#FFFFFF' }}
-              >
-                {overallPct}% · {completedUnitsCount}/{units.length} units
-              </span>
+                <circle
+                  cx="26"
+                  cy="26"
+                  r={heroRingR}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.18)"
+                  strokeWidth="5"
+                />
+                <circle
+                  cx="26"
+                  cy="26"
+                  r={heroRingR}
+                  fill="none"
+                  stroke={overallTone.ringStrokeHex}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray={heroRingCirc}
+                  strokeDashoffset={heroRingOffset}
+                  transform="rotate(-90 26 26)"
+                />
+                <text
+                  x="26"
+                  y="30"
+                  textAnchor="middle"
+                  fontSize="11.5"
+                  fontWeight="800"
+                  fill="#FFFFFF"
+                  className="mono"
+                >
+                  {overallPct}%
+                </text>
+              </svg>
+
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <span className="world-map-overall-kicker">
+                  Overall Path Mastery
+                </span>
+                <div className="world-map-overall-stat mono">
+                  {completedUnitsCount}/{units.length} units mastered
+                </div>
+              </div>
             </div>
+
             <div
               className="progress-track"
               role="progressbar"

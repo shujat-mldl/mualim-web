@@ -40,113 +40,129 @@ export default function StudentWorkspaceLoading() {
         </div>
       </div>
 
-      {/* Band 1 (8+4): Guided Mission Spotlight + Speaking Goal Bento Skeleton */}
+      {/* Band 1: Unified Today Command Studio Card Skeleton (Guided Mission + 2-Up Partner Pane) */}
       <div aria-hidden="true" className="today-band-1">
         <div
-          className="mualim-card"
+          className="today-unified-command-card"
           style={{
-            minHeight: '268px',
-            borderRadius: '22px',
-            padding: '26px 28px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            gap: '18px',
-            borderColor: 'var(--teal-100)',
+            minHeight: '256px',
             background:
               'linear-gradient(135deg, var(--teal-50), var(--surface) 60%)',
+            borderColor: 'var(--teal-100)',
+            boxShadow: 'none',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '14px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <div
+                className="skeleton-block subtle"
+                style={{
+                  width: '76px',
+                  height: '76px',
+                  borderRadius: '18px',
+                  flexShrink: 0,
+                }}
+              />
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                }}
+              >
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <div
+                    className="skeleton-block pill"
+                    style={{ width: '176px', height: '22px' }}
+                  />
+                  <div
+                    className="skeleton-block pill"
+                    style={{ width: '108px', height: '22px' }}
+                  />
+                </div>
                 <div
-                  className="skeleton-block pill"
-                  style={{ width: '180px', height: '24px' }}
+                  className="skeleton-block"
+                  style={{ width: '74%', height: '26px' }}
                 />
                 <div
-                  className="skeleton-block pill"
-                  style={{ width: '110px', height: '24px' }}
+                  className="skeleton-block"
+                  style={{ width: '88%', height: '14px' }}
                 />
               </div>
-              <div
-                className="skeleton-block"
-                style={{ width: '74%', height: '28px' }}
-              />
-              <div
-                className="skeleton-block"
-                style={{ width: '88%', height: '15px' }}
-              />
             </div>
+
             <div
               className="skeleton-block subtle"
-              style={{ width: '96px', height: '96px', borderRadius: '18px', flexShrink: 0 }}
+              style={{ width: '100%', height: '58px', borderRadius: '14px' }}
             />
-          </div>
 
-          <div
-            className="skeleton-block subtle"
-            style={{ width: '100%', height: '64px', borderRadius: '14px' }}
-          />
-
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <div
-              className="skeleton-block"
-              style={{ width: '164px', height: '40px', borderRadius: '10px' }}
-            />
-            <div
-              className="skeleton-block subtle"
-              style={{ width: '158px', height: '40px', borderRadius: '10px' }}
-            />
-            <div
-              className="skeleton-block subtle"
-              style={{ width: '132px', height: '40px', borderRadius: '10px' }}
-            />
-          </div>
-        </div>
-
-        <div
-          className="mualim-card today-speaking-card"
-          style={{ minHeight: '268px' }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               <div
                 className="skeleton-block"
-                style={{ width: '112px', height: '12px' }}
-              />
-              <div
-                className="skeleton-block"
-                style={{ width: '168px', height: '19px' }}
-              />
-            </div>
-            <div
-              className="skeleton-block pill"
-              style={{ width: '88px', height: '32px' }}
-            />
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div
-              className="skeleton-block subtle"
-              style={{ width: '98px', height: '98px', borderRadius: '50%', flexShrink: 0 }}
-            />
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div
-                className="skeleton-block"
-                style={{ width: '72%', height: '20px' }}
+                style={{ width: '158px', height: '40px', borderRadius: '10px' }}
               />
               <div
                 className="skeleton-block subtle"
-                style={{ width: '100%', height: '46px', borderRadius: '10px' }}
+                style={{ width: '148px', height: '40px', borderRadius: '10px' }}
+              />
+              <div
+                className="skeleton-block subtle"
+                style={{ width: '124px', height: '40px', borderRadius: '10px' }}
               />
             </div>
           </div>
 
           <div
-            className="skeleton-block subtle"
-            style={{ width: '100%', height: '108px', borderRadius: '14px' }}
-          />
+            className="today-partner-arena-card"
+            style={{ minHeight: '220px' }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div
+                className="skeleton-block subtle"
+                style={{
+                  width: '88px',
+                  height: '64px',
+                  borderRadius: '12px',
+                  flexShrink: 0,
+                }}
+              />
+              <div
+                style={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                }}
+              >
+                <div
+                  className="skeleton-block pill"
+                  style={{ width: '140px', height: '18px' }}
+                />
+                <div
+                  className="skeleton-block"
+                  style={{ width: '78%', height: '20px' }}
+                />
+              </div>
+            </div>
+
+            <div
+              className="skeleton-block subtle"
+              style={{ width: '100%', height: '84px', borderRadius: '12px' }}
+            />
+
+            <div
+              className="skeleton-block"
+              style={{ width: '100%', height: '40px', borderRadius: '10px' }}
+            />
+          </div>
         </div>
       </div>
 

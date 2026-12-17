@@ -1525,17 +1525,17 @@ export const ONBOARDING_TOUR_REGISTRY: Readonly<
       {
         id: 'vocab-view',
         eyebrow: '3 Interactive Study Modes',
-        title: 'Switch Between Flashcard Deck, All Cards Grid & Sound & Stress Gym',
-        body: 'Choose focused 1-card flashcards, a scannable unit grid, or the dedicated Sound & Stress Gym depending on what you want to train today.',
+        title: 'Switch Between All Cards Grid, Flashcard Deck & Sound & Stress Gym',
+        body: 'Start on All Cards Grid to scan meanings, IPA, and Urdu side-by-side, or switch anytime to focused 1-card Flashcard Deck recall and the dedicated Sound & Stress Gym.',
         highlights: [
+          'All Cards Grid (Default): skim meanings, IPA guides, and Nastaliq Urdu translations side-by-side with instant audio and voice checks',
           'Flashcard Deck: focused 1-card view with Recall Flip Challenge & ← / → keyboard navigation',
-          'All Cards Grid: skim meanings, IPA guides, and Nastaliq Urdu translations side-by-side',
           'Sound & Stress Gym: drill 12 Pakistani minimal pairs and interactive unit syllable-stress beats',
         ],
         urduBody:
-          'ایک ایک لفظ کے لیے Flashcard Deck، تمام الفاظ ایک ساتھ دیکھنے کے لیے All Cards Grid، یا آوازوں اور تال کی مشق کے لیے Sound & Stress Gym منتخب کریں۔',
+          'تمام الفاظ ایک ساتھ دیکھنے کے لیے All Cards Grid، ایک ایک کارڈ پر توجہ کے لیے Flashcard Deck، یا آوازوں اور تال کی مشق کے لیے Sound & Stress Gym منتخب کریں۔',
         tryItHint:
-          'Switch between Flashcard Deck, All Cards Grid, and Sound & Stress Gym here anytime.',
+          'Switch between All Cards Grid, Flashcard Deck, and Sound & Stress Gym here anytime.',
         targetSelector: '[data-tour="vocab-view-switcher"]',
         fallbackSelector: '.deck-view-switcher',
       },

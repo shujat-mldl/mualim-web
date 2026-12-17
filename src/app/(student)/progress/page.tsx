@@ -4,8 +4,11 @@ import {
   BookOpen,
   Check,
   Compass,
+  Headphones,
+  Layers,
   Map,
   Mic,
+  PenLine,
   Sparkles,
   Trophy,
   Zap,
@@ -39,6 +42,25 @@ function getShortCompetencyLabel(name: string): string {
   return name.split(' ')[0] ?? name;
 }
 
+function getCompetencyIcon(name: string) {
+  const lower = name.toLowerCase();
+  if (lower.includes('speak') || lower.includes('pronunc')) return Mic;
+  if (lower.includes('writ') || lower.includes('gram')) return PenLine;
+  if (lower.includes('listen') || lower.includes('comp')) return Headphones;
+  if (lower.includes('vocab')) return Layers;
+  return BookOpen;
+}
+
+function getCompetencyTier(score: number): {
+  label: string;
+  toneClass: string;
+} {
+  if (score >= 75) return { label: 'Strong', toneClass: 'is-strong' };
+  if (score >= 35) return { label: 'Developing', toneClass: 'is-developing' };
+  if (score >= 1) return { label: 'Building', toneClass: 'is-building' };
+  return { label: 'Ready', toneClass: 'is-ready' };
+}
+
 export default async function ProgressPage() {
   const data = await loadProgressViewModel();
   const { student } = data;
@@ -52,12 +74,31 @@ export default async function ProgressPage() {
   const ringCirc = 2 * Math.PI * ringR;
   const ringOffset = ringCirc - (overallTone.ringEffectivePct / 100) * ringCirc;
 
+  const xpGoalPct = Math.min(100, Math.round((student.fluencyXp / 500) * 100));
+  const unitsPct =
+    data.totalUnitsCount > 0
+      ? Math.min(
+          100,
+          Math.round((data.completedUnitsCount / data.totalUnitsCount) * 100)
+        )
+      : 0;
+  const vocabPct =
+    data.totalUnlockedVocabCount > 0
+      ? Math.min(
+          100,
+          Math.round(
+            (data.practicedVocabCount / data.totalUnlockedVocabCount) * 100
+          )
+        )
+      : 0;
+
   // 5 Deterministic Fluency Milestone Badges
   const milestoneBadges = [
     {
       id: 'xp-climber',
       title: 'Fluency XP Climber',
       earned: student.fluencyXp >= 100,
+      progressPct: Math.min(100, Math.round((student.fluencyXp / 100) * 100)),
       detail:
         student.fluencyXp >= 100
           ? `${student.fluencyXp.toLocaleString()} Fluency XP earned`
@@ -68,6 +109,7 @@ export default async function ProgressPage() {
       id: 'active-speaker',
       title: 'Confident Speaker',
       earned: speakingScore >= 50,
+      progressPct: Math.min(100, Math.round((speakingScore / 50) * 100)),
       detail:
         speakingScore >= 50
           ? `Speaking mastery at ${speakingScore}%`
@@ -78,6 +120,10 @@ export default async function ProgressPage() {
       id: 'vocab-builder',
       title: 'Vocabulary Builder',
       earned: data.practicedVocabCount >= 10,
+      progressPct: Math.min(
+        100,
+        Math.round((data.practicedVocabCount / 10) * 100)
+      ),
       detail:
         data.practicedVocabCount >= 10
           ? `${data.practicedVocabCount} words practiced aloud`
@@ -88,6 +134,7 @@ export default async function ProgressPage() {
       id: 'checkpoint-1',
       title: 'Checkpoint 1 Gate',
       earned: data.checkpoint1Passed,
+      progressPct: data.checkpoint1Passed ? 100 : Math.min(95, overallPct),
       detail: data.checkpoint1Passed
         ? 'Foundation & Developing milestone passed'
         : 'Complete Foundation & Developing units',
@@ -97,6 +144,7 @@ export default async function ProgressPage() {
       id: 'unit-mastery',
       title: 'Unit Mastery',
       earned: data.completedUnitsCount >= 1,
+      progressPct: unitsPct,
       detail:
         data.completedUnitsCount >= 1
           ? `${data.completedUnitsCount} of ${data.totalUnitsCount} units mastered`
@@ -106,14 +154,14 @@ export default async function ProgressPage() {
   ];
   const earnedBadgesCount = milestoneBadges.filter((b) => b.earned).length;
 
-  // 5-Competency Pentagon Geometry (viewBox 0 0 260 220)
-  const pentCx = 130;
-  const pentCy = 114;
-  const pentMaxR = 62;
+  // 5-Competency Pentagon Geometry (enlarged viewBox 0 0 300 252)
+  const pentCx = 150;
+  const pentCy = 124;
+  const pentMaxR = 78;
   const pentDims = data.competencies.slice(0, 5);
-  const pentRings = [0.33, 0.66, 1.0];
+  const pentRings = [0.25, 0.5, 0.75, 1.0];
   const pentDataPoints = pentDims.map((item, idx) => {
-    const pct = Math.min(100, Math.max(12, item.score));
+    const pct = Math.min(100, Math.max(10, item.score));
     return getPentagonPoint(
       idx,
       pentDims.length,
@@ -128,6 +176,21 @@ export default async function ProgressPage() {
   const pentAriaSummary = pentDims
     .map((item) => `${item.name} ${item.score}%`)
     .join(', ');
+
+  const avgCompetencyPct =
+    pentDims.length > 0
+      ? Math.round(
+          pentDims.reduce((sum, item) => sum + item.score, 0) / pentDims.length
+        )
+      : 0;
+  const topCompetency =
+    pentDims.length > 0
+      ? [...pentDims].sort((a, b) => b.score - a.score)[0]
+      : null;
+  const topCompetencyLabel =
+    topCompetency && topCompetency.score > 0
+      ? `${getShortCompetencyLabel(topCompetency.name)} (${topCompetency.score}%)`
+      : 'Start Lesson 1';
 
   return (
     <div className="passport-shell">
@@ -192,38 +255,33 @@ export default async function ProgressPage() {
               </text>
             </svg>
 
-            <div>
-              <span
-                className="badge"
-                style={{
-                  background: 'rgba(11, 18, 32, 0.5)',
-                  border: '1px solid rgba(52, 211, 153, 0.35)',
-                  color: '#6EE7B7',
-                  marginBottom: '6px',
-                }}
-              >
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span className="hero-eyebrow-pill">
                 SpeakUp Mastery Passport · {student.currentStage} Stage
               </span>
               <h1
                 style={{
-                  fontSize: '24px',
+                  fontSize: '25px',
                   fontWeight: 800,
                   color: '#FFFFFF',
                   letterSpacing: '-0.02em',
+                  lineHeight: 1.2,
+                  margin: 0,
                 }}
               >
                 My Progress
               </h1>
               <p
                 style={{
-                  fontSize: '13.5px',
-                  color: '#CBD5E1',
-                  marginTop: '3px',
+                  fontSize: '14px',
+                  color: '#ECFDF5',
+                  marginTop: '4px',
                 }}
               >
                 {student.cohortLabel} · {student.schoolName} ·{' '}
-                <strong style={{ color: '#A7F3D0' }}>
-                  {earnedBadgesCount} / {milestoneBadges.length} milestones earned
+                <strong style={{ color: '#FDE68A' }}>
+                  {earnedBadgesCount} / {milestoneBadges.length} milestones
+                  earned
                 </strong>
               </p>
 
@@ -235,13 +293,17 @@ export default async function ProgressPage() {
                   marginTop: '10px',
                 }}
               >
-                <span className="badge badge-teal">
+                <span className="passport-hero-chip">
                   <Sparkles size={14} aria-hidden="true" />
-                  <span className="mono">{student.fluencyXp.toLocaleString()} Fluency XP</span>
+                  <span className="mono">
+                    {student.fluencyXp.toLocaleString()} Fluency XP
+                  </span>
                 </span>
-                <span className="badge badge-emerald">
+                <span className="passport-hero-chip is-mint">
                   <Trophy size={14} aria-hidden="true" />
-                  <span className="mono">All {data.totalUnitsCount} Units Open</span>
+                  <span className="mono">
+                    All {data.totalUnitsCount} Units Open
+                  </span>
                 </span>
               </div>
             </div>
@@ -252,7 +314,10 @@ export default async function ProgressPage() {
               <Compass size={14} aria-hidden="true" />
               <span>{"← Today's Studio"}</span>
             </Link>
-            <Link href="/learning-path" className="btn btn-outline-white btn-sm">
+            <Link
+              href="/learning-path"
+              className="btn btn-outline-white btn-sm"
+            >
               <Map size={14} aria-hidden="true" />
               <span>{data.totalUnitsCount}-Unit World Map</span>
             </Link>
@@ -265,103 +330,98 @@ export default async function ProgressPage() {
       </section>
 
       {/* Top Proficiency Readiness KPI Strip */}
-      <div className="grid-12">
-        <div className="mualim-card col-3">
-          <div className="micro-tile-header">
-            <span className="status-dot emerald" aria-hidden="true" />
+      <div className="passport-kpi-grid">
+        <div className="mualim-card passport-kpi-card is-emerald">
+          <div className="passport-kpi-top">
+            <span className="passport-kpi-icon is-emerald" aria-hidden="true">
+              <Compass size={18} />
+            </span>
             <span className="kpi-eyebrow">Stage Readiness</span>
           </div>
-          <div
-            className="kpi-value"
-            style={{
-              color: 'var(--teal-700)',
-              marginTop: '8px',
-            }}
-          >
+          <div className="kpi-value" style={{ color: '#064E3B' }}>
             {student.currentStage}
           </div>
-          <div
-            className="mono"
-            style={{
-              fontSize: '12px',
-              color: 'var(--ink-500)',
-              marginTop: '6px',
-            }}
-          >
-            {data.overallProgressPct}% overall path complete
+          <div className="passport-kpi-footer">
+            <div className="passport-kpi-mini-track" aria-hidden="true">
+              <div
+                className="passport-kpi-mini-fill is-emerald"
+                style={{ width: `${Math.max(4, overallPct)}%` }}
+              />
+            </div>
+            <span className="mono passport-kpi-caption">
+              {data.overallProgressPct}% overall path complete
+            </span>
           </div>
         </div>
 
-        <div className="mualim-card col-3">
-          <div className="micro-tile-header">
-            <span
-              className={`status-dot ${student.fluencyXp > 0 ? 'emerald' : 'amber'}`}
-              aria-hidden="true"
-            />
+        <div className="mualim-card passport-kpi-card is-gold">
+          <div className="passport-kpi-top">
+            <span className="passport-kpi-icon is-gold" aria-hidden="true">
+              <Sparkles size={18} />
+            </span>
             <span className="kpi-eyebrow">Fluency XP Earned</span>
           </div>
-          <div
-            className="kpi-value"
-            style={{ color: 'var(--amber-700)', marginTop: '8px' }}
-          >
+          <div className="kpi-value" style={{ color: '#92400E' }}>
             {student.fluencyXp.toLocaleString()} XP
           </div>
-          <div
-            className="mono"
-            style={{
-              fontSize: '13px',
-              color: 'var(--ink-500)',
-              marginTop: '6px',
-              fontWeight: 600,
-            }}
-          >
-            All {data.totalUnitsCount} units unlocked
+          <div className="passport-kpi-footer">
+            <div className="passport-kpi-mini-track" aria-hidden="true">
+              <div
+                className="passport-kpi-mini-fill is-gold"
+                style={{ width: `${Math.max(4, xpGoalPct)}%` }}
+              />
+            </div>
+            <span className="mono passport-kpi-caption">
+              All {data.totalUnitsCount} units unlocked
+            </span>
           </div>
         </div>
 
-        <div className="mualim-card col-3">
-          <div className="micro-tile-header">
-            <span
-              className={`status-dot ${data.completedUnitsCount > 0 ? 'emerald' : 'slate'}`}
-              aria-hidden="true"
-            />
+        <div className="mualim-card passport-kpi-card is-teal">
+          <div className="passport-kpi-top">
+            <span className="passport-kpi-icon is-teal" aria-hidden="true">
+              <Trophy size={18} />
+            </span>
             <span className="kpi-eyebrow">Units Completed</span>
           </div>
-          <div className="kpi-value" style={{ marginTop: '8px' }}>
+          <div className="kpi-value" style={{ color: '#0F766E' }}>
             {data.completedUnitsCount} / {data.totalUnitsCount}
           </div>
-          <div
-            style={{
-              fontSize: '12px',
-              color: 'var(--ink-500)',
-              marginTop: '6px',
-            }}
-          >
-            {data.checkpoint1Passed
-              ? 'Checkpoint 1 passed'
-              : 'Working toward Checkpoint 1'}
+          <div className="passport-kpi-footer">
+            <div className="passport-kpi-mini-track" aria-hidden="true">
+              <div
+                className="passport-kpi-mini-fill is-teal"
+                style={{ width: `${Math.max(4, unitsPct)}%` }}
+              />
+            </div>
+            <span className="passport-kpi-caption">
+              {data.checkpoint1Passed
+                ? 'Checkpoint 1 passed'
+                : 'Working toward Checkpoint 1'}
+            </span>
           </div>
         </div>
 
-        <div className="mualim-card col-3">
-          <div className="micro-tile-header">
-            <span
-              className={`status-dot ${data.practicedVocabCount > 0 ? 'amber' : 'slate'}`}
-              aria-hidden="true"
-            />
+        <div className="mualim-card passport-kpi-card is-emerald">
+          <div className="passport-kpi-top">
+            <span className="passport-kpi-icon is-emerald" aria-hidden="true">
+              <BookOpen size={18} />
+            </span>
             <span className="kpi-eyebrow">Vocabulary Practiced</span>
           </div>
-          <div className="kpi-value" style={{ marginTop: '8px' }}>
+          <div className="kpi-value" style={{ color: '#064E3B' }}>
             {data.practicedVocabCount} / {data.totalUnlockedVocabCount}
           </div>
-          <div
-            style={{
-              fontSize: '12px',
-              color: 'var(--ink-500)',
-              marginTop: '6px',
-            }}
-          >
-            Across all {data.totalUnitsCount} open units
+          <div className="passport-kpi-footer">
+            <div className="passport-kpi-mini-track" aria-hidden="true">
+              <div
+                className="passport-kpi-mini-fill is-emerald"
+                style={{ width: `${Math.max(4, vocabPct)}%` }}
+              />
+            </div>
+            <span className="passport-kpi-caption">
+              Across all {data.totalUnitsCount} open units
+            </span>
           </div>
         </div>
       </div>
@@ -396,19 +456,30 @@ export default async function ProgressPage() {
                 }`}
               >
                 <div className="milestone-badge-icon" aria-hidden="true">
-                  <Icon size={18} />
+                  <Icon size={19} />
                 </div>
-                <div style={{ minWidth: 0 }}>
+                <div style={{ minWidth: 0, flex: 1 }}>
                   <div className="milestone-badge-title">
                     <span>{badge.title}</span>
                     {badge.earned ? (
-                      <span className="badge badge-emerald" style={{ fontSize: '10px', padding: '1px 6px' }}>
+                      <span
+                        className="badge badge-emerald"
+                        style={{ fontSize: '10px', padding: '1px 6px' }}
+                      >
                         <Check size={10} aria-hidden="true" />
                         <span>Earned</span>
                       </span>
                     ) : null}
                   </div>
                   <div className="milestone-badge-detail">{badge.detail}</div>
+                  {!badge.earned ? (
+                    <div className="milestone-micro-track" aria-hidden="true">
+                      <div
+                        className="milestone-micro-fill"
+                        style={{ width: `${Math.max(4, badge.progressPct)}%` }}
+                      />
+                    </div>
+                  ) : null}
                 </div>
               </div>
             );
@@ -416,7 +487,7 @@ export default async function ProgressPage() {
         </div>
       </section>
 
-      {/* Middle Row: 5-Competency Pentagon + Bars */}
+      {/* Middle Row: 5-Competency Pentagon + Cushioned Skill Cards */}
       <section className="mualim-card" data-tour="progress-competencies">
         <div className="card-header">
           <div>
@@ -430,16 +501,21 @@ export default async function ProgressPage() {
               Five English Competencies
             </h2>
           </div>
-          <span className="badge badge-teal">Pentagon Profile</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span className="badge badge-emerald mono">
+              Avg {avgCompetencyPct}%
+            </span>
+            <span className="badge badge-teal">Pentagon Profile</span>
+          </div>
         </div>
 
         <div className="grid-12" style={{ alignItems: 'center' }}>
           {pentDims.length >= 3 ? (
             <div className="fluency-radar-wrap col-5">
               <svg
-                width="260"
-                height="220"
-                viewBox="0 0 260 220"
+                width="300"
+                height="252"
+                viewBox="0 0 300 252"
                 role="img"
                 aria-label={`Five English competencies pentagon chart: ${pentAriaSummary}`}
                 className="fluency-radar-svg"
@@ -462,10 +538,10 @@ export default async function ProgressPage() {
                       key={ratio}
                       points={ringPts}
                       fill={
-                        ratio === 1.0 ? 'rgba(15, 118, 110, 0.03)' : 'none'
+                        ratio === 1.0 ? 'rgba(15, 118, 110, 0.04)' : 'none'
                       }
                       stroke={ratio === 1.0 ? '#94A3B8' : '#CBD5E1'}
-                      strokeWidth={ratio === 1.0 ? '1.2' : '1'}
+                      strokeWidth={ratio === 1.0 ? '1.3' : '1'}
                       strokeDasharray={ratio === 1.0 ? undefined : '3 3'}
                     />
                   );
@@ -486,7 +562,7 @@ export default async function ProgressPage() {
                       y1={pentCy}
                       x2={outer.x.toFixed(1)}
                       y2={outer.y.toFixed(1)}
-                      stroke="#E2E8F0"
+                      stroke="#CBD5E1"
                       strokeWidth="1"
                     />
                   );
@@ -494,96 +570,122 @@ export default async function ProgressPage() {
 
                 <polygon
                   points={pentPolygonPoints}
-                  fill="rgba(20, 152, 104, 0.22)"
+                  fill="rgba(20, 152, 104, 0.24)"
                   stroke="#0F766E"
-                  strokeWidth="2.2"
+                  strokeWidth="2.4"
                   strokeLinejoin="round"
                 />
 
                 {pentDataPoints.map((pt, idx) => (
-                  <circle
-                    key={`vertex-${pentDims[idx]?.name ?? idx}`}
-                    cx={pt.x.toFixed(1)}
-                    cy={pt.y.toFixed(1)}
-                    r="3.8"
-                    fill="#04483C"
-                    stroke="#FFFFFF"
-                    strokeWidth="1.4"
-                  />
+                  <g key={`vertex-${pentDims[idx]?.name ?? idx}`}>
+                    <circle
+                      cx={pt.x.toFixed(1)}
+                      cy={pt.y.toFixed(1)}
+                      r="7"
+                      fill="rgba(16, 185, 129, 0.2)"
+                    />
+                    <circle
+                      cx={pt.x.toFixed(1)}
+                      cy={pt.y.toFixed(1)}
+                      r="4.2"
+                      fill="#04483C"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.6"
+                    />
+                  </g>
                 ))}
 
                 {pentDims.map((item, idx) => {
                   const labelPt = getPentagonPoint(
                     idx,
                     pentDims.length,
-                    pentMaxR + 18,
+                    pentMaxR + 24,
                     pentCx,
                     pentCy
                   );
                   const dx = labelPt.x - pentCx;
                   const anchor =
-                    Math.abs(dx) < 8 ? 'middle' : dx > 0 ? 'start' : 'end';
-                  const dy = labelPt.y < pentCy - pentMaxR * 0.7 ? -2 : 4;
+                    Math.abs(dx) < 10 ? 'middle' : dx > 0 ? 'start' : 'end';
+                  const baseY =
+                    labelPt.y < pentCy - pentMaxR * 0.7
+                      ? labelPt.y - 6
+                      : labelPt.y > pentCy + pentMaxR * 0.65
+                        ? labelPt.y + 4
+                        : labelPt.y - 2;
                   return (
                     <text
                       key={`label-${item.name}`}
                       x={labelPt.x.toFixed(1)}
-                      y={(labelPt.y + dy).toFixed(1)}
+                      y={baseY.toFixed(1)}
                       textAnchor={anchor}
                       fontFamily="var(--font-plus-jakarta-sans), sans-serif"
-                      fontSize="10.5"
-                      fontWeight="700"
-                      fill="#1E293B"
                     >
-                      {getShortCompetencyLabel(item.name)}
+                      <tspan
+                        fontSize="11"
+                        fontWeight="800"
+                        fill="#0F172A"
+                      >
+                        {getShortCompetencyLabel(item.name)}
+                      </tspan>
+                      <tspan
+                        x={labelPt.x.toFixed(1)}
+                        dy="13"
+                        fontSize="10.5"
+                        fontWeight="800"
+                        fill="#0F766E"
+                        className="mono"
+                      >
+                        {item.score}%
+                      </tspan>
                     </text>
                   );
                 })}
               </svg>
+
+              <div className="fluency-radar-legend">
+                <span className="fluency-radar-pill">
+                  <span className="fluency-radar-pill-label">Profile Avg</span>
+                  <strong className="mono">{avgCompetencyPct}%</strong>
+                </span>
+                <span className="fluency-radar-pill is-highlight">
+                  <span className="fluency-radar-pill-label">Top Skill</span>
+                  <strong>{topCompetencyLabel}</strong>
+                </span>
+              </div>
             </div>
           ) : null}
 
-          <div className="col-7">
+          <div className="col-7 competency-skill-list">
             {data.competencies.map((item) => {
               const compTone = getProgressTone(item.score);
-              const dotTone =
-                item.score >= 75
-                  ? 'emerald'
-                  : item.score > 0
-                    ? 'amber'
-                    : 'slate';
+              const SkillIcon = getCompetencyIcon(item.name);
+              const tier = getCompetencyTier(item.score);
               return (
-                <div key={item.name} className="skill-row">
+                <div key={item.name} className="skill-row competency-skill-card">
                   <div className="skill-row-top">
-                    <span
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        fontSize: '15px',
-                        fontWeight: 700,
-                        color: '#09111E',
-                      }}
-                    >
+                    <span className="competency-skill-title-wrap">
                       <span
-                        className={`status-dot ${dotTone}`}
+                        className={`competency-skill-icon ${tier.toneClass}`}
                         aria-hidden="true"
-                      />
-                      <span>{item.name}</span>
+                      >
+                        <SkillIcon size={16} />
+                      </span>
+                      <span className="competency-skill-name">{item.name}</span>
+                      <span
+                        className={`competency-tier-pill ${tier.toneClass}`}
+                      >
+                        {tier.label}
+                      </span>
                     </span>
                     <span
-                      className="mono"
-                      style={{
-                        fontSize: '14.5px',
-                        fontWeight: 800,
-                        color: compTone.textHex,
-                      }}
+                      className="mono competency-skill-pct"
+                      style={{ color: compTone.textHex }}
                     >
                       {item.score}%
                     </span>
                   </div>
                   <div
-                    className="progress-track"
+                    className="progress-track competency-progress-track"
                     role="progressbar"
                     aria-label={`${item.name} mastery`}
                     aria-valuemin={0}

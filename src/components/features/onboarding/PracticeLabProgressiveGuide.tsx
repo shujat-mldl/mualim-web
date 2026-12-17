@@ -133,6 +133,17 @@ function buildPracticeSubBeat(
       };
     }
 
+    if (props.viewMode === 'grid') {
+      return {
+        badge: 'VOCAB STUDIO GUIDE · ALL CARDS GRID',
+        title: 'Scan Words, IPA & Urdu Side-by-Side, Then Speak (+5 XP)',
+        body: 'Browse every target word with its IPA pronunciation and Nastaliq Urdu gloss right on the grid — tap Hear Sentence or Repeat Sentence on any card for instant feedback (+5 XP), or switch to Flashcard Deck and Sound & Stress Gym above.',
+        urduBody:
+          'گرڈ پر تمام الفاظ، تلفظ (IPA) اور اردو معنی ایک ساتھ دیکھیں — کسی بھی کارڈ پر Hear Sentence یا Repeat Sentence دبا کر فوری فیڈبیک اور +5 XP حاصل کریں، یا اوپر سے Flashcard Deck اور Sound & Stress Gym کھولیں۔',
+        isMastered: false,
+      };
+    }
+
     return {
       badge: 'VOCAB STUDIO GUIDE · STRESS FIRST -> WHOLE SENTENCE',
       title: 'Word Stress First, Then Repeat Whole Sentence (+5 XP)',

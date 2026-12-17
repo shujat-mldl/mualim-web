@@ -32,11 +32,11 @@ export default async function VocabularyPracticePage({
 
   const rawView = Array.isArray(params.view) ? params.view[0] : params.view;
   const initialViewMode: 'deck' | 'grid' | 'workout' =
-    rawView === 'grid'
-      ? 'grid'
+    rawView === 'deck'
+      ? 'deck'
       : rawView === 'workout'
         ? 'workout'
-        : 'deck';
+        : 'grid';
 
   return (
     <VocabularyLabClient
