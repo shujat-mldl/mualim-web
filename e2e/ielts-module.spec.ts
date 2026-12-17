@@ -46,6 +46,7 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
   test('1. Unlocked /ielts Hub, Track Switcher & Interactive M7 Theme Dossier Reader Modal', async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await stubTts(page);
     await page.goto('/ielts');
     await dismissTourIfVisible(page);
@@ -58,6 +59,13 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
       page.getByText(/100% Open Access — Nothing Is Locked/i)
     ).toBeVisible();
     await expect(page.getByText(/40 live 5-stage lessons/i)).toBeVisible();
+
+    // Desktop 1440x900 geometry check: M8 Tier 1 Spaced Vault hero must stay horizontal (<= 190px)
+    const vaultHero = page.locator('.ielts-m8-vault-hero');
+    await expect(vaultHero).toBeVisible();
+    const vaultHeroBox = await vaultHero.boundingBox();
+    expect(vaultHeroBox).not.toBeNull();
+    expect(vaultHeroBox!.height).toBeLessThanOrEqual(190);
 
     // Toggle General Training & Academic Track Switcher
     const gtBtn = page.getByRole('button', { name: 'General Training Track' });
@@ -166,17 +174,52 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
   test('3. M8 Spaced Recall Vault (1d/3d/7d/14d) & Listening One-Skill Retake Simulator with North-Up Map & Band Report', async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await stubTts(page);
 
     // Part A: Spaced Recall Vault (/ielts/simulations/ielts-m8-s1)
     await page.goto('/ielts/simulations/ielts-m8-s1');
     await dismissTourIfVisible(page);
 
-    await expect(page.locator('[data-tour="ielts-sim-header"]')).toBeVisible();
+    const simHeader = page.locator('[data-tour="ielts-sim-header"]');
+    await expect(simHeader).toBeVisible();
     await expect(page.locator('[data-tour="ielts-sim-papers"]')).toBeVisible();
     await expect(
       page.locator('[data-tour="ielts-sim-workspace"]')
     ).toBeVisible();
+
+    // (a) Global .badge-gold computed style check
+    const goldBadgeStyle = await page
+      .locator('.badge-gold')
+      .first()
+      .evaluate((el) => {
+        const s = window.getComputedStyle(el);
+        return {
+          borderTopWidth: s.borderTopWidth,
+          backgroundImage: s.backgroundImage,
+          backgroundColor: s.backgroundColor,
+        };
+      });
+    expect(goldBadgeStyle.borderTopWidth).not.toBe('0px');
+    expect(
+      goldBadgeStyle.backgroundImage !== 'none' ||
+        goldBadgeStyle.backgroundColor !== 'rgba(0, 0, 0, 0)'
+    ).toBe(true);
+
+    // (b) Vault header top places title and clock side-by-side on the same horizontal row & compact height <= 240
+    const vaultTitleBox = await page
+      .locator('.ielts-vault-header-top > div:first-child')
+      .boundingBox();
+    const vaultClockBox = await page
+      .locator('.ielts-vault-header-top > .ielts-vault-clock-box')
+      .boundingBox();
+    const vaultHeaderBox = await simHeader.boundingBox();
+    expect(vaultTitleBox).not.toBeNull();
+    expect(vaultClockBox).not.toBeNull();
+    expect(vaultHeaderBox).not.toBeNull();
+    expect(vaultClockBox!.x).toBeGreaterThan(vaultTitleBox!.x + 300);
+    expect(Math.abs(vaultClockBox!.y - vaultTitleBox!.y)).toBeLessThan(36);
+    expect(vaultHeaderBox!.height).toBeLessThanOrEqual(240);
 
     // Switch to the 12-Item Cross-Paper Diagnostic Vault to guarantee deterministic cards
     await page
@@ -185,6 +228,20 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
 
     const firstCard = page.locator('article.ielts-vault-card').first();
     await expect(firstCard).toBeVisible();
+
+    // (c) First recall card starts right below workspace head & is cleanly above the 1440x900 desktop fold
+    const workspaceHeadBox = await page
+      .locator('.ielts-vault-workspace-head')
+      .boundingBox();
+    const firstCardBox = await firstCard.boundingBox();
+    expect(workspaceHeadBox).not.toBeNull();
+    expect(firstCardBox).not.toBeNull();
+    expect(
+      firstCardBox!.y - workspaceHeadBox!.y - workspaceHeadBox!.height
+    ).toBeLessThanOrEqual(28);
+    expect(firstCardBox!.y).toBeLessThan(640);
+    expect(firstCardBox!.height).toBeLessThanOrEqual(300);
+
     // Pick the first 3 cards (selecting their options) and submit a batch
     const cards = page.locator('article.ielts-vault-card');
     for (let i = 0; i < 3; i += 1) {
@@ -203,7 +260,22 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
     await page.goto('/ielts/simulations/ielts-m8-s4');
     await dismissTourIfVisible(page);
 
-    await expect(page.locator('[data-tour="ielts-sim-header"]')).toBeVisible();
+    const mockHeader = page.locator('[data-tour="ielts-sim-header"]');
+    await expect(mockHeader).toBeVisible();
+
+    // (d) Mock header main places title and controls on the same horizontal row & height <= 135
+    const mockTitleBox = await page
+      .locator('.ielts-mock-header-main > div:first-child')
+      .boundingBox();
+    const mockControlsBox = await page
+      .locator('.ielts-mock-header-main > .ielts-mock-header-controls')
+      .boundingBox();
+    const mockHeaderBox = await mockHeader.boundingBox();
+    expect(mockTitleBox).not.toBeNull();
+    expect(mockControlsBox).not.toBeNull();
+    expect(mockHeaderBox).not.toBeNull();
+    expect(mockControlsBox!.x).toBeGreaterThan(mockTitleBox!.x + 250);
+    expect(mockHeaderBox!.height).toBeLessThanOrEqual(135);
 
     // Switch to Section 2 and verify North-Up Floor Plan SVG canvas renders
     await page.getByRole('tab', { name: /Section 2/i }).click();
@@ -213,8 +285,12 @@ test.describe('SpeakUp by Mualim — IELTS Preparation Module (M1–M8) E2E Jour
       page.getByText(/North-Up Floor Plan/i)
     ).toBeVisible();
 
-    // Pick a zone letter on Section 2 map labelling question
+    // Pick a zone letter on Section 2 map labelling question & verify styled border
     const firstZoneBtn = page.locator('button.ielts-listening-zone-btn').first();
+    const zoneBorderWidth = await firstZoneBtn.evaluate(
+      (el) => window.getComputedStyle(el).borderTopWidth
+    );
+    expect(zoneBorderWidth).not.toBe('0px');
     await firstZoneBtn.click();
 
     // Submit Exam & Generate Official Band Report

@@ -1235,6 +1235,11 @@ button {
 .badge-crimson { background: var(--crimson-50); color: var(--crimson-700); border: 1px solid var(--crimson-200); }
 .badge-emerald { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-100); }
 .badge-neutral { background: var(--surface-muted); color: var(--ink-500); border: 1px solid var(--border-subtle); }
+.badge-gold {
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+  color: #78350F;
+  border: 1px solid #F59E0B;
+}
 
 /* Progress Bars — Red -> Orange -> Light Green -> Dark Green Spectrum */
 .progress-track {
@@ -13064,6 +13069,18 @@ select.form-select:not(.game-unit-select) {
   border-top: 1.5px solid #E2E8F0;
 }
 
+@media (max-width: 900px) {
+  .ielts-vault-header-top,
+  .ielts-mock-header-main {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .ielts-mock-header-main > .ielts-mock-header-controls {
+    justify-content: flex-start;
+  }
+}
+
 @media (max-width: 860px) {
   .ielts-listening-questions-grid {
     grid-template-columns: 1fr;
@@ -13539,6 +13556,27 @@ select.form-select:not(.game-unit-select) {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.ielts-vault-header,
+.ielts-mock-header {
+  border-color: rgba(19, 133, 62, 0.26);
+  border-top: 4px solid #D97706;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 96px);
+  padding: 16px 20px;
+  gap: 12px;
+}
+
+.ielts-vault-controls {
+  padding: 13px 18px;
+  gap: 8px;
+}
+
+.ielts-vault-workspace {
+  padding: 16px 20px;
+  gap: 14px;
 }
 
 .ielts-vault-header-top,
@@ -13554,6 +13592,50 @@ select.form-select:not(.game-unit-select) {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+.ielts-vault-header-top,
+.ielts-mock-header-main {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.ielts-vault-header-top > div:first-child,
+.ielts-mock-header-main > div:first-child {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.ielts-vault-header .ielts-lesson-main-title,
+.ielts-mock-header .ielts-lesson-main-title {
+  font-size: clamp(1.18rem, 1.6vw, 1.44rem);
+  line-height: 1.24;
+}
+
+.ielts-vault-header-top > .ielts-vault-clock-box,
+.ielts-mock-header-main > .ielts-mock-header-controls {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.ielts-vault-workspace-head {
+  align-items: center;
+}
+
+.ielts-vault-workspace-head > div:first-child,
+.ielts-vault-submit-bar > div:first-child {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.ielts-vault-workspace-head .ielts-stage-title,
+.ielts-vault-submit-bar .ielts-stage-title,
+.ielts-mock-listening-deck .ielts-stage-title,
+.ielts-mock-writing-head .ielts-stage-title,
+.ielts-mock-readiness-bar .ielts-stage-title {
+  margin-top: 2px;
 }
 
 .ielts-vault-clock-box,
@@ -13590,10 +13672,10 @@ select.form-select:not(.game-unit-select) {
   background: #FBFDFC;
   border: 1.5px solid rgba(15, 41, 30, 0.12);
   border-radius: 14px;
-  padding: 13px 14px;
+  padding: 10px 13px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .ielts-vault-kpi-card.is-due {
@@ -13615,7 +13697,7 @@ select.form-select:not(.game-unit-select) {
 }
 
 .ielts-vault-kpi-val {
-  font-size: 1.24rem;
+  font-size: 1.14rem;
   font-weight: 800;
   color: #0F291E;
 }
@@ -13666,6 +13748,8 @@ select.form-select:not(.game-unit-select) {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  height: auto;
+  flex: 0 0 auto;
 }
 
 .ielts-vault-card {
@@ -13676,6 +13760,8 @@ select.form-select:not(.game-unit-select) {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  height: auto;
+  flex: 0 0 auto;
 }
 
 .ielts-vault-card.is-correct {
@@ -14056,6 +14142,18 @@ select.form-select:not(.game-unit-select) {
   font-size: 0.88rem;
   line-height: 1.52;
   color: #0F291E;
+}
+
+@media (max-width: 900px) {
+  .ielts-vault-header-top,
+  .ielts-mock-header-main {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .ielts-mock-header-main > .ielts-mock-header-controls {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 860px) {
@@ -14672,6 +14770,7 @@ select.form-select:not(.game-unit-select) {
   gap: 20px;
   flex-wrap: wrap;
   width: 100%;
+  height: auto;
   padding: 20px 24px;
   background: linear-gradient(135deg, #F2FAF5 0%, #FFFBEB 100%);
   border: 2px solid #13853E;
@@ -14785,7 +14884,18 @@ select.form-select:not(.game-unit-select) {
   }
 
   .ielts-m8-vault-hero-copy {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .ielts-mock-card.is-live-m8.ielts-m8-vault-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ielts-m8-vault-hero-copy {
+    flex: 1 1 auto;
   }
 }
 
@@ -14793,4 +14903,148 @@ select.form-select:not(.game-unit-select) {
   .ielts-m8-retakes-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ============================================================================
+ * M8 Simulator Form, Question Card, Zone Pill & Reading Passage Utilities
+ * Daylight Game Studio Palette (Emerald #0D6930 · Gold · Slate #0F291E)
+ * ========================================================================== */
+
+.mualim-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(15, 41, 30, 0.22);
+  background: #FFFFFF;
+  color: #0F291E;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.mualim-input:focus,
+.mualim-input:focus-visible {
+  outline: none;
+  border-color: #0D6930;
+  box-shadow: 0 0 0 3px rgba(13, 105, 48, 0.16);
+}
+
+.mualim-input:disabled {
+  background: #F8FAFC;
+  color: #64748B;
+  cursor: not-allowed;
+}
+
+.mualim-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(15, 41, 30, 0.22);
+  background: #FFFFFF;
+  color: #0F291E;
+  font-family: inherit;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.mualim-textarea:focus,
+.mualim-textarea:focus-visible {
+  outline: none;
+  border-color: #0D6930;
+  box-shadow: 0 0 0 3px rgba(13, 105, 48, 0.16);
+}
+
+.mualim-textarea:disabled {
+  background: #F8FAFC;
+  color: #64748B;
+  cursor: not-allowed;
+}
+
+.ielts-listening-q-card {
+  background: #FBFDFC;
+  border: 1.5px solid rgba(15, 41, 30, 0.14);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ielts-listening-q-card.is-correct {
+  border-color: #13853E;
+  background: #F2FAF5;
+}
+
+.ielts-listening-q-card.is-wrong {
+  border-color: #CA8A04;
+  background: #FFFDF2;
+}
+
+.ielts-listening-q-prompt {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.48;
+  color: #0F291E;
+}
+
+.ielts-listening-zone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ielts-listening-zone-btn {
+  appearance: none;
+  min-height: 38px;
+  min-width: 42px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(15, 41, 30, 0.2);
+  background: #FFFFFF;
+  color: #0F291E;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.ielts-listening-zone-btn:hover:not(:disabled) {
+  border-color: #13853E;
+  background: #F2FAF5;
+}
+
+.ielts-listening-zone-btn.active {
+  background: #0D6930;
+  border-color: #0D6930;
+  color: #FFFFFF;
+}
+
+.ielts-reading-paragraph {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 41, 30, 0.1);
+}
+
+.ielts-reading-paragraph p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.66;
+  color: #0F291E;
+}
+
+.ielts-para-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #E8F8EE;
+  border: 1px solid rgba(13, 105, 48, 0.25);
+  color: #0D6930;
+  font-size: 0.78rem;
+  font-weight: 800;
 }
