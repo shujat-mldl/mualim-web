@@ -18,10 +18,14 @@ import {
   Sparkles,
   Target,
   Volume2,
+  X,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { UrduGloss } from '@/components/ui/UrduGloss';
-import { subscribeUrduSupportUpdate } from '@/lib/events/student-events';
+import {
+  subscribeLabSignOut,
+  subscribeUrduSupportUpdate,
+} from '@/lib/events/student-events';
 import { updateIeltsTrackPreferenceAction } from '@/lib/ielts/actions';
 import {
   computeIeltsLessonCompletionPct,
@@ -35,6 +39,7 @@ import { speakEnglishText, stopSpeechPlayback } from '@/lib/speech/tts';
 import { getProgressTone } from '@/lib/ui/progress-tone';
 import type {
   IeltsActiveTrack,
+  IeltsAuthoredThemeDossierEntry,
   IeltsHubCatalogData,
   IeltsLessonProgressRecord,
   IeltsPaper,
@@ -83,6 +88,12 @@ function getPaperIcon(paper: IeltsPaper) {
   }
 }
 
+function formatLinkedLessonChip(lessonId: string): string {
+  const match = /^ielts-(m\d+)-(l\d+)$/i.exec(lessonId);
+  if (!match || !match[1] || !match[2]) return lessonId.toUpperCase();
+  return `${match[1].toUpperCase()}·${match[2].toUpperCase()}`;
+}
+
 export function IeltsHubClient({
   studentFirstName,
   activeCoreUnitId,
@@ -104,17 +115,76 @@ export function IeltsHubClient({
   const [trackViewScope, setTrackViewScope] = useState<'my_track' | 'all'>(
     'my_track'
   );
+  const [activeDossierId, setActiveDossierId] = useState<string | null>(null);
+  const [dossierTab, setDossierTab] = useState<
+    'collocations' | 'debates' | 'speaking'
+  >('collocations');
   const [isSavingPref, startSavingPref] = useTransition();
 
   useEffect(() => {
-    const unsub = subscribeUrduSupportUpdate((enabled) => {
+    const unsubUrdu = subscribeUrduSupportUpdate((enabled) => {
       setUrduSupport(enabled);
     });
+    const unsubLabSignOut = subscribeLabSignOut(() => {
+      stopSpeechPlayback();
+      setActiveDossierId(null);
+    });
     return () => {
-      unsub();
+      unsubUrdu();
+      unsubLabSignOut();
       stopSpeechPlayback();
     };
   }, []);
+
+  useEffect(() => {
+    if (!activeDossierId) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        stopSpeechPlayback();
+        setActiveDossierId(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeDossierId]);
+
+  const lessonTitleById = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const mod of catalog.modules) {
+      for (const lesson of mod.lessons ?? []) {
+        map[lesson.id] = lesson.title;
+      }
+    }
+    return map;
+  }, [catalog.modules]);
+
+  const activeDossier = useMemo<
+    (IeltsAuthoredThemeDossierEntry & { isAuthored: true }) | null
+  >(() => {
+    if (!activeDossierId) return null;
+    for (const mod of catalog.modules) {
+      if (!mod.themeDossiers) continue;
+      for (const dossier of mod.themeDossiers) {
+        if (dossier.id === activeDossierId && dossier.isAuthored) {
+          return dossier;
+        }
+      }
+    }
+    return null;
+  }, [activeDossierId, catalog.modules]);
+
+  const openDossierModal = (dossierId: string) => {
+    stopSpeechPlayback();
+    setDossierTab('collocations');
+    setActiveDossierId(dossierId);
+  };
+
+  const closeDossierModal = () => {
+    stopSpeechPlayback();
+    setActiveDossierId(null);
+  };
 
   const readiness = useMemo(
     () =>
@@ -277,7 +347,8 @@ export function IeltsHubClient({
                 Target: <strong>Band {targetBand.toFixed(1)}+</strong>
               </span>
               <span>
-                {catalog.authoredSkillLessons} live 5-stage lesson ·{' '}
+                {catalog.authoredSkillLessons} live 5-stage{' '}
+                {catalog.authoredSkillLessons === 1 ? 'lesson' : 'lessons'} ·{' '}
                 {catalog.modules.length} modules
               </span>
             </div>
@@ -683,6 +754,9 @@ export function IeltsHubClient({
           }
 
           if (mod.themeDossiers) {
+            const authoredDossiersCount = mod.themeDossiers.filter(
+              (d) => d.isAuthored
+            ).length;
             return (
               <article key={mod.id} className="mualim-card ielts-module-card">
                 <header className="ielts-module-header">
@@ -696,6 +770,11 @@ export function IeltsHubClient({
                       <span className="badge badge-neutral mono">
                         Wave {mod.deliveryWave}
                       </span>
+                      {authoredDossiersCount > 0 ? (
+                        <span className="badge badge-emerald">
+                          {authoredDossiersCount} Live Dossiers
+                        </span>
+                      ) : null}
                     </div>
                     <h2 className="ielts-module-title">{mod.title}</h2>
                   </div>
@@ -707,7 +786,10 @@ export function IeltsHubClient({
                       (t) => t.id === dossier.macroThemeId
                     );
                     return (
-                      <div key={dossier.id} className="ielts-dossier-card">
+                      <div
+                        key={dossier.id}
+                        className={`ielts-dossier-card ${dossier.isAuthored ? 'is-authored' : ''}`}
+                      >
                         <div className="ielts-dossier-top">
                           <span className="mono ielts-lesson-code">
                             Theme {dossier.orderIndex}
@@ -722,6 +804,32 @@ export function IeltsHubClient({
                           <p className="ielts-dossier-focus">
                             {themeMeta.domainFocus}
                           </p>
+                        ) : null}
+
+                        <div className="ielts-dossier-linked-pills">
+                          {dossier.linkedLessonIds.map((lid) => (
+                            <Link
+                              key={lid}
+                              href={`/ielts/lessons/${lid}`}
+                              className="ielts-dossier-lesson-pill mono"
+                              title={lessonTitleById[lid] ?? lid}
+                            >
+                              <span>{formatLinkedLessonChip(lid)}</span>
+                              <ArrowRight size={11} aria-hidden="true" />
+                            </Link>
+                          ))}
+                        </div>
+
+                        {dossier.isAuthored ? (
+                          <div className="ielts-dossier-card-footer">
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => openDossierModal(dossier.id)}
+                            >
+                              <span>Open Idea &amp; Collocation Dossier →</span>
+                            </button>
+                          </div>
                         ) : null}
                       </div>
                     );
@@ -793,6 +901,303 @@ export function IeltsHubClient({
           return null;
         })}
       </section>
+
+      {/* Interactive M7 Global Macro-Theme Dossier Reader Modal */}
+      {activeDossier ? (
+        <div
+          className="ielts-dossier-modal-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              closeDossierModal();
+            }
+          }}
+        >
+          <div
+            className="ielts-dossier-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ielts-dossier-modal-title"
+          >
+            <header className="ielts-dossier-modal-header">
+              <div className="ielts-dossier-modal-topbar">
+                <div className="ielts-dossier-modal-badges">
+                  <span className="badge badge-gold mono">
+                    Theme {activeDossier.orderIndex}
+                  </span>
+                  <span className="badge badge-emerald">
+                    M7 Idea &amp; Collocation Vault
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm ielts-dossier-close-btn"
+                  aria-label="Close theme dossier reader"
+                  onClick={closeDossierModal}
+                >
+                  <X size={15} aria-hidden="true" />
+                  <span>Close</span>
+                </button>
+              </div>
+
+              <h2
+                id="ielts-dossier-modal-title"
+                className="ielts-dossier-modal-title"
+              >
+                {activeDossier.title}
+              </h2>
+
+              <p className="ielts-dossier-modal-summary">
+                {activeDossier.content.overviewSummary}
+              </p>
+
+              <div className="ielts-dossier-modal-urdu" dir="rtl" lang="ur">
+                <p className="urdu-text">
+                  {activeDossier.content.urduOverview}
+                </p>
+              </div>
+
+              <div className="ielts-dossier-modal-jump-row">
+                <span className="ielts-spiral-label">Linked IELTS Lessons:</span>
+                <div className="ielts-dossier-linked-pills">
+                  {activeDossier.linkedLessonIds.map((lid) => (
+                    <Link
+                      key={lid}
+                      href={`/ielts/lessons/${lid}`}
+                      className="ielts-dossier-lesson-pill mono"
+                      title={lessonTitleById[lid] ?? lid}
+                      onClick={closeDossierModal}
+                    >
+                      <span>{formatLinkedLessonChip(lid)}</span>
+                      <ArrowRight size={11} aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </header>
+
+            <div
+              className="ielts-dossier-tabs"
+              role="tablist"
+              aria-label="M7 theme dossier sections"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={dossierTab === 'collocations'}
+                className={`ielts-dossier-tab-btn ${dossierTab === 'collocations' ? 'active' : ''}`}
+                onClick={() => {
+                  stopSpeechPlayback();
+                  setDossierTab('collocations');
+                }}
+              >
+                Band 7.5+ Collocations (
+                {activeDossier.content.collocationClusters.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={dossierTab === 'debates'}
+                className={`ielts-dossier-tab-btn ${dossierTab === 'debates' ? 'active' : ''}`}
+                onClick={() => {
+                  stopSpeechPlayback();
+                  setDossierTab('debates');
+                }}
+              >
+                Thesis Debate Vault (
+                {activeDossier.content.thesisDebatePairs.length})
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={dossierTab === 'speaking'}
+                className={`ielts-dossier-tab-btn ${dossierTab === 'speaking' ? 'active' : ''}`}
+                onClick={() => {
+                  stopSpeechPlayback();
+                  setDossierTab('speaking');
+                }}
+              >
+                Speaking Part 3 Prompts (
+                {activeDossier.content.speakingPart3PracticePrompts.length})
+              </button>
+            </div>
+
+            <div className="ielts-dossier-modal-body">
+              {dossierTab === 'collocations' ? (
+                <div className="ielts-collocation-grid">
+                  {activeDossier.content.collocationClusters.map(
+                    (cluster, idx) => (
+                      <article
+                        key={`${activeDossier.id}-col-${idx}`}
+                        className="ielts-collocation-card"
+                      >
+                        <div className="ielts-collocation-card-head">
+                          <h3 className="ielts-collocation-phrase">
+                            {cluster.phrase}
+                          </h3>
+                          <span className="badge badge-neutral mono">
+                            {cluster.partOfSpeechOrPattern}
+                          </span>
+                        </div>
+
+                        <div className="ielts-collocation-contrast">
+                          <div className="ielts-collocation-box is-avoid">
+                            <span className="ielts-collocation-tag">
+                              Instead of Band 6.0
+                            </span>
+                            <p>{cluster.avoidBand6Equivalent}</p>
+                          </div>
+                          <div className="ielts-collocation-box is-upgrade">
+                            <span className="ielts-collocation-tag">
+                              Band 7.5+ Upgrade
+                            </span>
+                            <p>{cluster.phrase}</p>
+                          </div>
+                        </div>
+
+                        <div className="ielts-collocation-example-row">
+                          <p className="ielts-collocation-example">
+                            {cluster.band8ExampleSentence}
+                          </p>
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm ielts-dossier-tts-btn"
+                            onClick={() =>
+                              speakEnglishText(
+                                cluster.band8ExampleSentence,
+                                0.95
+                              )
+                            }
+                          >
+                            <Volume2 size={14} aria-hidden="true" />
+                            <span>Listen to Example</span>
+                          </button>
+                        </div>
+
+                        <div
+                          className="ielts-collocation-urdu"
+                          dir="rtl"
+                          lang="ur"
+                        >
+                          <span className="urdu-text">{cluster.urduGloss}</span>
+                        </div>
+                      </article>
+                    )
+                  )}
+                </div>
+              ) : null}
+
+              {dossierTab === 'debates' ? (
+                <div className="ielts-debate-list">
+                  {activeDossier.content.thesisDebatePairs.map((pair, idx) => (
+                    <article
+                      key={`${activeDossier.id}-deb-${idx}`}
+                      className="ielts-debate-card"
+                    >
+                      <div className="ielts-debate-card-head">
+                        <span className="badge badge-gold mono">
+                          Debate {idx + 1}
+                        </span>
+                        <h3 className="ielts-debate-question">
+                          {pair.debateQuestion}
+                        </h3>
+                      </div>
+
+                      <div className="ielts-debate-pair-grid">
+                        <div className="ielts-debate-side is-prop">
+                          <span className="ielts-debate-side-label">
+                            Proposition Angle
+                          </span>
+                          <p className="ielts-debate-thesis">
+                            {pair.propositionThesis}
+                          </p>
+                          <p className="ielts-debate-mechanism">
+                            <strong>Mechanism:</strong>{' '}
+                            {pair.propositionMechanism}
+                          </p>
+                        </div>
+
+                        <div className="ielts-debate-side is-counter">
+                          <span className="ielts-debate-side-label">
+                            Counter-Argument Angle
+                          </span>
+                          <p className="ielts-debate-thesis">
+                            {pair.counterThesis}
+                          </p>
+                          <p className="ielts-debate-mechanism">
+                            <strong>Mechanism:</strong> {pair.counterMechanism}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="ielts-debate-synthesis">
+                        <strong>Band 8.0 Qualified Synthesis:</strong>{' '}
+                        {pair.balancedBand8Synthesis}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : null}
+
+              {dossierTab === 'speaking' ? (
+                <div className="ielts-dossier-speaking-list">
+                  {activeDossier.content.speakingPart3PracticePrompts.map(
+                    (prompt, idx) => {
+                      const practiceLessonId =
+                        activeDossier.linkedLessonIds.find((id) =>
+                          id.startsWith('ielts-m6-')
+                        ) ??
+                        activeDossier.linkedLessonIds.find((id) =>
+                          id.startsWith('ielts-m4-')
+                        ) ??
+                        activeDossier.linkedLessonIds[0];
+
+                      return (
+                        <article
+                          key={`${activeDossier.id}-sp-${idx}`}
+                          className="ielts-dossier-speaking-card"
+                        >
+                          <div className="ielts-dossier-speaking-head">
+                            <span className="badge badge-emerald mono">
+                              Part 3 Prompt {idx + 1}
+                            </span>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm ielts-dossier-tts-btn"
+                              onClick={() => speakEnglishText(prompt, 0.95)}
+                            >
+                              <Volume2 size={14} aria-hidden="true" />
+                              <span>Listen to Prompt</span>
+                            </button>
+                          </div>
+
+                          <p className="ielts-dossier-speaking-prompt">
+                            {prompt}
+                          </p>
+
+                          {practiceLessonId ? (
+                            <div className="ielts-dossier-speaking-footer">
+                              <Link
+                                href={`/ielts/lessons/${practiceLessonId}`}
+                                className="btn btn-primary btn-sm"
+                                onClick={closeDossierModal}
+                              >
+                                <span>
+                                  Practice Live in{' '}
+                                  {formatLinkedLessonChip(practiceLessonId)} →
+                                </span>
+                              </Link>
+                            </div>
+                          ) : null}
+                        </article>
+                      );
+                    }
+                  )}
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

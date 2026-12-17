@@ -332,6 +332,1743 @@
           ]
         }
       }
+    },
+    {
+      "id": "ielts-m5-l2",
+      "moduleId": "m5",
+      "orderIndex": 2,
+      "title": "Section 2 Public Briefings: Spatial Map & Floor-Plan Compass Vectors",
+      "paper": "listening",
+      "track": "both",
+      "macroThemeId": "arts_heritage_funding",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "TIME_PACING"
+      ],
+      "estimatedTotalMin": 27,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 15,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u11",
+          "coreLessonId": "u11-l2",
+          "prerequisiteSkillLabel": "Following relative spatial directions, landmarks, and turns accurately"
+        },
+        {
+          "coreUnitId": "u4",
+          "coreLessonId": "u4-l1",
+          "prerequisiteSkillLabel": "Recognizing spoken place descriptors and layout features"
+        }
+      ],
+      "listeningSections": [
+        2
+      ],
+      "listeningArchetypes": [
+        "map_plan_diagram_labelling",
+        "multiple_choice"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Listening — Section 2 Public Briefing: Floor-Plan Labelling & MCQs",
+          "timeBudgetLabel": "35s Pre-Read Floor-Plan Anchor Scan · Single-Play Audio Only",
+          "scoreWeightLabel": "Section 2 = 10 of 40 Listening Marks · High-Yield Spatial Accuracy",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "TIME_PACING"
+          ],
+          "band6CeilingTrap": "Losing your mental cursor on the floor plan because you did not locate the Entrance and North-Up compass arrow during pre-read time—or falling for former-location distractors ('it used to sit near the stairs, until we relocated it opposite the garden')—causes domino errors across 4 consecutive map items.",
+          "band75TargetShift": "Trace the path visually with your eyes starting from the fixed Entrance landmark, convert spoken turns ('just past the Rotunda on the northern wall', 'in the far northeastern corner') immediately into North-Up coordinates, and ignore withdrawn former-location mentions.",
+          "postU24ScopeNote": "Builds on spatial prepositions and place descriptors from Core Units 1–24 and shifts directly into single-play IELTS Map/Floor-Plan tracking. Open either Spiral Foundation Bridge below anytime.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u11",
+              "coreLessonId": "u11-l2",
+              "prerequisiteSkillLabel": "Following relative spatial directions, landmarks, and turns accurately"
+            },
+            {
+              "coreUnitId": "u4",
+              "coreLessonId": "u4-l1",
+              "prerequisiteSkillLabel": "Recognizing spoken place descriptors and layout features"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Moving a Live GPS Dot on the Blueprint Instead of Translating Words Later",
+          "everydayMentalModel": "Trying to remember four spoken hallway directions in your head and match them to letters afterward is like trying to drive through a museum blindfolded. Band 8.0 listeners place an imaginary GPS dot directly on the Entrance before the audio starts. Every time the curator says 'head straight past Reception toward the Central Rotunda, then glance to the far northeastern corner,' the dot glides straight onto Zone C automatically—even when the curator mentions where a gallery 'used to be' last year.",
+          "urduMentalModel": "سیکشن 2 کے نقشے یا فلور پلان میں آڈیو شروع ہونے سے پہلے داخلے کے دروازے (Entrance) اور شمال (North) کی سمت پر نظر جما لیں۔ جیسے جیسے گائیڈ دائیں، بائیں، سامنے یا شمال مشرقی کونے کی بات کرے، اپنی نظر کو نقشے پر ساتھ ساتھ چلائیں۔ پرانی جگہ کے دھوکے ('پہلے یہ سیڑھیوں کے پاس تھا، اب منتقل کر دیا گیا ہے') سے ہوشیار رہیں اور صرف موجودہ مقام کا حرف منتخب کریں۔",
+          "oneLineTakeaway": "Anchor your eyes on the Entrance and North compass before pressing Play, glide across fixed landmarks in real time, and reject 'used to be' former-location distractors."
+        },
+        "coreConcept": {
+          "principleTitle": "North-Up Anchor Tracking, Spatial Prepositions & Former-Location Distractors",
+          "explanation": "Section 2 features a single main speaker (often introduced by a brief host) giving a public orientation tour of a gallery, campus, park, or festival ground. Questions appear in strict spoken order! During the 35-second preview window, orient yourself in three seconds: (1) Find the Entrance arrow (bottom center = South); (2) Read every fixed printed landmark ('Reception Desk', 'Central Rotunda', 'Main Staircase', 'East Courtyard Garden') so they act as instant spoken signposts; and (3) Note which candidate letters (A–G) lie in corners versus inner alcoves. While listening, watch for two classic Section 2 traps: Former-Location Distractors ('We originally planned to place it in the southwest, but damp walls forced us to move it...') and MCQ Keyword Echoes (where a wrong option repeats a spoken noun while reversing the qualifier like 'free only for students' vs. 'all visitors').",
+          "band6Specimen": {
+            "label": "Band 6.0 Listening Habit (Late Map Orientation + Former-Site Trap)",
+            "excerpt": "Audio: 'The Ceramic Archive used to sit just west of Reception, but after renovation we moved it directly opposite the Main Entrance along the northern wall.' Band 6 Pick: Zone D (Southwest).",
+            "weaknessSummary": "Committed to the first spoken spatial cue ('west of Reception') without filtering out the past-tense distractor verb 'used to sit' and the relocation cue 'moved it along the northern wall'."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Listening Habit (Live Landmark Cursor + Current-State Lock)",
+            "excerpt": "Cursor starts at South Doors -> skips withdrawn 'used to sit' near Reception -> glides straight north past Central Rotunda to the northern wall -> locks Zone B immediately.",
+            "strengthSummary": "Tracks fixed landmarks in real time and locks onto the present-tense relocated position without pausing or losing focus on the next item."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Map questions arrive sequentially; confirming each fixed landmark aloud ('just past the Rotunda', 'branching off the East Garden') guarantees exact letter matching."
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "If you ever miss one zone letter, jump immediately to the next spoken fixed landmark so one missed mark never cascades into four blanks."
+            }
+          ],
+          "trapEliminationSteps": [
+            "During preview time, locate the South Entrance, North arrow, and every labeled landmark before reading the MCQ stems.",
+            "Distinguish compass labels (north = top, south = bottom, east = right, west = left) from relative turns ('to your left as you step inside').",
+            "Filter out tense-shifted spatial traps ('originally stood', 'previously occupied', 'initially planned for') and lock only the current renovated position.",
+            "For Section 2 MCQs, listen for paraphrase meanings rather than picking the first option whose surface word echoes in the audio."
+          ],
+          "microCheck": {
+            "prompt": "Facing north from the South Main Doors, the curator says: 'Our Audio Guide Desk used to sit in the far northwest corner, yet today visitors pick up headsets immediately inside on the left.' Which zone matches?",
+            "awkwardBand6Sentence": "Select the far northwest corner (A) because 'Audio Guide Desk' appeared right next to 'northwest corner'.",
+            "naturalBand8Sentence": "Reject the past-tense 'used to sit' distractor and lock the southwestern zone immediately left of the South Entrance (D).",
+            "why": "'Used to sit' signals a former-location trap; 'immediately inside on the left' facing north points straight to the southwest corner."
+          }
+        },
+        "mastery": {
+          "kind": "listening",
+          "playedOnce": true,
+          "previewSeconds": 35,
+          "section": 2,
+          "contextSummary": "A gallery host introduces Senior Curator Elena, who briefs visitors on the renovated ground floor plan and public access policies of the Civic Heritage Wing.",
+          "mapPlanSpec": {
+            "title": "Civic Heritage Wing — Renovated Ground Floor Plan",
+            "entranceLabel": "South Courtyard Main Doors",
+            "compassOrientation": "north_up",
+            "fixedLandmarks": [
+              {
+                "label": "Reception Desk",
+                "xPct": 50,
+                "yPct": 78
+              },
+              {
+                "label": "Central Rotunda",
+                "xPct": 50,
+                "yPct": 50
+              },
+              {
+                "label": "Main Staircase",
+                "xPct": 16,
+                "yPct": 50
+              },
+              {
+                "label": "East Garden",
+                "xPct": 85,
+                "yPct": 50
+              }
+            ],
+            "candidateZones": [
+              {
+                "letter": "A",
+                "xPct": 18,
+                "yPct": 18
+              },
+              {
+                "letter": "B",
+                "xPct": 50,
+                "yPct": 16
+              },
+              {
+                "letter": "C",
+                "xPct": 82,
+                "yPct": 18
+              },
+              {
+                "letter": "D",
+                "xPct": 18,
+                "yPct": 78
+              },
+              {
+                "letter": "E",
+                "xPct": 82,
+                "yPct": 78
+              },
+              {
+                "letter": "F",
+                "xPct": 34,
+                "yPct": 36
+              },
+              {
+                "letter": "G",
+                "xPct": 68,
+                "yPct": 36
+              }
+            ]
+          },
+          "scriptTurns": [
+            {
+              "speaker": "Visitor Host",
+              "voiceHint": "female",
+              "line": "Welcome to the reopening of the Civic Heritage Wing. Senior Curator Elena will now walk you through our renovated ground floor layout and visitor updates."
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Thank you all for coming. Please orient your map from the South Courtyard Main Doors at the bottom, facing straight north toward the Reception Desk."
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "First, our Ceramic Archive used to occupy the southwest bay beside Reception, yet damp walls forced us to relocate it right along the center of the northern wall.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "So if you walk straight north past the Central Rotunda, you will find the Ceramic Archive directly ahead at the top center."
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Next is the Restoration Studio. We originally sketched it in the far northwest corner, but natural morning light led us to place it in the far northeastern corner instead.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "That northeastern corner sits directly above the East Garden, giving conservators steady north-east daylight."
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Now look back toward the South Courtyard Main Doors. Immediately to your left as you enter, in the southwestern corner below the Main Staircase, sits our new Audio Guide Desk."
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Some guests expect the Audio Guide Desk in the southeast corner opposite it, yet that southeastern bay now houses locker storage only.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda, before we moved it to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Curator Elena",
+              "voiceHint": "female",
+              "line": "Regarding evening opening hours, we considered staying open late on Mondays, yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults.",
+              "isDistractorTurn": true
+            }
+          ],
+          "questions": [
+            {
+              "id": "m5-l2-q1",
+              "archetype": "map_plan_diagram_labelling",
+              "prompt": "Map Label 1 — Select the renovated location of the Ceramic Archive (Zones A–G):",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ],
+              "acceptedAnswers": [
+                "B"
+              ],
+              "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B)."
+            },
+            {
+              "id": "m5-l2-q2",
+              "archetype": "map_plan_diagram_labelling",
+              "prompt": "Map Label 2 — Select the current location of the Restoration Studio (Zones A–G):",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ],
+              "acceptedAnswers": [
+                "C"
+              ],
+              "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C)."
+            },
+            {
+              "id": "m5-l2-q3",
+              "archetype": "map_plan_diagram_labelling",
+              "prompt": "Map Label 3 — Select the location of the new Audio Guide Desk (Zones A–G):",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ],
+              "acceptedAnswers": [
+                "D"
+              ],
+              "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage)."
+            },
+            {
+              "id": "m5-l2-q4",
+              "archetype": "map_plan_diagram_labelling",
+              "prompt": "Map Label 4 — Select the final location of the Tactile Bronze Alcove (Zones A–G):",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ],
+              "acceptedAnswers": [
+                "G"
+              ],
+              "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G)."
+            },
+            {
+              "id": "m5-l2-q5",
+              "archetype": "multiple_choice",
+              "prompt": "Why does the Civic Heritage Wing charge a modest ticket fee for touring international exhibitions?",
+              "options": [
+                "A — Because municipal grants were cancelled for the entire building",
+                "B — To help cover the specialized insurance costs of loaned collections",
+                "C — To limit attendance exclusively to art university faculty"
+              ],
+              "acceptedAnswers": [
+                "B",
+                "B — To help cover the specialized insurance costs of loaned collections"
+              ],
+              "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B)."
+            },
+            {
+              "id": "m5-l2-q6",
+              "archetype": "multiple_choice",
+              "prompt": "Why did the gallery select Thursday evenings for extended opening until 9:00 p.m.?",
+              "options": [
+                "A — Because Monday staff schedules prevented evening maintenance",
+                "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays",
+                "C — Because the East Garden closes permanently on Mondays"
+              ],
+              "acceptedAnswers": [
+                "B",
+                "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays"
+              ],
+              "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B)."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Spatial Map Tracking Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m5-l2-r1",
+              "prompt": "What are the first two visual anchors you should locate during the 35-second preview window on an IELTS Listening Floor-Plan task?",
+              "expectedKeyPoints": [
+                "The Entrance arrow / starting point and the North-Up compass orientation",
+                "All printed fixed landmarks that act as spoken signposts"
+              ],
+              "options": [
+                "Memorize every MCQ distractor option before glancing at the diagram",
+                "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+                "Guess which letter zones look most symmetrical before audio starts"
+              ],
+              "answer": "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+              "explanation": "Anchoring your eyes on the Entrance, North arrow, and fixed landmarks prevents spatial disorientation on first play."
+            },
+            {
+              "id": "m5-l2-r2",
+              "prompt": "When a Section 2 guide says 'Our studio originally stood in the northwest corner, but we relocated it above the East Garden,' what trap is being tested?",
+              "expectedKeyPoints": [
+                "Former-location / tense-shifted spatial distractor",
+                "Ignore 'originally stood' and lock the current renovated position"
+              ],
+              "options": [
+                "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+                "A hyphenated word-limit trap",
+                "An academic lecture signpost"
+              ],
+              "answer": "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+              "explanation": "Past-tense markers ('used to occupy', 'originally sketched') signal withdrawn bait locations."
+            },
+            {
+              "id": "m5-l2-r3",
+              "prompt": "If you miss one zone letter during a fast Section 2 map tour, what protects your remaining marks?",
+              "expectedKeyPoints": [
+                "Snap immediately to the next spoken fixed landmark rather than dwelling on the missed item",
+                "Prevent a 1-mark miss from cascading into 4 blank items"
+              ],
+              "options": [
+                "Pause mentally for ten seconds trying to reconstruct the missed corner",
+                "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+                "Write the same zone letter for every remaining question"
+              ],
+              "answer": "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+              "explanation": "Rapid landmark re-anchoring stops domino losses under strict single-play pacing."
+            }
+          ],
+          "errorGenomeTags": [
+            "listening_map_former_location_trap",
+            "listening_compass_orientation_slip",
+            "listening_domino_cursor_loss"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m5-l3",
+      "moduleId": "m5",
+      "orderIndex": 3,
+      "title": "Section 3 Academic Tutorials: Multi-Speaker Consensus & Attitude Matching",
+      "paper": "listening",
+      "track": "both",
+      "macroThemeId": "higher_education_equity",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "LR"
+      ],
+      "estimatedTotalMin": 28,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 16,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u1",
+          "coreLessonId": "u1-l5",
+          "prerequisiteSkillLabel": "Distinguishing polite partial agreement from genuine rejection in dialogue"
+        },
+        {
+          "coreUnitId": "u19",
+          "coreLessonId": "u19-l3",
+          "prerequisiteSkillLabel": "Tracking seminar peer-critique turns and final consensus decisions"
+        }
+      ],
+      "listeningSections": [
+        3
+      ],
+      "listeningArchetypes": [
+        "matching_speakers_opinions",
+        "multiple_choice"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Listening — Section 3 Tutorial: Attitude Matching & Consensus MCQs",
+          "timeBudgetLabel": "40s Pre-Read Option Box Scan · Single-Play Multi-Speaker Audio",
+          "scoreWeightLabel": "Section 3 = 10 of 40 Listening Marks · Critical Band 7.0 -> 8.0 Pivot",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "LR"
+          ],
+          "band6CeilingTrap": "Treating the first student's initial proposal as the agreed answer—or misreading polite academic softening ('That sounds neat, though honestly it feels too narrow...') as genuine endorsement—causes widespread Section 3 losses.",
+          "band75TargetShift": "Track who holds final decision authority (both students agreeing or tutor redirecting), listen past polite 'Yes, but...' cushions to the genuine evaluative verb, and map paraphrases cleanly onto the A–E matching box.",
+          "postU24ScopeNote": "Builds on seminar dialogue and polite disagreement nuances from Core Units 1–24 and shifts directly into IELTS Section 3 consensus auditing. Open either Spiral Foundation Bridge below anytime.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u1",
+              "coreLessonId": "u1-l5",
+              "prerequisiteSkillLabel": "Distinguishing polite partial agreement from genuine rejection in dialogue"
+            },
+            {
+              "coreUnitId": "u19",
+              "coreLessonId": "u19-l3",
+              "prerequisiteSkillLabel": "Tracking seminar peer-critique turns and final consensus decisions"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Spotting the 'Polite Cushion' Before the Real Academic Verdict",
+          "everydayMentalModel": "In university tutorials, students and tutors rarely blurt 'No, that idea is terrible!' Instead, they wrap disagreement inside a polite velvet cushion: 'I see why you liked that survey, yet the sample size is far too tiny to trust.' If you stop listening at 'I see why you liked it,' you pick the exact wrong attitude option. Wait for the 'yet / though / actually' turn after the cushion—that is where the real Band 8.0 verdict lives.",
+          "urduMentalModel": "سیکشن 3 کی یونیورسٹی بحث میں طلبہ اور اساتذہ براہِ راست انکار کے بجائے شائستہ انداز اپناتے ہیں جیسے 'آپ کی بات دلچسپ ہے، لیکن اس کا ڈیٹا بہت محدود ہے'۔ اگر آپ پہلے حصے پر ہی جواب لگا دیں تو غلط آپشن منتخب ہو جائے گا۔ ہمیشہ 'though' یا 'however' کے بعد آنے والے حتمی متفقہ فیصلے کا انتظار کریں۔",
+          "oneLineTakeaway": "Never lock onto an initial student proposal or polite 'Good point, though...' cushion—wait for the final agreed verdict and match its paraphrased meaning to the option box."
+        },
+        "coreConcept": {
+          "principleTitle": "Polite-Cushion Decoding, Paraphrase Mapping & Final Consensus Attribution",
+          "explanation": "Section 3 places 2 to 4 speakers (typically two undergraduates and a faculty supervisor) inside an academic tutorial debating research design, case studies, or presentation sections. Two mechanisms separate Band 8.0 listeners from Band 6.0 candidates: (1) Paraphrase Decoding in Matching Boxes—if Option C reads 'needs a larger rural sample', the audio will NEVER say those exact words; instead, Dr. Farah will remark, 'Twelve interviews from one town will not capture regional diversity, so broaden your outreach across remote districts'; and (2) Consensus Tracking—when Liam proposes Option A, Mei counters with a polite cushion ('Fair point, except...'), and both settle on Option D, only Option D reflects their joint agreement.",
+          "band6Specimen": {
+            "label": "Band 6.0 Listening Trap (Surface Word Match on Rejected Proposal)",
+            "excerpt": "Liam: 'Should we cut the tuition table?' Mei: 'Hmm, I thought about dropping it, though Dr. Farah noted it is our clearest evidence—let us keep it and simplify the headings.' Band 6 Pick: 'Remove entirely'.",
+            "weaknessSummary": "Locked onto the surface phrase 'cut / dropping it' without tracking Mei's pivot ('though... let us keep it and simplify')."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Listening Strategy (Paraphrased Final Decision Lock)",
+            "excerpt": "Tracks Liam's question -> ignores Mei's withdrawn thought -> matches 'keep it and simplify the headings' cleanly to Option B ('Retain with clearer visual labels').",
+            "strengthSummary": "Waits for the final agreed action and connects spoken paraphrase accurately to the matching option box."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Check whether the prompt asks for ONE named speaker's view ('What does Mei think...') or BOTH speakers' final consensus ('What do they agree to do...')."
+            },
+            {
+              "criterion": "LR",
+              "note": "Recognize high-frequency academic attitude paraphrases: 'skeptical / unconvinced', 'overly ambitious / too broad', 'outdated / superseded', 'needs clearer signposting'."
+            }
+          ],
+          "trapEliminationSteps": [
+            "During the 40-second preview window, underline the 2-word core meaning of every option (A–E) in the matching box so you scan meanings instead of reading full sentences while audio plays.",
+            "Distinguish voices rapidly during the opening 2 turns (supervisor vs. Student 1 vs. Student 2) so you attribute opinions to the exact right person.",
+            "Wait past every polite hedge ('That makes sense, although...', 'True, yet...') until the speaker finishes their final stance.",
+            "Confirm whether the two students actually reach consensus or stay divided before marking your final letter."
+          ],
+          "microCheck": {
+            "prompt": "Liam asks: 'Should we cite the 2011 census report?' Dr. Farah replies: 'It was a landmark study, though tuition models shifted completely after 2020, so stick to recent figures.' Which option matches?",
+            "awkwardBand6Sentence": "Match to 'Include as the primary benchmark' because Dr. Farah called it 'a landmark study'.",
+            "naturalBand8Sentence": "Match to 'Omit because the data is no longer current', seeing through the polite 'landmark study' cushion.",
+            "why": "'Landmark study' is a classic polite academic cushion immediately overturned by 'though tuition models shifted completely... stick to recent figures'."
+          }
+        },
+        "mastery": {
+          "kind": "listening",
+          "playedOnce": true,
+          "previewSeconds": 40,
+          "section": 3,
+          "contextSummary": "Undergraduates Liam and Mei meet their supervisor Dr. Farah to finalize revisions for their joint seminar project on rural university bridging scholarships.",
+          "scriptTurns": [
+            {
+              "speaker": "Dr. Farah",
+              "voiceHint": "female",
+              "line": "Thanks for sending your draft report on rural bridging scholarships, Liam and Mei. Let us decide what to revise in each of your four main sections."
+            },
+            {
+              "speaker": "Liam",
+              "voiceHint": "male",
+              "line": "First is the Historical Funding Review. I thought about shortening it drastically, since the 2008 policy summary feels quite dense."
+            },
+            {
+              "speaker": "Mei",
+              "voiceHint": "female",
+              "line": "Actually, Dr. Farah noted those 2008 grant rules are outdated now anyway. Should we drop that whole historical summary and start from 2020 instead?",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Dr. Farah",
+              "voiceHint": "female",
+              "line": "Yes—cut the pre-2020 history completely. Readers only need the current funding framework."
+            },
+            {
+              "speaker": "Liam",
+              "voiceHint": "male",
+              "line": "Got it. Next is our Rural Student Survey. Mei worried the chart looked crowded, though I think the bigger gap is that we only polled one mountain district.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Mei",
+              "voiceHint": "female",
+              "line": "Fair point—our visual chart is actually fine, yet collecting responses from two more remote valleys would make our conclusions genuinely representative."
+            },
+            {
+              "speaker": "Dr. Farah",
+              "voiceHint": "female",
+              "line": "Agreed—expand the sample geographically before submitting. Now, what about the Mentoring Cost Table?"
+            },
+            {
+              "speaker": "Mei",
+              "voiceHint": "female",
+              "line": "I was tempted to replace the cost table with prose paragraphs, though Dr. Farah liked having exact stipend numbers visible.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Liam",
+              "voiceHint": "male",
+              "line": "True, the data itself is strong—we just need to relabel the columns clearly so non-specialists grasp the per-semester units immediately."
+            },
+            {
+              "speaker": "Dr. Farah",
+              "voiceHint": "female",
+              "line": "Exactly—keep the table and clarify the column labels. Lastly, your Graduate Outcomes Case Studies struck me as lively, yet you included six full profiles."
+            },
+            {
+              "speaker": "Mei",
+              "voiceHint": "female",
+              "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Liam",
+              "voiceHint": "male",
+              "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendices, yet sharing a single summary slide on screen keeps everyone looking up.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Dr. Farah",
+              "voiceHint": "female",
+              "line": "Much smarter—and remember, external examiners weigh your methodological critique twice as heavily as your slide aesthetics, so rehearse defending your sampling choices."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m5-l3-q1",
+              "archetype": "matching_speakers_opinions",
+              "prompt": "Section 1 — Historical Funding Review: What final revision do the speakers agree on?",
+              "options": [
+                "A — Remove the section entirely because the older material is outdated",
+                "B — Gather additional responses from more rural regions",
+                "C — Keep the data intact but rewrite unclear column headings",
+                "D — Reduce the number of examples to stay concise",
+                "E — Add a new statistical regression model"
+              ],
+              "acceptedAnswers": [
+                "A",
+                "A — Remove the section entirely because the older material is outdated"
+              ],
+              "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A)."
+            },
+            {
+              "id": "m5-l3-q2",
+              "archetype": "matching_speakers_opinions",
+              "prompt": "Section 2 — Rural Student Survey: What final revision do Liam, Mei, and Dr. Farah agree on?",
+              "options": [
+                "A — Remove the section entirely because the older material is outdated",
+                "B — Gather additional responses from more rural regions",
+                "C — Keep the data intact but rewrite unclear column headings",
+                "D — Reduce the number of examples to stay concise",
+                "E — Add a new statistical regression model"
+              ],
+              "acceptedAnswers": [
+                "B",
+                "B — Gather additional responses from more rural regions"
+              ],
+              "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B)."
+            },
+            {
+              "id": "m5-l3-q3",
+              "archetype": "matching_speakers_opinions",
+              "prompt": "Section 3 — Mentoring Cost Table: What final revision is agreed?",
+              "options": [
+                "A — Remove the section entirely because the older material is outdated",
+                "B — Gather additional responses from more rural regions",
+                "C — Keep the data intact but rewrite unclear column headings",
+                "D — Reduce the number of examples to stay concise",
+                "E — Add a new statistical regression model"
+              ],
+              "acceptedAnswers": [
+                "C",
+                "C — Keep the data intact but rewrite unclear column headings"
+              ],
+              "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C)."
+            },
+            {
+              "id": "m5-l3-q4",
+              "archetype": "matching_speakers_opinions",
+              "prompt": "Section 4 — Graduate Outcomes Case Studies: What final revision is agreed?",
+              "options": [
+                "A — Remove the section entirely because the older material is outdated",
+                "B — Gather additional responses from more rural regions",
+                "C — Keep the data intact but rewrite unclear column headings",
+                "D — Reduce the number of examples to stay concise",
+                "E — Add a new statistical regression model"
+              ],
+              "acceptedAnswers": [
+                "D",
+                "D — Reduce the number of examples to stay concise"
+              ],
+              "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D)."
+            },
+            {
+              "id": "m5-l3-q5",
+              "archetype": "multiple_choice",
+              "prompt": "How does Liam decide to present supporting evidence during Friday's seminar Q&A?",
+              "options": [
+                "A — Distribute printed appendix booklets to every seat",
+                "B — Display one clean summary slide on screen to maintain audience engagement",
+                "C — Read raw interview transcripts aloud without visuals"
+              ],
+              "acceptedAnswers": [
+                "B",
+                "B — Display one clean summary slide on screen to maintain audience engagement"
+              ],
+              "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B)."
+            },
+            {
+              "id": "m5-l3-q6",
+              "archetype": "multiple_choice",
+              "prompt": "According to Dr. Farah, what should the students prioritize most while rehearsing for the external examiners?",
+              "options": [
+                "A — Polishing graphic animations and color layouts on their slides",
+                "B — Defending their research sampling methodology critically",
+                "C — Memorizing exact dates from the 2008 policy archive"
+              ],
+              "acceptedAnswers": [
+                "B",
+                "B — Defending their research sampling methodology critically"
+              ],
+              "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B)."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Section 3 Consensus Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m5-l3-r1",
+              "prompt": "In a Section 3 academic tutorial, why is locking onto the very first student proposal a high-risk Band 6.0 habit?",
+              "expectedKeyPoints": [
+                "Section 3 dialogues intentionally test negotiation, polite critique, and revised final consensus",
+                "Initial ideas are frequently modified or overruled by the partner or supervisor"
+              ],
+              "options": [
+                "Because the first speaker is always wrong on every IELTS question",
+                "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+                "Because Section 3 only grades monologue lectures"
+              ],
+              "answer": "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+              "explanation": "Listening through the full negotiation turn ensures you capture the agreed final verdict rather than discarded drafts."
+            },
+            {
+              "id": "m5-l3-r2",
+              "prompt": "How do Section 3 matching boxes (Options A–E) usually relate to the spoken transcript?",
+              "expectedKeyPoints": [
+                "Printed options paraphrase the spoken evaluation rather than repeating exact surface words",
+                "Listen for conceptual equivalence"
+              ],
+              "options": [
+                "They quote the spoken sentences word-for-word in exact order",
+                "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+                "Each option can only ever match a single number"
+              ],
+              "answer": "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+              "explanation": "Paraphrase mapping ('expand the sample geographically' -> 'Gather additional responses from more rural regions') is the heart of Section 3 Band 8.0 accuracy."
+            },
+            {
+              "id": "m5-l3-r3",
+              "prompt": "What signals a 'polite academic cushion' that is about to overturn an idea in Section 3?",
+              "expectedKeyPoints": [
+                "Brief praise followed immediately by 'though', 'yet', 'however', or 'actually'",
+                "The true decision comes AFTER the contrastive pivot"
+              ],
+              "options": [
+                "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+                "'Good morning everyone, please take a seat.'",
+                "'Let us check the spelling of that postcode.'"
+              ],
+              "answer": "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+              "explanation": "Recognizing 'praise + yet/though + critique' keeps you immune to partial-agreement traps."
+            }
+          ],
+          "errorGenomeTags": [
+            "listening_sec3_polite_cushion_trap",
+            "listening_sec3_surface_word_bias",
+            "listening_sec3_early_proposal_commit"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m5-l4",
+      "moduleId": "m5",
+      "orderIndex": 4,
+      "title": "Section 3 Research Flow-Charts, Project Tables & Dual-Option MCQs",
+      "paper": "listening",
+      "track": "both",
+      "macroThemeId": "climate_energy_biodiversity",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "SPELLING_WORD_LIMIT"
+      ],
+      "estimatedTotalMin": 28,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 16,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u3",
+          "coreLessonId": "u3-l3",
+          "prerequisiteSkillLabel": "Following step-by-step experimental procedures in spoken sequence"
+        },
+        {
+          "coreUnitId": "u14",
+          "coreLessonId": "u14-l2",
+          "prerequisiteSkillLabel": "Linking spoken experimental adjustments to intended research outcomes"
+        }
+      ],
+      "listeningSections": [
+        3
+      ],
+      "listeningArchetypes": [
+        "form_note_table_completion",
+        "multiple_choice"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Listening — Section 3 Research Table Completion & Scientific MCQs",
+          "timeBudgetLabel": "35s Pre-Read Column & Grammar-Fit Prediction · Single-Play Audio",
+          "scoreWeightLabel": "Section 3 = 10 of 40 Listening Marks · Scientific Precision & Spelling",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "SPELLING_WORD_LIMIT"
+          ],
+          "band6CeilingTrap": "Missing which experimental step the speakers have moved onto in a fast research table, or misspelling common scientific/academic nouns ('labratory', 'thermomiter') costs effortless marks even when you understood the biology completely.",
+          "band75TargetShift": "Use table row headers ('Site Selection', 'Equipment Calibration', 'Data Logging') as audio anchors, predict exact part-of-speech and singular/plural form before Play, and audit high-mortality academic spelling nouns before submitting.",
+          "postU24ScopeNote": "Builds on experimental procedure tracking and cause-outcome linking from Core Units 1–24 and shifts directly into Section 3 scientific table completion. Open either Spiral Foundation Bridge below anytime.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u3",
+              "coreLessonId": "u3-l3",
+              "prerequisiteSkillLabel": "Following step-by-step experimental procedures in spoken sequence"
+            },
+            {
+              "coreUnitId": "u14",
+              "coreLessonId": "u14-l2",
+              "prerequisiteSkillLabel": "Linking spoken experimental adjustments to intended research outcomes"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Following a Lab Protocol Clipboard One Row at a Time",
+          "everydayMentalModel": "When a field-science team reviews an experiment table, each row header is a bright neon milepost telling you exactly where the conversation is right now. Before pressing Play, peek at each gap's surrounding words ('calibrate the digital ___', 'samples analyzed in the coastal ___'): your brain already knows it is hunting for a singular instrument noun or facility noun, making the real answer leap straight out of the dialogue—even when students debate and reject an older tool first.",
+          "urduMentalModel": "سیکشن 3 کے ریسرچ ٹیبل اور فلوچارٹ میں ہر قطار کی سرخی (مثلاً Equipment، Sampling، Analysis) آپ کے لیے آڈیو کا سنگِ میل ہے۔ آڈیو سننے سے پہلے خالی جگہ کے دائیں بائیں الفاظ دیکھ کر اندازہ لگائیں کہ وہاں کون سا اسم (noun) یا آلہ آئے گا، اور laboratory یا thermometer جیسے سائنسی الفاظ کے ہجے نہایت احتیاط سے چیک کریں۔",
+          "oneLineTakeaway": "Track table row headers as live audio anchors, predict each gap's grammatical class during preview, and double-check scientific spelling nouns before finalizing."
+        },
+        "coreConcept": {
+          "principleTitle": "Row-Header Anchoring, Experimental Adjustment Traps & Academic Spelling Audit",
+          "explanation": "Section 3 research tables and flow-charts test how accurately you capture exact nouns, instruments, and revised procedures when students troubleshoot an experiment with their supervisor. Notice two patterns: (1) Experimental Revision Distractors—Student A reports what the team tried in Week 1 ('We used plastic mesh cages'), and the Supervisor or Student B adjusts the protocol ('Plastic tore in high tide, so switch to stainless steel frames'); and (2) High-Mortality Scientific Spelling—words like 'laboratory' (l-a-b-o-r-a-t-o-r-y, NOT 'labratory') and 'thermometer' (t-h-e-r-m-o-m-e-t-e-r) routinely appear in Section 3 and score zero if even one vowel is dropped. Always check that the exact word you write fits the table phrase grammatically without duplicating a word already printed next to the blank.",
+          "band6Specimen": {
+            "label": "Band 6.0 Table Entry (Week-1 Bait + Dropped Vowel Spelling)",
+            "excerpt": "Row 2 Material: 'plastic mesh' (withdrawn) | Row 3 Facility: 'labratory' (missing 'o') | Row 4 Instrument: 'thermomiter' ('i' instead of 'e').",
+            "weaknessSummary": "Recorded the discarded Week-1 material and forfeited two fully understood marks to classic vowel-drop spelling slips."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Table Entry (Revised Protocol + Exact Scientific Spelling)",
+            "excerpt": "Row 2 Material: 'hemp rope' | Row 3 Facility: 'laboratory' | Row 4 Instrument: 'thermometer'.",
+            "strengthSummary": "Waited for the final protocol revision and audited every syllable of high-mortality scientific nouns cleanly."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "Always check whether a mentioned tool or material was used in a failed pilot trial versus adopted for the main study."
+            },
+            {
+              "criterion": "SPELLING_WORD_LIMIT",
+              "note": "Sound out silent or unstressed syllables mentally ('la-bo-ra-to-ry', 'ther-mo-me-ter') during your final 30-second audit."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Read row headers top-to-bottom during preview so you hear exact stage transitions ('Moving to salinity calibration...').",
+            "Note maxWords ('ONE WORD ONLY' vs. 'NO MORE THAN TWO WORDS') next to every gap so you never add stray articles.",
+            "Wait past pilot-trial mistakes ('In week one we tried..., yet storms snapped them, so now we use...') before locking table entries.",
+            "Audit every scientific noun letter-by-letter for dropped vowels or swapped 'e/i' endings before checking answers."
+          ],
+          "microCheck": {
+            "prompt": "In a research table asking for ONE WORD ONLY ('Water samples frozen and sent to the marine ___'), Nadia says 'coastal laboratory'. Which entry scores full marks?",
+            "awkwardBand6Sentence": "Write 'coastal labratory' so you include the adjective even if it adds a word.",
+            "naturalBand8Sentence": "Write 'laboratory' (1 word, exact spelling with 'o-r-a-t-o-r-y') because 'marine' already sits before the gap and maxWords is 1.",
+            "why": "'Coastal labratory' fails BOTH the 1-word limit AND strict spelling accuracy."
+          }
+        },
+        "mastery": {
+          "kind": "listening",
+          "playedOnce": true,
+          "previewSeconds": 35,
+          "section": 3,
+          "contextSummary": "Marine ecology supervisor Dr. Hassan meets research students Nadia and Owen to finalize the field protocol table for their estuary kelp-restoration and salinity trial.",
+          "scriptTurns": [
+            {
+              "speaker": "Dr. Hassan",
+              "voiceHint": "male",
+              "line": "Morning, Nadia and Owen. Let us lock down the final field protocol table for your estuary kelp-restoration trial before Friday's launch."
+            },
+            {
+              "speaker": "Nadia",
+              "voiceHint": "female",
+              "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics."
+            },
+            {
+              "speaker": "Owen",
+              "voiceHint": "male",
+              "line": "Exactly—so for the main trial we switched completely to braided hemp rope, which biodegrades cleanly once the roots grip the reef.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Dr. Hassan",
+              "voiceHint": "male",
+              "line": "Good adjustment—hemp rope is far cleaner. Next row: thermal monitoring. Did you borrow the floating buoy probe?"
+            },
+            {
+              "speaker": "Nadia",
+              "voiceHint": "female",
+              "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Owen",
+              "voiceHint": "male",
+              "line": "And for Step 3, water chemistry testing: rather than relying on portable strip kits at the jetty, we are sealing chilled bottles for the university laboratory.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Dr. Hassan",
+              "voiceHint": "male",
+              "line": "Wise decision—the university laboratory gives far tighter nitrate precision. What interval did you finalize for collecting samples?"
+            },
+            {
+              "speaker": "Nadia",
+              "voiceHint": "female",
+              "line": "Initially we scheduled daily boat runs, yet fuel budgets made that unrealistic, so we are sampling every fortnight at spring low tide.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Dr. Hassan",
+              "voiceHint": "male",
+              "line": "Every fortnight works well. Turning to your control site: why did you reject Shelter Cove in favor of North Inlet?"
+            },
+            {
+              "speaker": "Owen",
+              "voiceHint": "male",
+              "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there; North Inlet matches our restoration site's depth and salinity without boat traffic.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Nadia",
+              "voiceHint": "female",
+              "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?"
+            },
+            {
+              "speaker": "Dr. Hassan",
+              "voiceHint": "male",
+              "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally.",
+              "isDistractorTurn": true
+            }
+          ],
+          "questions": [
+            {
+              "id": "m5-l4-q1",
+              "archetype": "form_note_table_completion",
+              "prompt": "Step 1 — Biodegradable anchoring material selected for main kelp trial (NO MORE THAN TWO WORDS):",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "hemp rope",
+                "hemp"
+              ],
+              "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'."
+            },
+            {
+              "id": "m5-l4-q2",
+              "archetype": "form_note_table_completion",
+              "prompt": "Step 2 — Calibrated waterproof device mounted beside each salinity sensor (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "thermometer"
+              ],
+              "highMortalitySpellingWord": "thermometer",
+              "distractorTrapNote": "The 'buoy probe' was unavailable; Nadia confirms using a waterproof digital 'thermometer' (watch '-meter' spelling)."
+            },
+            {
+              "id": "m5-l4-q3",
+              "archetype": "form_note_table_completion",
+              "prompt": "Step 3 — University facility where chilled water bottles will undergo nitrate testing (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "laboratory"
+              ],
+              "highMortalitySpellingWord": "laboratory",
+              "distractorTrapNote": "Portable 'strip kits' were rejected in favor of the university 'laboratory' (watch every syllable: l-a-b-o-r-a-t-o-r-y)."
+            },
+            {
+              "id": "m5-l4-q4",
+              "archetype": "form_note_table_completion",
+              "prompt": "Step 4 — Revised sampling frequency at spring low tide: once every ___ (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "fortnight"
+              ],
+              "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks)."
+            },
+            {
+              "id": "m5-l4-q5",
+              "archetype": "multiple_choice",
+              "prompt": "Why did the students choose North Inlet instead of Shelter Cove as their control site?",
+              "options": [
+                "A — Shelter Cove was too deep for anchoring ropes",
+                "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic",
+                "C — North Inlet is located directly next to the university jetty"
+              ],
+              "acceptedAnswers": [
+                "B",
+                "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic"
+              ],
+              "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B)."
+            },
+            {
+              "id": "m5-l4-q6",
+              "archetype": "multiple_choice",
+              "prompt": "How does Dr. Hassan advise protecting young kelp shoots from grazing crabs?",
+              "options": [
+                "A — Install shoreline wire cages around every plot",
+                "B — Plant denser starter clusters so shoots outgrow grazing without blocking light",
+                "C — Relocate all crabs out of the estuary before planting"
+              ],
+              "acceptedAnswers": [
+                "B",
+                "B — Plant denser starter clusters so shoots outgrow grazing without blocking light"
+              ],
+              "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B)."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Research Table & Spelling Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m5-l4-r1",
+              "prompt": "What does the high-frequency IELTS Listening time word 'fortnight' mean, and how many words is it?",
+              "expectedKeyPoints": [
+                "Two weeks (14 days)",
+                "Counts as 1 single word on ONE WORD ONLY prompts"
+              ],
+              "options": [
+                "Four nights (4 days) · 1 word",
+                "Two weeks (14 days) · 1 word",
+                "One full month (30 days) · 2 words"
+              ],
+              "answer": "Two weeks (14 days) · 1 word",
+              "explanation": "'Fortnight' is a classic Commonwealth IELTS Listening item meaning two weeks, fitting cleanly into ONE WORD ONLY slots."
+            },
+            {
+              "id": "m5-l4-r2",
+              "prompt": "Why must you wait past mentions of 'pilot test' or 'Week 1' materials in Section 3 research tables?",
+              "expectedKeyPoints": [
+                "Pilot materials are routinely replaced due to cost, wear, or bias before the final protocol",
+                "Table questions almost always ask for the revised final choice"
+              ],
+              "options": [
+                "Because pilot trials are frequently replaced by revised materials for the main study",
+                "Because Week 1 is always recorded in Section 1",
+                "Because scientific tables ignore equipment revisions"
+              ],
+              "answer": "Because pilot trials are frequently replaced by revised materials for the main study",
+              "explanation": "Listening for adjustment cues ('switched completely to', 'instead') prevents writing discarded pilot-stage bait."
+            },
+            {
+              "id": "m5-l4-r3",
+              "prompt": "Which spelling of these two high-mortality Section 3 scientific words earns full marks?",
+              "expectedKeyPoints": [
+                "laboratory (l-a-b-o-r-a-t-o-r-y)",
+                "thermometer (t-h-e-r-m-o-m-e-t-e-r)"
+              ],
+              "options": [
+                "labratory & thermomiter",
+                "laboratory & thermometer",
+                "labortory & thermometre"
+              ],
+              "answer": "laboratory & thermometer",
+              "explanation": "Exact vowel accuracy protects earned listening comprehension from zero-mark spelling slips."
+            }
+          ],
+          "errorGenomeTags": [
+            "listening_sec3_pilot_bait_commit",
+            "listening_scientific_spelling_drop",
+            "listening_table_row_anchor_drift"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m5-l5",
+      "moduleId": "m5",
+      "orderIndex": 5,
+      "title": "Section 4 Academic Lectures: Signpost Anchors & Word-Class Gap Prediction",
+      "paper": "listening",
+      "track": "both",
+      "macroThemeId": "public_health_longevity",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "SPELLING_WORD_LIMIT",
+        "TIME_PACING"
+      ],
+      "estimatedTotalMin": 28,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 16,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u1",
+          "coreLessonId": "u1-l1",
+          "prerequisiteSkillLabel": "Retaining key spoken concepts during uninterrupted extended input"
+        },
+        {
+          "coreUnitId": "u17",
+          "coreLessonId": "u17-l1",
+          "prerequisiteSkillLabel": "Identifying signpost shifts between background claims and findings"
+        }
+      ],
+      "listeningSections": [
+        4
+      ],
+      "listeningArchetypes": [
+        "sentence_summary_completion",
+        "short_answer"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Listening — Section 4 Uninterrupted Academic Lecture (Q31–40 Style)",
+          "timeBudgetLabel": "45s Extended Pre-Read Window (NO Mid-Lecture Pause!) · Single Play Only",
+          "scoreWeightLabel": "Section 4 = 10 of 40 Listening Marks · The Band 7.5 -> 8.5 Separator",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "SPELLING_WORD_LIMIT",
+            "TIME_PACING"
+          ],
+          "band6CeilingTrap": "Waiting for exact printed sentence keywords to appear verbatim in a Section 4 monologue—when the lecturer actually paraphrases the sentence stem and drops the exact target word inside a natural signpost transition—leaves blank lines and panic.",
+          "band75TargetShift": "Use the 45-second pre-read window to predict every gap's exact grammatical class (plural noun, uncountable noun, adjective) and underline structural heading signposts ('Historical Context', 'Clinical Mechanism', 'Urban Cooling Remedies') that announce each new block aloud.",
+          "postU24ScopeNote": "Builds on extended academic listening and signpost recognition from Core Units 1–24 and shifts directly into uninterrupted Section 4 note/summary completion. Open either Spiral Foundation Bridge below anytime.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u1",
+              "coreLessonId": "u1-l1",
+              "prerequisiteSkillLabel": "Retaining key spoken concepts during uninterrupted extended input"
+            },
+            {
+              "coreUnitId": "u17",
+              "coreLessonId": "u17-l1",
+              "prerequisiteSkillLabel": "Identifying signpost shifts between background claims and findings"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Catching a Train Using Station Announcement Boards Instead of Counting Trees",
+          "everydayMentalModel": "Section 4 has NO middle break—all 10 questions roll continuously like an express train. Trying to match every tiny printed word is like counting individual trees outside the window and missing your station. Band 8.0 listeners watch the bold Section Headings and lecturer signposts ('Turning now to physiological impacts...', 'What, then, can city planners deploy?'). Those station announcements tell you the exact second your target gap is arriving—and your pre-predicted word class (singular noun vs. plural noun) catches the answer cleanly.",
+          "urduMentalModel": "سیکشن 4 ایک مسلسل یونیورسٹی لیکچر ہے جس کے درمیان کوئی وقفہ نہیں ہوتا۔ لیکچر شروع ہونے سے پہلے 45 سیکنڈ میں ہر سوال کی سرخی (Heading) اور خالی جگہ کی گرامر (واحد اسم، جمع اسم یا صفت) کا اندازہ لگا لیں۔ پروفیسر کے موڑ والے جملوں ('Turning now to...', 'By contrast...') پر کان رکھیں تاکہ آپ کو بروقت پتہ چل جائے کہ اگلا جواب کب آنے والا ہے۔",
+          "oneLineTakeaway": "Predict grammatical class + singular/plural form before Play, track lecturer signpost transitions as section markers, and write the exact spoken word without changing its form."
+        },
+        "coreConcept": {
+          "principleTitle": "Zero-Break Signpost Tracking, Paraphrase Stems & Grammatical-Fit Prediction",
+          "explanation": "Section 4 is an uninterrupted academic lecture where the printed summary paraphrases the lecturer's surrounding sentence while requiring the EXACT spoken word(s) inside the blank. Three habits drive 9–10/10 Section 4 accuracy: (1) Word-Class & Inflection Prediction—inspect the word immediately before and after every blank ('improves overnight ___' -> uncountable/plural noun; 'reduces ___ stress' -> adjective/noun modifier; 'two main ___' -> plural noun ending in -s); (2) Signpost Radar—lecturers explicitly announce transitions ('Moving from causes to clinical outcomes...', 'Surprisingly, early assumptions proved mistaken...'); and (3) Dual-Line Eye Tracking—keep one eye on the current blank AND the next heading so if the lecturer speaks past Q2 unexpectedly, you snap immediately to Q3 without losing the rest of the lecture.",
+          "band6Specimen": {
+            "label": "Band 6.0 Lecture Habit (Waiting for Verbatim Stem + Singular/Plural Slip)",
+            "excerpt": "Printed: 'Asphalt streets release stored ___ after sunset.' Audio: 'Dark paving radiates accumulated heat back into bedrooms overnight.' Band 6 Result: Misses 'heat' while waiting to hear 'asphalt streets release'.",
+            "weaknessSummary": "Listened for exact printed words ('asphalt streets release') instead of recognizing the paraphrase ('dark paving radiates accumulated') and locking the predicted uncountable noun ('heat')."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Lecture Habit (Paraphrase Recognition + Exact Spoken Word)",
+            "excerpt": "Predicted uncountable noun after 'stored' -> hears 'radiates accumulated heat' -> writes exact spoken noun 'heat' and glides eyes straight to the next heading.",
+            "strengthSummary": "Anticipates grammatical slot and paraphrase equivalents, capturing the exact spoken word effortlessly on a single play."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "In Section 4 completion tasks, the target word appears verbatim in the audio even though the surrounding printed sentence is paraphrased."
+            },
+            {
+              "criterion": "SPELLING_WORD_LIMIT",
+              "note": "Verify grammatical fit ('a + singular', 'plural verb + plural -s') and exact spelling on academic vocabulary ('ventilation', 'insulation', 'cardiovascular')."
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "Track both your active question and the bold heading right below it so zero-break pacing never catches you behind."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Spend your 45-second pre-read underlining bold subheadings and tagging every blank with [N-sing], [N-pl], or [Adj].",
+            "Expect the sentence before the blank to be paraphrased in speech ('older residents' -> 'elderly cohorts'; 'block' -> 'impede').",
+            "Listen closely for contrastive signposts ('Yet recent sleep-lab trials reveal...', 'Rather than cooling air indoors...') that reject an outdated theory before giving the real finding.",
+            "Check plural -s endings and academic spelling immediately after the monologue concludes."
+          ],
+          "microCheck": {
+            "prompt": "A Section 4 sentence reads: 'Passive night-time ___ lowers bedroom temperatures without straining power grids' (ONE WORD ONLY). The lecturer says: 'Natural cross-ventilation drops indoor heat.' Which answer fits cleanly?",
+            "awkwardBand6Sentence": "Write 'natural cross-ventilation' (2 words) or 'ventilating' (wrong word class).",
+            "naturalBand8Sentence": "Write 'ventilation' or 'cross-ventilation' (1 word, exact noun matching 'Passive night-time ___').",
+            "why": "Respects the ONE WORD ONLY constraint and matches the predicted uncountable noun slot after 'night-time'."
+          }
+        },
+        "mastery": {
+          "kind": "listening",
+          "playedOnce": true,
+          "previewSeconds": 45,
+          "section": 4,
+          "contextSummary": "Public-health researcher Prof. Alistair Nair delivers an uninterrupted Section 4 university lecture on urban heat-island sleep disruption and passive municipal cooling architecture.",
+          "scriptTurns": [
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Good afternoon. Today we examine why rising night-time temperatures inside dense cities are emerging as a major silent driver of chronic health decline."
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Many observers focus purely on afternoon heatwaves, yet epidemiologists increasingly warn that stubbornly warm nights are far more damaging because the human body cannot recover."
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Why do city blocks stay hot after dark? Dark rooftops and dense concrete absorb solar radiation all afternoon and slowly release trapped heat back into surrounding streets overnight."
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Turning now to clinical sleep findings: early surveys blamed traffic noise for summer insomnia, yet controlled bedroom trials point directly to elevated core body temperature.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "When ambient bedroom air stays above twenty-six degrees, deep restorative sleep fragments sharply, elevating overnight cortisol levels and placing sustained strain on cardiovascular health."
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Crucially, this burden is unevenly distributed across neighborhoods. Hospital admissions rise steepest among elderly residents occupying top-floor flats with minimal shade."
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Let us shift from diagnosis to urban remedies. At first glance, widespread domestic air conditioning looks like the simplest cure—yet heavy compressor exhaust actually warms narrow alleys further.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Instead, urban climatologists advocate passive cooling measures that require zero extra grid electricity. First, coating flat roofs with reflective pale pigments cuts daytime thermal absorption dramatically."
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Second, restoring shaded street canopies and permeable parks channels cooler evening breezes along residential corridors—a principle known as urban ventilation."
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Finally, several pilot cities pair street-level cooling maps with community night shelters—originally opened only during winter storms, yet now operating as cooled refuges throughout July and August.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Prof. Alistair Nair",
+              "voiceHint": "male",
+              "line": "Taken together, protecting overnight thermal recovery through passive architecture safeguards longevity while slashing peak municipal power demand."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m5-l5-q1",
+              "archetype": "sentence_summary_completion",
+              "prompt": "Dark roofs and dense concrete radiate stored ___ into residential streets after sunset (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "heat"
+              ],
+              "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'."
+            },
+            {
+              "id": "m5-l5-q2",
+              "archetype": "sentence_summary_completion",
+              "prompt": "Fragmented sleep in warm bedrooms raises stress hormones and puts sustained pressure on ___ health (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "cardiovascular"
+              ],
+              "highMortalitySpellingWord": "cardiovascular",
+              "distractorTrapNote": "'Traffic noise' was a rejected early assumption; the clinical trial links warm bedrooms to elevated cortisol and 'cardiovascular' health."
+            },
+            {
+              "id": "m5-l5-q3",
+              "archetype": "sentence_summary_completion",
+              "prompt": "Applying reflective pale ___ to flat roofs significantly lowers daytime solar absorption (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "pigments"
+              ],
+              "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'."
+            },
+            {
+              "id": "m5-l5-q4",
+              "archetype": "sentence_summary_completion",
+              "prompt": "Shaded green corridors channel evening breezes through cities—a passive process termed urban ___ (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "ventilation"
+              ],
+              "highMortalitySpellingWord": "ventilation",
+              "distractorTrapNote": "Listen for the explicit definition signpost 'a principle known as urban ventilation' (check exact spelling: v-e-n-t-i-l-a-t-i-o-n)."
+            },
+            {
+              "id": "m5-l5-q5",
+              "archetype": "short_answer",
+              "prompt": "Which external building fixture blocks midday solar glare better than lightweight indoor curtains? (NO MORE THAN TWO WORDS):",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "window shutters",
+                "shutters"
+              ],
+              "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'."
+            },
+            {
+              "id": "m5-l5-q6",
+              "archetype": "short_answer",
+              "prompt": "Which demographic group living in unshaded top-floor flats experiences the steepest jump in hospital admissions? (NO MORE THAN TWO WORDS):",
+              "maxWords": 2,
+              "acceptedAnswers": [
+                "elderly residents",
+                "the elderly"
+              ],
+              "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 150-Second Section 4 Lecture Signpost Sprint",
+          "timeLimitSec": 150,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m5-l5-r1",
+              "prompt": "How is Section 4 structurally different from Sections 1–3 in official IELTS Listening pacing?",
+              "expectedKeyPoints": [
+                "There is NO mid-section pause during the lecture",
+                "You receive one extended pre-read window before all 10 questions roll continuously"
+              ],
+              "options": [
+                "Section 4 pauses after every two questions so you can review notes",
+                "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+                "Section 4 audio is played twice automatically"
+              ],
+              "answer": "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+              "explanation": "Because Section 4 has zero mid-lecture break, previewing headings and word classes beforehand is essential."
+            },
+            {
+              "id": "m5-l5-r2",
+              "prompt": "In Section 4 sentence completion, why should you NOT wait to hear the printed sentence word-for-word?",
+              "expectedKeyPoints": [
+                "The printed stem paraphrases the lecturer's phrasing while the gap requires the exact spoken word",
+                "Tracking meaning and word class beats verbatim keyword matching"
+              ],
+              "options": [
+                "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+                "Because you must invent your own synonyms instead of writing words from the audio",
+                "Because Section 4 questions appear in random scrambled order"
+              ],
+              "answer": "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+              "explanation": "Recognizing stem paraphrases ('radiate stored' = 'slowly release trapped') lets you grab the verbatim target noun cleanly."
+            },
+            {
+              "id": "m5-l5-r3",
+              "prompt": "What does pre-tagging a blank like 'Applying reflective pale ___ cuts thermal absorption' with [Plural Noun] protect you from?",
+              "expectedKeyPoints": [
+                "Dropping the final plural -s ('pigment' instead of 'pigments')",
+                "Ensures strict grammatical fit in the completed summary"
+              ],
+              "options": [
+                "Choosing the wrong compass direction",
+                "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+                "Exceeding the 250-word writing floor"
+              ],
+              "answer": "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+              "explanation": "Grammatical-fit prediction prevents silent plural-s omissions in rapid university lectures."
+            }
+          ],
+          "errorGenomeTags": [
+            "listening_sec4_verbatim_stem_wait",
+            "listening_sec4_signpost_miss",
+            "listening_sec4_plural_s_drop"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m5-l6",
+      "moduleId": "m5",
+      "orderIndex": 6,
+      "title": "Full 4-Part Single-Play Stamina, Plural-S Traps & High-Mortality Spelling",
+      "paper": "listening",
+      "track": "both",
+      "macroThemeId": "transport_infrastructure",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "RAW_ACCURACY",
+        "SPELLING_WORD_LIMIT",
+        "TIME_PACING"
+      ],
+      "estimatedTotalMin": 42,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 4,
+        "masteryMin": 30,
+        "recallMin": 4
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u24",
+          "coreLessonId": "u24-l5",
+          "prerequisiteSkillLabel": "Recovering focus immediately after a missed word without losing the next cue"
+        },
+        {
+          "coreUnitId": "u11",
+          "coreLessonId": "u11-l5",
+          "prerequisiteSkillLabel": "Checking word-limit and grammatical-fit constraints systematically"
+        }
+      ],
+      "listeningSections": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "listeningArchetypes": [
+        "form_note_table_completion",
+        "sentence_summary_completion",
+        "matching_speakers_opinions"
+      ],
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Listening — Integrated Stamina Drill: Plural-S, Hyphens & High-Mortality Spelling",
+          "timeBudgetLabel": "Full-Exam Pacing Mindset · 30m Single-Play Stamina + 2m/10m Final Audit",
+          "scoreWeightLabel": "40 Questions · Crossing From 29/40 (Band 6.5) to 35/40 (Band 8.0)",
+          "targetCriteria": [
+            "RAW_ACCURACY",
+            "SPELLING_WORD_LIMIT",
+            "TIME_PACING"
+          ],
+          "band6CeilingTrap": "Losing 5–6 marks across a full 30-minute listening sitting NOT from failing to understand English, but from quiet plural-`-s` drops ('commuter' instead of 'commuters'), high-mortality spelling slips ('infrastracture', 'scedule'), and mental freeze after one missed blank.",
+          "band75TargetShift": "Apply a disciplined 3-Pass Post-Audio Audit (1. Word-Limit Check -> 2. Grammar & Plural-`-s` Agreement Check -> 3. High-Mortality Spelling Check) combined with instant 'Drop-and-Snap' focus recovery whenever any single detail slips past.",
+          "postU24ScopeNote": "Unifies your full Core Unit 1–24 listening stamina and constraint checking into a Band 8.0 full-paper exam routine. Open either Spiral Foundation Bridge below anytime.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u24",
+              "coreLessonId": "u24-l5",
+              "prerequisiteSkillLabel": "Recovering focus immediately after a missed word without losing the next cue"
+            },
+            {
+              "coreUnitId": "u11",
+              "coreLessonId": "u11-l5",
+              "prerequisiteSkillLabel": "Checking word-limit and grammatical-fit constraints systematically"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "The Pilot's Final Runway Checklist After Landing the Plane",
+          "everydayMentalModel": "Hearing the right answers during a 30-minute IELTS Listening exam is flying the plane safely to the runway; your post-audio audit is locking the brakes before parking. Countless Band 6.5 test-takers actually understood 35/40 answers—then gave back 6 marks because they wrote 'commuter' instead of 'commuters' after 'daily', dropped the silent 'h' in 'schedule', or left an extra 'the' in a one-word box. A calm 90-second grammar-and-spelling sweep rescues those exact 6 marks—jumping straight from Band 6.5 to Band 8.0!",
+          "urduMentalModel": "مکمل 30 منٹ کے آئیلٹس لسننگ امتحان میں اکثر طلبہ انگریزی سمجھنے کے باوجود 5 سے 6 نمبر معمولی غلطیوں (جیسے جمع کا 's' بھول جانا، schedule یا infrastructure کے ہجے غلط لکھنا، یا ایک سوال چھوٹنے پر اگلے تین سوالوں پر گھبرا جانا) میں گنوا دیتے ہیں۔ آڈیو کے بعد ہمیشہ تین مراحل میں نظرثانی کریں: الفاظ کی حد، گرامر اور جمع-واحد کی مطابقت، اور مشکل الفاظ کے ہجے۔",
+          "oneLineTakeaway": "Recover instantly after any missed cue so errors never snowball, then run a 3-pass post-audio audit on word limits, plural-s grammar, and high-mortality spelling."
+        },
+        "coreConcept": {
+          "principleTitle": "Drop-and-Snap Focus Recovery & The 3-Pass Band-8.0 Transfer Audit",
+          "explanation": "On the official IELTS Listening curve, moving from 29/40 (Band 6.5) to 35/40 (Band 8.0) requires recovering just 6 preventable marks across 40 items! Master two capstone disciplines: (1) Drop-and-Snap Stamina—if you miss Q24, freeze zero seconds mourning it; snap your eyes directly onto Q25's anchor keyword so a 1-mark slip never turns into a 4-mark collapse; and (2) The 3-Pass Post-Audio Audit—Pass 1 checks every word limit (verifying hyphenated compounds like 'cross-platform' = 1 word and stripping accidental 'a/the'); Pass 2 reads each completed sentence silently to catch missing plural `-s` endings ('synchronized bus ___ allow...' -> plural 'schedules', 'daily ___ save...' -> plural 'commuters'); Pass 3 inspects high-mortality IELTS spelling traps letter-by-letter ('infrastructure', 'schedules', 'accommodation', 'maintenance', 'laboratory').",
+          "band6Specimen": {
+            "label": "Band 6.5 Transfer Sheet (Understanding Correct, 4 Preventable Audit Losses)",
+            "excerpt": "Q1: scedule (dropped 'h' & plural 's') | Q2: infastructure (dropped first 'r') | Q5: a cross-platform (2 words on 1-word limit) | Q6: commuter (missing plural '-s' before 'rely').",
+            "weaknessSummary": "The listener understood every spoken concept accurately yet forfeited 4 straight marks—nearly an entire IELTS Band—because they skipped a structured post-audio grammar and spelling sweep."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Audited Answer Sheet (Zero Preventable Losses)",
+            "excerpt": "Q1: schedules | Q2: infrastructure | Q5: cross-platform | Q6: commuters.",
+            "strengthSummary": "Every plural inflection fits the sentence verb grammatically, hyphenated compound obeys ONE WORD ONLY, and high-mortality spelling is verified letter by letter."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "RAW_ACCURACY",
+              "note": "In multi-archetype drills mixing tables, speaker matching, and summaries, switch mental modes cleanly during each transition cue."
+            },
+            {
+              "criterion": "SPELLING_WORD_LIMIT",
+              "note": "Because soft final /s/ sounds often vanish in fast connected speech ('commuters rely' sounds like 'commuter rely'), syntactic grammar checking catches plural -s even when the ear barely hears it!"
+            },
+            {
+              "criterion": "TIME_PACING",
+              "note": "Use the final review window strictly for grammar-fit and spelling verification—never change a settled answer purely from panic."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Read surrounding verbs ('allow', 'rely', 'require' = plural subject!) during preview so you know a plural -s is mandatory before the audio even starts.",
+            "When switching from table completion to opinion matching mid-recording, take one calm breath and scan the A–D matching options immediately.",
+            "If one cue flies past, apply Drop-and-Snap: write nothing or a quick placeholder and jump directly to the next anchor.",
+            "Before clicking Check Answers, run the 3-Pass Audit: (1) Max Words & Hyphens, (2) Singular/Plural Grammar Fit, (3) High-Mortality Spelling."
+          ],
+          "microCheck": {
+            "prompt": "A summary reads: 'Over 40,000 daily ___ rely on integrated bus-rail transfers' (ONE WORD ONLY). In fast speech, 'commuters rely' blends smoothly. Which audited entry earns the mark?",
+            "awkwardBand6Sentence": "Write 'commuter' because the soft 's' was hard to hear in fast speech.",
+            "naturalBand8Sentence": "Write 'commuters' because both '40,000' and the plural verb 'rely' grammatically mandate the plural '-s' inflection.",
+            "why": "Using syntactic grammar checking rescues plural '-s' marks even when connected speech softens the final consonant."
+          }
+        },
+        "mastery": {
+          "kind": "listening",
+          "playedOnce": true,
+          "previewSeconds": 40,
+          "section": 3,
+          "contextSummary": "Transport planner Prof. Mercer reviews an intercity high-speed rail and bus-rapid-transit integration audit with postgraduate fellows Sana and David across table data, stakeholder attitudes, and final summary notes.",
+          "scriptTurns": [
+            {
+              "speaker": "Prof. Mercer",
+              "voiceHint": "male",
+              "line": "Welcome back, Sana and David. Let us synthesize all three sections of your regional transit integration audit—starting with the operational table."
+            },
+            {
+              "speaker": "Sana",
+              "voiceHint": "female",
+              "line": "First, many riders assumed slow ticket queues caused missed connections, yet our timing audit proved mismatched bus schedules were the real bottleneck.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "David",
+              "voiceHint": "male",
+              "line": "Right—aligning feeder bus schedules with express rail arrivals immediately cut average transfer waits from eighteen minutes down to four."
+            },
+            {
+              "speaker": "Prof. Mercer",
+              "voiceHint": "male",
+              "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?"
+            },
+            {
+              "speaker": "Sana",
+              "voiceHint": "female",
+              "line": "Carriages came second—after safety inspections, the panel prioritized upgrading bridge and signaling infrastructure before ordering extra rolling stock.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Prof. Mercer",
+              "voiceHint": "male",
+              "line": "Good—infrastructure first. Now let us match stakeholder attitudes from your interviews. What was the Regional Bus Operators Union's main concern?"
+            },
+            {
+              "speaker": "David",
+              "voiceHint": "male",
+              "line": "We expected them to resist unified fare cards, yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Sana",
+              "voiceHint": "female",
+              "line": "Meanwhile, suburban shopkeepers initially complained about construction dust, though their primary long-term demand is secure evening bicycle parking near station exits.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Prof. Mercer",
+              "voiceHint": "male",
+              "line": "Now for your executive summary notes. Which station layout feature shortened transfers most dramatically for mobility-impaired travelers?"
+            },
+            {
+              "speaker": "David",
+              "voiceHint": "male",
+              "line": "Escalator banks helped slightly, yet replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses.",
+              "isDistractorTurn": true
+            },
+            {
+              "speaker": "Sana",
+              "voiceHint": "female",
+              "line": "And our final projection shows that over forty thousand daily commuters rely on these combined corridors—cutting private car volume by nearly a quarter."
+            },
+            {
+              "speaker": "Prof. Mercer",
+              "voiceHint": "male",
+              "line": "Excellent synthesis—audit every spelling and plural ending on your final brief before sending it to the Transport Ministry."
+            }
+          ],
+          "questions": [
+            {
+              "id": "m5-l6-q1",
+              "archetype": "form_note_table_completion",
+              "prompt": "Operational Table 1 — Mismatched feeder bus ___ were the true cause of missed rail connections (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "schedules"
+              ],
+              "highMortalitySpellingWord": "schedules",
+              "distractorTrapNote": "'Ticket queues' was the mistaken assumption; the plural verb 'were' confirms plural 'schedules' (watch the silent 'h': s-c-h-e-d-u-l-e-s)."
+            },
+            {
+              "id": "m5-l6-q2",
+              "archetype": "form_note_table_completion",
+              "prompt": "Operational Table 2 — Municipal panel prioritized upgrading bridge and signaling ___ before new trains (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "infrastructure"
+              ],
+              "highMortalitySpellingWord": "infrastructure",
+              "distractorTrapNote": "'Carriages' came second; lock exact spelling on 'infrastructure' (watch both 'r's: i-n-f-r-a-s-t-r-u-c-t-u-r-e)."
+            },
+            {
+              "id": "m5-l6-q3",
+              "archetype": "matching_speakers_opinions",
+              "prompt": "Stakeholder Attitude 1 — Regional Bus Operators Union's genuine main concern:",
+              "options": [
+                "A — Preserving dedicated bus curb lanes along ring roads",
+                "B — Cancelling unified electronic fare cards",
+                "C — Adding secure evening bicycle parking near exits",
+                "D — Reducing intercity train ticket fares"
+              ],
+              "acceptedAnswers": [
+                "A",
+                "A — Preserving dedicated bus curb lanes along ring roads"
+              ],
+              "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A)."
+            },
+            {
+              "id": "m5-l6-q4",
+              "archetype": "matching_speakers_opinions",
+              "prompt": "Stakeholder Attitude 2 — Suburban shopkeepers' primary long-term demand:",
+              "options": [
+                "A — Preserving dedicated bus curb lanes along ring roads",
+                "B — Cancelling unified electronic fare cards",
+                "C — Adding secure evening bicycle parking near exits",
+                "D — Reducing intercity train ticket fares"
+              ],
+              "acceptedAnswers": [
+                "C",
+                "C — Adding secure evening bicycle parking near exits"
+              ],
+              "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C)."
+            },
+            {
+              "id": "m5-l6-q5",
+              "archetype": "sentence_summary_completion",
+              "prompt": "Replacing steep footbridges with level ___ walkways streamlined transfers for mobility-impaired travelers (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "cross-platform"
+              ],
+              "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules."
+            },
+            {
+              "id": "m5-l6-q6",
+              "archetype": "sentence_summary_completion",
+              "prompt": "Over forty thousand daily ___ rely on these integrated transit corridors each weekday (ONE WORD ONLY):",
+              "maxWords": 1,
+              "acceptedAnswers": [
+                "commuters"
+              ],
+              "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing."
+            }
+          ]
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 180-Second Full-Exam Transfer Audit Sprint",
+          "timeLimitSec": 180,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m5-l6-r1",
+              "prompt": "What is the exact 3-Pass sequence for your post-audio Listening audit before submitting?",
+              "expectedKeyPoints": [
+                "Pass 1: Word Limits & Hyphens",
+                "Pass 2: Singular/Plural & Grammar Fit; Pass 3: High-Mortality Spelling"
+              ],
+              "options": [
+                "Pass 1: Rewrite every answer into synonyms; Pass 2: Add articles; Pass 3: Guess blanks",
+                "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+                "Leave answers unchecked so you do not doubt yourself"
+              ],
+              "answer": "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+              "explanation": "A structured 3-Pass audit routinely rescues 4–6 preventable marks across a 40-question Listening exam."
+            },
+            {
+              "id": "m5-l6-r2",
+              "prompt": "Which spelling pair for high-mortality IELTS Listening transport nouns earns full marks?",
+              "expectedKeyPoints": [
+                "schedules (with 'ch') and infrastructure (with 'fra-struc')",
+                "Single-letter drops score zero"
+              ],
+              "options": [
+                "scedules & infastructure",
+                "schedules & infrastructure",
+                "shedule & infrastracture"
+              ],
+              "answer": "schedules & infrastructure",
+              "explanation": "Exact spelling on 'schedules' and 'infrastructure' protects hard-earned comprehension marks."
+            },
+            {
+              "id": "m5-l6-r3",
+              "prompt": "Why does 'cross-platform' pass a ONE WORD ONLY constraint while 'the cross-platform' scores zero?",
+              "expectedKeyPoints": [
+                "Hyphenated compounds count as 1 word",
+                "Adding 'the' raises the word count to 2 words and triggers automatic word-limit failure"
+              ],
+              "options": [
+                "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+                "Because articles are only accepted in Section 1",
+                "Because hyphens are deleted during grading"
+              ],
+              "answer": "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+              "explanation": "Respecting hyphenated single-word rules while stripping unnecessary articles prevents avoidable word-limit penalties."
+            }
+          ],
+          "errorGenomeTags": [
+            "listening_plural_s_transfer_loss",
+            "listening_high_mortality_spelling",
+            "listening_stamina_drop_and_snap"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
     }
   ]
 }

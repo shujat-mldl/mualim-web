@@ -7615,8 +7615,377 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "map_plan_diagram_labelling",
           "multiple_choice"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Listening — Section 2 Public Briefing: Floor-Plan Labelling & MCQs",
+            "timeBudgetLabel": "35s Pre-Read Floor-Plan Anchor Scan · Single-Play Audio Only",
+            "scoreWeightLabel": "Section 2 = 10 of 40 Listening Marks · High-Yield Spatial Accuracy",
+            "targetCriteria": [
+              "RAW_ACCURACY",
+              "TIME_PACING"
+            ],
+            "band6CeilingTrap": "Losing your mental cursor on the floor plan because you did not locate the Entrance and North-Up compass arrow during pre-read time—or falling for former-location distractors ('it used to sit near the stairs, until we relocated it opposite the garden')—causes domino errors across 4 consecutive map items.",
+            "band75TargetShift": "Trace the path visually with your eyes starting from the fixed Entrance landmark, convert spoken turns ('just past the Rotunda on the northern wall', 'in the far northeastern corner') immediately into North-Up coordinates, and ignore withdrawn former-location mentions.",
+            "postU24ScopeNote": "Builds on spatial prepositions and place descriptors from Core Units 1–24 and shifts directly into single-play IELTS Map/Floor-Plan tracking. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u11",
+                "coreLessonId": "u11-l2",
+                "prerequisiteSkillLabel": "Following relative spatial directions, landmarks, and turns accurately"
+              },
+              {
+                "coreUnitId": "u4",
+                "coreLessonId": "u4-l1",
+                "prerequisiteSkillLabel": "Recognizing spoken place descriptors and layout features"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Moving a Live GPS Dot on the Blueprint Instead of Translating Words Later",
+            "everydayMentalModel": "Trying to remember four spoken hallway directions in your head and match them to letters afterward is like trying to drive through a museum blindfolded. Band 8.0 listeners place an imaginary GPS dot directly on the Entrance before the audio starts. Every time the curator says 'head straight past Reception toward the Central Rotunda, then glance to the far northeastern corner,' the dot glides straight onto Zone C automatically—even when the curator mentions where a gallery 'used to be' last year.",
+            "urduMentalModel": "سیکشن 2 کے نقشے یا فلور پلان میں آڈیو شروع ہونے سے پہلے داخلے کے دروازے (Entrance) اور شمال (North) کی سمت پر نظر جما لیں۔ جیسے جیسے گائیڈ دائیں، بائیں، سامنے یا شمال مشرقی کونے کی بات کرے، اپنی نظر کو نقشے پر ساتھ ساتھ چلائیں۔ پرانی جگہ کے دھوکے ('پہلے یہ سیڑھیوں کے پاس تھا، اب منتقل کر دیا گیا ہے') سے ہوشیار رہیں اور صرف موجودہ مقام کا حرف منتخب کریں۔",
+            "oneLineTakeaway": "Anchor your eyes on the Entrance and North compass before pressing Play, glide across fixed landmarks in real time, and reject 'used to be' former-location distractors."
+          },
+          "coreConcept": {
+            "principleTitle": "North-Up Anchor Tracking, Spatial Prepositions & Former-Location Distractors",
+            "explanation": "Section 2 features a single main speaker (often introduced by a brief host) giving a public orientation tour of a gallery, campus, park, or festival ground. Questions appear in strict spoken order! During the 35-second preview window, orient yourself in three seconds: (1) Find the Entrance arrow (bottom center = South); (2) Read every fixed printed landmark ('Reception Desk', 'Central Rotunda', 'Main Staircase', 'East Courtyard Garden') so they act as instant spoken signposts; and (3) Note which candidate letters (A–G) lie in corners versus inner alcoves. While listening, watch for two classic Section 2 traps: Former-Location Distractors ('We originally planned to place it in the southwest, but damp walls forced us to move it...') and MCQ Keyword Echoes (where a wrong option repeats a spoken noun while reversing the qualifier like 'free only for students' vs. 'all visitors').",
+            "band6Specimen": {
+              "label": "Band 6.0 Listening Habit (Late Map Orientation + Former-Site Trap)",
+              "excerpt": "Audio: 'The Ceramic Archive used to sit just west of Reception, but after renovation we moved it directly opposite the Main Entrance along the northern wall.' Band 6 Pick: Zone D (Southwest).",
+              "weaknessSummary": "Committed to the first spoken spatial cue ('west of Reception') without filtering out the past-tense distractor verb 'used to sit' and the relocation cue 'moved it along the northern wall'."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Listening Habit (Live Landmark Cursor + Current-State Lock)",
+              "excerpt": "Cursor starts at South Doors -> skips withdrawn 'used to sit' near Reception -> glides straight north past Central Rotunda to the northern wall -> locks Zone B immediately.",
+              "strengthSummary": "Tracks fixed landmarks in real time and locks onto the present-tense relocated position without pausing or losing focus on the next item."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "RAW_ACCURACY",
+                "note": "Map questions arrive sequentially; confirming each fixed landmark aloud ('just past the Rotunda', 'branching off the East Garden') guarantees exact letter matching."
+              },
+              {
+                "criterion": "TIME_PACING",
+                "note": "If you ever miss one zone letter, jump immediately to the next spoken fixed landmark so one missed mark never cascades into four blanks."
+              }
+            ],
+            "trapEliminationSteps": [
+              "During preview time, locate the South Entrance, North arrow, and every labeled landmark before reading the MCQ stems.",
+              "Distinguish compass labels (north = top, south = bottom, east = right, west = left) from relative turns ('to your left as you step inside').",
+              "Filter out tense-shifted spatial traps ('originally stood', 'previously occupied', 'initially planned for') and lock only the current renovated position.",
+              "For Section 2 MCQs, listen for paraphrase meanings rather than picking the first option whose surface word echoes in the audio."
+            ],
+            "microCheck": {
+              "prompt": "Facing north from the South Main Doors, the curator says: 'Our Audio Guide Desk used to sit in the far northwest corner, yet today visitors pick up headsets immediately inside on the left.' Which zone matches?",
+              "awkwardBand6Sentence": "Select the far northwest corner (A) because 'Audio Guide Desk' appeared right next to 'northwest corner'.",
+              "naturalBand8Sentence": "Reject the past-tense 'used to sit' distractor and lock the southwestern zone immediately left of the South Entrance (D).",
+              "why": "'Used to sit' signals a former-location trap; 'immediately inside on the left' facing north points straight to the southwest corner."
+            }
+          },
+          "mastery": {
+            "kind": "listening",
+            "playedOnce": true,
+            "previewSeconds": 35,
+            "section": 2,
+            "contextSummary": "A gallery host introduces Senior Curator Elena, who briefs visitors on the renovated ground floor plan and public access policies of the Civic Heritage Wing.",
+            "mapPlanSpec": {
+              "title": "Civic Heritage Wing — Renovated Ground Floor Plan",
+              "entranceLabel": "South Courtyard Main Doors",
+              "compassOrientation": "north_up",
+              "fixedLandmarks": [
+                {
+                  "label": "Reception Desk",
+                  "xPct": 50,
+                  "yPct": 78
+                },
+                {
+                  "label": "Central Rotunda",
+                  "xPct": 50,
+                  "yPct": 50
+                },
+                {
+                  "label": "Main Staircase",
+                  "xPct": 16,
+                  "yPct": 50
+                },
+                {
+                  "label": "East Garden",
+                  "xPct": 85,
+                  "yPct": 50
+                }
+              ],
+              "candidateZones": [
+                {
+                  "letter": "A",
+                  "xPct": 18,
+                  "yPct": 18
+                },
+                {
+                  "letter": "B",
+                  "xPct": 50,
+                  "yPct": 16
+                },
+                {
+                  "letter": "C",
+                  "xPct": 82,
+                  "yPct": 18
+                },
+                {
+                  "letter": "D",
+                  "xPct": 18,
+                  "yPct": 78
+                },
+                {
+                  "letter": "E",
+                  "xPct": 82,
+                  "yPct": 78
+                },
+                {
+                  "letter": "F",
+                  "xPct": 34,
+                  "yPct": 36
+                },
+                {
+                  "letter": "G",
+                  "xPct": 68,
+                  "yPct": 36
+                }
+              ]
+            },
+            "scriptTurns": [
+              {
+                "speaker": "Visitor Host",
+                "voiceHint": "female",
+                "line": "Welcome to the reopening of the Civic Heritage Wing. Senior Curator Elena will now walk you through our renovated ground floor layout and visitor updates."
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Thank you all for coming. Please orient your map from the South Courtyard Main Doors at the bottom, facing straight north toward the Reception Desk."
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "First, our Ceramic Archive used to occupy the southwest bay beside Reception, yet damp walls forced us to relocate it right along the center of the northern wall.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "So if you walk straight north past the Central Rotunda, you will find the Ceramic Archive directly ahead at the top center."
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Next is the Restoration Studio. We originally sketched it in the far northwest corner, but natural morning light led us to place it in the far northeastern corner instead.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "That northeastern corner sits directly above the East Garden, giving conservators steady north-east daylight."
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Now look back toward the South Courtyard Main Doors. Immediately to your left as you enter, in the southwestern corner below the Main Staircase, sits our new Audio Guide Desk."
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Some guests expect the Audio Guide Desk in the southeast corner opposite it, yet that southeastern bay now houses locker storage only.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda, before we moved it to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Curator Elena",
+                "voiceHint": "female",
+                "line": "Regarding evening opening hours, we considered staying open late on Mondays, yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults.",
+                "isDistractorTurn": true
+              }
+            ],
+            "questions": [
+              {
+                "id": "m5-l2-q1",
+                "archetype": "map_plan_diagram_labelling",
+                "prompt": "Map Label 1 — Select the renovated location of the Ceramic Archive (Zones A–G):",
+                "options": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "G"
+                ],
+                "acceptedAnswers": [
+                  "B"
+                ],
+                "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B)."
+              },
+              {
+                "id": "m5-l2-q2",
+                "archetype": "map_plan_diagram_labelling",
+                "prompt": "Map Label 2 — Select the current location of the Restoration Studio (Zones A–G):",
+                "options": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "G"
+                ],
+                "acceptedAnswers": [
+                  "C"
+                ],
+                "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C)."
+              },
+              {
+                "id": "m5-l2-q3",
+                "archetype": "map_plan_diagram_labelling",
+                "prompt": "Map Label 3 — Select the location of the new Audio Guide Desk (Zones A–G):",
+                "options": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "G"
+                ],
+                "acceptedAnswers": [
+                  "D"
+                ],
+                "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage)."
+              },
+              {
+                "id": "m5-l2-q4",
+                "archetype": "map_plan_diagram_labelling",
+                "prompt": "Map Label 4 — Select the final location of the Tactile Bronze Alcove (Zones A–G):",
+                "options": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "G"
+                ],
+                "acceptedAnswers": [
+                  "G"
+                ],
+                "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G)."
+              },
+              {
+                "id": "m5-l2-q5",
+                "archetype": "multiple_choice",
+                "prompt": "Why does the Civic Heritage Wing charge a modest ticket fee for touring international exhibitions?",
+                "options": [
+                  "A — Because municipal grants were cancelled for the entire building",
+                  "B — To help cover the specialized insurance costs of loaned collections",
+                  "C — To limit attendance exclusively to art university faculty"
+                ],
+                "acceptedAnswers": [
+                  "B",
+                  "B — To help cover the specialized insurance costs of loaned collections"
+                ],
+                "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B)."
+              },
+              {
+                "id": "m5-l2-q6",
+                "archetype": "multiple_choice",
+                "prompt": "Why did the gallery select Thursday evenings for extended opening until 9:00 p.m.?",
+                "options": [
+                  "A — Because Monday staff schedules prevented evening maintenance",
+                  "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays",
+                  "C — Because the East Garden closes permanently on Mondays"
+                ],
+                "acceptedAnswers": [
+                  "B",
+                  "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays"
+                ],
+                "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B)."
+              }
+            ]
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Spatial Map Tracking Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m5-l2-r1",
+                "prompt": "What are the first two visual anchors you should locate during the 35-second preview window on an IELTS Listening Floor-Plan task?",
+                "expectedKeyPoints": [
+                  "The Entrance arrow / starting point and the North-Up compass orientation",
+                  "All printed fixed landmarks that act as spoken signposts"
+                ],
+                "options": [
+                  "Memorize every MCQ distractor option before glancing at the diagram",
+                  "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+                  "Guess which letter zones look most symmetrical before audio starts"
+                ],
+                "answer": "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+                "explanation": "Anchoring your eyes on the Entrance, North arrow, and fixed landmarks prevents spatial disorientation on first play."
+              },
+              {
+                "id": "m5-l2-r2",
+                "prompt": "When a Section 2 guide says 'Our studio originally stood in the northwest corner, but we relocated it above the East Garden,' what trap is being tested?",
+                "expectedKeyPoints": [
+                  "Former-location / tense-shifted spatial distractor",
+                  "Ignore 'originally stood' and lock the current renovated position"
+                ],
+                "options": [
+                  "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+                  "A hyphenated word-limit trap",
+                  "An academic lecture signpost"
+                ],
+                "answer": "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+                "explanation": "Past-tense markers ('used to occupy', 'originally sketched') signal withdrawn bait locations."
+              },
+              {
+                "id": "m5-l2-r3",
+                "prompt": "If you miss one zone letter during a fast Section 2 map tour, what protects your remaining marks?",
+                "expectedKeyPoints": [
+                  "Snap immediately to the next spoken fixed landmark rather than dwelling on the missed item",
+                  "Prevent a 1-mark miss from cascading into 4 blank items"
+                ],
+                "options": [
+                  "Pause mentally for ten seconds trying to reconstruct the missed corner",
+                  "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+                  "Write the same zone letter for every remaining question"
+                ],
+                "answer": "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+                "explanation": "Rapid landmark re-anchoring stops domino losses under strict single-play pacing."
+              }
+            ],
+            "errorGenomeTags": [
+              "listening_map_former_location_trap",
+              "listening_compass_orientation_slip",
+              "listening_domino_cursor_loss"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m5-l3",
@@ -7658,8 +8027,318 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "matching_speakers_opinions",
           "multiple_choice"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Listening — Section 3 Tutorial: Attitude Matching & Consensus MCQs",
+            "timeBudgetLabel": "40s Pre-Read Option Box Scan · Single-Play Multi-Speaker Audio",
+            "scoreWeightLabel": "Section 3 = 10 of 40 Listening Marks · Critical Band 7.0 -> 8.0 Pivot",
+            "targetCriteria": [
+              "RAW_ACCURACY",
+              "LR"
+            ],
+            "band6CeilingTrap": "Treating the first student's initial proposal as the agreed answer—or misreading polite academic softening ('That sounds neat, though honestly it feels too narrow...') as genuine endorsement—causes widespread Section 3 losses.",
+            "band75TargetShift": "Track who holds final decision authority (both students agreeing or tutor redirecting), listen past polite 'Yes, but...' cushions to the genuine evaluative verb, and map paraphrases cleanly onto the A–E matching box.",
+            "postU24ScopeNote": "Builds on seminar dialogue and polite disagreement nuances from Core Units 1–24 and shifts directly into IELTS Section 3 consensus auditing. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u1",
+                "coreLessonId": "u1-l5",
+                "prerequisiteSkillLabel": "Distinguishing polite partial agreement from genuine rejection in dialogue"
+              },
+              {
+                "coreUnitId": "u19",
+                "coreLessonId": "u19-l3",
+                "prerequisiteSkillLabel": "Tracking seminar peer-critique turns and final consensus decisions"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Spotting the 'Polite Cushion' Before the Real Academic Verdict",
+            "everydayMentalModel": "In university tutorials, students and tutors rarely blurt 'No, that idea is terrible!' Instead, they wrap disagreement inside a polite velvet cushion: 'I see why you liked that survey, yet the sample size is far too tiny to trust.' If you stop listening at 'I see why you liked it,' you pick the exact wrong attitude option. Wait for the 'yet / though / actually' turn after the cushion—that is where the real Band 8.0 verdict lives.",
+            "urduMentalModel": "سیکشن 3 کی یونیورسٹی بحث میں طلبہ اور اساتذہ براہِ راست انکار کے بجائے شائستہ انداز اپناتے ہیں جیسے 'آپ کی بات دلچسپ ہے، لیکن اس کا ڈیٹا بہت محدود ہے'۔ اگر آپ پہلے حصے پر ہی جواب لگا دیں تو غلط آپشن منتخب ہو جائے گا۔ ہمیشہ 'though' یا 'however' کے بعد آنے والے حتمی متفقہ فیصلے کا انتظار کریں۔",
+            "oneLineTakeaway": "Never lock onto an initial student proposal or polite 'Good point, though...' cushion—wait for the final agreed verdict and match its paraphrased meaning to the option box."
+          },
+          "coreConcept": {
+            "principleTitle": "Polite-Cushion Decoding, Paraphrase Mapping & Final Consensus Attribution",
+            "explanation": "Section 3 places 2 to 4 speakers (typically two undergraduates and a faculty supervisor) inside an academic tutorial debating research design, case studies, or presentation sections. Two mechanisms separate Band 8.0 listeners from Band 6.0 candidates: (1) Paraphrase Decoding in Matching Boxes—if Option C reads 'needs a larger rural sample', the audio will NEVER say those exact words; instead, Dr. Farah will remark, 'Twelve interviews from one town will not capture regional diversity, so broaden your outreach across remote districts'; and (2) Consensus Tracking—when Liam proposes Option A, Mei counters with a polite cushion ('Fair point, except...'), and both settle on Option D, only Option D reflects their joint agreement.",
+            "band6Specimen": {
+              "label": "Band 6.0 Listening Trap (Surface Word Match on Rejected Proposal)",
+              "excerpt": "Liam: 'Should we cut the tuition table?' Mei: 'Hmm, I thought about dropping it, though Dr. Farah noted it is our clearest evidence—let us keep it and simplify the headings.' Band 6 Pick: 'Remove entirely'.",
+              "weaknessSummary": "Locked onto the surface phrase 'cut / dropping it' without tracking Mei's pivot ('though... let us keep it and simplify')."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Listening Strategy (Paraphrased Final Decision Lock)",
+              "excerpt": "Tracks Liam's question -> ignores Mei's withdrawn thought -> matches 'keep it and simplify the headings' cleanly to Option B ('Retain with clearer visual labels').",
+              "strengthSummary": "Waits for the final agreed action and connects spoken paraphrase accurately to the matching option box."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "RAW_ACCURACY",
+                "note": "Check whether the prompt asks for ONE named speaker's view ('What does Mei think...') or BOTH speakers' final consensus ('What do they agree to do...')."
+              },
+              {
+                "criterion": "LR",
+                "note": "Recognize high-frequency academic attitude paraphrases: 'skeptical / unconvinced', 'overly ambitious / too broad', 'outdated / superseded', 'needs clearer signposting'."
+              }
+            ],
+            "trapEliminationSteps": [
+              "During the 40-second preview window, underline the 2-word core meaning of every option (A–E) in the matching box so you scan meanings instead of reading full sentences while audio plays.",
+              "Distinguish voices rapidly during the opening 2 turns (supervisor vs. Student 1 vs. Student 2) so you attribute opinions to the exact right person.",
+              "Wait past every polite hedge ('That makes sense, although...', 'True, yet...') until the speaker finishes their final stance.",
+              "Confirm whether the two students actually reach consensus or stay divided before marking your final letter."
+            ],
+            "microCheck": {
+              "prompt": "Liam asks: 'Should we cite the 2011 census report?' Dr. Farah replies: 'It was a landmark study, though tuition models shifted completely after 2020, so stick to recent figures.' Which option matches?",
+              "awkwardBand6Sentence": "Match to 'Include as the primary benchmark' because Dr. Farah called it 'a landmark study'.",
+              "naturalBand8Sentence": "Match to 'Omit because the data is no longer current', seeing through the polite 'landmark study' cushion.",
+              "why": "'Landmark study' is a classic polite academic cushion immediately overturned by 'though tuition models shifted completely... stick to recent figures'."
+            }
+          },
+          "mastery": {
+            "kind": "listening",
+            "playedOnce": true,
+            "previewSeconds": 40,
+            "section": 3,
+            "contextSummary": "Undergraduates Liam and Mei meet their supervisor Dr. Farah to finalize revisions for their joint seminar project on rural university bridging scholarships.",
+            "scriptTurns": [
+              {
+                "speaker": "Dr. Farah",
+                "voiceHint": "female",
+                "line": "Thanks for sending your draft report on rural bridging scholarships, Liam and Mei. Let us decide what to revise in each of your four main sections."
+              },
+              {
+                "speaker": "Liam",
+                "voiceHint": "male",
+                "line": "First is the Historical Funding Review. I thought about shortening it drastically, since the 2008 policy summary feels quite dense."
+              },
+              {
+                "speaker": "Mei",
+                "voiceHint": "female",
+                "line": "Actually, Dr. Farah noted those 2008 grant rules are outdated now anyway. Should we drop that whole historical summary and start from 2020 instead?",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Dr. Farah",
+                "voiceHint": "female",
+                "line": "Yes—cut the pre-2020 history completely. Readers only need the current funding framework."
+              },
+              {
+                "speaker": "Liam",
+                "voiceHint": "male",
+                "line": "Got it. Next is our Rural Student Survey. Mei worried the chart looked crowded, though I think the bigger gap is that we only polled one mountain district.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Mei",
+                "voiceHint": "female",
+                "line": "Fair point—our visual chart is actually fine, yet collecting responses from two more remote valleys would make our conclusions genuinely representative."
+              },
+              {
+                "speaker": "Dr. Farah",
+                "voiceHint": "female",
+                "line": "Agreed—expand the sample geographically before submitting. Now, what about the Mentoring Cost Table?"
+              },
+              {
+                "speaker": "Mei",
+                "voiceHint": "female",
+                "line": "I was tempted to replace the cost table with prose paragraphs, though Dr. Farah liked having exact stipend numbers visible.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Liam",
+                "voiceHint": "male",
+                "line": "True, the data itself is strong—we just need to relabel the columns clearly so non-specialists grasp the per-semester units immediately."
+              },
+              {
+                "speaker": "Dr. Farah",
+                "voiceHint": "female",
+                "line": "Exactly—keep the table and clarify the column labels. Lastly, your Graduate Outcomes Case Studies struck me as lively, yet you included six full profiles."
+              },
+              {
+                "speaker": "Mei",
+                "voiceHint": "female",
+                "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Liam",
+                "voiceHint": "male",
+                "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendices, yet sharing a single summary slide on screen keeps everyone looking up.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Dr. Farah",
+                "voiceHint": "female",
+                "line": "Much smarter—and remember, external examiners weigh your methodological critique twice as heavily as your slide aesthetics, so rehearse defending your sampling choices."
+              }
+            ],
+            "questions": [
+              {
+                "id": "m5-l3-q1",
+                "archetype": "matching_speakers_opinions",
+                "prompt": "Section 1 — Historical Funding Review: What final revision do the speakers agree on?",
+                "options": [
+                  "A — Remove the section entirely because the older material is outdated",
+                  "B — Gather additional responses from more rural regions",
+                  "C — Keep the data intact but rewrite unclear column headings",
+                  "D — Reduce the number of examples to stay concise",
+                  "E — Add a new statistical regression model"
+                ],
+                "acceptedAnswers": [
+                  "A",
+                  "A — Remove the section entirely because the older material is outdated"
+                ],
+                "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A)."
+              },
+              {
+                "id": "m5-l3-q2",
+                "archetype": "matching_speakers_opinions",
+                "prompt": "Section 2 — Rural Student Survey: What final revision do Liam, Mei, and Dr. Farah agree on?",
+                "options": [
+                  "A — Remove the section entirely because the older material is outdated",
+                  "B — Gather additional responses from more rural regions",
+                  "C — Keep the data intact but rewrite unclear column headings",
+                  "D — Reduce the number of examples to stay concise",
+                  "E — Add a new statistical regression model"
+                ],
+                "acceptedAnswers": [
+                  "B",
+                  "B — Gather additional responses from more rural regions"
+                ],
+                "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B)."
+              },
+              {
+                "id": "m5-l3-q3",
+                "archetype": "matching_speakers_opinions",
+                "prompt": "Section 3 — Mentoring Cost Table: What final revision is agreed?",
+                "options": [
+                  "A — Remove the section entirely because the older material is outdated",
+                  "B — Gather additional responses from more rural regions",
+                  "C — Keep the data intact but rewrite unclear column headings",
+                  "D — Reduce the number of examples to stay concise",
+                  "E — Add a new statistical regression model"
+                ],
+                "acceptedAnswers": [
+                  "C",
+                  "C — Keep the data intact but rewrite unclear column headings"
+                ],
+                "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C)."
+              },
+              {
+                "id": "m5-l3-q4",
+                "archetype": "matching_speakers_opinions",
+                "prompt": "Section 4 — Graduate Outcomes Case Studies: What final revision is agreed?",
+                "options": [
+                  "A — Remove the section entirely because the older material is outdated",
+                  "B — Gather additional responses from more rural regions",
+                  "C — Keep the data intact but rewrite unclear column headings",
+                  "D — Reduce the number of examples to stay concise",
+                  "E — Add a new statistical regression model"
+                ],
+                "acceptedAnswers": [
+                  "D",
+                  "D — Reduce the number of examples to stay concise"
+                ],
+                "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D)."
+              },
+              {
+                "id": "m5-l3-q5",
+                "archetype": "multiple_choice",
+                "prompt": "How does Liam decide to present supporting evidence during Friday's seminar Q&A?",
+                "options": [
+                  "A — Distribute printed appendix booklets to every seat",
+                  "B — Display one clean summary slide on screen to maintain audience engagement",
+                  "C — Read raw interview transcripts aloud without visuals"
+                ],
+                "acceptedAnswers": [
+                  "B",
+                  "B — Display one clean summary slide on screen to maintain audience engagement"
+                ],
+                "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B)."
+              },
+              {
+                "id": "m5-l3-q6",
+                "archetype": "multiple_choice",
+                "prompt": "According to Dr. Farah, what should the students prioritize most while rehearsing for the external examiners?",
+                "options": [
+                  "A — Polishing graphic animations and color layouts on their slides",
+                  "B — Defending their research sampling methodology critically",
+                  "C — Memorizing exact dates from the 2008 policy archive"
+                ],
+                "acceptedAnswers": [
+                  "B",
+                  "B — Defending their research sampling methodology critically"
+                ],
+                "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B)."
+              }
+            ]
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Section 3 Consensus Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m5-l3-r1",
+                "prompt": "In a Section 3 academic tutorial, why is locking onto the very first student proposal a high-risk Band 6.0 habit?",
+                "expectedKeyPoints": [
+                  "Section 3 dialogues intentionally test negotiation, polite critique, and revised final consensus",
+                  "Initial ideas are frequently modified or overruled by the partner or supervisor"
+                ],
+                "options": [
+                  "Because the first speaker is always wrong on every IELTS question",
+                  "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+                  "Because Section 3 only grades monologue lectures"
+                ],
+                "answer": "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+                "explanation": "Listening through the full negotiation turn ensures you capture the agreed final verdict rather than discarded drafts."
+              },
+              {
+                "id": "m5-l3-r2",
+                "prompt": "How do Section 3 matching boxes (Options A–E) usually relate to the spoken transcript?",
+                "expectedKeyPoints": [
+                  "Printed options paraphrase the spoken evaluation rather than repeating exact surface words",
+                  "Listen for conceptual equivalence"
+                ],
+                "options": [
+                  "They quote the spoken sentences word-for-word in exact order",
+                  "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+                  "Each option can only ever match a single number"
+                ],
+                "answer": "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+                "explanation": "Paraphrase mapping ('expand the sample geographically' -> 'Gather additional responses from more rural regions') is the heart of Section 3 Band 8.0 accuracy."
+              },
+              {
+                "id": "m5-l3-r3",
+                "prompt": "What signals a 'polite academic cushion' that is about to overturn an idea in Section 3?",
+                "expectedKeyPoints": [
+                  "Brief praise followed immediately by 'though', 'yet', 'however', or 'actually'",
+                  "The true decision comes AFTER the contrastive pivot"
+                ],
+                "options": [
+                  "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+                  "'Good morning everyone, please take a seat.'",
+                  "'Let us check the spelling of that postcode.'"
+                ],
+                "answer": "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+                "explanation": "Recognizing 'praise + yet/though + critique' keeps you immune to partial-agreement traps."
+              }
+            ],
+            "errorGenomeTags": [
+              "listening_sec3_polite_cushion_trap",
+              "listening_sec3_surface_word_bias",
+              "listening_sec3_early_proposal_commit"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m5-l4",
@@ -7701,8 +8380,289 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "form_note_table_completion",
           "multiple_choice"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Listening — Section 3 Research Table Completion & Scientific MCQs",
+            "timeBudgetLabel": "35s Pre-Read Column & Grammar-Fit Prediction · Single-Play Audio",
+            "scoreWeightLabel": "Section 3 = 10 of 40 Listening Marks · Scientific Precision & Spelling",
+            "targetCriteria": [
+              "RAW_ACCURACY",
+              "SPELLING_WORD_LIMIT"
+            ],
+            "band6CeilingTrap": "Missing which experimental step the speakers have moved onto in a fast research table, or misspelling common scientific/academic nouns ('labratory', 'thermomiter') costs effortless marks even when you understood the biology completely.",
+            "band75TargetShift": "Use table row headers ('Site Selection', 'Equipment Calibration', 'Data Logging') as audio anchors, predict exact part-of-speech and singular/plural form before Play, and audit high-mortality academic spelling nouns before submitting.",
+            "postU24ScopeNote": "Builds on experimental procedure tracking and cause-outcome linking from Core Units 1–24 and shifts directly into Section 3 scientific table completion. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u3",
+                "coreLessonId": "u3-l3",
+                "prerequisiteSkillLabel": "Following step-by-step experimental procedures in spoken sequence"
+              },
+              {
+                "coreUnitId": "u14",
+                "coreLessonId": "u14-l2",
+                "prerequisiteSkillLabel": "Linking spoken experimental adjustments to intended research outcomes"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Following a Lab Protocol Clipboard One Row at a Time",
+            "everydayMentalModel": "When a field-science team reviews an experiment table, each row header is a bright neon milepost telling you exactly where the conversation is right now. Before pressing Play, peek at each gap's surrounding words ('calibrate the digital ___', 'samples analyzed in the coastal ___'): your brain already knows it is hunting for a singular instrument noun or facility noun, making the real answer leap straight out of the dialogue—even when students debate and reject an older tool first.",
+            "urduMentalModel": "سیکشن 3 کے ریسرچ ٹیبل اور فلوچارٹ میں ہر قطار کی سرخی (مثلاً Equipment، Sampling، Analysis) آپ کے لیے آڈیو کا سنگِ میل ہے۔ آڈیو سننے سے پہلے خالی جگہ کے دائیں بائیں الفاظ دیکھ کر اندازہ لگائیں کہ وہاں کون سا اسم (noun) یا آلہ آئے گا، اور laboratory یا thermometer جیسے سائنسی الفاظ کے ہجے نہایت احتیاط سے چیک کریں۔",
+            "oneLineTakeaway": "Track table row headers as live audio anchors, predict each gap's grammatical class during preview, and double-check scientific spelling nouns before finalizing."
+          },
+          "coreConcept": {
+            "principleTitle": "Row-Header Anchoring, Experimental Adjustment Traps & Academic Spelling Audit",
+            "explanation": "Section 3 research tables and flow-charts test how accurately you capture exact nouns, instruments, and revised procedures when students troubleshoot an experiment with their supervisor. Notice two patterns: (1) Experimental Revision Distractors—Student A reports what the team tried in Week 1 ('We used plastic mesh cages'), and the Supervisor or Student B adjusts the protocol ('Plastic tore in high tide, so switch to stainless steel frames'); and (2) High-Mortality Scientific Spelling—words like 'laboratory' (l-a-b-o-r-a-t-o-r-y, NOT 'labratory') and 'thermometer' (t-h-e-r-m-o-m-e-t-e-r) routinely appear in Section 3 and score zero if even one vowel is dropped. Always check that the exact word you write fits the table phrase grammatically without duplicating a word already printed next to the blank.",
+            "band6Specimen": {
+              "label": "Band 6.0 Table Entry (Week-1 Bait + Dropped Vowel Spelling)",
+              "excerpt": "Row 2 Material: 'plastic mesh' (withdrawn) | Row 3 Facility: 'labratory' (missing 'o') | Row 4 Instrument: 'thermomiter' ('i' instead of 'e').",
+              "weaknessSummary": "Recorded the discarded Week-1 material and forfeited two fully understood marks to classic vowel-drop spelling slips."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Table Entry (Revised Protocol + Exact Scientific Spelling)",
+              "excerpt": "Row 2 Material: 'hemp rope' | Row 3 Facility: 'laboratory' | Row 4 Instrument: 'thermometer'.",
+              "strengthSummary": "Waited for the final protocol revision and audited every syllable of high-mortality scientific nouns cleanly."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "RAW_ACCURACY",
+                "note": "Always check whether a mentioned tool or material was used in a failed pilot trial versus adopted for the main study."
+              },
+              {
+                "criterion": "SPELLING_WORD_LIMIT",
+                "note": "Sound out silent or unstressed syllables mentally ('la-bo-ra-to-ry', 'ther-mo-me-ter') during your final 30-second audit."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Read row headers top-to-bottom during preview so you hear exact stage transitions ('Moving to salinity calibration...').",
+              "Note maxWords ('ONE WORD ONLY' vs. 'NO MORE THAN TWO WORDS') next to every gap so you never add stray articles.",
+              "Wait past pilot-trial mistakes ('In week one we tried..., yet storms snapped them, so now we use...') before locking table entries.",
+              "Audit every scientific noun letter-by-letter for dropped vowels or swapped 'e/i' endings before checking answers."
+            ],
+            "microCheck": {
+              "prompt": "In a research table asking for ONE WORD ONLY ('Water samples frozen and sent to the marine ___'), Nadia says 'coastal laboratory'. Which entry scores full marks?",
+              "awkwardBand6Sentence": "Write 'coastal labratory' so you include the adjective even if it adds a word.",
+              "naturalBand8Sentence": "Write 'laboratory' (1 word, exact spelling with 'o-r-a-t-o-r-y') because 'marine' already sits before the gap and maxWords is 1.",
+              "why": "'Coastal labratory' fails BOTH the 1-word limit AND strict spelling accuracy."
+            }
+          },
+          "mastery": {
+            "kind": "listening",
+            "playedOnce": true,
+            "previewSeconds": 35,
+            "section": 3,
+            "contextSummary": "Marine ecology supervisor Dr. Hassan meets research students Nadia and Owen to finalize the field protocol table for their estuary kelp-restoration and salinity trial.",
+            "scriptTurns": [
+              {
+                "speaker": "Dr. Hassan",
+                "voiceHint": "male",
+                "line": "Morning, Nadia and Owen. Let us lock down the final field protocol table for your estuary kelp-restoration trial before Friday's launch."
+              },
+              {
+                "speaker": "Nadia",
+                "voiceHint": "female",
+                "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics."
+              },
+              {
+                "speaker": "Owen",
+                "voiceHint": "male",
+                "line": "Exactly—so for the main trial we switched completely to braided hemp rope, which biodegrades cleanly once the roots grip the reef.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Dr. Hassan",
+                "voiceHint": "male",
+                "line": "Good adjustment—hemp rope is far cleaner. Next row: thermal monitoring. Did you borrow the floating buoy probe?"
+              },
+              {
+                "speaker": "Nadia",
+                "voiceHint": "female",
+                "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Owen",
+                "voiceHint": "male",
+                "line": "And for Step 3, water chemistry testing: rather than relying on portable strip kits at the jetty, we are sealing chilled bottles for the university laboratory.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Dr. Hassan",
+                "voiceHint": "male",
+                "line": "Wise decision—the university laboratory gives far tighter nitrate precision. What interval did you finalize for collecting samples?"
+              },
+              {
+                "speaker": "Nadia",
+                "voiceHint": "female",
+                "line": "Initially we scheduled daily boat runs, yet fuel budgets made that unrealistic, so we are sampling every fortnight at spring low tide.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Dr. Hassan",
+                "voiceHint": "male",
+                "line": "Every fortnight works well. Turning to your control site: why did you reject Shelter Cove in favor of North Inlet?"
+              },
+              {
+                "speaker": "Owen",
+                "voiceHint": "male",
+                "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there; North Inlet matches our restoration site's depth and salinity without boat traffic.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Nadia",
+                "voiceHint": "female",
+                "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?"
+              },
+              {
+                "speaker": "Dr. Hassan",
+                "voiceHint": "male",
+                "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally.",
+                "isDistractorTurn": true
+              }
+            ],
+            "questions": [
+              {
+                "id": "m5-l4-q1",
+                "archetype": "form_note_table_completion",
+                "prompt": "Step 1 — Biodegradable anchoring material selected for main kelp trial (NO MORE THAN TWO WORDS):",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "hemp rope",
+                  "hemp"
+                ],
+                "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'."
+              },
+              {
+                "id": "m5-l4-q2",
+                "archetype": "form_note_table_completion",
+                "prompt": "Step 2 — Calibrated waterproof device mounted beside each salinity sensor (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "thermometer"
+                ],
+                "distractorTrapNote": "The 'buoy probe' was unavailable; Nadia confirms using a waterproof digital 'thermometer' (watch '-meter' spelling).",
+                "highMortalitySpellingWord": "thermometer"
+              },
+              {
+                "id": "m5-l4-q3",
+                "archetype": "form_note_table_completion",
+                "prompt": "Step 3 — University facility where chilled water bottles will undergo nitrate testing (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "laboratory"
+                ],
+                "distractorTrapNote": "Portable 'strip kits' were rejected in favor of the university 'laboratory' (watch every syllable: l-a-b-o-r-a-t-o-r-y).",
+                "highMortalitySpellingWord": "laboratory"
+              },
+              {
+                "id": "m5-l4-q4",
+                "archetype": "form_note_table_completion",
+                "prompt": "Step 4 — Revised sampling frequency at spring low tide: once every ___ (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "fortnight"
+                ],
+                "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks)."
+              },
+              {
+                "id": "m5-l4-q5",
+                "archetype": "multiple_choice",
+                "prompt": "Why did the students choose North Inlet instead of Shelter Cove as their control site?",
+                "options": [
+                  "A — Shelter Cove was too deep for anchoring ropes",
+                  "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic",
+                  "C — North Inlet is located directly next to the university jetty"
+                ],
+                "acceptedAnswers": [
+                  "B",
+                  "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic"
+                ],
+                "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B)."
+              },
+              {
+                "id": "m5-l4-q6",
+                "archetype": "multiple_choice",
+                "prompt": "How does Dr. Hassan advise protecting young kelp shoots from grazing crabs?",
+                "options": [
+                  "A — Install shoreline wire cages around every plot",
+                  "B — Plant denser starter clusters so shoots outgrow grazing without blocking light",
+                  "C — Relocate all crabs out of the estuary before planting"
+                ],
+                "acceptedAnswers": [
+                  "B",
+                  "B — Plant denser starter clusters so shoots outgrow grazing without blocking light"
+                ],
+                "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B)."
+              }
+            ]
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Research Table & Spelling Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m5-l4-r1",
+                "prompt": "What does the high-frequency IELTS Listening time word 'fortnight' mean, and how many words is it?",
+                "expectedKeyPoints": [
+                  "Two weeks (14 days)",
+                  "Counts as 1 single word on ONE WORD ONLY prompts"
+                ],
+                "options": [
+                  "Four nights (4 days) · 1 word",
+                  "Two weeks (14 days) · 1 word",
+                  "One full month (30 days) · 2 words"
+                ],
+                "answer": "Two weeks (14 days) · 1 word",
+                "explanation": "'Fortnight' is a classic Commonwealth IELTS Listening item meaning two weeks, fitting cleanly into ONE WORD ONLY slots."
+              },
+              {
+                "id": "m5-l4-r2",
+                "prompt": "Why must you wait past mentions of 'pilot test' or 'Week 1' materials in Section 3 research tables?",
+                "expectedKeyPoints": [
+                  "Pilot materials are routinely replaced due to cost, wear, or bias before the final protocol",
+                  "Table questions almost always ask for the revised final choice"
+                ],
+                "options": [
+                  "Because pilot trials are frequently replaced by revised materials for the main study",
+                  "Because Week 1 is always recorded in Section 1",
+                  "Because scientific tables ignore equipment revisions"
+                ],
+                "answer": "Because pilot trials are frequently replaced by revised materials for the main study",
+                "explanation": "Listening for adjustment cues ('switched completely to', 'instead') prevents writing discarded pilot-stage bait."
+              },
+              {
+                "id": "m5-l4-r3",
+                "prompt": "Which spelling of these two high-mortality Section 3 scientific words earns full marks?",
+                "expectedKeyPoints": [
+                  "laboratory (l-a-b-o-r-a-t-o-r-y)",
+                  "thermometer (t-h-e-r-m-o-m-e-t-e-r)"
+                ],
+                "options": [
+                  "labratory & thermomiter",
+                  "laboratory & thermometer",
+                  "labortory & thermometre"
+                ],
+                "answer": "laboratory & thermometer",
+                "explanation": "Exact vowel accuracy protects earned listening comprehension from zero-mark spelling slips."
+              }
+            ],
+            "errorGenomeTags": [
+              "listening_sec3_pilot_bait_commit",
+              "listening_scientific_spelling_drop",
+              "listening_table_row_anchor_drift"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m5-l5",
@@ -7745,8 +8705,283 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "sentence_summary_completion",
           "short_answer"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Listening — Section 4 Uninterrupted Academic Lecture (Q31–40 Style)",
+            "timeBudgetLabel": "45s Extended Pre-Read Window (NO Mid-Lecture Pause!) · Single Play Only",
+            "scoreWeightLabel": "Section 4 = 10 of 40 Listening Marks · The Band 7.5 -> 8.5 Separator",
+            "targetCriteria": [
+              "RAW_ACCURACY",
+              "SPELLING_WORD_LIMIT",
+              "TIME_PACING"
+            ],
+            "band6CeilingTrap": "Waiting for exact printed sentence keywords to appear verbatim in a Section 4 monologue—when the lecturer actually paraphrases the sentence stem and drops the exact target word inside a natural signpost transition—leaves blank lines and panic.",
+            "band75TargetShift": "Use the 45-second pre-read window to predict every gap's exact grammatical class (plural noun, uncountable noun, adjective) and underline structural heading signposts ('Historical Context', 'Clinical Mechanism', 'Urban Cooling Remedies') that announce each new block aloud.",
+            "postU24ScopeNote": "Builds on extended academic listening and signpost recognition from Core Units 1–24 and shifts directly into uninterrupted Section 4 note/summary completion. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u1",
+                "coreLessonId": "u1-l1",
+                "prerequisiteSkillLabel": "Retaining key spoken concepts during uninterrupted extended input"
+              },
+              {
+                "coreUnitId": "u17",
+                "coreLessonId": "u17-l1",
+                "prerequisiteSkillLabel": "Identifying signpost shifts between background claims and findings"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Catching a Train Using Station Announcement Boards Instead of Counting Trees",
+            "everydayMentalModel": "Section 4 has NO middle break—all 10 questions roll continuously like an express train. Trying to match every tiny printed word is like counting individual trees outside the window and missing your station. Band 8.0 listeners watch the bold Section Headings and lecturer signposts ('Turning now to physiological impacts...', 'What, then, can city planners deploy?'). Those station announcements tell you the exact second your target gap is arriving—and your pre-predicted word class (singular noun vs. plural noun) catches the answer cleanly.",
+            "urduMentalModel": "سیکشن 4 ایک مسلسل یونیورسٹی لیکچر ہے جس کے درمیان کوئی وقفہ نہیں ہوتا۔ لیکچر شروع ہونے سے پہلے 45 سیکنڈ میں ہر سوال کی سرخی (Heading) اور خالی جگہ کی گرامر (واحد اسم، جمع اسم یا صفت) کا اندازہ لگا لیں۔ پروفیسر کے موڑ والے جملوں ('Turning now to...', 'By contrast...') پر کان رکھیں تاکہ آپ کو بروقت پتہ چل جائے کہ اگلا جواب کب آنے والا ہے۔",
+            "oneLineTakeaway": "Predict grammatical class + singular/plural form before Play, track lecturer signpost transitions as section markers, and write the exact spoken word without changing its form."
+          },
+          "coreConcept": {
+            "principleTitle": "Zero-Break Signpost Tracking, Paraphrase Stems & Grammatical-Fit Prediction",
+            "explanation": "Section 4 is an uninterrupted academic lecture where the printed summary paraphrases the lecturer's surrounding sentence while requiring the EXACT spoken word(s) inside the blank. Three habits drive 9–10/10 Section 4 accuracy: (1) Word-Class & Inflection Prediction—inspect the word immediately before and after every blank ('improves overnight ___' -> uncountable/plural noun; 'reduces ___ stress' -> adjective/noun modifier; 'two main ___' -> plural noun ending in -s); (2) Signpost Radar—lecturers explicitly announce transitions ('Moving from causes to clinical outcomes...', 'Surprisingly, early assumptions proved mistaken...'); and (3) Dual-Line Eye Tracking—keep one eye on the current blank AND the next heading so if the lecturer speaks past Q2 unexpectedly, you snap immediately to Q3 without losing the rest of the lecture.",
+            "band6Specimen": {
+              "label": "Band 6.0 Lecture Habit (Waiting for Verbatim Stem + Singular/Plural Slip)",
+              "excerpt": "Printed: 'Asphalt streets release stored ___ after sunset.' Audio: 'Dark paving radiates accumulated heat back into bedrooms overnight.' Band 6 Result: Misses 'heat' while waiting to hear 'asphalt streets release'.",
+              "weaknessSummary": "Listened for exact printed words ('asphalt streets release') instead of recognizing the paraphrase ('dark paving radiates accumulated') and locking the predicted uncountable noun ('heat')."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Lecture Habit (Paraphrase Recognition + Exact Spoken Word)",
+              "excerpt": "Predicted uncountable noun after 'stored' -> hears 'radiates accumulated heat' -> writes exact spoken noun 'heat' and glides eyes straight to the next heading.",
+              "strengthSummary": "Anticipates grammatical slot and paraphrase equivalents, capturing the exact spoken word effortlessly on a single play."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "RAW_ACCURACY",
+                "note": "In Section 4 completion tasks, the target word appears verbatim in the audio even though the surrounding printed sentence is paraphrased."
+              },
+              {
+                "criterion": "SPELLING_WORD_LIMIT",
+                "note": "Verify grammatical fit ('a + singular', 'plural verb + plural -s') and exact spelling on academic vocabulary ('ventilation', 'insulation', 'cardiovascular')."
+              },
+              {
+                "criterion": "TIME_PACING",
+                "note": "Track both your active question and the bold heading right below it so zero-break pacing never catches you behind."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Spend your 45-second pre-read underlining bold subheadings and tagging every blank with [N-sing], [N-pl], or [Adj].",
+              "Expect the sentence before the blank to be paraphrased in speech ('older residents' -> 'elderly cohorts'; 'block' -> 'impede').",
+              "Listen closely for contrastive signposts ('Yet recent sleep-lab trials reveal...', 'Rather than cooling air indoors...') that reject an outdated theory before giving the real finding.",
+              "Check plural -s endings and academic spelling immediately after the monologue concludes."
+            ],
+            "microCheck": {
+              "prompt": "A Section 4 sentence reads: 'Passive night-time ___ lowers bedroom temperatures without straining power grids' (ONE WORD ONLY). The lecturer says: 'Natural cross-ventilation drops indoor heat.' Which answer fits cleanly?",
+              "awkwardBand6Sentence": "Write 'natural cross-ventilation' (2 words) or 'ventilating' (wrong word class).",
+              "naturalBand8Sentence": "Write 'ventilation' or 'cross-ventilation' (1 word, exact noun matching 'Passive night-time ___').",
+              "why": "Respects the ONE WORD ONLY constraint and matches the predicted uncountable noun slot after 'night-time'."
+            }
+          },
+          "mastery": {
+            "kind": "listening",
+            "playedOnce": true,
+            "previewSeconds": 45,
+            "section": 4,
+            "contextSummary": "Public-health researcher Prof. Alistair Nair delivers an uninterrupted Section 4 university lecture on urban heat-island sleep disruption and passive municipal cooling architecture.",
+            "scriptTurns": [
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Good afternoon. Today we examine why rising night-time temperatures inside dense cities are emerging as a major silent driver of chronic health decline."
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Many observers focus purely on afternoon heatwaves, yet epidemiologists increasingly warn that stubbornly warm nights are far more damaging because the human body cannot recover."
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Why do city blocks stay hot after dark? Dark rooftops and dense concrete absorb solar radiation all afternoon and slowly release trapped heat back into surrounding streets overnight."
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Turning now to clinical sleep findings: early surveys blamed traffic noise for summer insomnia, yet controlled bedroom trials point directly to elevated core body temperature.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "When ambient bedroom air stays above twenty-six degrees, deep restorative sleep fragments sharply, elevating overnight cortisol levels and placing sustained strain on cardiovascular health."
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Crucially, this burden is unevenly distributed across neighborhoods. Hospital admissions rise steepest among elderly residents occupying top-floor flats with minimal shade."
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Let us shift from diagnosis to urban remedies. At first glance, widespread domestic air conditioning looks like the simplest cure—yet heavy compressor exhaust actually warms narrow alleys further.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Instead, urban climatologists advocate passive cooling measures that require zero extra grid electricity. First, coating flat roofs with reflective pale pigments cuts daytime thermal absorption dramatically."
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Second, restoring shaded street canopies and permeable parks channels cooler evening breezes along residential corridors—a principle known as urban ventilation."
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Finally, several pilot cities pair street-level cooling maps with community night shelters—originally opened only during winter storms, yet now operating as cooled refuges throughout July and August.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Prof. Alistair Nair",
+                "voiceHint": "male",
+                "line": "Taken together, protecting overnight thermal recovery through passive architecture safeguards longevity while slashing peak municipal power demand."
+              }
+            ],
+            "questions": [
+              {
+                "id": "m5-l5-q1",
+                "archetype": "sentence_summary_completion",
+                "prompt": "Dark roofs and dense concrete radiate stored ___ into residential streets after sunset (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "heat"
+                ],
+                "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'."
+              },
+              {
+                "id": "m5-l5-q2",
+                "archetype": "sentence_summary_completion",
+                "prompt": "Fragmented sleep in warm bedrooms raises stress hormones and puts sustained pressure on ___ health (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "cardiovascular"
+                ],
+                "distractorTrapNote": "'Traffic noise' was a rejected early assumption; the clinical trial links warm bedrooms to elevated cortisol and 'cardiovascular' health.",
+                "highMortalitySpellingWord": "cardiovascular"
+              },
+              {
+                "id": "m5-l5-q3",
+                "archetype": "sentence_summary_completion",
+                "prompt": "Applying reflective pale ___ to flat roofs significantly lowers daytime solar absorption (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "pigments"
+                ],
+                "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'."
+              },
+              {
+                "id": "m5-l5-q4",
+                "archetype": "sentence_summary_completion",
+                "prompt": "Shaded green corridors channel evening breezes through cities—a passive process termed urban ___ (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "ventilation"
+                ],
+                "distractorTrapNote": "Listen for the explicit definition signpost 'a principle known as urban ventilation' (check exact spelling: v-e-n-t-i-l-a-t-i-o-n).",
+                "highMortalitySpellingWord": "ventilation"
+              },
+              {
+                "id": "m5-l5-q5",
+                "archetype": "short_answer",
+                "prompt": "Which external building fixture blocks midday solar glare better than lightweight indoor curtains? (NO MORE THAN TWO WORDS):",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "window shutters",
+                  "shutters"
+                ],
+                "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'."
+              },
+              {
+                "id": "m5-l5-q6",
+                "archetype": "short_answer",
+                "prompt": "Which demographic group living in unshaded top-floor flats experiences the steepest jump in hospital admissions? (NO MORE THAN TWO WORDS):",
+                "maxWords": 2,
+                "acceptedAnswers": [
+                  "elderly residents",
+                  "the elderly"
+                ],
+                "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'."
+              }
+            ]
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 150-Second Section 4 Lecture Signpost Sprint",
+            "timeLimitSec": 150,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m5-l5-r1",
+                "prompt": "How is Section 4 structurally different from Sections 1–3 in official IELTS Listening pacing?",
+                "expectedKeyPoints": [
+                  "There is NO mid-section pause during the lecture",
+                  "You receive one extended pre-read window before all 10 questions roll continuously"
+                ],
+                "options": [
+                  "Section 4 pauses after every two questions so you can review notes",
+                  "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+                  "Section 4 audio is played twice automatically"
+                ],
+                "answer": "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+                "explanation": "Because Section 4 has zero mid-lecture break, previewing headings and word classes beforehand is essential."
+              },
+              {
+                "id": "m5-l5-r2",
+                "prompt": "In Section 4 sentence completion, why should you NOT wait to hear the printed sentence word-for-word?",
+                "expectedKeyPoints": [
+                  "The printed stem paraphrases the lecturer's phrasing while the gap requires the exact spoken word",
+                  "Tracking meaning and word class beats verbatim keyword matching"
+                ],
+                "options": [
+                  "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+                  "Because you must invent your own synonyms instead of writing words from the audio",
+                  "Because Section 4 questions appear in random scrambled order"
+                ],
+                "answer": "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+                "explanation": "Recognizing stem paraphrases ('radiate stored' = 'slowly release trapped') lets you grab the verbatim target noun cleanly."
+              },
+              {
+                "id": "m5-l5-r3",
+                "prompt": "What does pre-tagging a blank like 'Applying reflective pale ___ cuts thermal absorption' with [Plural Noun] protect you from?",
+                "expectedKeyPoints": [
+                  "Dropping the final plural -s ('pigment' instead of 'pigments')",
+                  "Ensures strict grammatical fit in the completed summary"
+                ],
+                "options": [
+                  "Choosing the wrong compass direction",
+                  "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+                  "Exceeding the 250-word writing floor"
+                ],
+                "answer": "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+                "explanation": "Grammatical-fit prediction prevents silent plural-s omissions in rapid university lectures."
+              }
+            ],
+            "errorGenomeTags": [
+              "listening_sec4_verbatim_stem_wait",
+              "listening_sec4_signpost_miss",
+              "listening_sec4_plural_s_drop"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m5-l6",
@@ -7793,11 +9028,297 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           "sentence_summary_completion",
           "matching_speakers_opinions"
         ],
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Listening — Integrated Stamina Drill: Plural-S, Hyphens & High-Mortality Spelling",
+            "timeBudgetLabel": "Full-Exam Pacing Mindset · 30m Single-Play Stamina + 2m/10m Final Audit",
+            "scoreWeightLabel": "40 Questions · Crossing From 29/40 (Band 6.5) to 35/40 (Band 8.0)",
+            "targetCriteria": [
+              "RAW_ACCURACY",
+              "SPELLING_WORD_LIMIT",
+              "TIME_PACING"
+            ],
+            "band6CeilingTrap": "Losing 5–6 marks across a full 30-minute listening sitting NOT from failing to understand English, but from quiet plural-`-s` drops ('commuter' instead of 'commuters'), high-mortality spelling slips ('infrastracture', 'scedule'), and mental freeze after one missed blank.",
+            "band75TargetShift": "Apply a disciplined 3-Pass Post-Audio Audit (1. Word-Limit Check -> 2. Grammar & Plural-`-s` Agreement Check -> 3. High-Mortality Spelling Check) combined with instant 'Drop-and-Snap' focus recovery whenever any single detail slips past.",
+            "postU24ScopeNote": "Unifies your full Core Unit 1–24 listening stamina and constraint checking into a Band 8.0 full-paper exam routine. Open either Spiral Foundation Bridge below anytime.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u24",
+                "coreLessonId": "u24-l5",
+                "prerequisiteSkillLabel": "Recovering focus immediately after a missed word without losing the next cue"
+              },
+              {
+                "coreUnitId": "u11",
+                "coreLessonId": "u11-l5",
+                "prerequisiteSkillLabel": "Checking word-limit and grammatical-fit constraints systematically"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "The Pilot's Final Runway Checklist After Landing the Plane",
+            "everydayMentalModel": "Hearing the right answers during a 30-minute IELTS Listening exam is flying the plane safely to the runway; your post-audio audit is locking the brakes before parking. Countless Band 6.5 test-takers actually understood 35/40 answers—then gave back 6 marks because they wrote 'commuter' instead of 'commuters' after 'daily', dropped the silent 'h' in 'schedule', or left an extra 'the' in a one-word box. A calm 90-second grammar-and-spelling sweep rescues those exact 6 marks—jumping straight from Band 6.5 to Band 8.0!",
+            "urduMentalModel": "مکمل 30 منٹ کے آئیلٹس لسننگ امتحان میں اکثر طلبہ انگریزی سمجھنے کے باوجود 5 سے 6 نمبر معمولی غلطیوں (جیسے جمع کا 's' بھول جانا، schedule یا infrastructure کے ہجے غلط لکھنا، یا ایک سوال چھوٹنے پر اگلے تین سوالوں پر گھبرا جانا) میں گنوا دیتے ہیں۔ آڈیو کے بعد ہمیشہ تین مراحل میں نظرثانی کریں: الفاظ کی حد، گرامر اور جمع-واحد کی مطابقت، اور مشکل الفاظ کے ہجے۔",
+            "oneLineTakeaway": "Recover instantly after any missed cue so errors never snowball, then run a 3-pass post-audio audit on word limits, plural-s grammar, and high-mortality spelling."
+          },
+          "coreConcept": {
+            "principleTitle": "Drop-and-Snap Focus Recovery & The 3-Pass Band-8.0 Transfer Audit",
+            "explanation": "On the official IELTS Listening curve, moving from 29/40 (Band 6.5) to 35/40 (Band 8.0) requires recovering just 6 preventable marks across 40 items! Master two capstone disciplines: (1) Drop-and-Snap Stamina—if you miss Q24, freeze zero seconds mourning it; snap your eyes directly onto Q25's anchor keyword so a 1-mark slip never turns into a 4-mark collapse; and (2) The 3-Pass Post-Audio Audit—Pass 1 checks every word limit (verifying hyphenated compounds like 'cross-platform' = 1 word and stripping accidental 'a/the'); Pass 2 reads each completed sentence silently to catch missing plural `-s` endings ('synchronized bus ___ allow...' -> plural 'schedules', 'daily ___ save...' -> plural 'commuters'); Pass 3 inspects high-mortality IELTS spelling traps letter-by-letter ('infrastructure', 'schedules', 'accommodation', 'maintenance', 'laboratory').",
+            "band6Specimen": {
+              "label": "Band 6.5 Transfer Sheet (Understanding Correct, 4 Preventable Audit Losses)",
+              "excerpt": "Q1: scedule (dropped 'h' & plural 's') | Q2: infastructure (dropped first 'r') | Q5: a cross-platform (2 words on 1-word limit) | Q6: commuter (missing plural '-s' before 'rely').",
+              "weaknessSummary": "The listener understood every spoken concept accurately yet forfeited 4 straight marks—nearly an entire IELTS Band—because they skipped a structured post-audio grammar and spelling sweep."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Audited Answer Sheet (Zero Preventable Losses)",
+              "excerpt": "Q1: schedules | Q2: infrastructure | Q5: cross-platform | Q6: commuters.",
+              "strengthSummary": "Every plural inflection fits the sentence verb grammatically, hyphenated compound obeys ONE WORD ONLY, and high-mortality spelling is verified letter by letter."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "RAW_ACCURACY",
+                "note": "In multi-archetype drills mixing tables, speaker matching, and summaries, switch mental modes cleanly during each transition cue."
+              },
+              {
+                "criterion": "SPELLING_WORD_LIMIT",
+                "note": "Because soft final /s/ sounds often vanish in fast connected speech ('commuters rely' sounds like 'commuter rely'), syntactic grammar checking catches plural -s even when the ear barely hears it!"
+              },
+              {
+                "criterion": "TIME_PACING",
+                "note": "Use the final review window strictly for grammar-fit and spelling verification—never change a settled answer purely from panic."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Read surrounding verbs ('allow', 'rely', 'require' = plural subject!) during preview so you know a plural -s is mandatory before the audio even starts.",
+              "When switching from table completion to opinion matching mid-recording, take one calm breath and scan the A–D matching options immediately.",
+              "If one cue flies past, apply Drop-and-Snap: write nothing or a quick placeholder and jump directly to the next anchor.",
+              "Before clicking Check Answers, run the 3-Pass Audit: (1) Max Words & Hyphens, (2) Singular/Plural Grammar Fit, (3) High-Mortality Spelling."
+            ],
+            "microCheck": {
+              "prompt": "A summary reads: 'Over 40,000 daily ___ rely on integrated bus-rail transfers' (ONE WORD ONLY). In fast speech, 'commuters rely' blends smoothly. Which audited entry earns the mark?",
+              "awkwardBand6Sentence": "Write 'commuter' because the soft 's' was hard to hear in fast speech.",
+              "naturalBand8Sentence": "Write 'commuters' because both '40,000' and the plural verb 'rely' grammatically mandate the plural '-s' inflection.",
+              "why": "Using syntactic grammar checking rescues plural '-s' marks even when connected speech softens the final consonant."
+            }
+          },
+          "mastery": {
+            "kind": "listening",
+            "playedOnce": true,
+            "previewSeconds": 40,
+            "section": 3,
+            "contextSummary": "Transport planner Prof. Mercer reviews an intercity high-speed rail and bus-rapid-transit integration audit with postgraduate fellows Sana and David across table data, stakeholder attitudes, and final summary notes.",
+            "scriptTurns": [
+              {
+                "speaker": "Prof. Mercer",
+                "voiceHint": "male",
+                "line": "Welcome back, Sana and David. Let us synthesize all three sections of your regional transit integration audit—starting with the operational table."
+              },
+              {
+                "speaker": "Sana",
+                "voiceHint": "female",
+                "line": "First, many riders assumed slow ticket queues caused missed connections, yet our timing audit proved mismatched bus schedules were the real bottleneck.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "David",
+                "voiceHint": "male",
+                "line": "Right—aligning feeder bus schedules with express rail arrivals immediately cut average transfer waits from eighteen minutes down to four."
+              },
+              {
+                "speaker": "Prof. Mercer",
+                "voiceHint": "male",
+                "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?"
+              },
+              {
+                "speaker": "Sana",
+                "voiceHint": "female",
+                "line": "Carriages came second—after safety inspections, the panel prioritized upgrading bridge and signaling infrastructure before ordering extra rolling stock.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Prof. Mercer",
+                "voiceHint": "male",
+                "line": "Good—infrastructure first. Now let us match stakeholder attitudes from your interviews. What was the Regional Bus Operators Union's main concern?"
+              },
+              {
+                "speaker": "David",
+                "voiceHint": "male",
+                "line": "We expected them to resist unified fare cards, yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Sana",
+                "voiceHint": "female",
+                "line": "Meanwhile, suburban shopkeepers initially complained about construction dust, though their primary long-term demand is secure evening bicycle parking near station exits.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Prof. Mercer",
+                "voiceHint": "male",
+                "line": "Now for your executive summary notes. Which station layout feature shortened transfers most dramatically for mobility-impaired travelers?"
+              },
+              {
+                "speaker": "David",
+                "voiceHint": "male",
+                "line": "Escalator banks helped slightly, yet replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses.",
+                "isDistractorTurn": true
+              },
+              {
+                "speaker": "Sana",
+                "voiceHint": "female",
+                "line": "And our final projection shows that over forty thousand daily commuters rely on these combined corridors—cutting private car volume by nearly a quarter."
+              },
+              {
+                "speaker": "Prof. Mercer",
+                "voiceHint": "male",
+                "line": "Excellent synthesis—audit every spelling and plural ending on your final brief before sending it to the Transport Ministry."
+              }
+            ],
+            "questions": [
+              {
+                "id": "m5-l6-q1",
+                "archetype": "form_note_table_completion",
+                "prompt": "Operational Table 1 — Mismatched feeder bus ___ were the true cause of missed rail connections (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "schedules"
+                ],
+                "distractorTrapNote": "'Ticket queues' was the mistaken assumption; the plural verb 'were' confirms plural 'schedules' (watch the silent 'h': s-c-h-e-d-u-l-e-s).",
+                "highMortalitySpellingWord": "schedules"
+              },
+              {
+                "id": "m5-l6-q2",
+                "archetype": "form_note_table_completion",
+                "prompt": "Operational Table 2 — Municipal panel prioritized upgrading bridge and signaling ___ before new trains (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "infrastructure"
+                ],
+                "distractorTrapNote": "'Carriages' came second; lock exact spelling on 'infrastructure' (watch both 'r's: i-n-f-r-a-s-t-r-u-c-t-u-r-e).",
+                "highMortalitySpellingWord": "infrastructure"
+              },
+              {
+                "id": "m5-l6-q3",
+                "archetype": "matching_speakers_opinions",
+                "prompt": "Stakeholder Attitude 1 — Regional Bus Operators Union's genuine main concern:",
+                "options": [
+                  "A — Preserving dedicated bus curb lanes along ring roads",
+                  "B — Cancelling unified electronic fare cards",
+                  "C — Adding secure evening bicycle parking near exits",
+                  "D — Reducing intercity train ticket fares"
+                ],
+                "acceptedAnswers": [
+                  "A",
+                  "A — Preserving dedicated bus curb lanes along ring roads"
+                ],
+                "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A)."
+              },
+              {
+                "id": "m5-l6-q4",
+                "archetype": "matching_speakers_opinions",
+                "prompt": "Stakeholder Attitude 2 — Suburban shopkeepers' primary long-term demand:",
+                "options": [
+                  "A — Preserving dedicated bus curb lanes along ring roads",
+                  "B — Cancelling unified electronic fare cards",
+                  "C — Adding secure evening bicycle parking near exits",
+                  "D — Reducing intercity train ticket fares"
+                ],
+                "acceptedAnswers": [
+                  "C",
+                  "C — Adding secure evening bicycle parking near exits"
+                ],
+                "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C)."
+              },
+              {
+                "id": "m5-l6-q5",
+                "archetype": "sentence_summary_completion",
+                "prompt": "Replacing steep footbridges with level ___ walkways streamlined transfers for mobility-impaired travelers (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "cross-platform"
+                ],
+                "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules."
+              },
+              {
+                "id": "m5-l6-q6",
+                "archetype": "sentence_summary_completion",
+                "prompt": "Over forty thousand daily ___ rely on these integrated transit corridors each weekday (ONE WORD ONLY):",
+                "maxWords": 1,
+                "acceptedAnswers": [
+                  "commuters"
+                ],
+                "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing."
+              }
+            ]
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Full-Exam Transfer Audit Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m5-l6-r1",
+                "prompt": "What is the exact 3-Pass sequence for your post-audio Listening audit before submitting?",
+                "expectedKeyPoints": [
+                  "Pass 1: Word Limits & Hyphens",
+                  "Pass 2: Singular/Plural & Grammar Fit; Pass 3: High-Mortality Spelling"
+                ],
+                "options": [
+                  "Pass 1: Rewrite every answer into synonyms; Pass 2: Add articles; Pass 3: Guess blanks",
+                  "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+                  "Leave answers unchecked so you do not doubt yourself"
+                ],
+                "answer": "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+                "explanation": "A structured 3-Pass audit routinely rescues 4–6 preventable marks across a 40-question Listening exam."
+              },
+              {
+                "id": "m5-l6-r2",
+                "prompt": "Which spelling pair for high-mortality IELTS Listening transport nouns earns full marks?",
+                "expectedKeyPoints": [
+                  "schedules (with 'ch') and infrastructure (with 'fra-struc')",
+                  "Single-letter drops score zero"
+                ],
+                "options": [
+                  "scedules & infastructure",
+                  "schedules & infrastructure",
+                  "shedule & infrastracture"
+                ],
+                "answer": "schedules & infrastructure",
+                "explanation": "Exact spelling on 'schedules' and 'infrastructure' protects hard-earned comprehension marks."
+              },
+              {
+                "id": "m5-l6-r3",
+                "prompt": "Why does 'cross-platform' pass a ONE WORD ONLY constraint while 'the cross-platform' scores zero?",
+                "expectedKeyPoints": [
+                  "Hyphenated compounds count as 1 word",
+                  "Adding 'the' raises the word count to 2 words and triggers automatic word-limit failure"
+                ],
+                "options": [
+                  "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+                  "Because articles are only accepted in Section 1",
+                  "Because hyphens are deleted during grading"
+                ],
+                "answer": "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+                "explanation": "Respecting hyphenated single-word rules while stripping unnecessary articles prevents avoidable word-limit penalties."
+              }
+            ],
+            "errorGenomeTags": [
+              "listening_plural_s_transfer_loss",
+              "listening_high_mortality_spelling",
+              "listening_stamina_drop_and_snap"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       }
     ],
-    "authoredLessonCount": 1,
+    "authoredLessonCount": 6,
     "totalSlotCount": 6
   },
   {
@@ -8043,8 +9564,166 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           }
         ],
         "speakingPartFocus": "part2_long_turn",
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Speaking — Part 2 Individual Long Turn (60s Prep + 120s Uninterrupted Monologue)",
+            "timeBudgetLabel": "1 Minute Structured Scratchpad Planning · Up to 2 Full Minutes Continuous Delivery",
+            "scoreWeightLabel": "25% of Overall Band · Equal 4-Criterion Split (FC 25% · LR 25% · GRA 25% · P 25%)",
+            "targetCriteria": [
+              "FC",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Spending the 60-second prep window writing two full scripted sentences, then answering all four cue-card bullets mechanically in 55 seconds and running out of material—triggering awkward silence, circular repetition, and a Band 6.0 Fluency & Coherence cap.",
+            "band75TargetShift": "Mapping a 4-Quadrant Keyword Notepad (Past Context -> Turning-Point Moment -> Present Shift -> Future Reflection) during the 60-second prep window so you glide smoothly across past, present, and conditional tenses for a complete 110–120 seconds.",
+            "postU24ScopeNote": "Part 2 transforms the past-tense narrative habits and monologue transitions built in Core Units 6 and 12 into a sustained, examiner-rated 2-minute spoken architecture. Use either Spiral Foundation Bridge below anytime if you want a focused refresher.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u12",
+                "coreLessonId": "u12-l1",
+                "prerequisiteSkillLabel": "Setting time, place, and narrative background smoothly in past tense"
+              },
+              {
+                "coreUnitId": "u6",
+                "coreLessonId": "u6-l1",
+                "prerequisiteSkillLabel": "Organizing an uninterrupted multi-minute spoken monologue with clear transitions"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "4-Quadrant Road Map vs. Reading a Shopping List Out Loud",
+            "everydayMentalModel": "Think of the 2-minute cue card like telling a captivating short documentary in four chapters. Candidates who treat the four cue-card bullets like a checklist ('Where: Samarkand. When: October. Who: my uncle. Why: it was nice.') finish in 45 seconds and stare blankly at the examiner. Instead, draw a quick cross on your scratchpad to make four boxes: Background Before, The Key Turning Point, How It Changed You Today, and What You Hope to Do Next. Jot down only 2–3 trigger words per box—never full sentences—so your eyes glance down once every 30 seconds and your story naturally runs until the examiner gently says 'Thank you.'",
+            "urduMentalModel": "آئیلٹس اسپیکنگ پارٹ 2 میں 60 سیکنڈ کی تیاری کے دوران پورے جملے لکھنا سب سے بڑی غلطی ہے، کیونکہ بولتے وقت 50 سیکنڈ بعد بات ختم ہو جاتی ہے۔ اس کے بجائے کاغذ پر چار خانے بنائیں: ماضی کا پس منظر، اہم واقعہ، آج کی زندگی پر اثر، اور مستقبل کی خواہش۔ ہر خانے میں صرف دو یا تین اشارے والے الفاظ لکھیں۔ اس طرح آپ کی گفتگو ماضی، حال اور مستقبل کے زمانوں میں روانی سے پورے دو منٹ تک چلتی ہے۔",
+            "oneLineTakeaway": "Plan Part 2 with a 4-Quadrant Temporal Keyword Notepad (Past -> Turning Point -> Present -> Future) to sustain 120 seconds effortlessly and display multi-tense GRA."
+          },
+          "coreConcept": {
+            "principleTitle": "The 60-Second 4-Quadrant Keyword Notepad & Temporal Narrative Spine",
+            "explanation": "Examiners do not grade you on reading the four cue-card bullets in rigid order—they treat the bullets as scaffolding to help you speak coherently for 1.5 to 2 full minutes. A Band 7.5+ speaker converts the 60-second preparation time into a Temporal Narrative Spine: Quadrant 1 (0–30s: Past Context & Expectation—past continuous + past perfect: 'Before I arrived, I had assumed...'); Quadrant 2 (30–70s: Vivid Turning-Point Episode—past simple + concrete sensory detail); Quadrant 3 (70–100s: Lasting Impact on Present Perspective—present perfect + present simple: 'Ever since that evening, I have paid closer attention to...'); and Quadrant 4 (100–120s: Future Spillover or Hypothetical Reflection—second conditional / future forms: 'If I ever get the chance to return, I would...'). This single architectural habit simultaneously cures early drying-up (FC) and forces wide, natural tense flexibility across four verb systems (GRA) without sounding rehearsed.",
+            "band6Specimen": {
+              "label": "Band 6.0 Part 2 Delivery (Checklist Rush + Early Stall)",
+              "excerpt": "I want to talk about a trip to a historic town. It was in northern Pakistan two years ago. I went with my university friends in summer. We saw old houses and ate traditional food. It changed my perspective because local people were very hospitable and kind. Also the mountains were very nice. Yes, that is why I liked it very much.",
+              "weaknessSummary": "Treats the prompt like a rapid factual checklist using repetitive simple past sentences ('was', 'went', 'saw', 'were'), stalls well before the 90-second mark, and misses the opportunity to show past-perfect, present-perfect, or conditional grammar."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Part 2 Delivery (Temporal Spine + Multi-Tense Architecture)",
+              "excerpt": "One cross-cultural journey that genuinely reshaped how I think about tourism took place two autumns ago in a centuries-old hillside town in Hunza. Prior to that trip, I had always treated travel as a race to tick off famous landmarks, so I arrived with a tightly packed itinerary. Everything shifted on our second evening, when a local woodcarver invited our small group into his courtyard workshop during an unexpected rainstorm. Rather than selling souvenirs, he walked us through how three generations of artisans sourced walnut timber sustainably and adapted traditional geometric motifs for modern homes. Watching that patient craftsmanship completely slowed down my pace of travel. Ever since returning home, I have consciously sought out community-led guesthouses instead of standardized chain hotels, and if I ever organize a study exchange abroad, I would build an entire week around local craft apprenticeships.",
+              "strengthSummary": "Moves smoothly across past perfect ('had always treated'), past simple ('shifted', 'walked us through'), present perfect ('have consciously sought out'), and conditional ('if I ever organize... I would build'), filling 115–120 seconds with zero filler stalls."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "FC",
+                "note": "A 4-quadrant temporal spine eliminates mid-monologue panic because every 30-second segment has a clear narrative destination and organic time transitions ('Prior to that...', 'Everything shifted when...', 'Ever since returning...')."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Deliberately moving from Past Context (past perfect/continuous) through Turning Point (past simple) to Present Impact (present perfect) and Future Reflection (conditionals) demonstrates wide, natural grammatical range."
+              }
+            ],
+            "trapEliminationSteps": [
+              "During the 60-second prep window, jot ONLY 2–3 trigger nouns/verbs per quadrant—never script opening sentences that make you read stiffly off the paper.",
+              "Launch directly into the story ('One journey that genuinely reshaped...') instead of wasting momentum reciting 'Today I am going to talk about the topic given on the card.'",
+              "Anchor Quadrant 2 on ONE specific scene or conversation rather than listing five vague tourist attractions, so you naturally speak with richer detail.",
+              "Use Quadrant 3 ('Ever since...') and Quadrant 4 ('If I ever get the chance...') as built-in runway extensions so you keep speaking fluently until the examiner signals time."
+            ],
+            "microCheck": {
+              "prompt": "You are 75 seconds into your Part 2 Cue Card and have already covered who you went with and what happened. What is the Band 8.0 move for the remaining 40 seconds?",
+              "awkwardBand6Sentence": "So yeah, like I said before, the town was really historic and the food was also very delicious, and I think everybody should travel there someday.",
+              "naturalBand8Sentence": "Ever since that visit, I have been much more mindful about choosing locally owned stays rather than package tours, and if I ever travel with my younger sister next year, I would love to introduce her to that same workshop.",
+              "why": "Transitioning into present-perfect reflection and a future conditional unlocks fresh meaning and high-band GRA instead of repeating earlier adjectives."
+            }
+          },
+          "mastery": {
+            "kind": "speaking",
+            "partFocus": "part2_long_turn",
+            "cueCard": {
+              "topicPrompt": "Describe a memorable cross-cultural trip, local festival, or historic town you visited that changed your perspective.",
+              "bulletPrompts": [
+                "where and when you went",
+                "who you were with or whom you met there",
+                "what unexpected experience happened during the visit",
+                "and explain how this experience changed the way you view travel or culture"
+              ],
+              "prepSeconds": 60,
+              "speakSeconds": 120,
+              "modelTemporalSpineNotes": [
+                "Q1 Past Context (0–30s): Autumn trip to a historic market town; before arriving, had assumed tourism meant rushing through photo spots.",
+                "Q2 Turning Point (30–70s): Unexpected rainstorm led to a candid tea conversation with a third-generation ceramic artisan about preserving local heritage.",
+                "Q3 Present Impact (70–100s): Ever since returning, have prioritized community-run guesthouses and slower cultural immersion over checklist sightseeing.",
+                "Q4 Future Reflection (100–120s): If given the chance to visit another historic region, would plan fewer stops and spend time learning a local craft."
+              ]
+            },
+            "rubricFocusNotes": {
+              "FC": "Sustain an uninterrupted, cohesive narrative for 100–120 seconds (roughly 170–240 words) using clear temporal signposts ('Prior to...', 'What shifted everything was...', 'Ever since...').",
+              "LR": "Weave vivid travel and culture collocations ('community-led tourism', 'cultural immersion', 'tightly packed itinerary', 'living heritage') naturally into your anecdote.",
+              "GRA": "Showcase at least three distinct time frames accurately—past perfect/past simple for the story, present perfect for lasting impact, and a future or conditional reflection to close.",
+              "P": "Pace yourself calmly at conversational speed—brief pauses between narrative quadrants sound poised and intelligible, whereas rushing leads to early stalls."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Part 2 Architecture & Temporal Spine Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m6-l2-r1",
+                "prompt": "What is the most effective way to use your 60-second preparation notepad before the IELTS Speaking Part 2 monologue?",
+                "expectedKeyPoints": [
+                  "Write concise keyword triggers across 4 temporal quadrants rather than full sentences",
+                  "Plan Past Context -> Turning Point -> Present Impact -> Future Reflection"
+                ],
+                "options": [
+                  "Write full introductory sentences word for word so you can read them aloud accurately",
+                  "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+                  "Ignore the notepad and try to memorize ten advanced idioms before speaking"
+                ],
+                "answer": "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+                "explanation": "Keyword triggers keep eye contact natural, prevent mechanical reading, and guarantee enough narrative material to fill a full 120 seconds."
+              },
+              {
+                "id": "m6-l2-r2",
+                "prompt": "Why does moving through Past -> Turning Point -> Present -> Future boost Grammatical Range & Accuracy (GRA) automatically?",
+                "expectedKeyPoints": [
+                  "Naturally elicits past perfect, past simple, present perfect, and conditional structures",
+                  "Avoids staying locked in repetitive simple-past clauses"
+                ],
+                "options": [
+                  "Because the examiner awards bonus points whenever a candidate mentions the future tense twice",
+                  "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+                  "Because IELTS Part 2 requires candidates to speak only in the present tense"
+                ],
+                "answer": "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+                "explanation": "Authentic multi-tense shifting proves grammatical flexibility far better than memorizing isolated complex structures."
+              },
+              {
+                "id": "m6-l2-r3",
+                "prompt": "What happens if a candidate finishes a Part 2 Cue Card in only 50 seconds?",
+                "expectedKeyPoints": [
+                  "Severe under-run caps Fluency & Coherence because sustained speech is not demonstrated",
+                  "Examiner may prompt for more or record limited length of turn"
+                ],
+                "options": [
+                  "Nothing—finishing early is rewarded as conciseness",
+                  "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+                  "The examiner automatically skips Part 3 to save time"
+                ],
+                "answer": "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+                "explanation": "Part 2 specifically tests whether you can sustain coherent, extended speech for close to 2 minutes without stalling."
+              }
+            ],
+            "errorGenomeTags": [
+              "speaking_part2_under_run_stall",
+              "speaking_part2_over_scripted_notes",
+              "speaking_single_tense_narration"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m6-l3",
@@ -8081,8 +9760,171 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           }
         ],
         "speakingPartFocus": "part2_long_turn",
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Speaking — Part 2 Sustained Long Turn (Lexical Precision & Live Self-Repair)",
+            "timeBudgetLabel": "60s Planning · 120s Sustained Delivery with Natural Paraphrase & Smooth Recovery",
+            "scoreWeightLabel": "25% of Overall Band · Spotlight on LR + FC + GRA Under 2-Minute Pressure",
+            "targetCriteria": [
+              "FC",
+              "LR",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Freezing mid-sentence with loud 'uhh... sorry... how do you say?' hesitation whenever a single rare vocabulary word slips your mind, or relying on vague blanket adjectives ('very old', 'very nice', 'very famous') across the entire 2-minute talk.",
+            "band75TargetShift": "Deploying domain-specific descriptive collocations ('meticulously restored', 'intricate stonework', 'living archive') and recovering seamlessly from word-search moments with natural Band 8.0 self-repair bridges ('or rather, to put it more precisely...', 'what struck me most was...').",
+            "postU24ScopeNote": "Drawing on the descriptive scene-building of Core Unit 4 and reflective storytelling of Core Unit 16, this lesson trains examiner-ready lexical precision and mid-flight self-correction during a full 120-second monologue.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u4",
+                "coreLessonId": "u4-l2",
+                "prerequisiteSkillLabel": "Describing vivid places and personal experiences with rich detail"
+              },
+              {
+                "coreUnitId": "u16",
+                "coreLessonId": "u16-l5",
+                "prerequisiteSkillLabel": "Extending concrete anecdotes with reflection and takeaway"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "A Jazz Musician Turning a Slip Into a Smooth Riff vs. Stopping the Band",
+            "everydayMentalModel": "Even native speakers forget a word or pick a slightly imprecise noun halfway through a 2-minute story. A Band 6.0 speaker slams on the brakes ('Sorry, I forgot the word... uhh...'), breaking the rhythm for everyone listening. A Band 8.0 speaker behaves like an experienced jazz musician: they glide straight past the tiny slip with a natural paraphrase ('or rather, a curved stone archway—I suppose you would call it a vaulted gallery') and keep the groove moving. Meanwhile, swapping flat adjectives like 'very old and nice' for sharp collocations like 'weathered sandstone facade' paints a movie scene in the examiner's mind.",
+            "urduMentalModel": "دو منٹ کی مسلسل گفتگو کے دوران اگر کوئی ایک خاص انگریزی لفظ ذہن سے نکل جائے تو رک کر 'Sorry, I forgot the word' کہنا روانی کو توڑ دیتا ہے۔ ماہر بولنے والے خاموش ہونے کے بجائے فوراً متبادل وضاحت استعمال کرتے ہیں جیسے 'or rather, to put it more accurately...'۔ اسی طرح 'very old' اور 'very nice' جیسے کمزور الفاظ کے بجائے 'meticulously restored' یا 'intricate craftsmanship' جیسے قدرتی مرکبات استعمال کرنے سے آپ کا بینڈ تیزی سے 7.5+ کی طرف جاتا ہے۔",
+            "oneLineTakeaway": "Replace generic adjectives with vivid domain collocations, and bridge any mid-sentence word slip with smooth paraphrase self-repair instead of dead air."
+          },
+          "coreConcept": {
+            "principleTitle": "Precision Descriptive Collocations, Paraphrase Agility & Invisible Self-Repair",
+            "explanation": "Official IELTS Band 7.0–8.0 descriptors explicitly distinguish between content-related pausing (brief natural thinking pauses) and language-related hesitation (stopping dead while hunting for grammar or vocabulary). In Part 2 topics about arts, exhibitions, or heritage landmarks, upgrading three layers elevates both LR and FC simultaneously: (1) Replace blanket intensifiers ('very old', 'very nice', 'very big') with exact adjective-noun collocations ('centuries-old courtyard', 'meticulously restored woodwork', 'soaring vaulted ceiling', 'tangible link to the past'); (2) Describe ONE visual or auditory micro-detail deeply instead of rattling off vague praise; and (3) Master graceful self-repair frames ('or rather...', 'well, more accurately...', 'I am searching for the exact architectural term, essentially a shaded inner colonnade')—notice how the Band 8.0 rubric explicitly rewards skillful circumlocution when a specialized noun escapes you!",
+            "band6Specimen": {
+              "label": "Band 6.0 Delivery (Generic Adjectives + Disrupted Hesitation)",
+              "excerpt": "I visited a very old museum in Lahore. It has very nice paintings and very old statues. In the middle there was a—uhh, sorry, I forgot the English word—big round thing on top of the roof. It was very famous and very interesting for visitors, so I think the government should give it more money.",
+              "weaknessSummary": "Overuses 'very + basic adjective' five times, breaks fluency with an apologetic dead stop ('uhh, sorry, I forgot the English word'), and leaves the listener with zero concrete mental imagery."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Delivery (Vivid Collocations + Seamless Circumlocution)",
+              "excerpt": "A cultural landmark I firmly believe deserves long-term public preservation is the restored Wazir Khan courtyard and adjacent heritage gallery in the Walled City. What catches your eye the moment you step through the entrance is the intricate glazed tilework—or rather, mosaic panels hand-cut into delicate floral geometry that still glow in late-afternoon sunlight. During my visit last winter, a conservation specialist demonstrated how artisans mix mineral pigments by hand to repair weather-damaged plaster without erasing the original brushstrokes. Seeing that painstaking craft up close turned abstract history into a living archive. Unlike commercial shopping complexes that look identical in every city, spaces like this anchor collective memory and give younger generations a tangible sense of architectural identity.",
+              "strengthSummary": "Uses natural high-precision collocations ('intricate glazed tilework', 'painstaking craft', 'living archive', 'tangible sense of identity') and integrates a smooth lexical refinement ('or rather, mosaic panels...') with zero fluency collapse."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "LR",
+                "note": "Band 7.5+ Lexical Resource is defined by natural collocation precision ('painstaking restoration', 'collective memory', 'architectural heritage') and confident paraphrase when a technical term is unavailable."
+              },
+              {
+                "criterion": "FC",
+                "note": "Fluency stays intact when you treat a minor slip as a quick mid-stride clarification ('or rather...', 'to put it more clearly...') rather than apologizing or restarting the whole sentence."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Combining non-defining relative clauses ('that still glow in late-afternoon sunlight') with participle openers ('Seeing that painstaking craft up close...') keeps complex syntax flowing naturally aloud."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Audit your 60-second prep notes for at least 3 concrete sensory or craft collocations (materials, lighting, atmosphere) so you never fall back on 'very nice' or 'very old'.",
+              "If an exact noun disappears mid-sentence, NEVER apologize or pause silently—immediately describe its shape or function using 'essentially a...' or 'or rather, a...'.",
+              "Anchor your emotional takeaway on WHY the landmark or craft matters to society, linking personal awe to broader cultural preservation.",
+              "Practice participle openers ('Stepping inside...', 'Watching the artisan work...') to connect clauses smoothly without repeating 'And then... and then...'."
+            ],
+            "microCheck": {
+              "prompt": "Halfway through describing a restored library hall, you forget the word 'fresco' (wall painting on wet plaster). Which recovery earns Band 8.0 FC + LR?",
+              "awkwardBand6Sentence": "On the ceiling there was a... uhh... sorry, I do not remember the English name for that painting thing, anyway it was very nice.",
+              "naturalBand8Sentence": "Across the vaulted ceiling there was an intricate hand-painted mural—essentially botanical scenes brushed directly onto wet plaster—that immediately drew everyone's gaze upward.",
+              "why": "Skillful circumlocution ('essentially botanical scenes brushed directly onto wet plaster') keeps speech rhythm unbroken and showcases rich lexical flexibility."
+            }
+          },
+          "mastery": {
+            "kind": "speaking",
+            "partFocus": "part2_long_turn",
+            "cueCard": {
+              "topicPrompt": "Describe a public exhibition, traditional craft demonstration, or historic building in your country that you believe should be preserved for future generations.",
+              "bulletPrompts": [
+                "what the exhibition, craft, or historic space is and where it is located",
+                "when you visited or learned about it",
+                "what specific visual or artistic details stood out to you most",
+                "and explain why preserving it matters for society today"
+              ],
+              "prepSeconds": 60,
+              "speakSeconds": 120,
+              "modelTemporalSpineNotes": [
+                "Q1 Setting & Context (0–30s): Historic restored brick gallery & calligraphy exhibition visited during a rainy winter weekend.",
+                "Q2 Vivid Craft Detail (30–70s): Meticulously restored cedar screens, hand-ground mineral inks, live master calligrapher demonstrating reed-pen strokes.",
+                "Q3 Smooth Paraphrase & Reflection (70–100s): Unlike disposable digital trends, functions as a living archive linking craftspeople across generations.",
+                "Q4 Preservation Argument (100–120s): If public councils sustain modest conservation grants and school visits, younger citizens will inherit tangible cultural identity."
+              ]
+            },
+            "rubricFocusNotes": {
+              "FC": "Maintain steady 110–120 second momentum; handle any brief lexical refinement with smooth transitions ('or rather...', 'to put it more precisely...') rather than dead pauses.",
+              "LR": "Upgrade flat intensifiers ('very nice / very old') into natural arts and heritage collocations ('meticulously restored', 'intricate motif', 'living archive', 'cultural stewardship').",
+              "GRA": "Blend relative clauses, contrastive openers ('Unlike commercial venues...'), and conditional closing reflections accurately.",
+              "P": "Give descriptive adjectives and key nouns clear nuclear stress so your story sounds genuinely engaging rather than flatly recited."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Collocation Precision & Self-Repair Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m6-l3-r1",
+                "prompt": "According to IELTS Speaking Band 7.5–8.0 descriptors, what is the smartest response if you forget a rare technical noun mid-sentence?",
+                "expectedKeyPoints": [
+                  "Use smooth circumlocution or paraphrase without breaking rhythm",
+                  "Avoid apologizing or pausing silently to search for the missing word"
+                ],
+                "options": [
+                  "Pause silently for five seconds until the exact word comes back",
+                  "Apologize to the examiner and switch to a simpler unrelated point",
+                  "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted"
+                ],
+                "answer": "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted",
+                "explanation": "Examiners explicitly credit skillful paraphrase under Lexical Resource and unbroken rhythm under Fluency & Coherence."
+              },
+              {
+                "id": "m6-l3-r2",
+                "prompt": "Which phrase best replaces the flat Band 6.0 expression 'a very old building with very nice wall designs'?",
+                "expectedKeyPoints": [
+                  "Natural domain-accurate adjective-noun collocations",
+                  "Avoids repetitive 'very' intensifiers and unnatural thesaurus words"
+                ],
+                "options": [
+                  "a super ancient structure with extremely superb aesthetic wall arts",
+                  "a centuries-old pavilion featuring meticulously restored geometric tilework",
+                  "a huge antique place that has many gorgeous and marvelous drawings"
+                ],
+                "answer": "a centuries-old pavilion featuring meticulously restored geometric tilework",
+                "explanation": "Natural, precise collocations ('centuries-old', 'meticulously restored', 'geometric tilework') sound effortlessly idiomatic rather than artificially inflated."
+              },
+              {
+                "id": "m6-l3-r3",
+                "prompt": "Why do IELTS examiners distinguish between content-related pausing and language-related hesitation?",
+                "expectedKeyPoints": [
+                  "Natural speakers pause briefly to organize ideas, not to struggle for basic grammar",
+                  "Language-search hesitation signals lower Fluency & Coherence"
+                ],
+                "options": [
+                  "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+                  "Because any pause longer than half a second automatically caps a candidate at Band 6.0",
+                  "Because examiners only count pauses during Part 1"
+                ],
+                "answer": "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+                "explanation": "Calm, rhythmic phrasing with brief idea pauses at thought-group boundaries sounds poised and fluent."
+              }
+            ],
+            "errorGenomeTags": [
+              "speaking_generic_intensifier_overuse",
+              "speaking_language_search_dead_air",
+              "speaking_circumlocution_gap"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m6-l4",
@@ -8119,8 +9961,176 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           }
         ],
         "speakingPartFocus": "part3_discussion",
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Speaking — Part 3 Two-Way Abstract Discussion (4–5m Examiner Dialogue)",
+            "timeBudgetLabel": "4–5 Minutes Abstract Analytical Dialogue · 4–6 Escalating Societal Questions",
+            "scoreWeightLabel": "25% of Overall Band · Primary Discriminator Between Band 6.5 and Band 7.5–8.5",
+            "targetCriteria": [
+              "FC",
+              "LR",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Staying trapped in Part 1 personal storytelling ('In my neighborhood, my cousin once saw...') instead of zooming out to institutions, laws, and demographics—or making sweeping absolutes ('Strict punishments always stop crime completely') without explaining the causal mechanism.",
+            "band75TargetShift": "Applying the 3-Move Societal Zoom-Out Frame: (1) Qualified Institutional Claim ('By and large, community rehabilitation tends to...') -> (2) Explicit Causal Mechanism ('largely because addressing joblessness removes the incentive to reoffend') -> (3) Public or Policy Illustration ('For example, vocational apprenticeships inside correctional programs...').",
+            "postU24ScopeNote": "Part 3 elevates the spoken cause-effect reasoning of Core Unit 19 and public-example persuasion of Core Unit 6 into spontaneous academic policy discussion. Revisit either Spiral Foundation Bridge below anytime for targeted reinforcement.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u19",
+                "coreLessonId": "u19-l2",
+                "prerequisiteSkillLabel": "Explaining societal cause-effect chains aloud with careful hedging"
+              },
+              {
+                "coreUnitId": "u6",
+                "coreLessonId": "u6-l5",
+                "prerequisiteSkillLabel": "Supporting abstract claims with clear public examples"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Drone Camera Zoom-Out vs. Selfie Camera",
+            "everydayMentalModel": "In Part 1 and Part 2, you hold a selfie camera aimed at your own habits and memories ('I', 'my family', 'last summer'). The moment Part 3 starts, the examiner hands you a drone controller and asks you to fly 300 meters upward to analyze how whole societies, courts, schools, and economies work. If you keep talking only about your uncle or your own daily habit, you fail to answer at the abstract analytical level Part 3 tests. Instead, shift immediately to institutional subjects ('municipal councils', 'first-time offenders', 'younger citizens'), explain HOW one factor causes another, and ground your point in a recognizable public policy example.",
+            "urduMentalModel": "اسپیکنگ پارٹ 1 اور 2 میں آپ اپنی ذاتی زندگی کی بات کرتے ہیں، لیکن پارٹ 3 شروع ہوتے ہی کیمرہ ذاتی کہانی سے ہٹ کر پورے معاشرے، قانون اور اداروں پر آ جاتا ہے۔ اگر آپ پارٹ 3 میں بھی صرف 'میرے کزن کے ساتھ ایسا ہوا' کہیں گے تو اسکور بینڈ 6.0 پر رک جائے گا۔ بینڈ 7.5+ کے لیے تین قدم اپنائیں: پہلے محتاط سماجی نکتہ پیش کریں، پھر اس کی بنیادی وجہ اور عمل سمجھائیں، اور آخر میں کسی عوامی پالیسی یا سماجی مثال سے بات مضبوط کریں۔",
+            "oneLineTakeaway": "Switch from 'I / my cousin' to institutional Zoom-Out in Part 3: Qualified Societal Claim -> Causal Mechanism -> Public Policy Example."
+          },
+          "coreConcept": {
+            "principleTitle": "The Part 3 Societal Zoom-Out, Hedged Causality & Public Evidence Chain",
+            "explanation": "Part 3 is where IELTS examiners test whether you can sustain abstract, analytical discussion across unfamiliar policy domains such as justice, rehabilitation, youth civic education, and digital regulation. Three linguistic shifts separate Band 7.5–8.5 from Band 6.0: (1) Impersonal & Institutional Framing—replace 'I think people should...' with 'Broadly speaking, justice systems tend to be more effective when...', 'From a preventative standpoint...'; (2) Causal-Mechanism Chains—go one layer deeper than a bare opinion by spelling out WHY an outcome happens ('When non-violent young offenders receive accredited trade training rather than isolated detention, they exit with employable skills, which markedly lowers recidivism rates'); and (3) Public Micro-Illustration—ground abstract reasoning in a concrete societal phenomenon ('For instance, restorative community-service boards in several cities require offenders to repair public spaces while completing mentorship'). Target roughly 45–75 words per Part 3 turn so every answer feels substantial, reasoned, and unhurried.",
+            "band6Specimen": {
+              "label": "Band 6.0 Part 3 Answer (Personal Anecdote + Sweeping Absolute)",
+              "excerpt": "I think prison is always the best punishment for every crime because people are scared of jail. In my street someone stole a motorbike once and police caught him, so everyone must get very long sentences to stop crime completely.",
+              "weaknessSummary": "Falls back on a single street anecdote instead of societal analysis, uses unhedged absolutes ('always', 'every crime', 'stop crime completely'), and ignores causal distinctions between minor first-time offenses and serious violent crime."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Part 3 Answer (Societal Zoom-Out + Causal Chain + Public Example)",
+              "excerpt": "Broadly speaking, deterrence alone rarely addresses the underlying drivers of non-violent offending. While custodial sentences are clearly necessary to protect the public from serious harm, confining first-time minor offenders without structured support often deepens social isolation and makes lawful employment far harder to secure afterward. By contrast, when legal systems pair accountability with vocational rehabilitation—such as accredited electrical or digital-repair apprenticeships—former offenders gain a realistic economic stake in society, which tends to curb repeat offending over the long term.",
+              "strengthSummary": "Zooms out cleanly to systemic actors ('legal systems', 'first-time minor offenders'), uses nuanced concession ('While custodial sentences are clearly necessary...'), explains the exact economic causal mechanism, and cites a concrete public policy model."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "FC",
+                "note": "Organizing Part 3 turns into Claim -> Causal Mechanism -> Public Illustration gives extended answers effortless logical progression without resorting to rigid essay numbering ('Firstly, secondly')."
+              },
+              {
+                "criterion": "LR",
+                "note": "Accurate civic and legal collocations ('underlying drivers', 'custodial sentences', 'vocational rehabilitation', 'curb repeat offending') signal Band 7.5+ topic-specific precision."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Concessive subordination ('While custodial sentences are necessary...') and non-defining relative clauses ('which tends to curb...') allow sophisticated analytical qualification aloud."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Open with an institutional or societal framing phrase ('Broadly speaking...', 'From a preventative perspective...', 'It largely depends on the severity of the offense...') instead of jumping straight into a personal memory.",
+              "Distinguish sub-groups (e.g. first-time non-violent offenders vs. repeat violent offenders) so your claim avoids naïve all-or-nothing absolutes.",
+              "Spell out the middle link of your cause-effect chain using 'which in turn...', 'largely because...', or 'thereby reducing...'.",
+              "Anchor abstract claims with one recognizable public or institutional illustration (schools, municipal programs, consumer-protection bodies) rather than family anecdotes."
+            ],
+            "microCheck": {
+              "prompt": "Examiner asks: 'Do you think schools should teach basic civic law and digital ethics to teenagers?' Choose the Band 8.0 Part 3 Zoom-Out response:",
+              "awkwardBand6Sentence": "Yes, definitely, because my little brother spends too much time on his phone every night and teenagers never know what is right or wrong.",
+              "naturalBand8Sentence": "To a large extent, yes, because adolescents now encounter complex digital risks—such as online fraud and copyright misuse—long before they enter adulthood. Embedding practical case studies into secondary curricula helps students grasp real legal consequences early on, which is far more preventative than penalizing ignorance later.",
+              "why": "The Band 8.0 response stays at the societal level ('adolescents', 'secondary curricula'), traces a clear preventative causal mechanism, and avoids personal family digressions."
+            }
+          },
+          "mastery": {
+            "kind": "speaking",
+            "partFocus": "part3_discussion",
+            "part3FollowUps": [
+              {
+                "question": "Why do you think some justice systems are shifting away from short prison sentences toward community-based rehabilitation for non-violent offenses?",
+                "examinerPushbackProbe": "Critics argue that community service feels too lenient to victims of crime. How would you respond to that concern?",
+                "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment."
+              },
+              {
+                "question": "To what extent can early education and youth community programs prevent crime more effectively than stricter policing alone?",
+                "examinerPushbackProbe": "Even well-funded cities with strong schools still experience crime—doesn't that prove policing matters more?",
+                "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses."
+              },
+              {
+                "question": "How has the growth of digital commerce and social platforms changed the kinds of laws governments need to enforce today?",
+                "examinerPushbackProbe": "Since online fraud often crosses national borders, can national legal systems ever keep pace with technology?",
+                "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms."
+              },
+              {
+                "question": "Should major corporations face steeper financial penalties or mandatory public oversight when they breach environmental or consumer-protection laws?",
+                "examinerPushbackProbe": "What if harsh penalties discourage businesses from investing and creating local jobs?",
+                "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors."
+              }
+            ],
+            "rubricFocusNotes": {
+              "FC": "Develop each Part 3 response across 3–4 connected sentences (~45–75 words): Qualified Institutional Claim -> Causal Mechanism -> Public Example, then adapt smoothly to the examiner's pushback probe.",
+              "LR": "Use precise societal and legal collocations ('preventative approach', 'underlying drivers', 'public accountability', 'regulatory oversight', 'reoffending rates') naturally.",
+              "GRA": "Combine concessive clauses ('While enforcement remains essential...'), cause-effect linkers ('which in turn...'), and hedged modals ('tends to', 'can markedly reduce').",
+              "P": "Use clear contrastive stress when weighing two sides ('SHORT-term deterrence' vs. 'LONG-term reintegration') so your analytical nuances are effortless to follow."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Part 3 Societal Zoom-Out Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m6-l4-r1",
+                "prompt": "What is the primary register shift required when moving from IELTS Speaking Part 1/2 into Part 3?",
+                "expectedKeyPoints": [
+                  "Zoom out from personal anecdotes to societal, institutional, and policy-level analysis",
+                  "Explain broader cause-effect mechanisms rather than personal daily habits"
+                ],
+                "options": [
+                  "Keep sharing longer personal stories about friends and relatives to sound friendly",
+                  "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+                  "Deliver memorized 3-minute speeches without responding to the examiner's follow-up questions"
+                ],
+                "answer": "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+                "explanation": "Part 3 specifically assesses abstract analytical speech across societal topics rather than personal narrative."
+              },
+              {
+                "id": "m6-l4-r2",
+                "prompt": "Why does separating sub-groups (e.g., first-time non-violent offenders vs. repeat violent offenders) strengthen a Part 3 answer?",
+                "expectedKeyPoints": [
+                  "Replaces naïve absolutes with realistic analytical nuance",
+                  "Naturally opens space for concessive grammar ('While...', 'Whereas...')"
+                ],
+                "options": [
+                  "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+                  "It allows you to avoid answering the examiner's question altogether",
+                  "It reduces the answer down to a single short sentence"
+                ],
+                "answer": "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+                "explanation": "Nuanced distinction shows mature analytical reasoning and effortlessly unlocks Band 7.5+ grammatical and lexical precision."
+              },
+              {
+                "id": "m6-l4-r3",
+                "prompt": "Which sentence illustrates a strong Part 3 causal-mechanism chain?",
+                "expectedKeyPoints": [
+                  "Spells out the intermediate mechanism connecting policy input to societal outcome",
+                  "Uses hedged academic-conversational phrasing"
+                ],
+                "options": [
+                  "Community programs are good because crime is very bad for every country.",
+                  "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+                  "My cousin worked in a shop once and he told me training is nice."
+                ],
+                "answer": "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+                "explanation": "It traces the exact intermediate mechanism (accredited training -> employable skills -> reduced repeat offending) with calm, hedged phrasing."
+              }
+            ],
+            "errorGenomeTags": [
+              "speaking_part3_personal_anecdote_trap",
+              "speaking_part3_unhedged_absolute",
+              "speaking_missing_causal_mechanism"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m6-l5",
@@ -8157,8 +10167,176 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           }
         ],
         "speakingPartFocus": "part3_discussion",
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Speaking — Part 3 Pushback Probes, Epistemic Hedging & Future Speculation",
+            "timeBudgetLabel": "4–5m Examiner-Led Challenge Dialogue · Stress-Testing Fluency & Speculative GRA",
+            "scoreWeightLabel": "25% of Overall Band · Essential Skill for Pushing Past Band 7.0 Into Band 8.0+",
+            "targetCriteria": [
+              "FC",
+              "LR",
+              "GRA"
+            ],
+            "band6CeilingTrap": "Panicking when the examiner plays devil's advocate ('Wait—wouldn't strict ad rules hurt small creators?'), collapsing into defensive agreement ('Oh yes, maybe you are right') or silent freezing, or forecasting the future exclusively with blunt 'will' statements.",
+            "band75TargetShift": "Treating examiner pushback as a golden invitation to showcase Band 8.0 discourse control: (1) Buy 2 seconds calmly with a non-repetitive framing opener ('That is a fair point, though...') -> (2) Concede the grain of truth -> (3) Pivot with hedged speculation ('In all likelihood...', 'Provided that platforms disclose sponsorships clearly, it could...').",
+            "postU24ScopeNote": "Building directly on counter-argument poise from Core Unit 8 and live Q&A agility from Core Unit 20, this lesson equips you to welcome unexpected Part 3 devil's-advocate probes with poised epistemic hedging.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u8",
+                "coreLessonId": "u8-l3",
+                "prerequisiteSkillLabel": "Responding calmly to counter-arguments and follow-up challenges"
+              },
+              {
+                "coreUnitId": "u20",
+                "coreLessonId": "u20-l6",
+                "prerequisiteSkillLabel": "Buying thinking time naturally and answering unexpected Q&A probes"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Aikido Redirect vs. Dropping Your Guard When Pushed",
+            "everydayMentalModel": "When an IELTS examiner challenges your answer in Part 3, they are NOT telling you your opinion is wrong! They are deliberately testing your ceiling—just like a coach tossing a faster curveball to see whether you deserve Band 8.0. Candidates who freeze or immediately abandon their point ('Sorry, yes, maybe I am wrong') drop their guard. Instead, use conversational aikido: accept the examiner's momentum calmly ('That is a valid concern up to a point...'), pivot smoothly ('yet if we weigh the long-term erosion of public trust...'), and finish with measured future speculation ('Over the next decade, audiences are likely to gravitate toward verified sources...').",
+            "urduMentalModel": "اسپیکنگ پارٹ 3 میں جب ممتحن آپ کی بات پر جوابی اعتراض یا مشکل سوال کرتا ہے تو اس کا مطلب یہ نہیں کہ آپ کا جواب غلط ہے—بلکہ وہ آپ کو بینڈ 8.0 دکھانے کا موقع دے رہا ہے۔ ایسے موقع پر گھبرا کر خاموش ہو جانا یا فوراً اپنی بات سے پیچھے ہٹ جانا غلط ہے۔ اس کے بجائے پُرسکون انداز میں اعتراض کا درست حصہ تسلیم کریں ('That holds true up to a point, yet...') اور محتاط اندازے کے ساتھ اپنا متوازن مؤقف آگے بڑھائیں۔",
+            "oneLineTakeaway": "Examiner pushback is a Band 8.0 opportunity: Calmly concede the kernel of truth, pivot with nuanced contrast, and speculate with hedged probability markers."
+          },
+          "coreConcept": {
+            "principleTitle": "Concede-and-Pivot Pushback Mastery, Natural Time-Buyers & Speculative Hedging",
+            "explanation": "High-scoring Part 3 candidates handle tough devil's-advocate questions and future predictions using three crisp conversational tools: (1) Authentic Time-Buyers (NEVER repeat 'That is a very interesting question' on every turn—rotate natural frames like 'Off the top of my head, I would say...', 'Looking at it from a consumer angle...', 'That is a fair objection, actually...'); (2) The Concede-and-Pivot Structure—validate the examiner's angle in one concise clause before re-anchoring your reasoning ('Admittedly, independent creators rely heavily on brand sponsorships to stay afloat; however, transparent disclosure labels protect audience trust without shutting down that revenue stream'); and (3) Graded Future Speculation—replace flat 'In the future, newspapers will disappear' with layered probability and conditional grammar ('Over the next decade, print circulation is likely to contract further, whereas subscription-funded investigative outlets could actually carve out a resilient niche, provided they maintain editorial independence').",
+            "band6Specimen": {
+              "label": "Band 6.0 Pushback Response (Abrupt Collapse + Flat Prediction)",
+              "excerpt": "Uhh, that is a very interesting question... yes, maybe small creators will lose money, so maybe we should not regulate advertising. In the future, social media will completely replace all journalism and nobody will read news.",
+              "weaknessSummary": "Uses a stock filler opener, abandons the previous stance immediately under light pushback, and relies on blunt, unhedged 'will' predictions with zero conditional nuance."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Pushback Response (Calm Concede-and-Pivot + Graded Speculation)",
+              "excerpt": "That is a fair concern, and admittedly smaller independent creators do depend on sponsorships to produce free educational content. Still, requiring clear, prominent disclosure tags does not ban paid partnerships—it simply gives audiences the context to judge recommendations critically. Looking ahead five or ten years, audiences are increasingly likely to grow skeptical of undisclosed promotions anyway, so creators who build transparent standards early on may actually earn far stronger long-term loyalty.",
+              "strengthSummary": "Validates the counter-point concisely ('That is a fair concern, and admittedly...'), pivots with exact logic ('Still, requiring clear disclosure...'), and deploys graded speculative grammar ('are increasingly likely to', 'may actually earn')."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "FC",
+                "note": "Rotating authentic 1-second framing openers prevents awkward dead air while keeping your interaction responsive and genuinely conversational."
+              },
+              {
+                "criterion": "LR",
+                "note": "Topic-grounded media lexis ('editorial independence', 'undisclosed promotions', 'erode public trust', 'algorithmic curation') paired with precise hedging adverbs ('admittedly', 'increasingly likely') signals Band 8.0 control."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Graded probability structures ('is likely to', 'could potentially', 'provided that...', 'were platforms to...') demonstrate confident mastery of speculative and conditional grammar."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Remember that examiner pushback probes are designed to push strong candidates up to Band 7.5–8.5—stay relaxed and smile through the challenge.",
+              "Concede the valid core of the examiner's objection in under 10 words ('Admittedly...', 'That holds true up to a point...') before introducing your pivot ('yet...', 'still...').",
+              "Avoid overusing 'That is a very interesting question'; instead echo the analytical angle briefly ('Looking at the commercial side of that...').",
+              "Replace blanket future 'will' claims with graded probability + conditions ('is bound to...', 'could well...', 'provided that...')."
+            ],
+            "microCheck": {
+              "prompt": "Examiner pushes back: 'If social platforms label every sponsored post, won't viewers just skip them and hurt small businesses?' Choose the Band 8.0 response:",
+              "awkwardBand6Sentence": "Oh, yes, sorry, that is a very interesting question. Maybe you are right and labels will destroy small businesses completely.",
+              "naturalBand8Sentence": "That is a realistic worry in the short term, since some viewers do scroll past overt ads. However, hidden endorsements tend to backfire far worse once audiences feel misled, so transparent partnerships with genuinely relevant products are likely to convert better over time.",
+              "why": "It acknowledges the short-term commercial friction calmly, pivots to a stronger trust mechanism, and finishes with hedged probabilistic reasoning."
+            }
+          },
+          "mastery": {
+            "kind": "speaking",
+            "partFocus": "part3_discussion",
+            "part3FollowUps": [
+              {
+                "question": "Why do many audiences today say they trust traditional news outlets less than previous generations did?",
+                "examinerPushbackProbe": "Yet people still share headlines on social media without checking the source—does that mean audiences care more about speed than accuracy?",
+                "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust."
+              },
+              {
+                "question": "Should governments restrict algorithmically targeted advertising aimed at children and teenagers?",
+                "examinerPushbackProbe": "Parents already have device controls—why should regulators step in instead of leaving it to families?",
+                "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards."
+              },
+              {
+                "question": "How might generative media and synthetic video reshape the way citizens verify news over the next ten years?",
+                "examinerPushbackProbe": "Could synthetic media become so realistic that verification tools stop working altogether?",
+                "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism."
+              },
+              {
+                "question": "Do influencers have the same ethical responsibility as trained journalists when recommending health or financial products?",
+                "examinerPushbackProbe": "Audiences know influencers are entertainers, not doctors or bankers—isn't the responsibility ultimately on the buyer?",
+                "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified."
+              }
+            ],
+            "rubricFocusNotes": {
+              "FC": "Maintain calm, unhurried fluency even when challenged; open with varied natural frames and avoid repeating stock fillers.",
+              "LR": "Deploy natural media-literacy and epistemic collocations ('transparent disclosure', 'erode public trust', 'in all likelihood', 'hold true up to a point').",
+              "GRA": "Use graded speculation ('is likely to', 'could potentially'), concession ('Admittedly..., yet...'), and conditional boundaries ('provided that...', 'unless regulators...').",
+              "P": "Keep your vocal tone poised and matter-of-fact on pushback probes—rising-falling intonation on concessive clauses signals confident conversational control."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Pushback & Hedged Speculation Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m6-l5-r1",
+                "prompt": "Why does an IELTS Speaking examiner deliberately challenge or push back against your Part 3 opinion?",
+                "expectedKeyPoints": [
+                  "To test whether you can sustain nuanced, spontaneous discourse under challenge",
+                  "Pushback is a Band 7.5–8.5 calibration probe, not a sign your opinion is wrong"
+                ],
+                "options": [
+                  "Because the examiner personally disagrees with your viewpoint and wants you to change sides",
+                  "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+                  "Because you exceeded the allowed word limit in Part 2"
+                ],
+                "answer": "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+                "explanation": "IELTS grades language control, never political or personal opinions—pushback probes let strong speakers prove authentic conversational agility."
+              },
+              {
+                "id": "m6-l5-r2",
+                "prompt": "What is the recommended Concede-and-Pivot sequence for handling a Part 3 devil's-advocate probe?",
+                "expectedKeyPoints": [
+                  "Briefly acknowledge the valid kernel of the counter-argument",
+                  "Pivot smoothly with contrast ('yet', 'still', 'however') and explain your deeper mechanism"
+                ],
+                "options": [
+                  "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+                  "Ignore the examiner's point and repeat your original sentence louder",
+                  "Immediately abandon your opinion and say 'Yes, you are right' with no further explanation"
+                ],
+                "answer": "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+                "explanation": "Concede-and-Pivot demonstrates listening comprehension, lexical nuance, and complex concessive grammar in a single move."
+              },
+              {
+                "id": "m6-l5-r3",
+                "prompt": "Which future-speculation statement best exemplifies Band 8.0 epistemic hedging?",
+                "expectedKeyPoints": [
+                  "Uses graded probability + conditional qualification",
+                  "Avoids absolute 'will completely' certainty"
+                ],
+                "options": [
+                  "In ten years, traditional journalism will 100 percent vanish forever.",
+                  "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+                  "Future news is very uncertain and nobody can say anything about it."
+                ],
+                "answer": "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+                "explanation": "Graded probability ('is likely to', 'could still') combined with a conditional clause ('provided they build...') reflects mature Band 8.0 control."
+              }
+            ],
+            "errorGenomeTags": [
+              "speaking_pushback_collapse",
+              "speaking_stock_filler_repetition",
+              "speaking_unhedged_future_will"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m6-l6",
@@ -8196,11 +10374,202 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
           }
         ],
         "speakingPartFocus": "full_3_part_simulation",
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overview": {
+            "examPaperLabel": "IELTS Speaking — Full 3-Part Live Simulation (Part 1 + Part 2 Cue Card + Part 3 Pushback)",
+            "timeBudgetLabel": "11–14m Complete Exam Arc · Part 1 (4m) -> Part 2 (3m) -> Part 3 (5m)",
+            "scoreWeightLabel": "25% of Overall Band · Integrated Assessment Across All 4 Criteria (FC · LR · GRA · P)",
+            "targetCriteria": [
+              "FC",
+              "LR",
+              "GRA",
+              "P"
+            ],
+            "band6CeilingTrap": "Delivering Part 1, Part 2, and Part 3 in one flat, syllable-timed monotone—putting equal heavy stress on every grammar word ('IN THE FAM-I-LY WE ARE AL-WAYS HELP-ING')—or losing pace and clarity as fatigue sets in during Part 3.",
+            "band75TargetShift": "Sustaining natural thought-group chunking, strong nuclear stress on key content words, relaxed weak forms on function words, and expressive rising-falling intonation across a complete 3-part interview arc on demographics and multi-generational life.",
+            "postU24ScopeNote": "This capstone M6 rehearsal integrates vocal poise from Core Unit 6 and multi-perspective synthesis from Core Unit 20 with every Band 7.5+ Part 1, Part 2, and Part 3 technique into one complete end-to-end Speaking simulation.",
+            "spiralBridges": [
+              {
+                "coreUnitId": "u6",
+                "coreLessonId": "u6-l2",
+                "prerequisiteSkillLabel": "Sustaining poise, vocal clarity, and stress timing under live questioning"
+              },
+              {
+                "coreUnitId": "u20",
+                "coreLessonId": "u20-l5",
+                "prerequisiteSkillLabel": "Synthesizing multi-perspective viewpoints fluently in extended speech"
+              }
+            ]
+          },
+          "eli5": {
+            "analogyTitle": "Highlighting Key Words in Bold vs. Typing an Entire Paragraph in ALL CAPS",
+            "everydayMentalModel": "Imagine reading a page where EVERY SINGLE WORD IS WRITTEN IN BOLD CAPITAL LETTERS—your eyes get tired instantly because nothing stands out. That is how flat, syllable-timed speech sounds to an IELTS examiner. Natural English works like clean typography: small grammar glue words ('to', 'for', 'of', 'have') glide lightly in the background, while the 2–3 meaning-carrying words in each thought group ('OLDER relatives', 'FLEXIBLE retirement', 'MUTUAL support') receive clear vocal spotlight and subtle pitch movement. Importantly, you do NOT need to fake a British or American accent—your natural accent is completely welcome as long as your rhythm, stress, and chunking make every meaning effortless to follow.",
+            "urduMentalModel": "آئیلٹس اسپیکنگ میں تلفظ (Pronunciation) کا مطلب کسی غیر ملکی لہجے کی نقل کرنا نہیں ہے۔ اصل کامیابی قدرتی ربط (thought-group chunking)، اہم الفاظ پر مناسب زور (nuclear stress) اور آواز کے اتار چڑھاؤ میں ہے۔ اگر ہر لفظ پر یکساں بھاری زور دیا جائے تو گفتگو مشینی لگتی ہے۔ اس کے بجائے گرامر کے چھوٹے الفاظ کو ہلکا رکھیں، اصل معنی والے الفاظ کو واضح کریں، اور پارٹ 1، پارٹ 2 اور پارٹ 3 تینوں مرحلوں میں پُرسکون روانی برقرار رکھیں۔",
+            "oneLineTakeaway": "Pronunciation Band 8.0 is never about faking an accent—it is about chunked thought groups, nuclear stress on meaning words, and poised stamina across all 3 parts."
+          },
+          "coreConcept": {
+            "principleTitle": "Thought-Group Chunking, Nuclear Stress, Intonation Contour & 3-Part Stamina",
+            "explanation": "Pronunciation (P) accounts for a full 25% of your IELTS Speaking score, yet many Band 6.5 candidates ignore it because they mistakenly equate pronunciation with regional accent. Official Band 8.0 Pronunciation rewards four concrete features you can train immediately: (1) Thought-Group Chunking—pause briefly ONLY between complete meaning units ('In multi-generational households / older relatives often anchor childcare / while younger adults handle daily logistics'); (2) Nuclear & Contrastive Stress—lift pitch and duration slightly on the key contrast word ('It is not just LONGEVITY that matters, / it is HEALTHY independence'); (3) Natural Connected Speech & Weak Forms—allow function words ('can', 'to', 'and', 'for') to flow smoothly between stressed beats rather than chopping every word apart; and (4) Register Transition Stamina—shift smoothly from relaxed 3-sentence Part 1 warmth -> vivid 120-second Part 2 narrative -> analytical, hedged Part 3 pushback across the full 11–14 minute session.",
+            "band6Specimen": {
+              "label": "Band 6.0 Rhythm & Delivery (Choppy Word-by-Word Monotone)",
+              "excerpt": "I / think / that / in / the / fu-ture / old / peo-ple / will / work / long-er / be-cause / life / is / ver-y / ex-pen-sive / and / gov-ern-ments / do / not / have / e-nough / mon-ey.",
+              "weaknessSummary": "Gives equal heavy weight to every syllable and function word, lacks thought-group phrasing or pitch contrast, and flattens analytical emphasis so the listener must work harder to track key ideas."
+            },
+            "band8Specimen": {
+              "label": "Band 8.0 Rhythm & Delivery (Chunked Thought Groups + Contrastive Nuclear Stress)",
+              "excerpt": "Looking ahead, / phased retirement is LIKELY to become much more common. // Rather than stepping away AB-ruptly at sixty-five, / experienced professionals can shift into PART-time mentoring or advisory roles, // which eases pressure on public PEN-sions / while keeping older citizens socially en-GAGED.",
+              "strengthSummary": "Groups clauses into clean rhythmic breath chunks ('/'), spotlights meaning contrasts ('AB-ruptly' vs. 'PART-time', 'PEN-sions' vs. 'en-GAGED'), and uses subtle rising intonation on the concessive clause followed by a poised fall on the takeaway."
+            },
+            "criterionAnnotations": [
+              {
+                "criterion": "P",
+                "note": "Clear thought-group chunking, accurate word stress, contrastive nuclear stress, and natural rising-falling intonation earn Band 7.5–8.5 Pronunciation regardless of regional accent."
+              },
+              {
+                "criterion": "FC",
+                "note": "Seamless stamina across Part 1 (3-sentence warmth), Part 2 (120-second temporal spine), and Part 3 (Zoom-Out + Concede-and-Pivot) proves genuine real-time fluency."
+              },
+              {
+                "criterion": "LR",
+                "note": "Natural demographic collocations ('phased retirement', 'intergenerational solidarity', 'healthy longevity', 'age-friendly urban design') adapt cleanly across all three speaking parts."
+              },
+              {
+                "criterion": "GRA",
+                "note": "Sustaining accurate verb-tense control, subordination, and conditional hedging even in minute 12 of the interview separates Band 8.0 from Band 6.5 fatigue."
+              }
+            ],
+            "trapEliminationSteps": [
+              "Before pressing Record, mentally mark natural '/' breath boundaries so you never pause awkwardly in the middle of a noun phrase or verb phrase.",
+              "Give contrastive ideas ('SHORT-term cost' vs. 'LONG-term resilience') clear pitch spotlight so your analytical nuances shine aloud.",
+              "Switch gears consciously at each exam boundary: conversational & personal in Part 1, vivid temporal story in Part 2, institutional Zoom-Out in Part 3.",
+              "Record live voice responses rather than relying on typed mode whenever your microphone is available, so Pronunciation (P) can be evaluated beyond the Band 6.0 Quiet-Lab cap."
+            ],
+            "microCheck": {
+              "prompt": "Which habit delivers the fastest, most authentic jump from Band 6.5 to Band 8.0 in IELTS Speaking Pronunciation (P)?",
+              "awkwardBand6Sentence": "Trying to imitate an exaggerated foreign accent while speaking as rapidly as possible without pausing.",
+              "naturalBand8Sentence": "Speaking at a steady conversational pace with clear thought-group pauses, relaxed function words, and clear pitch stress on key meaning contrasts.",
+              "why": "Speeding up or faking an accent often degrades clarity; rhythmic chunking and nuclear stress immediately make any natural accent effortless to understand."
+            }
+          },
+          "mastery": {
+            "kind": "speaking",
+            "partFocus": "full_3_part_simulation",
+            "part1Questions": [
+              "Do different generations in your family live close to one another, or are relatives spread across different cities?",
+              "How often do you spend time talking or sharing meals with older members of your family or neighborhood?",
+              "Do you think neighborhoods in your hometown are welcoming places for older residents to walk and socialize?",
+              "What is one everyday habit or piece of advice you picked up from an older family member?"
+            ],
+            "cueCard": {
+              "topicPrompt": "Describe a practical skill, craft, or life lesson you learned from an older relative, teacher, or community mentor.",
+              "bulletPrompts": [
+                "who this person is and how you know them",
+                "what skill or lesson they taught you",
+                "how they explained or demonstrated it to you",
+                "and explain why that skill or lesson remains valuable to you today"
+              ],
+              "prepSeconds": 60,
+              "speakSeconds": 120,
+              "modelTemporalSpineNotes": [
+                "Q1 Background (0–30s): Learned methodical bicycle/household repair or patient cooking craft from a retired grandfather/mentor during summer school breaks.",
+                "Q2 Demonstration Scene (30–70s): Never rushed; walked step-by-step through diagnosing the root problem instead of replacing parts impulsively.",
+                "Q3 Present Value (70–100s): Ever since, have applied that calm troubleshooting mindset to academic projects and stressful deadlines.",
+                "Q4 Future Legacy (100–120s): Hope to pass on both the practical craft and that patient mentorship style to younger siblings or trainees."
+              ]
+            },
+            "part3FollowUps": [
+              {
+                "question": "As life expectancy rises in many societies, how should workplaces adapt to support experienced older employees who wish to remain active?",
+                "examinerPushbackProbe": "Some employers worry that keeping older staff longer blocks promotion opportunities for younger graduates—is that a fair objection?",
+                "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts."
+              },
+              {
+                "question": "How has urban migration changed the way families care for aging parents compared with fifty years ago?",
+                "examinerPushbackProbe": "Should elder care be primarily a family obligation, or should municipal governments fund professional community care centers?",
+                "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout."
+              },
+              {
+                "question": "In what ways can cities redesign housing and public transport so they serve both young families and older residents equally well?",
+                "examinerPushbackProbe": "Accessible redesigns cost substantial public money—how would you persuade taxpayers to prioritize them over faster highways?",
+                "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs."
+              }
+            ],
+            "rubricFocusNotes": {
+              "FC": "Shift smoothly across all three exam modes—crisp 3-sentence Part 1 turns, an uninterrupted 110–120s Part 2 narrative spine, and poised Part 3 Zoom-Out + Pushback answers.",
+              "LR": "Sustain natural intergenerational and urban-policy collocations ('phased retirement', 'institutional knowledge', 'caregiver burnout', 'universal design') without memorized clichés.",
+              "GRA": "Maintain high accuracy and range from minute 1 to minute 14, blending narrative tenses in Part 2 with concessive and speculative clauses in Part 3.",
+              "P": "Use live microphone recording to demonstrate clear thought-group chunking, contrastive nuclear stress, and confident intonation contours across every stage."
+            }
+          },
+          "recall": {
+            "sprintTitle": "Closed-Book 180-Second Pronunciation & Full 3-Part Exam Mastery Sprint",
+            "timeLimitSec": 180,
+            "closedBookRule": true,
+            "retrievalItems": [
+              {
+                "id": "m6-l6-r1",
+                "prompt": "Which statement accurately reflects how IELTS examiners assess Pronunciation (P)?",
+                "expectedKeyPoints": [
+                  "Natural regional accents are fully acceptable",
+                  "Scores depend on chunking, stress timing, intonation, and effortless intelligibility"
+                ],
+                "options": [
+                  "Candidates must imitate a standardized British or North American accent to score above Band 7.0",
+                  "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+                  "Speaking as fast as possible automatically earns a higher Pronunciation band"
+                ],
+                "answer": "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+                "explanation": "IELTS Pronunciation evaluates intelligibility and prosodic features—chunking, stress, and intonation—never accent imitation."
+              },
+              {
+                "id": "m6-l6-r2",
+                "prompt": "How should your register and response structure shift across Parts 1, 2, and 3 of a full IELTS Speaking exam?",
+                "expectedKeyPoints": [
+                  "Part 1: conversational 3-sentence personal expansion",
+                  "Part 2: 120s temporal narrative spine; Part 3: societal Zoom-Out + Concede-and-Pivot"
+                ],
+                "options": [
+                  "Keep the exact same 4-word answer style across all three parts for consistency",
+                  "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+                  "Use formal academic essays in Part 1 and short personal jokes in Part 3"
+                ],
+                "answer": "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+                "explanation": "Each of the three Speaking parts tests a distinct real-world discourse mode, and adapting smoothly across them unlocks top bands."
+              },
+              {
+                "id": "m6-l6-r3",
+                "prompt": "What is 'contrastive nuclear stress' in spoken English?",
+                "expectedKeyPoints": [
+                  "Highlighting the key meaning-carrying or contrasting word in a thought group via pitch and duration",
+                  "Helps the examiner track nuanced analytical distinctions instantly"
+                ],
+                "options": [
+                  "Shouting every syllable in a sentence at the exact same volume",
+                  "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+                  "Pausing after every single word to avoid pronunciation slips"
+                ],
+                "answer": "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+                "explanation": "Contrastive nuclear stress makes complex arguments immediately transparent and natural to listen to."
+              }
+            ],
+            "errorGenomeTags": [
+              "speaking_flat_syllable_monotone",
+              "speaking_part3_stamina_drop",
+              "speaking_missing_nuclear_stress"
+            ],
+            "spacedIntervalsDays": [
+              1,
+              3,
+              7,
+              14
+            ]
+          }
+        },
+        "isAuthored": true
       }
     ],
-    "authoredLessonCount": 1,
+    "authoredLessonCount": 6,
     "totalSlotCount": 6
   },
   {
@@ -8225,8 +10594,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Urban density, affordable housing, and neighborhood redevelopment appear frequently across Academic Reading passages, Task 1 map transformations, Writing Task 2 city-planning essays, and Speaking Part 3 discussions. Mastering zoning, housing-supply, and livability collocations lets you argue beyond vague claims about 'crowded cities' with Band 7.5+ precision.",
+          "urduOverview": "شہری آبادی میں اضافہ، سستے مکانات کی فراہمی، اور شہروں کی جدید منصوبہ بندی آئیلٹس ریڈنگ، رائٹنگ ٹاسک 1 نقشوں، ٹاسک 2 مضامین اور اسپیکنگ پارٹ 3 کے اہم ترین موضوعات میں شامل ہیں۔ شہری منصوبہ بندی اور رہائشی پالیسی کے مستند مرکبات آپ کے جوابات کو بینڈ 7.5+ معیار عطا کرتے ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "affordable housing stock",
+              "partOfSpeechOrPattern": "adjective + noun + noun collocation",
+              "avoidBand6Equivalent": "cheap houses for poor people",
+              "band8ExampleSentence": "Expanding affordable housing stock near transit corridors helps essential workers avoid punishing daily commutes.",
+              "urduGloss": "مناسب قیمت والے مکانات کا دستیاب ذخیرہ"
+            },
+            {
+              "phrase": "unchecked urban sprawl",
+              "partOfSpeechOrPattern": "adjective + adjective + noun collocation",
+              "avoidBand6Equivalent": "cities getting too big without control",
+              "band8ExampleSentence": "Unchecked urban sprawl consumes fertile farmland and drives up the public cost of extending water and transit utilities.",
+              "urduGloss": "بے قابو اور غیر منصوبہ بند شہری پھیلاؤ"
+            },
+            {
+              "phrase": "mixed-use neighborhood redevelopment",
+              "partOfSpeechOrPattern": "compound adjective + noun phrase",
+              "avoidBand6Equivalent": "building shops and flats together again",
+              "band8ExampleSentence": "Mixed-use neighborhood redevelopment pairs ground-floor retail with residential apartments to keep streets lively and walkable.",
+              "urduGloss": "رہائشی اور تجارتی مقاصد کے امتزاج پر مبنی محلے کی بحالی"
+            },
+            {
+              "phrase": "alleviate housing shortages",
+              "partOfSpeechOrPattern": "verb + noun collocation",
+              "avoidBand6Equivalent": "solve the problem of not enough homes",
+              "band8ExampleSentence": "Streamlining municipal building permits can alleviate housing shortages far faster than short-term rent subsidies alone.",
+              "urduGloss": "رہائشی مکانات کی قلت میں کمی لانا"
+            },
+            {
+              "phrase": "displacement of long-term residents",
+              "partOfSpeechOrPattern": "noun + prepositional phrase",
+              "avoidBand6Equivalent": "forcing old local people to move out",
+              "band8ExampleSentence": "Without inclusionary zoning quotas, upscale waterfront projects often trigger the displacement of long-term residents.",
+              "urduGloss": "پرانے مقامی رہائشیوں کی بے دخلی یا نقل مکانی"
+            },
+            {
+              "phrase": "civic green corridors",
+              "partOfSpeechOrPattern": "adjective + noun phrase",
+              "avoidBand6Equivalent": "green parks in the city",
+              "band8ExampleSentence": "Integrating civic green corridors into dense districts lowers summer heat stress and improves neighborhood mental well-being.",
+              "urduGloss": "شہری سرسبز راستے اور شجرکاری کی پٹیاں"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Should fast-growing cities build high-rise vertical apartments rather than expanding outward into suburban housing estates?",
+              "propositionThesis": "Compact vertical housing near public transit is far more sustainable than outward suburban expansion.",
+              "propositionMechanism": "Higher residential density shares water, power, and rail infrastructure across more households, cutting per-capita land conversion and car dependency.",
+              "counterThesis": "Rapid high-rise construction without adequate parks and daylight standards can erode family livability and overload local clinics.",
+              "counterMechanism": "Poorly ventilated towers concentrate urban noise and heat when municipal councils approve extra floors without matching school and green-space capacity.",
+              "balancedBand8Synthesis": "Medium-to-high-density development outperforms suburban sprawl overall, provided urban planners legally tie building heights to shaded parks, transit capacity, and family-sized layouts."
+            },
+            {
+              "debateQuestion": "Are strict rent caps the best way for city governments to keep housing affordable for working families?",
+              "propositionThesis": "Targeted rent-stabilization limits shield current tenants from sudden displacement during speculative property booms.",
+              "propositionMechanism": "Capping annual lease increases gives essential workers predictable monthly budgets and preserves social cohesion in established communities.",
+              "counterThesis": "Blanket rent freezes frequently discourage new apartment construction and reduce landlord maintenance over the long run.",
+              "counterMechanism": "When regulated returns fall below construction and repair costs, developers shift capital elsewhere, shrinking the total rental pool for new arrivals.",
+              "balancedBand8Synthesis": "Modest anti-gouging tenant protections work best as a temporary stabilizer alongside supply-side zoning reforms and public-housing investment rather than as a standalone fix."
+            },
+            {
+              "debateQuestion": "Should governments incentivize businesses to relocate to secondary towns to relieve pressure on megacities?",
+              "propositionThesis": "Decentralizing employment into regional hubs eases megacity congestion and revives underinvested provinces.",
+              "propositionMechanism": "Tax credits paired with reliable broadband and regional rail allow skilled professionals to enjoy lower housing costs without abandoning career growth.",
+              "counterThesis": "Forcing firms away from major urban clusters can weaken innovation spillovers and supplier efficiency.",
+              "counterMechanism": "Specialized industries benefit from dense labor pools, research universities, and venture networks that smaller towns take decades to replicate.",
+              "balancedBand8Synthesis": "Targeted infrastructure investment in well-connected satellite cities balances regional equity far better than penalizing natural economic clusters in capital metropolises."
+            },
+            {
+              "debateQuestion": "Should historic low-rise city centers be preserved intact even when housing prices climb steeply?",
+              "propositionThesis": "Safeguarding historic districts anchors cultural identity, walkability, and long-term architectural tourism.",
+              "propositionMechanism": "Once centuries-old streetscapes and craft facades are demolished for generic towers, communities lose irreplaceable civic heritage forever.",
+              "counterThesis": "Rigid blanket preservation across entire metropolitan cores freezes housing supply and prices out younger generations.",
+              "counterMechanism": "Restricting redevelopment around prime transit stations forces lower-income workers into distant, car-dependent outer suburbs.",
+              "balancedBand8Synthesis": "Cities should strictly protect architecturally significant landmarks while allowing sensitive adaptive reuse and higher density along surrounding commercial transit avenues."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Why are so many young professionals still drawn to crowded megacities even when remote work makes smaller towns cheaper?",
+            "How does the physical design of a residential neighborhood shape whether neighbors trust and support one another?",
+            "In the next twenty years, what will be the hardest housing challenge facing rapidly expanding cities in your region?",
+            "Should urban planners prioritize preserving green spaces over constructing new residential blocks inside city limits?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t2",
@@ -8241,8 +10698,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Clean-energy transitions, grid storage, biodiversity corridors, and climate adaptation sit at the core of IELTS Academic Reading, Task 1 energy-mix charts, Task 2 environmental policy essays, and Listening Section 3–4 ecology dialogues. Precise environmental-policy collocations move your answers from vague slogans about 'saving nature' to credible Band 7.5–8.5 reasoning.",
+          "urduOverview": "موسمیاتی تبدیلی، قابلِ تجدید توانائی، اور حیاتیاتی تنوع کا تحفظ آئیلٹس ریڈنگ، ٹاسک 1 چارٹس، ٹاسک 2 پالیسی مضامین اور لسنگ لیکچرز کا مستقل موضوع ہے۔ درست ماحولیاتی اور توانائی اصطلاحات آپ کو عام جملوں کے بجائے مضبوط اور مدلل بینڈ 7.5+ دلائل پیش کرنے کے قابل بناتی ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "decarbonize the power grid",
+              "partOfSpeechOrPattern": "verb + noun collocation",
+              "avoidBand6Equivalent": "make electricity clean and stop carbon",
+              "band8ExampleSentence": "Expanding wind and utility-scale storage is essential to decarbonize the power grid without risking winter blackouts.",
+              "urduGloss": "بجلی کے نظام کو کاربن اخراج سے پاک کرنا"
+            },
+            {
+              "phrase": "intermittent renewable output",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "sun and wind power that stops sometimes",
+              "band8ExampleSentence": "Engineers pair regional transmission links with pumped-hydro reservoirs to smooth out intermittent renewable output.",
+              "urduGloss": "قابلِ تجدید توانائی کی غیر مستقل یا وقفی پیداوار"
+            },
+            {
+              "phrase": "habitat fragmentation",
+              "partOfSpeechOrPattern": "noun + noun collocation",
+              "avoidBand6Equivalent": "breaking animal homes into small pieces",
+              "band8ExampleSentence": "Elevated wildlife crossings help reverse habitat fragmentation caused by high-speed freight highways.",
+              "urduGloss": "قدرتی مساکن کا ٹکڑوں میں تقسیم ہو جانا"
+            },
+            {
+              "phrase": "phase out fossil-fuel subsidies",
+              "partOfSpeechOrPattern": "phrasal verb + noun phrase",
+              "avoidBand6Equivalent": "stop giving government money for oil and coal",
+              "band8ExampleSentence": "Gradually choosing to phase out fossil-fuel subsidies frees fiscal space for clean public transit and grid upgrades.",
+              "urduGloss": "فوسل فیول پر سرکاری سبسڈی بتدریج ختم کرنا"
+            },
+            {
+              "phrase": "ecological restoration initiatives",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "projects that fix damaged nature",
+              "band8ExampleSentence": "Coastal wetland and kelp ecological restoration initiatives buffer shoreline towns against storm surges while sequestering carbon.",
+              "urduGloss": "ماحولیاتی نظام کی بحالی کے منصوبے"
+            },
+            {
+              "phrase": "climate-resilient agricultural practices",
+              "partOfSpeechOrPattern": "compound adjective + noun phrase",
+              "avoidBand6Equivalent": "farming ways that survive bad weather",
+              "band8ExampleSentence": "Drip irrigation and drought-tolerant seeds represent climate-resilient agricultural practices that protect rural food security.",
+              "urduGloss": "موسمیاتی شدت کا مقابلہ کرنے والے زرعی طریقے"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Should individual lifestyle changes or binding government industrial regulations carry primary responsibility for cutting carbon emissions?",
+              "propositionThesis": "Binding industrial standards and clean-grid mandates achieve emission cuts at a scale voluntary consumer choices cannot match.",
+              "propositionMechanism": "Power generation, heavy steel, and freight logistics account for the bulk of global emissions, so regulatory pricing reshapes entire supply chains simultaneously.",
+              "counterThesis": "Household demand signals and civic habits still shape political will and accelerate markets for low-carbon goods.",
+              "counterMechanism": "When millions of citizens adopt energy-efficient appliances, public transit, and lower-waste diets, firms face immediate commercial pressure to innovate.",
+              "balancedBand8Synthesis": "Systemic public regulation must lead the decarbonization curve, while transparent labeling and affordable green alternatives empower citizens to reinforce those standards."
+            },
+            {
+              "debateQuestion": "Is investing heavily in wildlife conservation justified when developing economies still struggle to fund basic healthcare and schools?",
+              "propositionThesis": "Protecting ecosystems is not a luxury competing with human welfare; healthy watersheds and pollinators underpin economic survival.",
+              "propositionMechanism": "Deforestation and reef loss trigger flooding, crop failure, and fisheries collapse, imposing far steeper long-term healthcare and poverty costs on rural families.",
+              "counterThesis": "Strict conservation zones that ban local livelihoods without fair compensation can deepen immediate rural hardship.",
+              "counterMechanism": "When external policies fence off forests or fishing grounds abruptly, low-income communities lose food and fuel security with no viable substitute.",
+              "balancedBand8Synthesis": "Conservation and poverty reduction succeed together when community-managed eco-stewardship pays local residents to restore watersheds and sustainable forestry."
+            },
+            {
+              "debateQuestion": "Should governments levy carbon taxes on aviation and private vehicles even if travel becomes pricier for households?",
+              "propositionThesis": "Pricing carbon reflects the hidden environmental damage of high-emission travel and funds cleaner transit infrastructure.",
+              "propositionMechanism": "Predictable carbon levies steer airlines toward sustainable fuels and incentivize commuters to choose rail over solo car journeys.",
+              "counterThesis": "Flat fuel taxes disproportionately burden rural commuters and lower-income workers who lack reliable public-transport options.",
+              "counterMechanism": "Without affordable rail or bus alternatives, drivers cannot switch modes and simply absorb steeper monthly household bills.",
+              "balancedBand8Synthesis": "Carbon pricing earns durable public support when revenues are rebated directly to lower-income households and earmarked for regional electric transit."
+            },
+            {
+              "debateQuestion": "Can technological breakthroughs like carbon capture solve climate change without requiring lower global consumption?",
+              "propositionThesis": "Clean-tech innovation—from grid-scale batteries to green hydrogen—dramatically reduces the carbon footprint per unit of economic output.",
+              "propositionMechanism": "Rapidly falling solar and storage costs demonstrate that engineering breakthroughs scale faster globally than moral appeals for austerity.",
+              "counterThesis": "Relying purely on unproven late-stage carbon removal risks delaying urgent reductions in resource waste and overconsumption.",
+              "counterMechanism": "Rebound effects often offset efficiency gains when cheaper energy encourages ever-larger vehicles, frequent short-haul flights, and disposable manufacturing.",
+              "balancedBand8Synthesis": "Technological decarbonization and circular-economy restraint are indispensable partners: innovation cleans energy supply while durable, repairable design curbs unnecessary throughput."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Why do many people agree that climate change is urgent yet still struggle to change everyday travel or shopping habits?",
+            "How can wealthy nations and developing economies share the financial burden of transitioning to renewable energy fairly?",
+            "In what ways do local biodiversity projects—such as restoring wetlands or planting native trees—benefit nearby towns directly?",
+            "Do you expect major energy transitions over the next twenty years to be driven primarily by government laws or by falling green-technology prices?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t3",
@@ -8256,8 +10801,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Artificial intelligence, workplace automation, algorithmic oversight, and lifelong vocational reskilling are staple topics in IELTS Academic Reading, Writing Task 2 discussion essays, and Speaking Part 3 speculation prompts. Using measured labor-economics collocations replaces alarmist claims about 'robots taking all jobs' with Band 8.0 analytical clarity.",
+          "urduOverview": "مصنوعی ذہانت، خودکار نظام، اور مستقبل کی ملازمتوں کے لیے نئی مہارتوں کی تربیت آئیلٹس ریڈنگ، رائٹنگ ٹاسک 2 اور اسپیکنگ پارٹ 3 میں کثرت سے پوچھے جاتے ہیں۔ خوف پر مبنی عام جملوں کے بجائے متوازن اور علمی اصطلاحات آپ کے تجزیے کو بینڈ 8.0 معیار تک پہنچاتی ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "augment human judgment",
+              "partOfSpeechOrPattern": "verb + adjective + noun",
+              "avoidBand6Equivalent": "help humans think better",
+              "band8ExampleSentence": "In diagnostic medicine, decision-support algorithms perform best when they augment human judgment rather than replace clinicians.",
+              "urduGloss": "انسانی بصیرت اور فیصلے کی صلاحیت کو تقویت دینا"
+            },
+            {
+              "phrase": "automate routine cognitive tasks",
+              "partOfSpeechOrPattern": "verb + adjective + adjective + noun",
+              "avoidBand6Equivalent": "let computers do boring office work",
+              "band8ExampleSentence": "Modern language software can rapidly automate routine cognitive tasks such as invoice reconciliation and compliance sorting.",
+              "urduGloss": "معمول کے ذہنی اور دفتری کاموں کو خودکار بنانا"
+            },
+            {
+              "phrase": "structural workforce displacement",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "many workers losing their jobs forever",
+              "band8ExampleSentence": "Without portable training grants, rapid industrial automation risks triggering structural workforce displacement in entry-level administration.",
+              "urduGloss": "ملازمتوں کے ڈھانچے میں تبدیلی سے محنت کشوں کی بے روزگاری"
+            },
+            {
+              "phrase": "continuous vocational reskilling",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "learning new job skills again and again",
+              "band8ExampleSentence": "Public-private partnerships for continuous vocational reskilling allow mid-career technicians to pivot into emerging clean-tech roles.",
+              "urduGloss": "پیشہ ورانہ مہارتوں کی مسلسل تجدید و تربیت"
+            },
+            {
+              "phrase": "algorithmic accountability standards",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "rules so computer systems stay fair",
+              "band8ExampleSentence": "Regulators are drafting algorithmic accountability standards to audit automated hiring and credit-scoring software for hidden bias.",
+              "urduGloss": "الگورتھم کے احتساب اور شفافیت کے معیارات"
+            },
+            {
+              "phrase": "productivity gains and wage polarization",
+              "partOfSpeechOrPattern": "paired noun phrases",
+              "avoidBand6Equivalent": "faster work but unfair pay gap",
+              "band8ExampleSentence": "Economists warn that technological productivity gains and wage polarization often rise together unless bargaining power is protected.",
+              "urduGloss": "پیداواری صلاحیت میں اضافہ اور اجرتوں میں عدم توازن"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Will artificial intelligence ultimately eliminate more jobs than it creates over the next twenty years?",
+              "propositionThesis": "Generative and robotic automation could shrink net demand for routine clerical and entry-level roles faster than workers can retrain.",
+              "propositionMechanism": "Unlike earlier industrial tools that primarily automated physical tasks, modern software scales instantaneously across customer support, drafting, and basic coding.",
+              "counterThesis": "Historically, general-purpose technologies lower service costs, expand total demand, and spawn entirely new occupational categories.",
+              "counterMechanism": "When software handles repetitive documentation, organizations can redeploy staff toward complex client advising, care work, system auditing, and creative synthesis.",
+              "balancedBand8Synthesis": "The decisive risk is not permanent mass joblessness but transitional mismatch—meaning outcomes depend far more on timely reskilling institutions than on software capability alone."
+            },
+            {
+              "debateQuestion": "Should employers be permitted to use automated analytics software to monitor remote workers' keystrokes and screen activity?",
+              "propositionThesis": "Automated workflow metrics help distributed teams balance workloads objectively and spot operational bottlenecks early.",
+              "propositionMechanism": "Aggregated cycle-time dashboards give managers transparent visibility across time zones without relying on subjective office visibility.",
+              "counterThesis": "Granular surveillance software erodes psychological trust, fuels burnout, and rewards performative busywork over deep thinking.",
+              "counterMechanism": "When employees feel constantly policed by activity trackers, they avoid collaborative problem-solving and leave for healthier workplaces.",
+              "balancedBand8Synthesis": "Outcome-based milestone reviews outperform invasive keystroke monitoring, reserving aggregate analytics strictly for workflow design rather than individual micromanagement."
+            },
+            {
+              "debateQuestion": "Should universities restrict student use of generative AI tools or redesign courses to teach responsible AI collaboration?",
+              "propositionThesis": "Strict assessment guardrails are vital early in degree programs so learners actually build foundational reasoning and writing fluency.",
+              "propositionMechanism": "If novices outsource outlining and synthesis before mastering core concepts, they lose the critical judgment needed to detect subtle algorithmic errors later.",
+              "counterThesis": "Outright bans are unenforceable and leave graduates unprepared for workplaces where AI co-pilots are standard equipment.",
+              "counterMechanism": "Structured courses that teach prompt auditing, source verification, and bias detection equip students to use automated tools ethically and rigorously.",
+              "balancedBand8Synthesis": "Universities should pair closed-book oral and analytical verification of core foundations with supervised upper-level projects training rigorous AI verification."
+            },
+            {
+              "debateQuestion": "Should automated decision systems be allowed to screen job applications and medical triage cases?",
+              "propositionThesis": "Well-validated screening algorithms can process thousands of records consistently and flag urgent patterns humans might miss under fatigue.",
+              "propositionMechanism": "Automated triage reduces administrative backlog and gives overburdened clinics and hiring panels structured preliminary shortlists.",
+              "counterThesis": "Opaque automated models can perpetuate historical demographic bias while stripping affected citizens of a meaningful human explanation.",
+              "counterMechanism": "When models learn from skewed past datasets, they systematically penalize non-traditional candidates or underrepresented patient profiles without transparent recourse.",
+              "balancedBand8Synthesis": "Automated screening should operate strictly in a human-in-the-loop advisory role subject to independent bias audits and clear appeal rights."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Which distinctly human skills do you think will become more valuable as routine digital tasks grow increasingly automated?",
+            "Who should shoulder the primary cost of retraining mid-career workers whose roles are reshaped by automation—employers, governments, or individuals?",
+            "Why might some employees welcome AI assistants in their daily workflow while colleagues in the same industry feel anxious?",
+            "How should governments verify that automated tools used in healthcare or hiring remain fair and transparent?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t4",
@@ -8272,8 +10905,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Preventive healthcare, chronic lifestyle illness, urban heat and sleep health, and national hospital budgets recur across IELTS Academic Reading, Writing Task 2 problem-solution prompts, and Listening Section 4 medical lectures. Mastering public-health collocations lets you trace clear structural causes instead of blaming individuals simplistically.",
+          "urduOverview": "حفظانِ صحت، بیماریوں سے بچاؤ کی پالیسیاں، شہری طرزِ زندگی کے امراض اور طویل عمری آئیلٹس ریڈنگ، ٹاسک 2 اور لسنگ سیکشن 4 کے نمایاں موضوعات ہیں۔ عوامی صحت کے علمی مرکبات کے ذریعے آپ محض ذاتی الزام تراشی کے بجائے نظامی اسباب اور پائیدار حل بیان کر سکتے ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "preventive primary healthcare",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "stopping sickness before hospital",
+              "band8ExampleSentence": "Directing modest funding toward preventive primary healthcare lowers emergency hospital admissions for chronic cardiovascular disease.",
+              "urduGloss": "بیماریوں کی روک تھام پر مبنی بنیادی طبی سہولیات"
+            },
+            {
+              "phrase": "sedentary urban lifestyles",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "sitting too much in city life",
+              "band8ExampleSentence": "Long commutes and screen-bound offices reinforce sedentary urban lifestyles, driving up rates of metabolic illness.",
+              "urduGloss": "شہری زندگی میں غیر متحرک اور بیٹھے رہنے والا طرزِ حیات"
+            },
+            {
+              "phrase": "strain overburdened hospital systems",
+              "partOfSpeechOrPattern": "verb + adjective + noun phrase",
+              "avoidBand6Equivalent": "make busy hospitals even harder to run",
+              "band8ExampleSentence": "Untreated chronic conditions inevitably strain overburdened hospital systems and lengthen elective surgical waitlists.",
+              "urduGloss": "پہلے سے دباؤ کے شکار ہسپتالوں پر مزید بوجھ ڈالنا"
+            },
+            {
+              "phrase": "circadian sleep disruption",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "bad sleep timing at night",
+              "band8ExampleSentence": "Nighttime urban heat and late-shift screen exposure trigger circadian sleep disruption that impairs immune resilience.",
+              "urduGloss": "جسم کے قدرتی نیند کے حیاتیاتی نظام میں خلل"
+            },
+            {
+              "phrase": "equitable access to clinical care",
+              "partOfSpeechOrPattern": "adjective + noun + prepositional phrase",
+              "avoidBand6Equivalent": "fair chance for everyone to see a doctor",
+              "band8ExampleSentence": "Mobile rural clinics and subsidized diagnostics expand equitable access to clinical care in underserved regions.",
+              "urduGloss": "طبی نگہداشت تک مساوی اور منصفانہ رسائی"
+            },
+            {
+              "phrase": "evidence-based nutritional labeling",
+              "partOfSpeechOrPattern": "compound adjective + adjective + noun",
+              "avoidBand6Equivalent": "clear food packets telling sugar amount",
+              "band8ExampleSentence": "Front-of-pack evidence-based nutritional labeling nudges food manufacturers to reformulate ultra-processed snacks voluntarily.",
+              "urduGloss": "شواہد پر مبنی واضح غذائی لیبلنگ"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Should national health budgets prioritize preventive community programs over expanding high-tech acute hospital treatment?",
+              "propositionThesis": "Preventive nutrition, screening, and active-city initiatives deliver far higher population health returns per dollar than late-stage hospital intervention.",
+              "propositionMechanism": "Catching hypertension, diabetes, and respiratory triggers early prevents costly emergency surgeries and preserves decades of healthy working life.",
+              "counterThesis": "Acute surgical capacity and modern diagnostics remain indispensable because aging populations inevitably face complex illnesses prevention cannot eliminate.",
+              "counterMechanism": "Underfunding trauma care, oncology wards, and specialist training creates dangerous bottlenecks for patients requiring immediate life-saving treatment.",
+              "balancedBand8Synthesis": "Health ministries should ring-fence steady multi-year funding for community prevention so it is never raided during hospital crises while sustaining core acute-care resilience."
+            },
+            {
+              "debateQuestion": "Should governments levy health taxes on ultra-processed sugary drinks and snacks to curb metabolic illness?",
+              "propositionThesis": "Tiered sugar levies are a proven public-health lever that motivates rapid industry recipe reformulation.",
+              "propositionMechanism": "When manufacturers face steeper taxes above clear sugar thresholds, many quietly cut sugar content before consumers even notice a price shift.",
+              "counterThesis": "Consumption taxes on everyday groceries can act regressively on low-income families unless healthier fresh alternatives become cheaper.",
+              "counterMechanism": "In neighborhoods where fresh produce is scarce or costly, taxing packaged staples penalizes household budgets without addressing food-environment roots.",
+              "balancedBand8Synthesis": "Tiered reformulation levies achieve equitable health gains when their revenues directly subsidize school nutrition and fresh-produce supply in lower-income districts."
+            },
+            {
+              "debateQuestion": "Are rising mental-health and sleep disorders primarily a matter of personal lifestyle habits or structural workplace and urban pressures?",
+              "propositionThesis": "Structural factors—including always-on digital work hours, long commutes, and urban nighttime heat—shape sleep and stress far more than willpower alone.",
+              "propositionMechanism": "Even highly disciplined workers struggle to maintain restorative sleep when late-night employer messages and noisy, overheated housing persist.",
+              "counterThesis": "Personal behavioral routines around evening screen limits, regular movement, and social connection still exert substantial daily leverage.",
+              "counterMechanism": "Individuals who establish consistent wind-down boundaries and physical activity experience measurably lower stress even within demanding careers.",
+              "balancedBand8Synthesis": "Sustainable public mental health pairs individual sleep-hygiene literacy with structural right-to-disconnect norms and cooler, quieter urban housing standards."
+            },
+            {
+              "debateQuestion": "Should public healthcare systems encourage remote telemedicine consultations for routine medical check-ups?",
+              "propositionThesis": "Telemedicine removes geographic barriers, slashes clinic waiting times, and cuts unnecessary travel for chronic-care follow-ups.",
+              "propositionMechanism": "Rural patients and mobility-limited seniors can renew prescriptions and review lab tests with specialists from home in fifteen minutes.",
+              "counterThesis": "Over-reliance on video appointments risks missing subtle physical cues and excludes elderly citizens with limited digital literacy.",
+              "counterMechanism": "Hands-on physical examinations, diagnostic palpation, and quiet in-person trust remain critical for complex or ambiguous symptoms.",
+              "balancedBand8Synthesis": "A hybrid care model works best—using telemedicine for swift triage and routine follow-ups while guaranteeing timely in-person clinical appointments whenever needed."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Why do governments often find it politically harder to fund long-term preventive health measures than to open a dramatic new hospital?",
+            "How can city planners design streets, parks, and transit systems so daily physical exercise happens naturally rather than requiring a gym membership?",
+            "Do you think wearable fitness trackers genuinely improve long-term public health, or do they mostly appeal to people who are already active?",
+            "How should health authorities communicate trustworthy medical guidance when misleading wellness trends spread rapidly online?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t5",
@@ -8289,8 +11010,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "University tuition models, vocational apprenticeships, academic research funding, and first-generation student completion rates are among the highest-frequency topics across IELTS Reading, Task 1 mixed charts, Task 2 essays, and Section 3 academic tutorials. Mastering higher-education equity lexis makes your evaluation sharp, fair, and evidence-minded.",
+          "urduOverview": "اعلیٰ تعلیم کی فیس، اسکالرشپس، تکنیکی و پیشہ ورانہ تربیت اور تحقیقی بجٹ آئیلٹس ریڈنگ، ٹاسک 1 مکسڈ چارٹس، ٹاسک 2 اور لسنگ سیکشن 3 میں بارہا سامنے آتے ہیں۔ تعلیمی مساوات اور تحقیقی پالیسی کے مستند الفاظ آپ کے دلائل کو غیر معمولی وزن دیتے ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "widening socioeconomic access",
+              "partOfSpeechOrPattern": "participle + adjective + noun",
+              "avoidBand6Equivalent": "letting more low-income students enter college",
+              "band8ExampleSentence": "Need-based living stipends play a decisive role in widening socioeconomic access for rural first-generation undergraduates.",
+              "urduGloss": "مختلف سماجی و معاشی طبقات کے لیے تعلیمی رسائی کو وسیع کرنا"
+            },
+            {
+              "phrase": "vocational apprenticeship pathways",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "practical job-training study routes",
+              "band8ExampleSentence": "Expanding accredited vocational apprenticeship pathways eases youth underemployment without forcing every graduate into costly theory degrees.",
+              "urduGloss": "مستند پیشہ ورانہ اور عملی شاگردی کے تعلیمی راستے"
+            },
+            {
+              "phrase": "curiosity-driven foundational research",
+              "partOfSpeechOrPattern": "compound adjective + adjective + noun",
+              "avoidBand6Equivalent": "basic science study without quick profit",
+              "band8ExampleSentence": "Public endowments safeguard curiosity-driven foundational research that private companies rarely fund due to uncertain short-term returns.",
+              "urduGloss": "بنیادی علمی اور سائنسی تحقیق جو فوری منافع سے بالاتر ہو"
+            },
+            {
+              "phrase": "graduate skills mismatch",
+              "partOfSpeechOrPattern": "noun + noun + noun",
+              "avoidBand6Equivalent": "degree skills not fitting real jobs",
+              "band8ExampleSentence": "Periodic curriculum co-design with industry boards helps universities narrow persistent graduate skills mismatch.",
+              "urduGloss": "فارغ التحصیل طلبہ کی مہارتوں اور مارکیٹ کی ضروریات میں فرق"
+            },
+            {
+              "phrase": "progressive income-contingent financing",
+              "partOfSpeechOrPattern": "adjective + compound adjective + noun",
+              "avoidBand6Equivalent": "student loans you repay when earning well",
+              "band8ExampleSentence": "Advocates contend that progressive income-contingent financing protects lower-earning graduates while keeping universities well resourced.",
+              "urduGloss": "آمدنی سے مشروط منصفانہ تعلیمی قرض یا مالیاتی نظام"
+            },
+            {
+              "phrase": "institutional retention and mentoring",
+              "partOfSpeechOrPattern": "adjective + paired nouns",
+              "avoidBand6Equivalent": "helping college students not drop out",
+              "band8ExampleSentence": "Targeted institutional retention and mentoring programs raise completion rates far more than admission scholarships alone.",
+              "urduGloss": "ادارہ جاتی رہنمائی اور طلبہ کی تعلیم مکمل کرنے میں معاونت"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Should university education be fully tuition-free for all citizens, or should graduates contribute once their earnings pass a threshold?",
+              "propositionThesis": "Tuition-free higher education removes upfront financial anxiety and treats advanced learning as a shared civic investment.",
+              "propositionMechanism": "Eliminating sticker-price barriers encourages talented applicants from low-income households to pursue lengthy fields such as medicine and engineering.",
+              "counterThesis": "Universal free tuition can subsidize affluent families disproportionately while starving primary schools and vocational colleges of public funds.",
+              "counterMechanism": "Because upper-income students attend selective universities at higher rates, zero-fee systems risk transferring general tax revenue toward future high earners.",
+              "balancedBand8Synthesis": "Targeted full scholarships plus living grants for lower-income learners—paired with progressive income-contingent contributions from high-earning graduates—maximizes both equity and university quality."
+            },
+            {
+              "debateQuestion": "Should universities prioritize practical career-oriented curricula over broad humanities and theoretical disciplines?",
+              "propositionThesis": "Embedding practical lab work, data literacy, and workplace placements helps graduates transition smoothly into evolving labor markets.",
+              "propositionMechanism": "Applied coursework reduces early-career unemployment and ensures public education investment yields measurable economic productivity.",
+              "counterThesis": "Narrow technical training ages rapidly, whereas humanities and pure theory build enduring critical thinking, ethical reasoning, and communication.",
+              "counterMechanism": "As specific software tools turn obsolete every five years, graduates trained in analytical synthesis adapt far better across multiple career shifts.",
+              "balancedBand8Synthesis": "Universities serve students best through interdisciplinary tracks that pair analytical humanities rigor with applied technical fluency and real-world project placements."
+            },
+            {
+              "debateQuestion": "Should university research budgets focus predominantly on commercially applicable innovation or foundational pure science?",
+              "propositionThesis": "Applied research partnerships deliver faster societal benefits in healthcare diagnostics, clean energy, and local industrial competitiveness.",
+              "propositionMechanism": "Co-funding applied labs with industry accelerates patent translation and brings practical prototypes to market within years rather than decades.",
+              "counterThesis": "Virtually every breakthrough technology—from medical imaging to the modern internet—originated in exploratory pure science with no immediate commercial payoff.",
+              "counterMechanism": "If public grant councils abandon foundational inquiry, nations mortgage their future scientific capacity for short-term incremental tweaks.",
+              "balancedBand8Synthesis": "Public research councils should protect a dedicated baseline for curiosity-driven basic science while co-investing with private enterprises in applied translation centers."
+            },
+            {
+              "debateQuestion": "Can online degree platforms eventually offer the same educational quality and social mobility as traditional campus universities?",
+              "propositionThesis": "Accredited online degrees democratize lifelong learning for working parents, rural residents, and career changers worldwide.",
+              "propositionMechanism": "Asynchronous lectures and modular micro-credentials slash relocation costs and let learners upskill without forfeiting full-time household income.",
+              "counterThesis": "Purely remote instruction often suffers lower completion rates and misses the laboratory mentorship and peer networks of residential campuses.",
+              "counterMechanism": "Informal hallway debates, hands-on clinical labs, and faculty sponsorship remain powerful engines of confidence and professional mobility for first-generation students.",
+              "balancedBand8Synthesis": "Blended regional learning hubs—combining scalable online lectures with local in-person tutoring and lab sessions—capture the accessibility of digital study without losing human mentorship."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Why do so many families still view a traditional four-year university degree as more prestigious than an accredited technical apprenticeship?",
+            "Beyond waiving tuition fees, what practical obstacles make it harder for first-generation students to complete a university degree?",
+            "How should schools and universities update their assessment methods as digital information becomes instantly searchable?",
+            "Do you think international student exchanges strengthen local universities, or do they place extra pressure on student housing and resources?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t6",
@@ -8305,8 +11114,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "International travel, overtourism in fragile heritage towns, cultural homogenization, and community-led eco-tourism appear repeatedly in IELTS Writing Task 2 advantages/disadvantages essays, GT semi-formal exchange letters, and Speaking Parts 2 and 3. Nuanced sustainable-tourism collocations help you weigh economic inflows against cultural preservation clearly.",
+          "urduOverview": "عالمگیریت، بین الاقوامی سیاحت، ثقافتی شناخت کا تحفظ اور پائیدار سیاحت آئیلٹس رائٹنگ ٹاسک 2 اور اسپیکنگ پارٹ 2 و 3 کے پسندیدہ موضوعات ہیں۔ متوازن ثقافتی اور معاشی اصطلاحات آپ کو فوائد اور نقصانات کا گہرا موازنہ کرنے میں مدد دیتی ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "cultural homogenization",
+              "partOfSpeechOrPattern": "adjective + noun collocation",
+              "avoidBand6Equivalent": "every country becoming the same culture",
+              "band8ExampleSentence": "Critics warn that unchecked global retail chains accelerate cultural homogenization across historic high streets.",
+              "urduGloss": "مختلف ثقافتوں کا ایک جیسا ہو جانا اور مقامی انفرادیت کا کم ہونا"
+            },
+            {
+              "phrase": "community-led sustainable tourism",
+              "partOfSpeechOrPattern": "compound adjective + adjective + noun",
+              "avoidBand6Equivalent": "good local tourism that helps villagers",
+              "band8ExampleSentence": "Community-led sustainable tourism keeps visitor spending inside local guesthouses and artisan cooperatives rather than offshore resorts.",
+              "urduGloss": "مقامی برادری کی قیادت میں پائیدار اور ذمہ دار سیاحت"
+            },
+            {
+              "phrase": "seasonal overtourism pressure",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "too many tourists coming in summer",
+              "band8ExampleSentence": "Timed entry quotas and off-peak rail discounts help heritage towns manage seasonal overtourism pressure without closing their doors.",
+              "urduGloss": "موسمی سیاحوں کی حد سے زیادہ آمد کا دباؤ"
+            },
+            {
+              "phrase": "intangible cultural heritage",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "old traditions, songs, and local crafts",
+              "band8ExampleSentence": "Documenting regional dialects, folk craft techniques, and culinary traditions safeguards intangible cultural heritage for future cohorts.",
+              "urduGloss": "غیر مادی ثقافتی ورثہ جیسے زبان، ہنر اور روایات"
+            },
+            {
+              "phrase": "cross-cultural empathy and exchange",
+              "partOfSpeechOrPattern": "compound adjective + paired nouns",
+              "avoidBand6Equivalent": "understanding other countries nicely",
+              "band8ExampleSentence": "Slow travel and university homestays foster genuine cross-cultural empathy and exchange far beyond brief sightseeing stops.",
+              "urduGloss": "بین الثقافتی ہمدردی، فہم اور تبادلہ"
+            },
+            {
+              "phrase": "commodification of local traditions",
+              "partOfSpeechOrPattern": "noun + prepositional phrase",
+              "avoidBand6Equivalent": "turning real customs into fake tourist shows",
+              "band8ExampleSentence": "Mass cruise arrivals can lead to the commodification of local traditions, reducing sacred festivals into rushed commercial performances.",
+              "urduGloss": "مقامی روایات کو محض تجارتی نمائش میں بدل دینا"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Do the economic advantages of low-cost international tourism outweigh its ecological and social drawbacks in heritage towns?",
+              "propositionThesis": "Accessible international travel injects vital foreign revenue, sustains hospitality livelihoods, and broadens global mutual understanding.",
+              "propositionMechanism": "Small regional economies with limited heavy industry depend on visitor spending to fund conservation, guide cooperatives, and local transport.",
+              "counterThesis": "Unregulated mass tourism inflates local housing rents, strains water supplies, and erodes the authentic civic character visitors came to admire.",
+              "counterMechanism": "When short-term vacation rentals replace family apartments and narrow alleys choke with day-trippers, lifelong residents are priced out.",
+              "balancedBand8Synthesis": "Tourism yields net positive value only when municipal councils enforce visitor caps, short-term rental zoning, and conservation levies that reinvest directly in resident livability."
+            },
+            {
+              "debateQuestion": "Does economic and digital globalization inevitably threaten minority languages and local cultural customs?",
+              "propositionThesis": "Dominant global media platforms and standardized consumer brands steadily squeeze out regional dialects and craft economies.",
+              "propositionMechanism": "Young people gravitate toward global trade languages for career advancement, leaving local literary traditions with shrinking audiences.",
+              "counterThesis": "Digital connectivity also hands regional artisans, musicians, and minority-language educators unprecedented tools to document and share heritage globally.",
+              "counterMechanism": "Independent podcasts, online craft marketplaces, and diaspora archives allow niche cultural traditions to attract worldwide patrons once unreachable.",
+              "balancedBand8Synthesis": "Globalization acts as a double-edged amplifier: passive exposure erodes local identity, whereas proactive bilingual schooling and digital archiving turn connectivity into a preservation tool."
+            },
+            {
+              "debateQuestion": "Should popular natural wonders and fragile historic sites charge higher entry fees to international visitors than to local residents?",
+              "propositionThesis": "Tiered admission pricing preserves affordable civic access for taxpayers while generating crucial conservation revenue from foreign travelers.",
+              "propositionMechanism": "Local citizens already support heritage sites indirectly through national taxes, whereas international visitors rarely feel deterred by a modest conservation fee.",
+              "counterThesis": "Steeply inflated dual pricing can appear discriminatory and push budget-conscious cultural travelers toward competing destinations.",
+              "counterMechanism": "If the fee gap feels arbitrary or revenues disappear into opaque budgets instead of visible site upkeep, visitor goodwill declines.",
+              "balancedBand8Synthesis": "Transparent, modest tiered pricing works fairly when local discounts are clearly explained and international conservation charges fund audited ecological restoration."
+            },
+            {
+              "debateQuestion": "Is living or studying abroad for a year more beneficial for personal growth than traveling briefly across many countries?",
+              "propositionThesis": "Extended residence abroad builds deep cultural fluency because learners navigate everyday institutions, work rhythms, and friendships.",
+              "propositionMechanism": "Staying in one community long enough to move past initial novelty forces genuine adaptation, language resilience, and nuanced empathy.",
+              "counterThesis": "Multi-country travel offers broad comparative exposure to diverse geographies, architectures, and historical perspectives within limited time budgets.",
+              "counterMechanism": "Not every working adult can pause a career for a full year, making thoughtfully paced shorter journeys a practical window onto global diversity.",
+              "balancedBand8Synthesis": "While brief journeys spark curiosity effectively, immersing oneself in a single host community for several months produces far deeper intercultural competence."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "How can historic towns keep welcoming international tourists without losing the everyday neighborhood feel that local families rely on?",
+            "Why do some travelers prefer carefully structured guided tours while others seek slow, independent local immersion?",
+            "In what ways has global food, film, and fashion trade enriched local cultures, and where do you see genuine cultural loss?",
+            "Should governments introduce annual visitor caps at ecologically fragile mountain or coastal destinations?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t7",
@@ -8320,8 +11217,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Sentencing policy, youth crime prevention, vocational rehabilitation, and digital fraud enforcement appear frequently in IELTS Writing Task 2 opinion essays and Speaking Part 3 policy discussions. Precise legal and criminology collocations prevent oversimplified claims about 'putting everyone in jail' and unlock Band 7.5–8.5 analytical authority.",
+          "urduOverview": "جرائم کی روک تھام، سزا بمقابلہ اصلاح، نوجوانوں کی رہنمائی اور سائبر قوانین آئیلٹس رائٹنگ ٹاسک 2 اور اسپیکنگ پارٹ 3 کے اہم مباحث ہیں۔ قانونی اور سماجی اصلاحات کی درست اصطلاحات آپ کے تجزیے کو سادہ بیانات سے نکال کر بینڈ 8.0 معیار پر لے جاتی ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "curb repeat offending",
+              "partOfSpeechOrPattern": "verb + adjective + noun",
+              "avoidBand6Equivalent": "stop criminals from doing crimes again",
+              "band8ExampleSentence": "Accredited trade training and post-release mentorship consistently curb repeat offending among non-violent youth.",
+              "urduGloss": "بار بار جرم کرنے کے رجحان کو کم کرنا"
+            },
+            {
+              "phrase": "restorative justice frameworks",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "fair punishment where offenders say sorry",
+              "band8ExampleSentence": "Restorative justice frameworks require minor offenders to repair community harm directly while maintaining lawful employment.",
+              "urduGloss": "اصلاحی و تلافی پر مبنی انصاف کا نظام"
+            },
+            {
+              "phrase": "deterrent effect of custodial sentences",
+              "partOfSpeechOrPattern": "noun phrase + prepositional phrase",
+              "avoidBand6Equivalent": "scaring bad people with prison time",
+              "band8ExampleSentence": "Criminologists note that the certainty of swift detection often outweighs the deterrent effect of custodial sentences alone.",
+              "urduGloss": "قید کی سزاؤں کا خوف یا جرم روکنے والا اثر"
+            },
+            {
+              "phrase": "socioeconomic drivers of crime",
+              "partOfSpeechOrPattern": "adjective + noun + prepositional phrase",
+              "avoidBand6Equivalent": "money problems that make people break laws",
+              "band8ExampleSentence": "Targeted youth apprenticeships tackle the socioeconomic drivers of crime long before cases reach municipal courts.",
+              "urduGloss": "جرائم کے بنیادی سماجی اور معاشی محرکات"
+            },
+            {
+              "phrase": "reintegrate former offenders",
+              "partOfSpeechOrPattern": "verb + adjective + noun",
+              "avoidBand6Equivalent": "help ex-prisoners live normal lives again",
+              "band8ExampleSentence": "Removing blanket hiring bans for minor past convictions helps communities reintegrate former offenders into productive work.",
+              "urduGloss": "سابق قیدیوں کو دوبارہ معاشرے کا کارآمد فرد بنانا"
+            },
+            {
+              "phrase": "cross-border cybercrime enforcement",
+              "partOfSpeechOrPattern": "compound adjective + noun + noun",
+              "avoidBand6Equivalent": "police catching internet scammers in other countries",
+              "band8ExampleSentence": "Modern financial fraud demands treaties for cross-border cybercrime enforcement and rapid bank-level transaction tracing.",
+              "urduGloss": "سرحد پار سائبر جرائم کے خلاف مشترکہ قانونی کارروائی"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Should non-violent first-time offenders receive mandatory vocational rehabilitation and community service rather than short prison terms?",
+              "propositionThesis": "Structured community rehabilitation lowers recidivism far more reliably than brief prison stays that sever employment and family ties.",
+              "propositionMechanism": "Equipping low-risk offenders with trade credentials and supervised restitution keeps them economically self-supporting instead of exposing them to hardened criminal networks.",
+              "counterThesis": "Visible penalties must remain strict enough to uphold public confidence in the rule of law and respect victims' sense of justice.",
+              "counterMechanism": "If repeat fraudsters or chronic property offenders perceive non-custodial sanctions as lenient, community trust in courts can erode.",
+              "balancedBand8Synthesis": "Custodial sentencing remains indispensable for violent or repeat high-harm crimes, whereas first-time non-violent offenses are best met with rigorous restitution plus accredited vocational reintegration."
+            },
+            {
+              "debateQuestion": "Is investing in early youth education and community centers a more cost-effective crime-reduction strategy than expanding police patrols?",
+              "propositionThesis": "Preventative youth schooling, mentoring, and neighborhood sports shrink the long-term pipeline of delinquency at a fraction of incarceration costs.",
+              "propositionMechanism": "Stable literacy, positive adult mentors, and viable job pathways give at-risk adolescents meaningful stakes in lawful civic life.",
+              "counterThesis": "Visible, accountable community policing remains essential to protect vulnerable residents immediately and deter organized street offenses.",
+              "counterMechanism": "Long-term educational investments take years to mature, leaving high-crime corridors exposed unless prompt law enforcement maintains neighborhood safety today.",
+              "balancedBand8Synthesis": "Effective public safety combines community-oriented policing for immediate neighborhood protection with sustained upstream investment in schools, clinics, and youth jobs."
+            },
+            {
+              "debateQuestion": "Should parents bear legal or financial responsibility when teenage children commit serious property or online offenses?",
+              "propositionThesis": "Shared parental accountability encourages stronger household supervision and early intervention around school attendance and digital behavior.",
+              "propositionMechanism": "Structured family counseling orders and modest restitution requirements involve caregivers directly in correcting harmful adolescent patterns.",
+              "counterThesis": "Punishing overburdened parents who work multiple shifts risks plunging vulnerable households deeper into poverty without reforming the teenager.",
+              "counterMechanism": "Adolescents often act under intense peer or online pressure outside a parent's direct sight, making blanket parental fines both unfair and counterproductive.",
+              "balancedBand8Synthesis": "Courts should hold teenagers directly accountable through restorative youth programs while offering mandatory family support services rather than punitive fines against low-income parents."
+            },
+            {
+              "debateQuestion": "Does widespread public CCTV and digital surveillance protect citizen safety, or does it unacceptably erode personal privacy?",
+              "propositionThesis": "Targeted cameras in transit hubs and commercial corridors aid rapid post-incident investigations and reassure nighttime commuters.",
+              "propositionMechanism": "Verifiable footage shortens investigative timelines, corroborates witness accounts, and deters opportunistic theft in crowded public spaces.",
+              "counterThesis": "Unchecked facial-recognition networks chill peaceful civic assembly and create massive data-breach risks when governed without strict oversight.",
+              "counterMechanism": "When automated tracking logs everyday movements indefinitely, innocent citizens face misidentification bias and gradual erosion of democratic liberty.",
+              "balancedBand8Synthesis": "Public-space cameras are defensible strictly in high-risk transit areas under transparent retention limits, independent judicial warrants, and bans on indiscriminate biometric tracking."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Why do many criminologists argue that certainty of getting caught deters crime more effectively than extremely harsh sentences?",
+            "What practical barriers make it hard for someone leaving prison to rebuild a stable lawful career?",
+            "How should schools and justice agencies work together to prevent online harassment and financial scams involving teenagers?",
+            "Do public crime dramas and news headlines give citizens an accurate picture of actual safety trends in modern cities?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t8",
@@ -8336,8 +11321,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Hybrid work, four-day schedules, gig-platform labor protections, and career burnout appear constantly across IELTS General Training Reading, GT workplace formal letters, Writing Task 2, and Speaking Part 1–3. Mastering contemporary labor-policy collocations enables crisp, balanced commentary on autonomy versus income security.",
+          "urduOverview": "کام اور ذاتی زندگی کا توازن، ہائبرڈ ملازمت، گِگ اکانومی اور محنت کشوں کے حقوق آئیلٹس جنرل ٹریننگ ریڈنگ، رسمی خطوط، رائٹنگ ٹاسک 2 اور اسپیکنگ میں بہت مقبول ہیں۔ جدید ملازمت اور فلاحی پالیسی کے مرکبات آپ کے جوابات کو مؤثر اور متوازن بناتے ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "portable social-protection benefits",
+              "partOfSpeechOrPattern": "adjective + compound adjective + noun",
+              "avoidBand6Equivalent": "health and pension benefits that follow workers",
+              "band8ExampleSentence": "Creating portable social-protection benefits lets freelance couriers and designers retain healthcare and pension savings across platforms.",
+              "urduGloss": "ایسے فلاحی اور سماجی تحفظ کے فوائد جو ملازمت بدلنے پر بھی برقرار رہیں"
+            },
+            {
+              "phrase": "blurring work-life boundaries",
+              "partOfSpeechOrPattern": "participle + compound noun",
+              "avoidBand6Equivalent": "mixing office time and home rest time",
+              "band8ExampleSentence": "Constant evening messaging apps risk blurring work-life boundaries and fueling chronic cognitive exhaustion among remote staff.",
+              "urduGloss": "ملازمت اور ذاتی زندگی کی حدود کا دھندلا جانا"
+            },
+            {
+              "phrase": "precarious gig-platform earnings",
+              "partOfSpeechOrPattern": "adjective + compound noun",
+              "avoidBand6Equivalent": "unstable pay from delivery apps",
+              "band8ExampleSentence": "While app-based scheduling offers flexibility, precarious gig-platform earnings leave workers exposed during illness or seasonal downturns.",
+              "urduGloss": "گِگ پلیٹ فارمز سے حاصل ہونے والی غیر یقینی اور غیر مستحکم آمدنی"
+            },
+            {
+              "phrase": "right-to-disconnect legislation",
+              "partOfSpeechOrPattern": "compound modifier + noun",
+              "avoidBand6Equivalent": "laws letting workers ignore late emails",
+              "band8ExampleSentence": "Several European labor ministries have enacted right-to-disconnect legislation so employees can rest without fearing career penalties.",
+              "urduGloss": "دفتری اوقات کے بعد رابطہ منقطع رکھنے کا قانونی حق"
+            },
+            {
+              "phrase": "compressed four-day workweek",
+              "partOfSpeechOrPattern": "adjective + compound adjective + noun",
+              "avoidBand6Equivalent": "working four days instead of five",
+              "band8ExampleSentence": "Pilot trials of a compressed four-day workweek reported lower staff turnover alongside steady service-level output.",
+              "urduGloss": "چار دن پر مشتمل مختصر اور مرکوز ہفتہ وار اوقاتِ کار"
+            },
+            {
+              "phrase": "deep-focus asynchronous workflows",
+              "partOfSpeechOrPattern": "compound adjective + adjective + noun",
+              "avoidBand6Equivalent": "quiet work without constant online meetings",
+              "band8ExampleSentence": "Replacing status calls with deep-focus asynchronous workflows allows distributed teams to coordinate cleanly across time zones.",
+              "urduGloss": "بغیر مسلسل اجلاسوں کے پُرسکون اور توجہ پر مبنی کام کا طریقہ"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Do the benefits of permanent remote and hybrid work outweigh the downsides for employees and organizations?",
+              "propositionThesis": "Hybrid schedules save hours of stressful commuting, expand hiring pools for parents and caregivers, and boost deep individual concentration.",
+              "propositionMechanism": "Reclaiming ten weekly commute hours lowers burnout and allows knowledge workers to align demanding tasks with peak cognitive hours.",
+              "counterThesis": "Fully remote models can weaken spontaneous mentoring for junior hires, deepen workplace isolation, and erode team cohesion.",
+              "counterMechanism": "Early-career staff absorb unspoken craft norms rapidly in shared spaces, whereas purely virtual channels turn minor questions into formal scheduled meetings.",
+              "balancedBand8Synthesis": "Structured hybrid norms—pairing two collaborative anchor days in person with three focused remote days—capture both human mentorship and personal autonomy."
+            },
+            {
+              "debateQuestion": "Should app-based delivery and ride-hailing workers be classified as formal employees rather than independent contractors?",
+              "propositionThesis": "Platform workers whose routes, pricing, and deactivation rules are dictated by algorithms deserve minimum-wage floors and injury insurance.",
+              "propositionMechanism": "True independent contractors set their own rates; when platforms control pricing and shift penalties, transferring all economic risk onto riders is inequitable.",
+              "counterThesis": "Rigid full-time shift mandates could strip away the open-schedule flexibility that students and part-time earners rely on.",
+              "counterMechanism": "If platforms face steep fixed payroll overheads for every occasional rider, they may cap login slots and reduce entry-level earning opportunities.",
+              "balancedBand8Synthesis": "A modernized intermediate labor tier—guaranteeing hourly earnings floors, accident coverage, and portable benefits while preserving flexible login hours—protects workers without killing flexibility."
+            },
+            {
+              "debateQuestion": "Would adopting a four-day workweek without reducing pay strengthen national productivity and employee well-being?",
+              "propositionThesis": "Shorter workweeks motivate organizations to cut low-value meetings and return rested, more focused staff who match five-day output.",
+              "propositionMechanism": "Large multi-company pilots have shown sharp drops in sick leave, burnout, and recruitment churn when teams streamline legacy processes.",
+              "counterThesis": "Hospitals, public transit, schools, and small retail shops require continuous staffing coverage that cannot simply condense output into four days.",
+              "counterMechanism": "Hiring extra shift staff to preserve identical weekly wages across labor-intensive service sectors can strain slim small-business margins.",
+              "balancedBand8Synthesis": "Four-day models work best through sector-tailored phasing—starting in knowledge industries while funding staggered shift coverage and fair overtime standards in essential public services."
+            },
+            {
+              "debateQuestion": "Is changing careers several times during working life healthier for modern workers than remaining with one employer for decades?",
+              "propositionThesis": "Periodic role transitions expand skill versatility, curb wage stagnation, and insulate workers against single-industry disruption.",
+              "propositionMechanism": "Exposure to diverse teams and technologies equips professionals with adaptable problem-solving portfolios prized in fast-shifting economies.",
+              "counterThesis": "Frequent job-hopping can sacrifice deep institutional mastery, long-term colleague trust, and pension continuity.",
+              "counterMechanism": "Complex engineering, teaching, and healthcare disciplines rely on seasoned practitioners who stay long enough to mentor cohorts and see multi-year projects through.",
+              "balancedBand8Synthesis": "Long-term career resilience favors internal mobility inside supportive employers or deliberate multi-year pivots rather than restless short-term switching."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Why do some professionals struggle to switch off mentally from work even when they technically have generous holiday allowances?",
+            "How has smartphone connectivity changed employers' unspoken expectations about employee availability after office hours?",
+            "What responsibilities should digital platforms carry toward freelance riders and creators who generate their core revenue?",
+            "In your view, what distinguishes a genuinely healthy workplace culture from superficial office perks?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t9",
@@ -8352,8 +11425,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Algorithmic news feeds, targeted behavioral advertising, synthetic media verification, and influencer disclosure recur across IELTS Academic Reading viewpoint questions, Task 2 media essays, and Speaking Part 3 pushback dialogues. Sharp media-literacy collocations let you examine incentives and verification standards rigorously.",
+          "urduOverview": "ڈیجیٹل میڈیا، الگورتھم پر مبنی اشتہارات، خبروں کی تصدیق اور عوامی اعتماد آئیلٹس ریڈنگ، رائٹنگ ٹاسک 2 اور اسپیکنگ پارٹ 3 کے نہایت اہم موضوعات ہیں۔ ذرائع ابلاغ کی تنقیدی اور مستند اصطلاحات آپ کو جذباتی بیانات کے بجائے پختہ تجزیہ پیش کرنے میں مدد دیتی ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "algorithmic behavioral targeting",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "apps showing ads based on clicks",
+              "band8ExampleSentence": "Lawmakers are scrutinizing algorithmic behavioral targeting that exploits adolescent impulse-buying patterns late at night.",
+              "urduGloss": "صارف کے رویے اور ڈیٹا کے مطابق الگورتھم کی مدد سے مخصوص اشتہارات دکھانا"
+            },
+            {
+              "phrase": "erode public institutional trust",
+              "partOfSpeechOrPattern": "verb + adjective + adjective + noun",
+              "avoidBand6Equivalent": "make people stop believing news and experts",
+              "band8ExampleSentence": "Sensational clickbait headlines and undisclosed sponsorships steadily erode public institutional trust across democratic societies.",
+              "urduGloss": "عوامی اور ادارہ جاتی اعتماد کو بتدریج کمزور کرنا"
+            },
+            {
+              "phrase": "independent editorial verification",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "checking news facts without bias",
+              "band8ExampleSentence": "Sustaining independent editorial verification requires transparent reader subscriptions or insulated public broadcasting charters.",
+              "urduGloss": "آزادانہ اور غیر جانبدارانہ صحافتی تصدیق کا عمل"
+            },
+            {
+              "phrase": "mandatory sponsorship disclosure",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "forcing influencers to say an ad is paid",
+              "band8ExampleSentence": "Enforcing mandatory sponsorship disclosure protects young viewers from mistaking lucrative brand endorsements for impartial reviews.",
+              "urduGloss": "معاوضہ یافتہ تشہیر یا اسپانسرشپ کا لازمی اظہار"
+            },
+            {
+              "phrase": "algorithmic echo chambers",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "social feeds showing only one opinion",
+              "band8ExampleSentence": "Engagement-driven recommendation engines trap readers inside algorithmic echo chambers that amplify outrage over nuance.",
+              "urduGloss": "الگورتھم سے بننے والے محدود فکری دائرے جو صرف یک طرفہ آرا دکھائیں"
+            },
+            {
+              "phrase": "critical media-literacy curricula",
+              "partOfSpeechOrPattern": "adjective + compound noun",
+              "avoidBand6Equivalent": "teaching school students how to spot fake news",
+              "band8ExampleSentence": "Embedding critical media-literacy curricula in secondary schools equips citizens to audit sources and synthetic imagery calmly.",
+              "urduGloss": "ذرائع ابلاغ کی تنقیدی پرکھ اور تصدیق کا تعلیمی نصاب"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Should governments ban algorithmically targeted advertising aimed at children and adolescents?",
+              "propositionThesis": "Prohibiting data-profiled ads for minors shields developing brains from manipulative dark patterns and compulsive spending.",
+              "propositionMechanism": "Adolescents are still building impulse control; micro-targeted prompts timed to emotional vulnerability exploit behavioral asymmetry families cannot monitor alone.",
+              "counterThesis": "Restricting digital advertising revenue could force free educational apps and youth video channels behind paywalls that exclude low-income families.",
+              "counterMechanism": "Platforms rely on ad sales to subsidize zero-cost services, so blunt ad bans might push creators toward subscription gates.",
+              "balancedBand8Synthesis": "Regulators should ban personal behavioral profiling for minors while permitting transparent, age-safe contextual advertising linked strictly to content topics rather than personal data."
+            },
+            {
+              "debateQuestion": "Should social media platforms be held legally liable for harmful misinformation spread through their recommendation algorithms?",
+              "propositionThesis": "When platforms actively amplify outrage and health falsehoods to boost ad impressions, they act as curators rather than neutral pipes.",
+              "propositionMechanism": "Tying liability to algorithmic amplification—not merely passive hosting—incentivizes platforms to invest in safety auditing and friction prompts before viral spread.",
+              "counterThesis": "Heavy legal penalties for user posts risk triggering overly cautious automated censorship that silences legitimate journalism and dissent.",
+              "counterMechanism": "Facing massive statutory fines, risk-averse corporations deploy blunt keyword filters that sweep away satirical commentary and minority public debate.",
+              "balancedBand8Synthesis": "Laws should target transparent algorithmic design duties, rapid labeling of verified synthetic media, and independent audits rather than forcing arbitrary takedowns of lawful speech."
+            },
+            {
+              "debateQuestion": "Is public-service journalism funded by taxpayers still necessary in an era of free online news and citizen reporting?",
+              "propositionThesis": "Editorially independent public broadcasters fill vital gaps in local council reporting, investigative journalism, and science coverage.",
+              "propositionMechanism": "Commercial ad markets reward viral entertainment over slow accountability reporting, leaving rural districts and complex policy beats uncovered without civic funding.",
+              "counterThesis": "State-linked funding risks subtle political pressure and can feel outdated when citizens already access diverse digital perspectives globally.",
+              "counterMechanism": "If funding renewals depend on partisan cabinets, audiences question impartiality and resent mandatory media levies.",
+              "balancedBand8Synthesis": "Public-interest journalism remains a democratic cornerstone when insulated by multi-year statutory charters, independent citizen boards, and transparent editorial standards."
+            },
+            {
+              "debateQuestion": "Does modern digital advertising mainly inform consumers of useful innovations, or does it manufacture unnecessary desire?",
+              "propositionThesis": "Targeted product announcements help small innovators reach niche buyers and stimulate healthy price and quality competition.",
+              "propositionMechanism": "Without affordable digital outreach, ethical start-ups and regional craft businesses could never challenge entrenched multinational brands.",
+              "counterThesis": "Pervasive lifestyle marketing fuels chronic status anxiety, household debt, and short-lived fast-fashion ecological waste.",
+              "counterMechanism": "Emotional branding frequently ties personal worth to constant upgrades rather than providing objective durability or repairability data.",
+              "balancedBand8Synthesis": "Advertising serves consumers constructively only when truth-in-marketing rules require verifiable performance claims, clear pricing, and strict safeguards against deceptive scarcity tactics."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Why do emotionally charged rumors often travel faster online than careful, fact-checked corrections?",
+            "How can parents and schools teach teenagers to evaluate sponsored influencer posts critically without making them cynical about every source?",
+            "Do you think print newspapers and long-form investigative magazines will survive as trusted niche institutions over the next twenty years?",
+            "What new verification habits will everyday citizens need as synthetic audio and video become harder to distinguish by eye?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t10",
@@ -8369,8 +11530,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Congestion pricing, high-speed rail vs. regional bus rapid transit, active cycling corridors, and battery-electric supply chains span IELTS Academic Reading, Task 1 process diagrams, Writing Task 2, and Listening Section 3–4 engineering dialogues. Precision mobility collocations frame transport trade-offs with real civic insight.",
+          "urduOverview": "شہری آمدورفت، ماس ٹرانزٹ، ریلوے نیٹ ورک، ٹریفک کنجیشن پالیسی اور ماحول دوست ٹرانسپورٹ آئیلٹس ریڈنگ، ٹاسک 1 پراسس ڈایاگرام، ٹاسک 2 اور لسنگ میں بارہا زیرِ بحث آتے ہیں۔ ٹرانسپورٹ انفراسٹرکچر کے مستند مرکبات آپ کے دلائل کو پالیسی معیار عطا کرتے ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "multimodal transit integration",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "connecting buses, trains, and bikes together",
+              "band8ExampleSentence": "Unified fare cards and sheltered interchanges make multimodal transit integration faster and more predictable than solo driving.",
+              "urduGloss": "بس، ریل اور سائیکل جیسے مختلف ذرائع آمدورفت کا مربوط نظام"
+            },
+            {
+              "phrase": "alleviate peak-hour congestion",
+              "partOfSpeechOrPattern": "verb + compound adjective + noun",
+              "avoidBand6Equivalent": "reduce heavy morning traffic jams",
+              "band8ExampleSentence": "Dedicated bus rapid transit lanes alleviate peak-hour congestion far more reliably than adding extra highway lanes.",
+              "urduGloss": "رش کے اوقات میں ٹریفک کے دباؤ کو کم کرنا"
+            },
+            {
+              "phrase": "last-mile commuter connectivity",
+              "partOfSpeechOrPattern": "compound adjective + noun + noun",
+              "avoidBand6Equivalent": "getting from the train station to home",
+              "band8ExampleSentence": "Shaded walkways and electric feeder shuttles solve last-mile commuter connectivity gaps that otherwise push riders back into private cars.",
+              "urduGloss": "اسٹیشن سے گھر یا دفتر تک آخری مرحلے کا سفری رابطہ"
+            },
+            {
+              "phrase": "induced highway traffic demand",
+              "partOfSpeechOrPattern": "adjective + noun + noun + noun",
+              "avoidBand6Equivalent": "wider roads attracting even more cars",
+              "band8ExampleSentence": "Transport studies repeatedly document induced highway traffic demand, whereby newly widened motorways refill to gridlock within five years.",
+              "urduGloss": "سڑکیں چوڑی کرنے سے مزید گاڑیوں کی آمد کا پیدا ہونے والا دباؤ"
+            },
+            {
+              "phrase": "protected active-mobility corridors",
+              "partOfSpeechOrPattern": "adjective + compound modifier + noun",
+              "avoidBand6Equivalent": "safe lanes for walking and bicycles",
+              "band8ExampleSentence": "Curb-separated bike paths and tree-lined sidewalks create protected active-mobility corridors suitable for schoolchildren and seniors alike.",
+              "urduGloss": "پیدل چلنے اور سائیکل سواری کے لیے محفوظ اور الگ راستے"
+            },
+            {
+              "phrase": "electrified freight and rail logistics",
+              "partOfSpeechOrPattern": "adjective + paired nouns",
+              "avoidBand6Equivalent": "electric trucks and cargo trains",
+              "band8ExampleSentence": "Shifting long-haul shipping onto electrified freight and rail logistics slashes diesel particulate pollution along urban ring roads.",
+              "urduGloss": "برقی ریلوے اور کارگو ترسیل کا جدید نظام"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Should city councils invest public budgets in dedicated mass transit and cycling networks rather than widening urban highways?",
+              "propositionThesis": "High-capacity rail, bus rapid transit, and protected cycling lanes move vastly more commuters per lane while lowering urban air pollution.",
+              "propositionMechanism": "Highway widening triggers induced traffic demand within years, whereas rapid mass transit scales passenger throughput without swallowing scarce urban land.",
+              "counterThesis": "Commercial freight deliveries, emergency vehicles, and outer-suburban commuters still rely on well-maintained arterial roadways.",
+              "counterMechanism": "Neglecting bridge upkeep and ring-road safety bottlenecks raises logistics costs and slows regional supply chains.",
+              "balancedBand8Synthesis": "Cities should prioritize capital expansion for mass transit and safe walking/cycling while reserving road spending strictly for bridge maintenance, freight corridors, and safety redesigns."
+            },
+            {
+              "debateQuestion": "Are downtown congestion charges an effective and fair tool for cutting traffic and urban smog?",
+              "propositionThesis": "Peak-hour congestion pricing visibly clears gridlock, speeds up city buses, and generates dedicated funds for electric transit fleets.",
+              "propositionMechanism": "Cities such as London and Stockholm documented double-digit drops in downtown vehicle volume and childhood asthma triggers soon after implementation.",
+              "counterThesis": "Flat entry charges can burden tradespeople, shift workers, and disabled residents who have no viable off-peak transit route.",
+              "counterMechanism": "Without reliable peripheral park-and-ride hubs and targeted exemptions, commuters perceive congestion zones as punitive revenue traps.",
+              "balancedBand8Synthesis": "Congestion pricing becomes both effective and equitable when launched alongside expanded bus frequency, clean exemptions for medical/commercial vehicles, and full reinvestment in public transit."
+            },
+            {
+              "debateQuestion": "Should national transport budgets favor ultra-fast intercity high-speed rail or affordable regional commuter upgrades?",
+              "propositionThesis": "High-speed rail replaces polluting short-haul flights, binds major economic centers together, and spurs regional innovation.",
+              "propositionMechanism": "City-center-to-city-center journeys under three hours attract business and leisure travelers effortlessly away from congested regional airports.",
+              "counterThesis": "Mega-rail corridors carry colossal per-kilometer construction bills that can starve everyday suburban buses and local rail maintenance.",
+              "counterMechanism": "Ninety percent of daily household trips happen within metropolitan regions, meaning modest feeder-bus and commuter-rail upgrades serve far more citizens immediately.",
+              "balancedBand8Synthesis": "National planners should modernize everyday regional commuter networks first, then phase in high-speed trunk corridors only along proven high-demand intercity routes."
+            },
+            {
+              "debateQuestion": "Will replacing petrol cars with electric vehicles alone solve modern urban transport challenges?",
+              "propositionThesis": "Electrifying passenger and bus fleets cuts tailpipe greenhouse emissions dramatically and improves street-level respiratory health.",
+              "propositionMechanism": "When charged by increasingly renewable power grids, electric drivetrains eliminate nitrogen oxides and urban exhaust fumes.",
+              "counterThesis": "Swapping petrol cars one-for-one for heavy electric SUVs leaves traffic congestion, tire-wear microplastics, parking sprawl, and pedestrian crashes unresolved.",
+              "counterMechanism": "Single-occupancy vehicles still consume identical road geometry regardless of battery propulsion, maintaining sprawling, car-dependent city layouts.",
+              "balancedBand8Synthesis": "Fleet electrification is essential for clean air, yet truly livable cities pair electric buses and shared cars with compact walkable planning and frequent rail."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "What practical factors persuade habitual car drivers to switch willingly to public buses or commuter trains?",
+            "Why do wider urban roads rarely stay free of traffic jams for long?",
+            "How can transport planners make public transit feel genuinely safe, comfortable, and accessible for families and elderly passengers?",
+            "In thirty years, how do you expect daily commuting in major cities to look different from today?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t11",
@@ -8385,8 +11634,96 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Public museum subsidies, architectural conservation, traditional craftsmanship, and youth cultural engagement feature prominently in IELTS Writing Task 2 direct-question essays, Listening Section 2 gallery maps, and Speaking Part 2–3. Expressive arts-stewardship collocations elevate your discussion far beyond 'art is nice for culture.'",
+          "urduOverview": "فنونِ لطیفہ، عجائب گھروں کے سرکاری فنڈز، تاریخی عمارتوں کا تحفظ اور مقامی دستکاری کا فروغ آئیلٹس رائٹنگ ٹاسک 2، لسنگ سیکشن 2 اور اسپیکنگ پارٹ 2 و 3 کے اہم موضوعات ہیں۔ ثقافتی ورثے اور فنون کی مستند اصطلاحات آپ کے جوابات کو علمی گہرائی بخشتی ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "public cultural stewardship",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "government taking care of old art places",
+              "band8ExampleSentence": "Consistent public cultural stewardship preserves community archives and craft halls that commercial ticketing alone cannot sustain.",
+              "urduGloss": "ثقافتی ورثے کی عوامی و سرکاری سرپرستی اور نگہداشت"
+            },
+            {
+              "phrase": "free civic admission policies",
+              "partOfSpeechOrPattern": "adjective + adjective + noun + noun",
+              "avoidBand6Equivalent": "letting people enter museums with no ticket",
+              "band8ExampleSentence": "Adopting free civic admission policies widens museum attendance among working-class families and first-time student visitors.",
+              "urduGloss": "عجائب گھروں اور ثقافتی مراکز میں شہریوں کے لیے مفت داخلے کی پالیسی"
+            },
+            {
+              "phrase": "living craft and performance traditions",
+              "partOfSpeechOrPattern": "adjective + paired nouns",
+              "avoidBand6Equivalent": "old handmade art and stage shows still alive",
+              "band8ExampleSentence": "Apprenticeship stipends keep living craft and performance traditions thriving rather than freezing them behind glass display cases.",
+              "urduGloss": "زندہ دستکاری اور روایتی فنی مظاہروں کا سلسلہ"
+            },
+            {
+              "phrase": "interactive curatorial storytelling",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "fun modern museum displays for young people",
+              "band8ExampleSentence": "Museums are embracing interactive curatorial storytelling and evening workshops to attract younger digital-native audiences.",
+              "urduGloss": "جدید اور متعامل نمائشی انداز جو ناظرین کو جوڑ کر رکھے"
+            },
+            {
+              "phrase": "adaptive heritage restoration",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "fixing old buildings for modern use",
+              "band8ExampleSentence": "Adaptive heritage restoration converts disused historic warehouses into vibrant public libraries, design studios, and neighborhood theaters.",
+              "urduGloss": "تاریخی عمارتوں کو اصل شناخت برقرار رکھتے ہوئے جدید عوامی استعمال میں لانا"
+            },
+            {
+              "phrase": "anchor collective civic identity",
+              "partOfSpeechOrPattern": "verb + adjective + adjective + noun",
+              "avoidBand6Equivalent": "help citizens feel proud of shared history",
+              "band8ExampleSentence": "Public concerts, literary festivals, and historic plazas anchor collective civic identity across otherwise fragmented modern cities.",
+              "urduGloss": "اجتماعی شہری شناخت اور تہذیبی ربط کو مضبوط بنانا"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Should municipal governments subsidize free museum and performing-arts access even when healthcare and transport budgets are tight?",
+              "propositionThesis": "Modest public arts subsidies yield broad civic, educational, and local-tourism dividends far out of proportion to their tiny budget share.",
+              "propositionMechanism": "Free exhibitions inspire student creativity, sustain regional craftspeople, and draw cultural visitors whose spending supports surrounding neighborhood businesses.",
+              "counterThesis": "During acute fiscal pressure, basic clinics, clean water, and primary schools represent non-negotiable necessities that must take budgetary precedence.",
+              "counterMechanism": "Taxpayers rightly question lavish subsidies for elite venues attended predominantly by affluent urban audiences when essential infrastructure lags.",
+              "balancedBand8Synthesis": "Arts grants rarely compete directly with multi-billion healthcare lines; tying modest public subsidies to free youth access, community outreach, and mixed private philanthropy satisfies both fairness and vitality."
+            },
+            {
+              "debateQuestion": "Should museums modernize exhibitions with interactive digital media, or preserve quiet, contemplative gallery rooms?",
+              "propositionThesis": "Hands-on audio narratives, AR reconstructions, and live craft workshops make complex history vivid and welcoming for younger visitors.",
+              "propositionMechanism": "Active engagement bridges attention gaps and lets learners inspect fragile ancient artifacts virtually from angles impossible behind static ropes.",
+              "counterThesis": "Overloading galleries with flashing touchscreens can crowd out quiet aesthetic reflection and turn museums into noisy theme parks.",
+              "counterMechanism": "Many visitors cherish museums precisely as calm, screen-free sanctuaries for unhurried observation of authentic brushstrokes and stonework.",
+              "balancedBand8Synthesis": "Thoughtful institutions zone their spaces—pairing interactive discovery wings and live workshops with serene, distraction-free contemplative galleries."
+            },
+            {
+              "debateQuestion": "Should historic artifacts housed in foreign international museums be returned to their countries of origin?",
+              "propositionThesis": "Restituting culturally significant artifacts taken during colonial extraction restores rightful heritage stewardship and local scholarly access.",
+              "propositionMechanism": "Modern regional museums possess world-class climate control and conservation teams, allowing citizens to encounter their own ancestral history firsthand.",
+              "counterThesis": "Encyclopedic global museums argue that cross-cultural displays spark international curiosity and safeguard fragile objects through shared research networks.",
+              "counterMechanism": "Rotating exhibitions across continents can widen global appreciation when source nations co-curate loans voluntarily.",
+              "balancedBand8Synthesis": "Artifacts acquired without consent belong legally under the ownership of their source nations, which can then negotiate voluntary, mutually beneficial international loan exchanges."
+            },
+            {
+              "debateQuestion": "Can commercial sponsorship sustain serious literature, theater, and traditional crafts without distorting artistic integrity?",
+              "propositionThesis": "Corporate patronage and ticketed festivals diversify funding streams and encourage artists to connect dynamically with broader audiences.",
+              "propositionMechanism": "Partnering with ethical sponsors helps small regional ensembles upgrade acoustics, tour widely, and reduce dependence on shifting political budgets.",
+              "counterThesis": "Pure market pressure favors safe blockbuster entertainment while starving experimental theater, minority-language literature, and slow traditional crafts.",
+              "counterMechanism": "Sponsors naturally gravitate toward high-visibility, risk-free events, leaving challenging civic art and endangered handcrafts chronically underfunded.",
+              "balancedBand8Synthesis": "A healthy cultural ecosystem blends earned box-office revenue and transparent corporate grants with arm's-length public endowments that protect artistic independence."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "Why do some young people view traditional museums or classical theater as distant, and what genuinely makes those spaces feel alive to them?",
+            "In what ways does learning music, drawing, or traditional craft benefit children even if they never become professional artists?",
+            "Should historic buildings that are expensive to heat and maintain be preserved strictly as landmarks, or adapted for everyday community use?",
+            "How has digital streaming changed the financial livelihood of independent musicians, writers, and visual artists?"
+          ]
+        },
+        "isAuthored": true
       },
       {
         "id": "ielts-m7-t12",
@@ -8401,11 +11738,99 @@ export const GENERATED_IELTS_MODULES: IeltsCompiledModule[] = [
         ],
         "plannedCollocationClusterCount": 6,
         "plannedThesisDebatePairCount": 4,
-        "contentStatus": "empty_skeleton",
-        "isAuthored": false
+        "contentStatus": "authored",
+        "content": {
+          "overviewSummary": "Rising life expectancy, declining birth rates, phased retirement, multi-generational housing, and elder-care partnerships span IELTS Task 1 demographic charts, Writing Task 2 policy essays, and Speaking full-test simulations. Accurate demographic-policy collocations frame aging societies with nuance rather than alarmism.",
+          "urduOverview": "آبادی کی ساخت میں تبدیلی، بڑھتی ہوئی اوسط عمر، ریٹائرمنٹ کی پالیسی، اور بزرگوں کی دیکھ بھال آئیلٹس ٹاسک 1 چارٹس، ٹاسک 2 مضامین اور اسپیکنگ کے مکمل امتحان میں بارہا پوچھے جاتے ہیں۔ بین النسلی تعاون اور آبادیاتی پالیسی کی درست اصطلاحات آپ کے جوابات کو متوازن بناتی ہیں۔",
+          "collocationClusters": [
+            {
+              "phrase": "old-age dependency ratio",
+              "partOfSpeechOrPattern": "compound adjective + noun + noun",
+              "avoidBand6Equivalent": "more retired people than young workers",
+              "band8ExampleSentence": "A rising old-age dependency ratio prompts finance ministries to rethink how public pensions and long-term care are funded.",
+              "urduGloss": "کام کرنے والی آبادی کے مقابلے میں معمر افراد کا تناسب"
+            },
+            {
+              "phrase": "phased flexible retirement",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "stopping work slowly instead of all at once",
+              "band8ExampleSentence": "Phased flexible retirement lets seasoned specialists shift into part-time mentoring while opening management tracks for younger cohorts.",
+              "urduGloss": "یکدم کے بجائے بتدریج اور لچکدار ریٹائرمنٹ کا نظام"
+            },
+            {
+              "phrase": "intergenerational knowledge transfer",
+              "partOfSpeechOrPattern": "adjective + noun + noun",
+              "avoidBand6Equivalent": "older workers teaching skills to young staff",
+              "band8ExampleSentence": "Structured shadowing pairings preserve vital intergenerational knowledge transfer before veteran engineers and nurses retire.",
+              "urduGloss": "تجربہ کار نسل سے نئی نسل تک علم و مہارت کی منتقلی"
+            },
+            {
+              "phrase": "prevent family caregiver burnout",
+              "partOfSpeechOrPattern": "verb + noun + noun + noun",
+              "avoidBand6Equivalent": "stop family members getting exhausted helping elders",
+              "band8ExampleSentence": "Subsidized neighborhood day-care hubs and respite leave help prevent family caregiver burnout among working adult children.",
+              "urduGloss": "بزرگوں کی تیمارداری کرنے والے اہلِ خانہ کو شدید تھکن سے بچانا"
+            },
+            {
+              "phrase": "age-friendly universal design",
+              "partOfSpeechOrPattern": "compound adjective + adjective + noun",
+              "avoidBand6Equivalent": "streets and buses easy for older people",
+              "band8ExampleSentence": "Step-free transit, shaded benches, and legible signage exemplify age-friendly universal design that serves parents with strollers and seniors alike.",
+              "urduGloss": "ہر عمر کے شہریوں کے لیے موزوں اور قابلِ رسائی شہری ڈیزائن"
+            },
+            {
+              "phrase": "healthy active longevity",
+              "partOfSpeechOrPattern": "adjective + adjective + noun",
+              "avoidBand6Equivalent": "living longer while staying strong",
+              "band8ExampleSentence": "Community walking clubs and preventive mobility screening turn extra lifespans into healthy active longevity rather than prolonged frailty.",
+              "urduGloss": "صحت مند، فعال اور باوقار طویل عمری"
+            }
+          ],
+          "thesisDebatePairs": [
+            {
+              "debateQuestion": "Do the advantages of raising the statutory retirement age in aging societies outweigh the disadvantages?",
+              "propositionThesis": "Gradually aligning retirement eligibility with longer healthy lifespans bolsters pension solvency and retains seasoned institutional talent.",
+              "propositionMechanism": "When citizens live twenty-five years past sixty, retaining willing older professionals in advisory or flexible roles strengthens tax bases and workplace mentoring.",
+              "counterThesis": "A uniform rise in statutory retirement age penalizes manual tradespeople—such as construction and nursing-care staff—whose bodies endure heavier physical wear.",
+              "counterMechanism": "White-collar consultants can comfortably work into their late sixties, whereas physically taxing occupations face steeper chronic joint and cardiovascular strain.",
+              "balancedBand8Synthesis": "Flexible, phased retirement incentives with protected early-pension exemptions for heavy manual occupations deliver fiscal resilience far more fairly than a blunt universal age hike."
+            },
+            {
+              "debateQuestion": "Should caring for aging parents remain primarily a family responsibility, or should governments fund professional community care?",
+              "propositionThesis": "Multi-generational family support preserves emotional continuity, cultural dignity, and daily personal warmth that institutions struggle to replicate.",
+              "propositionMechanism": "Seniors embedded in close family networks typically report lower loneliness and stronger day-to-day mental stimulation.",
+              "counterThesis": "Urban migration, smaller nuclear households, and dual-earner workplaces make unassisted full-time elder care unsustainable for many adult children.",
+              "counterMechanism": "Without professional home-health visits and subsidized adult day centers, primary caregivers—disproportionately women—face severe career loss and exhaustion.",
+              "balancedBand8Synthesis": "A shared family-and-community partnership works best: families sustain emotional kinship while municipal respite care, visiting nurses, and accessible transit shoulder clinical and physical demands."
+            },
+            {
+              "debateQuestion": "Are shrinking birth rates in industrialized nations primarily an economic threat or an opportunity for sustainable prosperity?",
+              "propositionThesis": "Smaller incoming workforces strain pay-as-you-go pension funds, shrink regional school networks, and trigger acute healthcare-staffing shortages.",
+              "propositionMechanism": "With fewer working-age taxpayers supporting a larger retired cohort, public budgets face mounting pressure unless productivity climbs sharply.",
+              "counterThesis": "Stabilizing population growth eases pressure on housing land, freshwater aquifers, and carbon emissions while allowing deeper educational investment per child.",
+              "counterMechanism": "Societies can offset smaller cohorts through higher workforce participation, lifelong upskilling, and automation of physically hazardous work.",
+              "balancedBand8Synthesis": "Demographic stabilization is manageable—even ecologically constructive—provided governments invest early in affordable childcare, productive automation, and healthy aging."
+            },
+            {
+              "debateQuestion": "Should cities prioritize mixed-generation housing neighborhoods over dedicated retirement-only communities?",
+              "propositionThesis": "Mixed-generation neighborhoods combat senior isolation, enable informal mutual help, and foster empathy between children and elders.",
+              "propositionMechanism": "Shared courtyards, neighborhood libraries, and nearby schools keep older residents woven into everyday civic rhythm rather than segregated on urban fringes.",
+              "counterThesis": "Purpose-built retirement residences offer concentrated step-free accessibility, on-site clinical monitoring, and quiet peer companionship.",
+              "counterMechanism": "Seniors managing complex mobility or memory conditions often thrive when nursing support and social clubs sit safely under one roof.",
+              "balancedBand8Synthesis": "Urban planners should embed accessible, elevator-equipped senior flats directly inside lively mixed-generation districts near clinics and transit rather than isolating elder housing miles away."
+            }
+          ],
+          "speakingPart3PracticePrompts": [
+            "How has the role of grandparents within extended families changed in your country over the past thirty years?",
+            "Why do some companies still hesitate to hire or retrain experienced applicants over the age of fifty-five?",
+            "What simple community programs can help older residents who live alone stay socially connected and mentally active?",
+            "How can governments make housing and childcare affordable enough so young couples feel confident starting families?"
+          ]
+        },
+        "isAuthored": true
       }
     ],
-    "authoredLessonCount": 0,
+    "authoredLessonCount": 12,
     "totalSlotCount": 12
   },
   {
@@ -15927,6 +19352,1743 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
       }
     }
   },
+  "ielts-m5-l2": {
+    "id": "ielts-m5-l2",
+    "moduleId": "m5",
+    "orderIndex": 2,
+    "title": "Section 2 Public Briefings: Spatial Map & Floor-Plan Compass Vectors",
+    "paper": "listening",
+    "track": "both",
+    "macroThemeId": "arts_heritage_funding",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "RAW_ACCURACY",
+      "TIME_PACING"
+    ],
+    "estimatedTotalMin": 27,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 15,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u11",
+        "coreLessonId": "u11-l2",
+        "prerequisiteSkillLabel": "Following relative spatial directions, landmarks, and turns accurately"
+      },
+      {
+        "coreUnitId": "u4",
+        "coreLessonId": "u4-l1",
+        "prerequisiteSkillLabel": "Recognizing spoken place descriptors and layout features"
+      }
+    ],
+    "listeningSections": [
+      2
+    ],
+    "listeningArchetypes": [
+      "map_plan_diagram_labelling",
+      "multiple_choice"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Listening — Section 2 Public Briefing: Floor-Plan Labelling & MCQs",
+        "timeBudgetLabel": "35s Pre-Read Floor-Plan Anchor Scan · Single-Play Audio Only",
+        "scoreWeightLabel": "Section 2 = 10 of 40 Listening Marks · High-Yield Spatial Accuracy",
+        "targetCriteria": [
+          "RAW_ACCURACY",
+          "TIME_PACING"
+        ],
+        "band6CeilingTrap": "Losing your mental cursor on the floor plan because you did not locate the Entrance and North-Up compass arrow during pre-read time—or falling for former-location distractors ('it used to sit near the stairs, until we relocated it opposite the garden')—causes domino errors across 4 consecutive map items.",
+        "band75TargetShift": "Trace the path visually with your eyes starting from the fixed Entrance landmark, convert spoken turns ('just past the Rotunda on the northern wall', 'in the far northeastern corner') immediately into North-Up coordinates, and ignore withdrawn former-location mentions.",
+        "postU24ScopeNote": "Builds on spatial prepositions and place descriptors from Core Units 1–24 and shifts directly into single-play IELTS Map/Floor-Plan tracking. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u11",
+            "coreLessonId": "u11-l2",
+            "prerequisiteSkillLabel": "Following relative spatial directions, landmarks, and turns accurately"
+          },
+          {
+            "coreUnitId": "u4",
+            "coreLessonId": "u4-l1",
+            "prerequisiteSkillLabel": "Recognizing spoken place descriptors and layout features"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Moving a Live GPS Dot on the Blueprint Instead of Translating Words Later",
+        "everydayMentalModel": "Trying to remember four spoken hallway directions in your head and match them to letters afterward is like trying to drive through a museum blindfolded. Band 8.0 listeners place an imaginary GPS dot directly on the Entrance before the audio starts. Every time the curator says 'head straight past Reception toward the Central Rotunda, then glance to the far northeastern corner,' the dot glides straight onto Zone C automatically—even when the curator mentions where a gallery 'used to be' last year.",
+        "urduMentalModel": "سیکشن 2 کے نقشے یا فلور پلان میں آڈیو شروع ہونے سے پہلے داخلے کے دروازے (Entrance) اور شمال (North) کی سمت پر نظر جما لیں۔ جیسے جیسے گائیڈ دائیں، بائیں، سامنے یا شمال مشرقی کونے کی بات کرے، اپنی نظر کو نقشے پر ساتھ ساتھ چلائیں۔ پرانی جگہ کے دھوکے ('پہلے یہ سیڑھیوں کے پاس تھا، اب منتقل کر دیا گیا ہے') سے ہوشیار رہیں اور صرف موجودہ مقام کا حرف منتخب کریں۔",
+        "oneLineTakeaway": "Anchor your eyes on the Entrance and North compass before pressing Play, glide across fixed landmarks in real time, and reject 'used to be' former-location distractors."
+      },
+      "coreConcept": {
+        "principleTitle": "North-Up Anchor Tracking, Spatial Prepositions & Former-Location Distractors",
+        "explanation": "Section 2 features a single main speaker (often introduced by a brief host) giving a public orientation tour of a gallery, campus, park, or festival ground. Questions appear in strict spoken order! During the 35-second preview window, orient yourself in three seconds: (1) Find the Entrance arrow (bottom center = South); (2) Read every fixed printed landmark ('Reception Desk', 'Central Rotunda', 'Main Staircase', 'East Courtyard Garden') so they act as instant spoken signposts; and (3) Note which candidate letters (A–G) lie in corners versus inner alcoves. While listening, watch for two classic Section 2 traps: Former-Location Distractors ('We originally planned to place it in the southwest, but damp walls forced us to move it...') and MCQ Keyword Echoes (where a wrong option repeats a spoken noun while reversing the qualifier like 'free only for students' vs. 'all visitors').",
+        "band6Specimen": {
+          "label": "Band 6.0 Listening Habit (Late Map Orientation + Former-Site Trap)",
+          "excerpt": "Audio: 'The Ceramic Archive used to sit just west of Reception, but after renovation we moved it directly opposite the Main Entrance along the northern wall.' Band 6 Pick: Zone D (Southwest).",
+          "weaknessSummary": "Committed to the first spoken spatial cue ('west of Reception') without filtering out the past-tense distractor verb 'used to sit' and the relocation cue 'moved it along the northern wall'."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Listening Habit (Live Landmark Cursor + Current-State Lock)",
+          "excerpt": "Cursor starts at South Doors -> skips withdrawn 'used to sit' near Reception -> glides straight north past Central Rotunda to the northern wall -> locks Zone B immediately.",
+          "strengthSummary": "Tracks fixed landmarks in real time and locks onto the present-tense relocated position without pausing or losing focus on the next item."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "RAW_ACCURACY",
+            "note": "Map questions arrive sequentially; confirming each fixed landmark aloud ('just past the Rotunda', 'branching off the East Garden') guarantees exact letter matching."
+          },
+          {
+            "criterion": "TIME_PACING",
+            "note": "If you ever miss one zone letter, jump immediately to the next spoken fixed landmark so one missed mark never cascades into four blanks."
+          }
+        ],
+        "trapEliminationSteps": [
+          "During preview time, locate the South Entrance, North arrow, and every labeled landmark before reading the MCQ stems.",
+          "Distinguish compass labels (north = top, south = bottom, east = right, west = left) from relative turns ('to your left as you step inside').",
+          "Filter out tense-shifted spatial traps ('originally stood', 'previously occupied', 'initially planned for') and lock only the current renovated position.",
+          "For Section 2 MCQs, listen for paraphrase meanings rather than picking the first option whose surface word echoes in the audio."
+        ],
+        "microCheck": {
+          "prompt": "Facing north from the South Main Doors, the curator says: 'Our Audio Guide Desk used to sit in the far northwest corner, yet today visitors pick up headsets immediately inside on the left.' Which zone matches?",
+          "awkwardBand6Sentence": "Select the far northwest corner (A) because 'Audio Guide Desk' appeared right next to 'northwest corner'.",
+          "naturalBand8Sentence": "Reject the past-tense 'used to sit' distractor and lock the southwestern zone immediately left of the South Entrance (D).",
+          "why": "'Used to sit' signals a former-location trap; 'immediately inside on the left' facing north points straight to the southwest corner."
+        }
+      },
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 2,
+        "contextSummary": "A gallery host introduces Senior Curator Elena, who briefs visitors on the renovated ground floor plan and public access policies of the Civic Heritage Wing.",
+        "mapPlanSpec": {
+          "title": "Civic Heritage Wing — Renovated Ground Floor Plan",
+          "entranceLabel": "South Courtyard Main Doors",
+          "compassOrientation": "north_up",
+          "fixedLandmarks": [
+            {
+              "label": "Reception Desk",
+              "xPct": 50,
+              "yPct": 78
+            },
+            {
+              "label": "Central Rotunda",
+              "xPct": 50,
+              "yPct": 50
+            },
+            {
+              "label": "Main Staircase",
+              "xPct": 16,
+              "yPct": 50
+            },
+            {
+              "label": "East Garden",
+              "xPct": 85,
+              "yPct": 50
+            }
+          ],
+          "candidateZones": [
+            {
+              "letter": "A",
+              "xPct": 18,
+              "yPct": 18
+            },
+            {
+              "letter": "B",
+              "xPct": 50,
+              "yPct": 16
+            },
+            {
+              "letter": "C",
+              "xPct": 82,
+              "yPct": 18
+            },
+            {
+              "letter": "D",
+              "xPct": 18,
+              "yPct": 78
+            },
+            {
+              "letter": "E",
+              "xPct": 82,
+              "yPct": 78
+            },
+            {
+              "letter": "F",
+              "xPct": 34,
+              "yPct": 36
+            },
+            {
+              "letter": "G",
+              "xPct": 68,
+              "yPct": 36
+            }
+          ]
+        },
+        "scriptTurns": [
+          {
+            "speaker": "Visitor Host",
+            "voiceHint": "female",
+            "line": "Welcome to the reopening of the Civic Heritage Wing. Senior Curator Elena will now walk you through our renovated ground floor layout and visitor updates."
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Thank you all for coming. Please orient your map from the South Courtyard Main Doors at the bottom, facing straight north toward the Reception Desk."
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "First, our Ceramic Archive used to occupy the southwest bay beside Reception, yet damp walls forced us to relocate it right along the center of the northern wall.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "So if you walk straight north past the Central Rotunda, you will find the Ceramic Archive directly ahead at the top center."
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Next is the Restoration Studio. We originally sketched it in the far northwest corner, but natural morning light led us to place it in the far northeastern corner instead.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "That northeastern corner sits directly above the East Garden, giving conservators steady north-east daylight."
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Now look back toward the South Courtyard Main Doors. Immediately to your left as you enter, in the southwestern corner below the Main Staircase, sits our new Audio Guide Desk."
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Some guests expect the Audio Guide Desk in the southeast corner opposite it, yet that southeastern bay now houses locker storage only.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Finally on the plan, our Tactile Bronze Alcove was briefly trialed northwest of the Rotunda, before we moved it to the inner alcove just northeast of the Rotunda, between the Rotunda and East Garden.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Turning to admission funding, city grants cover permanent galleries year-round, although touring international exhibitions require a modest timed ticket to offset insurance expenses.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Curator Elena",
+            "voiceHint": "female",
+            "line": "Regarding evening opening hours, we considered staying open late on Mondays, yet commuter surveys showed Thursday nights until nine p.m. attract twice as many working adults.",
+            "isDistractorTurn": true
+          }
+        ],
+        "questions": [
+          {
+            "id": "m5-l2-q1",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 1 — Select the renovated location of the Ceramic Archive (Zones A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "B"
+            ],
+            "distractorTrapNote": "The southwest bay beside Reception (D) was the former damp location; Elena relocates the Ceramic Archive 'straight north past the Central Rotunda... at the top center' (Zone B)."
+          },
+          {
+            "id": "m5-l2-q2",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 2 — Select the current location of the Restoration Studio (Zones A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "C"
+            ],
+            "distractorTrapNote": "The northwest corner (A) was only an original sketch; Elena confirms the studio sits 'in the far northeastern corner... directly above the East Garden' (Zone C)."
+          },
+          {
+            "id": "m5-l2-q3",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 3 — Select the location of the new Audio Guide Desk (Zones A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "D"
+            ],
+            "distractorTrapNote": "Facing north from the South Main Doors, 'immediately to your left... in the southwestern corner below the Main Staircase' is Zone D (whereas southeast E is locker storage)."
+          },
+          {
+            "id": "m5-l2-q4",
+            "archetype": "map_plan_diagram_labelling",
+            "prompt": "Map Label 4 — Select the final location of the Tactile Bronze Alcove (Zones A–G):",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G"
+            ],
+            "acceptedAnswers": [
+              "G"
+            ],
+            "distractorTrapNote": "Zone F (northwest inner alcove) was only a brief trial; Elena specifies the 'inner alcove just northeast of the Rotunda, between the Rotunda and East Garden' (Zone G)."
+          },
+          {
+            "id": "m5-l2-q5",
+            "archetype": "multiple_choice",
+            "prompt": "Why does the Civic Heritage Wing charge a modest ticket fee for touring international exhibitions?",
+            "options": [
+              "A — Because municipal grants were cancelled for the entire building",
+              "B — To help cover the specialized insurance costs of loaned collections",
+              "C — To limit attendance exclusively to art university faculty"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — To help cover the specialized insurance costs of loaned collections"
+            ],
+            "distractorTrapNote": "City grants still fund permanent galleries (eliminating A); Elena states touring shows require a modest ticket 'to offset insurance expenses' (B)."
+          },
+          {
+            "id": "m5-l2-q6",
+            "archetype": "multiple_choice",
+            "prompt": "Why did the gallery select Thursday evenings for extended opening until 9:00 p.m.?",
+            "options": [
+              "A — Because Monday staff schedules prevented evening maintenance",
+              "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays",
+              "C — Because the East Garden closes permanently on Mondays"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Because commuter surveys showed much stronger working-adult attendance on Thursdays"
+            ],
+            "distractorTrapNote": "Monday was merely considered first before commuter survey data showed Thursday nights draw twice as many working adults (B)."
+          }
+        ]
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Spatial Map Tracking Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m5-l2-r1",
+            "prompt": "What are the first two visual anchors you should locate during the 35-second preview window on an IELTS Listening Floor-Plan task?",
+            "expectedKeyPoints": [
+              "The Entrance arrow / starting point and the North-Up compass orientation",
+              "All printed fixed landmarks that act as spoken signposts"
+            ],
+            "options": [
+              "Memorize every MCQ distractor option before glancing at the diagram",
+              "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+              "Guess which letter zones look most symmetrical before audio starts"
+            ],
+            "answer": "Locate the Entrance starting point, North compass bearing, and all printed fixed landmarks",
+            "explanation": "Anchoring your eyes on the Entrance, North arrow, and fixed landmarks prevents spatial disorientation on first play."
+          },
+          {
+            "id": "m5-l2-r2",
+            "prompt": "When a Section 2 guide says 'Our studio originally stood in the northwest corner, but we relocated it above the East Garden,' what trap is being tested?",
+            "expectedKeyPoints": [
+              "Former-location / tense-shifted spatial distractor",
+              "Ignore 'originally stood' and lock the current renovated position"
+            ],
+            "options": [
+              "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+              "A hyphenated word-limit trap",
+              "An academic lecture signpost"
+            ],
+            "answer": "A former-location distractor designed to catch listeners who commit before the present-state relocation clause",
+            "explanation": "Past-tense markers ('used to occupy', 'originally sketched') signal withdrawn bait locations."
+          },
+          {
+            "id": "m5-l2-r3",
+            "prompt": "If you miss one zone letter during a fast Section 2 map tour, what protects your remaining marks?",
+            "expectedKeyPoints": [
+              "Snap immediately to the next spoken fixed landmark rather than dwelling on the missed item",
+              "Prevent a 1-mark miss from cascading into 4 blank items"
+            ],
+            "options": [
+              "Pause mentally for ten seconds trying to reconstruct the missed corner",
+              "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+              "Write the same zone letter for every remaining question"
+            ],
+            "answer": "Release the missed item immediately and re-anchor your eyes on the next spoken fixed landmark",
+            "explanation": "Rapid landmark re-anchoring stops domino losses under strict single-play pacing."
+          }
+        ],
+        "errorGenomeTags": [
+          "listening_map_former_location_trap",
+          "listening_compass_orientation_slip",
+          "listening_domino_cursor_loss"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m5-l3": {
+    "id": "ielts-m5-l3",
+    "moduleId": "m5",
+    "orderIndex": 3,
+    "title": "Section 3 Academic Tutorials: Multi-Speaker Consensus & Attitude Matching",
+    "paper": "listening",
+    "track": "both",
+    "macroThemeId": "higher_education_equity",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "RAW_ACCURACY",
+      "LR"
+    ],
+    "estimatedTotalMin": 28,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 16,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u1",
+        "coreLessonId": "u1-l5",
+        "prerequisiteSkillLabel": "Distinguishing polite partial agreement from genuine rejection in dialogue"
+      },
+      {
+        "coreUnitId": "u19",
+        "coreLessonId": "u19-l3",
+        "prerequisiteSkillLabel": "Tracking seminar peer-critique turns and final consensus decisions"
+      }
+    ],
+    "listeningSections": [
+      3
+    ],
+    "listeningArchetypes": [
+      "matching_speakers_opinions",
+      "multiple_choice"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Listening — Section 3 Tutorial: Attitude Matching & Consensus MCQs",
+        "timeBudgetLabel": "40s Pre-Read Option Box Scan · Single-Play Multi-Speaker Audio",
+        "scoreWeightLabel": "Section 3 = 10 of 40 Listening Marks · Critical Band 7.0 -> 8.0 Pivot",
+        "targetCriteria": [
+          "RAW_ACCURACY",
+          "LR"
+        ],
+        "band6CeilingTrap": "Treating the first student's initial proposal as the agreed answer—or misreading polite academic softening ('That sounds neat, though honestly it feels too narrow...') as genuine endorsement—causes widespread Section 3 losses.",
+        "band75TargetShift": "Track who holds final decision authority (both students agreeing or tutor redirecting), listen past polite 'Yes, but...' cushions to the genuine evaluative verb, and map paraphrases cleanly onto the A–E matching box.",
+        "postU24ScopeNote": "Builds on seminar dialogue and polite disagreement nuances from Core Units 1–24 and shifts directly into IELTS Section 3 consensus auditing. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u1",
+            "coreLessonId": "u1-l5",
+            "prerequisiteSkillLabel": "Distinguishing polite partial agreement from genuine rejection in dialogue"
+          },
+          {
+            "coreUnitId": "u19",
+            "coreLessonId": "u19-l3",
+            "prerequisiteSkillLabel": "Tracking seminar peer-critique turns and final consensus decisions"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Spotting the 'Polite Cushion' Before the Real Academic Verdict",
+        "everydayMentalModel": "In university tutorials, students and tutors rarely blurt 'No, that idea is terrible!' Instead, they wrap disagreement inside a polite velvet cushion: 'I see why you liked that survey, yet the sample size is far too tiny to trust.' If you stop listening at 'I see why you liked it,' you pick the exact wrong attitude option. Wait for the 'yet / though / actually' turn after the cushion—that is where the real Band 8.0 verdict lives.",
+        "urduMentalModel": "سیکشن 3 کی یونیورسٹی بحث میں طلبہ اور اساتذہ براہِ راست انکار کے بجائے شائستہ انداز اپناتے ہیں جیسے 'آپ کی بات دلچسپ ہے، لیکن اس کا ڈیٹا بہت محدود ہے'۔ اگر آپ پہلے حصے پر ہی جواب لگا دیں تو غلط آپشن منتخب ہو جائے گا۔ ہمیشہ 'though' یا 'however' کے بعد آنے والے حتمی متفقہ فیصلے کا انتظار کریں۔",
+        "oneLineTakeaway": "Never lock onto an initial student proposal or polite 'Good point, though...' cushion—wait for the final agreed verdict and match its paraphrased meaning to the option box."
+      },
+      "coreConcept": {
+        "principleTitle": "Polite-Cushion Decoding, Paraphrase Mapping & Final Consensus Attribution",
+        "explanation": "Section 3 places 2 to 4 speakers (typically two undergraduates and a faculty supervisor) inside an academic tutorial debating research design, case studies, or presentation sections. Two mechanisms separate Band 8.0 listeners from Band 6.0 candidates: (1) Paraphrase Decoding in Matching Boxes—if Option C reads 'needs a larger rural sample', the audio will NEVER say those exact words; instead, Dr. Farah will remark, 'Twelve interviews from one town will not capture regional diversity, so broaden your outreach across remote districts'; and (2) Consensus Tracking—when Liam proposes Option A, Mei counters with a polite cushion ('Fair point, except...'), and both settle on Option D, only Option D reflects their joint agreement.",
+        "band6Specimen": {
+          "label": "Band 6.0 Listening Trap (Surface Word Match on Rejected Proposal)",
+          "excerpt": "Liam: 'Should we cut the tuition table?' Mei: 'Hmm, I thought about dropping it, though Dr. Farah noted it is our clearest evidence—let us keep it and simplify the headings.' Band 6 Pick: 'Remove entirely'.",
+          "weaknessSummary": "Locked onto the surface phrase 'cut / dropping it' without tracking Mei's pivot ('though... let us keep it and simplify')."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Listening Strategy (Paraphrased Final Decision Lock)",
+          "excerpt": "Tracks Liam's question -> ignores Mei's withdrawn thought -> matches 'keep it and simplify the headings' cleanly to Option B ('Retain with clearer visual labels').",
+          "strengthSummary": "Waits for the final agreed action and connects spoken paraphrase accurately to the matching option box."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "RAW_ACCURACY",
+            "note": "Check whether the prompt asks for ONE named speaker's view ('What does Mei think...') or BOTH speakers' final consensus ('What do they agree to do...')."
+          },
+          {
+            "criterion": "LR",
+            "note": "Recognize high-frequency academic attitude paraphrases: 'skeptical / unconvinced', 'overly ambitious / too broad', 'outdated / superseded', 'needs clearer signposting'."
+          }
+        ],
+        "trapEliminationSteps": [
+          "During the 40-second preview window, underline the 2-word core meaning of every option (A–E) in the matching box so you scan meanings instead of reading full sentences while audio plays.",
+          "Distinguish voices rapidly during the opening 2 turns (supervisor vs. Student 1 vs. Student 2) so you attribute opinions to the exact right person.",
+          "Wait past every polite hedge ('That makes sense, although...', 'True, yet...') until the speaker finishes their final stance.",
+          "Confirm whether the two students actually reach consensus or stay divided before marking your final letter."
+        ],
+        "microCheck": {
+          "prompt": "Liam asks: 'Should we cite the 2011 census report?' Dr. Farah replies: 'It was a landmark study, though tuition models shifted completely after 2020, so stick to recent figures.' Which option matches?",
+          "awkwardBand6Sentence": "Match to 'Include as the primary benchmark' because Dr. Farah called it 'a landmark study'.",
+          "naturalBand8Sentence": "Match to 'Omit because the data is no longer current', seeing through the polite 'landmark study' cushion.",
+          "why": "'Landmark study' is a classic polite academic cushion immediately overturned by 'though tuition models shifted completely... stick to recent figures'."
+        }
+      },
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 40,
+        "section": 3,
+        "contextSummary": "Undergraduates Liam and Mei meet their supervisor Dr. Farah to finalize revisions for their joint seminar project on rural university bridging scholarships.",
+        "scriptTurns": [
+          {
+            "speaker": "Dr. Farah",
+            "voiceHint": "female",
+            "line": "Thanks for sending your draft report on rural bridging scholarships, Liam and Mei. Let us decide what to revise in each of your four main sections."
+          },
+          {
+            "speaker": "Liam",
+            "voiceHint": "male",
+            "line": "First is the Historical Funding Review. I thought about shortening it drastically, since the 2008 policy summary feels quite dense."
+          },
+          {
+            "speaker": "Mei",
+            "voiceHint": "female",
+            "line": "Actually, Dr. Farah noted those 2008 grant rules are outdated now anyway. Should we drop that whole historical summary and start from 2020 instead?",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Farah",
+            "voiceHint": "female",
+            "line": "Yes—cut the pre-2020 history completely. Readers only need the current funding framework."
+          },
+          {
+            "speaker": "Liam",
+            "voiceHint": "male",
+            "line": "Got it. Next is our Rural Student Survey. Mei worried the chart looked crowded, though I think the bigger gap is that we only polled one mountain district.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Mei",
+            "voiceHint": "female",
+            "line": "Fair point—our visual chart is actually fine, yet collecting responses from two more remote valleys would make our conclusions genuinely representative."
+          },
+          {
+            "speaker": "Dr. Farah",
+            "voiceHint": "female",
+            "line": "Agreed—expand the sample geographically before submitting. Now, what about the Mentoring Cost Table?"
+          },
+          {
+            "speaker": "Mei",
+            "voiceHint": "female",
+            "line": "I was tempted to replace the cost table with prose paragraphs, though Dr. Farah liked having exact stipend numbers visible.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Liam",
+            "voiceHint": "male",
+            "line": "True, the data itself is strong—we just need to relabel the columns clearly so non-specialists grasp the per-semester units immediately."
+          },
+          {
+            "speaker": "Dr. Farah",
+            "voiceHint": "female",
+            "line": "Exactly—keep the table and clarify the column labels. Lastly, your Graduate Outcomes Case Studies struck me as lively, yet you included six full profiles."
+          },
+          {
+            "speaker": "Mei",
+            "voiceHint": "female",
+            "line": "Right—six profiles push us well past the word cap. Let us trim it down to two contrasting graduates so the analysis stays focused.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Liam",
+            "voiceHint": "male",
+            "line": "Good call. And for Friday's seminar Q&A, I initially planned to hand out printed appendices, yet sharing a single summary slide on screen keeps everyone looking up.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Farah",
+            "voiceHint": "female",
+            "line": "Much smarter—and remember, external examiners weigh your methodological critique twice as heavily as your slide aesthetics, so rehearse defending your sampling choices."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m5-l3-q1",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Section 1 — Historical Funding Review: What final revision do the speakers agree on?",
+            "options": [
+              "A — Remove the section entirely because the older material is outdated",
+              "B — Gather additional responses from more rural regions",
+              "C — Keep the data intact but rewrite unclear column headings",
+              "D — Reduce the number of examples to stay concise",
+              "E — Add a new statistical regression model"
+            ],
+            "acceptedAnswers": [
+              "A",
+              "A — Remove the section entirely because the older material is outdated"
+            ],
+            "distractorTrapNote": "Liam first suggests merely 'shortening it drastically', before Mei and Dr. Farah agree to 'cut the pre-2020 history completely' (Option A)."
+          },
+          {
+            "id": "m5-l3-q2",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Section 2 — Rural Student Survey: What final revision do Liam, Mei, and Dr. Farah agree on?",
+            "options": [
+              "A — Remove the section entirely because the older material is outdated",
+              "B — Gather additional responses from more rural regions",
+              "C — Keep the data intact but rewrite unclear column headings",
+              "D — Reduce the number of examples to stay concise",
+              "E — Add a new statistical regression model"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Gather additional responses from more rural regions"
+            ],
+            "distractorTrapNote": "Mei's earlier worry about a crowded chart is dismissed ('chart is actually fine'); all three agree to collect responses from two more remote valleys ('expand the sample geographically', Option B)."
+          },
+          {
+            "id": "m5-l3-q3",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Section 3 — Mentoring Cost Table: What final revision is agreed?",
+            "options": [
+              "A — Remove the section entirely because the older material is outdated",
+              "B — Gather additional responses from more rural regions",
+              "C — Keep the data intact but rewrite unclear column headings",
+              "D — Reduce the number of examples to stay concise",
+              "E — Add a new statistical regression model"
+            ],
+            "acceptedAnswers": [
+              "C",
+              "C — Keep the data intact but rewrite unclear column headings"
+            ],
+            "distractorTrapNote": "Mei mentions being 'tempted to replace the cost table with prose', but they agree to 'keep the table and clarify the column labels' (Option C)."
+          },
+          {
+            "id": "m5-l3-q4",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Section 4 — Graduate Outcomes Case Studies: What final revision is agreed?",
+            "options": [
+              "A — Remove the section entirely because the older material is outdated",
+              "B — Gather additional responses from more rural regions",
+              "C — Keep the data intact but rewrite unclear column headings",
+              "D — Reduce the number of examples to stay concise",
+              "E — Add a new statistical regression model"
+            ],
+            "acceptedAnswers": [
+              "D",
+              "D — Reduce the number of examples to stay concise"
+            ],
+            "distractorTrapNote": "Dr. Farah softens her critique with a polite cushion ('struck me as lively, yet you included six full profiles'), leading to consensus to trim from six profiles to two (Option D)."
+          },
+          {
+            "id": "m5-l3-q5",
+            "archetype": "multiple_choice",
+            "prompt": "How does Liam decide to present supporting evidence during Friday's seminar Q&A?",
+            "options": [
+              "A — Distribute printed appendix booklets to every seat",
+              "B — Display one clean summary slide on screen to maintain audience engagement",
+              "C — Read raw interview transcripts aloud without visuals"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Display one clean summary slide on screen to maintain audience engagement"
+            ],
+            "distractorTrapNote": "Printed appendices were Liam's initial plan ('initially planned'), explicitly replaced by 'sharing a single summary slide on screen' (B)."
+          },
+          {
+            "id": "m5-l3-q6",
+            "archetype": "multiple_choice",
+            "prompt": "According to Dr. Farah, what should the students prioritize most while rehearsing for the external examiners?",
+            "options": [
+              "A — Polishing graphic animations and color layouts on their slides",
+              "B — Defending their research sampling methodology critically",
+              "C — Memorizing exact dates from the 2008 policy archive"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Defending their research sampling methodology critically"
+            ],
+            "distractorTrapNote": "Dr. Farah explicitly contrasts slide aesthetics against methodological critique (weighted twice as heavily), advising them to rehearse defending their sampling choices (B)."
+          }
+        ]
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Section 3 Consensus Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m5-l3-r1",
+            "prompt": "In a Section 3 academic tutorial, why is locking onto the very first student proposal a high-risk Band 6.0 habit?",
+            "expectedKeyPoints": [
+              "Section 3 dialogues intentionally test negotiation, polite critique, and revised final consensus",
+              "Initial ideas are frequently modified or overruled by the partner or supervisor"
+            ],
+            "options": [
+              "Because the first speaker is always wrong on every IELTS question",
+              "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+              "Because Section 3 only grades monologue lectures"
+            ],
+            "answer": "Because speakers routinely negotiate, politely cushion disagreements, and modify initial ideas before reaching final consensus",
+            "explanation": "Listening through the full negotiation turn ensures you capture the agreed final verdict rather than discarded drafts."
+          },
+          {
+            "id": "m5-l3-r2",
+            "prompt": "How do Section 3 matching boxes (Options A–E) usually relate to the spoken transcript?",
+            "expectedKeyPoints": [
+              "Printed options paraphrase the spoken evaluation rather than repeating exact surface words",
+              "Listen for conceptual equivalence"
+            ],
+            "options": [
+              "They quote the spoken sentences word-for-word in exact order",
+              "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+              "Each option can only ever match a single number"
+            ],
+            "answer": "They express the same evaluative meaning using concise academic paraphrases rather than exact surface words",
+            "explanation": "Paraphrase mapping ('expand the sample geographically' -> 'Gather additional responses from more rural regions') is the heart of Section 3 Band 8.0 accuracy."
+          },
+          {
+            "id": "m5-l3-r3",
+            "prompt": "What signals a 'polite academic cushion' that is about to overturn an idea in Section 3?",
+            "expectedKeyPoints": [
+              "Brief praise followed immediately by 'though', 'yet', 'however', or 'actually'",
+              "The true decision comes AFTER the contrastive pivot"
+            ],
+            "options": [
+              "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+              "'Good morning everyone, please take a seat.'",
+              "'Let us check the spelling of that postcode.'"
+            ],
+            "answer": "'Your draft is lively, yet six full profiles push us well past the word limit...'",
+            "explanation": "Recognizing 'praise + yet/though + critique' keeps you immune to partial-agreement traps."
+          }
+        ],
+        "errorGenomeTags": [
+          "listening_sec3_polite_cushion_trap",
+          "listening_sec3_surface_word_bias",
+          "listening_sec3_early_proposal_commit"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m5-l4": {
+    "id": "ielts-m5-l4",
+    "moduleId": "m5",
+    "orderIndex": 4,
+    "title": "Section 3 Research Flow-Charts, Project Tables & Dual-Option MCQs",
+    "paper": "listening",
+    "track": "both",
+    "macroThemeId": "climate_energy_biodiversity",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "RAW_ACCURACY",
+      "SPELLING_WORD_LIMIT"
+    ],
+    "estimatedTotalMin": 28,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 16,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u3",
+        "coreLessonId": "u3-l3",
+        "prerequisiteSkillLabel": "Following step-by-step experimental procedures in spoken sequence"
+      },
+      {
+        "coreUnitId": "u14",
+        "coreLessonId": "u14-l2",
+        "prerequisiteSkillLabel": "Linking spoken experimental adjustments to intended research outcomes"
+      }
+    ],
+    "listeningSections": [
+      3
+    ],
+    "listeningArchetypes": [
+      "form_note_table_completion",
+      "multiple_choice"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Listening — Section 3 Research Table Completion & Scientific MCQs",
+        "timeBudgetLabel": "35s Pre-Read Column & Grammar-Fit Prediction · Single-Play Audio",
+        "scoreWeightLabel": "Section 3 = 10 of 40 Listening Marks · Scientific Precision & Spelling",
+        "targetCriteria": [
+          "RAW_ACCURACY",
+          "SPELLING_WORD_LIMIT"
+        ],
+        "band6CeilingTrap": "Missing which experimental step the speakers have moved onto in a fast research table, or misspelling common scientific/academic nouns ('labratory', 'thermomiter') costs effortless marks even when you understood the biology completely.",
+        "band75TargetShift": "Use table row headers ('Site Selection', 'Equipment Calibration', 'Data Logging') as audio anchors, predict exact part-of-speech and singular/plural form before Play, and audit high-mortality academic spelling nouns before submitting.",
+        "postU24ScopeNote": "Builds on experimental procedure tracking and cause-outcome linking from Core Units 1–24 and shifts directly into Section 3 scientific table completion. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u3",
+            "coreLessonId": "u3-l3",
+            "prerequisiteSkillLabel": "Following step-by-step experimental procedures in spoken sequence"
+          },
+          {
+            "coreUnitId": "u14",
+            "coreLessonId": "u14-l2",
+            "prerequisiteSkillLabel": "Linking spoken experimental adjustments to intended research outcomes"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Following a Lab Protocol Clipboard One Row at a Time",
+        "everydayMentalModel": "When a field-science team reviews an experiment table, each row header is a bright neon milepost telling you exactly where the conversation is right now. Before pressing Play, peek at each gap's surrounding words ('calibrate the digital ___', 'samples analyzed in the coastal ___'): your brain already knows it is hunting for a singular instrument noun or facility noun, making the real answer leap straight out of the dialogue—even when students debate and reject an older tool first.",
+        "urduMentalModel": "سیکشن 3 کے ریسرچ ٹیبل اور فلوچارٹ میں ہر قطار کی سرخی (مثلاً Equipment، Sampling، Analysis) آپ کے لیے آڈیو کا سنگِ میل ہے۔ آڈیو سننے سے پہلے خالی جگہ کے دائیں بائیں الفاظ دیکھ کر اندازہ لگائیں کہ وہاں کون سا اسم (noun) یا آلہ آئے گا، اور laboratory یا thermometer جیسے سائنسی الفاظ کے ہجے نہایت احتیاط سے چیک کریں۔",
+        "oneLineTakeaway": "Track table row headers as live audio anchors, predict each gap's grammatical class during preview, and double-check scientific spelling nouns before finalizing."
+      },
+      "coreConcept": {
+        "principleTitle": "Row-Header Anchoring, Experimental Adjustment Traps & Academic Spelling Audit",
+        "explanation": "Section 3 research tables and flow-charts test how accurately you capture exact nouns, instruments, and revised procedures when students troubleshoot an experiment with their supervisor. Notice two patterns: (1) Experimental Revision Distractors—Student A reports what the team tried in Week 1 ('We used plastic mesh cages'), and the Supervisor or Student B adjusts the protocol ('Plastic tore in high tide, so switch to stainless steel frames'); and (2) High-Mortality Scientific Spelling—words like 'laboratory' (l-a-b-o-r-a-t-o-r-y, NOT 'labratory') and 'thermometer' (t-h-e-r-m-o-m-e-t-e-r) routinely appear in Section 3 and score zero if even one vowel is dropped. Always check that the exact word you write fits the table phrase grammatically without duplicating a word already printed next to the blank.",
+        "band6Specimen": {
+          "label": "Band 6.0 Table Entry (Week-1 Bait + Dropped Vowel Spelling)",
+          "excerpt": "Row 2 Material: 'plastic mesh' (withdrawn) | Row 3 Facility: 'labratory' (missing 'o') | Row 4 Instrument: 'thermomiter' ('i' instead of 'e').",
+          "weaknessSummary": "Recorded the discarded Week-1 material and forfeited two fully understood marks to classic vowel-drop spelling slips."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Table Entry (Revised Protocol + Exact Scientific Spelling)",
+          "excerpt": "Row 2 Material: 'hemp rope' | Row 3 Facility: 'laboratory' | Row 4 Instrument: 'thermometer'.",
+          "strengthSummary": "Waited for the final protocol revision and audited every syllable of high-mortality scientific nouns cleanly."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "RAW_ACCURACY",
+            "note": "Always check whether a mentioned tool or material was used in a failed pilot trial versus adopted for the main study."
+          },
+          {
+            "criterion": "SPELLING_WORD_LIMIT",
+            "note": "Sound out silent or unstressed syllables mentally ('la-bo-ra-to-ry', 'ther-mo-me-ter') during your final 30-second audit."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Read row headers top-to-bottom during preview so you hear exact stage transitions ('Moving to salinity calibration...').",
+          "Note maxWords ('ONE WORD ONLY' vs. 'NO MORE THAN TWO WORDS') next to every gap so you never add stray articles.",
+          "Wait past pilot-trial mistakes ('In week one we tried..., yet storms snapped them, so now we use...') before locking table entries.",
+          "Audit every scientific noun letter-by-letter for dropped vowels or swapped 'e/i' endings before checking answers."
+        ],
+        "microCheck": {
+          "prompt": "In a research table asking for ONE WORD ONLY ('Water samples frozen and sent to the marine ___'), Nadia says 'coastal laboratory'. Which entry scores full marks?",
+          "awkwardBand6Sentence": "Write 'coastal labratory' so you include the adjective even if it adds a word.",
+          "naturalBand8Sentence": "Write 'laboratory' (1 word, exact spelling with 'o-r-a-t-o-r-y') because 'marine' already sits before the gap and maxWords is 1.",
+          "why": "'Coastal labratory' fails BOTH the 1-word limit AND strict spelling accuracy."
+        }
+      },
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 35,
+        "section": 3,
+        "contextSummary": "Marine ecology supervisor Dr. Hassan meets research students Nadia and Owen to finalize the field protocol table for their estuary kelp-restoration and salinity trial.",
+        "scriptTurns": [
+          {
+            "speaker": "Dr. Hassan",
+            "voiceHint": "male",
+            "line": "Morning, Nadia and Owen. Let us lock down the final field protocol table for your estuary kelp-restoration trial before Friday's launch."
+          },
+          {
+            "speaker": "Nadia",
+            "voiceHint": "female",
+            "line": "Starting with Step 1, seedling anchoring: in our pilot test we tied kelp spores onto nylon cords, yet nylon sheds microplastics."
+          },
+          {
+            "speaker": "Owen",
+            "voiceHint": "male",
+            "line": "Exactly—so for the main trial we switched completely to braided hemp rope, which biodegrades cleanly once the roots grip the reef.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Hassan",
+            "voiceHint": "male",
+            "line": "Good adjustment—hemp rope is far cleaner. Next row: thermal monitoring. Did you borrow the floating buoy probe?"
+          },
+          {
+            "speaker": "Nadia",
+            "voiceHint": "female",
+            "line": "The buoy probe was booked out by oceanography, so we calibrated a waterproof digital thermometer instead—mounted right beside each salinity sensor.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Owen",
+            "voiceHint": "male",
+            "line": "And for Step 3, water chemistry testing: rather than relying on portable strip kits at the jetty, we are sealing chilled bottles for the university laboratory.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Hassan",
+            "voiceHint": "male",
+            "line": "Wise decision—the university laboratory gives far tighter nitrate precision. What interval did you finalize for collecting samples?"
+          },
+          {
+            "speaker": "Nadia",
+            "voiceHint": "female",
+            "line": "Initially we scheduled daily boat runs, yet fuel budgets made that unrealistic, so we are sampling every fortnight at spring low tide.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Dr. Hassan",
+            "voiceHint": "male",
+            "line": "Every fortnight works well. Turning to your control site: why did you reject Shelter Cove in favor of North Inlet?"
+          },
+          {
+            "speaker": "Owen",
+            "voiceHint": "male",
+            "line": "Shelter Cove looked calm on satellite maps, though ferry wakes churn up heavy silt there; North Inlet matches our restoration site's depth and salinity without boat traffic.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Nadia",
+            "voiceHint": "female",
+            "line": "And Dr. Hassan, for our final risk review, should we add extra shoreline cages against grazing crabs?"
+          },
+          {
+            "speaker": "Dr. Hassan",
+            "voiceHint": "male",
+            "line": "Skip cages—they trap drifting seaweed and block sunlight. Instead, plant denser starter clusters so young fronds outgrow local grazing naturally.",
+            "isDistractorTurn": true
+          }
+        ],
+        "questions": [
+          {
+            "id": "m5-l4-q1",
+            "archetype": "form_note_table_completion",
+            "prompt": "Step 1 — Biodegradable anchoring material selected for main kelp trial (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "hemp rope",
+              "hemp"
+            ],
+            "distractorTrapNote": "'Nylon cords' was the discarded pilot material that sheds microplastics; Owen confirms they switched to 'hemp rope'."
+          },
+          {
+            "id": "m5-l4-q2",
+            "archetype": "form_note_table_completion",
+            "prompt": "Step 2 — Calibrated waterproof device mounted beside each salinity sensor (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "thermometer"
+            ],
+            "distractorTrapNote": "The 'buoy probe' was unavailable; Nadia confirms using a waterproof digital 'thermometer' (watch '-meter' spelling).",
+            "highMortalitySpellingWord": "thermometer"
+          },
+          {
+            "id": "m5-l4-q3",
+            "archetype": "form_note_table_completion",
+            "prompt": "Step 3 — University facility where chilled water bottles will undergo nitrate testing (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "laboratory"
+            ],
+            "distractorTrapNote": "Portable 'strip kits' were rejected in favor of the university 'laboratory' (watch every syllable: l-a-b-o-r-a-t-o-r-y).",
+            "highMortalitySpellingWord": "laboratory"
+          },
+          {
+            "id": "m5-l4-q4",
+            "archetype": "form_note_table_completion",
+            "prompt": "Step 4 — Revised sampling frequency at spring low tide: once every ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "fortnight"
+            ],
+            "distractorTrapNote": "'Daily' runs were dropped due to fuel costs; Nadia finalizes sampling 'every fortnight' (Commonwealth IELTS term for two weeks)."
+          },
+          {
+            "id": "m5-l4-q5",
+            "archetype": "multiple_choice",
+            "prompt": "Why did the students choose North Inlet instead of Shelter Cove as their control site?",
+            "options": [
+              "A — Shelter Cove was too deep for anchoring ropes",
+              "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic",
+              "C — North Inlet is located directly next to the university jetty"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — North Inlet mirrors depth and salinity cleanly without silt stirred up by ferry traffic"
+            ],
+            "distractorTrapNote": "Shelter Cove looked calm on satellite maps (bait), yet ferry wakes stir heavy silt there; North Inlet matches depth and salinity without boat traffic (B)."
+          },
+          {
+            "id": "m5-l4-q6",
+            "archetype": "multiple_choice",
+            "prompt": "How does Dr. Hassan advise protecting young kelp shoots from grazing crabs?",
+            "options": [
+              "A — Install shoreline wire cages around every plot",
+              "B — Plant denser starter clusters so shoots outgrow grazing without blocking light",
+              "C — Relocate all crabs out of the estuary before planting"
+            ],
+            "acceptedAnswers": [
+              "B",
+              "B — Plant denser starter clusters so shoots outgrow grazing without blocking light"
+            ],
+            "distractorTrapNote": "Nadia asks about cages, which Dr. Hassan explicitly rejects ('Skip cages—they trap drifting seaweed and block sunlight') in favor of denser starter clusters (B)."
+          }
+        ]
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Research Table & Spelling Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m5-l4-r1",
+            "prompt": "What does the high-frequency IELTS Listening time word 'fortnight' mean, and how many words is it?",
+            "expectedKeyPoints": [
+              "Two weeks (14 days)",
+              "Counts as 1 single word on ONE WORD ONLY prompts"
+            ],
+            "options": [
+              "Four nights (4 days) · 1 word",
+              "Two weeks (14 days) · 1 word",
+              "One full month (30 days) · 2 words"
+            ],
+            "answer": "Two weeks (14 days) · 1 word",
+            "explanation": "'Fortnight' is a classic Commonwealth IELTS Listening item meaning two weeks, fitting cleanly into ONE WORD ONLY slots."
+          },
+          {
+            "id": "m5-l4-r2",
+            "prompt": "Why must you wait past mentions of 'pilot test' or 'Week 1' materials in Section 3 research tables?",
+            "expectedKeyPoints": [
+              "Pilot materials are routinely replaced due to cost, wear, or bias before the final protocol",
+              "Table questions almost always ask for the revised final choice"
+            ],
+            "options": [
+              "Because pilot trials are frequently replaced by revised materials for the main study",
+              "Because Week 1 is always recorded in Section 1",
+              "Because scientific tables ignore equipment revisions"
+            ],
+            "answer": "Because pilot trials are frequently replaced by revised materials for the main study",
+            "explanation": "Listening for adjustment cues ('switched completely to', 'instead') prevents writing discarded pilot-stage bait."
+          },
+          {
+            "id": "m5-l4-r3",
+            "prompt": "Which spelling of these two high-mortality Section 3 scientific words earns full marks?",
+            "expectedKeyPoints": [
+              "laboratory (l-a-b-o-r-a-t-o-r-y)",
+              "thermometer (t-h-e-r-m-o-m-e-t-e-r)"
+            ],
+            "options": [
+              "labratory & thermomiter",
+              "laboratory & thermometer",
+              "labortory & thermometre"
+            ],
+            "answer": "laboratory & thermometer",
+            "explanation": "Exact vowel accuracy protects earned listening comprehension from zero-mark spelling slips."
+          }
+        ],
+        "errorGenomeTags": [
+          "listening_sec3_pilot_bait_commit",
+          "listening_scientific_spelling_drop",
+          "listening_table_row_anchor_drift"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m5-l5": {
+    "id": "ielts-m5-l5",
+    "moduleId": "m5",
+    "orderIndex": 5,
+    "title": "Section 4 Academic Lectures: Signpost Anchors & Word-Class Gap Prediction",
+    "paper": "listening",
+    "track": "both",
+    "macroThemeId": "public_health_longevity",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "RAW_ACCURACY",
+      "SPELLING_WORD_LIMIT",
+      "TIME_PACING"
+    ],
+    "estimatedTotalMin": 28,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 16,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u1",
+        "coreLessonId": "u1-l1",
+        "prerequisiteSkillLabel": "Retaining key spoken concepts during uninterrupted extended input"
+      },
+      {
+        "coreUnitId": "u17",
+        "coreLessonId": "u17-l1",
+        "prerequisiteSkillLabel": "Identifying signpost shifts between background claims and findings"
+      }
+    ],
+    "listeningSections": [
+      4
+    ],
+    "listeningArchetypes": [
+      "sentence_summary_completion",
+      "short_answer"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Listening — Section 4 Uninterrupted Academic Lecture (Q31–40 Style)",
+        "timeBudgetLabel": "45s Extended Pre-Read Window (NO Mid-Lecture Pause!) · Single Play Only",
+        "scoreWeightLabel": "Section 4 = 10 of 40 Listening Marks · The Band 7.5 -> 8.5 Separator",
+        "targetCriteria": [
+          "RAW_ACCURACY",
+          "SPELLING_WORD_LIMIT",
+          "TIME_PACING"
+        ],
+        "band6CeilingTrap": "Waiting for exact printed sentence keywords to appear verbatim in a Section 4 monologue—when the lecturer actually paraphrases the sentence stem and drops the exact target word inside a natural signpost transition—leaves blank lines and panic.",
+        "band75TargetShift": "Use the 45-second pre-read window to predict every gap's exact grammatical class (plural noun, uncountable noun, adjective) and underline structural heading signposts ('Historical Context', 'Clinical Mechanism', 'Urban Cooling Remedies') that announce each new block aloud.",
+        "postU24ScopeNote": "Builds on extended academic listening and signpost recognition from Core Units 1–24 and shifts directly into uninterrupted Section 4 note/summary completion. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u1",
+            "coreLessonId": "u1-l1",
+            "prerequisiteSkillLabel": "Retaining key spoken concepts during uninterrupted extended input"
+          },
+          {
+            "coreUnitId": "u17",
+            "coreLessonId": "u17-l1",
+            "prerequisiteSkillLabel": "Identifying signpost shifts between background claims and findings"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Catching a Train Using Station Announcement Boards Instead of Counting Trees",
+        "everydayMentalModel": "Section 4 has NO middle break—all 10 questions roll continuously like an express train. Trying to match every tiny printed word is like counting individual trees outside the window and missing your station. Band 8.0 listeners watch the bold Section Headings and lecturer signposts ('Turning now to physiological impacts...', 'What, then, can city planners deploy?'). Those station announcements tell you the exact second your target gap is arriving—and your pre-predicted word class (singular noun vs. plural noun) catches the answer cleanly.",
+        "urduMentalModel": "سیکشن 4 ایک مسلسل یونیورسٹی لیکچر ہے جس کے درمیان کوئی وقفہ نہیں ہوتا۔ لیکچر شروع ہونے سے پہلے 45 سیکنڈ میں ہر سوال کی سرخی (Heading) اور خالی جگہ کی گرامر (واحد اسم، جمع اسم یا صفت) کا اندازہ لگا لیں۔ پروفیسر کے موڑ والے جملوں ('Turning now to...', 'By contrast...') پر کان رکھیں تاکہ آپ کو بروقت پتہ چل جائے کہ اگلا جواب کب آنے والا ہے۔",
+        "oneLineTakeaway": "Predict grammatical class + singular/plural form before Play, track lecturer signpost transitions as section markers, and write the exact spoken word without changing its form."
+      },
+      "coreConcept": {
+        "principleTitle": "Zero-Break Signpost Tracking, Paraphrase Stems & Grammatical-Fit Prediction",
+        "explanation": "Section 4 is an uninterrupted academic lecture where the printed summary paraphrases the lecturer's surrounding sentence while requiring the EXACT spoken word(s) inside the blank. Three habits drive 9–10/10 Section 4 accuracy: (1) Word-Class & Inflection Prediction—inspect the word immediately before and after every blank ('improves overnight ___' -> uncountable/plural noun; 'reduces ___ stress' -> adjective/noun modifier; 'two main ___' -> plural noun ending in -s); (2) Signpost Radar—lecturers explicitly announce transitions ('Moving from causes to clinical outcomes...', 'Surprisingly, early assumptions proved mistaken...'); and (3) Dual-Line Eye Tracking—keep one eye on the current blank AND the next heading so if the lecturer speaks past Q2 unexpectedly, you snap immediately to Q3 without losing the rest of the lecture.",
+        "band6Specimen": {
+          "label": "Band 6.0 Lecture Habit (Waiting for Verbatim Stem + Singular/Plural Slip)",
+          "excerpt": "Printed: 'Asphalt streets release stored ___ after sunset.' Audio: 'Dark paving radiates accumulated heat back into bedrooms overnight.' Band 6 Result: Misses 'heat' while waiting to hear 'asphalt streets release'.",
+          "weaknessSummary": "Listened for exact printed words ('asphalt streets release') instead of recognizing the paraphrase ('dark paving radiates accumulated') and locking the predicted uncountable noun ('heat')."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Lecture Habit (Paraphrase Recognition + Exact Spoken Word)",
+          "excerpt": "Predicted uncountable noun after 'stored' -> hears 'radiates accumulated heat' -> writes exact spoken noun 'heat' and glides eyes straight to the next heading.",
+          "strengthSummary": "Anticipates grammatical slot and paraphrase equivalents, capturing the exact spoken word effortlessly on a single play."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "RAW_ACCURACY",
+            "note": "In Section 4 completion tasks, the target word appears verbatim in the audio even though the surrounding printed sentence is paraphrased."
+          },
+          {
+            "criterion": "SPELLING_WORD_LIMIT",
+            "note": "Verify grammatical fit ('a + singular', 'plural verb + plural -s') and exact spelling on academic vocabulary ('ventilation', 'insulation', 'cardiovascular')."
+          },
+          {
+            "criterion": "TIME_PACING",
+            "note": "Track both your active question and the bold heading right below it so zero-break pacing never catches you behind."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Spend your 45-second pre-read underlining bold subheadings and tagging every blank with [N-sing], [N-pl], or [Adj].",
+          "Expect the sentence before the blank to be paraphrased in speech ('older residents' -> 'elderly cohorts'; 'block' -> 'impede').",
+          "Listen closely for contrastive signposts ('Yet recent sleep-lab trials reveal...', 'Rather than cooling air indoors...') that reject an outdated theory before giving the real finding.",
+          "Check plural -s endings and academic spelling immediately after the monologue concludes."
+        ],
+        "microCheck": {
+          "prompt": "A Section 4 sentence reads: 'Passive night-time ___ lowers bedroom temperatures without straining power grids' (ONE WORD ONLY). The lecturer says: 'Natural cross-ventilation drops indoor heat.' Which answer fits cleanly?",
+          "awkwardBand6Sentence": "Write 'natural cross-ventilation' (2 words) or 'ventilating' (wrong word class).",
+          "naturalBand8Sentence": "Write 'ventilation' or 'cross-ventilation' (1 word, exact noun matching 'Passive night-time ___').",
+          "why": "Respects the ONE WORD ONLY constraint and matches the predicted uncountable noun slot after 'night-time'."
+        }
+      },
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 45,
+        "section": 4,
+        "contextSummary": "Public-health researcher Prof. Alistair Nair delivers an uninterrupted Section 4 university lecture on urban heat-island sleep disruption and passive municipal cooling architecture.",
+        "scriptTurns": [
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Good afternoon. Today we examine why rising night-time temperatures inside dense cities are emerging as a major silent driver of chronic health decline."
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Many observers focus purely on afternoon heatwaves, yet epidemiologists increasingly warn that stubbornly warm nights are far more damaging because the human body cannot recover."
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Why do city blocks stay hot after dark? Dark rooftops and dense concrete absorb solar radiation all afternoon and slowly release trapped heat back into surrounding streets overnight."
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Turning now to clinical sleep findings: early surveys blamed traffic noise for summer insomnia, yet controlled bedroom trials point directly to elevated core body temperature.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "When ambient bedroom air stays above twenty-six degrees, deep restorative sleep fragments sharply, elevating overnight cortisol levels and placing sustained strain on cardiovascular health."
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Crucially, this burden is unevenly distributed across neighborhoods. Hospital admissions rise steepest among elderly residents occupying top-floor flats with minimal shade."
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Let us shift from diagnosis to urban remedies. At first glance, widespread domestic air conditioning looks like the simplest cure—yet heavy compressor exhaust actually warms narrow alleys further.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Instead, urban climatologists advocate passive cooling measures that require zero extra grid electricity. First, coating flat roofs with reflective pale pigments cuts daytime thermal absorption dramatically."
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Second, restoring shaded street canopies and permeable parks channels cooler evening breezes along residential corridors—a principle known as urban ventilation."
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Building retrofits matter equally: installing external window shutters before noon blocks direct glare far more effectively than pulling lightweight indoor curtains.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Finally, several pilot cities pair street-level cooling maps with community night shelters—originally opened only during winter storms, yet now operating as cooled refuges throughout July and August.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Alistair Nair",
+            "voiceHint": "male",
+            "line": "Taken together, protecting overnight thermal recovery through passive architecture safeguards longevity while slashing peak municipal power demand."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m5-l5-q1",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Dark roofs and dense concrete radiate stored ___ into residential streets after sunset (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "heat"
+            ],
+            "distractorTrapNote": "The printed sentence paraphrases 'slowly release trapped' as 'radiate stored'; listen for the predicted uncountable noun 'heat'."
+          },
+          {
+            "id": "m5-l5-q2",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Fragmented sleep in warm bedrooms raises stress hormones and puts sustained pressure on ___ health (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "cardiovascular"
+            ],
+            "distractorTrapNote": "'Traffic noise' was a rejected early assumption; the clinical trial links warm bedrooms to elevated cortisol and 'cardiovascular' health.",
+            "highMortalitySpellingWord": "cardiovascular"
+          },
+          {
+            "id": "m5-l5-q3",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Applying reflective pale ___ to flat roofs significantly lowers daytime solar absorption (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "pigments"
+            ],
+            "distractorTrapNote": "Air conditioning is critiqued first (exhaust warms alleys); note the exact plural noun 'pigments' following 'reflective pale'."
+          },
+          {
+            "id": "m5-l5-q4",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Shaded green corridors channel evening breezes through cities—a passive process termed urban ___ (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "ventilation"
+            ],
+            "distractorTrapNote": "Listen for the explicit definition signpost 'a principle known as urban ventilation' (check exact spelling: v-e-n-t-i-l-a-t-i-o-n).",
+            "highMortalitySpellingWord": "ventilation"
+          },
+          {
+            "id": "m5-l5-q5",
+            "archetype": "short_answer",
+            "prompt": "Which external building fixture blocks midday solar glare better than lightweight indoor curtains? (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "window shutters",
+              "shutters"
+            ],
+            "distractorTrapNote": "'Indoor curtains' is the less effective distractor compared against 'external window shutters'."
+          },
+          {
+            "id": "m5-l5-q6",
+            "archetype": "short_answer",
+            "prompt": "Which demographic group living in unshaded top-floor flats experiences the steepest jump in hospital admissions? (NO MORE THAN TWO WORDS):",
+            "maxWords": 2,
+            "acceptedAnswers": [
+              "elderly residents",
+              "the elderly"
+            ],
+            "distractorTrapNote": "Wait for the demographic cue after 'unevenly distributed across neighborhoods': 'elderly residents occupying top-floor flats'."
+          }
+        ]
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 150-Second Section 4 Lecture Signpost Sprint",
+        "timeLimitSec": 150,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m5-l5-r1",
+            "prompt": "How is Section 4 structurally different from Sections 1–3 in official IELTS Listening pacing?",
+            "expectedKeyPoints": [
+              "There is NO mid-section pause during the lecture",
+              "You receive one extended pre-read window before all 10 questions roll continuously"
+            ],
+            "options": [
+              "Section 4 pauses after every two questions so you can review notes",
+              "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+              "Section 4 audio is played twice automatically"
+            ],
+            "answer": "Section 4 plays continuously from start to finish with no mid-lecture break after the initial pre-read window",
+            "explanation": "Because Section 4 has zero mid-lecture break, previewing headings and word classes beforehand is essential."
+          },
+          {
+            "id": "m5-l5-r2",
+            "prompt": "In Section 4 sentence completion, why should you NOT wait to hear the printed sentence word-for-word?",
+            "expectedKeyPoints": [
+              "The printed stem paraphrases the lecturer's phrasing while the gap requires the exact spoken word",
+              "Tracking meaning and word class beats verbatim keyword matching"
+            ],
+            "options": [
+              "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+              "Because you must invent your own synonyms instead of writing words from the audio",
+              "Because Section 4 questions appear in random scrambled order"
+            ],
+            "answer": "Because the lecturer paraphrases the surrounding stem while saying the exact target answer word aloud",
+            "explanation": "Recognizing stem paraphrases ('radiate stored' = 'slowly release trapped') lets you grab the verbatim target noun cleanly."
+          },
+          {
+            "id": "m5-l5-r3",
+            "prompt": "What does pre-tagging a blank like 'Applying reflective pale ___ cuts thermal absorption' with [Plural Noun] protect you from?",
+            "expectedKeyPoints": [
+              "Dropping the final plural -s ('pigment' instead of 'pigments')",
+              "Ensures strict grammatical fit in the completed summary"
+            ],
+            "options": [
+              "Choosing the wrong compass direction",
+              "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+              "Exceeding the 250-word writing floor"
+            ],
+            "answer": "Dropping a grammatically required plural -s ending or writing the wrong part of speech",
+            "explanation": "Grammatical-fit prediction prevents silent plural-s omissions in rapid university lectures."
+          }
+        ],
+        "errorGenomeTags": [
+          "listening_sec4_verbatim_stem_wait",
+          "listening_sec4_signpost_miss",
+          "listening_sec4_plural_s_drop"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m5-l6": {
+    "id": "ielts-m5-l6",
+    "moduleId": "m5",
+    "orderIndex": 6,
+    "title": "Full 4-Part Single-Play Stamina, Plural-S Traps & High-Mortality Spelling",
+    "paper": "listening",
+    "track": "both",
+    "macroThemeId": "transport_infrastructure",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "RAW_ACCURACY",
+      "SPELLING_WORD_LIMIT",
+      "TIME_PACING"
+    ],
+    "estimatedTotalMin": 42,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 4,
+      "masteryMin": 30,
+      "recallMin": 4
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u24",
+        "coreLessonId": "u24-l5",
+        "prerequisiteSkillLabel": "Recovering focus immediately after a missed word without losing the next cue"
+      },
+      {
+        "coreUnitId": "u11",
+        "coreLessonId": "u11-l5",
+        "prerequisiteSkillLabel": "Checking word-limit and grammatical-fit constraints systematically"
+      }
+    ],
+    "listeningSections": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "listeningArchetypes": [
+      "form_note_table_completion",
+      "sentence_summary_completion",
+      "matching_speakers_opinions"
+    ],
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Listening — Integrated Stamina Drill: Plural-S, Hyphens & High-Mortality Spelling",
+        "timeBudgetLabel": "Full-Exam Pacing Mindset · 30m Single-Play Stamina + 2m/10m Final Audit",
+        "scoreWeightLabel": "40 Questions · Crossing From 29/40 (Band 6.5) to 35/40 (Band 8.0)",
+        "targetCriteria": [
+          "RAW_ACCURACY",
+          "SPELLING_WORD_LIMIT",
+          "TIME_PACING"
+        ],
+        "band6CeilingTrap": "Losing 5–6 marks across a full 30-minute listening sitting NOT from failing to understand English, but from quiet plural-`-s` drops ('commuter' instead of 'commuters'), high-mortality spelling slips ('infrastracture', 'scedule'), and mental freeze after one missed blank.",
+        "band75TargetShift": "Apply a disciplined 3-Pass Post-Audio Audit (1. Word-Limit Check -> 2. Grammar & Plural-`-s` Agreement Check -> 3. High-Mortality Spelling Check) combined with instant 'Drop-and-Snap' focus recovery whenever any single detail slips past.",
+        "postU24ScopeNote": "Unifies your full Core Unit 1–24 listening stamina and constraint checking into a Band 8.0 full-paper exam routine. Open either Spiral Foundation Bridge below anytime.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u24",
+            "coreLessonId": "u24-l5",
+            "prerequisiteSkillLabel": "Recovering focus immediately after a missed word without losing the next cue"
+          },
+          {
+            "coreUnitId": "u11",
+            "coreLessonId": "u11-l5",
+            "prerequisiteSkillLabel": "Checking word-limit and grammatical-fit constraints systematically"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "The Pilot's Final Runway Checklist After Landing the Plane",
+        "everydayMentalModel": "Hearing the right answers during a 30-minute IELTS Listening exam is flying the plane safely to the runway; your post-audio audit is locking the brakes before parking. Countless Band 6.5 test-takers actually understood 35/40 answers—then gave back 6 marks because they wrote 'commuter' instead of 'commuters' after 'daily', dropped the silent 'h' in 'schedule', or left an extra 'the' in a one-word box. A calm 90-second grammar-and-spelling sweep rescues those exact 6 marks—jumping straight from Band 6.5 to Band 8.0!",
+        "urduMentalModel": "مکمل 30 منٹ کے آئیلٹس لسننگ امتحان میں اکثر طلبہ انگریزی سمجھنے کے باوجود 5 سے 6 نمبر معمولی غلطیوں (جیسے جمع کا 's' بھول جانا، schedule یا infrastructure کے ہجے غلط لکھنا، یا ایک سوال چھوٹنے پر اگلے تین سوالوں پر گھبرا جانا) میں گنوا دیتے ہیں۔ آڈیو کے بعد ہمیشہ تین مراحل میں نظرثانی کریں: الفاظ کی حد، گرامر اور جمع-واحد کی مطابقت، اور مشکل الفاظ کے ہجے۔",
+        "oneLineTakeaway": "Recover instantly after any missed cue so errors never snowball, then run a 3-pass post-audio audit on word limits, plural-s grammar, and high-mortality spelling."
+      },
+      "coreConcept": {
+        "principleTitle": "Drop-and-Snap Focus Recovery & The 3-Pass Band-8.0 Transfer Audit",
+        "explanation": "On the official IELTS Listening curve, moving from 29/40 (Band 6.5) to 35/40 (Band 8.0) requires recovering just 6 preventable marks across 40 items! Master two capstone disciplines: (1) Drop-and-Snap Stamina—if you miss Q24, freeze zero seconds mourning it; snap your eyes directly onto Q25's anchor keyword so a 1-mark slip never turns into a 4-mark collapse; and (2) The 3-Pass Post-Audio Audit—Pass 1 checks every word limit (verifying hyphenated compounds like 'cross-platform' = 1 word and stripping accidental 'a/the'); Pass 2 reads each completed sentence silently to catch missing plural `-s` endings ('synchronized bus ___ allow...' -> plural 'schedules', 'daily ___ save...' -> plural 'commuters'); Pass 3 inspects high-mortality IELTS spelling traps letter-by-letter ('infrastructure', 'schedules', 'accommodation', 'maintenance', 'laboratory').",
+        "band6Specimen": {
+          "label": "Band 6.5 Transfer Sheet (Understanding Correct, 4 Preventable Audit Losses)",
+          "excerpt": "Q1: scedule (dropped 'h' & plural 's') | Q2: infastructure (dropped first 'r') | Q5: a cross-platform (2 words on 1-word limit) | Q6: commuter (missing plural '-s' before 'rely').",
+          "weaknessSummary": "The listener understood every spoken concept accurately yet forfeited 4 straight marks—nearly an entire IELTS Band—because they skipped a structured post-audio grammar and spelling sweep."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Audited Answer Sheet (Zero Preventable Losses)",
+          "excerpt": "Q1: schedules | Q2: infrastructure | Q5: cross-platform | Q6: commuters.",
+          "strengthSummary": "Every plural inflection fits the sentence verb grammatically, hyphenated compound obeys ONE WORD ONLY, and high-mortality spelling is verified letter by letter."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "RAW_ACCURACY",
+            "note": "In multi-archetype drills mixing tables, speaker matching, and summaries, switch mental modes cleanly during each transition cue."
+          },
+          {
+            "criterion": "SPELLING_WORD_LIMIT",
+            "note": "Because soft final /s/ sounds often vanish in fast connected speech ('commuters rely' sounds like 'commuter rely'), syntactic grammar checking catches plural -s even when the ear barely hears it!"
+          },
+          {
+            "criterion": "TIME_PACING",
+            "note": "Use the final review window strictly for grammar-fit and spelling verification—never change a settled answer purely from panic."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Read surrounding verbs ('allow', 'rely', 'require' = plural subject!) during preview so you know a plural -s is mandatory before the audio even starts.",
+          "When switching from table completion to opinion matching mid-recording, take one calm breath and scan the A–D matching options immediately.",
+          "If one cue flies past, apply Drop-and-Snap: write nothing or a quick placeholder and jump directly to the next anchor.",
+          "Before clicking Check Answers, run the 3-Pass Audit: (1) Max Words & Hyphens, (2) Singular/Plural Grammar Fit, (3) High-Mortality Spelling."
+        ],
+        "microCheck": {
+          "prompt": "A summary reads: 'Over 40,000 daily ___ rely on integrated bus-rail transfers' (ONE WORD ONLY). In fast speech, 'commuters rely' blends smoothly. Which audited entry earns the mark?",
+          "awkwardBand6Sentence": "Write 'commuter' because the soft 's' was hard to hear in fast speech.",
+          "naturalBand8Sentence": "Write 'commuters' because both '40,000' and the plural verb 'rely' grammatically mandate the plural '-s' inflection.",
+          "why": "Using syntactic grammar checking rescues plural '-s' marks even when connected speech softens the final consonant."
+        }
+      },
+      "mastery": {
+        "kind": "listening",
+        "playedOnce": true,
+        "previewSeconds": 40,
+        "section": 3,
+        "contextSummary": "Transport planner Prof. Mercer reviews an intercity high-speed rail and bus-rapid-transit integration audit with postgraduate fellows Sana and David across table data, stakeholder attitudes, and final summary notes.",
+        "scriptTurns": [
+          {
+            "speaker": "Prof. Mercer",
+            "voiceHint": "male",
+            "line": "Welcome back, Sana and David. Let us synthesize all three sections of your regional transit integration audit—starting with the operational table."
+          },
+          {
+            "speaker": "Sana",
+            "voiceHint": "female",
+            "line": "First, many riders assumed slow ticket queues caused missed connections, yet our timing audit proved mismatched bus schedules were the real bottleneck.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "David",
+            "voiceHint": "male",
+            "line": "Right—aligning feeder bus schedules with express rail arrivals immediately cut average transfer waits from eighteen minutes down to four."
+          },
+          {
+            "speaker": "Prof. Mercer",
+            "voiceHint": "male",
+            "line": "Clear finding. Next table row: capital priorities. Did the municipal panel vote to purchase sleeker carriages first?"
+          },
+          {
+            "speaker": "Sana",
+            "voiceHint": "female",
+            "line": "Carriages came second—after safety inspections, the panel prioritized upgrading bridge and signaling infrastructure before ordering extra rolling stock.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Mercer",
+            "voiceHint": "male",
+            "line": "Good—infrastructure first. Now let us match stakeholder attitudes from your interviews. What was the Regional Bus Operators Union's main concern?"
+          },
+          {
+            "speaker": "David",
+            "voiceHint": "male",
+            "line": "We expected them to resist unified fare cards, yet they actually welcomed smart cards—their real objection was losing dedicated curb lanes along ring roads.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Sana",
+            "voiceHint": "female",
+            "line": "Meanwhile, suburban shopkeepers initially complained about construction dust, though their primary long-term demand is secure evening bicycle parking near station exits.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Prof. Mercer",
+            "voiceHint": "male",
+            "line": "Now for your executive summary notes. Which station layout feature shortened transfers most dramatically for mobility-impaired travelers?"
+          },
+          {
+            "speaker": "David",
+            "voiceHint": "male",
+            "line": "Escalator banks helped slightly, yet replacing footbridges with level cross-platform walkways let passengers step straight from bus bays onto train concourses.",
+            "isDistractorTurn": true
+          },
+          {
+            "speaker": "Sana",
+            "voiceHint": "female",
+            "line": "And our final projection shows that over forty thousand daily commuters rely on these combined corridors—cutting private car volume by nearly a quarter."
+          },
+          {
+            "speaker": "Prof. Mercer",
+            "voiceHint": "male",
+            "line": "Excellent synthesis—audit every spelling and plural ending on your final brief before sending it to the Transport Ministry."
+          }
+        ],
+        "questions": [
+          {
+            "id": "m5-l6-q1",
+            "archetype": "form_note_table_completion",
+            "prompt": "Operational Table 1 — Mismatched feeder bus ___ were the true cause of missed rail connections (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "schedules"
+            ],
+            "distractorTrapNote": "'Ticket queues' was the mistaken assumption; the plural verb 'were' confirms plural 'schedules' (watch the silent 'h': s-c-h-e-d-u-l-e-s).",
+            "highMortalitySpellingWord": "schedules"
+          },
+          {
+            "id": "m5-l6-q2",
+            "archetype": "form_note_table_completion",
+            "prompt": "Operational Table 2 — Municipal panel prioritized upgrading bridge and signaling ___ before new trains (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "infrastructure"
+            ],
+            "distractorTrapNote": "'Carriages' came second; lock exact spelling on 'infrastructure' (watch both 'r's: i-n-f-r-a-s-t-r-u-c-t-u-r-e).",
+            "highMortalitySpellingWord": "infrastructure"
+          },
+          {
+            "id": "m5-l6-q3",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Stakeholder Attitude 1 — Regional Bus Operators Union's genuine main concern:",
+            "options": [
+              "A — Preserving dedicated bus curb lanes along ring roads",
+              "B — Cancelling unified electronic fare cards",
+              "C — Adding secure evening bicycle parking near exits",
+              "D — Reducing intercity train ticket fares"
+            ],
+            "acceptedAnswers": [
+              "A",
+              "A — Preserving dedicated bus curb lanes along ring roads"
+            ],
+            "distractorTrapNote": "Unified fare cards (B) were actually welcomed; their genuine concern was losing dedicated curb lanes (Option A)."
+          },
+          {
+            "id": "m5-l6-q4",
+            "archetype": "matching_speakers_opinions",
+            "prompt": "Stakeholder Attitude 2 — Suburban shopkeepers' primary long-term demand:",
+            "options": [
+              "A — Preserving dedicated bus curb lanes along ring roads",
+              "B — Cancelling unified electronic fare cards",
+              "C — Adding secure evening bicycle parking near exits",
+              "D — Reducing intercity train ticket fares"
+            ],
+            "acceptedAnswers": [
+              "C",
+              "C — Adding secure evening bicycle parking near exits"
+            ],
+            "distractorTrapNote": "Construction dust was only an initial complaint; their primary long-term demand is secure evening bicycle parking (Option C)."
+          },
+          {
+            "id": "m5-l6-q5",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Replacing steep footbridges with level ___ walkways streamlined transfers for mobility-impaired travelers (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "cross-platform"
+            ],
+            "distractorTrapNote": "'Escalator banks' helped only slightly; the hyphenated compound 'cross-platform' counts strictly as 1 word under official IELTS rules."
+          },
+          {
+            "id": "m5-l6-q6",
+            "archetype": "sentence_summary_completion",
+            "prompt": "Over forty thousand daily ___ rely on these integrated transit corridors each weekday (ONE WORD ONLY):",
+            "maxWords": 1,
+            "acceptedAnswers": [
+              "commuters"
+            ],
+            "distractorTrapNote": "Both 'forty thousand' and the plural verb 'rely' mandate plural 'commuters'—catching the soft '-s' through syntactic auditing."
+          }
+        ]
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Full-Exam Transfer Audit Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m5-l6-r1",
+            "prompt": "What is the exact 3-Pass sequence for your post-audio Listening audit before submitting?",
+            "expectedKeyPoints": [
+              "Pass 1: Word Limits & Hyphens",
+              "Pass 2: Singular/Plural & Grammar Fit; Pass 3: High-Mortality Spelling"
+            ],
+            "options": [
+              "Pass 1: Rewrite every answer into synonyms; Pass 2: Add articles; Pass 3: Guess blanks",
+              "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+              "Leave answers unchecked so you do not doubt yourself"
+            ],
+            "answer": "Pass 1: Verify Word Limits & Hyphens; Pass 2: Audit Singular/Plural & Grammar Fit; Pass 3: Inspect High-Mortality Spelling letter by letter",
+            "explanation": "A structured 3-Pass audit routinely rescues 4–6 preventable marks across a 40-question Listening exam."
+          },
+          {
+            "id": "m5-l6-r2",
+            "prompt": "Which spelling pair for high-mortality IELTS Listening transport nouns earns full marks?",
+            "expectedKeyPoints": [
+              "schedules (with 'ch') and infrastructure (with 'fra-struc')",
+              "Single-letter drops score zero"
+            ],
+            "options": [
+              "scedules & infastructure",
+              "schedules & infrastructure",
+              "shedule & infrastracture"
+            ],
+            "answer": "schedules & infrastructure",
+            "explanation": "Exact spelling on 'schedules' and 'infrastructure' protects hard-earned comprehension marks."
+          },
+          {
+            "id": "m5-l6-r3",
+            "prompt": "Why does 'cross-platform' pass a ONE WORD ONLY constraint while 'the cross-platform' scores zero?",
+            "expectedKeyPoints": [
+              "Hyphenated compounds count as 1 word",
+              "Adding 'the' raises the word count to 2 words and triggers automatic word-limit failure"
+            ],
+            "options": [
+              "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+              "Because articles are only accepted in Section 1",
+              "Because hyphens are deleted during grading"
+            ],
+            "answer": "Because official IELTS counts hyphenated compounds as 1 word, whereas adding 'the' makes 2 words and exceeds maxWords=1",
+            "explanation": "Respecting hyphenated single-word rules while stripping unnecessary articles prevents avoidable word-limit penalties."
+          }
+        ],
+        "errorGenomeTags": [
+          "listening_plural_s_transfer_loss",
+          "listening_high_mortality_spelling",
+          "listening_stamina_drop_and_snap"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
   "ielts-m6-l1": {
     "id": "ielts-m6-l1",
     "moduleId": "m6",
@@ -16116,6 +21278,1039 @@ export const GENERATED_IELTS_LESSONS_BY_ID: Record<string, IeltsAuthoredLessonEn
           "speaking_part1_clipped_reply",
           "speaking_memorized_cliche_ceiling",
           "speaking_thought_group_chunking"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m6-l2": {
+    "id": "ielts-m6-l2",
+    "moduleId": "m6",
+    "orderIndex": 2,
+    "title": "Part 2 Cue Card Architecture: 60-Second Notepad & Temporal Narrative Spine",
+    "paper": "speaking",
+    "track": "both",
+    "macroThemeId": "globalization_culture_tourism",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "FC",
+      "GRA"
+    ],
+    "estimatedTotalMin": 24,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 12,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u12",
+        "coreLessonId": "u12-l1",
+        "prerequisiteSkillLabel": "Setting time, place, and narrative background smoothly in past tense"
+      },
+      {
+        "coreUnitId": "u6",
+        "coreLessonId": "u6-l1",
+        "prerequisiteSkillLabel": "Organizing an uninterrupted multi-minute spoken monologue with clear transitions"
+      }
+    ],
+    "speakingPartFocus": "part2_long_turn",
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Speaking — Part 2 Individual Long Turn (60s Prep + 120s Uninterrupted Monologue)",
+        "timeBudgetLabel": "1 Minute Structured Scratchpad Planning · Up to 2 Full Minutes Continuous Delivery",
+        "scoreWeightLabel": "25% of Overall Band · Equal 4-Criterion Split (FC 25% · LR 25% · GRA 25% · P 25%)",
+        "targetCriteria": [
+          "FC",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Spending the 60-second prep window writing two full scripted sentences, then answering all four cue-card bullets mechanically in 55 seconds and running out of material—triggering awkward silence, circular repetition, and a Band 6.0 Fluency & Coherence cap.",
+        "band75TargetShift": "Mapping a 4-Quadrant Keyword Notepad (Past Context -> Turning-Point Moment -> Present Shift -> Future Reflection) during the 60-second prep window so you glide smoothly across past, present, and conditional tenses for a complete 110–120 seconds.",
+        "postU24ScopeNote": "Part 2 transforms the past-tense narrative habits and monologue transitions built in Core Units 6 and 12 into a sustained, examiner-rated 2-minute spoken architecture. Use either Spiral Foundation Bridge below anytime if you want a focused refresher.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u12",
+            "coreLessonId": "u12-l1",
+            "prerequisiteSkillLabel": "Setting time, place, and narrative background smoothly in past tense"
+          },
+          {
+            "coreUnitId": "u6",
+            "coreLessonId": "u6-l1",
+            "prerequisiteSkillLabel": "Organizing an uninterrupted multi-minute spoken monologue with clear transitions"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "4-Quadrant Road Map vs. Reading a Shopping List Out Loud",
+        "everydayMentalModel": "Think of the 2-minute cue card like telling a captivating short documentary in four chapters. Candidates who treat the four cue-card bullets like a checklist ('Where: Samarkand. When: October. Who: my uncle. Why: it was nice.') finish in 45 seconds and stare blankly at the examiner. Instead, draw a quick cross on your scratchpad to make four boxes: Background Before, The Key Turning Point, How It Changed You Today, and What You Hope to Do Next. Jot down only 2–3 trigger words per box—never full sentences—so your eyes glance down once every 30 seconds and your story naturally runs until the examiner gently says 'Thank you.'",
+        "urduMentalModel": "آئیلٹس اسپیکنگ پارٹ 2 میں 60 سیکنڈ کی تیاری کے دوران پورے جملے لکھنا سب سے بڑی غلطی ہے، کیونکہ بولتے وقت 50 سیکنڈ بعد بات ختم ہو جاتی ہے۔ اس کے بجائے کاغذ پر چار خانے بنائیں: ماضی کا پس منظر، اہم واقعہ، آج کی زندگی پر اثر، اور مستقبل کی خواہش۔ ہر خانے میں صرف دو یا تین اشارے والے الفاظ لکھیں۔ اس طرح آپ کی گفتگو ماضی، حال اور مستقبل کے زمانوں میں روانی سے پورے دو منٹ تک چلتی ہے۔",
+        "oneLineTakeaway": "Plan Part 2 with a 4-Quadrant Temporal Keyword Notepad (Past -> Turning Point -> Present -> Future) to sustain 120 seconds effortlessly and display multi-tense GRA."
+      },
+      "coreConcept": {
+        "principleTitle": "The 60-Second 4-Quadrant Keyword Notepad & Temporal Narrative Spine",
+        "explanation": "Examiners do not grade you on reading the four cue-card bullets in rigid order—they treat the bullets as scaffolding to help you speak coherently for 1.5 to 2 full minutes. A Band 7.5+ speaker converts the 60-second preparation time into a Temporal Narrative Spine: Quadrant 1 (0–30s: Past Context & Expectation—past continuous + past perfect: 'Before I arrived, I had assumed...'); Quadrant 2 (30–70s: Vivid Turning-Point Episode—past simple + concrete sensory detail); Quadrant 3 (70–100s: Lasting Impact on Present Perspective—present perfect + present simple: 'Ever since that evening, I have paid closer attention to...'); and Quadrant 4 (100–120s: Future Spillover or Hypothetical Reflection—second conditional / future forms: 'If I ever get the chance to return, I would...'). This single architectural habit simultaneously cures early drying-up (FC) and forces wide, natural tense flexibility across four verb systems (GRA) without sounding rehearsed.",
+        "band6Specimen": {
+          "label": "Band 6.0 Part 2 Delivery (Checklist Rush + Early Stall)",
+          "excerpt": "I want to talk about a trip to a historic town. It was in northern Pakistan two years ago. I went with my university friends in summer. We saw old houses and ate traditional food. It changed my perspective because local people were very hospitable and kind. Also the mountains were very nice. Yes, that is why I liked it very much.",
+          "weaknessSummary": "Treats the prompt like a rapid factual checklist using repetitive simple past sentences ('was', 'went', 'saw', 'were'), stalls well before the 90-second mark, and misses the opportunity to show past-perfect, present-perfect, or conditional grammar."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Part 2 Delivery (Temporal Spine + Multi-Tense Architecture)",
+          "excerpt": "One cross-cultural journey that genuinely reshaped how I think about tourism took place two autumns ago in a centuries-old hillside town in Hunza. Prior to that trip, I had always treated travel as a race to tick off famous landmarks, so I arrived with a tightly packed itinerary. Everything shifted on our second evening, when a local woodcarver invited our small group into his courtyard workshop during an unexpected rainstorm. Rather than selling souvenirs, he walked us through how three generations of artisans sourced walnut timber sustainably and adapted traditional geometric motifs for modern homes. Watching that patient craftsmanship completely slowed down my pace of travel. Ever since returning home, I have consciously sought out community-led guesthouses instead of standardized chain hotels, and if I ever organize a study exchange abroad, I would build an entire week around local craft apprenticeships.",
+          "strengthSummary": "Moves smoothly across past perfect ('had always treated'), past simple ('shifted', 'walked us through'), present perfect ('have consciously sought out'), and conditional ('if I ever organize... I would build'), filling 115–120 seconds with zero filler stalls."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "FC",
+            "note": "A 4-quadrant temporal spine eliminates mid-monologue panic because every 30-second segment has a clear narrative destination and organic time transitions ('Prior to that...', 'Everything shifted when...', 'Ever since returning...')."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Deliberately moving from Past Context (past perfect/continuous) through Turning Point (past simple) to Present Impact (present perfect) and Future Reflection (conditionals) demonstrates wide, natural grammatical range."
+          }
+        ],
+        "trapEliminationSteps": [
+          "During the 60-second prep window, jot ONLY 2–3 trigger nouns/verbs per quadrant—never script opening sentences that make you read stiffly off the paper.",
+          "Launch directly into the story ('One journey that genuinely reshaped...') instead of wasting momentum reciting 'Today I am going to talk about the topic given on the card.'",
+          "Anchor Quadrant 2 on ONE specific scene or conversation rather than listing five vague tourist attractions, so you naturally speak with richer detail.",
+          "Use Quadrant 3 ('Ever since...') and Quadrant 4 ('If I ever get the chance...') as built-in runway extensions so you keep speaking fluently until the examiner signals time."
+        ],
+        "microCheck": {
+          "prompt": "You are 75 seconds into your Part 2 Cue Card and have already covered who you went with and what happened. What is the Band 8.0 move for the remaining 40 seconds?",
+          "awkwardBand6Sentence": "So yeah, like I said before, the town was really historic and the food was also very delicious, and I think everybody should travel there someday.",
+          "naturalBand8Sentence": "Ever since that visit, I have been much more mindful about choosing locally owned stays rather than package tours, and if I ever travel with my younger sister next year, I would love to introduce her to that same workshop.",
+          "why": "Transitioning into present-perfect reflection and a future conditional unlocks fresh meaning and high-band GRA instead of repeating earlier adjectives."
+        }
+      },
+      "mastery": {
+        "kind": "speaking",
+        "partFocus": "part2_long_turn",
+        "cueCard": {
+          "topicPrompt": "Describe a memorable cross-cultural trip, local festival, or historic town you visited that changed your perspective.",
+          "bulletPrompts": [
+            "where and when you went",
+            "who you were with or whom you met there",
+            "what unexpected experience happened during the visit",
+            "and explain how this experience changed the way you view travel or culture"
+          ],
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "modelTemporalSpineNotes": [
+            "Q1 Past Context (0–30s): Autumn trip to a historic market town; before arriving, had assumed tourism meant rushing through photo spots.",
+            "Q2 Turning Point (30–70s): Unexpected rainstorm led to a candid tea conversation with a third-generation ceramic artisan about preserving local heritage.",
+            "Q3 Present Impact (70–100s): Ever since returning, have prioritized community-run guesthouses and slower cultural immersion over checklist sightseeing.",
+            "Q4 Future Reflection (100–120s): If given the chance to visit another historic region, would plan fewer stops and spend time learning a local craft."
+          ]
+        },
+        "rubricFocusNotes": {
+          "FC": "Sustain an uninterrupted, cohesive narrative for 100–120 seconds (roughly 170–240 words) using clear temporal signposts ('Prior to...', 'What shifted everything was...', 'Ever since...').",
+          "LR": "Weave vivid travel and culture collocations ('community-led tourism', 'cultural immersion', 'tightly packed itinerary', 'living heritage') naturally into your anecdote.",
+          "GRA": "Showcase at least three distinct time frames accurately—past perfect/past simple for the story, present perfect for lasting impact, and a future or conditional reflection to close.",
+          "P": "Pace yourself calmly at conversational speed—brief pauses between narrative quadrants sound poised and intelligible, whereas rushing leads to early stalls."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Part 2 Architecture & Temporal Spine Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m6-l2-r1",
+            "prompt": "What is the most effective way to use your 60-second preparation notepad before the IELTS Speaking Part 2 monologue?",
+            "expectedKeyPoints": [
+              "Write concise keyword triggers across 4 temporal quadrants rather than full sentences",
+              "Plan Past Context -> Turning Point -> Present Impact -> Future Reflection"
+            ],
+            "options": [
+              "Write full introductory sentences word for word so you can read them aloud accurately",
+              "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+              "Ignore the notepad and try to memorize ten advanced idioms before speaking"
+            ],
+            "answer": "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+            "explanation": "Keyword triggers keep eye contact natural, prevent mechanical reading, and guarantee enough narrative material to fill a full 120 seconds."
+          },
+          {
+            "id": "m6-l2-r2",
+            "prompt": "Why does moving through Past -> Turning Point -> Present -> Future boost Grammatical Range & Accuracy (GRA) automatically?",
+            "expectedKeyPoints": [
+              "Naturally elicits past perfect, past simple, present perfect, and conditional structures",
+              "Avoids staying locked in repetitive simple-past clauses"
+            ],
+            "options": [
+              "Because the examiner awards bonus points whenever a candidate mentions the future tense twice",
+              "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+              "Because IELTS Part 2 requires candidates to speak only in the present tense"
+            ],
+            "answer": "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+            "explanation": "Authentic multi-tense shifting proves grammatical flexibility far better than memorizing isolated complex structures."
+          },
+          {
+            "id": "m6-l2-r3",
+            "prompt": "What happens if a candidate finishes a Part 2 Cue Card in only 50 seconds?",
+            "expectedKeyPoints": [
+              "Severe under-run caps Fluency & Coherence because sustained speech is not demonstrated",
+              "Examiner may prompt for more or record limited length of turn"
+            ],
+            "options": [
+              "Nothing—finishing early is rewarded as conciseness",
+              "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+              "The examiner automatically skips Part 3 to save time"
+            ],
+            "answer": "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+            "explanation": "Part 2 specifically tests whether you can sustain coherent, extended speech for close to 2 minutes without stalling."
+          }
+        ],
+        "errorGenomeTags": [
+          "speaking_part2_under_run_stall",
+          "speaking_part2_over_scripted_notes",
+          "speaking_single_tense_narration"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m6-l3": {
+    "id": "ielts-m6-l3",
+    "moduleId": "m6",
+    "orderIndex": 3,
+    "title": "Part 2 Sustained 120-Second Delivery: Band 7.5+ Collocations & Smooth Self-Repair",
+    "paper": "speaking",
+    "track": "both",
+    "macroThemeId": "arts_heritage_funding",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "FC",
+      "LR",
+      "GRA"
+    ],
+    "estimatedTotalMin": 24,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 12,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u4",
+        "coreLessonId": "u4-l2",
+        "prerequisiteSkillLabel": "Describing vivid places and personal experiences with rich detail"
+      },
+      {
+        "coreUnitId": "u16",
+        "coreLessonId": "u16-l5",
+        "prerequisiteSkillLabel": "Extending concrete anecdotes with reflection and takeaway"
+      }
+    ],
+    "speakingPartFocus": "part2_long_turn",
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Speaking — Part 2 Sustained Long Turn (Lexical Precision & Live Self-Repair)",
+        "timeBudgetLabel": "60s Planning · 120s Sustained Delivery with Natural Paraphrase & Smooth Recovery",
+        "scoreWeightLabel": "25% of Overall Band · Spotlight on LR + FC + GRA Under 2-Minute Pressure",
+        "targetCriteria": [
+          "FC",
+          "LR",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Freezing mid-sentence with loud 'uhh... sorry... how do you say?' hesitation whenever a single rare vocabulary word slips your mind, or relying on vague blanket adjectives ('very old', 'very nice', 'very famous') across the entire 2-minute talk.",
+        "band75TargetShift": "Deploying domain-specific descriptive collocations ('meticulously restored', 'intricate stonework', 'living archive') and recovering seamlessly from word-search moments with natural Band 8.0 self-repair bridges ('or rather, to put it more precisely...', 'what struck me most was...').",
+        "postU24ScopeNote": "Drawing on the descriptive scene-building of Core Unit 4 and reflective storytelling of Core Unit 16, this lesson trains examiner-ready lexical precision and mid-flight self-correction during a full 120-second monologue.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u4",
+            "coreLessonId": "u4-l2",
+            "prerequisiteSkillLabel": "Describing vivid places and personal experiences with rich detail"
+          },
+          {
+            "coreUnitId": "u16",
+            "coreLessonId": "u16-l5",
+            "prerequisiteSkillLabel": "Extending concrete anecdotes with reflection and takeaway"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "A Jazz Musician Turning a Slip Into a Smooth Riff vs. Stopping the Band",
+        "everydayMentalModel": "Even native speakers forget a word or pick a slightly imprecise noun halfway through a 2-minute story. A Band 6.0 speaker slams on the brakes ('Sorry, I forgot the word... uhh...'), breaking the rhythm for everyone listening. A Band 8.0 speaker behaves like an experienced jazz musician: they glide straight past the tiny slip with a natural paraphrase ('or rather, a curved stone archway—I suppose you would call it a vaulted gallery') and keep the groove moving. Meanwhile, swapping flat adjectives like 'very old and nice' for sharp collocations like 'weathered sandstone facade' paints a movie scene in the examiner's mind.",
+        "urduMentalModel": "دو منٹ کی مسلسل گفتگو کے دوران اگر کوئی ایک خاص انگریزی لفظ ذہن سے نکل جائے تو رک کر 'Sorry, I forgot the word' کہنا روانی کو توڑ دیتا ہے۔ ماہر بولنے والے خاموش ہونے کے بجائے فوراً متبادل وضاحت استعمال کرتے ہیں جیسے 'or rather, to put it more accurately...'۔ اسی طرح 'very old' اور 'very nice' جیسے کمزور الفاظ کے بجائے 'meticulously restored' یا 'intricate craftsmanship' جیسے قدرتی مرکبات استعمال کرنے سے آپ کا بینڈ تیزی سے 7.5+ کی طرف جاتا ہے۔",
+        "oneLineTakeaway": "Replace generic adjectives with vivid domain collocations, and bridge any mid-sentence word slip with smooth paraphrase self-repair instead of dead air."
+      },
+      "coreConcept": {
+        "principleTitle": "Precision Descriptive Collocations, Paraphrase Agility & Invisible Self-Repair",
+        "explanation": "Official IELTS Band 7.0–8.0 descriptors explicitly distinguish between content-related pausing (brief natural thinking pauses) and language-related hesitation (stopping dead while hunting for grammar or vocabulary). In Part 2 topics about arts, exhibitions, or heritage landmarks, upgrading three layers elevates both LR and FC simultaneously: (1) Replace blanket intensifiers ('very old', 'very nice', 'very big') with exact adjective-noun collocations ('centuries-old courtyard', 'meticulously restored woodwork', 'soaring vaulted ceiling', 'tangible link to the past'); (2) Describe ONE visual or auditory micro-detail deeply instead of rattling off vague praise; and (3) Master graceful self-repair frames ('or rather...', 'well, more accurately...', 'I am searching for the exact architectural term, essentially a shaded inner colonnade')—notice how the Band 8.0 rubric explicitly rewards skillful circumlocution when a specialized noun escapes you!",
+        "band6Specimen": {
+          "label": "Band 6.0 Delivery (Generic Adjectives + Disrupted Hesitation)",
+          "excerpt": "I visited a very old museum in Lahore. It has very nice paintings and very old statues. In the middle there was a—uhh, sorry, I forgot the English word—big round thing on top of the roof. It was very famous and very interesting for visitors, so I think the government should give it more money.",
+          "weaknessSummary": "Overuses 'very + basic adjective' five times, breaks fluency with an apologetic dead stop ('uhh, sorry, I forgot the English word'), and leaves the listener with zero concrete mental imagery."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Delivery (Vivid Collocations + Seamless Circumlocution)",
+          "excerpt": "A cultural landmark I firmly believe deserves long-term public preservation is the restored Wazir Khan courtyard and adjacent heritage gallery in the Walled City. What catches your eye the moment you step through the entrance is the intricate glazed tilework—or rather, mosaic panels hand-cut into delicate floral geometry that still glow in late-afternoon sunlight. During my visit last winter, a conservation specialist demonstrated how artisans mix mineral pigments by hand to repair weather-damaged plaster without erasing the original brushstrokes. Seeing that painstaking craft up close turned abstract history into a living archive. Unlike commercial shopping complexes that look identical in every city, spaces like this anchor collective memory and give younger generations a tangible sense of architectural identity.",
+          "strengthSummary": "Uses natural high-precision collocations ('intricate glazed tilework', 'painstaking craft', 'living archive', 'tangible sense of identity') and integrates a smooth lexical refinement ('or rather, mosaic panels...') with zero fluency collapse."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "LR",
+            "note": "Band 7.5+ Lexical Resource is defined by natural collocation precision ('painstaking restoration', 'collective memory', 'architectural heritage') and confident paraphrase when a technical term is unavailable."
+          },
+          {
+            "criterion": "FC",
+            "note": "Fluency stays intact when you treat a minor slip as a quick mid-stride clarification ('or rather...', 'to put it more clearly...') rather than apologizing or restarting the whole sentence."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Combining non-defining relative clauses ('that still glow in late-afternoon sunlight') with participle openers ('Seeing that painstaking craft up close...') keeps complex syntax flowing naturally aloud."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Audit your 60-second prep notes for at least 3 concrete sensory or craft collocations (materials, lighting, atmosphere) so you never fall back on 'very nice' or 'very old'.",
+          "If an exact noun disappears mid-sentence, NEVER apologize or pause silently—immediately describe its shape or function using 'essentially a...' or 'or rather, a...'.",
+          "Anchor your emotional takeaway on WHY the landmark or craft matters to society, linking personal awe to broader cultural preservation.",
+          "Practice participle openers ('Stepping inside...', 'Watching the artisan work...') to connect clauses smoothly without repeating 'And then... and then...'."
+        ],
+        "microCheck": {
+          "prompt": "Halfway through describing a restored library hall, you forget the word 'fresco' (wall painting on wet plaster). Which recovery earns Band 8.0 FC + LR?",
+          "awkwardBand6Sentence": "On the ceiling there was a... uhh... sorry, I do not remember the English name for that painting thing, anyway it was very nice.",
+          "naturalBand8Sentence": "Across the vaulted ceiling there was an intricate hand-painted mural—essentially botanical scenes brushed directly onto wet plaster—that immediately drew everyone's gaze upward.",
+          "why": "Skillful circumlocution ('essentially botanical scenes brushed directly onto wet plaster') keeps speech rhythm unbroken and showcases rich lexical flexibility."
+        }
+      },
+      "mastery": {
+        "kind": "speaking",
+        "partFocus": "part2_long_turn",
+        "cueCard": {
+          "topicPrompt": "Describe a public exhibition, traditional craft demonstration, or historic building in your country that you believe should be preserved for future generations.",
+          "bulletPrompts": [
+            "what the exhibition, craft, or historic space is and where it is located",
+            "when you visited or learned about it",
+            "what specific visual or artistic details stood out to you most",
+            "and explain why preserving it matters for society today"
+          ],
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "modelTemporalSpineNotes": [
+            "Q1 Setting & Context (0–30s): Historic restored brick gallery & calligraphy exhibition visited during a rainy winter weekend.",
+            "Q2 Vivid Craft Detail (30–70s): Meticulously restored cedar screens, hand-ground mineral inks, live master calligrapher demonstrating reed-pen strokes.",
+            "Q3 Smooth Paraphrase & Reflection (70–100s): Unlike disposable digital trends, functions as a living archive linking craftspeople across generations.",
+            "Q4 Preservation Argument (100–120s): If public councils sustain modest conservation grants and school visits, younger citizens will inherit tangible cultural identity."
+          ]
+        },
+        "rubricFocusNotes": {
+          "FC": "Maintain steady 110–120 second momentum; handle any brief lexical refinement with smooth transitions ('or rather...', 'to put it more precisely...') rather than dead pauses.",
+          "LR": "Upgrade flat intensifiers ('very nice / very old') into natural arts and heritage collocations ('meticulously restored', 'intricate motif', 'living archive', 'cultural stewardship').",
+          "GRA": "Blend relative clauses, contrastive openers ('Unlike commercial venues...'), and conditional closing reflections accurately.",
+          "P": "Give descriptive adjectives and key nouns clear nuclear stress so your story sounds genuinely engaging rather than flatly recited."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Collocation Precision & Self-Repair Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m6-l3-r1",
+            "prompt": "According to IELTS Speaking Band 7.5–8.0 descriptors, what is the smartest response if you forget a rare technical noun mid-sentence?",
+            "expectedKeyPoints": [
+              "Use smooth circumlocution or paraphrase without breaking rhythm",
+              "Avoid apologizing or pausing silently to search for the missing word"
+            ],
+            "options": [
+              "Pause silently for five seconds until the exact word comes back",
+              "Apologize to the examiner and switch to a simpler unrelated point",
+              "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted"
+            ],
+            "answer": "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted",
+            "explanation": "Examiners explicitly credit skillful paraphrase under Lexical Resource and unbroken rhythm under Fluency & Coherence."
+          },
+          {
+            "id": "m6-l3-r2",
+            "prompt": "Which phrase best replaces the flat Band 6.0 expression 'a very old building with very nice wall designs'?",
+            "expectedKeyPoints": [
+              "Natural domain-accurate adjective-noun collocations",
+              "Avoids repetitive 'very' intensifiers and unnatural thesaurus words"
+            ],
+            "options": [
+              "a super ancient structure with extremely superb aesthetic wall arts",
+              "a centuries-old pavilion featuring meticulously restored geometric tilework",
+              "a huge antique place that has many gorgeous and marvelous drawings"
+            ],
+            "answer": "a centuries-old pavilion featuring meticulously restored geometric tilework",
+            "explanation": "Natural, precise collocations ('centuries-old', 'meticulously restored', 'geometric tilework') sound effortlessly idiomatic rather than artificially inflated."
+          },
+          {
+            "id": "m6-l3-r3",
+            "prompt": "Why do IELTS examiners distinguish between content-related pausing and language-related hesitation?",
+            "expectedKeyPoints": [
+              "Natural speakers pause briefly to organize ideas, not to struggle for basic grammar",
+              "Language-search hesitation signals lower Fluency & Coherence"
+            ],
+            "options": [
+              "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+              "Because any pause longer than half a second automatically caps a candidate at Band 6.0",
+              "Because examiners only count pauses during Part 1"
+            ],
+            "answer": "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+            "explanation": "Calm, rhythmic phrasing with brief idea pauses at thought-group boundaries sounds poised and fluent."
+          }
+        ],
+        "errorGenomeTags": [
+          "speaking_generic_intensifier_overuse",
+          "speaking_language_search_dead_air",
+          "speaking_circumlocution_gap"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m6-l4": {
+    "id": "ielts-m6-l4",
+    "moduleId": "m6",
+    "orderIndex": 4,
+    "title": "Part 3 Analytical Discussion: Societal Zoom-Out & Cause-Effect Framing",
+    "paper": "speaking",
+    "track": "both",
+    "macroThemeId": "crime_law_rehabilitation",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "FC",
+      "LR",
+      "GRA"
+    ],
+    "estimatedTotalMin": 24,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 12,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u19",
+        "coreLessonId": "u19-l2",
+        "prerequisiteSkillLabel": "Explaining societal cause-effect chains aloud with careful hedging"
+      },
+      {
+        "coreUnitId": "u6",
+        "coreLessonId": "u6-l5",
+        "prerequisiteSkillLabel": "Supporting abstract claims with clear public examples"
+      }
+    ],
+    "speakingPartFocus": "part3_discussion",
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Speaking — Part 3 Two-Way Abstract Discussion (4–5m Examiner Dialogue)",
+        "timeBudgetLabel": "4–5 Minutes Abstract Analytical Dialogue · 4–6 Escalating Societal Questions",
+        "scoreWeightLabel": "25% of Overall Band · Primary Discriminator Between Band 6.5 and Band 7.5–8.5",
+        "targetCriteria": [
+          "FC",
+          "LR",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Staying trapped in Part 1 personal storytelling ('In my neighborhood, my cousin once saw...') instead of zooming out to institutions, laws, and demographics—or making sweeping absolutes ('Strict punishments always stop crime completely') without explaining the causal mechanism.",
+        "band75TargetShift": "Applying the 3-Move Societal Zoom-Out Frame: (1) Qualified Institutional Claim ('By and large, community rehabilitation tends to...') -> (2) Explicit Causal Mechanism ('largely because addressing joblessness removes the incentive to reoffend') -> (3) Public or Policy Illustration ('For example, vocational apprenticeships inside correctional programs...').",
+        "postU24ScopeNote": "Part 3 elevates the spoken cause-effect reasoning of Core Unit 19 and public-example persuasion of Core Unit 6 into spontaneous academic policy discussion. Revisit either Spiral Foundation Bridge below anytime for targeted reinforcement.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u19",
+            "coreLessonId": "u19-l2",
+            "prerequisiteSkillLabel": "Explaining societal cause-effect chains aloud with careful hedging"
+          },
+          {
+            "coreUnitId": "u6",
+            "coreLessonId": "u6-l5",
+            "prerequisiteSkillLabel": "Supporting abstract claims with clear public examples"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Drone Camera Zoom-Out vs. Selfie Camera",
+        "everydayMentalModel": "In Part 1 and Part 2, you hold a selfie camera aimed at your own habits and memories ('I', 'my family', 'last summer'). The moment Part 3 starts, the examiner hands you a drone controller and asks you to fly 300 meters upward to analyze how whole societies, courts, schools, and economies work. If you keep talking only about your uncle or your own daily habit, you fail to answer at the abstract analytical level Part 3 tests. Instead, shift immediately to institutional subjects ('municipal councils', 'first-time offenders', 'younger citizens'), explain HOW one factor causes another, and ground your point in a recognizable public policy example.",
+        "urduMentalModel": "اسپیکنگ پارٹ 1 اور 2 میں آپ اپنی ذاتی زندگی کی بات کرتے ہیں، لیکن پارٹ 3 شروع ہوتے ہی کیمرہ ذاتی کہانی سے ہٹ کر پورے معاشرے، قانون اور اداروں پر آ جاتا ہے۔ اگر آپ پارٹ 3 میں بھی صرف 'میرے کزن کے ساتھ ایسا ہوا' کہیں گے تو اسکور بینڈ 6.0 پر رک جائے گا۔ بینڈ 7.5+ کے لیے تین قدم اپنائیں: پہلے محتاط سماجی نکتہ پیش کریں، پھر اس کی بنیادی وجہ اور عمل سمجھائیں، اور آخر میں کسی عوامی پالیسی یا سماجی مثال سے بات مضبوط کریں۔",
+        "oneLineTakeaway": "Switch from 'I / my cousin' to institutional Zoom-Out in Part 3: Qualified Societal Claim -> Causal Mechanism -> Public Policy Example."
+      },
+      "coreConcept": {
+        "principleTitle": "The Part 3 Societal Zoom-Out, Hedged Causality & Public Evidence Chain",
+        "explanation": "Part 3 is where IELTS examiners test whether you can sustain abstract, analytical discussion across unfamiliar policy domains such as justice, rehabilitation, youth civic education, and digital regulation. Three linguistic shifts separate Band 7.5–8.5 from Band 6.0: (1) Impersonal & Institutional Framing—replace 'I think people should...' with 'Broadly speaking, justice systems tend to be more effective when...', 'From a preventative standpoint...'; (2) Causal-Mechanism Chains—go one layer deeper than a bare opinion by spelling out WHY an outcome happens ('When non-violent young offenders receive accredited trade training rather than isolated detention, they exit with employable skills, which markedly lowers recidivism rates'); and (3) Public Micro-Illustration—ground abstract reasoning in a concrete societal phenomenon ('For instance, restorative community-service boards in several cities require offenders to repair public spaces while completing mentorship'). Target roughly 45–75 words per Part 3 turn so every answer feels substantial, reasoned, and unhurried.",
+        "band6Specimen": {
+          "label": "Band 6.0 Part 3 Answer (Personal Anecdote + Sweeping Absolute)",
+          "excerpt": "I think prison is always the best punishment for every crime because people are scared of jail. In my street someone stole a motorbike once and police caught him, so everyone must get very long sentences to stop crime completely.",
+          "weaknessSummary": "Falls back on a single street anecdote instead of societal analysis, uses unhedged absolutes ('always', 'every crime', 'stop crime completely'), and ignores causal distinctions between minor first-time offenses and serious violent crime."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Part 3 Answer (Societal Zoom-Out + Causal Chain + Public Example)",
+          "excerpt": "Broadly speaking, deterrence alone rarely addresses the underlying drivers of non-violent offending. While custodial sentences are clearly necessary to protect the public from serious harm, confining first-time minor offenders without structured support often deepens social isolation and makes lawful employment far harder to secure afterward. By contrast, when legal systems pair accountability with vocational rehabilitation—such as accredited electrical or digital-repair apprenticeships—former offenders gain a realistic economic stake in society, which tends to curb repeat offending over the long term.",
+          "strengthSummary": "Zooms out cleanly to systemic actors ('legal systems', 'first-time minor offenders'), uses nuanced concession ('While custodial sentences are clearly necessary...'), explains the exact economic causal mechanism, and cites a concrete public policy model."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "FC",
+            "note": "Organizing Part 3 turns into Claim -> Causal Mechanism -> Public Illustration gives extended answers effortless logical progression without resorting to rigid essay numbering ('Firstly, secondly')."
+          },
+          {
+            "criterion": "LR",
+            "note": "Accurate civic and legal collocations ('underlying drivers', 'custodial sentences', 'vocational rehabilitation', 'curb repeat offending') signal Band 7.5+ topic-specific precision."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Concessive subordination ('While custodial sentences are necessary...') and non-defining relative clauses ('which tends to curb...') allow sophisticated analytical qualification aloud."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Open with an institutional or societal framing phrase ('Broadly speaking...', 'From a preventative perspective...', 'It largely depends on the severity of the offense...') instead of jumping straight into a personal memory.",
+          "Distinguish sub-groups (e.g. first-time non-violent offenders vs. repeat violent offenders) so your claim avoids naïve all-or-nothing absolutes.",
+          "Spell out the middle link of your cause-effect chain using 'which in turn...', 'largely because...', or 'thereby reducing...'.",
+          "Anchor abstract claims with one recognizable public or institutional illustration (schools, municipal programs, consumer-protection bodies) rather than family anecdotes."
+        ],
+        "microCheck": {
+          "prompt": "Examiner asks: 'Do you think schools should teach basic civic law and digital ethics to teenagers?' Choose the Band 8.0 Part 3 Zoom-Out response:",
+          "awkwardBand6Sentence": "Yes, definitely, because my little brother spends too much time on his phone every night and teenagers never know what is right or wrong.",
+          "naturalBand8Sentence": "To a large extent, yes, because adolescents now encounter complex digital risks—such as online fraud and copyright misuse—long before they enter adulthood. Embedding practical case studies into secondary curricula helps students grasp real legal consequences early on, which is far more preventative than penalizing ignorance later.",
+          "why": "The Band 8.0 response stays at the societal level ('adolescents', 'secondary curricula'), traces a clear preventative causal mechanism, and avoids personal family digressions."
+        }
+      },
+      "mastery": {
+        "kind": "speaking",
+        "partFocus": "part3_discussion",
+        "part3FollowUps": [
+          {
+            "question": "Why do you think some justice systems are shifting away from short prison sentences toward community-based rehabilitation for non-violent offenses?",
+            "examinerPushbackProbe": "Critics argue that community service feels too lenient to victims of crime. How would you respond to that concern?",
+            "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment."
+          },
+          {
+            "question": "To what extent can early education and youth community programs prevent crime more effectively than stricter policing alone?",
+            "examinerPushbackProbe": "Even well-funded cities with strong schools still experience crime—doesn't that prove policing matters more?",
+            "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses."
+          },
+          {
+            "question": "How has the growth of digital commerce and social platforms changed the kinds of laws governments need to enforce today?",
+            "examinerPushbackProbe": "Since online fraud often crosses national borders, can national legal systems ever keep pace with technology?",
+            "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms."
+          },
+          {
+            "question": "Should major corporations face steeper financial penalties or mandatory public oversight when they breach environmental or consumer-protection laws?",
+            "examinerPushbackProbe": "What if harsh penalties discourage businesses from investing and creating local jobs?",
+            "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors."
+          }
+        ],
+        "rubricFocusNotes": {
+          "FC": "Develop each Part 3 response across 3–4 connected sentences (~45–75 words): Qualified Institutional Claim -> Causal Mechanism -> Public Example, then adapt smoothly to the examiner's pushback probe.",
+          "LR": "Use precise societal and legal collocations ('preventative approach', 'underlying drivers', 'public accountability', 'regulatory oversight', 'reoffending rates') naturally.",
+          "GRA": "Combine concessive clauses ('While enforcement remains essential...'), cause-effect linkers ('which in turn...'), and hedged modals ('tends to', 'can markedly reduce').",
+          "P": "Use clear contrastive stress when weighing two sides ('SHORT-term deterrence' vs. 'LONG-term reintegration') so your analytical nuances are effortless to follow."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Part 3 Societal Zoom-Out Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m6-l4-r1",
+            "prompt": "What is the primary register shift required when moving from IELTS Speaking Part 1/2 into Part 3?",
+            "expectedKeyPoints": [
+              "Zoom out from personal anecdotes to societal, institutional, and policy-level analysis",
+              "Explain broader cause-effect mechanisms rather than personal daily habits"
+            ],
+            "options": [
+              "Keep sharing longer personal stories about friends and relatives to sound friendly",
+              "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+              "Deliver memorized 3-minute speeches without responding to the examiner's follow-up questions"
+            ],
+            "answer": "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+            "explanation": "Part 3 specifically assesses abstract analytical speech across societal topics rather than personal narrative."
+          },
+          {
+            "id": "m6-l4-r2",
+            "prompt": "Why does separating sub-groups (e.g., first-time non-violent offenders vs. repeat violent offenders) strengthen a Part 3 answer?",
+            "expectedKeyPoints": [
+              "Replaces naïve absolutes with realistic analytical nuance",
+              "Naturally opens space for concessive grammar ('While...', 'Whereas...')"
+            ],
+            "options": [
+              "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+              "It allows you to avoid answering the examiner's question altogether",
+              "It reduces the answer down to a single short sentence"
+            ],
+            "answer": "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+            "explanation": "Nuanced distinction shows mature analytical reasoning and effortlessly unlocks Band 7.5+ grammatical and lexical precision."
+          },
+          {
+            "id": "m6-l4-r3",
+            "prompt": "Which sentence illustrates a strong Part 3 causal-mechanism chain?",
+            "expectedKeyPoints": [
+              "Spells out the intermediate mechanism connecting policy input to societal outcome",
+              "Uses hedged academic-conversational phrasing"
+            ],
+            "options": [
+              "Community programs are good because crime is very bad for every country.",
+              "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+              "My cousin worked in a shop once and he told me training is nice."
+            ],
+            "answer": "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+            "explanation": "It traces the exact intermediate mechanism (accredited training -> employable skills -> reduced repeat offending) with calm, hedged phrasing."
+          }
+        ],
+        "errorGenomeTags": [
+          "speaking_part3_personal_anecdote_trap",
+          "speaking_part3_unhedged_absolute",
+          "speaking_missing_causal_mechanism"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m6-l5": {
+    "id": "ielts-m6-l5",
+    "moduleId": "m6",
+    "orderIndex": 5,
+    "title": "Part 3 Speculation, Hedging & Handling Examiner Pushback Probes Calmly",
+    "paper": "speaking",
+    "track": "both",
+    "macroThemeId": "media_advertising_trust",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "FC",
+      "LR",
+      "GRA"
+    ],
+    "estimatedTotalMin": 24,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 5,
+      "masteryMin": 12,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u8",
+        "coreLessonId": "u8-l3",
+        "prerequisiteSkillLabel": "Responding calmly to counter-arguments and follow-up challenges"
+      },
+      {
+        "coreUnitId": "u20",
+        "coreLessonId": "u20-l6",
+        "prerequisiteSkillLabel": "Buying thinking time naturally and answering unexpected Q&A probes"
+      }
+    ],
+    "speakingPartFocus": "part3_discussion",
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Speaking — Part 3 Pushback Probes, Epistemic Hedging & Future Speculation",
+        "timeBudgetLabel": "4–5m Examiner-Led Challenge Dialogue · Stress-Testing Fluency & Speculative GRA",
+        "scoreWeightLabel": "25% of Overall Band · Essential Skill for Pushing Past Band 7.0 Into Band 8.0+",
+        "targetCriteria": [
+          "FC",
+          "LR",
+          "GRA"
+        ],
+        "band6CeilingTrap": "Panicking when the examiner plays devil's advocate ('Wait—wouldn't strict ad rules hurt small creators?'), collapsing into defensive agreement ('Oh yes, maybe you are right') or silent freezing, or forecasting the future exclusively with blunt 'will' statements.",
+        "band75TargetShift": "Treating examiner pushback as a golden invitation to showcase Band 8.0 discourse control: (1) Buy 2 seconds calmly with a non-repetitive framing opener ('That is a fair point, though...') -> (2) Concede the grain of truth -> (3) Pivot with hedged speculation ('In all likelihood...', 'Provided that platforms disclose sponsorships clearly, it could...').",
+        "postU24ScopeNote": "Building directly on counter-argument poise from Core Unit 8 and live Q&A agility from Core Unit 20, this lesson equips you to welcome unexpected Part 3 devil's-advocate probes with poised epistemic hedging.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u8",
+            "coreLessonId": "u8-l3",
+            "prerequisiteSkillLabel": "Responding calmly to counter-arguments and follow-up challenges"
+          },
+          {
+            "coreUnitId": "u20",
+            "coreLessonId": "u20-l6",
+            "prerequisiteSkillLabel": "Buying thinking time naturally and answering unexpected Q&A probes"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Aikido Redirect vs. Dropping Your Guard When Pushed",
+        "everydayMentalModel": "When an IELTS examiner challenges your answer in Part 3, they are NOT telling you your opinion is wrong! They are deliberately testing your ceiling—just like a coach tossing a faster curveball to see whether you deserve Band 8.0. Candidates who freeze or immediately abandon their point ('Sorry, yes, maybe I am wrong') drop their guard. Instead, use conversational aikido: accept the examiner's momentum calmly ('That is a valid concern up to a point...'), pivot smoothly ('yet if we weigh the long-term erosion of public trust...'), and finish with measured future speculation ('Over the next decade, audiences are likely to gravitate toward verified sources...').",
+        "urduMentalModel": "اسپیکنگ پارٹ 3 میں جب ممتحن آپ کی بات پر جوابی اعتراض یا مشکل سوال کرتا ہے تو اس کا مطلب یہ نہیں کہ آپ کا جواب غلط ہے—بلکہ وہ آپ کو بینڈ 8.0 دکھانے کا موقع دے رہا ہے۔ ایسے موقع پر گھبرا کر خاموش ہو جانا یا فوراً اپنی بات سے پیچھے ہٹ جانا غلط ہے۔ اس کے بجائے پُرسکون انداز میں اعتراض کا درست حصہ تسلیم کریں ('That holds true up to a point, yet...') اور محتاط اندازے کے ساتھ اپنا متوازن مؤقف آگے بڑھائیں۔",
+        "oneLineTakeaway": "Examiner pushback is a Band 8.0 opportunity: Calmly concede the kernel of truth, pivot with nuanced contrast, and speculate with hedged probability markers."
+      },
+      "coreConcept": {
+        "principleTitle": "Concede-and-Pivot Pushback Mastery, Natural Time-Buyers & Speculative Hedging",
+        "explanation": "High-scoring Part 3 candidates handle tough devil's-advocate questions and future predictions using three crisp conversational tools: (1) Authentic Time-Buyers (NEVER repeat 'That is a very interesting question' on every turn—rotate natural frames like 'Off the top of my head, I would say...', 'Looking at it from a consumer angle...', 'That is a fair objection, actually...'); (2) The Concede-and-Pivot Structure—validate the examiner's angle in one concise clause before re-anchoring your reasoning ('Admittedly, independent creators rely heavily on brand sponsorships to stay afloat; however, transparent disclosure labels protect audience trust without shutting down that revenue stream'); and (3) Graded Future Speculation—replace flat 'In the future, newspapers will disappear' with layered probability and conditional grammar ('Over the next decade, print circulation is likely to contract further, whereas subscription-funded investigative outlets could actually carve out a resilient niche, provided they maintain editorial independence').",
+        "band6Specimen": {
+          "label": "Band 6.0 Pushback Response (Abrupt Collapse + Flat Prediction)",
+          "excerpt": "Uhh, that is a very interesting question... yes, maybe small creators will lose money, so maybe we should not regulate advertising. In the future, social media will completely replace all journalism and nobody will read news.",
+          "weaknessSummary": "Uses a stock filler opener, abandons the previous stance immediately under light pushback, and relies on blunt, unhedged 'will' predictions with zero conditional nuance."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Pushback Response (Calm Concede-and-Pivot + Graded Speculation)",
+          "excerpt": "That is a fair concern, and admittedly smaller independent creators do depend on sponsorships to produce free educational content. Still, requiring clear, prominent disclosure tags does not ban paid partnerships—it simply gives audiences the context to judge recommendations critically. Looking ahead five or ten years, audiences are increasingly likely to grow skeptical of undisclosed promotions anyway, so creators who build transparent standards early on may actually earn far stronger long-term loyalty.",
+          "strengthSummary": "Validates the counter-point concisely ('That is a fair concern, and admittedly...'), pivots with exact logic ('Still, requiring clear disclosure...'), and deploys graded speculative grammar ('are increasingly likely to', 'may actually earn')."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "FC",
+            "note": "Rotating authentic 1-second framing openers prevents awkward dead air while keeping your interaction responsive and genuinely conversational."
+          },
+          {
+            "criterion": "LR",
+            "note": "Topic-grounded media lexis ('editorial independence', 'undisclosed promotions', 'erode public trust', 'algorithmic curation') paired with precise hedging adverbs ('admittedly', 'increasingly likely') signals Band 8.0 control."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Graded probability structures ('is likely to', 'could potentially', 'provided that...', 'were platforms to...') demonstrate confident mastery of speculative and conditional grammar."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Remember that examiner pushback probes are designed to push strong candidates up to Band 7.5–8.5—stay relaxed and smile through the challenge.",
+          "Concede the valid core of the examiner's objection in under 10 words ('Admittedly...', 'That holds true up to a point...') before introducing your pivot ('yet...', 'still...').",
+          "Avoid overusing 'That is a very interesting question'; instead echo the analytical angle briefly ('Looking at the commercial side of that...').",
+          "Replace blanket future 'will' claims with graded probability + conditions ('is bound to...', 'could well...', 'provided that...')."
+        ],
+        "microCheck": {
+          "prompt": "Examiner pushes back: 'If social platforms label every sponsored post, won't viewers just skip them and hurt small businesses?' Choose the Band 8.0 response:",
+          "awkwardBand6Sentence": "Oh, yes, sorry, that is a very interesting question. Maybe you are right and labels will destroy small businesses completely.",
+          "naturalBand8Sentence": "That is a realistic worry in the short term, since some viewers do scroll past overt ads. However, hidden endorsements tend to backfire far worse once audiences feel misled, so transparent partnerships with genuinely relevant products are likely to convert better over time.",
+          "why": "It acknowledges the short-term commercial friction calmly, pivots to a stronger trust mechanism, and finishes with hedged probabilistic reasoning."
+        }
+      },
+      "mastery": {
+        "kind": "speaking",
+        "partFocus": "part3_discussion",
+        "part3FollowUps": [
+          {
+            "question": "Why do many audiences today say they trust traditional news outlets less than previous generations did?",
+            "examinerPushbackProbe": "Yet people still share headlines on social media without checking the source—does that mean audiences care more about speed than accuracy?",
+            "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust."
+          },
+          {
+            "question": "Should governments restrict algorithmically targeted advertising aimed at children and teenagers?",
+            "examinerPushbackProbe": "Parents already have device controls—why should regulators step in instead of leaving it to families?",
+            "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards."
+          },
+          {
+            "question": "How might generative media and synthetic video reshape the way citizens verify news over the next ten years?",
+            "examinerPushbackProbe": "Could synthetic media become so realistic that verification tools stop working altogether?",
+            "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism."
+          },
+          {
+            "question": "Do influencers have the same ethical responsibility as trained journalists when recommending health or financial products?",
+            "examinerPushbackProbe": "Audiences know influencers are entertainers, not doctors or bankers—isn't the responsibility ultimately on the buyer?",
+            "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified."
+          }
+        ],
+        "rubricFocusNotes": {
+          "FC": "Maintain calm, unhurried fluency even when challenged; open with varied natural frames and avoid repeating stock fillers.",
+          "LR": "Deploy natural media-literacy and epistemic collocations ('transparent disclosure', 'erode public trust', 'in all likelihood', 'hold true up to a point').",
+          "GRA": "Use graded speculation ('is likely to', 'could potentially'), concession ('Admittedly..., yet...'), and conditional boundaries ('provided that...', 'unless regulators...').",
+          "P": "Keep your vocal tone poised and matter-of-fact on pushback probes—rising-falling intonation on concessive clauses signals confident conversational control."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Pushback & Hedged Speculation Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m6-l5-r1",
+            "prompt": "Why does an IELTS Speaking examiner deliberately challenge or push back against your Part 3 opinion?",
+            "expectedKeyPoints": [
+              "To test whether you can sustain nuanced, spontaneous discourse under challenge",
+              "Pushback is a Band 7.5–8.5 calibration probe, not a sign your opinion is wrong"
+            ],
+            "options": [
+              "Because the examiner personally disagrees with your viewpoint and wants you to change sides",
+              "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+              "Because you exceeded the allowed word limit in Part 2"
+            ],
+            "answer": "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+            "explanation": "IELTS grades language control, never political or personal opinions—pushback probes let strong speakers prove authentic conversational agility."
+          },
+          {
+            "id": "m6-l5-r2",
+            "prompt": "What is the recommended Concede-and-Pivot sequence for handling a Part 3 devil's-advocate probe?",
+            "expectedKeyPoints": [
+              "Briefly acknowledge the valid kernel of the counter-argument",
+              "Pivot smoothly with contrast ('yet', 'still', 'however') and explain your deeper mechanism"
+            ],
+            "options": [
+              "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+              "Ignore the examiner's point and repeat your original sentence louder",
+              "Immediately abandon your opinion and say 'Yes, you are right' with no further explanation"
+            ],
+            "answer": "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+            "explanation": "Concede-and-Pivot demonstrates listening comprehension, lexical nuance, and complex concessive grammar in a single move."
+          },
+          {
+            "id": "m6-l5-r3",
+            "prompt": "Which future-speculation statement best exemplifies Band 8.0 epistemic hedging?",
+            "expectedKeyPoints": [
+              "Uses graded probability + conditional qualification",
+              "Avoids absolute 'will completely' certainty"
+            ],
+            "options": [
+              "In ten years, traditional journalism will 100 percent vanish forever.",
+              "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+              "Future news is very uncertain and nobody can say anything about it."
+            ],
+            "answer": "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+            "explanation": "Graded probability ('is likely to', 'could still') combined with a conditional clause ('provided they build...') reflects mature Band 8.0 control."
+          }
+        ],
+        "errorGenomeTags": [
+          "speaking_pushback_collapse",
+          "speaking_stock_filler_repetition",
+          "speaking_unhedged_future_will"
+        ],
+        "spacedIntervalsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  },
+  "ielts-m6-l6": {
+    "id": "ielts-m6-l6",
+    "moduleId": "m6",
+    "orderIndex": 6,
+    "title": "Band 8.0 Pronunciation, Connected Speech & Full 11–14 Minute 3-Part Rehearsal",
+    "paper": "speaking",
+    "track": "both",
+    "macroThemeId": "demographics_aging_family",
+    "targetBandRange": "6.0_to_7.5_plus",
+    "targetCriteria": [
+      "FC",
+      "LR",
+      "GRA",
+      "P"
+    ],
+    "estimatedTotalMin": 25,
+    "stageTimingPlan": {
+      "overviewMin": 2,
+      "eli5Min": 2,
+      "coreConceptMin": 4,
+      "masteryMin": 14,
+      "recallMin": 3
+    },
+    "spiralBridges": [
+      {
+        "coreUnitId": "u6",
+        "coreLessonId": "u6-l2",
+        "prerequisiteSkillLabel": "Sustaining poise, vocal clarity, and stress timing under live questioning"
+      },
+      {
+        "coreUnitId": "u20",
+        "coreLessonId": "u20-l5",
+        "prerequisiteSkillLabel": "Synthesizing multi-perspective viewpoints fluently in extended speech"
+      }
+    ],
+    "speakingPartFocus": "full_3_part_simulation",
+    "contentStatus": "authored",
+    "content": {
+      "overview": {
+        "examPaperLabel": "IELTS Speaking — Full 3-Part Live Simulation (Part 1 + Part 2 Cue Card + Part 3 Pushback)",
+        "timeBudgetLabel": "11–14m Complete Exam Arc · Part 1 (4m) -> Part 2 (3m) -> Part 3 (5m)",
+        "scoreWeightLabel": "25% of Overall Band · Integrated Assessment Across All 4 Criteria (FC · LR · GRA · P)",
+        "targetCriteria": [
+          "FC",
+          "LR",
+          "GRA",
+          "P"
+        ],
+        "band6CeilingTrap": "Delivering Part 1, Part 2, and Part 3 in one flat, syllable-timed monotone—putting equal heavy stress on every grammar word ('IN THE FAM-I-LY WE ARE AL-WAYS HELP-ING')—or losing pace and clarity as fatigue sets in during Part 3.",
+        "band75TargetShift": "Sustaining natural thought-group chunking, strong nuclear stress on key content words, relaxed weak forms on function words, and expressive rising-falling intonation across a complete 3-part interview arc on demographics and multi-generational life.",
+        "postU24ScopeNote": "This capstone M6 rehearsal integrates vocal poise from Core Unit 6 and multi-perspective synthesis from Core Unit 20 with every Band 7.5+ Part 1, Part 2, and Part 3 technique into one complete end-to-end Speaking simulation.",
+        "spiralBridges": [
+          {
+            "coreUnitId": "u6",
+            "coreLessonId": "u6-l2",
+            "prerequisiteSkillLabel": "Sustaining poise, vocal clarity, and stress timing under live questioning"
+          },
+          {
+            "coreUnitId": "u20",
+            "coreLessonId": "u20-l5",
+            "prerequisiteSkillLabel": "Synthesizing multi-perspective viewpoints fluently in extended speech"
+          }
+        ]
+      },
+      "eli5": {
+        "analogyTitle": "Highlighting Key Words in Bold vs. Typing an Entire Paragraph in ALL CAPS",
+        "everydayMentalModel": "Imagine reading a page where EVERY SINGLE WORD IS WRITTEN IN BOLD CAPITAL LETTERS—your eyes get tired instantly because nothing stands out. That is how flat, syllable-timed speech sounds to an IELTS examiner. Natural English works like clean typography: small grammar glue words ('to', 'for', 'of', 'have') glide lightly in the background, while the 2–3 meaning-carrying words in each thought group ('OLDER relatives', 'FLEXIBLE retirement', 'MUTUAL support') receive clear vocal spotlight and subtle pitch movement. Importantly, you do NOT need to fake a British or American accent—your natural accent is completely welcome as long as your rhythm, stress, and chunking make every meaning effortless to follow.",
+        "urduMentalModel": "آئیلٹس اسپیکنگ میں تلفظ (Pronunciation) کا مطلب کسی غیر ملکی لہجے کی نقل کرنا نہیں ہے۔ اصل کامیابی قدرتی ربط (thought-group chunking)، اہم الفاظ پر مناسب زور (nuclear stress) اور آواز کے اتار چڑھاؤ میں ہے۔ اگر ہر لفظ پر یکساں بھاری زور دیا جائے تو گفتگو مشینی لگتی ہے۔ اس کے بجائے گرامر کے چھوٹے الفاظ کو ہلکا رکھیں، اصل معنی والے الفاظ کو واضح کریں، اور پارٹ 1، پارٹ 2 اور پارٹ 3 تینوں مرحلوں میں پُرسکون روانی برقرار رکھیں۔",
+        "oneLineTakeaway": "Pronunciation Band 8.0 is never about faking an accent—it is about chunked thought groups, nuclear stress on meaning words, and poised stamina across all 3 parts."
+      },
+      "coreConcept": {
+        "principleTitle": "Thought-Group Chunking, Nuclear Stress, Intonation Contour & 3-Part Stamina",
+        "explanation": "Pronunciation (P) accounts for a full 25% of your IELTS Speaking score, yet many Band 6.5 candidates ignore it because they mistakenly equate pronunciation with regional accent. Official Band 8.0 Pronunciation rewards four concrete features you can train immediately: (1) Thought-Group Chunking—pause briefly ONLY between complete meaning units ('In multi-generational households / older relatives often anchor childcare / while younger adults handle daily logistics'); (2) Nuclear & Contrastive Stress—lift pitch and duration slightly on the key contrast word ('It is not just LONGEVITY that matters, / it is HEALTHY independence'); (3) Natural Connected Speech & Weak Forms—allow function words ('can', 'to', 'and', 'for') to flow smoothly between stressed beats rather than chopping every word apart; and (4) Register Transition Stamina—shift smoothly from relaxed 3-sentence Part 1 warmth -> vivid 120-second Part 2 narrative -> analytical, hedged Part 3 pushback across the full 11–14 minute session.",
+        "band6Specimen": {
+          "label": "Band 6.0 Rhythm & Delivery (Choppy Word-by-Word Monotone)",
+          "excerpt": "I / think / that / in / the / fu-ture / old / peo-ple / will / work / long-er / be-cause / life / is / ver-y / ex-pen-sive / and / gov-ern-ments / do / not / have / e-nough / mon-ey.",
+          "weaknessSummary": "Gives equal heavy weight to every syllable and function word, lacks thought-group phrasing or pitch contrast, and flattens analytical emphasis so the listener must work harder to track key ideas."
+        },
+        "band8Specimen": {
+          "label": "Band 8.0 Rhythm & Delivery (Chunked Thought Groups + Contrastive Nuclear Stress)",
+          "excerpt": "Looking ahead, / phased retirement is LIKELY to become much more common. // Rather than stepping away AB-ruptly at sixty-five, / experienced professionals can shift into PART-time mentoring or advisory roles, // which eases pressure on public PEN-sions / while keeping older citizens socially en-GAGED.",
+          "strengthSummary": "Groups clauses into clean rhythmic breath chunks ('/'), spotlights meaning contrasts ('AB-ruptly' vs. 'PART-time', 'PEN-sions' vs. 'en-GAGED'), and uses subtle rising intonation on the concessive clause followed by a poised fall on the takeaway."
+        },
+        "criterionAnnotations": [
+          {
+            "criterion": "P",
+            "note": "Clear thought-group chunking, accurate word stress, contrastive nuclear stress, and natural rising-falling intonation earn Band 7.5–8.5 Pronunciation regardless of regional accent."
+          },
+          {
+            "criterion": "FC",
+            "note": "Seamless stamina across Part 1 (3-sentence warmth), Part 2 (120-second temporal spine), and Part 3 (Zoom-Out + Concede-and-Pivot) proves genuine real-time fluency."
+          },
+          {
+            "criterion": "LR",
+            "note": "Natural demographic collocations ('phased retirement', 'intergenerational solidarity', 'healthy longevity', 'age-friendly urban design') adapt cleanly across all three speaking parts."
+          },
+          {
+            "criterion": "GRA",
+            "note": "Sustaining accurate verb-tense control, subordination, and conditional hedging even in minute 12 of the interview separates Band 8.0 from Band 6.5 fatigue."
+          }
+        ],
+        "trapEliminationSteps": [
+          "Before pressing Record, mentally mark natural '/' breath boundaries so you never pause awkwardly in the middle of a noun phrase or verb phrase.",
+          "Give contrastive ideas ('SHORT-term cost' vs. 'LONG-term resilience') clear pitch spotlight so your analytical nuances shine aloud.",
+          "Switch gears consciously at each exam boundary: conversational & personal in Part 1, vivid temporal story in Part 2, institutional Zoom-Out in Part 3.",
+          "Record live voice responses rather than relying on typed mode whenever your microphone is available, so Pronunciation (P) can be evaluated beyond the Band 6.0 Quiet-Lab cap."
+        ],
+        "microCheck": {
+          "prompt": "Which habit delivers the fastest, most authentic jump from Band 6.5 to Band 8.0 in IELTS Speaking Pronunciation (P)?",
+          "awkwardBand6Sentence": "Trying to imitate an exaggerated foreign accent while speaking as rapidly as possible without pausing.",
+          "naturalBand8Sentence": "Speaking at a steady conversational pace with clear thought-group pauses, relaxed function words, and clear pitch stress on key meaning contrasts.",
+          "why": "Speeding up or faking an accent often degrades clarity; rhythmic chunking and nuclear stress immediately make any natural accent effortless to understand."
+        }
+      },
+      "mastery": {
+        "kind": "speaking",
+        "partFocus": "full_3_part_simulation",
+        "part1Questions": [
+          "Do different generations in your family live close to one another, or are relatives spread across different cities?",
+          "How often do you spend time talking or sharing meals with older members of your family or neighborhood?",
+          "Do you think neighborhoods in your hometown are welcoming places for older residents to walk and socialize?",
+          "What is one everyday habit or piece of advice you picked up from an older family member?"
+        ],
+        "cueCard": {
+          "topicPrompt": "Describe a practical skill, craft, or life lesson you learned from an older relative, teacher, or community mentor.",
+          "bulletPrompts": [
+            "who this person is and how you know them",
+            "what skill or lesson they taught you",
+            "how they explained or demonstrated it to you",
+            "and explain why that skill or lesson remains valuable to you today"
+          ],
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "modelTemporalSpineNotes": [
+            "Q1 Background (0–30s): Learned methodical bicycle/household repair or patient cooking craft from a retired grandfather/mentor during summer school breaks.",
+            "Q2 Demonstration Scene (30–70s): Never rushed; walked step-by-step through diagnosing the root problem instead of replacing parts impulsively.",
+            "Q3 Present Value (70–100s): Ever since, have applied that calm troubleshooting mindset to academic projects and stressful deadlines.",
+            "Q4 Future Legacy (100–120s): Hope to pass on both the practical craft and that patient mentorship style to younger siblings or trainees."
+          ]
+        },
+        "part3FollowUps": [
+          {
+            "question": "As life expectancy rises in many societies, how should workplaces adapt to support experienced older employees who wish to remain active?",
+            "examinerPushbackProbe": "Some employers worry that keeping older staff longer blocks promotion opportunities for younger graduates—is that a fair objection?",
+            "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts."
+          },
+          {
+            "question": "How has urban migration changed the way families care for aging parents compared with fifty years ago?",
+            "examinerPushbackProbe": "Should elder care be primarily a family obligation, or should municipal governments fund professional community care centers?",
+            "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout."
+          },
+          {
+            "question": "In what ways can cities redesign housing and public transport so they serve both young families and older residents equally well?",
+            "examinerPushbackProbe": "Accessible redesigns cost substantial public money—how would you persuade taxpayers to prioritize them over faster highways?",
+            "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs."
+          }
+        ],
+        "rubricFocusNotes": {
+          "FC": "Shift smoothly across all three exam modes—crisp 3-sentence Part 1 turns, an uninterrupted 110–120s Part 2 narrative spine, and poised Part 3 Zoom-Out + Pushback answers.",
+          "LR": "Sustain natural intergenerational and urban-policy collocations ('phased retirement', 'institutional knowledge', 'caregiver burnout', 'universal design') without memorized clichés.",
+          "GRA": "Maintain high accuracy and range from minute 1 to minute 14, blending narrative tenses in Part 2 with concessive and speculative clauses in Part 3.",
+          "P": "Use live microphone recording to demonstrate clear thought-group chunking, contrastive nuclear stress, and confident intonation contours across every stage."
+        }
+      },
+      "recall": {
+        "sprintTitle": "Closed-Book 180-Second Pronunciation & Full 3-Part Exam Mastery Sprint",
+        "timeLimitSec": 180,
+        "closedBookRule": true,
+        "retrievalItems": [
+          {
+            "id": "m6-l6-r1",
+            "prompt": "Which statement accurately reflects how IELTS examiners assess Pronunciation (P)?",
+            "expectedKeyPoints": [
+              "Natural regional accents are fully acceptable",
+              "Scores depend on chunking, stress timing, intonation, and effortless intelligibility"
+            ],
+            "options": [
+              "Candidates must imitate a standardized British or North American accent to score above Band 7.0",
+              "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+              "Speaking as fast as possible automatically earns a higher Pronunciation band"
+            ],
+            "answer": "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+            "explanation": "IELTS Pronunciation evaluates intelligibility and prosodic features—chunking, stress, and intonation—never accent imitation."
+          },
+          {
+            "id": "m6-l6-r2",
+            "prompt": "How should your register and response structure shift across Parts 1, 2, and 3 of a full IELTS Speaking exam?",
+            "expectedKeyPoints": [
+              "Part 1: conversational 3-sentence personal expansion",
+              "Part 2: 120s temporal narrative spine; Part 3: societal Zoom-Out + Concede-and-Pivot"
+            ],
+            "options": [
+              "Keep the exact same 4-word answer style across all three parts for consistency",
+              "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+              "Use formal academic essays in Part 1 and short personal jokes in Part 3"
+            ],
+            "answer": "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+            "explanation": "Each of the three Speaking parts tests a distinct real-world discourse mode, and adapting smoothly across them unlocks top bands."
+          },
+          {
+            "id": "m6-l6-r3",
+            "prompt": "What is 'contrastive nuclear stress' in spoken English?",
+            "expectedKeyPoints": [
+              "Highlighting the key meaning-carrying or contrasting word in a thought group via pitch and duration",
+              "Helps the examiner track nuanced analytical distinctions instantly"
+            ],
+            "options": [
+              "Shouting every syllable in a sentence at the exact same volume",
+              "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+              "Pausing after every single word to avoid pronunciation slips"
+            ],
+            "answer": "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+            "explanation": "Contrastive nuclear stress makes complex arguments immediately transparent and natural to listen to."
+          }
+        ],
+        "errorGenomeTags": [
+          "speaking_flat_syllable_monotone",
+          "speaking_part3_stamina_drop",
+          "speaking_missing_nuclear_stress"
         ],
         "spacedIntervalsDays": [
           1,

@@ -205,6 +205,1039 @@
           ]
         }
       }
+    },
+    {
+      "id": "ielts-m6-l2",
+      "moduleId": "m6",
+      "orderIndex": 2,
+      "title": "Part 2 Cue Card Architecture: 60-Second Notepad & Temporal Narrative Spine",
+      "paper": "speaking",
+      "track": "both",
+      "macroThemeId": "globalization_culture_tourism",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "FC",
+        "GRA"
+      ],
+      "estimatedTotalMin": 24,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 12,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u12",
+          "coreLessonId": "u12-l1",
+          "prerequisiteSkillLabel": "Setting time, place, and narrative background smoothly in past tense"
+        },
+        {
+          "coreUnitId": "u6",
+          "coreLessonId": "u6-l1",
+          "prerequisiteSkillLabel": "Organizing an uninterrupted multi-minute spoken monologue with clear transitions"
+        }
+      ],
+      "speakingPartFocus": "part2_long_turn",
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Speaking — Part 2 Individual Long Turn (60s Prep + 120s Uninterrupted Monologue)",
+          "timeBudgetLabel": "1 Minute Structured Scratchpad Planning · Up to 2 Full Minutes Continuous Delivery",
+          "scoreWeightLabel": "25% of Overall Band · Equal 4-Criterion Split (FC 25% · LR 25% · GRA 25% · P 25%)",
+          "targetCriteria": [
+            "FC",
+            "GRA"
+          ],
+          "band6CeilingTrap": "Spending the 60-second prep window writing two full scripted sentences, then answering all four cue-card bullets mechanically in 55 seconds and running out of material—triggering awkward silence, circular repetition, and a Band 6.0 Fluency & Coherence cap.",
+          "band75TargetShift": "Mapping a 4-Quadrant Keyword Notepad (Past Context -> Turning-Point Moment -> Present Shift -> Future Reflection) during the 60-second prep window so you glide smoothly across past, present, and conditional tenses for a complete 110–120 seconds.",
+          "postU24ScopeNote": "Part 2 transforms the past-tense narrative habits and monologue transitions built in Core Units 6 and 12 into a sustained, examiner-rated 2-minute spoken architecture. Use either Spiral Foundation Bridge below anytime if you want a focused refresher.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u12",
+              "coreLessonId": "u12-l1",
+              "prerequisiteSkillLabel": "Setting time, place, and narrative background smoothly in past tense"
+            },
+            {
+              "coreUnitId": "u6",
+              "coreLessonId": "u6-l1",
+              "prerequisiteSkillLabel": "Organizing an uninterrupted multi-minute spoken monologue with clear transitions"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "4-Quadrant Road Map vs. Reading a Shopping List Out Loud",
+          "everydayMentalModel": "Think of the 2-minute cue card like telling a captivating short documentary in four chapters. Candidates who treat the four cue-card bullets like a checklist ('Where: Samarkand. When: October. Who: my uncle. Why: it was nice.') finish in 45 seconds and stare blankly at the examiner. Instead, draw a quick cross on your scratchpad to make four boxes: Background Before, The Key Turning Point, How It Changed You Today, and What You Hope to Do Next. Jot down only 2–3 trigger words per box—never full sentences—so your eyes glance down once every 30 seconds and your story naturally runs until the examiner gently says 'Thank you.'",
+          "urduMentalModel": "آئیلٹس اسپیکنگ پارٹ 2 میں 60 سیکنڈ کی تیاری کے دوران پورے جملے لکھنا سب سے بڑی غلطی ہے، کیونکہ بولتے وقت 50 سیکنڈ بعد بات ختم ہو جاتی ہے۔ اس کے بجائے کاغذ پر چار خانے بنائیں: ماضی کا پس منظر، اہم واقعہ، آج کی زندگی پر اثر، اور مستقبل کی خواہش۔ ہر خانے میں صرف دو یا تین اشارے والے الفاظ لکھیں۔ اس طرح آپ کی گفتگو ماضی، حال اور مستقبل کے زمانوں میں روانی سے پورے دو منٹ تک چلتی ہے۔",
+          "oneLineTakeaway": "Plan Part 2 with a 4-Quadrant Temporal Keyword Notepad (Past -> Turning Point -> Present -> Future) to sustain 120 seconds effortlessly and display multi-tense GRA."
+        },
+        "coreConcept": {
+          "principleTitle": "The 60-Second 4-Quadrant Keyword Notepad & Temporal Narrative Spine",
+          "explanation": "Examiners do not grade you on reading the four cue-card bullets in rigid order—they treat the bullets as scaffolding to help you speak coherently for 1.5 to 2 full minutes. A Band 7.5+ speaker converts the 60-second preparation time into a Temporal Narrative Spine: Quadrant 1 (0–30s: Past Context & Expectation—past continuous + past perfect: 'Before I arrived, I had assumed...'); Quadrant 2 (30–70s: Vivid Turning-Point Episode—past simple + concrete sensory detail); Quadrant 3 (70–100s: Lasting Impact on Present Perspective—present perfect + present simple: 'Ever since that evening, I have paid closer attention to...'); and Quadrant 4 (100–120s: Future Spillover or Hypothetical Reflection—second conditional / future forms: 'If I ever get the chance to return, I would...'). This single architectural habit simultaneously cures early drying-up (FC) and forces wide, natural tense flexibility across four verb systems (GRA) without sounding rehearsed.",
+          "band6Specimen": {
+            "label": "Band 6.0 Part 2 Delivery (Checklist Rush + Early Stall)",
+            "excerpt": "I want to talk about a trip to a historic town. It was in northern Pakistan two years ago. I went with my university friends in summer. We saw old houses and ate traditional food. It changed my perspective because local people were very hospitable and kind. Also the mountains were very nice. Yes, that is why I liked it very much.",
+            "weaknessSummary": "Treats the prompt like a rapid factual checklist using repetitive simple past sentences ('was', 'went', 'saw', 'were'), stalls well before the 90-second mark, and misses the opportunity to show past-perfect, present-perfect, or conditional grammar."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Part 2 Delivery (Temporal Spine + Multi-Tense Architecture)",
+            "excerpt": "One cross-cultural journey that genuinely reshaped how I think about tourism took place two autumns ago in a centuries-old hillside town in Hunza. Prior to that trip, I had always treated travel as a race to tick off famous landmarks, so I arrived with a tightly packed itinerary. Everything shifted on our second evening, when a local woodcarver invited our small group into his courtyard workshop during an unexpected rainstorm. Rather than selling souvenirs, he walked us through how three generations of artisans sourced walnut timber sustainably and adapted traditional geometric motifs for modern homes. Watching that patient craftsmanship completely slowed down my pace of travel. Ever since returning home, I have consciously sought out community-led guesthouses instead of standardized chain hotels, and if I ever organize a study exchange abroad, I would build an entire week around local craft apprenticeships.",
+            "strengthSummary": "Moves smoothly across past perfect ('had always treated'), past simple ('shifted', 'walked us through'), present perfect ('have consciously sought out'), and conditional ('if I ever organize... I would build'), filling 115–120 seconds with zero filler stalls."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "FC",
+              "note": "A 4-quadrant temporal spine eliminates mid-monologue panic because every 30-second segment has a clear narrative destination and organic time transitions ('Prior to that...', 'Everything shifted when...', 'Ever since returning...')."
+            },
+            {
+              "criterion": "GRA",
+              "note": "Deliberately moving from Past Context (past perfect/continuous) through Turning Point (past simple) to Present Impact (present perfect) and Future Reflection (conditionals) demonstrates wide, natural grammatical range."
+            }
+          ],
+          "trapEliminationSteps": [
+            "During the 60-second prep window, jot ONLY 2–3 trigger nouns/verbs per quadrant—never script opening sentences that make you read stiffly off the paper.",
+            "Launch directly into the story ('One journey that genuinely reshaped...') instead of wasting momentum reciting 'Today I am going to talk about the topic given on the card.'",
+            "Anchor Quadrant 2 on ONE specific scene or conversation rather than listing five vague tourist attractions, so you naturally speak with richer detail.",
+            "Use Quadrant 3 ('Ever since...') and Quadrant 4 ('If I ever get the chance...') as built-in runway extensions so you keep speaking fluently until the examiner signals time."
+          ],
+          "microCheck": {
+            "prompt": "You are 75 seconds into your Part 2 Cue Card and have already covered who you went with and what happened. What is the Band 8.0 move for the remaining 40 seconds?",
+            "awkwardBand6Sentence": "So yeah, like I said before, the town was really historic and the food was also very delicious, and I think everybody should travel there someday.",
+            "naturalBand8Sentence": "Ever since that visit, I have been much more mindful about choosing locally owned stays rather than package tours, and if I ever travel with my younger sister next year, I would love to introduce her to that same workshop.",
+            "why": "Transitioning into present-perfect reflection and a future conditional unlocks fresh meaning and high-band GRA instead of repeating earlier adjectives."
+          }
+        },
+        "mastery": {
+          "kind": "speaking",
+          "partFocus": "part2_long_turn",
+          "cueCard": {
+            "topicPrompt": "Describe a memorable cross-cultural trip, local festival, or historic town you visited that changed your perspective.",
+            "bulletPrompts": [
+              "where and when you went",
+              "who you were with or whom you met there",
+              "what unexpected experience happened during the visit",
+              "and explain how this experience changed the way you view travel or culture"
+            ],
+            "prepSeconds": 60,
+            "speakSeconds": 120,
+            "modelTemporalSpineNotes": [
+              "Q1 Past Context (0–30s): Autumn trip to a historic market town; before arriving, had assumed tourism meant rushing through photo spots.",
+              "Q2 Turning Point (30–70s): Unexpected rainstorm led to a candid tea conversation with a third-generation ceramic artisan about preserving local heritage.",
+              "Q3 Present Impact (70–100s): Ever since returning, have prioritized community-run guesthouses and slower cultural immersion over checklist sightseeing.",
+              "Q4 Future Reflection (100–120s): If given the chance to visit another historic region, would plan fewer stops and spend time learning a local craft."
+            ]
+          },
+          "rubricFocusNotes": {
+            "FC": "Sustain an uninterrupted, cohesive narrative for 100–120 seconds (roughly 170–240 words) using clear temporal signposts ('Prior to...', 'What shifted everything was...', 'Ever since...').",
+            "LR": "Weave vivid travel and culture collocations ('community-led tourism', 'cultural immersion', 'tightly packed itinerary', 'living heritage') naturally into your anecdote.",
+            "GRA": "Showcase at least three distinct time frames accurately—past perfect/past simple for the story, present perfect for lasting impact, and a future or conditional reflection to close.",
+            "P": "Pace yourself calmly at conversational speed—brief pauses between narrative quadrants sound poised and intelligible, whereas rushing leads to early stalls."
+          }
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 180-Second Part 2 Architecture & Temporal Spine Sprint",
+          "timeLimitSec": 180,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m6-l2-r1",
+              "prompt": "What is the most effective way to use your 60-second preparation notepad before the IELTS Speaking Part 2 monologue?",
+              "expectedKeyPoints": [
+                "Write concise keyword triggers across 4 temporal quadrants rather than full sentences",
+                "Plan Past Context -> Turning Point -> Present Impact -> Future Reflection"
+              ],
+              "options": [
+                "Write full introductory sentences word for word so you can read them aloud accurately",
+                "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+                "Ignore the notepad and try to memorize ten advanced idioms before speaking"
+              ],
+              "answer": "Jot 2–3 trigger keywords in four temporal quadrants (Past Context, Turning Point, Present Impact, Future Reflection)",
+              "explanation": "Keyword triggers keep eye contact natural, prevent mechanical reading, and guarantee enough narrative material to fill a full 120 seconds."
+            },
+            {
+              "id": "m6-l2-r2",
+              "prompt": "Why does moving through Past -> Turning Point -> Present -> Future boost Grammatical Range & Accuracy (GRA) automatically?",
+              "expectedKeyPoints": [
+                "Naturally elicits past perfect, past simple, present perfect, and conditional structures",
+                "Avoids staying locked in repetitive simple-past clauses"
+              ],
+              "options": [
+                "Because the examiner awards bonus points whenever a candidate mentions the future tense twice",
+                "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+                "Because IELTS Part 2 requires candidates to speak only in the present tense"
+              ],
+              "answer": "Because each temporal phase naturally elicits different verb systems—past perfect, past simple, present perfect, and conditionals—without forced grammar",
+              "explanation": "Authentic multi-tense shifting proves grammatical flexibility far better than memorizing isolated complex structures."
+            },
+            {
+              "id": "m6-l2-r3",
+              "prompt": "What happens if a candidate finishes a Part 2 Cue Card in only 50 seconds?",
+              "expectedKeyPoints": [
+                "Severe under-run caps Fluency & Coherence because sustained speech is not demonstrated",
+                "Examiner may prompt for more or record limited length of turn"
+              ],
+              "options": [
+                "Nothing—finishing early is rewarded as conciseness",
+                "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+                "The examiner automatically skips Part 3 to save time"
+              ],
+              "answer": "It signals inability to speak at length without effort and typically caps Fluency & Coherence around Band 5.5–6.0",
+              "explanation": "Part 2 specifically tests whether you can sustain coherent, extended speech for close to 2 minutes without stalling."
+            }
+          ],
+          "errorGenomeTags": [
+            "speaking_part2_under_run_stall",
+            "speaking_part2_over_scripted_notes",
+            "speaking_single_tense_narration"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m6-l3",
+      "moduleId": "m6",
+      "orderIndex": 3,
+      "title": "Part 2 Sustained 120-Second Delivery: Band 7.5+ Collocations & Smooth Self-Repair",
+      "paper": "speaking",
+      "track": "both",
+      "macroThemeId": "arts_heritage_funding",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "FC",
+        "LR",
+        "GRA"
+      ],
+      "estimatedTotalMin": 24,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 12,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u4",
+          "coreLessonId": "u4-l2",
+          "prerequisiteSkillLabel": "Describing vivid places and personal experiences with rich detail"
+        },
+        {
+          "coreUnitId": "u16",
+          "coreLessonId": "u16-l5",
+          "prerequisiteSkillLabel": "Extending concrete anecdotes with reflection and takeaway"
+        }
+      ],
+      "speakingPartFocus": "part2_long_turn",
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Speaking — Part 2 Sustained Long Turn (Lexical Precision & Live Self-Repair)",
+          "timeBudgetLabel": "60s Planning · 120s Sustained Delivery with Natural Paraphrase & Smooth Recovery",
+          "scoreWeightLabel": "25% of Overall Band · Spotlight on LR + FC + GRA Under 2-Minute Pressure",
+          "targetCriteria": [
+            "FC",
+            "LR",
+            "GRA"
+          ],
+          "band6CeilingTrap": "Freezing mid-sentence with loud 'uhh... sorry... how do you say?' hesitation whenever a single rare vocabulary word slips your mind, or relying on vague blanket adjectives ('very old', 'very nice', 'very famous') across the entire 2-minute talk.",
+          "band75TargetShift": "Deploying domain-specific descriptive collocations ('meticulously restored', 'intricate stonework', 'living archive') and recovering seamlessly from word-search moments with natural Band 8.0 self-repair bridges ('or rather, to put it more precisely...', 'what struck me most was...').",
+          "postU24ScopeNote": "Drawing on the descriptive scene-building of Core Unit 4 and reflective storytelling of Core Unit 16, this lesson trains examiner-ready lexical precision and mid-flight self-correction during a full 120-second monologue.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u4",
+              "coreLessonId": "u4-l2",
+              "prerequisiteSkillLabel": "Describing vivid places and personal experiences with rich detail"
+            },
+            {
+              "coreUnitId": "u16",
+              "coreLessonId": "u16-l5",
+              "prerequisiteSkillLabel": "Extending concrete anecdotes with reflection and takeaway"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "A Jazz Musician Turning a Slip Into a Smooth Riff vs. Stopping the Band",
+          "everydayMentalModel": "Even native speakers forget a word or pick a slightly imprecise noun halfway through a 2-minute story. A Band 6.0 speaker slams on the brakes ('Sorry, I forgot the word... uhh...'), breaking the rhythm for everyone listening. A Band 8.0 speaker behaves like an experienced jazz musician: they glide straight past the tiny slip with a natural paraphrase ('or rather, a curved stone archway—I suppose you would call it a vaulted gallery') and keep the groove moving. Meanwhile, swapping flat adjectives like 'very old and nice' for sharp collocations like 'weathered sandstone facade' paints a movie scene in the examiner's mind.",
+          "urduMentalModel": "دو منٹ کی مسلسل گفتگو کے دوران اگر کوئی ایک خاص انگریزی لفظ ذہن سے نکل جائے تو رک کر 'Sorry, I forgot the word' کہنا روانی کو توڑ دیتا ہے۔ ماہر بولنے والے خاموش ہونے کے بجائے فوراً متبادل وضاحت استعمال کرتے ہیں جیسے 'or rather, to put it more accurately...'۔ اسی طرح 'very old' اور 'very nice' جیسے کمزور الفاظ کے بجائے 'meticulously restored' یا 'intricate craftsmanship' جیسے قدرتی مرکبات استعمال کرنے سے آپ کا بینڈ تیزی سے 7.5+ کی طرف جاتا ہے۔",
+          "oneLineTakeaway": "Replace generic adjectives with vivid domain collocations, and bridge any mid-sentence word slip with smooth paraphrase self-repair instead of dead air."
+        },
+        "coreConcept": {
+          "principleTitle": "Precision Descriptive Collocations, Paraphrase Agility & Invisible Self-Repair",
+          "explanation": "Official IELTS Band 7.0–8.0 descriptors explicitly distinguish between content-related pausing (brief natural thinking pauses) and language-related hesitation (stopping dead while hunting for grammar or vocabulary). In Part 2 topics about arts, exhibitions, or heritage landmarks, upgrading three layers elevates both LR and FC simultaneously: (1) Replace blanket intensifiers ('very old', 'very nice', 'very big') with exact adjective-noun collocations ('centuries-old courtyard', 'meticulously restored woodwork', 'soaring vaulted ceiling', 'tangible link to the past'); (2) Describe ONE visual or auditory micro-detail deeply instead of rattling off vague praise; and (3) Master graceful self-repair frames ('or rather...', 'well, more accurately...', 'I am searching for the exact architectural term, essentially a shaded inner colonnade')—notice how the Band 8.0 rubric explicitly rewards skillful circumlocution when a specialized noun escapes you!",
+          "band6Specimen": {
+            "label": "Band 6.0 Delivery (Generic Adjectives + Disrupted Hesitation)",
+            "excerpt": "I visited a very old museum in Lahore. It has very nice paintings and very old statues. In the middle there was a—uhh, sorry, I forgot the English word—big round thing on top of the roof. It was very famous and very interesting for visitors, so I think the government should give it more money.",
+            "weaknessSummary": "Overuses 'very + basic adjective' five times, breaks fluency with an apologetic dead stop ('uhh, sorry, I forgot the English word'), and leaves the listener with zero concrete mental imagery."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Delivery (Vivid Collocations + Seamless Circumlocution)",
+            "excerpt": "A cultural landmark I firmly believe deserves long-term public preservation is the restored Wazir Khan courtyard and adjacent heritage gallery in the Walled City. What catches your eye the moment you step through the entrance is the intricate glazed tilework—or rather, mosaic panels hand-cut into delicate floral geometry that still glow in late-afternoon sunlight. During my visit last winter, a conservation specialist demonstrated how artisans mix mineral pigments by hand to repair weather-damaged plaster without erasing the original brushstrokes. Seeing that painstaking craft up close turned abstract history into a living archive. Unlike commercial shopping complexes that look identical in every city, spaces like this anchor collective memory and give younger generations a tangible sense of architectural identity.",
+            "strengthSummary": "Uses natural high-precision collocations ('intricate glazed tilework', 'painstaking craft', 'living archive', 'tangible sense of identity') and integrates a smooth lexical refinement ('or rather, mosaic panels...') with zero fluency collapse."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "LR",
+              "note": "Band 7.5+ Lexical Resource is defined by natural collocation precision ('painstaking restoration', 'collective memory', 'architectural heritage') and confident paraphrase when a technical term is unavailable."
+            },
+            {
+              "criterion": "FC",
+              "note": "Fluency stays intact when you treat a minor slip as a quick mid-stride clarification ('or rather...', 'to put it more clearly...') rather than apologizing or restarting the whole sentence."
+            },
+            {
+              "criterion": "GRA",
+              "note": "Combining non-defining relative clauses ('that still glow in late-afternoon sunlight') with participle openers ('Seeing that painstaking craft up close...') keeps complex syntax flowing naturally aloud."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Audit your 60-second prep notes for at least 3 concrete sensory or craft collocations (materials, lighting, atmosphere) so you never fall back on 'very nice' or 'very old'.",
+            "If an exact noun disappears mid-sentence, NEVER apologize or pause silently—immediately describe its shape or function using 'essentially a...' or 'or rather, a...'.",
+            "Anchor your emotional takeaway on WHY the landmark or craft matters to society, linking personal awe to broader cultural preservation.",
+            "Practice participle openers ('Stepping inside...', 'Watching the artisan work...') to connect clauses smoothly without repeating 'And then... and then...'."
+          ],
+          "microCheck": {
+            "prompt": "Halfway through describing a restored library hall, you forget the word 'fresco' (wall painting on wet plaster). Which recovery earns Band 8.0 FC + LR?",
+            "awkwardBand6Sentence": "On the ceiling there was a... uhh... sorry, I do not remember the English name for that painting thing, anyway it was very nice.",
+            "naturalBand8Sentence": "Across the vaulted ceiling there was an intricate hand-painted mural—essentially botanical scenes brushed directly onto wet plaster—that immediately drew everyone's gaze upward.",
+            "why": "Skillful circumlocution ('essentially botanical scenes brushed directly onto wet plaster') keeps speech rhythm unbroken and showcases rich lexical flexibility."
+          }
+        },
+        "mastery": {
+          "kind": "speaking",
+          "partFocus": "part2_long_turn",
+          "cueCard": {
+            "topicPrompt": "Describe a public exhibition, traditional craft demonstration, or historic building in your country that you believe should be preserved for future generations.",
+            "bulletPrompts": [
+              "what the exhibition, craft, or historic space is and where it is located",
+              "when you visited or learned about it",
+              "what specific visual or artistic details stood out to you most",
+              "and explain why preserving it matters for society today"
+            ],
+            "prepSeconds": 60,
+            "speakSeconds": 120,
+            "modelTemporalSpineNotes": [
+              "Q1 Setting & Context (0–30s): Historic restored brick gallery & calligraphy exhibition visited during a rainy winter weekend.",
+              "Q2 Vivid Craft Detail (30–70s): Meticulously restored cedar screens, hand-ground mineral inks, live master calligrapher demonstrating reed-pen strokes.",
+              "Q3 Smooth Paraphrase & Reflection (70–100s): Unlike disposable digital trends, functions as a living archive linking craftspeople across generations.",
+              "Q4 Preservation Argument (100–120s): If public councils sustain modest conservation grants and school visits, younger citizens will inherit tangible cultural identity."
+            ]
+          },
+          "rubricFocusNotes": {
+            "FC": "Maintain steady 110–120 second momentum; handle any brief lexical refinement with smooth transitions ('or rather...', 'to put it more precisely...') rather than dead pauses.",
+            "LR": "Upgrade flat intensifiers ('very nice / very old') into natural arts and heritage collocations ('meticulously restored', 'intricate motif', 'living archive', 'cultural stewardship').",
+            "GRA": "Blend relative clauses, contrastive openers ('Unlike commercial venues...'), and conditional closing reflections accurately.",
+            "P": "Give descriptive adjectives and key nouns clear nuclear stress so your story sounds genuinely engaging rather than flatly recited."
+          }
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 180-Second Collocation Precision & Self-Repair Sprint",
+          "timeLimitSec": 180,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m6-l3-r1",
+              "prompt": "According to IELTS Speaking Band 7.5–8.0 descriptors, what is the smartest response if you forget a rare technical noun mid-sentence?",
+              "expectedKeyPoints": [
+                "Use smooth circumlocution or paraphrase without breaking rhythm",
+                "Avoid apologizing or pausing silently to search for the missing word"
+              ],
+              "options": [
+                "Pause silently for five seconds until the exact word comes back",
+                "Apologize to the examiner and switch to a simpler unrelated point",
+                "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted"
+              ],
+              "answer": "Paraphrase the object smoothly by describing its function or appearance ('essentially a shaded stone archway...') and keep your flow uninterrupted",
+              "explanation": "Examiners explicitly credit skillful paraphrase under Lexical Resource and unbroken rhythm under Fluency & Coherence."
+            },
+            {
+              "id": "m6-l3-r2",
+              "prompt": "Which phrase best replaces the flat Band 6.0 expression 'a very old building with very nice wall designs'?",
+              "expectedKeyPoints": [
+                "Natural domain-accurate adjective-noun collocations",
+                "Avoids repetitive 'very' intensifiers and unnatural thesaurus words"
+              ],
+              "options": [
+                "a super ancient structure with extremely superb aesthetic wall arts",
+                "a centuries-old pavilion featuring meticulously restored geometric tilework",
+                "a huge antique place that has many gorgeous and marvelous drawings"
+              ],
+              "answer": "a centuries-old pavilion featuring meticulously restored geometric tilework",
+              "explanation": "Natural, precise collocations ('centuries-old', 'meticulously restored', 'geometric tilework') sound effortlessly idiomatic rather than artificially inflated."
+            },
+            {
+              "id": "m6-l3-r3",
+              "prompt": "Why do IELTS examiners distinguish between content-related pausing and language-related hesitation?",
+              "expectedKeyPoints": [
+                "Natural speakers pause briefly to organize ideas, not to struggle for basic grammar",
+                "Language-search hesitation signals lower Fluency & Coherence"
+              ],
+              "options": [
+                "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+                "Because any pause longer than half a second automatically caps a candidate at Band 6.0",
+                "Because examiners only count pauses during Part 1"
+              ],
+              "answer": "Because brief idea-organizing pauses at clause boundaries are natural even at Band 8.0, whereas frequent mid-clause stalls hunting for grammar or vocabulary lower FC",
+              "explanation": "Calm, rhythmic phrasing with brief idea pauses at thought-group boundaries sounds poised and fluent."
+            }
+          ],
+          "errorGenomeTags": [
+            "speaking_generic_intensifier_overuse",
+            "speaking_language_search_dead_air",
+            "speaking_circumlocution_gap"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m6-l4",
+      "moduleId": "m6",
+      "orderIndex": 4,
+      "title": "Part 3 Analytical Discussion: Societal Zoom-Out & Cause-Effect Framing",
+      "paper": "speaking",
+      "track": "both",
+      "macroThemeId": "crime_law_rehabilitation",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "FC",
+        "LR",
+        "GRA"
+      ],
+      "estimatedTotalMin": 24,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 12,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u19",
+          "coreLessonId": "u19-l2",
+          "prerequisiteSkillLabel": "Explaining societal cause-effect chains aloud with careful hedging"
+        },
+        {
+          "coreUnitId": "u6",
+          "coreLessonId": "u6-l5",
+          "prerequisiteSkillLabel": "Supporting abstract claims with clear public examples"
+        }
+      ],
+      "speakingPartFocus": "part3_discussion",
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Speaking — Part 3 Two-Way Abstract Discussion (4–5m Examiner Dialogue)",
+          "timeBudgetLabel": "4–5 Minutes Abstract Analytical Dialogue · 4–6 Escalating Societal Questions",
+          "scoreWeightLabel": "25% of Overall Band · Primary Discriminator Between Band 6.5 and Band 7.5–8.5",
+          "targetCriteria": [
+            "FC",
+            "LR",
+            "GRA"
+          ],
+          "band6CeilingTrap": "Staying trapped in Part 1 personal storytelling ('In my neighborhood, my cousin once saw...') instead of zooming out to institutions, laws, and demographics—or making sweeping absolutes ('Strict punishments always stop crime completely') without explaining the causal mechanism.",
+          "band75TargetShift": "Applying the 3-Move Societal Zoom-Out Frame: (1) Qualified Institutional Claim ('By and large, community rehabilitation tends to...') -> (2) Explicit Causal Mechanism ('largely because addressing joblessness removes the incentive to reoffend') -> (3) Public or Policy Illustration ('For example, vocational apprenticeships inside correctional programs...').",
+          "postU24ScopeNote": "Part 3 elevates the spoken cause-effect reasoning of Core Unit 19 and public-example persuasion of Core Unit 6 into spontaneous academic policy discussion. Revisit either Spiral Foundation Bridge below anytime for targeted reinforcement.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u19",
+              "coreLessonId": "u19-l2",
+              "prerequisiteSkillLabel": "Explaining societal cause-effect chains aloud with careful hedging"
+            },
+            {
+              "coreUnitId": "u6",
+              "coreLessonId": "u6-l5",
+              "prerequisiteSkillLabel": "Supporting abstract claims with clear public examples"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Drone Camera Zoom-Out vs. Selfie Camera",
+          "everydayMentalModel": "In Part 1 and Part 2, you hold a selfie camera aimed at your own habits and memories ('I', 'my family', 'last summer'). The moment Part 3 starts, the examiner hands you a drone controller and asks you to fly 300 meters upward to analyze how whole societies, courts, schools, and economies work. If you keep talking only about your uncle or your own daily habit, you fail to answer at the abstract analytical level Part 3 tests. Instead, shift immediately to institutional subjects ('municipal councils', 'first-time offenders', 'younger citizens'), explain HOW one factor causes another, and ground your point in a recognizable public policy example.",
+          "urduMentalModel": "اسپیکنگ پارٹ 1 اور 2 میں آپ اپنی ذاتی زندگی کی بات کرتے ہیں، لیکن پارٹ 3 شروع ہوتے ہی کیمرہ ذاتی کہانی سے ہٹ کر پورے معاشرے، قانون اور اداروں پر آ جاتا ہے۔ اگر آپ پارٹ 3 میں بھی صرف 'میرے کزن کے ساتھ ایسا ہوا' کہیں گے تو اسکور بینڈ 6.0 پر رک جائے گا۔ بینڈ 7.5+ کے لیے تین قدم اپنائیں: پہلے محتاط سماجی نکتہ پیش کریں، پھر اس کی بنیادی وجہ اور عمل سمجھائیں، اور آخر میں کسی عوامی پالیسی یا سماجی مثال سے بات مضبوط کریں۔",
+          "oneLineTakeaway": "Switch from 'I / my cousin' to institutional Zoom-Out in Part 3: Qualified Societal Claim -> Causal Mechanism -> Public Policy Example."
+        },
+        "coreConcept": {
+          "principleTitle": "The Part 3 Societal Zoom-Out, Hedged Causality & Public Evidence Chain",
+          "explanation": "Part 3 is where IELTS examiners test whether you can sustain abstract, analytical discussion across unfamiliar policy domains such as justice, rehabilitation, youth civic education, and digital regulation. Three linguistic shifts separate Band 7.5–8.5 from Band 6.0: (1) Impersonal & Institutional Framing—replace 'I think people should...' with 'Broadly speaking, justice systems tend to be more effective when...', 'From a preventative standpoint...'; (2) Causal-Mechanism Chains—go one layer deeper than a bare opinion by spelling out WHY an outcome happens ('When non-violent young offenders receive accredited trade training rather than isolated detention, they exit with employable skills, which markedly lowers recidivism rates'); and (3) Public Micro-Illustration—ground abstract reasoning in a concrete societal phenomenon ('For instance, restorative community-service boards in several cities require offenders to repair public spaces while completing mentorship'). Target roughly 45–75 words per Part 3 turn so every answer feels substantial, reasoned, and unhurried.",
+          "band6Specimen": {
+            "label": "Band 6.0 Part 3 Answer (Personal Anecdote + Sweeping Absolute)",
+            "excerpt": "I think prison is always the best punishment for every crime because people are scared of jail. In my street someone stole a motorbike once and police caught him, so everyone must get very long sentences to stop crime completely.",
+            "weaknessSummary": "Falls back on a single street anecdote instead of societal analysis, uses unhedged absolutes ('always', 'every crime', 'stop crime completely'), and ignores causal distinctions between minor first-time offenses and serious violent crime."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Part 3 Answer (Societal Zoom-Out + Causal Chain + Public Example)",
+            "excerpt": "Broadly speaking, deterrence alone rarely addresses the underlying drivers of non-violent offending. While custodial sentences are clearly necessary to protect the public from serious harm, confining first-time minor offenders without structured support often deepens social isolation and makes lawful employment far harder to secure afterward. By contrast, when legal systems pair accountability with vocational rehabilitation—such as accredited electrical or digital-repair apprenticeships—former offenders gain a realistic economic stake in society, which tends to curb repeat offending over the long term.",
+            "strengthSummary": "Zooms out cleanly to systemic actors ('legal systems', 'first-time minor offenders'), uses nuanced concession ('While custodial sentences are clearly necessary...'), explains the exact economic causal mechanism, and cites a concrete public policy model."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "FC",
+              "note": "Organizing Part 3 turns into Claim -> Causal Mechanism -> Public Illustration gives extended answers effortless logical progression without resorting to rigid essay numbering ('Firstly, secondly')."
+            },
+            {
+              "criterion": "LR",
+              "note": "Accurate civic and legal collocations ('underlying drivers', 'custodial sentences', 'vocational rehabilitation', 'curb repeat offending') signal Band 7.5+ topic-specific precision."
+            },
+            {
+              "criterion": "GRA",
+              "note": "Concessive subordination ('While custodial sentences are necessary...') and non-defining relative clauses ('which tends to curb...') allow sophisticated analytical qualification aloud."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Open with an institutional or societal framing phrase ('Broadly speaking...', 'From a preventative perspective...', 'It largely depends on the severity of the offense...') instead of jumping straight into a personal memory.",
+            "Distinguish sub-groups (e.g. first-time non-violent offenders vs. repeat violent offenders) so your claim avoids naïve all-or-nothing absolutes.",
+            "Spell out the middle link of your cause-effect chain using 'which in turn...', 'largely because...', or 'thereby reducing...'.",
+            "Anchor abstract claims with one recognizable public or institutional illustration (schools, municipal programs, consumer-protection bodies) rather than family anecdotes."
+          ],
+          "microCheck": {
+            "prompt": "Examiner asks: 'Do you think schools should teach basic civic law and digital ethics to teenagers?' Choose the Band 8.0 Part 3 Zoom-Out response:",
+            "awkwardBand6Sentence": "Yes, definitely, because my little brother spends too much time on his phone every night and teenagers never know what is right or wrong.",
+            "naturalBand8Sentence": "To a large extent, yes, because adolescents now encounter complex digital risks—such as online fraud and copyright misuse—long before they enter adulthood. Embedding practical case studies into secondary curricula helps students grasp real legal consequences early on, which is far more preventative than penalizing ignorance later.",
+            "why": "The Band 8.0 response stays at the societal level ('adolescents', 'secondary curricula'), traces a clear preventative causal mechanism, and avoids personal family digressions."
+          }
+        },
+        "mastery": {
+          "kind": "speaking",
+          "partFocus": "part3_discussion",
+          "part3FollowUps": [
+            {
+              "question": "Why do you think some justice systems are shifting away from short prison sentences toward community-based rehabilitation for non-violent offenses?",
+              "examinerPushbackProbe": "Critics argue that community service feels too lenient to victims of crime. How would you respond to that concern?",
+              "band8SampleAngle": "Acknowledge victims' legitimate need for visible accountability while explaining that structured restitution plus vocational training lowers long-term reoffending far more effectively than brief detention that severs employment."
+            },
+            {
+              "question": "To what extent can early education and youth community programs prevent crime more effectively than stricter policing alone?",
+              "examinerPushbackProbe": "Even well-funded cities with strong schools still experience crime—doesn't that prove policing matters more?",
+              "band8SampleAngle": "Frame prevention and enforcement as complementary layers rather than rivals: policing manages immediate public safety, whereas mentoring, sports access, and job pathways shrink the pipeline of future offenses."
+            },
+            {
+              "question": "How has the growth of digital commerce and social platforms changed the kinds of laws governments need to enforce today?",
+              "examinerPushbackProbe": "Since online fraud often crosses national borders, can national legal systems ever keep pace with technology?",
+              "band8SampleAngle": "Highlight the lag between rapid financial scams and statutory drafting, then point to cross-border data-sharing treaties and platform-level verification mandates as practical enforcement mechanisms."
+            },
+            {
+              "question": "Should major corporations face steeper financial penalties or mandatory public oversight when they breach environmental or consumer-protection laws?",
+              "examinerPushbackProbe": "What if harsh penalties discourage businesses from investing and creating local jobs?",
+              "band8SampleAngle": "Distinguish predictable, transparent compliance standards from arbitrary fines—noting that trustworthy legal enforcement actually protects ethical firms from being undercut by reckless competitors."
+            }
+          ],
+          "rubricFocusNotes": {
+            "FC": "Develop each Part 3 response across 3–4 connected sentences (~45–75 words): Qualified Institutional Claim -> Causal Mechanism -> Public Example, then adapt smoothly to the examiner's pushback probe.",
+            "LR": "Use precise societal and legal collocations ('preventative approach', 'underlying drivers', 'public accountability', 'regulatory oversight', 'reoffending rates') naturally.",
+            "GRA": "Combine concessive clauses ('While enforcement remains essential...'), cause-effect linkers ('which in turn...'), and hedged modals ('tends to', 'can markedly reduce').",
+            "P": "Use clear contrastive stress when weighing two sides ('SHORT-term deterrence' vs. 'LONG-term reintegration') so your analytical nuances are effortless to follow."
+          }
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 180-Second Part 3 Societal Zoom-Out Sprint",
+          "timeLimitSec": 180,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m6-l4-r1",
+              "prompt": "What is the primary register shift required when moving from IELTS Speaking Part 1/2 into Part 3?",
+              "expectedKeyPoints": [
+                "Zoom out from personal anecdotes to societal, institutional, and policy-level analysis",
+                "Explain broader cause-effect mechanisms rather than personal daily habits"
+              ],
+              "options": [
+                "Keep sharing longer personal stories about friends and relatives to sound friendly",
+                "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+                "Deliver memorized 3-minute speeches without responding to the examiner's follow-up questions"
+              ],
+              "answer": "Zoom out from personal anecdotes to institutional and societal analysis backed by clear cause-effect mechanisms and public examples",
+              "explanation": "Part 3 specifically assesses abstract analytical speech across societal topics rather than personal narrative."
+            },
+            {
+              "id": "m6-l4-r2",
+              "prompt": "Why does separating sub-groups (e.g., first-time non-violent offenders vs. repeat violent offenders) strengthen a Part 3 answer?",
+              "expectedKeyPoints": [
+                "Replaces naïve absolutes with realistic analytical nuance",
+                "Naturally opens space for concessive grammar ('While...', 'Whereas...')"
+              ],
+              "options": [
+                "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+                "It allows you to avoid answering the examiner's question altogether",
+                "It reduces the answer down to a single short sentence"
+              ],
+              "answer": "It replaces sweeping all-or-nothing generalizations with realistic policy nuance and naturally triggers high-band concessive grammar",
+              "explanation": "Nuanced distinction shows mature analytical reasoning and effortlessly unlocks Band 7.5+ grammatical and lexical precision."
+            },
+            {
+              "id": "m6-l4-r3",
+              "prompt": "Which sentence illustrates a strong Part 3 causal-mechanism chain?",
+              "expectedKeyPoints": [
+                "Spells out the intermediate mechanism connecting policy input to societal outcome",
+                "Uses hedged academic-conversational phrasing"
+              ],
+              "options": [
+                "Community programs are good because crime is very bad for every country.",
+                "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+                "My cousin worked in a shop once and he told me training is nice."
+              ],
+              "answer": "Pairing accountability with accredited vocational training equips former offenders with employable skills, which tends to curb repeat offending over the long term.",
+              "explanation": "It traces the exact intermediate mechanism (accredited training -> employable skills -> reduced repeat offending) with calm, hedged phrasing."
+            }
+          ],
+          "errorGenomeTags": [
+            "speaking_part3_personal_anecdote_trap",
+            "speaking_part3_unhedged_absolute",
+            "speaking_missing_causal_mechanism"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m6-l5",
+      "moduleId": "m6",
+      "orderIndex": 5,
+      "title": "Part 3 Speculation, Hedging & Handling Examiner Pushback Probes Calmly",
+      "paper": "speaking",
+      "track": "both",
+      "macroThemeId": "media_advertising_trust",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "FC",
+        "LR",
+        "GRA"
+      ],
+      "estimatedTotalMin": 24,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 5,
+        "masteryMin": 12,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u8",
+          "coreLessonId": "u8-l3",
+          "prerequisiteSkillLabel": "Responding calmly to counter-arguments and follow-up challenges"
+        },
+        {
+          "coreUnitId": "u20",
+          "coreLessonId": "u20-l6",
+          "prerequisiteSkillLabel": "Buying thinking time naturally and answering unexpected Q&A probes"
+        }
+      ],
+      "speakingPartFocus": "part3_discussion",
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Speaking — Part 3 Pushback Probes, Epistemic Hedging & Future Speculation",
+          "timeBudgetLabel": "4–5m Examiner-Led Challenge Dialogue · Stress-Testing Fluency & Speculative GRA",
+          "scoreWeightLabel": "25% of Overall Band · Essential Skill for Pushing Past Band 7.0 Into Band 8.0+",
+          "targetCriteria": [
+            "FC",
+            "LR",
+            "GRA"
+          ],
+          "band6CeilingTrap": "Panicking when the examiner plays devil's advocate ('Wait—wouldn't strict ad rules hurt small creators?'), collapsing into defensive agreement ('Oh yes, maybe you are right') or silent freezing, or forecasting the future exclusively with blunt 'will' statements.",
+          "band75TargetShift": "Treating examiner pushback as a golden invitation to showcase Band 8.0 discourse control: (1) Buy 2 seconds calmly with a non-repetitive framing opener ('That is a fair point, though...') -> (2) Concede the grain of truth -> (3) Pivot with hedged speculation ('In all likelihood...', 'Provided that platforms disclose sponsorships clearly, it could...').",
+          "postU24ScopeNote": "Building directly on counter-argument poise from Core Unit 8 and live Q&A agility from Core Unit 20, this lesson equips you to welcome unexpected Part 3 devil's-advocate probes with poised epistemic hedging.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u8",
+              "coreLessonId": "u8-l3",
+              "prerequisiteSkillLabel": "Responding calmly to counter-arguments and follow-up challenges"
+            },
+            {
+              "coreUnitId": "u20",
+              "coreLessonId": "u20-l6",
+              "prerequisiteSkillLabel": "Buying thinking time naturally and answering unexpected Q&A probes"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Aikido Redirect vs. Dropping Your Guard When Pushed",
+          "everydayMentalModel": "When an IELTS examiner challenges your answer in Part 3, they are NOT telling you your opinion is wrong! They are deliberately testing your ceiling—just like a coach tossing a faster curveball to see whether you deserve Band 8.0. Candidates who freeze or immediately abandon their point ('Sorry, yes, maybe I am wrong') drop their guard. Instead, use conversational aikido: accept the examiner's momentum calmly ('That is a valid concern up to a point...'), pivot smoothly ('yet if we weigh the long-term erosion of public trust...'), and finish with measured future speculation ('Over the next decade, audiences are likely to gravitate toward verified sources...').",
+          "urduMentalModel": "اسپیکنگ پارٹ 3 میں جب ممتحن آپ کی بات پر جوابی اعتراض یا مشکل سوال کرتا ہے تو اس کا مطلب یہ نہیں کہ آپ کا جواب غلط ہے—بلکہ وہ آپ کو بینڈ 8.0 دکھانے کا موقع دے رہا ہے۔ ایسے موقع پر گھبرا کر خاموش ہو جانا یا فوراً اپنی بات سے پیچھے ہٹ جانا غلط ہے۔ اس کے بجائے پُرسکون انداز میں اعتراض کا درست حصہ تسلیم کریں ('That holds true up to a point, yet...') اور محتاط اندازے کے ساتھ اپنا متوازن مؤقف آگے بڑھائیں۔",
+          "oneLineTakeaway": "Examiner pushback is a Band 8.0 opportunity: Calmly concede the kernel of truth, pivot with nuanced contrast, and speculate with hedged probability markers."
+        },
+        "coreConcept": {
+          "principleTitle": "Concede-and-Pivot Pushback Mastery, Natural Time-Buyers & Speculative Hedging",
+          "explanation": "High-scoring Part 3 candidates handle tough devil's-advocate questions and future predictions using three crisp conversational tools: (1) Authentic Time-Buyers (NEVER repeat 'That is a very interesting question' on every turn—rotate natural frames like 'Off the top of my head, I would say...', 'Looking at it from a consumer angle...', 'That is a fair objection, actually...'); (2) The Concede-and-Pivot Structure—validate the examiner's angle in one concise clause before re-anchoring your reasoning ('Admittedly, independent creators rely heavily on brand sponsorships to stay afloat; however, transparent disclosure labels protect audience trust without shutting down that revenue stream'); and (3) Graded Future Speculation—replace flat 'In the future, newspapers will disappear' with layered probability and conditional grammar ('Over the next decade, print circulation is likely to contract further, whereas subscription-funded investigative outlets could actually carve out a resilient niche, provided they maintain editorial independence').",
+          "band6Specimen": {
+            "label": "Band 6.0 Pushback Response (Abrupt Collapse + Flat Prediction)",
+            "excerpt": "Uhh, that is a very interesting question... yes, maybe small creators will lose money, so maybe we should not regulate advertising. In the future, social media will completely replace all journalism and nobody will read news.",
+            "weaknessSummary": "Uses a stock filler opener, abandons the previous stance immediately under light pushback, and relies on blunt, unhedged 'will' predictions with zero conditional nuance."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Pushback Response (Calm Concede-and-Pivot + Graded Speculation)",
+            "excerpt": "That is a fair concern, and admittedly smaller independent creators do depend on sponsorships to produce free educational content. Still, requiring clear, prominent disclosure tags does not ban paid partnerships—it simply gives audiences the context to judge recommendations critically. Looking ahead five or ten years, audiences are increasingly likely to grow skeptical of undisclosed promotions anyway, so creators who build transparent standards early on may actually earn far stronger long-term loyalty.",
+            "strengthSummary": "Validates the counter-point concisely ('That is a fair concern, and admittedly...'), pivots with exact logic ('Still, requiring clear disclosure...'), and deploys graded speculative grammar ('are increasingly likely to', 'may actually earn')."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "FC",
+              "note": "Rotating authentic 1-second framing openers prevents awkward dead air while keeping your interaction responsive and genuinely conversational."
+            },
+            {
+              "criterion": "LR",
+              "note": "Topic-grounded media lexis ('editorial independence', 'undisclosed promotions', 'erode public trust', 'algorithmic curation') paired with precise hedging adverbs ('admittedly', 'increasingly likely') signals Band 8.0 control."
+            },
+            {
+              "criterion": "GRA",
+              "note": "Graded probability structures ('is likely to', 'could potentially', 'provided that...', 'were platforms to...') demonstrate confident mastery of speculative and conditional grammar."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Remember that examiner pushback probes are designed to push strong candidates up to Band 7.5–8.5—stay relaxed and smile through the challenge.",
+            "Concede the valid core of the examiner's objection in under 10 words ('Admittedly...', 'That holds true up to a point...') before introducing your pivot ('yet...', 'still...').",
+            "Avoid overusing 'That is a very interesting question'; instead echo the analytical angle briefly ('Looking at the commercial side of that...').",
+            "Replace blanket future 'will' claims with graded probability + conditions ('is bound to...', 'could well...', 'provided that...')."
+          ],
+          "microCheck": {
+            "prompt": "Examiner pushes back: 'If social platforms label every sponsored post, won't viewers just skip them and hurt small businesses?' Choose the Band 8.0 response:",
+            "awkwardBand6Sentence": "Oh, yes, sorry, that is a very interesting question. Maybe you are right and labels will destroy small businesses completely.",
+            "naturalBand8Sentence": "That is a realistic worry in the short term, since some viewers do scroll past overt ads. However, hidden endorsements tend to backfire far worse once audiences feel misled, so transparent partnerships with genuinely relevant products are likely to convert better over time.",
+            "why": "It acknowledges the short-term commercial friction calmly, pivots to a stronger trust mechanism, and finishes with hedged probabilistic reasoning."
+          }
+        },
+        "mastery": {
+          "kind": "speaking",
+          "partFocus": "part3_discussion",
+          "part3FollowUps": [
+            {
+              "question": "Why do many audiences today say they trust traditional news outlets less than previous generations did?",
+              "examinerPushbackProbe": "Yet people still share headlines on social media without checking the source—does that mean audiences care more about speed than accuracy?",
+              "band8SampleAngle": "Concede that viral emotional headlines exploit fast scrolling habits, then explain how shrinking verification budgets and blurred lines between commentary and reporting have eroded baseline institutional trust."
+            },
+            {
+              "question": "Should governments restrict algorithmically targeted advertising aimed at children and teenagers?",
+              "examinerPushbackProbe": "Parents already have device controls—why should regulators step in instead of leaving it to families?",
+              "band8SampleAngle": "Acknowledge parental guidance as an essential first layer, then point out that opaque data-harvesting algorithms are practically invisible to individual parents and therefore require platform-level age safeguards."
+            },
+            {
+              "question": "How might generative media and synthetic video reshape the way citizens verify news over the next ten years?",
+              "examinerPushbackProbe": "Could synthetic media become so realistic that verification tools stop working altogether?",
+              "band8SampleAngle": "Use graded speculation ('is likely to raise the baseline skepticism', 'provided cryptographic provenance standards are adopted') to weigh both disinformation risks and renewed demand for accountable journalism."
+            },
+            {
+              "question": "Do influencers have the same ethical responsibility as trained journalists when recommending health or financial products?",
+              "examinerPushbackProbe": "Audiences know influencers are entertainers, not doctors or bankers—isn't the responsibility ultimately on the buyer?",
+              "band8SampleAngle": "Grant that consumer critical thinking matters, yet argue that asymmetric reach and parasocial trust create real consumer harm when lucrative health or investment claims go unverified."
+            }
+          ],
+          "rubricFocusNotes": {
+            "FC": "Maintain calm, unhurried fluency even when challenged; open with varied natural frames and avoid repeating stock fillers.",
+            "LR": "Deploy natural media-literacy and epistemic collocations ('transparent disclosure', 'erode public trust', 'in all likelihood', 'hold true up to a point').",
+            "GRA": "Use graded speculation ('is likely to', 'could potentially'), concession ('Admittedly..., yet...'), and conditional boundaries ('provided that...', 'unless regulators...').",
+            "P": "Keep your vocal tone poised and matter-of-fact on pushback probes—rising-falling intonation on concessive clauses signals confident conversational control."
+          }
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 180-Second Pushback & Hedged Speculation Sprint",
+          "timeLimitSec": 180,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m6-l5-r1",
+              "prompt": "Why does an IELTS Speaking examiner deliberately challenge or push back against your Part 3 opinion?",
+              "expectedKeyPoints": [
+                "To test whether you can sustain nuanced, spontaneous discourse under challenge",
+                "Pushback is a Band 7.5–8.5 calibration probe, not a sign your opinion is wrong"
+              ],
+              "options": [
+                "Because the examiner personally disagrees with your viewpoint and wants you to change sides",
+                "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+                "Because you exceeded the allowed word limit in Part 2"
+              ],
+              "answer": "Because the examiner is testing whether you can sustain poised, spontaneous, nuanced reasoning under challenge—a hallmark of Band 7.5–8.5",
+              "explanation": "IELTS grades language control, never political or personal opinions—pushback probes let strong speakers prove authentic conversational agility."
+            },
+            {
+              "id": "m6-l5-r2",
+              "prompt": "What is the recommended Concede-and-Pivot sequence for handling a Part 3 devil's-advocate probe?",
+              "expectedKeyPoints": [
+                "Briefly acknowledge the valid kernel of the counter-argument",
+                "Pivot smoothly with contrast ('yet', 'still', 'however') and explain your deeper mechanism"
+              ],
+              "options": [
+                "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+                "Ignore the examiner's point and repeat your original sentence louder",
+                "Immediately abandon your opinion and say 'Yes, you are right' with no further explanation"
+              ],
+              "answer": "Concede the grain of truth concisely ('Admittedly...'), then pivot smoothly ('yet...') to explain the deeper mechanism or condition",
+              "explanation": "Concede-and-Pivot demonstrates listening comprehension, lexical nuance, and complex concessive grammar in a single move."
+            },
+            {
+              "id": "m6-l5-r3",
+              "prompt": "Which future-speculation statement best exemplifies Band 8.0 epistemic hedging?",
+              "expectedKeyPoints": [
+                "Uses graded probability + conditional qualification",
+                "Avoids absolute 'will completely' certainty"
+              ],
+              "options": [
+                "In ten years, traditional journalism will 100 percent vanish forever.",
+                "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+                "Future news is very uncertain and nobody can say anything about it."
+              ],
+              "answer": "Over the next decade, print circulation is likely to shrink further, though independent outlets could still thrive provided they build transparent verification standards.",
+              "explanation": "Graded probability ('is likely to', 'could still') combined with a conditional clause ('provided they build...') reflects mature Band 8.0 control."
+            }
+          ],
+          "errorGenomeTags": [
+            "speaking_pushback_collapse",
+            "speaking_stock_filler_repetition",
+            "speaking_unhedged_future_will"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "id": "ielts-m6-l6",
+      "moduleId": "m6",
+      "orderIndex": 6,
+      "title": "Band 8.0 Pronunciation, Connected Speech & Full 11–14 Minute 3-Part Rehearsal",
+      "paper": "speaking",
+      "track": "both",
+      "macroThemeId": "demographics_aging_family",
+      "targetBandRange": "6.0_to_7.5_plus",
+      "targetCriteria": [
+        "FC",
+        "LR",
+        "GRA",
+        "P"
+      ],
+      "estimatedTotalMin": 25,
+      "stageTimingPlan": {
+        "overviewMin": 2,
+        "eli5Min": 2,
+        "coreConceptMin": 4,
+        "masteryMin": 14,
+        "recallMin": 3
+      },
+      "spiralBridges": [
+        {
+          "coreUnitId": "u6",
+          "coreLessonId": "u6-l2",
+          "prerequisiteSkillLabel": "Sustaining poise, vocal clarity, and stress timing under live questioning"
+        },
+        {
+          "coreUnitId": "u20",
+          "coreLessonId": "u20-l5",
+          "prerequisiteSkillLabel": "Synthesizing multi-perspective viewpoints fluently in extended speech"
+        }
+      ],
+      "speakingPartFocus": "full_3_part_simulation",
+      "contentStatus": "authored",
+      "content": {
+        "overview": {
+          "examPaperLabel": "IELTS Speaking — Full 3-Part Live Simulation (Part 1 + Part 2 Cue Card + Part 3 Pushback)",
+          "timeBudgetLabel": "11–14m Complete Exam Arc · Part 1 (4m) -> Part 2 (3m) -> Part 3 (5m)",
+          "scoreWeightLabel": "25% of Overall Band · Integrated Assessment Across All 4 Criteria (FC · LR · GRA · P)",
+          "targetCriteria": [
+            "FC",
+            "LR",
+            "GRA",
+            "P"
+          ],
+          "band6CeilingTrap": "Delivering Part 1, Part 2, and Part 3 in one flat, syllable-timed monotone—putting equal heavy stress on every grammar word ('IN THE FAM-I-LY WE ARE AL-WAYS HELP-ING')—or losing pace and clarity as fatigue sets in during Part 3.",
+          "band75TargetShift": "Sustaining natural thought-group chunking, strong nuclear stress on key content words, relaxed weak forms on function words, and expressive rising-falling intonation across a complete 3-part interview arc on demographics and multi-generational life.",
+          "postU24ScopeNote": "This capstone M6 rehearsal integrates vocal poise from Core Unit 6 and multi-perspective synthesis from Core Unit 20 with every Band 7.5+ Part 1, Part 2, and Part 3 technique into one complete end-to-end Speaking simulation.",
+          "spiralBridges": [
+            {
+              "coreUnitId": "u6",
+              "coreLessonId": "u6-l2",
+              "prerequisiteSkillLabel": "Sustaining poise, vocal clarity, and stress timing under live questioning"
+            },
+            {
+              "coreUnitId": "u20",
+              "coreLessonId": "u20-l5",
+              "prerequisiteSkillLabel": "Synthesizing multi-perspective viewpoints fluently in extended speech"
+            }
+          ]
+        },
+        "eli5": {
+          "analogyTitle": "Highlighting Key Words in Bold vs. Typing an Entire Paragraph in ALL CAPS",
+          "everydayMentalModel": "Imagine reading a page where EVERY SINGLE WORD IS WRITTEN IN BOLD CAPITAL LETTERS—your eyes get tired instantly because nothing stands out. That is how flat, syllable-timed speech sounds to an IELTS examiner. Natural English works like clean typography: small grammar glue words ('to', 'for', 'of', 'have') glide lightly in the background, while the 2–3 meaning-carrying words in each thought group ('OLDER relatives', 'FLEXIBLE retirement', 'MUTUAL support') receive clear vocal spotlight and subtle pitch movement. Importantly, you do NOT need to fake a British or American accent—your natural accent is completely welcome as long as your rhythm, stress, and chunking make every meaning effortless to follow.",
+          "urduMentalModel": "آئیلٹس اسپیکنگ میں تلفظ (Pronunciation) کا مطلب کسی غیر ملکی لہجے کی نقل کرنا نہیں ہے۔ اصل کامیابی قدرتی ربط (thought-group chunking)، اہم الفاظ پر مناسب زور (nuclear stress) اور آواز کے اتار چڑھاؤ میں ہے۔ اگر ہر لفظ پر یکساں بھاری زور دیا جائے تو گفتگو مشینی لگتی ہے۔ اس کے بجائے گرامر کے چھوٹے الفاظ کو ہلکا رکھیں، اصل معنی والے الفاظ کو واضح کریں، اور پارٹ 1، پارٹ 2 اور پارٹ 3 تینوں مرحلوں میں پُرسکون روانی برقرار رکھیں۔",
+          "oneLineTakeaway": "Pronunciation Band 8.0 is never about faking an accent—it is about chunked thought groups, nuclear stress on meaning words, and poised stamina across all 3 parts."
+        },
+        "coreConcept": {
+          "principleTitle": "Thought-Group Chunking, Nuclear Stress, Intonation Contour & 3-Part Stamina",
+          "explanation": "Pronunciation (P) accounts for a full 25% of your IELTS Speaking score, yet many Band 6.5 candidates ignore it because they mistakenly equate pronunciation with regional accent. Official Band 8.0 Pronunciation rewards four concrete features you can train immediately: (1) Thought-Group Chunking—pause briefly ONLY between complete meaning units ('In multi-generational households / older relatives often anchor childcare / while younger adults handle daily logistics'); (2) Nuclear & Contrastive Stress—lift pitch and duration slightly on the key contrast word ('It is not just LONGEVITY that matters, / it is HEALTHY independence'); (3) Natural Connected Speech & Weak Forms—allow function words ('can', 'to', 'and', 'for') to flow smoothly between stressed beats rather than chopping every word apart; and (4) Register Transition Stamina—shift smoothly from relaxed 3-sentence Part 1 warmth -> vivid 120-second Part 2 narrative -> analytical, hedged Part 3 pushback across the full 11–14 minute session.",
+          "band6Specimen": {
+            "label": "Band 6.0 Rhythm & Delivery (Choppy Word-by-Word Monotone)",
+            "excerpt": "I / think / that / in / the / fu-ture / old / peo-ple / will / work / long-er / be-cause / life / is / ver-y / ex-pen-sive / and / gov-ern-ments / do / not / have / e-nough / mon-ey.",
+            "weaknessSummary": "Gives equal heavy weight to every syllable and function word, lacks thought-group phrasing or pitch contrast, and flattens analytical emphasis so the listener must work harder to track key ideas."
+          },
+          "band8Specimen": {
+            "label": "Band 8.0 Rhythm & Delivery (Chunked Thought Groups + Contrastive Nuclear Stress)",
+            "excerpt": "Looking ahead, / phased retirement is LIKELY to become much more common. // Rather than stepping away AB-ruptly at sixty-five, / experienced professionals can shift into PART-time mentoring or advisory roles, // which eases pressure on public PEN-sions / while keeping older citizens socially en-GAGED.",
+            "strengthSummary": "Groups clauses into clean rhythmic breath chunks ('/'), spotlights meaning contrasts ('AB-ruptly' vs. 'PART-time', 'PEN-sions' vs. 'en-GAGED'), and uses subtle rising intonation on the concessive clause followed by a poised fall on the takeaway."
+          },
+          "criterionAnnotations": [
+            {
+              "criterion": "P",
+              "note": "Clear thought-group chunking, accurate word stress, contrastive nuclear stress, and natural rising-falling intonation earn Band 7.5–8.5 Pronunciation regardless of regional accent."
+            },
+            {
+              "criterion": "FC",
+              "note": "Seamless stamina across Part 1 (3-sentence warmth), Part 2 (120-second temporal spine), and Part 3 (Zoom-Out + Concede-and-Pivot) proves genuine real-time fluency."
+            },
+            {
+              "criterion": "LR",
+              "note": "Natural demographic collocations ('phased retirement', 'intergenerational solidarity', 'healthy longevity', 'age-friendly urban design') adapt cleanly across all three speaking parts."
+            },
+            {
+              "criterion": "GRA",
+              "note": "Sustaining accurate verb-tense control, subordination, and conditional hedging even in minute 12 of the interview separates Band 8.0 from Band 6.5 fatigue."
+            }
+          ],
+          "trapEliminationSteps": [
+            "Before pressing Record, mentally mark natural '/' breath boundaries so you never pause awkwardly in the middle of a noun phrase or verb phrase.",
+            "Give contrastive ideas ('SHORT-term cost' vs. 'LONG-term resilience') clear pitch spotlight so your analytical nuances shine aloud.",
+            "Switch gears consciously at each exam boundary: conversational & personal in Part 1, vivid temporal story in Part 2, institutional Zoom-Out in Part 3.",
+            "Record live voice responses rather than relying on typed mode whenever your microphone is available, so Pronunciation (P) can be evaluated beyond the Band 6.0 Quiet-Lab cap."
+          ],
+          "microCheck": {
+            "prompt": "Which habit delivers the fastest, most authentic jump from Band 6.5 to Band 8.0 in IELTS Speaking Pronunciation (P)?",
+            "awkwardBand6Sentence": "Trying to imitate an exaggerated foreign accent while speaking as rapidly as possible without pausing.",
+            "naturalBand8Sentence": "Speaking at a steady conversational pace with clear thought-group pauses, relaxed function words, and clear pitch stress on key meaning contrasts.",
+            "why": "Speeding up or faking an accent often degrades clarity; rhythmic chunking and nuclear stress immediately make any natural accent effortless to understand."
+          }
+        },
+        "mastery": {
+          "kind": "speaking",
+          "partFocus": "full_3_part_simulation",
+          "part1Questions": [
+            "Do different generations in your family live close to one another, or are relatives spread across different cities?",
+            "How often do you spend time talking or sharing meals with older members of your family or neighborhood?",
+            "Do you think neighborhoods in your hometown are welcoming places for older residents to walk and socialize?",
+            "What is one everyday habit or piece of advice you picked up from an older family member?"
+          ],
+          "cueCard": {
+            "topicPrompt": "Describe a practical skill, craft, or life lesson you learned from an older relative, teacher, or community mentor.",
+            "bulletPrompts": [
+              "who this person is and how you know them",
+              "what skill or lesson they taught you",
+              "how they explained or demonstrated it to you",
+              "and explain why that skill or lesson remains valuable to you today"
+            ],
+            "prepSeconds": 60,
+            "speakSeconds": 120,
+            "modelTemporalSpineNotes": [
+              "Q1 Background (0–30s): Learned methodical bicycle/household repair or patient cooking craft from a retired grandfather/mentor during summer school breaks.",
+              "Q2 Demonstration Scene (30–70s): Never rushed; walked step-by-step through diagnosing the root problem instead of replacing parts impulsively.",
+              "Q3 Present Value (70–100s): Ever since, have applied that calm troubleshooting mindset to academic projects and stressful deadlines.",
+              "Q4 Future Legacy (100–120s): Hope to pass on both the practical craft and that patient mentorship style to younger siblings or trainees."
+            ]
+          },
+          "part3FollowUps": [
+            {
+              "question": "As life expectancy rises in many societies, how should workplaces adapt to support experienced older employees who wish to remain active?",
+              "examinerPushbackProbe": "Some employers worry that keeping older staff longer blocks promotion opportunities for younger graduates—is that a fair objection?",
+              "band8SampleAngle": "Concede that rigid hierarchies can bottleneck promotions, then propose phased part-time mentoring and flexible advisory roles that transfer institutional knowledge while opening leadership tracks for younger cohorts."
+            },
+            {
+              "question": "How has urban migration changed the way families care for aging parents compared with fifty years ago?",
+              "examinerPushbackProbe": "Should elder care be primarily a family obligation, or should municipal governments fund professional community care centers?",
+              "band8SampleAngle": "Frame the issue as a shared partnership rather than an either-or divide—families provide emotional continuity while subsidized day-care hubs and accessible transport prevent caregiver burnout."
+            },
+            {
+              "question": "In what ways can cities redesign housing and public transport so they serve both young families and older residents equally well?",
+              "examinerPushbackProbe": "Accessible redesigns cost substantial public money—how would you persuade taxpayers to prioritize them over faster highways?",
+              "band8SampleAngle": "Invoke universal design: step-free transit, shaded seating, and mixed-generation plazas simultaneously help parents with strollers, commuters, and seniors, lowering long-term healthcare isolation costs."
+            }
+          ],
+          "rubricFocusNotes": {
+            "FC": "Shift smoothly across all three exam modes—crisp 3-sentence Part 1 turns, an uninterrupted 110–120s Part 2 narrative spine, and poised Part 3 Zoom-Out + Pushback answers.",
+            "LR": "Sustain natural intergenerational and urban-policy collocations ('phased retirement', 'institutional knowledge', 'caregiver burnout', 'universal design') without memorized clichés.",
+            "GRA": "Maintain high accuracy and range from minute 1 to minute 14, blending narrative tenses in Part 2 with concessive and speculative clauses in Part 3.",
+            "P": "Use live microphone recording to demonstrate clear thought-group chunking, contrastive nuclear stress, and confident intonation contours across every stage."
+          }
+        },
+        "recall": {
+          "sprintTitle": "Closed-Book 180-Second Pronunciation & Full 3-Part Exam Mastery Sprint",
+          "timeLimitSec": 180,
+          "closedBookRule": true,
+          "retrievalItems": [
+            {
+              "id": "m6-l6-r1",
+              "prompt": "Which statement accurately reflects how IELTS examiners assess Pronunciation (P)?",
+              "expectedKeyPoints": [
+                "Natural regional accents are fully acceptable",
+                "Scores depend on chunking, stress timing, intonation, and effortless intelligibility"
+              ],
+              "options": [
+                "Candidates must imitate a standardized British or North American accent to score above Band 7.0",
+                "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+                "Speaking as fast as possible automatically earns a higher Pronunciation band"
+              ],
+              "answer": "Natural accents are fully accepted; Band 7.5–8.5 rewards thought-group chunking, nuclear stress, intonation, and effortless intelligibility",
+              "explanation": "IELTS Pronunciation evaluates intelligibility and prosodic features—chunking, stress, and intonation—never accent imitation."
+            },
+            {
+              "id": "m6-l6-r2",
+              "prompt": "How should your register and response structure shift across Parts 1, 2, and 3 of a full IELTS Speaking exam?",
+              "expectedKeyPoints": [
+                "Part 1: conversational 3-sentence personal expansion",
+                "Part 2: 120s temporal narrative spine; Part 3: societal Zoom-Out + Concede-and-Pivot"
+              ],
+              "options": [
+                "Keep the exact same 4-word answer style across all three parts for consistency",
+                "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+                "Use formal academic essays in Part 1 and short personal jokes in Part 3"
+              ],
+              "answer": "Part 1: relaxed 3-sentence personal arc -> Part 2: uninterrupted 120-second temporal story -> Part 3: societal Zoom-Out, causal mechanisms, and hedged pushback handling",
+              "explanation": "Each of the three Speaking parts tests a distinct real-world discourse mode, and adapting smoothly across them unlocks top bands."
+            },
+            {
+              "id": "m6-l6-r3",
+              "prompt": "What is 'contrastive nuclear stress' in spoken English?",
+              "expectedKeyPoints": [
+                "Highlighting the key meaning-carrying or contrasting word in a thought group via pitch and duration",
+                "Helps the examiner track nuanced analytical distinctions instantly"
+              ],
+              "options": [
+                "Shouting every syllable in a sentence at the exact same volume",
+                "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+                "Pausing after every single word to avoid pronunciation slips"
+              ],
+              "answer": "Highlighting key contrasting meaning words (e.g. 'SHORT-term cost' vs. 'LONG-term value') with subtle pitch and length while keeping grammar glue words light",
+              "explanation": "Contrastive nuclear stress makes complex arguments immediately transparent and natural to listen to."
+            }
+          ],
+          "errorGenomeTags": [
+            "speaking_flat_syllable_monotone",
+            "speaking_part3_stamina_drop",
+            "speaking_missing_nuclear_stress"
+          ],
+          "spacedIntervalsDays": [
+            1,
+            3,
+            7,
+            14
+          ]
+        }
+      }
     }
   ]
 }
