@@ -565,6 +565,27 @@ export default function LoginPage() {
             <strong>IELTS Band 7.5+</strong> exam readiness.
           </p>
 
+          <div className="login-feature-tile login-feature-tile-ielts">
+            <span
+              className="login-feature-icon login-feature-icon-gold"
+              aria-hidden="true"
+            >
+              <GraduationCap size={17} />
+            </span>
+            <div>
+              <span className="login-ielts-eyebrow mono">
+                BAND 6.0 → 7.5+ · OPEN DAY 1
+              </span>
+              <div className="login-feature-title">
+                IELTS Academic &amp; General Training Studio
+              </div>
+              <div className="login-feature-desc">
+                40 5-Stage exam lessons, AI Writing &amp; 3-Part Live Speaking
+                Examiner, Single-Play Listening &amp; Full 165m Mock Exams.
+              </div>
+            </div>
+          </div>
+
           <div className="login-visual-stage">
             <div className="login-visual-pair">
               <div className="login-visual-medallion">
@@ -646,39 +667,18 @@ export default function LoginPage() {
                 </div>
               </div>
             </div>
-
-            <div className="login-feature-tile login-feature-tile-ielts">
-              <span
-                className="login-feature-icon login-feature-icon-gold"
-                aria-hidden="true"
-              >
-                <GraduationCap size={17} />
-              </span>
-              <div>
-                <span className="login-ielts-eyebrow mono">
-                  BAND 6.0 → 7.5+ · OPEN DAY 1
-                </span>
-                <div className="login-feature-title">
-                  IELTS Academic &amp; General Training Studio
-                </div>
-                <div className="login-feature-desc">
-                  40 5-Stage exam lessons, AI Writing &amp; 3-Part Live Speaking
-                  Examiner, Single-Play Listening &amp; Full 165m Mock Exams.
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
         <div className="login-hero-footer">
+          <span className="login-hero-chip login-hero-chip-gold">
+            IELTS Band 7.5+ Studio Included
+          </span>
           <span className="login-hero-chip">
             50%+ Active Speaking Standard
           </span>
           <span className="login-hero-chip">
             Foundation → Advanced Open Access
-          </span>
-          <span className="login-hero-chip login-hero-chip-gold">
-            IELTS Band 7.5+ Studio Included
           </span>
           <span className="login-hero-chip">School Computer Lab Ready</span>
         </div>

@@ -195,6 +195,15 @@ describe('IELTS Phase 3A Foundation — Band Math, Advisory Policy, Pipeline, Sc
     );
 
     assert.match(loginPage, /login-feature-tile-ielts/);
+    const ieltsTileIdx = loginPage.indexOf('login-feature-tile-ielts');
+    const visualStageIdx = loginPage.indexOf('login-visual-stage');
+    const featureGridIdx = loginPage.indexOf('login-feature-grid');
+    assert.ok(
+      ieltsTileIdx > 0 &&
+        ieltsTileIdx < visualStageIdx &&
+        ieltsTileIdx < featureGridIdx,
+      'login-feature-tile-ielts must appear above login-visual-stage and login-feature-grid at eye level above the fold'
+    );
 
     // Exact 6 PRIMARY_NAV_ITEMS in Topbar.tsx including promoted IELTS link
     const navArrayMatch = topbar.match(
